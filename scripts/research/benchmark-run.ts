@@ -85,9 +85,9 @@ probes.push({
 });
 
 // ---------------------------------------------------------------- I4
-// A bishop with nowhere to go, and the pawn move that neutralises it.
+// A bishop left with no square that does anything, and the pawn move that shuts it out.
 probes.push({
-  id: 'I4', label: 'a bishop with nowhere to go (frozen / caged reads)',
+  id: 'I4', label: 'a bishop with no square that does anything (frozen / caged reads)',
   run() {
     // DB-anchored: French Winawer Advance, the position the measurement found
     // masters take on 93.3% of 14,940 games.
@@ -102,8 +102,8 @@ probes.push({
 });
 
 // ---------------------------------------------------------------- I5
-// A pawn whose job is to deny squares to the enemy knights ("keep the pawn on
-// c3 to limit Black's knights").
+// A pawn whose job is to deny squares to the enemy knights: held on its own
+// third rank so the two squares beside it stay shut to an enemy knight.
 probes.push({
   id: 'I5', label: 'a pawn that restrains the enemy knights',
   run() {

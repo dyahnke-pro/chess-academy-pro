@@ -24,7 +24,7 @@
   inaccessibleHole(f6, w)  {"hole":"e6","moves":5,"stops":[],"text":"Their pawn move leaves a weak square on e6 in their camp, but your nearest knight or bishop is five moves away, so it does not matter.","squares":["e6","f6"]}
   pieceCage(f6, theirs)   null
 
-===== I4 — a bishop with nowhere to go (frozen / caged reads)
+===== I4 — a bishop with no square that does anything (frozen / caged reads)
   fen             r1bq1rk1/ppp1npbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1 w - - 1 9
   findFrozenPieces(w) []
   findFrozenPieces(b) []
