@@ -1,0 +1,579 @@
+# MEASURED: challenged bishops in position aggregates
+# MIN_POS_GAMES = 0 (positions with fewer games are excluded from every tally)
+rows=44854  attacked=4620  pending=40234
+attacked WITH a knight to take = 2047
+  masters-db: 1501 positions, 313386 games
+  masters-twic: 313 positions, 5090 games
+  club: 233 positions, 8544 games
+
+
+========== masters-db ==========
+
+### masters-db — ALL (bishop attacked, a knight available)
+bucket                          posns    games | games-weighted      | position-weighted
+                                               | take% retr% hold% | take% retr% hold%
+all                              1501   313386 |  32.9  64.5   2.1 |  46.2  47.4   5.7
+
+### masters-db — by centre
+bucket                          posns    games | games-weighted      | position-weighted
+                                               | take% retr% hold% | take% retr% hold%
+centre=semi                       530   195368 |  20.8  77.3   1.9 |  45.8  48.4   5.7
+centre=open                       880    86361 |  47.8  47.3   3.0 |  46.6  46.6   5.8
+centre=locked                      91    31657 |  66.3  32.1   1.5 |  45.5  49.0   5.2
+
+### masters-db — by own fixed pawns on the bishop's colour
+bucket                          posns    games | games-weighted      | position-weighted
+                                               | take% retr% hold% | take% retr% hold%
+complex=free                     1336   265605 |  32.5  64.5   2.4 |  46.1  46.9   6.3
+complex=mid                       161    47768 |  34.8  64.4   0.7 |  47.4  51.0   1.5
+complex=clogged                     4       13 |  61.5  38.5   0.0 |  50.0  50.0   0.0
+
+### masters-db — does BxN double their pawns
+bucket                          posns    games | games-weighted      | position-weighted
+                                               | take% retr% hold% | take% retr% hold%
+doubles=true                     1302   295998 |  32.8  64.9   1.8 |  48.6  45.5   5.6
+doubles=false                     199    17388 |  34.8  57.5   7.3 |  30.4  59.3   6.5
+
+### masters-db — is the doubling FORCED or avoidable
+bucket                          posns    games | games-weighted      | position-weighted
+                                               | take% retr% hold% | take% retr% hold%
+doubling-FORCED                   381   158677 |  28.0  71.5   0.5 |  67.0  27.8   5.1
+doubling-avoidable                921   137321 |  38.2  57.2   3.4 |  41.1  52.9   5.8
+no-doubling                       199    17388 |  34.8  57.5   7.3 |  30.4  59.3   6.5
+
+### masters-db — centre x forced doubling
+bucket                          posns    games | games-weighted      | position-weighted
+                                               | take% retr% hold% | take% retr% hold%
+semi/FORCED                       140   129573 |  14.9  84.8   0.3 |  66.1  26.1   7.8
+open/avoid                        578    68322 |  45.3  50.4   1.9 |  39.9  53.6   6.2
+semi/avoid                        305    63028 |  32.9  62.0   5.1 |  43.7  50.9   5.3
+locked/FORCED                      37    23212 |  87.1  11.8   1.1 |  65.6  25.9   8.2
+open/nodbl                         98    12147 |  44.0  45.3  10.4 |  41.3  41.3   9.9
+locked/avoid                       38     5971 |  13.1  83.4   3.5 |  37.2  58.4   4.4
+open/FORCED                       204     5892 |  84.1  14.9   1.0 |  67.9  29.3   2.8
+semi/nodbl                         85     2767 |  25.1  73.7   0.3 |  20.0  76.0   3.8
+locked/nodbl                       16     2474 |   0.4  99.1   0.0 |  18.8  80.3   0.0
+
+### masters-db — does the knight guard a castled king
+bucket                          posns    games | games-weighted      | position-weighted
+                                               | take% retr% hold% | take% retr% hold%
+guardsCastledK=false             1217   289802 |  34.2  64.1   1.2 |  49.2  45.0   5.1
+guardsCastledK=true               284    23584 |  16.8  68.7  14.2 |  33.4  57.7   8.7
+
+### masters-db — is a clean retreat available
+bucket                          posns    games | games-weighted      | position-weighted
+                                               | take% retr% hold% | take% retr% hold%
+retreat=clean                    1157   263746 |  29.1  68.8   2.1 |  47.3  47.1   5.1
+retreat=harried                   333    49488 |  53.0  41.4   2.3 |  43.7  50.0   5.4
+retreat=none                       11      152 |   2.6   0.0  97.4 |  13.6   0.0  86.4
+
+### masters-db — ACTIVE retreat band (safe AND no less mobile)
+bucket                          posns    games | games-weighted      | position-weighted
+                                               | take% retr% hold% | take% retr% hold%
+active=safe-but-passive           639   236261 |  28.1  70.9   1.0 |  48.5  48.3   2.8
+active=harried                    333    49488 |  53.0  41.4   2.3 |  43.7  50.0   5.4
+active=active-safe                518    27485 |  37.9  50.7  11.1 |  45.7  45.6   7.9
+active=none                        11      152 |   2.6   0.0  97.4 |  13.6   0.0  86.4
+
+### masters-db — mobility the best safe retreat gives up
+bucket                          posns    games | games-weighted      | position-weighted
+                                               | take% retr% hold% | take% retr% hold%
+delta -1..-3                      639   236261 |  28.1  70.9   1.0 |  48.5  48.3   2.8
+no-safe-retreat                   344    49640 |  52.9  41.3   2.6 |  42.8  48.4   8.0
+delta>=0 (no loss)                518    27485 |  37.9  50.7  11.1 |  45.7  45.6   7.9
+
+### masters-db — active retreat x forced doubling
+bucket                          posns    games | games-weighted      | position-weighted
+                                               | take% retr% hold% | take% retr% hold%
+safe-but-passive/FORCED           184   130095 |  16.2  83.5   0.3 |  67.6  28.8   3.6
+safe-but-passive/avoid            387    94798 |  42.6  56.3   1.1 |  41.2  56.6   2.3
+harried/FORCED                     71    25064 |  83.8  15.0   1.2 |  70.0  22.3   7.5
+harried/avoid                     236    22665 |  19.6  70.8   2.6 |  36.1  58.3   4.8
+active-safe/avoid                 287    19706 |  38.7  46.1  15.0 |  46.0  45.5   8.4
+safe-but-passive/nodbl             68    11368 |  42.4  49.0   8.5 |  38.7  53.7   3.3
+active-safe/nodbl                 105     4261 |  10.2  87.6   0.9 |  22.5  65.3   8.9
+active-safe/FORCED                126     3518 |  66.7  31.4   1.8 |  64.5  29.4   6.0
+harried/nodbl                      26     1759 |  45.3  39.2  15.3 |  41.1  49.8   5.3
+
+### masters-db — does the mover hold the bishop pair
+bucket                          posns    games | games-weighted      | position-weighted
+                                               | take% retr% hold% | take% retr% hold%
+myPair=true                      1496   313311 |  32.9  64.4   2.1 |  46.2  47.4   5.8
+myPair=false                        5       75 |  18.7  81.3   0.0 |  62.9  37.1   0.0
+
+### masters-db — centre x doubles
+bucket                          posns    games | games-weighted      | position-weighted
+                                               | take% retr% hold% | take% retr% hold%
+semi/dbl=true                     445   192601 |  20.8  77.3   1.9 |  50.7  43.1   6.1
+open/dbl=true                     782    74214 |  48.4  47.6   1.8 |  47.2  47.2   5.3
+locked/dbl=true                    75    29183 |  71.9  26.5   1.6 |  51.2  42.3   6.3
+open/dbl=false                     98    12147 |  44.0  45.3  10.4 |  41.3  41.3   9.9
+semi/dbl=false                     85     2767 |  25.1  73.7   0.3 |  20.0  76.0   3.8
+locked/dbl=false                   16     2474 |   0.4  99.1   0.0 |  18.8  80.3   0.0
+
+### masters-db — centre x complex
+bucket                          posns    games | games-weighted      | position-weighted
+                                               | take% retr% hold% | take% retr% hold%
+semi/cx=free                      388   151340 |  16.0  81.7   2.3 |  45.4  47.2   7.3
+open/cx=free                      869    86289 |  47.8  47.3   3.1 |  46.0  47.0   5.9
+semi/cx=mid                       138    44015 |  37.6  62.0   0.4 |  47.0  51.5   1.5
+locked/cx=free                     79    27976 |  74.9  23.9   1.1 |  50.2  44.0   5.5
+locked/cx=mid                      12     3681 |   1.1  94.5   4.5 |  14.8  81.9   3.3
+
+### masters-db — pattern B->N
+bucket                          posns    games | games-weighted      | position-weighted
+                                               | take% retr% hold% | take% retr% hold%
+Bb5xc6                            149   122384 |   9.9  90.1   0.1 |  56.7  35.2   8.1
+Bg5xf6                            604    88127 |  26.4  71.7   1.9 |  29.0  65.9   5.1
+Bb4xc3                            300    69665 |  74.9  21.2   1.6 |  65.8  24.3   9.2
+Bg4xf3                            343    21072 |  48.1  38.2  13.7 |  58.5  38.7   2.7
+Bb4xd2                             25     6484 |  60.3  39.5   0.2 |  66.3  29.8   3.9
+Bb5xd7                             32     3926 |  28.2  71.7   0.1 |  37.1  58.2   4.7
+Bf4xe5                              2     1140 |  15.8   0.0  84.2 |  57.9   0.0  42.1
+
+### masters-db — opening
+bucket                          posns    games | games-weighted      | position-weighted
+                                               | take% retr% hold% | take% retr% hold%
+Ruy Lopez: Morphy Defense           1   115755 |   8.8  91.2   0.0 |   8.8  91.2   0.0
+French Defense: Winawer Variation, Advance Variation      1    14940 |  87.5  11.8   0.7 |  87.5  11.8   0.7
+Queen's Gambit Declined: Neo-Orthodox Variation      1     4160 |  23.2  76.7   0.0 |  23.2  76.7   0.0
+Torre Attack: Classical Defense, Nimzowitsch Variation      1     2388 |  35.6  64.4   0.0 |  35.6  64.4   0.0
+Nimzo-Indian Defense: Classical Variation, Noa Variation      1     1887 |  96.0   4.0   0.1 |  96.0   4.0   0.1
+Nimzo-Indian Defense: Sämisch Variation      1     1882 | 100.0   0.0   0.0 | 100.0   0.0   0.0
+Slav Defense: Czech Variation, Carlsbad Variation, Morozevich Variation      1     1139 |  15.7   0.0  84.3 |  15.7   0.0  84.3
+King's Indian Defense: Averbakh Variation, Flexible Defense      1     1026 |   0.0 100.0   0.0 |   0.0 100.0   0.0
+Nimzo-Indian Defense: Rubinstein System, Rubinstein Variation, Main Line      1      743 |   0.4  99.6   0.0 |   0.4  99.6   0.0
+Queen's Gambit Declined: Capablanca Variation      1      694 |  79.8  20.2   0.0 |  79.8  20.2   0.0
+Scandinavian Defense: Lasker Variation      1      602 |  26.2  73.8   0.0 |  26.2  73.8   0.0
+
+
+========== masters-twic ==========
+
+### masters-twic — ALL (bishop attacked, a knight available)
+bucket                          posns    games | games-weighted      | position-weighted
+                                               | take% retr% hold% | take% retr% hold%
+all                               313     5090 |  31.5  65.1   3.1 |  34.9  61.4   3.4
+
+### masters-twic — by centre
+bucket                          posns    games | games-weighted      | position-weighted
+                                               | take% retr% hold% | take% retr% hold%
+centre=semi                       162     2809 |  26.9  71.9   1.2 |  29.3  69.3   1.3
+centre=open                       145     2215 |  35.9  58.2   5.4 |  39.2  54.7   5.4
+centre=locked                       6       66 |  78.8  10.6  10.6 |  78.8  12.2   9.0
+
+### masters-twic — by own fixed pawns on the bishop's colour
+bucket                          posns    games | games-weighted      | position-weighted
+                                               | take% retr% hold% | take% retr% hold%
+complex=free                      243     3834 |  33.2  63.0   3.5 |  36.4  59.3   3.9
+complex=mid                        70     1256 |  26.4  71.7   1.8 |  29.6  68.8   1.6
+
+### masters-twic — does BxN double their pawns
+bucket                          posns    games | games-weighted      | position-weighted
+                                               | take% retr% hold% | take% retr% hold%
+doubles=true                      252     4072 |  30.3  67.3   2.3 |  33.5  64.6   1.9
+doubles=false                      61     1018 |  36.2  56.3   6.3 |  40.4  48.5   9.5
+
+### masters-twic — is the doubling FORCED or avoidable
+bucket                          posns    games | games-weighted      | position-weighted
+                                               | take% retr% hold% | take% retr% hold%
+doubling-avoidable                218     3579 |  29.3  68.0   2.7 |  32.0  65.8   2.2
+no-doubling                        61     1018 |  36.2  56.3   6.3 |  40.4  48.5   9.5
+doubling-FORCED                    34      493 |  37.7  62.3   0.0 |  43.5  56.5   0.0
+
+### masters-twic — centre x forced doubling
+bucket                          posns    games | games-weighted      | position-weighted
+                                               | take% retr% hold% | take% retr% hold%
+semi/avoid                        120     2158 |  22.3  76.8   0.8 |  25.3  73.8   0.9
+open/avoid                         94     1369 |  38.3  56.5   5.1 |  38.4  58.2   3.4
+open/nodbl                         43      748 |  30.9  61.0   6.6 |  37.1  49.8  10.8
+semi/FORCED                        24      381 |  36.0  64.0   0.0 |  35.2  64.8   0.0
+
+### masters-twic — does the knight guard a castled king
+bucket                          posns    games | games-weighted      | position-weighted
+                                               | take% retr% hold% | take% retr% hold%
+guardsCastledK=false              200     3658 |  29.3  68.3   2.1 |  35.9  61.1   2.6
+guardsCastledK=true               113     1432 |  37.3  57.0   5.7 |  33.1  62.1   4.8
+
+### masters-twic — is a clean retreat available
+bucket                          posns    games | games-weighted      | position-weighted
+                                               | take% retr% hold% | take% retr% hold%
+retreat=clean                     216     3388 |  35.1  61.1   3.8 |  35.9  60.4   3.7
+retreat=harried                    97     1702 |  24.3  73.1   1.8 |  32.6  63.7   2.6
+
+### masters-twic — ACTIVE retreat band (safe AND no less mobile)
+bucket                          posns    games | games-weighted      | position-weighted
+                                               | take% retr% hold% | take% retr% hold%
+active=safe-but-passive           108     1840 |  34.5  64.9   0.5 |  35.9  63.0   1.1
+active=harried                     97     1702 |  24.3  73.1   1.8 |  32.6  63.7   2.6
+active=active-safe                108     1548 |  35.9  56.5   7.6 |  35.9  57.8   6.3
+
+### masters-twic — mobility the best safe retreat gives up
+bucket                          posns    games | games-weighted      | position-weighted
+                                               | take% retr% hold% | take% retr% hold%
+delta -1..-3                      108     1840 |  34.5  64.9   0.5 |  35.9  63.0   1.1
+no-safe-retreat                    97     1702 |  24.3  73.1   1.8 |  32.6  63.7   2.6
+delta>=0 (no loss)                108     1548 |  35.9  56.5   7.6 |  35.9  57.8   6.3
+
+### masters-twic — active retreat x forced doubling
+bucket                          posns    games | games-weighted      | position-weighted
+                                               | take% retr% hold% | take% retr% hold%
+harried/avoid                      69     1340 |  20.9  77.4   1.7 |  27.6  70.1   2.2
+safe-but-passive/avoid             81     1306 |  33.5  65.9   0.6 |  36.2  62.6   1.3
+active-safe/avoid                  68      933 |  35.6  57.6   6.9 |  31.3  65.4   3.2
+active-safe/nodbl                  35      574 |  33.8  56.8   9.4 |  39.1  47.8  13.1
+safe-but-passive/nodbl             15      327 |  32.4  67.0   0.6 |  26.2  72.6   1.2
+
+### masters-twic — does the mover hold the bishop pair
+bucket                          posns    games | games-weighted      | position-weighted
+                                               | take% retr% hold% | take% retr% hold%
+myPair=true                       308     5055 |  31.6  65.1   3.1 |  34.9  61.3   3.4
+myPair=false                        5       35 |  25.7  74.3   0.0 |  30.0  70.0   0.0
+
+### masters-twic — centre x doubles
+bucket                          posns    games | games-weighted      | position-weighted
+                                               | take% retr% hold% | take% retr% hold%
+semi/dbl=true                     144     2539 |  24.4  74.9   0.7 |  27.0  72.3   0.7
+open/dbl=true                     102     1467 |  38.4  56.8   4.8 |  40.1  56.8   3.1
+open/dbl=false                     43      748 |  30.9  61.0   6.6 |  37.1  49.8  10.8
+
+### masters-twic — centre x complex
+bucket                          posns    games | games-weighted      | position-weighted
+                                               | take% retr% hold% | take% retr% hold%
+open/cx=free                      140     2145 |  36.4  57.5   5.5 |  39.9  53.8   5.6
+semi/cx=free                       98     1631 |  27.2  72.2   0.6 |  28.9  70.1   1.0
+semi/cx=mid                        64     1178 |  26.6  71.5   2.0 |  30.0  68.2   1.8
+
+### masters-twic — pattern B->N
+bucket                          posns    games | games-weighted      | position-weighted
+                                               | take% retr% hold% | take% retr% hold%
+Bg5xf6                            127     2214 |  24.7  72.0   3.3 |  26.6  69.5   3.9
+Bb4xc3                             64      993 |  47.1  49.3   3.5 |  53.6  41.3   5.1
+Bg4xf3                             64      798 |  33.6  65.7   0.8 |  35.7  62.7   1.6
+Bb5xc6                             32      548 |  25.0  74.6   0.4 |  32.7  66.7   0.6
+
+### masters-twic — opening
+bucket                          posns    games | games-weighted      | position-weighted
+                                               | take% retr% hold% | take% retr% hold%
+
+### masters-twic by centre — score for the side whose bishop is challenged
+bucket                     choice          games  score%
+centre=open                take_knight       795    51.5
+centre=open                retreat          1289    52.0
+centre=semi                take_knight       757    44.6
+centre=semi                retreat          2019    52.4
+
+### masters-twic by doubling kind — score for the side whose bishop is challenged
+bucket                     choice          games  score%
+doubling-FORCED            retreat           307    50.3
+doubling-avoidable         take_knight      1049    48.0
+doubling-avoidable         retreat          2435    53.0
+no-doubling                take_knight       369    49.3
+no-doubling                retreat           573    49.7
+
+### masters-twic by complex — score for the side whose bishop is challenged
+bucket                     choice          games  score%
+cx=free                    take_knight      1272    48.5
+cx=free                    retreat          2414    52.4
+cx=mid                     take_knight       332    47.0
+cx=mid                     retreat           901    51.4
+
+### masters-twic by active-retreat band — score for the side whose bishop is challenged
+bucket                     choice          games  score%
+active=active-safe         take_knight       555    49.5
+active=active-safe         retreat           875    51.9
+active=harried             take_knight       414    45.3
+active=harried             retreat          1245    52.3
+active=safe-but-passive    take_knight       635    49.0
+active=safe-but-passive    retreat          1195    52.2
+
+
+========== club ==========
+
+### club — ALL (bishop attacked, a knight available)
+bucket                          posns    games | games-weighted      | position-weighted
+                                               | take% retr% hold% | take% retr% hold%
+all                               233     8544 |  29.6  69.0   1.3 |  41.7  54.6   3.3
+
+### club — by centre
+bucket                          posns    games | games-weighted      | position-weighted
+                                               | take% retr% hold% | take% retr% hold%
+centre=semi                        90     5120 |  21.3  78.2   0.5 |  38.4  59.4   2.2
+centre=open                       137     3275 |  41.7  55.6   2.4 |  44.0  51.1   4.1
+centre=locked                       6      149 |  50.3  48.3   1.3 |  37.6  61.8   0.7
+
+### club — by own fixed pawns on the bishop's colour
+bucket                          posns    games | games-weighted      | position-weighted
+                                               | take% retr% hold% | take% retr% hold%
+complex=free                      197     7758 |  27.4  71.2   1.3 |  41.2  54.6   3.7
+complex=mid                        36      786 |  51.8  47.2   1.0 |  44.2  54.8   1.0
+
+### club — does BxN double their pawns
+bucket                          posns    games | games-weighted      | position-weighted
+                                               | take% retr% hold% | take% retr% hold%
+doubles=true                      182     7177 |  29.8  69.2   1.0 |  44.1  52.9   3.0
+doubles=false                      51     1367 |  28.6  68.3   2.6 |  33.1  60.5   4.4
+
+### club — is the doubling FORCED or avoidable
+bucket                          posns    games | games-weighted      | position-weighted
+                                               | take% retr% hold% | take% retr% hold%
+doubling-FORCED                    27     4067 |  18.7  81.2   0.1 |  57.6  41.4   1.0
+doubling-avoidable                155     3110 |  44.4  53.4   2.2 |  41.7  54.9   3.3
+no-doubling                        51     1367 |  28.6  68.3   2.6 |  33.1  60.5   4.4
+
+### club — centre x forced doubling
+bucket                          posns    games | games-weighted      | position-weighted
+                                               | take% retr% hold% | take% retr% hold%
+semi/FORCED                        14     3708 |  13.2  86.7   0.0 |  52.3  47.7   0.0
+open/avoid                         90     1798 |  47.0  49.9   3.1 |  47.1  48.2   4.7
+semi/avoid                         62     1247 |  43.0  56.1   1.0 |  36.0  62.6   1.4
+open/nodbl                         37     1202 |  27.3  70.3   1.7 |  32.3  61.8   3.2
+
+### club — does the knight guard a castled king
+bucket                          posns    games | games-weighted      | position-weighted
+                                               | take% retr% hold% | take% retr% hold%
+guardsCastledK=false              168     7552 |  27.9  71.0   1.0 |  42.3  54.1   3.0
+guardsCastledK=true                65      992 |  42.7  53.8   3.4 |  40.1  55.8   4.1
+
+### club — is a clean retreat available
+bucket                          posns    games | games-weighted      | position-weighted
+                                               | take% retr% hold% | take% retr% hold%
+retreat=clean                     182     7673 |  29.5  69.2   1.3 |  46.0  49.9   4.1
+retreat=harried                    51      871 |  30.5  67.5   1.0 |  26.2  71.4   0.4
+
+### club — ACTIVE retreat band (safe AND no less mobile)
+bucket                          posns    games | games-weighted      | position-weighted
+                                               | take% retr% hold% | take% retr% hold%
+active=safe-but-passive            95     5972 |  23.3  76.5   0.2 |  46.3  53.0   0.7
+active=active-safe                 87     1701 |  51.3  43.6   5.2 |  45.7  46.5   7.8
+active=harried                     51      871 |  30.5  67.5   1.0 |  26.2  71.4   0.4
+
+### club — mobility the best safe retreat gives up
+bucket                          posns    games | games-weighted      | position-weighted
+                                               | take% retr% hold% | take% retr% hold%
+delta -1..-3                       95     5972 |  23.3  76.5   0.2 |  46.3  53.0   0.7
+delta>=0 (no loss)                 87     1701 |  51.3  43.6   5.2 |  45.7  46.5   7.8
+no-safe-retreat                    51      871 |  30.5  67.5   1.0 |  26.2  71.4   0.4
+
+### club — active retreat x forced doubling
+bucket                          posns    games | games-weighted      | position-weighted
+                                               | take% retr% hold% | take% retr% hold%
+safe-but-passive/FORCED            14     3718 |  14.1  85.9   0.1 |  54.0  44.9   1.1
+safe-but-passive/avoid             63     1450 |  47.4  52.1   0.5 |  49.0  50.2   0.8
+active-safe/avoid                  53     1010 |  53.9  40.9   5.2 |  48.4  43.1   8.5
+safe-but-passive/nodbl             18      804 |  22.9  77.0   0.1 |  30.8  69.1   0.1
+harried/avoid                      39      650 |  23.1  75.8   1.1 |  21.0  78.6   0.5
+active-safe/nodbl                  27      493 |  37.7  55.4   6.9 |  35.2  56.6   8.2
+
+### club — does the mover hold the bishop pair
+bucket                          posns    games | games-weighted      | position-weighted
+                                               | take% retr% hold% | take% retr% hold%
+myPair=true                       231     8521 |  29.7  68.9   1.3 |  42.1  54.2   3.3
+myPair=false                        2       23 |   0.0 100.0   0.0 |   0.0 100.0   0.0
+
+### club — centre x doubles
+bucket                          posns    games | games-weighted      | position-weighted
+                                               | take% retr% hold% | take% retr% hold%
+semi/dbl=true                      76     4955 |  20.7  79.0   0.3 |  39.0  59.8   1.2
+open/dbl=true                     100     2073 |  50.1  47.1   2.8 |  48.4  47.1   4.5
+open/dbl=false                     37     1202 |  27.3  70.3   1.7 |  32.3  61.8   3.2
+
+### club — centre x complex
+bucket                          posns    games | games-weighted      | position-weighted
+                                               | take% retr% hold% | take% retr% hold%
+semi/cx=free                       57     4407 |  15.7  83.8   0.5 |  34.6  62.5   2.9
+open/cx=free                      135     3235 |  41.9  55.5   2.3 |  43.9  51.2   4.1
+semi/cx=mid                        33      713 |  55.7  43.6   0.7 |  45.1  54.1   0.8
+
+### club — pattern B->N
+bucket                          posns    games | games-weighted      | position-weighted
+                                               | take% retr% hold% | take% retr% hold%
+Bb5xc6                             27     3820 |  12.5  87.3   0.2 |  42.7  55.6   1.7
+Bg4xf3                             79     1494 |  57.6  40.8   1.5 |  51.0  46.5   2.4
+Bg5xf6                             75     1394 |  34.4  63.1   2.6 |  32.6  64.2   3.2
+Bb5xd7                             17      874 |  15.7  84.2   0.1 |   9.9  90.0   0.1
+Bb4xc3                             24      843 |  64.4  34.3   1.3 |  65.4  30.2   4.4
+
+### club — opening
+bucket                          posns    games | games-weighted      | position-weighted
+                                               | take% retr% hold% | take% retr% hold%
+Ruy Lopez: Morphy Defense           1     3175 |   6.2  93.8   0.0 |   6.2  93.8   0.0
+
+### club by centre — score for the side whose bishop is challenged
+bucket                     choice          games  score%
+centre=open                take_knight      1367    48.1
+centre=open                retreat          1821    54.1
+centre=semi                take_knight      1090    52.3
+centre=semi                retreat          4003    53.6
+
+### club by doubling kind — score for the side whose bishop is challenged
+bucket                     choice          games  score%
+doubling-FORCED            take_knight       760    52.6
+doubling-FORCED            retreat          3301    53.4
+doubling-avoidable         take_knight      1381    49.1
+doubling-avoidable         retreat          1662    51.8
+no-doubling                take_knight       391    45.1
+no-doubling                retreat           933    58.4
+
+### club by complex — score for the side whose bishop is challenged
+bucket                     choice          games  score%
+cx=free                    take_knight      2125    50.0
+cx=free                    retreat          5525    53.8
+cx=mid                     take_knight       407    46.9
+cx=mid                     retreat           371    53.4
+
+### club by active-retreat band — score for the side whose bishop is challenged
+bucket                     choice          games  score%
+active=active-safe         take_knight       872    48.5
+active=active-safe         retreat           741    51.1
+active=harried             take_knight       266    42.1
+active=harried             retreat           588    56.5
+active=safe-but-passive    take_knight      1394    51.6
+active=safe-but-passive    retreat          4567    53.9
+
+
+# Where the bishop retreats to (games-weighted, masters)
+b5->a4 (hittable next)               108194
+g5->h4 (hittable next)                50351
+b4->e7                                 8912
+g5->e3                                 8463
+g4->h5 (hittable next)                 8301
+b4->a5 (hittable next)                 5713
+g5->f4 (hittable next)                 2709
+g5->d2                                 2674
+b5->f1                                 2300
+b5->d3 (hittable next)                 2048
+b4->f8                                 1732
+b4->d6 (hittable next)                 1281
+b5->e2                                  603
+g5->c1                                  500
+b5->c4 (hittable next)                  482
+g4->f5 (hittable next)                  200
+e6->c4                                  185
+b4->d6                                  152
+g5->h6 (hittable next)                  108
+b4->c5 (hittable next)                   81
+g5->e3 (hittable next)                   81
+b5->d3                                   61
+g4->d7                                   60
+e6->d7 (hittable next)                   31
+g4->e6                                   23
+
+
+# MEASURED: full games (position-count, NOT games-weighted)
+rows=1098 from 2851 games / 251261 plies
+NOTE: both PGN sources are wins-only, so game results here are NOT outcome evidence.
+
+### games — ALL
+bucket                             n  take%  retr%  hold%
+all                             1098  34.8  53.8   8.8
+
+### games — by centre
+bucket                             n  take%  retr%  hold%
+centre=open                      535  36.4  48.2  12.0
+centre=semi                      508  30.9  61.8   5.5
+centre=locked                     55  54.5  34.5   9.1
+
+### games — by complex
+bucket                             n  take%  retr%  hold%
+complex=free                     980  35.2  53.0   9.3
+complex=mid                      106  29.2  62.3   5.7
+complex=clogged                   12  50.0  50.0   0.0
+
+### games — by doubling
+bucket                             n  take%  retr%  hold%
+doubles=true                     784  35.2  58.4   4.8
+doubles=false                    314  33.8  42.4  18.8
+
+### games — doubling forced or avoidable
+bucket                             n  take%  retr%  hold%
+doubling-avoidable               540  35.7  56.9   5.6
+no-doubling                      314  33.8  42.4  18.8
+doubling-FORCED                  244  34.0  61.9   3.3
+
+### games — knight guards castled king
+bucket                             n  take%  retr%  hold%
+guardsCastledK=false             750  36.5  51.6   9.7
+guardsCastledK=true              348  31.0  58.6   6.9
+
+### games — retreat band
+bucket                             n  take%  retr%  hold%
+retreat=clean                    900  34.6  55.8   7.8
+retreat=harried                  196  36.2  45.4  13.3
+
+### games — ACTIVE retreat band
+bucket                             n  take%  retr%  hold%
+active=safe-but-passive          496  34.9  59.9   3.4
+active=active-safe               404  34.2  50.7  13.1
+active=harried                   196  36.2  45.4  13.3
+
+### games — active x forced doubling
+bucket                             n  take%  retr%  hold%
+safe-but-passive/avoid           233  41.6  55.4   2.6
+active-safe/avoid                188  34.0  59.0   4.8
+active-safe/nodbl                171  31.0  43.3  24.0
+safe-but-passive/FORCED          163  22.1  77.3   0.6
+harried/avoid                    119  26.9  56.3  12.6
+safe-but-passive/nodbl           100  40.0  42.0  10.0
+active-safe/FORCED                45  46.7  44.4   6.7
+harried/nodbl                     42  31.0  40.5  19.0
+harried/FORCED                    35  74.3  14.3   8.6
+
+### games — by ply band
+bucket                             n  take%  retr%  hold%
+ply<20                           350  29.4  63.1   5.7
+ply<30                           280  35.0  51.1  10.0
+ply<10                           268  39.9  59.7   0.4
+ply<40                           106  41.5  39.6  15.1
+ply<50                            55  29.1  25.5  36.4
+ply<60                            39  35.9  28.2  30.8
+
+### games — pattern
+bucket                             n  take%  retr%  hold%
+Bg5xf6                           262  25.6  69.1   4.6
+Bg4xf3                           212  47.2  44.8   7.1
+Bb5xc6                           203  19.2  77.8   1.5
+Bb4xc3                           183  58.5  34.4   5.5
+Bb4xd2                            31  38.7  35.5  19.4
+Bb5xd7                            30  13.3  73.3   3.3
+
+### games — opening
+bucket                             n  take%  retr%  hold%
+Ruy Lopez: Morphy Defense        119   5.9  94.1   0.0
+nimzo-indian                      90  34.4  54.4   8.9
+caro-kann                         71  54.9  32.4   9.9
+qgd                               42  21.4  69.0   7.1
+ruy-lopez                         33  33.3  57.6   6.1
+fantasy-caro                      32  37.5  53.1   3.1
+french                            30  36.7  56.7   6.7
+scandinavian                      27  22.2  59.3  18.5
+alapin                            27  33.3  37.0  22.2
+rossolimo                         25  28.0  64.0   8.0
+italian                           25  12.0  76.0  12.0
+trompowsky                        24  54.2  45.8   0.0
+open-sicilian                     22  13.6  59.1  13.6
+kid                               20  30.0  30.0  35.0
+sicilian-black                    20  30.0  60.0  10.0
+queens-pawn                       19  47.4  52.6   0.0
+sicilian                          19  42.1  47.4   5.3
+reti                              17  35.3  41.2  17.6
+kia                               17  29.4  58.8  11.8
+najdorf                           16  68.8  18.8  12.5
+French Defense: Winawer Variation, Advance Variation    15  93.3   6.7   0.0
+closed-sicilian                   15  13.3  60.0  26.7
+ruy                               14  28.6  64.3   7.1
+alekhine                          12  33.3  50.0   0.0
+
+
+# The PENDING family (a pawn could challenge next move, masters, games-weighted)
+
+### pending — all
+bucket                          posns    games | games-weighted      | position-weighted
+                                               | take% retr% hold% | take% retr% hold%
+pending-all                     13058  1659204 |   7.8   0.8  91.3 |   7.7   2.2  89.8
+
+### pending — by centre
+bucket                          posns    games | games-weighted      | position-weighted
+                                               | take% retr% hold% | take% retr% hold%
+centre=open                      7509   872240 |   7.8   0.7  91.4 |   8.0   2.4  89.4
+centre=semi                      4957   723083 |   8.1   0.8  91.1 |   7.7   1.9  90.3
+centre=locked                     592    63881 |   4.5   1.7  93.8 |   4.9   3.4  91.7

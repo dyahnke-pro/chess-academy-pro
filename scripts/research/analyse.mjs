@@ -8,30 +8,53 @@ const gms = JSON.parse(fs.readFileSync(process.argv[3], 'utf8'));
 const pct = (n, d) => (d ? (100 * n / d).toFixed(1).padStart(5) : '  n/a');
 
 /** Aggregate rows: weight each choice by the games that played it. */
+// A position must carry at least this many games to get a position-weighted
+// vote. 0 lets a 1-game position count as loudly as a 115,755-game tabiya;
+// a floor of ~20 is what makes the position-weighted rule readable.
+const MIN_POS_GAMES = Number(process.env.MIN_POS_GAMES || 0);
+
 function tally(rows, keyFn, { onlyKnight = true, state = 'attacked' } = {}) {
   const out = new Map();
   for (const r of rows) {
     if (state && r.read.state !== state) continue;
     if (onlyKnight && !r.read.knightAvailable) continue;
+    if (r.total < MIN_POS_GAMES) continue;
     const keys = keyFn(r);
     for (const k of (Array.isArray(keys) ? keys : [keys])) {
       if (k == null) continue;
-      const a = out.get(k) || { positions: 0, games: 0, take_knight: 0, retreat: 0, hold: 0, take_pawn: 0, take_other: 0 };
+      const a = out.get(k) || { positions: 0, games: 0, take_knight: 0, retreat: 0, hold: 0, take_pawn: 0, take_other: 0,
+        posShare: { take_knight: 0, retreat: 0, hold: 0, take_pawn: 0, take_other: 0 } };
       a.positions++;
-      for (const [kind, g] of Object.entries(r.choices)) { a[kind] = (a[kind] || 0) + g; a.games += g; }
+      let tot = 0;
+      for (const [kind, g] of Object.entries(r.choices)) { a[kind] = (a[kind] || 0) + g; a.games += g; tot += g; }
+      // each POSITION contributes its own within-position shares, summing to 1
+      if (tot) for (const [kind, g] of Object.entries(r.choices)) a.posShare[kind] = (a.posShare[kind] || 0) + g / tot;
       out.set(k, a);
     }
   }
   return out;
 }
 
+/**
+ * Two weightings, both printed, because they answer different questions and
+ * disagree: GAMES-weighted says "of all the games that reached one of these
+ * positions, what was played" — dominated by a handful of famous tabiyas (the
+ * Ruy Morphy position alone carries 115,755 games). POSITION-weighted gives
+ * every distinct position one vote, so a rule read off it generalises.
+ */
 function printTally(title, m, { min = 0 } = {}) {
   console.log(`\n### ${title}`);
-  console.log('bucket'.padEnd(30), 'posns'.padStart(6), 'games'.padStart(8), ' take%', ' retr%', ' hold%', ' takeP%');
+  console.log('bucket'.padEnd(30), 'posns'.padStart(6), 'games'.padStart(8),
+    '| games-weighted      | position-weighted');
+  console.log(''.padEnd(30), ''.padStart(6), ''.padStart(8), '| take% retr% hold% | take% retr% hold%');
   const rows = [...m.entries()].filter(([, a]) => a.games >= min).sort((a, b) => b[1].games - a[1].games);
   for (const [k, a] of rows) {
-    console.log(String(k).padEnd(30), String(a.positions).padStart(6), String(a.games).padStart(8),
-      pct(a.take_knight, a.games), pct(a.retreat, a.games), pct(a.hold, a.games), pct(a.take_pawn, a.games));
+    const p = a.posShare;
+    console.log(String(k).padEnd(30), String(a.positions).padStart(6), String(a.games).padStart(8), '|',
+      pct(a.take_knight, a.games), pct(a.retreat, a.games), pct(a.hold, a.games), '|',
+      p ? (100 * p.take_knight / a.positions).toFixed(1).padStart(5) : '  n/a',
+      p ? (100 * p.retreat / a.positions).toFixed(1).padStart(5) : '  n/a',
+      p ? (100 * p.hold / a.positions).toFixed(1).padStart(5) : '  n/a');
   }
 }
 
@@ -68,6 +91,7 @@ function printResults(title, m) {
 
 const A = agg.rows;
 console.log('# MEASURED: challenged bishops in position aggregates');
+console.log(`# MIN_POS_GAMES = ${MIN_POS_GAMES} (positions with fewer games are excluded from every tally)`);
 console.log(`rows=${A.length}  attacked=${A.filter(r => r.read.state === 'attacked').length}  pending=${A.filter(r => r.read.state === 'pending').length}`);
 console.log(`attacked WITH a knight to take = ${A.filter(r => r.read.state === 'attacked' && r.read.knightAvailable).length}`);
 for (const p of ['masters-db', 'masters-twic', 'club']) {
@@ -83,8 +107,25 @@ for (const pop of ['masters-db', 'masters-twic', 'club']) {
   printTally(`${pop} — by centre`, tally(rows, r => `centre=${r.read.centre}`));
   printTally(`${pop} — by own fixed pawns on the bishop's colour`, tally(rows, r => `complex=${r.read.complexBand}`));
   printTally(`${pop} — does BxN double their pawns`, tally(rows, r => `doubles=${!!r.read.knight?.doubles}`));
+  printTally(`${pop} — is the doubling FORCED or avoidable`, tally(rows, r => {
+    const k = r.read.knight; if (!k) return null;
+    return !k.doubles ? 'no-doubling' : k.doublingForced ? 'doubling-FORCED' : 'doubling-avoidable';
+  }));
+  printTally(`${pop} — centre x forced doubling`, tally(rows, r => {
+    const k = r.read.knight; if (!k) return null;
+    return `${r.read.centre}/${!k.doubles ? 'nodbl' : k.doublingForced ? 'FORCED' : 'avoid'}`;
+  }), { min: 300 });
   printTally(`${pop} — does the knight guard a castled king`, tally(rows, r => `guardsCastledK=${!!r.read.knight?.guardsCastledKing}`));
   printTally(`${pop} — is a clean retreat available`, tally(rows, r => `retreat=${r.read.retreatBand}`));
+  printTally(`${pop} — ACTIVE retreat band (safe AND no less mobile)`, tally(rows, r => `active=${r.read.activeRetreatBand}`));
+  printTally(`${pop} — mobility the best safe retreat gives up`, tally(rows, r => {
+    const d = r.read.cleanMobilityDelta; if (d == null) return 'no-safe-retreat';
+    return d >= 0 ? 'delta>=0 (no loss)' : d >= -3 ? 'delta -1..-3' : 'delta <=-4 (big loss)';
+  }));
+  printTally(`${pop} — active retreat x forced doubling`, tally(rows, r => {
+    const k = r.read.knight; if (!k) return null;
+    return `${r.read.activeRetreatBand}/${!k.doubles ? 'nodbl' : k.doublingForced ? 'FORCED' : 'avoid'}`;
+  }), { min: 300 });
   printTally(`${pop} — does the mover hold the bishop pair`, tally(rows, r => `myPair=${r.read.hasBishopPair}`));
   printTally(`${pop} — centre x doubles`, tally(rows, r => `${r.read.centre}/dbl=${!!r.read.knight?.doubles}`), { min: 300 });
   printTally(`${pop} — centre x complex`, tally(rows, r => `${r.read.centre}/cx=${r.read.complexBand}`), { min: 300 });
@@ -92,10 +133,15 @@ for (const pop of ['masters-db', 'masters-twic', 'club']) {
   printTally(`${pop} — opening`, tally(rows, r => r.opening), { min: 600 });
   const res = results(rows, r => `centre=${r.read.centre}`);
   if (res.size) printResults(`${pop} by centre`, res);
-  const res2 = results(rows, r => `dbl=${!!r.read.knight?.doubles}`);
-  if (res2.size) printResults(`${pop} by doubling`, res2);
+  const res2 = results(rows, r => {
+    const k = r.read.knight; if (!k) return null;
+    return !k.doubles ? 'no-doubling' : k.doublingForced ? 'doubling-FORCED' : 'doubling-avoidable';
+  });
+  if (res2.size) printResults(`${pop} by doubling kind`, res2);
   const res3 = results(rows, r => `cx=${r.read.complexBand}`);
   if (res3.size) printResults(`${pop} by complex`, res3);
+  const res4 = results(rows, r => `active=${r.read.activeRetreatBand}`);
+  if (res4.size) printResults(`${pop} by active-retreat band`, res4);
 }
 
 // ---- retreat destinations, where retreat was chosen ----
@@ -134,8 +180,17 @@ gprint('games — ALL', gtally(() => 'all'), 1);
 gprint('games — by centre', gtally(r => `centre=${r.read.centre}`));
 gprint('games — by complex', gtally(r => `complex=${r.read.complexBand}`));
 gprint('games — by doubling', gtally(r => `doubles=${!!r.read.knight?.doubles}`));
+gprint('games — doubling forced or avoidable', gtally(r => {
+  const k = r.read.knight; if (!k) return null;
+  return !k.doubles ? 'no-doubling' : k.doublingForced ? 'doubling-FORCED' : 'doubling-avoidable';
+}));
 gprint('games — knight guards castled king', gtally(r => `guardsCastledK=${!!r.read.knight?.guardsCastledKing}`));
 gprint('games — retreat band', gtally(r => `retreat=${r.read.retreatBand}`));
+gprint('games — ACTIVE retreat band', gtally(r => `active=${r.read.activeRetreatBand}`));
+gprint('games — active x forced doubling', gtally(r => {
+  const k = r.read.knight; if (!k) return null;
+  return `${r.read.activeRetreatBand}/${!k.doubles ? 'nodbl' : k.doublingForced ? 'FORCED' : 'avoid'}`;
+}), 15);
 gprint('games — by ply band', gtally(r => `ply<${Math.min(60, 10 * (1 + Math.floor(r.ply / 10)))}`));
 gprint('games — pattern', gtally(r => `B${r.read.bishopSquare}x${r.read.knight?.square}`), 12);
 gprint('games — opening', gtally(r => r.opening), 12);

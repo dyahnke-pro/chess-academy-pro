@@ -6,6 +6,8 @@ import { challengedBishops, readChallenge, classifyMove } from './challenged-bis
 
 const OUT = process.argv[2] || '/tmp/cb-aggregates.json';
 
+const ONLY = process.env.POP ? process.env.POP.split(',') : null;
+
 const POPS = [
   { id: 'masters-db', file: 'public/data/openings-masters-db.json', pick: (d) => d.positions,
     note: 'openings-masters-db: master games, per-move game counts, no results' },
@@ -25,9 +27,10 @@ function wdl(m) {
 }
 
 const rows = [];
-let scanned = 0, withBishop = 0, skipped = 0;
+let scanned = 0, withBishop = 0, skipped = 0, skippedShape = 0;
 
 for (const pop of POPS) {
+  if (ONLY && !ONLY.includes(pop.id)) continue;
   let raw;
   try { raw = JSON.parse(fs.readFileSync(pop.file, 'utf8')); }
   catch (e) { console.error(`[skip] ${pop.file}: ${e.message}`); continue; }
@@ -38,8 +41,13 @@ for (const pop of POPS) {
   for (const key of keys) {
     scanned++;
     if (++n % 20000 === 0) console.error(`  [${pop.id}] ${n}/${keys.length} — ${rows.length} rows`);
-    const moves = positions[key];
-    if (!Array.isArray(moves) || !moves.length) continue;
+    // masters-db and masters-continuations store an ARRAY of moves per FEN;
+    // danya-play-db stores { total, moves: [...] }. An `Array.isArray` guard
+    // alone silently dropped every one of the club DB's 31,842 positions and
+    // the run still reported success, so normalise both shapes here.
+    const cell = positions[key];
+    const moves = Array.isArray(cell) ? cell : (cell && Array.isArray(cell.moves) ? cell.moves : null);
+    if (!moves || !moves.length) { if (cell) skippedShape++; continue; }
     let chess;
     try { chess = new Chess(key.split(' ').length === 4 ? `${key} 0 1` : key); }
     catch { skipped++; continue; }
@@ -90,9 +98,10 @@ for (const pop of POPS) {
   }
 }
 
-console.error(`scanned=${scanned} withChallengedBishop=${withBishop} rows=${rows.length} skipped=${skipped}`);
+console.error(`scanned=${scanned} withChallengedBishop=${withBishop} rows=${rows.length} skipped=${skipped} skippedShape=${skippedShape}`);
+if (skippedShape) console.error(`WARNING: ${skippedShape} positions had an unrecognised move-cell shape`);
 fs.writeFileSync(OUT, JSON.stringify({
-  meta: { scanned, withBishop, rows: rows.length, skipped, pops: POPS.map((p) => ({ id: p.id, note: p.note })), generatedAt: new Date().toISOString() },
+  meta: { scanned, withBishop, rows: rows.length, skipped, skippedShape, pops: POPS.map((p) => ({ id: p.id, note: p.note })), generatedAt: new Date().toISOString() },
   rows,
 }));
 console.error(`wrote ${OUT}`);

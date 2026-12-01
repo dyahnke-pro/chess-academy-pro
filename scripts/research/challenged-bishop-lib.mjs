@@ -146,19 +146,32 @@ function countPieces(board) {
   return c;
 }
 
-/** After BxN, does a pawn recapture double the defender's pawns on that file? */
+/**
+ * After BxN: does a pawn recapture double the defender's pawns on that file,
+ * and — the read the sources turn on — is that doubling FORCED or can the
+ * defender take back with a piece instead? In the Trompowsky after 2...e6 3.e4
+ * h6, Bxf6 Qxf6 doubles nothing, so the structural point of the trade is gone;
+ * in the QGD with the knight on c3 the same trade can be met by gxf6 or Qxf6.
+ * `doublingForced` is the case the trade is actually played for.
+ */
+const NONE = { pawnRecapture: false, doubles: false, recaptureSan: null, recaptureTypes: [], doublingForced: false, doublingAvoidable: false, anyRecapture: false };
+
 function captureDoublesPawns(chess, bishopFrom, knightSq) {
   let probe;
   try {
     probe = new Chess(chess.fen());
     const mv = probe.moves({ verbose: true }).find((m) => m.from === bishopFrom && m.to === knightSq);
-    if (!mv) return { pawnRecapture: false, doubles: false, recaptureSan: null };
-  } catch { return { pawnRecapture: false, doubles: false, recaptureSan: null }; }
+    if (!mv) return { ...NONE };
+  } catch { return { ...NONE }; }
   probe = new Chess(chess.fen());
   probe.move({ from: bishopFrom, to: knightSq, promotion: 'q' });
   const defender = probe.turn();
-  const pawnCaps = probe.moves({ verbose: true }).filter((m) => m.piece === 'p' && m.to === knightSq);
-  if (!pawnCaps.length) return { pawnRecapture: false, doubles: false, recaptureSan: null };
+  const allCaps = probe.moves({ verbose: true }).filter((m) => m.to === knightSq);
+  const recaptureTypes = [...new Set(allCaps.map((m) => m.piece))];
+  const nonPawnRecapture = allCaps.some((m) => m.piece !== 'p');
+  const extra = { recaptureTypes, anyRecapture: allCaps.length > 0 };
+  const pawnCaps = allCaps.filter((m) => m.piece === 'p');
+  if (!pawnCaps.length) return { ...NONE, ...extra };
   // pick the recapture that doubles, if any; report the first otherwise
   for (const cap of pawnCaps) {
     const after = new Chess(probe.fen());
@@ -170,9 +183,13 @@ function captureDoublesPawns(chess, bishopFrom, knightSq) {
       const p = at(board, kf, r);
       if (p && p.type === 'p' && p.color === defender) onFile++;
     }
-    if (onFile >= 2) return { pawnRecapture: true, doubles: true, recaptureSan: cap.san };
+    if (onFile >= 2) return {
+      pawnRecapture: true, doubles: true, recaptureSan: cap.san, ...extra,
+      doublingForced: !nonPawnRecapture,
+      doublingAvoidable: nonPawnRecapture,
+    };
   }
-  return { pawnRecapture: true, doubles: false, recaptureSan: pawnCaps[0].san };
+  return { pawnRecapture: true, doubles: false, recaptureSan: pawnCaps[0].san, ...extra, doublingForced: false, doublingAvoidable: false };
 }
 
 /**
