@@ -1,0 +1,2914 @@
+{
+ "meta": {
+  "question": "When an enemy pawn challenges a bishop, when is trading the bishop for a knight right, when is retreating right, and why.",
+  "generatedAt": "2026-12-01T23:14:47.932Z",
+  "measuredFrom": {
+   "aggregatePositions": 187358,
+   "challengedBishopDecisionsInAggregates": 2047,
+   "fullGames": 2851,
+   "fullGamePlies": 251261,
+   "independentDecisionsInGames": 1098,
+   "explorer": "https://chess-academy-pro.vercel.app/api/lichess-explorer"
+  },
+  "honesty": [
+   "Every count in strongPlayers is measured. Every verdict is read off those counts.",
+   "Every reason is sourced (sources[]); the reasons are NOT measured claims about why — they are the sourced idea that fits the measured counts.",
+   "No engine was run. No move sequence is from recall: each sanPath was checked against src/data/openings-lichess.json (dbPathVerified).",
+   "The two full-game corpora are wins-only, so they are used for CHOICE frequency and never as outcome evidence."
+  ],
+  "cases": 18
+ },
+ "cases": [
+  {
+   "id": "ruy-morphy-a6",
+   "openingId": "C70",
+   "eco": "C70",
+   "openingName": "Ruy Lopez: Morphy Defense",
+   "dbPathVerified": true,
+   "sanPath": "e4 e5 Nf3 Nc6 Bb5 a6",
+   "extraMoves": null,
+   "note": "the challenge move IS a6, already in the DB path",
+   "fen": "r1bqkbnr/1ppp1ppp/p1n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+   "uci": "e2e4,e7e5,g1f3,b8c6,f1b5,a7a6",
+   "challenge": {
+    "bishop": "b5",
+    "state": "attacked",
+    "challengedByPawnOn": [
+     "a6"
+    ],
+    "knightToTake": "c6",
+    "takeSan": "Bxc6"
+   },
+   "structure": {
+    "centre": "semi",
+    "centreBlockedPairs": 1,
+    "badBishopBand": "free",
+    "fixedOwnPawnsOnOwnComplex": 1,
+    "moverHasBishopPair": true,
+    "retreatBand": "clean",
+    "doublesTheirPawns": true,
+    "doublingForced": true,
+    "doublingAvoidable": false,
+    "recaptureTypes": [
+     "p"
+    ],
+    "recaptureSan": "bxc6",
+    "retreatSquares": [
+     {
+      "to": "c4",
+      "hitByPawnNow": false,
+      "hitByPawnNext": true
+     },
+     {
+      "to": "d3",
+      "hitByPawnNow": false,
+      "hitByPawnNext": false
+     },
+     {
+      "to": "e2",
+      "hitByPawnNow": false,
+      "hitByPawnNext": false
+     },
+     {
+      "to": "f1",
+      "hitByPawnNow": false,
+      "hitByPawnNext": false
+     },
+     {
+      "to": "a4",
+      "hitByPawnNow": false,
+      "hitByPawnNext": true
+     }
+    ]
+   },
+   "strongPlayers": {
+    "source": "lichess masters explorer via the app proxy, read 2026-12-01",
+    "totalGames": 123591,
+    "byChoice": {
+     "retreat": {
+      "games": 112808,
+      "moves": [
+       {
+        "san": "Ba4",
+        "games": 112756,
+        "pct": 91.2
+       },
+       {
+        "san": "Bc4",
+        "games": 51,
+        "pct": 0
+       },
+       {
+        "san": "Be2",
+        "games": 1,
+        "pct": 0
+       }
+      ],
+      "pct": 91.3
+     },
+     "take_knight": {
+      "games": 10780,
+      "moves": [
+       {
+        "san": "Bxc6",
+        "games": 10780,
+        "pct": 8.7
+       }
+      ],
+      "pct": 8.7
+     },
+     "hold": {
+      "games": 3,
+      "moves": [
+       {
+        "san": "O-O",
+        "games": 2,
+        "pct": 0
+       },
+       {
+        "san": "d4",
+        "games": 1,
+        "pct": 0
+       }
+      ],
+      "pct": 0
+     }
+    },
+    "topMoves": [
+     {
+      "san": "Ba4",
+      "games": 112756,
+      "pct": 91.2
+     },
+     {
+      "san": "Bxc6",
+      "games": 10780,
+      "pct": 8.7
+     },
+     {
+      "san": "Bc4",
+      "games": 51,
+      "pct": 0
+     },
+     {
+      "san": "O-O",
+      "games": 2,
+      "pct": 0
+     },
+     {
+      "san": "d4",
+      "games": 1,
+      "pct": 0
+     },
+     {
+      "san": "Be2",
+      "games": 1,
+      "pct": 0
+     }
+    ],
+    "localAggregates": {
+     "masters-db": [
+      {
+       "san": "Ba4",
+       "games": 105566
+      },
+      {
+       "san": "Bxc6",
+       "games": 10137
+      },
+      {
+       "san": "Bc4",
+       "games": 49
+      },
+      {
+       "san": "Be2",
+       "games": 1
+      },
+      {
+       "san": "O-O",
+       "games": 1
+      },
+      {
+       "san": "d4",
+       "games": 1
+      }
+     ],
+     "club": [
+      {
+       "san": "Ba4",
+       "games": 2976
+      },
+      {
+       "san": "Bxc6",
+       "games": 197
+      },
+      {
+       "san": "d3",
+       "games": 1
+      },
+      {
+       "san": "Bc4",
+       "games": 1
+      }
+     ]
+    },
+    "fullGameSample": {
+     "n": 119,
+     "choices": {
+      "take_knight": 7,
+      "retreat": 112
+     }
+    }
+   },
+   "verdict": "retreat-to-a4",
+   "reason": "Masters keep the bishop: a4 holds the same diagonal and the pressure on c6, and the forced doubling after Bxc6 is paid for with the bishop pair, so the trade is a choice and not an improvement.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Ruy_Lopez,_Exchange_Variation",
+    "concept:pawn-doubled",
+    "concept:end-two-bishops",
+    "book:edward-lasker-chess-and-checkers"
+   ]
+  },
+  {
+   "id": "ruy-exchange-after",
+   "openingId": null,
+   "eco": null,
+   "openingName": null,
+   "dbPathVerified": false,
+   "sanPath": "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6",
+   "extraMoves": null,
+   "note": "the position AFTER the Exchange trade — for the structure, not the decision",
+   "fen": "r1bqkbnr/1pp2ppp/p1p5/4p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 5",
+   "uci": "e2e4,e7e5,g1f3,b8c6,f1b5,a7a6,b5c6,d7c6",
+   "challenge": null,
+   "structure": null,
+   "strongPlayers": {
+    "source": "lichess masters explorer via the app proxy, read 2026-12-01",
+    "totalGames": 10697,
+    "byChoice": {
+     "other": {
+      "games": 10697,
+      "moves": [
+       {
+        "san": "O-O",
+        "games": 8870,
+        "pct": 82.9
+       },
+       {
+        "san": "Nc3",
+        "games": 1048,
+        "pct": 9.8
+       },
+       {
+        "san": "d4",
+        "games": 602,
+        "pct": 5.6
+       },
+       {
+        "san": "d3",
+        "games": 134,
+        "pct": 1.3
+       },
+       {
+        "san": "h3",
+        "games": 18,
+        "pct": 0.2
+       },
+       {
+        "san": "Nxe5",
+        "games": 11,
+        "pct": 0.1
+       },
+       {
+        "san": "b3",
+        "games": 7,
+        "pct": 0.1
+       },
+       {
+        "san": "Qe2",
+        "games": 5,
+        "pct": 0
+       },
+       {
+        "san": "c3",
+        "games": 1,
+        "pct": 0
+       },
+       {
+        "san": "Rf1",
+        "games": 1,
+        "pct": 0
+       }
+      ],
+      "pct": 100
+     }
+    },
+    "topMoves": [
+     {
+      "san": "O-O",
+      "games": 8870,
+      "pct": 82.9
+     },
+     {
+      "san": "Nc3",
+      "games": 1048,
+      "pct": 9.8
+     },
+     {
+      "san": "d4",
+      "games": 602,
+      "pct": 5.6
+     },
+     {
+      "san": "d3",
+      "games": 134,
+      "pct": 1.3
+     },
+     {
+      "san": "h3",
+      "games": 18,
+      "pct": 0.2
+     },
+     {
+      "san": "Nxe5",
+      "games": 11,
+      "pct": 0.1
+     }
+    ],
+    "localAggregates": {
+     "masters-db": [
+      {
+       "san": "O-O",
+       "games": 8319
+      },
+      {
+       "san": "Nc3",
+       "games": 1006
+      },
+      {
+       "san": "d4",
+       "games": 558
+      },
+      {
+       "san": "d3",
+       "games": 131
+      },
+      {
+       "san": "h3",
+       "games": 17
+      },
+      {
+       "san": "Nxe5",
+       "games": 10
+      }
+     ],
+     "club": [
+      {
+       "san": "O-O",
+       "games": 147
+      },
+      {
+       "san": "d4",
+       "games": 17
+      },
+      {
+       "san": "d3",
+       "games": 13
+      },
+      {
+       "san": "Nc3",
+       "games": 12
+      }
+     ]
+    },
+    "fullGameSample": null
+   },
+   "verdict": "structure-only (no decision on this board)",
+   "reason": "The position after the trade: Black has doubled c-pawns and the bishop pair, White a kingside majority that the sources call hard to exploit while Black's bishops have air.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Ruy_Lopez,_Exchange_Variation",
+    "concept:pawn-doubled"
+   ]
+  },
+  {
+   "id": "berlin",
+   "openingId": "C65",
+   "eco": "C65",
+   "openingName": "Ruy Lopez: Berlin Defense",
+   "dbPathVerified": true,
+   "sanPath": "e4 e5 Nf3 Nc6 Bb5 Nf6",
+   "extraMoves": null,
+   "note": "Bb5 NOT challenged — a voluntary trade case",
+   "fen": "r1bqkb1r/pppp1ppp/2n2n2/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+   "uci": "e2e4,e7e5,g1f3,b8c6,f1b5,g8f6",
+   "challenge": {
+    "bishop": "b5",
+    "state": "pending",
+    "challengedByPawnOn": [],
+    "knightToTake": "c6",
+    "takeSan": "Bxc6"
+   },
+   "structure": {
+    "centre": "semi",
+    "centreBlockedPairs": 1,
+    "badBishopBand": "free",
+    "fixedOwnPawnsOnOwnComplex": 1,
+    "moverHasBishopPair": true,
+    "retreatBand": "clean",
+    "doublesTheirPawns": true,
+    "doublingForced": true,
+    "doublingAvoidable": false,
+    "recaptureTypes": [
+     "p"
+    ],
+    "recaptureSan": "bxc6",
+    "retreatSquares": [
+     {
+      "to": "a6",
+      "hitByPawnNow": true,
+      "hitByPawnNext": true
+     },
+     {
+      "to": "c4",
+      "hitByPawnNow": false,
+      "hitByPawnNext": true
+     },
+     {
+      "to": "d3",
+      "hitByPawnNow": false,
+      "hitByPawnNext": false
+     },
+     {
+      "to": "e2",
+      "hitByPawnNow": false,
+      "hitByPawnNext": false
+     },
+     {
+      "to": "f1",
+      "hitByPawnNow": false,
+      "hitByPawnNext": false
+     },
+     {
+      "to": "a4",
+      "hitByPawnNow": false,
+      "hitByPawnNext": false
+     }
+    ]
+   },
+   "strongPlayers": {
+    "source": "lichess masters explorer via the app proxy, read 2026-12-01",
+    "totalGames": 35191,
+    "byChoice": {
+     "hold": {
+      "games": 35053,
+      "moves": [
+       {
+        "san": "O-O",
+        "games": 20416,
+        "pct": 58
+       },
+       {
+        "san": "d3",
+        "games": 12758,
+        "pct": 36.3
+       },
+       {
+        "san": "Qe2",
+        "games": 850,
+        "pct": 2.4
+       },
+       {
+        "san": "Nc3",
+        "games": 697,
+        "pct": 2
+       },
+       {
+        "san": "d4",
+        "games": 325,
+        "pct": 0.9
+       },
+       {
+        "san": "c3",
+        "games": 4,
+        "pct": 0
+       },
+       {
+        "san": "Ng5",
+        "games": 1,
+        "pct": 0
+       },
+       {
+        "san": "Kf1",
+        "games": 1,
+        "pct": 0
+       },
+       {
+        "san": "Rf1",
+        "games": 1,
+        "pct": 0
+       }
+      ],
+      "pct": 99.6
+     },
+     "take_knight": {
+      "games": 136,
+      "moves": [
+       {
+        "san": "Bxc6",
+        "games": 136,
+        "pct": 0.4
+       }
+      ],
+      "pct": 0.4
+     },
+     "retreat": {
+      "games": 2,
+      "moves": [
+       {
+        "san": "Ba4",
+        "games": 2,
+        "pct": 0
+       }
+      ],
+      "pct": 0
+     }
+    },
+    "topMoves": [
+     {
+      "san": "O-O",
+      "games": 20416,
+      "pct": 58
+     },
+     {
+      "san": "d3",
+      "games": 12758,
+      "pct": 36.3
+     },
+     {
+      "san": "Qe2",
+      "games": 850,
+      "pct": 2.4
+     },
+     {
+      "san": "Nc3",
+      "games": 697,
+      "pct": 2
+     },
+     {
+      "san": "d4",
+      "games": 325,
+      "pct": 0.9
+     },
+     {
+      "san": "Bxc6",
+      "games": 136,
+      "pct": 0.4
+     }
+    ],
+    "localAggregates": {
+     "masters-db": [
+      {
+       "san": "O-O",
+       "games": 18391
+      },
+      {
+       "san": "d3",
+       "games": 12422
+      },
+      {
+       "san": "Qe2",
+       "games": 835
+      },
+      {
+       "san": "Nc3",
+       "games": 656
+      },
+      {
+       "san": "d4",
+       "games": 321
+      },
+      {
+       "san": "Bxc6",
+       "games": 132
+      }
+     ],
+     "club": [
+      {
+       "san": "O-O",
+       "games": 778
+      },
+      {
+       "san": "d3",
+       "games": 172
+      },
+      {
+       "san": "Bxc6",
+       "games": 26
+      },
+      {
+       "san": "Qe2",
+       "games": 14
+      }
+     ]
+    },
+    "fullGameSample": null
+   },
+   "verdict": "hold (castle)",
+   "reason": "The bishop is not challenged, so there is nothing to answer; masters develop and keep the trade in reserve.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Berlin_Defence"
+   ]
+  },
+  {
+   "id": "berlin-oo-nxe4-d4-nd6",
+   "openingId": "C67",
+   "eco": "C67",
+   "openingName": "Ruy Lopez: Berlin Defense, l'Hermet Variation",
+   "dbPathVerified": true,
+   "sanPath": "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6",
+   "extraMoves": null,
+   "note": "where 6.Bxc6 is the main line, bishop unchallenged",
+   "fen": "r1bqkb1r/pppp1ppp/2nn4/1B2p3/3P4/5N2/PPP2PPP/RNBQ1RK1 w kq - 1 6",
+   "uci": "e2e4,e7e5,g1f3,b8c6,f1b5,g8f6,e1g1,f6e4,d2d4,e4d6",
+   "challenge": {
+    "bishop": "b5",
+    "state": "pending",
+    "challengedByPawnOn": [],
+    "knightToTake": "c6",
+    "takeSan": "Bxc6"
+   },
+   "structure": {
+    "centre": "open",
+    "centreBlockedPairs": 0,
+    "badBishopBand": "free",
+    "fixedOwnPawnsOnOwnComplex": 0,
+    "moverHasBishopPair": true,
+    "retreatBand": "clean",
+    "doublesTheirPawns": true,
+    "doublingForced": true,
+    "doublingAvoidable": false,
+    "recaptureTypes": [
+     "p"
+    ],
+    "recaptureSan": "bxc6",
+    "retreatSquares": [
+     {
+      "to": "a6",
+      "hitByPawnNow": true,
+      "hitByPawnNext": true
+     },
+     {
+      "to": "c4",
+      "hitByPawnNow": false,
+      "hitByPawnNext": false
+     },
+     {
+      "to": "d3",
+      "hitByPawnNow": false,
+      "hitByPawnNext": true
+     },
+     {
+      "to": "e2",
+      "hitByPawnNow": false,
+      "hitByPawnNext": false
+     },
+     {
+      "to": "a4",
+      "hitByPawnNow": false,
+      "hitByPawnNext": false
+     }
+    ]
+   },
+   "strongPlayers": {
+    "source": "lichess masters explorer via the app proxy, read 2026-12-01",
+    "totalGames": 11401,
+    "byChoice": {
+     "take_knight": {
+      "games": 9529,
+      "moves": [
+       {
+        "san": "Bxc6",
+        "games": 9529,
+        "pct": 83.6
+       }
+      ],
+      "pct": 83.6
+     },
+     "hold": {
+      "games": 1737,
+      "moves": [
+       {
+        "san": "dxe5",
+        "games": 1614,
+        "pct": 14.2
+       },
+       {
+        "san": "Bg5",
+        "games": 116,
+        "pct": 1
+       },
+       {
+        "san": "Nxe5",
+        "games": 3,
+        "pct": 0
+       },
+       {
+        "san": "a4",
+        "games": 3,
+        "pct": 0
+       },
+       {
+        "san": "Re1",
+        "games": 1,
+        "pct": 0
+       }
+      ],
+      "pct": 15.2
+     },
+     "retreat": {
+      "games": 135,
+      "moves": [
+       {
+        "san": "Ba4",
+        "games": 135,
+        "pct": 1.2
+       }
+      ],
+      "pct": 1.2
+     }
+    },
+    "topMoves": [
+     {
+      "san": "Bxc6",
+      "games": 9529,
+      "pct": 83.6
+     },
+     {
+      "san": "dxe5",
+      "games": 1614,
+      "pct": 14.2
+     },
+     {
+      "san": "Ba4",
+      "games": 135,
+      "pct": 1.2
+     },
+     {
+      "san": "Bg5",
+      "games": 116,
+      "pct": 1
+     },
+     {
+      "san": "Nxe5",
+      "games": 3,
+      "pct": 0
+     },
+     {
+      "san": "a4",
+      "games": 3,
+      "pct": 0
+     }
+    ],
+    "localAggregates": {
+     "masters-db": [
+      {
+       "san": "Bxc6",
+       "games": 9094
+      },
+      {
+       "san": "dxe5",
+       "games": 712
+      },
+      {
+       "san": "Ba4",
+       "games": 132
+      },
+      {
+       "san": "Bg5",
+       "games": 116
+      },
+      {
+       "san": "a4",
+       "games": 3
+      },
+      {
+       "san": "Nxe5",
+       "games": 3
+      }
+     ],
+     "club": [
+      {
+       "san": "Ba4",
+       "games": 498
+      },
+      {
+       "san": "Bxc6",
+       "games": 84
+      },
+      {
+       "san": "dxe5",
+       "games": 72
+      },
+      {
+       "san": "d5",
+       "games": 1
+      }
+     ]
+    },
+    "fullGameSample": null
+   },
+   "verdict": "take",
+   "reason": "Here the trade is played for a concrete reason and not a structural one — it is the move that recovers the e-pawn with tempo, which is why the same bishop and knight that masters leave alone four plies earlier come off 84% of the time.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Berlin_Defence"
+   ]
+  },
+  {
+   "id": "rossolimo",
+   "openingId": "B30",
+   "eco": "B30",
+   "openingName": "Sicilian Defense: Nyezhmetdinov-Rossolimo Attack",
+   "dbPathVerified": true,
+   "sanPath": "e4 c5 Nf3 Nc6 Bb5",
+   "extraMoves": null,
+   "note": "voluntary Bxc6",
+   "fen": "r1bqkbnr/pp1ppppp/2n5/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+   "uci": "e2e4,c7c5,g1f3,b8c6,f1b5",
+   "challenge": null,
+   "structure": null,
+   "strongPlayers": {
+    "source": "lichess masters explorer via the app proxy, read 2026-12-01",
+    "totalGames": 40033,
+    "byChoice": {
+     "other": {
+      "games": 39993,
+      "moves": [
+       {
+        "san": "g6",
+        "games": 20039,
+        "pct": 50.1
+       },
+       {
+        "san": "e6",
+        "games": 9945,
+        "pct": 24.8
+       },
+       {
+        "san": "d6",
+        "games": 4824,
+        "pct": 12.1
+       },
+       {
+        "san": "Nf6",
+        "games": 2796,
+        "pct": 7
+       },
+       {
+        "san": "e5",
+        "games": 853,
+        "pct": 2.1
+       },
+       {
+        "san": "Qb6",
+        "games": 465,
+        "pct": 1.2
+       },
+       {
+        "san": "Na5",
+        "games": 348,
+        "pct": 0.9
+       },
+       {
+        "san": "Qc7",
+        "games": 279,
+        "pct": 0.7
+       },
+       {
+        "san": "a6",
+        "games": 246,
+        "pct": 0.6
+       },
+       {
+        "san": "Nd4",
+        "games": 153,
+        "pct": 0.4
+       },
+       {
+        "san": "d5",
+        "games": 26,
+        "pct": 0.1
+       },
+       {
+        "san": "g5",
+        "games": 19,
+        "pct": 0
+       }
+      ],
+      "pct": 99.9
+     }
+    },
+    "topMoves": [
+     {
+      "san": "g6",
+      "games": 20039,
+      "pct": 50.1
+     },
+     {
+      "san": "e6",
+      "games": 9945,
+      "pct": 24.8
+     },
+     {
+      "san": "d6",
+      "games": 4824,
+      "pct": 12.1
+     },
+     {
+      "san": "Nf6",
+      "games": 2796,
+      "pct": 7
+     },
+     {
+      "san": "e5",
+      "games": 853,
+      "pct": 2.1
+     },
+     {
+      "san": "Qb6",
+      "games": 465,
+      "pct": 1.2
+     }
+    ],
+    "localAggregates": {
+     "masters-db": [
+      {
+       "san": "g6",
+       "games": 19331
+      },
+      {
+       "san": "e6",
+       "games": 9671
+      },
+      {
+       "san": "d6",
+       "games": 4687
+      },
+      {
+       "san": "Nf6",
+       "games": 2654
+      },
+      {
+       "san": "e5",
+       "games": 775
+      },
+      {
+       "san": "Qb6",
+       "games": 455
+      }
+     ],
+     "club": [
+      {
+       "san": "Nf6",
+       "games": 434
+      },
+      {
+       "san": "e6",
+       "games": 430
+      },
+      {
+       "san": "g6",
+       "games": 336
+      },
+      {
+       "san": "e5",
+       "games": 59
+      }
+     ]
+    },
+    "fullGameSample": null
+   },
+   "verdict": "no decision yet (Black has not committed)",
+   "reason": "White keeps Bxc6 in hand; which of Black's replies appears decides whether the trade still doubles.",
+   "sources": [
+    "https://en.wikibooks.org/wiki/Chess_Opening_Theory/1._e4/1...c5/2._Nf3/2...Nc6/3._Bb5",
+    "https://en.wikipedia.org/wiki/Sicilian_Defence"
+   ]
+  },
+  {
+   "id": "rossolimo-g6",
+   "openingId": "B31",
+   "eco": "B31",
+   "openingName": "Sicilian Defense: Nyezhmetdinov-Rossolimo Attack, Fianchetto Variation",
+   "dbPathVerified": true,
+   "sanPath": "e4 c5 Nf3 Nc6 Bb5 g6",
+   "extraMoves": null,
+   "note": "voluntary Bxc6",
+   "fen": "r1bqkbnr/pp1ppp1p/2n3p1/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+   "uci": "e2e4,c7c5,g1f3,b8c6,f1b5,g7g6",
+   "challenge": {
+    "bishop": "b5",
+    "state": "pending",
+    "challengedByPawnOn": [],
+    "knightToTake": "c6",
+    "takeSan": "Bxc6"
+   },
+   "structure": {
+    "centre": "open",
+    "centreBlockedPairs": 0,
+    "badBishopBand": "free",
+    "fixedOwnPawnsOnOwnComplex": 0,
+    "moverHasBishopPair": true,
+    "retreatBand": "clean",
+    "doublesTheirPawns": true,
+    "doublingForced": true,
+    "doublingAvoidable": false,
+    "recaptureTypes": [
+     "p"
+    ],
+    "recaptureSan": "bxc6",
+    "retreatSquares": [
+     {
+      "to": "a6",
+      "hitByPawnNow": true,
+      "hitByPawnNext": true
+     },
+     {
+      "to": "c4",
+      "hitByPawnNow": false,
+      "hitByPawnNext": true
+     },
+     {
+      "to": "d3",
+      "hitByPawnNow": false,
+      "hitByPawnNext": true
+     },
+     {
+      "to": "e2",
+      "hitByPawnNow": false,
+      "hitByPawnNext": false
+     },
+     {
+      "to": "f1",
+      "hitByPawnNow": false,
+      "hitByPawnNext": false
+     },
+     {
+      "to": "a4",
+      "hitByPawnNow": false,
+      "hitByPawnNext": false
+     }
+    ]
+   },
+   "strongPlayers": {
+    "source": "lichess masters explorer via the app proxy, read 2026-12-01",
+    "totalGames": 20042,
+    "byChoice": {
+     "hold": {
+      "games": 11692,
+      "moves": [
+       {
+        "san": "O-O",
+        "games": 10875,
+        "pct": 54.3
+       },
+       {
+        "san": "c3",
+        "games": 654,
+        "pct": 3.3
+       },
+       {
+        "san": "Nc3",
+        "games": 114,
+        "pct": 0.6
+       },
+       {
+        "san": "d3",
+        "games": 26,
+        "pct": 0.1
+       },
+       {
+        "san": "h3",
+        "games": 7,
+        "pct": 0
+       },
+       {
+        "san": "h4",
+        "games": 5,
+        "pct": 0
+       },
+       {
+        "san": "d4",
+        "games": 5,
+        "pct": 0
+       },
+       {
+        "san": "Qe2",
+        "games": 3,
+        "pct": 0
+       },
+       {
+        "san": "e5",
+        "games": 2,
+        "pct": 0
+       },
+       {
+        "san": "b3",
+        "games": 1,
+        "pct": 0
+       }
+      ],
+      "pct": 58.3
+     },
+     "take_knight": {
+      "games": 8350,
+      "moves": [
+       {
+        "san": "Bxc6",
+        "games": 8350,
+        "pct": 41.7
+       }
+      ],
+      "pct": 41.7
+     }
+    },
+    "topMoves": [
+     {
+      "san": "O-O",
+      "games": 10875,
+      "pct": 54.3
+     },
+     {
+      "san": "Bxc6",
+      "games": 8350,
+      "pct": 41.7
+     },
+     {
+      "san": "c3",
+      "games": 654,
+      "pct": 3.3
+     },
+     {
+      "san": "Nc3",
+      "games": 114,
+      "pct": 0.6
+     },
+     {
+      "san": "d3",
+      "games": 26,
+      "pct": 0.1
+     },
+     {
+      "san": "h3",
+      "games": 7,
+      "pct": 0
+     }
+    ],
+    "localAggregates": {
+     "masters-db": [
+      {
+       "san": "O-O",
+       "games": 10479
+      },
+      {
+       "san": "Bxc6",
+       "games": 8073
+      },
+      {
+       "san": "c3",
+       "games": 629
+      },
+      {
+       "san": "Nc3",
+       "games": 107
+      },
+      {
+       "san": "d3",
+       "games": 24
+      },
+      {
+       "san": "h3",
+       "games": 6
+      }
+     ],
+     "club": [
+      {
+       "san": "c3",
+       "games": 224
+      },
+      {
+       "san": "O-O",
+       "games": 85
+      },
+      {
+       "san": "Bxc6",
+       "games": 13
+      },
+      {
+       "san": "h4",
+       "games": 10
+      }
+     ]
+    },
+    "fullGameSample": null
+   },
+   "verdict": "either — lean hold",
+   "reason": "A near coin flip: the trade damages the queenside structure Black has just committed to covering with a fianchettoed bishop, which is why it is chosen far more often here than against ...e6.",
+   "sources": [
+    "https://en.wikibooks.org/wiki/Chess_Opening_Theory/1._e4/1...c5/2._Nf3/2...Nc6/3._Bb5",
+    "concept:pawn-doubled"
+   ]
+  },
+  {
+   "id": "rossolimo-e6",
+   "openingId": null,
+   "eco": null,
+   "openingName": null,
+   "dbPathVerified": false,
+   "sanPath": "e4 c5 Nf3 Nc6 Bb5 e6",
+   "extraMoves": null,
+   "note": "voluntary Bxc6",
+   "fen": "r1bqkbnr/pp1p1ppp/2n1p3/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+   "uci": "e2e4,c7c5,g1f3,b8c6,f1b5,e7e6",
+   "challenge": {
+    "bishop": "b5",
+    "state": "pending",
+    "challengedByPawnOn": [],
+    "knightToTake": "c6",
+    "takeSan": "Bxc6"
+   },
+   "structure": {
+    "centre": "open",
+    "centreBlockedPairs": 0,
+    "badBishopBand": "free",
+    "fixedOwnPawnsOnOwnComplex": 0,
+    "moverHasBishopPair": true,
+    "retreatBand": "clean",
+    "doublesTheirPawns": true,
+    "doublingForced": true,
+    "doublingAvoidable": false,
+    "recaptureTypes": [
+     "p"
+    ],
+    "recaptureSan": "bxc6",
+    "retreatSquares": [
+     {
+      "to": "a6",
+      "hitByPawnNow": true,
+      "hitByPawnNext": true
+     },
+     {
+      "to": "c4",
+      "hitByPawnNow": false,
+      "hitByPawnNext": true
+     },
+     {
+      "to": "d3",
+      "hitByPawnNow": false,
+      "hitByPawnNext": true
+     },
+     {
+      "to": "e2",
+      "hitByPawnNow": false,
+      "hitByPawnNext": false
+     },
+     {
+      "to": "f1",
+      "hitByPawnNow": false,
+      "hitByPawnNext": false
+     },
+     {
+      "to": "a4",
+      "hitByPawnNow": false,
+      "hitByPawnNext": false
+     }
+    ]
+   },
+   "strongPlayers": {
+    "source": "lichess masters explorer via the app proxy, read 2026-12-01",
+    "totalGames": 9946,
+    "byChoice": {
+     "hold": {
+      "games": 7001,
+      "moves": [
+       {
+        "san": "O-O",
+        "games": 6620,
+        "pct": 66.6
+       },
+       {
+        "san": "c3",
+        "games": 179,
+        "pct": 1.8
+       },
+       {
+        "san": "b3",
+        "games": 102,
+        "pct": 1
+       },
+       {
+        "san": "Nc3",
+        "games": 84,
+        "pct": 0.8
+       },
+       {
+        "san": "d4",
+        "games": 8,
+        "pct": 0.1
+       },
+       {
+        "san": "c4",
+        "games": 5,
+        "pct": 0.1
+       },
+       {
+        "san": "d3",
+        "games": 1,
+        "pct": 0
+       },
+       {
+        "san": "a3",
+        "games": 1,
+        "pct": 0
+       },
+       {
+        "san": "Qe2",
+        "games": 1,
+        "pct": 0
+       }
+      ],
+      "pct": 70.4
+     },
+     "take_knight": {
+      "games": 2943,
+      "moves": [
+       {
+        "san": "Bxc6",
+        "games": 2943,
+        "pct": 29.6
+       }
+      ],
+      "pct": 29.6
+     },
+     "retreat": {
+      "games": 2,
+      "moves": [
+       {
+        "san": "Be2",
+        "games": 1,
+        "pct": 0
+       },
+       {
+        "san": "Ba4",
+        "games": 1,
+        "pct": 0
+       }
+      ],
+      "pct": 0
+     }
+    },
+    "topMoves": [
+     {
+      "san": "O-O",
+      "games": 6620,
+      "pct": 66.6
+     },
+     {
+      "san": "Bxc6",
+      "games": 2943,
+      "pct": 29.6
+     },
+     {
+      "san": "c3",
+      "games": 179,
+      "pct": 1.8
+     },
+     {
+      "san": "b3",
+      "games": 102,
+      "pct": 1
+     },
+     {
+      "san": "Nc3",
+      "games": 84,
+      "pct": 0.8
+     },
+     {
+      "san": "d4",
+      "games": 8,
+      "pct": 0.1
+     }
+    ],
+    "localAggregates": {
+     "masters-db": [
+      {
+       "san": "O-O",
+       "games": 6441
+      },
+      {
+       "san": "Bxc6",
+       "games": 2857
+      },
+      {
+       "san": "c3",
+       "games": 177
+      },
+      {
+       "san": "b3",
+       "games": 102
+      },
+      {
+       "san": "Nc3",
+       "games": 79
+      },
+      {
+       "san": "d4",
+       "games": 6
+      }
+     ],
+     "club": [
+      {
+       "san": "O-O",
+       "games": 285
+      },
+      {
+       "san": "b3",
+       "games": 52
+      },
+      {
+       "san": "Bxc6",
+       "games": 44
+      },
+      {
+       "san": "c3",
+       "games": 37
+      }
+     ]
+    },
+    "fullGameSample": null
+   },
+   "verdict": "hold",
+   "reason": "With ...e6 Black keeps the option of recapturing toward the centre and can answer ...Nge7, so the same trade buys less and masters castle instead.",
+   "sources": [
+    "https://en.wikibooks.org/wiki/Chess_Opening_Theory/1._e4/1...c5/2._Nf3/2...Nc6/3._Bb5"
+   ]
+  },
+  {
+   "id": "moscow",
+   "openingId": "B51",
+   "eco": "B51",
+   "openingName": "Sicilian Defense: Moscow Variation",
+   "dbPathVerified": true,
+   "sanPath": "e4 c5 Nf3 d6 Bb5+",
+   "extraMoves": null,
+   "note": "Bb5+ check, Bxd7 not a knight",
+   "fen": "rnbqkbnr/pp2pppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 1 3",
+   "uci": "e2e4,c7c5,g1f3,d7d6,f1b5",
+   "challenge": null,
+   "structure": null,
+   "strongPlayers": {
+    "source": "lichess masters explorer via the app proxy, read 2026-12-01",
+    "totalGames": 29868,
+    "byChoice": {
+     "other": {
+      "games": 29868,
+      "moves": [
+       {
+        "san": "Bd7",
+        "games": 13812,
+        "pct": 46.2
+       },
+       {
+        "san": "Nd7",
+        "games": 12796,
+        "pct": 42.8
+       },
+       {
+        "san": "Nc6",
+        "games": 3260,
+        "pct": 10.9
+       }
+      ],
+      "pct": 100
+     }
+    },
+    "topMoves": [
+     {
+      "san": "Bd7",
+      "games": 13812,
+      "pct": 46.2
+     },
+     {
+      "san": "Nd7",
+      "games": 12796,
+      "pct": 42.8
+     },
+     {
+      "san": "Nc6",
+      "games": 3260,
+      "pct": 10.9
+     }
+    ],
+    "localAggregates": {
+     "masters-db": [
+      {
+       "san": "Bd7",
+       "games": 13062
+      },
+      {
+       "san": "Nd7",
+       "games": 12159
+      },
+      {
+       "san": "Nc6",
+       "games": 3203
+      }
+     ],
+     "club": [
+      {
+       "san": "Nd7",
+       "games": 947
+      },
+      {
+       "san": "Bd7",
+       "games": 576
+      },
+      {
+       "san": "Nc6",
+       "games": 120
+      }
+     ]
+    },
+    "fullGameSample": null
+   },
+   "verdict": "not this question (no knight on the bishop's diagonal)",
+   "reason": "Bb5+ is met by a piece, not a pawn, and the bishop takes on d7 rather than a knight, so the trade carries no structural damage.",
+   "sources": [
+    "https://en.wikibooks.org/wiki/Chess_Opening_Theory/1._e4/1...c5/2._Nf3/2...Nc6/3._Bb5"
+   ]
+  },
+  {
+   "id": "nimzo-samisch-a3",
+   "openingId": "E24",
+   "eco": "E24",
+   "openingName": "Nimzo-Indian Defense: Sämisch Variation",
+   "dbPathVerified": true,
+   "sanPath": "d4 Nf6 c4 e6 Nc3 Bb4 a3",
+   "extraMoves": null,
+   "note": "a3 IS the challenge, already in the DB path",
+   "fen": "rnbqk2r/pppp1ppp/4pn2/8/1bPP4/P1N5/1P2PPPP/R1BQKBNR b KQkq - 0 4",
+   "uci": "d2d4,g8f6,c2c4,e7e6,b1c3,f8b4,a2a3",
+   "challenge": {
+    "bishop": "b4",
+    "state": "attacked",
+    "challengedByPawnOn": [
+     "a3"
+    ],
+    "knightToTake": "c3",
+    "takeSan": "Bxc3+"
+   },
+   "structure": {
+    "centre": "open",
+    "centreBlockedPairs": 0,
+    "badBishopBand": "free",
+    "fixedOwnPawnsOnOwnComplex": 0,
+    "moverHasBishopPair": true,
+    "retreatBand": "clean",
+    "doublesTheirPawns": true,
+    "doublingForced": true,
+    "doublingAvoidable": false,
+    "recaptureTypes": [
+     "p"
+    ],
+    "recaptureSan": "bxc3",
+    "retreatSquares": [
+     {
+      "to": "a5",
+      "hitByPawnNow": false,
+      "hitByPawnNext": true
+     },
+     {
+      "to": "c5",
+      "hitByPawnNow": true,
+      "hitByPawnNext": true
+     },
+     {
+      "to": "d6",
+      "hitByPawnNow": false,
+      "hitByPawnNext": true
+     },
+     {
+      "to": "e7",
+      "hitByPawnNow": false,
+      "hitByPawnNext": false
+     },
+     {
+      "to": "f8",
+      "hitByPawnNow": false,
+      "hitByPawnNext": false
+     }
+    ]
+   },
+   "strongPlayers": {
+    "source": "lichess masters explorer via the app proxy, read 2026-12-01",
+    "totalGames": 1971,
+    "byChoice": {
+     "take_knight": {
+      "games": 1971,
+      "moves": [
+       {
+        "san": "Bxc3+",
+        "games": 1971,
+        "pct": 100
+       }
+      ],
+      "pct": 100
+     }
+    },
+    "topMoves": [
+     {
+      "san": "Bxc3+",
+      "games": 1971,
+      "pct": 100
+     }
+    ],
+    "localAggregates": {
+     "masters-db": [
+      {
+       "san": "Bxc3+",
+       "games": 1882
+      }
+     ],
+     "club": [
+      {
+       "san": "Bxc3+",
+       "games": 65
+      }
+     ]
+    },
+    "fullGameSample": {
+     "n": 3,
+     "choices": {
+      "take_knight": 3
+     }
+    }
+   },
+   "verdict": "take",
+   "reason": "Unanimous: the pawn asks the question, every retreat square is passive, and the doubling is forced because only a pawn can recapture — the bishop pair is the admitted price.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Nimzo-Indian_Defence",
+    "concept:pawn-doubled"
+   ]
+  },
+  {
+   "id": "nimzo-classical-qc2",
+   "openingId": "E32",
+   "eco": "E32",
+   "openingName": "Nimzo-Indian Defense: Classical Variation",
+   "dbPathVerified": true,
+   "sanPath": "d4 Nf6 c4 e6 Nc3 Bb4 Qc2",
+   "extraMoves": "O-O a3",
+   "note": "a3 challenges after castling",
+   "fen": "rnbq1rk1/pppp1ppp/4pn2/8/1bPP4/P1N5/1PQ1PPPP/R1B1KBNR b KQ - 0 5",
+   "uci": "d2d4,g8f6,c2c4,e7e6,b1c3,f8b4,d1c2,e8g8,a2a3",
+   "challenge": {
+    "bishop": "b4",
+    "state": "attacked",
+    "challengedByPawnOn": [
+     "a3"
+    ],
+    "knightToTake": "c3",
+    "takeSan": "Bxc3+"
+   },
+   "structure": {
+    "centre": "open",
+    "centreBlockedPairs": 0,
+    "badBishopBand": "free",
+    "fixedOwnPawnsOnOwnComplex": 0,
+    "moverHasBishopPair": true,
+    "retreatBand": "clean",
+    "doublesTheirPawns": true,
+    "doublingForced": false,
+    "doublingAvoidable": true,
+    "recaptureTypes": [
+     "p",
+     "q"
+    ],
+    "recaptureSan": "bxc3",
+    "retreatSquares": [
+     {
+      "to": "a5",
+      "hitByPawnNow": false,
+      "hitByPawnNext": true
+     },
+     {
+      "to": "c5",
+      "hitByPawnNow": true,
+      "hitByPawnNext": true
+     },
+     {
+      "to": "d6",
+      "hitByPawnNow": false,
+      "hitByPawnNext": true
+     },
+     {
+      "to": "e7",
+      "hitByPawnNow": false,
+      "hitByPawnNext": false
+     }
+    ]
+   },
+   "strongPlayers": {
+    "source": "lichess masters explorer via the app proxy, read 2026-12-01",
+    "totalGames": 11075,
+    "byChoice": {
+     "take_knight": {
+      "games": 11067,
+      "moves": [
+       {
+        "san": "Bxc3+",
+        "games": 11067,
+        "pct": 99.9
+       }
+      ],
+      "pct": 99.9
+     },
+     "retreat": {
+      "games": 7,
+      "moves": [
+       {
+        "san": "Be7",
+        "games": 7,
+        "pct": 0.1
+       }
+      ],
+      "pct": 0.1
+     },
+     "hold": {
+      "games": 1,
+      "moves": [
+       {
+        "san": "Ne4",
+        "games": 1,
+        "pct": 0
+       }
+      ],
+      "pct": 0
+     }
+    },
+    "topMoves": [
+     {
+      "san": "Bxc3+",
+      "games": 11067,
+      "pct": 99.9
+     },
+     {
+      "san": "Be7",
+      "games": 7,
+      "pct": 0.1
+     },
+     {
+      "san": "Ne4",
+      "games": 1,
+      "pct": 0
+     }
+    ],
+    "localAggregates": {
+     "masters-db": [
+      {
+       "san": "Bxc3+",
+       "games": 10646
+      },
+      {
+       "san": "Be7",
+       "games": 7
+      },
+      {
+       "san": "Ne4",
+       "games": 1
+      }
+     ]
+    },
+    "fullGameSample": {
+     "n": 7,
+     "choices": {
+      "take_knight": 7
+     }
+    }
+   },
+   "verdict": "take",
+   "reason": "Also unanimous, and the structural reason is absent — the queen recaptures and nothing is doubled — so what decides it is that the bishop has no square worth having, not the pawn structure.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Nimzo-Indian_Defence"
+   ]
+  },
+  {
+   "id": "french-classical-bg5",
+   "openingId": "C11",
+   "eco": "C11",
+   "openingName": "French Defense: Classical Variation",
+   "dbPathVerified": true,
+   "sanPath": "e4 e6 d4 d5 Nc3 Nf6 Bg5",
+   "extraMoves": "h6",
+   "note": "Bg5 met by h6",
+   "fen": "rnbqkb1r/ppp2pp1/4pn1p/3p2B1/3PP3/2N5/PPP2PPP/R2QKBNR w KQkq - 0 5",
+   "uci": "e2e4,e7e6,d2d4,d7d5,b1c3,g8f6,c1g5,h7h6",
+   "challenge": {
+    "bishop": "g5",
+    "state": "attacked",
+    "challengedByPawnOn": [
+     "h6"
+    ],
+    "knightToTake": "f6",
+    "takeSan": "Bxf6"
+   },
+   "structure": {
+    "centre": "semi",
+    "centreBlockedPairs": 1,
+    "badBishopBand": "free",
+    "fixedOwnPawnsOnOwnComplex": 1,
+    "moverHasBishopPair": true,
+    "retreatBand": "clean",
+    "doublesTheirPawns": true,
+    "doublingForced": false,
+    "doublingAvoidable": true,
+    "recaptureTypes": [
+     "q",
+     "p"
+    ],
+    "recaptureSan": "gxf6",
+    "retreatSquares": [
+     {
+      "to": "h4",
+      "hitByPawnNow": false,
+      "hitByPawnNext": true
+     },
+     {
+      "to": "f4",
+      "hitByPawnNow": false,
+      "hitByPawnNext": true
+     },
+     {
+      "to": "e3",
+      "hitByPawnNow": false,
+      "hitByPawnNext": false
+     },
+     {
+      "to": "d2",
+      "hitByPawnNow": false,
+      "hitByPawnNext": false
+     },
+     {
+      "to": "c1",
+      "hitByPawnNow": false,
+      "hitByPawnNext": false
+     }
+    ]
+   },
+   "strongPlayers": {
+    "source": "lichess masters explorer via the app proxy, read 2026-12-01",
+    "totalGames": 141,
+    "byChoice": {
+     "take_knight": {
+      "games": 140,
+      "moves": [
+       {
+        "san": "Bxf6",
+        "games": 140,
+        "pct": 99.3
+       }
+      ],
+      "pct": 99.3
+     },
+     "retreat": {
+      "games": 1,
+      "moves": [
+       {
+        "san": "Bh4",
+        "games": 1,
+        "pct": 0.7
+       }
+      ],
+      "pct": 0.7
+     }
+    },
+    "topMoves": [
+     {
+      "san": "Bxf6",
+      "games": 140,
+      "pct": 99.3
+     },
+     {
+      "san": "Bh4",
+      "games": 1,
+      "pct": 0.7
+     }
+    ],
+    "localAggregates": {
+     "masters-db": [
+      {
+       "san": "Bxf6",
+       "games": 135
+      },
+      {
+       "san": "Bh4",
+       "games": 1
+      }
+     ],
+     "club": [
+      {
+       "san": "Bxf6",
+       "games": 27
+      },
+      {
+       "san": "Bd3",
+       "games": 1
+      }
+     ]
+    },
+    "fullGameSample": null
+   },
+   "verdict": "take",
+   "reason": "When ...h6 is played the bishop takes, because the squares that keep it active (h4, f4) can both be hit again by ...g5 and the only safe squares are backward ones; the doubling is incidental since the queen may recapture.",
+   "sources": [
+    "concept:pos-weak-squares",
+    "concept:pawn-doubled"
+   ]
+  },
+  {
+   "id": "french-classical-be7-then-h6",
+   "openingId": "C13",
+   "eco": "C13",
+   "openingName": "French Defense: Classical Variation, Normal Variation",
+   "dbPathVerified": true,
+   "sanPath": "e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7",
+   "extraMoves": null,
+   "note": "the Classical answer that does NOT challenge",
+   "fen": "rnbqk2r/ppp1bppp/4pn2/3p2B1/3PP3/2N5/PPP2PPP/R2QKBNR w KQkq - 4 5",
+   "uci": "e2e4,e7e6,d2d4,d7d5,b1c3,g8f6,c1g5,f8e7",
+   "challenge": {
+    "bishop": "g5",
+    "state": "pending",
+    "challengedByPawnOn": [],
+    "knightToTake": "f6",
+    "takeSan": "Bxf6"
+   },
+   "structure": {
+    "centre": "semi",
+    "centreBlockedPairs": 1,
+    "badBishopBand": "free",
+    "fixedOwnPawnsOnOwnComplex": 1,
+    "moverHasBishopPair": true,
+    "retreatBand": "clean",
+    "doublesTheirPawns": true,
+    "doublingForced": false,
+    "doublingAvoidable": true,
+    "recaptureTypes": [
+     "b",
+     "p"
+    ],
+    "recaptureSan": "gxf6",
+    "retreatSquares": [
+     {
+      "to": "h6",
+      "hitByPawnNow": true,
+      "hitByPawnNext": true
+     },
+     {
+      "to": "h4",
+      "hitByPawnNow": false,
+      "hitByPawnNext": false
+     },
+     {
+      "to": "f4",
+      "hitByPawnNow": false,
+      "hitByPawnNext": true
+     },
+     {
+      "to": "e3",
+      "hitByPawnNow": false,
+      "hitByPawnNext": false
+     },
+     {
+      "to": "d2",
+      "hitByPawnNow": false,
+      "hitByPawnNext": false
+     },
+     {
+      "to": "c1",
+      "hitByPawnNow": false,
+      "hitByPawnNext": false
+     }
+    ]
+   },
+   "strongPlayers": {
+    "source": "lichess masters explorer via the app proxy, read 2026-12-01",
+    "totalGames": 4036,
+    "byChoice": {
+     "hold": {
+      "games": 3937,
+      "moves": [
+       {
+        "san": "e5",
+        "games": 3884,
+        "pct": 96.2
+       },
+       {
+        "san": "exd5",
+        "games": 53,
+        "pct": 1.3
+       }
+      ],
+      "pct": 97.5
+     },
+     "take_knight": {
+      "games": 99,
+      "moves": [
+       {
+        "san": "Bxf6",
+        "games": 99,
+        "pct": 2.5
+       }
+      ],
+      "pct": 2.5
+     }
+    },
+    "topMoves": [
+     {
+      "san": "e5",
+      "games": 3884,
+      "pct": 96.2
+     },
+     {
+      "san": "Bxf6",
+      "games": 99,
+      "pct": 2.5
+     },
+     {
+      "san": "exd5",
+      "games": 53,
+      "pct": 1.3
+     }
+    ],
+    "localAggregates": {
+     "masters-db": [
+      {
+       "san": "e5",
+       "games": 3777
+      },
+      {
+       "san": "Bxf6",
+       "games": 97
+      },
+      {
+       "san": "exd5",
+       "games": 54
+      }
+     ],
+     "club": [
+      {
+       "san": "e5",
+       "games": 82
+      },
+      {
+       "san": "exd5",
+       "games": 18
+      },
+      {
+       "san": "Bxf6",
+       "games": 9
+      },
+      {
+       "san": "Nge2",
+       "games": 1
+      }
+     ]
+    },
+    "fullGameSample": null
+   },
+   "verdict": "hold (push e5)",
+   "reason": "With ...Be7 the bishop is not asked a question and White gains space instead; the trade is a sideline at 2.5%.",
+   "sources": [
+    "concept:pos-weak-squares"
+   ]
+  },
+  {
+   "id": "trompowsky",
+   "openingId": "A45",
+   "eco": "A45",
+   "openingName": "Trompowsky Attack",
+   "dbPathVerified": true,
+   "sanPath": "d4 Nf6 Bg5",
+   "extraMoves": "e6 e4 h6",
+   "note": "Bg5 met by h6 after e6/e4 — the queen can recapture",
+   "fen": "rnbqkb1r/pppp1pp1/4pn1p/6B1/3PP3/8/PPP2PPP/RN1QKBNR w KQkq - 0 4",
+   "uci": "d2d4,g8f6,c1g5,e7e6,e2e4,h7h6",
+   "challenge": {
+    "bishop": "g5",
+    "state": "attacked",
+    "challengedByPawnOn": [
+     "h6"
+    ],
+    "knightToTake": "f6",
+    "takeSan": "Bxf6"
+   },
+   "structure": {
+    "centre": "open",
+    "centreBlockedPairs": 0,
+    "badBishopBand": "free",
+    "fixedOwnPawnsOnOwnComplex": 0,
+    "moverHasBishopPair": true,
+    "retreatBand": "clean",
+    "doublesTheirPawns": true,
+    "doublingForced": false,
+    "doublingAvoidable": true,
+    "recaptureTypes": [
+     "q",
+     "p"
+    ],
+    "recaptureSan": "gxf6",
+    "retreatSquares": [
+     {
+      "to": "h4",
+      "hitByPawnNow": false,
+      "hitByPawnNext": true
+     },
+     {
+      "to": "f4",
+      "hitByPawnNow": false,
+      "hitByPawnNext": true
+     },
+     {
+      "to": "e3",
+      "hitByPawnNow": false,
+      "hitByPawnNext": false
+     },
+     {
+      "to": "d2",
+      "hitByPawnNow": false,
+      "hitByPawnNext": false
+     },
+     {
+      "to": "c1",
+      "hitByPawnNow": false,
+      "hitByPawnNext": false
+     }
+    ]
+   },
+   "strongPlayers": {
+    "source": "lichess masters explorer via the app proxy, read 2026-12-01",
+    "totalGames": 2730,
+    "byChoice": {
+     "take_knight": {
+      "games": 2730,
+      "moves": [
+       {
+        "san": "Bxf6",
+        "games": 2730,
+        "pct": 100
+       }
+      ],
+      "pct": 100
+     }
+    },
+    "topMoves": [
+     {
+      "san": "Bxf6",
+      "games": 2730,
+      "pct": 100
+     }
+    ],
+    "localAggregates": {
+     "masters-db": [
+      {
+       "san": "Bxf6",
+       "games": 2671
+      }
+     ],
+     "club": [
+      {
+       "san": "Bxf6",
+       "games": 21
+      }
+     ]
+    },
+    "fullGameSample": {
+     "n": 5,
+     "choices": {
+      "take_knight": 5
+     }
+    }
+   },
+   "verdict": "take",
+   "reason": "Unanimous take although the queen can recapture and no pawn is doubled — the bishop is out of squares that do anything, which is the real driver.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Trompowsky_Attack"
+   ]
+  },
+  {
+   "id": "trompowsky-d5",
+   "openingId": null,
+   "eco": null,
+   "openingName": null,
+   "dbPathVerified": false,
+   "sanPath": "d4 Nf6 Bg5 d5",
+   "extraMoves": "e3 h6",
+   "note": "h6 with the queen blocked by the d-pawn? read the recapture",
+   "fen": "rnbqkb1r/ppp1ppp1/5n1p/3p2B1/3P4/4P3/PPP2PPP/RN1QKBNR w KQkq - 0 4",
+   "uci": "d2d4,g8f6,c1g5,d7d5,e2e3,h7h6",
+   "challenge": {
+    "bishop": "g5",
+    "state": "attacked",
+    "challengedByPawnOn": [
+     "h6"
+    ],
+    "knightToTake": "f6",
+    "takeSan": "Bxf6"
+   },
+   "structure": {
+    "centre": "semi",
+    "centreBlockedPairs": 1,
+    "badBishopBand": "free",
+    "fixedOwnPawnsOnOwnComplex": 1,
+    "moverHasBishopPair": true,
+    "retreatBand": "harried",
+    "doublesTheirPawns": true,
+    "doublingForced": true,
+    "doublingAvoidable": false,
+    "recaptureTypes": [
+     "p"
+    ],
+    "recaptureSan": "exf6",
+    "retreatSquares": [
+     {
+      "to": "h4",
+      "hitByPawnNow": false,
+      "hitByPawnNext": true
+     },
+     {
+      "to": "f4",
+      "hitByPawnNow": false,
+      "hitByPawnNext": true
+     }
+    ]
+   },
+   "strongPlayers": {
+    "source": "lichess masters explorer via the app proxy, read 2026-12-01",
+    "totalGames": 8,
+    "byChoice": {
+     "retreat": {
+      "games": 4,
+      "moves": [
+       {
+        "san": "Bh4",
+        "games": 4,
+        "pct": 50
+       }
+      ],
+      "pct": 50
+     },
+     "take_knight": {
+      "games": 4,
+      "moves": [
+       {
+        "san": "Bxf6",
+        "games": 4,
+        "pct": 50
+       }
+      ],
+      "pct": 50
+     }
+    },
+    "topMoves": [
+     {
+      "san": "Bh4",
+      "games": 4,
+      "pct": 50
+     },
+     {
+      "san": "Bxf6",
+      "games": 4,
+      "pct": 50
+     }
+    ],
+    "localAggregates": {
+     "masters-db": [
+      {
+       "san": "Bxf6",
+       "games": 4
+      },
+      {
+       "san": "Bh4",
+       "games": 3
+      }
+     ]
+    },
+    "fullGameSample": null
+   },
+   "verdict": "sample too small to call (8 games)",
+   "reason": "Split 4-4 in the masters explorer; reported for honesty, not as a rule.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Trompowsky_Attack"
+   ]
+  },
+  {
+   "id": "qgd-bg5-h6",
+   "openingId": "D50",
+   "eco": "D50",
+   "openingName": "Queen's Gambit Declined: Modern Variation",
+   "dbPathVerified": true,
+   "sanPath": "d4 d5 c4 e6 Nc3 Nf6 Bg5",
+   "extraMoves": "h6",
+   "note": "QGD with the knight on c3",
+   "fen": "rnbqkb1r/ppp2pp1/4pn1p/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR w KQkq - 0 5",
+   "uci": "d2d4,d7d5,c2c4,e7e6,b1c3,g8f6,c1g5,h7h6",
+   "challenge": {
+    "bishop": "g5",
+    "state": "attacked",
+    "challengedByPawnOn": [
+     "h6"
+    ],
+    "knightToTake": "f6",
+    "takeSan": "Bxf6"
+   },
+   "structure": {
+    "centre": "semi",
+    "centreBlockedPairs": 1,
+    "badBishopBand": "free",
+    "fixedOwnPawnsOnOwnComplex": 1,
+    "moverHasBishopPair": true,
+    "retreatBand": "clean",
+    "doublesTheirPawns": true,
+    "doublingForced": false,
+    "doublingAvoidable": true,
+    "recaptureTypes": [
+     "q",
+     "p"
+    ],
+    "recaptureSan": "gxf6",
+    "retreatSquares": [
+     {
+      "to": "h4",
+      "hitByPawnNow": false,
+      "hitByPawnNext": true
+     },
+     {
+      "to": "f4",
+      "hitByPawnNow": false,
+      "hitByPawnNext": true
+     },
+     {
+      "to": "e3",
+      "hitByPawnNow": false,
+      "hitByPawnNext": false
+     },
+     {
+      "to": "d2",
+      "hitByPawnNow": false,
+      "hitByPawnNext": false
+     },
+     {
+      "to": "c1",
+      "hitByPawnNow": false,
+      "hitByPawnNext": false
+     }
+    ]
+   },
+   "strongPlayers": {
+    "source": "lichess masters explorer via the app proxy, read 2026-12-01",
+    "totalGames": 10,
+    "byChoice": {
+     "take_knight": {
+      "games": 8,
+      "moves": [
+       {
+        "san": "Bxf6",
+        "games": 8,
+        "pct": 80
+       }
+      ],
+      "pct": 80
+     },
+     "retreat": {
+      "games": 2,
+      "moves": [
+       {
+        "san": "Bh4",
+        "games": 2,
+        "pct": 20
+       }
+      ],
+      "pct": 20
+     }
+    },
+    "topMoves": [
+     {
+      "san": "Bxf6",
+      "games": 8,
+      "pct": 80
+     },
+     {
+      "san": "Bh4",
+      "games": 2,
+      "pct": 20
+     }
+    ],
+    "localAggregates": {
+     "masters-db": [
+      {
+       "san": "Bxf6",
+       "games": 7
+      },
+      {
+       "san": "Bh4",
+       "games": 2
+      }
+     ]
+    },
+    "fullGameSample": null
+   },
+   "verdict": "sample too small to call (10 games)",
+   "reason": "...h6 is simply not played here, so the position carries no verdict.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Trompowsky_Attack"
+   ]
+  },
+  {
+   "id": "closed-sicilian",
+   "openingId": "B26",
+   "eco": "B26",
+   "openingName": "Sicilian Defense: Closed",
+   "dbPathVerified": true,
+   "sanPath": "e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 d6 Be3",
+   "extraMoves": null,
+   "note": "locked-centre family",
+   "fen": "r1bqk1nr/pp2ppbp/2np2p1/2p5/4P3/2NPB1P1/PPP2PBP/R2QK1NR b KQkq - 1 6",
+   "uci": "e2e4,c7c5,b1c3,b8c6,g2g3,g7g6,f1g2,f8g7,d2d3,d7d6,c1e3",
+   "challenge": null,
+   "structure": null,
+   "strongPlayers": {
+    "source": "lichess masters explorer via the app proxy, read 2026-12-01",
+    "totalGames": 3025,
+    "byChoice": {
+     "other": {
+      "games": 3016,
+      "moves": [
+       {
+        "san": "Rb8",
+        "games": 987,
+        "pct": 32.6
+       },
+       {
+        "san": "e6",
+        "games": 648,
+        "pct": 21.4
+       },
+       {
+        "san": "e5",
+        "games": 645,
+        "pct": 21.3
+       },
+       {
+        "san": "Nf6",
+        "games": 371,
+        "pct": 12.3
+       },
+       {
+        "san": "Nd4",
+        "games": 198,
+        "pct": 6.5
+       },
+       {
+        "san": "Qa5",
+        "games": 31,
+        "pct": 1
+       },
+       {
+        "san": "h5",
+        "games": 28,
+        "pct": 0.9
+       },
+       {
+        "san": "Nh6",
+        "games": 26,
+        "pct": 0.9
+       },
+       {
+        "san": "b5",
+        "games": 25,
+        "pct": 0.8
+       },
+       {
+        "san": "b6",
+        "games": 24,
+        "pct": 0.8
+       },
+       {
+        "san": "Bd7",
+        "games": 21,
+        "pct": 0.7
+       },
+       {
+        "san": "f5",
+        "games": 12,
+        "pct": 0.4
+       }
+      ],
+      "pct": 99.7
+     }
+    },
+    "topMoves": [
+     {
+      "san": "Rb8",
+      "games": 987,
+      "pct": 32.6
+     },
+     {
+      "san": "e6",
+      "games": 648,
+      "pct": 21.4
+     },
+     {
+      "san": "e5",
+      "games": 645,
+      "pct": 21.3
+     },
+     {
+      "san": "Nf6",
+      "games": 371,
+      "pct": 12.3
+     },
+     {
+      "san": "Nd4",
+      "games": 198,
+      "pct": 6.5
+     },
+     {
+      "san": "Qa5",
+      "games": 31,
+      "pct": 1
+     }
+    ],
+    "localAggregates": {
+     "masters-db": [
+      {
+       "san": "Rb8",
+       "games": 952
+      },
+      {
+       "san": "e6",
+       "games": 629
+      },
+      {
+       "san": "e5",
+       "games": 624
+      },
+      {
+       "san": "Nf6",
+       "games": 359
+      },
+      {
+       "san": "Nd4",
+       "games": 193
+      },
+      {
+       "san": "Qa5",
+       "games": 31
+      }
+     ],
+     "club": [
+      {
+       "san": "e6",
+       "games": 8
+      },
+      {
+       "san": "e5",
+       "games": 3
+      },
+      {
+       "san": "Rb8",
+       "games": 2
+      },
+      {
+       "san": "Qd7",
+       "games": 2
+      }
+     ]
+    },
+    "fullGameSample": null
+   },
+   "verdict": "no challenged bishop on this board",
+   "reason": "Included as the locked-centre control: the structure the books say favours the knight, with no bishop under question.",
+   "sources": [
+    "concept:end-bishop-vs-knight",
+    "book:edward-lasker-chess-and-checkers",
+    "https://en.wikipedia.org/wiki/Chess_strategy"
+   ]
+  },
+  {
+   "id": "kid-mar-del-plata",
+   "openingId": null,
+   "eco": null,
+   "openingName": null,
+   "dbPathVerified": false,
+   "sanPath": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7",
+   "extraMoves": null,
+   "note": "the locked centre after d5 — knights regroup",
+   "fen": "r1bq1rk1/ppp1npbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1 w - - 1 9",
+   "uci": "d2d4,g8f6,c2c4,g7g6,b1c3,f8g7,e2e4,d7d6,g1f3,e8g8,f1e2,e7e5,e1g1,b8c6,d4d5,c6e7",
+   "challenge": null,
+   "structure": null,
+   "strongPlayers": {
+    "source": "lichess masters explorer via the app proxy, read 2026-12-01",
+    "totalGames": 19282,
+    "byChoice": {
+     "other": {
+      "games": 19252,
+      "moves": [
+       {
+        "san": "b4",
+        "games": 8111,
+        "pct": 42.1
+       },
+       {
+        "san": "Ne1",
+        "games": 7279,
+        "pct": 37.8
+       },
+       {
+        "san": "Nd2",
+        "games": 2466,
+        "pct": 12.8
+       },
+       {
+        "san": "Bg5",
+        "games": 453,
+        "pct": 2.3
+       },
+       {
+        "san": "a4",
+        "games": 232,
+        "pct": 1.2
+       },
+       {
+        "san": "Bd2",
+        "games": 230,
+        "pct": 1.2
+       },
+       {
+        "san": "Be3",
+        "games": 162,
+        "pct": 0.8
+       },
+       {
+        "san": "Kh1",
+        "games": 149,
+        "pct": 0.8
+       },
+       {
+        "san": "Qc2",
+        "games": 69,
+        "pct": 0.4
+       },
+       {
+        "san": "h3",
+        "games": 38,
+        "pct": 0.2
+       },
+       {
+        "san": "Re1",
+        "games": 38,
+        "pct": 0.2
+       },
+       {
+        "san": "Nh4",
+        "games": 25,
+        "pct": 0.1
+       }
+      ],
+      "pct": 99.8
+     }
+    },
+    "topMoves": [
+     {
+      "san": "b4",
+      "games": 8111,
+      "pct": 42.1
+     },
+     {
+      "san": "Ne1",
+      "games": 7279,
+      "pct": 37.8
+     },
+     {
+      "san": "Nd2",
+      "games": 2466,
+      "pct": 12.8
+     },
+     {
+      "san": "Bg5",
+      "games": 453,
+      "pct": 2.3
+     },
+     {
+      "san": "a4",
+      "games": 232,
+      "pct": 1.2
+     },
+     {
+      "san": "Bd2",
+      "games": 230,
+      "pct": 1.2
+     }
+    ],
+    "localAggregates": {
+     "masters-db": [
+      {
+       "san": "b4",
+       "games": 7841
+      },
+      {
+       "san": "Ne1",
+       "games": 7088
+      },
+      {
+       "san": "Nd2",
+       "games": 2428
+      },
+      {
+       "san": "Bg5",
+       "games": 443
+      },
+      {
+       "san": "Bd2",
+       "games": 228
+      },
+      {
+       "san": "a4",
+       "games": 226
+      }
+     ],
+     "club": [
+      {
+       "san": "Qc2",
+       "games": 39
+      },
+      {
+       "san": "Ne1",
+       "games": 23
+      },
+      {
+       "san": "b4",
+       "games": 8
+      },
+      {
+       "san": "c5",
+       "games": 2
+      }
+     ]
+    },
+    "fullGameSample": null
+   },
+   "verdict": "no challenged bishop on this board",
+   "reason": "The locked centre after d5; both sides regroup knights (Ne1/Nd2, ...Ne7/...Nd7) and no bishop is challenged, so the trade question never arises here.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/King%27s_Indian_Defence",
+    "concept:end-bishop-vs-knight",
+    "book:edward-lasker-chess-and-checkers"
+   ]
+  },
+  {
+   "id": "kid-classical-be3-ng4-bg5-f6",
+   "openingId": null,
+   "eco": null,
+   "openingName": null,
+   "dbPathVerified": false,
+   "sanPath": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 Be3 Ng4 Bg5 f6",
+   "extraMoves": null,
+   "note": "Gligoric: Bg5 met by f6, bishop must choose — DB-anchored",
+   "fen": "rnbq1rk1/ppp3bp/3p1pp1/4p1B1/2PPP1n1/2N2N2/PP2BPPP/R2QK2R w KQ - 0 9",
+   "uci": "d2d4,g8f6,c2c4,g7g6,b1c3,f8g7,e2e4,d7d6,g1f3,e8g8,f1e2,e7e5,c1e3,f6g4,e3g5,f7f6",
+   "challenge": {
+    "bishop": "g5",
+    "state": "attacked",
+    "challengedByPawnOn": [
+     "f6"
+    ],
+    "knightToTake": null,
+    "takeSan": null
+   },
+   "structure": {
+    "centre": "semi",
+    "centreBlockedPairs": 1,
+    "badBishopBand": "free",
+    "fixedOwnPawnsOnOwnComplex": 1,
+    "moverHasBishopPair": true,
+    "retreatBand": "clean",
+    "doublesTheirPawns": null,
+    "doublingForced": null,
+    "doublingAvoidable": null,
+    "recaptureTypes": null,
+    "recaptureSan": null,
+    "retreatSquares": [
+     {
+      "to": "h6",
+      "hitByPawnNow": false,
+      "hitByPawnNext": false
+     },
+     {
+      "to": "h4",
+      "hitByPawnNow": false,
+      "hitByPawnNext": true
+     },
+     {
+      "to": "f4",
+      "hitByPawnNow": true,
+      "hitByPawnNext": true
+     },
+     {
+      "to": "e3",
+      "hitByPawnNow": false,
+      "hitByPawnNext": true
+     },
+     {
+      "to": "d2",
+      "hitByPawnNow": false,
+      "hitByPawnNext": false
+     },
+     {
+      "to": "c1",
+      "hitByPawnNow": false,
+      "hitByPawnNext": false
+     }
+    ]
+   },
+   "strongPlayers": {
+    "source": "lichess masters explorer via the app proxy, read 2026-12-01",
+    "totalGames": 2554,
+    "byChoice": {
+     "retreat": {
+      "games": 2554,
+      "moves": [
+       {
+        "san": "Bh4",
+        "games": 1839,
+        "pct": 72
+       },
+       {
+        "san": "Bc1",
+        "games": 696,
+        "pct": 27.3
+       },
+       {
+        "san": "Bd2",
+        "games": 18,
+        "pct": 0.7
+       },
+       {
+        "san": "Bf4",
+        "games": 1,
+        "pct": 0
+       }
+      ],
+      "pct": 100
+     }
+    },
+    "topMoves": [
+     {
+      "san": "Bh4",
+      "games": 1839,
+      "pct": 72
+     },
+     {
+      "san": "Bc1",
+      "games": 696,
+      "pct": 27.3
+     },
+     {
+      "san": "Bd2",
+      "games": 18,
+      "pct": 0.7
+     },
+     {
+      "san": "Bf4",
+      "games": 1,
+      "pct": 0
+     }
+    ],
+    "localAggregates": {
+     "masters-twic": [
+      {
+       "san": "Bh4",
+       "games": 14
+      }
+     ]
+    },
+    "fullGameSample": null
+   },
+   "verdict": "retreat-to-h4",
+   "reason": "A control case with no knight to take: masters retreat 100% of the time and prefer the square that keeps the bishop on the h4-d8 diagonal over the passive one.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/King%27s_Indian_Defence"
+   ]
+  }
+ ]
+}

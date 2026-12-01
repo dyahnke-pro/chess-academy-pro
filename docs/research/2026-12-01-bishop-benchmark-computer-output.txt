@@ -1,0 +1,72 @@
+
+===== I1 — Alapin: why c4 and not d3 for the bishop (it hits Nd5)
+  fen             r1bqkb1r/pp1ppppp/2n5/2pnP3/8/2P2N2/PP1P1PPP/RNBQKB1R w KQkq - 3 5
+  squareChoice(Bd3) null
+  squareIsSound(Bd3) false
+  squareChoice(Bc4) {"piece":"b","to":"c4","faults":[{"square":"d3","kind":"blocks","squares":["d2"],"text":"would block their d-pawn"}],"text":"Why that square for their bishop? On d3 it would block their d-pawn."}
+  squareIsSound(Bc4) true
+  Bc4 attacks d5? true
+  pieceWish(after Bd3, black) null
+
+===== I2 — the kick costs the kicker a square (KID Gligoric, Bg5 met by f6)
+  fen before f6   rnbq1rk1/ppp2pbp/3p2p1/4p1B1/2PPP1n1/2N2N2/PP2BPPP/R2QK2R b KQ - 3 8
+  fen after f6    rnbq1rk1/ppp3bp/3p1pp1/4p1B1/2PPP1n1/2N2N2/PP2BPPP/R2QK2R w KQ - 0 9
+  pawnHit(after f6)       {"square":"g5","type":"b","trapped":false}
+  trappedAt(g5)           null
+  strandedAt(g5)          null
+  findWeakSquares(after)  {"white":["d3"],"black":["e6","h6"]}
+  campHoles(owner=b,user=w)    ["e6","h6"]
+  holeTargets(owner=b,user=w)  []
+  holeTargets(b,w,'n')         []
+  holeTargets(b,w,'b')         []
+  squareForPiece(no reads) null
+  inaccessibleHole(f6, b)  {"hole":"e6","moves":5,"stops":[],"text":"Your pawn move leaves a weak square on e6 in your camp, but their nearest knight or bishop is five moves away, so it does not matter.","squares":["e6","f6"]}
+  inaccessibleHole(f6, w)  {"hole":"e6","moves":5,"stops":[],"text":"Their pawn move leaves a weak square on e6 in their camp, but your nearest knight or bishop is five moves away, so it does not matter.","squares":["e6","f6"]}
+  pieceCage(f6, theirs)   null
+
+===== I4 — a bishop with nowhere to go (frozen / caged reads)
+  fen             r1bq1rk1/ppp1npbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1 w - - 1 9
+  findFrozenPieces(w) []
+  findFrozenPieces(b) []
+  trappedAt(b4)       null
+  minorMatchupOn      null
+
+===== I5 — a pawn that restrains the enemy knights
+  fen             r1bqkb1r/pp1ppppp/2n5/2pnP3/8/2P2N2/PP1P1PPP/RNBQKB1R w KQkq - 3 5
+  noPawnCanChallenge(d4, b) false
+  isOutpost(d4, b, true)    false
+  noPawnCanChallenge(b4, b) false
+  isOutpost(b4, b, true)    false
+  pinsAgainst(w)  []
+  pawnKickNext(after Bc4) null
+
+===== I6 — the knight on an outpost, pawn-supported
+  fen             r1bqkb1r/pp1ppppp/1nn5/2p1P3/8/1BP2N2/PP1P1PPP/RNBQK2R b KQkq - 6 6
+  isOutpost(d5,b,true)  false
+  isOutpost(d5,b,false) false
+  noPawnCanChallenge(d5,b) false
+
+===== I7 — the two measured decisions: Ruy …a6 (retreat 91%) and Nimzo a3 (take 100%)
+  ruy       squareChoice(Ba4) {"to":"a4","faults":["blocks"],"text":"Why that square for your bishop? On d3 it would block your d-pawn."}
+  ruy       minorMatchupOn       null
+  ruy       squareIsSound(Ba4) false
+  ruy-take  squareChoice(Bxc6) null
+  ruy-take  minorMatchupOn       null
+  ruy-take  squareIsSound(Bxc6) false
+  nimzo     squareChoice(Bxc3+) null
+  nimzo     minorMatchupOn       null
+  nimzo     squareIsSound(Bxc3+) false
+
+===== I8 — is the trade judged prospectively, from the board alone?
+  ruy  Bxc6  readTrade(cp=null)    null
+  ruy  Bxc6  readTrade(cp=0)       {"call":"mixed","text":"Bxc6 cuts both ways: taking back doubles their pawns, but it hands them the bishop pair.","squares":["c6","b5"],"key":"trade:mixed:doubles:pair-handed","moverIsStudent":true,"headsMove":true}
+  ruy  Bxc6  tradeJudgement(reply=bxc6) {"reason":"mixed","text":"Bxc6 cuts both ways: taking back doubles their pawns, but it hands them the bishop pair.","squares":["c6","b5"]}
+  ruy  Bxc6  exchangeIdeas         []
+  nimzo Bxc3  readTrade(cp=null)    null
+  nimzo Bxc3  readTrade(cp=0)       {"call":"mixed","text":"Bxc3+ cuts both ways: taking back doubles their pawns, but it hands them the bishop pair.","squares":["c3","b4"],"key":"trade:mixed:doubles:pair-handed","moverIsStudent":true,"headsMove":true}
+  nimzo Bxc3  tradeJudgement(reply=bxc3) {"reason":"mixed","text":"Bxc3+ cuts both ways: taking back doubles their pawns, but it hands them the bishop pair.","squares":["c3","b4"]}
+  nimzo Bxc3  exchangeIdeas         []
+  french Bxf6  readTrade(cp=null)    null
+  french Bxf6  readTrade(cp=0)       null
+  french Bxf6  tradeJudgement(reply=Qxf6) null
+  french Bxf6  exchangeIdeas         []
