@@ -3211,9 +3211,9 @@ export const BOARD_COMPUTERS = {
       play: PLAY_READ,
       chat: CHAT_VIA_THOUGHT,
       tactics: TACTICS_READ,
-      // BOTH WAYS: the record files the threat answered, once per motif
-      // (`threatAnswersForGame`, read by the game sweep).
-      weaknesses: { wired: 'services/threatAnswerEvidence.ts' },
+      // BOTH WAYS: the record poses the same skill off this read — the
+      // threat the student had to answer (`missed-opponents-threat`), once.
+      weaknesses: { wired: 'services/moveInsight.ts' },
       think: { not: 'a step board has no move played yet to have answered it' },
     },
   },

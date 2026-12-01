@@ -796,6 +796,13 @@ export function positionPosed(
     }
     if (escapeSquareFirst(fen, opts.bestSan) || greekGift(fen, opts.bestSan) || doubleAttack(fen, opts.bestSan ?? '') || (opts.bestSan && skewer(fen, opts.bestSan))) add('missed-tactic', 85);
     const me = new Chess(fen).turn();
+    // THE PASS THREAT, BOTH WAYS (`passThreat`): what they had if the student
+    // had passed is the same question as a threat their move created — the
+    // threat the student had to answer — so it poses the same skill, once
+    // (`add` dedupes by tag). The read fires where the move ANSWERED it, so
+    // this is the held half the record was dropping; the miss is filed by the
+    // move's own cost.
+    if (opts.played && readBoard('passThreat', { fenBefore: fen, san: opts.played.san, student: me })) add('missed-opponents-threat', 90);
     if (castleByHand(fen, me)) add('king-stuck-center', 70);
     if (fileToOpen(fen, me)) add('passive-rook', 60);
     if (noRetreat(fen, me)) add('misplaced-piece', 65);

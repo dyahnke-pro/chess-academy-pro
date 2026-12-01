@@ -577,8 +577,10 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
       }
       // What they had if the student had passed, and that the move stopped it
       // — the reason a sound defensive move was sound (ONE COACH, UNLOCKED:
-      // every surface reads it; the decider says whether it speaks).
-      for (const f of readBoardAll('passThreat', { fenBefore: i.fenBefore, san: i.san, student })) {
+      // every surface reads it; the decider says whether it speaks). Not on a
+      // taught line: a lesson's line is a model line, so the threat it answers
+      // is the lesson beat's own (the registry says so too).
+      for (const f of i.unpricedCredit === 'taught-line' ? [] : readBoardAll('passThreat', { fenBefore: i.fenBefore, san: i.san, student })) {
         facts.push({ ...f, source: 'teachingMove', idea: 'prevent', weight: 60 });
       }
       // What their move cost them, for the student to use.
