@@ -6574,6 +6574,47 @@ Two honest exceptions, both named in the report, never silently counted true:
 - a claim the walk CANNOT decide (an engine read deeper than the stored lines) is
   listed as undecided and settled by a deeper engine read, not by assumption.
 
+### 🔒🔒 A BENCHMARK ASKS TWO QUESTIONS: DO WE CALCULATE IT, AND DO WE SAY IT (David 2026-12-01: "We aren't going word for word. The benchmark measures: do we even calculate what he says, and then do we say it. If we don't, why don't we. And we move from there. Data first" → "Save this so I don't have to explain it again")
+
+Every benchmark against a strong player's teaching — a Naroditsky video, an
+article, an idea sheet, any outside source — is measured THIS way, and never by
+comparing our wording with theirs. Wording is not the question; the question is
+whether the app can reach the idea at all, and if it can, whether the idea
+survives to a spoken line.
+
+**PER IDEA THE SOURCE STATES, in this order:**
+1. **DO WE CALCULATE IT?** Call the computers on the REAL position and look at
+   what comes back. Does any computer produce that fact from the board? Yes or no.
+2. **DO WE SAY IT?** If a computer produces it, does the fact actually reach a
+   spoken line on some surface — or is it computed and then dropped?
+
+**THEN, FOR EVERY NO, THE REASON — and these five are different problems:**
+- no computer exists;
+- a computer exists but gives the WRONG answer on this board;
+- it is computed and the DECIDER drops it;
+- it is computed and a GATE or a say-once holds it;
+- it is computed and NOTHING READS IT on any surface.
+
+Name the computer and the place by file for each. "We never built it" and "we
+built it and throw it away" look identical in a coverage percentage and are not
+the same work: the last three are a WIRE, the first two are a BUILD.
+
+**THE OUTPUT IS A TABLE AND A COUNT**, never prose: the idea, the position,
+calculated y/n, said y/n, and the reason when either is no. Then how many of
+their ideas we compute, how many of those we say, and the reasons GROUPED so the
+biggest cause is obvious. **That grouping is the build order.**
+
+🚨 **DATA FIRST (his standing rule, restated here because benchmarks are where it
+slips).** Get the positions and the per-idea answers MEASURED before writing a
+word of conclusion. Never assert a verdict you did not get by running the
+computer on the board — and never a chess verdict without the engine (the
+AUDIT LIKE DAVID rule below). A benchmark that reports a percentage without the
+per-idea table is the row-count failure the next section exists to kill.
+
+**Reference only, always.** The source tells us WHICH established ideas to teach
+and where we are blind. Its sentences are never stored as narration, never
+quoted, never committed (the plagiarism guard, §G9.1 step 8).
+
 ### 🔒🔒 AUDIT AT DAVID'S LEVEL OF DETAIL — A ROW COUNT IS NEVER THE REPORT (David 2026-10-19: "I want this locked for all future sessions")
 
 David audits by the sentence, the pixel and the feel of the device; a session's
