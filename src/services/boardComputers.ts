@@ -1943,7 +1943,17 @@ export const BOARD_COMPUTERS = {
       // The compensation is shown by the play that follows: the engine's line
       // after the sacrifice (or, with no line, the sacrificing move itself).
       const proof = lineProofFromUci(fenAfter, line, lineSeatAt(fenAfter, student)) ?? legalLineProof(fenBefore, [san], lineSeatAt(fenBefore, student));
-      return fact({ key: `sac:${san}`, claims: [`sac:${san}`], text: `${mover === student ? 'Your' : 'Their'} move is a sacrifice — compensation: ${listAnd(comp)}.`, proof: proof ?? NO_PROOF.description, squares: [], stakes: null, seat: mover === student ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: fenAfter });
+      // THE SQUARE IT IS SACRIFICED ON (review walk of his own game,
+      // 2026-12-02, 17…Nc3: "Your move is a sacrifice — compensation: their
+      // king is stuck in the centre" and, in the same breath, "Careful — your
+      // knight on c3 is hanging. Nothing guards it, so they can take it" —
+      // the coach calling the winning move a blunder beside its own praise).
+      // Both are one claim about one square, and subsumption could not see it
+      // because this fact published NO squares (CLAUDE.md G4.5.1: "a fact with
+      // no squares is never collapsed"). Naming the square is the root fix:
+      // the hanging line about the sacrificed piece now collapses into this.
+      const sacSquare = safe(() => { const b = new Chess(fenBefore); const mv = b.move(san); return mv ? [mv.to] : []; }) ?? [];
+      return fact({ key: `sac:${san}`, claims: [`sac:${san}`], text: `${mover === student ? 'Your' : 'Their'} move is a sacrifice — compensation: ${listAnd(comp)}.`, proof: proof ?? NO_PROOF.description, squares: sacSquare, stakes: null, seat: mover === student ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: fenAfter });
     }),
     computer: 'sacrificeCompensation',
     kind: 'sac',

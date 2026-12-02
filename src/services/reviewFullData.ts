@@ -37,6 +37,7 @@ import type { FacetTag } from './reviewFacetRank';
 import { refutedAltProof } from './refutedAlternativeCore';
 import { advantageWasMissed } from './reviewWithholding';
 import { costWords, isMateEval, storedMate, mateDistanceOf, moverGaveUpMate, costFitsGrade, type SpokenGradeLabel } from './engineConstants';
+import { sacrificeCompensation } from './reviewSacrifice';
 import { ONLY_MOVE_CP } from './criticalityScan';
 import { hangingLine, lostLastGuard } from './hangingLine';
 import type { PrincipleAttribution, FundamentalId } from './principleAttribution';
@@ -822,7 +823,32 @@ export function computeMoveFacets(
         const victim: 'w' | 'b' = moved.color === 'w' ? 'b' : 'w';
         attackedByMover = (sq) => b.get(sq as Square)?.color === victim && b.attackers(sq as Square, moved.color).includes(moved.to);
       } catch { attackedByMover = () => false; }
-      const fresh = t.hangingPieces.filter((h) => !before.has(`${h.piece}${h.square}`)
+      // 🔒 A PIECE OFFERED ON PURPOSE IS NOT A WARNING (review walk of his own
+      // game, 2026-12-02, 17…Nc3 — the move White resigned to). The turn said
+      // "Your move is a sacrifice — compensation: their king is stuck in the
+      // centre" and, five sentences later, "Careful — your knight on c3 is
+      // hanging. Nothing guards it, so they can take it": the coach calling
+      // the winning move a blunder beside its own praise. The square IS
+      // takeable, so neither computer was wrong about the board — the warning
+      // was wrong about the MOVE. Subsumption cannot settle it either: `loose`
+      // ranks 78 with stakes against `sac` at 72 with none, so the warning
+      // would win and the compensation would be the sentence that went.
+      // So the piece the mover just placed where it can be taken is dropped
+      // from the warnings whenever the sacrifice has computed compensation
+      // (`sacrificeCompensation`, the same call the sac facet makes below) —
+      // that facet then says it once, as the offer it is. With no
+      // compensation the move is a real blunder and the warning still speaks.
+      let offered: string | null = null;
+      try {
+        const moved = new Chess(fenBefore).move(san);
+        const moverPov = ctx.evaluation == null || isMateEval(ctx.evaluation) ? null
+          : (moverWB === 'w' ? ctx.evaluation : -ctx.evaluation);
+        const beforePov = ctx.preMoveEval == null || isMateEval(ctx.preMoveEval) ? null
+          : (moverWB === 'w' ? ctx.preMoveEval : -ctx.preMoveEval);
+        if (sacrificeCompensation(fenAfter, moverWB, moverPov, isStudent, beforePov).length > 0) offered = moved.to;
+      } catch { offered = null; }
+      const fresh = t.hangingPieces.filter((h) => h.square !== offered)
+        .filter((h) => !before.has(`${h.piece}${h.square}`)
         && 'nbr'.includes(h.piece.toLowerCase())
         && exchangeStakes(fenAfter, [h.square]) !== null
         && !attackedByMover(h.square));
