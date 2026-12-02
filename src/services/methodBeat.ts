@@ -23,6 +23,7 @@ import { isDecidingMoment } from './nextMoveAdvice';
 import type { ImportanceTier } from './narrationImportance';
 import type { Proof } from './proof';
 import { BLUNDER_CHECK_QUESTION, slipHabit, type SlipRead } from './safetyHabits';
+import { renderConvertHabit } from './teachingSentence';
 
 export interface MethodSignals {
   /** The moment's importance tier, from the one deciding computer. */
@@ -212,11 +213,7 @@ export function methodBeatRead(s: MethodSignals, plyForVariety = 0): { habit: Me
   // recognising the shape IS the lesson.
   if (s.strayTempting && s.aheadCp !== null && s.aheadCp !== undefined && s.aheadCp >= CONVERT_CP
     && habitIsOwed(need, 'convert')) {
-    return claim('convert', pick([
-      'The habit for a won game: simplest wins. Take the material, bring every piece in, and let the flashy line go.',
-      'With this much in hand, do not hunt for the brilliancy. Look for the material-winning move first — mate comes on its own once everything is in.',
-      'Routine for positions like this: pick the move that wins something and keeps it simple. The spectacular try is where won games get thrown away.',
-    ], plyForVariety));
+    return claim('convert', renderConvertHabit(plyForVariety));
   }
 
   // 2 — THE FORCING SCAN. The move that was there was a check or a capture, so

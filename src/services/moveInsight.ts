@@ -856,7 +856,7 @@ function uciOfSan(fen: string, san: string): string | null {
 type RegistryPosedComputer = 'detectLatentFork' | 'detectLatentDanger' | 'detectTradeCreatesPin' | 'detectCentralKingDanger' | 'detectKingExposure' | 'findQueenGrabTraps'
   | 'findTrappedPiece' | 'readConversion' | 'noSafeChecks' | 'kingRace' | 'kingActivityGap' | 'zugzwangIfPassed' | 'mateLine' | 'kingInOpen' | 'seventhRankMate'
   | 'queenlessMate' | 'selfBlock' | 'mateThreatLever' | 'queenKnightNet' | 'lateralRookDefence' | 'kingSiege'
-  | 'keySquaresOn' | 'kpDrawReason' | 'wonEnding' | 'shoulderOn' | 'connectedPassersOn' | 'matingNet' | 'frozenTarget'
+  | 'keySquaresOn' | 'kpDrawReason' | 'wonEnding' | 'shoulderOn' | 'connectedPassersOn' | 'matingNet' | 'lineEnds' | 'frozenTarget'
   | 'pictureLedger';
 
 /** How sharply each posed question is asked, on the heat map's scale. */
@@ -888,6 +888,7 @@ const REGISTRY_POSED_WEIGHT: Record<RegistryPosedComputer, number> = {
   shoulderOn: 60,
   connectedPassersOn: 70,
   matingNet: 90,
+  lineEnds: 88,
   frozenTarget: 60,
   pictureLedger: 65,
 };
@@ -965,7 +966,8 @@ function registryReads(fen: string, me: 'w' | 'b', bestLineUci: readonly string[
     ...((): ReturnType<typeof readBoardAll> => {
       if (!bestLineUci.length) return [];
       const lines = [{ moves: bestLineUci, cp: null, mate: null }];
-      return [...readBoardAll('selfBlock', { fen, lines, student: me }), ...readBoardAll('mateThreatLever', { fen, lines, student: me }), ...readBoardAll('queenKnightNet', { fen, lines, student: me }),
+      return [...readBoardAll('lineEndRead', { fen, student: me, bestUci: bestLineUci, studentCp: null }).filter((f) => f.skill),
+        ...readBoardAll('selfBlock', { fen, lines, student: me }), ...readBoardAll('mateThreatLever', { fen, lines, student: me }), ...readBoardAll('queenKnightNet', { fen, lines, student: me }),
         ...readBoardAll('lateralRookDefence', { fen, lines, student: me })];
     })(),
     // The forced mate the engine's line plays for the student (two moves or

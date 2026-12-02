@@ -77,7 +77,15 @@ describe('computeMoveFacets (David 2026-07-20 — uncapped full-data inventory)'
     expect(race).toMatch(/both sides had a runner/i); // cap()'d at the facet boundary
     expect(race).toMatch(/e5/);
     expect(race).toMatch(/d4/);
-  });
+    // 🔴 AN EXPLICIT BUDGET, because vitest's DEFAULT 5s was never one. This
+    // test builds ONE ply's whole facet inventory through every board computer
+    // review runs, and it had drifted to 4974ms — 26ms of headroom, so the
+    // next computer added to the surface trips it whichever one that is (the
+    // line-end read, 2026-12-02, cost ~120ms and did). The assertion is
+    // untouched; what changes is that the number is now chosen. If this ever
+    // runs over THIS budget, the facet pass is genuinely too slow for a
+    // 34-ply walk and the fix is the surface, not the number.
+  }, 30_000);
 
   it('attributes a non-good OPPONENT move to the opponent, never the student (opera ply-14 bug)', () => {
     // A quiet opponent move (…Qe7) yields no [move] mechanics facet, so [quality]

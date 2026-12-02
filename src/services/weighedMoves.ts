@@ -57,7 +57,8 @@ import { phaseOfFen } from './boardConcepts';
 import { withMover } from '../utils/sideToMove';
 import { replyJob } from './replyJob';
 import { countingOn, easyToMiss } from './temptingHope';
-import { fenAfter, pathWords, renderTry, renderTryReason, renderCountingOnLead, renderEasyToMiss, type TryData } from './teachingSentence';
+import { fenAfter, pathWords, renderTry, renderTryReason, renderCountingOnLead, renderEasyToMiss, renderLineEndClause, type TryData } from './teachingSentence';
+import { lineEndReads } from './lineEnds';
 
 const NAME: Record<string, string> = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
 const VALUE = MATERIAL_VALUE;
@@ -986,6 +987,19 @@ export function standingRefutations(args: {
       ?? (plan ? targetOutcome(args.fen, sans, plan.target, mover, w.other) : null)
       // A piece lost: HOW it is lost is the why, and the material its consequence.
       ?? (lostWords ? ((): string | null => { const t = tryLossMechanism(args.fen, m, read.moves, args.student); if (t) reasonKey = `loss:${t}`; return t; })() : null)
+      // WHAT THE LINE ENDS IN, when it ends in neither material nor mate: a
+      // net round a king, or a siege the line produces (`lineEnds`, the two
+      // board readers asked at the try's end board). His own "if Bxb4, Nd5
+      // leads to a decisive attack" is exactly this shape — a try whose line
+      // loses nothing had no mechanism at all, so it was dropped `no-reason`.
+      // Only where the line wins nothing: a piece lost is the plainer why.
+      ?? (lostWords ? null : ((): string | null => {
+        const le = lineEndReads(args.fen, read.moves, args.student, seatCp(read, mover))[0];
+        if (!le) return null;
+        const clause = renderLineEndClause(le);
+        if (clause) reasonKey = le.key;
+        return clause;
+      })())
       // What changed on the board after the line is a reason only where the
       // line wins nothing: a piece lost is the plainer why.
       ?? (lostWords ? null : ((): string | null => {

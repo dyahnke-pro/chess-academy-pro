@@ -747,6 +747,11 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
             ...readBoardAll('kingSiegeNow', { fen: after, student, studentCp: lines[0] && lines[0].mate === null ? (student === 'w' ? lines[0].cp : -lines[0].cp) : null }).map((f) => ({ f, idea: 'attack-king' as IdeaKind, weight: 58 })),
           ];
           if (lines.length) batch.push(
+            // What the engine's LINE ends in, when its point is neither
+            // material nor mate: a net round a king, or a siege the line
+            // itself produces (`lineEnds`). The board readers above answer
+            // the board in front of the student; this one answers the line.
+            ...readBoardAll('lineEndRead', { fen: after, student, bestUci: lines[0]?.moves ?? [], studentCp: lines[0] && lines[0].mate === null ? (student === 'w' ? lines[0].cp : -lines[0].cp) : null }).map((f) => ({ f, idea: 'attack-king' as IdeaKind, weight: 58 })),
             ...readBoardAll('urgentStrike', { fen: after, lines, student }).map((f) => ({ f, idea: 'tempo' as IdeaKind, weight: 64 })),
             ...readBoardAll('misplacedQueen', { fen: after, lines, student }).map((f) => ({ f, idea: 'route' as IdeaKind, weight: 52 })),
             ...readBoardAll('kingInOpen', { fen: after, lines, student }).map((f) => ({ f, idea: 'attack-king' as IdeaKind, weight: 58 })),

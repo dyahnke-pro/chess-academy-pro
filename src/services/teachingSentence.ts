@@ -20,6 +20,7 @@
  * Pure: chess.js only.
  */
 import { CAPTURE_VALUE } from './pieceValues';
+import { PIECE_NAMES } from '../types/tacticTypes';
 import { Chess, type Square } from 'chess.js';
 import { rotateStem } from '../utils/rotateStem';
 import { andList, orList, countWord } from '../utils/andList';
@@ -1011,4 +1012,86 @@ export function renderBreakHits(owner: 'your' | 'their', square: string): string
 export function renderTally(atk: number, def: number): string {
   const a = `${countWord(atk)} ${atk === 1 ? 'attacks' : 'attack'} it`;
   return def === 0 ? `${a} and nothing guards it` : `${a} and only ${countWord(def)} ${def === 1 ? 'guards' : 'guard'} it`;
+}
+
+/** WHAT A LINE ENDS IN — the net round a king, or the siege the line produces
+ *  (`lineEnds`). Anchored with "After that line": the claim is about a board
+ *  the student is not looking at, so the sentence says so before it says
+ *  anything else (the board-stamp rule's `line` relation → "after …").
+ *
+ *  The MATE is a THREAT, not a move on offer: `matingNet` reads it through
+ *  `mateThreatsAgainst` (the mate the attacker has if handed the move), and at
+ *  the net's board it is usually the DEFENDER's turn — a first wording said
+ *  "and Qb2 mates" on a board where Qb2 was not black's to play, and the
+ *  measure's own board check caught it. The student's own mate is never named
+ *  (theirs to find, the withholding rule). */
+export function renderLineEnd(r: {
+  kind: 'net' | 'siege';
+  mine: boolean;
+  king: string;
+  net?: { by: readonly string[]; pieces: number; flights: number; mate: string };
+  said?: string;
+}): string | null {
+  if (r.kind === 'siege') {
+    return r.said ? `After that line, ${continueSentence(r.said)}` : null;
+  }
+  const n = r.net;
+  if (!n) return null;
+  const king = `${r.mine ? 'their' : 'your'} king on ${r.king}`;
+  const owner = r.mine ? 'your' : 'their';
+  // "the two knights make a mating net" is his own wording for one kind doing
+  // it; several kinds are listed.
+  const kinds = [...new Set(n.by)].map((k) => PIECE_NAMES[k] ?? 'piece');
+  const by = kinds.length === 1
+    ? (n.by.length > 1 ? `${owner} ${countWord(n.by.length)} ${kinds[0]}s` : `${owner} ${kinds[0]}`)
+    : andList(kinds.map((k) => `${owner} ${k}`));
+  const boxed = n.flights === 0
+    ? 'its own pieces box it in'
+    : `${by} ${n.pieces === 1 ? 'covers' : 'cover'} every square it could run to`;
+  const close = r.mine ? 'mate is one move away' : `they threaten ${n.mate}, checkmate`;
+  return `After that line ${king} is in a mating net — ${boxed}, and ${close}.`;
+}
+
+/** THE HABIT FOR A WON GAME (`methodBeat` rule 1c) — the one habit earned by
+ *  the POSITION rather than by an error: with a piece or more in hand and a
+ *  flashy try on the board, the routine is the simple material-winning move.
+ *  Worded here because one renderer writes every teaching sentence; the beat
+ *  chooses WHEN it is said, this chooses the words. `stem` rotates them. */
+export function renderConvertHabit(stem: number): string {
+  return rotateStem([
+    'The habit for a won game: simplest wins. Take the material, bring every piece in, and let the flashy line go.',
+    'With this much in hand, do not hunt for the brilliancy. Look for the material-winning move first — mate comes on its own once everything is in.',
+    'Routine for positions like this: pick the move that wins something and keeps it simple. The spectacular try is where won games get thrown away.',
+  ], stem);
+}
+
+/** THE SAME READ AS ONE CLAUSE — a try's "why" (`weighedMoves`'s mechanism
+ *  chain, where a line that loses nothing material had no mechanism at all and
+ *  the try was dropped as `no-reason`). The full form is three sentences; a why
+ *  is one clause, so the siege is worded from its counts rather than from the
+ *  measured reader's own prose. Reads as "…Bxb4, but it ends with …". */
+export function renderLineEndClause(r: {
+  kind: 'net' | 'siege';
+  mine: boolean;
+  king: string;
+  siege?: { attackers: number; coming: number; defenders: number };
+}): string | null {
+  // The subject is "It" and the clause is a sentence — the try renderer's own
+  // convention (`renderTry` strips the period and joins, and names the try by
+  // replacing a leading "It"). A first version returned a bare lowercase
+  // clause and the result ran straight into it: "…defending it Nxe4 throws
+  // the win." And the OWNERS are said: "three pieces on your king" never says
+  // whose three, which is the ambiguity the we/our ban exists to stop.
+  const kingOwn = r.mine ? 'their' : 'your';
+  const atkOwn = r.mine ? 'your' : 'their';
+  const defOwn = r.mine ? 'theirs' : 'yours';
+  if (r.kind === 'net') return `It ends with ${kingOwn} king on ${r.king} in a mating net.`;
+  const s = r.siege;
+  if (!s) return null;
+  const force = s.attackers + s.coming;
+  const atk = `${countWord(force)} of ${atkOwn} pieces`;
+  const guard = s.defenders === 0
+    ? `nothing of ${defOwn} defending it`
+    : `only ${countWord(s.defenders)} of ${defOwn} defending it`;
+  return `It ends with ${atk} aimed at ${kingOwn} king on ${r.king}, and ${guard}.`;
 }

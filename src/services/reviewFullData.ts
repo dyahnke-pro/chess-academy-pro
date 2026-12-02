@@ -1462,6 +1462,11 @@ export function computeMoveFacets(
       if (ctx.evaluation != null && !isMateEval(ctx.evaluation) && ctx.playedLineUci.length) {
         const lines = [{ moves: ctx.playedLineUci, cp: ctx.evaluation, mate: null }];
         add(readBoardAll('misplacedQueen', { fen: fenAfter, lines, student: studentColorWB })[0]);
+        // What the line the position's own read gives ENDS in, when its point
+        // is neither material nor mate (`lineEnds`): the net, or the siege the
+        // line produces. The mate the move allowed is the verdict's sentence,
+        // so the net is held behind it exactly as the board read above is.
+        if (allowedMateHere === null) add(readBoardAll('lineEndRead', { fen: fenAfter, student: studentColorWB, bestUci: ctx.playedLineUci, studentCp: studentColorWB === 'w' ? ctx.evaluation : -ctx.evaluation })[0]);
         add(readBoardAll('kingInOpen', { fen: fenAfter, lines, student: studentColorWB })[0]);
         add(readBoardAll('kingActivityGap', { fen: fenAfter, lines, student: studentColorWB })[0]);
         add(readBoardAll('leverPasser', { fen: fenAfter, lines, student: studentColorWB })[0]);

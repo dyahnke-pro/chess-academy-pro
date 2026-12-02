@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { NAMES_NO_MOVE } from './studentMoveNaming';
 import { NO_PROOF } from './proof';
-import { LANE_PHASE, laneOutOfPhase } from './learnTurnDoor';
+import { LANE_PHASE, laneOutOfPhase, LEARN_MOMENT_LOCK } from './learnTurnDoor';
 import { decideTurn } from '../test/learnDoorFixtures';
 
 // David's Smith-Morra, after 34.Kf3 (2026-10-19): a knight-and-rook ending.
@@ -72,10 +72,20 @@ describe('a costly move is a verdict turn in every wave (replay 2026-10-19, 8.Bx
   const FEN = 'r1bq2nr/pp2pkbp/2np2p1/8/4P3/2N2N2/PP3PPP/R1BQ1RK1 w - - 0 9';
   it('a plan waits when the move cost three points, whichever lane gave the grade', () => {
     const plan = { lane: 'planArc' as const, namesStudentMove: NAMES_NO_MOVE, proof: NO_PROOF.stated, text: 'So the plan: put a rook on the open c-file.', fen: FEN, squares: ['a1', 'c1'] };
-    expect(decideTurn([plan], '', undefined, null, null, false, { kind: 'late', ply: 15, slipCp: 300, priceSettled: true, price: null, midExchange: null, decision: null }).spoke).not.toContain('planArc');
+    // BOTH STATES OF THE MOMENT LOCK, as `learnMoment.test.ts` holds them: the
+    // hold IS the moment rule (`speaksOnMoment`), and David switched that off
+    // on 2026-12-02 ("remove the lock on narrations so we know it works"). The
+    // commit that flipped it updated three test files and missed this one, so
+    // these two assertions failed for a rule that is deliberately not running.
+    const planOn = (slipCp: number | null): readonly string[] => decideTurn([plan], '', undefined, null, null, false, { kind: 'late', ply: 15, slipCp, priceSettled: true, price: null, midExchange: null, decision: null }).spoke;
+    // The costly turn holds it either way — that is the VERDICT-turn hold,
+    // not the moment rule.
+    expect(planOn(300)).not.toContain('planArc');
     // A calm move says no plan of the student's own (David 2026-11-18: Learn
-    // speaks on an error, a real decision, their new plan or a phase change).
-    expect(decideTurn([plan], '', undefined, null, null, false, { kind: 'late', ply: 15, slipCp: null, priceSettled: true, price: null, midExchange: null, decision: null }).spoke).not.toContain('planArc');
+    // speaks on an error, a real decision, their new plan or a phase change)
+    // — and THAT one is the moment rule, so it holds only while the lock is on.
+    if (LEARN_MOMENT_LOCK) expect(planOn(null)).not.toContain('planArc');
+    else expect(planOn(null)).toContain('planArc');
   });
 });
 
@@ -84,10 +94,14 @@ describe('a warning that costs nothing yet waits behind a costly move (OS-1 repl
   // verdict queued behind it was never heard.
   const notYet = { lane: 'threat' as const, namesStudentMove: NAMES_NO_MOVE, proof: NO_PROOF.stated, text: 'No rush yet — keep an eye on the long diagonal.', fen: MIDDLEGAME, squares: ['a1', 'h8'] };
   it('is held on a verdict turn and said on a calm one', () => {
-    expect(decideTurn([notYet], '', undefined, null, null, false, { kind: 'instant', ply: 43, slipCp: 450, priceSettled: true, price: null, midExchange: null, decision: null }).spoke).not.toContain('threat');
+    // The moment rule again (see above): held only while the lock is on.
+    const threatOn = (slipCp: number | null): readonly string[] => decideTurn([notYet], '', undefined, null, null, false, { kind: 'instant', ply: 43, slipCp, priceSettled: true, price: null, midExchange: null, decision: null }).spoke;
+    // The verdict turn holds it either way; the calm turn is the moment rule.
+    expect(threatOn(450)).not.toContain('threat');
     // …and on a calm move too: their threat is said at the miss, never before
     // the move (David 2026-11-18).
-    expect(decideTurn([notYet], '', undefined, null, null, false, { kind: 'instant', ply: 43, slipCp: null, priceSettled: true, price: null, midExchange: null, decision: null }).spoke).not.toContain('threat');
+    if (LEARN_MOMENT_LOCK) expect(threatOn(null)).not.toContain('threat');
+    else expect(threatOn(null)).toContain('threat');
   });
   it('a danger that costs something now still speaks on the verdict turn', () => {
     const now = { ...notYet, text: 'Watch out — your rook is attacked.', stakes: { points: 5, plies: 1 } };

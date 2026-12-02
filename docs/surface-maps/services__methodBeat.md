@@ -4,7 +4,7 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**582 lines · 21 exports · 27 importers · 13 tests · 1 audits**
+**579 lines · 21 exports · 27 importers · 13 tests · 1 audits**
 
 ## Locked rules that govern this surface
 
@@ -89,7 +89,7 @@
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `liveHabitKey` (function) — 11 call sites
-- `src/services/boardComputers.ts:4919`
+- `src/services/boardComputers.ts:4925`
 - `src/services/learnFundamentalNarration.ts:120`
 - `src/services/methodBeat.live.test.ts:112`
 - `src/services/methodBeat.live.test.ts:119`
@@ -109,7 +109,7 @@
 - `src/services/slipQuestion.test.ts:53`
 
 ### `liveMethodBeat` (function) — 18 call sites
-- `src/services/boardComputers.ts:3157`
+- `src/services/boardComputers.ts:3163`
 - `src/services/looseTrigger.test.ts:18`
 - `src/services/looseTrigger.test.ts:19`
 - `src/services/looseTrigger.test.ts:20`

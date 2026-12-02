@@ -4,7 +4,7 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**1733 lines · 12 exports · 25 importers · 35 tests · 0 audits**
+**1738 lines · 12 exports · 25 importers · 35 tests · 0 audits**
 
 ## Locked rules that govern this surface
 
@@ -73,36 +73,36 @@
 - `src/services/reviewFullData.test.ts:18`
 - `src/services/reviewFullData.test.ts:22`
 - `src/services/reviewFullData.test.ts:58`
-- `src/services/reviewFullData.test.ts:87`
-- `src/services/reviewFullData.test.ts:102`
-- `src/services/reviewFullData.test.ts:119`
-- `src/services/reviewFullData.test.ts:130`
-- `src/services/reviewFullData.test.ts:141`
-- `src/services/reviewFullData.test.ts:159`
-- `src/services/reviewFullData.test.ts:188`
-- `src/services/reviewFullData.test.ts:217`
-- `src/services/reviewFullData.test.ts:231`
-- `src/services/reviewFullData.test.ts:252`
-- `src/services/reviewFullData.test.ts:280`
-- `src/services/reviewFullData.test.ts:308`
-- `src/services/reviewFullData.test.ts:345`
-- `src/services/reviewFullData.test.ts:367`
-- `src/services/reviewFullData.test.ts:389`
-- `src/services/reviewFullData.test.ts:414`
-- `src/services/reviewFullData.test.ts:431`
-- `src/services/reviewFullData.test.ts:448`
-- `src/services/reviewFullData.test.ts:467`
-- `src/services/reviewFullData.test.ts:484`
-- `src/services/reviewFullData.test.ts:515`
-- `src/services/reviewFullData.test.ts:536`
-- `src/services/reviewFullData.test.ts:546`
-- `src/services/reviewFullData.test.ts:561`
-- `src/services/reviewFullData.test.ts:585`
-- `src/services/reviewFullData.test.ts:610`
-- `src/services/reviewFullData.test.ts:631`
-- `src/services/reviewFullData.test.ts:647`
-- `src/services/reviewFullData.test.ts:724`
-- `src/services/reviewFullData.test.ts:749`
+- `src/services/reviewFullData.test.ts:95`
+- `src/services/reviewFullData.test.ts:110`
+- `src/services/reviewFullData.test.ts:127`
+- `src/services/reviewFullData.test.ts:138`
+- `src/services/reviewFullData.test.ts:149`
+- `src/services/reviewFullData.test.ts:167`
+- `src/services/reviewFullData.test.ts:196`
+- `src/services/reviewFullData.test.ts:225`
+- `src/services/reviewFullData.test.ts:239`
+- `src/services/reviewFullData.test.ts:260`
+- `src/services/reviewFullData.test.ts:288`
+- `src/services/reviewFullData.test.ts:316`
+- `src/services/reviewFullData.test.ts:353`
+- `src/services/reviewFullData.test.ts:375`
+- `src/services/reviewFullData.test.ts:397`
+- `src/services/reviewFullData.test.ts:422`
+- `src/services/reviewFullData.test.ts:439`
+- `src/services/reviewFullData.test.ts:456`
+- `src/services/reviewFullData.test.ts:475`
+- `src/services/reviewFullData.test.ts:492`
+- `src/services/reviewFullData.test.ts:523`
+- `src/services/reviewFullData.test.ts:544`
+- `src/services/reviewFullData.test.ts:554`
+- `src/services/reviewFullData.test.ts:569`
+- `src/services/reviewFullData.test.ts:593`
+- `src/services/reviewFullData.test.ts:618`
+- `src/services/reviewFullData.test.ts:639`
+- `src/services/reviewFullData.test.ts:655`
+- `src/services/reviewFullData.test.ts:732`
+- `src/services/reviewFullData.test.ts:757`
 - `src/services/reviewOneLoosePiece.test.ts:14`
 - `src/services/reviewOwedComputers.test.ts:15`
 - `src/services/reviewOwedComputers.test.ts:72`
@@ -131,12 +131,12 @@
 - `src/services/reviewVerdictSentence.test.ts:30`
 
 ### `positionalVerdictLine` (re-export) — 3 call sites
-- `src/services/boardComputers.ts:2076`
+- `src/services/boardComputers.ts:2082`
 - `src/services/coachFeatureService.ts:3085`
 - `src/services/reviewPositionalAssessment.ts:380`
 
 ### `correctionAgainstHeard` (re-export) — 6 call sites
-- `src/services/boardComputers.ts:2174`
+- `src/services/boardComputers.ts:2180`
 - `src/services/heardCorrection.ts:13`
 - `src/services/reviewHeardCorrection.test.ts:7`
 - `src/services/reviewHeardCorrection.test.ts:12`
@@ -144,21 +144,21 @@
 - `src/services/reviewHeardCorrection.test.ts:18`
 
 ### `seatMoveSubject` (re-export) — 4 call sites
-- `src/services/boardComputers.ts:2089`
+- `src/services/boardComputers.ts:2095`
 - `src/services/pvPlayback.ts:1038`
 - `src/services/reviewVerdictSentence.test.ts:15`
 - `src/test/captureSaidOnce.gate.test.ts:207`
 
 ### `describeMoveInfluence` (re-export) — 11 call sites
-- `src/services/boardComputers.ts:2158`
+- `src/services/boardComputers.ts:2164`
 - `src/services/moveInfluence.ts:23`
-- `src/services/reviewFullData.test.ts:671`
-- `src/services/reviewFullData.test.ts:676`
-- `src/services/reviewFullData.test.ts:688`
-- `src/services/reviewFullData.test.ts:699`
-- `src/services/reviewFullData.test.ts:711`
-- `src/services/reviewFullData.test.ts:770`
-- `src/services/reviewFullData.test.ts:771`
+- `src/services/reviewFullData.test.ts:679`
+- `src/services/reviewFullData.test.ts:684`
+- `src/services/reviewFullData.test.ts:696`
+- `src/services/reviewFullData.test.ts:707`
+- `src/services/reviewFullData.test.ts:719`
+- `src/services/reviewFullData.test.ts:778`
+- `src/services/reviewFullData.test.ts:779`
 - `src/services/reviewNarrationFidelity.test.ts:48`
 - `src/services/reviewNarrationFidelity.test.ts:60`
 
@@ -167,9 +167,9 @@
 
 ### `studentAnswer` (re-export) — 6 call sites
 - `src/services/playCommentary.ts:976`
-- `src/services/reviewFullData.test.ts:501`
-- `src/services/reviewFullData.test.ts:506`
-- `src/services/reviewFullData.test.ts:507`
+- `src/services/reviewFullData.test.ts:509`
+- `src/services/reviewFullData.test.ts:514`
+- `src/services/reviewFullData.test.ts:515`
 - `src/services/slipAnswer.test.ts:16`
 - `src/services/slipAnswer.test.ts:17`
 

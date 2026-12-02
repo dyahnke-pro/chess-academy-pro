@@ -131,6 +131,7 @@ import { seventhRankMate } from './seventhRankMate';
 import { pieceTempo } from './pieceTempo';
 import { kingBoxMove } from './kingBox';
 import { matingNet } from './matingNet';
+import { lineEndReads } from './lineEnds';
 import { frozenTarget } from './frozenTarget';
 import { pictureLedger, pictureCounterplay, pictureTarget, ledgerKey, ledgerText, ledgerSquares, counterplayText, targetText, moveAnswersTarget, planTargetText, moveWorksOnPlan } from './pictureLedger';
 import { centreDuo } from './centreDuo';
@@ -309,7 +310,7 @@ import { countWarning } from './countMethod';
 import { oppositeWingsRace } from './planRace';
 // THE ONE FACT SET'S READS (the basket, 2026-11-19).
 import { moveIdeaFact, moveLead, moveGerund, moveSeat, closeSentence, placedAs, castlePrepClaim, linePlays, followPvOf, orderMatters, horizonSaid, replyAnswers, boardTeacherThought, deepThought, FACT_SET_SURFACES, JOB_WEIGHT, STOCK_PHRASE, onlyMove, type MoveWords, type FactSetMultiKind } from './thoughtReads';
-import { renderMustDefend, renderMustDefendHit, renderNewThreat } from './teachingSentence';
+import { renderMustDefend, renderMustDefendHit, renderNewThreat, renderLineEnd } from './teachingSentence';
 import type { PhraseMemory } from '../utils/phraseMemory';
 import { sayIdea } from '../utils/phraseMemory';
 import type { FollowLines } from './exchangeLedger';
@@ -1339,6 +1340,11 @@ export interface BoardContexts {
    *  read): both kings, the student's own first. `studentCp`: the engine's
    *  score for the student on this board, or null with no read. */
   kingSiegeNow: { fen: string; student: Color; studentCp: number | null };
+  /** WHAT THE ENGINE'S LINE ENDS IN WHEN IT ENDS IN NEITHER MATERIAL NOR MATE
+   *  (`lineEnds`): a mating net round a king, or a king under siege that the
+   *  line itself produces. `bestUci` — the line from `fen`; `studentCp` — the
+   *  engine's score for the student there (the line's end is what it scores). */
+  lineEndRead: { fen: string; student: Color; bestUci: readonly string[]; studentCp: number | null };
   /** Kings and pawns: the other side would be in zugzwang if it had the move. */
   zugzwangIfPassed: { fen: string; student: Color };
   /** The pawn lever in the engine's line that makes a passed pawn. */
@@ -7509,6 +7515,47 @@ export const BOARD_COMPUTERS = {
       learn: { wired: 'services/boardReadFacts.ts' }, play: { wired: 'services/boardReadFacts.ts' }, review: { wired: 'services/boardReadFacts.ts' },
       lesson: { wired: 'services/boardReadFacts.ts' }, tactics: { wired: 'services/boardReadFacts.ts' },
       chat: CHAT_VIA_THOUGHT, think: THINK,
+      weaknesses: { wired: 'services/moveInsight.ts' },
+    },
+  },
+  // "Rc2, Rb1+, Nxb1 and the two knights make a mating net" / "if Bxb4, Nd5
+  // leads to a decisive attack" (his own speedrun, 2026-12-02). A line whose
+  // point is a NET or a winning ATTACK carried no voice: `moverLineProof` plays
+  // a line out only when its ledger nets material or it mates, so his two most
+  // common line shapes were silent. The board readers (`matingNet`,
+  // `kingSiege`) already answer both questions and were only ever asked about
+  // the board in front of the student; this asks them at the line's END. The
+  // fact is stamped with THAT board, which is where it is graded; the board
+  // half is the proof's line, never squares from another position.
+  lineEndRead: {
+    read: ({ fen, student, bestUci, studentCp }, fact) => safe(() => {
+      if (bestUci.length === 0) return null;
+      // The line's eval from the seat that moves first in it — the engine's
+      // score for this board IS the score of its own best line's end.
+      const leader = sideToMove(fen);
+      const endCp = studentCp === null ? null : leader === student ? studentCp : -studentCp;
+      const reads = lineEndReads(fen, bestUci, student, endCp);
+      const out: CoachFact[] = [];
+      for (const r of reads) {
+        const text = renderLineEnd(r);
+        if (!text) continue;
+        out.push(fact({
+          key: r.key, claims: [r.key], text, proof: r.proof, squares: [], stakes: null,
+          seat: r.mine ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD,
+          fen: r.endFen, altFen: fen,
+          ...(r.proof.line ? { lines: [r.proof.line] } : {}),
+          skill: r.mine ? 'missed-your-mate' : 'weakened-king-safety',
+        }));
+      }
+      return out.length ? out : null;
+    }),
+    computer: 'lineEnds',
+    kind: 'king-read',
+    phase: ANY,
+    surfaces: {
+      lesson: { wired: 'services/moveThoughtFacts.ts' }, review: REVIEW, play: PLAY_READ, chat: CHAT_VIA_THOUGHT, think: THINK,
+      learn: LEARN_VIA_THOUGHT,
+      tactics: TACTICS_READ,
       weaknesses: { wired: 'services/moveInsight.ts' },
     },
   },

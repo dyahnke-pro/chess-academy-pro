@@ -355,6 +355,7 @@ export const PICTURE_ROLE: Record<ComputerName, PictureRole> = {
   mateThreatLever: 'threat',
   queenlessMate: 'threat',
   matingNet: 'threat',
+  lineEnds: 'threat',
   frozenTarget: 'weakness',
   // The P3 conclusions (pictureLedger.ts) take the role of what they conclude;
   // they are computed from the picture and never read back into it

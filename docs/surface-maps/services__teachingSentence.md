@@ -4,7 +4,7 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**1015 lines · 73 exports · 34 importers · 8 tests · 35 audits**
+**1098 lines · 76 exports · 37 importers · 10 tests · 35 audits**
 
 ## Locked rules that govern this surface
 
@@ -36,7 +36,10 @@
 - `src/services/futures.ts`
 - `src/services/groundedAnswer.ts`
 - `src/services/latentDanger.ts`
+- `src/services/lineEnds.measure.test.ts`
+- `src/services/lineEnds.test.ts`
 - `src/services/mateThreatLever.ts`
+- `src/services/methodBeat.ts`
 - `src/services/moveThreat.ts`
 - `src/services/pictureLedger.ts`
 - `src/services/pictureVerdict.ts`
@@ -427,8 +430,8 @@
 - `src/services/threeFacts.test.ts:146`
 - `src/services/walk3.test.ts:13`
 - `src/services/walk3.test.ts:18`
-- `src/services/weighedMoves.ts:565`
-- `src/services/weighedMoves.ts:1027`
+- `src/services/weighedMoves.ts:566`
+- `src/services/weighedMoves.ts:1041`
 - `src/utils/legalMoveFor.test.ts:13`
 - `src/utils/legalMoveFor.test.ts:16`
 - `src/utils/legalMoveFor.test.ts:24`
@@ -455,106 +458,106 @@
 - `src/missions/checks/wrongRookPawn.test.ts:251`
 - `src/missions/scorers/steer.test.ts:8`
 - `src/missions/scorers/steer.test.ts:15`
-- `src/services/boardComputers.ts:1608`
-- `src/services/boardComputers.ts:1655`
-- `src/services/boardComputers.ts:1822`
-- `src/services/boardComputers.ts:2187`
-- `src/services/boardComputers.ts:2440`
-- `src/services/boardComputers.ts:2485`
-- `src/services/boardComputers.ts:2562`
-- `src/services/boardComputers.ts:2603`
-- `src/services/boardComputers.ts:2632`
-- `src/services/boardComputers.ts:2660`
-- `src/services/boardComputers.ts:2723`
-- `src/services/boardComputers.ts:2821`
-- `src/services/boardComputers.ts:3054`
-- `src/services/boardComputers.ts:3232`
-- `src/services/boardComputers.ts:3337`
-- `src/services/boardComputers.ts:3357`
-- `src/services/boardComputers.ts:3374`
-- `src/services/boardComputers.ts:3389`
-- `src/services/boardComputers.ts:3636`
-- `src/services/boardComputers.ts:3653`
-- `src/services/boardComputers.ts:3675`
-- `src/services/boardComputers.ts:3836`
-- `src/services/boardComputers.ts:3859`
-- `src/services/boardComputers.ts:3883`
-- `src/services/boardComputers.ts:3922`
-- `src/services/boardComputers.ts:3944`
-- `src/services/boardComputers.ts:3976`
-- `src/services/boardComputers.ts:4007`
-- `src/services/boardComputers.ts:4025`
-- `src/services/boardComputers.ts:4057`
-- `src/services/boardComputers.ts:4085`
-- `src/services/boardComputers.ts:4173`
-- `src/services/boardComputers.ts:4205`
-- `src/services/boardComputers.ts:4229`
-- `src/services/boardComputers.ts:4252`
-- `src/services/boardComputers.ts:4272`
-- `src/services/boardComputers.ts:4297`
-- `src/services/boardComputers.ts:4326`
-- `src/services/boardComputers.ts:4351`
-- `src/services/boardComputers.ts:4377`
-- `src/services/boardComputers.ts:4399`
-- `src/services/boardComputers.ts:4812`
-- `src/services/boardComputers.ts:4835`
-- `src/services/boardComputers.ts:4854`
-- `src/services/boardComputers.ts:4867`
-- `src/services/boardComputers.ts:4883`
-- `src/services/boardComputers.ts:4899`
-- `src/services/boardComputers.ts:4922`
-- `src/services/boardComputers.ts:4934`
-- `src/services/boardComputers.ts:4947`
-- `src/services/boardComputers.ts:4962`
-- `src/services/boardComputers.ts:4972`
-- `src/services/boardComputers.ts:4989`
-- `src/services/boardComputers.ts:5005`
-- `src/services/boardComputers.ts:5026`
-- `src/services/boardComputers.ts:5047`
-- `src/services/boardComputers.ts:5063`
-- `src/services/boardComputers.ts:5075`
-- `src/services/boardComputers.ts:5097`
-- `src/services/boardComputers.ts:5121`
-- `src/services/boardComputers.ts:5245`
-- `src/services/boardComputers.ts:5308`
-- `src/services/boardComputers.ts:5466`
-- `src/services/boardComputers.ts:5543`
-- `src/services/boardComputers.ts:5867`
-- `src/services/boardComputers.ts:6009`
-- `src/services/boardComputers.ts:6028`
-- `src/services/boardComputers.ts:6047`
-- `src/services/boardComputers.ts:6098`
-- `src/services/boardComputers.ts:6244`
-- `src/services/boardComputers.ts:6267`
-- `src/services/boardComputers.ts:6349`
-- `src/services/boardComputers.ts:6459`
-- `src/services/boardComputers.ts:6506`
-- `src/services/boardComputers.ts:6583`
-- `src/services/boardComputers.ts:6605`
-- `src/services/boardComputers.ts:6625`
-- `src/services/boardComputers.ts:6721`
-- `src/services/boardComputers.ts:6745`
-- `src/services/boardComputers.ts:6770`
-- `src/services/boardComputers.ts:6824`
-- `src/services/boardComputers.ts:6845`
-- `src/services/boardComputers.ts:6866`
-- `src/services/boardComputers.ts:6884`
-- `src/services/boardComputers.ts:6907`
-- `src/services/boardComputers.ts:6931`
-- `src/services/boardComputers.ts:6960`
-- `src/services/boardComputers.ts:6986`
-- `src/services/boardComputers.ts:7002`
-- `src/services/boardComputers.ts:7019`
-- `src/services/boardComputers.ts:7037`
-- `src/services/boardComputers.ts:7060`
-- `src/services/boardComputers.ts:7084`
-- `src/services/boardComputers.ts:7112`
-- `src/services/boardComputers.ts:7130`
-- `src/services/boardComputers.ts:7312`
-- `src/services/boardComputers.ts:7334`
-- `src/services/boardComputers.ts:7354`
-- `src/services/boardComputers.ts:7374`
-- `src/services/boardComputers.ts:7897`
+- `src/services/boardComputers.ts:1614`
+- `src/services/boardComputers.ts:1661`
+- `src/services/boardComputers.ts:1828`
+- `src/services/boardComputers.ts:2193`
+- `src/services/boardComputers.ts:2446`
+- `src/services/boardComputers.ts:2491`
+- `src/services/boardComputers.ts:2568`
+- `src/services/boardComputers.ts:2609`
+- `src/services/boardComputers.ts:2638`
+- `src/services/boardComputers.ts:2666`
+- `src/services/boardComputers.ts:2729`
+- `src/services/boardComputers.ts:2827`
+- `src/services/boardComputers.ts:3060`
+- `src/services/boardComputers.ts:3238`
+- `src/services/boardComputers.ts:3343`
+- `src/services/boardComputers.ts:3363`
+- `src/services/boardComputers.ts:3380`
+- `src/services/boardComputers.ts:3395`
+- `src/services/boardComputers.ts:3642`
+- `src/services/boardComputers.ts:3659`
+- `src/services/boardComputers.ts:3681`
+- `src/services/boardComputers.ts:3842`
+- `src/services/boardComputers.ts:3865`
+- `src/services/boardComputers.ts:3889`
+- `src/services/boardComputers.ts:3928`
+- `src/services/boardComputers.ts:3950`
+- `src/services/boardComputers.ts:3982`
+- `src/services/boardComputers.ts:4013`
+- `src/services/boardComputers.ts:4031`
+- `src/services/boardComputers.ts:4063`
+- `src/services/boardComputers.ts:4091`
+- `src/services/boardComputers.ts:4179`
+- `src/services/boardComputers.ts:4211`
+- `src/services/boardComputers.ts:4235`
+- `src/services/boardComputers.ts:4258`
+- `src/services/boardComputers.ts:4278`
+- `src/services/boardComputers.ts:4303`
+- `src/services/boardComputers.ts:4332`
+- `src/services/boardComputers.ts:4357`
+- `src/services/boardComputers.ts:4383`
+- `src/services/boardComputers.ts:4405`
+- `src/services/boardComputers.ts:4818`
+- `src/services/boardComputers.ts:4841`
+- `src/services/boardComputers.ts:4860`
+- `src/services/boardComputers.ts:4873`
+- `src/services/boardComputers.ts:4889`
+- `src/services/boardComputers.ts:4905`
+- `src/services/boardComputers.ts:4928`
+- `src/services/boardComputers.ts:4940`
+- `src/services/boardComputers.ts:4953`
+- `src/services/boardComputers.ts:4968`
+- `src/services/boardComputers.ts:4978`
+- `src/services/boardComputers.ts:4995`
+- `src/services/boardComputers.ts:5011`
+- `src/services/boardComputers.ts:5032`
+- `src/services/boardComputers.ts:5053`
+- `src/services/boardComputers.ts:5069`
+- `src/services/boardComputers.ts:5081`
+- `src/services/boardComputers.ts:5103`
+- `src/services/boardComputers.ts:5127`
+- `src/services/boardComputers.ts:5251`
+- `src/services/boardComputers.ts:5314`
+- `src/services/boardComputers.ts:5472`
+- `src/services/boardComputers.ts:5549`
+- `src/services/boardComputers.ts:5873`
+- `src/services/boardComputers.ts:6015`
+- `src/services/boardComputers.ts:6034`
+- `src/services/boardComputers.ts:6053`
+- `src/services/boardComputers.ts:6104`
+- `src/services/boardComputers.ts:6250`
+- `src/services/boardComputers.ts:6273`
+- `src/services/boardComputers.ts:6355`
+- `src/services/boardComputers.ts:6465`
+- `src/services/boardComputers.ts:6512`
+- `src/services/boardComputers.ts:6589`
+- `src/services/boardComputers.ts:6611`
+- `src/services/boardComputers.ts:6631`
+- `src/services/boardComputers.ts:6727`
+- `src/services/boardComputers.ts:6751`
+- `src/services/boardComputers.ts:6776`
+- `src/services/boardComputers.ts:6830`
+- `src/services/boardComputers.ts:6851`
+- `src/services/boardComputers.ts:6872`
+- `src/services/boardComputers.ts:6890`
+- `src/services/boardComputers.ts:6913`
+- `src/services/boardComputers.ts:6937`
+- `src/services/boardComputers.ts:6966`
+- `src/services/boardComputers.ts:6992`
+- `src/services/boardComputers.ts:7008`
+- `src/services/boardComputers.ts:7025`
+- `src/services/boardComputers.ts:7043`
+- `src/services/boardComputers.ts:7066`
+- `src/services/boardComputers.ts:7090`
+- `src/services/boardComputers.ts:7118`
+- `src/services/boardComputers.ts:7136`
+- `src/services/boardComputers.ts:7318`
+- `src/services/boardComputers.ts:7340`
+- `src/services/boardComputers.ts:7360`
+- `src/services/boardComputers.ts:7380`
+- `src/services/boardComputers.ts:7944`
 - `src/services/boardReadFacts.ts:134`
 - `src/services/movePurposeEngine.tempting.test.ts:22`
 - `src/services/openingRoads.ts:39`
@@ -593,7 +596,7 @@
 - `src/services/teachingSentence.test.ts:17`
 
 ### `pathWords` (function) — 1 call site
-- `src/services/weighedMoves.ts:1027`
+- `src/services/weighedMoves.ts:1041`
 
 ### `Rendered` (interface) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
@@ -606,12 +609,12 @@
 - `src/services/teachingSentence.test.ts:26`
 - `src/services/teachingSentence.test.ts:32`
 - `src/services/teachingSentence.test.ts:33`
-- `src/services/weighedMoves.ts:1034`
+- `src/services/weighedMoves.ts:1048`
 
 ### `renderTry` (function) — 3 call sites
 - `src/services/teachingSentence.test.ts:40`
 - `src/services/teachingSentence.test.ts:44`
-- `src/services/weighedMoves.ts:1032`
+- `src/services/weighedMoves.ts:1046`
 
 ### `renderTryGroup` (function) — 1 call site
 - `src/services/boardReadFacts.ts:344`
@@ -668,16 +671,16 @@
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `renderNewThreat` (function) — 1 call site
-- `src/services/boardComputers.ts:6116`
+- `src/services/boardComputers.ts:6122`
 
 ### `MustDefendData` (interface) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `renderMustDefendHit` (function) — 1 call site
-- `src/services/boardComputers.ts:3138`
+- `src/services/boardComputers.ts:3144`
 
 ### `renderMustDefend` (function) — 1 call site
-- `src/services/boardComputers.ts:3134`
+- `src/services/boardComputers.ts:3140`
 
 ### `ThreatAnswerData` (type) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
@@ -787,17 +790,17 @@
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `renderTryLoss` (function) — 4 call sites
-- `src/services/weighedMoves.ts:809`
-- `src/services/weighedMoves.ts:813`
+- `src/services/weighedMoves.ts:810`
 - `src/services/weighedMoves.ts:814`
-- `src/services/weighedMoves.ts:832`
+- `src/services/weighedMoves.ts:815`
+- `src/services/weighedMoves.ts:833`
 
 ### `renderCountingOnLead` (function) — 1 call site
-- `src/services/weighedMoves.ts:548`
+- `src/services/weighedMoves.ts:549`
 
 ### `renderEasyToMiss` (function) — 2 call sites
 - `src/services/temptingHope.test.ts:31`
-- `src/services/weighedMoves.ts:567`
+- `src/services/weighedMoves.ts:568`
 
 ### `renderAimWhy` (function) — 1 call site
 - `src/services/planSteps.ts:465`
@@ -825,10 +828,27 @@
 - `src/services/reviewTeachingPoints.ts:125`
 - `src/services/reviewTeachingPoints.ts:150`
 
+### `renderLineEnd` (function) — 5 call sites
+- `src/services/boardComputers.ts:7540`
+- `src/services/lineEnds.measure.test.ts:61`
+- `src/services/lineEnds.test.ts:39`
+- `src/services/lineEnds.test.ts:54`
+- `src/services/lineEnds.test.ts:81`
+
+### `renderConvertHabit` (function) — 1 call site
+- `src/services/methodBeat.ts:216`
+
+### `renderLineEndClause` (function) — 3 call sites
+- `src/services/lineEnds.test.ts:125`
+- `src/services/lineEnds.test.ts:130`
+- `src/services/weighedMoves.ts:999`
+
 ## Tests
 
 - `src/services/askedLineDeparture.test.ts`
 - `src/services/butLineWhy.test.ts`
+- `src/services/lineEnds.measure.test.ts`
+- `src/services/lineEnds.test.ts`
 - `src/services/planOfTheBoard.test.ts`
 - `src/services/readDecider.picture.test.ts`
 - `src/services/readDecider.speaks.test.ts`

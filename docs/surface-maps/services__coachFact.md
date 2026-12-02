@@ -4,7 +4,7 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**696 lines · 16 exports · 55 importers · 24 tests · 0 audits**
+**697 lines · 16 exports · 55 importers · 24 tests · 0 audits**
 
 ## Locked rules that govern this surface
 
@@ -13,7 +13,7 @@
 - **G4.5.15 ONE DECIDING COMPUTER — `coachDecider.decide()` is the only door (David 2026-09-16: "I want one unified deciding computer. Merge them if possible").** (CLAUDE.md:1565) — names `coachFact`
 - **🔒🔒 THE WHY STANDARD — FOUR MEASURES, NOT ONE NUMBER (David 2026-10-14: "Do we need 90%?" → "I like both plans")** (CLAUDE.md:2862) — names `FACT_GROUP`
 - **🔒🔒 LEARN NAMES NO MOVE UNASKED — ITS WHY IS SAID, THE MOVE WAITS FOR THE ASK (David 2026-10-10: "I do not want the better move stated in learn free play unless the user asks for it" → "Unify"; carve-out 3 2026-10-20: the better move once it is past).** (CLAUDE.md:6015) — names `HeldForm`
-- **The standard post-deploy ritual** (CLAUDE.md:7053) — names `coachFact`
+- **The standard post-deploy ritual** (CLAUDE.md:7094) — names `coachFact`
 
 ## Who calls in
 
@@ -95,33 +95,33 @@
 
 ### `isCoachFactKind` (function) — 2 call sites
 - `src/services/coachMoment.measure.test.ts:43`
-- `src/services/learnTurnDoor.ts:793`
+- `src/services/learnTurnDoor.ts:810`
 
 ### `stepOf` (function) — 17 call sites
 - `src/services/boardComputers.test.ts:81`
 - `src/services/coachFact.test.ts:90`
 - `src/services/coachFact.test.ts:91`
-- `src/services/coachFeatureService.ts:2756`
-- `src/services/coachFeatureService.ts:3385`
+- `src/services/coachFeatureService.ts:2762`
+- `src/services/coachFeatureService.ts:3412`
 - `src/services/learnTurnDoor.ts:346`
-- `src/services/learnTurnDoor.ts:1086`
-- `src/services/learnTurnDoor.ts:1147`
-- `src/services/learnTurnDoor.ts:1170`
-- `src/services/learnTurnDoor.ts:1174`
-- `src/services/learnTurnDoor.ts:1228`
-- `src/services/learnTurnDoor.ts:1261`
-- `src/services/learnTurnDoor.ts:1422`
-- `src/services/learnTurnDoor.ts:1446`
-- `src/services/learnTurnDoor.ts:1504`
-- `src/services/pictureVerdict.ts:176`
-- `src/services/pictureVerdict.ts:445`
+- `src/services/learnTurnDoor.ts:1103`
+- `src/services/learnTurnDoor.ts:1164`
+- `src/services/learnTurnDoor.ts:1187`
+- `src/services/learnTurnDoor.ts:1191`
+- `src/services/learnTurnDoor.ts:1245`
+- `src/services/learnTurnDoor.ts:1278`
+- `src/services/learnTurnDoor.ts:1439`
+- `src/services/learnTurnDoor.ts:1467`
+- `src/services/learnTurnDoor.ts:1525`
+- `src/services/pictureVerdict.ts:180`
+- `src/services/pictureVerdict.ts:451`
 
 ### `placeFact` (function) — 15 call sites
-- `src/services/boardComputers.ts:3284`
-- `src/services/boardComputers.ts:8152`
-- `src/services/learnTurnDoor.ts:809`
-- `src/services/moveThoughtFacts.ts:1309`
-- `src/services/moveThoughtFacts.ts:1326`
+- `src/services/boardComputers.ts:3300`
+- `src/services/boardComputers.ts:8218`
+- `src/services/learnTurnDoor.ts:826`
+- `src/services/moveThoughtFacts.ts:1314`
+- `src/services/moveThoughtFacts.ts:1331`
 - `src/services/openingStory.ts:422`
 - `src/services/positionFacts.ts:499`
 - `src/services/reviewFacet.ts:85`
@@ -134,14 +134,14 @@
 - `src/test/doorFact.ts:22`
 
 ### `stakesOf` (function) — 14 call sites
-- `src/services/boardComputers.ts:3285`
-- `src/services/boardComputers.ts:8152`
+- `src/services/boardComputers.ts:3301`
+- `src/services/boardComputers.ts:8218`
 - `src/services/coachFact.test.ts:116`
 - `src/services/coachFact.test.ts:122`
 - `src/services/coachFact.test.ts:123`
-- `src/services/learnTurnDoor.ts:810`
-- `src/services/moveThoughtFacts.ts:1310`
-- `src/services/moveThoughtFacts.ts:1327`
+- `src/services/learnTurnDoor.ts:827`
+- `src/services/moveThoughtFacts.ts:1315`
+- `src/services/moveThoughtFacts.ts:1332`
 - `src/services/openingStory.ts:423`
 - `src/services/positionFacts.ts:507`
 - `src/services/reviewFacet.ts:96`
