@@ -110,7 +110,19 @@ it.runIf(RUN)('the review walk, ply by ply, on his game', () => {
       bestMoveEval: top ? evalOf(top) : undefined,
       // The engine's lines after the best move and after the move played, so
       // the line step and the punishment have something to play out.
-      pv: { afterBest: (top?.pv ?? []).slice(1), afterPlayed: next ? (next[0]?.pv ?? []) : [] },
+      // 🔴 AND THE THIRD INSTRUMENT GAP: no SECOND READ, so `lineTrust` could
+      // only ever name a line two moves deep and Review never played one out
+      // to its point ("Review says 20% of his lines"). A record analysed since
+      // 2026-10-28 carries `earlierBest`/`earlierPlayed` — each line's own
+      // search two depths shallower — and the bench reads keep exactly that,
+      // so they are handed over too.
+      pv: {
+        afterBest: (top?.pv ?? []).slice(1),
+        afterPlayed: next ? (next[0]?.pv ?? []) : [],
+        depth: 14,
+        ...(top?.earlier?.length ? { earlierBest: top.earlier } : {}),
+        ...(next?.[0]?.earlier?.length ? { earlierPlayed: next[0].earlier } : {}),
+      },
       ...(weighed ? { weighed } : {}),
       fenAfter: board.fen(),
       ...(i === 0 ? { fenBefore: p.fenBefore } : {}),
