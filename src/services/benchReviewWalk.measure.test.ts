@@ -102,7 +102,14 @@ it.runIf(RUN)('the review walk, ply by ply, on his game', () => {
       : undefined;
     return {
       ply: p.ply, san: mv.san, isCoachMove: false, classification: null,
-      evaluation: top ? evalOf(top) : null,
+      // 🔴 THE FIFTH INSTRUMENT GAP (2026-12-02): both of these were the SAME
+      // read — the board BEFORE the move — so every eval-derived fact in the
+      // walk saw a swing of exactly zero. The standing's band could never
+      // change (`statusBand` returns '' when it does not), the eval-swing
+      // facet could never fire, and "Review never says the standing" read as
+      // a product gap. `evaluation` is the board AFTER the move, which is the
+      // NEXT ply's own read; `preMoveEval` is this ply's.
+      evaluation: next?.[0] ? evalOf(next[0]) : (top ? evalOf(top) : null),
       preMoveEval: top ? evalOf(top) : null,
       bestMove: top?.uci ?? null,
       bestMoveEval: top ? evalOf(top) : undefined,

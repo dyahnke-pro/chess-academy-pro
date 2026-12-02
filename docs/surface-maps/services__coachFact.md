@@ -117,8 +117,8 @@
 - `src/services/pictureVerdict.ts:451`
 
 ### `placeFact` (function) — 15 call sites
-- `src/services/boardComputers.ts:3300`
-- `src/services/boardComputers.ts:8218`
+- `src/services/boardComputers.ts:3312`
+- `src/services/boardComputers.ts:8230`
 - `src/services/learnTurnDoor.ts:826`
 - `src/services/moveThoughtFacts.ts:1314`
 - `src/services/moveThoughtFacts.ts:1331`
@@ -134,8 +134,8 @@
 - `src/test/doorFact.ts:22`
 
 ### `stakesOf` (function) — 14 call sites
-- `src/services/boardComputers.ts:3301`
-- `src/services/boardComputers.ts:8218`
+- `src/services/boardComputers.ts:3313`
+- `src/services/boardComputers.ts:8230`
 - `src/services/coachFact.test.ts:116`
 - `src/services/coachFact.test.ts:122`
 - `src/services/coachFact.test.ts:123`

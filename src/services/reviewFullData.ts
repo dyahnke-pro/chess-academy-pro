@@ -1455,6 +1455,21 @@ export function computeMoveFacets(
       // The mate the move allowed is the verdict's own sentence; the net
       // around the same king would say it a second time.
       if (allowedMateHere === null) add(readBoardAll('matingNet', { fen: fenAfter, student: studentColorWB })[0]);
+      // 🔒 THE STANDING SPEAKS ON A CHANGE OF BAND, AND REVIEW'S WALK NEVER
+      // SAID IT (CLAUDE.md: "once said in a game, the standing is said again
+      // only when its band changes (e.g. clearly better → winning) — never the
+      // same band twice"). `statusBand` was built, tested and wired to
+      // `positionFacts` — the TAPPED board read — so the walk, which runs
+      // `computeMoveFacets`, had no path to it at all. Measured on his own
+      // speedrun game: the band crosses TWICE (level → better at ply 15,
+      // better → winning at 23) and the walk said neither. The pair of
+      // numbers was already in hand, so this is the wire, not a computer.
+      // Through `add`, not `basketFacet`: the borrowed reason's claim has to
+      // ride along, and only `facetOf` carries claims.
+      if (studentPovCp !== null && ctx.preMoveEval != null && studentColorWB
+        && Math.abs(studentPovCp) < 15000 && Math.abs(ctx.preMoveEval) < 15000) {
+        add(readBoardAll('statusBand', { fen: fenAfter, student: studentColorWB, studentCp: studentPovCp, prevStudentCp: studentColorWB === 'w' ? ctx.preMoveEval : -ctx.preMoveEval })[0]);
+      }
       add(readBoardAll('frozenTarget', { fen: fenAfter, student: studentColorWB })[0]);
       add(readBoardAll('theirWorstPiece', { fen: fenAfter, student: studentColorWB, bestLine: ctx.playedLineUci.length ? ctx.playedLineUci : null })[0]);
       add(readBoardAll('seventhRankMate', { fen: fenAfter, lines: null, student: studentColorWB })[0]);

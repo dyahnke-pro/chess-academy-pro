@@ -318,7 +318,7 @@ export const BUNDLE_ADAPTERS: { [K in ComputerId]: Adapter<K> } = {
   planThread: (b) => { const MOVE = theirMove(b); const s = earlierOf(b); return MOVE && s !== undefined ? { thread: emptyPlanThread(), ply: plyOf(b), fenBefore: MOVE.fenBefore, fenAfter: b.fen, student: b.student, studentPovCp: studentCp(b), studentMove: asMove(s), holdPlayable: false, studentBestUci: b.lines[0]?.moves[0] ?? null } : null; },
   structureMove: (b) => { const m = studentMove(b); return m ? { fenBefore: m.fenBefore, san: m.san, student: b.student, cpLoss: m.loss, bestSan: priorBest(b), bestUci: b.priorLines?.[0]?.moves ?? [], reply: replySan(b), namesBetterMove: true, namesStudentMoves: true } : null; },
   structureTheirMove: (b) => { const MOVE = moveOf(b); return MOVE ? { fenBefore: MOVE.fenBefore, san: MOVE.san, student: b.student } : null; },
-  statusBand: (b) => { const now = studentCp(b); const prev = seatCp(b.priorLines?.[0], b.student); return now !== null && prev !== null ? { fen: b.fen, studentCp: now, prevStudentCp: prev } : null; },
+  statusBand: (b) => { const now = studentCp(b); const prev = seatCp(b.priorLines?.[0], b.student); return now !== null && prev !== null ? { fen: b.fen, student: b.student, studentCp: now, prevStudentCp: prev } : null; },
   latentDanger: (b) => ({ fen: b.fen, student: b.student }),
   tradeDanger: (b) => ({ fen: b.fen, student: b.student }),
   latentFork: (b) => ({ fen: b.fen, student: b.student }),

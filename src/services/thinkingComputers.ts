@@ -311,7 +311,7 @@ export const THINK_STEP: Record<ComputerName, ThinkAnswer> = {
   shoulderOn: 'assess',
   connectedPassersOn: 'calculate',
   matingNet: 'forcing-moves',
-  lineEnds: 'calculate',
+  lineEndReads: 'calculate',
   frozenTarget: 'assess',
   pictureLedger: 'assess',
   pictureCounterplay: 'their-targets',

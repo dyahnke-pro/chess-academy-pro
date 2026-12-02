@@ -856,7 +856,7 @@ function uciOfSan(fen: string, san: string): string | null {
 type RegistryPosedComputer = 'detectLatentFork' | 'detectLatentDanger' | 'detectTradeCreatesPin' | 'detectCentralKingDanger' | 'detectKingExposure' | 'findQueenGrabTraps'
   | 'findTrappedPiece' | 'readConversion' | 'noSafeChecks' | 'kingRace' | 'kingActivityGap' | 'zugzwangIfPassed' | 'mateLine' | 'kingInOpen' | 'seventhRankMate'
   | 'queenlessMate' | 'selfBlock' | 'mateThreatLever' | 'queenKnightNet' | 'lateralRookDefence' | 'kingSiege'
-  | 'keySquaresOn' | 'kpDrawReason' | 'wonEnding' | 'shoulderOn' | 'connectedPassersOn' | 'matingNet' | 'lineEnds' | 'frozenTarget'
+  | 'keySquaresOn' | 'kpDrawReason' | 'wonEnding' | 'shoulderOn' | 'connectedPassersOn' | 'matingNet' | 'lineEndReads' | 'frozenTarget'
   | 'pictureLedger';
 
 /** How sharply each posed question is asked, on the heat map's scale. */
@@ -888,7 +888,7 @@ const REGISTRY_POSED_WEIGHT: Record<RegistryPosedComputer, number> = {
   shoulderOn: 60,
   connectedPassersOn: 70,
   matingNet: 90,
-  lineEnds: 88,
+  lineEndReads: 88,
   frozenTarget: 60,
   pictureLedger: 65,
 };

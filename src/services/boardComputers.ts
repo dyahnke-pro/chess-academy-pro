@@ -646,7 +646,7 @@ export interface BoardContexts {
   /** THE LIVE READ'S BOARD FACTS (the basket, positionFacts): each the one
    *  writer of its sentence. The standing crossed a band since the last read
    *  (`studentCp`/`prevStudentCp`, the student's side). */
-  statusBand: { fen: string; studentCp: number; prevStudentCp: number };
+  statusBand: { fen: string; student: Color; studentCp: number; prevStudentCp: number };
   /** A pin or skewer in waiting on the student's own king or queen. */
   latentDanger: { fen: string; student: Color };
   /** A trade of the student's that would line their own pieces up for a pin. */
@@ -2841,9 +2841,21 @@ export const BOARD_COMPUTERS = {
     surfaces: { lesson: LESSON_BOARD, learn: LEARN, review: REVIEW, play: PLAY_ASK, chat: CHAT_VIA_THOUGHT, tactics: STRUCT_TACTICS, weaknesses: { not: 'what their move did to your structure: no decision of the student\'s' }, think: THINK },
   },
   statusBand: {
-    read: ({ fen, studentCp, prevStudentCp }, fact) => safe(() => {
+    read: ({ fen, student, studentCp, prevStudentCp }, fact) => safe(() => {
       const text = statusBandChange(studentCp, prevStudentCp);
       if (!text) return null;
+      // 🔴 THE CROSSING DOES NOT BORROW THE BOARD'S REASON, and that was
+      // measured, not assumed. Appending `assessPositionalEdge`'s first reason
+      // gave the line a why — and said an idea the middlegame phase verdict
+      // had already said eight plies earlier ("your knight sits on a protected
+      // outpost on d5", twice in his game). Claiming the reason's own key on
+      // both producers did not stop it: Review's facet path carries claims but
+      // does not dedupe across PLIES on them, which is a gap worth its own
+      // look. The directional line ends on a consequence of its own
+      // ("technique from here"), so it is not a bare label.
+      // `student` is taken so the reason stays one field away when that gap
+      // is closed; nothing else needs it.
+      void student;
       return fact({ key: text, claims: [], text, proof: NO_PROOF.description, squares: [], stakes: null,
         seat: 'student', namesStudentMove: false, thread: LOCAL_THREAD, fen });
     }),
@@ -7549,7 +7561,7 @@ export const BOARD_COMPUTERS = {
       }
       return out.length ? out : null;
     }),
-    computer: 'lineEnds',
+    computer: 'lineEndReads',
     kind: 'king-read',
     phase: ANY,
     surfaces: {

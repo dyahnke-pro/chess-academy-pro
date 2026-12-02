@@ -31,7 +31,8 @@ it.runIf(RUN)('a line ending in a net or a decisive attack, over his game', () =
     if (r.before?.length) before.set(Number(r.id.split('-').pop()), r.before);
   }
 
-  const rows: Array<Record<string, unknown>> = [];
+  interface Row { ply: number; played: string; seat: 'w' | 'b'; lead: string; cp: number; mate: number | null; line: string; endFen: string; net: string | null; attack: string | null }
+  const rows: Row[] = [];
   let boards = 0;
   let lines = 0;
   for (const p of game.plies) {
@@ -70,9 +71,9 @@ it.runIf(RUN)('a line ending in a net or a decisive attack, over his game', () =
   const wrong: string[] = [];
   const KINDS: Record<string, string> = { pawn: 'p', knight: 'n', bishop: 'b', rook: 'r', queen: 'q', king: 'k' };
   for (const r of rows) {
-    const said = String(r.net ?? r.attack);
-    const b = new Chess(String(r.endFen));
-    const seat = r.seat as 'w' | 'b';
+    const said = r.net ?? r.attack ?? '';
+    const b = new Chess(r.endFen);
+    const seat = r.seat;
     const them: 'w' | 'b' = seat === 'w' ? 'b' : 'w';
     for (const m of said.matchAll(/(your|their) (pawn|knight|bishop|rook|queen|king) on ([a-h][1-8])/g)) {
       const at = b.get(m[3] as never);
@@ -83,7 +84,7 @@ it.runIf(RUN)('a line ending in a net or a decisive attack, over his game', () =
     // move `matingNet` itself reads it through) — not by playing it as if it
     // were legal now, which is what the first wording claimed.
     for (const m of said.matchAll(/they threaten ([A-Z][a-h1-8x+=]*|[a-h][1-8x=]+[A-Z]?), checkmate/g)) {
-      const parts = String(r.endFen).split(' ');
+      const parts = r.endFen.split(' ');
       parts[1] = parts[1] === 'w' ? 'b' : 'w';
       parts[3] = '-';
       let ok = false;

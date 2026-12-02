@@ -740,7 +740,7 @@ export async function computePositionFacts(input: PositionFactsInput): Promise<P
   // evals swing on book). The one standing fact that leads the briefing.
   const sSign = studentColor === 'w' ? 1 : -1;
   const statusFact = (!quietOpening && input.prevEvalCpWhitePov != null)
-    ? readBoard('statusBand', { fen, studentCp: evalCpWhitePov * sSign, prevStudentCp: input.prevEvalCpWhitePov * sSign })
+    ? readBoard('statusBand', { fen, student: studentColor, studentCp: evalCpWhitePov * sSign, prevStudentCp: input.prevEvalCpWhitePov * sSign })
     : null;
   const statusText = statusFact?.text ?? '';
 

@@ -28,6 +28,9 @@ import type { NoProofReason } from './proof';
  *  lookup with a silent default. */
 export type FacetTag =
   | 'move' | 'quality' | 'principle' | 'eval' | 'delta' | 'does'
+  // THE GAME'S STANDING, said only when it crosses a band (`statusBand`) —
+  // the general's read, a different claim from `eval`'s swing on this move.
+  | 'status'
   | 'tactic' | 'threat' | 'loose' | 'count' | 'royal' | 'trapped'
   | 'sac' | 'sac-why' | 'forced' | 'king' | 'rook7' | 'passer'
   | 'badbishop' | 'worst' | 'minority' | 'complex' | 'structure'
@@ -120,6 +123,9 @@ export const FACET_RANK: Record<FacetTag, number> = {
   // Mate over material, the castling squares, the king's square — the king is
   // the game: just under a trapped piece, above a loose one.
   'king-read': 79,
+  // The standing crossing a band is the general's read: it frames every other
+  // fact on the ply, and it is said at most once per band in a game.
+  status: 86,
   // "Not X, because Y" — the move most players at this level reach for, and
   // the punishment. Below a live threat (that is the board), above the rest.
   refuted: 82,
@@ -328,6 +334,7 @@ export const FACET_ROLE: Record<FacetTag, FacetRole> = {
   'game-end': 'teach',
   murky: 'teach',
   'attack-pattern': 'teach',
+  status: 'teach',
   judgement: 'teach',
   timing: 'teach',
   'king-read': 'teach',
