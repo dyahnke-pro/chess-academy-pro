@@ -56,8 +56,9 @@ import { boardReason } from './positionalReason';
 import { phaseOfFen } from './boardConcepts';
 import { withMover } from '../utils/sideToMove';
 import { replyJob } from './replyJob';
+import { computeMustDefend } from './threatOut';
 import { countingOn, easyToMiss } from './temptingHope';
-import { fenAfter, pathWords, renderTry, renderTryReason, renderCountingOnLead, renderEasyToMiss, renderLineEndClause, type TryData } from './teachingSentence';
+import { fenAfter, pathWords, renderTry, renderTryReason, renderCountingOnLead, renderEasyToMiss, renderLineEndClause, renderAnswersThreats, type TryData } from './teachingSentence';
 import { lineEndReads } from './lineEnds';
 
 const NAME: Record<string, string> = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
@@ -1099,7 +1100,8 @@ function targetOutcome(fen: string, sans: readonly string[], target: string, mov
 
 /** The one board-true difference between two moves from the same board. */
 export interface MoveDifference {
-  kind: 'loose' | 'activity' | 'structure' | 'file';
+  /** `answers`: one move answers a threat the other ignores (his "does two jobs"). */
+  kind: 'loose' | 'activity' | 'structure' | 'file' | 'answers';
   /** From the seat of the side that moved. */
   text: string;
   /** The same difference with no move and no square — Learn's held form,
@@ -1262,6 +1264,39 @@ export function moveDifference(
       text: `${nm(f.san)} keeps ${own} pawns whole, and ${nm(o.san)} leaves ${own === 'your' ? 'you' : 'them'} ${kind === 'doubled' ? 'doubled pawns' : 'an isolated pawn'} on ${sq}`,
       held: `${own === 'your' ? 'yours' : 'theirs'} keeps ${own} pawns whole, where the other leaves ${own === 'your' ? 'you' : 'them'} ${kind === 'doubled' ? 'doubled pawns' : 'an isolated pawn'}`,
       heldOther: `the other keeps the pawns whole, and ${own === 'your' ? 'yours leaves you' : 'theirs leaves them'} ${kind === 'doubled' ? 'doubled pawns' : 'an isolated pawn'}` };
+  }
+  // ONE MOVE ANSWERS A THREAT THE OTHER IGNORES (his …e6 against …Nb6, note
+  // 18 of the bench: "…Nb6 instead does two jobs: guards b7 and steps the
+  // knight to safety" — White's Qb3 hits b7 and the undefended knight on d5
+  // at once). The `loose` arm above cannot see it: it skips the squares the
+  // moves come FROM, and stepping the attacked piece off is the answer. So
+  // this reads what each move LEAVES hanging (`computeMustDefend` on each
+  // board after), which counts a relocation honestly — a knight that hangs on
+  // its new square answered nothing.
+  const leftHanging = (after: Chess): Array<{ square: string; piece: string }> => {
+    try { return computeMustDefend(after.fen(), side).pieces.map((h) => ({ square: h.square, piece: h.piece })); } catch { return []; }
+  };
+  const before = ((): Array<{ square: string; piece: string }> => {
+    try { return computeMustDefend(fenBefore, side).pieces.map((h) => ({ square: h.square, piece: h.piece })); } catch { return []; }
+  })();
+  if (before.length > 0) {
+    const stillA = new Set(leftHanging(afterA).map((h) => h.square));
+    const stillB = new Set(leftHanging(afterB).map((h) => h.square));
+    const answeredBy = (still: ReadonlySet<string>, m: Move): Array<{ piece: string; square: string; moved: boolean }> => before
+      .filter((h) => !still.has(h.square))
+      .map((h) => ({ piece: NAME[h.piece] ?? 'piece', square: h.square, moved: h.square === m.from }));
+    const ansA = answeredBy(stillA, a);
+    const ansB = answeredBy(stillB, bm);
+    // Strictly more, and the other must leave something: two moves that answer
+    // the same threats are not separated by this.
+    if (ansA.length !== ansB.length) {
+      const [f, o, ans] = ansA.length > ansB.length ? [a, bm, ansA] : [bm, a, ansB];
+      const r = renderAnswersThreats({ favours: nm(f.san), other: nm(o.san), answered: ans, check: /\+/.test(f.san), own });
+      if (r) {
+        return { kind: 'answers', favours: f.san, other: o.san, squares: ans.map((x) => x.square),
+          text: r.text.replace(/\.$/, ''), held: r.held.replace(/\.$/, ''), heldOther: r.heardOther.replace(/\.$/, '') };
+      }
+    }
   }
   // Activity compares like with like: the same piece on its two squares — a
   // knight, a bishop or a rook (a queen reaches a dozen squares from almost

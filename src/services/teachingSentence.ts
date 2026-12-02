@@ -1095,3 +1095,50 @@ export function renderLineEndClause(r: {
     : `only ${countWord(s.defenders)} of ${defOwn} defending it`;
   return `It ends with ${atk} aimed at ${kingOwn} king on ${r.king}, and ${guard}.`;
 }
+
+/** ONE MOVE ANSWERS A THREAT THE OTHER IGNORES — the fifth thing that can
+ *  separate two moves of the same worth (`moveDifference`). His own shape, and
+ *  his own words for it: "…Nb6 instead does two jobs: guards b7 and steps the
+ *  knight to safety." Measured on his game: four of the five notes where he
+ *  teaches an alternative said nothing, and this is the board fact behind the
+ *  commonest of them — the four dimensions that existed (a piece kept guarded,
+ *  a rook's file opened, pawns kept whole, a piece with more squares) cannot
+ *  see it, and the guarded one excludes it by design, since it skips the square
+ *  a move comes FROM and stepping the attacked piece off is the answer. */
+export function renderAnswersThreats(a: {
+  /** The move that answers, as it is said ("…Nb6"). */
+  favours: string;
+  /** The move that does not. */
+  other: string;
+  /** What it answers: the piece, its square, and whether the move moved it. */
+  answered: ReadonlyArray<{ piece: string; square: string; moved: boolean }>;
+  /** 🔴 THE MOVE GIVES CHECK, so nothing else of theirs has the time — and
+   *  that is NOT a guard. Measured on his board 24: "…Bxd2+ guards your knight
+   *  on c6" was false, the knight is simply not takeable while they are
+   *  answering a check. The must-defend read gives the opponent the move, so a
+   *  check empties it wholesale; the mechanism has to say so. */
+  check: boolean;
+  own: 'your' | 'their';
+}): { text: string; held: string; heardOther: string } | null {
+  if (a.answered.length === 0) return null;
+  if (a.check) {
+    const one = a.answered.length === 1;
+    const what = one ? `${a.own} ${a.answered[0].piece} on ${a.answered[0].square}` : andList(a.answered.map((x) => `${a.own} ${x.piece} on ${x.square}`));
+    return {
+      text: `${a.favours} comes with check, so they have no time for ${what}, and ${a.other} leaves ${one ? 'it' : 'them'} hanging.`,
+      held: `one of them comes with check, so there is no time for ${what}.`,
+      heardOther: `the other comes with check, so there is no time for ${what}.`,
+    };
+  }
+  const said = a.answered.map((x) => (x.moved
+    ? `steps ${a.own} ${x.piece} off ${x.square}`
+    : `guards ${a.own} ${x.piece} on ${x.square}`));
+  // "does two jobs" is his wording, and it is only true of two.
+  const jobs = said.length > 1 ? `does ${countWord(said.length)} jobs: it ${andList(said)}` : said[0];
+  const them = a.answered.length === 1 ? 'it' : 'them';
+  return {
+    text: `${a.favours} ${jobs}, and ${a.other} leaves ${them} hanging.`,
+    held: `one of them ${jobs}, and the other leaves ${them} hanging.`,
+    heardOther: `the other ${jobs}, and yours leaves ${them} hanging.`,
+  };
+}
