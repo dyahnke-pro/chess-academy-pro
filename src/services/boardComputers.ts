@@ -3733,7 +3733,16 @@ export const BOARD_COMPUTERS = {
       // (`signedBand`): said once, then the verdict says what comes after it.
       const s = mine ? r.verdict.step : -r.verdict.step;
       const standing = `standing:${['level', 'slightly', 'clearly', 'decisive'][Math.abs(s)]}${s > 0 ? '+' : s < 0 ? '-' : ''}`;
-      return fact({ key, claims: [key, standing], text: r.verdict.text, proof: squaresProof(r.verdict.text, squares) ?? NO_PROOF.description, squares, stakes: null,
+      // THE TRY IT SPEAKS THE WHY OF IS ITS CLAIM (2026-12-02). A single
+      // named try now rides with the sentence that rules it out
+      // (`renderButLine`), so without this its own fact would say the same
+      // thing again a few sentences later; with it the ledger drops the
+      // duplicate. A GROUP claims nothing: its summary names the tries and
+      // their whys stay their own ranked facts, which must keep speaking.
+      const tryClaims = r.verdict.saidTryWhy
+        ? r.but.flatMap((t) => { const k = temptingKey(t.uci); return k ? [k] : []; })
+        : [];
+      return fact({ key, claims: [key, standing, ...tryClaims], text: r.verdict.text, proof: squaresProof(r.verdict.text, squares) ?? NO_PROOF.description, squares, stakes: null,
         seat: mine ? 'student' : 'opponent', namesStudentMove: mine, thread: LOCAL_THREAD, fen: c.fen, conclusion, ...(poses ? { skill: 'overvalued-attack' } : {}),
         ...(r.verdict.afterStanding ? { onceSaid: { claim: standing, text: r.verdict.afterStanding } } : {}) });
     }),

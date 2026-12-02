@@ -139,6 +139,10 @@ export interface PictureVerdictWord {
    *  better — their king is in the middle. But breaking through is another
    *  matter."): the standing's contrast kept. */
   joined: string;
+  /** This sentence spoke the WHY of the try it named (one try: its refuting
+   *  sentence rides in the verdict, so the try's own fact must not say it
+   *  again). False for a group, whose whys stay their own ranked facts. */
+  saidTryWhy: boolean;
 }
 
 export interface PictureConclusions {
@@ -292,7 +296,9 @@ function aimWords(fen: string, target: string, student: Color): string {
 function verdictOf(i: PictureVerdictIn, mover: Color, step: number, but: FailedTry[], works: { uci: string; name: string } | null): PictureVerdictWord {
   const mine = mover === i.student;
   const stem = stemKeyOf(`${i.fen}|picture-verdict`);
-  const names = but.map((t) => t.name);
+  // Each try with the sentence that rules it out, so the renderer can never
+  // word a name on its own (`renderButLine`, 2026-12-02).
+  const butTries = but.map((t) => ({ name: t.name, why: t.text || null }));
   const targets = [...new Set(but.map((t) => (t.look === 'plan' ? t.target : null)))];
   const oneTarget = targets.length === 1 && targets[0] ? aimWords(i.fen, targets[0], i.student) : null;
   const noCounterplay = i.ledger?.counterplay?.alive === false && step > 0;
@@ -301,8 +307,8 @@ function verdictOf(i: PictureVerdictIn, mover: Color, step: number, but: FailedT
     : but.length > 0 && step > 0 ? 'hard-to-finish'
       : but.length > 0 && step === 0 ? 'no-direct-way'
         : but.length > 0 ? 'tries-worsen' : 'plain';
-  const r = renderPictureVerdict({ kind, step, mine, works: works?.name ?? null, butNames: names, oneTarget, noCounterplay, stem });
-  return { kind, step, word: r.word, works: kind === 'works-now' ? works : null, text: r.text, afterStanding: r.afterStanding, joined: r.joined };
+  const r = renderPictureVerdict({ kind, step, mine, works: works?.name ?? null, butTries, oneTarget, noCounterplay, stem });
+  return { kind, step, word: r.word, works: kind === 'works-now' ? works : null, text: r.text, afterStanding: r.afterStanding, joined: r.joined, saidTryWhy: r.saidTryWhy };
 }
 
 /** The best line's moves as SAN from `fen`, as far as they play. */

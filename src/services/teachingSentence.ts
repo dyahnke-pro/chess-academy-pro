@@ -24,6 +24,7 @@ import { Chess, type Square } from 'chess.js';
 import { rotateStem } from '../utils/rotateStem';
 import { andList, orList, countWord } from '../utils/andList';
 import { openSentence, continueSentence } from '../utils/openSentence';
+import { closeSentence } from '../utils/thinkPause';
 import { evalBandWords, type EvalBand } from './evalBand';
 
 /** The board a fact is about, relative to the board on screen. */
@@ -334,14 +335,41 @@ export function renderReturnTry(name: string, reply: string, piece: string, from
   ], stem);
 }
 
-/** The verdict's "but": the tries it names, refuted each by its own line
- *  (said right after) — never a try without its why. */
-export function renderButLine(names: readonly string[], oneTarget: string | null, stem: number): string {
-  if (names.length === 1) return oneTarget ? `${names[0]}, going after ${oneTarget}, fails.` : `${names[0]} fails.`;
+/**
+ * The verdict's "but": the tries it names, each WITH the why that rules it out.
+ *
+ * 🔒 A TRY IS NEVER NAMED WITHOUT ITS WHY (review walk of his own speedrun
+ * game, 2026-12-02). This used to take names alone and promised in a comment
+ * that each try's own line was "said right after" — a convention, and the walk
+ * found it broken three times: "…Nxe3 fails.", "…Qa5+ fails.", with no line
+ * following, because the tries' own facts are separate and the decider is free
+ * to drop them. A move named and then dismissed teaches nothing; the whole
+ * point of his shape is the choice AND why it falls short.
+ *
+ * So the why rides with the name here, and ONE try speaks its own refuting
+ * sentence instead of its name alone.
+ *
+ * A GROUP KEEPS ITS SUMMARY AND NOTHING MORE. "c4, Qc5, Qe5 and Qb4 all fail"
+ * is one idea; stringing all four refutations behind it ran to 150 words in a
+ * single breath on a real board — the "calling out the pins and the batteries
+ * was a bit much" failure (G4.5.1). Their whys are their own facts, ranked and
+ * ordered by the decider, which is where a choice between four of them
+ * belongs. `saidWhy` says which tries this sentence spoke the why of, so the
+ * caller can keep the rest speaking.
+ */
+export function renderButLine(tries: ReadonlyArray<{ name: string; why: string | null }>, oneTarget: string | null, stem: number): { text: string; saidWhy: boolean } {
+  if (tries.length === 1) {
+    if (tries[0].why) return { text: closeSentence(tries[0].why), saidWhy: true };
+    return { text: oneTarget ? `${tries[0].name}, going after ${oneTarget}, fails.` : `${tries[0].name} fails.`, saidWhy: false };
+  }
+  const names = tries.map((t) => t.name);
   const two = names.length === 2;
-  return oneTarget
-    ? rotateStem([`Every direct try on ${oneTarget} fails: ${andList([...names])}.`, `${andList([...names])} ${two ? 'both go' : 'all go'} after ${oneTarget}, and ${two ? 'both' : 'all'} fail.`], stem)
-    : `${andList([...names])} ${two ? 'both' : 'all'} fail.`;
+  return {
+    text: oneTarget
+      ? rotateStem([`Every direct try on ${oneTarget} fails: ${andList([...names])}.`, `${andList([...names])} ${two ? 'both go' : 'all go'} after ${oneTarget}, and ${two ? 'both' : 'all'} fail.`], stem)
+      : `${andList([...names])} ${two ? 'both' : 'all'} fail.`,
+    saidWhy: false,
+  };
 }
 
 /** A sacrifice the student asked about (chat), judged on the best defence:
@@ -574,11 +602,12 @@ export type PictureVerdictKind = 'works-now' | 'hard-to-finish' | 'no-direct-way
  *  orphan "And …"), and the verdict word. */
 export function renderPictureVerdict(v: {
   kind: PictureVerdictKind; step: number; mine: boolean; works: string | null;
-  butNames: readonly string[]; oneTarget: string | null; noCounterplay: boolean; stem: number;
-}): { text: string; afterStanding: string; joined: string; word: string } {
+  butTries: ReadonlyArray<{ name: string; why: string | null }>; oneTarget: string | null; noCounterplay: boolean; stem: number;
+}): { text: string; afterStanding: string; joined: string; word: string; saidTryWhy: boolean } {
   const lead = v.step === 0 ? "It's level" : `${v.mine ? "You're" : "They're"} ${STEP_WORD[v.step]}`;
   const them = v.mine ? 'them' : 'you';
-  const butLine = renderButLine(v.butNames, v.oneTarget, v.stem);
+  const but = renderButLine(v.butTries, v.oneTarget, v.stem);
+  const butLine = but.text;
   const noCp = v.noCounterplay ? ` ${v.mine ? 'They have' : 'You have'} no counterplay, so there is time.` : '';
   const w = STEP_WORD[v.step];
   switch (v.kind) {
@@ -587,7 +616,7 @@ export function renderPictureVerdict(v: {
       // Said without the standing, "goes straight for it" has no "it".
       afterStanding: `The direct way works now: ${v.works}.`,
       joined: `The direct way works now: ${v.works}.`,
-      word: `${w}, and it works now`,
+      word: `${w}, and it works now`, saidTryWhy: but.saidWhy,
     };
     case 'hard-to-finish': {
       const first = rotateStem([`${lead}, but it is hard to finish ${them} off.`, `${lead}, but breaking through is another matter.`], v.stem);
@@ -595,15 +624,15 @@ export function renderPictureVerdict(v: {
       // Right after the standing it is the standing's "but" (the contrast is
       // the point: better, but hard to finish); said later, on its own.
       const joined = rotateStem([`But it is hard to finish ${them} off.`, 'But breaking through is another matter.'], v.stem);
-      return { text: `${first} ${butLine}${noCp}`, afterStanding: `${after} ${butLine}${noCp}`, joined: `${joined} ${butLine}${noCp}`, word: `${w}, but hard to finish` };
+      return { text: `${first} ${butLine}${noCp}`, afterStanding: `${after} ${butLine}${noCp}`, joined: `${joined} ${butLine}${noCp}`, word: `${w}, but hard to finish`, saidTryWhy: but.saidWhy };
     }
     case 'no-direct-way': {
       const first = rotateStem([`${lead}, and there is no direct way in.`, `${lead}, and the direct tries get nowhere.`], v.stem);
       const after = rotateStem(['There is no direct way in.', 'The direct tries get nowhere.'], v.stem);
-      return { text: `${first} ${butLine}`, afterStanding: `${after} ${butLine}`, joined: `${after} ${butLine}`, word: 'level, with no direct way in' };
+      return { text: `${first} ${butLine}`, afterStanding: `${after} ${butLine}`, joined: `${after} ${butLine}`, word: 'level, with no direct way in', saidTryWhy: but.saidWhy };
     }
-    case 'tries-worsen': return { text: `${lead}, and the active tries only make it worse. ${butLine}`, afterStanding: `The active tries only make it worse. ${butLine}`, joined: `The active tries only make it worse. ${butLine}`, word: `${w}, and the active tries make it worse` };
-    case 'plain': return { text: `${lead}.`, afterStanding: '', joined: '', word: w };
+    case 'tries-worsen': return { text: `${lead}, and the active tries only make it worse. ${butLine}`, afterStanding: `The active tries only make it worse. ${butLine}`, joined: `The active tries only make it worse. ${butLine}`, word: `${w}, and the active tries make it worse`, saidTryWhy: but.saidWhy };
+    case 'plain': return { text: `${lead}.`, afterStanding: '', joined: '', word: w, saidTryWhy: false };
   }
 }
 
