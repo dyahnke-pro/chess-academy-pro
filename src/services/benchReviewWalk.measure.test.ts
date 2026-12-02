@@ -47,16 +47,32 @@ it.runIf(RUN)('the review walk, ply by ply, on his game', () => {
   }
 
   const board = new Chess();
-  const inputs: ReviewMoveInput[] = game.plies.map((p) => {
+  const inputs: ReviewMoveInput[] = game.plies.map((p, i) => {
     const mv = board.move(p.san);
     const rd = before.get(p.ply);
     const top = rd?.[0];
+    const next = before.get(p.ply + 1);
+    // 🔴 THE FIRST RUN OF THIS PROBE FED NO STORED CANDIDATE READS, AND THAT
+    // IS WHAT MADE REVIEW LOOK SILENT ON THE REFUTED CHOICES (2026-12-02).
+    // `computeMoveFacets` reaches the tries through `teaching.weigh.reads` —
+    // `MoveAnnotation.weighed`, which a real review carries because
+    // `finishReviewReads` analyses with `weigh: true`. With it null the
+    // producer cannot fire, so "Review says 0% of his alternatives" was the
+    // harness, not the product. The game's own MultiPV reads ARE one read per
+    // candidate, so they are handed over in the shape the walk expects.
+    const weighed = rd ? { depth: 20, reads: rd.map((r) => ({ evaluation: r.cp ?? 0, mate: r.mate ?? null, moves: r.pv?.length ? r.pv : [r.uci], ...(r.earlier ? { earlier: r.earlier } : {}) })) } : undefined;
     return {
       ply: p.ply, san: mv.san, isCoachMove: false, classification: null,
       evaluation: top ? evalOf(top) : null,
       preMoveEval: top ? evalOf(top) : null,
       bestMove: top?.uci ?? null,
+      bestMoveEval: top ? evalOf(top) : undefined,
+      // The engine's lines after the best move and after the move played, so
+      // the line step and the punishment have something to play out.
+      pv: { afterBest: (top?.pv ?? []).slice(1), afterPlayed: next ? (next[0]?.pv ?? []) : [] },
+      ...(weighed ? { weighed } : {}),
       fenAfter: board.fen(),
+      ...(i === 0 ? { fenBefore: p.fenBefore } : {}),
     };
   });
 
