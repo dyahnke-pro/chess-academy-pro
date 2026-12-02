@@ -11,7 +11,7 @@ import { readFileSync } from 'node:fs';
 import { NO_PROOF } from './proof';
 import { NAMES_NO_MOVE } from './studentMoveNaming';
 import { onLearnTurn, type LearnTurnRow } from './coachDecisionEvents';
-import { learnMoment } from './learnTurnDoor';
+import { learnMoment, LEARN_MOMENT_LOCK } from './learnTurnDoor';
 import { decideTurn, laneFacts, type LaneFixture } from '../test/learnDoorFixtures';
 
 const FEN = 'r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4';
@@ -43,19 +43,30 @@ describe('the turn\'s moment', () => {
     expect(learnMoment(turn(null, null), laneFacts([verdict]))).toBe('correction');
   });
 
-  it('a calm move says nothing: no plan, no board read, no threat before the move', () => {
+  // BOTH STATES OF THE MOMENT LOCK ARE HELD (David 2026-12-02 unlocked it to
+  // see the composer's ideas arrive). Locked: a calm move says nothing.
+  // Unlocked: the door's decided set speaks on a calm move too — which is the
+  // whole point of the switch, so the test must fail if the behaviour and the
+  // switch ever disagree.
+  it('a calm move: nothing while the moment lock is on, the decided set while it is off', () => {
     let spoke: string[] = [];
     const why = heldWhy(() => { spoke = decideTurn([plan, read, threat, reason], '', undefined, null, null, false, turn(null, null)).spoke; });
-    expect(spoke).toEqual([]);
-    expect(why.planArc).toBe('quiet-turn');
-    expect(why.structureJudgement).toBe('quiet-turn');
-    expect(why.threat).toBe('quiet-turn');
-    expect(why.movePoint).toBe('quiet-turn');
+    if (LEARN_MOMENT_LOCK) {
+      expect(spoke).toEqual([]);
+      expect(why.planArc).toBe('quiet-turn');
+      expect(why.structureJudgement).toBe('quiet-turn');
+      expect(why.threat).toBe('quiet-turn');
+      expect(why.movePoint).toBe('quiet-turn');
+    } else {
+      expect(spoke.length).toBeGreaterThan(0);
+      expect(Object.values(why)).not.toContain('quiet-turn');
+    }
   });
 
-  it('a right move at a real decision says its one reason, and nothing else', () => {
+  it('a right move at a real decision says its one reason', () => {
     const d = decideTurn([plan, read, threat, reason], '', undefined, null, null, false, turn(null, 'clear-best'));
-    expect(d.spoke).toEqual(['movePoint']);
+    expect(d.spoke).toContain('movePoint');
+    if (LEARN_MOMENT_LOCK) expect(d.spoke).toEqual(['movePoint']);
   });
 
   it('an error speaks: the verdict, and the danger that costs something now', () => {
@@ -73,8 +84,9 @@ describe('the turn\'s moment', () => {
     for (const [f, lane] of [[phase, 'phase'], [theirPlan, 'planArc'], [slowDown, 'positionFacts']] as const) {
       expect(decideTurn([f], '', undefined, null, null, false, turn(null, null)).spoke).toEqual([lane]);
     }
-    // The student's own plan is not one of them.
-    expect(decideTurn([plan], '', undefined, null, null, false, turn(null, null)).spoke).toEqual([]);
+    // The student's own plan is not one of them — while the lock is on.
+    const own = decideTurn([plan], '', undefined, null, null, false, turn(null, null)).spoke;
+    expect(own).toEqual(LEARN_MOMENT_LOCK ? [] : ['planArc']);
   });
 });
 
@@ -94,8 +106,10 @@ describe('the Learn page names the decision from the grade, never on a recapture
   it('the opening name speaks on a quiet turn', () => {
     const name = fact('opening', 'This game is the Sicilian Defense: Accelerated Dragon.', [], { claims: ['opening-name:Sicilian Defense: Accelerated Dragon'] });
     expect(decideTurn([name], '', undefined, null, null, false, turn(null, null)).spoke).toEqual(['opening']);
-    // …and only the name: the rest of the opening's teaching stays quiet.
-    expect(decideTurn([name, plan], '', undefined, null, null, false, turn(null, null)).spoke).toEqual(['opening']);
+    // …and, while the lock is on, only the name: the rest stays quiet.
+    const withPlan = decideTurn([name, plan], '', undefined, null, null, false, turn(null, null)).spoke;
+    expect(withPlan).toContain('opening');
+    if (LEARN_MOMENT_LOCK) expect(withPlan).toEqual(['opening']);
   });
 
   // THE IDENTITY IS NOT SMUGGLED IN WITH THE NAME (2026-11-21): the page glued
@@ -108,14 +122,20 @@ describe('the Learn page names the decision from the grade, never on a recapture
     const identity = fact('openingIdentity', 'Black hits the e4-pawn at once and brings the queen out early.', ['d5', 'e4']);
     let spoke: string[] = [];
     const why = heldWhy(() => { spoke = decideTurn([name, identity], '', undefined, null, null, false, turn(null, null)).spoke; });
-    expect(spoke).toEqual(['opening']);
-    expect(why.openingIdentity).toBe('quiet-turn');
+    expect(spoke).toContain('opening');
+    if (LEARN_MOMENT_LOCK) {
+      expect(spoke).toEqual(['opening']);
+      expect(why.openingIdentity).toBe('quiet-turn');
+    } else {
+      expect(spoke).toContain('openingIdentity');
+    }
     // The row names which lanes spoke under the any-moment rule, so the audit
     // reads the rule off the door instead of keeping its own copy.
     const rows: LearnTurnRow[] = [];
     const off = onLearnTurn((r) => rows.push(r));
     try { decideTurn([name, identity], '', undefined, null, null, false, turn(null, null)); } finally { off(); }
-    expect(rows.at(-1)?.spokeAnyMoment).toEqual(['opening']);
+    if (LEARN_MOMENT_LOCK) expect(rows.at(-1)?.spokeAnyMoment).toEqual(['opening']);
+    else expect(rows.at(-1)?.spokeAnyMoment).toContain('opening');
     const page = readFileSync('src/components/Coach/CoachTeachPage.tsx', 'utf8');
     // The name's line is the name alone, never the name with a story read glued on.
     expect(page).toMatch(/announceLine = announce;/);

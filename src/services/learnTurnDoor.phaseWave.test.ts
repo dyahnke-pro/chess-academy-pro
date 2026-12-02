@@ -10,6 +10,7 @@
 import { describe, it, expect, afterEach } from 'vitest';
 import { Chess } from 'chess.js';
 import { coachTurn } from './coachDecider';
+import { LEARN_MOMENT_LOCK } from './learnTurnDoor';
 import { onLearnTurn, type LearnTurnRow } from './coachDecisionEvents';
 import { NO_PROOF } from './proof';
 import { phaseVerdictLine, phaseVerdictKeys, phaseStockKey } from './reviewPositionalAssessment';
@@ -100,7 +101,15 @@ describe('decidePhaseWave — one door call per report, inside its turn', () => 
       { lane: 'threat', text: 'Their bishop can come to g4 and pin your knight on f3 to your queen.', fen: MOVE8, squares: ph!.squares, proof: NO_PROOF.description, namesStudentMove: NAMES_NO_MOVE },
       { lane: 'prophylaxis', text: prophylaxisIdea(ph!).text, fen: MOVE8, squares: ph!.squares, claims: read!.claims, proof: NO_PROOF.withheld, namesStudentMove: NAMES_NO_MOVE },
     ]), priorLead: null, green: null, beginner: false, turnHolds: holds, owner: 'open', chance: null });
-    expect(late.spoke).not.toContain('prophylaxis');
+    // The idea is held while the moment lock is on; either way its claim is
+    // registered, which is this test's real point — one key across producers.
+    // Locked, the late wave holds the idea and the key lands in `holds`.
+    // Unlocked it SPEAKS, so the key reaches the phase wave through `said`
+    // instead. Either way the phase wave may not repeat it, which is this
+    // test's real point and the assertions below.
+    if (LEARN_MOMENT_LOCK) expect(late.spoke).not.toContain('prophylaxis');
+    else expect(late.spoke).toContain('prophylaxis');
+    // Held or spoken, the key is registered — one key across producers.
     expect(holds.has(prophylaxisKey('g4'))).toBe(true);
     // The phase wave of the same turn offers the stop-flaw clause: held.
     const d = decidePhaseWave([{ text: flaw!.text, claims: flaw!.claims, proof: NO_PROOF.description, namesStudentMove: NAMES_NO_MOVE, factKind: 'stop-flaw' }],

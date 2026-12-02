@@ -393,6 +393,23 @@ function speaksAnyMoment(f: LaneFact): boolean {
 /** The lanes that ARE a right move's reinforcement: the only move found, the
  *  held move answered, the opponent's slip punished. */
 const DECISION_LANES: ReadonlySet<LearnLane> = new Set<LearnLane>(['foundMove', 'heldMove', 'slipAnswer']);
+/** 🔓 THE MOMENT LOCK IS OFF (David 2026-12-02: "Learn for now can remove the
+ *  lock on narrations so we know it works").
+ *
+ *  MEASURED on his own speedrun game (docs/research/2026-12-02-danya-game-benchmark.md):
+ *  133 teaching ideas across 25 commented plies, every one of his 14 moves
+ *  costing 0–16 cp — so no turn reached the error bar and the moment rule held
+ *  Learn almost silent through a game full of teaching. Off, Learn speaks the
+ *  door's whole decided set again, so we can see the composer's 86% arrive.
+ *
+ *  THE COST, named: this is the gate that cut Learn from 74 speaking lanes and
+ *  ~82 words a turn, so Learn is verbose again while it is off. Every OTHER
+ *  hold still applies (the verdict turn, the mate turn, say-once, subsumption,
+ *  names-move, names-chance), so this is not the old flood — only the
+ *  moment gate. Flipping it back is this one value.
+ *  Gate: `learnMoment.test.ts` holds both states. */
+export const LEARN_MOMENT_LOCK = false;
+
 /** Does a fact speak on this turn's moment? On a correction every fact goes
  *  on to the verdict turn's own holds; on a decision the move's reason (its
  *  one slot) and the reinforcement lanes; on a quiet turn only what speaks at
@@ -1158,7 +1175,7 @@ export function decideTurn(
   // ONE ANSWER PER HELD FACT: why it waits (the hold and its reason used to be
   // two computations, and a costly-move hold was reported as 'mate-turn').
   const holdWhy = (x: Survivor): HoldReason | null => {
-    if (moment !== null && !speaksOnMoment(x.src, moment)) return 'quiet-turn';
+    if (LEARN_MOMENT_LOCK && moment !== null && !speaksOnMoment(x.src, moment)) return 'quiet-turn';
     // AN AFFIRM NEVER SPEAKS ON AN UNSETTLED PRICE: it can wait a turn; a
     // move praised at depth 14 and a mistake at 16 is the coach lying twice.
     if (priceUnsettled && DNA_BEAT[x.lane] === 'affirm') return 'price-unsettled';
@@ -1427,9 +1444,13 @@ export function decideTurn(
   // What this wave held joins the turn's holds — the producer's own claims,
   // never the per-move reason marker (a held reason must not silence the
   // reason a later wave gives the same move).
+  // A claim that SPOKE joins it too (found 2026-12-02 by unlocking the moment
+  // gate: the late wave said the prophylaxis idea, nothing registered its
+  // claim, and the phase wave of the same turn said it again). The ledger is
+  // "one key across producers", so it cannot be only the held ones — a spoken
+  // claim is the one a later wave must not repeat.
   if (heldThisTurn) {
     for (const x of survivors) {
-      if (keep.includes(x.fact)) continue;
       for (const c of x.fact.claims ?? []) if (!c.startsWith('own-move-reason:') && !c.startsWith('their-move-reason:')) heldThisTurn.add(c);
     }
   }

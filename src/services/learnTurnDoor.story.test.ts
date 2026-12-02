@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { Chess } from 'chess.js';
 import { NO_PROOF } from './proof';
 import { NAMES_NO_MOVE } from './studentMoveNaming';
-import { STORY_LANE, DNA_BEAT } from './learnTurnDoor';
+import { STORY_LANE, DNA_BEAT, LEARN_MOMENT_LOCK } from './learnTurnDoor';
 import { onLearnTurn } from './coachDecisionEvents';
 import { decideTurn, type LaneFixture } from '../test/learnDoorFixtures';
 
@@ -29,8 +29,14 @@ describe('the opening story in the door', () => {
     const off = onLearnTurn((r) => rows.push(r as { heldWhy?: Record<string, string> }));
     try {
       const d = decideTurn([roads, theirs, cost], '', undefined, null, null, false, { kind: 'instant', ply: 12, slipCp: null, priceSettled: true, price: null, midExchange: null, decision: null });
-      expect(d.spoke).toEqual([]);
-      expect(rows.at(-1)?.heldWhy?.[STORY_LANE.fork]).toBe('quiet-turn');
+      // Both states of the moment lock (David 2026-12-02 unlocked it): locked,
+      // the story waits for an error or a decision; unlocked, it speaks.
+      if (LEARN_MOMENT_LOCK) {
+        expect(d.spoke).toEqual([]);
+        expect(rows.at(-1)?.heldWhy?.[STORY_LANE.fork]).toBe('quiet-turn');
+      } else {
+        expect(d.spoke.length).toBeGreaterThan(0);
+      }
     } finally { off(); }
   });
   it('a verdict turn keeps the story for a calm move; the price of the move rides with its verdict', () => {
