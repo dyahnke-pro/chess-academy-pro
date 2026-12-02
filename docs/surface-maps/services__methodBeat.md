@@ -4,7 +4,7 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**542 lines · 21 exports · 26 importers · 12 tests · 1 audits**
+**582 lines · 21 exports · 27 importers · 13 tests · 1 audits**
 
 ## Locked rules that govern this surface
 
@@ -20,6 +20,7 @@
 - `src/services/boardComputers.ts`
 - `src/services/coachDecider.ts`
 - `src/services/coachFeatureService.ts`
+- `src/services/convertHabit.test.ts`
 - `src/services/correctionHabit.test.ts`
 - `src/services/discussionPractice.ts`
 - `src/services/groundedAnswer.ts`
@@ -60,14 +61,17 @@
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `habitIsOwed` (function) — 2 call sites
-- `src/services/coachFeatureService.ts:3765`
+- `src/services/coachFeatureService.ts:3792`
 - `src/services/positionFacts.ts:1175`
 
 ### `HABIT_KIND` (const) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
-### `methodBeatRead` (function) — 4 call sites
+### `methodBeatRead` (function) — 7 call sites
 - `src/services/coachDecider.ts:614`
+- `src/services/convertHabit.test.ts:18`
+- `src/services/convertHabit.test.ts:47`
+- `src/services/convertHabit.test.ts:48`
 - `src/services/methodBeat.live.test.ts:151`
 - `src/services/methodBeat.need.test.ts:4`
 - `src/services/methodBeat.test.ts:4`
@@ -85,7 +89,7 @@
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `liveHabitKey` (function) — 11 call sites
-- `src/services/boardComputers.ts:4900`
+- `src/services/boardComputers.ts:4919`
 - `src/services/learnFundamentalNarration.ts:120`
 - `src/services/methodBeat.live.test.ts:112`
 - `src/services/methodBeat.live.test.ts:119`
@@ -105,7 +109,7 @@
 - `src/services/slipQuestion.test.ts:53`
 
 ### `liveMethodBeat` (function) — 18 call sites
-- `src/services/boardComputers.ts:3147`
+- `src/services/boardComputers.ts:3157`
 - `src/services/looseTrigger.test.ts:18`
 - `src/services/looseTrigger.test.ts:19`
 - `src/services/looseTrigger.test.ts:20`
@@ -174,6 +178,7 @@
 
 ## Tests
 
+- `src/services/convertHabit.test.ts`
 - `src/services/correctionHabit.test.ts`
 - `src/services/looseTrigger.test.ts`
 - `src/services/methodBeat.live.test.ts`

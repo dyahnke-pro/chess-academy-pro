@@ -32,12 +32,9 @@ import { Chess } from 'chess.js';
 import { buildReviewSegmentsForTests, type ReviewMoveInput } from './coachFeatureService';
 import { evalOf, type EngineRead } from '../test/replayGame';
 import { candidateMoves } from './weighedMoves';
-import type { ScoredMove } from './criticalityScan';
+
 
 /** A legal move's SAN on a board, or null. */
-function sanOf(fen: string, uci: string): string | null {
-  try { return new Chess(fen).move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] }).san; } catch { return null; }
-}
 
 const GAME = 'audit-reports/bench/danya-bFLEuc7G7YA-game.json';
 const READS = 'audit-reports/.fixtures/bench-danya-game/reads-0.jsonl';
@@ -87,16 +84,17 @@ it.runIf(RUN)('the review walk, ply by ply, on his game', () => {
     // rook move. So the candidates come from the human model and their evals
     // from an all-legal-moves read (`scripts/bench/game-all-moves.mjs`).
     const all = allMoves.get(p.ply);
-    const scored: ScoredMove[] = (all ?? []).flatMap(([uci, cp]) => {
-      const san = sanOf(p.fenBefore, uci);
-      return san ? [{ uci, san, moverCp: cp }] : [];
-    });
+    // `candidateMoves` takes every legal move's score from the MOVER's view
+    // (`humanMove.ScoredMove`, {uci, cp}) — which is what the all-moves read
+    // stores. NB two exported types are named `ScoredMove` in this repo, with
+    // different shapes: this one and `criticalityScan`'s {uci, san, moverCp}.
+    const scored = (all ?? []).map(([uci, cp]) => ({ uci, cp }));
     const weighed = scored.length > 0
       ? {
         depth: 14,
         reads: candidateMoves(p.fenBefore, 1500, { played: p.san, scored })
           .flatMap((c) => {
-            const cp = scored.find((s) => s.uci === c.uci)?.moverCp;
+            const cp = scored.find((s) => s.uci === c.uci)?.cp;
             // White's view, as the stored field is (`StoredWeighReads`).
             return cp === undefined ? [] : [{ moves: [c.uci], evaluation: p.side === 'w' ? cp : -cp, mate: null }];
           }),

@@ -4,7 +4,7 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**775 lines · 14 exports · 17 importers · 6 tests · 0 audits**
+**817 lines · 14 exports · 18 importers · 7 tests · 0 audits**
 
 ## Locked rules that govern this surface
 
@@ -17,6 +17,7 @@
 - `src/data/endgameConceptDrills.test.ts`
 - `src/services/boardComputers.ts`
 - `src/services/conceptEngine.ts`
+- `src/services/fileCollisionWorth.test.ts`
 - `src/services/kingAttackReads.test.ts`
 - `src/services/kingAttackReads.ts`
 - `src/services/nextPlans.structure.test.ts`
@@ -34,30 +35,32 @@
 ## Exports and every call site
 
 ### `stepsToPromote` (function) — 1 call site
-- `src/services/nextPlans.ts:858`
+- `src/services/nextPlans.ts:897`
 
 ### `pushesToPromote` (function) — 5 call sites
-- `src/services/nextPlans.ts:635`
-- `src/services/nextPlans.ts:772`
+- `src/services/nextPlans.ts:646`
+- `src/services/nextPlans.ts:788`
 - `src/services/planRace.test.ts:63`
 - `src/services/planRace.test.ts:65`
-- `src/services/reviewTeachingPoints.ts:305`
+- `src/services/reviewTeachingPoints.ts:308`
 
 ### `kingCatchesPasser` (function) — 5 call sites
-- `src/services/nextPlans.ts:403`
-- `src/services/nextPlans.ts:775`
-- `src/services/nextPlans.ts:781`
-- `src/services/nextPlans.ts:940`
-- `src/services/reviewTeachingPoints.ts:291`
+- `src/services/nextPlans.ts:414`
+- `src/services/nextPlans.ts:791`
+- `src/services/nextPlans.ts:797`
+- `src/services/nextPlans.ts:979`
+- `src/services/reviewTeachingPoints.ts:294`
 
-### `detectPlanRace` (function) — 26 call sites
+### `detectPlanRace` (function) — 28 call sites
 - `scripts/endgame-drills/generate.ts:311`
 - `src/data/endgameConceptDrills.test.ts:31`
 - `src/data/endgameConceptDrills.test.ts:55`
 - `src/services/conceptEngine.ts:638`
+- `src/services/fileCollisionWorth.test.ts:19`
+- `src/services/fileCollisionWorth.test.ts:27`
 - `src/services/kingAttackReads.test.ts:188`
-- `src/services/nextPlans.ts:770`
-- `src/services/nextPlans.ts:967`
+- `src/services/nextPlans.ts:786`
+- `src/services/nextPlans.ts:1006`
 - `src/services/planRace.test.ts:23`
 - `src/services/planRace.test.ts:28`
 - `src/services/planRace.test.ts:35`
@@ -76,16 +79,18 @@
 - `src/services/planRace.test.ts:205`
 - `src/services/planRace.test.ts:212`
 - `src/services/readDecider.ts:382`
-- `src/services/reviewTeachingPoints.ts:292`
+- `src/services/reviewTeachingPoints.ts:295`
 
-### `planRaceClause` (function) — 20 call sites
-- `src/services/boardComputers.ts:5822`
+### `planRaceClause` (function) — 22 call sites
+- `src/services/boardComputers.ts:5847`
 - `src/services/conceptEngine.ts:640`
+- `src/services/fileCollisionWorth.test.ts:21`
+- `src/services/fileCollisionWorth.test.ts:41`
 - `src/services/kingAttackReads.test.ts:194`
 - `src/services/nextPlans.structure.test.ts:73`
 - `src/services/nextPlans.structure.test.ts:81`
-- `src/services/nextPlans.ts:797`
-- `src/services/nextPlans.ts:968`
+- `src/services/nextPlans.ts:813`
+- `src/services/nextPlans.ts:1007`
 - `src/services/planRace.test.ts:24`
 - `src/services/planRace.test.ts:39`
 - `src/services/planRace.test.ts:40`
@@ -101,13 +106,13 @@
 - `src/services/planRace.test.ts:159`
 
 ### `fileClaimed` (function) — 4 call sites
-- `src/services/boardComputers.ts:4870`
+- `src/services/boardComputers.ts:4895`
 - `src/services/planRace.test.ts:142`
 - `src/services/planRace.test.ts:149`
 - `src/services/planRace.test.ts:150`
 
 ### `planRaceProof` (function) — 2 call sites
-- `src/services/boardComputers.ts:5825`
+- `src/services/boardComputers.ts:5850`
 - `src/services/kingAttackReads.test.ts:195`
 
 ### `OPPOSITE_WINGS_CLAIM` (const) — 0 call sites
@@ -117,7 +122,7 @@
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `oppositeWingsRace` (function) — 9 call sites
-- `src/services/boardComputers.ts:5474`
+- `src/services/boardComputers.ts:5499`
 - `src/services/kingAttackReads.ts:736`
 - `src/services/openingStory.test.ts:119`
 - `src/services/planRace.test.ts:199`
@@ -149,6 +154,7 @@
 ## Tests
 
 - `src/data/endgameConceptDrills.test.ts`
+- `src/services/fileCollisionWorth.test.ts`
 - `src/services/kingAttackReads.test.ts`
 - `src/services/nextPlans.structure.test.ts`
 - `src/services/openingStory.test.ts`

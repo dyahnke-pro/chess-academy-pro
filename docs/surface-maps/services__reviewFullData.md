@@ -4,7 +4,7 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**1702 lines · 12 exports · 24 importers · 34 tests · 0 audits**
+**1733 lines · 12 exports · 25 importers · 35 tests · 0 audits**
 
 ## Locked rules that govern this surface
 
@@ -30,6 +30,7 @@
 - `src/services/reviewVerdictSentence.test.ts`
 - `src/services/reviewWalk2065.test.ts`
 - `src/services/reviewWalkCT.test.ts`
+- `src/services/sacNotHanging.test.ts`
 - `src/services/slipAnswer.test.ts`
 - `src/services/tacticGeometry.test.ts`
 - `src/services/unifiedBetterMoveReason.test.ts`
@@ -40,7 +41,7 @@
 ## Exports and every call site
 
 ### `prematureBreakWhy` (function) — 7 call sites
-- `src/services/coachFeatureService.ts:1242`
+- `src/services/coachFeatureService.ts:1248`
 - `src/services/prematureBreak.test.ts:15`
 - `src/services/prematureBreak.test.ts:25`
 - `src/services/prematureBreak.test.ts:30`
@@ -54,11 +55,11 @@
 ### `NO_TEACHING_CONTEXT` (const) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
-### `computeMoveFacets` (function) — 61 call sites
+### `computeMoveFacets` (function) — 62 call sites
 - `src/services/batch2Wiring.test.ts:55`
 - `src/services/boardDelta.test.ts:15`
 - `src/services/boardDelta.test.ts:68`
-- `src/services/coachFeatureService.ts:2339`
+- `src/services/coachFeatureService.ts:2345`
 - `src/services/danyaBench.measure.test.ts:436`
 - `src/services/exchangeIdeas.test.ts:238`
 - `src/services/forkTrick.test.ts:62`
@@ -109,6 +110,7 @@
 - `src/services/reviewWalkCT.test.ts:51`
 - `src/services/reviewWalkCT.test.ts:74`
 - `src/services/reviewWalkCT.test.ts:91`
+- `src/services/sacNotHanging.test.ts:21`
 - `src/services/tacticGeometry.test.ts:272`
 - `src/services/tacticGeometry.test.ts:277`
 - `src/services/unifiedBetterMoveReason.test.ts:39`
@@ -129,12 +131,12 @@
 - `src/services/reviewVerdictSentence.test.ts:30`
 
 ### `positionalVerdictLine` (re-export) — 3 call sites
-- `src/services/boardComputers.ts:2066`
-- `src/services/coachFeatureService.ts:3079`
+- `src/services/boardComputers.ts:2076`
+- `src/services/coachFeatureService.ts:3085`
 - `src/services/reviewPositionalAssessment.ts:380`
 
 ### `correctionAgainstHeard` (re-export) — 6 call sites
-- `src/services/boardComputers.ts:2164`
+- `src/services/boardComputers.ts:2174`
 - `src/services/heardCorrection.ts:13`
 - `src/services/reviewHeardCorrection.test.ts:7`
 - `src/services/reviewHeardCorrection.test.ts:12`
@@ -142,13 +144,13 @@
 - `src/services/reviewHeardCorrection.test.ts:18`
 
 ### `seatMoveSubject` (re-export) — 4 call sites
-- `src/services/boardComputers.ts:2079`
+- `src/services/boardComputers.ts:2089`
 - `src/services/pvPlayback.ts:1038`
 - `src/services/reviewVerdictSentence.test.ts:15`
 - `src/test/captureSaidOnce.gate.test.ts:207`
 
 ### `describeMoveInfluence` (re-export) — 11 call sites
-- `src/services/boardComputers.ts:2148`
+- `src/services/boardComputers.ts:2158`
 - `src/services/moveInfluence.ts:23`
 - `src/services/reviewFullData.test.ts:671`
 - `src/services/reviewFullData.test.ts:676`
@@ -196,6 +198,7 @@
 - `src/services/reviewVerdictSentence.test.ts`
 - `src/services/reviewWalk2065.test.ts`
 - `src/services/reviewWalkCT.test.ts`
+- `src/services/sacNotHanging.test.ts`
 - `src/services/slipAnswer.test.ts`
 - `src/services/tacticGeometry.test.ts`
 - `src/services/unifiedBetterMoveReason.test.ts`

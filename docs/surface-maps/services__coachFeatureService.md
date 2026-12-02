@@ -4,7 +4,7 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**6852 lines · 35 exports · 77 importers · 95 tests · 4 audits**
+**6879 lines · 35 exports · 78 importers · 96 tests · 4 audits**
 
 ## Locked rules that govern this surface
 
@@ -12,7 +12,7 @@
 - **🔒🔒 NARRATION IS SELECTED BY THE STUDENT'S COMPUTED NEED — the app standard (David 2026-09-15, LOCKED: "Make it algo based. Narrate where the data tells us the user needs narration/teaching." → "New app standard?" → yes).** (CLAUDE.md:4850) — names `coachFeatureService`
 - **🔒🔒 LEARN SPEAKS ON A MOMENT, AND IS QUIET OTHERWISE (David 2026-11-18: "So learn narrations are needed only when the player makes an error of some kind … And it knows when not to say anything. Like a chess coach." → "Or it can be used to reenforce proper move behavior" → "It gets more quiet if you make all the right moves. But it speaks on errors").** (CLAUDE.md:5936) — names `dropHeardInLearn`
 - **🔒🔒 LEARN NAMES NO MOVE UNASKED — ITS WHY IS SAID, THE MOVE WAITS FOR THE ASK (David 2026-10-10: "I do not want the better move stated in learn free play unless the user asks for it" → "Unify"; carve-out 3 2026-10-20: the better move once it is past).** (CLAUDE.md:5971) — names `coachFeatureService`
-- **The standard post-deploy ritual** (CLAUDE.md:7038) — names `coachFeatureService`
+- **The standard post-deploy ritual** (CLAUDE.md:7079) — names `coachFeatureService`
 
 ## Who calls in
 
@@ -23,6 +23,7 @@
 - `src/hooks/useReviewPlayback.ts`
 - `src/services/advantageWasMissed.test.ts`
 - `src/services/batch2Wiring.test.ts`
+- `src/services/benchReviewWalk.measure.test.ts`
 - `src/services/coachFeatureService.causalChain.test.ts`
 - `src/services/coachFeatureService.cpLossSign.test.ts`
 - `src/services/coachFeatureService.introResult.test.ts`
@@ -107,7 +108,7 @@
 - `src/services/coachFeatureService.test.ts:262`
 - `src/services/coachFeatureService.test.ts:282`
 - `src/services/coachFeatureService.test.ts:294`
-- `src/services/gameAnalysisService.ts:2510`
+- `src/services/gameAnalysisService.ts:2537`
 
 ### `NarrativeMoveData` (interface) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
@@ -185,8 +186,9 @@
 ### `STORY_PROVEN_GAMES` (const) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
-### `buildReviewSegmentsForTests` (function) — 120 call sites
+### `buildReviewSegmentsForTests` (function) — 121 call sites
 - `src/services/batch2Wiring.test.ts:75`
+- `src/services/benchReviewWalk.measure.test.ts:131`
 - `src/services/coachFeatureService.causalChain.test.ts:30`
 - `src/services/coachFeatureService.causalChain.test.ts:44`
 - `src/services/coachFeatureService.causalChain.test.ts:50`
@@ -415,7 +417,7 @@
 - `src/services/advantageWasMissed.test.ts:11`
 - `src/services/advantageWasMissed.test.ts:14`
 - `src/services/advantageWasMissed.test.ts:15`
-- `src/services/reviewFullData.ts:589`
+- `src/services/reviewFullData.ts:590`
 - `src/services/reviewWithholding.ts:13`
 
 ### `detectBadHabits` (re-export) — 7 call sites
@@ -437,6 +439,7 @@
 - `src/services/advantageWasMissed.test.ts`
 - `src/services/badPieceOncePerPly.test.ts`
 - `src/services/batch2Wiring.test.ts`
+- `src/services/benchReviewWalk.measure.test.ts`
 - `src/services/coachDecider.test.ts`
 - `src/services/coachFeatureService.causalChain.test.ts`
 - `src/services/coachFeatureService.cpLossSign.test.ts`
