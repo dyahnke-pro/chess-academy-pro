@@ -273,6 +273,29 @@ function rookReachesFileNow(fen: string, file: string, color: Color): boolean {
 }
 
 /**
+ * Would a rook on this open file have a job for `color`? "Open" here counts
+ * PAWNS only, so a file can be open and still be blocked by the side's own
+ * piece — on 7…Bg4 the c-file was open and his own knight stood on c6, so a
+ * rook on c8 would have seen nothing. The file is worth taking when the side's
+ * own pieces are off it AND it then bears on something: an enemy unit along
+ * it, or a clear run into their camp (their back rank or the rank in front of
+ * it empty, so the rook lands behind their position).
+ */
+function fileIsWorthTaking(board: Chess, file: string, color: Color): boolean {
+  const enemy: Color = color === 'w' ? 'b' : 'w';
+  let target = false;
+  for (let r = 1; r <= 8; r += 1) {
+    const at = board.get(`${file}${r}` as Square);
+    if (!at) continue;
+    if (at.color === color) return false; // its own piece is in the way
+    target = true;
+  }
+  if (target) return true;
+  const back = enemy === 'w' ? [1, 2] : [8, 7];
+  return back.some((r) => !board.get(`${file}${r}` as Square));
+}
+
+/**
  * THE RACE, or null. Computed from the board (G0) for BOTH seats, and stated
  * only when the two sides are genuinely running the same kind of plan.
  */
@@ -378,12 +401,24 @@ export function detectPlanRace(fen: string, studentColor: Color): PlanRace | nul
   if (rookCount[studentColor] > 0 && rookCount[opp] > 0 && !chess.inCheck()) {
     for (const file of s.pawns.openFiles) {
       if (myHeavy.has(file) || theirHeavy.has(file)) continue;
-      return {
-        kind: 'file-collision',
-        file,
-        yoursNow: rookReachesFileNow(fen, file, studentColor),
-        theirsNow: rookReachesFileNow(fen, file, opp),
-      };
+      const yoursNow = rookReachesFileNow(fen, file, studentColor);
+      const theirsNow = rookReachesFileNow(fen, file, opp);
+      // 🔒 A FILE IS CONTESTED ONLY WHEN A ROOK ON IT WOULD HAVE A JOB (review
+      // walk of his own speedrun game, 2026-12-02, 7…Bg4 — a move that pins
+      // the knight and is worth 0 cp). The turn ended "You both wanted the
+      // open c-file and only your rook could take it — that was the moment to
+      // claim it", on move seven, with both kings uncastled and the c-file
+      // holding nothing but his own knight on c6. Every clause of it was
+      // board-true and the PREMISE was invented: "both sides want it" was
+      // asserted from nothing but an empty file both sides own a rook near,
+      // so the instruction that follows was handed out untested (G4.5.3).
+      // Seizing a file is a plan because the rook ARRIVES somewhere: it hits
+      // something along the file, or it lands in their camp. So the side the
+      // clause credits must have one of those; otherwise this is scenery and
+      // the race is silent.
+      const credited = yoursNow === theirsNow ? null : (yoursNow ? studentColor : opp);
+      if (credited && !fileIsWorthTaking(chess, file, credited)) continue;
+      return { kind: 'file-collision', file, yoursNow, theirsNow };
     }
   }
 
