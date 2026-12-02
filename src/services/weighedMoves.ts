@@ -987,19 +987,6 @@ export function standingRefutations(args: {
       ?? (plan ? targetOutcome(args.fen, sans, plan.target, mover, w.other) : null)
       // A piece lost: HOW it is lost is the why, and the material its consequence.
       ?? (lostWords ? ((): string | null => { const t = tryLossMechanism(args.fen, m, read.moves, args.student); if (t) reasonKey = `loss:${t}`; return t; })() : null)
-      // WHAT THE LINE ENDS IN, when it ends in neither material nor mate: a
-      // net round a king, or a siege the line produces (`lineEnds`, the two
-      // board readers asked at the try's end board). His own "if Bxb4, Nd5
-      // leads to a decisive attack" is exactly this shape — a try whose line
-      // loses nothing had no mechanism at all, so it was dropped `no-reason`.
-      // Only where the line wins nothing: a piece lost is the plainer why.
-      ?? (lostWords ? null : ((): string | null => {
-        const le = lineEndReads(args.fen, read.moves, args.student, seatCp(read, mover))[0];
-        if (!le) return null;
-        const clause = renderLineEndClause(le);
-        if (clause) reasonKey = le.key;
-        return clause;
-      })())
       // What changed on the board after the line is a reason only where the
       // line wins nothing: a piece lost is the plainer why.
       ?? (lostWords ? null : ((): string | null => {
@@ -1007,6 +994,25 @@ export function standingRefutations(args: {
         const r = changeReasonRead(futureArgs);
         if (r?.board) whyPath = [...r.board.path];
         return r?.text ?? args.engineReasons?.get(c.uci) ?? null;
+      })())
+      // WHAT THE LINE ENDS IN, when it ends in neither material nor mate: a
+      // net round a king, or a siege the line produces (`lineEnds`, the two
+      // board readers asked at the try's end board). His own "if Bxb4, Nd5
+      // leads to a decisive attack" is exactly this shape.
+      // 🔴 LAST IN THE CHAIN, AND THAT PLACEMENT IS MEASURED. Its job is a try
+      // that had NO mechanism at all and was dropped `no-reason`. Placed ABOVE
+      // `changeReason` it DISPLACED reasons instead of filling gaps, and the
+      // Danya bench's A/B caught it: the `alternative` ideas BUILT on his game
+      // fell 33% → 17% (both BUILT and the lesson), because the text it
+      // replaced carried the "instead / rather" wording that idea is scored
+      // by. One note gained a line idea and one lost a choices idea — a swap,
+      // not a gain. Last, it only fills in.
+      ?? (lostWords ? null : ((): string | null => {
+        const le = lineEndReads(args.fen, read.moves, args.student, seatCp(read, mover))[0];
+        if (!le) return null;
+        const clause = renderLineEndClause(le);
+        if (clause) reasonKey = le.key;
+        return clause;
       })())
       ?? null;
     // The material, the mechanism's consequence (or the reason itself when
