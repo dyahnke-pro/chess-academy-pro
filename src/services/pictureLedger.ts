@@ -508,6 +508,7 @@ function candidateOf(g: Grid, e: LedgerEntry): TargetCandidate {
 }
 const vulnerability = (c: TargetCandidate): number => (c.attackers - c.defenders) * 10 + (c.fixed ? 5 : 0) + c.entry.traits.length;
 
+
 /** The most vulnerable weakness of the other side that `attacker` can get
  *  at: more pieces and levers to reach it than guards to hold it, compared
  *  with every other candidate. Null when no weakness is outnumbered — a
@@ -523,7 +524,16 @@ export function targetOf(led: Ledger, attacker: Color): Target | null {
   // sends it home). A pawn, a hole, or a piece with nowhere to go stays put.
   const live = cands.filter((c) => c.attackers > c.defenders && (c.entry.piece === null || c.entry.piece === 'p' || c.fixed));
   if (live.length === 0) return null;
-  return { attacker, best: live[0], runnerUp: cands.find((c) => c !== live[0]) ?? null, candidates: cands };
+  // 🔒 THE RUNNER-UP RULES OUT A DIFFERENT IDEA, NEVER THE SAME ONE TWICE
+  // (review walk of his own speedrun game, 2026-12-02, ply 30: "The target is
+  // the hole on f4, not the hole on h4"). The compare exists to answer the
+  // choice the student was weighing — the pawn you can win against the hole
+  // you can plant on — so it has to name a different KIND of target. "This
+  // hole, not that hole" is the same idea said twice, and it reads as a
+  // decision the student never had.
+  const kind = (c: TargetCandidate): string => c.entry.piece ?? 'hole';
+  const alt = cands.find((c) => c !== live[0] && kind(c) !== kind(live[0])) ?? null;
+  return { attacker, best: live[0], runnerUp: alt, candidates: cands };
 }
 
 // ── the plan's target: a race of up to four moves ───────────────────────────
