@@ -57,6 +57,17 @@ export interface MethodSignals {
    *  "Checks, captures, threats — …" IS the forcing scan). Said once, never
    *  twice in one breath (KID review tape 2026-10-06). Counted as said. */
   coveredHabits?: ReadonlySet<MethodHabit>;
+  /** THE STUDENT'S OWN EVAL at this moment, cp from their seat, or null when
+   *  the ply is ungraded. REQUIRED for the conversion habit below: "simplest
+   *  wins" is only true when the game is actually won. */
+  aheadCp?: number | null;
+  /** THE BOARD OFFERS A MOVE THAT THROWS PART OF IT AWAY: a candidate the
+   *  student would weigh here costs at least a pawn against the best
+   *  (`criticalityScan`'s own gap, read by the caller). The temptation is what
+   *  makes the conversion habit a correction rather than a scold at someone
+   *  already converting — on a won board with nothing tempting on offer there
+   *  is nothing to warn against. */
+  strayTempting?: boolean;
   /** THE SLIP ITSELF (WO-STORY-MATRIX-01 P1-9c): the square the student's move
    *  lost a piece on and the square its piece stopped guarding, so the beat
    *  asks the thinking step the slip failed (`slipHabit`, Learn's own slip
@@ -66,7 +77,7 @@ export interface MethodSignals {
 
 /** The habit classes the method layer teaches. Named so the say-once ledger and
  *  the need lookup share one vocabulary and cannot drift. */
-export type MethodHabit = 'opponent-threat' | 'forcing-scan' | 'slow-down' | 'candidates' | 'what-it-guarded' | 'blunder-check';
+export type MethodHabit = 'opponent-threat' | 'forcing-scan' | 'slow-down' | 'candidates' | 'what-it-guarded' | 'blunder-check' | 'convert';
 
 /** The fundamentals that ARE a habit's lesson — when one leads a ply, its
  *  habit's method line would say the same thing again. */
@@ -133,7 +144,12 @@ export const HABIT_KIND: Record<MethodHabit | LiveHabit, 'method' | 'opp-think' 
   'forcing-scan': 'forcing-scan',
   'slow-down': 'method', candidates: 'method', 'what-it-guarded': 'method', 'blunder-check': 'method',
   'loose-trigger': 'method', 'look-again': 'method', 'calc-now': 'method', 'mark-line': 'method',
+  convert: 'method',
 };
+
+/** A WON GAME, from the student's own seat: the bar the conversion habit needs.
+ *  A piece — below that "anything wins" is not true. */
+const CONVERT_CP = 300;
 
 /** The method beat with the habit it teaches (its kind is `HABIT_KIND`). */
 export function methodBeatRead(s: MethodSignals, plyForVariety = 0): { habit: MethodHabit; text: string } | null {
@@ -177,6 +193,30 @@ export function methodBeatRead(s: MethodSignals, plyForVariety = 0): { habit: Me
     // Both slip questions are "is my move safe?": the record's standing on
     // that one step decides whether either is owed.
     if (q && habitIsOwed(need, 'blunder-check')) return claim(q.habit, q.text);
+  }
+
+  // 1c — CONVERTING A WON GAME. Five of the seventeen habits in his own
+  // speedrun game are this one lesson, taught at the moment he was a piece up
+  // and a thematic rook move was tempting: with that much advantage anything
+  // wins, so do not only look for mate — look for material; do not play for a
+  // brilliancy prize; get every piece in instead of hunting a sacrifice. The
+  // habit layer had nothing like it, because every beat here was earned by an
+  // ERROR, and this one is earned by the position.
+  //
+  // It is a correction, not a scold (David 2026-09-16: "If they make the
+  // correct move this phrase shouldn't fire"): the TEMPTATION is what it
+  // corrects — the board has to be offering a flourish that does not work. On
+  // a won board with nothing flashy on offer there is nothing to warn against
+  // and it stays quiet, and the student who played the simple move hears it
+  // for the same reason the only-move beat fires on a move they found:
+  // recognising the shape IS the lesson.
+  if (s.strayTempting && s.aheadCp !== null && s.aheadCp !== undefined && s.aheadCp >= CONVERT_CP
+    && habitIsOwed(need, 'convert')) {
+    return claim('convert', pick([
+      'The habit for a won game: simplest wins. Take the material, bring every piece in, and let the flashy line go.',
+      'With this much in hand, do not hunt for the brilliancy. Look for the material-winning move first — mate comes on its own once everything is in.',
+      'Routine for positions like this: pick the move that wins something and keeps it simple. The spectacular try is where won games get thrown away.',
+    ], plyForVariety));
   }
 
   // 2 — THE FORCING SCAN. The move that was there was a check or a capture, so
@@ -343,7 +383,7 @@ interface LiveMethodBeat { text: string; key: string; habit: LiveHabit; proof?: 
  *  beat asked "their threat first, your idea second" under `opponent-threat` —
  *  one habit, two keys, so a Learn game could teach it twice in two wordings
  *  (the thinking steps already filed `answer-danger` under `opponent-threat`). */
-export type HabitId = LiveHabit | 'blunder-check' | 'what-it-guarded' | 'slow-down';
+export type HabitId = LiveHabit | 'blunder-check' | 'what-it-guarded' | 'slow-down' | 'convert';
 /** The say-once claim a caller carries forward in its `alreadySaid` set. */
 export function liveHabitKey(habit: HabitId): string { return `method:${habit}`; }
 /** The same claim as the spoken-sentence ledger keys it (the one `claimKey`). */

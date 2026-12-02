@@ -250,6 +250,9 @@ export const METHOD_HABIT_STEP: Record<MethodHabit, ThinkingStep> = {
   'forcing-scan': 'forcing-moves',
   'slow-down': 'assess',
   candidates: 'candidates',
+  // "Simplest wins — take the material, let the flashy line go" is a rule for
+  // choosing among the candidates, not for finding them.
+  convert: 'candidates',
   // A slip's two questions: what the moved piece was guarding, and the
   // blunder check — both are "is my move safe?" asked before playing.
   'what-it-guarded': 'is-my-move-safe',

@@ -31,9 +31,18 @@ import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { Chess } from 'chess.js';
 import { buildReviewSegmentsForTests, type ReviewMoveInput } from './coachFeatureService';
 import { evalOf, type EngineRead } from '../test/replayGame';
+import { candidateMoves } from './weighedMoves';
+import type { ScoredMove } from './criticalityScan';
+
+/** A legal move's SAN on a board, or null. */
+function sanOf(fen: string, uci: string): string | null {
+  try { return new Chess(fen).move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] }).san; } catch { return null; }
+}
 
 const GAME = 'audit-reports/bench/danya-bFLEuc7G7YA-game.json';
 const READS = 'audit-reports/.fixtures/bench-danya-game/reads-0.jsonl';
+/** Every legal move's worth at every ply (`scripts/bench/game-all-moves.mjs`). */
+const ALL_MOVES = 'audit-reports/.fixtures/bench-danya-game/all-moves.jsonl';
 const RUN = process.env.BENCH_REVIEW_WALK === '1' && existsSync(GAME) && existsSync(READS);
 
 interface Ply { ply: number; fenBefore: string; san: string; side: 'w' | 'b' }
@@ -44,6 +53,15 @@ it.runIf(RUN)('the review walk, ply by ply, on his game', () => {
   for (const l of readFileSync(READS, 'utf8').trim().split('\n')) {
     const r = JSON.parse(l) as { id: string; before?: EngineRead[]; after?: EngineRead[] };
     if (r.before?.length) before.set(Number(r.id.split('-').pop()), r.before);
+  }
+
+  // Latest line per ply wins (the reader is resumable, so a ply can repeat).
+  const allMoves = new Map<number, Array<[string, number]>>();
+  if (existsSync(ALL_MOVES)) {
+    for (const l of readFileSync(ALL_MOVES, 'utf8').trim().split('\n')) {
+      const r = JSON.parse(l) as { ply: number; cands: Array<[string, number]> };
+      allMoves.set(r.ply, r.cands);
+    }
   }
 
   const board = new Chess();
@@ -58,9 +76,32 @@ it.runIf(RUN)('the review walk, ply by ply, on his game', () => {
     // `MoveAnnotation.weighed`, which a real review carries because
     // `finishReviewReads` analyses with `weigh: true`. With it null the
     // producer cannot fire, so "Review says 0% of his alternatives" was the
-    // harness, not the product. The game's own MultiPV reads ARE one read per
-    // candidate, so they are handed over in the shape the walk expects.
-    const weighed = rd ? { depth: 20, reads: rd.map((r) => ({ evaluation: r.cp ?? 0, mate: r.mate ?? null, moves: r.pv?.length ? r.pv : [r.uci], ...(r.earlier ? { earlier: r.earlier } : {}) })) } : undefined;
+    // harness, not the product.
+    //
+    // 🔴 AND THE SECOND RUN FED THE ENGINE'S OWN TOP FIVE, WHERE EVERY MOVE IS
+    // ALREADY GOOD. That is not what the field holds: `weighedReads` reads one
+    // candidate per move the HUMAN MODEL says a player at this rating weighs
+    // (`candidateMoves`), which is how the tempting-but-bad move gets an eval
+    // at all. With the top five, the conversion habit found nothing to warn
+    // against on the very board where he himself was tempted by a thematic
+    // rook move. So the candidates come from the human model and their evals
+    // from an all-legal-moves read (`scripts/bench/game-all-moves.mjs`).
+    const all = allMoves.get(p.ply);
+    const scored: ScoredMove[] = (all ?? []).flatMap(([uci, cp]) => {
+      const san = sanOf(p.fenBefore, uci);
+      return san ? [{ uci, san, moverCp: cp }] : [];
+    });
+    const weighed = scored.length > 0
+      ? {
+        depth: 14,
+        reads: candidateMoves(p.fenBefore, 1500, { played: p.san, scored })
+          .flatMap((c) => {
+            const cp = scored.find((s) => s.uci === c.uci)?.moverCp;
+            // White's view, as the stored field is (`StoredWeighReads`).
+            return cp === undefined ? [] : [{ moves: [c.uci], evaluation: p.side === 'w' ? cp : -cp, mate: null }];
+          }),
+      }
+      : undefined;
     return {
       ply: p.ply, san: mv.san, isCoachMove: false, classification: null,
       evaluation: top ? evalOf(top) : null,

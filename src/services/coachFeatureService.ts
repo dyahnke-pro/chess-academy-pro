@@ -432,6 +432,12 @@ export function recapSecondPerson(r: {
  *  story's `theory` ground, still off in the walk). */
 const REVIEW_WALK_TEACHES_THEORY = REVIEW_WRITER.theory;
 
+/** How far a candidate must fall behind the best for the board to count as
+ *  TEMPTING a stray in a won game (the conversion habit's second signal): a
+ *  pawn. Below that the alternatives are all fine and there is nothing to
+ *  warn against. */
+const CONVERT_STRAY_CP = 100;
+
 export function segmentLitSquares(seg: Pick<ReviewMoveSegment, 'narration' | 'keySquares' | 'fenAfter' | 'fenBefore'>): string[] {
   const out = new Set<string>(seg.keySquares ?? []);
   if (seg.narration) for (const sq of squaresNamedNotMoves(seg.narration, [seg.fenAfter, seg.fenBefore])) out.add(sq);
@@ -3281,6 +3287,14 @@ function* reviewSegmentSteps(
         ...(m.weighed?.reads ?? []).filter((r) => r.moves[0] && r.moves[0] !== m.bestMove).map((r) => ({ uci: r.moves[0], cp: r.evaluation })),
       ];
       const storedDecision = storedCandidates.length > 1 ? criticalityFromCandidates(fenPair.fenBefore, storedCandidates) : null;
+      // THE WORST MOVE A PLAYER WEIGHS HERE, in mover centipawns — what the
+      // board is tempting them with (the conversion habit's second signal).
+      const strayCostCp: number | null = ((): number | null => {
+        if (storedCandidates.length < 2) return null;
+        const sign = moverColor === 'white' ? 1 : -1;
+        const mover = storedCandidates.map((c) => c.cp * sign);
+        return Math.round(Math.max(...mover) - Math.min(...mover));
+      })();
       const decision = coachTurn({ signals: {
           decision: storedDecision,
           cpLossCp: realCpLossCp,
@@ -3337,6 +3351,19 @@ function* reviewSegmentSteps(
           ignoredThreat: fundamentals.some((f) => f.id === 'ignored-threat'),
           isStudentMove: playerColor !== undefined && moverColor === playerColor,
           ply: m.ply,
+          // THE CONVERSION HABIT'S TWO SIGNALS (2026-12-02): where the student
+          // stands, and whether the board is offering a move that throws part
+          // of a won game away. Both read off what this loop already holds —
+          // the stored eval and the candidates a player weighs here — so the
+          // habit is earned by the position, never by generic advice.
+          aheadCp: m.evaluation == null || studentColorWB === null ? null
+            : (studentColorWB === 'w' ? m.evaluation : -m.evaluation),
+          // NOT the decision gap — that is best-against-second-best, which
+          // answers "is this an only-move position" and reads 5 cp on a board
+          // where a dozen moves win. What the habit needs is whether the list
+          // a player weighs HOLDS a move that throws part of it away: the
+          // worst candidate's cost.
+          strayTempting: strayCostCp !== null && strayCostCp >= CONVERT_STRAY_CP,
           // A SCRATCH copy (B4): the beat claims its habit here, and the
           // claim reaches the game ledger only if the ply actually speaks.
           saidHabits: habitScratch,
