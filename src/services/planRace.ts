@@ -513,9 +513,16 @@ export function planRaceClause(
   // File collision — silent unless exactly one side can take it this move,
   // because "you both want it" with neither able to move there teaches nothing.
   if (race.yoursNow === race.theirsNow) return null;
+  // 🔒 NO UNTESTED REPROACH IN THE PAST FORM (review walk 2026-12-02, ply 26
+  // — 13…Nxd4, which wins a pawn and threatens a fork). "that was the moment
+  // to claim it" told him he should have played a rook move instead of the
+  // best move on the board, and nothing here has the engine's answer to test
+  // that against (G4.5.3: never hand out an instruction you have not tested).
+  // The past form states the standing fact; the plan facet carries the
+  // instruction, where it is ranked against everything else.
   return race.yoursNow
     ? (past
-      ? `you both wanted the open ${race.file}-file and only your rook could take it — that was the moment to claim it`
+      ? `you both wanted the open ${race.file}-file, and only your rook could take it`
       : `you both want the open ${race.file}-file and only your rook can take it right now — claim it before they contest it`)
     : (past
       ? `you both wanted the open ${race.file}-file, but only their rook could take it — it was theirs first`

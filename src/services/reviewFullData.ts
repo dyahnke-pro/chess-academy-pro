@@ -845,7 +845,12 @@ export function computeMoveFacets(
           : (moverWB === 'w' ? ctx.evaluation : -ctx.evaluation);
         const beforePov = ctx.preMoveEval == null || isMateEval(ctx.preMoveEval) ? null
           : (moverWB === 'w' ? ctx.preMoveEval : -ctx.preMoveEval);
-        if (sacrificeCompensation(fenAfter, moverWB, moverPov, isStudent, beforePov).length > 0) offered = moved.to;
+        // Gated on `isSacrifice` exactly as the sac facet below is: without it
+        // a pure pawn ending reads every king move as a sacrifice (the
+        // compensation's king-and-pawn clause fires on material neither side
+        // has), and a real hanging piece there would go unwarned.
+        if (isSacrifice(fenBefore, san, ctx.replyBestSan, null)
+          && sacrificeCompensation(fenAfter, moverWB, moverPov, isStudent, beforePov).length > 0) offered = moved.to;
       } catch { offered = null; }
       const fresh = t.hangingPieces.filter((h) => h.square !== offered)
         .filter((h) => !before.has(`${h.piece}${h.square}`)

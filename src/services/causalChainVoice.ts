@@ -121,16 +121,24 @@ function sentenceFor(node: CausalNode, i: number, register: CausalRegister, stud
       // Said as counted: unguarded, or attacked more often than guarded.
       const guards = Number(node.data.guards ?? 0);
       const outnumbered = guardsLine(Number(node.data.attackers ?? 0), guards);
+      // THE COUNTS ARE SAID ONCE PER CHAIN, BY THE CAUSE — on every stance
+      // (review walk of his own speedrun game, 2026-12-02, ply 26, 13…Nxd4):
+      // "Your Nxd4 pulled the knight off c6, one of the guards on b4 — two
+      // pieces attacked it and only one guarded it. They can win the bishop
+      // on b4 with Bxb4 — two pieces attack it and only one guards it." One
+      // count about one square, twice, one sentence apart. The rule was
+      // already here and scoped to the PLAYED branch only, so the `allowed`
+      // and `missed` chains — the ones a review turn is mostly made of —
+      // repeated it.
+      const causeSaidIt = chain.nodes.some((x) => x.kind === 'defender-removed' && Number(x.data.guards ?? 0) > 0);
       if (stance === 'missed') {
         // Frame = before the capture; the target IS still on tsq.
-        return `${who} could have won the ${tp} on ${tsq} with ${move} — ${guards === 0 ? 'nothing was guarding it' : outnumbered}.`;
+        return `${who} could have won the ${tp} on ${tsq} with ${move}${guards === 0 ? ' — nothing was guarding it' : causeSaidIt ? '' : ` — ${outnumbered}`}.`;
       }
       if (stance === 'allowed') {
-        return `${who} can win the ${tp} on ${tsq} with ${move} — ${guards === 0 ? 'nothing is guarding it' : outnumbered}.`;
+        return `${who} can win the ${tp} on ${tsq} with ${move}${guards === 0 ? ' — nothing is guarding it' : causeSaidIt ? '' : ` — ${outnumbered}`}.`;
       }
       // Played — frame-safe: tsq now holds the capturer, never "the <piece> on tsq".
-      // The counts are said once: by the cause, when the chain has one.
-      const causeSaidIt = chain.nodes.some((x) => x.kind === 'defender-removed');
       return register === 'review'
         ? `${who} won the ${tp} on ${tsq}${guards === 0 ? ' — nothing was left guarding it' : causeSaidIt ? '' : ` — ${guardsLine(Number(node.data.attackers ?? 0), guards, true)}`}.`
         : guards === 0 ? `Nothing guards the ${tp} now — taking on ${tsq} wins it.` : `Taking on ${tsq} wins the ${tp} — ${outnumbered}.`;

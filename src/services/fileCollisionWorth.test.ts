@@ -29,3 +29,16 @@ describe('the open-file collision needs a rook with a job', () => {
     expect(race?.kind === 'file-collision' ? race.file : null).toBe('c');
   });
 });
+
+// AND THE PAST FORM MAKES NO UNTESTED REPROACH (review walk 2026-12-02, ply
+// 26 — 13…Nxd4, which wins a pawn and threatens a fork). "that was the moment
+// to claim it" told him to have played a rook move instead of the best move on
+// the board, and nothing in this computer has the engine's answer to test that
+// against (G4.5.3).
+describe('the past form states the fact, not an instruction', () => {
+  it('ply 26: no "that was the moment to claim it"', () => {
+    const PLY26 = 'r2q1rk1/pQ3ppp/4p3/3np3/1b1n4/3B1P2/PP1B1P1P/RN2K1R1 w Q - 0 14';
+    const clause = planRaceClause(PLY26, 'b', 'review') ?? '';
+    expect(clause).not.toMatch(/the moment to claim it/);
+  });
+});
