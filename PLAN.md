@@ -66,6 +66,51 @@ board-true — the misses are five classes, not a volume problem:
   ("the knight to f3 I don't like, because it'd be restricted by the f6-pawn").
   Ours is engine-framed: "Qd3 and Qf3 both fail."
 
+### 🔍 READING THE 24 NEAR-MISSES — the bracket OVERSTATES what we say (2026-12-03)
+
+`DANYA_BENCH_TIMING=1` keeps every idea the neighbouring plies say and the
+note's own ply does not, with his note and both our lines. Read all 10 notes of
+sicilian2 (14 ideas):
+
+- **~half the near-credits are SPURIOUS** — the neighbouring ply carries the
+  same KIND about something else. vc-11: his idea is "develop and wait for the
+  right moment to take on c5"; the credit came from THEIR …Nc6 "develops into
+  the game" one ply over. vc-29 is worse than spurious: his point is that Bxc6
+  lets the recapture CURE their isolani, and the nearby line asserts d5 IS a
+  weakness one ply earlier — the bracket counted us saying his idea when we
+  said its opposite.
+- **3 are genuine timing** (vc-23, vc-26, vc-30) and only ONE costs anything:
+  vc-23 we say the IQP plan one ply later, same content, no loss; vc-26 he
+  RECOMMENDS Nd4 before playing it and we say it when it is played (he teaches
+  the decision, we narrate the done deed — mild); **vc-30 is real** — he teaches
+  the structure transformation AT the recapture, where the student can see it
+  happen, and we say it a ply later as an attack justification.
+
+🔴 **SO THE 58–77% RANGE IS WRONG and is deleted.** The bracket is a LOOSE UPPER
+BOUND, not "ideas we do say". Real coverage is near **58%**, maybe low 60s —
+which puts the say-nothing-anywhere population at ~40%, not ~23%, and argues
+HARDER for the silent-everywhere builds (B what a move costs, C the principle,
+the `habit` step).
+
+### ⚠️ `leftBehindPawns` OVERLAPS `chainBase` — pin the claim before giving it a sentence
+
+Our line one ply after his structure note already reads "Your knight attacks c6,
+the base of their pawn chain. Without c6, d5 has no pawn behind it, and c6 is
+short of guards." Checked: NOT a duplicate computer. `chainBase` needs the pawn
+to GUARD another pawn of its own, to be unguarded by a pawn RIGHT NOW, and a
+move bringing a piece to guard or hit it — a move event. `leftBehindPawns` is a
+standing trait and adds what `chainBase` does not check: PERMANENCE (no pawn can
+ever come, the neighbour having passed the square it would need).
+
+They coincide on c6. **If the reading is ever given a sentence it must share a
+say-once claim key with `chainBase`'s**, or the coach states "c6 is short of
+guards" and "win their weak pawn on c6" as two facts. Latent today (they never
+co-fired), and it is the two-vocabularies rot the root rules name.
+
+**And it revises why the build moved zero:** not only the missing wire — an
+existing computer was already covering adjacent ground, one ply late. The build
+added permanence to a reading that already half-existed.
+
 ### 📉 THE BUILD MOVED THE BENCH ZERO — and the number that matters is TIMING (2026-12-03)
 
 **Before 45/79 57%. After 45/79 57%.** Identical on all three videos, every
@@ -108,9 +153,10 @@ on the move that CAUSES the gain — the decision point, where the student picks
 the moment to take; his lands where a viewer SEES it. Ours is arguably better
 placed. A ply's difference is not by itself a disadvantage.
 
-**What the bracket is actually for:** Review's honest coverage is in the range
-**57–75%**, and the population that drives NEW computers is the ~25% we say
-nowhere near, not the 43%.
+**What the bracket is actually for** — 🔴 CORRECTED by reading the 24 (above):
+it is a LOOSE UPPER BOUND, since about half its credits are the same kind about
+a different thing. Real coverage is near **58%**, and the population that drives
+NEW computers is ~40%, not ~25%.
 
 **Where mis-timing would genuinely cost something — findable, never assumed:**
 1. the say-once spending the idea while it is abstract, so the ledger silences
