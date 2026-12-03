@@ -79,8 +79,23 @@ export function claimsFile(claims: readonly string[] | undefined): boolean {
   return (claims ?? []).some((c) => c.startsWith('opens-file:'));
 }
 
+/** 🔴 TWO LABELS, ONE CLAIM (2026-12-03). "This move hits their pawn on c2" is
+ *  the same claim whether the producer called it a `threat` or `pressure` — the
+ *  words are a register choice, not a different fact. Keyed on the exact kind,
+ *  they were two claims, and the sicilianClosed turn said both: "From there it
+ *  hits their pawns on c2 and h2." … "It also attacks their pawn on c2."
+ *  (`intoTheirCamp` claims its hits as `pressure`, the move's job as `threat`).
+ *
+ *  Only these two are joined, deliberately. Their whole `attack` family would
+ *  be too wide — a mate, a check and a tempo gain on one square are genuinely
+ *  different claims, and collapsing them would silence a mate because a tempo
+ *  was mentioned. Enough to fix the duplicate, narrow enough not to delete a
+ *  threat (the square bar tried the wide version and deleted two: PLAN.md
+ *  "RULED OUT, with numbers"). */
+const CLAIM_AS: Partial<Record<IdeaKind, IdeaKind>> = { pressure: 'threat' };
+
 export function ideaClaim(kind: IdeaKind, squares: readonly string[]): string {
-  return `idea:${kind}:${[...new Set(squares)].sort().join(',')}`;
+  return `idea:${CLAIM_AS[kind] ?? kind}:${[...new Set(squares)].sort().join(',')}`;
 }
 
 /** WHAT KIND OF JOB AN IDEA IS — the move's material (it wins, trades, takes
