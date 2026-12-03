@@ -56,7 +56,10 @@ import { notYetPlayed } from './notYetPlayed';
 import { moveIntent, type IntentReads } from './moveIntent';
 import { afterCapture, NO_PREV_CAPTURE, type PrevCaptureContext } from './captureRun';
 import { secondReadsOf } from './inaccuracyCall';
-import { DEFAULT_STUDENT_RATING } from './ratingBands';
+/** The rating the Review columns weigh at — the one `buildReviewSegments`
+ *  is given below, and the one `benchReviewWalk` and `weighedMoves.test` use.
+ *  A speedrun's viewers are not the 400 of the cold-start prior. */
+const BENCH_STUDENT_RATING = 1500;
 import { composeThought, type ComposedThought, type ThoughtFact, type ThoughtSource, NOT_LED } from './thoughtComposer';
 import type { FactKind } from './reviewFacetRank';
 import { moveThoughtFacts, lessonThought } from './moveThoughtFacts';
@@ -437,7 +440,7 @@ const reviewNarration = once((p: Position): string | null => {
       } } : {}),
     };
   });
-  const segs = buildReviewSegmentsForTests(inputs, p.student === 'w' ? 'white' : 'black', null, true, 1500);
+  const segs = buildReviewSegmentsForTests(inputs, p.student === 'w' ? 'white' : 'black', null, true, BENCH_STUDENT_RATING);
   return segs.find((seg) => seg.ply === noteIdx + 1)?.narration ?? null;
 });
 
@@ -482,7 +485,15 @@ const reviewFacets = once((p: Position): string[] => {
     // on (`prior = ply >= 2 && ctx.teaching.prevFenBefore`): the recapture
     // reads, the timing read, the square choice's prior move. Null here left
     // them all silent. It is `theirLast` — `allSans[ply - 2]` is its move.
-    teaching: { ...NO_TEACHING_CONTEXT, prevFenBefore: p.theirLast?.fenBefore ?? null, weigh: { rating: DEFAULT_STUDENT_RATING, reads: p.before.length >= 2 ? p.before.map((r) => ({ evaluation: evalOf(r), mate: r.mate, moves: r.pv, earlier: r.earlier ?? null })) : null } },
+    teaching: { ...NO_TEACHING_CONTEXT, prevFenBefore: p.theirLast?.fenBefore ?? null, // 🔴 AND AT THE RATING THE WALK USES, not the cold-start one. The whole
+    // point of `weighedReads` is the moves a player AT THIS RATING weighs
+    // (the human model picks the candidate set), and `DEFAULT_STUDENT_RATING`
+    // is 400 — the naive-capture set, not the set a speedrun's viewers
+    // consider. `buildReviewSegmentsForTests` above already passes 1500, so
+    // the two halves of this one measure disagreed; `benchReviewWalk` and
+    // `weighedMoves.test` both use 1500. The lesson column keeps the
+    // cold-start rating on purpose: a lesson has no student in hand.
+    weigh: { rating: BENCH_STUDENT_RATING, reads: p.before.length >= 2 ? p.before.map((r) => ({ evaluation: evalOf(r), mate: r.mate, moves: r.pv, earlier: r.earlier ?? null })) : null } },
   }));
 });
 
