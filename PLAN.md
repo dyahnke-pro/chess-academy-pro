@@ -72,6 +72,41 @@ called with a different board, seat or surface flag than Review uses, so some of
 the 181 may not be legitimately available on that turn. The near-miss bracket
 taught exactly this lesson, where half the credits were spurious.
 
+🔴 **AND THE "BUILD" HALF OF THAT SPLIT IS MOSTLY NOT A BUILD (David
+2026-12-03: "Make sure any new computers actually need to be built first").**
+The first read of the attribution said 66% of Review's gap needed computers
+that do not exist. Checked before building any of them, against
+`docs/computer-reach.json`, and that is WRONG — deleted, not annotated:
+
+- **The 41 "build" misses on sicilian1 come from ~10 notes.** One long sentence
+  is tagged with five kinds, so "You take on d4, and there's nothing to fear —
+  a bishop lunge to h6 at g7 is simply illegal, and there are no pieces near
+  your king" counts as attack + mate + activity + trap: ONE idea, four misses.
+  The per-idea denominator inflates his long sentences exactly as the per-NOTE
+  one deflated them.
+- **The computers those ideas need already reach Review:** `captureChoice`,
+  `recaptureChoice`, `falseAlarm`, `kingAttackReads`, `openingEquivalence`,
+  `pieceRoute` and the trapped-piece computers are all `review: yes`. They are
+  absent from the bench because it samples ~24 SOURCE COLUMNS out of 344
+  computers, not because the app cannot compute them. A `by: []` means "no
+  bench column said it", never "nothing in the app says it" — the column list
+  is the instrument's reach, not the app's.
+- **Genuinely absent from Review: two.** `castlingWatch`, which is Learn
+  free-play's own device by design, and the **maneuver reads** (x-ray, knight
+  reroute, rook lift, fianchetto, blockade — `positionReadingService`), which
+  is his "the rook swings to b8 … roars into the attack". Those are raw note
+  READERS, not registry computers: chat renders them privately and
+  answer-shaped ("Piece ideas: reroute your knight …, lift your rook …"), one
+  andList of four ideas in a sentence. So the real work is a computer that
+  returns a maneuver as a FACT with its squares and one idea a sentence, read
+  through the registry by Review, the lessons and chat alike — a small build,
+  and the only one this check found.
+
+**THE STANDING LESSON:** before building a computer for a bench gap, check
+`docs/computer-reach.json` for one that already exists. Two of this session's
+near-misses were exactly this — `leftBehindPawns` was built and its wire
+reverted as noise beside `chainBase`, and 16 "capture" gaps were a scoring hole.
+
 **THE INSTRUMENT THAT SETTLES IT (David 2026-12-03: "get the wiring to 100% no
 more computers we have that never get said").** The bench's miss file now
 carries `by[]` — every OTHER source whose ideas cover that miss — so a miss row
