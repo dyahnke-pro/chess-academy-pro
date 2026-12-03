@@ -4,7 +4,7 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**1145 lines · 77 exports · 37 importers · 10 tests · 35 audits**
+**1151 lines · 77 exports · 37 importers · 10 tests · 35 audits**
 
 ## Locked rules that govern this surface
 
@@ -531,33 +531,33 @@
 - `src/services/boardComputers.ts:6285`
 - `src/services/boardComputers.ts:6367`
 - `src/services/boardComputers.ts:6477`
-- `src/services/boardComputers.ts:6524`
-- `src/services/boardComputers.ts:6601`
-- `src/services/boardComputers.ts:6623`
-- `src/services/boardComputers.ts:6643`
-- `src/services/boardComputers.ts:6739`
-- `src/services/boardComputers.ts:6763`
-- `src/services/boardComputers.ts:6788`
-- `src/services/boardComputers.ts:6842`
-- `src/services/boardComputers.ts:6863`
-- `src/services/boardComputers.ts:6884`
-- `src/services/boardComputers.ts:6902`
-- `src/services/boardComputers.ts:6925`
-- `src/services/boardComputers.ts:6949`
-- `src/services/boardComputers.ts:6978`
-- `src/services/boardComputers.ts:7004`
-- `src/services/boardComputers.ts:7020`
-- `src/services/boardComputers.ts:7037`
-- `src/services/boardComputers.ts:7055`
-- `src/services/boardComputers.ts:7078`
-- `src/services/boardComputers.ts:7102`
-- `src/services/boardComputers.ts:7130`
-- `src/services/boardComputers.ts:7148`
-- `src/services/boardComputers.ts:7330`
-- `src/services/boardComputers.ts:7352`
-- `src/services/boardComputers.ts:7372`
-- `src/services/boardComputers.ts:7392`
-- `src/services/boardComputers.ts:7956`
+- `src/services/boardComputers.ts:6530`
+- `src/services/boardComputers.ts:6607`
+- `src/services/boardComputers.ts:6629`
+- `src/services/boardComputers.ts:6649`
+- `src/services/boardComputers.ts:6745`
+- `src/services/boardComputers.ts:6769`
+- `src/services/boardComputers.ts:6794`
+- `src/services/boardComputers.ts:6848`
+- `src/services/boardComputers.ts:6869`
+- `src/services/boardComputers.ts:6890`
+- `src/services/boardComputers.ts:6908`
+- `src/services/boardComputers.ts:6931`
+- `src/services/boardComputers.ts:6955`
+- `src/services/boardComputers.ts:6984`
+- `src/services/boardComputers.ts:7010`
+- `src/services/boardComputers.ts:7026`
+- `src/services/boardComputers.ts:7043`
+- `src/services/boardComputers.ts:7061`
+- `src/services/boardComputers.ts:7084`
+- `src/services/boardComputers.ts:7108`
+- `src/services/boardComputers.ts:7136`
+- `src/services/boardComputers.ts:7154`
+- `src/services/boardComputers.ts:7336`
+- `src/services/boardComputers.ts:7358`
+- `src/services/boardComputers.ts:7378`
+- `src/services/boardComputers.ts:7398`
+- `src/services/boardComputers.ts:7978`
 - `src/services/boardReadFacts.ts:134`
 - `src/services/movePurposeEngine.tempting.test.ts:22`
 - `src/services/openingRoads.ts:39`
@@ -722,9 +722,11 @@
 ### `PictureVerdictKind` (type) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
-### `renderPictureVerdict` (function) — 3 call sites
+### `renderPictureVerdict` (function) — 5 call sites
 - `src/services/butLineWhy.test.ts:39`
 - `src/services/butLineWhy.test.ts:42`
+- `src/services/butLineWhy.test.ts:56`
+- `src/services/butLineWhy.test.ts:66`
 - `src/services/pictureVerdict.ts:310`
 
 ### `renderStanding` (function) — 1 call site
@@ -829,7 +831,7 @@
 - `src/services/reviewTeachingPoints.ts:150`
 
 ### `renderLineEnd` (function) — 5 call sites
-- `src/services/boardComputers.ts:7552`
+- `src/services/boardComputers.ts:7574`
 - `src/services/lineEnds.measure.test.ts:62`
 - `src/services/lineEnds.test.ts:39`
 - `src/services/lineEnds.test.ts:54`
@@ -839,8 +841,8 @@
 - `src/services/methodBeat.ts:216`
 
 ### `renderLineEndClause` (function) — 3 call sites
-- `src/services/lineEnds.test.ts:125`
-- `src/services/lineEnds.test.ts:130`
+- `src/services/lineEnds.test.ts:129`
+- `src/services/lineEnds.test.ts:134`
 - `src/services/weighedMoves.ts:1014`
 
 ### `renderAnswersThreats` (function) — 1 call site
