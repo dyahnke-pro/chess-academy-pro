@@ -543,6 +543,28 @@ export function composeThought(
     // A FACT THAT ONLY RESTATES THE BOARD ("it gives check", "it brings your
     // knight out") is not a find: behind a fact of its step it adds nothing.
     if ((lead || ledOutside.has(f.step)) && f.restates === true) { held.push({ fact: f, why: 'restates' }); continue; }
+    // 🔒 FOUR READS OF ONE PIECE ARE ONE READ (decision baseline,
+    // sicilianClosed 1000 ply 56, 2026-12-03). The board step IS the position
+    // read, and FIVE groups map to it (story, structure, tactics, technique,
+    // concepts), so it can hold several facts that are different IDEAS about
+    // the SAME piece on the SAME square: "comes into their camp through the
+    // open e-file", "settles on e2, where no pawn of theirs can kick it", "has
+    // reached the seventh on e2", "the rook on e2, on a file free of its own
+    // pawns" — one rook, said four ways, and the square named four times
+    // (human voice rule 3). `sameIdea` cannot see it, because the ideas
+    // genuinely differ; only the geometry says it is one read.
+    //
+    // Scoped to the board step ALONE and to the geometry grain (`sameClaim`
+    // needs real overlap, not a shared square), so the move's jobs, the
+    // dangers and the choices are untouched: there, two facts on one square
+    // are two things the move DOES, and both are the teaching. The
+    // highest-ranked read survives, which is the order the step is picked in.
+    if (f.step === 'board' && f.squares.length > 0
+      && picked.some((p) => p.step === 'board' && p.squares.length > 0
+        && sameClaim({ sq: p.squares, family: null }, { sq: f.squares, family: null }, 'geometry'))) {
+      held.push({ fact: f, why: 'same-idea' });
+      continue;
+    }
     if (MOVE_STEPS.has(f.step)) {
       const outside = ledOutside.has(f.step);
       if (!lead && !outside) { if (pick(f)) leadOf.set(f.step, f); continue; }
