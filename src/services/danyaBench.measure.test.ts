@@ -343,6 +343,18 @@ function sentencesOf(text: string): string[] {
 }
 /** Every idea in a text, per sentence: the kinds it names, anchored to the
  *  squares it names (a sentence that names none is about the move itself). */
+/** OUR OPENING SENTENCE — what the student hears first. A SAN move ends in a
+ *  letter or digit, so the split is on a period followed by a space and a
+ *  capital or a dash ("…on d4. Their bishop…"), which keeps "O-O." and
+ *  "Qxc6+." whole. An em dash or a colon does not end a sentence here: the
+ *  clause after it is the same thought ("Their Rc1 has a point: it stops your
+ *  fork with Nc2"). */
+function firstSentence(text: string): string {
+  const t = text.trim();
+  const m = /[.!?](\s+)(?=[A-Z…"'-])/.exec(t);
+  return m ? t.slice(0, m.index + 1) : t;
+}
+
 function ideasOf(text: string, moveTo: string): Idea[] {
   const out: Idea[] = [];
   for (const s of sentencesOf(text)) {
@@ -1016,6 +1028,17 @@ it.runIf(RUN)('Danya bench: built vs said, per idea and per source', async () =>
   const byStep = new Map<string, Map<string, Tally>>();   // source → step → tally
   const noteHit = new Map<string, Tally>();                // source → notes with ≥1 idea covered
   const lead = new Map<string, Tally>();                   // source → note's FIRST idea covered
+  // 🔴 AND WHETHER WE OPEN ON IT. `lead` above asks whether his first idea is
+  // in our text ANYWHERE, so it scores COVERAGE and is blind to our order —
+  // a composer that says his point last scores the same as one that leads
+  // with it. Measured 2026-12-03: moving the grade of their move to the
+  // verdict step turned five of his notes from "Their Bd3 was an inaccuracy,
+  // costing about half a point" into "Their dark-squared bishop props up d4,
+  // the base of their pawn chain", and this table could not see it. This
+  // column asks the order question: OF the notes where we say his lead idea
+  // at all, did our FIRST sentence carry it? Only a source with its own text
+  // can answer (the synthetic pools print –).
+  const leadFirst = new Map<string, Tally>();
   const wordStats = new Map<string, { n: number; words: number; empty: number; errors: number }>();
   const examples: Array<{ id: string; danya: string; said: Record<string, string> }> = [];
   // DANYA_BENCH_MISSES=<kind,…> keeps every note where he states one of those
@@ -1060,6 +1083,9 @@ it.runIf(RUN)('Danya bench: built vs said, per idea and per source', async () =>
       said[id] = text;
       ideasBy.set(id, ideasOf(text, p.to));
     }
+    // The ideas our OPENING sentence carries, per source that has text.
+    const firstIdeasBy = new Map<string, Idea[]>();
+    for (const [id, text] of Object.entries(said)) firstIdeasBy.set(id, ideasOf(firstSentence(text), p.to));
     const builtIdeas = [...ideasBy.values()].flat();
     ideasBy.set('BUILT', builtIdeas);
     // Review's per-move pool: the walk's facets plus the two lanes it adds
@@ -1081,6 +1107,10 @@ it.runIf(RUN)('Danya bench: built vs said, per idea and per source', async () =>
       if (d.length > 0) {
         bump(noteHit, src, d.some((di) => covers(ideas, di)));
         bump(lead, src, covers(ideas, d[0]));
+        // Order, not coverage: scored only where the idea is said at all, and
+        // only for a source whose own text we have.
+        const firstIdeas = firstIdeasBy.get(src);
+        if (firstIdeas && covers(ideas, d[0])) bump(leadFirst, src, covers(firstIdeas, d[0]));
         // The same, split by whose move the note is about (a seat-worded
         // computer only speaks for the student's move).
         bump(noteHit, `${src}@${p.own ? 'own' : 'their'}`, d.some((di) => covers(ideas, di)));
@@ -1184,11 +1214,11 @@ it.runIf(RUN)('Danya bench: built vs said, per idea and per source', async () =>
   const lines: string[] = [];
   lines.push(`Danya bench — ${positions.length} notes (${positions.filter((p) => p.own).length} on the student's move), Danya ${Math.round(danyaWords / positions.length)} words a note, ${Math.round((Date.now() - started) / 1000)}s`);
   lines.push('');
-  lines.push(['source', 'any idea', 'his lead idea', 'words', 'silent', 'err', ...steps].join(' | '));
+  lines.push(['source', 'any idea', 'his lead idea', 'opens on it', 'words', 'silent', 'err', ...steps].join(' | '));
   for (const s of srcs) {
     const ws = wordStats.get(s);
     lines.push([
-      s + (COMPOSER[s as SourceId] ? ' *' : ''), pct(noteHit.get(s)), pct(lead.get(s)),
+      s + (COMPOSER[s as SourceId] ? ' *' : ''), pct(noteHit.get(s)), pct(lead.get(s)), pct(leadFirst.get(s)),
       ws ? String(Math.round(ws.words / Math.max(1, ws.n - ws.empty))) : '–',
       ws ? `${Math.round((100 * ws.empty) / ws.n)}%` : '–', ws ? String(ws.errors) : '–',
       ...steps.map((st) => pct(byStep.get(s)?.get(st))),
