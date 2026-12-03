@@ -65,7 +65,7 @@ const BENCH_STUDENT_RATING = 1500;
 import { composeThought, type ComposedThought, type ThoughtFact, type ThoughtSource, NOT_LED } from './thoughtComposer';
 import type { FactKind } from './reviewFacetRank';
 import { moveThoughtFacts, lessonThought } from './moveThoughtFacts';
-import { buildReviewSegmentsForTests, type ReviewMoveInput } from './coachFeatureService';
+import { buildReviewSegmentsForTests, type ReviewMoveInput, type ReviewMoveSegment } from './coachFeatureService';
 import { classifyCpLoss } from './gameAnalysisService';
 
 import type { IdeaKind } from './ideaKind';
@@ -394,7 +394,7 @@ type SourceId =
   | 'lesson' | 'reviewInventory' | 'liveCandidates' | 'studentMove' | 'deliberation' | 'moveJob'
   | 'fundamentals' | 'boardTeacher' | 'moveWhy' | 'bestMoveReason' | 'moveIntent' | 'deepFact'
   | 'theirTarget' | 'prophylaxis' | 'notYet' | 'notYetPlayed' | 'speedRun' | 'alternatives' | 'bookDeparture' | 'thought'
-  | 'review' | 'chatReason' | 'chatThought';
+  | 'review' | 'reviewGame' | 'chatReason' | 'chatThought';
 
 /** Which sources are a SURFACE'S COMPOSER (what the student hears there) —
  *  every other source is a computer whose output only counts toward BUILT. */
@@ -403,6 +403,7 @@ const COMPOSER: Partial<Record<SourceId, string>> = {
   thought: 'The one composer (WO-ONE-COACH-01), lesson register',
   reviewInventory: 'Review (every facet the walk computes for the move)',
   review: 'Review (the walk\'s own line for the move, before the engine projections)',
+  reviewGame: 'Review (the walk\'s whole game up to the move — a once-a-game claim counts where it was said)',
   liveCandidates: 'Live composer (every clause before the door)',
   chatReason: 'Chat before the reversal ("why that move?" — THE reason alone)',
   chatThought: 'Chat after the reversal (the ideas the question asks for, composed)',
@@ -454,7 +455,7 @@ function weighedFor(p: Position): StoredWeighReads | null {
  *  graded from the two cached reads; the earlier moves carry no reads and
  *  speak by need. The whole known game is walked (Review reads the game's own
  *  moves ahead of a ply); the note's move carries the two cached reads. */
-const reviewNarration = once((p: Position): string | null => {
+const reviewWalk = once((p: Position): { noteIdx: number; segs: ReviewMoveSegment[] } => {
   const noteIdx = p.note.lineSan.length - 1;
   const sans: string[] = [];
   const legal = new Chess();
@@ -490,8 +491,38 @@ const reviewNarration = once((p: Position): string | null => {
     };
   });
   const segs = buildReviewSegmentsForTests(inputs, p.student === 'w' ? 'white' : 'black', null, true, BENCH_STUDENT_RATING);
-  return segs.find((seg) => seg.ply === noteIdx + 1)?.narration ?? null;
+  return { noteIdx, segs };
 });
+
+/** The walk's line for the note's own move. */
+const reviewNarration = (p: Position): string | null => {
+  const { noteIdx, segs } = reviewWalk(p);
+  return segs.find((seg) => seg.ply === noteIdx + 1)?.narration ?? null;
+};
+
+/** 🔴 THE WALK'S WHOLE GAME UP TO AND INCLUDING THE MOVE — because Review says
+ *  a once-a-game claim ONCE, EARLY, and the `review` column above keeps only
+ *  the note's own segment.
+ *
+ *  Measured (2026-12-03, probe on video 1): the walk names the opening on plies
+ *  5 and 6 ("This game is the Sicilian Defense: Smith-Morra Gambit… It offers a
+ *  pawn, and you almost always take it on d4."), and his four theory notes sit
+ *  on plies 7, 8, 12 and 13. Scoring each note against its own segment alone
+ *  therefore read `theory` 0/4 — and 0/2, 0/2 on the next two videos, 0 of 8 —
+ *  when the claim HAD been said, under the say-once ledger the design asks for.
+ *  The lesson column is composed fresh per note, so it re-says the opening on
+ *  every one and scored 6 of the same 8: the gap was the harness comparing a
+ *  surface WITH a game-long ledger against one without.
+ *
+ *  Both columns are reported: `review` is "said on this move", `reviewGame` is
+ *  "said on this move or earlier in this game" — which is what a once-a-game
+ *  claim means. Neither replaces the other; a step that is 0 in BOTH is a real
+ *  gap. */
+const reviewGameNarration = (p: Position): string | null => {
+  const { noteIdx, segs } = reviewWalk(p);
+  const said = segs.filter((seg) => seg.ply <= noteIdx + 1).map((seg) => seg.narration).filter((t): t is string => !!t);
+  return said.length ? said.join(' ') : null;
+};
 
 /** Every facet Review computes for the move, as the facts its computers made
  *  — so reach is read off each fact's own `computer`, the same grain the
@@ -593,6 +624,7 @@ const SOURCES: Record<SourceId, (p: Position) => string | string[] | null | Prom
     return answerQuestionThought('opponent-move', { fen: p.fenAfter, history: [...p.history, p.san], studentColor, bestUci: null, reads, reason: null})?.text ?? null;
   },
   review: (p) => reviewNarration(p)?.replace(/\[[a-z0-9-]+\]\s*/gi, '') || null,
+  reviewGame: (p) => reviewGameNarration(p)?.replace(/\[[a-z0-9-]+\]\s*/gi, '') || null,
   reviewInventory: (p) => reviewFacets(p).map((f) => f.replace(/^\[[^\]]+\]\s*/, '')),
   liveCandidates: async (p) => (await liveRead(p)).candidates.map((c) => c.text),
   studentMove: (p) => {
@@ -846,7 +878,7 @@ const FACT_COMPUTER: Record<FactKind, string> = {
 
 /** The bench's own computer sources → the computer each one runs (the
  *  composer sources are surfaces, not computers). */
-type ComputerSourceId = Exclude<SourceId, 'lesson' | 'thought' | 'review' | 'reviewInventory' | 'liveCandidates' | 'chatReason' | 'chatThought'>;
+type ComputerSourceId = Exclude<SourceId, 'lesson' | 'thought' | 'review' | 'reviewGame' | 'reviewInventory' | 'liveCandidates' | 'chatReason' | 'chatThought'>;
 const SOURCE_COMPUTER: Record<ComputerSourceId, string> = {
   studentMove: 'services/learnBoardTeaching.ts#studentMoveTeaching',
   deliberation: 'services/deliberation.ts#buildDeliberation',
