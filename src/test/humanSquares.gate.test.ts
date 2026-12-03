@@ -13,19 +13,32 @@
 //           `squares`, the squares the board lights while the line is said.
 //           (Review and the lessons speak the same producers.)
 //
-// The lines that break it today are a ceiling per surface and kind that can
-// only come down (`fixtures/human-squares.ceiling.json`): a kind not in it,
-// or a count above it, fails. When a fix lowers a count, lower its ceiling.
-//
-// 🔴 TWO LESSON LINES ARE RULED FINE AS THEY ARE (David 2026-12-03: "Leave it
-// to name all 3. Nothing wrong with the second sentence either"), so the lesson
-// ceiling holds them rather than their producers being split:
-//   "Masters also play f4, Nf3 and d4 here, each prepares e5: …"  (openingTheory)
+// 🔴 THE RULE IS ONE IDEA A SENTENCE, AND THE SQUARE COUNT WAS THE WRONG PROXY
+// FOR IT (David 2026-12-03). The gate used to fail any sentence naming three or
+// more squares. He read the two it was failing and said: "That is one idea. The
+// idea of what master play. The other is one idea about why d4 is better than
+// d3" — and earlier, "Leave it to name all 3. Nothing wrong with the second
+// sentence either."
+//   "Masters also play f4, Nf3 and d4 here, each prepares e5: …"   (openingTheory)
 //   "d3 and d4 both hold here, and what separates them is that d4 guards their
-//    pawn on e5, and d3 leaves it hanging."                        (weighedMoves)
-// A list of master alternatives and a two-move comparison name squares BECAUSE
-// the idea is the moves; that is not the robotic square-chain this gate exists
-// to catch. The ceiling is still shrink-only for every other line.
+//    pawn on e5, and d3 leaves it hanging."                         (weighedMoves)
+// Three master moves are ONE idea (what masters play here); d3/d4/e5 are ONE
+// idea (why d4 beats d3). A sentence names several squares precisely BECAUSE
+// its idea is about them, and the board lights every one while it is said.
+//
+// So the measure is the fact's OWN squares, which this gate already has in
+// hand: a sentence may name any square its idea is about, and fails on a square
+// beyond them — which is the UNLIT half of this same gate, one rule rather than
+// a count fighting it. A sentence with no fact behind it (a composed line, no
+// squares to check against) keeps the count, because there nothing says which
+// squares the idea owns.
+//
+// The robotic chain this was written for is unaffected: it names squares its
+// fact is not about, or the same square three times, and still fails.
+//
+// The ceiling per surface and kind (`fixtures/human-squares.ceiling.json`) is
+// unchanged in shape and still shrink-only: a kind not in it, or a count above
+// it, fails. When a fix lowers a count, lower its ceiling.
 //   HUMAN_SQUARES_PRINT=1 npx vitest run src/test/humanSquares.gate.test.ts
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
@@ -53,7 +66,11 @@ interface Tally { lists: Record<string, number>; unlit: Record<string, number>; 
 function tallyLine(t: Tally, key: string, text: string, squares: readonly string[] | null): void {
   for (const s of sentencesOf(text)) {
     const named = [...new Set(s.match(SQUARE) ?? [])];
-    if (named.length >= 3) { t.lists[key] = (t.lists[key] ?? 0) + 1; t.examples.push(`LIST ${key}: ${s}`); }
+    // A sentence whose squares are its own idea's squares is ONE idea, however
+    // many it names (see the header). Only a sentence with no fact behind it is
+    // judged by the count.
+    const ownsThem = squares !== null && named.every((q) => squares.includes(q));
+    if (named.length >= 3 && !ownsThem) { t.lists[key] = (t.lists[key] ?? 0) + 1; t.examples.push(`LIST ${key}: ${s}`); }
     if (squares) {
       const unlit = named.filter((q) => !squares.includes(q));
       if (unlit.length > 0) { t.unlit[key] = (t.unlit[key] ?? 0) + 1; t.examples.push(`UNLIT ${key} [${unlit.join(' ')}]: ${s}`); }
