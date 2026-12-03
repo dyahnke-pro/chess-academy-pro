@@ -1,0 +1,100 @@
+{
+ "about": "The decider's preference, FITTED on what Danya actually teaches (David 2026-12-03: \"Can you make the decider favor the things that Danya says?\"). One number per IdeaKind: ln(his share / our said share) at family grain, clamped to +-1.0 so the computed stakes still decide (G4.5.15 step 5). Regenerate with scripts/bench/fit-danya-prior.mjs. Only this derived statistic is committed; his sentences are reference data and never enter the repo (CLAUDE.md plagiarism guard).",
+ "fitted": "2026-12-03",
+ "hisIdeas": 18347,
+ "ourSaidFacts": 4065,
+ "families": {
+  "tactics": {
+   "his": 28.62,
+   "ours": 22.46,
+   "prior": 0.237
+  },
+  "method": {
+   "his": 16.28,
+   "ours": 6.22,
+   "prior": 0.915
+  },
+  "theory": {
+   "his": 13.65,
+   "ours": 7.11,
+   "prior": 0.62
+  },
+  "plans": {
+   "his": 11.67,
+   "ours": 29.77,
+   "prior": -0.911
+  },
+  "placement": {
+   "his": 9.04,
+   "ours": 6.84,
+   "prior": 0.263
+  },
+  "structure": {
+   "his": 4.51,
+   "ours": 10.6,
+   "prior": -0.796
+  },
+  "principles": {
+   "his": 3.74,
+   "ours": 8.49,
+   "prior": -0.751
+  },
+  "endgame": {
+   "his": 3.68,
+   "ours": 0,
+   "prior": 1
+  },
+  "king": {
+   "his": 3.38,
+   "ours": 2.73,
+   "prior": 0.184
+  },
+  "defence": {
+   "his": 2.97,
+   "ours": 4.43,
+   "prior": -0.351
+  },
+  "trades": {
+   "his": 2.45,
+   "ours": 1.35,
+   "prior": 0.466
+  }
+ },
+ "ideaPrior": {
+  "theory": 0.62,
+  "order": 0.62,
+  "tactic": 0.237,
+  "threat": 0.237,
+  "pressure": 0.237,
+  "win-material": 0.237,
+  "mate": 0.237,
+  "check": 0.237,
+  "set-up": 0.237,
+  "outpost": 0.263,
+  "route": 0.263,
+  "file": 0.263,
+  "diagonal": 0.263,
+  "space": 0.263,
+  "guard": -0.351,
+  "rescue": -0.351,
+  "prevent": -0.351,
+  "unpin": -0.351,
+  "structure": -0.796,
+  "weakness": -0.796,
+  "passed-pawn": -0.796,
+  "trade": 0.466,
+  "recapture": 0.466,
+  "choice": 0.915,
+  "plan": -0.911,
+  "eval": -0.911,
+  "prepare": -0.911,
+  "promote": 1,
+  "king-activity": 1,
+  "develop": -0.751,
+  "center": -0.751,
+  "tempo": -0.751,
+  "castle": 0.184,
+  "king-safety": 0.184,
+  "attack-king": 0.184
+ }
+}
