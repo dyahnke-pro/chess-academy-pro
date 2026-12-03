@@ -44,3 +44,16 @@ describe('an alternative with the same aim (voice gate, 2026-11-12)', () => {
     for (const a of alts) expect(a.sentence).not.toMatch(/which prepares e5/);
   });
 });
+
+describe('alternatives that want the same thing', () => {
+  it('says them in ONE sentence, not the same sentence twice', () => {
+    // The Caro Advance board of the decision baseline (gotham-jelena ply 5):
+    // after 1.e4 c6 2.d4 d5 White plays e5, and Nc3 and Nd2 BOTH add a guard
+    // to e4 — each used to get its own sentence, identical but for the move.
+    const facts = openingTheoryFacts(fenAfter('e4 c6 d4 d5'), 'e5', true);
+    const alts = facts.filter((f) => f.kind === 'book-alternatives');
+    expect(alts.length, 'no alternatives at this board — the test would pass vacuously').toBeGreaterThan(0);
+    const aims = alts.map((a) => a.sentence.replace(/^Masters also play .*? here, /, ''));
+    expect(new Set(aims).size, `two alternatives say the same thing: ${aims.join(' | ')}`).toBe(aims.length);
+  });
+});

@@ -15,6 +15,7 @@ import { NO_FOLLOW } from './exchangeLedger';
 import { shareAdverb } from '../utils/shareWords';
 import { scoreWords } from './explorerTranslate';
 import { rotateStem, stemKeyOf } from '../utils/rotateStem';
+import { andList } from '../utils/andList';
 
 /** Fewer master games than this and the board has no theory to state. */
 export const THEORY_MIN_GAMES = 40;
@@ -116,14 +117,36 @@ export function openingTheoryFacts(fenBefore: string, san: string, mine: boolean
   // …Nc6, which prepares e5").
   const ownAim = aimOf(fenBefore, san, mover, mine);
   const aimKey = (a: string): string => a.split(/[,—:]/)[0].trim();
+  // 🔴 TWO ALTERNATIVES THAT WANT THE SAME THING ARE ONE SENTENCE (2026-12-03,
+  // the voice gate). The guard above stops an alternative repeating the PLAYED
+  // move's aim; nothing stopped two alternatives repeating EACH OTHER, so the
+  // Caro Advance said, in consecutive breaths: "Masters also play Nc3 here,
+  // which adds one guard to your pawn on e4, which their d-pawn attacks.
+  // Masters also play Nd2 here, which adds one guard to your pawn on e4, which
+  // their d-pawn attacks." — the same sentence twice with one move swapped,
+  // which is the reason-variety rule broken and a square named twice over.
+  // Grouped by aim and listed, never truncated (G4.5: a long list that all
+  // cleared is a PHRASING problem — use an andList).
+  const byAim = new Map<string, { aim: string; moves: Array<{ san: string; to: string }> }>();
   for (const m of here.moves.filter((x) => clean(x.san) !== clean(san) && x.pct >= ALT_SHARE)) {
     const aim = aimOf(fenBefore, m.san, mover, mine);
     if (!aim) continue;
-    const alt = dotted(m.san, mover);
+    const k = aimKey(aim);
+    const bucket = byAim.get(k);
+    if (bucket) bucket.moves.push({ san: m.san, to: m.to });
+    else byAim.set(k, { aim, moves: [{ san: m.san, to: m.to }] });
+  }
+  for (const { aim, moves } of byAim.values()) {
+    const alts = andList(moves.map((m) => dotted(m.san, mover)));
     const same = ownAim !== null && aimKey(aim) === aimKey(ownAim);
+    // One move keeps the singular ("which adds a guard"); several share it
+    // ("each adds a guard"), so the aim is still said in full, once.
+    const does = moves.length > 1 ? `each ${aim}` : `which ${aim}`;
+    const squares = moves.map((m) => m.to);
+    const names = moves.map((m) => m.san);
     out.push(same
-      ? { kind: 'book-alternatives', clause: `isn't the only main move — masters also play ${alt}, with the same idea`, sentence: `Masters also play ${alt} here, with the same idea.`, squares: [m.to], names: [m.san] }
-      : { kind: 'book-alternatives', clause: `isn't the only main move — masters also play ${alt}, which ${aim}`, sentence: `Masters also play ${alt} here, which ${aim}.`, squares: [m.to], names: [m.san] });
+      ? { kind: 'book-alternatives', clause: `isn't the only main move — masters also play ${alts}, with the same idea`, sentence: `Masters also play ${alts} here, with the same idea.`, squares, names }
+      : { kind: 'book-alternatives', clause: `isn't the only main move — masters also play ${alts}, ${does}`, sentence: `Masters also play ${alts} here, ${does}.`, squares, names });
   }
 
   // A5 — how it scores for the mover, where the games say it clearly.
