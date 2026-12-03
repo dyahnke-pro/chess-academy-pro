@@ -13,6 +13,53 @@
 > the index. Update `OUTLINE.md` in the SAME COMMIT as the work, or the next
 > session picks up something already finished.
 
+## 🔴 THE NINE-GAME REMEASURE (2026-12-03, after the wire)
+
+David: "rerun the previous games to make sure your fixes worked. If they did and
+we are at full strength, run 5 more Sicilian games and remeasure."
+
+Eleven computers were wired into Review, the lessons and Learn under one REQUIRED
+`poolDepth` flag (`depthClauses`, `latentDanger`, `tradeDanger`, `latentFork`,
+`pinPressure`, `guardRemoval`, `boardPlans`, `opponentIntent`, `criticalMoment`,
+`centralKingDanger`, and the five maneuver reads). Every one already existed and
+reached no teaching surface — the sweep found this was a WIRE, not a build.
+
+**The four previous games, before → after** (the stored 12-02 reports are the
+before; the whole-walk column was added the same day by the instrument fix, so it
+has NO before-number and must never be quoted as 0% → 94%):
+
+| column | any, before → after | lead, before → after |
+|---|---|---|
+| lesson / thought | 67% → **87%** | 46% → **66%** |
+| review (per-move facets) | 57% → **66%** | 36% → **42%** |
+
+**All nine games, 250 of his ideas:**
+
+| column | any | his lead idea |
+|---|---|---|
+| BUILT (the ceiling — can the app compute it at all) | 239 (96%) | 225 (90%) |
+| reviewGame (the walk, with its say-once ledger) | 231 (**92%**) | 208 (**83%**) |
+| lesson | 207 (83%) | 151 (60%) |
+| review (per-move facets only) | 160 (64%) | 97 (39%) |
+
+**The five FRESH games alone: 107/118 said (91%), 96/118 led (81%)** — fixtures
+built after the code, so the gains are not fitted. s7 was a clean sweep (24 of 24
+computed, 24 said, 22 led).
+
+**What this does NOT say.** The bench credits an idea when a fact of the right
+KIND lands on the right SQUARES. It never reads the sentence, so it measures
+whether we reach his ideas, never whether we deliver them as he does. And its
+tagger over-counts misses (PLAN item below / task #12): one paragraph takes up to
+five kinds with squares pooled across the whole text, so "you could grab on e5 —
+but the cleanest is the main road" is scored `capture` when his idea is a rejected
+alternative. Until that is fixed, quote `reviewGame`, not the per-note split.
+
+**What is left, by the data:** the per-move Review column leads on his idea 39% of
+the time against the lesson composer's 60% off the SAME pool — so the open question is
+which idea a turn opens with (ORDER, task #11), not which facts survive the
+decider (which costs 9%, and 6 of 8 of those are same-idea, which David ruled is
+one main idea).
+
 ## 🧭 THE ORDER — computers, then narrations, then the platform (David 2026-11-18: "making sure we have the working computers is always step one, then working narrations. Then a working platform. These are the next three things to do")
 
 1. **Working computers** — WO-DANYA-READS-01 below.
