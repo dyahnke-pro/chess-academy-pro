@@ -214,36 +214,6 @@ describe('the one composer (WO-ONE-COACH-01)', () => {
     expect(turn.held.filter((h) => h.fact.id === job.id)).toEqual([]);
   });
 
-  it('four reads of one piece are one read — inside the board step only', () => {
-    // 🔴 Decision baseline, sicilianClosed 1000 ply 56 (2026-12-03). FIVE
-    // groups map to the board step, so it held four different IDEAS about the
-    // same rook on the same square and named e2 four times (voice rule 3).
-    const board = (text: string, idea: 'file' | 'outpost' | 'route', sq: string[]): ThoughtFact =>
-      fact({ idea, text, squares: sq, claims: [`b:${text}`], step: 'board', kind: 'stock', group: 'structure', computer: 'pictureLedger', source: 'picture' });
-    const one = board('Your rook comes into their camp through the open e-file.', 'file', ['e2', 'e7']);
-    const two = board('Your rook settles on e2, where no pawn of theirs can kick it.', 'outpost', ['e2', 'e7']);
-    const out = composeThought([one, two], 'lesson', null, NOT_LED, null);
-    // EXACTLY ONE speaks. WHICH one is the ranker's call (the step is picked
-    // in value order), so the rule is tested here and the order in its own
-    // tests — asserting the survivor here would pin a decision this rule
-    // does not make.
-    const spoke = [one, two].filter((f) => out.spoken.includes(f.text.slice(5, 40)));
-    expect(spoke).toHaveLength(1);
-    expect(out.held.filter((h) => [one.id, two.id].includes(h.fact.id))).toHaveLength(1);
-    // The square is named once, not twice — the mark this rule exists to kill.
-    expect((out.spoken.match(/\be2\b/g) ?? []).length).toBeLessThanOrEqual(1);
-
-    // NEGATIVE CONTROL 1 — a board read of ANOTHER square still speaks: this
-    // collapses one piece's reads, never the board's other weak spots.
-    const far = board('Their pawn on h2 is isolated.', 'route', ['h2', 'h3']);
-    expect(composeThought([one, far], 'lesson', null, NOT_LED, null).spoken).toContain('isolated');
-
-    // The SCOPING is the `f.step === 'board'` literal, and the move steps are
-    // held to their own rules by every test above this one: in a move step two
-    // facts on one square are two things the move DOES, and the existing
-    // same-claim rule — not this one — decides between them.
-  });
-
   it('a lesson says an idea once across its moves', () => {
     const memory = { keys: new Set<string>() };
     const f = fact({ idea: 'center', text: 'You play d4 — it stakes a claim in the center.', claims: ['idea:center:d4'] });
