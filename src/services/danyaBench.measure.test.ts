@@ -322,6 +322,25 @@ const STEP_OF: Record<Kind, 'changed' | 'choices' | 'notYet' | 'line' | 'habit' 
   alternative: 'choices', order: 'notYet', line: 'line', habit: 'habit', plan: 'plan', theory: 'theory', rescue: 'changed',
 };
 
+/** 🔴 ONE HONEST NUMBER PER STEP. `review` credits only the note's own ply and
+ *  `reviewGame` credits anything said earlier in the game, and on three of four
+ *  videos they disagree by 38-48 points — a measure driven by its crediting
+ *  rule, not by the product. Neither column is wrong; each is right for a
+ *  DIFFERENT kind of claim, so `reviewHonest` takes each step from the column
+ *  that fits it.
+ *
+ *  Game-credited: the two steps the say-once ledger genuinely says ONCE A GAME
+ *  — the opening's story (`theory`) and the habit. Everything else is per-move:
+ *  what the move changed, the alternatives, the order, the line and the plan
+ *  all move with the board, and crediting them game-wide is the inflation that
+ *  made video 4 read 98%. `plan` stays per-move on purpose: the plan thread is
+ *  game-long but re-stated whenever it changes, so the note's own ply is the
+ *  fair test.
+ *
+ *  Read THIS column for "does Review speak his ideas consistently"; the other
+ *  two stay in the report as the brackets around it. */
+const GAME_CREDITED: ReadonlySet<string> = new Set(['theory', 'habit']);
+
 interface Idea { kind: Kind; squares: ReadonlySet<string> }
 
 /** The composer's structured idea, in the tagger's kinds — so a fact can be
@@ -1136,12 +1155,18 @@ it.runIf(RUN)('Danya bench: built vs said, per idea and per source', async () =>
     // Review's per-move pool: the walk's facets plus the two lanes it adds
     // beside them (the move's job, the student-move hints).
     ideasBy.set('REVIEW_POOL', ['reviewInventory', 'moveJob', 'studentMove'].flatMap((k) => ideasBy.get(k) ?? []));
+    // The honest column: per-step, from the column that fits the step (see
+    // GAME_CREDITED). Its ideas are chosen per danya idea in the loop below;
+    // the set here only makes it appear as a source.
+    ideasBy.set('reviewHonest', ideasBy.get('review') ?? []);
     for (const [src, ideas] of ideasBy) {
       const kinds = byKind.get(src) ?? new Map<string, Tally>();
       const steps = byStep.get(src) ?? new Map<string, Tally>();
       const seenStep = new Map<string, boolean>();
+      const perIdea = (di: Idea): Idea[] => (src !== 'reviewHonest' ? ideas
+        : (GAME_CREDITED.has(STEP_OF[di.kind]) ? ideasBy.get('reviewGame') : ideasBy.get('review')) ?? []);
       for (const di of d) {
-        const c = covers(ideas, di);
+        const c = covers(perIdea(di), di);
         bump(kinds, di.kind, c);
         const st = STEP_OF[di.kind];
         seenStep.set(st, (seenStep.get(st) ?? false) || c);
@@ -1150,8 +1175,8 @@ it.runIf(RUN)('Danya bench: built vs said, per idea and per source', async () =>
       byKind.set(src, kinds);
       byStep.set(src, steps);
       if (d.length > 0) {
-        bump(noteHit, src, d.some((di) => covers(ideas, di)));
-        bump(lead, src, covers(ideas, d[0]));
+        bump(noteHit, src, d.some((di) => covers(perIdea(di), di)));
+        bump(lead, src, covers(perIdea(d[0]), d[0]));
         // Order, not coverage: scored only where the idea is said at all, and
         // only for a source whose own text we have.
         const firstIdeas = firstIdeasBy.get(src);
