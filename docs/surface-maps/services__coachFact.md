@@ -120,7 +120,7 @@
 
 ### `placeFact` (function) — 15 call sites
 - `src/services/boardComputers.ts:3312`
-- `src/services/boardComputers.ts:8252`
+- `src/services/boardComputers.ts:8267`
 - `src/services/learnTurnDoor.ts:826`
 - `src/services/moveThoughtFacts.ts:1314`
 - `src/services/moveThoughtFacts.ts:1331`
@@ -137,7 +137,7 @@
 
 ### `stakesOf` (function) — 14 call sites
 - `src/services/boardComputers.ts:3313`
-- `src/services/boardComputers.ts:8252`
+- `src/services/boardComputers.ts:8267`
 - `src/services/coachFact.test.ts:128`
 - `src/services/coachFact.test.ts:134`
 - `src/services/coachFact.test.ts:135`

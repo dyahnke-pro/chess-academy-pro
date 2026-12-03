@@ -4,7 +4,7 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**6879 lines · 35 exports · 78 importers · 96 tests · 4 audits**
+**6879 lines · 35 exports · 79 importers · 97 tests · 4 audits**
 
 ## Locked rules that govern this surface
 
@@ -83,6 +83,7 @@
 - `src/services/reviewRegister.test.ts`
 - `src/services/reviewRepeats.measure.test.ts`
 - `src/services/reviewStemVariety.test.ts`
+- `src/services/reviewTeachesOpening.test.ts`
 - `src/services/reviewUnpinOnce.test.ts`
 - `src/services/reviewWalk1500.test.ts`
 - `src/services/reviewWalk900.test.ts`
@@ -186,7 +187,7 @@
 ### `STORY_PROVEN_GAMES` (const) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
-### `buildReviewSegmentsForTests` (function) — 121 call sites
+### `buildReviewSegmentsForTests` (function) — 122 call sites
 - `src/services/batch2Wiring.test.ts:75`
 - `src/services/benchReviewWalk.measure.test.ts:138`
 - `src/services/coachFeatureService.causalChain.test.ts:30`
@@ -256,7 +257,7 @@
 - `src/services/coachFeatureService.trade.test.ts:19`
 - `src/services/coachNoRecall.test.ts:47`
 - `src/services/coachNoRecall.test.ts:59`
-- `src/services/danyaBench.measure.test.ts:492`
+- `src/services/danyaBench.measure.test.ts:493`
 - `src/services/gradeGatesTeachingCost.test.ts:31`
 - `src/services/gradeGatesTeachingCost.test.ts:36`
 - `src/services/habitBothSeats.test.ts:29`
@@ -299,6 +300,7 @@
 - `src/services/reviewOneFailureSentence.test.ts:16`
 - `src/services/reviewOneLineOnce.test.ts:16`
 - `src/services/reviewRepeats.measure.test.ts:33`
+- `src/services/reviewTeachesOpening.test.ts:37`
 - `src/services/reviewTheirHabit.test.ts:24`
 - `src/services/reviewUnpinOnce.test.ts:19`
 - `src/services/reviewZugzwang.test.ts:22`
@@ -508,6 +510,7 @@
 - `src/services/reviewRegister.test.ts`
 - `src/services/reviewRepeats.measure.test.ts`
 - `src/services/reviewStemVariety.test.ts`
+- `src/services/reviewTeachesOpening.test.ts`
 - `src/services/reviewTheirHabit.test.ts`
 - `src/services/reviewTurnLength.test.ts`
 - `src/services/reviewUnpinOnce.test.ts`
