@@ -40,7 +40,9 @@ export type FactGroup =
   | 'danger' | 'theirSide' | 'notYet'
   | 'move' | 'choices' | 'line'
   | 'tactics' | 'technique' | 'concepts'
-  | 'habit' | 'bait' | 'setup';
+  | 'habit' | 'bait' | 'setup'
+  /** The move's GRADE and what it cost — seat-aware (`GROUP_STEP`). */
+  | 'grade';
 
 /** Whose move or plan a fact is about. */
 export type FactSeat = 'student' | 'opponent';
@@ -64,6 +66,31 @@ export const GROUP_STEP: Record<FactGroup, (seat: FactSeat) => ThoughtStep> = {
   concepts: () => 'board',
   verdict: () => 'verdict',
   habit: () => 'habit',
+  // 🔴 THE GRADE OF THEIR MOVE IS A VERDICT; THE GRADE OF YOURS IS THE LESSON
+  // (Danya bench, game 1, 2026-12-03). `quality` sat in the `move` group, so
+  // its step was `yours`/`theirs` — 2nd and 3rd of ten — and inside that step
+  // `FACET_RANK.quality` is 95, second only to `principle`. On the student's
+  // own move that is harmless: the move's other facts outrank it in the same
+  // step, and Review already says "You're now threatening Nde2" before "Your
+  // Nc3 was a mistake". On THEIR move the step holds almost nothing else, so
+  // the grade won it and Review OPENED with the cost. Measured on his own
+  // speedrun game: 5 of the 23 notes he teaches (13 Bd3, 15 Qb3, 19 Be3,
+  // 23 Bd2, 33 Rc1 — every one an opponent move) opened "Their Bd3 was an
+  // inaccuracy, costing about half a point" where the lesson composer opened
+  // with the chess, and his own lead idea on all five is theory / attack /
+  // centre / defend / line. That is nearly the whole 23-point gap between the
+  // two composers on his lead idea (Review 41%, the lesson 64%).
+  //
+  // He grades their moves — "Bd3 is not the engine's move either" — AFTER the
+  // chess, which is what step 8 of the one order means.
+  //
+  // IT IS A SEAT RULE, NOT A KIND MOVE, and that was measured too: `quality`
+  // is also the kind of Learn's `mistake`, `drawback` and `strongChoice`
+  // lanes, so grouping the KIND under `verdict` reshuffled Learn's own slip
+  // turn (its one-reason-a-move claim is keyed on the move's step, and the
+  // strong-choice line carries the move's reason in its words). The seat is
+  // the axis the evidence actually names.
+  grade: (seat) => (seat === 'student' ? 'yours' : 'verdict'),
   // The bait is a line the student's move set up: said where a line is.
   bait: () => 'line',
   // A tactic one quiet move sets up: a board fact about the move to come.
@@ -99,7 +126,7 @@ export const FACT_GROUP: Record<CoachFactKind, FactGroup> = {
   // ── the name: the opening, a transposition, this position before ──
   opening: 'name', 'last-here': 'name', equivalence: 'name',
   // ── the move: what it changed ──
-  principle: 'move', quality: 'move', praise: 'move', move: 'move', trade: 'move', forced: 'move', sac: 'move',
+  principle: 'move', quality: 'grade', praise: 'move', move: 'move', trade: 'move', forced: 'move', sac: 'move',
   'sac-why': 'move', does: 'move', note: 'move', held: 'move', rule: 'move', stopped: 'move', point: 'move',
   'move-job': 'move', fundamental: 'move',
   // ── their side: what their move or plan is after ──
@@ -144,6 +171,20 @@ export const FACT_GROUP: Record<CoachFactKind, FactGroup> = {
   concept: 'concepts', 'speedrun-read': 'concepts',
   // ── the verdict ──
   eval: 'verdict', delta: 'verdict', verdict: 'verdict', 'game-end': 'verdict', murky: 'verdict', status: 'verdict', convert: 'verdict',
+  // 🔴 THE GRADE IS A VERDICT, NOT A JOB OF THE MOVE (Danya bench, game 1,
+  // 2026-12-03). `quality` ("an inaccuracy, costing about half a point") and
+  // `praise` ("a great move") sat in the `move` group, so their step was
+  // `yours`/`theirs` — 2nd and 3rd of ten — and inside that step
+  // `FACET_RANK.quality` is 95, second only to `principle`. Review therefore
+  // OPENED every graded move with its grade. Measured on his own speedrun
+  // game: on 5 of the 23 notes he teaches (13 Bd3, 15 Qb3, 19 Be3, 23 Bd2,
+  // 33 Rc1 — every one an opponent move) Review led with the cost while the
+  // lesson composer led with the chess, and his own lead idea there is
+  // theory / attack / centre / defend / line, never the grade. That one
+  // misplacement is nearly the whole 23-point gap between the two composers
+  // on his lead idea (Review 41%, the lesson 64%).
+  // He grades moves — "Bd3 is not the engine's move either" — but he grades
+  // them AFTER the chess, which is what step 8 of the one order means.
   // ── the habit ──
   method: 'habit', how: 'habit', 'their-habit': 'habit', 'your-habit': 'habit',
   // ── the lesson composer's kinds: what a move changed ──
@@ -217,6 +258,9 @@ const GROUP_NO_STAKES: Record<FactGroup, NoStakes> = {
   notYet: NO_STAKES.unmeasured, move: NO_STAKES.unmeasured, choices: NO_STAKES.unmeasured, line: NO_STAKES.unmeasured,
   tactics: NO_STAKES.unmeasured, technique: NO_STAKES.unmeasured, concepts: NO_STAKES.unmeasured, bait: NO_STAKES.unmeasured,
   setup: NO_STAKES.unmeasured,
+  // A grade carries the cost its computer measured; with none it reports the
+  // state the move left, as the verdict it is does.
+  grade: NO_STAKES.state,
 };
 /** A fact's stakes: its computer's gap (or a reason it already recorded), or
  *  its group's reason for none. */

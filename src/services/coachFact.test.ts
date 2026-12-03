@@ -70,7 +70,13 @@ describe('CoachFact — the one fact shape (WO-STORY-MATRIX-01 P1-3)', () => {
         // And the picture's conclusions (WO-PICTURE-01 P3, 2026-11-19): the
         // ledger is a read of the board, said in the board step its kind's
         // group gives — never the mover's step.
-        if (f.source !== 'weighed' && f.source !== 'teachingMove' && f.source !== 'knownSlip' && f.source !== 'picture' && f.kind !== 'move-order') expect(f.step).toBe(stepBefore(f));
+        // And the GRADE of their move (2026-12-03): `quality` reads the seat
+        // now — theirs is a verdict, said in the verdict step, because Review
+        // was opening five of his notes with the cost. Named here rather than
+        // dropped, so every other kind's step stays frozen.
+        const gradeOfTheirs = f.kind === 'quality' && f.seat === 'opponent';
+        if (f.source !== 'weighed' && f.source !== 'teachingMove' && f.source !== 'knownSlip' && f.source !== 'picture' && f.kind !== 'move-order' && !gradeOfTheirs) expect(f.step).toBe(stepBefore(f));
+        if (gradeOfTheirs) expect(f.step).toBe('verdict');
         expect(COMPUTER_CATALOG[f.computer]).toBeDefined();
       }
     }
@@ -86,12 +92,18 @@ describe('CoachFact — the one fact shape (WO-STORY-MATRIX-01 P1-3)', () => {
     for (const f of facts) expect(f.step).toBe('yours');
   });
 
-  it('the move group is the mover\'s step; every other group is seat-free', () => {
+  it('two groups read the seat — the move and the grade — and no others', () => {
     expect(stepOf('move-job', 'student')).toBe('yours');
     expect(stepOf('move-job', 'opponent')).toBe('theirs');
+    // THE GRADE OF THEIR MOVE IS A VERDICT, the grade of yours is the lesson
+    // (Danya bench, game 1, 2026-12-03 — the five notes Review opened with
+    // the cost; the reason is on `GROUP_STEP.grade`).
+    expect(stepOf('quality', 'student')).toBe('yours');
+    expect(stepOf('quality', 'opponent')).toBe('verdict');
+    const SEAT_AWARE = new Set(['move', 'grade']);
     for (const g of Object.keys(GROUP_STEP) as Array<keyof typeof GROUP_STEP>) {
-      if (g === 'move') continue;
-      expect(GROUP_STEP[g]('student')).toBe(GROUP_STEP[g]('opponent'));
+      if (SEAT_AWARE.has(g)) continue;
+      expect(GROUP_STEP[g]('student'), g).toBe(GROUP_STEP[g]('opponent'));
     }
   });
 
@@ -111,7 +123,7 @@ describe('every fact answers its stakes', async () => {
   const { FACT_GROUP, stakesOf } = await import('./coachFact');
   const { isStaked } = await import('./factStakes');
   it('a fact with no gap carries its group\'s reason', () => {
-    const want: Record<string, string> = { name: 'identity', habit: 'closes', verdict: 'state' };
+    const want: Record<string, string> = { name: 'identity', habit: 'closes', verdict: 'state', grade: 'state' };
     for (const [kind, group] of Object.entries(FACT_GROUP)) {
       const s = stakesOf(kind as keyof typeof FACT_GROUP, null);
       expect(isStaked(s), kind).toBe(false);

@@ -44,6 +44,10 @@ export const GROUP_PART: Record<FactGroup, (seat: FactSeat) => TurnPart> = {
   danger: () => 'question',
   tactics: () => 'question',
   move: (seat) => (seat === 'student' ? 'your-move' : 'their-move'),
+  // The grade belongs to the move it grades, whichever seat played it — the
+  // seat only decides its STEP (`GROUP_STEP.grade`), not which part of the
+  // turn it is part of.
+  grade: (seat) => (seat === 'student' ? 'your-move' : 'their-move'),
   theirSide: () => 'their-move',
   choices: () => 'question',
   notYet: () => 'build',
