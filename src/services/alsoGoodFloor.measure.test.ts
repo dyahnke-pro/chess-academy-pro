@@ -65,7 +65,7 @@ it.runIf(RUN)('what each candidate floor admits, over his 25 boards', () => {
       }
     }
     const said = fired.filter((f) => !f.includes('(no difference'));
-    // eslint-disable-next-line no-console
+     
     console.log(`\n=== floor ${floor}: ${fired.length} pairs pass the score gates, ${said.length} have a difference to say\n${said.join('\n') || '  (none)'}`);
   }
 });

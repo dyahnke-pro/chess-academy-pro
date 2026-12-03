@@ -93,7 +93,7 @@ it.runIf(RUN)('a line ending in a net or a decisive attack, over his game', () =
     }
     if (/\bmates\b/.test(said)) wrong.push(`ply ${r.ply}: a mate asserted as a move on offer: "${said}"`);
   }
-  // eslint-disable-next-line no-console
+   
   if (wrong.length) console.log(`[line-ends] FALSE CLAIMS:\n${wrong.join('\n')}`);
   expect(wrong).toEqual([]);
 
@@ -101,10 +101,10 @@ it.runIf(RUN)('a line ending in a net or a decisive attack, over his game', () =
   const atks = rows.filter((r) => !r.net && r.attack).length;
   mkdirSync('audit-reports/bench', { recursive: true });
   writeFileSync('audit-reports/bench/line-ends.json', JSON.stringify({ boards, lines, nets, attacks: atks, rows }, null, 2));
-  // eslint-disable-next-line no-console
+   
   console.log(`[line-ends] ${boards} boards, ${lines} lines read → ${nets} nets, ${atks} decisive attacks`);
   for (const r of rows) {
-    // eslint-disable-next-line no-console
+     
     console.log(`  ply ${r.ply} (${r.seat}) ${r.lead} cp=${r.cp}: ${r.line}\n      ${r.net ?? r.attack}`);
   }
 });
