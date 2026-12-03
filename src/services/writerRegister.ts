@@ -81,20 +81,28 @@ export interface WriterSettings {
    *  record in its facet builder and says them through its decider, so its
    *  thought answers false: never read twice, never read and dropped. */
   moveReads: boolean;
-  /** 🔴 Does this surface get the SPEED-RUN DEPTH from the move's own fact pool
-   *  (`thinkAloud.depthClauses` — their habit and yours, keep the tension,
-   *  provoke, the trigger, the flaw to stop, the hole a move opened)?
+  /** 🔴 Does this surface take the DEPTH COMPUTERS from the move's own fact
+   *  pool? Two families, both reachable only through `positionFacts` until
+   *  2026-12-03: the SPEED-RUN DEPTH (`thinkAloud.depthClauses` — their habit
+   *  and yours, keep the tension, provoke, the trigger, the flaw to stop, the
+   *  hole a move opened) and the STANDING BOARD READS (a pin or fork in
+   *  waiting, a trade that walks into a pin, a pin with a pile-on, a piece held
+   *  by one guard, the plan this board offers).
    *
-   *  FALSE where the surface already reads those clauses through
-   *  `positionFacts` (Learn's turn door, Play's tapped answer, chat, the
-   *  tactics reader) — twice through two doors is the family said twice in two
-   *  wordings. TRUE where nothing reads them: REVIEW's walk never touches
-   *  `positionFacts`, and nor do the lessons, so on the two surfaces whose job
-   *  IS the deep dive the whole family was silent. Measured against his four
-   *  Sicilian speedruns (2026-12-03): 59% of his ideas were in NO fact on a
-   *  Review turn, and `computer-reach` put 104 computers out of Review's
-   *  reach. */
-  speedRunDepth: boolean;
+   *  Required rather than defaulted because the honest answer differs and a
+   *  default would be wrong for half of them. TRUE where nothing else reads
+   *  them for that surface: REVIEW's walk never touches `positionFacts` at all,
+   *  and nor do the LESSONS — so on the two surfaces whose job IS the deep dive
+   *  both families were silent. Also TRUE for LEARN (David 2026-12-03: "Add to
+   *  learn also"), which reads them a second way through its turn door; the
+   *  repeat is closed by keying both paths through `ideaKind.depthClaim`, not
+   *  by hoping the composer holds it. FALSE for Play, chat, tactics, weaknesses
+   *  and think, whose own doors already read them.
+   *
+   *  Measured against his four Sicilian speedruns (2026-12-03): 59% of his
+   *  ideas were in NO fact on a Review turn, and of the named wire gap the
+   *  single biggest holder was `positionFacts`' own clause set. */
+  poolDepth: boolean;
   /** Name the king's owner and say "reasonably safe" when nothing is wrong
    *  (`kingExposure.owner`): chat's answer to a question; elsewhere the bare clause. */
   owner: boolean;
@@ -117,7 +125,7 @@ export const WRITER: Record<CoachSurface, WriterSettings> = {
   learn: {
     tense: 'past', register: 'live', namesPlayedMove: false, namesStudentMoves: false,
     namesBetterMove: 'once-past', theory: true, storyTheory: true, story: true, moveReads: true,
-    speedRunDepth: true, owner: false, plainBookMove: true, plainThreatsFromRecord: false,
+    poolDepth: true, owner: false, plainBookMove: true, plainThreatsFromRecord: false,
   },
   // Review: the game is over — names both moves and the better move, in the
   // retrospective register; the walk teaches the opening (2026-11-12) but the
@@ -126,14 +134,14 @@ export const WRITER: Record<CoachSurface, WriterSettings> = {
   review: {
     tense: 'past', register: 'review', namesPlayedMove: true, namesStudentMoves: true,
     namesBetterMove: 'always', theory: true, storyTheory: false, story: false, moveReads: false,
-    speedRunDepth: true, owner: false, plainBookMove: false, plainThreatsFromRecord: true,
+    poolDepth: true, owner: false, plainBookMove: false, plainThreatsFromRecord: true,
   },
   // A lesson (Teach me X, the opening pages, a generated Watch): the move is
   // shown, in the present (`lessonThought`), named, with its theory and story.
   lesson: {
     tense: 'now', register: 'live', namesPlayedMove: true, namesStudentMoves: true,
     namesBetterMove: 'always', theory: true, storyTheory: true, story: true, moveReads: true,
-    speedRunDepth: true, owner: false, plainBookMove: false, plainThreatsFromRecord: false,
+    poolDepth: true, owner: false, plainBookMove: false, plainThreatsFromRecord: false,
   },
   // Play volunteers nothing (PLAY_VOLUNTEERS_COACHING = false); what the
   // student TAPS is answered, live, naming moves (useLiveCoach, the position
@@ -141,35 +149,35 @@ export const WRITER: Record<CoachSurface, WriterSettings> = {
   play: {
     tense: 'now', register: 'live', namesPlayedMove: true, namesStudentMoves: true,
     namesBetterMove: 'always', theory: true, storyTheory: true, story: false, moveReads: true,
-    speedRunDepth: false, owner: false, plainBookMove: false, plainThreatsFromRecord: false,
+    poolDepth: false, owner: false, plainBookMove: false, plainThreatsFromRecord: false,
   },
   // Chat: answers what was asked, in the present (`questionThought`), naming
   // what was asked, the king's owner included.
   chat: {
     tense: 'now', register: 'live', namesPlayedMove: true, namesStudentMoves: true,
     namesBetterMove: 'always', theory: true, storyTheory: true, story: true, moveReads: true,
-    speedRunDepth: false, owner: true, plainBookMove: false, plainThreatsFromRecord: false,
+    poolDepth: false, owner: true, plainBookMove: false, plainThreatsFromRecord: false,
   },
   // Tactics / My Mistakes: a puzzle being solved never hands over the answer
   // (mistakeNarration, slipCause: namesBetterMove false).
   tactics: {
     tense: 'now', register: 'live', namesPlayedMove: true, namesStudentMoves: false,
     namesBetterMove: 'never', theory: false, storyTheory: false, story: false, moveReads: true,
-    speedRunDepth: false, owner: false, plainBookMove: false, plainThreatsFromRecord: false,
+    poolDepth: false, owner: false, plainBookMove: false, plainThreatsFromRecord: false,
   },
   // Weaknesses: the student's finished games, read back (autoAnalyzeGame,
   // principleAttribution name the moves).
   weaknesses: {
     tense: 'past', register: 'review', namesPlayedMove: true, namesStudentMoves: true,
     namesBetterMove: 'always', theory: false, storyTheory: false, story: false, moveReads: true,
-    speedRunDepth: false, owner: false, plainBookMove: false, plainThreatsFromRecord: true,
+    poolDepth: false, owner: false, plainBookMove: false, plainThreatsFromRecord: true,
   },
   // Learn how to think (held from release): a question before the move asks,
   // it never answers.
   think: {
     tense: 'now', register: 'live', namesPlayedMove: true, namesStudentMoves: false,
     namesBetterMove: 'never', theory: false, storyTheory: false, story: false, moveReads: true,
-    speedRunDepth: false, owner: false, plainBookMove: false, plainThreatsFromRecord: false,
+    poolDepth: false, owner: false, plainBookMove: false, plainThreatsFromRecord: false,
   },
 };
 
@@ -221,8 +229,8 @@ export function plainThreatsSeenFor(w: WriterSettings, recordGreen: boolean): bo
 }
 
 /** The settings a move's thought takes from its surface. */
-export function thoughtSettings(w: WriterSettings): { namesPlayedMove: boolean; theory: boolean; story: boolean; moveReads: boolean; speedRunDepth: boolean } {
-  return { namesPlayedMove: w.namesPlayedMove, theory: w.theory, story: w.story, moveReads: w.moveReads, speedRunDepth: w.speedRunDepth };
+export function thoughtSettings(w: WriterSettings): { namesPlayedMove: boolean; theory: boolean; story: boolean; moveReads: boolean; poolDepth: boolean } {
+  return { namesPlayedMove: w.namesPlayedMove, theory: w.theory, story: w.story, moveReads: w.moveReads, poolDepth: w.poolDepth };
 }
 
 // ─── THE DECIDER'S HALF ──────────────────────────────────────────────────────

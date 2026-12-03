@@ -119,7 +119,7 @@ export interface MoveThoughtInput {
    *  REVIEW's walk never touches `positionFacts` at all, so it answers TRUE —
    *  that silence was 59% of his ideas missing from a Review turn (measured
    *  against his four Sicilian speedruns, 2026-12-03). */
-  speedRunDepth: boolean;
+  poolDepth: boolean;
 }
 
 /** 🔴 WHICH SPEED-RUN CLAUSE BECOMES A FACT ON THE MOVE'S TURN, and under
@@ -303,7 +303,7 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
   // Sicilian speedruns: 59% of his ideas were in NO fact on a Review turn.
   // It comes in HERE, as facts on the move's own pool, so it ranks and
   // says-once with everything else instead of becoming a second voice.
-  if (i.speedRunDepth) for (const c of depthClauses({
+  if (i.poolDepth) for (const c of depthClauses({
     fen: i.fenBefore,
     history: i.history,
     topLines: i.reads?.before ?? [],

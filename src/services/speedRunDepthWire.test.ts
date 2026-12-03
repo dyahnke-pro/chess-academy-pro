@@ -58,11 +58,11 @@ describe('the speed-run depth on the move\'s own fact pool', () => {
   }, 30_000);
 
   it('fires for the lessons too — the other surface that reads no positionFacts', () => {
-    expect(WRITER.lesson.speedRunDepth).toBe(true);
+    expect(WRITER.lesson.poolDepth).toBe(true);
   });
 
   it('fires for Learn too (David 2026-12-03: "Add to learn also")', () => {
-    expect(WRITER.learn.speedRunDepth).toBe(true);
+    expect(WRITER.learn.poolDepth).toBe(true);
     expect(speedRunFactsFor('learn').length, 'the wire never fired on a real game for Learn').toBeGreaterThan(0);
   }, 30_000);
 
@@ -89,13 +89,13 @@ describe('the speed-run depth on the move\'s own fact pool', () => {
 
   it('the surfaces that read the clauses only through positionFacts take none from the pool', () => {
     for (const s of ['play', 'chat', 'tactics', 'weaknesses', 'think'] as const) {
-      expect(WRITER[s].speedRunDepth, `${s} must not take the depth from two doors`).toBe(false);
+      expect(WRITER[s].poolDepth, `${s} must not take the depth from two doors`).toBe(false);
     }
   });
 
   it('every surface answers the flag — no silent default', () => {
     for (const [name, w] of Object.entries(WRITER)) {
-      expect(typeof w.speedRunDepth, `${name} did not answer speedRunDepth`).toBe('boolean');
+      expect(typeof w.poolDepth, `${name} did not answer poolDepth`).toBe('boolean');
     }
   });
 });

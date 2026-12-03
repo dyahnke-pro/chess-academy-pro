@@ -107,7 +107,7 @@ export function learnThoughtTurn(args: {
   story: StoryStore;
 }): Array<LearnFactParts & { gradeFen: string }> {
   const read = (m: LearnTurnMove, moverIsStudent: boolean): ThoughtFact[] => moveThoughtFacts({
-    fenBefore: m.fenBefore, san: m.san, moverIsStudent, namesPlayedMove: namesPlayedMoveFor(LEARN_WRITER, moverIsStudent), plainThreatsSeen: plainThreatsSeenFor(LEARN_WRITER, false), tense: LEARN_WRITER.tense, theory: LEARN_WRITER.theory, speedRunDepth: LEARN_WRITER.speedRunDepth, story: LEARN_WRITER.story, moveReads: LEARN_WRITER.moveReads,
+    fenBefore: m.fenBefore, san: m.san, moverIsStudent, namesPlayedMove: namesPlayedMoveFor(LEARN_WRITER, moverIsStudent), plainThreatsSeen: plainThreatsSeenFor(LEARN_WRITER, false), tense: LEARN_WRITER.tense, theory: LEARN_WRITER.theory, poolDepth: LEARN_WRITER.poolDepth, story: LEARN_WRITER.story, moveReads: LEARN_WRITER.moveReads,
     prev: m.prev, line: null, history: [...m.history], theirLast: m.theirLast, phrases: null, reads: m.reads, costCp: m.costCp,
   });
   const facts = tellPictureFacts([...read(args.studentMove, true), ...(args.reply ? read(args.reply, false) : [])], args.story.current(), args.student);
