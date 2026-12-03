@@ -385,6 +385,19 @@ function ideasOf(text: string, moveTo: string): Idea[] {
     for (const k of ALL_KINDS) {
       if (LEXICON[k].test(low)) out.push({ kind: k, squares });
     }
+    // 🔴 A SAN CAPTURE *IS* A CAPTURE IDEA, WHATEVER WORD FOLLOWS IT (2026-12-03).
+    // The `capture` lexicon wants the word — "captures", "takes on", "grabs" —
+    // so "They play Bxe5 — it trades the bishop for the knight" scored `trade`
+    // and never `capture`, though the SAN states the capture outright. Measured
+    // over the four Sicilian videos: 16 of his 41 unpooled `capture` ideas were
+    // this, a scoring hole, not a gap in the app — and every one would have had
+    // a computer built for a thing Review already says. The other 25 are real.
+    // Text-grounded on purpose: the credit comes from a capture NAMED in the
+    // sentence, on the square it lands on, so it cannot credit a capture the
+    // sentence never mentions.
+    for (const m of s.matchAll(/\b(?:[KQRBN][a-h]?[1-8]?|[a-h])x([a-h][1-8])/g)) {
+      out.push({ kind: 'capture', squares: new Set([m[1].toLowerCase()]) });
+    }
     if (sanMoves >= 2 && !out.some((i) => i.kind === 'line')) out.push({ kind: 'line', squares });
   }
   return out;
