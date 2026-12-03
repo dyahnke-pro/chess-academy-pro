@@ -21,7 +21,19 @@ say() { echo "[$(TZ=America/Chicago date '+%I:%M:%S %p %Z')] $*" | tee -a "$LOG"
 # every IdeaKind, so a miss of any kind is kept note by note
 KINDS=mate,win-material,trade,recapture,rescue,guard,threat,pressure,tactic,check,prevent,prepare,unpin,develop,castle,king-safety,attack-king,center,space,outpost,file,diagonal,passed-pawn,promote,weakness,tempo,king-activity,route,set-up,choice,order,plan
 
-VIDS="sicilian1:bFLEuc7G7YA sicilian2:CQFSXmfxMV8 sicilian3:ktoa6lk6qNk"
+# PICKED BY NOTE RICHNESS, not by the opening alone (2026-12-03). The first
+# sicilian2 (CQFSXmfxMV8) was a genuine Sicilian speedrun whose distilled notes
+# were move CAPTIONS — "You play the rook to d1.", median 6 words — so the
+# 52%/41% it reported measured our output against captions. Checking the
+# transcript is not checking the NOTES. `note-richness.mjs` is the guard.
+#   sicilian1  bFLEuc7G7YA  Black, 21 notes, median 38  opening+middlegame
+#   sicilian2  Q0CTfDwnd3A  WHITE, 34 notes, median 36  opening+middlegame
+#   sicilian3  ktoa6lk6qNk  Black, 38 notes, median 23  +4 endgame
+#   sicilian4  qhHtJcXkkfg  Black, 58 notes, median 26  +20 ENDGAME
+VIDS="sicilian1:bFLEuc7G7YA sicilian2:Q0CTfDwnd3A sicilian3:ktoa6lk6qNk sicilian4:qhHtJcXkkfg"
+# A video whose notes are thinner than this is not teaching prose, and the
+# bench refuses it rather than reporting a number against captions.
+MIN_MEDIAN_WORDS=15
 MODE="${1:-all}"
 
 if [ "$MODE" = reads ] || [ "$MODE" = all ]; then
@@ -31,6 +43,11 @@ if [ "$MODE" = reads ] || [ "$MODE" = all ]; then
     dir="$F/bench-$slug"; [ "$slug" = sicilian1 ] && dir="$F/danya-bench"
     mkdir -p "$dir"
     n=$(node -e "console.log(JSON.parse(require('fs').readFileSync('$notes','utf8')).notes.length)")
+    med=$(node scripts/bench/note-richness.mjs "$notes")
+    if [ "$med" -lt "$MIN_MEDIAN_WORDS" ]; then
+      say "$slug: REFUSED — median $med words a note is captions, not teaching (need >= $MIN_MEDIAN_WORDS)"
+      continue
+    fi
     # PER-ID COVERAGE, never a line count: video 1's reads held 25 rows for 21
     # notes and still missed 6 of them, so `wc -l >= n` passed vacuously and
     # the game-1 numbers were measured on a subset nobody had named.

@@ -6266,7 +6266,18 @@ export const BOARD_COMPUTERS = {
       for (const f of computeMoveFundamentals(w.fenBefore, w.san, sideToMove(w.fenBefore) === 'w' ? 'white' : 'black')) {
         if (f.id === 'prepare-break' && f.names && follow.length > 0 && !follow.some((line) => linePlays(fenAfter, line, f.names as { from: string; to: string }))) continue;
         const idea: IdeaKind = f.id === 'development' && f.forcing ? 'tempo' : FUNDAMENTAL_IDEA[f.id];
-        const made = moveIdeaFact(fact, w, { kind: 'fundamental', idea, weight: f.weight, text: moveLead(w, seated(f.led)), alsoText: `It also ${seated(f.led)}`, squares: f.squares, extraClaims: STOCK_PHRASE.has(idea) ? [`phrase:${idea}`] : [] });
+        // 🔒 AN OUTPOST AND "OUT OF REACH" ARE ONE CLAIM (decision baseline,
+        // 2026-12-03). The outpost fundamental says "lands on the f6 outpost,
+        // a square none of their pawns can attack" and `outOfReach` says "Your
+        // bishop on f6 is out of reach: no pawn of theirs can kick it" — the
+        // same fact about the same square, in a row, with the square named
+        // twice over (human voice rule 3). `outOfReach` already claims
+        // `safe-route:<sq>` for exactly this reason ("a move says the piece is
+        // out of reach once"); the fundamental never joined that claim, so the
+        // say-once could not see them as one. Measured on three turns: colle
+        // 800 ply 53, sicilianClosed 1000 plies 45 and 56.
+        const safeRoute = f.id === 'outpost' && f.squares.length > 0 ? [`safe-route:${f.squares[0]}`] : [];
+        const made = moveIdeaFact(fact, w, { kind: 'fundamental', idea, weight: f.weight, text: moveLead(w, seated(f.led)), alsoText: `It also ${seated(f.led)}`, squares: f.squares, extraClaims: [...(STOCK_PHRASE.has(idea) ? [`phrase:${idea}`] : []), ...safeRoute] });
         if (made) out.push(made);
       }
       return out;
