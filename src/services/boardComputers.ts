@@ -3187,9 +3187,26 @@ export const BOARD_COMPUTERS = {
       const pf = boardPlanFacts(fen, student === 'w' ? 'white' : 'black');
       if (!pf) return null;
       const out: CoachFact[] = [];
+      // 🔴 A PLAN THAT NAMES ITS BREAK NAMES A STUDENT MOVE, AND MUST SAY SO
+      // (David 2026-12-03: "Remember not to name any moves in learn"). This
+      // read hardcoded `namesStudentMove: false`, so "Then break with e5 to hit
+      // their pawn on d6" went through Learn's door untouched — the door holds
+      // facts that name the student's move, and it was being told there were
+      // none. LEARN NAMES NO MOVE UNASKED is a locked rule, and the lie, not
+      // the door, was the breach.
+      //
+      // Keyed on the one phrase its own renderer writes for a break
+      // (`boardPlanFacts`: `break with ${lead.b} to hit …`, the only place it
+      // is built) rather than on a square scan: "their pawn on d6" resolves as
+      // a legal pawn move on many boards and would false-flag every plan that
+      // names a target. A `plant a knight on d5` lever names a SQUARE, not a
+      // move, which the rule allows and the pointer rule governs.
+      //
+      // Review, the lessons and chat name the student's moves and say it as
+      // before; only Learn holds it, which is what the door is for.
       const say = (text: string, squares: readonly string[], claims: readonly string[] = []): void => {
         out.push(fact({ key: text, claims: [...claims], text, proof: NO_PROOF.description, squares: [...squares], stakes: null,
-          seat: 'student', namesStudentMove: false, thread: LOCAL_THREAD, fen }));
+          seat: 'student', namesStudentMove: /\bbreak with \S/.test(text), thread: LOCAL_THREAD, fen }));
       };
       if (withTrump && pf.trump) say(pf.trump, pf.trumpSquares);
       for (const p of pf.plans) say(p.text, p.squares, [p.claim]);

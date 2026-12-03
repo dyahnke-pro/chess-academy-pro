@@ -33,6 +33,13 @@
 // squares to check against) keeps the count, because there nothing says which
 // squares the idea owns.
 //
+// 🔴 AND TWO FACTS ABOUT THE SAME IDEA ARE STILL ONE MAIN IDEA (David
+// 2026-12-03). A sentence is not two ideas because two computers contributed to
+// it; the composer already joins them that way ("… It also …") and that is one
+// main idea with its support. So "one idea a sentence" is about the MAIN idea,
+// never about how many facts fed it — and a sentence carrying a second fact
+// about the same idea is not a violation to go hunting for.
+//
 // The robotic chain this was written for is unaffected: it names squares its
 // fact is not about, or the same square three times, and still fails.
 //
