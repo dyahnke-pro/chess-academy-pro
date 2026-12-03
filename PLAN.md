@@ -19,6 +19,60 @@
 2. **Working narrations** — every surface's spoken lines read against their boards once the computers land.
 3. **A working platform — WO-PLATFORM-01** (David 2026-11-18: "unified means same name, looks, feel, code all the same. No exceptions"). Every board wears the one board bar (`CoachBoardBar`). Done: the three puzzle boards — "Teach me this position" is the bar's Read, their private hint / show-me / play-line buttons are gone (`ShowMeButton` deleted), Solution rides in the extras row; gate `oneCoachSurfaces.gate.test.ts`. Open: 25 more non-kid board screens with their own button rows, then a gate that every interactive board renders the bar. The kids' boards come LAST (David 2026-11-18: "I agree with kids. Save for end"): the same `CoachBoardBar` component and look, showing only the buttons that work on that screen — Hint everywhere, Read on the puzzle and guided-game screens (plain words, no notation), Back where a move can be undone — and bigger for small fingers. **Possible later build (David 2026-11-18):** simplify the regular board bar the same way — only the buttons that work on that screen, instead of greyed ones.
 
+## 🎙️ WO-DANYA-BENCH-01 — the two benchmark questions, measured on three Sicilian speedruns (David 2026-12-03: "We aren't going word for word. The benchmark measures: do we even calculate what he says, and then do we say it. If we don't, why don't we. And we move from there. Data first")
+
+**The standard is locked in CLAUDE.md (§ A BENCHMARK ASKS TWO QUESTIONS).** Per idea he
+states: do we CALCULATE it, and do we SAY it; and for every no, which of the five
+reasons — no computer, a computer wrong on this board, the decider drops it, a gate or
+say-once holds it, nothing reads it. The first two are a BUILD, the last three a WIRE.
+
+### Video 1 (the first benchmark game), measured
+| | any | lead idea |
+|---|---|---|
+| BUILT (we calculate it) | **91%** | **73%** |
+| the lesson SAYS it | 86% | 64% |
+| Review SAYS it | 73% | 41% |
+| opens on his lead idea | 21–27% (every composer) | |
+
+Review's line step went 20% → 80%, choices 0% → 17%, habit 17% → 33%. Grade: **B**
+(calculate A−, lesson B+, Review C+, opens-on-it C−). The lead-kind → our-first-idea
+matrix is FLAT (22 notes, 20 distinct pairs), so there is no single ordering lever;
+`scripts/bench/fit-composer-order.py` needs the full corpus before it can say anything.
+
+### Videos 2 and 3, picked and verified from the 428 local transcripts
+Both 1.e4 c5, both confirmed genuine speedruns from their own transcripts, both already
+in the corpus (so no YouTube fetch): **CQFSXmfxMV8** (54 notes, all with lines, median 29
+plies) and **ktoa6lk6qNk** (38 notes, median 24). Notes files written to
+`audit-reports/.fixtures/notes-sicilian{2,3}.json`; the reads + weigh-reads fixtures are
+the long pole (`scripts/bench/danya-reads.mjs`, `scripts/bench/danya-weigh-reads.ts`).
+
+### The instrument's own gaps, found and fixed (15 this session)
+The bench measured REVIEW against `NO_TEACHING_CONTEXT` and `NO_SECOND_READ`, so
+Review's whole weighing could not be produced and `choices` read 0% — a harness floor
+reported as a product one. Also: a 0-based ply handed the played move back as "their
+reply"; the walk column got no `weighed`/`pv`; the facet column weighed at rating 400
+while the walk used 1500; REACH's review `said` is structurally 0 (the narration carries
+no `[tag]`) and now prints `?`; and review `reached` was derived from facet TAGS through
+a hand-written table while the lesson used real sources, which manufactured an
+18-computer "gap" I had already sent David and had to correct.
+
+**Still owed on the instrument:** the review column covers `computeMoveFacets` only, not
+the walk — `buildReviewMoveBriefing`'s one caller is `buildReviewSegmentsYielding`. The
+honest fix is to emit the walk's KEPT facts on the decision row (`CoachDecisionRow`;
+Learn's row already carries `spokeKinds`), have the bench read that, and have a named
+audit assert the new field per `algoAuditContract.test.ts`.
+
+### Open, measured, not chased (2 lines in 4 games)
+- `lesson:colle800@49` loses the lead "There is no direct way in." The `no-direct-way`
+  form DOES speak its tries, so the hold is a real duplicate; what is lost is the
+  conclusion the refutations never state. The fix is `onceSaid` becoming a LIST of forms
+  (richest first, the barest whose claims are all unsaid wins) — a change to the fact
+  type and the composer's pick loop, and the corpus bench should say how often the class
+  fires before it is built.
+- `lesson:sicilian1200@32` loses "Their resource is the knight … But your Qb3 stops it."
+  (a danger and its answer); `lesson:sicilianClosed1000@15` loses "Bb5+ comes with
+  check, so they gain a tempo." (the refuter's own merit).
+
 ## 📚 WO-DANYA-READS-01 — every idea Danya reads off a board, computed — TOP OF THE LIST (David 2026-11-18: "If not, that goes top of list. But keep that list! It is VERY important all of that gets done")
 
 The full list and the measurement are in `docs/plans/2026-11-18-danya-board-reads-gaps.md`. On 202 of his article boards (673 ideas) we say 28% correctly, 10% wrongly and miss 62%, and 261 of our lines were flagged false or pointless. Order of work:
