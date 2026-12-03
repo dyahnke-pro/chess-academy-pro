@@ -26,34 +26,86 @@ states: do we CALCULATE it, and do we SAY it; and for every no, which of the fiv
 reasons — no computer, a computer wrong on this board, the decider drops it, a gate or
 say-once holds it, nothing reads it. The first two are a BUILD, the last three a WIRE.
 
-### 🔑 THE HEADLINE — we BUILD what he says and fail to SAY it (two videos, 2026-12-03)
+### 🔑 THE HEADLINE — FOUR videos, and the first reading of Review was my harness (2026-12-03)
 
-| | BUILT any | BUILT lead | lesson any | lesson lead | review any | review lead |
-|---|---|---|---|---|---|---|
-| bFLEuc7G7YA (Black, 21 notes, med 38w) | **95%** | 75% | 80% | 50% | 85% | 25% |
-| ktoa6lk6qNk (Black, 38 notes, med 23w) | **90%** | 84% | 55% | 48% | 42% | 35% |
+🔴 **CORRECTED. The four "reproducible gaps" in Review — theory, habit, plan,
+choices — were ALL the benchmark, not the product, and the claim they rested on
+is deleted rather than annotated (the Lake Butler rule).**
 
-**We compute 90–95% of the ideas he states and say 42–80% of them.** The gap is
-the decider and the wiring, NOT missing computers — the opposite of what the
-first read of video 1 suggested, and it reorders the build list: WIRE first.
+`danyaBench`'s `reviewNarration` ran the whole game and then kept only the
+note's own segment. Review says a once-a-game claim ONCE, EARLY, under the
+say-once ledger the design asks for: on video 1 the walk names the opening on
+plies 5 and 6 ("This game is the Sicilian Defense: Smith-Morra Gambit. It
+offers a pawn, and you almost always take it on d4."), and his four theory
+notes sit on plies 7, 8, 12, 13. So a said claim scored as never said. The
+lesson column is composed fresh per note, re-says the opening every time, and
+scored 6 of the same 8 — the whole gap was a surface WITH a game-long ledger
+measured against one without.
 
-**Reproducible on both videos:**
-- **Review says no opening theory** — 0/4 and 0/2, while the lesson says 3/4 and
-  2/2. Traced to ONE flag: `writerRegister.review` has `theory: true` but
-  `story: false`, and the story beats (`openingStoryAt`) are what carry the
-  identity, the roads at a fork, their setup, the key break and the plan — which
-  is what § OPENING THEORY says the Review WALK teaches. Being measured with the
-  flag flipped before anything is changed.
-- **`habit` 0/2 on both surfaces** — computed and never said. A wire.
-- **`plan` 0/2** on both surfaces (video 3).
-- **`choices` weak** — lesson 2/5 and 0/2.
-- Biggest volume gap: **`capture` 14 → 3 said** (video 1). He narrates capture
-  sequences in words ("you chop on f3, White recaptures with the g-pawn").
+Measured over the game (`reviewGame`, video 1): **any 18/20, lead 16/20**, and
+every "gap" closes — theory **4/4** (was 0/4), habit **2/2** (was 0/2),
+choices **5/5** (was 3/5), notYet 4/4, line 3/3, changed 17/20.
+
+**Read the right column per step, and never mix them:** a once-a-game claim
+(theory, habit, the opening's name, the plan) is `reviewGame`; a per-move idea
+(changed, choices, notYet, line) is `review`. A step at 0 in BOTH is the only
+real gap.
+
+Two other readings ruled out en route, recorded so the next 0 does not reopen
+them: `writerRegister.review.story` gates only the `moveThoughtFacts` path
+(flipping it changed NOTHING — identical report), and `storyTheory` drops the
+statistics clauses only ("what the opening IS still speaks").
+
+And the trap that cost the first probe: `identityFor` is backed by a lazily
+FETCHED map, so under node it answers null for EVERY name unless
+`setOpeningIdentity` is called. A probe that forgets reads "the app knows no
+openings" — which is exactly what my first one reported. Pinned now by
+`reviewTeachesOpening.test.ts`, which asserts both directions.
+
+#### What the four videos actually say
+
+| | BUILT any | lesson any | lesson lead | review any | review lead |
+|---|---|---|---|---|---|
+| bFLEuc7G7YA (Black, 21 notes, med 61w) | **95%** | 80% | 50% | 85% (game: **90%**) | 25% (game: **80%**) |
+| Q0CTfDwnd3A (White, 34 notes, med 49w) | — | 54% | 32% | 46% | 25% |
+| ktoa6lk6qNk (Black, 38 notes, med 25w) | **90%** | 55% | 48% | 42% | 35% |
+| qhHtJcXkkfg (58 notes, 20 endgame, med 30w) | — | 75% | 51% | 60% | 45% |
+
+The remaining per-move gap is `changed` (12/20, 27/49) and `choices`; the
+endgame-heavy video is the weakest (notYet 2/8, habit 0/3) and is where the
+next pass belongs.
+
+#### THE STRUCTURE ITEM WAS NOT A GAP EITHER — we already say it
+
+21 of his 151 notes name the pawn structure the game landed in, on all four
+videos, and the first read of that said "no surface says one". Wrong, and the
+claim is deleted rather than annotated: `nextPlans.isolaniStructure` names the
+holder, the pawn, the square in front of it and the plan BY SEAT, and the bench
+dumps show the app saying it on his own boards —
+
+> "You hold the isolated queen's pawn — play actively while pieces are on …"
+> "They hold the isolated queen's pawn — blockade it on d5, ideally with a
+> knight, and trade pieces …"
+
+🚨 **THE ERROR, WORTH MORE THAN THE ITEM.** I grepped HIS notes for structure
+words, found 21, and concluded we never say it — without grepping OUR OWN
+output, which the bench had already recorded. A second computer
+(`pawnSkeleton`, ~2h) was written, wired through all six tables and reverted
+unmerged once `danyaBehaviors.ts:401`'s own comment turned up the existing
+producer ("The isolani is the STRUCTURE lane's — it names it with its plan.
+One owner per fact"). The search that missed it looked for `iqp` and
+`isolated`, hit `structureSignature().iqp` (genuinely dead) and stopped. **When
+a benchmark says a claim is missing, grep the app's own output for it before
+building anything.**
+
+#### Still true from the first two-video read
+
+Biggest per-move volume gap: **`capture` 14 → 3 said** (video 1). He narrates
+capture sequences in words ("you chop on f3, White recaptures with the
+g-pawn") where we state the board after.
 
 **Real BUILD gaps (no computer), read off his own notes:** "they're out of book,
-and this move doesn't do what c4 would" (note 13); "what structure you have
-landed in and why it is easier to play" (notes 7, 8 — the Alapin by force, the
-IQP with the knight already on the blockade square); "the one move to avoid,
+and this move doesn't do what c4 would" (note 13); "the one move to avoid,
 because it allows a back-rank mate" (note 26).
 
 🚨 **TWO APPARENT GAPS WERE INSTRUMENT ARTIFACTS — check before reporting.**
