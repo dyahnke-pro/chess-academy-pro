@@ -183,6 +183,17 @@ string — `intoTheirCamp`'s camp fact and `moveJob`'s "also" clause share a
 square today but no claim. That is the real repair, and it is a claims
 change, not a bar change.
 
+**Placement claims on one square: DECLINED, not measured.** What is left in
+the worst turn (sicilianClosed ply 56, marks on c2 and e2) is four producers
+saying four TRUE and DIFFERENT things about one rook: it cannot be kicked
+(`outOfReach`), it stands on a file free of its own pawns (the picture
+ledger, `teachingSentence`), it has reached the seventh (`reviewTeachingPoints`),
+and it came in through the open file (`intoTheirCamp`). Aliasing the
+`placement` ideas on a square would collapse them to one and delete three
+real observations — the square bar's mistake again. Whether four is too many
+for one turn is a BEHAVIOUR question (how much the coach says about one move),
+so it belongs to David and not to a claim table.
+
 **The grouped alternatives: a genuine duplicate, 0 marks.** See the headline
 above — the sentence it removed named e4 while that turn's marks are e5 and
 f6.
