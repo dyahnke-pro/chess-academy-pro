@@ -1132,7 +1132,12 @@ it.runIf(RUN)('Danya bench: built vs said, per idea and per source', async () =>
   // DANYA_BENCH_MISSES=<kind,…> keeps every note where he states one of those
   // ideas and the lesson does not — the gap read note by note, never guessed.
   const missKinds = new Set((process.env.DANYA_BENCH_MISSES ?? '').split(',').filter(Boolean));
-  const misses: Array<{ id: string; kind: string; own: boolean; san: string; fen: string; danya: string; lesson: string }> = [];
+  // `by` names every OTHER source whose ideas cover the miss (David 2026-12-03:
+  // "get the wiring to 100% no more computers we have that never get said").
+  // Without it a miss file cannot tell "no computer says this" (a BUILD) from
+  // "a computer says it and this surface never gets it" (a WIRE) — the whole
+  // question. `by: []` is the build gap; anything else is the wiring list.
+  const misses: Array<{ id: string; kind: string; own: boolean; san: string; fen: string; danya: string; lesson: string; by: string[] }> = [];
   // 🔴 DANYA_BENCH_TIMING=1 — the NEAR-MISSES, read one by one (David
   // 2026-12-03: "Do you think the 'wrong ply' is actually an issue? Is there
   // noticeable disadvantages to when we said the ideas?"). `reviewNear` reads
@@ -1254,7 +1259,10 @@ it.runIf(RUN)('Danya bench: built vs said, per idea and per source', async () =>
         : ideasBy.get(missSrc) ?? []);
       for (const di of d) {
         if (missKinds.has(di.kind) && !covers(against(di), di)) {
-          misses.push({ id: p.note.id, kind: di.kind, own: p.own, san: p.san, fen: p.fenBefore, danya: danyaText, lesson: said[missSrc] ?? said.lesson ?? '' });
+          const by = [...ideasBy.entries()]
+            .filter(([src, ideas]) => src !== missSrc && covers(ideas, di))
+            .map(([src]) => src);
+          misses.push({ id: p.note.id, kind: di.kind, own: p.own, san: p.san, fen: p.fenBefore, danya: danyaText, lesson: said[missSrc] ?? said.lesson ?? '', by });
         }
       }
     }

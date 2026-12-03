@@ -26,7 +26,7 @@ states: do we CALCULATE it, and do we SAY it; and for every no, which of the fiv
 reasons — no computer, a computer wrong on this board, the decider drops it, a gate or
 say-once holds it, nothing reads it. The first two are a BUILD, the last three a WIRE.
 
-### 🎯 THE CAUSE: THE COMPOSER, BY 2.5 TO 1 — AND REVIEW IS HANDED A THIRD OF WHAT THE APP KNOWS (2026-12-03)
+### 🎯 REVIEW IS HANDED A THIRD OF WHAT THE APP KNOWS — AND IT IS NOT THE COMPOSER (2026-12-03)
 
 David: "Are the misses computers, composers? What is the cause?" The bench's
 `BUILT` column — the union of every computer source's ideas — answers it per
@@ -39,27 +39,51 @@ idea over four videos (403):
 | Review's own facet inventory | 129/403 32% | |
 | **Review spoken** | **122/403 30%** | |
 
-**Of the 281 missing: ~200 are COMPUTED AND NEVER SAID (reasons 3–5), ~81 are
-not computed by anything (reasons 1–2). The cause is the composer, about 2.5
-to 1.**
+🔴 **THE "THE CAUSE IS THE COMPOSER, 2.5 TO 1" READING OF THIS TABLE IS WRONG
+AND IS DELETED, NOT ANNOTATED (the Lake Butler rule).** It inferred the
+composer from the BUILT-vs-pool gap without ever measuring the composer. The
+composer was then measured directly, from the dumps' own `composer.kept` /
+`composer.held` over all four videos (151 notes, 1,579 pooled facts):
+
+| | |
+|---|---|
+| pooled facts kept and spoken | **~75%** |
+| held as `same-idea` (another fact already said that idea) | **342 of 416 holds (82%)** |
+| held as `restates` / `already-said` / `by-product` | 67 |
+| **`refused`** | **7** |
+
+So once a fact reaches Review's turn it is spoken, and what the composer drops
+is nearly all duplicate wording of an idea already said — its job. The loss is
+UPSTREAM of the pool, and "which computers never reach it" could not be read off
+the reach census: nearly every candidate (`boardPlanFacts`, `moveWhy`,
+`assessPositionalEdge`, `depthClauses`, `bestMoveReason`, `theirTarget`,
+`buildOpponentIntent`, `principleLine`, `computeBoardDelta`…) IS in
+`moveThoughtFacts`' own import closure, mostly through `positionPicture`, which
+is in the pool. A name list taken from that census would have been fiction.
 
 And the loss has two very different sizes:
 1. **322 → 141 (~181 ideas).** Review's fact pool for the turn already excludes
-   more than half of what the computers made. Reason 5 — nothing reads them on
-   that turn. This is the dominant cause of everything measured today.
-2. **141 → 122 (19 ideas).** Once a fact is in Review's pool it mostly speaks;
-   only 19 fall to ranking or say-once.
-
-So the day's work was aimed wrong: a new computer (`leftBehindPawns`) and a hunt
-for content gaps, while the dominant cause is that **Review is handed a third of
-what the app already knows.** Task #2 ("emit the review walk's kept facts")
-points straight at it and was ranked second.
+   more than half of what the computers made. This is where the gap is.
+2. **141 → 122 (19 ideas).** Once a fact is in Review's pool it mostly speaks —
+   consistent with the composer measurement above.
 
 ⚠️ **NOT YET SEPARATED:** `BUILT` unions EVERY computer source, including ones
-that need a different board or seat, so some of the 181 may not be legitimately
-available on that turn. Read a sample and split "available, not wired" from
-"not applicable here" — the near-miss bracket taught exactly this lesson, where
-half the credits were spurious.
+called with a different board, seat or surface flag than Review uses, so some of
+the 181 may not be legitimately available on that turn. The near-miss bracket
+taught exactly this lesson, where half the credits were spurious.
+
+**THE INSTRUMENT THAT SETTLES IT (David 2026-12-03: "get the wiring to 100% no
+more computers we have that never get said").** The bench's miss file now
+carries `by[]` — every OTHER source whose ideas cover that miss — so a miss row
+says which of the two it is instead of leaving it to inference:
+- `by: []` → nothing in the app says that idea: a **BUILD**.
+- `by: [a computer]` → a computer says it and Review never gets it: the
+  **WIRING LIST, by name.**
+
+Run: `DANYA_BENCH_MISSES=<every kind> DANYA_BENCH_MISS_SRC=review` over the four
+videos (`/tmp/wire.sh`, tag `w-*`). A miss file without `by[]` cannot tell a
+build from a wire, which is why every earlier split of these numbers was an
+inference — four instrument bugs were found in this scoring layer in one day.
 
 ### 🔴🔴 EVERY COVERAGE FIGURE BELOW WAS PER-NOTE, NOT PER-IDEA — THE REAL NUMBER IS 30% (2026-12-03)
 
