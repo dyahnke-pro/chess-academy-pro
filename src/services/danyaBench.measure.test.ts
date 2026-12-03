@@ -774,6 +774,7 @@ const THOUGHT_COMPUTER: Record<ThoughtSource, string> = {
   openingTheory: 'services/openingTheory.ts#openingTheoryFacts',
   moveGains: 'services/moveStops.ts#moveStops',
   speedRun: 'services/thinkAloud.ts#depthClauses',
+  boardDepth: 'services/boardComputers.ts#readBoardAll',
   knownSlip: 'services/knownSlips.ts#knownSlip',
   costReason: 'services/costReason.ts#allowedClause',
   moveThreat: 'services/moveThreat.ts#moveThreat',

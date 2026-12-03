@@ -40,6 +40,15 @@ function plyInput(n: number) {
   } as const;
 }
 
+const factsFromSource = (surface: CoachSurface, source: 'speedRun' | 'boardDepth'): string[] => {
+  const out: string[] = [];
+  for (let n = 4; n < SANS.length; n++) {
+    const facts = moveThoughtFacts({ ...plyInput(n), ...thoughtSettings(WRITER[surface]), tense: WRITER[surface].tense });
+    for (const f of facts) if (f.source === source) out.push(`${f.kind}: ${f.text}`);
+  }
+  return out;
+};
+
 const speedRunFactsFor = (surface: CoachSurface): string[] => {
   const out: string[] = [];
   for (let n = 4; n < SANS.length; n++) {
@@ -92,6 +101,24 @@ describe('the speed-run depth on the move\'s own fact pool', () => {
       expect(WRITER[s].poolDepth, `${s} must not take the depth from two doors`).toBe(false);
     }
   });
+
+  it('the standing board reads fire too, on Review and on Learn', () => {
+    // A pin or fork in waiting, a trade that walks into a pin, a pin with a
+    // pile-on, a piece one guard is holding, the plan this board offers. All
+    // five were reachable only through `positionFacts`, which Review never
+    // calls — so this is the same defect as the speed-run depth, found by the
+    // same measurement, and it fails on the pre-2026-12-03 code.
+    const review = factsFromSource('review', 'boardDepth');
+    const learn = factsFromSource('learn', 'boardDepth');
+    expect(review.length + learn.length, 'the board-depth wire never fired on a real game').toBeGreaterThan(0);
+    // Every one carries a say-once key, so neither door can repeat it.
+    for (let n = 4; n < SANS.length; n++) {
+      const facts = moveThoughtFacts({ ...plyInput(n), ...thoughtSettings(WRITER.review), tense: WRITER.review.tense });
+      for (const f of facts) if (f.source === 'boardDepth') expect(f.claims.length, `${f.kind} carried no say-once key`).toBeGreaterThan(0);
+    }
+    // And the surfaces whose own door reads them take none.
+    expect(factsFromSource('chat', 'boardDepth')).toEqual([]);
+  }, 60_000);
 
   it('every surface answers the flag — no silent default', () => {
     for (const [name, w] of Object.entries(WRITER)) {

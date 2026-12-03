@@ -109,7 +109,13 @@ export type ThoughtSource =
    *  turn, and `computer-reach` put 104 computers out of Review's reach). It
    *  comes in through the move's own fact pool, so it ranks and says-once with
    *  everything else rather than becoming a second voice. */
-  | 'speedRun';
+  | 'speedRun'
+  /** 🔴 THE STANDING BOARD READS (`BOARD_DEPTH` in `moveThoughtFacts`) — a pin
+   *  or fork in waiting, a trade that walks into a pin, a pin with a pile-on, a
+   *  piece one guard is holding, the plan this board offers. Reachable only
+   *  through `positionFacts` until 2026-12-03, so Review and the lessons said
+   *  none of them. */
+  | 'boardDepth';
 
 /** ONE FACT, the composer's only input — the one fact shape (`coachFact.ts`),
  *  its step derived from its kind, with what this composer ranks by: the
@@ -245,6 +251,9 @@ export const SOURCE_DEPTH: Record<ThoughtSource, 'hidden' | 'why'> = {
   // repeating, the tension worth keeping, the flaw to stop before it stands.
   // None of it is the move's face.
   speedRun: 'hidden',
+  // A danger the board is holding that the move neither made nor answered is
+  // the definition of what the board hides.
+  boardDepth: 'hidden',
   deepFact: 'hidden', binding: 'hidden', bestLine: 'hidden', notYet: 'hidden', prophylaxis: 'hidden', baitSet: 'hidden',
   // What their move aims at now is the attack itself, one claim with the
   // other lines on its square (decision baseline 2026-11-12: "Their Qd8 is

@@ -160,6 +160,35 @@ const DEPTH_WEIGHT: Partial<Record<DepthClause['kind'], number>> = {
   tension: 52, provoke: 52, 'king-read': 50, 'their-read': 50, 'speedrun-read': 48,
 };
 
+/** 🔴 THE STANDING BOARD READS REVIEW NEVER HAD (2026-12-03). Six registry
+ *  computers that need nothing but the board and the seat, every one of them
+ *  reachable only through `positionFacts` — so Review, which never calls it,
+ *  said none of them, and nor did the lessons. They are not descriptions: each
+ *  is a danger or a chance the board is holding that the move did not create
+ *  and did not answer.
+ *
+ *  Measured on his four Sicilian speedruns: of the named wire gap the single
+ *  biggest holder was `positionFacts`' own clause set (15 of 21 on sicilian1),
+ *  and `computer-reach` put 104 computers out of Review's reach. Calling
+ *  `computePositionFacts` per ply would have closed it in one line and paid the
+ *  review-prep lag (G4.6) to do it; these six cost a board read each.
+ *
+ *  Their idea and weight are stated here because these reads encode neither in
+ *  their fact id (`thoughtKey` decodes those, and only `moveIdeaFact` writes
+ *  them) — so the pool gives them one, rather than a NaN weight sorting last
+ *  forever and the wire reading as dead. */
+const BOARD_DEPTH: ReadonlyArray<{ key: 'latentDanger' | 'tradeDanger' | 'latentFork' | 'pinPressure' | 'guardRemoval'; idea: IdeaKind; weight: number }> = [
+  // A pin or skewer in waiting: their line piece aimed through one of ours.
+  { key: 'latentDanger', idea: 'threat', weight: 62 },
+  // A capture of ours whose own recapture lines our king up with that piece.
+  { key: 'tradeDanger', idea: 'threat', weight: 60 },
+  // A fork in waiting: the square a knight would land on, before it lands.
+  { key: 'latentFork', idea: 'tactic', weight: 62 },
+  // A pin with a pile-on available, and a piece one guard is holding.
+  { key: 'pinPressure', idea: 'pressure', weight: 58 },
+  { key: 'guardRemoval', idea: 'pressure', weight: 58 },
+];
+
 /** Every fact a move earns on its own board. */
 export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
   let fenAfter: string;
@@ -325,6 +354,24 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
       ...(c.lines ? { lines: c.lines } : {}),
       ...(c.motif ? { motif: c.motif } : {}),
     });
+  }
+
+  // …AND THE STANDING BOARD READS (`BOARD_DEPTH`), on the board the move made.
+  // Same flag, same reason: nothing else reads them for Review or the lessons.
+  if (i.poolDepth) {
+    const studentSide: 'w' | 'b' = mine || i.moverIsStudent === undefined
+      ? sideOf(i.fenBefore) : sideOf(i.fenBefore) === 'w' ? 'b' : 'w';
+    for (const { key, idea, weight } of BOARD_DEPTH) {
+      for (const f of readBoardAll(key, { fen: fenAfter, student: studentSide })) {
+        facts.push({ ...f, source: 'boardDepth', idea, weight,
+          claims: f.claims.length > 0 ? f.claims : [depthClaim(f.kind, f.squares, fenAfter)] });
+      }
+    }
+    // The plan this board offers, with its trump.
+    for (const f of readBoardAll('boardPlans', { fen: fenAfter, student: studentSide, withTrump: true })) {
+      facts.push({ ...f, source: 'boardDepth', idea: 'plan', weight: 54,
+        claims: f.claims.length > 0 ? f.claims : [depthClaim(f.kind, f.squares, fenAfter)] });
+    }
   }
 
   // TWO PIECES HANGING: SELL THE ONE YOU CANNOT SAVE (desperado), and A CHECK

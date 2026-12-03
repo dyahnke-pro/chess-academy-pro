@@ -16,6 +16,16 @@
 // The lines that break it today are a ceiling per surface and kind that can
 // only come down (`fixtures/human-squares.ceiling.json`): a kind not in it,
 // or a count above it, fails. When a fix lowers a count, lower its ceiling.
+//
+// 🔴 TWO LESSON LINES ARE RULED FINE AS THEY ARE (David 2026-12-03: "Leave it
+// to name all 3. Nothing wrong with the second sentence either"), so the lesson
+// ceiling holds them rather than their producers being split:
+//   "Masters also play f4, Nf3 and d4 here, each prepares e5: …"  (openingTheory)
+//   "d3 and d4 both hold here, and what separates them is that d4 guards their
+//    pawn on e5, and d3 leaves it hanging."                        (weighedMoves)
+// A list of master alternatives and a two-move comparison name squares BECAUSE
+// the idea is the moves; that is not the robotic square-chain this gate exists
+// to catch. The ceiling is still shrink-only for every other line.
 //   HUMAN_SQUARES_PRINT=1 npx vitest run src/test/humanSquares.gate.test.ts
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
