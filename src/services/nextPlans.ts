@@ -454,7 +454,18 @@ export function deriveNextPlanFacts(
   // gets a different one.
   const siegeable = (list: readonly string[]): string[] => list.filter((sq) => !(struct.pawns.passedPawns[enemy].includes(sq) && enemyToGo(sq) <= 2));
   const isolatedSiege = siegeable(struct.pawns.isolatedPawns[enemy]);
-  const leftBehindSiege = siegeable(struct.pawns.leftBehindPawns[enemy].filter((sq) => !struct.pawns.isolatedPawns[enemy].includes(sq)));
+  // 🔴 A LEFT-BEHIND PAWN IS A SIEGE TARGET ONLY IN THE CENTRE FILES
+  // (2026-12-03, caught by `reviewOneClaimOnce`). The reading is true of edge
+  // pawns too — a quiet h3 beside a pawn on g3 can never be pawn-defended
+  // again — but besieging one is not a plan, and worse, those pawns WALK: with
+  // h3 admitted, his real game planned "win their weak pawn on h3", then said
+  // "their pawn moved from h3 to h4, so it is no longer the weak pawn you were
+  // besieging" the moment it stepped, which is the plan churn that test
+  // exists to stop. A true isolani keeps its fallback to any file (an isolated
+  // a-pawn really is a target); this reading does not.
+  const leftBehindSiege = siegeable(struct.pawns.leftBehindPawns[enemy]
+    .filter((sq) => !struct.pawns.isolatedPawns[enemy].includes(sq))
+    .filter((sq) => 'cdef'.includes(sq[0])));
   // THE CENTRE-FILE PREFERENCE COMES FIRST, ACROSS BOTH READINGS — and that
   // is a fix, not just an addition. On his board after 13…bxc6 the isolated
   // list holds only a7, a rook's pawn on its home rank behind its own wall,

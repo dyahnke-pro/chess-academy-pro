@@ -62,6 +62,21 @@ describe('left behind for good', () => {
     expect(weakPawn.some((f) => f.squares.includes('d5'))).toBe(true);
   });
 
+  it('an edge pawn is read, but is never a siege target — those pawns walk', () => {
+    // After g3 and h3 White's h-pawn can never be pawn-defended again, and
+    // the reading says so. But besieging it is not a plan, and worse, such a
+    // pawn WALKS: with h3 admitted, his real game planned "win their weak
+    // pawn on h3" and then said "their pawn moved from h3 to h4, so it is no
+    // longer the weak pawn you were besieging" the moment it stepped — the
+    // plan churn `reviewOneClaimOnce` exists to stop. The siege reading is
+    // therefore held to the c–f files, the same judgement the plan's existing
+    // preference already encodes.
+    const fen = 'rnbqkb1r/pppppppp/5n2/8/8/6PP/PPPPPP2/RNBQKBNR b KQkq - 0 2';
+    expect(describeStructure(fen)?.pawns.leftBehindPawns.w, 'the reading itself must still see it').toContain('h3');
+    const facts = deriveNextPlanFacts(fen, 'b', { namesStudentMoves: true });
+    expect(facts.filter((f) => f.kind === 'weak-pawn').some((f) => f.squares.includes('h3'))).toBe(false);
+  });
+
   it('a pawn on its home rank is never left behind, however its neighbours ran', () => {
     // No pawn can ever stand behind a home-rank pawn to defend it either, but
     // it sits behind its own wall and is no target. Including it read 97.3% of
