@@ -33,6 +33,7 @@ import { Chess } from 'chess.js';
 import { analysisOf, evalOf, linesOf, moverCost, type EngineRead } from '../test/replayGame';
 import { newLessonVoice, BRIEFING_LINE_PLIES } from './reviewMoveBriefing';
 import { computeMoveFacets, NO_TEACHING_CONTEXT } from './reviewFullData';
+import type { ReviewFacet } from './reviewFacet';
 import { computePositionFacts, type PositionFactsResult } from './positionFacts';
 import { studentMoveTeaching } from './learnBoardTeaching';
 import { stakeValue, isStaked, stakeWc } from './factStakes';
@@ -492,13 +493,22 @@ const reviewNarration = once((p: Position): string | null => {
   return segs.find((seg) => seg.ply === noteIdx + 1)?.narration ?? null;
 });
 
-/** Every facet Review computes for the move, `[tag]` first. */
-const reviewFacets = once((p: Position): string[] => {
+/** Every facet Review computes for the move, as the facts its computers made
+ *  — so reach is read off each fact's own `computer`, the same grain the
+ *  lesson column uses (`THOUGHT_COMPUTER[f.source]`).
+ *
+ *  🔴 Reach used to be read by mapping each facet's TAG through a
+ *  hand-written table in this file (`FACT_COMPUTER`). Many computers emit one
+ *  tag, so that derivation manufactured gaps: the REACH table showed
+ *  `bookMoveWhy#moveJob` reached by the lesson 17 times and by Review ZERO,
+ *  and seventeen other computers the same way, which reads as "Review is
+ *  wired to none of them" and was never a measurement of that. */
+const reviewRecords = once((p: Position): ReviewFacet[] => {
   const best = p.best;
   const bestSan = best ? sansOf(p.fenBefore, [best.uci], 1).at(0) ?? null : null;
   const replySan = p.reply ? sansOf(p.fenAfter, [p.reply.uci], 1).at(0) ?? null : null;
   const playedUci = uciOf(p.fenBefore, p.san);
-  return facetLines(computeMoveFacets({
+  return computeMoveFacets({
     // 🔴 REVIEW'S PLY IS 1-BASED — the move itself is `allSans[ply - 1]` and
     // `allSans[ply]` is their actual reply. Passing `p.history.length` (this
     // measure's first version) was off by one, so every ply-indexed read in
@@ -542,8 +552,11 @@ const reviewFacets = once((p: Position): string[] => {
     // `weighedMoves.test` both use 1500. The lesson column keeps the
     // cold-start rating on purpose: a lesson has no student in hand.
     weigh: { rating: BENCH_STUDENT_RATING, reads: weighedFor(p)?.reads ?? null } },
-  }));
+  });
 });
+
+/** The same facets as the lines Review speaks them in, `[tag]` first. */
+const reviewFacets = once((p: Position): string[] => facetLines(reviewRecords(p)));
 
 /** The live composer on the board after the move, asked (chat's posture):
  *  its candidates are every clause before the door, its clauses what spoke. */
@@ -887,7 +900,7 @@ async function reachOf(p: Position): Promise<Record<ReachSurface, { reached: Set
     // the tags); matching the standalone facet text against the narration
     // would under-count, because the two legitimately compute different
     // things — the comment above says so.
-    review: { reached: new Set([...reviewFacets(p).flatMap((f) => tagsOf(f.slice(0, f.indexOf(']') + 1))).map(factComputer), ...said]), said },
+    review: { reached: new Set(reviewRecords(p).map((f) => f.computer)), said },
     chat: {
       reached: new Set([...live.candidates, ...live.clauses].map((c) => factComputer(c.kind))),
       said: new Set(live.clauses.map((c) => factComputer(c.kind))),
