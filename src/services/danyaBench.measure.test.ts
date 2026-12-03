@@ -55,7 +55,8 @@ import { readBoard } from './boardComputers';
 import { notYetPlayed } from './notYetPlayed';
 import { moveIntent, type IntentReads } from './moveIntent';
 import { afterCapture, NO_PREV_CAPTURE, type PrevCaptureContext } from './captureRun';
-import { NO_SECOND_READ } from './inaccuracyCall';
+import { secondReadsOf } from './inaccuracyCall';
+import { DEFAULT_STUDENT_RATING } from './ratingBands';
 import { composeThought, type ComposedThought, type ThoughtFact, type ThoughtSource, NOT_LED } from './thoughtComposer';
 import type { FactKind } from './reviewFacetRank';
 import { moveThoughtFacts, lessonThought } from './moveThoughtFacts';
@@ -434,14 +435,41 @@ const reviewFacets = once((p: Position): string[] => {
   const replySan = p.reply ? sansOf(p.fenAfter, [p.reply.uci], 1).at(0) ?? null : null;
   const playedUci = uciOf(p.fenBefore, p.san);
   return facetLines(computeMoveFacets({
-    fenBefore: p.fenBefore, fenAfter: p.fenAfter, san: p.san, ply: p.history.length,
+    // 🔴 REVIEW'S PLY IS 1-BASED — the move itself is `allSans[ply - 1]` and
+    // `allSans[ply]` is their actual reply. Passing `p.history.length` (this
+    // measure's first version) was off by one, so every ply-indexed read in
+    // the column read the wrong move: the history was short by one, the
+    // played move was handed back as "their reply" (`advantageWasMissed`,
+    // `fundamentalVerdict`, the recapture reads), and `sacIdx: ply - 1`
+    // pointed at the move before. `reviewNarration` above already numbers it
+    // `noteIdx + 1`; this is the same number.
+    fenBefore: p.fenBefore, fenAfter: p.fenAfter, san: p.san, ply: p.history.length + 1,
     moverColor: p.mover === 'w' ? 'white' : 'black', playerColor: p.student === 'w' ? 'white' : 'black',
     studentColorWB: p.student, evaluation: p.reply ? evalOf(p.reply) : null,
     preMoveEval: best ? evalOf(best) : null, costCp: costCp(p), heardVerdict: null, classification: null,
     bestMoveSan: bestSan, bestLineUci: best?.pv ?? [], playedLineEarlierUci: null, playedLineUci: playedUci ? [playedUci, ...(p.reply?.pv ?? [])] : [],
-    secondReads: NO_SECOND_READ, replyBestSan: replySan, replyEvaluation: p.reply ? evalOf(p.reply) : null,
+    secondReads: secondReadsOf({ topLines: linesOf(p.before) }, { topLines: linesOf(p.after) }),
+    replyBestSan: replySan, replyEvaluation: p.reply ? evalOf(p.reply) : null,
     prevCap: p.prev, allSans: [...p.note.lineSan, ...p.ahead], forcedRunStartPly: null, forcedRunFact: null, seenFundamentals: new Set(),
-    teaching: NO_TEACHING_CONTEXT,
+    // 🔴 REVIEW IS GIVEN ITS CANDIDATE READS, exactly as the lesson column
+    // derives them (`moveThoughtFacts.weighReads`): the fan before the move,
+    // every line of it a read of its own first move. Measured with
+    // `NO_TEACHING_CONTEXT` here instead, Review's whole weighing — the
+    // tempting try and its refutation, the move of the same worth, the
+    // piece's other squares — could not be produced AT ALL, and its column
+    // read 0% on his choices for want of an input, not for want of a
+    // computer. The ninth instrument gap of this shape; the walk measure
+    // (`benchReviewWalk`) builds the same field from `candidateMoves`.
+    // It UNDERSTATES production review, which carries one engine read per
+    // candidate the human model says a player weighs (`MoveAnnotation.weighed`
+    // ← `finishReviewReads({weigh: true})`) rather than the top-N fan. The
+    // understatement is the safe direction: every fact it does produce is one
+    // the app produces from reads it already has.
+    // And the board before the previous ply, which every prior-move read gates
+    // on (`prior = ply >= 2 && ctx.teaching.prevFenBefore`): the recapture
+    // reads, the timing read, the square choice's prior move. Null here left
+    // them all silent. It is `theirLast` — `allSans[ply - 2]` is its move.
+    teaching: { ...NO_TEACHING_CONTEXT, prevFenBefore: p.theirLast?.fenBefore ?? null, weigh: { rating: DEFAULT_STUDENT_RATING, reads: p.before.length >= 2 ? p.before.map((r) => ({ evaluation: evalOf(r), mate: r.mate, moves: r.pv, earlier: r.earlier ?? null })) : null } },
   }));
 });
 
