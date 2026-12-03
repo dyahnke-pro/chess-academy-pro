@@ -62,6 +62,53 @@ honest fix is to emit the walk's KEPT facts on the decision row (`CoachDecisionR
 Learn's row already carries `spokeKinds`), have the bench read that, and have a named
 audit assert the new field per `algoAuditContract.test.ts`.
 
+### 🔴 THE ONE BLOCKER — the robotic ceiling vs saying more (David's call)
+
+`humanVoice.gate` holds the robotic-mark count per surface and it may only
+FALL (it asserts equality with `src/test/humanVoice.baseline.json`). The lesson
+went **15 → 22**, so the branch cannot land until this is settled. Everything
+else in ship-check is green: typecheck, prod build, lint, test typecheck,
+`humanSquares` (those three list sentences were AT the ceiling, not above it),
+and the two rev gates are the expected `REVIEW_NARRATION_REV` /
+`WALKTHROUGH_GEN_REV` bumps.
+
+**Attributed exactly, all 7 new marks.** 4 come from the night's TEACHING
+GAINS — the with-why refutation forms that replaced 24 bare "<move> fails."
+lines, and the new "X and Y both hold here" weighing sentence from the choices
+step that was measuring 0%. 1 was my own undo-hold splice (FIXED: a
+re-admitted fact now clears a check against the whole turn, not just its own
+step). 2 from a new tension read and a reworded refutation.
+
+**Three fixes investigated and ruled out, each measured:**
+1. Rewording "X and Y both hold here" to name each move once — buys **−1**
+   (only `sicilianClosed@17` clears; `colle800@40` still says "f6" three times
+   because a third producer says "f6 kept it").
+2. Cross-step same-claim subsumption (the G4.5.1 pin/battery mechanism applied
+   across steps) — does **nothing here**. The `e2` repeats in
+   `sicilianClosed@56` are four DIFFERENT ideas (the open file, the safe
+   square, the seventh rank, the ledger) each legitimately naming the same
+   square, and `sameIdea` requires the same idea kind.
+3. The existing `nameOnce` in `voicePackage.ts` — the one renderer, where voice
+   rule 3 already lives — misses them because intervening rook moves (`Re2`,
+   `Rxc2`, `Rff2`) reset its map. **That reset is correct**: with rooks on e2
+   AND f2, a bare "your rook" is ambiguous.
+
+**What is left, and why it is not enough.** An ADJACENCY-aware pronoun pass
+(after a piece is named with its square, the next reference may say "there" /
+"it", because adjacency disambiguates even when the global map was reset)
+simulates to lesson **22 → 17** and, on the pre-branch baseline, **15 → 11** —
+so it is a real voice improvement worth building either way. But 17, less the
+splice guard, is ~16: still above 15, and the last mark has no clean fix.
+
+**So the question is David's, because it is about behaviour.** The coach now
+says materially more per turn (+91 sentences, 24 bare dismissals replaced by
+with-why teaching, 3 "the direct way works now" verdicts recovered, the choices
+step 0% → 17%), and `square-repeat` rises mechanically with turn length —
+`sicilianClosed@56` is a 19-sentence turn. Either the lesson's deep-dive turns
+get tightened (which cuts against "Learn has no hard bar on how much it says"),
+or a long turn may name a square three times. **The ceiling is not raised
+without his answer**; the gate only falls by design.
+
 ### Open, measured, not chased (2 lines in 4 games)
 - `lesson:colle800@49` loses the lead "There is no direct way in." The `no-direct-way`
   form DOES speak its tries, so the hold is a real duplicate; what is lost is the
