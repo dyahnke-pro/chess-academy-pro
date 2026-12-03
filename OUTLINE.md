@@ -21,6 +21,17 @@ measurement or David's call · 🟡 open, low rank · ⛔ owned by another sessi
 
 ---
 
+## 000zn. WO-DANYA-BENCH-01 — the two benchmark questions, measured on the Sicilian speedruns (David 2026-12-03, PLAN.md)
+- ✅ the honest per-move number: Review says **57%** of his ideas (30% as the turn's lead) across three videos — 85/46/48. The 90% first reported was game-wide credit, the generous bracket
+- 🟠 the ±1-ply bracket reads 75% vs 57%: 18 of the 43 "misses" are ideas we DO say, a ply early or late. 🔴 CORRECTED by David same day — a bracket is not a defect list, and the worked example (we say the tempo gain on the move that CAUSES it, he says it where a viewer SEES it) argues ours is better placed. It BOUNDS the gap: honest coverage 57–75%, and ~25% is the population that drives new computers. READ the 18 before fixing any
+- ✅ A — `leftBehindPawns`: the pawn no pawn of its own can ever defend (his c6 after 13…bxc6, where every structure reading went blank and the plan pointed at a7). Computer + weak-pawn reading + besiege plan, centre-file bar, 7 tests
+- 🟠 A's wire — the build moved the bench **ZERO**: we calculate it, nothing says it. His `Ne5` turn leads with the guard where he leads with the target, so the plan is computed and out-ranked (reason 3, the decider drops it). Confirm on `coach-decision` rows, then the ranking
+- 🔴 B — no computer for what a move COSTS (13.Bxc6 gives up the bishop pair AND cures their isolani; our line is 13 words). `newPawnWeaknesses` reports weaknesses GAINED, never those CURED for the opponent
+- 🔴 C — the principle behind the technique ("controlling the square matters more than occupying it", said twice; we say the instance, never the rule) · D — recaptures near-silent, and they are where he teaches structure · E — the move he does NOT like and why (ours is engine-framed: "Qd3 and Qf3 both fail")
+- 🔴 the one BUILD gap across 151 notes: the `habit` step, 0/1 and 0/3 across all 24 source columns — the queen-grab reflex ("can the queen be trapped? Here, no chance")
+- 🟠 the at-the-move structure line: RULED OUT with numbers for now (51.4% of boards, it announced on a quiet h3/…b6/…g5). Needs a measured bar saying which instances are targets
+- 🟠 Learn's silent 25% is NOT the heat map (David's hunch, tested): the fade silenced ZERO facts in all four baselines; 19 of 22 silent turns had no facts offered at all. 6 of 41 skills green on his record, so it would ADD silence, not cause it
+
 ## 000zm. WO-PICTURE-01 — the facts form one picture, nothing dropped (David 2026-11-19, `docs/plans/2026-11-19-position-picture.md`)
 - 🔴 P1 index every fact by object/side/role · P4 the merge step attaches as a support instead of dropping
 - 🔴 P2 try-and-refute (plan's direct try, forcing, autopilot, safe; reply + its job; cost in standing)

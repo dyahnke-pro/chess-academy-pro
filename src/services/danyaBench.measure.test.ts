@@ -1133,6 +1133,17 @@ it.runIf(RUN)('Danya bench: built vs said, per idea and per source', async () =>
   // ideas and the lesson does not — the gap read note by note, never guessed.
   const missKinds = new Set((process.env.DANYA_BENCH_MISSES ?? '').split(',').filter(Boolean));
   const misses: Array<{ id: string; kind: string; own: boolean; san: string; fen: string; danya: string; lesson: string }> = [];
+  // 🔴 DANYA_BENCH_TIMING=1 — the NEAR-MISSES, read one by one (David
+  // 2026-12-03: "Do you think the 'wrong ply' is actually an issue? Is there
+  // noticeable disadvantages to when we said the ideas?"). `reviewNear` reads
+  // 75% against `review`'s 57%, and the difference was reported as a defect
+  // list before anything had been shown to be broken. It is a BRACKET: a ply's
+  // difference can be better placement (we say a tempo gain on the move that
+  // CAUSES it, he says it where a viewer SEES it). So this keeps every idea the
+  // neighbouring plies DO say and the note's own ply does not, with both texts,
+  // so the subset that actually costs the student something is read rather than
+  // assumed.
+  const timing: Array<{ id: string; kind: string; own: boolean; san: string; danya: string; onItsPly: string; nearby: string }> = [];
   const kept: KeptNote[] = [];
   const factValues = new Map<string, { n: number; hits: number; lead: number }>();
   const dump: string[] | null = process.env.DANYA_BENCH_DUMP ? [] : null;
@@ -1228,6 +1239,14 @@ it.runIf(RUN)('Danya bench: built vs said, per idea and per source', async () =>
         if (missKinds.has(di.kind) && !covers(against(di), di)) {
           misses.push({ id: p.note.id, kind: di.kind, own: p.own, san: p.san, fen: p.fenBefore, danya: danyaText, lesson: said[missSrc] ?? said.lesson ?? '' });
         }
+      }
+    }
+    if (process.env.DANYA_BENCH_TIMING === '1') {
+      const own = ideasBy.get('review') ?? [];
+      const near = ideasBy.get('reviewNear') ?? [];
+      for (const di of d) {
+        if (covers(own, di) || !covers(near, di)) continue;
+        timing.push({ id: p.note.id, kind: di.kind, own: p.own, san: p.san, danya: danyaText, onItsPly: said.review ?? '', nearby: said.reviewNear ?? '' });
       }
     }
     // DANYA_BENCH_SHOW=<n> prints the first n notes beside each composer's line.
@@ -1365,6 +1384,7 @@ it.runIf(RUN)('Danya bench: built vs said, per idea and per source', async () =>
     Object.fromEntries([...m].map(([k, v]) => [k, Object.fromEntries(v)]));
   if (dump && process.env.DANYA_BENCH_DUMP) writeFileSync(process.env.DANYA_BENCH_DUMP, dump.join('\n') + '\n');
   if (missKinds.size > 0) writeFileSync(`audit-reports/danya-bench/misses${process.env.DANYA_BENCH_TAG ? `-${process.env.DANYA_BENCH_TAG}` : ''}.json`, JSON.stringify(misses, null, 1));
+  if (process.env.DANYA_BENCH_TIMING === '1') writeFileSync(`audit-reports/danya-bench/timing${process.env.DANYA_BENCH_TAG ? `-${process.env.DANYA_BENCH_TAG}` : ''}.json`, JSON.stringify(timing, null, 1));
   writeFileSync(`audit-reports/danya-bench/report${process.env.DANYA_BENCH_TAG ? `-${process.env.DANYA_BENCH_TAG}` : ''}.json`, JSON.stringify({
     notes: positions.length, own: positions.filter((p) => p.own).length, danyaWordsPerNote: danyaWords / positions.length,
     composers: COMPOSER, byKind: toObj(byKind), byStep: toObj(byStep),

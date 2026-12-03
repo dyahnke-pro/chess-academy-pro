@@ -66,6 +66,67 @@ board-true — the misses are five classes, not a volume problem:
   ("the knight to f3 I don't like, because it'd be restricted by the f6-pawn").
   Ours is engine-framed: "Qd3 and Qf3 both fail."
 
+### 📉 THE BUILD MOVED THE BENCH ZERO — and the number that matters is TIMING (2026-12-03)
+
+**Before 45/79 57%. After 45/79 57%.** Identical on all three videos, every
+step, every kind — including `structure` 1/4 and `weakness` 1/10 on the IQP game
+the reading was built from.
+
+That is the benchmark working, not a wasted build: question 1 is now YES (we
+calculate that c6 can never be defended, where every structure reading used to
+go blank and the plan pointed at a7), and question 2 is still NO, because the
+one wire that would SPEAK it was reverted as noise. Net effect on the coach's
+voice today: none. The next step on this class is a WIRE, not a computer.
+
+**Which wire, with the evidence.** At his `Ne5` note he says "c6 is the biggest
+weakness, attacked directly by the knight to e5"; our line for that ply says
+"Your Ne5 goes after their bishop, the only piece guarding the c-pawn." Both
+true — ours leads with the GUARD, his leads with the TARGET. So the plan is
+computed and out-ranked: benchmark reason 3 (the decider drops it), not reason 5
+(nothing reads it). Confirm on the walk's own `coach-decision` rows before
+changing the ranking.
+
+🔑 **THE BRACKET BOUNDS THE REAL GAP — IT IS NOT A LIST OF DEFECTS.**
+`reviewNear` (the note's ply or either neighbour) reads **59/79 75%** against
+`review`'s 57%, so 18 of the 43 "missing" ideas are ones we DO say, a ply early
+or late. Per video: sicilian1 90% vs 85% (one note), sicilian2 68% vs 46% (22
+points), sicilian3 71% vs 48% (23 points).
+
+🔴 **CORRECTED SAME DAY, by David: "Do you think the 'wrong ply' is actually an
+issue? Is there noticeable disadvantages to when we said the ideas?" The claim
+this replaces — "the biggest class is timing … next build is this class, it is
+the largest" — is DELETED, not annotated (the Lake Butler rule).** It was a
+bracket read as a defect list, which is the third time in one day a true
+measurement was turned into a build direction before anything was shown to be
+broken.
+
+The worked example argues the OTHER way. He says the tempo gain on their
+RECAPTURE ("you've earned a tempo, since Black made an extra move with their
+bishop"); the walk says it one ply earlier on OUR capture ("taking back is its
+second move instead of its first, so that trade cost them a move"). Ours lands
+on the move that CAUSES the gain — the decision point, where the student picks
+the moment to take; his lands where a viewer SEES it. Ours is arguably better
+placed. A ply's difference is not by itself a disadvantage.
+
+**What the bracket is actually for:** Review's honest coverage is in the range
+**57–75%**, and the population that drives NEW computers is the ~25% we say
+nowhere near, not the 43%.
+
+**Where mis-timing would genuinely cost something — findable, never assumed:**
+1. the say-once spending the idea while it is abstract, so the ledger silences
+   it at the ply where it is concrete and visible (a known failure shape here);
+2. crowding out the ply's own best idea while the ply it belonged to gets
+   something weaker — two turns worse instead of one better;
+3. said early but anchored as if true NOW when it is only true after the reply
+   — a real defect, but a board-stamp bug with its own rule and gate, not a
+   timing one.
+
+Next step is to READ the 18 pairs (his note, our line, the ply each sat on) and
+only then decide whether any subset is worth fixing. The builds where we say
+nothing anywhere — B (what a move costs), C (the principle), and the `habit`
+step at 0-for-4 across all 24 source columns — rank above this until the read
+says otherwise.
+
 ### 🧱 A — LEFT BEHIND FOR GOOD: the pawn no pawn of its own can ever defend (BUILT 2026-12-03)
 
 At 13…bxc6 his teaching is the sharpest structural point of the game — "the
