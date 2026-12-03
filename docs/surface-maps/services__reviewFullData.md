@@ -4,7 +4,7 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**1753 lines · 12 exports · 25 importers · 35 tests · 0 audits**
+**1757 lines · 12 exports · 25 importers · 35 tests · 0 audits**
 
 ## Locked rules that govern this surface
 
@@ -60,7 +60,7 @@
 - `src/services/boardDelta.test.ts:15`
 - `src/services/boardDelta.test.ts:68`
 - `src/services/coachFeatureService.ts:2345`
-- `src/services/danyaBench.measure.test.ts:436`
+- `src/services/danyaBench.measure.test.ts:511`
 - `src/services/exchangeIdeas.test.ts:238`
 - `src/services/forkTrick.test.ts:62`
 - `src/services/hangingLine.test.ts:73`

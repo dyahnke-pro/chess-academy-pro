@@ -4,7 +4,7 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**1098 lines · 76 exports · 37 importers · 10 tests · 35 audits**
+**1145 lines · 77 exports · 37 importers · 10 tests · 35 audits**
 
 ## Locked rules that govern this surface
 
@@ -430,8 +430,8 @@
 - `src/services/threeFacts.test.ts:146`
 - `src/services/walk3.test.ts:13`
 - `src/services/walk3.test.ts:18`
-- `src/services/weighedMoves.ts:566`
-- `src/services/weighedMoves.ts:1041`
+- `src/services/weighedMoves.ts:567`
+- `src/services/weighedMoves.ts:1048`
 - `src/utils/legalMoveFor.test.ts:13`
 - `src/utils/legalMoveFor.test.ts:16`
 - `src/utils/legalMoveFor.test.ts:24`
@@ -596,7 +596,7 @@
 - `src/services/teachingSentence.test.ts:17`
 
 ### `pathWords` (function) — 1 call site
-- `src/services/weighedMoves.ts:1041`
+- `src/services/weighedMoves.ts:1048`
 
 ### `Rendered` (interface) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
@@ -609,12 +609,12 @@
 - `src/services/teachingSentence.test.ts:26`
 - `src/services/teachingSentence.test.ts:32`
 - `src/services/teachingSentence.test.ts:33`
-- `src/services/weighedMoves.ts:1048`
+- `src/services/weighedMoves.ts:1055`
 
 ### `renderTry` (function) — 3 call sites
 - `src/services/teachingSentence.test.ts:40`
 - `src/services/teachingSentence.test.ts:44`
-- `src/services/weighedMoves.ts:1046`
+- `src/services/weighedMoves.ts:1053`
 
 ### `renderTryGroup` (function) — 1 call site
 - `src/services/boardReadFacts.ts:344`
@@ -790,17 +790,17 @@
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `renderTryLoss` (function) — 4 call sites
-- `src/services/weighedMoves.ts:810`
-- `src/services/weighedMoves.ts:814`
+- `src/services/weighedMoves.ts:811`
 - `src/services/weighedMoves.ts:815`
-- `src/services/weighedMoves.ts:833`
+- `src/services/weighedMoves.ts:816`
+- `src/services/weighedMoves.ts:834`
 
 ### `renderCountingOnLead` (function) — 1 call site
-- `src/services/weighedMoves.ts:549`
+- `src/services/weighedMoves.ts:550`
 
 ### `renderEasyToMiss` (function) — 2 call sites
 - `src/services/temptingHope.test.ts:31`
-- `src/services/weighedMoves.ts:568`
+- `src/services/weighedMoves.ts:569`
 
 ### `renderAimWhy` (function) — 1 call site
 - `src/services/planSteps.ts:465`
@@ -841,7 +841,10 @@
 ### `renderLineEndClause` (function) — 3 call sites
 - `src/services/lineEnds.test.ts:125`
 - `src/services/lineEnds.test.ts:130`
-- `src/services/weighedMoves.ts:999`
+- `src/services/weighedMoves.ts:1014`
+
+### `renderAnswersThreats` (function) — 1 call site
+- `src/services/weighedMoves.ts:1294`
 
 ## Tests
 

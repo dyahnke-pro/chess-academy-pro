@@ -4,7 +4,7 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**697 lines · 16 exports · 55 importers · 24 tests · 0 audits**
+**741 lines · 16 exports · 55 importers · 24 tests · 0 audits**
 
 ## Locked rules that govern this surface
 
@@ -97,10 +97,12 @@
 - `src/services/coachMoment.measure.test.ts:43`
 - `src/services/learnTurnDoor.ts:810`
 
-### `stepOf` (function) — 17 call sites
+### `stepOf` (function) — 19 call sites
 - `src/services/boardComputers.test.ts:81`
-- `src/services/coachFact.test.ts:90`
-- `src/services/coachFact.test.ts:91`
+- `src/services/coachFact.test.ts:96`
+- `src/services/coachFact.test.ts:97`
+- `src/services/coachFact.test.ts:101`
+- `src/services/coachFact.test.ts:102`
 - `src/services/coachFeatureService.ts:2762`
 - `src/services/coachFeatureService.ts:3412`
 - `src/services/learnTurnDoor.ts:346`
@@ -124,9 +126,9 @@
 - `src/services/moveThoughtFacts.ts:1331`
 - `src/services/openingStory.ts:422`
 - `src/services/positionFacts.ts:499`
-- `src/services/reviewFacet.ts:85`
-- `src/services/reviewFacet.ts:113`
-- `src/services/reviewFacet.ts:125`
+- `src/services/reviewFacet.ts:101`
+- `src/services/reviewFacet.ts:129`
+- `src/services/reviewFacet.ts:141`
 - `src/services/teachingFact.ts:96`
 - `src/services/thoughtComposer.ts:186`
 - `src/services/thoughtReads.ts:128`
@@ -136,15 +138,15 @@
 ### `stakesOf` (function) — 14 call sites
 - `src/services/boardComputers.ts:3313`
 - `src/services/boardComputers.ts:8230`
-- `src/services/coachFact.test.ts:116`
-- `src/services/coachFact.test.ts:122`
-- `src/services/coachFact.test.ts:123`
+- `src/services/coachFact.test.ts:128`
+- `src/services/coachFact.test.ts:134`
+- `src/services/coachFact.test.ts:135`
 - `src/services/learnTurnDoor.ts:827`
 - `src/services/moveThoughtFacts.ts:1315`
 - `src/services/moveThoughtFacts.ts:1332`
 - `src/services/openingStory.ts:423`
 - `src/services/positionFacts.ts:507`
-- `src/services/reviewFacet.ts:96`
+- `src/services/reviewFacet.ts:112`
 - `src/services/teachingFact.ts:98`
 - `src/services/thoughtReads.ts:128`
 - `src/test/doorFact.ts:24`

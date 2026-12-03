@@ -4,11 +4,11 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**107 lines · 9 exports · 4 importers · 2 tests · 0 audits**
+**111 lines · 9 exports · 4 importers · 2 tests · 0 audits**
 
 ## Locked rules that govern this surface
 
-- **🎯 § LEARN FOCUS — LEARN FREE PLAY IS ONE ALWAYS-ON TACTICS FOCUS, AT A RUNG THE RECORD SETS (David 2026-10-22, WO-FOCUS-TACTICS-01)** (CLAUDE.md:186) — names `coachMoment`
+- **🎯 § LEARN FOCUS — LEARN FREE PLAY IS ONE ALWAYS-ON TACTICS FOCUS, AT A RUNG THE RECORD SETS (David 2026-10-22, WO-FOCUS-TACTICS-01)** (CLAUDE.md:218) — names `coachMoment`
 
 ## Who calls in
 
@@ -30,11 +30,11 @@
 
 ### `turnPartOf` (function) — 3 call sites
 - `src/services/coachMoment.measure.test.ts:45`
-- `src/services/ifTheyPlay.test.ts:173`
-- `src/services/learnTurnDoor.ts:1297`
+- `src/services/ifTheyPlay.test.ts:202`
+- `src/services/learnTurnDoor.ts:1465`
 
 ### `isMoment` (function) — 1 call site
-- `src/services/learnTurnDoor.ts:1298`
+- `src/services/learnTurnDoor.ts:1466`
 
 ### `MomentDial` (type) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
@@ -46,7 +46,7 @@
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `momentDial` (function) — 1 call site
-- `src/coach/focus/focusRunner.ts:370`
+- `src/coach/focus/focusRunner.ts:382`
 
 ## Tests
 
