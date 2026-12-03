@@ -127,7 +127,10 @@ describe("their prophylactic move says what it stops", () => {
     const text = lessonThought({ namesPlayedMove: true, story: false, theory: true, fenBefore: c.fen(), san: 'h3', prev: NO_PREV_CAPTURE, moverIsStudent: false, line: ['Be7', 'O-O'], history: [], theirLast: null, reads: null, costCp: null }, newLessonVoice(), null);
     // Which of the two readers of the same stop leads is the fitted policy's
     // choice (`thought-policy.json`); the idea, from the student's seat, is the test.
-    expect(text).toMatch(/your bishop off g4.*pin their knight on f3|takes away g4: Bg4 would pin their knight on f3/);
+    // ONE IDEA A SENTENCE (2026-12-03): the stop and what it stops are said
+    // apart now, so no sentence names three squares — the victim keeps "on
+    // f3" rather than the count being bought by dropping it.
+    expect(text).toMatch(/your bishop off g4|takes g4 away\. Bg4 would pin their knight on f3/);
   });
 });
 

@@ -173,6 +173,47 @@ describe('the one composer (WO-ONE-COACH-01)', () => {
     expect(second.held.filter((h) => h.fact.id === job.id)).toEqual([]);
   });
 
+  it('a hold is NOT undone when the turn already says that claim in another step', () => {
+    // 🔴 Decision baseline, sicilianClosed 1000 ply 56 (2026-12-03). The pass
+    // above re-admits a fact whose dominator never spoke — but it checked
+    // `picked` only WITHIN the fact's own step, and a re-admission is a
+    // sentence added AFTER the picking, heard beside every sentence the turn
+    // already has. So it spliced "It also attacks their pawn on c2." into a
+    // turn that had already said "From there it hits their pawns on c2 and
+    // h2": the same claim, a different step, and the square named a third
+    // time (human voice rule 3). A late splice must clear a STRICTER bar than
+    // a pick, not a looser one.
+    const job = fact({ idea: 'threat', text: 'You play Re2 — it attacks c2.', squares: ['c2'], claims: ['idea:threat:c2'], weight: 60 });
+    const more = fact({ idea: 'win-material', text: 'You play Re2 — it wins material on c2.', squares: ['c2'], claims: ['idea:win:c2'], weight: 90 });
+    // The SAME claim, said in the BOARD step by another computer — the shape
+    // the old guard could not see.
+    const board = fact({ idea: 'threat', text: 'From there it hits their pawn on c2.', squares: ['c2'], claims: ['idea:board:c2'], weight: 70, step: 'board', kind: 'stock', group: 'structure', computer: 'pictureLedger', source: 'picture' });
+    const memory = { keys: new Set<string>() };
+    // Say the fuller fact on an earlier move, so that on the move under test
+    // it is already said and the hold on `job` is a hold on a promise — the
+    // ply-56 shape, where the board read and the splice land in ONE turn.
+    composeThought([more], 'lesson', memory, NOT_LED, null);
+    const turn = composeThought([job, more, board], 'lesson', memory, NOT_LED, null);
+    // The board step says the claim, so the re-admission must not happen.
+    expect(turn.spoken).toContain('hits their pawn on c2');
+    expect(turn.spoken).not.toContain('it attacks c2');
+    expect(turn.held.some((h) => h.fact.id === job.id)).toBe(true);
+  });
+
+  it('a hold on a promise IS still undone when nothing else says the claim', () => {
+    // The negative control for the guard above: with no other fact carrying
+    // the claim, the re-admission must still happen (the test before this one
+    // is the rule it must not break).
+    const job = fact({ idea: 'threat', text: 'You play Nd5 — it hits c7.', squares: ['c7'], claims: ['idea:threat:c7'], weight: 60 });
+    const more = fact({ idea: 'win-material', text: 'You play Nd5 — it wins material on c7.', squares: ['c7'], claims: ['idea:win:c7'], weight: 90 });
+    const elsewhere = fact({ idea: 'center', text: 'Your pawn holds the middle from d4.', squares: ['d4'], claims: ['idea:center:d4'], weight: 70, step: 'board', kind: 'stock', group: 'structure', computer: 'pictureLedger', source: 'picture' });
+    const memory = { keys: new Set<string>() };
+    composeThought([more], 'lesson', memory, NOT_LED, null);
+    const turn = composeThought([job, more, elsewhere], 'lesson', memory, NOT_LED, null);
+    expect(turn.spoken).toContain('hits c7');
+    expect(turn.held.filter((h) => h.fact.id === job.id)).toEqual([]);
+  });
+
   it('a lesson says an idea once across its moves', () => {
     const memory = { keys: new Set<string>() };
     const f = fact({ idea: 'center', text: 'You play d4 — it stakes a claim in the center.', claims: ['idea:center:d4'] });

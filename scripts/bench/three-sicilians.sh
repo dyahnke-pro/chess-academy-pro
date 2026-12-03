@@ -39,7 +39,7 @@ if [ "$MODE" = reads ] || [ "$MODE" = all ]; then
       say "$slug: reads already complete ($n notes, 0 missing)"
     else
       say "$slug: engine reads, $n notes ($miss missing) -> $dir/reads-0.jsonl"
-      node scripts/bench/danya-reads.mjs "$dir" 0/1 "$notes" >> "$LOG" 2>&1
+      node scripts/bench/danya-reads.mjs "$dir" 0/1 14 "$notes" >> "$LOG" 2>&1
       say "$slug: reads done, $(node scripts/bench/coverage.mjs "$notes" "$dir/reads-0.jsonl") still missing of $n"
     fi
     wmiss=$(node scripts/bench/coverage.mjs "$notes" "$dir/weigh-0.jsonl")

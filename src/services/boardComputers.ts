@@ -6493,15 +6493,19 @@ export const BOARD_COMPUTERS = {
       const stop = findProphylaxis(w.fenBefore);
       if (!stop || stop.prevention.san.replace(/[+#]$/, '') !== w.san.replace(/[+#!?]+$/, '')) return null;
       const verb = stop.kind === 'pin' ? 'pin' : stop.kind === 'fork' ? 'fork' : 'hit';
-      // THE PIECE, NOT ITS SQUARE (2026-12-03, `humanSquares.gate`): the move
-      // itself and `intent.to` already name two squares, so adding the
-      // victim's made three in one sentence — "Their a6 takes away b5: Bb5
-      // would pin their knight on c6." The gate's own rule is that a piece is
-      // named by what it is and the board shows which; the square stays in
-      // the fact's `squares`, so it is lit while the line is said.
-      const raw = `${stop.intent.san} would ${verb} your ${POISON_NAME[stop.victim.piece] ?? 'piece'}`;
+      // ONE IDEA A SENTENCE, AND THE VICTIM KEEPS ITS SQUARE (2026-12-03,
+      // `humanSquares.gate` + human voice rule 4). Said as one sentence this
+      // named three squares — "Their a6 takes away b5: Bb5 would pin their
+      // knight on c6" — and the first fix for that dropped " on c6", which
+      // bought the count by giving up the specificity David asks for by name
+      // ("I want specificity when we teach") and left "pin their knight"
+      // ambiguous with two of them on the board. SPLITTING serves both rules
+      // at once: the stop, then what it stops, each naming at most two
+      // squares, and the victim keeps its own.
+      const raw = `would ${verb} your ${POISON_NAME[stop.victim.piece] ?? 'piece'} on ${stop.victim.square}`;
       const why = w.moverIsStudent !== false ? raw : toOtherSeat(raw);
-      return moveIdeaFact(fact, w, { kind: 'stop', idea: 'prevent', weight: 72, text: moveLead(w, `takes away ${stop.intent.to}: ${why}`), alsoText: `It also takes away ${stop.intent.to}: ${why}`, squares: stop.squares });
+      const stops = `takes ${stop.intent.to} away`;
+      return moveIdeaFact(fact, w, { kind: 'stop', idea: 'prevent', weight: 72, text: `${moveLead(w, stops)}. ${stop.intent.san} ${why}.`, alsoText: `It also ${stops}. ${stop.intent.san} ${why}.`, squares: stop.squares });
     }),
     computer: 'findProphylaxis',
     kind: 'point',

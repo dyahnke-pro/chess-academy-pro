@@ -7,7 +7,12 @@
 // One shard per process, written note by note and resumable, so a killed run
 // loses one note, never the run.
 //
-//   node scripts/bench/danya-reads.mjs <outDir> <i/n> [depth=14]
+//   node scripts/bench/danya-reads.mjs <outDir> <i/n> [depth=14] [notesFile]
+//
+// The notes file is the FOURTH argument: passing it third makes DEPTH NaN, and
+// `go depth NaN` searches one position forever while the full corpus is read
+// instead of the file you named (lost 10 minutes on 2026-12-03, caught only
+// because the per-note row count never moved).
 //
 // Writes <outDir>/reads-<i>.jsonl ({ id, before: [line], after: [line] }, each
 // line { uci, cp, mate, pv, earlier? } — the whole line, and its read two depths
@@ -18,6 +23,10 @@ import { appendFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { Chess } from 'chess.js';
 
 const [OUT, SHARD = '0/1', DEPTH = '14', NOTES_FILE] = process.argv.slice(2);
+if (!Number.isInteger(Number(DEPTH)) || Number(DEPTH) < 1) {
+  console.error(`danya-reads: depth must be an integer, got ${JSON.stringify(DEPTH)} — the notes file is the FOURTH argument`);
+  process.exit(2);
+}
 const [I, N] = SHARD.split('/').map(Number);
 const ENGINE = existsSync('/usr/games/stockfish') ? '/usr/games/stockfish' : 'stockfish';
 const root = new URL('../..', import.meta.url).pathname;

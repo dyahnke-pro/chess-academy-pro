@@ -633,6 +633,18 @@ export function composeThought(
       if (!reg.steps.has(f.step)) continue;
       // Something else of its idea did speak in its step: the hold stands.
       if (picked.some((p) => p.step === f.step && sameIdea(p, f))) continue;
+      // …NOR ANYWHERE ELSE IN THE TURN. A re-admission is a sentence added
+      // AFTER the picking, so it must clear a stricter bar than a pick, not a
+      // looser one: the pick loop weighs a fact against its own step because
+      // the step is where its lead lives, but a late splice is heard beside
+      // every sentence the turn already has. Scoped to its own step, this
+      // pass put "It also attacks their pawn on c2." into a turn that had
+      // said "From there it hits their pawns on c2 and h2" three sentences
+      // earlier (decision baseline, sicilianClosed 1000 ply 56) — the same
+      // claim, a different step, so the guard above never saw it. Both sides
+      // must carry squares: `sameIdea` is true when either has none, which
+      // across steps would collapse the turn to one sentence.
+      if (f.squares.length > 0 && picked.some((p) => p.squares.length > 0 && sameIdea(p, f))) continue;
       const entry = held.find((h) => h.fact.id === f.id && h.why === 'same-idea');
       if (!entry) continue;
       held.splice(held.indexOf(entry), 1);
