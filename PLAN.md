@@ -26,6 +26,49 @@ states: do we CALCULATE it, and do we SAY it; and for every no, which of the fiv
 reasons — no computer, a computer wrong on this board, the decider drops it, a gate or
 say-once holds it, nothing reads it. The first two are a BUILD, the last three a WIRE.
 
+### 🔑 THE HEADLINE — we BUILD what he says and fail to SAY it (two videos, 2026-12-03)
+
+| | BUILT any | BUILT lead | lesson any | lesson lead | review any | review lead |
+|---|---|---|---|---|---|---|
+| bFLEuc7G7YA (Black, 21 notes, med 38w) | **95%** | 75% | 80% | 50% | 85% | 25% |
+| ktoa6lk6qNk (Black, 38 notes, med 23w) | **90%** | 84% | 55% | 48% | 42% | 35% |
+
+**We compute 90–95% of the ideas he states and say 42–80% of them.** The gap is
+the decider and the wiring, NOT missing computers — the opposite of what the
+first read of video 1 suggested, and it reorders the build list: WIRE first.
+
+**Reproducible on both videos:**
+- **Review says no opening theory** — 0/4 and 0/2, while the lesson says 3/4 and
+  2/2. Traced to ONE flag: `writerRegister.review` has `theory: true` but
+  `story: false`, and the story beats (`openingStoryAt`) are what carry the
+  identity, the roads at a fork, their setup, the key break and the plan — which
+  is what § OPENING THEORY says the Review WALK teaches. Being measured with the
+  flag flipped before anything is changed.
+- **`habit` 0/2 on both surfaces** — computed and never said. A wire.
+- **`plan` 0/2** on both surfaces (video 3).
+- **`choices` weak** — lesson 2/5 and 0/2.
+- Biggest volume gap: **`capture` 14 → 3 said** (video 1). He narrates capture
+  sequences in words ("you chop on f3, White recaptures with the g-pawn").
+
+**Real BUILD gaps (no computer), read off his own notes:** "they're out of book,
+and this move doesn't do what c4 would" (note 13); "what structure you have
+landed in and why it is easier to play" (notes 7, 8 — the Alapin by force, the
+IQP with the knight already on the blockade square); "the one move to avoid,
+because it allows a back-rank mate" (note 26).
+
+🚨 **TWO APPARENT GAPS WERE INSTRUMENT ARTIFACTS — check before reporting.**
+`pin` read BUILT 0 and the detector exists: his "pin" note is actually
+rook-lift/c-file talk the idea-tagger mislabelled. Part of `structure` likewise:
+at note 8 we DO say the transposition, by opening name where he says structure.
+A zero in this table is a question, not a finding.
+
+🔴 **AND ONE VIDEO WAS VOID.** CQFSXmfxMV8 was verified a genuine Sicilian
+speedrun from its transcript and benched at 52%/41% — against notes that are
+move CAPTIONS (median 6 words, "You play the rook to d1."). Checking the
+transcript is not checking the NOTES. Reports deleted; the runner now refuses a
+video under 15 median words (`note-richness.mjs`). Replaced by Q0CTfDwnd3A
+(WHITE, 34 notes, med 36) and qhHtJcXkkfg (58 notes, med 26, **20 endgame**).
+
 ### Video 1 (the first benchmark game), measured
 | | any | lead idea |
 |---|---|---|
