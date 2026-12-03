@@ -429,22 +429,52 @@ function valueOf(f: ThoughtFact, record: ThoughtRecord | null): number {
 /** The computers whose facts are tries — a move NOT played, refuted. */
 const TRY_SOURCES: ReadonlySet<ThoughtSource> = new Set<ThoughtSource>(['refuted', 'alternatives', 'weighed']);
 
+/** 🔴🔴 IMPORTANCE DECIDES WHAT IS SAID FIRST (David 2026-12-03: "I want the
+ *  importance to dictate what gets said first").
+ *
+ *  🔴 THIS REPLACES "his step order first, the stakes inside a step", which is
+ *  DELETED rather than annotated (the Lake Butler rule). That layer went on in
+ *  WO-ONE-COACH-01 (2026-10-30) over G4.5.15's value-first ranking; David's
+ *  ruling restores value-first, so the step is now the TIE-BREAK.
+ *
+ *  MEASURED, which is why he asked (286 notes, nine Sicilian speedruns): HIS
+ *  own first idea is the highest-stakes of all the ideas in that note **81% of
+ *  the time** (66/81 where he gives two or more and we can price them) against
+ *  ~45% by chance — he ranks, and the thing he ranks by is what our own stakes
+ *  computer prices. We opened on his lead idea 23% of the time and said it on
+ *  average 3.3rd, so the important statement arrived two or three sentences
+ *  late: "your knight isn't really hanging, now it's technique" at position 13
+ *  behind the half-open g-file.
+ *
+ *  TWO STEPS STAY PINNED, because neither is an idea competing on importance:
+ *  the opening's NAME is a once-a-game frame ("This game is the Sicilian"), and
+ *  the HABIT is a closer, which G4.5.15 step 6 already fixes last ("the habit
+ *  that finds it next time, appended LAST"). Everything between them ranks by
+ *  its computed stakes.
+ *
+ *  THE MOVE'S JOB IS STILL REQUIRED and cannot be dropped — that is a separate
+ *  re-admission pass below, not this sort, so it survives losing the lead. */
+const PINNED: Record<ThoughtStep, number> = {
+  name: -1, habit: 1,
+  danger: 0, yours: 0, theirs: 0, choices: 0, notYet: 0, line: 0, board: 0, verdict: 0,
+};
+
 function orderWith(record: ThoughtRecord | null): (a: ThoughtFact, b: ThoughtFact, ia: number, ib: number) => number {
-  return (a, b, ia, ib) => (THOUGHT_ORDER[a.step] - THOUGHT_ORDER[b.step])
-    // THE DANGER STEP is the nearest thing at stake first: a piece hanging now
-    // before a threat that needs setting up.
+  return (a, b, ia, ib) => (PINNED[a.step] - PINNED[b.step])
+    // THE STAKES LEAD (David's ruling): the biggest thing on the board is the
+    // first thing said, whichever step it belongs to. An unstaked fact ranks
+    // below every staked one (G4.5.15 step 5) and then falls back on his step
+    // order, so nothing among them becomes arbitrary.
+    || ((stakeValue(b.stakes) ?? 0) - (stakeValue(a.stakes) ?? 0))
+    || (THOUGHT_ORDER[a.step] - THOUGHT_ORDER[b.step])
     // THE STORY FOLLOWS THE MOVE (his order: what the move changed first): the
     // opening's thread — the price paid, their setup, the key break — is said
-    // behind whatever the move itself does in its step, never ahead of it.
+    // behind whatever the move itself does, never ahead of it.
     || (Number(a.source === 'openingStory') - Number(b.source === 'openingStory'))
-    // THE MOVE'S JOB OUTRANKS A TRY (CLAUDE.md rule 3: the move and its jobs
-    // are required, the tempting tries come after them): in one step, a fact
-    // about the move played leads a try refuted, whatever their stakes.
+    // THE MOVE'S JOB OUTRANKS A TRY at equal stakes (CLAUDE.md rule 3: the move
+    // and its jobs are required, the tempting tries come after them).
     || (Number(TRY_SOURCES.has(a.source)) - Number(TRY_SOURCES.has(b.source)))
-    // INSIDE EACH PART, THE COMPUTED STAKES RANK (CLAUDE.md rule 3; the
-    // danger step's "nearest thing at stake first" is the same rule); the
-    // learned kind weight only breaks a tie.
-    || ((stakeValue(b.stakes) ?? 0) - (stakeValue(a.stakes) ?? 0))
+    // The learned kind weight only breaks a tie.
     || (valueOf(b, record) - valueOf(a, record))
     || (ia - ib);
 }
