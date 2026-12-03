@@ -577,6 +577,11 @@ export const BUNDLE_ADAPTERS: { [K in ComputerId]: Adapter<K> } = {
   pictureLedger: (b) => ({ fen: b.fen, student: b.student, lines: b.lines, facts: baseFacts(b) }),
   pictureCounterplay: (b) => ({ fen: b.fen, student: b.student, lines: b.lines, facts: baseFacts(b) }),
   pictureTarget: (b) => ({ fen: b.fen, student: b.student, lines: b.lines, facts: baseFacts(b) }),
+  // The piece maneuvers the board offers. `namesMoves` follows the bundle's
+  // writer: a route is a move of the student's.
+  // The bundle's readers are the asked/board-read path, which names moves (as
+  // every other adapter here declares); Learn's own pool passes false.
+  maneuvers: (b) => ({ fen: b.fen, student: b.student, namesMoves: true }),
 };
 
 /** The computers that conclude from the others' facts (WO-PICTURE-01 P3):

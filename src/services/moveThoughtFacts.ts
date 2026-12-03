@@ -391,6 +391,17 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
           claims: f.claims.length > 0 ? f.claims : [depthClaim(f.kind, f.squares, i.fenBefore)] });
       }
     }
+    // THE PIECE MANEUVERS THE BOARD OFFERS: an x-ray through a piece, a
+    // knight's route to an outpost, a rook lift, a fianchetto, a blockade. The
+    // one gap the wiring sweep left — every other "missing computer" already
+    // reached Review (docs/computer-reach.json); these five were readers chat
+    // rendered privately as four ideas in one list. One fact each, and each
+    // carries its goal wording, so Learn says where a piece belongs without
+    // naming the route.
+    for (const f of readBoardAll('maneuvers', { fen: fenAfter, student: studentSide, namesMoves: i.namesPlayedMove })) {
+      facts.push({ ...f, source: 'boardDepth', idea: 'route', weight: 52,
+        claims: f.claims.length > 0 ? f.claims : [depthClaim(f.kind, f.squares, fenAfter)] });
+    }
     // Their king still in the middle with the centre open.
     for (const f of readBoardAll('centralKingDanger', { fen: fenAfter, student: studentSide, namesMoves: i.namesPlayedMove })) {
       facts.push({ ...f, source: 'boardDepth', idea: 'attack-king', weight: 60,

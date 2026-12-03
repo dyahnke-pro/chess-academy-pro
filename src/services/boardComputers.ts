@@ -146,7 +146,7 @@ import { temptingCaptureRead, attackerDefenderCount, countSaid, royalDefenderTar
 import { nameEndgamePhase } from './reviewMoveTeaching';
 import { passedPawnPush, findTrappedPiece } from './reviewTeachingPoints';
 import { enemyKingStuckInCenter, sacrificeCompensation, describeSacBreaksKingShield } from './reviewSacrifice';
-import { findMinorityAttack, findColorComplexWeakness } from './positionReadingService';
+import { findMinorityAttack, findColorComplexWeakness, findXrays, findKnightReroute, findRookLift, findFianchetto, findBlockades } from './positionReadingService';
 import { planRaceClause, planRaceProof, pawnSquareTaken, pawnSquareRaceProof } from './planRace';
 import { pieceWish } from './pieceWish';
 import { theirMoveCost } from './theirMoveCost';
@@ -653,6 +653,11 @@ export interface BoardContexts {
   tradeDanger: { fen: string; student: Color };
   /** A knight fork two quiet moves away — the student's own first, else theirs. */
   latentFork: { fen: string; student: Color };
+  /** 🔴 THE PIECE MANEUVERS THE BOARD OFFERS (2026-12-03): an x-ray through a
+   *  piece, a knight's route to an outpost, a rook lift, a fianchetto, a
+   *  blockade of a passer. REQUIRED `namesMoves`: a route is a move of the
+   *  student's, so a surface that names none says the goal instead. */
+  maneuvers: { fen: string; student: Color; namesMoves: boolean };
   /** A castled king with a broken shelter under real fire. */
   /** An uncastled central king with the file about to open. REQUIRED
    *  `namesMoves`: may the line say how to get castled? */
@@ -2932,6 +2937,68 @@ export const BOARD_COMPUTERS = {
     kind: 'latent-chance',
     phase: ANY,
     surfaces: { ...LIVE_READ, weaknesses: { wired: 'services/moveInsight.ts' } },
+  },
+  maneuvers: {
+    // 🔴 THE MANEUVER READS, AS FACTS (2026-12-03). `findXrays`,
+    // `findKnightReroute`, `findRookLift`, `findFianchetto` and `findBlockades`
+    // have existed as readers for months and reached no teaching surface but
+    // chat, which rendered them privately and answer-shaped — four ideas in one
+    // `andList`, "Piece ideas: reroute your knight b1–d2, lift your rook a1–a3,
+    // fianchetto a bishop to g2". So Review, the lessons and Learn said none of
+    // them, and it was the one real gap left after the wiring sweep (every
+    // other "missing computer" turned out to already reach Review —
+    // docs/computer-reach.json).
+    //
+    // One fact per maneuver, one idea a sentence, each with the squares it is
+    // about so the board lights them. A route is a move of the student's, so
+    // each carries its goal wording too (`namesMoves` false → the door says
+    // that): "a knight belongs on d5" rather than "reroute your knight b1–c3–d5".
+    read: ({ fen, student, namesMoves }, fact) => safe(() => {
+      const out: CoachFact[] = [];
+      const name = (sq: string): string => PIECE_NAMES[(new Chess(fen).get(sq as Square)?.type) ?? 'p'] ?? 'piece';
+      const add = (key: string, text: string, squares: readonly string[], held?: { text: string; squares: readonly string[] }): void => {
+        out.push(fact({ key, claims: [`maneuver:${key}`], text, proof: squaresProof(text, [...squares]) ?? NO_PROOF.description,
+          squares: [...squares], stakes: null, seat: 'student', namesStudentMove: !!held && !namesMoves,
+          thread: LOCAL_THREAD, fen,
+          ...(held ? { heldForm: { text: held.text, proof: squaresProof(held.text, [...held.squares]) ?? NO_PROOF.description, squares: [...held.squares] } } : {}) }));
+      };
+      const x = findXrays(fen, student)[0];
+      if (x) {
+        add(`xray:${x.slider}:${x.target}`,
+          `Your ${PIECE_NAMES[x.sliderPiece] ?? 'piece'} on ${x.slider} already looks through to their ${PIECE_NAMES[x.targetPiece] ?? 'piece'} on ${x.target} — only the piece on ${x.blocker} is in the way.`,
+          [x.slider, x.blocker, x.target]);
+      }
+      const nr = findKnightReroute(fen, student);
+      if (nr) {
+        add(`reroute:${nr.from}:${nr.to}`,
+          `Your knight on ${nr.from} belongs on ${nr.to}${nr.via ? `, and it gets there through ${nr.via}` : ''}.`,
+          nr.via ? [nr.from, nr.via, nr.to] : [nr.from, nr.to],
+          { text: `Your knight on ${nr.from} has a better square waiting on ${nr.to}.`, squares: [nr.from, nr.to] });
+      }
+      const rl = findRookLift(fen, student);
+      if (rl) {
+        add(`lift:${rl.rook}:${rl.to}`,
+          `Your rook on ${rl.rook} can lift to ${rl.to} and swing across.`,
+          [rl.rook, rl.to],
+          { text: `Your rook on ${rl.rook} has a way off the back rank — look for the lift.`, squares: [rl.rook] });
+      }
+      // `findFianchetto` reports a bishop ALREADY on its long-diagonal home with
+      // the diagonal open — an asset standing on the board, never an opportunity.
+      // So present tense and no held form: it names no move, in Learn either.
+      const fi = findFianchetto(fen, student);
+      if (fi) add(`fianchetto:${fi}`, `Your bishop on ${fi} rakes the long diagonal — that is the piece this whole setup is built around.`, [fi]);
+      const bl = findBlockades(fen, student)[0];
+      if (bl) {
+        add(`blockade:${bl.blocker}`,
+          `Your ${name(bl.blocker)} on ${bl.blocker} blockades their ${bl.passed ? 'passed ' : ''}pawn on ${bl.pawn}: in front of a pawn it can never be driven off by one.`,
+          [bl.blocker, bl.pawn]);
+      }
+      return out.length > 0 ? out : null;
+    }),
+    computer: 'findXrays',
+    kind: 'latent-chance',
+    phase: ANY,
+    surfaces: FACT_SET_SURFACES,
   },
   centralKingDanger: {
     read: ({ fen, student, namesMoves: names }, fact) => safe(() => {

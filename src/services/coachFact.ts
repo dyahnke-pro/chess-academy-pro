@@ -315,6 +315,7 @@ export const COMPUTER_CATALOG = {
   // THE BOARD REGISTRY'S COMPUTERS (P1-6a): every `BOARD_COMPUTERS` read is a
   // fact made by one of these, named on its registry row.
   findPinBreaks: { file: 'services/pinBreak.ts', says: 'a pinned piece that walks out of the pin with tempo — the student\'s resource, or their piece the student pins' },
+  findXrays: { file: 'services/positionReadingService.ts', says: 'the piece maneuvers a board offers: an x-ray through a piece, a knight\'s route to an outpost, a rook lift, a fianchetto, a blockade of a passer' },
   findEnablingMove: { file: 'services/enablingMove.ts', says: 'why the engine\'s line plays A first: A clears the road its next piece move needs' },
   newTiedDefender: { file: 'services/tiedDefender.ts', says: 'their guard the student\'s move tied down, still tied after their reply' },
   obligationLifted: { file: 'services/obligationLifted.ts', says: 'their move took an attacker off a piece the student had to look after' },

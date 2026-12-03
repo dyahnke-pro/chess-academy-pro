@@ -56,6 +56,8 @@ export const PICTURE_ROLE: Record<ComputerName, PictureRole> = {
   bindingFact: 'move',
   theirTarget: 'threat',
   pieceRoute: 'move',
+  // A maneuver is a plan for a piece, not a move being explained.
+  findXrays: 'plan',
   explainTemptingCapture: 'try',
   threatPurpose: 'threat',
   itineraryAt: 'move',

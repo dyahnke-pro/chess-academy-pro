@@ -106,3 +106,53 @@ describe('a plan that names a move carries its goal', () => {
     for (const { full, held } of found.slice(0, 3)) console.log('  full:', full, '\n  held:', held);
   }, 60_000);
 });
+
+/** 🔴 THE MANEUVER READS REACH A TURN AT LAST (2026-12-03) — the one wire the
+ *  sweep left: `findXrays`, `findKnightReroute`, `findRookLift`,
+ *  `findFianchetto` and `findBlockades` existed for months and reached no
+ *  teaching surface but chat, which said them as one private list of four
+ *  ("Piece ideas: reroute your knight b1\u2013d2, lift your rook a1\u2013a3, \u2026").
+ *
+ *  MEASURED before shipping, because narrow is not thin and three of the five
+ *  read ZERO over the replay games: over 310 real board-seats the rook lift
+ *  fires 49 times and the fianchetto 39, while the x-ray, the knight reroute and
+ *  the blockade are hard-gated ON PURPOSE (the readers say so: "that was the
+ *  every-ply noise this avoids", "rim knight \u2192 central outpost is the honest,
+ *  rare case") and fire on boards those games never reached. All five are
+ *  correct; the two that fire are what this gate holds. It also caught a
+ *  board-falsity in the first wording: `findFianchetto` reports a bishop ALREADY
+ *  on its home with the diagonal open, so "a bishop on g2 WOULD rake the long
+ *  diagonal" was false with the bishop standing there. */
+describe('the piece maneuvers the board offers', () => {
+  it('reach a turn on a board that poses one, on Review and on Learn alike', () => {
+    // A real board from the replay games where the rook lift reads (White Re1,
+    // the e-file clear to e3). The maneuvers are read on the board the move
+    // MADE, so the test moves a piece that leaves the lift standing.
+    const fen = 'r1bqrnk1/4bppp/p1n1p3/1p1pP1NN/3p4/2PB4/PP3PPP/R1BQR1K1 b - - 1 14';
+    const seen: Record<string, { said: string[]; held: string[] }> = {};
+    for (const surface of ['review', 'learn'] as const) {
+      const out = { said: [] as string[], held: [] as string[] };
+      for (const f of moveThoughtFacts({ fenBefore: fen, san: 'Bxg5', moverIsStudent: false,
+        prev: NO_PREV_CAPTURE, line: null, theirLast: null, history: new Array(27).fill('e4'),
+        phrases: null, reads: null, costCp: null, plainThreatsSeen: false,
+        ...thoughtSettings(WRITER[surface]), tense: WRITER[surface].tense })) {
+        if (f.computer !== 'findXrays') continue;
+        out.said.push(f.text);
+        if (f.heldForm) out.held.push(f.heldForm.text);
+      }
+      seen[surface] = out;
+    }
+    for (const surface of ['review', 'learn'] as const) {
+      expect(seen[surface].said.length, `the maneuver reads never reached ${surface}`).toBeGreaterThan(0);
+    }
+    // Learn gets the same fact with a wording that names no move; Review says the route.
+    expect(seen.learn.held.length, 'Learn got no goal wording for a maneuver').toBeGreaterThan(0);
+    for (const h of seen.learn.held) expect(h).not.toMatch(/\blift to [a-h][1-8]/);
+    // One idea a sentence: never the old "Piece ideas: a, b, c and d" list.
+    for (const t of [...seen.review.said, ...seen.learn.said]) {
+      expect(t, `a maneuver fact said a list: ${t}`).not.toMatch(/Piece ideas:/);
+    }
+    console.log('review:', seen.review.said[0]);
+    console.log('learn held:', seen.learn.held[0]);
+  }, 30_000);
+});

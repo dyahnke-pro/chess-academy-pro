@@ -36,6 +36,9 @@ export const THINK_STEP: Record<ComputerName, ThinkAnswer> = {
   bindingFact: 'answer-danger',
   theirTarget: 'their-move-changed',
   pieceRoute: 'assess',
+  // Where a piece belongs is read when the position is assessed, before any
+  // candidate is picked — the same step `pieceRoute` answers.
+  findXrays: 'assess',
   itineraryAt: 'assess',
   threatPurpose: 'answer-danger',
   explainTemptingCapture: 'candidates',
