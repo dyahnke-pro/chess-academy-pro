@@ -31,7 +31,7 @@ import { readBoard, readBoardAll, readKey, principleKey, positionalVerdictOf, in
 import { type KnownSlipIndex } from './knownSlips';
 import { DEFAULT_STUDENT_RATING } from './ratingBands';
 import type { WeighRead } from './weighedMoves';
-import type { CoachFact, ComputerName } from './coachFact';
+import type { CoachFact, ComputerName, FactSeat } from './coachFact';
 import { reviewFacet, asIncoming, inRuleFamily, type ReviewFacet } from './reviewFacet';
 import type { FacetTag } from './reviewFacetRank';
 import { refutedAltProof } from './refutedAlternativeCore';
@@ -312,7 +312,11 @@ export function computeMoveFacets(
   const facets: ReviewFacet[] = [];
   /** The mate this move allowed, once the verdict has said it (its moves). */
   let allowedMateHere: number | null = null;
-  const made = (computer: ComputerName, tag: FacetTag, text: string): ReviewFacet => reviewFacet(computer, tag, text, ctx.fenAfter, ctx.fenBefore);
+  // WHOSE MOVE THESE FACTS ARE ABOUT — the side that played it, so the step
+  // table can tell "what your move did" from "what theirs did"
+  // (`GROUP_STEP`). Without it every facet was placed at the student's seat.
+  const moverSeat: FactSeat = (ctx.playerColor ? ctx.moverColor === ctx.playerColor : false) ? 'student' : 'opponent';
+  const made = (computer: ComputerName, tag: FacetTag, text: string): ReviewFacet => reviewFacet(computer, tag, text, ctx.fenAfter, ctx.fenBefore, { mover: moverSeat });
   const put = (computer: ComputerName, tag: FacetTag, text: string): ReviewFacet => { const f = made(computer, tag, text); facets.push(f); return f; };
   /** A basket fact said as one of this move's facets, its squares and stakes
    *  carried (the one writer's words). */

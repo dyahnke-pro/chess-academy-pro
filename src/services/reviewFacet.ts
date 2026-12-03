@@ -50,8 +50,24 @@ export interface ReviewFacetParts {
   claims?: readonly string[];
   stakes?: FactStakes | null;
   proof?: FactProof | null;
-  /** The opponent's: something they do to the student. */
+  /** The opponent's: something they do to the student. This is the
+   *  BENEFICIARY (the door's tie-break at equal rank), not whose move the
+   *  fact is about — that is `mover`. */
   incoming?: boolean;
+  /** WHOSE MOVE THE FACT IS ABOUT (`FactSeat`) — the side that played the
+   *  move under review, for the fact's PLACEMENT (`placeFact`). Omitted:
+   *  the student's.
+   *
+   *  🔴 Review used to have no way to say this, so every facet was placed at
+   *  the student's seat whoever moved, and the `theirs` step was dead on this
+   *  surface. It showed up as the grade: `GROUP_STEP.grade` sends the grade of
+   *  THEIR move to the verdict step, and Review still opened five of the 23
+   *  notes of his speedrun game with "Their Bd3 was an inaccuracy, costing
+   *  about half a point" — the seat rule could never fire. `incoming` was the
+   *  only seat signal here and it answers a different question (who benefits,
+   *  from a tactic's own `beneficiary`), so a mistake of theirs — which
+   *  benefits the student — is not `incoming` and never will be. */
+  mover?: FactSeat;
   identity?: string;
   /** The claim family the door weighs it by, when it is not the tag. */
   kind?: FactKind;
@@ -74,7 +90,7 @@ export function reviewFacet(
   parts: ReviewFacetParts = {},
 ): ReviewFacet {
   const kind = parts.kind ?? tag;
-  const seat: FactSeat = parts.incoming ? 'opponent' : 'student';
+  const seat: FactSeat = parts.incoming ? 'opponent' : parts.mover ?? 'student';
   // Review has no think pause: Learn's question and its answer run on as one
   // line here, for every producer (decision baseline 2026-11-08, the priority
   // read "What's the priority here? ‖ Their pawn on h2 is isolated … ‖" reached
