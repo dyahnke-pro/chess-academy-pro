@@ -26,10 +26,79 @@ states: do we CALCULATE it, and do we SAY it; and for every no, which of the fiv
 reasons — no computer, a computer wrong on this board, the decider drops it, a gate or
 say-once holds it, nothing reads it. The first two are a BUILD, the last three a WIRE.
 
-### 📏 THE HONEST NUMBER, AND THE FIRST GAP IT EXPOSED (2026-12-03)
+### 🎯 THE CAUSE: THE COMPOSER, BY 2.5 TO 1 — AND REVIEW IS HANDED A THIRD OF WHAT THE APP KNOWS (2026-12-03)
 
-**Review, per move, on three Sicilian videos: 57% of his ideas said, 30% as the
-turn's lead.** (`reviewHonest`: `theory` and `habit` credited game-wide, because
+David: "Are the misses computers, composers? What is the cause?" The bench's
+`BUILT` column — the union of every computer source's ideas — answers it per
+idea over four videos (403):
+
+| | per idea | |
+|---|---|---|
+| **BUILT** (every computer) | **322/403 80%** | the app already produces his ideas |
+| Review's fact pool for the turn | 141/403 35% | ← the big loss is HERE |
+| Review's own facet inventory | 129/403 32% | |
+| **Review spoken** | **122/403 30%** | |
+
+**Of the 281 missing: ~200 are COMPUTED AND NEVER SAID (reasons 3–5), ~81 are
+not computed by anything (reasons 1–2). The cause is the composer, about 2.5
+to 1.**
+
+And the loss has two very different sizes:
+1. **322 → 141 (~181 ideas).** Review's fact pool for the turn already excludes
+   more than half of what the computers made. Reason 5 — nothing reads them on
+   that turn. This is the dominant cause of everything measured today.
+2. **141 → 122 (19 ideas).** Once a fact is in Review's pool it mostly speaks;
+   only 19 fall to ranking or say-once.
+
+So the day's work was aimed wrong: a new computer (`leftBehindPawns`) and a hunt
+for content gaps, while the dominant cause is that **Review is handed a third of
+what the app already knows.** Task #2 ("emit the review walk's kept facts")
+points straight at it and was ranked second.
+
+⚠️ **NOT YET SEPARATED:** `BUILT` unions EVERY computer source, including ones
+that need a different board or seat, so some of the 181 may not be legitimately
+available on that turn. Read a sample and split "available, not wired" from
+"not applicable here" — the near-miss bracket taught exactly this lesson, where
+half the credits were spurious.
+
+### 🔴🔴 EVERY COVERAGE FIGURE BELOW WAS PER-NOTE, NOT PER-IDEA — THE REAL NUMBER IS 30% (2026-12-03)
+
+**Read this before any number in this WO.** `anyIdea` counts a NOTE as covered
+when ANY ONE of its ideas is covered, and he states five or six on a note. So
+every "% of his ideas" figure in the sections below — 57%, 58%, the 58–77%
+range, the surface table, 77/132 — is **notes with at least one idea caught**,
+and it overstates per-idea coverage by roughly double. The target David set is
+per IDEA ("Obviously we don't speak all his words. But his ideas. 100% of his
+ideas"), so these are the numbers that count, summed from `byKind` over four
+videos:
+
+| surface | PER IDEA |
+|---|---|
+| lessons | 143/403 **35%** |
+| the one composer | 140/403 35% |
+| **Review** | **122/403 30%** |
+| Review, ±1 ply | 169/403 42% |
+| Review, game-wide (untrusted, see below) | 290/403 72% |
+
+**403 ideas across the four videos; Review says 122. The gap is 281 ideas, not
+55.** Caught when the never-said dump returned 106 ideas from TWO videos while
+the per-note arithmetic predicted ~15 — the dump counts ideas, the headline
+counted notes, and the two disagreeing is what exposed it. Fourth instrument
+error of the day and the most consequential.
+
+**What survives unchanged:** every per-STEP and per-KIND table (`byStep`,
+`byKind`) was already per-idea, so `changed` 50% vs the lessons' 61%, `choices`
+58/25, `line` 71/43, `habit` 33/0 all stand. So do the relative findings — the
+near-credits being about half spurious, and Review beating the lessons on the
+deep steps while trailing on the move's own jobs — because those compare the
+same measure on both sides.
+
+### 📏 THE PER-NOTE NUMBER, AND THE FIRST GAP IT EXPOSED (2026-12-03)
+
+⚠️ Per NOTE, not per idea — see the correction directly above.
+
+**Review, per move, on three Sicilian videos: 57% of his NOTES had at least one
+idea said, 30% as the turn's lead.** (`reviewHonest`: `theory` and `habit` credited game-wide, because
 the say-once ledger genuinely says those once a game; everything else — what the
 move changed, the choices, the order, the line, the plan — scored on the note's
 own ply.) The 90% figure reported earlier was `reviewGame`, which credits an idea
