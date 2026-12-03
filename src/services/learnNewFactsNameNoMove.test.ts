@@ -70,3 +70,39 @@ describe('Learn names no move unasked — the newly wired computers', () => {
     expect(flagged, 'a break was said without telling the door it names a move').toBe(breaks);
   }, 60_000);
 });
+
+/** 🔴 AND THE HELD FORM NAMES THE GOAL, NOT NOTHING (David 2026-12-03:
+ *  "instead of naming the move, we get creative and name the outcome or goal.
+ *  Like a teacher would give hints to the answer by naming concepts general
+ *  ideas"). A fact held outright teaches nothing; the teaching here IS the
+ *  goal, so Learn must still hear it with the move taken out. */
+describe('a plan that names a move carries its goal', () => {
+  it('the break plan offers a held reading that names the target, not the break', () => {
+    const found: Array<{ full: string; held: string }> = [];
+    for (let n = 4; n < SANS.length; n++) {
+      const c = new Chess(); for (let i = 0; i < n; i++) c.move(SANS[i]);
+      const prev = new Chess(); for (let i = 0; i < n - 1; i++) prev.move(SANS[i]);
+      const facts = moveThoughtFacts({
+        fenBefore: c.fen(), san: SANS[n], moverIsStudent: n % 2 === 0,
+        prev: NO_PREV_CAPTURE, line: null, theirLast: { fenBefore: prev.fen(), san: SANS[n - 1] },
+        history: SANS.slice(0, n), phrases: null, reads: null, costCp: null, plainThreatsSeen: false,
+        ...thoughtSettings(WRITER.review), tense: WRITER.review.tense,
+      });
+      for (const f of facts) {
+        if (f.source !== 'boardDepth' || !/\bbreak with \S/.test(f.text)) continue;
+        expect(f.heldForm, `a break-naming plan carried no goal wording: ${f.text}`).toBeTruthy();
+        if (f.heldForm) found.push({ full: f.text, held: f.heldForm.text });
+      }
+    }
+    expect(found.length, 'no break plan on this game — the check would prove nothing').toBeGreaterThan(0);
+    for (const { full, held } of found) {
+      // The goal names a concept and the target; the break square is the
+      // answer and stays out of it.
+      expect(held, `the held reading still names the break: ${held}`).not.toMatch(/\bbreak with \S/);
+      expect(held.length, `the held reading is not a sentence: ${held}`).toBeGreaterThan(20);
+      expect(held).not.toBe(full);
+    }
+    console.log('break plans with a goal wording:', found.length);
+    for (const { full, held } of found.slice(0, 3)) console.log('  full:', full, '\n  held:', held);
+  }, 60_000);
+});

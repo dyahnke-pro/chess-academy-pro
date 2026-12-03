@@ -212,7 +212,7 @@ import { looseClaim, plyOfFen, type LooseSpells } from './conceptKey';
 import { takingTheAttackerAnswers } from './positionReadingService';
 import { threatProof } from './threatProof';
 import { liveMethodBeat, type LiveMethodSignals } from './methodBeat';
-import { boardPlanFacts, leverSentence } from './boardPlanFacts';
+import { boardPlanFacts, leverSentence, leversNameAMove } from './boardPlanFacts';
 import { exchangeIdeas, type ExchangeIdeasInput } from './exchangeIdeas';
 import { conceptForBoard } from './conceptEngine';
 import { pinPressureConcept, guardRemovalConcept, type BoardConcept } from './boardTeachConcepts';
@@ -3204,14 +3204,38 @@ export const BOARD_COMPUTERS = {
       //
       // Review, the lessons and chat name the student's moves and say it as
       // before; only Learn holds it, which is what the door is for.
-      const say = (text: string, squares: readonly string[], claims: readonly string[] = []): void => {
+      // 🔴 A PLAN THAT NAMES A MOVE SAYS SO, AND CARRIES ITS GOAL (David
+      // 2026-12-03: "Remember not to name any moves in learn" → "instead of
+      // naming the move, we get creative and name the outcome or goal. Like a
+      // teacher would give hints to the answer by naming concepts general
+      // ideas").
+      //
+      // This read hardcoded `namesStudentMove: false`, so "Then break with e5
+      // to hit their pawn on d6" passed Learn's door untouched — the door holds
+      // facts that name the student's move and was being told there were none.
+      // Flagging it truthfully was only half: a held fact teaches nothing, and
+      // the teaching here IS the goal. So every such fact now carries the goal
+      // wording as its `heldForm`, and Learn says that while Review and the
+      // lessons say the move — one fact, two registers, the door choosing, as
+      // carve-out 4 already specifies for every other pointer.
+      //
+      // Both readings come from the computers themselves (`deriveNextPlanFacts`
+      // answers the same board either way; the lever carries its own goal
+      // phrase), never from prose rewritten here.
+      const say = (text: string, squares: readonly string[], claims: readonly string[] = [],
+        held?: { text: string; squares: readonly string[] }): void => {
         out.push(fact({ key: text, claims: [...claims], text, proof: NO_PROOF.description, squares: [...squares], stakes: null,
-          seat: 'student', namesStudentMove: /\bbreak with \S/.test(text), thread: LOCAL_THREAD, fen }));
+          seat: 'student', namesStudentMove: !!held, thread: LOCAL_THREAD, fen,
+          ...(held ? { heldForm: { text: held.text, proof: squaresProof(held.text, [...held.squares]) ?? NO_PROOF.description, squares: [...held.squares] } } : {}) }));
       };
       if (withTrump && pf.trump) say(pf.trump, pf.trumpSquares);
-      for (const p of pf.plans) say(p.text, p.squares, [p.claim]);
+      for (const p of pf.plans) say(p.text, p.squares, [p.claim], p.held ? { text: p.held, squares: p.heldSquares ?? p.squares } : undefined);
       const levers = leverSentence(pf.levers);
-      if (levers) say(levers, pf.levers.flatMap((l) => l.squares), pf.levers.flatMap((l) => (l.claim ? [l.claim] : [])));
+      const leversHeld = leversNameAMove(pf.levers) ? leverSentence(pf.levers, true) : null;
+      if (levers) {
+        say(levers, pf.levers.flatMap((l) => l.squares), pf.levers.flatMap((l) => (l.claim ? [l.claim] : [])),
+          leversHeld ? { text: leversHeld, squares: pf.levers.filter((l) => !l.held).flatMap((l) => l.squares) } : undefined);
+      }
       return out;
     }),
     computer: 'boardPlanFacts',

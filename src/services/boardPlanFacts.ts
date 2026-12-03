@@ -32,6 +32,15 @@ interface PlanLever {
   kind: LeverKind;
   /** Phrased to follow "the plan is to …". */
   phrase: string;
+  /** 🔴 THE SAME LEVER WITH THE MOVE REPLACED BY ITS GOAL (David 2026-12-03:
+   *  "instead of naming the move, we get creative and name the outcome or
+   *  goal. Like a teacher would give hints to the answer by naming concepts
+   *  general ideas"). Learn names no move unasked, and holding the lever
+   *  outright is a mute button — the teaching is the goal, so the goal is what
+   *  Learn says: "a pawn break gets at their pawn on d6" instead of "break
+   *  with e5 to hit their pawn on d6". Absent: the phrase names no move of the
+   *  student's and is said as it is on every surface. */
+  held?: string;
   /** The squares the lever is about, coupled at emission (never read back from prose). */
   squares: string[];
   /** The idea's claim key, when another computer can say the same idea. */
@@ -41,7 +50,18 @@ interface PlanLever {
 /** A plan sentence and the squares it is about — the board lights every one
  *  while it is said (David 2026-11-05: "If a single square is being named it
  *  must also be highlighted"). */
-interface PlanSentence { text: string; squares: string[]; /** The plan's claim: its kind and the file it works on — one plan, one claim. */ claim: string }
+interface PlanSentence {
+  text: string;
+  squares: string[];
+  /** The plan's claim: its kind and the file it works on — one plan, one claim. */
+  claim: string;
+  /** The same plan with its moves replaced by their goals, for a surface that
+   *  names no student move (Learn). Absent: the plan names none. */
+  held?: string;
+  /** The squares the held reading is about — fewer, where a move's own square
+   *  was the answer. */
+  heldSquares?: string[];
+}
 
 interface BoardPlanFacts {
   /** The structural trump (a passed pawn, an isolani), or null. A sentence. */
@@ -82,10 +102,24 @@ export function boardPlanFacts(fen: string, side: 'white' | 'black', voice: 'you
   const trump = trumpFact?.text ?? null;
   // Stacked plans vary the stem after the first (question walk 2026-09-27).
   const facts = voice === 'you' ? deriveNextPlanFacts(fen, myC, { namesStudentMoves: true }) : [];
-  const plans: PlanSentence[] = facts.map((f, i) => {
+  // 🔴 THE SAME PLANS WITH THEIR MOVES REPLACED BY THEIR GOALS (David
+  // 2026-12-03). `deriveNextPlanFacts` already words a plan either way, so the
+  // held reading is its own answer to the same board, not a second wording
+  // written here — one computer, one plan, two registers. Learn says this one;
+  // Review and the lessons say the one above. Paired by index: the same board
+  // yields the same plans in the same order, and a plan whose two readings are
+  // identical names no move and needs no held form.
+  const heldFacts = voice === 'you' ? deriveNextPlanFacts(fen, myC, { namesStudentMoves: false }) : [];
+  const sentence = (f: { text: string; squares: readonly string[] }, i: number): string => {
     const c = cap(f.text);
     const t = (i === 0 ? c : c.replace(/^The plan from here is to /, STEMS[(i - 1) % STEMS.length])).trim();
-    return { text: /[.!?]$/.test(t) ? t : `${t}.`, squares: [...f.squares], claim: nextPlanClaim(f) };
+    return /[.!?]$/.test(t) ? t : `${t}.`;
+  };
+  const plans: PlanSentence[] = facts.map((f, i) => {
+    const heldText = heldFacts[i] ? sentence(heldFacts[i], i) : null;
+    const text = sentence(f, i);
+    return { text, squares: [...f.squares], claim: nextPlanClaim(f),
+      ...(heldText && heldText !== text ? { held: heldText, heldSquares: [...heldFacts[i].squares] } : {}) };
   });
   const levers: PlanLever[] = [];
   // A pawn break to open the position (findPawnBreaks reads the side to move).
@@ -101,7 +135,11 @@ export function boardPlanFacts(fen: string, side: 'white' | 'black', voice: 'you
       // One break and its target, the way a player says it ("break with c4 to
       // hit their pawn on d5") — never a list of every lever and every pawn.
       const lead = hits[0];
-      levers.push({ kind: 'break', phrase: `break with ${lead.b} to hit ${owner} pawn on ${lead.hit}`, squares: [lead.b, lead.hit as string] });
+      levers.push({ kind: 'break', phrase: `break with ${lead.b} to hit ${owner} pawn on ${lead.hit}`,
+        // The goal, not the move: the pawn to get at, and the concept that
+        // does it. The break square is the answer and stays unsaid.
+        held: `find a pawn break to get at ${owner} pawn on ${lead.hit}`,
+        squares: [lead.b, lead.hit as string] });
     }
   }
   // A rook belongs on an open / half-open file — said for what it reaches
@@ -230,18 +268,27 @@ function homeWords(chess: Chess, home: ReadonlyArray<{ type: string; square: str
 /** The levers as sentences, for the narration's read: one step a sentence,
  *  so no sentence lists a run of squares (David 2026-11-05) and none chains
  *  steps with semicolons (2026-11-08). Null when none. */
-export function leverSentence(levers: readonly PlanLever[]): string | null {
+/** Does any of these levers name a move of the student's (so Learn must say the
+ *  held wording instead)? One answer from the DATA, never a scan of the prose. */
+export function leversNameAMove(levers: readonly PlanLever[]): boolean {
+  return levers.some((l) => !!l.held);
+}
+
+export function leverSentence(levers: readonly PlanLever[], held = false): string | null {
   if (levers.length === 0) return null;
   // ONE STEP A SENTENCE, SAID LIKE A PERSON (David 2026-11-08: "I want all
   // narrations to follow this pattern" — "The plan is to break with a4 to
   // open the position; put a rook on the d or e files; improve your rook on
   // a1" was heard 50 times in the four baseline games). The opener rotates
   // on the plan itself, so one board always reads the same.
+  // The stem is keyed on the FULL phrases either way, so the held form opens
+  // with the same words the full one would — one board, one reading.
   const key = stemKeyOf(levers.map((l) => l.phrase).join('|'));
   const lead = rotateStem(['The plan: ', "Here's the plan: ", 'The plan from here: '], key);
+  const say = (l: PlanLever): string => (held ? l.held ?? l.phrase : l.phrase);
   return levers.map((l, i) => {
-    if (i === 0) return `${lead}${l.phrase}.`;
+    if (i === 0) return `${lead}${say(l)}.`;
     const join = i === levers.length - 1 && i > 1 ? 'And ' : 'Then ';
-    return `${join}${l.phrase}.`;
+    return `${join}${say(l)}.`;
   }).join(' ');
 }
