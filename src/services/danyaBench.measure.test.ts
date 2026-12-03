@@ -1144,6 +1144,23 @@ it.runIf(RUN)('Danya bench: built vs said, per idea and per source', async () =>
   // so the subset that actually costs the student something is read rather than
   // assumed.
   const timing: Array<{ id: string; kind: string; own: boolean; san: string; danya: string; onItsPly: string; nearby: string }> = [];
+  // 🔴 DANYA_BENCH_LESSONGAP=1 — the ideas the LESSON says on the note's own ply
+  // and REVIEW does not (David 2026-12-03: "look into the lessons gap too").
+  // Both read the ONE composer (`composeThought`, Review with its own register),
+  // so a difference is the facts reaching it, not the composer.
+  //
+  // Per step over four videos: `changed` lesson 61% / Review 50%, `notYet`
+  // 50/39, `theory` 80/70 — while Review WINS `choices` 58/25, `line` 71/43 and
+  // `habit` 33/0. They are complementary, and the whole 8-point overall deficit
+  // sits in `changed`, the biggest bucket (123 of 132 ideas).
+  //
+  // The tempting shortcut is to read the mechanism off the aggregates: Review
+  // game-wide reads 93% on `changed`, which would say it says them once early
+  // and the lesson is merely flattered by composing fresh per note. That number
+  // is NOT trusted — the ±1 bracket was measured as about half spurious credits
+  // (the same kind about a different thing), and a whole-game window is looser
+  // still. So the pairs are read note by note instead.
+  const lessonGap: Array<{ id: string; kind: string; own: boolean; san: string; danya: string; lesson: string; review: string }> = [];
   const kept: KeptNote[] = [];
   const factValues = new Map<string, { n: number; hits: number; lead: number }>();
   const dump: string[] | null = process.env.DANYA_BENCH_DUMP ? [] : null;
@@ -1239,6 +1256,14 @@ it.runIf(RUN)('Danya bench: built vs said, per idea and per source', async () =>
         if (missKinds.has(di.kind) && !covers(against(di), di)) {
           misses.push({ id: p.note.id, kind: di.kind, own: p.own, san: p.san, fen: p.fenBefore, danya: danyaText, lesson: said[missSrc] ?? said.lesson ?? '' });
         }
+      }
+    }
+    if (process.env.DANYA_BENCH_LESSONGAP === '1') {
+      const les = ideasBy.get('lesson') ?? [];
+      const rev = ideasBy.get('review') ?? [];
+      for (const di of d) {
+        if (!covers(les, di) || covers(rev, di)) continue;
+        lessonGap.push({ id: p.note.id, kind: di.kind, own: p.own, san: p.san, danya: danyaText, lesson: said.lesson ?? '', review: said.review ?? '' });
       }
     }
     if (process.env.DANYA_BENCH_TIMING === '1') {
@@ -1384,6 +1409,7 @@ it.runIf(RUN)('Danya bench: built vs said, per idea and per source', async () =>
     Object.fromEntries([...m].map(([k, v]) => [k, Object.fromEntries(v)]));
   if (dump && process.env.DANYA_BENCH_DUMP) writeFileSync(process.env.DANYA_BENCH_DUMP, dump.join('\n') + '\n');
   if (missKinds.size > 0) writeFileSync(`audit-reports/danya-bench/misses${process.env.DANYA_BENCH_TAG ? `-${process.env.DANYA_BENCH_TAG}` : ''}.json`, JSON.stringify(misses, null, 1));
+  if (process.env.DANYA_BENCH_LESSONGAP === '1') writeFileSync(`audit-reports/danya-bench/lessongap${process.env.DANYA_BENCH_TAG ? `-${process.env.DANYA_BENCH_TAG}` : ''}.json`, JSON.stringify(lessonGap, null, 1));
   if (process.env.DANYA_BENCH_TIMING === '1') writeFileSync(`audit-reports/danya-bench/timing${process.env.DANYA_BENCH_TAG ? `-${process.env.DANYA_BENCH_TAG}` : ''}.json`, JSON.stringify(timing, null, 1));
   writeFileSync(`audit-reports/danya-bench/report${process.env.DANYA_BENCH_TAG ? `-${process.env.DANYA_BENCH_TAG}` : ''}.json`, JSON.stringify({
     notes: positions.length, own: positions.filter((p) => p.own).length, danyaWordsPerNote: danyaWords / positions.length,
