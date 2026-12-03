@@ -34,6 +34,18 @@ interface PawnStructureFacts {
   doubledFiles: Record<Color, string[]>;
   /** Isolated pawns per side, as squares. */
   isolatedPawns: Record<Color, string[]>;
+  /** LEFT BEHIND FOR GOOD — a pawn off its home rank that HAS a pawn of its
+   *  own on an adjacent file, but every one of them has already advanced past
+   *  the rank it would need to stand on to defend it. Pawns do not move
+   *  backwards, so no pawn of its own can ever defend it again: only pieces
+   *  can hold it, which makes it a permanent target.
+   *
+   *  It is the isolated pawn's sibling, not a duplicate of it: `isolatedPawns`
+   *  is the pawn with NO neighbour at all, this is the pawn whose neighbour
+   *  walked away. The same arithmetic the outpost reading below already uses
+   *  ("no enemy pawn … behind-or-level that could advance to attack it"), read
+   *  for defence instead of attack. */
+  leftBehindPawns: Record<Color, string[]>;
 }
 
 interface OutpostFacts {
@@ -137,6 +149,37 @@ function computePawnFacts(all: Located[], ep: string | null): PawnStructureFacts
     }
   }
 
+  // LEFT BEHIND FOR GOOD (2026-12-03, his IQP speedrun). On 13…bxc6 the
+  // isolated pawn on d5 stopped being isolated and NOTHING read the board
+  // after it: `isolatedPawns` named a7, the isolani reading went null, and
+  // Review's whole line for the move was "They take on c6 — taking back would
+  // cost you more than the bishop." His own teaching there is the game's
+  // sharpest structural point — "c6 is now essentially isolated, since d5
+  // can't go backwards to defend it" — and he goes on to win that pawn.
+  //
+  // The home rank is excluded deliberately: a pawn still on its second rank
+  // can never be pawn-defended either (nothing can stand behind it), but it
+  // sits behind its own wall and is no target. Measured on 400 of David's
+  // games (23,320 boards): with the home rank in, this reads 97.3% of boards
+  // and is vacuous; without it, 51.4% of boards and 1.7 pawns each — and on
+  // his board it returns exactly c6 after the recapture and nothing before.
+  const leftBehindPawns: Record<Color, string[]> = { w: [], b: [] };
+  for (const c of ['w', 'b'] as const) {
+    const home = c === 'w' ? 2 : 7;
+    for (const p of pawns[c]) {
+      const r = rankOf(p.square);
+      if (r === home) continue;
+      const fi = fileIndex(fileOf(p.square));
+      const neighbours = pawns[c].filter((q) => Math.abs(fileIndex(fileOf(q.square)) - fi) === 1);
+      if (neighbours.length === 0) continue; // no neighbour at all: that is `isolatedPawns`
+      // The rank a pawn must stand on to defend this one, and whether any
+      // neighbour is still behind-or-level with it and so could still get there.
+      const need = c === 'w' ? r - 1 : r + 1;
+      const canStillDefend = neighbours.some((q) => (c === 'w' ? rankOf(q.square) <= need : rankOf(q.square) >= need));
+      if (!canStillDefend) leftBehindPawns[c].push(p.square);
+    }
+  }
+
   const passedPawns: Record<Color, string[]> = { w: [], b: [] };
   for (const c of ['w', 'b'] as const) {
     const enemy = pawns[c === 'w' ? 'b' : 'w'];
@@ -159,7 +202,7 @@ function computePawnFacts(all: Located[], ep: string | null): PawnStructureFacts
     }
   }
 
-  return { pawnFiles, islands, openFiles, halfOpenFiles, passedPawns, doubledFiles, isolatedPawns };
+  return { pawnFiles, islands, openFiles, halfOpenFiles, passedPawns, doubledFiles, isolatedPawns, leftBehindPawns };
 }
 
 /** Every minor on an outpost — the ONE test (`outpost.isOutpost`, pawn
@@ -369,6 +412,16 @@ export function structureSignature(fen: string): StructureSignature | null {
 }
 
 /** A pawn weakness one side has on a board that it did not have before. */
+/** 🔴 NO `left-behind` KIND HERE, AND THAT IS MEASURED (2026-12-03). Saying it
+ *  at the move that makes it is right in principle — it is where he teaches it
+ *  — but wired here with no bar it announced on routine moves: his own game's
+ *  review gained "h3 … concedes a pawn on the h-file nothing can ever defend
+ *  again", the same for a quiet …b6 and for …g5, each true and each noise. The
+ *  reading fires on 51.4% of boards (400 of David's games, 23,320 boards), so
+ *  the at-the-move line needs a bar saying WHICH of them is a target, and the
+ *  bar has to be measured before it is written. The `weak-pawn` plan already
+ *  has such a bar (its own attacker/guard count) and carries the reading
+ *  today. Owed: PLAN.md, task #6. */
 export interface NewPawnWeakness { kind: 'isolated' | 'doubled'; file: string; squares: string[] }
 
 /**

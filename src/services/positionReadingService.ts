@@ -1576,9 +1576,9 @@ export function canBeAimedAt(fen: string, sq: Square, by: Color): boolean {
   return false;
 }
 
-export function findWeakPawns(fen: string, color: Color): { isolated: Square[]; doubled: Square[]; backward: Square[] } {
+export function findWeakPawns(fen: string, color: Color): { isolated: Square[]; doubled: Square[]; backward: Square[]; leftBehind: Square[] } {
   let chess: Chess;
-  try { chess = new Chess(fen); } catch { return { isolated: [], doubled: [], backward: [] }; }
+  try { chess = new Chess(fen); } catch { return { isolated: [], doubled: [], backward: [], leftBehind: [] }; }
   const byFile: Record<number, number[]> = {};
   const squareByFileRank: Record<string, Square> = {};
   for (const row of chess.board()) for (const cell of row) {
@@ -1591,7 +1591,16 @@ export function findWeakPawns(fen: string, color: Color): { isolated: Square[]; 
   }
   // ISOLATED IS THE STRUCTURE'S FACT (`describeStructure`), never a second
   // count of it (OS-11 smaller sets: two copies, 0 disagreements in 386 sets).
-  const isolated = (describeStructure(fen)?.pawns.isolatedPawns[color] ?? []) as Square[];
+  // ONE READ OF THE STRUCTURE, not one per trait — this runs per ply.
+  const struct = describeStructure(fen)?.pawns;
+  const isolated = (struct?.isolatedPawns[color] ?? []) as Square[];
+  // LEFT BEHIND is the structure's fact too, for the same reason — the pawn
+  // whose neighbour advanced past the rank that would defend it. `backward`
+  // below is a NARROWER thing and does not cover it: it also demands the push
+  // square be held by an enemy pawn, so a pawn that is permanently
+  // undefendable but can still advance (his c6 after 13…bxc6) fell through
+  // every list.
+  const leftBehind = (struct?.leftBehindPawns[color] ?? []) as Square[];
   const doubled: Square[] = [];
   const backward: Square[] = [];
   const enemy: Color = color === 'w' ? 'b' : 'w';
@@ -1619,7 +1628,7 @@ export function findWeakPawns(fen: string, color: Color): { isolated: Square[]; 
       if (controlledByEnemyPawn) backward.push(squareByFileRank[`${f}:${r}`]);
     }
   }
-  return { isolated, doubled, backward };
+  return { isolated, doubled, backward, leftBehind };
 }
 
 export type PressureVerdict = 'winnable' | 'balanced-tension' | 'solid' | 'none';
@@ -2759,15 +2768,16 @@ export function buildReadingQuestions(fen: string, tactics: TacticsLiveContext, 
     });
   }
 
-  // WEAK PAWNS — your structural weaknesses (isolated / doubled / backward).
+  // WEAK PAWNS — your structural weaknesses (isolated / doubled / backward /
+  // left behind for good: no pawn of yours can ever defend it again).
   const wp = findWeakPawns(fen, me);
-  const weakPawnSquares = [...new Set([...wp.isolated, ...wp.doubled, ...wp.backward])];
+  const weakPawnSquares = [...new Set([...wp.isolated, ...wp.doubled, ...wp.backward, ...wp.leftBehind])];
   if (weakPawnSquares.length > 0) {
     out.push({
       answerMode: 'any',
       id: 'weak-pawn', type: 'weak-pawn', bucket: 'positional', misconceptionTag: 'created-pawn-weakness',
       prompt: 'Do you have any weak pawns? Where are they?',
-      answer: `Weak pawn${weakPawnSquares.length > 1 ? 's' : ''}: ${weakPawnSquares.join(', ')}${wp.isolated.length ? ` (isolated: ${wp.isolated.join(', ')})` : ''}${wp.doubled.length ? ` (doubled: ${wp.doubled.join(', ')})` : ''}${wp.backward.length ? ` (backward: ${wp.backward.join(', ')})` : ''}.`,
+      answer: `Weak pawn${weakPawnSquares.length > 1 ? 's' : ''}: ${weakPawnSquares.join(', ')}${wp.isolated.length ? ` (isolated: ${wp.isolated.join(', ')})` : ''}${wp.doubled.length ? ` (doubled: ${wp.doubled.join(', ')})` : ''}${wp.backward.length ? ` (backward: ${wp.backward.join(', ')})` : ''}${wp.leftBehind.length ? ` (left behind, no pawn can ever defend: ${wp.leftBehind.join(', ')})` : ''}.`,
       acceptTokens: weakPawnSquares.map(sq),
       answerSquares: weakPawnSquares,
       negative: false,

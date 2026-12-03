@@ -26,6 +26,92 @@ states: do we CALCULATE it, and do we SAY it; and for every no, which of the fiv
 reasons — no computer, a computer wrong on this board, the decider drops it, a gate or
 say-once holds it, nothing reads it. The first two are a BUILD, the last three a WIRE.
 
+### 📏 THE HONEST NUMBER, AND THE FIRST GAP IT EXPOSED (2026-12-03)
+
+**Review, per move, on three Sicilian videos: 57% of his ideas said, 30% as the
+turn's lead.** (`reviewHonest`: `theory` and `habit` credited game-wide, because
+the say-once ledger genuinely says those once a game; everything else — what the
+move changed, the choices, the order, the line, the plan — scored on the note's
+own ply.) The 90% figure reported earlier was `reviewGame`, which credits an idea
+said at ANY earlier ply, and it is the generous bracket, not the answer.
+
+| video | per move | lead | game-wide bracket |
+|---|---|---|---|
+| sicilian1 | 17/20 85% | 25% | 90% |
+| sicilian2 | 13/28 46% | 25% | 89% |
+| sicilian3 | 15/31 48% | 39% | 90% |
+| **total** | **45/79 57%** | **30%** | **90%** |
+
+Worst steps: `plan` 1/5, `changed` 34/74 (what the move did — he says it on
+nearly every move), `choices` 5/10, `notYet` 5/10. And it is NOT consistent:
+85% on one game, 46-48% on the next two.
+
+**Read by hand, all 25 `changed`-step notes of sicilian2 (his IQP game), our
+review line beside his.** Review is never silent there and every line is
+board-true — the misses are five classes, not a volume problem:
+
+- **A. the STRUCTURE is never named, and never transformed.** FIXED below.
+- **B. no computer for what a move COSTS.** 13.Bxc6 is the game's pivotal
+  decision and he gives both minuses ("you give up the bishop pair, and, more
+  importantly, you allow the b-pawn recapture, after which the d5-pawn is no
+  longer isolated"). Our whole line: "You take on c6, and they can take back —
+  your bishop for their knight." `newPawnWeaknesses` reports weaknesses a move
+  GAINS; nothing reports the ones it CURES for the opponent.
+- **C. the principle behind the technique.** He says "controlling the square
+  matters more than occupying it" twice. We say the instance ("it sits in front
+  of their weak pawn on d5, so the pawn can never advance"), never the rule.
+- **D. recaptures are near-silent** — 1-2 sentences on bxc6, gxf6, Qxd7 — and
+  they are exactly where he teaches the structure.
+- **E. he names the move he does NOT like, and why it is bad for this board**
+  ("the knight to f3 I don't like, because it'd be restricted by the f6-pawn").
+  Ours is engine-framed: "Qd3 and Qf3 both fail."
+
+### 🧱 A — LEFT BEHIND FOR GOOD: the pawn no pawn of its own can ever defend (BUILT 2026-12-03)
+
+At 13…bxc6 his teaching is the sharpest structural point of the game — "the
+hanging-pawn structure: pawns on c6 and d5 with no b- or e-pawn, a
+self-sufficient island… c6 is now essentially isolated, since d5 can't go
+backwards to defend it" — and he goes on to win that pawn. Our review line for
+the move, in full: *"They take on c6 — taking back would cost you more than the
+bishop."*
+
+**Probed on that exact board, every structure reading goes blank at once:**
+`isolatedPawns` → `a7`, `isolaniStructure` → null, `namedStructureFormed` →
+null. And the besiege plan named **a7** — an isolated rook's pawn on its home
+rank, behind its own wall — as the weakness to attack.
+
+Root cause, one sentence: nothing reads "no pawn of its own can EVER defend
+this." `isolated` needs no adjacent-file pawn at all; `backward` additionally
+demands the push square be held by an enemy pawn, and c6 can still advance. A
+pawn whose neighbour has walked past the only square that could ever guard it
+falls through every list.
+
+`computePawnFacts.leftBehindPawns` (`boardStructure.ts`) is the reading, at the
+same home as `isolatedPawns` and using the arithmetic the outpost reading there
+already uses, read for defence instead of attack. Wired to the weak-pawn
+reading (`findWeakPawns`) and the besiege plan (`deriveNextPlanFacts`).
+
+**Measured before building, on 400 of David's games (23,320 boards):** with the
+home rank included it reads 97.3% of boards and is vacuous (no pawn can stand
+behind a home-rank pawn either, but it is no target); excluded, 51.4% of boards
+and 1.74 pawns each. On his board it returns exactly `c6` after the recapture
+and nothing before. Gate: `leftBehindPawn.test.ts`, 6 tests.
+
+The plan's centre-file preference now runs across both readings, which **fixes**
+that board rather than merely adding to it: ranking isolated-before-left-behind
+kept "win their weak pawn on a7". Within one file class a true isolani still
+wins, so a board whose isolani is central (d5, one ply earlier) is untouched.
+
+🔴 **RULED OUT, with numbers — the at-the-move announcement, for now.** Saying it
+on the move that creates it is right in principle (it is where he teaches it) and
+was built into `newPawnWeaknesses` as a third kind, then REVERTED: with no bar it
+announced on routine moves — his own game's review gained "h3 … concedes a pawn
+on the h-file nothing can ever defend again", the same for a quiet …b6 and for
+…g5, each true and each noise. At 51.4% of boards the line needs a bar saying
+WHICH of them is a target, and the bar must be measured before it is written.
+The `weak-pawn` plan already has such a bar (its own attacker/guard count) and
+carries the reading today. Owed.
+
 ### 🔑 THE HEADLINE — FOUR videos, and the first reading of Review was my harness (2026-12-03)
 
 🔴 **CORRECTED. The four "reproducible gaps" in Review — theory, habit, plan,

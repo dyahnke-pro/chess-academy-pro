@@ -444,8 +444,28 @@ export function deriveNextPlanFacts(
   // chess strategy #6: "win their weak pawn on d6" two pushes from queening) —
   // the passer read owns it, as in positionalRead.
   const enemyToGo = (sq: string): number => (enemy === 'w' ? 8 - Number(sq[1]) : Number(sq[1]) - 1);
-  const besiegeable = struct.pawns.isolatedPawns[enemy].filter((sq) => !(struct.pawns.passedPawns[enemy].includes(sq) && enemyToGo(sq) <= 2));
-  const weak = besiegeable.find((sq) => 'cdef'.includes(sq[0])) ?? besiegeable[0];
+  // A PAWN LEFT BEHIND FOR GOOD IS BESIEGEABLE TOO (2026-12-03, his IQP
+  // speedrun). Reading `isolatedPawns` alone meant the plan went silent the
+  // moment the isolani gained a neighbour — on 13…bxc6 his teaching is "c6 is
+  // now essentially isolated, since d5 can't go backwards to defend it", and
+  // he wins that pawn; our plan could not name it, because c6 has a d-pawn
+  // beside it. Additive on purpose: a TRUE isolani is the sharper weakness and
+  // still wins the slot wherever one exists, so no board that had this plan
+  // gets a different one.
+  const siegeable = (list: readonly string[]): string[] => list.filter((sq) => !(struct.pawns.passedPawns[enemy].includes(sq) && enemyToGo(sq) <= 2));
+  const isolatedSiege = siegeable(struct.pawns.isolatedPawns[enemy]);
+  const leftBehindSiege = siegeable(struct.pawns.leftBehindPawns[enemy].filter((sq) => !struct.pawns.isolatedPawns[enemy].includes(sq)));
+  // THE CENTRE-FILE PREFERENCE COMES FIRST, ACROSS BOTH READINGS — and that
+  // is a fix, not just an addition. On his board after 13…bxc6 the isolated
+  // list holds only a7, a rook's pawn on its home rank behind its own wall,
+  // so ranking isolated-before-left-behind made the plan "win their weak pawn
+  // on a7" while he was busy winning c6. The existing preference for the c–f
+  // files is exactly the judgement that says which of the two is the target;
+  // it just never got to see c6. Within one file class the true isolani still
+  // wins, so a board whose isolani is central (d5, one ply earlier) is
+  // untouched.
+  const weak = [...isolatedSiege, ...leftBehindSiege].find((sq) => 'cdef'.includes(sq[0]))
+    ?? isolatedSiege[0] ?? leftBehindSiege[0];
   if (weak) {
     const block = `${weak[0]}${enemy === 'w' ? Number(weak[1]) + 1 : Number(weak[1]) - 1}`;
     // The blockader is an ACTUAL board object — its noun is interpolated from
