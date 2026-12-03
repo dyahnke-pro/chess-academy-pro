@@ -56,6 +56,7 @@ import { notYetPlayed } from './notYetPlayed';
 import { moveIntent, type IntentReads } from './moveIntent';
 import { afterCapture, NO_PREV_CAPTURE, type PrevCaptureContext } from './captureRun';
 import { secondReadsOf } from './inaccuracyCall';
+import type { StoredWeighReads } from '../types';
 /** The rating the Review columns weigh at — the one `buildReviewSegments`
  *  is given below, and the one `benchReviewWalk` and `weighedMoves.test` use.
  *  A speedrun's viewers are not the 400 of the cold-start prior. */
@@ -100,6 +101,9 @@ interface Position {
    *  threat readers read. Empty where the run has none. */
   passBefore: Read[];
   passAfter: Read[];
+  /** One engine line per candidate the human model names, as the record keeps
+   *  it (`MoveAnnotation.weighed`). Null where the weigh shard was not run. */
+  weighed: StoredWeighReads | null;
   /** The engine's best move before, and its best reply after (none when the read is empty). */
   best: Read | undefined;
   reply: Read | undefined;
@@ -157,6 +161,20 @@ function loadPositions(): Position[] {
       if (r.before) reads.set(r.id, { before: r.before, after: r.after ?? [] });
     }
   }
+  // THE MOVES A PLAYER WEIGHS, READ (`scripts/bench/danya-weigh-reads.ts`):
+  // one engine line per candidate THE HUMAN MODEL names, which is what Review
+  // actually carries (`MoveAnnotation.weighed`) and a different, wider set
+  // than the engine's top five above. Absent where the shard has not been
+  // run: the columns then fall back to the fan, and say so.
+  const weighed = new Map<string, StoredWeighReads>();
+  for (const f of readdirSync(READS).filter((x) => /^weigh-\d+\.jsonl$/.test(x))) {
+    for (const line of readFileSync(`${READS}/${f}`, 'utf8').split('\n')) {
+      if (!line) continue;
+      let r: { id: string; weighed?: StoredWeighReads };
+      try { r = JSON.parse(line); } catch { continue; }
+      if (r.weighed) weighed.set(r.id, r.weighed);
+    }
+  }
   const passes = new Map<string, { passBefore: Read[]; passAfter: Read[] }>();
   for (const f of readdirSync(READS).filter((x) => /^pass-\d+\.jsonl$/.test(x))) {
     for (const line of readFileSync(`${READS}/${f}`, 'utf8').split('\n')) {
@@ -192,7 +210,7 @@ function loadPositions(): Position[] {
     const student: 'w' | 'b' = note.studentSide === 'white' ? 'w' : 'b';
     out.push({
       note, own: mover === student, mover, student, fenBefore, san: mv.san, to: mv.to, fenAfter: c.fen(),
-      history: note.lineSan.slice(0, -1), theirLast, prev, before: r.before, after: r.after, passBefore: passes.get(id)?.passBefore ?? [], passAfter: passes.get(id)?.passAfter ?? [], best: r.before.at(0), reply: r.after.at(0),
+      history: note.lineSan.slice(0, -1), theirLast, prev, before: r.before, after: r.after, passBefore: passes.get(id)?.passBefore ?? [], passAfter: passes.get(id)?.passAfter ?? [], weighed: weighed.get(id) ?? null, best: r.before.at(0), reply: r.after.at(0),
       ahead: aheadOf.get(id) ?? [],
     });
   }
@@ -400,6 +418,24 @@ const lessonPick = once((p: Position): { facts: ThoughtFact[]; composed: Compose
   return { facts, composed: composeThought(facts, 'lesson', { keys: new Set<string>() }, NOT_LED, null) };
 });
 
+/** THE CANDIDATES REVIEW WEIGHS. The weigh shard's real reads — one engine
+ *  line per candidate the human model names, which is what the record stores
+ *  (`MoveAnnotation.weighed`) — and, where that shard has not been run, the
+ *  engine's top-five fan as a floor, the same fallback a lesson uses
+ *  (`moveThoughtFacts.weighReads`).
+ *
+ *  🔴 THE FAN IS ONLY A FLOOR, AND IT COSTS REAL COVERAGE. Measured on his
+ *  game: the model at 1500 names ...Be6 (p 0.059) and ...Nb6 (0.024) — the
+ *  alternatives he actually discusses — and neither is anywhere near the
+ *  engine's top five, so with the fan alone Review's `choices` step could not
+ *  reach one of his alternatives on any note and read 0%. The shard takes
+ *  78s for 25 notes. */
+function weighedFor(p: Position): StoredWeighReads | null {
+  if (p.weighed) return p.weighed;
+  if (p.before.length < 2) return null;
+  return { depth: 14, reads: p.before.map((r) => ({ moves: [...r.pv], evaluation: evalOf(r), mate: r.mate, ...(r.earlier ? { earlier: [...r.earlier] } : {}) })) };
+}
+
 /** Review's own line for the move, with its `[tag]`s: the walk's segment
  *  builder over the note's line (the one door, the habit closing the turn),
  *  graded from the two cached reads; the earlier moves carry no reads and
@@ -432,7 +468,7 @@ const reviewNarration = once((p: Position): string | null => {
       // (`MoveAnnotation.weighed` ← `finishReviewReads({weigh: true})`), and
       // `pv` is where a line past two moves gets its second read to be named
       // at all (`lineTrust`). A real review carries both on every flagged ply.
-      ...(last && p.before.length >= 2 ? { weighed: { depth: 14, reads: p.before.map((r) => ({ moves: [...r.pv], evaluation: evalOf(r), mate: r.mate, ...(r.earlier ? { earlier: [...r.earlier] } : {}) })) } } : {}),
+      ...(last && weighedFor(p) ? { weighed: weighedFor(p) as StoredWeighReads } : {}),
       ...(last && p.best && p.reply ? { pv: {
         afterPlayed: [...p.reply.pv], afterBest: p.best.pv.slice(1), depth: 14,
         ...(p.reply.earlier ? { earlierPlayed: [...p.reply.earlier] } : {}),
@@ -493,7 +529,7 @@ const reviewFacets = once((p: Position): string[] => {
     // the two halves of this one measure disagreed; `benchReviewWalk` and
     // `weighedMoves.test` both use 1500. The lesson column keeps the
     // cold-start rating on purpose: a lesson has no student in hand.
-    weigh: { rating: BENCH_STUDENT_RATING, reads: p.before.length >= 2 ? p.before.map((r) => ({ evaluation: evalOf(r), mate: r.mate, moves: r.pv, earlier: r.earlier ?? null })) : null } },
+    weigh: { rating: BENCH_STUDENT_RATING, reads: weighedFor(p)?.reads ?? null } },
   }));
 });
 
