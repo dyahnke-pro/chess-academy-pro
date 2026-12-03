@@ -413,7 +413,7 @@ type SourceId =
   | 'lesson' | 'reviewInventory' | 'liveCandidates' | 'studentMove' | 'deliberation' | 'moveJob'
   | 'fundamentals' | 'boardTeacher' | 'moveWhy' | 'bestMoveReason' | 'moveIntent' | 'deepFact'
   | 'theirTarget' | 'prophylaxis' | 'notYet' | 'notYetPlayed' | 'speedRun' | 'alternatives' | 'bookDeparture' | 'thought'
-  | 'review' | 'reviewGame' | 'chatReason' | 'chatThought';
+  | 'review' | 'reviewGame' | 'reviewNear' | 'chatReason' | 'chatThought';
 
 /** Which sources are a SURFACE'S COMPOSER (what the student hears there) —
  *  every other source is a computer whose output only counts toward BUILT. */
@@ -423,6 +423,7 @@ const COMPOSER: Partial<Record<SourceId, string>> = {
   reviewInventory: 'Review (every facet the walk computes for the move)',
   review: 'Review (the walk\'s own line for the move, before the engine projections)',
   reviewGame: 'Review (the walk\'s whole game up to the move — a once-a-game claim counts where it was said)',
+  reviewNear: 'Review (the move and either neighbour — sizes the off-by-one class, never the honest number)',
   liveCandidates: 'Live composer (every clause before the door)',
   chatReason: 'Chat before the reversal ("why that move?" — THE reason alone)',
   chatThought: 'Chat after the reversal (the ideas the question asks for, composed)',
@@ -543,6 +544,28 @@ const reviewGameNarration = (p: Position): string | null => {
   return said.length ? said.join(' ') : null;
 };
 
+/** 🔴 THE MOVE AND ITS NEIGHBOURS — the instrument check on the per-move
+ *  number (2026-12-03). Reading the `changed` misses by hand found a class
+ *  that is a crediting artifact rather than a gap: he says the tempo gain on
+ *  their RECAPTURE (vc-Q0CTfDwnd3A-14, "you've earned a tempo, since Black
+ *  made an extra move with their bishop") and the walk says it on OUR capture
+ *  one ply earlier ("taking back is its second move instead of its first, so
+ *  that trade cost them a move"). The student heard the idea; the per-move
+ *  column scored it a miss.
+ *
+ *  So three brackets, not two: `review` (this move), `reviewNear` (this move
+ *  or either neighbour) and `reviewGame` (anywhere up to here). The honest
+ *  number stays `review` for per-move steps — `reviewNear` is NOT a softer
+ *  honest column, it exists to SIZE the off-by-one class. A step whose
+ *  `reviewNear` is far above its `review` is a timing problem; one where both
+ *  are low is a missing computer. */
+const reviewNearNarration = (p: Position): string | null => {
+  const { noteIdx, segs } = reviewWalk(p);
+  const here = noteIdx + 1;
+  const said = segs.filter((seg) => Math.abs(seg.ply - here) <= 1).map((seg) => seg.narration).filter((t): t is string => !!t);
+  return said.length ? said.join(' ') : null;
+};
+
 /** Every facet Review computes for the move, as the facts its computers made
  *  — so reach is read off each fact's own `computer`, the same grain the
  *  lesson column uses (`THOUGHT_COMPUTER[f.source]`).
@@ -644,6 +667,7 @@ const SOURCES: Record<SourceId, (p: Position) => string | string[] | null | Prom
   },
   review: (p) => reviewNarration(p)?.replace(/\[[a-z0-9-]+\]\s*/gi, '') || null,
   reviewGame: (p) => reviewGameNarration(p)?.replace(/\[[a-z0-9-]+\]\s*/gi, '') || null,
+  reviewNear: (p) => reviewNearNarration(p)?.replace(/\[[a-z0-9-]+\]\s*/gi, '') || null,
   reviewInventory: (p) => reviewFacets(p).map((f) => f.replace(/^\[[^\]]+\]\s*/, '')),
   liveCandidates: async (p) => (await liveRead(p)).candidates.map((c) => c.text),
   studentMove: (p) => {
@@ -897,7 +921,7 @@ const FACT_COMPUTER: Record<FactKind, string> = {
 
 /** The bench's own computer sources → the computer each one runs (the
  *  composer sources are surfaces, not computers). */
-type ComputerSourceId = Exclude<SourceId, 'lesson' | 'thought' | 'review' | 'reviewGame' | 'reviewInventory' | 'liveCandidates' | 'chatReason' | 'chatThought'>;
+type ComputerSourceId = Exclude<SourceId, 'lesson' | 'thought' | 'review' | 'reviewGame' | 'reviewNear' | 'reviewInventory' | 'liveCandidates' | 'chatReason' | 'chatThought'>;
 const SOURCE_COMPUTER: Record<ComputerSourceId, string> = {
   studentMove: 'services/learnBoardTeaching.ts#studentMoveTeaching',
   deliberation: 'services/deliberation.ts#buildDeliberation',
@@ -1183,15 +1207,27 @@ it.runIf(RUN)('Danya bench: built vs said, per idea and per source', async () =>
         if (firstIdeas && covers(ideas, d[0])) bump(leadFirst, src, covers(firstIdeas, d[0]));
         // The same, split by whose move the note is about (a seat-worded
         // computer only speaks for the student's move).
-        bump(noteHit, `${src}@${p.own ? 'own' : 'their'}`, d.some((di) => covers(ideas, di)));
-        bump(lead, `${src}@${p.own ? 'own' : 'their'}`, covers(ideas, d[0]));
+        // 🔴 The seat split must use the SAME crediting as the column (2026-12-03):
+        // reading `ideas` here made `reviewHonest@own` identical to `review@own`
+        // on every video, so the seat question could not be asked of the honest
+        // column at all.
+        bump(noteHit, `${src}@${p.own ? 'own' : 'their'}`, d.some((di) => covers(perIdea(di), di)));
+        bump(lead, `${src}@${p.own ? 'own' : 'their'}`, covers(perIdea(d[0]), d[0]));
       }
     }
     if (examples.length < 40 && n % 37 === 0) examples.push({ id: p.note.id, danya: danyaText, said });
     if (missKinds.size > 0) {
-      const lessonIdeas = ideasBy.get('lesson') ?? [];
+      // DANYA_BENCH_MISS_SRC names the column the miss is measured against
+      // (default `lesson`). `reviewHonest` routes per step, exactly as the
+      // column's own numbers do, so what lands here is what that number counted.
+      const missSrc = process.env.DANYA_BENCH_MISS_SRC ?? 'lesson';
+      const against = (di: Idea): Idea[] => (missSrc === 'reviewHonest'
+        ? (GAME_CREDITED.has(STEP_OF[di.kind]) ? ideasBy.get('reviewGame') : ideasBy.get('review')) ?? []
+        : ideasBy.get(missSrc) ?? []);
       for (const di of d) {
-        if (missKinds.has(di.kind) && !covers(lessonIdeas, di)) misses.push({ id: p.note.id, kind: di.kind, own: p.own, san: p.san, fen: p.fenBefore, danya: danyaText, lesson: said.lesson });
+        if (missKinds.has(di.kind) && !covers(against(di), di)) {
+          misses.push({ id: p.note.id, kind: di.kind, own: p.own, san: p.san, fen: p.fenBefore, danya: danyaText, lesson: said[missSrc] ?? said.lesson ?? '' });
+        }
       }
     }
     // DANYA_BENCH_SHOW=<n> prints the first n notes beside each composer's line.
