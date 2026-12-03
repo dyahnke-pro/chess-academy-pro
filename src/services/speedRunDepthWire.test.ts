@@ -21,7 +21,7 @@ import { describe, it, expect } from 'vitest';
 import { Chess } from 'chess.js';
 import { moveThoughtFacts } from './moveThoughtFacts';
 import { WRITER, thoughtSettings, type CoachSurface } from './writerRegister';
-import { NO_PREV_CAPTURE } from './bookMoveWhy';
+import { NO_PREV_CAPTURE } from './captureRun';
 import { depthClaim } from './ideaKind';
 
 /** A real Najdorf, the kind his speedruns play. */

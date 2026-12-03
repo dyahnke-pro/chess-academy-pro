@@ -458,7 +458,7 @@ function once<T>(fn: (p: Position) => T): (p: Position) => T {
 const lessonPick = once((p: Position): { facts: ThoughtFact[]; composed: ComposedThought } => {
   // The lesson's own inputs: the engine's reads around the move (its choices
   // are the move's own facts now — the weighing is no longer spliced here).
-  const facts = moveThoughtFacts({ moveReads: writerFor('lesson').moveReads, namesPlayedMove: true, plainThreatsSeen: false, theory: true, story: true, tense: 'now',
+  const facts = moveThoughtFacts({ moveReads: writerFor('lesson').moveReads, namesPlayedMove: true, plainThreatsSeen: false, theory: true, story: true, poolDepth: true, tense: 'now',
     fenBefore: p.fenBefore, san: p.san, moverIsStudent: p.own, prev: p.prev,
     line: lineAhead(p), history: p.history, theirLast: p.theirLast, phrases: null, reads: readsOf(p), costCp: costCp(p),
   });
@@ -661,7 +661,7 @@ const TAG = /\[([a-z0-9-]+)\]/gi;
 const tagsOf = (text: string | null): string[] => [...(text ?? '').matchAll(TAG)].map((m) => m[1].toLowerCase());
 
 const SOURCES: Record<SourceId, (p: Position) => string | string[] | null | Promise<string | string[] | null>> = {
-  lesson: (p) => lessonThought({ namesPlayedMove: true, theory: true, story: true,
+  lesson: (p) => lessonThought({ namesPlayedMove: true, theory: true, story: true, poolDepth: true,
     fenBefore: p.fenBefore, san: p.san, prev: p.prev, moverIsStudent: p.own,
     line: lineAhead(p), history: p.history, theirLast: p.theirLast, reads: readsOf(p), costCp: costCp(p),
   }, newLessonVoice(), null),
@@ -773,6 +773,7 @@ const THOUGHT_COMPUTER: Record<ThoughtSource, string> = {
   openingStory: 'services/openingStory.ts#openingStoryAt',
   openingTheory: 'services/openingTheory.ts#openingTheoryFacts',
   moveGains: 'services/moveStops.ts#moveStops',
+  speedRun: 'services/thinkAloud.ts#depthClauses',
   knownSlip: 'services/knownSlips.ts#knownSlip',
   costReason: 'services/costReason.ts#allowedClause',
   moveThreat: 'services/moveThreat.ts#moveThreat',
@@ -1302,7 +1303,7 @@ it.runIf(RUN)('Danya bench: built vs said, per idea and per source', async () =>
     // EVERY COMPOSER FACT, SCORED BY ITS OWN IDEA: how often Danya says the
     // idea a source states, when that source states it (the learned order).
     {
-      const facts = moveThoughtFacts({ moveReads: writerFor('lesson').moveReads, namesPlayedMove: true, plainThreatsSeen: false, theory: true, story: true, tense: 'now',
+      const facts = moveThoughtFacts({ moveReads: writerFor('lesson').moveReads, namesPlayedMove: true, plainThreatsSeen: false, theory: true, story: true, poolDepth: true, tense: 'now',
         fenBefore: p.fenBefore, san: p.san, moverIsStudent: p.own, prev: p.prev,
         line: lineAhead(p), history: p.history, theirLast: p.theirLast, phrases: null, reads: readsOf(p), costCp: costCp(p),
       });
