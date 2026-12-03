@@ -42,4 +42,29 @@ describe('the verdict never names a try without its why', () => {
     const many = renderPictureVerdict({ kind: 'hard-to-finish', step: 2, mine: true, works: null, butTries: [{ name: 'c4', why: 'x' }, { name: 'Qc5', why: 'y' }], oneTarget: null, noCounterplay: false, stem: 1 });
     expect(many.saidTryWhy).toBe(false);
   });
+
+  // 🔒 "WORKS NOW" SAYS NO TRY, SO IT CLAIMS NONE (decision baseline, Colle
+  // 800, 2026-12-03). Every `works-now` form is the lead alone — the tries
+  // are nowhere in it — yet it reported `but.saidWhy`, so `pictureVerdict`
+  // stamped `tempting:<uci>` on a sentence it never speaks. Whenever that
+  // try's OWN fact ranked first, the composer held the whole verdict
+  // `already-said` and the lead went with it: plies 31, 35 and 45 each lost
+  // "the direct way works now: …" while the board had a winning direct way.
+  // The teaching is the lead; it must not die for a claim the words never make.
+  it('the "works now" verdict claims no try — its words never say one', () => {
+    for (const stem of [0, 1, 2, 3]) {
+      const v = renderPictureVerdict({ kind: 'works-now', step: 1, mine: true, works: 'Rxe5', butTries: [{ name: '…Nxe3', why: WHY }], oneTarget: null, noCounterplay: false, stem });
+      expect(v.saidTryWhy).toBe(false);
+      // Not vacuous: the try is genuinely absent from every form it can speak.
+      for (const text of [v.text, v.afterStanding, v.joined]) {
+        expect(text).not.toContain('Nxe3');
+        expect(text).not.toContain('sting');
+      }
+      expect(`${v.text} ${v.afterStanding}`).toContain('Rxe5');
+    }
+    // The forms that DO carry the butLine still claim their try.
+    const says = renderPictureVerdict({ kind: 'no-direct-way', step: 0, mine: true, works: null, butTries: [{ name: '…Nxe3', why: WHY }], oneTarget: null, noCounterplay: false, stem: 1 });
+    expect(says.saidTryWhy).toBe(true);
+    expect(says.text).toContain('sting');
+  });
 });

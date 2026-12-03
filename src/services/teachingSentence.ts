@@ -617,7 +617,13 @@ export function renderPictureVerdict(v: {
       // Said without the standing, "goes straight for it" has no "it".
       afterStanding: `The direct way works now: ${v.works}.`,
       joined: `The direct way works now: ${v.works}.`,
-      word: `${w}, and it works now`, saidTryWhy: but.saidWhy,
+      // IT SAYS NO TRY'S WHY: every form above is the lead alone — the tries
+      // are not in it (they are their own ranked facts). Reporting `but`'s
+      // answer here claimed `tempting:<uci>` for a sentence this fact never
+      // speaks, so whenever a try's own fact ranked first the WHOLE verdict
+      // was held `already-said` and its lead went with it — 3 of 4 lost
+      // "the direct way works now" lines on the decision baseline's Colle.
+      word: `${w}, and it works now`, saidTryWhy: false,
     };
     case 'hard-to-finish': {
       const first = rotateStem([`${lead}, but it is hard to finish ${them} off.`, `${lead}, but breaking through is another matter.`], v.stem);

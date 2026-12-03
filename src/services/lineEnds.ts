@@ -197,10 +197,18 @@ export function decisiveAttackAtLineEnd(fen: string, uci: readonly string[], stu
     kind: 'siege', said, proof, endFen, king: siege.king,
     siege: { attackers: siege.attackers.length, coming: siege.coming.length, defenders: siege.defenders.length },
     mine: defender !== student,
-    // Keyed by the ATTACK — the king and the pieces massed on it — not by the
-    // line. Measured: three of his boards had two different lines ending in
-    // the same siege, and that is one claim said once, not two.
-    key: `line-siege:${siege.king}:${[...siege.attackers, ...siege.coming].map((p) => p.square).sort().join('')}`,
+    // 🔴 KEYED BY THE KING ALONE, so it is said ONCE A GAME for that king.
+    // It used to carry the massed pieces' squares too, and those change every
+    // ply — so the key changed every ply and the say-once ledger never
+    // blocked a repeat. Measured on the decision baseline (2026-12-03): three
+    // times in one game, in near-identical words — "After that line, their
+    // king on g8 faces two of your pieces, and two more are a move away",
+    // then "one of your pieces aims at their king on g8, and four more are a
+    // move away". That is the same claim twice, and the WHY standard's
+    // reason-variety measure allows no formula more than twice a game.
+    // The siege a line REACHES is one thing about one king, not a new fact
+    // each time a piece joins.
+    key: `line-siege:${siege.king}`,
   };
 }
 

@@ -106,9 +106,13 @@ describe('the decisive attack at a line\'s end', () => {
 });
 
 describe('the say-once key', () => {
-  it('names the ATTACK, not the line — two lines into one siege are one claim', () => {
+  it('names the KING, so one game says it once — not the line, not the pieces', () => {
     const a = decisiveAttackAtLineEnd(PLY23, uci(PLY23, ['Ke2', 'Nxd4+', 'Bxd4', 'exd4', 'Bb5+', 'Kf8', 'Bc4', 'Rb8', 'Qxa7', 'Nf4+', 'Kf1', 'g6']), 'w', -370);
-    expect(a?.key).toMatch(/^line-siege:f1:/);
+    // 🔴 The pieces massed on the king are NOT in the key. They change every
+    // ply, so a key carrying them changed every ply and the say-once ledger
+    // never blocked a repeat — measured on the decision baseline, three
+    // sieges in one game in near-identical words. One king, one claim.
+    expect(a?.key).toBe('line-siege:f1');
     expect(a?.key).not.toMatch(/Ke2|Nxd4/);
   });
 });
