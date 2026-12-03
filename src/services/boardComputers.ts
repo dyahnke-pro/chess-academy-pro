@@ -6493,7 +6493,13 @@ export const BOARD_COMPUTERS = {
       const stop = findProphylaxis(w.fenBefore);
       if (!stop || stop.prevention.san.replace(/[+#]$/, '') !== w.san.replace(/[+#!?]+$/, '')) return null;
       const verb = stop.kind === 'pin' ? 'pin' : stop.kind === 'fork' ? 'fork' : 'hit';
-      const raw = `${stop.intent.san} would ${verb} your ${POISON_NAME[stop.victim.piece] ?? 'piece'} on ${stop.victim.square}`;
+      // THE PIECE, NOT ITS SQUARE (2026-12-03, `humanSquares.gate`): the move
+      // itself and `intent.to` already name two squares, so adding the
+      // victim's made three in one sentence — "Their a6 takes away b5: Bb5
+      // would pin their knight on c6." The gate's own rule is that a piece is
+      // named by what it is and the board shows which; the square stays in
+      // the fact's `squares`, so it is lit while the line is said.
+      const raw = `${stop.intent.san} would ${verb} your ${POISON_NAME[stop.victim.piece] ?? 'piece'}`;
       const why = w.moverIsStudent !== false ? raw : toOtherSeat(raw);
       return moveIdeaFact(fact, w, { kind: 'stop', idea: 'prevent', weight: 72, text: moveLead(w, `takes away ${stop.intent.to}: ${why}`), alsoText: `It also takes away ${stop.intent.to}: ${why}`, squares: stop.squares });
     }),
@@ -7430,7 +7436,15 @@ export const BOARD_COMPUTERS = {
         seat: (r.side === ctx.student ? 'student' : 'opponent'), namesStudentMove: r.side === ctx.student, thread: LOCAL_THREAD, fen: ctx.fen });
     }),
     computer: 'misplacedQueen',
-    kind: 'quality',
+    // 🔴 A PIECE'S QUALITY IS A BOARD READ, NOT A MOVE'S GRADE
+    // (2026-12-03). Both of these said `quality`, the kind the move's
+    // verdict uses ("an inaccuracy, costing about half a point"), so when
+    // that kind moved to the seat-aware `grade` group a standing read of a
+    // badly-placed piece went with it — a verdict about a move nobody made.
+    // `judgement` is the same role (teach, so it is not silenced as a
+    // description), the structure group, and rank 47 rather than 95: a
+    // misplaced queen does not outrank a blunder.
+    kind: 'judgement',
     phase: ANY,
     surfaces: {
       lesson: { wired: 'services/moveThoughtFacts.ts' }, review: REVIEW, play: PLAY_READ, chat: CHAT_VIA_THOUGHT, think: THINK,
@@ -7449,7 +7463,15 @@ export const BOARD_COMPUTERS = {
         seat: 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: ctx.fen });
     }),
     computer: 'theirWorstPiece',
-    kind: 'quality',
+    // 🔴 A PIECE'S QUALITY IS A BOARD READ, NOT A MOVE'S GRADE
+    // (2026-12-03). Both of these said `quality`, the kind the move's
+    // verdict uses ("an inaccuracy, costing about half a point"), so when
+    // that kind moved to the seat-aware `grade` group a standing read of a
+    // badly-placed piece went with it — a verdict about a move nobody made.
+    // `judgement` is the same role (teach, so it is not silenced as a
+    // description), the structure group, and rank 47 rather than 95: a
+    // misplaced queen does not outrank a blunder.
+    kind: 'judgement',
     phase: ANY,
     surfaces: {
       lesson: { wired: 'services/moveThoughtFacts.ts' }, review: REVIEW, play: PLAY_READ, chat: CHAT_VIA_THOUGHT, think: THINK,
