@@ -149,6 +149,30 @@ describe('the one composer (WO-ONE-COACH-01)', () => {
     expect(out.kept.map((f) => f.kind)).toEqual(['two-jobs', 'two-jobs']);
   });
 
+  it('a hold on a promise is undone: the job speaks when the fact that said more does not', () => {
+    // 🔴 Danya bench, game 1 (2026-12-03). The pre-pass holds a fact because
+    // another says its claim with more, over EVERY fact, before one is
+    // picked — so when the fuller fact is then refused, already said or
+    // proven green, neither speaks. On his notes 5, 6 and 28 the move's own
+    // job went unsaid that way, and CLAUDE.md marks it required.
+    // Worded without a piece claim, so the voice's board check is not the
+    // thing under test (the real sentences name their pieces; here the FEN is
+    // a fixture and a false "their queen on b7" would be refused outright).
+    const job = fact({ idea: 'threat', text: 'You play Nd5 — it hits c7.', squares: ['c7'], claims: ['idea:threat:c7'], weight: 60 });
+    // Says the same claim with more (`SAYS_MORE`: win-material over threat).
+    const more = fact({ idea: 'win-material', text: 'You play Nd5 — it wins material on c7.', squares: ['c7'], claims: ['idea:win:c7'], weight: 90 });
+    const memory = { keys: new Set<string>() };
+    // First turn: the fuller fact speaks, the job is held — correctly.
+    const first = composeThought([job, more], 'lesson', memory, NOT_LED, null);
+    expect(first.spoken).toContain('wins material on c7');
+    expect(first.spoken).not.toContain('it hits c7');
+    // Second turn, same lesson: the fuller fact is already said, so nothing
+    // says the claim unless the hold is undone. It must be the job.
+    const second = composeThought([job, more], 'lesson', memory, NOT_LED, null);
+    expect(second.spoken).toContain('hits c7');
+    expect(second.held.filter((h) => h.fact.id === job.id)).toEqual([]);
+  });
+
   it('a lesson says an idea once across its moves', () => {
     const memory = { keys: new Set<string>() };
     const f = fact({ idea: 'center', text: 'You play d4 — it stakes a claim in the center.', claims: ['idea:center:d4'] });

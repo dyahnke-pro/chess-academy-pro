@@ -470,8 +470,18 @@ export function composeThought(
   const oneClaim = (f: ThoughtFact, g: ThoughtFact): boolean => g.step === f.step && g.text.trim().length > 0
     && (factDepth(g) === 'hidden') === (factDepth(f) === 'hidden') && sameClaim({ sq: g.squares, family: null }, { sq: f.squares, family: null }, 'one-move');
   const staked = (f: ThoughtFact): number => stakeValue(f.stakes) ?? 0;
-  const saidWithMore = (f: ThoughtFact): boolean => MOVE_STEPS.has(f.step) && facts.some((g) => g !== f && oneClaim(f, g)
-    && ((SAYS_MORE[g.idea] ?? []).includes(f.idea) || (g.idea === f.idea && staked(g) > staked(f))));
+  /** The fact that says THIS fact's claim with more, when there is one. */
+  const dominatorOf = (f: ThoughtFact): ThoughtFact | null => (!MOVE_STEPS.has(f.step) ? null
+    : facts.find((g) => g !== f && oneClaim(f, g)
+      && ((SAYS_MORE[g.idea] ?? []).includes(f.idea) || (g.idea === f.idea && staked(g) > staked(f)))) ?? null);
+  // WHICH fact each one was held for — not just that it was. The hold is
+  // decided here, BEFORE anything is picked, so it is a hold on a promise:
+  // the fuller fact may yet be refused by the voice, already said, or proven
+  // green, and then nothing says the claim at all. `undoHoldsOnPromises`
+  // below settles that once the picking is done.
+  const saidWithMoreBy = new Map<string, ThoughtFact>();
+  for (const f of facts) if (f.text.trim()) { const g = dominatorOf(f); if (g) saidWithMoreBy.set(f.id, g); }
+  const saidWithMore = (f: ThoughtFact): boolean => saidWithMoreBy.has(f.id);
   for (const f of facts) if (f.text.trim() && saidWithMore(f)) held.push({ fact: f, why: 'same-idea' });
   const indexed = facts.map((f, i) => ({ f, i })).filter(({ f }) => f.text.trim().length > 0 && !saidWithMore(f));
   const order = orderWith(record);
@@ -591,6 +601,51 @@ export function composeThought(
         const first = !explains && k === 0;
         picked.splice(at + (explains ? 1 : 0) + k, 0, first ? h.fact : { ...h.fact, text: h.fact.alsoText ?? h.fact.text });
       });
+    }
+  }
+
+  // 🔴 A HOLD ON A PROMISE IS UNDONE (Danya bench, game 1, 2026-12-03). The
+  // pre-pass above holds a fact because ANOTHER fact says its claim with
+  // more — decided over every fact, before a single one is picked. The pick
+  // loop's own holds all weigh against `picked`, as its comment says ("held
+  // only when it is the same claim as one ALREADY PICKED"); this one cannot,
+  // so when the fuller fact is then refused by the voice, already said, or
+  // proven green, the claim goes unsaid by BOTH of them.
+  //
+  // Measured on his own speedrun game: the move's own job
+  // (`bookMoveWhy.moveJob`) was computed on 19 of the 25 notes, reached the
+  // composer on 17 and spoke on 7 — and of the ten holds, nine read
+  // `same-idea`. On notes 5 (c3, "they join their queen against your pawn on
+  // d4"), 6 (Nf6, "it attacks their pawn on e4") and 28 (Rb8, "it attacks
+  // their queen on b7") NO picked fact shares the job's step and idea at all:
+  // each was held for a fact that never spoke. CLAUDE.md marks that fact
+  // REQUIRED — "a turn whose move job was computed but left out cannot be
+  // produced" — so this is the rule, not a preference.
+  //
+  // It re-admits into the fact's OWN step rather than at the end, because the
+  // composer's order IS its pick order here, and a move's job said after the
+  // habit is worse than one held. Same shape as the two passes just above.
+  {
+    const spoke = new Set(picked.map((p) => p.id));
+    for (const f of facts) {
+      const g = saidWithMoreBy.get(f.id);
+      if (!g || spoke.has(g.id) || spoke.has(f.id)) continue;
+      if (!reg.steps.has(f.step)) continue;
+      // Something else of its idea did speak in its step: the hold stands.
+      if (picked.some((p) => p.step === f.step && sameIdea(p, f))) continue;
+      const entry = held.find((h) => h.fact.id === f.id && h.why === 'same-idea');
+      if (!entry) continue;
+      held.splice(held.indexOf(entry), 1);
+      // Behind a fact that already named the move, it speaks as one more of
+      // the move's jobs (human voice rule 3: the move is named once).
+      const lead = picked.find((p) => p.step === f.step) ?? null;
+      if (!pick(f, lead ? asSecondJob(f, f.alsoText ?? f.text) : f)) continue;
+      const got = picked.pop();
+      if (!got) continue;
+      let at = 0;
+      for (let i = 0; i < picked.length; i++) if (THOUGHT_ORDER[picked[i].step] <= THOUGHT_ORDER[f.step]) at = i + 1;
+      picked.splice(at, 0, got);
+      spoke.add(f.id);
     }
   }
 
