@@ -863,6 +863,18 @@ async function reachOf(p: Position): Promise<Record<ReachSurface, { reached: Set
     },
     // A facet the walk said reached it, even where the standalone facet read
     // (which lacks the walk's game context) did not compute it.
+    //
+    // 🔴 `said` IS STRUCTURALLY EMPTY HERE AND THE TABLE PRINTS `?` FOR IT,
+    // never 0. `tagsOf` reads `[tag]` markers, and the walk's narration is
+    // finished prose with none: measured, 0 of 25 notes carry one, so every
+    // row of the REACH table's review column read `N/0` — "Review reaches 25
+    // computers and says nothing from any of them", on a column that
+    // demonstrably speaks 139 words a note. A false zero in an instrument is
+    // worse than a gap, so it is named rather than printed. Deriving it needs
+    // the walk's OWN facet list (it builds its segments from facets and drops
+    // the tags); matching the standalone facet text against the narration
+    // would under-count, because the two legitimately compute different
+    // things — the comment above says so.
     review: { reached: new Set([...reviewFacets(p).flatMap((f) => tagsOf(f.slice(0, f.indexOf(']') + 1))).map(factComputer), ...said]), said },
     chat: {
       reached: new Set([...live.candidates, ...live.clauses].map((c) => factComputer(c.kind))),
@@ -1199,9 +1211,10 @@ it.runIf(RUN)('Danya bench: built vs said, per idea and per source', async () =>
   // REACH, most-built first: BUILT, then reached/said on each surface.
   if (reachOn) {
     const inInventory = inventoryKeys();
-    const rLines = ['', `REACH (${positions.length} notes) | BUILT | ${REACH_SURFACES.map((s) => `${s} reached/said`).join(' | ')}   († not in the reach inventory)`];
+    const rLines = ['', `REACH (${positions.length} notes) | BUILT | ${REACH_SURFACES.map((s) => `${s} reached/${s === 'review' ? '?' : 'said'}`).join(' | ')}   († not in the reach inventory)`];
     for (const [c, t] of [...reach.entries()].sort((a, b) => b[1].built - a[1].built || a[0].localeCompare(b[0]))) {
-      rLines.push([`${c}${inInventory.has(c) ? '' : ' †'}`, String(t.built), ...REACH_SURFACES.map((s) => `${t.reached[s]}/${t.said[s]}`)].join(' | '));
+      // `?` where the surface has no honest `said` read (review — see `reachOf`).
+      rLines.push([`${c}${inInventory.has(c) ? '' : ' †'}`, String(t.built), ...REACH_SURFACES.map((s) => `${t.reached[s]}/${s === 'review' ? '?' : t.said[s]}`)].join(' | '));
     }
     console.log(rLines.join('\n'));
   }
