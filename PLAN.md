@@ -157,6 +157,36 @@ honest fix is to emit the walk's KEPT facts on the decision row (`CoachDecisionR
 Learn's row already carries `spokeKinds`), have the bench read that, and have a named
 audit assert the new field per `algoAuditContract.test.ts`.
 
+#### RULED OUT, with numbers — do not retry (2026-12-03)
+
+**The square bar on a late splice: 21 → 18, and it deleted two threats.**
+`thoughtComposer`'s re-admission pass tests `sameIdea`, which is false the
+moment two idea kinds differ — so "It also attacks their pawn on c2." still
+went into a turn that had said "From there it hits their pawns on c2 and h2"
+three sentences earlier, which is the case that pass's own comment describes.
+Replacing the test with "has this square been talked about already" removed
+three marks and FIVE sentences, and four of the five were teaching:
+
+ * ✅ "It also attacks their pawn on c2." — the duplicate
+ * ❌ "Their pawn on e5 is aimed at your knight on f6."
+ * ❌ "Their Bc6 is aimed at your queen on b7."
+ * ❌ "It also attacks your rook."
+ * ❌ "Their …c5 does you a favour: before it, the pawn to d5 dropped
+      material, and now it works."
+
+Two of them are THREATS whose square merely happened to be named earlier.
+That is buying the gate's number by deleting danger, which G4.5 forbids
+outright, so it is reverted rather than kept. The narrower fix it points at:
+drop a re-admission only when it restates the same RELATION on that square
+(an attack already stated), which needs the two facts to share a claim
+string — `intoTheirCamp`'s camp fact and `moveJob`'s "also" clause share a
+square today but no claim. That is the real repair, and it is a claims
+change, not a bar change.
+
+**The grouped alternatives: a genuine duplicate, 0 marks.** See the headline
+above — the sentence it removed named e4 while that turn's marks are e5 and
+f6.
+
 ### 🔴 THE ONE BLOCKER — the robotic ceiling vs saying more (David's call)
 
 `humanVoice.gate` holds the robotic-mark count per surface and it may only
