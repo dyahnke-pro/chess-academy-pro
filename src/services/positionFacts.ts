@@ -121,6 +121,7 @@ import { pieceRef } from './pieceRef';
 import { exchangeStakes, type Stakes } from './factStakes';
 import { nextMoveAdvice, type MoveAdviceVerdict } from './nextMoveAdvice';
 import { depthClauses, walksBestLine } from './thinkAloud';
+import { depthClaim } from './ideaKind';
 import { classifyPhase } from './gamePhaseService';
 import { looseTrigger } from './looseTrigger';
 import { positionOf } from '../utils/samePosition';
@@ -576,13 +577,12 @@ function ruleRead(f: CoachFact | null): { computer: ComputerName; id: string; te
 export function clauseClaims(pf: Pick<PositionFactsResult, 'clauses' | 'rememberByClause'>, i: number, fen: string): string[] {
   const c = pf.clauses[i];
   if (!c) return [];
-  const where = (c.squares?.length ? [...c.squares].sort().join(',') : c.text.toLowerCase().replace(/[^a-z0-9]/g, ''));
   return [...new Set([
     ...(c.claim ? [c.claim] : []),
     ...(pf.rememberByClause[i]?.keys ?? []),
     // A clause with no claim of its own is keyed by kind and squares on this
     // board; one that names its claim is that claim and nothing else.
-    ...(c.claim ? [] : [`pf:${c.kind}:${where}@${fen.split(' ').slice(0, 2).join(' ')}`]),
+    ...(c.claim ? [] : [depthClaim(c.kind, c.squares ?? [], fen)]),
   ])];
 }
 

@@ -74,6 +74,23 @@ export function fileClaim(file: string): string {
   return `opens-file:${file}`;
 }
 
+/** 🔴 ONE KEY FOR A SPEED-RUN CLAUSE, WHICHEVER DOOR IT CAME THROUGH
+ *  (2026-12-03). `thinkAloud.depthClauses` now reaches a turn two ways: through
+ *  `positionFacts` (Learn's door, Play's tapped answer, chat) and through the
+ *  move's own fact pool (`moveThoughtFacts` — Review, the lessons, and Learn
+ *  since David asked for it there too). A clause that names its own `claim`
+ *  keys the same on both paths and the say-once ledger dedupes it; one with NO
+ *  claim of its own had a key on the `positionFacts` path only, so the second
+ *  door could say it again. Both paths key it HERE, so the duplicate is
+ *  impossible rather than merely unlikely — the composer's `same-idea` hold is
+ *  a backstop, and a gate that fires means the wrong thing was still
+ *  expressible. Keyed on the board (pieces + side) so the same read on a later
+ *  board is a new fact, exactly as `clauseClaims` always did. */
+export function depthClaim(kind: string, squares: readonly string[], fen: string): string {
+  const where = squares.length > 0 ? [...squares].sort().join(',') : '';
+  return `pf:${kind}:${where}@${fen.split(' ').slice(0, 2).join(' ')}`;
+}
+
 /** Does a fact claim a file opened (`fileClaim`)? */
 export function claimsFile(claims: readonly string[] | undefined): boolean {
   return (claims ?? []).some((c) => c.startsWith('opens-file:'));

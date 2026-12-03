@@ -17,7 +17,7 @@ import type { DecisiveReason } from './decisiveReason';
 import { knownSlipIndexNow, knownSlipsAt, type KnownSlipIndex } from './knownSlips';
 import { lineSeatAt } from '../utils/andList';
 import { newLessonVoice } from './reviewMoveBriefing';
-import { type IdeaKind } from './ideaKind';
+import { depthClaim, type IdeaKind } from './ideaKind';
 import { composeThought, NOT_LED, type ComposedThought, type ThoughtFact, type ThoughtSource } from './thoughtComposer';
 import { placeFact, stakesOf, LOCAL_THREAD, type CoachFact, type CoachFactKind, type FactSeat, type FactGroup } from './coachFact';
 import { depthClauses, type DepthClause } from './thinkAloud';
@@ -321,7 +321,7 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
       thread: LOCAL_THREAD, stakes: stakesOf(kind, c.stakes ?? null), seat, fen: i.fenBefore,
       proof: c.proof ?? NO_PROOF.description,
       namesStudentMove: (c.namesStudentMove ?? NAMES_NO_MOVE) !== NAMES_NO_MOVE,
-      claims: c.claim ? [c.claim] : [],
+      claims: [c.claim ?? depthClaim(c.kind, c.squares ?? [], i.fenBefore)],
       ...(c.lines ? { lines: c.lines } : {}),
       ...(c.motif ? { motif: c.motif } : {}),
     });

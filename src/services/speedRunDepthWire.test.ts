@@ -22,6 +22,7 @@ import { Chess } from 'chess.js';
 import { moveThoughtFacts } from './moveThoughtFacts';
 import { WRITER, thoughtSettings, type CoachSurface } from './writerRegister';
 import { NO_PREV_CAPTURE } from './bookMoveWhy';
+import { depthClaim } from './ideaKind';
 
 /** A real Najdorf, the kind his speedruns play. */
 const SANS = ['e4', 'c5', 'Nf3', 'd6', 'd4', 'cxd4', 'Nxd4', 'Nf6', 'Nc3', 'a6', 'Be3', 'e5', 'Nf3', 'Be7', 'Bc4', 'O-O', 'O-O', 'b5'];
@@ -60,17 +61,37 @@ describe('the speed-run depth on the move\'s own fact pool', () => {
     expect(WRITER.lesson.speedRunDepth).toBe(true);
   });
 
-  it('gives NOTHING to the surfaces that already read these clauses elsewhere', () => {
-    // Learn's turn door, Play's tapped answer, chat and the tactics reader all
-    // reach `depthClauses` through `positionFacts`. A second door would say the
-    // family twice — the duplicate class that is 82% of the composer's holds.
-    for (const s of ['learn', 'play', 'chat', 'tactics', 'weaknesses', 'think'] as const) {
+  it('fires for Learn too (David 2026-12-03: "Add to learn also")', () => {
+    expect(WRITER.learn.speedRunDepth).toBe(true);
+    expect(speedRunFactsFor('learn').length, 'the wire never fired on a real game for Learn').toBeGreaterThan(0);
+  }, 30_000);
+
+  it('a clause keys the SAME on both doors, so neither can say it twice', () => {
+    // Learn reaches these clauses twice over: through `positionFacts` into its
+    // turn door, and now through the move's own pool. A clause that names its
+    // own `claim` always keyed the same on both; one with NO claim had a key on
+    // the positionFacts path only, so the second door could repeat it. Both
+    // paths key through `depthClaim` now — the duplicate is unexpressible
+    // rather than merely held by the composer's `same-idea` backstop.
+    const c = new Chess(); for (const s of SANS.slice(0, 8)) c.move(s);
+    const fen = c.fen();
+    expect(depthClaim('speedrun-read', ['d4', 'e5'], fen)).toBe(depthClaim('speedrun-read', ['e5', 'd4'], fen));
+    expect(depthClaim('speedrun-read', ['d4'], fen)).not.toBe(depthClaim('their-habit', ['d4'], fen));
+    // Keyed on the board, so the same read on a later board is a new fact.
+    const later = new Chess(); for (const s of SANS.slice(0, 10)) later.move(s);
+    expect(depthClaim('speedrun-read', ['d4'], fen)).not.toBe(depthClaim('speedrun-read', ['d4'], later.fen()));
+    // Every clause from the pool carries one.
+    for (let n = 4; n < SANS.length; n++) {
+      const facts = moveThoughtFacts({ ...plyInput(n), ...thoughtSettings(WRITER.review), tense: WRITER.review.tense });
+      for (const f of facts) if (f.source === 'speedRun') expect(f.claims.length, `${f.kind} carried no say-once key`).toBeGreaterThan(0);
+    }
+  }, 30_000);
+
+  it('the surfaces that read the clauses only through positionFacts take none from the pool', () => {
+    for (const s of ['play', 'chat', 'tactics', 'weaknesses', 'think'] as const) {
       expect(WRITER[s].speedRunDepth, `${s} must not take the depth from two doors`).toBe(false);
     }
-    // Learn is the one with a door of its own for these clauses, so it is the
-    // one worth the walk; the rest are held by the flag above.
-    expect(speedRunFactsFor('learn'), 'Learn spoke a speed-run fact from the move pool as well as from its door').toEqual([]);
-  }, 30_000);
+  });
 
   it('every surface answers the flag — no silent default', () => {
     for (const [name, w] of Object.entries(WRITER)) {

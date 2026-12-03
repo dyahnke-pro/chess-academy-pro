@@ -117,7 +117,7 @@ export const WRITER: Record<CoachSurface, WriterSettings> = {
   learn: {
     tense: 'past', register: 'live', namesPlayedMove: false, namesStudentMoves: false,
     namesBetterMove: 'once-past', theory: true, storyTheory: true, story: true, moveReads: true,
-    speedRunDepth: false, owner: false, plainBookMove: true, plainThreatsFromRecord: false,
+    speedRunDepth: true, owner: false, plainBookMove: true, plainThreatsFromRecord: false,
   },
   // Review: the game is over — names both moves and the better move, in the
   // retrospective register; the walk teaches the opening (2026-11-12) but the
