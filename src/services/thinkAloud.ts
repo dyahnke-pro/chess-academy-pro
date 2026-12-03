@@ -277,7 +277,7 @@ export function habitReads(sans: readonly string[], opp: 'w' | 'b', sound: Reado
   return { looseMoves, kingPawnPushes };
 }
 
-interface DepthClause {
+export interface DepthClause {
   kind: 'not-yet' | 'line' | 'their-habit' | 'your-habit' | 'stop-flaw' | 'hole-access' | 'speedrun-read' | 'tactic' | 'king-read'
     | 'equivalence' | 'timing' | 'refuted' | 'capture-choice' | 'plan-race' | 'kick'
     | 'their-read' | 'prevent-test' | 'attack-pattern'

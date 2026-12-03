@@ -19,7 +19,8 @@ import { lineSeatAt } from '../utils/andList';
 import { newLessonVoice } from './reviewMoveBriefing';
 import { type IdeaKind } from './ideaKind';
 import { composeThought, NOT_LED, type ComposedThought, type ThoughtFact, type ThoughtSource } from './thoughtComposer';
-import { placeFact, stakesOf, LOCAL_THREAD, type CoachFact, type FactSeat, type FactGroup } from './coachFact';
+import { placeFact, stakesOf, LOCAL_THREAD, type CoachFact, type CoachFactKind, type FactSeat, type FactGroup } from './coachFact';
+import { depthClauses, type DepthClause } from './thinkAloud';
 import type { LessonVoice } from './reviewMoveBriefing';
 import { keysUnder, STORY_KEY } from './gameStory';
 import { type IntentReads } from './moveIntent';
@@ -27,7 +28,7 @@ import { refutedAltProof, type RefutedAlternative } from './refutedAlternativeCo
 import { costStakes, isStaked, stakeWc, NO_STAKES } from './factStakes';
 import { moverCp, seatCp, wcGap } from './winChance';
 import { playedUci } from './planSteps';
-import { counterThreatTeaching, planChoiceTeaching, studentMoveTeaching } from './learnBoardTeaching';
+import { counterThreatTeaching, planChoiceTeaching, studentMoveTeaching, NAMES_NO_MOVE } from './learnBoardTeaching';
 import type { LearnLane } from './learnTurnDoor';
 import { readBoard, readBoardAll, readKey, type BoardFact } from './boardComputers';
 import { writerFor } from './writerRegister';
@@ -107,7 +108,57 @@ export interface MoveThoughtInput {
    *  Review's Theory button, chat, a lesson (David 2026-11-06: "Keep the
    *  theory part for review only. It belongs in the button"). */
   theory: boolean;
+  /** 🔴 REQUIRED: does this surface get the SPEED-RUN DEPTH from here
+   *  (`thinkAloud.depthClauses` — their habit and yours, keep the tension,
+   *  provoke, the trigger, the flaw to stop, the hole a move opened)?
+   *
+   *  Required rather than defaulted because the honest answer differs per
+   *  surface and a default would be wrong for half of them: LEARN already
+   *  reads these clauses through `positionFacts` into its turn door, so it
+   *  answers FALSE or it hears the whole family twice in two wordings.
+   *  REVIEW's walk never touches `positionFacts` at all, so it answers TRUE —
+   *  that silence was 59% of his ideas missing from a Review turn (measured
+   *  against his four Sicilian speedruns, 2026-12-03). */
+  speedRunDepth: boolean;
 }
+
+/** 🔴 WHICH SPEED-RUN CLAUSE BECOMES A FACT ON THE MOVE'S TURN, and under
+ *  which fact kind (2026-12-03). A `Record` over every `DepthClause` kind, so
+ *  a new clause fails to compile until someone says where it goes — and `null`
+ *  is a DECISION, not an omission: that clause is already said on this turn by
+ *  a producer closer to it, so letting it in would say the idea twice under
+ *  two wordings (82% of the composer's holds are exactly that). The ones held
+ *  back are the ones the move's own pool already carries: the line (`bestLine`),
+ *  the refuted try and the capture choice (`weighed`), the tactic (`briefing`'s
+ *  aspects), the order (`moveGains`' `outFirst`/`orderFirst`), the plan race
+ *  and the kick (`picture`), the opening equivalence (`openingTheory`). */
+const DEPTH_FACT_KIND: Record<DepthClause['kind'], CoachFactKind | null> = {
+  'their-habit': 'speedrun-read', 'your-habit': 'speedrun-read', 'speedrun-read': 'speedrun-read',
+  provoke: 'speedrun-read', tension: 'speedrun-read', trigger: 'speedrun-read', 'their-trigger': 'speedrun-read',
+  'stop-flaw': 'stop-flaw', 'prevent-test': 'prevent-test', 'hole-access': 'hole-access',
+  'king-read': 'king-read', 'their-read': 'their-read', 'attack-pattern': 'attack-pattern',
+  timing: 'speedrun-read',
+  // Said by a producer already on this turn — see the note above.
+  line: null, refuted: null, 'capture-choice': null, tactic: null, 'not-yet': null,
+  'plan-race': null, kick: null, equivalence: null,
+};
+
+/** The idea each speed-run clause states, in the ONE vocabulary. */
+const DEPTH_IDEA: Partial<Record<DepthClause['kind'], IdeaKind>> = {
+  'their-habit': 'weakness', 'your-habit': 'weakness', 'speedrun-read': 'tempo',
+  provoke: 'tempo', tension: 'tempo', trigger: 'threat', 'their-trigger': 'threat',
+  'stop-flaw': 'prevent', 'prevent-test': 'prevent', 'hole-access': 'outpost',
+  'king-read': 'king-safety', 'their-read': 'threat', 'attack-pattern': 'attack-king',
+  timing: 'order',
+};
+
+/** The producer's own importance, 0–100. A habit the opponent keeps repeating
+ *  is the most actionable thing on the board; a general read is ordinary. */
+const DEPTH_WEIGHT: Partial<Record<DepthClause['kind'], number>> = {
+  'their-habit': 66, 'your-habit': 60, 'stop-flaw': 64, trigger: 62, 'their-trigger': 62,
+  'attack-pattern': 60, 'prevent-test': 56, 'hole-access': 56, timing: 56,
+  tension: 52, provoke: 52, 'king-read': 50, 'their-read': 50, 'speedrun-read': 48,
+};
 
 /** Every fact a move earns on its own board. */
 export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
@@ -242,6 +293,39 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
   const outFirst = readBoardAll('outFirst', { words, line: orderLine });
   push(outFirst, 'moveGains');
   if (outFirst.length === 0) push(readBoardAll('orderFirst', { words, line: orderLine, fan: i.reads?.before ?? [] }), 'moveGains');
+
+  // 🔴 THE SPEED-RUN DEPTH, ON EVERY SURFACE THAT READS A MOVE (2026-12-03).
+  // `depthClauses` is Naroditsky's own habits of thought read off the board,
+  // and it was reachable only through `positionFacts` — which Review's walk
+  // never calls. So on the surface whose whole job is the deep dive, their
+  // habit, your habit, keep the tension, provoke, the trigger, the flaw to
+  // stop and the hole a move opened were all silent. Measured against his four
+  // Sicilian speedruns: 59% of his ideas were in NO fact on a Review turn.
+  // It comes in HERE, as facts on the move's own pool, so it ranks and
+  // says-once with everything else instead of becoming a second voice.
+  if (i.speedRunDepth) for (const c of depthClauses({
+    fen: i.fenBefore,
+    history: i.history,
+    topLines: i.reads?.before ?? [],
+    studentColor: mine ? sideOf(i.fenBefore) : sideOf(i.fenBefore) === 'w' ? 'b' : 'w',
+    nameMove: i.namesPlayedMove,
+    theory: i.theory,
+    ...(i.theirLast ? { lastOpponentMove: i.theirLast } : {}),
+  })) {
+    const kind = DEPTH_FACT_KIND[c.kind];
+    if (!kind) continue; // said by another producer on this turn — see the table
+    facts.push({
+      ...placeFact(kind, seat), id: `speedRun:${c.kind}:${facts.length}`,
+      computer: 'depthClauses', source: 'speedRun', idea: DEPTH_IDEA[c.kind] ?? 'tempo',
+      text: c.text, squares: c.squares ?? [], weight: DEPTH_WEIGHT[c.kind] ?? 50,
+      thread: LOCAL_THREAD, stakes: stakesOf(kind, c.stakes ?? null), seat, fen: i.fenBefore,
+      proof: c.proof ?? NO_PROOF.description,
+      namesStudentMove: (c.namesStudentMove ?? NAMES_NO_MOVE) !== NAMES_NO_MOVE,
+      claims: c.claim ? [c.claim] : [],
+      ...(c.lines ? { lines: c.lines } : {}),
+      ...(c.motif ? { motif: c.motif } : {}),
+    });
+  }
 
   // TWO PIECES HANGING: SELL THE ONE YOU CANNOT SAVE (desperado), and A CHECK
   // THAT GOES NOWHERE.

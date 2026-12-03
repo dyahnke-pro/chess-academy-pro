@@ -2771,7 +2771,7 @@ function* reviewSegmentSteps(
           sources: new Set<string>(skipJob ? ['moveJob'] : []),
           sourceIdeas: [{ source: 'briefing', ideas: REVIEW_OWNS_IDEA }],
         } };
-        const thoughtFacts = moveThoughtFacts({ namesPlayedMove: REVIEW_WRITER.namesPlayedMove, theory: REVIEW_WALK_TEACHES_THEORY, story: REVIEW_WRITER.story, moveReads: REVIEW_WRITER.moveReads, tense: REVIEW_WRITER.tense,
+        const thoughtFacts = moveThoughtFacts({ speedRunDepth: REVIEW_WRITER.speedRunDepth, namesPlayedMove: REVIEW_WRITER.namesPlayedMove, theory: REVIEW_WALK_TEACHES_THEORY, story: REVIEW_WRITER.story, moveReads: REVIEW_WRITER.moveReads, tense: REVIEW_WRITER.tense,
           plainThreatsSeen: plainThreatsSeenFor(REVIEW_WRITER, seesPlainThreats(reviewRecord.plainThreats)),
           fenBefore: fenPair.fenBefore, san: m.san, moverIsStudent: mine, prev: prevCap,
           line: moves.slice(i + 1, i + 1 + BRIEFING_LINE_PLIES).map((x) => x.san),

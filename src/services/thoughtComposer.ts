@@ -97,7 +97,19 @@ export type ThoughtSource =
   | 'emptyCheck'
   /** The picture's conclusions (WO-PICTURE-01): the verdict after the tries,
    *  the plan that survives them, the ledger, their counterplay, the target. */
-  | 'picture';
+  | 'picture'
+  /** 🔴 THE SPEED-RUN DEPTH (`thinkAloud.depthClauses`) — Naroditsky's own
+   *  habits of thought read off the board: their habit and yours, keep the
+   *  tension, provoke, the trigger, the flaw to stop, the hole a move opened,
+   *  the test of what a move prevents. Built since WO-ONE-COACH-01 and read by
+   *  `positionFacts` (Learn's door, chat, the tapped read) — but Review's walk
+   *  never touches `positionFacts`, so on the surface whose whole job is the
+   *  deep dive the entire family was silent (measured 2026-12-03 against his
+   *  four Sicilian speedruns: 59% of his ideas were in NO fact on a Review
+   *  turn, and `computer-reach` put 104 computers out of Review's reach). It
+   *  comes in through the move's own fact pool, so it ranks and says-once with
+   *  everything else rather than becoming a second voice. */
+  | 'speedRun';
 
 /** ONE FACT, the composer's only input — the one fact shape (`coachFact.ts`),
  *  its step derived from its kind, with what this composer ranks by: the
@@ -229,6 +241,10 @@ export const SOURCE_DEPTH: Record<ThoughtSource, 'hidden' | 'why'> = {
   // The picture's conclusions: what the board comes to, said as a reason; a
   // fact on the same squares that says it plainer is the same idea.
   picture: 'why',
+  // The speed-run depth is what the board HIDES — the habit the opponent keeps
+  // repeating, the tension worth keeping, the flaw to stop before it stands.
+  // None of it is the move's face.
+  speedRun: 'hidden',
   deepFact: 'hidden', binding: 'hidden', bestLine: 'hidden', notYet: 'hidden', prophylaxis: 'hidden', baitSet: 'hidden',
   // What their move aims at now is the attack itself, one claim with the
   // other lines on its square (decision baseline 2026-11-12: "Their Qd8 is
