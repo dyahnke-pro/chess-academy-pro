@@ -422,6 +422,19 @@ const reviewNarration = once((p: Position): string | null => {
       bestMove: last ? p.best?.uci ?? null : null,
       fenAfter: board.fen(),
       ...(last && cost !== null ? { costCp: cost } : {}),
+      // 🔴 THE WALK GETS THE SAME INPUTS AS THE FACET COLUMN. Measured with
+      // these absent, the facet column's own pool said the line 47% of the
+      // time and the WALK said it 20% — the gap was the harness, not the
+      // decider: `weighed` is where Review's weighing comes from
+      // (`MoveAnnotation.weighed` ← `finishReviewReads({weigh: true})`), and
+      // `pv` is where a line past two moves gets its second read to be named
+      // at all (`lineTrust`). A real review carries both on every flagged ply.
+      ...(last && p.before.length >= 2 ? { weighed: { depth: 14, reads: p.before.map((r) => ({ moves: [...r.pv], evaluation: evalOf(r), mate: r.mate, ...(r.earlier ? { earlier: [...r.earlier] } : {}) })) } } : {}),
+      ...(last && p.best && p.reply ? { pv: {
+        afterPlayed: [...p.reply.pv], afterBest: p.best.pv.slice(1), depth: 14,
+        ...(p.reply.earlier ? { earlierPlayed: [...p.reply.earlier] } : {}),
+        ...(p.best.earlier ? { earlierBest: [...p.best.earlier] } : {}),
+      } } : {}),
     };
   });
   const segs = buildReviewSegmentsForTests(inputs, p.student === 'w' ? 'white' : 'black', null, true, 1500);
