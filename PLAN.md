@@ -129,6 +129,96 @@ check 1 and no habit at all. No weight can promote a fact that does not exist.
 2. **Working narrations** — every surface's spoken lines read against their boards once the computers land.
 3. **A working platform — WO-PLATFORM-01** (David 2026-11-18: "unified means same name, looks, feel, code all the same. No exceptions"). Every board wears the one board bar (`CoachBoardBar`). Done: the three puzzle boards — "Teach me this position" is the bar's Read, their private hint / show-me / play-line buttons are gone (`ShowMeButton` deleted), Solution rides in the extras row; gate `oneCoachSurfaces.gate.test.ts`. Open: 25 more non-kid board screens with their own button rows, then a gate that every interactive board renders the bar. The kids' boards come LAST (David 2026-11-18: "I agree with kids. Save for end"): the same `CoachBoardBar` component and look, showing only the buttons that work on that screen — Hint everywhere, Read on the puzzle and guided-game screens (plain words, no notation), Back where a move can be undone — and bigger for small fingers. **Possible later build (David 2026-11-18):** simplify the regular board bar the same way — only the buttons that work on that screen, instead of greyed ones.
 
+## 🟢 PHASE 2, WHAT LANDED (2026-12-04) — ranking, order, and a gate that was lying
+
+Three blocks of the delivery gap built, each measured before it was built, none
+needing a new computer.
+
+**RANKING — 77 of 305 (25%), the largest block.** `anyMoveFine` said "Several
+moves are equally good for your next move — Bg5, Nc3 or c3. Not every move is a
+big decision": true, and it leaves the student still having to pick, where he
+always picks ("Nf3 is more flexible than the other Alapin move"). `flexibleMove`
+already counted the good options a move keeps open and only ever compared ONE
+move against doing nothing; `mostFlexible` compares the candidates against each
+other. On the Italian after 8 moves: "Bg5, Nc3 and c3 are all sound here, and c3
+keeps the most open: after it you still have the d4 break, which Nc3 gives up."
+A tie keeps the honest line (`FLEX_RANK_MARGIN`). Two flaws found and fixed in
+the build: a CHECK among the candidates voided the whole ranking (the what-if
+board that hands the turn back is illegal while their king is in check), and the
+difference is not always a SQUARE — the first cut compared the minors' squares
+only, so wherever the board separated them on a pawn break or a castling right
+it fell back on "it commits to the least".
+
+**ORDER — 53 of 305 (17%), and 9 of those answered with a POPULARITY
+STATISTIC.** Measured by hand on five of those boards: `book-standing` was the
+ONLY theory fact we produced on three of them, so the statistic was the whole
+turn ("You play Nf6: it is the main move here — masters almost always play it"
+against his "the first step is a knight to f6, of course"). The move's JOB was
+computed the whole time — `aimOf` sits in `openingTheory.ts` — and spent only on
+deduping the ALTERNATIVES' aims: reason 5 of the five ("nothing reads it"), not
+a missing computer. The job now leads and the standing follows ("You play a6: it
+attacks their bishop on b5 — the main move here"). The share stays as the
+fallback where a move has no computable job. AND a share is the wrong SHAPE for a
+board with one move on it: after 1.e4 c5 2.Nf3 Nc6 3.Nc3 g6 4.g3, …Bg7 is 98% of
+89 master games with the field behind it at 2%, so it says there is really
+nothing else here (`FORCED_SHARE`/`FORCED_RUNNER`).
+
+**NAMING — 49 of 305 (16%), the pattern he names and we only describe.** Landed
+earlier the same day: one `patternNoun`/`patternClause` in the renderer, three
+private copies deleted. Found an enum split doing it (`patternWord` over
+TacticPatternType said "a piece trap" where the app says "a trapped piece").
+
+🔴 **AND THE CONTEXT GATE WAS REPORTING GREEN OVER SEVEN STALE MAPS.** I read
+`docs/surface-maps/services__flexibleMove.md` to learn what my change reached:
+"489 lines · 6 exports · 2 importers". The file is 620 lines with 8 exports and
+5 importers. `surface-map.mjs --verify` printed "24 changed surface file(s), all
+maps fresh" over it. Cause: `SURFACE_PATTERNS`, a hand-written prefix list, was
+answering two different questions — which files are REQUIRED to have a map (a
+judgement; a list is fine) and which EXISTING maps must be kept fresh (not a
+judgement at all). Anything mapped by explicit path fell out of verification for
+good. The predicate split and moved to a testable leaf
+(`scripts/ship-check-lib/surface-scope.mjs` + its test, which fails on the old
+one). `speedRunReads.ts` is mapped for the first time: 803 lines, 31 exports, 8
+importers, 8 tests, 3 audits — `moveInsight` reads it too, which a hand census
+would have missed.
+
+🔴 **AND `oneCoachUnlocked`'s WEAKNESSES CEILING WAS A SIZE COUNTER WEARING A
+RATCHET COSTUME.** Its own comment history is the evidence: 252 → 259 → 257,
+RAISED twice as read-only computers arrived, under a doc-comment claiming it
+"may only fall". It cannot fall when a correct new computer is added, because it
+counts how many computers honestly pose no question for the record to grade —
+a function of registry size. It fired on `maneuvers` (a read-only board computer
+with a reasoned `not`), and the only ways past were to raise it again or write a
+fake `wired`: a gate whose cheapest satisfaction is a lie. Measured on removal:
+304 computers, 46 wired, 258 unwired, and ZERO of the 258 carry a bare or
+placeholder reason (117 distinct reasons). The discipline it was meant to protect
+is holding; the number was measuring the registry. Replaced by the thing that
+matters, asserted per computer: an unwired record half must SAY WHY. `owed` stays
+the real ratchet at 0, and the count is reported, not asserted.
+
+**WHAT IS LEFT OF THE DELIVERY GAP** (the measured build order):
+missing-chain 54 (18%, fill the proof slot — 93% of facts carry no justification
+today), wrong-consequence 39 (13%), new-read 27 (9%), off-board 6 (2%), and the
+32 of naming not yet covered (12 opening-name, 10 square-role, 5 pawn-structure,
+4 manoeuvre, 1 other).
+
+**THREE REDS LEFT ON THE BRANCH, all pre-existing (each verified against a
+worktree at the pre-today base, identical failures and identical numbers):**
+- `humanVoice` lesson 20 marks vs ceiling 15, every one `square-repeat`. Reading
+  the full text found worse than style: one turn calls the f4 knight THEIRS
+  ("Count the attackers and defenders on their knight on f4") and YOURS ("so
+  that …e5 can hit your knight on f4"). A truth defect — task #17.
+- `marksSweep` 20 `unstated` marks (ceiling 0 on every surface): marks drawn for
+  squares no word of the turn names, across several producers. "Keep an eye on
+  the opponent's O-O" names no square at all, so every mark on that turn is
+  unstated. A real sweep, not one mark — narrowing `opponentIntent` to the
+  landing square alone was tried and reverted as a half-fix.
+- `chatAnswersEveryComputer` `intoTheirCamp: "why Re2?"`: the decider drops the
+  one computer whose subject IS the move, while the answer says six other
+  things, one of them nearly the same idea from another computer.
+- Three baselines to regenerate LAST, after the above: `decisionRows.baseline`
+  (4 games), `REVIEW_NARRATION_REV`, `WALKTHROUGH_GEN_REV`.
+
 ## 🔴🔴 PHASE 2 OF WO-DANYA-BENCH-01 — REACH IS DONE, DELIVERY IS THE JOB, AND 59% OF IT IS THE DECIDER (2026-12-04, David: "I want our game review to sound like his")
 
 **THE BENCH CANNOT SEE DELIVERY, AND SAYS SO.** The nine-game remeasure reads

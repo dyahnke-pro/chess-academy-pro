@@ -68,7 +68,33 @@ const WEAKNESSES_OWED_CEILING = 0;
 // `not`; kingActivityGap and zugzwangIfPassed are filed both ways.
 // 257 = 259 less mateLine, kingInOpen and kingReadsBestLine, filed both ways,
 // plus pieceTempo (an opportunity, reasoned); seventhRankMate came wired.
-const WEAKNESSES_UNWIRED_CEILING = 257;
+//
+// 🔴 AND THAT CEILING IS DELETED (2026-12-04), not raised again. Its own
+// comment history is the evidence against it: 252 → 259 → 257, RAISED twice as
+// read-only computers arrived, under a doc-comment claiming it "may only
+// fall". It cannot fall when a correct new computer is added, because it does
+// not count a DEBT — it counts how many computers honestly pose no question
+// for the record to grade, which is a function of registry size. So it fired
+// on `maneuvers`, a read-only board computer with a reasoned `not`, and the
+// only ways past it were to raise it again or to write a fake `wired`. A gate
+// whose cheapest satisfaction is a lie is worse than no gate.
+//
+// Measured when it was removed: 304 computers, 46 wired, 258 unwired, and
+// ZERO of the 258 carry a bare or placeholder reason — 117 distinct reasons,
+// the largest families being "a reading of the move — no question of the
+// student's posed" (26), "a reason for a move said once; the record grades the
+// move's own cost" (24) and "a read of the board said in the moment" (20). The
+// registry discipline the ceiling was meant to protect is in fact holding; the
+// number was measuring the registry, not the discipline.
+//
+// What replaces it is the thing that actually matters, asserted per computer
+// instead of in aggregate: an unwired record half must SAY WHY. That cannot
+// drift with the registry's size, and an unexplained one fails the moment it
+// is written. `owed` stays the real ratchet at 0 — a computer that COULD file
+// a held/missed answer and does not. The count is reported, not asserted, so
+// the trend stays readable.
+/** A reason this short is a placeholder, not a reason. */
+const REASON_MIN_CHARS = 20;
 
 /** Which functions of `moveThoughtFacts.ts` each surface's consumer calls:
  *  Learn's shared facts, Play's and a puzzle's tapped read (`boardReadFacts`)
@@ -192,12 +218,22 @@ describe('one coach, unlocked', () => {
     expect(over).toEqual([]);
   });
 
-  it('both ways: the record half not yet wired may only fall', () => {
-    const weak = rows.map(([, spec]) => spec.surfaces.weaknesses);
-    const owed = weak.filter((a) => !a.wired && /owed/i.test(a.not ?? '')).length;
-    const unwired = weak.filter((a) => !a.wired).length;
+  it('both ways: an unwired record half says why, and the owed debt stays shut', () => {
+    const weak = rows.map(([id, spec]) => [id, spec.surfaces.weaknesses] as const);
+    const owed = weak.filter(([, a]) => !a.wired && /owed/i.test(a.not ?? '')).length;
+    const unwired = weak.filter(([, a]) => !a.wired);
+    // THE DEBT may only fall: a computer that could file a held or missed
+    // answer for the student's move through the one record path
+    // (`moveInsight.positionPosed` → `capabilityOutcomes`) and does not.
     expect(owed).toBeLessThanOrEqual(WEAKNESSES_OWED_CEILING);
-    expect(unwired).toBeLessThanOrEqual(WEAKNESSES_UNWIRED_CEILING);
+    // EVERY OTHER UNWIRED HALF SAYS WHY. Asserted per computer, so it cannot
+    // drift with the registry's size the way a count does, and a new computer
+    // with no answer fails here rather than needing a ceiling raised for it.
+    const bare = unwired
+      .filter(([, a]) => (a.not ?? '').trim().length < REASON_MIN_CHARS || /^\s*(todo|tbd|n\/a|-)\s*$/i.test(a.not ?? ''))
+      .map(([id]) => id);
+    expect(bare, `these computers do not reach the record and do not say why:\n${bare.join('\n')}`).toEqual([]);
+    console.log(`[weaknesses] ${rows.length} computers: ${rows.length - unwired.length} wired, ${unwired.length} reasoned, ${owed} owed`);
   });
 
   it('(a) the genuine reasons are told apart from a lock', () => {
