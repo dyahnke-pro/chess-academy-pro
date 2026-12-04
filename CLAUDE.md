@@ -64,16 +64,30 @@ in Learn, Review, the lessons and chat:
    rather than annotated (the Lake Butler rule): written when a turn was a few
    sentences, it punished the deep dive Review is meant to be, and it fired 26
    times on the decision baseline with ZERO of them three in one sentence (21
-   of 26 spread over three sentences or more). MEASURED on 4,335 notes of the
-   voiced corpus — a person actually talking at a board: one square 3+ times is
-   4.0% of his short notes (median 29 words) but **55.4% of his 100+ word
-   ones**, and 4+ times is 31.7% of those; three in ONE sentence is 1.0% at any
-   length. So the budget scales with the turn — 2 under 60 words, 3 at 60, 4 at
-   100, 5 at 150 (his p90 each) — and three in one breath is robotic at any
-   length. A density was tried and is wrong for short text by construction: a
-   pair in a 29-word note is already 6.9 per 100 words, above any bar a long
-   turn could live with. `robotic-marks.mjs` `squareBudget`; the gate carries
-   the controls that stop the looser rule passing vacuously.
+   of 26 spread over three sentences or more). MEASURED ON HIS ACTUAL SPEECH —
+   273 raw transcripts, 2,145,230 words (David 2026-12-04: "Not our short hand
+   notes, but the YouTube video dump") — as the share of spans of N words
+   containing a square where he says one square k+ times:
+
+   | span | 2+ | 3+ | 4+ | 5+ | his p90 |
+   |---|---|---|---|---|---|
+   | 30w | 17.9% | 1.8% | 0.2% | 0.0% | **2** |
+   | 60w | 38.5% | 8.0% | 1.5% | 0.3% | **2** |
+   | 100w | 59.4% | 19.3% | 5.2% | 1.3% | **3** |
+   | 150w | 75.0% | 34.4% | 12.3% | 4.3% | **4** |
+
+   So repeating a square is ordinary (38.5% of his 60-word spans) and piling it
+   up is not (three inside 60 words is his top 8%). The budget is his p90 at
+   each length — 2 under 100 words, 3 at 100, 4 at 150 — and three in ONE
+   sentence stays robotic at any length (1.0% of the corpus notes). A turn is
+   about ONE board where a span of speech may straddle two, so the bar is
+   generous by construction. 🔴 A FIRST PASS USED THE DISTILLED NOTES instead
+   of his speech and came out one mention too generous at every length (3 / 4 /
+   5); those numbers are deleted, not annotated. A DENSITY was tried before
+   that and is wrong for short text by construction: a pair in a 29-word note
+   is already 6.9 per 100 words, above any bar a long turn could live with.
+   `robotic-marks.mjs` `squareBudget`; the gate carries the controls that stop
+   the looser rule passing vacuously.
 4. **One idea a sentence.** No dash chains, no semicolons read aloud, no
    45-word sentences; a long move line is said as its key moves, never a
    score sheet of "you play …, they answer …".

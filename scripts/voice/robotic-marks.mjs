@@ -46,32 +46,37 @@ export function roboticMarks(raw) {
   // and ZERO were three mentions in one sentence; 21 of 26 spread them over
   // three sentences or more.
   //
-  // MEASURED against a person actually talking at a board — 4,335 notes of the
-  // voiced corpus with a square and 15+ words:
+  // MEASURED ON HIS ACTUAL SPEECH — 273 raw transcripts, 2,145,230 words
+  // (David 2026-12-04: "Not our short hand notes, but the YouTube video
+  // dump"). A first pass used the DISTILLED notes instead and read one mention
+  // too generous at every length; those numbers are deleted, not annotated.
+  // The share of spans of N words (containing any square) where he says one
+  // square k+ times, and his p90:
   //
-  //                      his short notes   60+ words   100+ words
-  //   one square 3+×          4.0%           28.4%        55.4%
-  //   one square 4+×          1.3%           12.3%        31.7%
-  //   3+ in ONE sentence       —               —           1.0%
+  //   span      2+      3+      4+      5+     p90
+  //    30w    17.9%    1.8%    0.2%    0.0%     2
+  //    60w    38.5%    8.0%    1.5%    0.3%     2
+  //   100w    59.4%   19.3%    5.2%    1.3%     3
+  //   150w    75.0%   34.4%   12.3%    4.3%     4
   //
-  // So in a turn as long as ours a MAJORITY of his notes name one square three
-  // times or more. What he almost never does is cram it into one breath.
+  // So repeating a square is normal (38.5% of his 60-word spans) and piling it
+  // up is not: three mentions inside 60 words is the top 8% of how he talks,
+  // and three inside 100 words is ordinary. The budget is his p90 at each
+  // length. A turn is about ONE board where a span of speech may straddle two,
+  // so if anything this UNDER-counts him — the bar is generous by construction.
   //
   // THE RULE IS A LENGTH-SCALED COUNT, NOT A DENSITY. A density was tried
   // first and is wrong for short text by construction: a pair in a 29-word
-  // note (his median) is already 6.9/100w, so HALF his notes sit above any bar
-  // a long turn could live with. A count read off the table above, at about his
-  // p90 for each length, says the same thing without that artefact — plus the
-  // one-sentence case as an absolute.
+  // note is already 6.9/100w, so most short turns sit above any bar a long
+  // turn could live with.
   //
   // NB these counts cannot tell a square NAME from a pawn move's SAN ("e5 is a
   // pawn break" / "your pawn on e5"), and neither can a listener — both are
   // "e5" out loud, so counting them together is right.
-  const SQUARE_IN_ONE_SENTENCE = 3;  // he does this in 1.0% of notes, at any length
+  const SQUARE_IN_ONE_SENTENCE = 3;  // 1.0% of the corpus notes, at any length
   /** How many times a person naming this square would name it, by turn length
-   *  (his p90: 3+ is 4% of his short notes, 4+ is 12% of his 60+ word ones,
-   *  5+ is 14% of his 100+ word ones). */
-  const squareBudget = (words) => (words >= 150 ? 5 : words >= 100 ? 4 : words >= 60 ? 3 : 2);
+   *  — his p90 over 2.1M words of real speech (table above). */
+  const squareBudget = (words) => (words >= 150 ? 4 : words >= 100 ? 3 : 2);
   const squares = text.match(/\b[a-h][1-8]\b/g) ?? [];
   const counts = {};
   for (const sq of squares) counts[sq] = (counts[sq] ?? 0) + 1;

@@ -42,30 +42,44 @@ describe('the robotic patterns only fall', () => {
   });
 
   /** 🔴 A SQUARE IS NAMED AS OFTEN AS A PERSON NAMES IT (David 2026-12-04:
-   *  "Mirror how ppl talk"). The old rule was a flat "three times in one
-   *  line", and it fired 26 times on the baseline — ZERO of them three in one
-   *  sentence, 21 of 26 spread over three sentences or more. Measured on 4,335
-   *  notes of the voiced corpus, a MAJORITY (55.4%) of his 100+ word notes name
-   *  one square three times or more, while only 1.0% put three in one sentence.
-   *  So the budget scales with the turn and the one-sentence case is absolute.
+   *  "Mirror how ppl talk" → "Not our short hand notes, but the YouTube video
+   *  dump"). The old rule was a flat "three times in one line" and it fired 26
+   *  times on the baseline — ZERO of them three in one sentence, 21 of 26
+   *  spread over three sentences or more.
+   *
+   *  The budget is his p90 over 2,145,230 words of his ACTUAL SPEECH (273 raw
+   *  transcripts), not the distilled notes — a first pass used the notes and
+   *  came out one mention too generous at every length. In his real speech a
+   *  repeat is ordinary (38.5% of his 60-word spans say one square twice) and
+   *  piling up is not (three inside 60 words is his top 8%). Table in
+   *  `robotic-marks.mjs`.
    *
    *  These controls are what stop a looser rule passing vacuously: the short
-   *  turn it was written for is still caught, the deep dive is not, and the
-   *  crammed sentence is caught at any length. */
+   *  turn rule 3 was written for is still caught, the long deep dive is not,
+   *  and the crammed sentence is caught at any length. */
   it('the square budget is his, and still catches what rule 3 was written for', () => {
     const marks = (t: string): string[] => roboticMarks(t).map((m) => m.mark);
-    // SHORT turn, three mentions — 4% of his short notes: still robotic.
+    // SHORT turn, three mentions — his top 2% at 30 words: still robotic.
     expect(marks('You play Nbd2 — it prepares e4: after it your pawn comes to e4, and e4 holds there.')).toContain('square-repeat');
-    // A PAIR in a short turn — 21.8% of his notes: how people talk.
+    // A PAIR in a short turn — 17.9% of his 30-word spans: how people talk.
     expect(marks('You play Nbd2 — it prepares e4, where your pawn can hold.')).not.toContain('square-repeat');
-    // A DEEP DIVE whose subject is one square — 55.4% of his 100+ word notes.
+    // A LONG deep dive naming its subject three times — 19.3% of his 100-word
+    // spans, so ordinary at this length and silent here.
     const deep = `Nxc5 is the obvious try, but …Nd4 is the answer. Then their queen pins your knight against your queen. `
+      + `If your knight moves, your queen is open to theirs, and the whole position gets a lot harder to hold. `
       + `Count the attackers and defenders on their bishop on c5: two attack it and nothing guards it, so it falls. `
-      + `Their taking on c5 released the tension too early, and you take back with the knight. `
-      + `Their bishop reaches c5 because your b-pawn has not moved: on b4 it would cover that square, and the direct way works now.`;
-    expect(deep.split(/\s+/).length).toBeGreaterThanOrEqual(60);
+      + `Their taking on c5 released the tension too early, and you take back with the knight, which frees your queen. `
+      + `Their bishop reached c5 by way of e7, and the direct way works now that the defender has gone for good.`;
+    expect(deep.split(/\s+/).length).toBeGreaterThanOrEqual(100);
+    expect((deep.match(/\bc5\b/g) ?? []).length).toBe(3);
     expect(marks(deep)).not.toContain('square-repeat');
-    // THREE IN ONE BREATH — 1.0% of his notes, robotic at any length.
+    // THE SAME THREE INSIDE SIXTY WORDS — his top 8%: robotic.
+    const tight = `Count the attackers and defenders on their bishop on c5: two attack it and nothing guards it, so it falls. `
+      + `Their taking on c5 released the tension too early, and you take back with the knight. `
+      + `Their bishop reaches c5 by way of e7.`;
+    expect(tight.split(/\s+/).length).toBeLessThan(100);
+    expect(marks(tight)).toContain('square-repeat');
+    // THREE IN ONE BREATH — 1.0% of the corpus notes, robotic at any length.
     expect(marks(`${deep} Their bishop on c5 is loose on c5, and c5 is the target.`)).toContain('square-repeat');
   });
 
