@@ -73,6 +73,9 @@ import { TEACHING_MOVES } from './teachingMoves';
 import { classifyPhase } from './gamePhaseService';
 import { facetLines } from '../test/reviewFacetLines';
 import { writerFor } from './writerRegister';
+// THE ONE IDEA VOCABULARY (2026-12-04): his kinds and ours are named in one
+// place, so a second measurement cannot score against a different enum.
+import { type Kind, type Idea, LEXICON, ALL_KINDS, TARGETED, IDEA_AS_KINDS, covers, distinctIdeas } from './danyaIdeaKinds';
 
 // ── the corpus and the cached reads ─────────────────────────────────────────
 
@@ -265,53 +268,6 @@ function costCp(p: Position): number | null {
 
 // ── the one tagger ──────────────────────────────────────────────────────────
 
-type Kind =
-  | 'develop' | 'castle' | 'center' | 'space' | 'break' | 'attack' | 'defend' | 'pin' | 'fork' | 'skewer'
-  | 'discovered' | 'trade' | 'capture' | 'prevent' | 'prepare' | 'tempo' | 'king-safety' | 'weakness'
-  | 'structure' | 'outpost' | 'file' | 'diagonal' | 'activity' | 'plan' | 'alternative' | 'order'
-  | 'line' | 'habit' | 'theory' | 'mate' | 'material' | 'endgame' | 'trap' | 'rescue';
-
-const LEXICON: Record<Kind, RegExp> = {
-  develop: /\b(develop(s|ed|ing|ment)?|bring(s|ing)? (out|into play)|fianchett\w*|open(s|ing)? (the|a) (diagonal|line|way) for (the|your|their|its) (\w+ )?(bishop|queen|rook))\b/,
-  castle: /\b(castl(e|es|ed|ing)|o-o)\b/,
-  center: /\b(cent(re|er|ral|res|ers))\b/,
-  space: /\b(space|clamp|gain(s|ing)? ground|cramp(s|ed)?)\b/,
-  break: /\b(break|break(s|ing)? up|base of the (pawn )?chain|strike(s|ing)? at|undermin\w*|lever)\b/,
-  attack: /\b(attack(s|ing|ed)?|attackers?|kick(s|ed|ing)?|trains? on|in(to)? the attack|hit(s|ting)?|pressure|eye(s|ing)?|target(s|ing)?|threat\w*|go(es)? after|aim(s|ed|ing)? at|pil(e|es|ed|ing) (up )?(on|onto)|lean(s|ing)? on|bear(s|ing)? down|put(s|ting)? the question to)\b/,
-  defend: /\b(defen(d|ds|ded|ding|ce|se|der)|protect\w*|guard\w*|support\w*|shield\w*|cover(s|ed|ing)?)\b/,
-  pin: /\b(pin(s|ned|ning)?)\b/,
-  fork: /\bfork\w*/,
-  skewer: /\bskewer\w*/,
-  discovered: /\bdiscover\w*/,
-  trade: /\b(trad(e|es|ed|ing)|exchang\w*|swap\w*)\b/,
-  capture: /\b(captur\w*|take(s)? (back|on)|recaptur\w*|win(s|ning)? (a|the) (pawn|piece|knight|bishop|rook|queen|exchange)|grab\w*(?! the [a-h][1-8]-square))\b/,
-  prevent: /\b((refus\w*|not|never|without|won't|doesn't|does not) (to )?(walk\w* into|allow\w*)|avoiding|keep(s|ing)? \w+ (\w+ )?from|can no longer|prevent\w*|stop(s|ping)?|deny|denies|denying|take(s)? away|keep(s|ing)? \w+ (\w+ )?(off|out)|prophyla\w*|rule(s)? out|so that \w+ (can't|cannot)|restrain\w*|restrict\w*|blockad\w*)\b/,
-  prepare: /\b(prepar\w*|make(s)? room|clear(s|ing)? the way|open(s|ing)? the way|ready to|so that|in order to|paving|set(s|ting)? up|invit(e|es|ing))\b/,
-  tempo: /\b(tempo|tempi|kick(s|ing)?|chase(s|d)?|gain(s|ing)? (a )?time|put(s|ting)? the question to)\b/,
-  'king-safety': /\b(tuck\w* (\w+ )?king|king\w* tucks?|king (\w+ )?(to )?safe(ty|ly)|king safety|safe king|exposed|luft|shelter|escape square|attack(ing)? the king|king('s)? (is )?(safe|exposed|stuck))\b/,
-  weakness: /\b(concede(s|d)? (the|a) [\w-]+|gives? up control|weak(ness|nesses|en|ens|ened|ening)?|isolat\w*|doubled|backward|hole(s)?)\b/,
-  structure: /\b(pawn structure|pawn chain|structure|chain)\b/,
-  outpost: /\boutpost\w*/,
-  file: /\b(open file|half-open|semi-open|[a-h]-file|the file)\b/,
-  diagonal: /\b(diagonal\w*|fianchett\w*)/,
-  activity: /\b(on the rim|stranded|misplaced|swing(s|ing)?|activ(e|ity|ate|ates|ating)|improv(e|es|ing)|rerout\w*|manoeuv\w*|maneuv\w*|redeploy\w*|worst piece|head(s|ing)? (for|to|toward)|on (its|the) way to|by way of|transit|send(s|ing)? the (knight|bishop|rook|queen|king) (on )?to|then (the )?(knight|bishop|rook|queen|king) (to|on to|goes|heads|comes))\b/,
-  plan: /\b(plan(s)?|the idea|idea is|aim(s|ing)?|goal|want(s)? to|looking to|intend\w*)\b/,
-  alternative: /\b(instead|rather than|would be|too (passive|slow|early|risky|committal)|the problem with|doesn't work|does not work|fails?|failed|why not|not good|wrong)\b/,
-  order: /\b(first(?! time)|before|not yet|move order|only then|after that|premature|too early|wait(s)?)\b/,
-  line: /\bif\b[^.]{0,120}(\bthen\b|,)/,
-  habit: /\b((?<!almost )always|whenever|never|rule of thumb|principle|remember|habit|ask yourself|get used to|in general|typical(ly)?)\b/,
-  theory: /\b(transpos\w*|masters (also |almost always |usually |rarely |mostly )?(play|answer)\w*|main ?line|theory|theoretical|book|popular|most common|the masters|classical|standard|mainstream|rarely played|seldom played|(main|usual|normal) move|master (play|games?|practice)|(better|superior|good|poor|bad) record|top[- ]level|grandmasters?)\b/,
-  mate: /\b(mate|checkmate|mating)\b/,
-  material: /\b(material|pawn up|piece up|up a (pawn|piece)|down a (pawn|piece)|extra pawn|exchange up|sacrific\w*|gambit\w*|for the pawn|a pawn down|pawn for|win(s|ning)? (a|the|two) (pawn|piece|knight|bishop|rook|queen|exchange)s?|win(s|ning)? (it|\w+) back|regain\w*|free (pawn|piece))\b/,
-  endgame: /\b(endgame|ending|promot\w*|passed pawn|passer|opposition|queening)\b/,
-  trap: /\btrap(s|ped|ping)?\b/,
-  // A RESCUE (Build 5): his "retreats", "steps away", "saves the …" had no kind
-  // at all (382 notes), so neither his rescues nor the coach's were seen.
-  rescue: /\b(scurr\w*|(goes|comes|falls|heads|retreats?) back|retreat\w*|step(s|ping)? (back|away|out of)|drops? back|goes back|out of (the )?(attack|danger|reach|check)|get(s|ting)? (\w+ )?(\w+ )?out of|escap\w*|sav(e|es|ed|ing) (the|your|their|its|a))\b/,
-};
-const ALL_KINDS = Object.keys(LEXICON) as Kind[];
-/** Kinds whose point is a TARGET: the coach must name the same square. */
-const TARGETED: ReadonlySet<Kind> = new Set<Kind>(['break', 'attack', 'defend', 'pin', 'fork', 'skewer', 'discovered', 'capture', 'prevent', 'outpost', 'file', 'diagonal', 'weakness']);
 /** Danya's five steps, plus the kinds that support them. */
 const STEP_OF: Record<Kind, 'changed' | 'choices' | 'notYet' | 'line' | 'habit' | 'plan' | 'theory'> = {
   develop: 'changed', castle: 'changed', center: 'changed', space: 'changed', break: 'changed', attack: 'changed',
@@ -341,22 +297,7 @@ const STEP_OF: Record<Kind, 'changed' | 'choices' | 'notYet' | 'line' | 'habit' 
  *  two stay in the report as the brackets around it. */
 const GAME_CREDITED: ReadonlySet<string> = new Set(['theory', 'habit']);
 
-interface Idea { kind: Kind; squares: ReadonlySet<string> }
 
-/** The composer's structured idea, in the tagger's kinds — so a fact can be
- *  scored by the idea its producer SAID it states, never by reading its words. */
-const IDEA_AS_KINDS: Record<IdeaKind, Kind[]> = {
-  mate: ['mate'], 'win-material': ['capture', 'material'], trade: ['trade'], recapture: ['capture', 'trade'],
-  rescue: ['defend', 'rescue'], guard: ['defend'], threat: ['attack'], pressure: ['attack'], tactic: ['fork', 'pin', 'skewer', 'discovered', 'attack'],
-  check: ['attack'], prevent: ['prevent'], prepare: ['prepare'], unpin: ['pin'], develop: ['develop'], castle: ['castle'],
-  'king-safety': ['king-safety', 'castle'], 'attack-king': ['king-safety', 'attack'], center: ['center', 'break'], space: ['space'],
-  outpost: ['outpost'], file: ['file'], diagonal: ['diagonal'], 'passed-pawn': ['endgame'], promote: ['endgame'],
-  weakness: ['weakness', 'structure'], tempo: ['tempo'], 'king-activity': ['endgame', 'activity'], route: ['activity', 'plan'],
-  'set-up': ['prepare', 'line', 'attack'], choice: ['alternative'], order: ['order'], plan: ['plan'], eval: ['material'],
-  // Opening theory, calculated: the main move, the other tries, the reply, the score.
-  theory: ['theory', 'alternative'],
-  structure: ['structure', 'plan'],
-};
 const SQUARE = /\b[a-h][1-8]\b/g;
 function sentencesOf(text: string): string[] {
   return text.replace(/\s+/g, ' ').split(/(?<=[.!?])\s+(?=[A-Z…"“])/).map((s) => s.trim()).filter(Boolean);
@@ -404,20 +345,6 @@ function ideasOf(text: string, moveTo: string): Idea[] {
 }
 /** Danya's ideas, each counted once a note: a general kind once, a targeted
  *  kind once per square set. */
-function distinctIdeas(ideas: readonly Idea[]): Idea[] {
-  const seen = new Set<string>();
-  const out: Idea[] = [];
-  for (const i of ideas) {
-    const key = TARGETED.has(i.kind) ? `${i.kind}:${[...i.squares].sort().join(',')}` : i.kind;
-    if (seen.has(key)) continue;
-    seen.add(key);
-    out.push(i);
-  }
-  return out;
-}
-function covers(coach: readonly Idea[], d: Idea): boolean {
-  return coach.some((c) => c.kind === d.kind && (!TARGETED.has(d.kind) || [...d.squares].some((s) => c.squares.has(s))));
-}
 function words(text: string): number { return text.trim() ? text.trim().split(/\s+/).length : 0; }
 
 // ── the sources: each returns what it would say on this position ───────────
