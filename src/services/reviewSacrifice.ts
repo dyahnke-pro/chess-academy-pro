@@ -111,9 +111,33 @@ export function sacrificeCompensation(
  * open-file scan), reusable by the sacrifice compensation and a standalone beat.
  */
 export function enemyKingStuckInCenter(fen: string, moverColorWB: 'w' | 'b'): boolean {
+  return enemyKingCentreRead(fen, moverColorWB) !== null;
+}
+
+/** WHAT THE KING IN THE CENTRE IS WORTH SAYING (2026-12-04): the same read,
+ *  with the three things the sentence needs to carry its own point — the
+ *  king's square, WHICH central file is open, whether that file is the king's
+ *  own, and whether their castling rights are gone for good (so there is no
+ *  shelter left to run to). The bare conclusion was 16 of the 16 facts this
+ *  computer produced over the masterclass lines and the largest block of
+ *  genuinely whyless teaching in the pool: "Their king is stuck in the centre
+ *  with a central file open on it" named no file, no square and no
+ *  consequence — and claimed the file was ON the king when the king can sit on
+ *  c1 with the e-file open. Every field is read off the board. */
+export interface KingCentreRead {
+  kingSquare: string;
+  /** The open central files (d/e), in order. */
+  files: string[];
+  /** True when one of them is the king's OWN file. */
+  onKingFile: boolean;
+  /** True when the FEN grants them no castling rights at all. */
+  castlingGone: boolean;
+}
+
+export function enemyKingCentreRead(fen: string, moverColorWB: 'w' | 'b'): KingCentreRead | null {
   const enemy: 'w' | 'b' = moverColorWB === 'w' ? 'b' : 'w';
   let board: Chess;
-  try { board = new Chess(fen); } catch { return false; }
+  try { board = new Chess(fen); } catch { return null; }
   const fullmove = Number(fen.split(' ')[5] ?? '0');
   const kingSq = findKing(board, enemy);
   // A king CASTLED LONG sits on c1/c8 with its rook beside it on d1/d8 — it
@@ -136,13 +160,16 @@ export function enemyKingStuckInCenter(fen: string, moverColorWB: 'w' | 'b'): bo
   // safety, before the student moves at all (review of chesscom-1040709576,
   // 2026-10-13: "attack their king stuck on e1" was said at 13…Qxd4 and died
   // at 14.O-O — the plan was announced to a king that castled next).
-  if (board.turn() === enemy && board.moves().some((m) => m.startsWith('O-O'))) return false;
-  let openCentral = false;
+  if (board.turn() === enemy && board.moves().some((m) => m.startsWith('O-O'))) return null;
+  let files: string[] = [];
   try {
     const s = describeStructure(fen);
-    openCentral = !!s && (s.pawns.openFiles.includes('d') || s.pawns.openFiles.includes('e'));
-  } catch { openCentral = false; }
-  return fullmove >= 8 && central && openCentral;
+    files = s ? ['d', 'e'].filter((f) => s.pawns.openFiles.includes(f)) : [];
+  } catch { files = []; }
+  if (!(fullmove >= 8 && central && files.length > 0) || kingSq === null) return null;
+  const rights = fen.split(' ')[2] ?? '-';
+  const theirs = enemy === 'w' ? /[KQ]/ : /[kq]/;
+  return { kingSquare: kingSq, files, onKingFile: files.includes(kingSq[0]), castlingGone: !theirs.test(rights) };
 }
 
 const PIECE_NOUN: Record<string, string> = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };

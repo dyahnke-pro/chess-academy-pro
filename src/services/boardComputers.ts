@@ -145,7 +145,7 @@ import { threatPurpose } from './threatPurpose';
 import { temptingCaptureRead, attackerDefenderCount, countSaid, royalDefenderTarget, rookOnSeventh, badEnemyBishop } from './reviewTeachingPoints';
 import { nameEndgamePhase } from './reviewMoveTeaching';
 import { passedPawnPush, findTrappedPiece } from './reviewTeachingPoints';
-import { enemyKingStuckInCenter, sacrificeCompensation, describeSacBreaksKingShield } from './reviewSacrifice';
+import { enemyKingStuckInCenter, enemyKingCentreRead, sacrificeCompensation, describeSacBreaksKingShield } from './reviewSacrifice';
 import { findMinorityAttack, findColorComplexWeakness, findXrays, findKnightReroute, findRookLift, findFianchetto, findBlockades } from './positionReadingService';
 import { planRaceClause, planRaceProof, pawnSquareTaken, pawnSquareRaceProof } from './planRace';
 import { pieceWish } from './pieceWish';
@@ -5670,9 +5670,21 @@ export const BOARD_COMPUTERS = {
   },
   kingInCentre: {
     read: ({ fen, student }, fact) => safe(() => {
-      if (!enemyKingStuckInCenter(fen, student)) return null;
-      const text = 'Their king is stuck in the centre with a central file open on it.';
-      return fact({ key: `king-centre:${fen.split(' ')[0]}`, claims: ['king-centre'], text, proof: NO_PROOF.description, squares: [], stakes: null,
+      // THE POINT, NOT THE PICTURE (2026-12-04): this fact fired 16 times over
+      // the masterclass lines and carried no reason any of them — the largest
+      // block of genuinely whyless teaching in the pool. The read names the
+      // square, the open file and whether castling is gone, so the sentence
+      // says what the file DOES and why the king cannot leave.
+      const r = enemyKingCentreRead(fen, student);
+      if (!r) return null;
+      const file = r.onKingFile ? r.kingSquare[0] : r.files[0];
+      const text = [
+        r.onKingFile
+          ? `Their king is stuck on ${r.kingSquare} with the ${file}-file open right underneath it — a rook or queen on that file attacks the king down an empty line.`
+          : `Their king is stuck in the centre on ${r.kingSquare}, and the ${file}-file beside it is already open — that file is the road your heavy pieces take to get at it.`,
+        r.castlingGone ? 'And they gave up castling, so there is no shelter left to run to.' : 'Hit it before they get castled.',
+      ].join(' ');
+      return fact({ key: `king-centre:${fen.split(' ')[0]}`, claims: ['king-centre'], text, proof: NO_PROOF.stated, squares: [r.kingSquare], stakes: null,
         seat: 'student', namesStudentMove: false, thread: LOCAL_THREAD, fen });
     }),
     computer: 'enemyKingStuckInCenter',

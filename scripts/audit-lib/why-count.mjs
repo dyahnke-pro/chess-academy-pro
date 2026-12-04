@@ -4,7 +4,7 @@
 // description. One reader for every walk, so Learn, Review and Play are
 // measured the same way.
 const WHY = new RegExp([
-  String.raw`\bbecause\b`, String.raw`\bso (?:that|it|the|your|their|you|they)\b`, String.raw`\bsince\b`,
+  String.raw`\bbecause\b`, String.raw`\bso (?:that|it|there|the|your|their|you|they)\b`, String.raw`\bsince\b`,
   String.raw`\bwhich (?:means|lets|leaves|keeps|stops|wins|costs|gives|takes|opens|blocks)\b`,
   String.raw`\bthat'?s why\b`, String.raw`\bthe point\b`, String.raw`\bthe idea\b`,
   String.raw`\bit (?:let|lets|would|will|wins|costs|leaves|keeps|stops|gives|takes|opens|blocks|hits|attacks|threatens)\b`,
@@ -78,6 +78,45 @@ const WHY = new RegExp([
   String.raw`\bopens the [a-h]-file for (?:the|your|their) \w+`, String.raw`\bcould be taken\b`, String.raw`\b(?:loses|lose) material\b`,
   String.raw`\bsteps? out of the attack\b`,
   String.raw`\blines up an x-ray at (?:your|their) \w+`, String.raw`\bno (?:enemy )?pawn(?: of (?:theirs|yours))? can ever challenge\b`,
+  // 🔴 THE COUNTER'S OWN BLIND SPOTS, MEASURED (2026-12-04). Over the 16
+  // masterclass main lines the fact pool produced 3,127 facts, 1,079 with no
+  // separate proof, and the counter called 464 of those whyless. Reading all
+  // 83 distinct sentences: 448 of the 464 STATE their reason and the counter
+  // missed it — the sentence was right and the instrument was wrong, which is
+  // the most expensive kind of miss, because it reads as the coach being
+  // silent and sends the next session rewriting teaching that already works.
+  // Only 16 were genuinely bare (`kingInCentre`, fixed at its producer).
+  //
+  // The proof the gap is a BUG and not a judgement: `whyCount.test.ts` has
+  // asserted "a piece at home cannot join the fight" is a why since
+  // 2026-10-15, and the app says "can't" — the same sentence, failing on an
+  // apostrophe. Every pattern below still requires the consequence to NAME
+  // what it acts on, and each one ships with the bare form of its own wording
+  // in DESCRIPTIONS_NOT_WHY, so none of them can become a wording reward.
+  //
+  // A PURPOSE THAT NAMES ITS TARGET: "break with c4 to hit their pawn on b5"
+  // (the plan computer's own form — `to (?:stop|keep|…)` above lists neither
+  // `hit` nor an object).
+  String.raw`\bto (?:hit|trade|chase|kick|undermine|challenge|plug|reach|take) (?:your|their|the|its) \w+`,
+  String.raw`\bno pawn of its own in the way\b`,
+  // A CONDITION AND ITS CONSEQUENCE, with a noun as the subject: "once their
+  // knight moves, the bishop is pinned", "move the knight and the knight is
+  // pinned" (`detectLatentDanger`, 15 of 15 — the existing `once (?:it|they|
+  // you)` only took a pronoun).
+  String.raw`\bonce (?:the|your|their) \w+ (?:moves|steps|goes|leaves|lands)\b`,
+  String.raw`\bmove the \w+ and the \w+ is (?:pinned|lost|trapped|taken|loose)\b`,
+  // WHAT A PUSH, A TRADE OR A MOVE COSTS: "every push leaves a hole beside
+  // it", "move it or trade it and both come loose", "one defender is one
+  // capture away from losing it", "only weakens it" (the habit and depth
+  // clauses — 113 facts between them).
+  String.raw`\bleaves a hole\b`, String.raw`\bcomes? loose\b`, String.raw`\bone capture away from\b`, String.raw`\bonly weakens\b`,
+  String.raw`\b(?:cannot|can'?t) join the fight\b`,
+  // WHAT A PIECE CANNOT DO, AND WHAT IT GIVES AWAY: "with almost nowhere to
+  // go", "give the checking piece away", "shuts in their own bishop on e7",
+  // "gives up castling", "squares the other can never contest".
+  String.raw`\bnowhere to go\b`, String.raw`\bgives? (?:the|its|their|your) \w+(?: \w+)? away\b`,
+  String.raw`\bshuts in (?:your|their|its) own \w+`, String.raw`\bgives? up castling\b`,
+  String.raw`\bcan never (?:contest|be (?:won|traded|contested))\b`,
 ].join('|'), 'i');
 
 /** NOT TEACHING — greetings, the game's setup, whose move it is, the game

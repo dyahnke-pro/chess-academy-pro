@@ -60,6 +60,26 @@ const EFFECT_WHYS = [
   'Good defence. Your knight steps out of the attack.',
   'Your king to b8 let them play rook to h3, which lines up an x-ray at your rook on h8.',
   'Their b4 makes a5 an outpost for the bishop — no enemy pawn can ever challenge it.',
+  // THE COUNTER'S OWN BLIND SPOTS (2026-12-04): 448 of the 464 facts the
+  // counter called whyless over the 16 masterclass main lines said their
+  // reason in one of these forms. Each names what it acts on; the bare form of
+  // each is in DESCRIPTIONS_NOT_WHY below.
+  'The plan from here: break with c4 to hit their pawn on b5.',
+  'Bring your rook on e1 to d2, on the d-file, with no pawn of its own in the way.',
+  'Both kings are on the kingside, so there is no pawn race.',
+  'Pushing the pawns in front of your own king only weakens it.',
+  'You still have two minor pieces at home. Bring them out before anything else: a piece at home can\'t join the fight.',
+  'They keep pushing the pawns in front of their own king — two so far, and every push leaves a hole beside it.',
+  'Your queen on e2 is the glue — it alone holds b5 and d2. Move it or trade it and both come loose.',
+  'Give your knight on f6 a second guard — one defender is one capture away from losing it.',
+  'Overprotect it: a second guard means it can never be traded off cheaply.',
+  'Your queen looks through their knight on c3 at their bishop and their king behind it — once their knight moves, the bishop is pinned.',
+  'Their bishop looks through your knight on f3 at your queen behind it — move the knight and the knight is pinned.',
+  'Their bishop on e3 is a bad piece — hemmed in behind its own pawns, with almost nowhere to go.',
+  'Both of their checks give the checking piece away, while you still have Qa5+.',
+  'Their …d6 shuts in their own bishop on e7 — the pawn now sits on its colour.',
+  'Their Kxf1 gives up castling — the king has to find safety by hand now.',
+  'Each bishop rules squares the other can never contest.',
 ];
 
 /** NEGATIVE CONTROL: descriptions with no reason. If the counter ever counts
@@ -90,6 +110,23 @@ const DESCRIPTIONS_NOT_WHY = [
   'You give check.',
   'Your rooks are on the back rank.',
   'Their rook goes to a2.',
+  // The bare forms of the 2026-12-04 wordings stay descriptions — each new
+  // pattern needs its object or its consequence named, so the stripped
+  // sentence it came from must still read as a description.
+  'Break with c4.',
+  'Your rook on e1 goes to d2, on the d-file.',
+  'Both kings are on the kingside.',
+  'You push the pawns in front of your own king.',
+  'You still have two minor pieces at home.',
+  'Your queen on e2 holds b5 and d2.',
+  'Your knight on f6 has one defender.',
+  'Their knight on c3 moves.',
+  'Their bishop looks through your knight on f3 at your queen behind it.',
+  'Their bishop on e3 is hemmed in behind its own pawns.',
+  'They have two checks, and you have Qa5+.',
+  'Their …d6 puts a pawn on its own colour.',
+  'Their Kxf1 moves the king off e1.',
+  'The bishops are on opposite colours.',
 ];
 
 describe('the why-counter (David 2026-10-14: consequence wordings count when they name what they act on)', () => {
