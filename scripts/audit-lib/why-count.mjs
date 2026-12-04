@@ -130,6 +130,45 @@ const WHY = new RegExp([
   String.raw`\bwhere it'?s a (?:target|weakness|liability)\b`,
   String.raw`\bmakes (?:it|them|your \w+|their \w+) (?:weaker|stronger|worse|better)\b`,
   String.raw`\bpushes from (?:queening|promotion)\b`,
+  // 🔴 THE REVIEW WALK'S OWN FORMS (2026-12-04, the second half of the same
+  // measurement: 162 kept facts on the Carlsen–Caruana walk, 52 the counter
+  // called whyless, and reading every one of them most were these). Each
+  // names what it acts on; the bare form of each is a negative control.
+  //
+  // THE GERUND of a consequence already listed — "taking b4 away from your
+  // pieces", "hitting your pawn on c3" beside "takes … away", "hits …".
+  String.raw`\b(?:taking|hitting|leaving|giving|costing|freezing|plugging) (?:your|their|the|its|them|you) ?[\w-]*`,
+  // WHAT A PIECE IS WORTH, IN SQUARES: "it has one square to go to", "it is
+  // stuck on the rim", "reaches only four squares, against eight in the
+  // centre", "a knight is worth the squares it reaches".
+  String.raw`\bhas (?:one|two|three|only \w+) squares? to go to\b`, String.raw`\bstuck on the rim\b`,
+  String.raw`\breaches only \w+ squares?\b`, String.raw`\bworth the squares it reaches\b`,
+  // WHAT STANDS IN THE WAY, AND WHAT GUARDS WHAT: "the bishop on c8 and the
+  // queen on e8 stand between them", "each one guards the other", "the only
+  // piece guarding the pawn on e5".
+  String.raw`\bstands? between\b`, String.raw`\beach one guards the other\b`,
+  String.raw`\bthe only piece (?:guarding|defending|holding)\b`,
+  // THE CONTRAST THAT IS THE REASON: "where h3 would have kept it defended",
+  // "Be4 keeps it open", "and this move serves none of it. Be4 does".
+  String.raw`\bwhere [\w.…]+ would have (?:kept|left|held|saved)\b`, String.raw`\bserves none of it\b`,
+  String.raw`\bkeeps it (?:open|closed|defended|guarded)\b`,
+  // WHAT A MOVE CLEARS OR FREES, and the rule a stock phrase carries:
+  // "Now it is out of the way, and the pawn is safe there", "a king left in
+  // the middle gets caught", "space is a slow, real edge", "a knight on the
+  // rim is dim", "grabs space".
+  String.raw`\bout of the way\b`, String.raw`\bgets caught the moment\b`, String.raw`\bis a slow, real edge\b`,
+  String.raw`\bon the rim is dim\b`, String.raw`\bgrabs space\b`, String.raw`\bstakes? (?:out|a claim)\b`,
+  // A COUNT AT A LINE'S END, and a mate said as one word: "three more are a
+  // move away", "Three of theirs defend it", "they threaten Qh1, checkmate".
+  String.raw`\b(?:are|is) a move away\b`, String.raw`\b\w+ of theirs defend\b`, String.raw`\bcheckmate\b`,
+  // WHAT A PLAN WAS FOR, once it has landed: "That was your plan: getting the
+  // bishop to h4, by way of g5".
+  String.raw`\bthat was your plan\b`, String.raw`\bcan (?:go|come) after it\b`,
+  String.raw`\bkeep (?:it|them) that way\b`, String.raw`\bcan keep working on\b`,
+  // WHAT THE POSITION BECOMES: "expect opposite-side castling, which makes it
+  // a race of pawn storms" — the kind of game it turns into is the reason the
+  // statistic is worth saying.
+  String.raw`\bwhich makes it a\b`,
 ].join('|'), 'i');
 
 /** NOT TEACHING — greetings, the game's setup, whose move it is, the game

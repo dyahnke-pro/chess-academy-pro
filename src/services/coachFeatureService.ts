@@ -112,7 +112,7 @@ import { studentMoveTeaching, namedMoveArrows } from './learnBoardTeaching';
 import { FACET_ROLE, type FacetTag } from './reviewFacetRank';
 import { stepOf, FACT_GROUP, type ComputerName, type CoachFact } from './coachFact';
 import { reviewFacet, reworded, type ReviewFacet, type ReviewFacetParts } from './reviewFacet';
-import { type Proof } from './proof';
+import { type Proof, type FactProof } from './proof';
 import { newPhraseMemory } from '../utils/phraseMemory';
 import type { GamePly } from './gameEndReads';
 import { positionOf } from '../utils/samePosition';
@@ -785,6 +785,15 @@ export interface ReviewMoveSegment {
   /** The sentence of the spoken fact each key square belongs to (its anchor
    *  on the mark schedule), parallel to `keySquares`. */
   keySquareSaid?: readonly string[];
+  /** THE FACTS THIS TURN SPOKE, from the same voice package as `narration`
+   *  (2026-12-04). Review was the one voice surface whose kept facts never
+   *  left the builder: the "every spoken conclusion carries its proof" gate
+   *  could measure the lesson pool and the think step (both go through
+   *  `moveThoughtFacts`) and NOT the walk, and the algo audit had only the
+   *  joined prose to read. One coach means one rule on every surface, so the
+   *  walk hands its facts over too — each with the computer that made it, the
+   *  proof slot it answered and its own squares. */
+  keptFacts?: ReadonlyArray<{ computer: string | null; text: string; proof: FactProof | null; squares: readonly string[] }>;
   /** THE SQUARES OF EACH CLAIM THIS PLY SPOKE — every spoken fact's coupled
    *  squares, from the computers' own squares, never scraped from prose. A
    *  later pass that adds a line (the deep threat) reads these to tell a claim
@@ -3549,7 +3558,7 @@ function* reviewSegmentSteps(
       // arrows are its marks (marks sweep 2026-11-08: a chain the door or the
       // package dropped still drew every sight line, with no words for them).
       let causalSaid: string | null = null;
-      const speakDoor = (facts: typeof doorFacts): string | null => {
+      const speakDoor = (facts: typeof doorFacts): { text: string; kept: NonNullable<ReviewMoveSegment['keptFacts']> } | null => {
         if (facts.length === 0) return null;
         let pkg = buildVoicePackage(facts, undefined, reviewSpokenKeys);
         // The thought behind a line that named the move — said before it, in
@@ -3574,7 +3583,25 @@ function* reviewSegmentSteps(
           reviewPkgTally.reasons[d.reason] = (reviewPkgTally.reasons[d.reason] ?? 0) + 1;
           reviewPkgTally.drops.push({ ply: m.ply, reason: d.reason, text: d.fact.text.slice(0, 200) });
         }
-        return pkg.spoken || null;
+        if (!pkg.spoken) return null;
+        // THE FACTS THE TURN ACTUALLY SPOKE (2026-12-04). Review was the one
+        // voice surface whose kept facts never left the builder, so nothing
+        // outside could hold them to a rule: the bare-fact gate could measure
+        // the lesson pool and the think step (both `moveThoughtFacts`) and not
+        // the walk, and the audit contract had only the joined prose. They ride
+        // on the segment from here — the SAME package whose text is spoken, so
+        // the facts and the words cannot disagree.
+        return {
+          text: pkg.spoken,
+          // The COMPUTER comes from the facet, not the voice fact: the package
+          // carries `factId` (`door:<k>`) and the review facet behind that part
+          // is a `CoachFact`, so it knows which computer said it.
+          kept: pkg.kept.map((f) => {
+            const k = f.factId ? Number(f.factId.slice(5)) : NaN;
+            const facet = Number.isInteger(k) ? facetOfPart(k) : undefined;
+            return { computer: facet?.computer ?? null, text: f.text, proof: f.proof ?? null, squares: [...(f.squares ?? [])] };
+          }),
+        };
       };
       if (uncappedParts.length > 0) reviewPkgTally.plies += 1;
       // THE HABIT CLOSES THE TURN (WO-ONE-COACH-01, his order: the move, the
@@ -3584,10 +3611,16 @@ function* reviewSegmentSteps(
       // are held as the segment's tail and said once the line is in. A ply
       // whose only words are the habit says it now — nothing comes before.
       const isHabit = teachesHabit;
-      const bodyNarration = speakDoor(doorFacts.filter((_, k) => !isHabit(uncappedParts[k])));
-      const habitNarration = speakDoor(doorFacts.filter((_, k) => isHabit(uncappedParts[k])));
+      const bodySaid = speakDoor(doorFacts.filter((_, k) => !isHabit(uncappedParts[k])));
+      const habitSaid = speakDoor(doorFacts.filter((_, k) => isHabit(uncappedParts[k])));
+      const bodyNarration = bodySaid?.text ?? null;
+      const habitNarration = habitSaid?.text ?? null;
       const doorNarration = bodyNarration ?? habitNarration;
       const habitTail = bodyNarration && habitNarration ? habitNarration : null;
+      // The facts of whichever package became `narration`, plus the habit's
+      // when it rides along as the tail — the words on the segment and these
+      // facts are the same package, never two reads of one turn.
+      const keptFacts = [...(bodySaid?.kept ?? []), ...(bodySaid ? (habitSaid?.kept ?? []) : [])];
       segments.push({
         ply: m.ply,
         moveNumber: fullMove,
@@ -3609,6 +3642,7 @@ function* reviewSegmentSteps(
         ...(causalArrows && causalArrows.length && causalSaid ? { planArrows: causalArrows, planArrowsSaid: causalSaid } : {}),
         ...(fundamentals.length ? { fundamentals } : {}),
         ...(litSaid.length ? { keySquares: litSaid.map((x) => x.square), keySquareSaid: litSaid.map((x) => x.said) } : {}),
+        ...(keptFacts.length ? { keptFacts } : {}),
         ...(verdictReasonOut.text ? { verdictReason: verdictReasonOut.text } : {}),
         ...(verdictReasonOut.playedLine ? { verdictPlayedLine: true } : {}),
         ...(verdictReasonOut.punishSan ? { verdictPunishSan: verdictReasonOut.punishSan } : {}),

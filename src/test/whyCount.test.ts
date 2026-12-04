@@ -87,6 +87,24 @@ const EFFECT_WHYS = [
   'Aim for the seventh rank, where a rook attacks their pawns from behind.',
   'The isolani gives you open files, but every trade makes it weaker.',
   'Their passed pawn on a2 is a long-term trump — still five pushes from queening.',
+  // The review walk's own forms (2026-12-04), each naming what it acts on.
+  'Your b4 grabs space on the queenside, taking a5 and c5 away from their pieces.',
+  'Their worst piece is the knight on h5: it is stuck on the rim.',
+  'Their worst piece is the bishop on g7: it has one square to go to.',
+  'On h5 their knight reaches only four squares, against eight in the centre.',
+  'Their rooks are still cut off: the bishop on c8 and the queen on e8 stand between them.',
+  'With the queen off d1, your rooks are connected. Each one guards the other.',
+  'Your Bb5 goes after their knight on c6, the only piece guarding the pawn on e5.',
+  'Your move leaves your d-pawn with no guard, where h3 would have kept it defended.',
+  'Bb3 plugs your own rook\'s b-file. Be4 keeps it open.',
+  'The position had a plan and this move serves none of it. Be4 does.',
+  'The bishop stood on a4, the square the pawn needs. Now it is out of the way.',
+  'Castling gets your king to safety — a king left in the middle gets caught the moment the centre opens.',
+  'After that line, their king faces one of your pieces, and three more are a move away.',
+  'Their knight and their queen cover every square it could run to, and they threaten Qh1, checkmate.',
+  'There it is — your bishop on h4. That was your plan: getting the bishop to h4, by way of g5.',
+  'd5 freezes their d6 pawn on a dark square, where your bishop can go after it.',
+  'Master games from here usually put their king on the other wing — expect opposite-side castling, which makes it a race of pawn storms.',
 ];
 
 /** NEGATIVE CONTROL: descriptions with no reason. If the counter ever counts
@@ -142,6 +160,23 @@ const DESCRIPTIONS_NOT_WHY = [
   'A rook reaches the seventh rank.',
   'You trade a pair of pieces.',
   'Their passed pawn is on a2.',
+  // The bare forms of the 2026-12-04 review wordings.
+  'Your b4 advances the pawn to b4.',
+  'Their knight is on h5.',
+  'Their bishop is on g7.',
+  'Their rooks are on a8 and f8.',
+  'Your rooks are on a1 and e1.',
+  'Their knight on c6 guards the pawn on e5.',
+  'Your move puts the pawn on d4.',
+  'Bb3 puts the bishop on b3.',
+  'The position had a plan.',
+  'The bishop stood on a4.',
+  'You castle short.',
+  'After that line, their king is on g8.',
+  'Their knight and their queen are near your king.',
+  'Your bishop is on h4.',
+  'd5 puts your pawn next to their d6 pawn.',
+  'Master games from here usually put their king on the other wing.',
 ];
 
 describe('the why-counter (David 2026-10-14: consequence wordings count when they name what they act on)', () => {

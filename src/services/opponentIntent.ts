@@ -95,13 +95,32 @@ export function buildOpponentIntent(input: {
  * 2026-09-30 (G8.5): its contract limited it to demo surfaces, and no demo
  * surface ever called it.
  */
-export function opponentIntentFacts(oi: OpponentIntent): string {
+export function opponentIntentFacts(oi: OpponentIntent, why: string | null): string {
   const p0 = oi.plans[0];
   if (!p0) return '';
-  // A SPOKEN SENTENCE OPENS WITH ITS CAPITAL (2026-12-04). This clause ends in
-  // a full stop, so it is always said as its own sentence — and it was said
-  // lower-case wherever a fact ran before it: "…nothing guards it. keep an eye
-  // on the opponent's Bxa1 — that's their strongest try here." `latentDanger`
-  // opens its own clause for exactly this reason; this one never did.
-  return openSentence(`keep an eye on the opponent's ${p0.opponentMove} — that's their strongest try here.`);
+  // 🔴 AND IT SAYS WHAT THE MOVE DOES (2026-12-04). "Keep an eye on the
+  // opponent's Nf6 — that's their strongest try here" is a bare conclusion:
+  // the student is told to watch a move and never told why it is the one. It
+  // was the largest block of whyless facts on the review walk — 15 of 57 —
+  // and the answer is a computer the coach already owns, so `why` is the
+  // move's own leading fundamental, read by the SAME `computeMoveFundamentals`
+  // every surface reads for a move's job, seated for the opponent by the
+  // caller. Null where the move earns no fundamental; the bare form stands.
+  //
+  // A SPOKEN SENTENCE OPENS WITH ITS CAPITAL. This clause ends in a full stop,
+  // so it is always said as its own sentence — and it was said lower-case
+  // wherever a fact ran before it: "…nothing guards it. keep an eye on the
+  // opponent's Bxa1 — …". `latentDanger` opens its own clause for exactly this
+  // reason; this one never did.
+  // 🔒 NO MECHANISM, NO SENTENCE. `why` is REQUIRED, and '' when it is null:
+  // "Keep an eye on the opponent's Qd7 — that's their strongest try here" is a
+  // pointer with nothing behind it, and the rule is explicit — "a fact with no
+  // mechanism is never spoken as teaching, only as a linked support, or not at
+  // all" (CLAUDE.md, EVERY FACT KNOWS ITS BOARD §2). Seven of the review
+  // walk's bare facts were this sentence on a quiet move that earns no
+  // fundamental. Empty > generic: the quiet move says nothing rather than
+  // telling the student to watch something for no stated reason.
+  const lead = why?.trim().replace(/[.;]+$/, '');
+  if (!lead) return '';
+  return openSentence(`keep an eye on the opponent's ${p0.opponentMove} — it ${lead}, and that's their strongest try here.`);
 }

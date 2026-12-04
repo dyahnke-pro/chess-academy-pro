@@ -200,7 +200,7 @@ import { opensCheck } from './opensCheck';
 import { captureOrder, type OrderRead } from './captureOrder';
 import { knightSquareTaken } from './knightSquareTaken';
 import { seatCp } from './winChance';
-import { principleLine, principleContrastLine } from './moveFundamentals';
+import { principleLine, principleContrastLine, leadingFundamentals } from './moveFundamentals';
 import { statusBandChange } from './statusBand';
 import { refutedFromFan, candidatesFromAmateur, refutedAltProof, type FanLine } from './refutedAlternativeCore';
 import { pawnHit, lineTakesPiece } from './trappedPiece';
@@ -3042,7 +3042,12 @@ export const BOARD_COMPUTERS = {
     read: ({ fen, topLines }, fact) => safe(() => {
       const oi = buildOpponentIntent({ analysis: { topLines }, fen });
       if (!oi) return null;
-      const text = opponentIntentFacts(oi);
+      // WHY IT IS THEIR BEST TRY: the move's own job, from the ONE computer
+      // every surface reads for that (`computeMoveFundamentals` via
+      // `leadingFundamentals`), turned to the student's seat — this is the
+      // opponent's move, and the fundamentals speak from the mover's.
+      const lead = oi.plans[0] ? leadingFundamentals(fen, oi.plans[0].opponentMove, sideToMove(fen) === 'w' ? 'white' : 'black')[0] : undefined;
+      const text = opponentIntentFacts(oi, lead ? toOtherSeat(lead.led) : null);
       if (!text) return null;
       // The idea the sentence actually names is plan[0] — ITS squares.
       return fact({ key: text, claims: [], text, proof: NO_PROOF.description, squares: [...(oi.plans[0]?.squares ?? [])], stakes: null,

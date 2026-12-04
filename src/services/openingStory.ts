@@ -503,7 +503,16 @@ export function openingStoryAt(i: OpeningStoryInput): StoryBeatFact[] {
           // for the Ruy Lopez" said it twice in one breath, OS-11): this beat
           // says only what their setup is FOR.
           text: `In master games from here ${andList(parts)}.`,
-          squares, proof: squaresProof(`their plan from master games`, squares) ?? NO_PROOF.description,
+          // WITH A BREAK this beat is a plan and its squares are its proof.
+          // With only the CASTLING SHARE it is a statistic from the master
+          // database — "In master games from here they often castle short" —
+          // and the honest answer in the proof vocabulary is `name`: a fact
+          // from the DB, nothing to prove, like the opening's own name. It was
+          // declaring `description`, which claims a reading of THIS board, so
+          // the "every fact carries its point" gate counted it as a teaching
+          // line with no reason: 44 of them on the masterclass lines the day
+          // the decider started handing it over (2026-12-04).
+          squares, proof: squaresProof(`their plan from master games`, squares) ?? NO_PROOF.name,
           key: `story:setup:${name}`,
         });
       }
