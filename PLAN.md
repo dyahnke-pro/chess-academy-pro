@@ -129,6 +129,97 @@ check 1 and no habit at all. No weight can promote a fact that does not exist.
 2. **Working narrations** — every surface's spoken lines read against their boards once the computers land.
 3. **A working platform — WO-PLATFORM-01** (David 2026-11-18: "unified means same name, looks, feel, code all the same. No exceptions"). Every board wears the one board bar (`CoachBoardBar`). Done: the three puzzle boards — "Teach me this position" is the bar's Read, their private hint / show-me / play-line buttons are gone (`ShowMeButton` deleted), Solution rides in the extras row; gate `oneCoachSurfaces.gate.test.ts`. Open: 25 more non-kid board screens with their own button rows, then a gate that every interactive board renders the bar. The kids' boards come LAST (David 2026-11-18: "I agree with kids. Save for end"): the same `CoachBoardBar` component and look, showing only the buttons that work on that screen — Hint everywhere, Read on the puzzle and guided-game screens (plain words, no notation), Back where a move can be undone — and bigger for small fingers. **Possible later build (David 2026-11-18):** simplify the regular board bar the same way — only the buttons that work on that screen, instead of greyed ones.
 
+## 🔴🔴 PHASE 2 OF WO-DANYA-BENCH-01 — REACH IS DONE, DELIVERY IS THE JOB, AND 59% OF IT IS THE DECIDER (2026-12-04, David: "I want our game review to sound like his")
+
+**THE BENCH CANNOT SEE DELIVERY, AND SAYS SO.** The nine-game remeasure reads
+reach 92% / lead 83%, under its own caveat: "it credits an idea when a fact of
+the right KIND lands on the right SQUARES. It never reads the sentence, so it
+measures whether we reach his ideas, never whether we deliver them as he does."
+Phase 2 measures delivery, by reading the sentence.
+
+**THE LABEL.** `scripts/bench/label-with-annotator.mjs` grades every idea of his
+0-3 against OUR sentences — 3 said with its point, 2 said without it, 1 a
+different idea on the right square, 0 nothing resembles it. Idea-first on
+purpose: the fact-first question ("which of our sentences did he say?") cannot
+be answered reliably by anyone — on his "develop the bishop AND take the sting
+out of Nxe4" an annotator matched our three bare "Bd3 develops" sentences and a
+hand read matched the two saying "guards e4", both defensible, and at a 3%
+positive rate one such split puts precision at zero. Idea-first reads 97%
+agreement / 100% precision against the hand labels
+(`audit-reports/.fixtures/danya-train/hand-labels.json`, written first). The
+bench's own `covers()` label scores 11% precision on the same facts, which is
+why every figure in this WO that rests on it is an over-credit — task #12.
+
+**THE SAME NINE GAMES, BOTH INSTRUMENTS:**
+
+| | bench | annotator |
+|---|---|---|
+| reach | 92% | **50%** |
+| said WITH its point | cannot see it | **5%** |
+
+439 of his ideas: 5% with the point, 45% without it, 31% a different idea on the
+right square, 19% nothing.
+
+**WHY THE POINT IS MISSING — the proof slot is required and satisfied by a
+tautology.** Over all 6,320 facts in the dumps: 56.9% carry `squaresProof`,
+which returns `short === full === the claim itself` plus squares for the board
+to mark; 36.1% declare `NO_PROOF.description`; only 6.3% carry a real line.
+The 2026-10-07 rule made the proof REQUIRED so a bare conclusion could not
+compile, and the producers answered the type by restating the conclusion. This
+is Clancey 1983 reproduced (`Epistemology of a Rule-Based Expert System`): a
+rule states its conclusion and its justification lies outside it — "MYCIN is a
+flat system of rules. It can only state its immediate reasoning steps, and
+cannot explain them on any level of detail." Same shape as the registry's
+`not:` reasons: **the type forces an answer, not a good answer.**
+
+🔴 **AND "IT IS ALL A MISSING CONSEQUENCE CHAIN" IS WRONG — DELETED, NOT
+ANNOTATED.** Reading 14 pairs by hand killed it: on his "the queen swings out to
+b6, FORKING the pawns" our sentence ("attacks their pawn on b2 and their pawn on
+f2 at once") is MORE complete and simply never names the pattern. All 305 pairs
+were then classified (`scripts/bench/diagnose-missing-point.mjs`, plus a second
+pass splitting the judgement block):
+
+| what is missing | n | share | where it lives |
+|---|---|---|---|
+| **RANKING** — weigh facts it already has | 77 | **25%** | **the DECIDER** |
+| missing-chain — follow the consequence | 54 | 18% | the proof slot (exists, empty) |
+| order — the real decision is the order | 53 | 17% | `orderReads` (reaches Review already) |
+| pattern-name — name the pattern | 49 | 16% | `motifNaming` (record-only today) |
+| wrong-consequence — pick the telling one | 39 | 13% | selection inside the producer |
+| new-read — a board fact we lack | 27 | 9% | NEW COMPUTERS |
+| off-board — clock, level, practicality | 6 | 2% | not on the board at all |
+
+**59% needs NO new computer** (ranking + order + naming). **11% does.**
+
+**THE RANKING BLOCK IS THE HEADLINE AND IT IS FITTABLE.** His point on those 77
+boards is which of several true facts MATTERS MORE — "the most direct attack is
+the Rb8 rook, not the generic c-file plan", "e6 is a flexible move, one tier
+behind d5 and Nf6", "d5 serves no purpose against the Morra; Nf6 is the better
+answer". The app has the facts and emphasises the wrong one. No new information
+is needed — and his own corpus carries the answer, because every note marks
+which idea he LED with (lead 83% measured). So this is fitted from his ordering
+against `factStakes`, never typed as a priority table.
+
+**`motifNaming` IS THE DUAL-USE RULE HALF-BUILT.** It names a shot from the one
+classifier and its only callers are `misconceptionClassifier` and
+`capabilityEvidence` — the name is computed, filed against the student's skill,
+and never spoken. Clancey's stopping rule says why that costs most: an
+explanation satisfies when it "makes contact with already known concepts" — the
+name IS the island of familiarity.
+
+**WHAT THE PUBLISHED STATE OF THE ART DOES NOT BUY US.** Concept-guided chess
+commentary (arXiv 2410.20811) feeds engine concepts to GPT-4o and cuts illegal-
+piece errors 0.46 → 0.20 and tactical errors 0.46 → 0.26, while the
+positional/long-term category moves 0.28 → 0.28. More and better facts do not
+produce the point. Their human reference commentary (GameKnot forum) scores 0.30
+completeness, so that corpus is the wrong benchmark — Danya's is the target.
+
+**BUILD ORDER, by cost against share:** naming (16%, the name exists) → order
+(17%, the computer reaches Review) → ranking (25%, fitted from his lead) →
+chain (18%, fill the proof slot) → wrong-consequence (13%) → new-read (9%).
+Worklists on disk, per board and per producer:
+`audit-reports/.fixtures/danya-train/{point-missing,missing-point-diagnosis,judgement-split}.json`.
+
 ## 🎙️ WO-DANYA-BENCH-01 — the two benchmark questions, measured on three Sicilian speedruns (David 2026-12-03: "We aren't going word for word. The benchmark measures: do we even calculate what he says, and then do we say it. If we don't, why don't we. And we move from there. Data first")
 
 **The standard is locked in CLAUDE.md (§ A BENCHMARK ASKS TWO QUESTIONS).** Per idea he
