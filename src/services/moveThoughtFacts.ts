@@ -1226,6 +1226,14 @@ function withDecisionGap(facts: ThoughtFact[], i: MoveThoughtInput, from: string
  *  cut at three and never heard the move's job or its fundamentals. '' when
  *  nothing earned a word: silence beats a repeat. */
 export function lessonThought(shown: Omit<MoveThoughtInput, 'phrases' | 'tense' | 'plainThreatsSeen' | 'moveReads'>, voice: LessonVoice, refuted: RefutedAlternative | null): string {
+  return lessonComposed(shown, voice, refuted).spoken;
+}
+
+/** The lesson's whole composed thought — the sentence AND the facts it kept.
+ *  `lessonThought` is this, spoken; the benchmark reads the kept facts, because
+ *  a fact's own `idea` is what it states and our prose is not scored by its
+ *  wording (`danyaIdeaKinds.factIdeas`). */
+export function lessonComposed(shown: Omit<MoveThoughtInput, 'phrases' | 'tense' | 'plainThreatsSeen' | 'moveReads'>, voice: LessonVoice, refuted: RefutedAlternative | null): ComposedThought {
   // A lesson shows the move as it is played: its words are the present's. It
   // reads no student record, so a plain threat is taught.
   const input: Omit<MoveThoughtInput, 'phrases'> = { ...shown, tense: 'now', plainThreatsSeen: false, moveReads: writerFor('lesson').moveReads };
@@ -1234,7 +1242,7 @@ export function lessonThought(shown: Omit<MoveThoughtInput, 'phrases' | 'tense' 
   const facts = moveThoughtFacts({ ...input, phrases: voice.phrases });
   const alt = refuted ? refutedFact(refuted, input.fenBefore, input.moverIsStudent !== false ? 'student' : 'opponent') : null;
   const purpose = purposeFact(input, voice);
-  return composeThought([...facts, ...(alt ? [alt] : []), ...(purpose ? [purpose] : []), ...studentMoveFacts(input), ...lessonBoardFacts(input)], 'lesson', voice, NOT_LED, null).spoken;
+  return composeThought([...facts, ...(alt ? [alt] : []), ...(purpose ? [purpose] : []), ...studentMoveFacts(input), ...lessonBoardFacts(input)], 'lesson', voice, NOT_LED, null);
 }
 
 /** The story's lines that are about the move itself (its price, what their

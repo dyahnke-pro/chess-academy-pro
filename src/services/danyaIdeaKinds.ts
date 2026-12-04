@@ -87,6 +87,76 @@ export const IDEA_AS_KINDS: Record<IdeaKind, Kind[]> = {
 /** An idea: its kind, and the squares it is about. */
 export interface Idea { kind: Kind; squares: ReadonlySet<string> }
 
+/** 🔴 OUR SIDE'S IDEAS COME FROM THE PRODUCER, NOT FROM READING OUR PROSE
+ *  (David 2026-12-04: "We aren't going word for word").
+ *
+ *  The benchmark reads HIS ideas out of his words — it has nothing else. For
+ *  OURS it was doing the same thing, running `LEXICON` over the sentence the
+ *  composer wrote, which scores the WORDING his own standard says not to
+ *  score. His "aimed down the long diagonal at White's centre" against our
+ *  "You put the bishop on g7, on the long diagonal. Your bishop joins the
+ *  knight on c6 against their knight on d4" read as a MISSED `center` idea:
+ *  same claim, same squares, and we never type the word.
+ *
+ *  So a fact is scored by the idea its producer SAYS it states — `IdeaKind`,
+ *  already bridged by `IDEA_AS_KINDS` — anchored to the squares the fact
+ *  carries. The regex stays as the OTHER half: a sentence can state an idea no
+ *  single fact labels (a line, a habit), and the two are unioned, never
+ *  swapped. MEASURED over 286 notes of nine speedruns: the lesson column goes
+ *  48% → 57% of his 780 ideas, +66 we already say — `structure` +14,
+ *  `alternative` +13, `material` +12. Every one of those would have had a
+ *  computer built for a thing the coach says today, which is the hole the
+ *  `capture`/SAN note above was the first instance of. */
+export function factIdeas(
+  facts: ReadonlyArray<{ idea: IdeaKind; squares: readonly string[] }>,
+  moveTo: string,
+): Idea[] {
+  return facts.flatMap((f) => {
+    const squares: ReadonlySet<string> = new Set(f.squares.length > 0 ? f.squares : [moveTo]);
+    return IDEA_AS_KINDS[f.idea].map((kind) => ({ kind, squares }));
+  });
+}
+
+const SQUARE = /\b[a-h][1-8]\b/g;
+
+/** A text's sentences — the unit an idea is read in. */
+export function sentencesOf(text: string): string[] {
+  return text.replace(/\s+/g, ' ').split(/(?<=[.!?])\s+(?=[A-Z…"“])/).map((s) => s.trim()).filter(Boolean);
+}
+
+/** THE PROSE HALF of the scoring: every idea a text NAMES, per sentence, each
+ *  anchored to the squares that sentence names (a sentence naming none is about
+ *  the move itself). This is the ONLY way his ideas can be read — his words are
+ *  all we have of them. For OURS it is the companion to `factIdeas`, never the
+ *  whole of it. It lived in the bench; it belongs with the lexicon it reads. */
+export function ideasInText(text: string, moveTo: string): Idea[] {
+  const out: Idea[] = [];
+  for (const s of sentencesOf(text)) {
+    const low = s.toLowerCase();
+    const named = new Set(low.match(SQUARE) ?? []);
+    const squares = named.size > 0 ? named : new Set([moveTo]);
+    const sanMoves = (s.match(/\b(?:[KQRBN][a-h]?[1-8]?x?[a-h][1-8]|[a-h]x[a-h][1-8])/g) ?? []).length;
+    for (const k of ALL_KINDS) {
+      if (LEXICON[k].test(low)) out.push({ kind: k, squares });
+    }
+    // 🔴 A SAN CAPTURE *IS* A CAPTURE IDEA, WHATEVER WORD FOLLOWS IT (2026-12-03).
+    // The `capture` lexicon wants the word — "captures", "takes on", "grabs" —
+    // so "They play Bxe5 — it trades the bishop for the knight" scored `trade`
+    // and never `capture`, though the SAN states the capture outright. Measured
+    // over the four Sicilian videos: 16 of his 41 unpooled `capture` ideas were
+    // this, a scoring hole, not a gap in the app — and every one would have had
+    // a computer built for a thing Review already says. The other 25 are real.
+    // Text-grounded on purpose: the credit comes from a capture NAMED in the
+    // sentence, on the square it lands on, so it cannot credit a capture the
+    // sentence never mentions.
+    for (const m of s.matchAll(/\b(?:[KQRBN][a-h]?[1-8]?|[a-h])x([a-h][1-8])/g)) {
+      out.push({ kind: 'capture', squares: new Set([m[1].toLowerCase()]) });
+    }
+    if (sanMoves >= 2 && !out.some((i) => i.kind === 'line')) out.push({ kind: 'line', squares });
+  }
+  return out;
+}
+
 /** Does the coach's set of ideas cover his one? A kind match, and for a
  *  TARGETED kind a shared square — his point is that square, so a fact about
  *  another one is a different claim, however well it reads. */

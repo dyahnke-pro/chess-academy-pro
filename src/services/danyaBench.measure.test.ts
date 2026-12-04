@@ -64,7 +64,7 @@ import type { StoredWeighReads } from '../types';
 const BENCH_STUDENT_RATING = 1500;
 import { composeThought, type ComposedThought, type ThoughtFact, type ThoughtSource, NOT_LED } from './thoughtComposer';
 import type { FactKind } from './reviewFacetRank';
-import { moveThoughtFacts, lessonThought } from './moveThoughtFacts';
+import { moveThoughtFacts, lessonThought, lessonComposed } from './moveThoughtFacts';
 import { buildReviewSegmentsForTests, type ReviewMoveInput, type ReviewMoveSegment } from './coachFeatureService';
 import { classifyCpLoss } from './gameAnalysisService';
 
@@ -75,7 +75,7 @@ import { facetLines } from '../test/reviewFacetLines';
 import { writerFor } from './writerRegister';
 // THE ONE IDEA VOCABULARY (2026-12-04): his kinds and ours are named in one
 // place, so a second measurement cannot score against a different enum.
-import { type Kind, type Idea, LEXICON, ALL_KINDS, TARGETED, IDEA_AS_KINDS, covers, distinctIdeas } from './danyaIdeaKinds';
+import { type Kind, type Idea, LEXICON, ALL_KINDS, TARGETED, IDEA_AS_KINDS, covers, distinctIdeas, factIdeas, ideasInText, sentencesOf } from './danyaIdeaKinds';
 
 // ── the corpus and the cached reads ─────────────────────────────────────────
 
@@ -298,10 +298,6 @@ const STEP_OF: Record<Kind, 'changed' | 'choices' | 'notYet' | 'line' | 'habit' 
 const GAME_CREDITED: ReadonlySet<string> = new Set(['theory', 'habit']);
 
 
-const SQUARE = /\b[a-h][1-8]\b/g;
-function sentencesOf(text: string): string[] {
-  return text.replace(/\s+/g, ' ').split(/(?<=[.!?])\s+(?=[A-Z…"“])/).map((s) => s.trim()).filter(Boolean);
-}
 /** Every idea in a text, per sentence: the kinds it names, anchored to the
  *  squares it names (a sentence that names none is about the move itself). */
 /** OUR OPENING SENTENCE — what the student hears first. A SAN move ends in a
@@ -316,33 +312,6 @@ function firstSentence(text: string): string {
   return m ? t.slice(0, m.index + 1) : t;
 }
 
-function ideasOf(text: string, moveTo: string): Idea[] {
-  const out: Idea[] = [];
-  for (const s of sentencesOf(text)) {
-    const low = s.toLowerCase();
-    const named = new Set(low.match(SQUARE) ?? []);
-    const squares = named.size > 0 ? named : new Set([moveTo]);
-    const sanMoves = (s.match(/\b(?:[KQRBN][a-h]?[1-8]?x?[a-h][1-8]|[a-h]x[a-h][1-8])/g) ?? []).length;
-    for (const k of ALL_KINDS) {
-      if (LEXICON[k].test(low)) out.push({ kind: k, squares });
-    }
-    // 🔴 A SAN CAPTURE *IS* A CAPTURE IDEA, WHATEVER WORD FOLLOWS IT (2026-12-03).
-    // The `capture` lexicon wants the word — "captures", "takes on", "grabs" —
-    // so "They play Bxe5 — it trades the bishop for the knight" scored `trade`
-    // and never `capture`, though the SAN states the capture outright. Measured
-    // over the four Sicilian videos: 16 of his 41 unpooled `capture` ideas were
-    // this, a scoring hole, not a gap in the app — and every one would have had
-    // a computer built for a thing Review already says. The other 25 are real.
-    // Text-grounded on purpose: the credit comes from a capture NAMED in the
-    // sentence, on the square it lands on, so it cannot credit a capture the
-    // sentence never mentions.
-    for (const m of s.matchAll(/\b(?:[KQRBN][a-h]?[1-8]?|[a-h])x([a-h][1-8])/g)) {
-      out.push({ kind: 'capture', squares: new Set([m[1].toLowerCase()]) });
-    }
-    if (sanMoves >= 2 && !out.some((i) => i.kind === 'line')) out.push({ kind: 'line', squares });
-  }
-  return out;
-}
 /** Danya's ideas, each counted once a note: a general kind once, a targeted
  *  kind once per square set. */
 function words(text: string): number { return text.trim() ? text.trim().split(/\s+/).length : 0; }
@@ -587,11 +556,15 @@ const liveRead = once((p: Position): Promise<PositionFactsResult> => {
 const TAG = /\[([a-z0-9-]+)\]/gi;
 const tagsOf = (text: string | null): string[] => [...(text ?? '').matchAll(TAG)].map((m) => m[1].toLowerCase());
 
+/** The lesson's whole thought, computed once a note: its sentence is the
+ *  `lesson` column, its kept facts that column's ideas (`KEPT_FACTS`). */
+const lessonFull = once((p: Position) => lessonComposed({ namesPlayedMove: true, theory: true, story: true, poolDepth: true,
+  fenBefore: p.fenBefore, san: p.san, prev: p.prev, moverIsStudent: p.own,
+  line: lineAhead(p), history: p.history, theirLast: p.theirLast, reads: readsOf(p), costCp: costCp(p),
+}, newLessonVoice(), null));
+
 const SOURCES: Record<SourceId, (p: Position) => string | string[] | null | Promise<string | string[] | null>> = {
-  lesson: (p) => lessonThought({ namesPlayedMove: true, theory: true, story: true, poolDepth: true,
-    fenBefore: p.fenBefore, san: p.san, prev: p.prev, moverIsStudent: p.own,
-    line: lineAhead(p), history: p.history, theirLast: p.theirLast, reads: readsOf(p), costCp: costCp(p),
-  }, newLessonVoice(), null),
+  lesson: (p) => lessonFull(p).spoken,
   thought: (p) => lessonPick(p).composed.spoken,
   // THE REVERSED MATRIX, measured (2026-11-06): "why that move?" asked on the
   // move he explains — the chat's old answer (THE reason alone) against the
@@ -674,6 +647,15 @@ const SOURCES: Record<SourceId, (p: Position) => string | string[] | null | Prom
     lastStudentMove: p.own ? { fenBefore: p.fenBefore, san: p.san } : undefined,
     lastOpponentMove: p.own ? undefined : { fenBefore: p.fenBefore, san: p.san },
   }).map((c) => c.text),
+};
+
+/** THE FACTS A COLUMN KEPT, where the column composes through the one composer
+ *  — so its ideas are scored as the PRODUCER states them and not by the words
+ *  it chose (`danyaIdeaKinds.factIdeas`). A column absent here is scored by its
+ *  prose alone, which is a floor, never a wrong answer. */
+const KEPT_FACTS: Partial<Record<SourceId, (p: Position) => ReadonlyArray<{ idea: IdeaKind; squares: readonly string[] }>>> = {
+  lesson: (p) => lessonFull(p).kept,
+  thought: (p) => lessonPick(p).composed.kept,
 };
 
 // ── REACH: which computer's fact reached which composer ─────────────────────
@@ -1130,7 +1112,7 @@ it.runIf(RUN)('Danya bench: built vs said, per idea and per source', async () =>
   for (const [n, p] of positions.entries()) {
     const danyaText = [p.note.explains, p.note.teaches, p.note.plans].filter(Boolean).join(' ');
     danyaWords += words(p.note.explains);
-    const d = distinctIdeas(ideasOf(danyaText, p.to));
+    const d = distinctIdeas(ideasInText(danyaText, p.to));
     const said: Record<string, string> = {};
     const ideasBy = new Map<string, Idea[]>();
     for (const id of ids) {
@@ -1144,11 +1126,16 @@ it.runIf(RUN)('Danya bench: built vs said, per idea and per source', async () =>
       if (text.trim()) ws.words += words(text); else ws.empty += 1;
       wordStats.set(id, ws);
       said[id] = text;
-      ideasBy.set(id, ideasOf(text, p.to));
+      // OUR IDEAS ARE THE PRODUCER'S, UNIONED WITH THE PROSE'S (2026-12-04):
+      // `factIdeas` reads the idea each kept fact SAYS it states, so a claim we
+      // word differently from him is not a miss; `ideasOf` keeps the half a
+      // sentence carries that no single fact labels. Columns whose kept facts
+      // are in hand (`KEPT_FACTS`) get both; the rest keep the prose alone.
+      ideasBy.set(id, [...ideasInText(text, p.to), ...factIdeas(KEPT_FACTS[id]?.(p) ?? [], p.to)]);
     }
     // The ideas our OPENING sentence carries, per source that has text.
     const firstIdeasBy = new Map<string, Idea[]>();
-    for (const [id, text] of Object.entries(said)) firstIdeasBy.set(id, ideasOf(firstSentence(text), p.to));
+    for (const [id, text] of Object.entries(said)) firstIdeasBy.set(id, ideasInText(firstSentence(text), p.to));
     const builtIdeas = [...ideasBy.values()].flat();
     ideasBy.set('BUILT', builtIdeas);
     // Review's per-move pool: the walk's facets plus the two lanes it adds
@@ -1262,8 +1249,8 @@ it.runIf(RUN)('Danya bench: built vs said, per idea and per source', async () =>
             ...(() => { const r = factRelations(f); return { needs: [...r.needs], causes: [...r.causes] }; })(),
             line: isProof(f.proof) && f.proof.line ? f.proof.line.sans.join(' ') : (f.lines?.[0]?.sans.join(' ') ?? null),
             text: f.text, alsoText: f.alsoText ?? f.text, words: words(f.text), alsoWords: words(f.alsoText ?? f.text),
-            ideas: ideasOf(f.text, p.to).map((x) => ({ kind: x.kind, squares: [...x.squares] })),
-            alsoIdeas: ideasOf(f.alsoText ?? f.text, p.to).map((x) => ({ kind: x.kind, squares: [...x.squares] })),
+            ideas: ideasInText(f.text, p.to).map((x) => ({ kind: x.kind, squares: [...x.squares] })),
+            alsoIdeas: ideasInText(f.alsoText ?? f.text, p.to).map((x) => ({ kind: x.kind, squares: [...x.squares] })),
           })),
         }));
       }
@@ -1296,7 +1283,7 @@ it.runIf(RUN)('Danya bench: built vs said, per idea and per source', async () =>
     }
     kept.push({
       video: videoOf(p.note.id), danya: d,
-      sentences: ids.flatMap((id) => sentencesOf(said[id] ?? '').map((text) => ({ source: id, text, ideas: ideasOf(text, p.to) }))),
+      sentences: ids.flatMap((id) => sentencesOf(said[id] ?? '').map((text) => ({ source: id, text, ideas: ideasInText(text, p.to) }))),
     });
     // PROGRESS TO A FILE (the console never reaches a backgrounded log): one
     // line every 100 notes, so a long run can be watched, not guessed at.

@@ -118,7 +118,7 @@ import type { GamePly } from './gameEndReads';
 import { positionOf } from '../utils/samePosition';
 import { yieldToScreen } from '../utils/yieldToScreen';
 import { emitEverything, everythingListening } from './everythingEvents';
-import { writerFor, momentPosture, plainThreatsSeenFor, treeTense } from './writerRegister';
+import { writerFor, momentPosture, plainThreatsSeenFor, treeTense, reviewPoolAdmits } from './writerRegister';
 
 /** Review's writer settings (`writerRegister`). */
 const REVIEW_WRITER = writerFor('review');
@@ -2801,18 +2801,13 @@ function* reviewSegmentSteps(
         // verdict read after the tries, the plan that survives them, the
         // ledger, their counterplay and the target — no Review producer says
         // them, so the walk hears them from the one fact set.
-        }).filter((f) => (f.step === 'yours' || f.step === 'theirs' || f.step === 'notYet' || (f.step === 'board' && f.source === 'structureLines') || f.source === 'picture')
-          // The book's statistics (main move or sideline, how it scores, the
-          // usual reply) are the Theory button's (option B, David 2026-11-12);
-          // the other main tries and their aims are theory the walk teaches.
-          && !(f.kind === 'book-standing' || f.kind === 'book-score' || f.kind === 'book-reply')
-          // The teaching moves' new computers: Review says them through its
-          // own facets (the registry's reads, both seats).
-          && f.source !== 'teachingMove'
-          // The trip reads the line ahead as a plan; in a game the moves that
-          // followed were answers to the board ("Qc3 sends the queen on to e4,
-          // by way of b3 and f3" — hindsight), so Review leaves it to lessons.
-          && f.source !== 'pieceRoute'
+        // WHICH STEPS THE WALK TAKES IS DECLARED IN THE ONE TABLE
+        // (`writerRegister.REVIEW_STEP_OWNER` / `reviewPoolAdmits`), never
+        // here: the inline predicate this replaces said Review drops a step
+        // because "its own producers say it", which no measurement held and
+        // which contradicted `THOUGHT_REGISTER.review.steps` = every step.
+        // `reviewStepOwner.gate.test.ts` holds each named owner to its claim.
+        }).filter((f) => reviewPoolAdmits(f)
           && (stepLeads.length === 0 || speaksBehindLead(f, leadSquares)));
         // Behind a line that already teaches this move, the composer's first
         // fact is the move's second job and nothing follows it (two jobs a

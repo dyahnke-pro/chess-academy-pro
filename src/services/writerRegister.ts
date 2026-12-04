@@ -25,6 +25,7 @@ import type { CoachSurface } from './boardComputers';
 import type { IntroTense } from '../utils/moveIntro';
 import type { TreeTense } from './ifTheyPlay';
 import type { SurfacePosture } from './coachDecider';
+import type { ThoughtStep } from './thoughtComposer';
 
 export type { CoachSurface };
 
@@ -300,4 +301,85 @@ export function averageWordsOf(surface: CoachSurface): number {
   const n = DECIDER[surface].averageWords;
   if (n == null) throw new Error(`writerRegister: ${surface} has no average-words target`);
   return n;
+}
+
+// ── THE REVIEW WALK'S SHARE OF THE ONE POOL ─────────────────────────────────
+//
+// 🔴 A SURFACE'S DIFFERENCE IS DECLARED HERE, NEVER AT A CALL SITE (David
+// 2026-12-04: "Remember coach is unified. So follow the rules and current
+// build structure").
+//
+// Review reads the SAME fact pool as a lesson (`moveThoughtFacts`) and then
+// dropped most of its steps with an inline `.filter(...)` in
+// `coachFeatureService`, each drop justified by a COMMENT saying Review says
+// that idea through its own producers. Two things were wrong with that, and
+// the second is why this table exists:
+//   1. `THOUGHT_REGISTER.review.steps` is ALL_STEPS, so the composer's own
+//      table said Review speaks every step while the caller said otherwise —
+//      the two-places-assert-both failure this repo calls fatal;
+//   2. a comment cannot be measured. The 286-note bench says `theory` is 0 in
+//      Review's facet inventory and 12 of 18 on Learn, so the claim "the
+//      Theory button says it" was FALSE for the walk the student reads.
+//
+// So each step NAMES its owner on the walk, and `reviewStepOwner.gate.test.ts`
+// holds every non-`walk` claim against real boards: a step whose named owner
+// does not actually produce it fails there, and the fix is to give it back to
+// the walk. A new `ThoughtStep` does not compile until someone answers.
+export type ReviewStepOwner =
+  /** The shared pool speaks it on the walk, like a lesson. */
+  | 'walk'
+  /** Review's own per-move facets say it (`computeMoveFacets`). */
+  | 'facets'
+  /** The Theory button, not the walk (David 2026-11-12, option B). */
+  | 'theory-button'
+  /** A lesson's register only — hindsight makes it wrong in a played game. */
+  | 'lessons';
+
+export const REVIEW_STEP_OWNER: Record<ThoughtStep, ReviewStepOwner> = {
+  // The move's own jobs, both seats: the walk's deep dive.
+  yours: 'walk',
+  theirs: 'walk',
+  // "Not yet, first this" — the move order and the in-between move. No Review
+  // producer says it (WO, David 2026-11-16: "wire in the missing review builds").
+  notYet: 'walk',
+  // The board reads: Review's registry facets say them, EXCEPT the structure's
+  // fighting line (`POOL_SOURCE_KEEPS`).
+  board: 'facets',
+  // The danger on the board: the walk's own threat facets.
+  danger: 'facets',
+  // The opening's name: said once, early, by Review's own opening producer.
+  name: 'facets',
+  // The candidates weighed: Review weighs them itself and says the refuted try.
+  choices: 'facets',
+  // The line played out: the punishment line is Review's own.
+  line: 'facets',
+  // The verdict on the move: Review's own grade.
+  verdict: 'facets',
+  // The habit, held until the line played out is in (`closeReviewTurns`).
+  habit: 'facets',
+};
+
+/** Sources the walk takes WHATEVER step they sit on — the picture's
+ *  conclusions ride on every step (WO-PICTURE-01 P6) and the structure's
+ *  fighting line is a board fact no Review producer says. */
+export const REVIEW_POOL_SOURCES: ReadonlySet<string> = new Set(['picture', 'structureLines']);
+
+/** Sources and kinds the walk never takes, each with its owner named. */
+export const REVIEW_POOL_REFUSES: ReadonlySet<string> = new Set([
+  // The book's statistics are the Theory button's (option B, David 2026-11-12).
+  'book-standing', 'book-score', 'book-reply',
+  // The teaching moves' computers: Review says them through its own facets.
+  'teachingMove',
+  // The trip reads the line ahead as a plan; in a played game the moves that
+  // followed were answers to the board, so it is a lesson's.
+  'pieceRoute',
+]);
+
+/** Does the Review walk take this fact from the shared pool? The STATIC half
+ *  of the rule — the contextual half (a fact behind a line that already
+ *  teaches the move) stays at the call site, where the lead is known. */
+export function reviewPoolAdmits(f: { step: ThoughtStep; source: string; kind?: string | null }): boolean {
+  if (REVIEW_POOL_REFUSES.has(f.source) || (f.kind != null && REVIEW_POOL_REFUSES.has(f.kind))) return false;
+  if (REVIEW_POOL_SOURCES.has(f.source)) return true;
+  return REVIEW_STEP_OWNER[f.step] === 'walk';
 }
