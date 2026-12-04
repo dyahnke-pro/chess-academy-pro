@@ -407,11 +407,45 @@ many of his **unpooled** ideas it covers on his own boards.
 
 **The whole set buys 14 ideas — 1.8%** — and even that is inflated by lexicon
 cross-talk (one sentence credited for `castle` + `tempo` + `order` on the same
-note). So seventeen of the eighteen are NOT wired: a read per move each, for
-nothing. Only `positionRead` is, and it earns it — its three readers are the
-live composer, chat and the tapped answer, so neither Review nor the lessons
-ever said "your king is still in the centre and castling is one move away" or
-"they have three isolated pawns — long-term targets worth playing against".
+note). So **none of the eighteen is wired**: a read per move each, for nothing.
+
+🔴 **`positionRead` WAS WIRED AND WAS REVERTED — on three measured numbers, not
+a change of mind.** It is the one that looked worth it: its three readers are
+the live composer, chat and the tapped answer, so neither Review nor the
+lessons ever said "your king is still in the centre and castling is one move
+away" or "they have three isolated pawns — long-term targets worth playing
+against".
+
+| | |
+|---|---|
+| what it buys | **11 of his 780 ideas (1.4%)**, on the 123 of 286 boards it fires on |
+| what it costs | **8.7 ms a board** against the whole pool's **~325 ms a ply** — 2.7% more walk |
+| what it broke | `reviewCorpusSweep` `seat-error`, board TRUTH at a zero baseline |
+
+The third is the decisive one and it is worth stating exactly, because the
+sentence it flagged is NOT one of `positionRead`'s. On
+`mg-kasparov-karpov-wch85` ply 51 (`axb4`) `readPosition` says the true thing
+("Your pawn on b4 is isolated — no friendly pawn can ever defend it"); what the
+sweep flags is **"Their pawn on b4 is gone"**, a CHANGE sentence from another
+producer, true of the move and false of the board the move ended on. Adding
+facts displaced whatever had been subsuming it, so the wire did not create the
+defect — it **exposed** one, which is the `past`-relation rule (a fact knows its
+own board; a `past` claim is anchored in past tense naming the move) not being
+kept by that producer.
+
+Fixing someone else's board relation to buy 1.4% is the wrong order of work, and
+shipping a red truth gate to buy it is not an option. So the wire comes out, the
+exposed defect is filed on its own merits, and the measure test prices the wire
+again in one run once that is fixed.
+
+⚠️ **AND TWO OF THE BRANCH'S "RED GATES" WERE NEVER DEFECTS.** `reviewNeedGate`'s
+last two tests build a full review walk — the same body as the test above them,
+which carries an explicit 120 s budget and says why — and carried **no budget**,
+passing on about a second of margin against vitest's 5 s default. Measured 5.2 s
+and 5.1 s idle; the pool at ~325 ms a ply means one more ply or any load tips
+them, and they then fail as a TIMEOUT, which in a run is indistinguishable from
+a product defect. Budgeted; the file is 7/7 at default settings. Count the
+branch's reds again before treating any of them as behaviour.
 
 🚨 **AND THE REACH RECORD UNDER-REPORTS, so never wire off it alone.**
 `computer-reach.json` follows a STATIC call path while the registry is a

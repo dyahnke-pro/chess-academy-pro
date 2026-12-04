@@ -5785,17 +5785,17 @@ export const BOARD_COMPUTERS = {
     surfaces: {
       chat: { wired: 'services/groundedAnswer.ts' },
       play: { wired: 'services/positionFacts.ts' },
-      // 🔴 CORRECTED 2026-12-04. These two rows said `lesson: LESSON_READ`
-      // (which resolves to `positionFacts`) and `review: { not: 'Review walks
-      // moves; the standing read answers an asked question' }`. Both were
-      // false: a lesson composes through `lessonThought` → `moveThoughtFacts`,
-      // never `positionFacts`, so the lesson register never saw this read at
-      // all — measured absent from every one of his 286 dumped notes — and
-      // Review walking moves is no reason not to say "your king is still in
-      // the centre and castling is one move away" on the board a move made.
-      // Both now read it from the move's own fact pool.
-      lesson: { wired: 'services/moveThoughtFacts.ts' },
-      review: { wired: 'services/moveThoughtFacts.ts' },
+      // 🔴 CORRECTED 2026-12-04. This row said `lesson: LESSON_READ`, which
+      // resolves to `positionFacts` — and a lesson composes through
+      // `lessonThought` → `moveThoughtFacts`, never `positionFacts`, so the
+      // claim was false and the lesson register never saw this read at all
+      // (measured absent from every one of his 286 dumped notes). It is owed,
+      // not wired: pooling it in `moveThoughtFacts` prices at 11 of his 780
+      // ideas for 8.7 ms a board, and surfaced another producer's `past`
+      // claim being read as a standing one — see the note at its would-be
+      // call site.
+      lesson: { not: 'owed — a lesson composes through moveThoughtFacts, which does not pool the standing read (measured: 1.4% of his ideas for 2.7% more walk, and it unsubsumes a change sentence the board-truth sweep flags)' },
+      review: { not: 'owed — the same pool, the same measurement; Review walks moves and says the standing read through its own facets' },
       learn: { wired: 'services/positionFacts.ts' },
       tactics: TACTICS_COMPOSER,
       weaknesses: { not: 'a reading of the board — no question of the student\'s posed' },

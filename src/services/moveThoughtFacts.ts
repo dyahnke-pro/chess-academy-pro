@@ -412,37 +412,32 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
       facts.push({ ...f, source: 'boardDepth', idea: 'plan', weight: 54,
         claims: f.claims.length > 0 ? f.claims : [depthClaim(f.kind, f.squares, fenAfter)] });
     }
-    // 🔴 THE ONE THING TO LOOK AT ON THIS BOARD — "your king is still in the
-    // centre and castling is one move away", "they have three isolated pawns
-    // — long-term targets worth playing against", "the e file is open toward
-    // your king; that is the road an attack would come down". Its three
-    // readers are the live composer (`positionFacts`), chat
-    // (`groundedAnswer`) and a tapped answer (`moveInsight`): NEITHER Review
-    // nor the lessons read it, so neither ever said any of it.
+    // 🔴 THE STANDING BOARD READ (`positionRead`) IS NOT POOLED HERE, AND THE
+    // REASON IS MEASURED, NOT A GUESS (2026-12-04). It says what a coach says
+    // standing at the board — "your king is still in the centre and castling
+    // is one move away", "they have three isolated pawns, long-term targets
+    // worth playing against" — and its three readers are the live composer,
+    // chat and the tapped answer, so neither Review nor the lessons say any
+    // of it. It was wired here and reverted on three numbers:
     //
-    // MEASURED before wiring (`reviewPoolWiring.measure.test.ts`, 286 of his
-    // notes): the biggest single unwired reader of the eighteen whose inputs
-    // this pool already holds, firing on 123 boards. The other seventeen buy
-    // 3 of his ideas between them, so they are NOT wired — the wiring list by
-    // name is not where the remaining loss is.
+    //   · it covers 11 of his 780 ideas (1.4%) across the 123 of 286 boards
+    //     it fires on (`reviewPoolWiring.measure.test.ts`);
+    //   · it costs 8.7 ms a board against the whole pool's ~325 ms a ply —
+    //     2.7% more walk for that 1.4%;
+    //   · and admitting its facts displaced what had been subsuming a CHANGE
+    //     sentence from another producer ("Their pawn on b4 is gone"), which
+    //     `reviewCorpusSweep` then flags `seat-error` on the board the change
+    //     ended on. That gate is board TRUTH at a zero baseline, and the real
+    //     defect is the other producer's board relation (a `past` claim read
+    //     as a standing one) — not something to smuggle in under a 1.4% wire.
     //
-    // 🚨 AND A GAP IN THE REACH RECORD, not just in the pool: `docs/
-    // computer-reach.json` reads a STATIC call path, while the registry is a
-    // dynamic dispatch, so a `readBoard('key')` inside Review's own facet
-    // builder reads there as "review: no". `conversion` and `principle` are
-    // listed that way and are both already read for Review
-    // (`coachFeatureService`, `reviewFullData`) — wiring either here would
-    // make Review read it TWICE, which `WriterSettings.moveReads` forbids in
-    // so many words. Check for a reader before believing the record.
-    //
-    // The ideas come from the facts themselves (`thoughtKey`), never one idea
-    // per key: this reader speaks several — the king's shelter, a target, an
-    // open file toward the king.
-    for (const f of readBoardAll('positionRead', { fen: fenAfter, student: studentSide })) {
-      const k = thoughtKey(f);
-      facts.push({ ...f, source: 'boardDepth', idea: k.idea, weight: k.weight, restates: k.restates,
-        claims: f.claims.length > 0 ? f.claims : [depthClaim(f.kind, f.squares, fenAfter)] });
-    }
+    // Wire it when that producer's relation is fixed; the measure test prices
+    // it again in one run. Do NOT re-wire `conversion` or `principle` with
+    // it: `docs/computer-reach.json` lists both `review: "no"` only because it
+    // follows a STATIC call path over a DYNAMIC registry, and Review already
+    // reads both in its own facet builder (`coachFeatureService`,
+    // `reviewFullData`) — a second read is what `WriterSettings.moveReads`
+    // forbids in so many words. Grep for a reader before believing the record.
   }
 
   // TWO PIECES HANGING: SELL THE ONE YOU CANNOT SAVE (desperado), and A CHECK
