@@ -32,7 +32,6 @@ describe.skipIf(!RUN)("david's heat map", () => {
         by[st].push(tag);
         lines.push(`${st.padEnd(5)} ${tag.padEnd(34)} posed=${String(e.hold.posed).padStart(2)} held=${String(e.hold.held).padStart(2)} rate=${e.hold.rate === null ? '—' : (100 * e.hold.rate).toFixed(0) + '%'}`);
       }
-      // eslint-disable-next-line no-console
       console.log(`\n=== ${reading.toUpperCase()} reading — ${profile.size} skills with any evidence ===`
         + `\ngreen ${by.green.length} | short ${by.short.length} | red ${by.red.length} | grey ${by.grey.length}\n`
         + lines.sort().join('\n')

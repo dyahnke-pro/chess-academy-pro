@@ -60,6 +60,69 @@ which idea a turn opens with (ORDER, task #11), not which facts survive the
 decider (which costs 9%, and 6 of 8 of those are same-idea, which David ruled is
 one main idea).
 
+## 🔴🔴 THE BAR BETWEEN THE DECIDER AND THE COMPOSER (2026-12-04, David: "all board facts are getting through and marked as important. We need to mark Danya's ideas as important and leave the rest out from being sent to the composer. We don't delete the computers, we just don't send the facts to be spoken")
+
+**BUILT.** One gate, `thoughtComposer.handedToVoice`, runs before every other
+hold; a fact below the bar is held as `not-his-idea`. Every computer still runs
+and still feeds the record — nothing deleted. It must run first because the
+passes below it RE-ADMIT `same-idea` and `by-product` holds, and a barred fact
+must not return through that door. Gate: `danyaBar.test.ts`.
+
+**TWO OF MY OWN ERRORS FOUND AND FIXED ON THE WAY — both the same class as the
+four before them: I measured a column that was not the product.**
+
+1. **The family prior cannot gate.** `danya-idea-prior.json`'s `ideaPrior` (his
+   share of a family against ours, fitted 2026-12-03) separates a fact he says
+   from one he does not at **AUC 0.479 — worse than a coin flip** over 5,176
+   facts on 382 of his notes. A family's share is how much TIME he spends on
+   it, never whether THIS fact on THIS board is one he says. Our biggest
+   family, `plan`, scores −0.91 and lands on one of his ideas 26.5% of the
+   time; `choice` scores +0.92 and lands 7.0%; `castle` lands 94.1%. The prior
+   keeps its own job (the ORDER) and the file now says so.
+2. **The stake exemption was waving through 44.2% of all facts.** `stakes` is a
+   per-MOVE number: on 69% of his notes every staked fact of a note carries the
+   IDENTICAL value, so `sv >= 100` admitted nearly half the corpus in one go —
+   and those facts cover his ideas 20.6% of the time against 22.0% for the
+   corpus, i.e. LESS often than average. The intent stands (the biggest thing
+   on the board is always said); it is now the move's own TOP-staked fact.
+
+**THE SCORE THAT DOES WORK:** P(he says it | the fact's cell) — the rate at
+which facts of that (idea, source), idea, computer and depth cover one of his
+tagged ideas on the same board, smoothed toward the corpus rate and averaged
+over the four cells. Fitted on half his videos, scored on the half never fitted
+on: **held-out AUC 0.677**. `scripts/bench/fit-danya-bar.py`.
+
+**AND THE BAR SHIPS AT 0 — LIVE, BARRING NOTHING.** Held out on 234 notes of
+videos never fitted on (the fitted half reads three times rosier, so only these
+count):
+
+| bar | his ideas said | his lead said | our precision | facts a note says |
+|---|---|---|---|---|
+| none | 74.8% | 50.4% | 17.0% | 9.5 |
+| 0.14 | 72.6% | 49.1% | 18.3% | 8.6 |
+| 0.18 | 69.7% | 46.6% | 19.1% | 7.3 |
+| 0.23 | 67.9% | 44.9% | 21.9% | 6.0 |
+| 0.26 | 61.5% | 41.5% | 23.4% | 4.6 |
+| 0.29 | 47.4% | 31.6% | 19.6% | 3.4 |
+
+Every cut costs about **a point of his teaching per 0.15 facts removed**, and
+Review is the deep dive (his own locked rule), so the number is not picked
+here. Reaching his volume (~3.3 facts) would cost 27 points of his coverage.
+
+**WHY, AND WHAT FIXES IT:** at AUC 0.677 the covering facts are not
+concentrated enough at the top of the ranking for a bar to cut a third of the
+volume for free. The score is fitted on **168 notes and four features**. His
+cloud notes hold **18,347 tagged ideas across 320 videos** — 48× the training
+data — and that refit is the engine-read job (our facts computed on the ~5,500
+moves his notes point at, ~80 min in shards). Raising the bar afterwards is one
+number.
+
+**OWED, and it cannot be fitted:** the METHOD teaching. 16.3% of his teaching
+is how-to-think (thinking-habit, calculation-method, rule-of-thumb,
+practical-psychology) and it is what he ADDS when he talks at length
+(3.9% → 9.2%); ours is ~0%, and our habit step holds plan 31 / choice 10 /
+check 1 and no habit at all. No weight can promote a fact that does not exist.
+
 ## 🧭 THE ORDER — computers, then narrations, then the platform (David 2026-11-18: "making sure we have the working computers is always step one, then working narrations. Then a working platform. These are the next three things to do")
 
 1. **Working computers** — WO-DANYA-READS-01 below.

@@ -16,8 +16,11 @@
 //      consequence and the move's own job first, the obvious last), then by
 //      the priors fitted on the writers and on Danya (`thought-policy.json`);
 //      a red skill on the student's record rises;
-//   3. SAYS EVERY VERIFIED FIND (David 2026-11-12) — one claim once, a skill
-//      the record proves (green) held, a fact the board refutes never said;
+//   3. HANDS THE VOICE ONLY THE IDEAS HE WOULD SAY (`handedToVoice`, David
+//      2026-12-04) — one claim once, a skill the record proves (green) held, a
+//      fact the board refutes never said, and a fact below the fitted bar held
+//      as `not-his-idea`. 🔴 REPLACES "says every verified find" (2026-11-12),
+//      DELETED rather than annotated (the Lake Butler rule);
 //   4. says each claim once (the say-once memory a lesson, a review or a game
 //      keeps), through the one voice package (board truth, no praise, no
 //      interface talk).
@@ -31,6 +34,7 @@ import { emitEverything, everythingListening } from './everythingEvents';
 import { stakeValue } from './factStakes';
 import { placeFact, type CoachFact } from './coachFact';
 import thoughtPolicy from '../data/thought-policy.json';
+import danyaPrior from '../data/danya-idea-prior.json';
 import type { MisconceptionTagId } from '../data/misconceptionTags';
 import type { HeatState } from './holdRate';
 import { sameIdea, isByProduct, type IdeaKind } from './ideaKind';
@@ -139,8 +143,8 @@ export interface ThoughtFact extends CoachFact {
 }
 
 /** WHAT A SURFACE ASKS FOR. Every surface says the same steps in the same
- *  order and keeps every verified find (David 2026-11-12: "if computers find
- *  something we speak it"); a question picks its steps itself. */
+ *  order, and of the finds it is handed keeps each one (what reaches it is the
+ *  bar's call, `handedToVoice`); a question picks its steps itself. */
 export interface ThoughtRegister {
   /** The steps this surface says (in THOUGHT_ORDER whatever order is given). */
   steps: ReadonlySet<ThoughtStep>;
@@ -189,7 +193,7 @@ export interface ComposedThought {
   /** The facts that spoke, in spoken order. */
   kept: ThoughtFact[];
   /** Facts that did not speak, and why — so a quiet move is diagnosable. */
-  held: Array<{ fact: ThoughtFact; why: 'step-not-asked' | 'same-idea' | 'by-product' | 'restates' | 'already-said' | 'refused' | 'record-green' }>;
+  held: Array<{ fact: ThoughtFact; why: 'step-not-asked' | 'same-idea' | 'by-product' | 'restates' | 'already-said' | 'refused' | 'record-green' | 'not-his-idea' }>;
 }
 
 /** THE STEPS ANOTHER LINE ON THIS MOVE ALREADY LEADS (Review's rule or point
@@ -429,6 +433,96 @@ function valueOf(f: ThoughtFact, record: ThoughtRecord | null): number {
 /** The computers whose facts are tries — a move NOT played, refuted. */
 const TRY_SOURCES: ReadonlySet<ThoughtSource> = new Set<ThoughtSource>(['refuted', 'alternatives', 'weighed']);
 
+/** 🔴🔴 ONLY THE IDEAS HE WOULD SAY ARE HANDED TO THE VOICE (David 2026-12-04:
+ *  "all board facts are getting through and marked as important. We need to
+ *  mark Danya's ideas as important and leave the rest out from being sent to
+ *  the composer. We don't delete the computers, we just don't send the facts
+ *  to be spoken").
+ *
+ *  🔴 THIS REPLACES "EVERY VERIFIED FIND IS SAID … No floor, no bar, no count
+ *  of jobs" (David 2026-11-12), DELETED rather than annotated (the Lake Butler
+ *  rule). Every computer still runs and still feeds the student's record —
+ *  nothing is deleted; only the HANDOVER is gated, and a barred fact is HELD
+ *  with its reason (`not-his-idea`), so a quiet move stays diagnosable.
+ *
+ *  THE SCORE IS FITTED, NEVER TYPED (`gate.model` in
+ *  `src/data/danya-idea-prior.json`, `scripts/bench/fit-danya-bar.py`):
+ *  P(he says it | the fact's own cell) — the rate at which facts of that
+ *  (idea, source), idea, computer and depth cover one of his tagged ideas on
+ *  the SAME board, smoothed toward the corpus rate and averaged over the four
+ *  cells. Fitted on half his videos, scored on the half never fitted on:
+ *  held-out AUC 0.677.
+ *
+ *  🔴 NOT the family prior beside it (`ideaPrior`), which is for the ORDER:
+ *  measured on 382 of his notes it separates at AUC 0.479 — worse than a coin
+ *  flip — because a family's share is how much TIME he spends on it, never
+ *  whether THIS fact on THIS board is one he says. Our biggest family, `plan`,
+ *  scores -0.91 there and lands on one of his ideas 26.5% of the time;
+ *  `choice` scores +0.92 and lands 7.0%.
+ *
+ *  A BAR, NEVER A CAP (G4.5): it admits everything worth the bar however many
+ *  clear it, and three things clear it whatever they score —
+ *    - the move's own TOP-STAKED fact, because the biggest thing on the board
+ *      is always said (his lead idea is the highest-stakes idea of his note
+ *      81% of the time). The move's TOP fact, not every staked one: `stakes`
+ *      is a per-MOVE number — on 69% of his notes every staked fact carries
+ *      the identical value, so `sv >= 100` alone waved through 44.2% of all
+ *      facts, which cover his ideas 20.6% of the time against the corpus's
+ *      22.0%, i.e. LESS often than average;
+ *    - the opening's NAME, his instruction (2026-12-03: "Plz keep naming the
+ *      opening");
+ *    - the DANGER step, what is attacked on the board right now.
+ *  The habit step is NOT exempt: ours was holding 31 plans and one habit, and
+ *  a plan wearing a habit's step is exactly what the bar is for.
+ *
+ *  🔒 IT SHIPS AT 0 — the gate is live and bars nothing (David's rule: Review
+ *  is the deep dive). Held out, every cut measured so far costs about a point
+ *  of his teaching per 0.15 facts removed (`gate.sweep`), and the fitted half
+ *  reads three times rosier than the held-out one, so the number is not picked
+ *  until the score is refitted on his full corpus: 18,347 tagged ideas across
+ *  320 videos against the 168 notes fitted here. Then it is one number. */
+const GATE = (danyaPrior as unknown as {
+  gate: { bar: number; stakeClearsCp: number; model: { base: number; rates: Record<string, number> } };
+}).gate;
+const BAR_EXEMPT_STEPS: ReadonlySet<ThoughtStep> = new Set<ThoughtStep>(['name', 'danger']);
+
+/** How often he says a fact of this one's cell — its fitted cover rate. */
+export function hisValue(f: ThoughtFact): number {
+  const { base, rates } = GATE.model;
+  const cells = [`is|${f.idea}|${f.source}`, `i|${f.idea}`, `c|${f.computer}`, `d|${factDepth(f)}`];
+  return cells.reduce((sum, k) => sum + (rates[k] ?? base), 0) / cells.length;
+}
+
+/** Does this fact reach the voice at all? `topStake` is the biggest stake on
+ *  this move (its own fact is always said); `bar` overrides the fitted bar —
+ *  for the sweep that fits it, never for a surface. */
+export function hisIdea(f: ThoughtFact, topStake = 0, bar: number = GATE.bar): boolean {
+  if (BAR_EXEMPT_STEPS.has(f.step)) return true;
+  const sv = stakeValue(f.stakes) ?? 0;
+  if (sv >= GATE.stakeClearsCp && sv >= topStake) return true;
+  return hisValue(f) >= bar;
+}
+
+/** THE HANDOVER. What the decider sends the voice, and what it keeps back with
+ *  its reason. `bar` is the shipped bar unless the fitter's sweep passes its
+ *  own. It runs BEFORE every other hold, because the passes further down
+ *  RE-ADMIT facts held as `same-idea` and `by-product` when the fact they were
+ *  held for never spoke — and a barred fact must not come back through that
+ *  door. */
+export function handedToVoice(
+  facts: readonly ThoughtFact[],
+  bar: number = GATE.bar,
+): { facts: ThoughtFact[]; held: ComposedThought['held'] } {
+  const topStake = facts.reduce((m, f) => Math.max(m, stakeValue(f.stakes) ?? 0), 0);
+  const held: ComposedThought['held'] = [];
+  const kept = facts.filter((f) => {
+    if (!f.text.trim() || hisIdea(f, topStake, bar)) return true;
+    held.push({ fact: f, why: 'not-his-idea' });
+    return false;
+  });
+  return { facts: kept, held };
+}
+
 /** 🔴🔴 IMPORTANCE DECIDES WHAT IS SAID FIRST (David 2026-12-03: "I want the
  *  importance to dictate what gets said first").
  *
@@ -512,9 +606,14 @@ export function composeThought(
   // A lesson, Review, chat and a How-to-think step say the question and its
   // answer as one line — the mark is never spoken or shown (the priority read
   // reached a How-to-think step as "What's the priority here? ‖ Their pawn…").
-  const facts = given.map((f) => ({ ...f, text: stripThink(f.text), ...(f.alsoText !== undefined ? { alsoText: stripThink(f.alsoText) } : {}) }));
+  const given2 = given.map((f) => ({ ...f, text: stripThink(f.text), ...(f.alsoText !== undefined ? { alsoText: stripThink(f.alsoText) } : {}) }));
   const reg = THOUGHT_REGISTER[surface];
-  const held: ComposedThought['held'] = [];
+  // THE BAR RUNS FIRST (`handedToVoice` above): an idea he would not spend a
+  // sentence on never reaches the voice. Held, never deleted — its computer
+  // still ran and still fed the student's record.
+  const handed = handedToVoice(given2);
+  const facts = handed.facts;
+  const held: ComposedThought['held'] = [...handed.held];
   // ONE CLAIM, THE WORDS THAT SAY MORE: a fact whose idea another fact on the
   // same squares contains ("attacks your bishop on b5" inside "kicks your
   // bishop off b5, gaining time") is that fact said with less, whatever their
@@ -542,13 +641,11 @@ export function composeThought(
   const order = orderWith(record);
   const sorted = indexed.sort((x, y) => order(x.f, y.f, x.i, y.i)).map(({ f }) => f);
 
-  // EVERY VERIFIED FIND IS SAID (David 2026-11-12: "if computers come back
-  // empty in those slots then obviously it doesn't get said. But if computers
-  // find something we speak it. Unless the student record shows it doesn't
-  // need to be said."). A fact is held only when it is the same claim as one
-  // already picked, false on the board (the voice refuses it), already said in
-  // this lesson, review or game, a skill the student's record proves (green),
-  // or the board restated. No floor, no bar, no count of jobs.
+  // ONLY THE IDEAS HE WOULD SAY (see the bar above, David 2026-12-04). A fact
+  // is held when it is below the bar, the same claim as one already picked,
+  // false on the board (the voice refuses it), already said in this lesson,
+  // review or game, a skill the student's record proves (green), or the board
+  // restated.
   const picked: ThoughtFact[] = [];
   const leadOf = new Map<ThoughtStep, ThoughtFact>();
   // A FACT THE VOICE WOULD REFUSE NEVER TAKES A PLACE (the reversed matrix,
