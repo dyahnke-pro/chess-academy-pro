@@ -848,3 +848,4 @@ the real current entry chunk    200  application/javascript  unchanged
 - 🟠 Words a turn 64→70 on the bench (mostly the theory lines); a lesson blunder whose cost is a missed shot is silent
 - 🟠 Bench re-run on the new code (Wikibooks, pass reads loaded), 50 fresh misses read, a Learn and a Review game on David's record, ship-check, push to the branch
 - 🟠 OWED: A8 history (the model-game index is async, ply ≥ 10); A1 aliases/ECO; D structure plans by name; B7 precision; Review pays ~26 ms a move for theory + stops (memo if Review open slows)
+- 🟠 **BUILT vs SAID measured** — 780 of his ideas: 76% calculated, 49% said on Learn, 34% said in Review. 35% / 55% of what we build is never spoken. Review's loss is its POOL (theory 12 said on Learn, 0 pooled), not missing computers. `scripts/bench/built-vs-said.mjs`; PLAN §BUILT vs SAID.

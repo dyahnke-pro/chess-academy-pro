@@ -9314,3 +9314,35 @@ Found by the muted prod audits and by reading their tapes, each fixed at its pro
 
 Open: a move that leaves the queen free in a decided game is graded "imprecise" (cost read in winning chances). True, but undersold — David's call.
 
+### 🔢 BUILT vs SAID — the benchmark's two questions, measured (2026-12-04, David: "What percentage is his ideas are calculated correctly but not spoken")
+
+`node scripts/bench/built-vs-said.mjs audit-reports/danya-bench/report-sicilian[1-9].json`
+reads the bench's own idea-level `byKind` counts against each other. 286 notes,
+**780 of his ideas** across nine Sicilian speedruns. CALCULATED is the union over
+every composer the bench scores, so it is a FLOOR.
+
+| | ideas | share |
+|---|---|---|
+| his ideas | 780 | — |
+| calculated somewhere | 594 | **76%** |
+| spoken in Learn's turn (`lesson`) | 386 | 49% — **35% of what we build is never said** |
+| spoken in the Review walk (`review`) | 265 | 34% — **55% of what we build is never said** |
+
+**Review is the worse surface, and it is meant to be the deep dive.** The loss is
+its POOL, not missing computers: `theory` (18 of his ideas) is 12/18 spoken on
+Learn and **0** in Review's inventory; `rescue` 4 said, 1 pooled. Same for
+`prevent`, `mate`, `break`, `fork`, `structure` — all 0 in the inventory while the
+whole-game pass covers them.
+
+WIRE, worst first (built → said in the lesson line): `alternative` 28→8,
+`activity` 33→15, `center` 41→25, `capture` 78→62, `develop` 51→36, `defend`
+31→16, `prepare` 15→2, `line` 21→10, `material` 22→12, `trade` 23→13.
+
+BUILD (no computer reaches them, union over every composer): `prevent` 4/14,
+`mate` 2/11, `structure` 9/17, `break` 3/9, `fork` 1/7, `discovered` 0/2.
+
+🔴 A FIRST READ CALLED theory/prevent/mate/break/fork/structure THE BUILD HALF off
+`reviewInventory` ALONE. That is DELETED rather than annotated (the Lake Butler
+rule): the inventory is one composer's pool, not the calculated ceiling, and
+reading it as the ceiling turns a wire into a build and sends the next session to
+write a computer that already exists.
