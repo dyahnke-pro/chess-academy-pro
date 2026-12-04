@@ -41,6 +41,34 @@ describe('the robotic patterns only fall', () => {
     expect(doubled.test('four pawns against two and and that pawn')).toBe(true);
   });
 
+  /** 🔴 A SQUARE IS NAMED AS OFTEN AS A PERSON NAMES IT (David 2026-12-04:
+   *  "Mirror how ppl talk"). The old rule was a flat "three times in one
+   *  line", and it fired 26 times on the baseline — ZERO of them three in one
+   *  sentence, 21 of 26 spread over three sentences or more. Measured on 4,335
+   *  notes of the voiced corpus, a MAJORITY (55.4%) of his 100+ word notes name
+   *  one square three times or more, while only 1.0% put three in one sentence.
+   *  So the budget scales with the turn and the one-sentence case is absolute.
+   *
+   *  These controls are what stop a looser rule passing vacuously: the short
+   *  turn it was written for is still caught, the deep dive is not, and the
+   *  crammed sentence is caught at any length. */
+  it('the square budget is his, and still catches what rule 3 was written for', () => {
+    const marks = (t: string): string[] => roboticMarks(t).map((m) => m.mark);
+    // SHORT turn, three mentions — 4% of his short notes: still robotic.
+    expect(marks('You play Nbd2 — it prepares e4: after it your pawn comes to e4, and e4 holds there.')).toContain('square-repeat');
+    // A PAIR in a short turn — 21.8% of his notes: how people talk.
+    expect(marks('You play Nbd2 — it prepares e4, where your pawn can hold.')).not.toContain('square-repeat');
+    // A DEEP DIVE whose subject is one square — 55.4% of his 100+ word notes.
+    const deep = `Nxc5 is the obvious try, but …Nd4 is the answer. Then their queen pins your knight against your queen. `
+      + `Count the attackers and defenders on their bishop on c5: two attack it and nothing guards it, so it falls. `
+      + `Their taking on c5 released the tension too early, and you take back with the knight. `
+      + `Their bishop reaches c5 because your b-pawn has not moved: on b4 it would cover that square, and the direct way works now.`;
+    expect(deep.split(/\s+/).length).toBeGreaterThanOrEqual(60);
+    expect(marks(deep)).not.toContain('square-repeat');
+    // THREE IN ONE BREATH — 1.0% of his notes, robotic at any length.
+    expect(marks(`${deep} Their bishop on c5 is loose on c5, and c5 is the target.`)).toContain('square-repeat');
+  });
+
   it('negative control: the robotic patterns are found', () => {
     expect(roboticMarks('The plan is to break with a4; put a rook on the d file; improve your rook on a1.').map((m) => m.mark)).toContain('semicolon');
     expect(roboticMarks('Their Nxe5 was a mistake — the stronger move was f6 — it would guard e5.').map((m) => m.mark)).toContain('dash-chain');

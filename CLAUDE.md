@@ -58,8 +58,22 @@ in Learn, Review, the lessons and chat:
 1. **Lead with the piece, not the machinery:** "Your bishop on d3 is hanging",
    never "they're eyeing the bishop on d3".
 2. **Players' words:** hanging, loose, pinned, can't take back, a piece up.
-3. **The full name once**, then "it" / "the knight" — never the same square
-   three times in one line.
+3. **The full name once**, then "it" / "the knight" — and a square is named as
+   often as a PERSON naming it would (David 2026-12-04: "Mirror how ppl talk").
+   🔴 This REPLACES "never the same square three times in one line", DELETED
+   rather than annotated (the Lake Butler rule): written when a turn was a few
+   sentences, it punished the deep dive Review is meant to be, and it fired 26
+   times on the decision baseline with ZERO of them three in one sentence (21
+   of 26 spread over three sentences or more). MEASURED on 4,335 notes of the
+   voiced corpus — a person actually talking at a board: one square 3+ times is
+   4.0% of his short notes (median 29 words) but **55.4% of his 100+ word
+   ones**, and 4+ times is 31.7% of those; three in ONE sentence is 1.0% at any
+   length. So the budget scales with the turn — 2 under 60 words, 3 at 60, 4 at
+   100, 5 at 150 (his p90 each) — and three in one breath is robotic at any
+   length. A density was tried and is wrong for short text by construction: a
+   pair in a 29-word note is already 6.9 per 100 words, above any bar a long
+   turn could live with. `robotic-marks.mjs` `squareBudget`; the gate carries
+   the controls that stop the looser rule passing vacuously.
 4. **One idea a sentence.** No dash chains, no semicolons read aloud, no
    45-word sentences; a long move line is said as its key moves, never a
    score sheet of "you play …, they answer …".
