@@ -4,7 +4,7 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**1685 lines · 48 exports · 44 importers · 28 tests · 0 audits**
+**1744 lines · 50 exports · 45 importers · 29 tests · 0 audits**
 
 ## Locked rules that govern this surface
 
@@ -44,6 +44,7 @@
 - `src/services/reviewAuditFixes.test.ts`
 - `src/services/reviewFullData.ts`
 - `src/services/tacticalRead.ts`
+- `src/services/temptingByShape.test.ts`
 - `src/services/temptingOnBoard.test.ts`
 - `src/services/tryCandidates.ts`
 - `src/services/tryReadBudget.ts`
@@ -137,6 +138,19 @@
 - `src/services/weighedMoves.test.ts:39`
 - `src/services/weighedMoves.test.ts:50`
 - `src/services/weighedMoves.test.ts:51`
+
+### `SHAPE_TRY_CAP` (const) — 0 call sites
+- _no call sites outside this file — unused, or reached only through a re-export_
+
+### `temptingByShape` (function) — 8 call sites
+- `scripts/bench/danya-weigh-reads.ts:135`
+- `src/services/gameAnalysisService.ts:1937`
+- `src/services/temptingByShape.test.ts:23`
+- `src/services/temptingByShape.test.ts:29`
+- `src/services/temptingByShape.test.ts:36`
+- `src/services/temptingByShape.test.ts:44`
+- `src/services/temptingByShape.test.ts:50`
+- `src/services/temptingByShape.test.ts:55`
 
 ### `OBVIOUS_EYE` (const) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
@@ -363,6 +377,7 @@
 - `src/services/reasonTries.test.ts`
 - `src/services/replyJob.test.ts`
 - `src/services/reviewAuditFixes.test.ts`
+- `src/services/temptingByShape.test.ts`
 - `src/services/temptingOnBoard.test.ts`
 - `src/services/tryReadBudget.test.ts`
 - `src/services/weighedMoves.achievesNothing.test.ts`

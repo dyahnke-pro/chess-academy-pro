@@ -4,7 +4,7 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**6912 lines · 35 exports · 79 importers · 97 tests · 4 audits**
+**6907 lines · 35 exports · 79 importers · 97 tests · 4 audits**
 
 ## Locked rules that govern this surface
 
@@ -109,7 +109,7 @@
 - `src/services/coachFeatureService.test.ts:262`
 - `src/services/coachFeatureService.test.ts:282`
 - `src/services/coachFeatureService.test.ts:294`
-- `src/services/gameAnalysisService.ts:2537`
+- `src/services/gameAnalysisService.ts:2543`
 
 ### `NarrativeMoveData` (interface) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
@@ -187,7 +187,7 @@
 ### `STORY_PROVEN_GAMES` (const) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
-### `buildReviewSegmentsForTests` (function) — 122 call sites
+### `buildReviewSegmentsForTests` (function) — 123 call sites
 - `src/services/batch2Wiring.test.ts:75`
 - `src/services/benchReviewWalk.measure.test.ts:138`
 - `src/services/coachFeatureService.causalChain.test.ts:30`
@@ -257,7 +257,8 @@
 - `src/services/coachFeatureService.trade.test.ts:19`
 - `src/services/coachNoRecall.test.ts:47`
 - `src/services/coachNoRecall.test.ts:59`
-- `src/services/danyaBench.measure.test.ts:453`
+- `src/services/danyaBench.measure.test.ts:471`
+- `src/services/danyaBench.measure.test.ts:518`
 - `src/services/gradeGatesTeachingCost.test.ts:31`
 - `src/services/gradeGatesTeachingCost.test.ts:36`
 - `src/services/habitBothSeats.test.ts:29`

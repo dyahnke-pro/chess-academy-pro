@@ -48,8 +48,8 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `src/coach/questionThought.test.ts:81`
 - `src/coach/questionThought.test.ts:84`
 - `src/coach/questionThought.test.ts:88`
-- `src/services/danyaBench.measure.test.ts:604`
-- `src/services/danyaBench.measure.test.ts:606`
+- `src/services/danyaBench.measure.test.ts:673`
+- `src/services/danyaBench.measure.test.ts:675`
 - `src/services/movePurposeEngine.ts:170`
 - `src/test/chatAnswersEveryComputer.test.ts:89`
 - `src/test/chatAnswersEveryComputer.test.ts:118`

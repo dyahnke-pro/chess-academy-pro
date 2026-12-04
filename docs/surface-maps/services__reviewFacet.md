@@ -34,11 +34,11 @@
 - `src/services/reviewFullData.ts:319`
 
 ### `reworded` (function) — 5 call sites
-- `src/services/coachFeatureService.ts:2927`
-- `src/services/coachFeatureService.ts:3071`
-- `src/services/coachFeatureService.ts:3093`
-- `src/services/coachFeatureService.ts:3180`
-- `src/services/coachFeatureService.ts:3220`
+- `src/services/coachFeatureService.ts:2922`
+- `src/services/coachFeatureService.ts:3066`
+- `src/services/coachFeatureService.ts:3088`
+- `src/services/coachFeatureService.ts:3175`
+- `src/services/coachFeatureService.ts:3215`
 
 ### `asIncoming` (function) — 1 call site
 - `src/services/reviewFullData.ts:351`

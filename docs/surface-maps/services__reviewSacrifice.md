@@ -55,8 +55,8 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 ### `enemyKingStuckInCenter` (function) — 15 call sites
 - `src/services/boardComputers.ts:2055`
 - `src/services/boardComputers.ts:4906`
-- `src/services/coachFeatureService.ts:4191`
-- `src/services/coachFeatureService.ts:4217`
+- `src/services/coachFeatureService.ts:4186`
+- `src/services/coachFeatureService.ts:4212`
 - `src/services/kingCentreFFile.test.ts:9`
 - `src/services/kingCentreFFile.test.ts:12`
 - `src/services/kingCentreWhy.test.ts:42`

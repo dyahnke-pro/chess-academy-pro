@@ -61,7 +61,7 @@
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `habitIsOwed` (function) — 2 call sites
-- `src/services/coachFeatureService.ts:3825`
+- `src/services/coachFeatureService.ts:3820`
 - `src/services/positionFacts.ts:1190`
 
 ### `HABIT_KIND` (const) — 0 call sites

@@ -434,8 +434,8 @@
 - `src/services/threeFacts.test.ts:146`
 - `src/services/walk3.test.ts:13`
 - `src/services/walk3.test.ts:18`
-- `src/services/weighedMoves.ts:567`
-- `src/services/weighedMoves.ts:1048`
+- `src/services/weighedMoves.ts:626`
+- `src/services/weighedMoves.ts:1107`
 - `src/utils/legalMoveFor.test.ts:13`
 - `src/utils/legalMoveFor.test.ts:16`
 - `src/utils/legalMoveFor.test.ts:24`
@@ -600,7 +600,7 @@
 - `src/services/teachingSentence.test.ts:17`
 
 ### `pathWords` (function) — 1 call site
-- `src/services/weighedMoves.ts:1048`
+- `src/services/weighedMoves.ts:1107`
 
 ### `Rendered` (interface) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
@@ -613,12 +613,12 @@
 - `src/services/teachingSentence.test.ts:26`
 - `src/services/teachingSentence.test.ts:32`
 - `src/services/teachingSentence.test.ts:33`
-- `src/services/weighedMoves.ts:1055`
+- `src/services/weighedMoves.ts:1114`
 
 ### `renderTry` (function) — 3 call sites
 - `src/services/teachingSentence.test.ts:40`
 - `src/services/teachingSentence.test.ts:44`
-- `src/services/weighedMoves.ts:1053`
+- `src/services/weighedMoves.ts:1112`
 
 ### `renderTryGroup` (function) — 1 call site
 - `src/services/boardReadFacts.ts:344`
@@ -796,17 +796,17 @@
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `renderTryLoss` (function) — 4 call sites
-- `src/services/weighedMoves.ts:811`
-- `src/services/weighedMoves.ts:815`
-- `src/services/weighedMoves.ts:816`
-- `src/services/weighedMoves.ts:834`
+- `src/services/weighedMoves.ts:870`
+- `src/services/weighedMoves.ts:874`
+- `src/services/weighedMoves.ts:875`
+- `src/services/weighedMoves.ts:893`
 
 ### `renderCountingOnLead` (function) — 1 call site
-- `src/services/weighedMoves.ts:550`
+- `src/services/weighedMoves.ts:609`
 
 ### `renderEasyToMiss` (function) — 2 call sites
 - `src/services/temptingHope.test.ts:31`
-- `src/services/weighedMoves.ts:569`
+- `src/services/weighedMoves.ts:628`
 
 ### `renderAimWhy` (function) — 1 call site
 - `src/services/planSteps.ts:465`
@@ -847,10 +847,10 @@
 ### `renderLineEndClause` (function) — 3 call sites
 - `src/services/lineEnds.test.ts:129`
 - `src/services/lineEnds.test.ts:134`
-- `src/services/weighedMoves.ts:1014`
+- `src/services/weighedMoves.ts:1073`
 
 ### `renderAnswersThreats` (function) — 1 call site
-- `src/services/weighedMoves.ts:1294`
+- `src/services/weighedMoves.ts:1353`
 
 ### `renderXray` (function) — 1 call site
 - `src/services/boardComputers.ts:2980`
@@ -882,7 +882,7 @@
 - `src/services/patternNoun.test.ts:62`
 
 ### `patternClause` (function) — 6 call sites
-- `src/services/coachFeatureService.ts:4989`
+- `src/services/coachFeatureService.ts:4984`
 - `src/services/ifTheyPlay.ts:306`
 - `src/services/patternNoun.test.ts:33`
 - `src/services/patternNoun.test.ts:38`

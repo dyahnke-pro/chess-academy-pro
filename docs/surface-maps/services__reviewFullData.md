@@ -60,7 +60,7 @@
 - `src/services/boardDelta.test.ts:15`
 - `src/services/boardDelta.test.ts:68`
 - `src/services/coachFeatureService.ts:2353`
-- `src/services/danyaBench.measure.test.ts:524`
+- `src/services/danyaBench.measure.test.ts:589`
 - `src/services/exchangeIdeas.test.ts:238`
 - `src/services/forkTrick.test.ts:62`
 - `src/services/hangingLine.test.ts:73`
@@ -132,7 +132,7 @@
 
 ### `positionalVerdictLine` (re-export) — 3 call sites
 - `src/services/boardComputers.ts:2096`
-- `src/services/coachFeatureService.ts:3093`
+- `src/services/coachFeatureService.ts:3088`
 - `src/services/reviewPositionalAssessment.ts:380`
 
 ### `correctionAgainstHeard` (re-export) — 6 call sites

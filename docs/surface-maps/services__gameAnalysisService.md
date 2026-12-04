@@ -4,12 +4,12 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**3021 lines · 35 exports · 32 importers · 32 tests · 4 audits**
+**3517 lines · 40 exports · 46 importers · 47 tests · 4 audits**
 
 ## Locked rules that govern this surface
 
-- **G4.6 THE REVIEW-PREP LAG IS SERIALIZED ENGINE CALLS, NOT THE TIMEOUT (David 2026-09-16: "we need to fix that seven second lag").** (CLAUDE.md:1162) — names `acquirePvEngines`, `gameAnalysisService`
-- **The standard post-deploy ritual** (CLAUDE.md:6115) — names `analyzeGameOnWorker`, `gameAnalysisService`, `scanCriticalMoments`
+- **G4.6 THE REVIEW-PREP LAG IS SERIALIZED ENGINE CALLS, NOT THE TIMEOUT (David 2026-09-16: "we need to fix that seven second lag").** (CLAUDE.md:1735) — names `acquirePvEngines`, `gameAnalysisService`
+- **The standard post-deploy ritual** (CLAUDE.md:7117) — names `analyzeGameOnWorker`, `gameAnalysisService`, `scanCriticalMoments`
 
 ## Who calls in
 
@@ -24,32 +24,43 @@
 - `src/services/analysisBatchOrder.test.ts`
 - `src/services/analysisPoolIosEngine.test.ts`
 - `src/services/analysisTelemetry.test.ts`
+- `src/services/annotationReprice.ts`
 - `src/services/chesscomService.ts`
+- `src/services/coachFeatureService.ts`
+- `src/services/danyaBench.measure.test.ts`
 - `src/services/deltaConsistency.test.ts`
 - `src/services/engineLifecycle.ts`
+- `src/services/exploredMoveGrade.ts`
+- `src/services/foregroundActivity.hold.test.ts`
 - `src/services/fundamentalsPipeline.realGame.test.ts`
+- `src/services/gameAnalysisService.batchHoldsBackfills.test.ts`
+- `src/services/gameAnalysisService.crashLoop.test.ts`
 - `src/services/gameAnalysisService.deepAgrees.test.ts`
 - `src/services/gameAnalysisService.drain.test.ts`
+- `src/services/gameAnalysisService.oneVerdict.test.ts`
 - `src/services/gameAnalysisService.poolEngine.test.ts`
 - `src/services/gameAnalysisService.records.test.ts`
 - `src/services/gameAnalysisService.test.ts`
 - `src/services/gameAnalysisService.wedge.test.ts`
+- `src/services/gameAnalysisService.weighed.test.ts`
 - `src/services/gameAnalysisTwoPass.test.ts`
 - `src/services/gameInsightsService.ts`
 - `src/services/gameReviewService.ts`
+- `src/services/gameScan.test.ts`
 - `src/services/homeOpeningPlan.ts`
 - `src/services/lichessService.ts`
 - `src/services/loopCloses.review.integration.test.ts`
 - `src/services/missedMateIsBlunder.test.ts`
 - `src/services/moveClassification.chesscom.test.ts`
+- `src/services/poolSpawnOrder.test.ts`
 - `src/services/prepareReview.test.ts`
+- `src/services/reviewReadAhead.test.ts`
 - `src/services/reviewRealSweep.test.ts`
+- `src/services/skillDifficultyCalibrate.measure.test.ts`
 - `src/services/sweepCarriesPv.test.ts`
+- `src/test/replayGame.ts`
 
 ## Exports and every call site
-
-### `BatchAnalysisProgress` (interface) — 0 call sites
-- _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `ANALYSIS_DEPTH` (const) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
@@ -57,18 +68,24 @@
 ### `BEST_MOVE_DEPTH` (const) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
-### `cancelBackgroundAnalysis` (function) — 1 call site
-- `src/components/ui/AppLayout.tsx:247`
+### `cancelBackgroundAnalysis` (function) — 3 call sites
+- `src/components/ui/AppLayout.tsx:266`
+- `src/components/ui/AppLayout.tsx:290`
+- `src/services/gameAnalysisService.crashLoop.test.ts:38`
 
-### `pauseBatchAnalysis` (function) — 1 call site
-- `src/components/Coach/CoachGameReview.tsx:330`
+### `holdBatchAnalysis` (const) — 5 call sites
+- `src/components/Coach/CoachGameReview.tsx:385`
+- `src/components/Coach/CoachReviewSessionPage.tsx:86`
+- `src/services/foregroundActivity.hold.test.ts:20`
+- `src/services/reviewReadAhead.test.ts:126`
+- `src/services/reviewReadAhead.test.ts:127`
 
-### `resumeBatchAnalysis` (function) — 1 call site
-- `src/components/Coach/CoachGameReview.tsx:332`
-
-### `classifyCpLoss` (function) — 18 call sites
-- `src/components/Coach/CoachGameReview.tsx:1844`
-- `src/services/deltaConsistency.test.ts:33`
+### `classifyCpLoss` (function) — 24 call sites
+- `src/services/annotationReprice.ts:105`
+- `src/services/danyaBench.measure.test.ts:457`
+- `src/services/danyaBench.measure.test.ts:497`
+- `src/services/deltaConsistency.test.ts:34`
+- `src/services/exploredMoveGrade.ts:50`
 - `src/services/missedMateIsBlunder.test.ts:13`
 - `src/services/missedMateIsBlunder.test.ts:16`
 - `src/services/missedMateIsBlunder.test.ts:19`
@@ -83,40 +100,64 @@
 - `src/services/moveClassification.chesscom.test.ts:100`
 - `src/services/moveClassification.chesscom.test.ts:101`
 - `src/services/moveClassification.chesscom.test.ts:102`
+- `src/services/reviewDepth.eval.measure.test.ts:217`
 - `src/services/reviewFullGameNarration.harness.test.ts:144`
 - `src/services/reviewRealSweep.test.ts:136`
+- `src/services/skillDifficultyCalibrate.measure.test.ts:72`
+- `src/test/replayGame.ts:162`
 
-### `replayPgnToFens` (function) — 7 call sites
+### `replayPgnToFens` (function) — 14 call sites
 - `src/components/Coach/CoachReviewSessionPage.oddsGame.test.ts:47`
-- `src/services/autoAnalyzeGame.ts:319`
-- `src/services/mistakePuzzleService.ts:309`
-- `src/services/mistakePuzzleService.ts:382`
-- `src/services/tacticClassifierService.ts:271`
-- `src/services/tacticClassifierService.ts:356`
-- `src/services/tacticClassifierService.ts:632`
+- `src/components/Coach/CoachReviewSessionPage.tsx:129`
+- `src/services/autoAnalyzeGame.ts:562`
+- `src/services/autoAnalyzeGame.ts:594`
+- `src/services/autoAnalyzeGame.ts:868`
+- `src/services/mistakePuzzleService.ts:340`
+- `src/services/mistakePuzzleService.ts:427`
+- `src/services/recordReprice.measure.test.ts:80`
+- `src/services/recordReprice.ts:76`
+- `src/services/reviewReadAhead.test.ts:43`
+- `src/services/tacticClassifierService.ts:275`
+- `src/services/tacticClassifierService.ts:362`
+- `src/services/tacticClassifierService.ts:522`
+- `src/services/threatAnswerEvidence.measure.test.ts:46`
 
-### `warmAnalysisPool` (function) — 7 call sites
-- `src/App.tsx:482`
+### `warmAnalysisPoolAtLaunch` (function) — 3 call sites
+- `src/App.tsx:543`
+- `src/services/gameAnalysisPool.test.ts:301`
+- `src/services/gameAnalysisPool.test.ts:310`
+
+### `spawnWorkers` (function) — 3 call sites
+- `src/services/poolSpawnOrder.test.ts:24`
+- `src/services/poolSpawnOrder.test.ts:31`
+- `src/services/poolSpawnOrder.test.ts:36`
+
+### `warmAnalysisPool` (function) — 6 call sites
 - `src/services/gameAnalysisPool.test.ts:283`
 - `src/services/gameAnalysisPool.test.ts:287`
-- `src/services/gameAnalysisPool.test.ts:315`
 - `src/services/gameAnalysisPool.test.ts:331`
+- `src/services/gameAnalysisPool.test.ts:347`
 - `src/services/gameAnalysisService.unload.test.ts:35`
 - `src/services/gameAnalysisService.unload.test.ts:46`
 
-### `PooledPvEngines` (interface) — 0 call sites
+### `BestOfEngine` (interface) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
-### `acquirePvEngines` (function) — 3 call sites
-- `src/services/coachFeatureService.ts:3577`
-- `src/services/coachFeatureService.ts:3892`
+### `DeepReadEngine` (interface) — 0 call sites
+- _no call sites outside this file — unused, or reached only through a re-export_
+
+### `acquirePvEngines` (function) — 5 call sites
+- `src/services/coachFeatureService.ts:4804`
+- `src/services/coachFeatureService.ts:5274`
+- `src/services/gameAnalysisService.serialSearch.test.ts:39`
 - `src/services/gameAnalysisService.unload.test.ts:38`
+- `src/services/positionReadComposer.ts:228`
 
 ### `scanCriticalMoments` (function) — 1 call site
-- `src/components/Coach/CoachGameReview.tsx:854`
+- `src/components/Coach/CoachGameReview.tsx:965`
 
 ### `recordPromptedFind` (function) — 1 call site
-- `src/components/Coach/CoachGameReview.tsx:1526`
+- `src/components/Coach/CoachGameReview.tsx:1614`
 
 ### `destroyAllAnalysisWorkers` (function) — 3 call sites
 - `src/services/engineLifecycle.ts:36`
@@ -133,92 +174,76 @@
 - `src/services/missedMateIsBlunder.test.ts:34`
 - `src/services/missedMateIsBlunder.test.ts:39`
 
-### `TWO_PASS_SWING_CP` (const) — 0 call sites
-- _no call sites outside this file — unused, or reached only through a re-export_
-
-### `DEEP_DIVE_CANDIDATE_CP` (const) — 0 call sites
-- _no call sites outside this file — unused, or reached only through a re-export_
-
-### `selectCriticalPlies` (function) — 11 call sites
-- `src/services/gameAnalysisTwoPass.test.ts:129`
-- `src/services/gameAnalysisTwoPass.test.ts:139`
-- `src/services/gameAnalysisTwoPass.test.ts:140`
-- `src/services/gameAnalysisTwoPass.test.ts:141`
-- `src/services/gameAnalysisTwoPass.test.ts:145`
-- `src/services/gameAnalysisTwoPass.test.ts:149`
-- `src/services/gameAnalysisTwoPass.test.ts:150`
-- `src/services/gameAnalysisTwoPass.test.ts:158`
-- `src/services/gameAnalysisTwoPass.test.ts:159`
-- `src/services/gameAnalysisTwoPass.test.ts:170`
-- `src/services/gameAnalysisTwoPass.test.ts:172`
-
-### `GameAnalysisStats` (interface) — 0 call sites
-- _no call sites outside this file — unused, or reached only through a re-export_
-
 ### `WorkerWedgedError` (class) — 2 call sites
 - `src/services/gameAnalysisService.drain.test.ts:42`
 - `src/services/gameAnalysisService.drain.test.ts:55`
 
-### `analyzeGameOnWorker` (function) — 20 call sites
+### `analyzeGameOnWorker` (function) — 24 call sites
 - `src/services/analysisTelemetry.test.ts:69`
 - `src/services/analysisTelemetry.test.ts:82`
 - `src/services/analysisTelemetry.test.ts:83`
 - `src/services/analysisTelemetry.test.ts:91`
-- `src/services/fundamentalsPipeline.realGame.test.ts:109`
-- `src/services/fundamentalsPipeline.realGame.test.ts:370`
+- `src/services/fundamentalsPipeline.realGame.test.ts:111`
+- `src/services/fundamentalsPipeline.realGame.test.ts:383`
 - `src/services/gameAnalysisService.deepAgrees.test.ts:40`
 - `src/services/gameAnalysisService.deepAgrees.test.ts:46`
+- `src/services/gameAnalysisService.oneVerdict.test.ts:40`
+- `src/services/gameAnalysisService.oneVerdict.test.ts:48`
+- `src/services/gameAnalysisService.oneVerdict.test.ts:60`
+- `src/services/gameAnalysisService.oneVerdict.test.ts:69`
 - `src/services/gameAnalysisService.wedge.test.ts:36`
 - `src/services/gameAnalysisService.wedge.test.ts:44`
 - `src/services/gameAnalysisService.wedge.test.ts:53`
 - `src/services/gameAnalysisService.wedge.test.ts:59`
-- `src/services/gameAnalysisTwoPass.test.ts:120`
-- `src/services/gameAnalysisTwoPass.test.ts:179`
-- `src/services/gameAnalysisTwoPass.test.ts:196`
-- `src/services/gameAnalysisTwoPass.test.ts:211`
-- `src/services/gameAnalysisTwoPass.test.ts:218`
-- `src/services/gameAnalysisTwoPass.test.ts:225`
-- `src/services/gameAnalysisTwoPass.test.ts:230`
-- `src/services/sweepCarriesPv.test.ts:85`
+- `src/services/gameAnalysisTwoPass.test.ts:119`
+- `src/services/gameAnalysisTwoPass.test.ts:129`
+- `src/services/gameAnalysisTwoPass.test.ts:146`
+- `src/services/gameAnalysisTwoPass.test.ts:161`
+- `src/services/gameAnalysisTwoPass.test.ts:168`
+- `src/services/gameAnalysisTwoPass.test.ts:175`
+- `src/services/gameAnalysisTwoPass.test.ts:180`
+- `src/services/sweepCarriesPv.test.ts:88`
+
+### `weighedReads` (function) — 6 call sites
+- `src/services/gameAnalysisService.weighed.test.ts:17`
+- `src/services/gameAnalysisService.weighed.test.ts:37`
+- `src/services/gameAnalysisService.weighed.test.ts:48`
+- `src/services/moveThoughtFacts.ts:636`
+- `src/services/moveThoughtFacts.ts:1582`
+- `src/services/reviewFullData.ts:1378`
 
 ### `generateInsightsForGame` (function) — 5 call sites
 - `src/services/gameAnalysisService.records.test.ts:52`
 - `src/services/gameAnalysisService.records.test.ts:68`
 - `src/services/gameAnalysisService.records.test.ts:70`
 - `src/services/gameAnalysisService.records.test.ts:83`
-- `src/services/loopCloses.review.integration.test.ts:68`
+- `src/services/loopCloses.review.integration.test.ts:69`
 
-### `analyzeSingleGame` (function) — 13 call sites
-- `src/components/Coach/CoachReviewSessionPage.nonBlocking.test.tsx:35`
-- `src/components/Coach/CoachReviewSessionPage.tsx:135`
-- `src/components/Coach/CoachReviewSessionPage.tsx:182`
-- `src/services/analysisDeterminism.pool.test.ts:139`
-- `src/services/gameAnalysisService.records.test.ts:90`
-- `src/services/gameAnalysisTwoPass.test.ts:244`
-- `src/services/gameAnalysisTwoPass.test.ts:281`
+### `analyzeSingleGame` (function) — 11 call sites
+- `src/components/Coach/CoachReviewSessionPage.readAhead.test.tsx:62`
+- `src/services/analysisDeterminism.pool.test.ts:137`
+- `src/services/gameAnalysisTwoPass.test.ts:194`
+- `src/services/gameAnalysisTwoPass.test.ts:211`
+- `src/services/gameAnalysisTwoPass.test.ts:224`
+- `src/services/gameAnalysisTwoPass.test.ts:260`
+- `src/services/gameAnalysisTwoPass.test.ts:274`
+- `src/services/gameAnalysisTwoPass.test.ts:287`
 - `src/services/gameAnalysisTwoPass.test.ts:293`
-- `src/services/gameAnalysisTwoPass.test.ts:307`
-- `src/services/gameAnalysisTwoPass.test.ts:320`
-- `src/services/gameAnalysisTwoPass.test.ts:326`
-- `src/services/gameAnalysisTwoPass.test.ts:333`
+- `src/services/gameAnalysisTwoPass.test.ts:300`
 - `src/services/gameReviewService.ts:30`
 
-### `gameNeedsAnalysis` (function) — 12 call sites
-- `scripts/audit-analysis-pool-engine-prod.mjs:225`
-- `src/components/Coach/CoachReviewSessionPage.tsx:171`
-- `src/components/Coach/CoachReviewSessionPage.tsx:174`
-- `src/components/Coach/CoachReviewSessionPage.tsx:189`
+### `gameNeedsAnalysis` (function) — 9 call sites
+- `scripts/audit-analysis-pool-engine-prod.mjs:224`
+- `src/components/Coach/CoachReviewSessionPage.tsx:124`
 - `src/components/Puzzles/MyMistakesPage.tsx:167`
 - `src/services/gameAnalysisService.test.ts:112`
 - `src/services/gameAnalysisService.test.ts:113`
 - `src/services/gameAnalysisService.test.ts:185`
 - `src/services/gameAnalysisService.test.ts:203`
-- `src/services/gameInsightsService.ts:172`
-- `src/services/gameInsightsService.ts:426`
-- `src/services/homeOpeningPlan.ts:75`
+- `src/services/gameInsightsService.ts:188`
+- `src/services/homeOpeningPlan.ts:76`
 
-### `countGamesNeedingAnalysis` (function) — 7 call sites
-- `src/App.tsx:482`
+### `countGamesNeedingAnalysis` (function) — 6 call sites
 - `src/services/gameAnalysisService.test.ts:72`
 - `src/services/gameAnalysisService.test.ts:93`
 - `src/services/gameAnalysisService.test.ts:108`
@@ -227,9 +252,9 @@
 - `src/services/gameAnalysisService.test.ts:314`
 
 ### `analyzeRecentGames` (function) — 3 call sites
-- `src/services/gameAnalysisService.test.ts:321`
-- `src/services/gameAnalysisService.test.ts:339`
-- `src/services/gameAnalysisService.test.ts:357`
+- `src/services/gameAnalysisService.test.ts:356`
+- `src/services/gameAnalysisService.test.ts:374`
+- `src/services/gameAnalysisService.test.ts:392`
 
 ### `ANALYSIS_PACKAGE_SIZE` (const) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
@@ -238,10 +263,11 @@
 - `src/services/analysisBatchOrder.test.ts:23`
 - `src/services/analysisBatchOrder.test.ts:28`
 
-### `planAnalysisBatch` (function) — 3 call sites
+### `planAnalysisBatch` (function) — 4 call sites
 - `src/components/Games/AnalyzeGamesButton.tsx:68`
 - `src/services/analysisBatchLabel.test.ts:30`
 - `src/services/analysisBatchLabel.test.ts:45`
+- `src/services/gameScan.test.ts:59`
 
 ### `analyzeLabel` (function) — 5 call sites
 - `src/components/Games/AnalyzeGamesButton.tsx:105`
@@ -250,7 +276,7 @@
 - `src/services/analysisBatchLabel.test.ts:40`
 - `src/services/analysisBatchLabel.test.ts:41`
 
-### `analyzeAllGames` (function) — 10 call sites
+### `analyzeAllGames` (function) — 12 call sites
 - `src/services/gameAnalysisService.poolEngine.test.ts:88`
 - `src/services/gameAnalysisService.test.ts:129`
 - `src/services/gameAnalysisService.test.ts:150`
@@ -261,55 +287,113 @@
 - `src/services/gameAnalysisService.test.ts:263`
 - `src/services/gameAnalysisService.test.ts:281`
 - `src/services/gameAnalysisService.test.ts:310`
+- `src/services/gameAnalysisService.test.ts:341`
+- `src/services/gameAnalysisService.test.ts:349`
+
+### `ReviewReads` (interface) — 0 call sites
+- _no call sites outside this file — unused, or reached only through a re-export_
+
+### `startReviewReads` (function) — 8 call sites
+- `src/components/Coach/CoachReviewSessionPage.tsx:139`
+- `src/services/reviewReadAhead.test.ts:48`
+- `src/services/reviewReadAhead.test.ts:63`
+- `src/services/reviewReadAhead.test.ts:70`
+- `src/services/reviewReadAhead.test.ts:79`
+- `src/services/reviewReadAhead.test.ts:91`
+- `src/services/reviewReadAhead.test.ts:101`
+- `src/services/reviewReadAhead.test.ts:115`
+
+### `gradeReviewThrough` (function) — 4 call sites
+- `src/components/Coach/CoachReviewSessionPage.readAhead.test.tsx:60`
+- `src/components/Coach/CoachReviewSessionPage.tsx:167`
+- `src/services/reviewReadAhead.test.ts:104`
+- `src/services/reviewReadAhead.test.ts:117`
+
+### `finishReviewReads` (function) — 3 call sites
+- `src/components/Coach/CoachReviewSessionPage.readAhead.test.tsx:61`
+- `src/components/Coach/CoachReviewSessionPage.tsx:167`
+- `src/services/gameAnalysisService.records.test.ts:92`
 
 ### `prepareReview` (function) — 3 call sites
 - `scripts/audit-review-reopen-probe.mjs:142`
-- `src/services/autoAnalyzeGame.ts:302`
+- `src/services/autoAnalyzeGame.ts:536`
 - `src/services/prepareReview.test.ts:18`
 
-### `runBackgroundAnalysis` (function) — 4 call sites
+### `AnalysisTrigger` (type) — 0 call sites
+- _no call sites outside this file — unused, or reached only through a re-export_
+
+### `runBackgroundAnalysis` (function) — 8 call sites
 - `src/components/Games/AnalyzeGamesButton.tsx:88`
-- `src/components/Insights/GameInsightsPage.tsx:176`
-- `src/services/chesscomService.ts:212`
-- `src/services/lichessService.ts:168`
+- `src/components/Insights/GameInsightsPage.tsx:217`
+- `src/services/chesscomService.ts:221`
+- `src/services/gameAnalysisService.batchHoldsBackfills.test.ts:12`
+- `src/services/gameAnalysisService.crashLoop.test.ts:28`
+- `src/services/gameAnalysisService.crashLoop.test.ts:36`
+- `src/services/gameAnalysisService.crashLoop.test.ts:43`
+- `src/services/lichessService.ts:170`
 
 ### `__testables` (const) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
+### `recordFreeBoardFind` (re-export) — 5 call sites
+- `src/components/Coach/CoachGameReview.tsx:3479`
+- `src/services/answerRecord.test.ts:138`
+- `src/services/answerRecord.test.ts:142`
+- `src/services/answerRecord.test.ts:146`
+- `src/services/answerRecord.ts:117`
+
+### `REVIEW_READ_DEPTH` (re-export) — 0 call sites
+- _no call sites outside this file — unused, or reached only through a re-export_
+
 ## Tests
 
-- `src/components/Coach/CoachReviewSessionPage.nonBlocking.test.tsx`
 - `src/components/Coach/CoachReviewSessionPage.oddsGame.test.ts`
+- `src/components/Coach/CoachReviewSessionPage.readAhead.test.tsx`
 - `src/components/Coach/CoachTeachPage.drillOrientation.test.tsx`
 - `src/components/Coach/CoachTeachPage.test.tsx`
 - `src/services/analysisBatchLabel.test.ts`
 - `src/services/analysisBatchOrder.test.ts`
 - `src/services/analysisDeterminism.pool.test.ts`
+- `src/services/analysisDeterminism.test.ts`
 - `src/services/analysisPoolIosEngine.test.ts`
 - `src/services/analysisTelemetry.test.ts`
 - `src/services/chesscomService.test.ts`
+- `src/services/danyaBench.measure.test.ts`
 - `src/services/deltaConsistency.test.ts`
 - `src/services/engineLifecycle.test.ts`
+- `src/services/finishedBoard.test.ts`
+- `src/services/foregroundActivity.hold.test.ts`
 - `src/services/fundamentalsPipeline.realGame.test.ts`
 - `src/services/gameAnalysisPool.test.ts`
+- `src/services/gameAnalysisService.batchHoldsBackfills.test.ts`
+- `src/services/gameAnalysisService.crashLoop.test.ts`
 - `src/services/gameAnalysisService.deepAgrees.test.ts`
 - `src/services/gameAnalysisService.drain.test.ts`
+- `src/services/gameAnalysisService.oneVerdict.test.ts`
 - `src/services/gameAnalysisService.poolEngine.test.ts`
 - `src/services/gameAnalysisService.records.test.ts`
+- `src/services/gameAnalysisService.serialSearch.test.ts`
 - `src/services/gameAnalysisService.test.ts`
 - `src/services/gameAnalysisService.unload.test.ts`
 - `src/services/gameAnalysisService.wedge.test.ts`
+- `src/services/gameAnalysisService.weighed.test.ts`
 - `src/services/gameAnalysisTwoPass.test.ts`
 - `src/services/gameReviewService.test.ts`
+- `src/services/gameScan.test.ts`
 - `src/services/homeOpeningPlan.test.ts`
 - `src/services/lichessService.test.ts`
 - `src/services/loopCloses.review.integration.test.ts`
 - `src/services/missedMateIsBlunder.test.ts`
 - `src/services/moveClassification.chesscom.test.ts`
+- `src/services/poolSpawnOrder.test.ts`
 - `src/services/prepareReview.test.ts`
+- `src/services/reviewDepth.eval.measure.test.ts`
 - `src/services/reviewFullGameNarration.harness.test.ts`
+- `src/services/reviewReadAhead.test.ts`
 - `src/services/reviewRealSweep.test.ts`
+- `src/services/skillDifficultyCalibrate.measure.test.ts`
 - `src/services/sweepCarriesPv.test.ts`
+- `src/test/algoAuditContract.test.ts`
 
 ## Audits that reach it
 

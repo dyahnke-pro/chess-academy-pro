@@ -4,7 +4,7 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**742 lines · 16 exports · 55 importers · 24 tests · 0 audits**
+**742 lines · 16 exports · 56 importers · 25 tests · 0 audits**
 
 ## Locked rules that govern this surface
 
@@ -72,6 +72,7 @@
 - `src/test/doorFact.ts`
 - `src/test/learnDoorFixtures.ts`
 - `src/test/oneCoachUnlocked.gate.test.ts`
+- `src/test/reviewStepOwner.gate.test.ts`
 
 ## Exports and every call site
 
@@ -97,14 +98,14 @@
 - `src/services/coachMoment.measure.test.ts:43`
 - `src/services/learnTurnDoor.ts:810`
 
-### `stepOf` (function) — 19 call sites
+### `stepOf` (function) — 20 call sites
 - `src/services/boardComputers.test.ts:81`
 - `src/services/coachFact.test.ts:96`
 - `src/services/coachFact.test.ts:97`
 - `src/services/coachFact.test.ts:101`
 - `src/services/coachFact.test.ts:102`
 - `src/services/coachFeatureService.ts:2770`
-- `src/services/coachFeatureService.ts:3420`
+- `src/services/coachFeatureService.ts:3415`
 - `src/services/learnTurnDoor.ts:346`
 - `src/services/learnTurnDoor.ts:1103`
 - `src/services/learnTurnDoor.ts:1164`
@@ -117,14 +118,15 @@
 - `src/services/learnTurnDoor.ts:1525`
 - `src/services/pictureVerdict.ts:202`
 - `src/services/pictureVerdict.ts:476`
+- `src/test/reviewStepOwner.gate.test.ts:44`
 
 ### `placeFact` (function) — 16 call sites
 - `src/services/boardComputers.ts:3461`
 - `src/services/boardComputers.ts:8437`
 - `src/services/learnTurnDoor.ts:826`
 - `src/services/moveThoughtFacts.ts:347`
-- `src/services/moveThoughtFacts.ts:1511`
-- `src/services/moveThoughtFacts.ts:1528`
+- `src/services/moveThoughtFacts.ts:1522`
+- `src/services/moveThoughtFacts.ts:1539`
 - `src/services/openingStory.ts:422`
 - `src/services/positionFacts.ts:500`
 - `src/services/reviewFacet.ts:101`
@@ -144,8 +146,8 @@
 - `src/services/coachFact.test.ts:135`
 - `src/services/learnTurnDoor.ts:827`
 - `src/services/moveThoughtFacts.ts:350`
-- `src/services/moveThoughtFacts.ts:1512`
-- `src/services/moveThoughtFacts.ts:1529`
+- `src/services/moveThoughtFacts.ts:1523`
+- `src/services/moveThoughtFacts.ts:1540`
 - `src/services/openingStory.ts:423`
 - `src/services/positionFacts.ts:508`
 - `src/services/reviewFacet.ts:112`
@@ -197,6 +199,7 @@
 - `src/services/tradeComputers.test.ts`
 - `src/test/chatAnswersInFull.gate.test.ts`
 - `src/test/oneCoachUnlocked.gate.test.ts`
+- `src/test/reviewStepOwner.gate.test.ts`
 
 ## Audits that reach it
 

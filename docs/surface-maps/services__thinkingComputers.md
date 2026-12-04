@@ -24,7 +24,7 @@
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `thinkStepOf` (function) — 4 call sites
-- `src/services/moveThoughtFacts.ts:1379`
+- `src/services/moveThoughtFacts.ts:1390`
 - `src/services/thinkingComputers.gate.test.ts:29`
 - `src/services/thinkingComputers.gate.test.ts:62`
 - `src/test/oneCoachUnlocked.gate.test.ts:163`

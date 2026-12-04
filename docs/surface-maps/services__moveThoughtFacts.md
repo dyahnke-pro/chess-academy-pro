@@ -4,7 +4,7 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**1640 lines · 18 exports · 53 importers · 46 tests · 0 audits**
+**1651 lines · 19 exports · 53 importers · 46 tests · 0 audits**
 
 ## Locked rules that govern this surface
 
@@ -84,8 +84,8 @@
 - `src/services/coachFeatureService.ts:2782`
 - `src/services/computerRoles.ts:71`
 - `src/services/criticalMomentOneReader.test.ts:64`
-- `src/services/danyaBench.measure.test.ts:388`
-- `src/services/danyaBench.measure.test.ts:1234`
+- `src/services/danyaBench.measure.test.ts:357`
+- `src/services/danyaBench.measure.test.ts:1317`
 - `src/services/decisionStakes.test.ts:40`
 - `src/services/decisionStakes.test.ts:63`
 - `src/services/desperado.test.ts:71`
@@ -138,9 +138,8 @@
 - `src/services/decisionStakes.test.ts:42`
 - `src/services/decisionStakes.test.ts:68`
 
-### `lessonThought` (function) — 37 call sites
+### `lessonThought` (function) — 36 call sites
 - `src/hooks/useTeachWalkthrough.ts:1444`
-- `src/services/danyaBench.measure.test.ts:591`
 - `src/services/decisionStakes.test.ts:51`
 - `src/services/developSaidOnce.test.ts:41`
 - `src/services/exchangeNotFinished.test.ts:278`
@@ -176,6 +175,9 @@
 - `src/services/writtenVsComputed.measure.test.ts:54`
 - `src/test/composerSaysOnce.test.ts:14`
 - `src/test/replayGame.ts:142`
+
+### `lessonComposed` (function) — 1 call site
+- `src/services/danyaBench.measure.test.ts:657`
 
 ### `questionThought` (function) — 10 call sites
 - `src/coach/questionThought.ts:146`
@@ -219,7 +221,7 @@
 
 ### `weighedReads` (function) — 6 call sites
 - `src/services/gameAnalysisService.ts:1912`
-- `src/services/gameAnalysisService.ts:2381`
+- `src/services/gameAnalysisService.ts:2387`
 - `src/services/gameAnalysisService.weighed.test.ts:17`
 - `src/services/gameAnalysisService.weighed.test.ts:37`
 - `src/services/gameAnalysisService.weighed.test.ts:48`

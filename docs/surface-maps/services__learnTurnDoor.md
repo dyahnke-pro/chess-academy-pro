@@ -340,8 +340,8 @@
 - `src/components/Coach/CoachGameReview.tsx:1964`
 - `src/components/Coach/CoachTeachPage.tsx:9035`
 - `src/hooks/usePositionNarration.ts:339`
-- `src/services/coachFeatureService.ts:3563`
-- `src/services/coachFeatureService.ts:3576`
+- `src/services/coachFeatureService.ts:3558`
+- `src/services/coachFeatureService.ts:3571`
 - `src/services/coachSurfaceScorecard.report.test.ts:113`
 - `src/services/coachSurfaceScorecard.report.test.ts:135`
 - `src/services/computedVoiceAudit.report.test.ts:310`
@@ -358,9 +358,9 @@
 - `src/services/ruleGradeFen.test.ts:9`
 - `src/services/ruleGradeFen.test.ts:12`
 - `src/services/speedRunReads.scale.test.ts:41`
-- `src/services/thoughtComposer.ts:658`
-- `src/services/thoughtComposer.ts:668`
-- `src/services/thoughtComposer.ts:832`
+- `src/services/thoughtComposer.ts:666`
+- `src/services/thoughtComposer.ts:676`
+- `src/services/thoughtComposer.ts:840`
 - `src/services/voicePackage.bareGrade.test.ts:17`
 - `src/services/voicePackage.bareGrade.test.ts:24`
 - `src/services/voicePackage.dependentFact.test.ts:22`
@@ -464,7 +464,7 @@
 - `src/components/Coach/CoachTeachPage.tsx:12246`
 - `src/components/Coach/CoachTeachPage.tsx:12460`
 - `src/services/claimKeysLooseCount.test.ts:34`
-- `src/services/coachFeatureService.ts:3579`
+- `src/services/coachFeatureService.ts:3574`
 - `src/services/holeOneKey.test.ts:26`
 - `src/services/learnTurnDoor.phaseWave.test.ts:143`
 - `src/services/learnTurnDoor.test.ts:667`
@@ -474,9 +474,9 @@
 - `src/services/os11RootCauses5And6.replay.test.ts:34`
 - `src/services/os11RootCauses5And6.replay.test.ts:47`
 - `src/services/outpostOneKey.test.ts:20`
-- `src/services/thoughtComposer.ts:669`
-- `src/services/thoughtComposer.ts:838`
-- `src/services/thoughtComposer.ts:842`
+- `src/services/thoughtComposer.ts:677`
+- `src/services/thoughtComposer.ts:846`
+- `src/services/thoughtComposer.ts:850`
 - `src/services/voicePackage.test.ts:399`
 - `src/services/voicePackage.test.ts:408`
 - `src/services/voicePackage.test.ts:420`

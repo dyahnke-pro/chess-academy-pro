@@ -132,9 +132,9 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `src/services/tradeQuality.ts:117`
 - `src/services/weaknessSpine.ts:245`
 - `src/services/weaknessSpine.ts:248`
-- `src/services/weighedMoves.ts:1154`
-- `src/services/weighedMoves.ts:1155`
-- `src/services/weighedMoves.ts:1158`
+- `src/services/weighedMoves.ts:1213`
+- `src/services/weighedMoves.ts:1214`
+- `src/services/weighedMoves.ts:1217`
 
 ### `lockedPawnPairs` (function) — 4 call sites
 - `src/services/minorMatchup.test.ts:48`
@@ -168,7 +168,7 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `src/services/exchangeSacrifice.ts:132`
 - `src/services/reviewMoveBriefing.ts:130`
 - `src/services/reviewMoveTeaching.ts:211`
-- `src/services/weighedMoves.ts:1167`
+- `src/services/weighedMoves.ts:1226`
 
 ### `pawnsOf` (function) — 26 call sites
 - `scripts/all-openings/tab-plan-read.ts:72`

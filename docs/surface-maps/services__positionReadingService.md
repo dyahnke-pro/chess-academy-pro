@@ -255,7 +255,7 @@
 - `src/services/bookMoveWhy.ts:348`
 - `src/services/bookMoveWhy.ts:462`
 - `src/services/bookMoveWhy.ts:481`
-- `src/services/coachFeatureService.ts:3933`
+- `src/services/coachFeatureService.ts:3928`
 - `src/services/frozenTarget.ts:49`
 - `src/services/groundedAnswer.ts:7662`
 - `src/services/moveIntent.ts:489`
@@ -339,7 +339,7 @@
 - `src/services/speedRunReads.ts:522`
 - `src/services/thinkingExchangeChain.ts:115`
 - `src/services/threatAnswer.ts:167`
-- `src/services/weighedMoves.ts:831`
+- `src/services/weighedMoves.ts:890`
 
 ### `standsSafe` (function) — 7 call sites
 - `src/services/bluffDetector.ts:64`
@@ -542,8 +542,8 @@
 - `src/services/tiedDefender.ts:52`
 - `src/services/tradeKept.ts:97`
 - `src/services/tradeKept.ts:106`
-- `src/services/weighedMoves.ts:1437`
-- `src/services/weighedMoves.ts:1505`
+- `src/services/weighedMoves.ts:1496`
+- `src/services/weighedMoves.ts:1564`
 
 ### `asIfToMove` (function) — 34 call sites
 - `src/coach/focus/focusChances.ts:311`

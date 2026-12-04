@@ -418,8 +418,8 @@
 - `src/services/coachFeatureService.test.ts:70`
 - `src/services/coachFeatureService.test.ts:85`
 - `src/services/coachFeatureService.test.ts:92`
-- `src/services/coachFeatureService.ts:3757`
-- `src/services/coachFeatureService.ts:3789`
+- `src/services/coachFeatureService.ts:3752`
+- `src/services/coachFeatureService.ts:3784`
 - `src/services/computerAccuracy.audit.test.ts:111`
 - `src/services/explainBestMoveLines.test.ts:15`
 - `src/services/explainBestMoveLines.test.ts:19`
@@ -1101,7 +1101,7 @@
 - `src/services/captureThreatAnswerable.test.ts:18`
 
 ### `describeStudentThreat` (function) — 4 call sites
-- `src/services/coachFeatureService.ts:4036`
+- `src/services/coachFeatureService.ts:4031`
 - `src/services/reviewNarrationFidelity.test.ts:107`
 - `src/services/reviewNarrationFidelity.test.ts:119`
 - `src/services/reviewNarrationFidelity.test.ts:127`
@@ -1170,9 +1170,9 @@
 - `src/services/boardComputers.ts:2122`
 - `src/services/boardComputers.ts:2183`
 - `src/services/boardComputers.ts:2320`
-- `src/services/coachFeatureService.ts:5535`
-- `src/services/coachFeatureService.ts:5624`
-- `src/services/coachFeatureService.ts:6668`
+- `src/services/coachFeatureService.ts:5530`
+- `src/services/coachFeatureService.ts:5619`
+- `src/services/coachFeatureService.ts:6663`
 - `src/services/liveTacticsContext.ts:484`
 - `src/services/liveTacticsContext.ts:493`
 - `src/services/lookaheadPlan.ts:141`
