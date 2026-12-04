@@ -146,11 +146,28 @@ describe('openingStory — Smith-Morra key move', () => {
 });
 
 describe('openingStory — past the masters horizon', () => {
+  /** 🔴 THE PIN MOVED, AND THE THREAD WAS THE REAL FINDING (2026-12-04).
+   *  This read "seize the open c-file" / `plan-aim:file:c` — DELETED rather
+   *  than annotated (the Lake Butler rule), because the board's best plan
+   *  genuinely changed and both claims cannot be true at once.
+   *
+   *  `leftBehindPawns` (b31d50b9) reads d6 on this board: the c-pawn is gone
+   *  and the e-pawn has walked to e5, so no pawn of theirs can ever defend it.
+   *  A concrete target outranks the file that is only the means of reaching it,
+   *  and the besiege plan is the sharper teaching — so the TEXT change is
+   *  correct and this pin follows it.
+   *
+   *  What was NOT correct, and is what this test caught: the aim key was a
+   *  hand-written if-chain that never named `weak-pawn`, so the beat lost its
+   *  thread entirely (`{none:'local'}`) and the plan stopped being carried turn
+   *  to turn. Fixed at `PLAN_AIM` (`planAimEveryKind.test.ts`); the structural
+   *  half of this test is therefore kept exactly as it was — a horizon plan is
+   *  announced under the plan thread's own aim key, whichever plan wins. */
   it('when master games thin out in the middlegame, the board plan takes over under the plan thread\'s aim key', () => {
     const h = beat(story(SMITH_MORRA, 19, 'w'), 'horizon-plan');
-    expect(h?.text).toBe('The master games run out here, so the board sets the plan: seize the open c-file.');
-    expect(h?.claims[1]).toBe('plan-aim:file:c');
-    expect(h?.thread).toEqual(threadKey('student', 'plan-aim:file:c'));
+    expect(h?.text).toBe('The master games run out here, so the board sets the plan: win their weak pawn on d6.');
+    expect(h?.claims[1]).toBe('plan-aim:weak-pawn:d');
+    expect(h?.thread).toEqual(threadKey('student', 'plan-aim:weak-pawn:d'));
     expect(beat(story(SMITH_MORRA, 19, 'w'), 'key-break')).toBeUndefined();
   });
   it('past the horizon in the opening, the plan is development: no structural plan (1.b3 line)', () => {

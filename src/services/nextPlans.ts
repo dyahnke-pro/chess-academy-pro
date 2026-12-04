@@ -24,6 +24,7 @@ import { withMover } from '../utils/sideToMove';
 import { detectPlanRace, kingCatchesPasser, planRaceClause, pushesToPromote, stepsToPromote } from './planRace';
 import { countWord } from '../utils/andList';
 import { absolutePinRay } from './pinGeometry';
+import { PLAN_GOAL } from './gameStory';
 
 export const PIECE_NOUN: Record<string, string> = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
 
@@ -758,16 +759,47 @@ export function mobilityMap(chess: Chess, color: Color): Map<string, number> {
   return out;
 }
 
-/** The plan's goal in the plan arc's own id form (`aimsOf`): a passer and a
- *  file by their file, an outpost by its square, the king attack as one. Null
- *  for a plan the arc has no aim for. */
-export function planAimKey(kind: string, at: string | null): string | null {
-  if (kind === 'king-attack') return 'plan-aim:king-attack';
-  if (!at) return null;
-  if (kind === 'passer') return `plan-aim:passer:${at[0]}`;
-  if (kind === 'open-file') return `plan-aim:file:${at[0]}`;
-  if (kind === 'outpost') return `plan-aim:outpost:${at}`;
-  return null;
+/** 🔴 EVERY PLAN KIND ANSWERS ITS AIM (2026-12-04). This was a hand-written
+ *  if-chain over `PlanKind` that fell through to `null` for every kind it did
+ *  not name — so FOUR of the eight plans had no aim, and a plan with no aim
+ *  has no THREAD: `openingStory`'s horizon beat and `planThread`'s stated plan
+ *  both fall back to `LOCAL_THREAD`, which is how the plan stops being carried
+ *  turn to turn and announced once.
+ *
+ *  WHAT IT COST, caught by `openingStory.test.ts` going red on the branch: the
+ *  moment `leftBehindPawns` (b31d50b9) gave the Smith-Morra board a real weak
+ *  pawn on d6, the besiege plan — correctly — outranked "seize the open
+ *  c-file", and the beat's thread went from `student|plan-aim:file:c` to
+ *  `{none:'local'}`. The sharper teaching silently lost its thread, with every
+ *  test but that one green, because nothing made the chain answer for
+ *  `weak-pawn`.
+ *
+ *  So it is a `Record<PlanKind, …>`: a ninth plan kind cannot compile until
+ *  someone decides its aim (CLAUDE.md, determinism law). `convert` reuses the
+ *  constant `PLAN_GOAL` already holds for it rather than minting a second
+ *  spelling of the same goal; the pawn targets key on the FILE, the same
+ *  granularity `nextPlanClaim` uses, so the claim and the aim fold together. */
+const PLAN_AIM: Record<PlanKind, (at: string | null) => string | null> = {
+  // No square to key on: one per side, so the goal IS the key.
+  'king-attack': () => 'plan-aim:king-attack',
+  'bishop-pair': () => 'plan-aim:bishop-pair',
+  convert: () => PLAN_GOAL.convert,
+  // A pawn target by its file (a pawn that captures onto another file is a new
+  // plan — the same rule `nextPlanClaim` states).
+  passer: (at) => (at ? `plan-aim:passer:${at[0]}` : null),
+  'open-file': (at) => (at ? `plan-aim:file:${at[0]}` : null),
+  'weak-pawn': (at) => (at ? `plan-aim:weak-pawn:${at[0]}` : null),
+  // A square: the outpost to be planted, and the piece to be improved (once it
+  // is improved the worst piece is a different one, which is a new plan).
+  outpost: (at) => (at ? `plan-aim:outpost:${at}` : null),
+  'worst-piece': (at) => (at ? `plan-aim:worst-piece:${at}` : null),
+};
+
+/** The plan's goal in the plan arc's own id form (`aimsOf`). Null only where
+ *  the plan's own target is missing from the board read, never because its
+ *  kind was forgotten (`PLAN_AIM`). */
+export function planAimKey(kind: PlanKind, at: string | null): string | null {
+  return PLAN_AIM[kind](at);
 }
 
 /** The trump clause itself, for a list of reasons ("Your passed pawn on d5 is a

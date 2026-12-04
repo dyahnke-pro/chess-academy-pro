@@ -12,7 +12,7 @@ import { ideaClaim, type IdeaKind } from './ideaKind';
 import { placeFact, stakesOf, LOCAL_THREAD, type CoachFact, type CoachFactKind, type FactSeat } from './coachFact';
 import type { SpokenLine } from './voicePackage';
 import type { FactStakes } from './factStakes';
-import { planAimKey } from './nextPlans';
+import { planAimKey, type PlanKind } from './nextPlans';
 import { threadKey } from './gameStory';
 import type { PhraseMemory } from '../utils/phraseMemory';
 import type { AnalysisLine } from '../types';
@@ -62,7 +62,7 @@ export const closeSentence = (s: string): string => (/[.!?]$/.test(s.trim()) ? s
  *  over on the other side's, an outpost planted on the mover's outpost thread,
  *  their king's cover prised open on the mover's attack on it. */
 export function threadFor(kind: CoachFactKind, seat: FactSeat, squares: readonly string[]): CoachFact['thread'] {
-  const on = (goal: string, at: string | null, whose: FactSeat): CoachFact['thread'] => {
+  const on = (goal: PlanKind, at: string | null, whose: FactSeat): CoachFact['thread'] => {
     const aim = planAimKey(goal, at);
     return aim ? threadKey(whose, aim) : LOCAL_THREAD;
   };
