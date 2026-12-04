@@ -59,10 +59,22 @@ function mentionAt(text: string, square: string, from = 0): number {
 }
 
 /** Where a fact's own sentence starts in what is spoken: its opening words,
- *  -1 when the fact is not in the text. */
+ *  -1 when the fact is not in the text.
+ *
+ *  🔴 CASE-BLIND, and that was the whole bug (marks sweep 2026-12-04). A fact
+ *  is written as a CLAUSE, to follow other words — "keep an eye on the
+ *  opponent's Nf6 …" — and the renderer opens the sentence with a capital
+ *  (`openSentence`). A case-sensitive `indexOf` therefore never found a fact
+ *  that LED its turn, so its squares fell through to the tail: all 20 unstated
+ *  marks on the review walk were this one comparison, every one of them a
+ *  highlight on the square of a sentence the student was hearing at that exact
+ *  moment. `wordsAt` was already case-blind; this was the odd one out.
+ *  `openSentence` only changes the first letter's case, so lower-casing both
+ *  sides keeps the index valid in the original text (the ~55ms/char clock
+ *  reads it as a character offset). */
 function saidAt(text: string, said: string): number {
   const head = said.replace(/\s+/g, ' ').trim().slice(0, 40);
-  return head ? text.indexOf(head) : -1;
+  return head ? text.toLowerCase().indexOf(head.toLowerCase()) : -1;
 }
 
 /** Where words are first said, whole and case-blind, at or after `from`. */

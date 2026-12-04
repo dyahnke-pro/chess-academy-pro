@@ -83,6 +83,33 @@ function legalOn(fens: readonly string[], san: string): boolean {
   return false;
 }
 
+/** THE MOVE HAS ALREADY BEEN MADE, and the board shows its result (2026-12-04).
+ *  Review speaks in the retrospective register and names their earlier moves
+ *  constantly — "Their Bg5 does you a favour: the pawn to h6 now comes with
+ *  gain of time, hitting the bishop they just moved". That move is not an
+ *  unarrowed claim: it is the POSITION. It cannot be drawn either, since it is
+ *  illegal from the board shown, which is the same reason `pieceGone` excuses
+ *  its own case — and G6's arrow door excludes the just-played move for
+ *  exactly this reason. Narrow on purpose, so a HYPOTHETICAL the coach names
+ *  ("with it back on f4, gxh6 would cost you a bishop" — the residue this
+ *  ceiling deliberately carries) is NOT swept with it: the move must be
+ *  illegal on every board shown AND its destination must already hold a piece
+ *  of its own type. */
+function alreadyPlayed(boards: readonly string[], san: string): boolean {
+  const bare = san.replace(/^…/, '').replace(/[+#?!]/g, '');
+  if (/^O-O/.test(bare)) return false;
+  const dest = destOf(bare);
+  if (!dest || dest === 'castle') return false;
+  const flip = (f: string): string => { const p = f.split(' '); p[1] = p[1] === 'w' ? 'b' : 'w'; p[3] = '-'; return p.join(' '); };
+  for (const f of boards) {
+    try { if (new Chess(f).move(bare)) return false; } catch { /* illegal here */ }
+    try { if (new Chess(flip(f)).move(bare)) return false; } catch { /* illegal here */ }
+  }
+  const type = /^[KQRBN]/.test(bare) ? bare[0].toLowerCase() : 'p';
+  const now = new Chess(boards[0]).get(dest as Parameters<Chess['get']>[0]);
+  return !!now && now.type === type;
+}
+
 /** The move resolves only on an earlier board and its piece no longer stands
  *  on its square on the board shown (`boards[0]`). */
 function pieceGone(boards: readonly string[], san: string): boolean {
@@ -122,7 +149,7 @@ function check(surface: string, kind: string, text: string, lit: ReadonlySet<str
       // A move whose piece has LEFT its square on the board shown ("Masters
       // also play …Nbd7" after …Nc6 took the knight off b8) is said and
       // cannot be drawn: an arrow from an empty square shows nothing.
-      if (pieceGone(boards, san)) return false;
+      if (pieceGone(boards, san) || alreadyPlayed(boards, san)) return false;
       const d = destOf(san);
       return d !== null && d !== 'castle' && !arrowTo.has(d);
     });
