@@ -31,8 +31,8 @@ import { costReason, reasonWinWords, type CostReason } from './costReason';
 import { lineTrust, type LineTrust } from './lineTrust';
 import { NO_FOLLOW } from './exchangeLedger';
 import { moveJob, isBareJob, MINE, THEIRS, type BookJobKind } from './bookMoveWhy';
-import { tacticWord } from './tacticVocabulary';
-import { lineShape, withArticle } from '../utils/andList';
+import { patternClause } from './teachingSentence';
+import { lineShape } from '../utils/andList';
 import { openSentence } from '../utils/openSentence';
 import { rotateStem, stemKeyOf } from '../utils/rotateStem';
 import type { TacticType } from '../types';
@@ -298,7 +298,12 @@ function replyWords(b: ReplyBranch, replier: Color, tense: TreeTense, takers: nu
 
 function answerWords(b: ReplyBranch, mover: Color, subject: 'you' | 'they', tense: TreeTense, afterReply: string | null): string | null {
   const y = dots(b.answer.san, mover);
-  const motif = b.motif ? ` — ${withArticle(tacticWord(b.motif))}` : '';
+  // 🔒 THE ONE NAMING (2026-12-04). This read `withArticle(tacticWord(b.motif))`
+  // with NO gate, so it labelled a mate "— a mate" and a hanging piece "— a
+  // hanging piece" where the line's own result already said it, while
+  // `coachFeatureService` gated the same clause through its private
+  // `SAID_MOTIFS`. One home now: `teachingSentence.patternClause`.
+  const motif = patternClause(b.motif);
   const shown = b.sans.slice(1).map((s, i) => dots(s, i % 2 === 0 ? mover : (mover === 'w' ? 'b' : 'w')));
   // Every move of the line says whose it is ("Qxd4, …Qxd4+, Rxd4" was a score
   // sheet; prod focus audit 2026-11-09 heard "knight takes c4, bishop takes

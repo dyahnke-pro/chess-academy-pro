@@ -23,10 +23,11 @@ import { CAPTURE_VALUE } from './pieceValues';
 import { PIECE_NAMES } from '../types/tacticTypes';
 import { Chess, type Square } from 'chess.js';
 import { rotateStem } from '../utils/rotateStem';
-import { andList, orList, countWord } from '../utils/andList';
+import { andList, orList, countWord, withArticle } from '../utils/andList';
 import { openSentence, continueSentence } from '../utils/openSentence';
 import { closeSentence } from '../utils/thinkPause';
 import { evalBandWords, type EvalBand } from './evalBand';
+import { tacticWord } from './tacticVocabulary';
 
 /** The board a fact is about, relative to the board on screen. */
 export type FactRelation = 'now' | 'past' | 'line' | 'try';
@@ -1197,4 +1198,63 @@ export function renderBlockade(bl: { blockerPiece: string; blocker: string; pawn
   const piece = PIECE_NAMES[bl.blockerPiece] ?? 'piece';
   return `Your ${piece} on ${bl.blocker} blockades their ${bl.passed ? 'passed ' : ''}pawn on ${bl.pawn}: `
     + 'in front of a pawn it can never be driven off by one.';
+}
+
+// ── THE PATTERN, NAMED (phase 2 of WO-DANYA-BENCH-01, 2026-12-04) ──
+// MEASURED: of the 305 places we say one of Danya's ideas without his point,
+// 49 (16%) are a pattern he NAMES and we only describe — and on 17 of those the
+// name is a tactic's. Our sentence is often the more complete one: on his "the
+// queen swings out to b6, FORKING the pawns" we say "Qb6 attacks their pawn on
+// b2 and their pawn on f2 at once". The mechanism is right and the abstraction
+// is missing, which is the one thing Clancey 1983 says an explanation cannot
+// do without: it satisfies when it "makes contact with already known concepts",
+// and the name IS that contact.
+//
+// 🔴 AND THE NAMING WAS ALREADY WRITTEN THREE TIMES, each private to one
+// producer and none in the renderer — `motifBit` in `coachFeatureService`, an
+// inline clause in `ifTheyPlay`, and the `SAID_MOTIFS` set that gates both. So
+// a cost reason named the fork and every other fact about the same fork did
+// not. That is the duplicated-constant rot rule, and it is why naming looked
+// unreachable when it was merely scattered. One home, here.
+
+/** THE MOTIFS WORTH NAMING ALOUD. A hanging piece, a promotion and a mate say
+ *  themselves in the line's result ("they win the rook", "it is mate"), so
+ *  naming them adds a label and no understanding. The rest are patterns a
+ *  student can carry to the next board, which is the whole point of a name. */
+const NAMED_PATTERNS: ReadonlySet<string> = new Set([
+  'fork', 'pin', 'skewer', 'discovered_attack', 'discovered_check', 'double_check', 'back_rank',
+  'deflection', 'removing_the_guard', 'trapped_piece', 'overloaded_piece', 'x_ray', 'zwischenzug',
+  'interference', 'clearance',
+]);
+
+/** The pattern's spoken noun with its article ("a fork", "an x-ray"), or null
+ *  when the pattern names nothing a student can carry. One source for the word
+ *  (`tacticVocabulary.tacticWord`, the TacticType table that every other
+ *  motif sentence in the app already reads), so a renamed enum cannot drift. */
+export function patternNoun(motif: string | null | undefined): string | null {
+  if (!motif || !NAMED_PATTERNS.has(motif)) return null;
+  // 🔴 THE GATE AND THE WORD MUST READ THE SAME ENUM (caught by
+  // ifTheyPlay.test the minute this landed). `NAMED_PATTERNS` holds
+  // `TacticType` keys (`trapped_piece`, `overloaded_piece`), so the word comes
+  // from `tacticWord` — the TacticType table. The first cut read
+  // `patternWord`, the TacticPatternType table, and said "a piece trap" where
+  // the app has always said "a trapped piece": the `discovery` vs
+  // `discovered_attack` split in a new costume (CLAUDE.md § FIX LATENT
+  // ARCHITECTURAL ROT).
+  const word = tacticWord(motif);
+  if (!word) return null;
+  // Every word in `TACTIC_WORD` is a noun phrase ("fork", "x-ray",
+  // "removing-the-guard tactic"), so the article is unconditional. A gerund
+  // special case lived here briefly — written for the OTHER enum's wording
+  // ("removing the guard"), where it was right, and wrong the moment the word
+  // came from the table the rest of the app reads.
+  return withArticle(word);
+}
+
+/** The clause that names the pattern behind a conclusion already spoken —
+ *  " — a fork". Empty when there is nothing worth naming, so a caller can
+ *  concatenate it unconditionally. */
+export function patternClause(motif: string | null | undefined): string {
+  const noun = patternNoun(motif);
+  return noun ? ` — ${noun}` : '';
 }

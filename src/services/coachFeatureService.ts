@@ -1,4 +1,4 @@
-import { oneMoveHead } from './teachingSentence';
+import { oneMoveHead, patternClause } from './teachingSentence';
 import { fadeLevelsFrom, fadeText } from './fadeText';
 import { withLayers } from './recordShortening';
 import { moveIntentsForGame, type ReviewIntent } from './reviewMoveIntent';
@@ -24,7 +24,7 @@ import { readZugzwang, type ZugzwangRead } from './zugzwang';
 import { phaseTurnsOf } from './phaseTransitionDetector';
 import { detectImmediateTactics } from './liveTacticsContext';
 import { buildReviewMoveTeaching, buildReviewConversionTeaching } from './reviewMoveTeaching';
-import { plyFactsClause, moveOnlyRestates, computePvLine, afterCapture, NO_PREV_CAPTURE, tacticWord, type PvLine, type PvEngine, type PrevCaptureContext, type MoveScorer } from './pvPlayback';
+import { plyFactsClause, moveOnlyRestates, computePvLine, afterCapture, NO_PREV_CAPTURE, type PvLine, type PvEngine, type PrevCaptureContext, type MoveScorer } from './pvPlayback';
 import { countWord, lineShape, lineWinnerFor, withArticle } from '../utils/andList';
 import { BRIEFING_LINE_PLIES, buildReviewMoveBriefing } from './reviewMoveBriefing';
 import { moveThoughtFacts } from './moveThoughtFacts';
@@ -1087,12 +1087,11 @@ function attributeGameFundamentals(
  * in ply order (chronological); the caller sorts by `evalSwingCp` / severity
  * for "the biggest mistake". Coach moves and clean moves are excluded.
  */
-/** The motifs a cost reason names aloud (`motifBit`). A hanging piece, a
- *  promotion and a mate say themselves in the line's result. */
-const SAID_MOTIFS: ReadonlySet<TacticType> = new Set<TacticType>([
-  'fork', 'pin', 'skewer', 'discovered_attack', 'discovered_check', 'double_check', 'back_rank', 'deflection',
-  'removing_the_guard', 'trapped_piece', 'overloaded_piece', 'x_ray', 'zwischenzug', 'interference', 'clearance',
-]);
+// 🔒 `SAID_MOTIFS` MOVED TO THE RENDERER (2026-12-04). The set that decides
+// which motifs are worth naming aloud lived here, private to this file,
+// while `ifTheyPlay` wrote the same clause with NO gate — so the same fork
+// was named on a cost reason and a mate was labelled "— a mate" elsewhere.
+// One home: `teachingSentence.patternClause` / `patternNoun`.
 
 /** The record's own lines for a costly move (`ReviewMoveSegment.recordReplyLine`). */
 function recordLinesOf(m: { bestMove: string | null; pv?: StoredLines }): { recordReplyLine?: string[]; recordBestLine?: string[]; recordReplyEarlier?: string[]; recordBestEarlier?: string[] } {
@@ -4953,7 +4952,7 @@ async function augmentWithProjections(
   };
   /** The one classifier's name for the line, when it is a pattern worth
    *  naming ("— a fork"); the material or the mate says the rest. */
-  const motifBit = (m: TacticType | null): string => (m && SAID_MOTIFS.has(m) ? ` — ${withArticle(tacticWord(m))}` : '');
+  const motifBit = (m: TacticType | null): string => patternClause(m);
   /** A missed reason, for the better-line pass to say on the better move. */
   const reasonMissed = new Map<ReviewMoveSegment, CostReason>();
   /** The same, for a cost reason's line — drawn exactly as far as it is said. */
