@@ -12,9 +12,30 @@ describe('Review says each claim once a move (Carlsen–Caruana)', () => {
   const segs = reviewSegments(game, game.rating);
   const at = (ply: number): string => segs.find((s) => s.ply === ply)?.narration ?? '';
 
+  // The WORDING moved (2026-12-04: "it goes after their knight on f4 —
+  // nothing guards it"); what this guards is that the claim is made ONCE, so
+  // the pattern follows the sentence and the count assertion stays.
   it('21.Bxg5: the attack on the loose knight on f4 is said once', () => {
-    expect(at(41)).toMatch(/hits their knight/);
-    expect(at(41).match(/hits their knight/g)?.length).toBe(1);
+    const say = at(41);
+    expect(say).toMatch(/their knight on f4/);
+    expect((say.match(/their knight on f4/g) ?? []).length).toBe(1);
+  });
+
+  /** 🔴 A SPOKEN SENTENCE OPENS WITH ITS CAPITAL, ON A LIVE WALK (2026-12-04).
+   *  Found in this test's own output: "…nothing guards it. keep an eye on the
+   *  opponent's Bxa1 — that's their strongest try here." A fact written as a
+   *  clause, to follow other words, has to open its own sentence when it is
+   *  spoken as one — `latentDanger` does; `opponentIntent` never did. The
+   *  stored decision baseline CANNOT see this class (it has zero such starts,
+   *  because it predates the pool wiring that puts these facts in the same
+   *  turn), so the check belongs on a live walk, where this one already is.
+   *  Notation is exempt: a pawn move ("e4 is a pawn break"), a capture
+   *  ("dxe5 wins"), a file ("e-file") and an ellipsis move all start lower
+   *  case on purpose. */
+  it('no sentence in the walk starts lower case', () => {
+    const BAD = /[.!?] (?![a-h](?:[1-8]|x[a-h])|[a-h]-(?:file|pawn)|…)([a-z]{2,}\b[^.?!]{0,50})/g;
+    const hits = segs.flatMap((s) => [...(s.narration ?? '').matchAll(BAD)].map((m) => `ply ${s.ply}: "… ${m[1]}"`));
+    expect(hits).toEqual([]);
   });
 
   it('34.gxf7+: the king\'s cover is said once — the king attack keeps it, not the briefing as well', () => {

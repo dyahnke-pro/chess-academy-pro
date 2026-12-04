@@ -16,6 +16,7 @@
 // and names them.
 import { Chess } from 'chess.js';
 import type { StockfishAnalysis } from '../types';
+import { openSentence } from '../utils/openSentence';
 
 export interface OpponentPlan {
   /** The opponent's candidate move (SAN) — their idea. */
@@ -97,5 +98,10 @@ export function buildOpponentIntent(input: {
 export function opponentIntentFacts(oi: OpponentIntent): string {
   const p0 = oi.plans[0];
   if (!p0) return '';
-  return `keep an eye on the opponent's ${p0.opponentMove} — that's their strongest try here.`;
+  // A SPOKEN SENTENCE OPENS WITH ITS CAPITAL (2026-12-04). This clause ends in
+  // a full stop, so it is always said as its own sentence — and it was said
+  // lower-case wherever a fact ran before it: "…nothing guards it. keep an eye
+  // on the opponent's Bxa1 — that's their strongest try here." `latentDanger`
+  // opens its own clause for exactly this reason; this one never did.
+  return openSentence(`keep an eye on the opponent's ${p0.opponentMove} — that's their strongest try here.`);
 }
