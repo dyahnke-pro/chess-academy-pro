@@ -215,6 +215,16 @@ export function boardPlanFacts(fen: string, side: 'white' | 'black', voice: 'you
       kind: 'develop',
       phrase: `bring ${homeWords(chess, home, myC, your)} into the game, since development comes first`,
       squares: home.map((h) => h.square),
+      // 🔒 "DEVELOPS INTO THE GAME" AND "DEVELOPMENT COMES FIRST" ARE ONE CLAIM
+      // (2026-12-04). On a turn whose own move developed a piece, the move's
+      // job already said it and the plan said it again in the same breath:
+      // "You go Nc6, which develops into the game, fighting for the center on
+      // d4 … The plan from here: bring your other knight and both bishops into
+      // the game, since development comes first." The development fundamental
+      // claims `phrase:develop` (`STOCK_PHRASE`); this lever claimed nothing,
+      // so the say-once could not see them as one. Same join an earlier
+      // session made for the outpost and `safe-route:<sq>`.
+      claim: 'phrase:develop',
     });
   }
   // Improve the worst-placed piece — a BAR, not a cap (G4.5): only once it is

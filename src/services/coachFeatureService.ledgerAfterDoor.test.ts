@@ -121,5 +121,12 @@ describe('review — the opening is named with what it is (review audit 2026-10-
     } finally {
       setOpeningIdentity(null);
     }
-  });
+    // A FULL REVIEW WALK, BUDGETED LIKE ITS SIBLING (2026-12-04). This test was
+    // red on the branch and was not a defect: it builds two whole review walks
+    // through the move's fact pool, which costs ~325 ms a ply, so it ran past
+    // vitest's 5s default. The third of this class found today — the two in
+    // `reviewNeedGate` were the same thing. A timeout read as a product
+    // failure is the most expensive kind of red, because it sends the next
+    // session looking for a bug in the voice.
+  }, 60_000);
 });
