@@ -37,3 +37,14 @@ export const TARGETED = new Set(
 if (Object.keys(IDEA_AS_KINDS).length < 20 || TARGETED.size < 5) {
   throw new Error(`idea-kinds-mirror: parsed ${Object.keys(IDEA_AS_KINDS).length} ideas and ${TARGETED.size} targeted kinds — too few, so the parse is broken`);
 }
+
+/** THE PROSE HALF: how each kind reads in a sentence (`LEXICON`), compiled for
+ *  node. The only JS-only construct in the TS source is one lookbehind, which
+ *  node's RegExp supports, so the patterns transfer as written. */
+export const LEXICON = Object.fromEntries(
+  [...block(/LEXICON: Record<Kind, RegExp> = \{([\s\S]*?)\n\};/, 'LEXICON').matchAll(/^\s*'?([a-z-]+)'?:\s*\/(.*)\/,\s*$/gm)]
+    .map((m) => [m[1], new RegExp(m[2], 'i')]),
+);
+if (Object.keys(LEXICON).length < 30) {
+  throw new Error(`idea-kinds-mirror: parsed ${Object.keys(LEXICON).length} lexicon rows — too few, so the parse is broken`);
+}

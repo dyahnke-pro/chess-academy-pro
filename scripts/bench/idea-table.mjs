@@ -39,7 +39,7 @@
  *   node scripts/bench/idea-table.mjs <dump.jsonl ...> [--md <out.md>] [--kind <k>]
  */
 import fs from 'node:fs';
-import { IDEA_AS_KINDS, TARGETED } from './idea-kinds-mirror.mjs';
+import { IDEA_AS_KINDS, TARGETED, LEXICON } from './idea-kinds-mirror.mjs';
 
 const args = process.argv.slice(2);
 const files = args.filter((a) => !a.startsWith('--') && !args[args.indexOf(a) - 1]?.startsWith('--'));
@@ -51,6 +51,27 @@ const SQ = /\b[a-h][1-8]\b/g;
 const squaresOf = (f, to) => new Set((f.squares?.length ? f.squares : (f.text ?? '').match(SQ) ?? [to]).map((s) => s.toLowerCase()));
 /** The kinds a fact states, from the idea its producer says it states. */
 const kindsOf = (f) => IDEA_AS_KINDS[f.idea] ?? [];
+
+/** THE PROSE HALF of what the student heard — the same union the scorer uses
+ *  (`danyaIdeaKinds`: the producer's idea, plus what the sentence names). A
+ *  first version of this table read the structured facts ALONE and called
+ *  three of seven sampled captures `no-computer` when the coach had said
+ *  "…Bxd2+ stops it" and "you almost always take it on d4": a build list made
+ *  from that would have had computers written for lines the coach speaks.
+ *  Hand-read before you trust a family's count — the two halves together still
+ *  miss a claim worded far from the lexicon ("take it on d4" is not the
+ *  lexicon's "take on"), so a `no-computer` row is a candidate, not a verdict. */
+function proseIdeas(text, moveTo) {
+  const out = [];
+  for (const s of String(text ?? '').split(/(?<=[.!?])\s+(?=[A-Z…"])/)) {
+    const low = s.toLowerCase();
+    const named = new Set(low.match(SQ) ?? []);
+    const sq = named.size > 0 ? named : new Set([moveTo]);
+    for (const [kind, rx] of Object.entries(LEXICON)) if (rx.test(low)) out.push({ kind, sq });
+    for (const m of s.matchAll(/\b(?:[KQRBN][a-h]?[1-8]?|[a-h])x([a-h][1-8])/g)) out.push({ kind: 'capture', sq: new Set([m[1].toLowerCase()]) });
+  }
+  return out;
+}
 
 const rows = [];
 for (const file of files) {
@@ -69,8 +90,10 @@ for (const file of files) {
       const hits = (set) => set.filter((f) => kindsOf(f).includes(d.kind));
       const onPoint = (f) => !TARGETED.has(d.kind) || [...dsq].some((s) => f.sq.has(s));
       const kHit = hits(kept); const hHit = hits(held); const bHit = hits(built);
+      const pHit = proseIdeas(r.lesson, to).filter((p) => p.kind === d.kind && (!TARGETED.has(d.kind) || [...dsq].some((s) => p.sq.has(s))));
       let reason; let who = null;
       if (kHit.some(onPoint)) { reason = 'said'; who = kHit.find(onPoint).source; }
+      else if (pHit.length > 0) { reason = 'said'; who = 'prose'; }
       else if (hHit.some(onPoint)) { reason = 'held'; who = `${hHit.find(onPoint).source}:${hHit.find(onPoint).why}`; }
       else if (bHit.some(onPoint)) {
         const f = bHit.find(onPoint);

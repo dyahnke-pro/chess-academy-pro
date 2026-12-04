@@ -26,7 +26,7 @@
 import { spawn } from 'node:child_process';
 import { appendFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { Chess } from 'chess.js';
-import { candidateMoves } from '../../src/services/weighedMoves';
+import { candidateMoves, temptingByShape } from '../../src/services/weighedMoves';
 import { foldScore } from '../../src/services/humanReply';
 
 /** The depth the human model was fitted on (`WEIGH_WIDE_DEPTH`). */
@@ -131,6 +131,8 @@ for (const note of notes) {
   // 2. the moves the model names, at every eye the record serves.
   const set = new Set<string>();
   for (const r of RATINGS) for (const cand of candidateMoves(fenBefore, r, { played: playedSan, scored })) set.add(cand.uci);
+  // The tries a shape makes tempting, as production reads them (`weighedReads`).
+  for (const uci of temptingByShape(fenBefore)) set.add(uci);
   if (scored.length < 2 || set.size < 2) { appendFileSync(outFile, `${JSON.stringify({ id: note.id, skip: `thin:${scored.length}/${set.size}` })}\n`); continue; }
   // 3. one fan at review depth over exactly those moves.
   const ucis = [...set];

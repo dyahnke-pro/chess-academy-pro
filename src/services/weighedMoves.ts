@@ -306,6 +306,65 @@ function readCandidates(fen: string, played: Move, reads: readonly WeighRead[], 
   return out.sort((x, y) => y.c.eye - x.c.eye);
 }
 
+/** 🔴 THE TRIES A SHAPE MAKES TEMPTING, WHATEVER THE MODEL SCORES THEM
+ *  (measured 2026-12-04 against his own notes).
+ *
+ *  A try can only be weighed out loud if it has an ENGINE READ, and the read
+ *  set is chosen by the human model's probability (`candidateMoves` at three
+ *  ratings). That is the right set for picking the OPPONENT's move and the
+ *  wrong one for naming a temptation, because the moves he warns about are
+ *  tempting by SHAPE: "the tempting retreat to d4, which would just drop the
+ *  bishop", "a retreat walks into a bishop check on b5 that's mating". A
+ *  retreat of an attacked piece is the first thing a human looks at and the
+ *  model gives it almost no weight, so it never got a read, so it could never
+ *  be refuted out loud.
+ *
+ *  MEASURED over 286 notes of nine speedruns: he raises an alternative on 29,
+ *  we built no try at all on 9 of them, a built try shared his square on 6,
+ *  and the try we SAID matched his on 1. On the three read by hand his
+ *  alternative was the natural move that LOSES and ours was the second move
+ *  that HOLDS (`alsoGood`) — two different computers, and the refuting one was
+ *  never given the candidate.
+ *
+ *  So the moves of a piece under attack are added to what gets READ. This
+ *  widens the read set only; `temptingTry` still decides whether a move is
+ *  worth saying and the engine still decides whether it fails, so nothing is
+ *  said that the board does not refute. It is deliberately NOT a change to
+ *  `candidateMoves`: that is the fitted human model, and the opponent's move
+ *  choice is measured against real players (34–46%) — widening it there would
+ *  move the sparring partner to fix the narration.
+ *
+ *  Bounded by `SHAPE_TRY_CAP` reads, worst-placed piece first (the most
+ *  valuable attacked piece is the one a player panics about), because each
+ *  candidate costs one engine line in every review.
+ */
+export const SHAPE_TRY_CAP = 6;
+export function temptingByShape(fen: string): string[] {
+  let b: Chess;
+  try { b = new Chess(fen); } catch { return []; }
+  const mover = b.turn();
+  const enemy: Color = mover === 'w' ? 'b' : 'w';
+  // The mover's pieces under attack, most valuable first: a queen or rook that
+  // is hit is what a player moves without thinking.
+  const hit: Array<{ sq: Square; value: number }> = [];
+  for (const row of b.board()) {
+    for (const p of row) {
+      if (!p || p.color !== mover || p.type === 'k') continue;
+      if (b.attackers(p.square, enemy).length === 0) continue;
+      hit.push({ sq: p.square, value: MATERIAL_VALUE[p.type] ?? 0 });
+    }
+  }
+  hit.sort((x, y) => y.value - x.value);
+  const out: string[] = [];
+  for (const { sq } of hit) {
+    for (const m of b.moves({ square: sq, verbose: true })) {
+      if (out.length >= SHAPE_TRY_CAP) return out;
+      out.push(`${m.from}${m.to}${m.promotion ?? ''}`);
+    }
+  }
+  return out;
+}
+
 /** A move the eye finds OBVIOUS: at this share of the eye's read or above it
  *  is among the first moves a player looks at. */
 export const OBVIOUS_EYE = CANDIDATE_BAR / 2;

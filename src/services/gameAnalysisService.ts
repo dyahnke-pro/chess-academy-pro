@@ -24,7 +24,7 @@ import { recordCapabilityEvidence } from './capabilityEvidence';
 import { getHomeOpenings } from './homeOpeningService';
 import { orderGamesForAnalysis } from './homeOpening';
 import type { GameRecord, HeardVerdict, MoveAnnotation, MoveClassification, StockfishAnalysis, StoredWeighReads, UserProfile } from '../types';
-import { candidateMoves } from './weighedMoves';
+import { candidateMoves, temptingByShape } from './weighedMoves';
 import { foldScore } from './humanReply';
 
 // ─── Types ──────────────────────────────────────────────────────────────────
@@ -1929,6 +1929,12 @@ export async function weighedReads(
       const scored = wide.filter((l) => !!l.moves[0]).map((l) => ({ uci: l.moves[0], cp: foldScore(sign * l.evaluation, l.mate === null ? null : sign * l.mate) }));
       const set = new Set<string>();
       for (const r of WEIGH_RATINGS) for (const c of candidateMoves(fen, r, { played: playedSan, scored })) set.add(c.uci);
+      // AND THE TRIES A SHAPE MAKES TEMPTING (`temptingByShape`): the moves of
+      // a piece under attack. The model gives a retreat almost no weight, so
+      // without this the move he warns about ("the tempting retreat to d4,
+      // which would just drop the bishop") has no read and can never be
+      // refuted out loud. The read set widens; the model itself does not.
+      for (const uci of temptingByShape(fen)) set.add(uci);
       if (scored.length >= 2 && set.size >= 2) {
         const ucis = [...set];
         const fan = await w.analyzeFan(fen, ucis.length, REVIEW_DEEP_DEPTH, budgetMs, ucis);
