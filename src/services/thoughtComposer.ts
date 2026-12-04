@@ -285,6 +285,9 @@ export const IDEA_DEPTH: Record<IdeaKind, FactDepth> = {
   unpin: 'why', 'king-safety': 'why', 'attack-king': 'why', outpost: 'why', file: 'why',
   diagonal: 'why', 'passed-pawn': 'why', promote: 'why', weakness: 'why', tempo: 'why', 'king-activity': 'why',
   route: 'why', plan: 'why', eval: 'why', theory: 'why', structure: 'why',
+  // A habit is read off the whole game, never off the board in front of the
+  // student: it is the deepest thing the coach says, not a plain sight.
+  habit: 'hidden',
 };
 /** AN IDEA THAT CONTAINS ANOTHER: a kick is an attack that gains time, a
  *  material win or a tactic is an attack that lands. On the same squares the
@@ -358,6 +361,10 @@ export const IDEA_SKILL: Record<IdeaKind, { student: MisconceptionTagId | null; 
   unpin: { student: null, opponent: null }, 'attack-king': { student: null, opponent: null }, center: { student: null, opponent: null },
   diagonal: { student: null, opponent: null }, weakness: { student: null, opponent: null }, choice: { student: null, opponent: null },
   order: { student: null, opponent: null }, eval: { student: null, opponent: null }, theory: { student: null, opponent: null }, structure: { student: null, opponent: null }, prepare: { student: null, opponent: null },
+  // A habit is a PROCEDURE, not a question the board posed, so it marks no
+  // skill either way: the misses it teaches are already recorded by the facts
+  // it closes.
+  habit: { student: null, opponent: null },
 };
 /** THE THREE TIERS (WO-TIERS-01, David 2026-11-17: "separate the computers.
  *  Facts vs teaching concepts … separate the key concepts from advanced
@@ -376,6 +383,7 @@ export const IDEA_TIER: Record<IdeaKind, TeachTier> = {
   choice: 'key', theory: 'key',
   prevent: 'advanced', prepare: 'advanced', space: 'advanced', outpost: 'advanced', weakness: 'advanced',
   route: 'advanced', 'set-up': 'advanced', plan: 'advanced', structure: 'advanced', order: 'advanced',
+  habit: 'advanced',
 };
 
 /** The fundamentals the record can prove: the student's skill behind every

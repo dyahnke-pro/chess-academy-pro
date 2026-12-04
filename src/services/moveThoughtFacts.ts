@@ -777,8 +777,11 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
       // structure the board offers the student.
       {
         const game = [...i.history, i.san];
-        for (const f of readBoardAll('theirHabit', { history: game, student, sound: new Set<number>() })) facts.push({ ...f, source: 'teachingMove', idea: 'plan', weight: 54 });
-        for (const f of readBoardAll('yourHabit', { history: game, student, sound: new Set<number>() })) facts.push({ ...f, source: 'teachingMove', idea: 'plan', weight: 54 });
+        // A HABIT IS NOT A PLAN (`IdeaKind.habit`): labelled `plan` these were
+        // held as the same claim as the plan they follow — 19 of them over the
+        // bench's 286 notes — and the habit is what teaches.
+        for (const f of readBoardAll('theirHabit', { history: game, student, sound: new Set<number>() })) facts.push({ ...f, source: 'teachingMove', idea: 'habit', weight: 54 });
+        for (const f of readBoardAll('yourHabit', { history: game, student, sound: new Set<number>() })) facts.push({ ...f, source: 'teachingMove', idea: 'habit', weight: 54 });
         for (const f of readBoardAll('knownAttack', { fen: i.fenBefore, student, studentCp: null })) facts.push({ ...f, source: 'teachingMove', idea: 'attack-king', weight: 64 });
       }
       // Reading their move: what it threatens quietly, needs, lifted, wrongly

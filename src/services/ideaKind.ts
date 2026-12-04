@@ -29,7 +29,16 @@ export type IdeaKind =
   /** Opening theory, calculated: the main move, the other tries, the reply, the score (`openingTheory`). */
   | 'theory'
   /** The pawn structure by name with its plans (`namedStructure`). */
-  | 'structure';
+  | 'structure'
+  /** 🔴 WHAT A SIDE KEEPS DOING, and the procedure that finds it next time —
+   *  the habit step's own idea (`theirHabit`, `yourHabit`, the method beat).
+   *
+   *  These carried `plan` until 2026-12-04, and a habit is not a plan: measured
+   *  over 286 notes of the bench, 19 habit facts were HELD as `same-idea`
+   *  behind a plan fact, so the sentence that teaches the procedure was dropped
+   *  in favour of one describing the position. G4.5.15 step 6 says the habit
+   *  closes the turn — it is never the same claim as the plan it follows. */
+  | 'habit';
 
 export const BOOK_JOB_IDEA: Record<BookJobKind, IdeaKind> = {
   rescue: 'rescue', guard: 'guard', stopsPin: 'prevent', stopsPush: 'prevent', tempo: 'tempo',
@@ -129,6 +138,9 @@ export const IDEA_FAMILY: Record<IdeaKind, IdeaFamily> = {
   diagonal: 'placement', route: 'placement', 'king-activity': 'placement', prepare: 'placement',
   'passed-pawn': 'pawns', promote: 'pawns', weakness: 'pawns',
   choice: 'thinking', order: 'thinking', plan: 'thinking', eval: 'thinking', theory: 'thinking', structure: 'thinking',
+  // What a side keeps doing, and the procedure that finds it: thinking, like
+  // the plan it closes — and NOT the same claim as it (`IdeaKind.habit`).
+  habit: 'thinking',
 };
 
 /** A BY-PRODUCT, NOT A SECOND JOB (round 3, M-TWO-JOBS): when a move wins,

@@ -82,6 +82,7 @@ export const IDEA_AS_KINDS: Record<IdeaKind, Kind[]> = {
   // Opening theory, calculated: the main move, the other tries, the reply, the score.
   theory: ['theory', 'alternative'],
   structure: ['structure', 'plan'],
+  habit: ['habit'],
 };
 
 /** An idea: its kind, and the squares it is about. */
