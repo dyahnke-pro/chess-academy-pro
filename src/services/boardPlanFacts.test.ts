@@ -11,10 +11,10 @@ const outpost = (fen: string): string | undefined =>
 describe('the outpost lever', () => {
   it('a knight: only the hole in their camp the knight gets to', () => {
     // c4, the only stop to e5, is hit by the c8 rook; d6 is reached via b5.
-    expect(outpost('2r2rk1/pp4pp/8/8/8/N7/PP4PP/3RR1K1 w - - 0 20')).toBe('plant a knight on d6');
+    expect(outpost('2r2rk1/pp4pp/8/8/8/N7/PP4PP/3RR1K1 w - - 0 20')).toBe('plant a knight on d6, where no pawn of theirs can ever challenge it');
   });
   it('a bishop: the holes of its colour it reaches, said as a bishop', () => {
-    expect(outpost('2r2rk1/pp4pp/8/8/8/1B6/PP4PP/3RR1K1 w - - 0 20')).toBe('post a bishop on d5 or e6');
+    expect(outpost('2r2rk1/pp4pp/8/8/8/1B6/PP4PP/3RR1K1 w - - 0 20')).toBe('post a bishop on d5 or e6, where no pawn of theirs can ever challenge it');
   });
   it('no minor: no lever', () => {
     expect(outpost('2r2rk1/pp4pp/8/8/8/8/PP4PP/3RR1K1 w - - 0 20')).toBeUndefined();

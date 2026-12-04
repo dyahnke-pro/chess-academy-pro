@@ -197,8 +197,11 @@ matters, asserted per computer: an unwired record half must SAY WHY. `owed` stay
 the real ratchet at 0, and the count is reported, not asserted.
 
 **WHAT IS LEFT OF THE DELIVERY GAP** (the measured build order):
-missing-chain 54 (18%, fill the proof slot — 93% of facts carry no justification
-today), wrong-consequence 39 (13%), new-read 27 (9%), off-board 6 (2%), and the
+missing-chain 54 (18%, the proof slot — and the "93% of facts carry no
+justification" headline was the SLOT, not the spoken sentence: measured
+2026-12-04, 448 of the 464 facts with neither slot nor why were the COUNTER
+missing a wording, 76 were real and are now 0; see the correction in §the
+delivery gap), wrong-consequence 39 (13%), new-read 27 (9%), off-board 6 (2%), and the
 32 of naming not yet covered (12 opening-name, 10 square-role, 5 pawn-structure,
 4 manoeuvre, 1 other).
 
@@ -262,6 +265,39 @@ flat system of rules. It can only state its immediate reasoning steps, and
 cannot explain them on any level of detail." Same shape as the registry's
 `not:` reasons: **the type forces an answer, not a good answer.**
 
+🔴 **AND "93% OF FACTS CARRY NO JUSTIFICATION" OVERSTATED THE GAP TWICE —
+MEASURED 2026-12-04, and the figure above is kept only as the PROOF-SLOT
+count, which is what it actually measures.** The slot and the spoken sentence
+are two different things, and the slot is the one the student never hears:
+- Of 374 empty-proof facts, **201 already carry a why in their own words** by
+  the repo's own `isWhy`. `NO_PROOF.stated` is the honest declaration for
+  those — nothing is owed, and relabelling them changes not one spoken word.
+- Walking the 16 masterclass main lines through the move's fact pool: 3,127
+  facts, 1,079 with no separate proof, **464 with neither a proof nor a why**.
+  Reading all 83 distinct sentences: **448 of the 464 DID state their reason
+  and the WHY-COUNTER missed the wording** — a purpose naming its target ("to
+  hit their pawn on b5"), a condition with a noun subject ("once their knight
+  moves, the bishop is pinned"), "every push leaves a hole", "give the
+  checking piece away", and `can't join the fight` against a counter that had
+  asserted `cannot join the fight` is a why since 2026-10-15. The same
+  sentence, failing on an apostrophe.
+- **Two producers were genuinely bare**, 76 facts: `kingInCentre` (16 — "a
+  central file open on it", no square, no file, no consequence, and it claimed
+  the file was on the king when the read allows a king on c1 with the e-file
+  open) and the plan's outpost lever (60 — said WHERE and never why, while
+  every other lever in that file says its point). Both now say the reason
+  their own computer already proved; `enemyKingCentreRead` returns what the
+  boolean threw away at its boundary.
+- **464 → 0**, held by `src/test/factCarriesItsPoint.gate.test.ts` over all 16
+  lines, ceiling 0, shrink-only, non-vacuous (≥2,500 facts). A five-line
+  version of that gate read ZERO while 45 bare facts sat on the other eleven —
+  a ceiling that cannot see outside its sample is a false green.
+
+**THE LESSON, and it is the expensive one:** the instrument reading "the coach
+is silent" when the coach is not is the costliest miss in this file, because it
+sends the next session rewriting teaching that already works. Before building
+against a coverage number, read the sentences it counted.
+
 🔴 **AND "IT IS ALL A MISSING CONSEQUENCE CHAIN" IS WRONG — DELETED, NOT
 ANNOTATED.** Reading 14 pairs by hand killed it: on his "the queen swings out to
 b6, FORKING the pawns" our sentence ("attacks their pawn on b2 and their pawn on
@@ -272,7 +308,7 @@ pass splitting the judgement block):
 | what is missing | n | share | where it lives |
 |---|---|---|---|
 | **RANKING** — weigh facts it already has | 77 | **25%** | **the DECIDER** |
-| missing-chain — follow the consequence | 54 | 18% | the proof slot (exists, empty) |
+| missing-chain — follow the consequence | 54 | 18% | the proof slot (exists, empty — but see the 2026-12-04 correction above: 448 of 464 were the COUNTER, not the coach) |
 | order — the real decision is the order | 53 | 17% | `orderReads` (reaches Review already) |
 | pattern-name — name the pattern | 49 | 16% | `motifNaming` (record-only today) |
 | wrong-consequence — pick the telling one | 39 | 13% | selection inside the producer |

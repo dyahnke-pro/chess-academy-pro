@@ -194,8 +194,16 @@ export function boardPlanFacts(fen: string, side: 'white' | 'black', voice: 'you
   // One or two holes are named; three or more are "the holes in their camp", lit on the
   // board (a list of squares read out is the robot, David 2026-11-05).
   const holeWords = (holes: readonly string[]): string => (holes.length <= 2 ? `on ${orList(holes)}` : 'in one of the holes in their camp');
-  if (knightHoles.length) levers.push({ kind: 'outpost', phrase: `plant a knight ${holeWords(knightHoles)}`, squares: [...knightHoles], claim: holesClaim(theirC) });
-  else if (bishopHoles.length) levers.push({ kind: 'outpost', phrase: `post a bishop ${holeWords(bishopHoles)}`, squares: [...bishopHoles], claim: holesClaim(theirC) });
+  // AND WHY THAT SQUARE (2026-12-04): every other lever here says its point —
+  // "to hit their pawns on …", "to get into their camp on …", "since
+  // development comes first" — and the outpost said only WHERE. It was the
+  // last genuinely whyless fact in the pool (60 of the 464 the why-counter
+  // flagged; the other 404 were the counter's own blind spots). The reason is
+  // what `holeTargets` already proved to pick the square: it is a hole, so no
+  // pawn of theirs can ever challenge a piece standing there.
+  const holeWhy = voice === 'you' ? 'no pawn of theirs can ever challenge it' : 'no pawn of yours can ever challenge it';
+  if (knightHoles.length) levers.push({ kind: 'outpost', phrase: `plant a knight ${holeWords(knightHoles)}, where ${holeWhy}`, squares: [...knightHoles], claim: holesClaim(theirC) });
+  else if (bishopHoles.length) levers.push({ kind: 'outpost', phrase: `post a bishop ${holeWords(bishopHoles)}, where ${holeWhy}`, squares: [...bishopHoles], claim: holesClaim(theirC) });
   // In the opening the plan IS development: name the minors still home (walk 5,
   // 2026-09-23). Leads the levers.
   const home: Array<{ type: string; square: string }> = [];

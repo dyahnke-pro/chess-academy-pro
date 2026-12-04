@@ -80,6 +80,13 @@ const EFFECT_WHYS = [
   'Their …d6 shuts in their own bishop on e7 — the pawn now sits on its colour.',
   'Their Kxf1 gives up castling — the king has to find safety by hand now.',
   'Each bishop rules squares the other can never contest.',
+  'Trade pieces, keep the pawns, and keep it simple — every trade makes your extra pawn count for more.',
+  'Make that knight on f6 the boss of the board — from there it presses on everything around it.',
+  "Don't drift into the endgame where it's a target.",
+  'Double your rooks on it, so nothing can challenge them.',
+  'Aim for the seventh rank, where a rook attacks their pawns from behind.',
+  'The isolani gives you open files, but every trade makes it weaker.',
+  'Their passed pawn on a2 is a long-term trump — still five pushes from queening.',
 ];
 
 /** NEGATIVE CONTROL: descriptions with no reason. If the counter ever counts
@@ -127,6 +134,14 @@ const DESCRIPTIONS_NOT_WHY = [
   'Their …d6 puts a pawn on its own colour.',
   'Their Kxf1 moves the king off e1.',
   'The bishops are on opposite colours.',
+  'Trade pieces and keep the pawns.',
+  'You are a pawn up.',
+  'Your knight stands on f6.',
+  'The endgame is coming.',
+  'You double your rooks on the e-file.',
+  'A rook reaches the seventh rank.',
+  'You trade a pair of pieces.',
+  'Their passed pawn is on a2.',
 ];
 
 describe('the why-counter (David 2026-10-14: consequence wordings count when they name what they act on)', () => {

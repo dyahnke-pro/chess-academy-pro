@@ -4,7 +4,7 @@
 // description. One reader for every walk, so Learn, Review and Play are
 // measured the same way.
 const WHY = new RegExp([
-  String.raw`\bbecause\b`, String.raw`\bso (?:that|it|there|the|your|their|you|they)\b`, String.raw`\bsince\b`,
+  String.raw`\bbecause\b`, String.raw`\bso (?:that|it|there|nothing|no|avoid|the|your|their|you|they)\b`, String.raw`\bsince\b`,
   String.raw`\bwhich (?:means|lets|leaves|keeps|stops|wins|costs|gives|takes|opens|blocks)\b`,
   String.raw`\bthat'?s why\b`, String.raw`\bthe point\b`, String.raw`\bthe idea\b`,
   String.raw`\bit (?:let|lets|would|will|wins|costs|leaves|keeps|stops|gives|takes|opens|blocks|hits|attacks|threatens)\b`,
@@ -44,7 +44,7 @@ const WHY = new RegExp([
   // "clears the way to castle", "leaves it with no guard", "where …Nc6 hits
   // it", "wins time", "2 of your pieces on it against 1 defender".
   String.raw`\bneeds an answer\b`, String.raw`\bclears the way to\b`, String.raw`\bleaves (?:it|them) with no guard\b`,
-  String.raw`\bwhere [^,.;]+ (?:hits|attacks|takes|forks|pins|checks) (?:it|them)\b`, String.raw`\bwins time\b`,
+  String.raw`\bwhere [^,.;]+ (?:hits|attacks|takes|forks|pins|checks) (?:it|them|your|their|the)\b`, String.raw`\bwins time\b`,
   String.raw`\b\d+ of (?:your|their) pieces on it against \d+ defenders?\b`, String.raw`\bthe more (?:they|you) \w+, the more\b`,
   String.raw`\btrades help the side\b`, String.raw`\breach either wing\b`, String.raw`\bout of reach of (?:your|their) \w+`,
   String.raw`\bgaining time\b`, String.raw`\bcannot join the fight\b`, String.raw`\brips open the [a-h]-file\b`,
@@ -117,6 +117,19 @@ const WHY = new RegExp([
   String.raw`\bnowhere to go\b`, String.raw`\bgives? (?:the|its|their|your) \w+(?: \w+)? away\b`,
   String.raw`\bshuts in (?:your|their|its) own \w+`, String.raw`\bgives? up castling\b`,
   String.raw`\bcan never (?:contest|be (?:won|traded|contested))\b`,
+  // WHY A TRADE HELPS THE SIDE THAT IS UP: "trade pieces, keep the pawns, and
+  // keep it simple — every trade makes your extra pawn count for more" (the
+  // conversion plan; the object is named, so a bare "trade pieces" is not one).
+  String.raw`\bmakes (?:your|their|the) [\w -]+ count for more\b`,
+  // WHAT AN OUTPOST, AN ISOLANI AND A PASSER ARE WORTH — the plan computer's
+  // own consequence forms, each naming what it acts on: "from there it presses
+  // on everything around it", "don't drift into the endgame where it's a
+  // target", "every trade makes it weaker", "still five pushes from queening"
+  // (a count, which the proof rule names as evidence in its own right).
+  String.raw`\bfrom there it (?:presses|hits|attacks|covers|controls|dominates)\b`,
+  String.raw`\bwhere it'?s a (?:target|weakness|liability)\b`,
+  String.raw`\bmakes (?:it|them|your \w+|their \w+) (?:weaker|stronger|worse|better)\b`,
+  String.raw`\bpushes from (?:queening|promotion)\b`,
 ].join('|'), 'i');
 
 /** NOT TEACHING — greetings, the game's setup, whose move it is, the game
