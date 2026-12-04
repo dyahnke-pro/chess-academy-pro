@@ -384,8 +384,104 @@ function weighedFor(p: Position): StoredWeighReads | null {
  *  graded from the two cached reads; the earlier moves carry no reads and
  *  speak by need. The whole known game is walked (Review reads the game's own
  *  moves ahead of a ply); the note's move carries the two cached reads. */
+/** Every position of a video, so the walk can be built once per game. Loaded
+ *  from the WHOLE notes file, never the shard: a shard holds every fourth note,
+ *  and a game walked from a quarter of its own moves is a different game. */
+const positionsOfVideo = (() => {
+  let byVideo: Map<string, Position[]> | null = null;
+  return (video: string): Position[] => {
+    if (!byVideo) {
+      byVideo = new Map();
+      for (const q of loadPositions()) {
+        const v = videoOf(q.note.id);
+        const list = byVideo.get(v);
+        if (list) list.push(q); else byVideo.set(v, [q]);
+      }
+    }
+    return byVideo.get(video) ?? [];
+  };
+})();
+
+/** 🔴 ONE WALK PER GAME, NOT ONE PER NOTE (2026-12-04).
+ *
+ *  The walk below used to be built per NOTE: the game truncated at that note's
+ *  ply, with the engine's reads attached to the LAST ply only. Two things were
+ *  wrong with that, and the second is why the fix was worth making:
+ *
+ *  1. COST. Every note rebuilt every ply before it, so a game of n noted moves
+ *     cost O(n²) segment builds. On the ten densest speedruns (up to 122 plies)
+ *     the full-column run measured 1.3 notes a minute — eight hours for 711
+ *     notes, which is not a measurement anyone will re-run.
+ *  2. TRUTH. A real review has EVERY ply graded, with its reads; this gave the
+ *     walk one graded ply and nulls behind it. So the walk was reading a game
+ *     no student ever sees, and the `review` / `reviewGame` columns were
+ *     measured against it.
+ *
+ *  Now the game is walked ONCE, with each note's reads at its OWN ply, and
+ *  every note reads its segment out of that walk. The numbers it produces are
+ *  not comparable with the per-note ones before this date — those are
+ *  superseded, not a baseline to diff against.
+ *
+ *  A note whose line is NOT a prefix of the game's longest line (a variation
+ *  the video shows off to the side) keeps its own per-note walk, because
+ *  splicing it into the main line would walk a game that was never played. */
+const walkOfGame = (() => {
+  const memo = new Map<string, { segs: ReviewMoveSegment[]; sans: string[] }>();
+  return (video: string, mates: readonly Position[]): { segs: ReviewMoveSegment[]; sans: string[] } | null => {
+    if (memo.has(video)) return memo.get(video) ?? null;
+    // The game is the longest line any of its notes carries, plus what follows.
+    let spine: Position | null = null;
+    for (const q of mates) if (!spine || q.note.lineSan.length > spine.note.lineSan.length) spine = q;
+    if (!spine) return null;
+    const legal = new Chess();
+    const sans: string[] = [];
+    for (const san of [...spine.note.lineSan, ...spine.ahead]) {
+      try { sans.push(legal.move(san).san); } catch { break; }
+    }
+    // Each note's reads at its own ply, so the walk is graded the way a real
+    // review is. A note off the spine is left out (it keeps its own walk).
+    const at = new Map<number, Position>();
+    for (const q of mates) {
+      const k = q.note.lineSan.length - 1;
+      if (k < 0 || k >= sans.length) continue;
+      if (q.note.lineSan.some((san, i) => sans[i] !== san)) continue;
+      at.set(k, q);
+    }
+    const board = new Chess();
+    const inputs: ReviewMoveInput[] = sans.map((san, k) => {
+      const mv = board.move(san);
+      const q = at.get(k) ?? null;
+      const cost = q ? costCp(q) : null;
+      return {
+        ply: k + 1, san: mv.san, isCoachMove: false,
+        classification: q && cost !== null ? classifyCpLoss(cost, q.best ? evalOf(q.best) : null, q.reply ? evalOf(q.reply) : null, q.mover === 'w', false, q.fenBefore, q.san) : null,
+        evaluation: q?.reply ? evalOf(q.reply) : null,
+        preMoveEval: q?.best ? evalOf(q.best) : null,
+        bestMove: q?.best?.uci ?? null,
+        fenAfter: board.fen(),
+        ...(q && cost !== null ? { costCp: cost } : {}),
+        ...(q && weighedFor(q) ? { weighed: weighedFor(q) as StoredWeighReads } : {}),
+        ...(q?.best && q?.reply ? { pv: {
+          afterPlayed: [...q.reply.pv], afterBest: q.best.pv.slice(1), depth: 14,
+          ...(q.reply.earlier ? { earlierPlayed: [...q.reply.earlier] } : {}),
+          ...(q.best.earlier ? { earlierBest: [...q.best.earlier] } : {}),
+        } } : {}),
+      };
+    });
+    const segs = buildReviewSegmentsForTests(inputs, spine.student === 'w' ? 'white' : 'black', null, true, BENCH_STUDENT_RATING);
+    const out = { segs, sans };
+    memo.set(video, out);
+    return out;
+  };
+})();
+
 const reviewWalk = once((p: Position): { noteIdx: number; segs: ReviewMoveSegment[] } => {
   const noteIdx = p.note.lineSan.length - 1;
+  const game = walkOfGame(videoOf(p.note.id), positionsOfVideo(videoOf(p.note.id)));
+  // On the spine, read this note's segment out of the game's one walk.
+  if (game && noteIdx < game.sans.length && p.note.lineSan.every((san, i) => game.sans[i] === san)) {
+    return { noteIdx, segs: game.segs };
+  }
   const sans: string[] = [];
   const legal = new Chess();
   for (const san of [...p.note.lineSan, ...p.ahead]) {

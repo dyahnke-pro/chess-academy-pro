@@ -9346,3 +9346,79 @@ BUILD (no computer reaches them, union over every composer): `prevent` 4/14,
 rule): the inventory is one composer's pool, not the calculated ceiling, and
 reading it as the ceiling turns a wire into a build and sends the next session to
 write a computer that already exists.
+
+### 🎯 EVERY IDEA CALCULATED AND SPOKEN — the 10-game benchmark (David 2026-12-04: "Your goal now is to get all of his ideas calculated AND spoken… Pick 10 games. 5 white and 5 black")
+
+THE TEN GAMES (the densest speedruns, 711 notes, both seats):
+white `1rcEbI44WqE` 88 · `uVQKL83tZb0` 79 · `rgLTiUZAWQY` 73 · `EPS51oKRgpU` 64 · `k9lpwbZ1Cyw` 58 (362)
+black `DO28z1MTaC8` 80 · `TYKVZpAy5Ow` 75 · `UVJ75kdDdt8` 65 · `C2unZJEz01o` 65 · `cmJbc_BzTp8` 64 (349)
+Notes file `audit-reports/.fixtures/bench-10g/notes.json`; engine reads and weigh
+reads mined there (711/711 each).
+
+**THE INSTRUMENT WAS WRONG TWICE, AND BOTH WOULD HAVE SET A FALSE BUILD LIST.**
+1. Our side was scored by running the idea lexicon over the sentence the
+   composer wrote — the wording his own standard says not to score. Fixed:
+   `danyaIdeaKinds.factIdeas` reads the idea each kept fact SAYS it states,
+   unioned with the prose reader. 286 notes: **48% → 57%**, +66 ideas we
+   already say (`structure` +14, `alternative` +13, `material` +12).
+2. `scripts/bench/idea-table.mjs` v1 read structured facts ALONE and called
+   three of seven sampled captures `no-computer` while the coach was saying
+   "…Bxd2+ stops it" and "you almost always take it on d4". Caught by
+   hand-reading the rows. It unions both halves now, and its header says a
+   `no-computer` row is a CANDIDATE, never a verdict.
+
+**WHERE WE STAND (9 games, 780 ideas, fixed scorer): SAID 57%, WIRE 2%,
+BUILD 41%.** The wire is nearly closed; the gap is computers we do not have.
+
+| family | his | no computer | wrong board | said |
+|---|---|---|---|---|
+| line | 22 | 20 | 0 | 2 |
+| pin | 15 | 13 | 0 | 2 |
+| prepare | 15 | 13 | 0 | 2 |
+| prevent | 14 | 11 | 1 | 2 |
+| mate | 11 | 11 | 0 | 0 |
+| diagonal | 25 | 16 | 3 | 6 |
+| activity | 38 | 20 | 0 | 18 |
+| defend | 42 | 20 | 6 | 16 |
+| capture | 90 | 14 | 10 | 63 |
+| attack | 83 | **0** | 17 | 63 |
+| weakness | 36 | **0** | 13 | 19 |
+
+`attack` and `weakness` are never ABSENT — we compute them on a square he does
+not name. That is a different fix from a missing computer.
+
+**BUILD 1, LANDED: the tries a shape makes tempting** (`weighedMoves.temptingByShape`).
+A try needs an engine read to be refuted out loud, and the read set was the
+human model's probability — right for picking the opponent's move, wrong for
+naming a temptation. He warns about the natural move that LOSES ("the tempting
+retreat to d4, which would just drop the bishop"; "a retreat walks into a
+bishop check on b5 that's mating") and the model gives a retreat almost no
+weight. Measured: he raises an alternative on 29 of 286 notes, we built no try
+at all on 9, a built try shared his square on 6, the try we SAID matched on 1 —
+and on the three read by hand his was the move that loses while ours was the
+second move that holds (`alsoGood`). The moves of an attacked piece now get a
+read (`SHAPE_TRY_CAP` 6) in `gameAnalysisService.weighedReads` and in the
+bench's own miner. `candidateMoves` is untouched: it is the fitted human model
+and the opponent's move choice is measured against real players.
+
+**THE UNIFIED BREAK HE SUSPECTED, FIXED.** Review read the one shared pool and
+then dropped most of its steps with an inline `.filter()` whose comments
+asserted that its own facets say them, while `THOUGHT_REGISTER.review.steps`
+said Review speaks every step — the file asserted both. The rule is now
+`writerRegister.REVIEW_STEP_OWNER` (each step names its owner on the walk) with
+`reviewStepOwner.gate.test.ts` holding every claim. 25/25 review tests
+unchanged. Everything else audited clean: one composer for Learn/Review/chat,
+one pool with four readers, no per-surface branch outside the register, no
+export the branch left unwired.
+
+**THE BENCH WAS O(n²) AND IS NOW ONE WALK PER GAME.** It rebuilt the whole
+review walk per NOTE with the engine's reads on the last ply only: 1.3 notes a
+minute on the dense games (eight hours for 711), and a walk no student ever
+sees — a real review has every ply graded. `walkOfGame` builds each game once
+with every note's reads at its own ply; a note off the spine keeps its own
+walk. Numbers from before this date are superseded, not a baseline.
+
+**OPEN — his for the asking:** he REASSURES, and the coach never does. "There's
+nothing to fear — a bishop lunge to h6 at g7 is simply illegal"; "White has the
+check on e7 — but calculate one step further." Should the coach say the scary
+move that does NOT work? `noSafeChecks` already computes the board half.
