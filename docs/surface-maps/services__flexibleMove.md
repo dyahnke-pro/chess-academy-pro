@@ -4,7 +4,7 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**489 lines · 6 exports · 2 importers · 1 tests · 0 audits**
+**620 lines · 8 exports · 5 importers · 2 tests · 0 audits**
 
 ## Locked rules that govern this surface
 
@@ -13,44 +13,69 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 ## Who calls in
 
 - `src/services/boardComputers.ts`
+- `src/services/flexRanking.test.ts`
 - `src/services/flexibleMove.test.ts`
+- `src/services/speedRunReads.ts`
+- `src/services/teachingSentence.ts`
 
 ## Exports and every call site
 
 ### `FlexOption` (type) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
-### `flexOptions` (function) — 1 call site
-- `src/services/flexibleMove.test.ts:42`
+### `flexOptions` (function) — 2 call sites
+- `src/services/flexRanking.test.ts:29`
+- `src/services/flexibleMove.test.ts:43`
 
 ### `FlexibleMove` (interface) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
-### `flexibleMove` (function) — 10 call sites
-- `src/services/boardComputers.ts:1504`
-- `src/services/flexibleMove.test.ts:52`
-- `src/services/flexibleMove.test.ts:58`
+### `flexibleMove` (function) — 13 call sites
+- `src/services/boardComputers.ts:4398`
+- `src/services/flexibleMove.test.ts:56`
 - `src/services/flexibleMove.test.ts:63`
-- `src/services/flexibleMove.test.ts:71`
-- `src/services/flexibleMove.test.ts:76`
-- `src/services/flexibleMove.test.ts:84`
-- `src/services/flexibleMove.test.ts:87`
-- `src/services/flexibleMove.test.ts:88`
-- `src/services/flexibleMove.test.ts:93`
-
-### `flexibleMoveLine` (function) — 6 call sites
-- `src/services/boardComputers.ts:1508`
-- `src/services/flexibleMove.test.ts:55`
-- `src/services/flexibleMove.test.ts:60`
-- `src/services/flexibleMove.test.ts:65`
+- `src/services/flexibleMove.test.ts:67`
 - `src/services/flexibleMove.test.ts:73`
-- `src/services/flexibleMove.test.ts:78`
+- `src/services/flexibleMove.test.ts:79`
+- `src/services/flexibleMove.test.ts:84`
+- `src/services/flexibleMove.test.ts:92`
+- `src/services/flexibleMove.test.ts:97`
+- `src/services/flexibleMove.test.ts:105`
+- `src/services/flexibleMove.test.ts:108`
+- `src/services/flexibleMove.test.ts:109`
+- `src/services/flexibleMove.test.ts:114`
+
+### `flexibleMoveLine` (function) — 7 call sites
+- `src/services/boardComputers.ts:4402`
+- `src/services/flexibleMove.test.ts:58`
+- `src/services/flexibleMove.test.ts:76`
+- `src/services/flexibleMove.test.ts:81`
+- `src/services/flexibleMove.test.ts:86`
+- `src/services/flexibleMove.test.ts:94`
+- `src/services/flexibleMove.test.ts:99`
 
 ### `flexibleMoveSquares` (function) — 1 call site
-- `src/services/boardComputers.ts:1510`
+- `src/services/boardComputers.ts:4404`
+
+### `FlexRanking` (interface) — 0 call sites
+- _no call sites outside this file — unused, or reached only through a re-export_
+
+### `mostFlexible` (function) — 11 call sites
+- `src/services/flexRanking.test.ts:34`
+- `src/services/flexRanking.test.ts:35`
+- `src/services/flexRanking.test.ts:39`
+- `src/services/flexRanking.test.ts:40`
+- `src/services/flexRanking.test.ts:49`
+- `src/services/flexRanking.test.ts:53`
+- `src/services/flexRanking.test.ts:63`
+- `src/services/flexRanking.test.ts:82`
+- `src/services/flexRanking.test.ts:95`
+- `src/services/flexRanking.test.ts:96`
+- `src/services/speedRunReads.ts:100`
 
 ## Tests
 
+- `src/services/flexRanking.test.ts`
 - `src/services/flexibleMove.test.ts`
 
 ## Audits that reach it

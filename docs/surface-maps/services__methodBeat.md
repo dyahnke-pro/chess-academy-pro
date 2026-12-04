@@ -61,7 +61,7 @@
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `habitIsOwed` (function) — 2 call sites
-- `src/services/coachFeatureService.ts:3792`
+- `src/services/coachFeatureService.ts:3791`
 - `src/services/positionFacts.ts:1175`
 
 ### `HABIT_KIND` (const) — 0 call sites
@@ -89,7 +89,7 @@
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `liveHabitKey` (function) — 11 call sites
-- `src/services/boardComputers.ts:5045`
+- `src/services/boardComputers.ts:5047`
 - `src/services/learnFundamentalNarration.ts:120`
 - `src/services/methodBeat.live.test.ts:112`
 - `src/services/methodBeat.live.test.ts:119`
@@ -109,7 +109,7 @@
 - `src/services/slipQuestion.test.ts:53`
 
 ### `liveMethodBeat` (function) — 18 call sites
-- `src/services/boardComputers.ts:3242`
+- `src/services/boardComputers.ts:3244`
 - `src/services/looseTrigger.test.ts:18`
 - `src/services/looseTrigger.test.ts:19`
 - `src/services/looseTrigger.test.ts:20`

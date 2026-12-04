@@ -4,19 +4,22 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**1378 lines · 13 exports · 34 importers · 31 tests · 0 audits**
+**1608 lines · 18 exports · 49 importers · 42 tests · 0 audits**
 
 ## Locked rules that govern this surface
 
-- **🔒🔒 ONE COACH, HOW TO THINK INCLUDED — every computer answers for every surface (David 2026-11-17: "Make sure how to think gets these computers. It should because we have a unified coach structure. That is a non negotiable rule.")** (CLAUDE.md:418) — names `moveThoughtFacts`
-- **🔒🔒 INSTRUCTIONAL CONTENT IS FIRST-CLASS — teach what they TEACH, not only what they PLAY (David 2026-07-02, LOCKED)** (CLAUDE.md:5578) — names `moveThoughtFacts`
-- **🔒🔒 LEARN NAMES NO MOVE UNASKED — ITS WHY IS SAID, THE MOVE WAITS FOR THE ASK (David 2026-10-10: "I do not want the better move stated in learn free play unless the user asks for it" → "Unify"; carve-out 3 2026-10-20: the better move once it is past).** (CLAUDE.md:5901) — names `moveThoughtFacts`
-- **The standard post-deploy ritual** (CLAUDE.md:6987) — names `moveThoughtFacts`
+- **🔒🔒 ONE COACH, HOW TO THINK INCLUDED — every computer answers for every surface (David 2026-11-17: "Make sure how to think gets these computers. It should because we have a unified coach structure. That is a non negotiable rule.")** (CLAUDE.md:430) — names `moveThoughtFacts`
+- **🔒🔒 INSTRUCTIONAL CONTENT IS FIRST-CLASS — teach what they TEACH, not only what they PLAY (David 2026-07-02, LOCKED)** (CLAUDE.md:5609) — names `moveThoughtFacts`
+- **🔒🔒 LEARN NAMES NO MOVE UNASKED — ITS WHY IS SAID, THE MOVE WAITS FOR THE ASK (David 2026-10-10: "I do not want the better move stated in learn free play unless the user asks for it" → "Unify"; carve-out 3 2026-10-20: the better move once it is past).** (CLAUDE.md:5978) — names `moveThoughtFacts`
+- **The standard post-deploy ritual** (CLAUDE.md:7106) — names `moveThoughtFacts`
 
 ## Who calls in
 
+- `scripts/board-read-dump.ts`
 - `src/coach/questionThought.ts`
 - `src/hooks/useTeachWalkthrough.ts`
+- `src/services/blockade.test.ts`
+- `src/services/boardReadFacts.ts`
 - `src/services/bothSaved.test.ts`
 - `src/services/coachFact.test.ts`
 - `src/services/coachFeatureService.ts`
@@ -28,19 +31,30 @@
 - `src/services/flexibleMove.test.ts`
 - `src/services/gamesCourse.ts`
 - `src/services/ifTheyPlay.test.ts`
+- `src/services/intoTheirCamp.test.ts`
 - `src/services/kingGroupReads.test.ts`
 - `src/services/kingWalk.review.test.ts`
+- `src/services/learnNewFactsNameNoMove.test.ts`
+- `src/services/learnSharedFacts.ts`
 - `src/services/lessonVoice.story.test.ts`
 - `src/services/methodComputers.chat.test.ts`
+- `src/services/minorMatchup.test.ts`
 - `src/services/movePurposeEngine.ts`
 - `src/services/moveThoughtFacts.test.ts`
 - `src/services/openingComputers.wired.test.ts`
 - `src/services/openingGenerator.ts`
 - `src/services/orderMatters.test.ts`
 - `src/services/pawnsS4.wired.test.ts`
+- `src/services/picturePerSurface.test.ts`
 - `src/services/pieceRoute.test.ts`
+- `src/services/practicalChance.test.ts`
 - `src/services/preparedIsPlayed.test.ts`
+- `src/services/queenChased.test.ts`
+- `src/services/repeatingChecks.test.ts`
+- `src/services/reviewFullData.ts`
 - `src/services/reviewMoveThought.test.ts`
+- `src/services/speedRunDepthWire.test.ts`
+- `src/services/temptingOnBoard.test.ts`
 - `src/services/thinkingComputers.gate.test.ts`
 - `src/services/tradeComputers.test.ts`
 - `src/services/walkthroughLlmNarrator.ts`
@@ -49,109 +63,135 @@
 - `src/test/captureSaidOnce.gate.test.ts`
 - `src/test/composerSaysOnce.test.ts`
 - `src/test/replayGame.ts`
+- `src/test/thoughtFactFixture.ts`
 
 ## Exports and every call site
 
 ### `MoveThoughtInput` (interface) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
-### `moveThoughtFacts` (function) — 32 call sites
-- `src/services/bothSaved.test.ts:43`
-- `src/services/coachFact.test.ts:55`
-- `src/services/coachFact.test.ts:80`
-- `src/services/coachFeatureService.ts:2712`
-- `src/services/danyaBench.measure.test.ts:384`
-- `src/services/danyaBench.measure.test.ts:995`
-- `src/services/decisionStakes.test.ts:39`
-- `src/services/decisionStakes.test.ts:55`
-- `src/services/desperado.test.ts:41`
-- `src/services/flexibleMove.test.ts:109`
-- `src/services/ifTheyPlay.test.ts:165`
-- `src/services/kingGroupReads.test.ts:11`
-- `src/services/kingWalk.review.test.ts:40`
-- `src/services/moveThoughtFacts.test.ts:152`
-- `src/services/moveThoughtFacts.test.ts:175`
-- `src/services/moveThoughtFacts.test.ts:180`
-- `src/services/moveThoughtFacts.test.ts:251`
-- `src/services/moveThoughtFacts.test.ts:256`
-- `src/services/moveThoughtFacts.test.ts:305`
-- `src/services/moveThoughtFacts.test.ts:319`
-- `src/services/moveThoughtFacts.test.ts:353`
-- `src/services/moveThoughtFacts.test.ts:373`
-- `src/services/moveThoughtFacts.test.ts:388`
-- `src/services/moveThoughtFacts.test.ts:403`
-- `src/services/moveThoughtFacts.test.ts:418`
-- `src/services/openingComputers.wired.test.ts:11`
-- `src/services/orderByThreat.test.ts:63`
-- `src/services/orderMatters.test.ts:13`
-- `src/services/pawnsS4.wired.test.ts:16`
-- `src/services/preparedIsPlayed.test.ts:103`
-- `src/services/weighedMoves.test.ts:241`
-- `src/test/captureSaidOnce.gate.test.ts:181`
+### `moveThoughtFacts` (function) — 55 call sites
+- `scripts/board-read-dump.ts:106`
+- `src/services/blockade.test.ts:103`
+- `src/services/boardReadFacts.ts:476`
+- `src/services/bothSaved.test.ts:44`
+- `src/services/coachFact.test.ts:56`
+- `src/services/coachFact.test.ts:90`
+- `src/services/coachFeatureService.ts:2773`
+- `src/services/computerRoles.ts:71`
+- `src/services/danyaBench.measure.test.ts:461`
+- `src/services/danyaBench.measure.test.ts:1307`
+- `src/services/decisionStakes.test.ts:40`
+- `src/services/decisionStakes.test.ts:63`
+- `src/services/desperado.test.ts:71`
+- `src/services/flexibleMove.test.ts:130`
+- `src/services/ifTheyPlay.test.ts:166`
+- `src/services/intoTheirCamp.test.ts:138`
+- `src/services/kingGroupReads.test.ts:12`
+- `src/services/kingWalk.review.test.ts:41`
+- `src/services/learnNewFactsNameNoMove.test.ts:33`
+- `src/services/learnNewFactsNameNoMove.test.ts:57`
+- `src/services/learnNewFactsNameNoMove.test.ts:85`
+- `src/services/learnNewFactsNameNoMove.test.ts:135`
+- `src/services/learnSharedFacts.ts:109`
+- `src/services/minorMatchup.test.ts:140`
+- `src/services/moveThoughtFacts.test.ts:156`
+- `src/services/moveThoughtFacts.test.ts:179`
+- `src/services/moveThoughtFacts.test.ts:184`
+- `src/services/moveThoughtFacts.test.ts:255`
+- `src/services/moveThoughtFacts.test.ts:260`
+- `src/services/moveThoughtFacts.test.ts:309`
+- `src/services/moveThoughtFacts.test.ts:323`
+- `src/services/moveThoughtFacts.test.ts:352`
+- `src/services/moveThoughtFacts.test.ts:376`
+- `src/services/moveThoughtFacts.test.ts:396`
+- `src/services/moveThoughtFacts.test.ts:411`
+- `src/services/moveThoughtFacts.test.ts:426`
+- `src/services/moveThoughtFacts.test.ts:441`
+- `src/services/openingComputers.wired.test.ts:12`
+- `src/services/orderByThreat.test.ts:64`
+- `src/services/orderMatters.test.ts:14`
+- `src/services/pawnsS4.wired.test.ts:17`
+- `src/services/picturePerSurface.test.ts:51`
+- `src/services/picturePerSurface.test.ts:62`
+- `src/services/picturePerSurface.test.ts:88`
+- `src/services/practicalChance.test.ts:66`
+- `src/services/preparedIsPlayed.test.ts:104`
+- `src/services/queenChased.test.ts:95`
+- `src/services/repeatingChecks.test.ts:114`
+- `src/services/speedRunDepthWire.test.ts:46`
+- `src/services/speedRunDepthWire.test.ts:55`
+- `src/services/speedRunDepthWire.test.ts:94`
+- `src/services/speedRunDepthWire.test.ts:116`
+- `src/services/weighedMoves.test.ts:246`
+- `src/test/captureSaidOnce.gate.test.ts:182`
+- `src/test/thoughtFactFixture.ts:30`
 
 ### `decisionGap` (function) — 2 call sites
-- `src/services/decisionStakes.test.ts:41`
-- `src/services/decisionStakes.test.ts:60`
+- `src/services/decisionStakes.test.ts:42`
+- `src/services/decisionStakes.test.ts:68`
 
 ### `lessonThought` (function) — 36 call sites
-- `src/hooks/useTeachWalkthrough.ts:1443`
-- `src/services/danyaBench.measure.test.ts:457`
-- `src/services/decisionStakes.test.ts:50`
+- `src/hooks/useTeachWalkthrough.ts:1444`
+- `src/services/danyaBench.measure.test.ts:664`
+- `src/services/decisionStakes.test.ts:51`
 - `src/services/exchangeNotFinished.test.ts:278`
-- `src/services/gamesCourse.ts:357`
+- `src/services/gamesCourse.ts:358`
 - `src/services/lessonVoice.story.test.ts:21`
 - `src/services/lessonWriter.measure.test.ts:79`
-- `src/services/moveThoughtFacts.test.ts:18`
-- `src/services/moveThoughtFacts.test.ts:63`
-- `src/services/moveThoughtFacts.test.ts:80`
-- `src/services/moveThoughtFacts.test.ts:86`
-- `src/services/moveThoughtFacts.test.ts:91`
-- `src/services/moveThoughtFacts.test.ts:96`
-- `src/services/moveThoughtFacts.test.ts:109`
-- `src/services/moveThoughtFacts.test.ts:113`
-- `src/services/moveThoughtFacts.test.ts:126`
-- `src/services/moveThoughtFacts.test.ts:183`
-- `src/services/moveThoughtFacts.test.ts:194`
-- `src/services/moveThoughtFacts.test.ts:210`
+- `src/services/moveThoughtFacts.test.ts:19`
+- `src/services/moveThoughtFacts.test.ts:64`
+- `src/services/moveThoughtFacts.test.ts:81`
+- `src/services/moveThoughtFacts.test.ts:87`
+- `src/services/moveThoughtFacts.test.ts:92`
+- `src/services/moveThoughtFacts.test.ts:97`
+- `src/services/moveThoughtFacts.test.ts:110`
+- `src/services/moveThoughtFacts.test.ts:114`
+- `src/services/moveThoughtFacts.test.ts:127`
+- `src/services/moveThoughtFacts.test.ts:187`
+- `src/services/moveThoughtFacts.test.ts:198`
 - `src/services/moveThoughtFacts.test.ts:214`
-- `src/services/moveThoughtFacts.test.ts:232`
-- `src/services/moveThoughtFacts.test.ts:269`
-- `src/services/moveThoughtFacts.test.ts:271`
-- `src/services/moveThoughtFacts.test.ts:291`
-- `src/services/moveThoughtFacts.test.ts:344`
-- `src/services/moveThoughtFacts.test.ts:434`
-- `src/services/moveThoughtFacts.test.ts:447`
-- `src/services/openingGenerator.ts:1752`
-- `src/services/openingGenerator.ts:2630`
+- `src/services/moveThoughtFacts.test.ts:218`
+- `src/services/moveThoughtFacts.test.ts:236`
+- `src/services/moveThoughtFacts.test.ts:273`
+- `src/services/moveThoughtFacts.test.ts:275`
+- `src/services/moveThoughtFacts.test.ts:295`
+- `src/services/moveThoughtFacts.test.ts:367`
+- `src/services/moveThoughtFacts.test.ts:457`
+- `src/services/moveThoughtFacts.test.ts:470`
+- `src/services/openingGenerator.ts:1753`
+- `src/services/openingGenerator.ts:2631`
 - `src/services/pieceRoute.test.ts:54`
 - `src/services/reviewMoveBriefing.test.ts:152`
 - `src/services/reviewMoveThought.test.ts:27`
-- `src/services/walkthroughLlmNarrator.ts:152`
+- `src/services/walkthroughLlmNarrator.ts:153`
 - `src/services/writtenVsComputed.measure.test.ts:54`
 - `src/test/composerSaysOnce.test.ts:14`
 - `src/test/replayGame.ts:142`
 
-### `questionThought` (function) — 9 call sites
-- `src/coach/questionThought.ts:130`
+### `questionThought` (function) — 10 call sites
+- `src/coach/questionThought.ts:146`
 - `src/services/defenceComputersChat.test.ts:11`
-- `src/services/kingGroupReads.test.ts:43`
+- `src/services/kingGroupReads.test.ts:44`
 - `src/services/methodComputers.chat.test.ts:15`
-- `src/services/moveThoughtFacts.test.ts:463`
-- `src/services/openingComputers.wired.test.ts:33`
-- `src/services/pawnsS4.wired.test.ts:29`
+- `src/services/moveThoughtFacts.test.ts:486`
+- `src/services/openingComputers.wired.test.ts:34`
 - `src/services/pawnsS4.wired.test.ts:30`
+- `src/services/pawnsS4.wired.test.ts:31`
+- `src/services/picturePerSurface.test.ts:69`
 - `src/services/tradeComputers.test.ts:112`
 
 ### `StepBoard` (interface) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
-### `lessonBoardFacts` (function) — 3 call sites
-- `src/services/moveThoughtFacts.test.ts:458`
-- `src/services/moveThoughtFacts.test.ts:462`
-- `src/services/moveThoughtFacts.test.ts:467`
+### `lessonBoardFacts` (function) — 4 call sites
+- `src/services/moveThoughtFacts.test.ts:481`
+- `src/services/moveThoughtFacts.test.ts:485`
+- `src/services/moveThoughtFacts.test.ts:490`
+- `src/services/temptingOnBoard.test.ts:155`
 
 ### `stepThought` (function) — 2 call sites
-- `src/services/movePurposeEngine.ts:196`
+- `src/services/movePurposeEngine.ts:239`
 - `src/services/thinkingComputers.gate.test.ts:58`
 
 ### `LESSON_STUDENT_LANE` (const) — 0 call sites
@@ -166,14 +206,32 @@
 ### `refutedFact` (function) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
-### `onlyMove` (function) — 4 call sites
-- `src/services/moveThoughtFacts.test.ts:328`
-- `src/services/moveThoughtFacts.test.ts:332`
-- `src/services/moveThoughtFacts.test.ts:336`
-- `src/services/moveThoughtFacts.test.ts:337`
+### `kingWalkReads` (function) — 1 call site
+- `src/services/reviewFullData.ts:1368`
+
+### `weighedReads` (function) — 6 call sites
+- `src/services/gameAnalysisService.ts:1912`
+- `src/services/gameAnalysisService.ts:2381`
+- `src/services/gameAnalysisService.weighed.test.ts:17`
+- `src/services/gameAnalysisService.weighed.test.ts:37`
+- `src/services/gameAnalysisService.weighed.test.ts:48`
+- `src/services/reviewFullData.ts:1378`
+
+### `pictureTriesOf` (function) — 1 call site
+- `src/services/picturePerSurface.test.ts:65`
+
+### `pictureReads` (function) — 0 call sites
+- _no call sites outside this file — unused, or reached only through a re-export_
+
+### `MoveGrade` (interface) — 0 call sites
+- _no call sites outside this file — unused, or reached only through a re-export_
+
+### `knownSlipReads` (function) — 1 call site
+- `src/services/reviewFullData.ts:1614`
 
 ## Tests
 
+- `src/services/blockade.test.ts`
 - `src/services/bothSaved.test.ts`
 - `src/services/coachFact.test.ts`
 - `src/services/danyaBench.measure.test.ts`
@@ -184,20 +242,29 @@
 - `src/services/flexibleMove.test.ts`
 - `src/services/gemCrushLines.computed.test.ts`
 - `src/services/ifTheyPlay.test.ts`
+- `src/services/intoTheirCamp.test.ts`
 - `src/services/kingGroupReads.test.ts`
 - `src/services/kingWalk.review.test.ts`
+- `src/services/learnNewFactsNameNoMove.test.ts`
 - `src/services/lessonVoice.story.test.ts`
 - `src/services/lessonWriter.measure.test.ts`
 - `src/services/methodComputers.chat.test.ts`
+- `src/services/minorMatchup.test.ts`
 - `src/services/moveThoughtFacts.test.ts`
 - `src/services/openingComputers.wired.test.ts`
 - `src/services/orderByThreat.test.ts`
 - `src/services/orderMatters.test.ts`
 - `src/services/pawnsS4.wired.test.ts`
+- `src/services/picturePerSurface.test.ts`
 - `src/services/pieceRoute.test.ts`
+- `src/services/practicalChance.test.ts`
 - `src/services/preparedIsPlayed.test.ts`
+- `src/services/queenChased.test.ts`
+- `src/services/repeatingChecks.test.ts`
 - `src/services/reviewMoveBriefing.test.ts`
 - `src/services/reviewMoveThought.test.ts`
+- `src/services/speedRunDepthWire.test.ts`
+- `src/services/temptingOnBoard.test.ts`
 - `src/services/thinkingComputers.gate.test.ts`
 - `src/services/tradeComputers.test.ts`
 - `src/services/weighedMoves.test.ts`
@@ -205,6 +272,7 @@
 - `src/test/captureSaidOnce.gate.test.ts`
 - `src/test/chatAnswersInFull.gate.test.ts`
 - `src/test/composerSaysOnce.test.ts`
+- `src/test/oneCoachUnlocked.gate.test.ts`
 
 ## Audits that reach it
 

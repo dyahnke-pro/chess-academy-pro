@@ -255,7 +255,7 @@
 - `src/services/bookMoveWhy.ts:348`
 - `src/services/bookMoveWhy.ts:462`
 - `src/services/bookMoveWhy.ts:481`
-- `src/services/coachFeatureService.ts:3900`
+- `src/services/coachFeatureService.ts:3899`
 - `src/services/frozenTarget.ts:49`
 - `src/services/groundedAnswer.ts:7661`
 - `src/services/moveIntent.ts:475`
@@ -335,8 +335,8 @@
 - `src/services/replyJob.ts:132`
 - `src/services/replyJob.ts:149`
 - `src/services/replyJob.ts:220`
-- `src/services/speedRunReads.ts:223`
-- `src/services/speedRunReads.ts:506`
+- `src/services/speedRunReads.ts:239`
+- `src/services/speedRunReads.ts:522`
 - `src/services/thinkingExchangeChain.ts:115`
 - `src/services/threatAnswer.ts:167`
 - `src/services/weighedMoves.ts:831`
@@ -352,7 +352,7 @@
 
 ### `signedCaptureRead` (function) — 4 call sites
 - `src/components/Coach/CoachTeachPage.tsx:13014`
-- `src/services/boardComputers.ts:5534`
+- `src/services/boardComputers.ts:5536`
 - `src/services/principleAttribution.ts:359`
 - `src/services/principleAttribution.ts:862`
 
@@ -396,8 +396,8 @@
 - `src/services/blockade.ts:106`
 - `src/services/bluffDetector.ts:54`
 - `src/services/bluffDetector.ts:148`
-- `src/services/boardComputers.ts:5491`
-- `src/services/boardComputers.ts:7286`
+- `src/services/boardComputers.ts:5493`
+- `src/services/boardComputers.ts:7288`
 - `src/services/boardState.ts:42`
 - `src/services/bothSaved.ts:51`
 - `src/services/breakTiming.ts:93`
@@ -514,15 +514,15 @@
 - `src/services/secondAttacker.ts:71`
 - `src/services/secondAttacker.ts:73`
 - `src/services/slipDepth.ts:122`
-- `src/services/speedRunReads.ts:169`
-- `src/services/speedRunReads.ts:175`
-- `src/services/speedRunReads.ts:190`
-- `src/services/speedRunReads.ts:205`
-- `src/services/speedRunReads.ts:238`
-- `src/services/speedRunReads.ts:346`
-- `src/services/speedRunReads.ts:447`
-- `src/services/speedRunReads.ts:501`
-- `src/services/speedRunReads.ts:508`
+- `src/services/speedRunReads.ts:185`
+- `src/services/speedRunReads.ts:191`
+- `src/services/speedRunReads.ts:206`
+- `src/services/speedRunReads.ts:221`
+- `src/services/speedRunReads.ts:254`
+- `src/services/speedRunReads.ts:362`
+- `src/services/speedRunReads.ts:463`
+- `src/services/speedRunReads.ts:517`
+- `src/services/speedRunReads.ts:524`
 - `src/services/squareJudgement.ts:234`
 - `src/services/tacticAlertService.ts:335`
 - `src/services/tacticGeometry.ts:318`
@@ -583,7 +583,7 @@
 
 ### `signedLegalSeeFor` (function) — 42 call sites
 - `src/components/Coach/CoachTeachPage.tsx:932`
-- `src/services/boardComputers.ts:2274`
+- `src/services/boardComputers.ts:2275`
 - `src/services/computedMaterialTruth.corpus.test.ts:199`
 - `src/services/computedMaterialTruth.corpus.test.ts:203`
 - `src/services/computedMaterialTruth.corpus.test.ts:206`
@@ -626,7 +626,7 @@
 - `src/services/trappedPiece.ts:97`
 
 ### `takingTheAttackerAnswers` (function) — 9 call sites
-- `src/services/boardComputers.ts:3213`
+- `src/services/boardComputers.ts:3215`
 - `src/services/boardUrgency.ts:77`
 - `src/services/groundedAnswer.ts:688`
 - `src/services/learnBoardTeaching.ts:1269`
@@ -649,7 +649,7 @@
 - `src/services/tacticsDetector.ts:135`
 
 ### `seeSequence` (function) — 7 call sites
-- `src/services/boardComputers.ts:8452`
+- `src/services/boardComputers.ts:8454`
 - `src/services/exchangeIdeas.ts:194`
 - `src/services/exchangeIdeas.ts:616`
 - `src/services/groundedAnswer.ts:2427`
@@ -712,9 +712,9 @@
 - `src/services/positionReadingService.test.ts:993`
 - `src/services/positionReadingService.test.ts:996`
 - `src/services/positionalRead.ts:581`
-- `src/services/speedRunReads.ts:364`
-- `src/services/speedRunReads.ts:459`
-- `src/services/speedRunReads.ts:524`
+- `src/services/speedRunReads.ts:380`
+- `src/services/speedRunReads.ts:475`
+- `src/services/speedRunReads.ts:540`
 
 ### `opensDiscoveryOnKing` (function) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
@@ -818,7 +818,7 @@
 - `src/services/minorMatchup.ts:94`
 
 ### `findColorComplexWeakness` (function) — 10 call sites
-- `src/services/boardComputers.ts:5942`
+- `src/services/boardComputers.ts:5944`
 - `src/services/colorComplexUse.test.ts:10`
 - `src/services/colorComplexUse.test.ts:14`
 - `src/services/colorComplexUse.test.ts:18`
@@ -831,8 +831,8 @@
 
 ### `findMinorityAttack` (function) — 14 call sites
 - `src/services/boardComputers.chatReads.test.ts:30`
-- `src/services/boardComputers.ts:5913`
-- `src/services/boardComputers.ts:5919`
+- `src/services/boardComputers.ts:5915`
+- `src/services/boardComputers.ts:5921`
 - `src/services/computedTruth.fuzz.test.ts:174`
 - `src/services/learnWalkBlumenfeld.test.ts:120`
 - `src/services/minorityLeverCheck.test.ts:12`
@@ -853,7 +853,7 @@
 - `src/services/tensionRelease.ts:151`
 
 ### `findXrays` (function) — 8 call sites
-- `src/services/boardComputers.ts:2965`
+- `src/services/boardComputers.ts:2970`
 - `src/services/danyaBehaviors.ts:824`
 - `src/services/danyaExploitability.test.ts:24`
 - `src/services/danyaExploitability.test.ts:29`
@@ -863,7 +863,7 @@
 - `src/services/positionReadingService.test.ts:806`
 
 ### `findKnightReroute` (function) — 8 call sites
-- `src/services/boardComputers.ts:2971`
+- `src/services/boardComputers.ts:2974`
 - `src/services/danyaBehaviors.ts:812`
 - `src/services/groundedAnswer.ts:7240`
 - `src/services/moveInsight.ts:354`
@@ -873,14 +873,14 @@
 - `src/services/replayFence.modern1690.test.ts:156`
 
 ### `findFianchetto` (function) — 5 call sites
-- `src/services/boardComputers.ts:2988`
+- `src/services/boardComputers.ts:2990`
 - `src/services/danyaBehaviors.ts:857`
 - `src/services/groundedAnswer.ts:7242`
 - `src/services/positionReadingService.test.ts:822`
 - `src/services/positionReadingService.test.ts:825`
 
 ### `findRookLift` (function) — 8 call sites
-- `src/services/boardComputers.ts:2978`
+- `src/services/boardComputers.ts:2981`
 - `src/services/danyaBehaviors.ts:843`
 - `src/services/groundedAnswer.ts:7241`
 - `src/services/intoTheirCamp.ts:232`
@@ -897,7 +897,7 @@
 - `src/services/blockade.ts:104`
 - `src/services/blockade.ts:105`
 - `src/services/blockade.ts:113`
-- `src/services/boardComputers.ts:2990`
+- `src/services/boardComputers.ts:2992`
 - `src/services/groundedAnswer.ts:2004`
 - `src/services/verdictWithReasons.ts:170`
 
@@ -912,7 +912,7 @@
 - `src/services/positionalTruth.corpus.test.ts:134`
 
 ### `structureTransfer` (function) — 7 call sites
-- `src/services/boardComputers.ts:5574`
+- `src/services/boardComputers.ts:5576`
 - `src/services/groundedAnswer.ts:7207`
 - `src/services/positionReadingService.test.ts:947`
 - `src/services/positionReadingService.test.ts:948`
@@ -974,7 +974,7 @@
 - `src/services/positionReadingService.test.ts:918`
 - `src/services/positionReadingService.test.ts:925`
 - `src/services/positionalRead.ts:497`
-- `src/services/speedRunReads.ts:628`
+- `src/services/speedRunReads.ts:644`
 - `src/services/targetSelector.ts:184`
 - `src/services/tryCandidates.ts:56`
 - `src/services/verdictWithReasons.ts:192`

@@ -4,29 +4,70 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**892 lines · 25 exports · 13 importers · 8 tests · 0 audits**
+**1685 lines · 48 exports · 44 importers · 28 tests · 0 audits**
 
 ## Locked rules that govern this surface
 
-- **🔒🔒 LEARN NAMES NO MOVE UNASKED — ITS WHY IS SAID, THE MOVE WAITS FOR THE ASK (David 2026-10-10: "I do not want the better move stated in learn free play unless the user asks for it" → "Unify"; carve-out 3 2026-10-20: the better move once it is past).** (CLAUDE.md:5972) — names `squareChoice`
+- **🔒🔒 LEARN NAMES NO MOVE UNASKED — ITS WHY IS SAID, THE MOVE WAITS FOR THE ASK (David 2026-10-10: "I do not want the better move stated in learn free play unless the user asks for it" → "Unify"; carve-out 3 2026-10-20: the better move once it is past).** (CLAUDE.md:6049) — names `squareChoice`
+- **The standard post-deploy ritual** (CLAUDE.md:7104) — names `weighedMoves`
 
 ## Who calls in
 
+- `scripts/bench/danya-weigh-reads.ts`
+- `scripts/bench/tries-read-cost.ts`
+- `scripts/board-read-dump.ts`
+- `src/services/alsoGoodFloor.measure.test.ts`
+- `src/services/benchReviewWalk.measure.test.ts`
 - `src/services/boardComputers.ts`
+- `src/services/boardReadFacts.engineFutures.test.ts`
+- `src/services/boardReadFacts.ts`
+- `src/services/coachApi.ts`
 - `src/services/countedWhenTradeEnds.test.ts`
+- `src/services/danyaTries.measure.test.ts`
 - `src/services/exchangeNotFinished.test.ts`
+- `src/services/exchangeSacrifice.ts`
 - `src/services/flexibleMove.test.ts`
 - `src/services/flexibleMove.ts`
 - `src/services/gameAnalysisService.ts`
 - `src/services/gameAnalysisService.weighed.test.ts`
+- `src/services/groundedAnswer.ts`
+- `src/services/moveDifferenceAnswers.test.ts`
 - `src/services/moveIntent.ts`
+- `src/services/movePurposeEngine.ts`
 - `src/services/moveThoughtFacts.ts`
+- `src/services/pictureVerdict.test.ts`
+- `src/services/pictureVerdict.ts`
+- `src/services/playCommentary.ts`
 - `src/services/promotionSaidOnce.test.ts`
+- `src/services/reasonTries.test.ts`
+- `src/services/replyJob.test.ts`
 - `src/services/reviewAuditFixes.test.ts`
 - `src/services/reviewFullData.ts`
+- `src/services/tacticalRead.ts`
+- `src/services/temptingOnBoard.test.ts`
+- `src/services/tryCandidates.ts`
+- `src/services/tryReadBudget.ts`
+- `src/services/weighedMoves.achievesNothing.test.ts`
+- `src/services/weighedMoves.danyaChoices.test.ts`
+- `src/services/weighedMoves.handOff.test.ts`
+- `src/services/weighedMoves.mateWalk.test.ts`
+- `src/services/weighedMoves.planTry.test.ts`
+- `src/services/weighedMoves.sicilianClosed.test.ts`
 - `src/services/weighedMoves.test.ts`
+- `src/services/weighedMoves.trustMate.test.ts`
+- `src/services/weighedMoves.tryLoss.test.ts`
+- `src/services/weighedMoves.wording.test.ts`
 
 ## Exports and every call site
+
+### `MATE_WALK_BAR` (const) — 0 call sites
+- _no call sites outside this file — unused, or reached only through a re-export_
+
+### `walksIntoMate` (function) — 4 call sites
+- `src/services/weighedMoves.mateWalk.test.ts:18`
+- `src/services/weighedMoves.mateWalk.test.ts:25`
+- `src/services/weighedMoves.mateWalk.test.ts:26`
+- `src/services/weighedMoves.mateWalk.test.ts:31`
 
 ### `CANDIDATE_BAR` (const) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
@@ -55,48 +96,198 @@
 ### `SIBLING_SHARE` (const) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
+### `ConsideredTries` (type) — 0 call sites
+- _no call sites outside this file — unused, or reached only through a re-export_
+
+### `ConsideredWhy` (type) — 0 call sites
+- _no call sites outside this file — unused, or reached only through a re-export_
+
+### `ConsideredTry` (type) — 0 call sites
+- _no call sites outside this file — unused, or reached only through a re-export_
+
 ### `WeighRead` (interface) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `CandidateMove` (interface) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
-### `eyeRead` (function) — 1 call site
+### `eyeRead` (function) — 2 call sites
 - `src/services/flexibleMove.ts:165`
+- `src/services/pictureVerdict.ts:243`
 
-### `candidateMoves` (function) — 4 call sites
-- `src/services/gameAnalysisService.ts:1903`
-- `src/services/weighedMoves.test.ts:35`
-- `src/services/weighedMoves.test.ts:45`
-- `src/services/weighedMoves.test.ts:46`
+### `weighedForWhatItDoes` (function) — 3 call sites
+- `src/services/tryCandidates.ts:144`
+- `src/services/weighedMoves.danyaChoices.test.ts:13`
+- `src/services/weighedMoves.danyaChoices.test.ts:17`
+
+### `candidateMoves` (function) — 16 call sites
+- `scripts/bench/danya-weigh-reads.ts:133`
+- `scripts/bench/tries-read-cost.ts:14`
+- `scripts/board-read-dump.ts:89`
+- `src/services/benchReviewWalk.measure.test.ts:95`
+- `src/services/boardReadFacts.ts:263`
+- `src/services/boardReadFacts.ts:459`
+- `src/services/gameAnalysisService.ts:1931`
+- `src/services/movePurposeEngine.tempting.test.ts:36`
+- `src/services/movePurposeEngine.ts:67`
+- `src/services/tryReadBudget.test.ts:55`
+- `src/services/weighedMoves.danyaChoices.test.ts:14`
+- `src/services/weighedMoves.danyaChoices.test.ts:18`
+- `src/services/weighedMoves.mateWalk.test.ts:19`
+- `src/services/weighedMoves.test.ts:39`
+- `src/services/weighedMoves.test.ts:50`
+- `src/services/weighedMoves.test.ts:51`
+
+### `OBVIOUS_EYE` (const) — 0 call sites
+- _no call sites outside this file — unused, or reached only through a re-export_
+
+### `ATTACK_EYE` (const) — 0 call sites
+- _no call sites outside this file — unused, or reached only through a re-export_
+
+### `temptingTry` (function) — 0 call sites
+- _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `TemptingRefuted` (interface) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `tryLooksLike` (function) — 2 call sites
-- `src/services/weighedMoves.test.ts:317`
-- `src/services/weighedMoves.test.ts:318`
+- `src/services/weighedMoves.test.ts:322`
+- `src/services/weighedMoves.test.ts:323`
 
-### `temptingRefuted` (function) — 11 call sites
-- `src/services/boardComputers.ts:1285`
-- `src/services/gameAnalysisService.weighed.test.ts:42`
-- `src/services/promotionSaidOnce.test.ts:26`
-- `src/services/weighedMoves.test.ts:65`
-- `src/services/weighedMoves.test.ts:75`
-- `src/services/weighedMoves.test.ts:81`
-- `src/services/weighedMoves.test.ts:87`
-- `src/services/weighedMoves.test.ts:93`
-- `src/services/weighedMoves.test.ts:99`
-- `src/services/weighedMoves.test.ts:106`
-- `src/services/weighedMoves.test.ts:117`
+### `temptingRefuted` (function) — 12 call sites
+- `src/services/boardComputers.ts:3681`
+- `src/services/gameAnalysisService.weighed.test.ts:43`
+- `src/services/promotionSaidOnce.test.ts:27`
+- `src/services/temptingOnBoard.test.ts:68`
+- `src/services/weighedMoves.test.ts:70`
+- `src/services/weighedMoves.test.ts:80`
+- `src/services/weighedMoves.test.ts:86`
+- `src/services/weighedMoves.test.ts:92`
+- `src/services/weighedMoves.test.ts:98`
+- `src/services/weighedMoves.test.ts:104`
+- `src/services/weighedMoves.test.ts:111`
+- `src/services/weighedMoves.test.ts:122`
 
 ### `temptingRefutations` (function) — 0 call sites
+- _no call sites outside this file — unused, or reached only through a re-export_
+
+### `refutationOf` (function) — 12 call sites
+- `src/services/pieceOptions.test.ts:216`
+- `src/services/pieceOptions.ts:123`
+- `src/services/pieceOptions.ts:235`
+- `src/services/slipDepth.measure.test.ts:40`
+- `src/services/slipDepth.test.ts:8`
+- `src/services/slipDepth.test.ts:16`
+- `src/services/slipDepth.test.ts:22`
+- `src/services/slipDepth.test.ts:27`
+- `src/services/slipDepth.test.ts:28`
+- `src/services/slipDepth.ts:49`
+- `src/services/slipDepth.ts:116`
+- `src/services/tacticalRead.ts:370`
+
+### `bestOfReads` (function) — 7 call sites
+- `src/services/danyaTries.measure.test.ts:36`
+- `src/services/pictureVerdict.ts:428`
+- `src/services/pictureVerdict.ts:447`
+- `src/services/temptingOnBoard.test.ts:67`
+- `src/services/temptingOnBoard.test.ts:96`
+- `src/services/temptingOnBoard.test.ts:105`
+- `src/services/temptingOnBoard.test.ts:125`
+
+### `temptingOnBoard` (function) — 25 call sites
+- `src/services/boardComputers.ts:380`
+- `src/services/boardComputers.ts:3703`
+- `src/services/boardReadFacts.ts:288`
+- `src/services/boardReadFacts.ts:490`
+- `src/services/danyaTries.measure.test.ts:39`
+- `src/services/movePurposeEngine.tempting.test.ts:38`
+- `src/services/pictureVerdict.test.ts:33`
+- `src/services/playCommentary.ts:401`
+- `src/services/reasonTries.test.ts:69`
+- `src/services/temptingOnBoard.test.ts:31`
+- `src/services/temptingOnBoard.test.ts:45`
+- `src/services/temptingOnBoard.test.ts:60`
+- `src/services/temptingOnBoard.test.ts:76`
+- `src/services/temptingOnBoard.test.ts:85`
+- `src/services/temptingOnBoard.test.ts:90`
+- `src/services/temptingOnBoard.test.ts:97`
+- `src/services/temptingOnBoard.test.ts:107`
+- `src/services/temptingOnBoard.test.ts:113`
+- `src/services/temptingOnBoard.test.ts:118`
+- `src/services/weighedMoves.danyaChoices.test.ts:25`
+- `src/services/weighedMoves.handOff.test.ts:14`
+- `src/services/weighedMoves.handOff.test.ts:25`
+- `src/services/weighedMoves.mateWalk.test.ts:20`
+- `src/services/weighedMoves.trustMate.test.ts:18`
+- `src/services/weighedMoves.wording.test.ts:15`
+
+### `StandingRefuted` (interface) — 0 call sites
+- _no call sites outside this file — unused, or reached only through a re-export_
+
+### `resultShift` (function) — 3 call sites
+- `src/services/weighedMoves.danyaChoices.test.ts:86`
+- `src/services/weighedMoves.danyaChoices.test.ts:87`
+- `src/services/weighedMoves.danyaChoices.test.ts:88`
+
+### `smallerShift` (function) — 4 call sites
+- `src/services/weighedMoves.achievesNothing.test.ts:6`
+- `src/services/weighedMoves.achievesNothing.test.ts:9`
+- `src/services/weighedMoves.achievesNothing.test.ts:12`
+- `src/services/weighedMoves.achievesNothing.test.ts:13`
+
+### `tryLossMechanism` (function) — 3 call sites
+- `src/services/weighedMoves.tryLoss.test.ts:14`
+- `src/services/weighedMoves.tryLoss.test.ts:19`
+- `src/services/weighedMoves.tryLoss.test.ts:24`
+
+### `replyThatMeets` (function) — 2 call sites
+- `src/services/weighedMoves.test.ts:331`
+- `src/services/weighedMoves.test.ts:336`
+
+### `standingRefutations` (function) — 22 call sites
+- `src/services/boardComputers.ts:381`
+- `src/services/boardComputers.ts:3708`
+- `src/services/boardReadFacts.engineFutures.test.ts:21`
+- `src/services/boardReadFacts.engineFutures.test.ts:24`
+- `src/services/boardReadFacts.ts:309`
+- `src/services/boardReadFacts.ts:320`
+- `src/services/boardReadFacts.ts:494`
+- `src/services/danyaTries.measure.test.ts:40`
+- `src/services/pictureVerdict.test.ts:34`
+- `src/services/reasonTries.test.ts:70`
+- `src/services/replyJob.test.ts:61`
+- `src/services/weighedMoves.danyaChoices.test.ts:39`
+- `src/services/weighedMoves.danyaChoices.test.ts:54`
+- `src/services/weighedMoves.danyaChoices.test.ts:67`
+- `src/services/weighedMoves.danyaChoices.test.ts:80`
+- `src/services/weighedMoves.handOff.test.ts:16`
+- `src/services/weighedMoves.handOff.test.ts:26`
+- `src/services/weighedMoves.handOff.test.ts:41`
+- `src/services/weighedMoves.planTry.test.ts:15`
+- `src/services/weighedMoves.planTry.test.ts:22`
+- `src/services/weighedMoves.sicilianClosed.test.ts:16`
+- `src/services/weighedMoves.wording.test.ts:16`
+
+### `ChangeReasonArgs` (type) — 0 call sites
+- _no call sites outside this file — unused, or reached only through a re-export_
+
+### `StandingGate` (type) — 0 call sites
+- _no call sites outside this file — unused, or reached only through a re-export_
+
+### `SHIFT_COST_CP` (const) — 0 call sites
+- _no call sites outside this file — unused, or reached only through a re-export_
+
+### `ACHIEVES_NOTHING_CP` (const) — 0 call sites
+- _no call sites outside this file — unused, or reached only through a re-export_
+
+### `PLAN_TRY_COST_CP` (const) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `MoveDifference` (interface) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
-### `moveDifference` (function) — 14 call sites
+### `moveDifference` (function) — 19 call sites
+- `src/services/alsoGoodFloor.measure.test.ts:63`
 - `src/services/countedWhenTradeEnds.test.ts:95`
 - `src/services/countedWhenTradeEnds.test.ts:99`
 - `src/services/countedWhenTradeEnds.test.ts:106`
@@ -108,20 +299,24 @@
 - `src/services/exchangeNotFinished.test.ts:96`
 - `src/services/exchangeNotFinished.test.ts:100`
 - `src/services/exchangeNotFinished.test.ts:106`
+- `src/services/moveDifferenceAnswers.test.ts:20`
+- `src/services/moveDifferenceAnswers.test.ts:29`
+- `src/services/moveDifferenceAnswers.test.ts:42`
+- `src/services/moveDifferenceAnswers.test.ts:52`
 - `src/services/reviewAuditFixes.test.ts:15`
-- `src/services/weighedMoves.test.ts:135`
-- `src/services/weighedMoves.test.ts:144`
+- `src/services/weighedMoves.test.ts:140`
+- `src/services/weighedMoves.test.ts:149`
 
 ### `AlsoGood` (interface) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `alsoGood` (function) — 6 call sites
-- `src/services/boardComputers.ts:1304`
-- `src/services/weighedMoves.test.ts:125`
-- `src/services/weighedMoves.test.ts:128`
-- `src/services/weighedMoves.test.ts:149`
-- `src/services/weighedMoves.test.ts:284`
-- `src/services/weighedMoves.test.ts:299`
+- `src/services/boardComputers.ts:3738`
+- `src/services/weighedMoves.test.ts:130`
+- `src/services/weighedMoves.test.ts:133`
+- `src/services/weighedMoves.test.ts:154`
+- `src/services/weighedMoves.test.ts:289`
+- `src/services/weighedMoves.test.ts:304`
 
 ### `SquareFault` (interface) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
@@ -133,33 +328,53 @@
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `squareChoice` (function) — 17 call sites
-- `src/services/boardComputers.ts:1326`
-- `src/services/weighedMoves.test.ts:157`
+- `src/services/boardComputers.ts:3760`
 - `src/services/weighedMoves.test.ts:162`
-- `src/services/weighedMoves.test.ts:169`
-- `src/services/weighedMoves.test.ts:176`
-- `src/services/weighedMoves.test.ts:178`
-- `src/services/weighedMoves.test.ts:182`
-- `src/services/weighedMoves.test.ts:188`
-- `src/services/weighedMoves.test.ts:190`
+- `src/services/weighedMoves.test.ts:167`
+- `src/services/weighedMoves.test.ts:174`
+- `src/services/weighedMoves.test.ts:181`
+- `src/services/weighedMoves.test.ts:183`
+- `src/services/weighedMoves.test.ts:187`
 - `src/services/weighedMoves.test.ts:193`
-- `src/services/weighedMoves.test.ts:200`
-- `src/services/weighedMoves.test.ts:201`
-- `src/services/weighedMoves.test.ts:203`
-- `src/services/weighedMoves.test.ts:211`
-- `src/services/weighedMoves.test.ts:215`
-- `src/services/weighedMoves.test.ts:218`
-- `src/services/weighedMoves.test.ts:306`
+- `src/services/weighedMoves.test.ts:195`
+- `src/services/weighedMoves.test.ts:198`
+- `src/services/weighedMoves.test.ts:205`
+- `src/services/weighedMoves.test.ts:206`
+- `src/services/weighedMoves.test.ts:208`
+- `src/services/weighedMoves.test.ts:216`
+- `src/services/weighedMoves.test.ts:220`
+- `src/services/weighedMoves.test.ts:223`
+- `src/services/weighedMoves.test.ts:311`
 
 ## Tests
 
+- `src/services/alsoGoodFloor.measure.test.ts`
+- `src/services/benchReviewWalk.measure.test.ts`
+- `src/services/boardReadFacts.engineFutures.test.ts`
 - `src/services/countedWhenTradeEnds.test.ts`
+- `src/services/danyaTries.measure.test.ts`
 - `src/services/exchangeNotFinished.test.ts`
 - `src/services/flexibleMove.test.ts`
 - `src/services/gameAnalysisService.weighed.test.ts`
+- `src/services/moveDifferenceAnswers.test.ts`
+- `src/services/movePurposeEngine.tempting.test.ts`
+- `src/services/pictureVerdict.test.ts`
 - `src/services/promotionSaidOnce.test.ts`
+- `src/services/reasonTries.test.ts`
+- `src/services/replyJob.test.ts`
 - `src/services/reviewAuditFixes.test.ts`
+- `src/services/temptingOnBoard.test.ts`
+- `src/services/tryReadBudget.test.ts`
+- `src/services/weighedMoves.achievesNothing.test.ts`
+- `src/services/weighedMoves.danyaChoices.test.ts`
+- `src/services/weighedMoves.handOff.test.ts`
+- `src/services/weighedMoves.mateWalk.test.ts`
+- `src/services/weighedMoves.planTry.test.ts`
+- `src/services/weighedMoves.sicilianClosed.test.ts`
 - `src/services/weighedMoves.test.ts`
+- `src/services/weighedMoves.trustMate.test.ts`
+- `src/services/weighedMoves.tryLoss.test.ts`
+- `src/services/weighedMoves.wording.test.ts`
 - `src/test/moveIntentReads.gate.test.ts`
 
 ## Audits that reach it

@@ -262,7 +262,7 @@
 ### `conceptInstanceKey` (re-export) — 16 call sites
 - `src/components/Coach/CoachTeachPage.tsx:9407`
 - `src/components/Coach/CoachTeachPage.tsx:9546`
-- `src/services/boardComputers.ts:5245`
+- `src/services/boardComputers.ts:5247`
 - `src/services/claimKeyParity.test.ts:27`
 - `src/services/claimKeyParity.test.ts:30`
 - `src/services/claimKeysLooseCount.test.ts:31`

@@ -4,24 +4,31 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**1272 lines · 27 exports · 17 importers · 17 tests · 1 audits**
+**1630 lines · 34 exports · 22 importers · 22 tests · 2 audits**
 
 ## Locked rules that govern this surface
 
-- **🎯 § MISSIONS — CAMPAIGN TEACHES ONE HABIT PER PHASE (David 2026-10-21, WO-MISSIONS-01)** (CLAUDE.md:96) — names `learnTurnDoor`
-- **G8.5 NOTHING BUILT-BUT-UNWIRED, NO ORPHANS LEFT BEHIND (David 2026-09-29, LOCKED: "You need to FULLY understand ALL code related to your builds. No more leaving things built but not wired, or changes made but leaving orphan components." → "Yes. Lock that in").** (CLAUDE.md:1829) — names `LEARN_LANES`, `learnTurnDoor`
-- **🔒🔒 THE WHY STANDARD — FOUR MEASURES, NOT ONE NUMBER (David 2026-10-14: "Do we need 90%?" → "I like both plans")** (CLAUDE.md:2728) — names `DNA_BEAT`
-- **🔒🔒 EVERY SPOKEN CONCLUSION CARRIES ITS PROOF — the proof is the thinking out loud (David 2026-10-07: "Anything that gets proven is stated out loud?" → "Yes. I have a feeling it will backfire but I think a decent starting spot.")** (CLAUDE.md:2774) — names `LaneFact`
-- **The standard post-deploy ritual** (CLAUDE.md:6802) — names `learnTurnDoor`
+- **🎯 § MISSIONS — CAMPAIGN TEACHES ONE HABIT PER PHASE (David 2026-10-21, WO-MISSIONS-01)** (CLAUDE.md:146) — names `learnTurnDoor`
+- **🎯 § LEARN FOCUS — LEARN FREE PLAY IS ONE ALWAYS-ON TACTICS FOCUS, AT A RUNG THE RECORD SETS (David 2026-10-22, WO-FOCUS-TACTICS-01)** (CLAUDE.md:330) — names `ChanceHold`
+- **G8.5 NOTHING BUILT-BUT-UNWIRED, NO ORPHANS LEFT BEHIND (David 2026-09-29, LOCKED: "You need to FULLY understand ALL code related to your builds. No more leaving things built but not wired, or changes made but leaving orphan components." → "Yes. Lock that in").** (CLAUDE.md:1972) — names `LEARN_LANES`, `learnTurnDoor`
+- **🔒🔒 THE WHY STANDARD — FOUR MEASURES, NOT ONE NUMBER (David 2026-10-14: "Do we need 90%?" → "I like both plans")** (CLAUDE.md:2873) — names `DNA_BEAT`
+- **🔒🔒 EVERY SPOKEN CONCLUSION CARRIES ITS PROOF — the proof is the thinking out loud (David 2026-10-07: "Anything that gets proven is stated out loud?" → "Yes. I have a feeling it will backfire but I think a decent starting spot.")** (CLAUDE.md:2918) — names `LaneFact`
+- **🔒🔒 LEARN SPEAKS ON A MOMENT, AND IS QUIET OTHERWISE (David 2026-11-18: "So learn narrations are needed only when the player makes an error of some kind … And it knows when not to say anything. Like a chess coach." → "Or it can be used to reenforce proper move behavior" → "It gets more quiet if you make all the right moves. But it speaks on errors").** (CLAUDE.md:5910) — names `learnMoment`, `learnTurnDoor`, `speaksOnMoment`
+- **🔒🔒 LEARN NAMES NO MOVE UNASKED — ITS WHY IS SAID, THE MOVE WAITS FOR THE ASK (David 2026-10-10: "I do not want the better move stated in learn free play unless the user asks for it" → "Unify"; carve-out 3 2026-10-20: the better move once it is past).** (CLAUDE.md:6027) — names `learnTurnDoor`, `pointerSpeaks`
+- **The standard post-deploy ritual** (CLAUDE.md:7105) — names `learnTurnDoor`
 
 ## Who calls in
 
+- `src/coach/focus/focusChances.ts`
 - `src/services/claimKeysLooseCount.test.ts`
 - `src/services/coachDecider.ts`
 - `src/services/computerRoles.test.ts`
 - `src/services/computerRoles.ts`
 - `src/services/learnBoardTeaching.ts`
+- `src/services/learnMoment.test.ts`
 - `src/services/learnPhaseFocus.test.ts`
+- `src/services/learnSharedFacts.ts`
+- `src/services/learnTurnDoor.phaseWave.test.ts`
 - `src/services/learnTurnDoor.story.test.ts`
 - `src/services/learnTurnDoor.test.ts`
 - `src/services/learnTurnDoor.thought.test.ts`
@@ -31,12 +38,16 @@
 - `src/services/moveThoughtFacts.ts`
 - `src/services/orderComputers.test.ts`
 - `src/services/os11RootCauses5And6.replay.test.ts`
+- `src/services/recordShortening.test.ts`
 - `src/services/teachingFact.ts`
 - `src/test/learnDoorFixtures.ts`
 
 ## Exports and every call site
 
 ### `VoiceOwner` (type) — 0 call sites
+- _no call sites outside this file — unused, or reached only through a re-export_
+
+### `ChanceHold` (interface) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `LearnLane` (type) — 0 call sites
@@ -49,23 +60,38 @@
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `thoughtStepOf` (function) — 17 call sites
-- `src/services/learnTurnDoor.thought.test.ts:122`
-- `src/services/learnTurnDoor.thought.test.ts:123`
-- `src/services/learnTurnDoor.thought.test.ts:124`
-- `src/services/learnTurnDoor.thought.test.ts:125`
-- `src/services/learnTurnDoor.thought.test.ts:126`
-- `src/services/learnTurnDoor.thought.test.ts:127`
-- `src/services/learnTurnDoor.thought.test.ts:128`
-- `src/services/learnTurnDoor.thought.test.ts:146`
-- `src/services/learnTurnDoor.thought.test.ts:147`
-- `src/services/learnTurnDoor.thought.test.ts:148`
-- `src/services/learnTurnDoor.thought.test.ts:149`
-- `src/services/learnTurnDoor.thought.test.ts:150`
-- `src/services/learnTurnDoor.thought.test.ts:151`
-- `src/services/learnTurnDoor.thought.test.ts:152`
-- `src/services/learnTurnDoor.thought.test.ts:153`
+- `src/services/learnTurnDoor.thought.test.ts:156`
 - `src/services/learnTurnDoor.thought.test.ts:157`
 - `src/services/learnTurnDoor.thought.test.ts:158`
+- `src/services/learnTurnDoor.thought.test.ts:159`
+- `src/services/learnTurnDoor.thought.test.ts:160`
+- `src/services/learnTurnDoor.thought.test.ts:161`
+- `src/services/learnTurnDoor.thought.test.ts:162`
+- `src/services/learnTurnDoor.thought.test.ts:180`
+- `src/services/learnTurnDoor.thought.test.ts:181`
+- `src/services/learnTurnDoor.thought.test.ts:182`
+- `src/services/learnTurnDoor.thought.test.ts:183`
+- `src/services/learnTurnDoor.thought.test.ts:184`
+- `src/services/learnTurnDoor.thought.test.ts:185`
+- `src/services/learnTurnDoor.thought.test.ts:186`
+- `src/services/learnTurnDoor.thought.test.ts:187`
+- `src/services/learnTurnDoor.thought.test.ts:191`
+- `src/services/learnTurnDoor.thought.test.ts:192`
+
+### `LearnMoment` (type) — 0 call sites
+- _no call sites outside this file — unused, or reached only through a re-export_
+
+### `learnMoment` (function) — 4 call sites
+- `src/services/learnMoment.test.ts:39`
+- `src/services/learnMoment.test.ts:40`
+- `src/services/learnMoment.test.ts:41`
+- `src/services/learnMoment.test.ts:43`
+
+### `LEARN_MOMENT_LOCK` (const) — 0 call sites
+- _no call sites outside this file — unused, or reached only through a re-export_
+
+### `speaksOnMoment` (function) — 0 call sites
+- _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `STORY_LANE` (const) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
@@ -77,6 +103,14 @@
 - `src/services/learnPhaseFocus.test.ts:23`
 - `src/services/learnPhaseFocus.test.ts:24`
 
+### `leadOf` (function) — 6 call sites
+- `src/services/lineTrust.ts:77`
+- `src/services/lineTrust.ts:89`
+- `src/services/lineTrust.ts:122`
+- `src/services/pawnEndingTrade.ts:65`
+- `src/services/tradeOffer.ts:51`
+- `src/services/tradeWords.ts:35`
+
 ### `LEARN_LANES` (const) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
@@ -87,8 +121,8 @@
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `learnFact` (function) — 4 call sites
-- `src/components/Coach/CoachTeachPage.tsx:10118`
-- `src/components/Coach/CoachTeachPage.tsx:10269`
+- `src/components/Coach/CoachTeachPage.tsx:10344`
+- `src/components/Coach/CoachTeachPage.tsx:10496`
 - `src/hooks/usePhaseNarration.ts:238`
 - `src/test/learnDoorFixtures.ts:36`
 
@@ -104,184 +138,210 @@
 ### `TurnDecision` (interface) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
-### `fadeWhenGreen` (function) — 16 call sites
+### `pointerSpeaks` (function) — 0 call sites
+- _no call sites outside this file — unused, or reached only through a re-export_
+
+### `fadeWhenGreen` (function) — 19 call sites
 - `src/services/fadeText.test.ts:18`
 - `src/services/fadeText.test.ts:19`
 - `src/services/fadeText.test.ts:20`
-- `src/services/learnTurnDoor.test.ts:336`
-- `src/services/learnTurnDoor.test.ts:340`
-- `src/services/learnTurnDoor.test.ts:341`
-- `src/services/learnTurnDoor.test.ts:342`
-- `src/services/learnTurnDoor.test.ts:347`
-- `src/services/learnTurnDoor.test.ts:352`
-- `src/services/learnTurnDoor.test.ts:353`
-- `src/services/learnTurnDoor.test.ts:851`
-- `src/services/learnTurnDoor.test.ts:855`
-- `src/services/learnTurnDoor.test.ts:856`
+- `src/services/learnTurnDoor.test.ts:355`
+- `src/services/learnTurnDoor.test.ts:356`
+- `src/services/learnTurnDoor.test.ts:360`
+- `src/services/learnTurnDoor.test.ts:361`
+- `src/services/learnTurnDoor.test.ts:362`
+- `src/services/learnTurnDoor.test.ts:367`
+- `src/services/learnTurnDoor.test.ts:372`
+- `src/services/learnTurnDoor.test.ts:373`
+- `src/services/learnTurnDoor.test.ts:872`
+- `src/services/learnTurnDoor.test.ts:876`
 - `src/services/learnTurnDoor.test.ts:877`
-- `src/services/learnTurnDoor.test.ts:878`
-- `src/services/learnTurnDoor.test.ts:880`
+- `src/services/learnTurnDoor.test.ts:898`
+- `src/services/learnTurnDoor.test.ts:899`
+- `src/services/learnTurnDoor.test.ts:901`
+- `src/services/recordShortening.test.ts:33`
+- `src/services/recordShortening.test.ts:34`
 
-### `decideTurn` (function) — 126 call sites
-- `src/services/bookMoveWhy.test.ts:87`
-- `src/services/bookMoveWhy.test.ts:121`
+### `decideTurn` (function) — 145 call sites
+- `src/services/bookMoveWhy.test.ts:89`
+- `src/services/bookMoveWhy.test.ts:126`
 - `src/services/claimKeysLooseCount.test.ts:32`
 - `src/services/claimKeysLooseCount.test.ts:36`
 - `src/services/claimKeysLooseCount.test.ts:64`
 - `src/services/coachDecider.test.ts:148`
-- `src/services/coachDecider.ts:128`
+- `src/services/coachDecider.ts:144`
 - `src/services/dnaDoor.test.ts:29`
 - `src/services/everythingEvents.test.ts:52`
+- `src/services/learnMoment.test.ts:53`
+- `src/services/learnMoment.test.ts:67`
+- `src/services/learnMoment.test.ts:73`
+- `src/services/learnMoment.test.ts:85`
+- `src/services/learnMoment.test.ts:88`
+- `src/services/learnMoment.test.ts:108`
+- `src/services/learnMoment.test.ts:110`
+- `src/services/learnMoment.test.ts:124`
+- `src/services/learnMoment.test.ts:136`
 - `src/services/learnNamesNoMove.os10.test.ts:31`
 - `src/services/learnNamesNoMove.os10.test.ts:36`
 - `src/services/learnPhaseFocus.test.ts:13`
 - `src/services/learnPhaseFocus.test.ts:40`
 - `src/services/learnPhaseFocus.test.ts:41`
-- `src/services/learnPhaseFocus.test.ts:60`
-- `src/services/learnPhaseFocus.test.ts:63`
+- `src/services/learnPhaseFocus.test.ts:62`
 - `src/services/learnPhaseFocus.test.ts:65`
-- `src/services/learnPhaseFocus.test.ts:73`
-- `src/services/learnPhaseFocus.test.ts:74`
-- `src/services/learnPhaseFocus.test.ts:83`
-- `src/services/learnPhaseFocus.test.ts:84`
-- `src/services/learnPhaseFocus.test.ts:88`
-- `src/services/learnPhaseFocus.test.ts:100`
-- `src/services/learnPhaseFocus.test.ts:105`
-- `src/services/learnPhaseFocus.test.ts:112`
-- `src/services/learnPhaseFocus.test.ts:123`
+- `src/services/learnPhaseFocus.test.ts:67`
+- `src/services/learnPhaseFocus.test.ts:80`
+- `src/services/learnPhaseFocus.test.ts:98`
+- `src/services/learnPhaseFocus.test.ts:108`
+- `src/services/learnPhaseFocus.test.ts:119`
+- `src/services/learnPhaseFocus.test.ts:128`
+- `src/services/learnPhaseFocus.test.ts:139`
 - `src/services/learnTurnDoor.factId.test.ts:27`
 - `src/services/learnTurnDoor.factId.test.ts:40`
-- `src/services/learnTurnDoor.story.test.ts:28`
-- `src/services/learnTurnDoor.story.test.ts:35`
-- `src/services/learnTurnDoor.story.test.ts:44`
-- `src/services/learnTurnDoor.test.ts:29`
-- `src/services/learnTurnDoor.test.ts:35`
-- `src/services/learnTurnDoor.test.ts:47`
-- `src/services/learnTurnDoor.test.ts:120`
-- `src/services/learnTurnDoor.test.ts:129`
-- `src/services/learnTurnDoor.test.ts:141`
-- `src/services/learnTurnDoor.test.ts:152`
+- `src/services/learnTurnDoor.story.test.ts:31`
+- `src/services/learnTurnDoor.story.test.ts:43`
+- `src/services/learnTurnDoor.story.test.ts:52`
+- `src/services/learnTurnDoor.test.ts:30`
+- `src/services/learnTurnDoor.test.ts:36`
+- `src/services/learnTurnDoor.test.ts:48`
+- `src/services/learnTurnDoor.test.ts:126`
+- `src/services/learnTurnDoor.test.ts:138`
+- `src/services/learnTurnDoor.test.ts:150`
 - `src/services/learnTurnDoor.test.ts:161`
-- `src/services/learnTurnDoor.test.ts:214`
-- `src/services/learnTurnDoor.test.ts:233`
-- `src/services/learnTurnDoor.test.ts:256`
-- `src/services/learnTurnDoor.test.ts:281`
-- `src/services/learnTurnDoor.test.ts:289`
-- `src/services/learnTurnDoor.test.ts:356`
-- `src/services/learnTurnDoor.test.ts:358`
-- `src/services/learnTurnDoor.test.ts:366`
-- `src/services/learnTurnDoor.test.ts:384`
-- `src/services/learnTurnDoor.test.ts:390`
-- `src/services/learnTurnDoor.test.ts:400`
-- `src/services/learnTurnDoor.test.ts:409`
-- `src/services/learnTurnDoor.test.ts:419`
-- `src/services/learnTurnDoor.test.ts:433`
-- `src/services/learnTurnDoor.test.ts:448`
-- `src/services/learnTurnDoor.test.ts:456`
+- `src/services/learnTurnDoor.test.ts:170`
+- `src/services/learnTurnDoor.test.ts:223`
+- `src/services/learnTurnDoor.test.ts:245`
+- `src/services/learnTurnDoor.test.ts:251`
+- `src/services/learnTurnDoor.test.ts:275`
+- `src/services/learnTurnDoor.test.ts:300`
+- `src/services/learnTurnDoor.test.ts:308`
+- `src/services/learnTurnDoor.test.ts:376`
+- `src/services/learnTurnDoor.test.ts:378`
+- `src/services/learnTurnDoor.test.ts:386`
+- `src/services/learnTurnDoor.test.ts:404`
+- `src/services/learnTurnDoor.test.ts:410`
+- `src/services/learnTurnDoor.test.ts:420`
+- `src/services/learnTurnDoor.test.ts:429`
+- `src/services/learnTurnDoor.test.ts:439`
+- `src/services/learnTurnDoor.test.ts:453`
+- `src/services/learnTurnDoor.test.ts:468`
 - `src/services/learnTurnDoor.test.ts:476`
-- `src/services/learnTurnDoor.test.ts:482`
-- `src/services/learnTurnDoor.test.ts:494`
-- `src/services/learnTurnDoor.test.ts:506`
-- `src/services/learnTurnDoor.test.ts:522`
-- `src/services/learnTurnDoor.test.ts:528`
-- `src/services/learnTurnDoor.test.ts:537`
+- `src/services/learnTurnDoor.test.ts:496`
+- `src/services/learnTurnDoor.test.ts:502`
+- `src/services/learnTurnDoor.test.ts:514`
+- `src/services/learnTurnDoor.test.ts:526`
 - `src/services/learnTurnDoor.test.ts:542`
-- `src/services/learnTurnDoor.test.ts:553`
-- `src/services/learnTurnDoor.test.ts:566`
-- `src/services/learnTurnDoor.test.ts:580`
-- `src/services/learnTurnDoor.test.ts:593`
-- `src/services/learnTurnDoor.test.ts:607`
-- `src/services/learnTurnDoor.test.ts:608`
-- `src/services/learnTurnDoor.test.ts:609`
-- `src/services/learnTurnDoor.test.ts:620`
-- `src/services/learnTurnDoor.test.ts:632`
-- `src/services/learnTurnDoor.test.ts:644`
-- `src/services/learnTurnDoor.test.ts:648`
-- `src/services/learnTurnDoor.test.ts:660`
-- `src/services/learnTurnDoor.test.ts:670`
-- `src/services/learnTurnDoor.test.ts:677`
-- `src/services/learnTurnDoor.test.ts:688`
-- `src/services/learnTurnDoor.test.ts:699`
-- `src/services/learnTurnDoor.test.ts:715`
-- `src/services/learnTurnDoor.test.ts:728`
-- `src/services/learnTurnDoor.test.ts:752`
-- `src/services/learnTurnDoor.test.ts:756`
-- `src/services/learnTurnDoor.test.ts:762`
+- `src/services/learnTurnDoor.test.ts:548`
+- `src/services/learnTurnDoor.test.ts:557`
+- `src/services/learnTurnDoor.test.ts:562`
+- `src/services/learnTurnDoor.test.ts:573`
+- `src/services/learnTurnDoor.test.ts:586`
+- `src/services/learnTurnDoor.test.ts:600`
+- `src/services/learnTurnDoor.test.ts:613`
+- `src/services/learnTurnDoor.test.ts:627`
+- `src/services/learnTurnDoor.test.ts:628`
+- `src/services/learnTurnDoor.test.ts:629`
+- `src/services/learnTurnDoor.test.ts:640`
+- `src/services/learnTurnDoor.test.ts:652`
+- `src/services/learnTurnDoor.test.ts:664`
+- `src/services/learnTurnDoor.test.ts:668`
+- `src/services/learnTurnDoor.test.ts:681`
+- `src/services/learnTurnDoor.test.ts:691`
+- `src/services/learnTurnDoor.test.ts:698`
+- `src/services/learnTurnDoor.test.ts:709`
+- `src/services/learnTurnDoor.test.ts:720`
+- `src/services/learnTurnDoor.test.ts:736`
+- `src/services/learnTurnDoor.test.ts:749`
+- `src/services/learnTurnDoor.test.ts:773`
+- `src/services/learnTurnDoor.test.ts:777`
 - `src/services/learnTurnDoor.test.ts:783`
-- `src/services/learnTurnDoor.test.ts:789`
-- `src/services/learnTurnDoor.test.ts:793`
-- `src/services/learnTurnDoor.test.ts:822`
-- `src/services/learnTurnDoor.test.ts:838`
-- `src/services/learnTurnDoor.test.ts:842`
-- `src/services/learnTurnDoor.test.ts:897`
-- `src/services/learnTurnDoor.test.ts:905`
-- `src/services/learnTurnDoor.test.ts:916`
-- `src/services/learnTurnDoor.test.ts:920`
-- `src/services/learnTurnDoor.test.ts:929`
-- `src/services/learnTurnDoor.test.ts:939`
-- `src/services/learnTurnDoor.test.ts:947`
-- `src/services/learnTurnDoor.test.ts:949`
-- `src/services/learnTurnDoor.thought.test.ts:27`
-- `src/services/learnTurnDoor.thought.test.ts:38`
+- `src/services/learnTurnDoor.test.ts:804`
+- `src/services/learnTurnDoor.test.ts:810`
+- `src/services/learnTurnDoor.test.ts:814`
+- `src/services/learnTurnDoor.test.ts:843`
+- `src/services/learnTurnDoor.test.ts:859`
+- `src/services/learnTurnDoor.test.ts:863`
+- `src/services/learnTurnDoor.test.ts:918`
+- `src/services/learnTurnDoor.test.ts:926`
+- `src/services/learnTurnDoor.test.ts:937`
+- `src/services/learnTurnDoor.test.ts:941`
+- `src/services/learnTurnDoor.test.ts:950`
+- `src/services/learnTurnDoor.test.ts:960`
+- `src/services/learnTurnDoor.test.ts:968`
+- `src/services/learnTurnDoor.test.ts:970`
+- `src/services/learnTurnDoor.test.ts:984`
+- `src/services/learnTurnDoor.test.ts:991`
+- `src/services/learnTurnDoor.test.ts:997`
+- `src/services/learnTurnDoor.test.ts:1001`
+- `src/services/learnTurnDoor.test.ts:1007`
+- `src/services/learnTurnDoor.test.ts:1012`
+- `src/services/learnTurnDoor.thought.test.ts:31`
 - `src/services/learnTurnDoor.thought.test.ts:47`
 - `src/services/learnTurnDoor.thought.test.ts:56`
-- `src/services/learnTurnDoor.thought.test.ts:60`
-- `src/services/learnTurnDoor.thought.test.ts:70`
-- `src/services/learnTurnDoor.thought.test.ts:79`
-- `src/services/learnTurnDoor.thought.test.ts:89`
-- `src/services/learnTurnDoor.thought.test.ts:100`
-- `src/services/learnTurnDoor.thought.test.ts:112`
-- `src/services/learnTurnDoor.thought.test.ts:164`
-- `src/services/learnTurnDoor.thought.test.ts:177`
+- `src/services/learnTurnDoor.thought.test.ts:65`
+- `src/services/learnTurnDoor.thought.test.ts:69`
+- `src/services/learnTurnDoor.thought.test.ts:81`
+- `src/services/learnTurnDoor.thought.test.ts:92`
+- `src/services/learnTurnDoor.thought.test.ts:102`
+- `src/services/learnTurnDoor.thought.test.ts:113`
+- `src/services/learnTurnDoor.thought.test.ts:123`
+- `src/services/learnTurnDoor.thought.test.ts:134`
+- `src/services/learnTurnDoor.thought.test.ts:146`
+- `src/services/learnTurnDoor.thought.test.ts:198`
+- `src/services/learnTurnDoor.thought.test.ts:211`
+- `src/services/learnTurnDoor.thought.test.ts:225`
 - `src/services/looseStill.test.ts:38`
 - `src/services/looseStill.test.ts:44`
 - `src/services/looseStill.test.ts:46`
 - `src/services/looseStill.test.ts:54`
+- `src/services/openingSlipTurn.test.ts:16`
+- `src/services/openingSlipTurn.test.ts:21`
 - `src/services/os11RootCauses5And6.replay.test.ts:35`
 - `src/services/os11RootCauses5And6.replay.test.ts:45`
 - `src/services/os11RootCauses5And6.replay.test.ts:47`
 - `src/services/planArcFade.test.ts:39`
+- `src/services/planArcFade.test.ts:62`
 - `src/services/raceAimOneVoice.test.ts:23`
 - `src/services/settledPrice.bf4.test.ts:75`
 - `src/services/settledPrice.bf4.test.ts:79`
 - `src/services/verdictTurnGrade.test.ts:55`
-- `src/services/verdictTurnGrade.test.ts:62`
-- `src/services/verdictTurnGrade.test.ts:68`
-- `src/services/verdictTurnGrade.test.ts:71`
+- `src/services/verdictTurnGrade.test.ts:63`
+- `src/services/verdictTurnGrade.test.ts:69`
+- `src/services/verdictTurnGrade.test.ts:72`
 - `src/test/learnDoorFixtures.ts:67`
 
 ### `LiveTurn` (interface) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `decidePhaseWave` (function) — 15 call sites
-- `src/components/Coach/CoachTeachPage.tsx:8722`
-- `src/services/learnTurnDoor.mission.test.ts:44`
-- `src/services/learnTurnDoor.mission.test.ts:45`
+- `src/components/Coach/CoachTeachPage.tsx:8818`
+- `src/services/learnTurnDoor.mission.test.ts:48`
+- `src/services/learnTurnDoor.mission.test.ts:49`
 - `src/services/learnTurnDoor.phaseWave.test.ts:46`
 - `src/services/learnTurnDoor.phaseWave.test.ts:56`
 - `src/services/learnTurnDoor.phaseWave.test.ts:62`
 - `src/services/learnTurnDoor.phaseWave.test.ts:78`
-- `src/services/learnTurnDoor.phaseWave.test.ts:107`
-- `src/services/learnTurnDoor.phaseWave.test.ts:112`
-- `src/services/learnTurnDoor.phaseWave.test.ts:126`
-- `src/services/learnTurnDoor.phaseWave.test.ts:135`
+- `src/services/learnTurnDoor.phaseWave.test.ts:115`
+- `src/services/learnTurnDoor.phaseWave.test.ts:120`
+- `src/services/learnTurnDoor.phaseWave.test.ts:134`
+- `src/services/learnTurnDoor.phaseWave.test.ts:144`
 - `src/services/os11RootCauses5And6.replay.test.ts:31`
 - `src/services/os11RootCauses5And6.replay.test.ts:61`
 - `src/services/os11RootCauses5And6.replay.test.ts:65`
 - `src/test/learnDoorFixtures.ts:72`
 
 ### `describeTurnDecision` (function) — 5 call sites
-- `src/components/Coach/CoachTeachPage.tsx:8739`
-- `src/components/Coach/CoachTeachPage.tsx:8746`
-- `src/components/Coach/CoachTeachPage.tsx:10186`
-- `src/components/Coach/CoachTeachPage.tsx:12170`
-- `src/components/Coach/CoachTeachPage.tsx:12257`
+- `src/components/Coach/CoachTeachPage.tsx:8837`
+- `src/components/Coach/CoachTeachPage.tsx:8844`
+- `src/components/Coach/CoachTeachPage.tsx:10413`
+- `src/components/Coach/CoachTeachPage.tsx:12447`
+- `src/components/Coach/CoachTeachPage.tsx:12537`
 
-### `buildVoicePackage` (re-export) — 86 call sites
-- `src/components/Coach/CoachGameReview.tsx:1936`
-- `src/components/Coach/CoachTeachPage.tsx:8911`
-- `src/hooks/usePositionNarration.ts:323`
-- `src/services/coachFeatureService.ts:3095`
+### `buildVoicePackage` (re-export) — 94 call sites
+- `src/components/Coach/CoachGameReview.tsx:1964`
+- `src/components/Coach/CoachTeachPage.tsx:9035`
+- `src/hooks/usePositionNarration.ts:339`
+- `src/services/coachFeatureService.ts:3554`
+- `src/services/coachFeatureService.ts:3567`
 - `src/services/coachSurfaceScorecard.report.test.ts:113`
 - `src/services/coachSurfaceScorecard.report.test.ts:135`
 - `src/services/computedVoiceAudit.report.test.ts:310`
@@ -290,7 +350,7 @@
 - `src/services/dnaDoor.test.ts:44`
 - `src/services/dnaDoor.test.ts:51`
 - `src/services/holeOneKey.test.ts:26`
-- `src/services/laneReachability.test.ts:128`
+- `src/services/laneReachability.test.ts:97`
 - `src/services/openingStoryWholeBeat.test.ts:65`
 - `src/services/openingStoryWholeBeat.test.ts:70`
 - `src/services/outpostOneKey.test.ts:22`
@@ -298,13 +358,19 @@
 - `src/services/ruleGradeFen.test.ts:9`
 - `src/services/ruleGradeFen.test.ts:12`
 - `src/services/speedRunReads.scale.test.ts:41`
-- `src/services/thoughtComposer.ts:267`
+- `src/services/thoughtComposer.ts:658`
+- `src/services/thoughtComposer.ts:668`
+- `src/services/thoughtComposer.ts:832`
+- `src/services/voicePackage.bareGrade.test.ts:17`
+- `src/services/voicePackage.bareGrade.test.ts:24`
 - `src/services/voicePackage.dependentFact.test.ts:22`
 - `src/services/voicePackage.dependentFact.test.ts:25`
 - `src/services/voicePackage.dependentFact.test.ts:28`
 - `src/services/voicePackage.orphanTail.test.ts:23`
 - `src/services/voicePackage.orphanTail.test.ts:30`
-- `src/services/voicePackage.orphanTail.test.ts:36`
+- `src/services/voicePackage.orphanTail.test.ts:38`
+- `src/services/voicePackage.orphanTail.test.ts:45`
+- `src/services/voicePackage.orphanTail.test.ts:50`
 - `src/services/voicePackage.test.ts:19`
 - `src/services/voicePackage.test.ts:32`
 - `src/services/voicePackage.test.ts:44`
@@ -363,57 +429,59 @@
 - `src/services/voicePackage.test.ts:553`
 - `src/services/voicePackage.test.ts:559`
 - `src/services/voicePackage.test.ts:566`
-- `src/services/voicePackage.ts:421`
+- `src/services/voicePackage.test.ts:596`
+- `src/services/voicePackage.ts:438`
 
 ### `describeVoicePackage` (re-export) — 4 call sites
-- `src/components/Coach/CoachTeachPage.tsx:11973`
-- `src/components/Coach/CoachTeachPage.tsx:12257`
+- `src/components/Coach/CoachTeachPage.tsx:12233`
+- `src/components/Coach/CoachTeachPage.tsx:12537`
 - `src/services/voicePackage.test.ts:38`
-- `src/services/voicePackage.ts:612`
+- `src/services/voicePackage.ts:659`
 
-### `keptLines` (re-export) — 7 call sites
-- `src/components/Coach/CoachTeachPage.tsx:8761`
-- `src/components/Coach/CoachTeachPage.tsx:12002`
-- `src/components/Coach/CoachTeachPage.tsx:12244`
-- `src/services/learnTurnDoor.test.ts:216`
-- `src/services/learnTurnDoor.test.ts:222`
-- `src/services/learnTurnDoor.test.ts:228`
-- `src/services/voicePackage.ts:655`
+### `keptLines` (re-export) — 5 call sites
+- `src/components/Coach/CoachTeachPage.tsx:1741`
+- `src/services/learnTurnDoor.test.ts:225`
+- `src/services/learnTurnDoor.test.ts:231`
+- `src/services/learnTurnDoor.test.ts:237`
+- `src/services/voicePackage.ts:754`
 
-### `markableSquares` (re-export) — 8 call sites
-- `src/components/Coach/CoachTeachPage.tsx:12204`
+### `markableSquares` (re-export) — 9 call sites
+- `src/components/Coach/CoachTeachPage.tsx:8865`
+- `src/components/Coach/CoachTeachPage.tsx:12481`
 - `src/services/voicePackage.test.ts:293`
 - `src/services/voicePackage.test.ts:302`
 - `src/services/voicePackage.test.ts:312`
 - `src/services/voicePackage.test.ts:319`
 - `src/services/voicePackage.test.ts:326`
 - `src/services/voicePackage.test.ts:385`
-- `src/services/voicePackage.ts:176`
+- `src/services/voicePackage.ts:178`
 
-### `spokenSentenceKeys` (re-export) — 23 call sites
-- `src/components/Coach/CoachTeachPage.tsx:8756`
-- `src/components/Coach/CoachTeachPage.tsx:10625`
-- `src/components/Coach/CoachTeachPage.tsx:10649`
-- `src/components/Coach/CoachTeachPage.tsx:11986`
-- `src/components/Coach/CoachTeachPage.tsx:12183`
+### `spokenSentenceKeys` (re-export) — 25 call sites
+- `src/components/Coach/CoachTeachPage.tsx:8854`
+- `src/components/Coach/CoachTeachPage.tsx:10862`
+- `src/components/Coach/CoachTeachPage.tsx:10866`
+- `src/components/Coach/CoachTeachPage.tsx:10890`
+- `src/components/Coach/CoachTeachPage.tsx:12246`
+- `src/components/Coach/CoachTeachPage.tsx:12460`
 - `src/services/claimKeysLooseCount.test.ts:34`
-- `src/services/coachFeatureService.ts:3096`
+- `src/services/coachFeatureService.ts:3570`
 - `src/services/holeOneKey.test.ts:26`
-- `src/services/learnTurnDoor.phaseWave.test.ts:134`
-- `src/services/learnTurnDoor.test.ts:647`
-- `src/services/learnTurnDoor.test.ts:669`
+- `src/services/learnTurnDoor.phaseWave.test.ts:143`
+- `src/services/learnTurnDoor.test.ts:667`
+- `src/services/learnTurnDoor.test.ts:690`
 - `src/services/looseStill.test.ts:45`
 - `src/services/looseStill.test.ts:48`
 - `src/services/os11RootCauses5And6.replay.test.ts:34`
 - `src/services/os11RootCauses5And6.replay.test.ts:47`
 - `src/services/outpostOneKey.test.ts:20`
-- `src/services/thoughtComposer.ts:274`
-- `src/services/thoughtComposer.ts:278`
+- `src/services/thoughtComposer.ts:669`
+- `src/services/thoughtComposer.ts:838`
+- `src/services/thoughtComposer.ts:842`
 - `src/services/voicePackage.test.ts:399`
 - `src/services/voicePackage.test.ts:408`
 - `src/services/voicePackage.test.ts:420`
 - `src/services/voicePackage.test.ts:498`
-- `src/services/voicePackage.ts:601`
+- `src/services/voicePackage.ts:630`
 
 ### `THOUGHT_ORDER` (re-export) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
@@ -425,6 +493,7 @@
 - `src/services/coachDecider.test.ts`
 - `src/services/computerRoles.test.ts`
 - `src/services/fadeText.test.ts`
+- `src/services/learnMoment.test.ts`
 - `src/services/learnPhaseFocus.test.ts`
 - `src/services/learnTurnDoor.factId.test.ts`
 - `src/services/learnTurnDoor.mission.test.ts`
@@ -436,7 +505,11 @@
 - `src/services/looseStill.test.ts`
 - `src/services/orderComputers.test.ts`
 - `src/services/os11RootCauses5And6.replay.test.ts`
+- `src/services/recordShortening.test.ts`
 - `src/test/algoAuditContract.test.ts`
+- `src/test/oneSameClaim.gate.test.ts`
+- `src/test/oneSameClaimRule.gate.test.ts`
+- `src/test/oneShortener.gate.test.ts`
 
 ## Audits that reach it
 
@@ -444,4 +517,5 @@ _Matched by NAME: audits that textually reference this file or its exports.
 A browser-driven prod audit that exercises this surface through the UI will NOT
 appear here — check the post-deploy matrix in CLAUDE.md for those._
 
+- `scripts/audit-concept-gameplay-prod.mjs`
 - `scripts/audit-learn-full-game.mjs`

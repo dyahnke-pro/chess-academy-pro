@@ -4,7 +4,7 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**414 lines · 9 exports · 38 importers · 6 tests · 1 audits**
+**467 lines · 9 exports · 44 importers · 7 tests · 1 audits**
 
 ## Locked rules that govern this surface
 
@@ -12,12 +12,16 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 
 ## Who calls in
 
+- `src/services/boardComputers.ts`
+- `src/services/boardPlan.ts`
 - `src/services/boardStructure.test.ts`
 - `src/services/conversionMethod.ts`
 - `src/services/exchangeSacrifice.ts`
 - `src/services/gameThemeClassifier.ts`
 - `src/services/groundedAnswer.ts`
 - `src/services/isolatedOneOwner.test.ts`
+- `src/services/keyDefender.ts`
+- `src/services/leftBehindPawn.test.ts`
 - `src/services/lookaheadPlan.ts`
 - `src/services/minorMatchup.test.ts`
 - `src/services/minorMatchup.ts`
@@ -29,7 +33,9 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `src/services/pawnMajority.ts`
 - `src/services/pinReaders.test.ts`
 - `src/services/planChoice.ts`
+- `src/services/planOfTheBoard.ts`
 - `src/services/planRace.ts`
+- `src/services/positionCharacter.ts`
 - `src/services/positionReadingService.ts`
 - `src/services/positionalRead.ts`
 - `src/services/principleAttribution.ts`
@@ -37,7 +43,6 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `src/services/recaptureChoice.ts`
 - `src/services/relations.ts`
 - `src/services/reviewConcepts.ts`
-- `src/services/reviewFullData.ts`
 - `src/services/reviewMoveBriefing.ts`
 - `src/services/reviewMoveTeaching.ts`
 - `src/services/reviewOpponentCommentary.ts`
@@ -48,12 +53,15 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `src/services/splitPosition.ts`
 - `src/services/stalemateWatch.ts`
 - `src/services/tradeQuality.ts`
+- `src/services/verdictWithReasons.ts`
 - `src/services/weaknessSpine.ts`
 - `src/services/weighedMoves.ts`
 
 ## Exports and every call site
 
-### `describeStructure` (function) — 68 call sites
+### `describeStructure` (function) — 75 call sites
+- `src/services/boardComputers.ts:2003`
+- `src/services/boardComputers.ts:5892`
 - `src/services/boardStructure.test.ts:11`
 - `src/services/boardStructure.test.ts:27`
 - `src/services/boardStructure.test.ts:37`
@@ -66,94 +74,103 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `src/services/boardStructure.test.ts:115`
 - `src/services/boardStructure.test.ts:125`
 - `src/services/boardStructure.test.ts:129`
-- `src/services/conversionMethod.ts:48`
+- `src/services/conversionMethod.ts:49`
 - `src/services/exchangeSacrifice.ts:129`
 - `src/services/exchangeSacrifice.ts:130`
 - `src/services/gameThemeClassifier.ts:153`
 - `src/services/gameThemeClassifier.ts:177`
+- `src/services/leftBehindPawn.test.ts:28`
+- `src/services/leftBehindPawn.test.ts:29`
+- `src/services/leftBehindPawn.test.ts:32`
+- `src/services/leftBehindPawn.test.ts:33`
+- `src/services/leftBehindPawn.test.ts:75`
+- `src/services/leftBehindPawn.test.ts:84`
+- `src/services/leftBehindPawn.test.ts:92`
 - `src/services/lookaheadPlan.ts:654`
 - `src/services/lookaheadPlan.ts:724`
 - `src/services/lookaheadPlan.ts:735`
-- `src/services/lookaheadPlan.ts:1477`
-- `src/services/lookaheadPlan.ts:1532`
+- `src/services/lookaheadPlan.ts:1480`
+- `src/services/lookaheadPlan.ts:1535`
 - `src/services/nextPlans.ts:174`
-- `src/services/nextPlans.ts:326`
-- `src/services/nextPlans.ts:773`
+- `src/services/nextPlans.ts:337`
+- `src/services/nextPlans.ts:990`
 - `src/services/outpostOneTest.test.ts:18`
 - `src/services/pinReaders.test.ts:131`
 - `src/services/pinReaders.test.ts:154`
 - `src/services/pinReaders.test.ts:164`
 - `src/services/planChoice.ts:76`
 - `src/services/planRace.ts:152`
-- `src/services/planRace.ts:287`
-- `src/services/planRace.ts:510`
-- `src/services/positionReadingService.ts:1317`
-- `src/services/positionReadingService.ts:1426`
-- `src/services/positionReadingService.ts:1722`
-- `src/services/positionalRead.ts:692`
-- `src/services/pvPlayback.ts:395`
-- `src/services/pvPlayback.ts:396`
+- `src/services/planRace.ts:349`
+- `src/services/planRace.ts:619`
+- `src/services/positionReadingService.ts:1595`
+- `src/services/positionReadingService.ts:1712`
+- `src/services/positionReadingService.ts:1999`
+- `src/services/positionalRead.ts:947`
+- `src/services/pvPlayback.ts:397`
+- `src/services/pvPlayback.ts:398`
 - `src/services/relations.ts:222`
-- `src/services/reviewFullData.ts:1080`
-- `src/services/reviewMoveBriefing.ts:170`
-- `src/services/reviewMoveBriefing.ts:370`
-- `src/services/reviewMoveBriefing.ts:371`
-- `src/services/reviewMoveBriefing.ts:519`
-- `src/services/reviewMoveBriefing.ts:546`
-- `src/services/reviewMoveTeaching.ts:677`
-- `src/services/reviewMoveTeaching.ts:682`
-- `src/services/reviewMoveTeaching.ts:683`
-- `src/services/reviewMoveTeaching.ts:835`
-- `src/services/reviewMoveTeaching.ts:967`
+- `src/services/reviewMoveBriefing.ts:349`
+- `src/services/reviewMoveBriefing.ts:350`
+- `src/services/reviewMoveBriefing.ts:507`
+- `src/services/reviewMoveBriefing.ts:534`
+- `src/services/reviewMoveTeaching.ts:686`
+- `src/services/reviewMoveTeaching.ts:691`
+- `src/services/reviewMoveTeaching.ts:692`
+- `src/services/reviewMoveTeaching.ts:844`
+- `src/services/reviewMoveTeaching.ts:976`
 - `src/services/reviewOpponentCommentary.ts:91`
 - `src/services/reviewOpponentCommentary.ts:120`
 - `src/services/reviewPositionalAssessment.ts:99`
 - `src/services/reviewSacrifice.ts:142`
 - `src/services/reviewStrategicOrientation.ts:210`
-- `src/services/reviewTeachingPoints.ts:724`
-- `src/services/reviewTeachingPoints.ts:725`
+- `src/services/reviewTeachingPoints.ts:804`
+- `src/services/reviewTeachingPoints.ts:805`
 - `src/services/splitPosition.ts:24`
 - `src/services/stalemateWatch.ts:28`
 - `src/services/stalemateWatch.ts:66`
 - `src/services/tradeQuality.ts:112`
 - `src/services/tradeQuality.ts:117`
-- `src/services/weaknessSpine.ts:243`
-- `src/services/weaknessSpine.ts:246`
-- `src/services/weighedMoves.ts:396`
-- `src/services/weighedMoves.ts:397`
-- `src/services/weighedMoves.ts:400`
+- `src/services/weaknessSpine.ts:245`
+- `src/services/weaknessSpine.ts:248`
+- `src/services/weighedMoves.ts:1154`
+- `src/services/weighedMoves.ts:1155`
+- `src/services/weighedMoves.ts:1158`
 
-### `lockedPawnPairs` (function) — 2 call sites
-- `src/services/minorMatchup.test.ts:47`
+### `lockedPawnPairs` (function) — 4 call sites
+- `src/services/minorMatchup.test.ts:48`
 - `src/services/minorMatchup.ts:96`
+- `src/services/positionCharacter.ts:273`
+- `src/services/verdictWithReasons.ts:186`
 
 ### `Wing` (type) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
-### `wingPawns` (function) — 3 call sites
+### `wingPawns` (function) — 4 call sites
 - `src/services/pawnMajority.ts:79`
 - `src/services/pawnMajority.ts:127`
 - `src/services/pawnMajority.ts:163`
+- `src/services/positionCharacter.ts:258`
 
-### `structureSignature` (function) — 7 call sites
+### `structureSignature` (function) — 8 call sites
 - `src/services/boardStructure.test.ts:93`
 - `src/services/boardStructure.test.ts:96`
 - `src/services/boardStructure.test.ts:102`
 - `src/services/boardStructure.test.ts:109`
-- `src/services/groundedAnswer.ts:2671`
-- `src/services/minorMatchup.test.ts:48`
+- `src/services/groundedAnswer.ts:2876`
+- `src/services/minorMatchup.test.ts:49`
 - `src/services/pawnMajority.test.ts:37`
+- `src/services/planOfTheBoard.ts:534`
 
 ### `NewPawnWeakness` (interface) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `newPawnWeaknesses` (function) — 4 call sites
 - `src/services/exchangeSacrifice.ts:132`
-- `src/services/reviewMoveBriefing.ts:125`
+- `src/services/reviewMoveBriefing.ts:130`
 - `src/services/reviewMoveTeaching.ts:211`
-- `src/services/weighedMoves.ts:409`
+- `src/services/weighedMoves.ts:1167`
 
-### `pawnsOf` (function) — 22 call sites
+### `pawnsOf` (function) — 26 call sites
 - `scripts/all-openings/tab-plan-read.ts:72`
 - `scripts/all-openings/tab-plan-read.ts:77`
 - `scripts/all-openings/tab-plan-read.ts:82`
@@ -166,16 +183,20 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `src/services/exchangeSacrifice.ts:126`
 - `src/services/exchangeSacrifice.ts:127`
 - `src/services/isolatedOneOwner.test.ts:17`
+- `src/services/keyDefender.ts:162`
 - `src/services/moveComparison.ts:91`
 - `src/services/namedStructure.ts:31`
 - `src/services/namedStructure.ts:107`
+- `src/services/oppositionRead.ts:177`
 - `src/services/principleAttribution.ts:465`
 - `src/services/principleAttribution.ts:468`
 - `src/services/recaptureChoice.ts:37`
 - `src/services/reviewConcepts.ts:468`
 - `src/services/reviewConcepts.ts:472`
-- `src/services/thinkAloud.ts:103`
-- `src/services/thinkAloud.ts:104`
+- `src/services/tensionRelease.ts:103`
+- `src/services/tensionRelease.ts:158`
+- `src/services/thinkAloud.ts:96`
+- `src/services/thinkAloud.ts:97`
 
 ### `isPassedPawnAt` (function) — 2 call sites
 - `src/services/moveFundamentals.ts:283`
@@ -185,6 +206,7 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 
 - `src/services/boardStructure.test.ts`
 - `src/services/isolatedOneOwner.test.ts`
+- `src/services/leftBehindPawn.test.ts`
 - `src/services/minorMatchup.test.ts`
 - `src/services/outpostOneTest.test.ts`
 - `src/services/pawnMajority.test.ts`

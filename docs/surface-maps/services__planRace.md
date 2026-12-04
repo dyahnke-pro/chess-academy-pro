@@ -82,7 +82,7 @@
 - `src/services/reviewTeachingPoints.ts:295`
 
 ### `planRaceClause` (function) — 22 call sites
-- `src/services/boardComputers.ts:5973`
+- `src/services/boardComputers.ts:5975`
 - `src/services/conceptEngine.ts:640`
 - `src/services/fileCollisionWorth.test.ts:21`
 - `src/services/fileCollisionWorth.test.ts:41`
@@ -106,13 +106,13 @@
 - `src/services/planRace.test.ts:159`
 
 ### `fileClaimed` (function) — 4 call sites
-- `src/services/boardComputers.ts:5021`
+- `src/services/boardComputers.ts:5023`
 - `src/services/planRace.test.ts:142`
 - `src/services/planRace.test.ts:149`
 - `src/services/planRace.test.ts:150`
 
 ### `planRaceProof` (function) — 2 call sites
-- `src/services/boardComputers.ts:5976`
+- `src/services/boardComputers.ts:5978`
 - `src/services/kingAttackReads.test.ts:195`
 
 ### `OPPOSITE_WINGS_CLAIM` (const) — 0 call sites
@@ -122,7 +122,7 @@
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `oppositeWingsRace` (function) — 9 call sites
-- `src/services/boardComputers.ts:5625`
+- `src/services/boardComputers.ts:5627`
 - `src/services/kingAttackReads.ts:736`
 - `src/services/openingStory.test.ts:119`
 - `src/services/planRace.test.ts:199`
@@ -142,12 +142,12 @@
 - `src/services/orderReads.ts:114`
 
 ### `pawnSquareTaken` (function) — 3 call sites
-- `src/services/boardComputers.ts:1929`
+- `src/services/boardComputers.ts:1930`
 - `src/services/orderComputers.test.ts:189`
 - `src/services/orderTeaching.ts:106`
 
 ### `pawnSquareRaceProof` (function) — 3 call sites
-- `src/services/boardComputers.ts:1930`
+- `src/services/boardComputers.ts:1931`
 - `src/services/orderReads.ts:116`
 - `src/services/orderTeaching.ts:108`
 

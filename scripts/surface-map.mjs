@@ -39,34 +39,13 @@ import { fileURLToPath } from 'node:url';
 // `section14Diagnosis.test.ts` went red on `main` unseen. Both read this module
 // now; a second matcher is the duplicated-judgement the rot rule bans.
 import { allSourceFiles, read, testsFor } from './ship-check-lib/tests-for.mjs';
+// 🔒 ONE SCOPE DERIVATION, in a leaf so it is testable (2026-12-04). See
+// `surface-scope.mjs`: the pattern list says who MUST be mapped, an existing
+// map says who must be KEPT fresh, and conflating the two left seven maps
+// stale while `--verify` reported them all fresh.
+import { REPO, MAP_DIR, SURFACE_PATTERNS, isSurface, slugFor, changedSurfaceFiles } from './ship-check-lib/surface-scope.mjs';
 
-const REPO = join(dirname(fileURLToPath(import.meta.url)), '..');
-const MAP_DIR = 'docs/surface-maps';
 
-/**
- * WHICH FILES OWE A MAP.
- *
- * Scoped to the coach teaching spine, because that is where the shared
- * computers live: `positionFacts`, `coachDecider`, `voiceFacts`, the weakness
- * spine and the narration lanes feed review/learn/play/chat/tactics AT ONCE, so
- * a change to one reaches all of them (CLAUDE.md §MAP EVERY SURFACE). A data
- * JSON or a kid surface does not carry that blast radius and is not listed.
- */
-const SURFACE_PATTERNS = [
-  /^src\/components\/Coach\//,
-  /^src\/coach\//,
-  /^src\/hooks\/use(Teach|LiveCoach|PhaseNarration|PositionNarration|StrictNarration|WalkthroughRunner|ChessGame|DiscussionPractice)/,
-  // `rating|amateur|theory` added 2026-09-17: ratingBands is THE rating→tier
-  // and rating→explorer-band taxonomy (criticality, slip interjection, hint
-  // register, and the band deciding whose games we quote back); amateurPlayCache
-  // and theoryDeparture are its two biggest consumers and are fact producers in
-  // their own right. All three carry spine blast radius and owed a map.
-  /^src\/services\/(coach|narration|teaching|voice|weakness|review|tactic|position|concept|note|corpus|curated|method|fact|ply|opening|refuted|plan|grounded|mistake|drill|explain|pin|threat|importance|need|selector|decider|lookahead|dna|principle|exchange|criticality|attribut|transfer|foresight|habit|misconception|rating|amateur|theory)[A-Za-z]*\.ts$/,
-];
-
-const isSurface = (p) => SURFACE_PATTERNS.some((re) => re.test(p)) && /\.(ts|tsx)$/.test(p) && !/\.test\.tsx?$/.test(p);
-
-const slugFor = (p) => p.replace(/^src\//, '').replace(/[/]/g, '__').replace(/\.tsx?$/, '');
 
 function git(args) {
   try { return execFileSync('git', args, { cwd: REPO, encoding: 'utf-8' }); } catch { return ''; }
@@ -229,14 +208,6 @@ function buildMap(target) {
   return L.join('\n');
 }
 
-function changedSurfaceFiles() {
-  const base = git(['merge-base', 'HEAD', 'origin/main']).trim() || 'HEAD~1';
-  const names = new Set();
-  for (const chunk of [git(['diff', '--name-only', base, 'HEAD']), git(['diff', '--name-only']), git(['diff', '--name-only', '--cached'])]) {
-    for (const l of chunk.split('\n')) if (l.trim()) names.add(l.trim());
-  }
-  return [...names].filter(isSurface).filter((f) => existsSync(join(REPO, f))).sort();
-}
 
 const args = process.argv.slice(2);
 mkdirSync(join(REPO, MAP_DIR), { recursive: true });

@@ -4,7 +4,7 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**145 lines · 7 exports · 7 importers · 7 tests · 0 audits**
+**155 lines · 7 exports · 7 importers · 7 tests · 0 audits**
 
 ## Locked rules that govern this surface
 
@@ -45,11 +45,11 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 
 ### `answerQuestionThought` (function) — 9 call sites
 - `src/coach/questionThought.test.ts:33`
-- `src/coach/questionThought.test.ts:77`
-- `src/coach/questionThought.test.ts:80`
+- `src/coach/questionThought.test.ts:81`
 - `src/coach/questionThought.test.ts:84`
-- `src/services/danyaBench.measure.test.ts:478`
-- `src/services/danyaBench.measure.test.ts:480`
+- `src/coach/questionThought.test.ts:88`
+- `src/services/danyaBench.measure.test.ts:677`
+- `src/services/danyaBench.measure.test.ts:679`
 - `src/services/movePurposeEngine.ts:170`
 - `src/test/chatAnswersEveryComputer.test.ts:76`
 - `src/test/chatAnswersEveryComputer.test.ts:93`

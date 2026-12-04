@@ -4,11 +4,11 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**275 lines · 3 exports · 2 importers · 1 tests · 0 audits**
+**357 lines · 3 exports · 2 importers · 1 tests · 0 audits**
 
 ## Locked rules that govern this surface
 
-- **🔒🔒 ONE COACH, HOW TO THINK INCLUDED — every computer answers for every surface (David 2026-11-17: "Make sure how to think gets these computers. It should because we have a unified coach structure. That is a non negotiable rule.")** (CLAUDE.md:410) — names `thinkingComputers`
+- **🔒🔒 ONE COACH, HOW TO THINK INCLUDED — every computer answers for every surface (David 2026-11-17: "Make sure how to think gets these computers. It should because we have a unified coach structure. That is a non negotiable rule.")** (CLAUDE.md:422) — names `thinkingComputers`
 
 ## Who calls in
 
@@ -23,10 +23,11 @@
 ### `THINK_STEP` (const) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
-### `thinkStepOf` (function) — 3 call sites
-- `src/services/moveThoughtFacts.ts:1143`
+### `thinkStepOf` (function) — 4 call sites
+- `src/services/moveThoughtFacts.ts:1353`
 - `src/services/thinkingComputers.gate.test.ts:29`
 - `src/services/thinkingComputers.gate.test.ts:62`
+- `src/test/oneCoachUnlocked.gate.test.ts:137`
 
 ## Tests
 
