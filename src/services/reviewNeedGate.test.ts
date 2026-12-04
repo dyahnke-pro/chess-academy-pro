@@ -89,11 +89,20 @@ describe('review need gate (N2) — the UNCAPPED path prod actually runs', () =>
     const opp = warm.filter((s) => s.playerColor === 'black');
     expect(opp.some((s) => s.narration)).toBe(true);
     expect(opp.every((s) => s.need === undefined)).toBe(true);
-  });
+    // 🔴 THE DEFAULT 5s BUDGET WAS NEVER ENOUGH FOR THIS BODY (2026-12-04).
+    // These two build a full review walk, the same work as the test above,
+    // which carries an explicit budget and says why — these two carried none
+    // and passed on about a second of margin. Measured: 5.2s and 5.1s on an
+    // idle machine, and the pool itself is ~325 ms a ply, so one more ply of
+    // walk or any load tips them. Both then fail as a TIMEOUT, which reads in
+    // a run exactly like a product defect: they were being carried as two of
+    // the branch's red gates until the budget was measured. Same budget as
+    // its sibling, for the same reason.
+  }, 120_000);
   it('a silenced ply reports no narration SOURCE, so the audit\'s leak check can see it', () => {
     const warm = buildReviewSegmentsForTests(inputs(), 'white', 'Italian Game', true, 1400, [], familiar);
     for (const s of warm) {
       if (s.need && !s.need.speak && s.playerColor === 'white') expect(s.narrationSource).toBeNull();
     }
-  });
+  }, 120_000);
 });
