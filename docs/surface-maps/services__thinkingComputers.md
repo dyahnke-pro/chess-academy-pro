@@ -27,7 +27,7 @@
 - `src/services/moveThoughtFacts.ts:1353`
 - `src/services/thinkingComputers.gate.test.ts:29`
 - `src/services/thinkingComputers.gate.test.ts:62`
-- `src/test/oneCoachUnlocked.gate.test.ts:137`
+- `src/test/oneCoachUnlocked.gate.test.ts:163`
 
 ## Tests
 

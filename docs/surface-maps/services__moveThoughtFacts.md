@@ -4,7 +4,7 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**1608 lines · 18 exports · 49 importers · 42 tests · 0 audits**
+**1614 lines · 18 exports · 49 importers · 42 tests · 0 audits**
 
 ## Locked rules that govern this surface
 
@@ -73,7 +73,7 @@
 ### `moveThoughtFacts` (function) — 55 call sites
 - `scripts/board-read-dump.ts:106`
 - `src/services/blockade.test.ts:103`
-- `src/services/boardReadFacts.ts:476`
+- `src/services/boardReadFacts.ts:478`
 - `src/services/bothSaved.test.ts:44`
 - `src/services/coachFact.test.ts:56`
 - `src/services/coachFact.test.ts:90`

@@ -165,7 +165,10 @@ function linesAsAnalysis(ls: readonly EngineLine[]): AnalysisLine[] {
 function pictureCtx(b: BoardBundle): BoardContexts['pictureVerdict'] | null {
   if (b.lines.length < 2) return null;
   const reads = scoredLines(b.lines);
-  return { fen: b.fen, student: b.student, rating: b.rating, reads, considered: consideredTries(b.fen), refuted: null, lines: analysisOf(b) };
+  // `playedSan: null` — the picture reads `b.fen`, the board AS IT STANDS. The
+  // move that reached it (`priorMove`) is already past, so on this board
+  // nothing has been played and the plan is advice for the side to move.
+  return { fen: b.fen, student: b.student, rating: b.rating, reads, considered: consideredTries(b.fen), refuted: null, lines: analysisOf(b), playedSan: null };
 }
 const priorAnalysis = (b: BoardBundle): AnalysisLine[] | null => (b.priorLines && b.priorLines.length > 0 ? linesAsAnalysis(b.priorLines) : null);
 const scoredLines = (ls: readonly EngineLine[]): Array<{ moves: readonly string[]; evaluation: number; mate: number | null }> =>

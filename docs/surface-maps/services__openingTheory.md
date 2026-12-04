@@ -48,8 +48,8 @@
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `openingTheoryFacts` (function) — 12 call sites
-- `src/services/boardComputers.ts:2482`
-- `src/services/boardComputers.ts:2500`
+- `src/services/boardComputers.ts:2489`
+- `src/services/boardComputers.ts:2507`
 - `src/services/openingTheory.test.ts:17`
 - `src/services/openingTheory.test.ts:23`
 - `src/services/openingTheory.test.ts:29`

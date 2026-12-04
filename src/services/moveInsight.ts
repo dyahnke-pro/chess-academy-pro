@@ -1018,7 +1018,10 @@ export function planPosed(fen: string, playedUci: string, cpLoss: number | null,
 function picturePosed(fen: string, me: 'w' | 'b', playedUci: string, cpLoss: number, lines: ReadonlyArray<{ moves: readonly string[]; evaluation: number; mate: number | null }>): { tag: MisconceptionTagId; posedImportance: number } | null {
   if (lines.length < 2) return null;
   const analysis = lines.map((l, i) => ({ rank: i + 1, evaluation: l.evaluation, mate: l.mate, moves: [...l.moves], depth: 0 }));
-  const ctx = { fen, student: me, rating: DEFAULT_STUDENT_RATING, reads: lines, considered: consideredTries(fen), refuted: null, lines: analysis };
+  // The record reads the board BEFORE the move, with `playedUci` played on it,
+  // so the picture's plan is a road not taken wherever it differs.
+  const playedSan = ((): string | null => { try { const c = new Chess(fen); return c.move({ from: playedUci.slice(0, 2), to: playedUci.slice(2, 4), promotion: playedUci.slice(4, 5) || undefined }).san; } catch { return null; } })();
+  const ctx = { fen, student: me, rating: DEFAULT_STUDENT_RATING, reads: lines, considered: consideredTries(fen), refuted: null, lines: analysis, playedSan };
   const verdict = readBoard('pictureVerdict', ctx);
   const plan = readBoard('picturePlan', ctx);
   if (!verdict?.skill || !plan?.skill) return null;

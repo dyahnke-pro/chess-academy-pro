@@ -131,12 +131,12 @@
 - `src/services/reviewVerdictSentence.test.ts:30`
 
 ### `positionalVerdictLine` (re-export) — 3 call sites
-- `src/services/boardComputers.ts:2088`
+- `src/services/boardComputers.ts:2095`
 - `src/services/coachFeatureService.ts:3084`
 - `src/services/reviewPositionalAssessment.ts:380`
 
 ### `correctionAgainstHeard` (re-export) — 6 call sites
-- `src/services/boardComputers.ts:2186`
+- `src/services/boardComputers.ts:2193`
 - `src/services/heardCorrection.ts:13`
 - `src/services/reviewHeardCorrection.test.ts:7`
 - `src/services/reviewHeardCorrection.test.ts:12`
@@ -144,13 +144,13 @@
 - `src/services/reviewHeardCorrection.test.ts:18`
 
 ### `seatMoveSubject` (re-export) — 4 call sites
-- `src/services/boardComputers.ts:2101`
+- `src/services/boardComputers.ts:2108`
 - `src/services/pvPlayback.ts:1038`
 - `src/services/reviewVerdictSentence.test.ts:15`
 - `src/test/captureSaidOnce.gate.test.ts:207`
 
 ### `describeMoveInfluence` (re-export) — 11 call sites
-- `src/services/boardComputers.ts:2170`
+- `src/services/boardComputers.ts:2177`
 - `src/services/moveInfluence.ts:23`
 - `src/services/reviewFullData.test.ts:679`
 - `src/services/reviewFullData.test.ts:684`

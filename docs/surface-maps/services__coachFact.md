@@ -115,12 +115,12 @@
 - `src/services/learnTurnDoor.ts:1439`
 - `src/services/learnTurnDoor.ts:1467`
 - `src/services/learnTurnDoor.ts:1525`
-- `src/services/pictureVerdict.ts:180`
-- `src/services/pictureVerdict.ts:451`
+- `src/services/pictureVerdict.ts:202`
+- `src/services/pictureVerdict.ts:476`
 
 ### `placeFact` (function) — 16 call sites
-- `src/services/boardComputers.ts:3422`
-- `src/services/boardComputers.ts:8377`
+- `src/services/boardComputers.ts:3429`
+- `src/services/boardComputers.ts:8384`
 - `src/services/learnTurnDoor.ts:826`
 - `src/services/moveThoughtFacts.ts:347`
 - `src/services/moveThoughtFacts.ts:1485`
@@ -137,8 +137,8 @@
 - `src/test/doorFact.ts:22`
 
 ### `stakesOf` (function) — 15 call sites
-- `src/services/boardComputers.ts:3423`
-- `src/services/boardComputers.ts:8377`
+- `src/services/boardComputers.ts:3430`
+- `src/services/boardComputers.ts:8384`
 - `src/services/coachFact.test.ts:128`
 - `src/services/coachFact.test.ts:134`
 - `src/services/coachFact.test.ts:135`

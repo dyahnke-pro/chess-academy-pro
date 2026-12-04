@@ -51,8 +51,8 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `src/services/danyaBench.measure.test.ts:677`
 - `src/services/danyaBench.measure.test.ts:679`
 - `src/services/movePurposeEngine.ts:170`
-- `src/test/chatAnswersEveryComputer.test.ts:76`
-- `src/test/chatAnswersEveryComputer.test.ts:93`
+- `src/test/chatAnswersEveryComputer.test.ts:89`
+- `src/test/chatAnswersEveryComputer.test.ts:118`
 
 ## Tests
 

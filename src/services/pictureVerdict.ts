@@ -173,11 +173,36 @@ export interface PictureVerdictIn {
    *  the best read alone. */
   lines?: readonly PlanLineIn[];
   ledger?: PictureLedgerIn | null;
+  /**
+   * 🔴 WHAT WAS PLAYED ON THIS BOARD, REQUIRED (2026-12-04) — the SAN, or null
+   * when nothing has been played yet (a board read: chat's "read this
+   * position", the record's read). The picture is a read of ONE board, so the
+   * plan it finds is the board's best move; on a turn about a move already
+   * played, that is not necessarily the move played, and the lead asserted it
+   * was: "So they go slower, with …Bb7" on a board where they had just taken
+   * with …Nxf4.
+   *
+   * It is not a wording slip. The jobs under that lead are computed on this
+   * board, where the knight on f4 is still the STUDENT'S, while the rest of
+   * the turn speaks about the board after the capture, where the knight on f4
+   * is THEIRS. Both are true; said two sentences apart in the present tense
+   * they contradict each other, which is what the student hears (found through
+   * `humanVoice`'s square-repeat mark on lesson:colle800 ply 37,
+   * `r1b1r1k1/5ppp/pq2p1n1/1p1p2B1/3p1N2/2P3Q1/PP3PPP/R3R1K1 b - - 1 19`).
+   *
+   * REQUIRED rather than optional so a surface cannot inherit a silent
+   * default: the one thing that tells a road not taken from the road taken is
+   * the move played, and only the caller knows it.
+   */
+  playedSan: string | null;
 }
 
 const BAND_STEP: Record<ReturnType<typeof evalBand>, number> = { level: 0, slightly: 1, clearly: 2, decisive: 3 };
 
 function stepOf(cp: number): number { return Math.sign(cp) * BAND_STEP[evalBand(cp)]; }
+/** SAN without its decorations, so a check or a suffix never makes two moves
+ *  out of one (the same normaliser the rest of the coach uses). */
+const clean = (san: string): string => san.replace(/[+#!?]+$/, '');
 function boardOf(fen: string): Chess | null { try { return new Chess(fen); } catch { return null; } }
 function playUci(b: Chess, u: string): ReturnType<Chess['move']> | null {
   try { return b.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); } catch { return null; }
@@ -471,17 +496,36 @@ export function pictureVerdictOf(i: PictureVerdictIn): PictureConclusions | null
     const lift = rookLiftIn(i.fen, best.read.moves, mover) ? 'the rook lift' : null;
     const links = linksOf(i, mover, best.read.moves, but);
     const analysis: AnalysisLine[] = lines.map((l, k) => ({ rank: k + 1, depth: 0, evaluation: l.evaluation, mate: l.mate, moves: [...l.moves] }));
-    const intent = purposeFromLine(i.fen, best.san, analysis, mover === i.student ? 'student' : 'opponent');
+    // A ROAD NOT TAKEN MAY NOT NAME ITSELF AS PLAYED. The purpose computer
+    // words the move in the present ("They play …Bb7 first, so that …"), which
+    // is right for the move played and an assertion for one that was not; the
+    // hold (`namesStudentMoves` false → `holdPlayed`) says the purpose without
+    // claiming the move.
+    // `typeof` rather than `!== null`: the field is REQUIRED in the type, so a
+    // production caller always answers, but a hand-built context in a test can
+    // omit it — and `clean(undefined)` threw, which `safe()` turned into a
+    // silent null for the whole lane (7 of its own tests went red that way).
+    const notTakenYet = typeof i.playedSan === 'string' && clean(i.playedSan) !== clean(best.san);
+    const intent = purposeFromLine(i.fen, best.san, analysis, mover === i.student ? 'student' : 'opponent', !notTakenYet);
     const san = named(mover, best.san);
     const mine = mover === i.student;
     const stem = stemKeyOf(`${i.fen}|picture-plan`);
+    // A ROAD NOT TAKEN IS NOT THEIR MOVE. Where a move has been played on this
+    // board and the plan's move is a different one, the plan is what they
+    // COULD have done, and the lead has to say so — otherwise the sentences
+    // under it, computed on this board, read as if they followed the move
+    // played.
     const lead = lift
       ? (boardPlan && boardPlan.starts > 0
-        ? `So the slower way: ${san} first, then ${lift}.`
-        : `So the slower way: ${lift}, starting with ${san}.`)
+        ? notTakenYet ? `The slower way was ${san} first, then ${lift}.` : `So the slower way: ${san} first, then ${lift}.`
+        : notTakenYet ? `The slower way was ${lift}, starting with ${san}.` : `So the slower way: ${lift}, starting with ${san}.`)
       : mine
-        ? rotateStem([`So first ${san}.`, `So the quiet ${san} instead.`], stem)
-        : rotateStem([`So their move is the quiet ${san}.`, `So they go slower, with ${san}.`], stem);
+        ? notTakenYet
+          ? rotateStem([`The quieter way was ${san}.`, `${san} first was the slower way.`], stem)
+          : rotateStem([`So first ${san}.`, `So the quiet ${san} instead.`], stem)
+        : notTakenYet
+          ? rotateStem([`Their quieter way was ${san}.`, `They could have gone slower, with ${san}.`], stem)
+          : rotateStem([`So their move is the quiet ${san}.`, `So they go slower, with ${san}.`], stem);
     const jobs = [...links.map((l) => l.text), ...(intent ? [intent.text] : [])];
     const squares = [...new Set([bestUci.slice(0, 2), bestUci.slice(2, 4), ...links.flatMap((l) => [l.at, l.square]), ...(boardPlan?.squares ?? [])])];
     plan = { san, uci: bestUci, plan: boardPlan, named: lift, links, jobs, text: [lead, ...jobs].join(' '), squares };

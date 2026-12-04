@@ -350,7 +350,9 @@ export async function boardReadFacts(i: BoardReadInput): Promise<BoardFactSet> {
     // Danya's order with what they rest on: the verdict carries the tries it
     // names (`tries`, each refutation its "but"), the plan the line it plays
     // (`line`, what its "because" and its details are read against).
-    const picture = { fen: i.fen, student: i.studentColor, rating: i.rating, reads: tempting, considered, refuted: { tempting: refuted, standing }, lines: i.before };
+    // `playedSan: null` — a READ of the board in front of the student, so the
+    // plan is the move to make, never a road not taken.
+    const picture = { fen: i.fen, student: i.studentColor, rating: i.rating, reads: tempting, considered, refuted: { tempting: refuted, standing }, lines: i.before, playedSan: null };
     const conc = pictureConclusionsOf(picture);
     // The verdict with its reason: a standing that already gave the band and
     // the board's reason leads, and the verdict goes on from it ("You're

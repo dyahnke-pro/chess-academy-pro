@@ -8,6 +8,7 @@
 //    matter … 36.Rxa5? Rxh5 … the first order of business is to make sure
 //    that the h5 pawn is safe": 36.Bf7.
 import { describe, it, expect } from 'vitest';
+import { Chess } from 'chess.js';
 import { pictureVerdictOf, type PictureVerdictIn } from './pictureVerdict';
 import { consideredTries } from './tryCandidates';
 import { temptingOnBoard, standingRefutations, type WeighRead } from './weighedMoves';
@@ -29,7 +30,9 @@ function build(b: Board, keep?: (uci: string) => boolean): PictureVerdictIn {
   const reads = b.reads.map(read).filter((r, i) => i === 0 || !keep || keep(r.moves[0]));
   const considered = consideredTries(b.fen);
   return {
-    fen: b.fen, student, rating: 1800, reads, considered,
+    // `playedSan: null` by default — these fixtures are board reads. The
+    // road-not-taken block below overrides it per case.
+    fen: b.fen, student, rating: 1800, reads, considered, playedSan: null,
     tempting: temptingOnBoard({ fen: b.fen, student, rating: 1800, reads, priorMove: null, considered }),
     standing: standingRefutations({ fen: b.fen, student, rating: 1800, reads, considered }),
     lines: b.top.map(read),
@@ -80,7 +83,7 @@ describe('pictureVerdict — the verdict read after the tries', { timeout: 60_00
       { evaluation: 950, mate: null, moves: ['d1d5', 'e8e7', 'e1e2'] },
       { evaluation: 0, mate: null, moves: ['e1e2', 'd5f4', 'e2e3'] },
     ];
-    const c = pictureVerdictOf({ fen, student: 'w', rating: 1800, reads, considered: consideredTries(fen), tempting: [], standing: [] });
+    const c = pictureVerdictOf({ fen, student: 'w', rating: 1800, reads, considered: consideredTries(fen), tempting: [], standing: [], playedSan: null });
     expect(c?.verdict.kind).toBe('works-now');
     expect(c?.verdict.works?.name).toBe('Qxd5');
     expect(c?.plan).toBeNull();
@@ -89,7 +92,7 @@ describe('pictureVerdict — the verdict read after the tries', { timeout: 60_00
   it('NEGATIVE: a forced mate is the story — no conclusions', () => {
     const fen = '6k1/5ppp/8/8/8/8/8/R5K1 w - - 0 1';
     const reads: WeighRead[] = [{ evaluation: 100000, mate: 1, moves: ['a1a8'] }, { evaluation: 0, mate: null, moves: ['g1f2', 'g8f8'] }];
-    expect(pictureVerdictOf({ fen, student: 'w', rating: 1800, reads, considered: null, tempting: [], standing: [] })).toBeNull();
+    expect(pictureVerdictOf({ fen, student: 'w', rating: 1800, reads, considered: null, tempting: [], standing: [], playedSan: null })).toBeNull();
   });
 });
 
@@ -128,7 +131,10 @@ describe('picturePlan — the try that survives, with the computed link', { time
 describe('the registry and the record', { timeout: 60_000 }, () => {
   const ctx = (b: Board): PictureCtx => {
     const i = input(b);
-    return { fen: i.fen, student: i.student, rating: 1800, reads: i.reads, considered: i.considered, refuted: { tempting: i.tempting, standing: i.standing }, lines: null };
+    // `playedSan: null` — these read the board itself, with nothing played on
+    // it, so the plan is the board's own advice (see the road-not-taken block
+    // below for the other case).
+    return { fen: i.fen, student: i.student, rating: 1800, reads: i.reads, considered: i.considered, refuted: { tempting: i.tempting, standing: i.standing }, lines: null, playedSan: null };
   };
   it('pictureVerdict and picturePlan read as facts, with the skill the record files', () => {
     const v = readBoard('pictureVerdict', ctx(SEVENTH));
@@ -140,7 +146,7 @@ describe('the registry and the record', { timeout: 60_000 }, () => {
 
   it('NEGATIVE: a plain band is the standing\'s to say — no verdict fact', () => {
     const i = input(ROOKLIFT, (u) => u === 'e6c7');
-    expect(readBoard('pictureVerdict', { fen: i.fen, student: i.student, rating: 1800, reads: i.reads, considered: i.considered, refuted: null, lines: null })).toBeNull();
+    expect(readBoard('pictureVerdict', { fen: i.fen, student: i.student, rating: 1800, reads: i.reads, considered: i.considered, refuted: null, lines: null, playedSan: null })).toBeNull();
   });
 
   it('both ways: the survivor holds the question, a failed try at a cost misses it, another move answers nothing', () => {
@@ -149,5 +155,67 @@ describe('the registry and the record', { timeout: 60_000 }, () => {
     expect(tag('c4f7', 0)).toContain('overvalued-attack');
     expect(tag('a7a5', 263)).toContain('overvalued-attack');
     expect(tag('c4d5', 40)).not.toContain('overvalued-attack');
+  });
+});
+
+// ── A ROAD NOT TAKEN IS NOT THE MOVE PLAYED (2026-12-04) ──
+// The picture reads ONE board, so the plan it finds is that board's best move.
+// On a turn about a move already played — which is every Review and lesson
+// turn, where the picture is read on the board BEFORE the move — that is
+// usually NOT the move played, and the lead asserted it was.
+//
+// It is not a wording slip. On lesson:colle800 ply 37
+// (r1b1r1k1/5ppp/pq2p1n1/1p1p2B1/3p1N2/2P3Q1/PP3PPP/R3R1K1 b - - 1 19) Black
+// had just taken with …Nxf4, and the turn said "So they go slower, with …Bb7.
+// They play …Bb7 first, so that …e5 can hit your knight on f4." Both halves
+// are computed on the board BEFORE the capture, where the knight on f4 is
+// still the STUDENT'S — two sentences after the same turn says "their knight
+// on f4" about the board after it. Each true on its own board; said together
+// in the present tense they contradict each other, and that is what the
+// student hears.
+describe('a road not taken is not the move played', () => {
+  const other = (fen: string, notUci: string): string => {
+    const c = new Chess(fen);
+    const m = c.moves({ verbose: true }).find((x) => `${x.from}${x.to}` !== notUci);
+    if (!m) throw new Error('no other move');
+    return m.san;
+  };
+
+  it('says the plan as the board\'s own advice when nothing was played on it', () => {
+    const c = pictureVerdictOf({ ...input(ROOKLIFT), playedSan: null });
+    expect(c?.plan, 'the rook-lift board has a plan').toBeTruthy();
+    expect(c!.plan!.text).toMatch(/^So the slower way:/);
+  });
+
+  it('says the plan as a road not taken when a different move was played', () => {
+    const i = input(ROOKLIFT);
+    const played = other(ROOKLIFT.fen, i.reads[0].moves[0]);
+    const c = pictureVerdictOf({ ...i, playedSan: played });
+    expect(c?.plan).toBeTruthy();
+    const text = c!.plan!.text;
+    // Past, and never "So the slower way" — which reads as the move played.
+    expect(text).toMatch(/^The slower way was/);
+    expect(text).not.toMatch(/^So /);
+  });
+
+  it('still says it plainly when the move played IS the plan', () => {
+    const i = input(ROOKLIFT);
+    const best = new Chess(ROOKLIFT.fen).move({ from: i.reads[0].moves[0].slice(0, 2), to: i.reads[0].moves[0].slice(2, 4) }).san;
+    const c = pictureVerdictOf({ ...i, playedSan: best });
+    expect(c?.plan).toBeTruthy();
+    expect(c!.plan!.text).toMatch(/^So the slower way:/);
+  });
+
+  /** AND THE SENTENCES UNDER THE LEAD CLAIM NO MOVE EITHER. The purpose
+   *  computer words a move in the present ("They play …Bb7 first, so that …"),
+   *  so under a road-not-taken lead it asserted the move a second time. With
+   *  `notPlayed` the point survives and the move is not claimed. */
+  it('says the point under it without claiming the move', () => {
+    const i = input(ROOKLIFT);
+    const played = other(ROOKLIFT.fen, i.reads[0].moves[0]);
+    const c = pictureVerdictOf({ ...i, playedSan: played });
+    const jobs = c!.plan!.jobs.join(' ');
+    // Nothing under the lead may say the side PLAYS or PLAYED the plan's move.
+    expect(jobs).not.toMatch(/\b(?:You|They) (?:play|played)\b/);
   });
 });

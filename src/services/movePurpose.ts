@@ -34,11 +34,14 @@ export function intentWithFallback(
    *  its piece, never by the move — LEARN NAMES NO MOVE UNASKED); review, chat
    *  and the Why button name both. */
   namesStudentMoves: boolean,
+  /** The move was NOT played on `fenBefore` — a road not taken. Its point is
+   *  said; the move is not claimed. */
+  notPlayed = false,
 ): MoveIntent | null {
   const holdPrepared = !namesStudentMoves;
   const holdPlayed = !namesStudentMoves;
-  return moveIntent(fenBefore, san, reads, seat, { ...DEFAULT_INTENT, book, holdPrepared, holdPlayed })
-    ?? moveIntent(fenBefore, san, reads, seat, { prepare: 'line', prevent: 'concrete', book, holdPrepared, holdPlayed });
+  return moveIntent(fenBefore, san, reads, seat, { ...DEFAULT_INTENT, book, holdPrepared, holdPlayed, notPlayed })
+    ?? moveIntent(fenBefore, san, reads, seat, { prepare: 'line', prevent: 'concrete', book, holdPrepared, holdPlayed, notPlayed });
 }
 
 const uciOf = (fen: string, san: string): string | null => {
@@ -53,10 +56,18 @@ export function purposeFromLine(
   san: string,
   lines: readonly AnalysisLine[],
   seat: 'student' | 'opponent',
+  /** REQUIRED: may it name this move as played? False for a move that was NOT
+   *  played — the purpose computer words a move in the present, which is an
+   *  assertion for a road not taken ("They play …Bb7 first, so that …" on a
+   *  board where they had just taken with …Nxf4). */
+  namesMoveAsPlayed = true,
 ): MoveIntent | null {
   const uci = uciOf(fenBefore, san);
   const own = uci ? lines.find((l) => l.moves?.[0] === uci) : undefined;
   if (!own || (own.moves?.length ?? 0) < 2) return null;
   const after: AnalysisLine[] = [{ ...own, rank: 1, moves: own.moves.slice(1) }];
-  return intentWithFallback(fenBefore, san, { before: lines, after, passBefore: [], passAfter: [] }, seat, false, true);
+  // `namesMoveAsPlayed` false: the move was not played, so the purpose is said
+  // without claiming it (`notPlayed`). `namesStudentMoves` stays true — it is a
+  // different question (may the STUDENT's moves be named at all).
+  return intentWithFallback(fenBefore, san, { before: lines, after, passBefore: [], passAfter: [] }, seat, false, true, !namesMoveAsPlayed);
 }

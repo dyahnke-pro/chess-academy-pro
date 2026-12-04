@@ -60,8 +60,8 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 ## Exports and every call site
 
 ### `describeStructure` (function) — 75 call sites
-- `src/services/boardComputers.ts:2003`
-- `src/services/boardComputers.ts:5892`
+- `src/services/boardComputers.ts:2010`
+- `src/services/boardComputers.ts:5899`
 - `src/services/boardStructure.test.ts:11`
 - `src/services/boardStructure.test.ts:27`
 - `src/services/boardStructure.test.ts:37`
@@ -156,7 +156,7 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `src/services/boardStructure.test.ts:96`
 - `src/services/boardStructure.test.ts:102`
 - `src/services/boardStructure.test.ts:109`
-- `src/services/groundedAnswer.ts:2876`
+- `src/services/groundedAnswer.ts:2877`
 - `src/services/minorMatchup.test.ts:49`
 - `src/services/pawnMajority.test.ts:37`
 - `src/services/planOfTheBoard.ts:534`

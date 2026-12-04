@@ -31,7 +31,7 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `flexibleMove` (function) — 13 call sites
-- `src/services/boardComputers.ts:4398`
+- `src/services/boardComputers.ts:4405`
 - `src/services/flexibleMove.test.ts:56`
 - `src/services/flexibleMove.test.ts:63`
 - `src/services/flexibleMove.test.ts:67`
@@ -46,7 +46,7 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `src/services/flexibleMove.test.ts:114`
 
 ### `flexibleMoveLine` (function) — 7 call sites
-- `src/services/boardComputers.ts:4402`
+- `src/services/boardComputers.ts:4409`
 - `src/services/flexibleMove.test.ts:58`
 - `src/services/flexibleMove.test.ts:76`
 - `src/services/flexibleMove.test.ts:81`
@@ -55,7 +55,7 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `src/services/flexibleMove.test.ts:99`
 
 ### `flexibleMoveSquares` (function) — 1 call site
-- `src/services/boardComputers.ts:4404`
+- `src/services/boardComputers.ts:4411`
 
 ### `FlexRanking` (interface) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_

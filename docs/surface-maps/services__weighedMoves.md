@@ -113,7 +113,7 @@
 
 ### `eyeRead` (function) — 2 call sites
 - `src/services/flexibleMove.ts:165`
-- `src/services/pictureVerdict.ts:243`
+- `src/services/pictureVerdict.ts:268`
 
 ### `weighedForWhatItDoes` (function) — 3 call sites
 - `src/services/tryCandidates.ts:144`
@@ -126,7 +126,7 @@
 - `scripts/board-read-dump.ts:89`
 - `src/services/benchReviewWalk.measure.test.ts:95`
 - `src/services/boardReadFacts.ts:263`
-- `src/services/boardReadFacts.ts:459`
+- `src/services/boardReadFacts.ts:461`
 - `src/services/gameAnalysisService.ts:1931`
 - `src/services/movePurposeEngine.tempting.test.ts:36`
 - `src/services/movePurposeEngine.ts:67`
@@ -155,7 +155,7 @@
 - `src/services/weighedMoves.test.ts:323`
 
 ### `temptingRefuted` (function) — 12 call sites
-- `src/services/boardComputers.ts:3681`
+- `src/services/boardComputers.ts:3688`
 - `src/services/gameAnalysisService.weighed.test.ts:43`
 - `src/services/promotionSaidOnce.test.ts:27`
 - `src/services/temptingOnBoard.test.ts:68`
@@ -187,21 +187,21 @@
 
 ### `bestOfReads` (function) — 7 call sites
 - `src/services/danyaTries.measure.test.ts:36`
-- `src/services/pictureVerdict.ts:428`
-- `src/services/pictureVerdict.ts:447`
+- `src/services/pictureVerdict.ts:453`
+- `src/services/pictureVerdict.ts:472`
 - `src/services/temptingOnBoard.test.ts:67`
 - `src/services/temptingOnBoard.test.ts:96`
 - `src/services/temptingOnBoard.test.ts:105`
 - `src/services/temptingOnBoard.test.ts:125`
 
 ### `temptingOnBoard` (function) — 25 call sites
-- `src/services/boardComputers.ts:380`
-- `src/services/boardComputers.ts:3703`
+- `src/services/boardComputers.ts:386`
+- `src/services/boardComputers.ts:3710`
 - `src/services/boardReadFacts.ts:288`
-- `src/services/boardReadFacts.ts:490`
+- `src/services/boardReadFacts.ts:492`
 - `src/services/danyaTries.measure.test.ts:39`
 - `src/services/movePurposeEngine.tempting.test.ts:38`
-- `src/services/pictureVerdict.test.ts:33`
+- `src/services/pictureVerdict.test.ts:34`
 - `src/services/playCommentary.ts:401`
 - `src/services/reasonTries.test.ts:69`
 - `src/services/temptingOnBoard.test.ts:31`
@@ -245,15 +245,15 @@
 - `src/services/weighedMoves.test.ts:336`
 
 ### `standingRefutations` (function) — 22 call sites
-- `src/services/boardComputers.ts:381`
-- `src/services/boardComputers.ts:3708`
+- `src/services/boardComputers.ts:387`
+- `src/services/boardComputers.ts:3715`
 - `src/services/boardReadFacts.engineFutures.test.ts:21`
 - `src/services/boardReadFacts.engineFutures.test.ts:24`
 - `src/services/boardReadFacts.ts:309`
 - `src/services/boardReadFacts.ts:320`
-- `src/services/boardReadFacts.ts:494`
+- `src/services/boardReadFacts.ts:496`
 - `src/services/danyaTries.measure.test.ts:40`
-- `src/services/pictureVerdict.test.ts:34`
+- `src/services/pictureVerdict.test.ts:35`
 - `src/services/reasonTries.test.ts:70`
 - `src/services/replyJob.test.ts:61`
 - `src/services/weighedMoves.danyaChoices.test.ts:39`
@@ -311,7 +311,7 @@
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `alsoGood` (function) — 6 call sites
-- `src/services/boardComputers.ts:3738`
+- `src/services/boardComputers.ts:3745`
 - `src/services/weighedMoves.test.ts:130`
 - `src/services/weighedMoves.test.ts:133`
 - `src/services/weighedMoves.test.ts:154`
@@ -328,7 +328,7 @@
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `squareChoice` (function) — 17 call sites
-- `src/services/boardComputers.ts:3760`
+- `src/services/boardComputers.ts:3767`
 - `src/services/weighedMoves.test.ts:162`
 - `src/services/weighedMoves.test.ts:167`
 - `src/services/weighedMoves.test.ts:174`

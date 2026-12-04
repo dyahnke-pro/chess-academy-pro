@@ -357,6 +357,12 @@ export interface PictureCtx {
   refuted: { tempting: readonly TemptingRefuted[]; standing: readonly StandingRefuted[] } | null;
   lines: readonly AnalysisLine[] | null;
   ledger?: PictureLedgerIn | null;
+  /** WHAT WAS PLAYED ON `fen`, REQUIRED (2026-12-04) — the SAN, or null on a
+   *  board read where nothing has been played yet. The picture reads ONE
+   *  board, so its plan is that board's best move; on a turn about a move
+   *  already played that is often a road NOT taken, and the lead used to
+   *  assert it was their move. See `PictureVerdictIn.playedSan`. */
+  playedSan: string | null;
 }
 
 /** The conclusions of one board from its context: the refuters run on the
@@ -380,7 +386,8 @@ function conclusionsRead(c: PictureCtx): PictureConclusions | null {
   const tempting = c.refuted?.tempting ?? temptingOnBoard({ fen: c.fen, student: c.student, rating: c.rating, reads: c.reads, priorMove: null, considered });
   const standing = c.refuted?.standing ?? standingRefutations({ fen: c.fen, student: c.student, rating: c.rating, reads: c.reads, considered });
   return pictureVerdictOf({ fen: c.fen, student: c.student, rating: c.rating, reads: c.reads, considered: c.considered, tempting, standing,
-    lines: c.lines ? c.lines.map((l) => ({ moves: l.moves, evaluation: l.evaluation, mate: l.mate ?? null })) : undefined, ledger: c.ledger ?? null });
+    lines: c.lines ? c.lines.map((l) => ({ moves: l.moves, evaluation: l.evaluation, mate: l.mate ?? null })) : undefined, ledger: c.ledger ?? null,
+    playedSan: c.playedSan });
 }
 
 /** Where a computer reaches a surface — the FILE that calls it — or why not. */

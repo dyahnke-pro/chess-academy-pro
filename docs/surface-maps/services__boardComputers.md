@@ -4,7 +4,7 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**8550 lines · 32 exports · 80 importers · 77 tests · 7 audits**
+**8557 lines · 32 exports · 80 importers · 77 tests · 7 audits**
 
 ## Locked rules that govern this surface
 
@@ -104,7 +104,7 @@
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `pictureConclusionsOf` (function) — 1 call site
-- `src/services/boardReadFacts.ts:354`
+- `src/services/boardReadFacts.ts:356`
 
 ### `principleKey` (function) — 2 call sites
 - `src/services/positionFacts.ts:567`
@@ -133,11 +133,11 @@
 - `src/services/positionFacts.ts:1030`
 
 ### `positionReadKind` (function) — 1 call site
-- `src/services/groundedAnswer.ts:1965`
+- `src/services/groundedAnswer.ts:1966`
 
 ### `minorityLever` (function) — 2 call sites
 - `src/services/boardComputers.chatReads.test.ts:32`
-- `src/services/groundedAnswer.ts:7022`
+- `src/services/groundedAnswer.ts:7023`
 
 ### `readKey` (function) — 73 call sites
 - `src/components/Coach/CoachTeachPage.tsx:9334`
@@ -165,7 +165,7 @@
 - `src/services/danyaBoards209.gates.test.ts:59`
 - `src/services/danyaBoards5.test.ts:20`
 - `src/services/learnBoardTeaching.ts:357`
-- `src/services/moveInsight.ts:1025`
+- `src/services/moveInsight.ts:1028`
 - `src/services/moveThoughtFacts.ts:574`
 - `src/services/moveThoughtFacts.ts:587`
 - `src/services/moveThoughtFacts.ts:983`
@@ -248,8 +248,8 @@
 ### `BoardFact` (type) — 4 call sites
 - `src/services/moveThoughtFacts.ts:1528`
 - `src/services/moveThoughtFacts.ts:1545`
-- `src/services/moveThoughtFacts.ts:1572`
-- `src/services/moveThoughtFacts.ts:1598`
+- `src/services/moveThoughtFacts.ts:1578`
+- `src/services/moveThoughtFacts.ts:1604`
 
 ### `readBoardAll` (function) — 449 call sites
 - `src/components/Coach/CoachTeachPage.tsx:9120`
@@ -280,15 +280,15 @@
 - `src/services/boardBundle.cache.test.ts:7`
 - `src/services/boardBundle.seat.test.ts:71`
 - `src/services/boardBundle.seat.test.ts:72`
-- `src/services/boardBundle.ts:651`
+- `src/services/boardBundle.ts:654`
 - `src/services/boardComputers.chatReads.test.ts:24`
 - `src/services/boardComputers.chatReads.test.ts:31`
 - `src/services/boardComputers.chatReads.test.ts:38`
 - `src/services/boardComputers.test.ts:74`
 - `src/services/boardComputers.test.ts:138`
 - `src/services/boardReadFacts.ts:220`
-- `src/services/boardReadFacts.ts:365`
-- `src/services/boardReadFacts.ts:370`
+- `src/services/boardReadFacts.ts:367`
+- `src/services/boardReadFacts.ts:372`
 - `src/services/breakTiming.test.ts:34`
 - `src/services/breakTiming.test.ts:35`
 - `src/services/castlingTakenAway.test.ts:30`
@@ -308,10 +308,10 @@
 - `src/services/endgameBoardReads.test.ts:51`
 - `src/services/endgameBoardReads.test.ts:116`
 - `src/services/engineComputers.ts:75`
-- `src/services/groundedAnswer.ts:1958`
-- `src/services/groundedAnswer.ts:1979`
-- `src/services/groundedAnswer.ts:7010`
-- `src/services/groundedAnswer.ts:7020`
+- `src/services/groundedAnswer.ts:1959`
+- `src/services/groundedAnswer.ts:1980`
+- `src/services/groundedAnswer.ts:7011`
+- `src/services/groundedAnswer.ts:7021`
 - `src/services/ifTheyPlay.test.ts:74`
 - `src/services/ifTheyPlay.test.ts:81`
 - `src/services/ifTheyPlay.test.ts:94`
@@ -561,10 +561,10 @@
 - `src/services/moveThoughtFacts.ts:1549`
 - `src/services/moveThoughtFacts.ts:1550`
 - `src/services/moveThoughtFacts.ts:1551`
-- `src/services/moveThoughtFacts.ts:1577`
-- `src/services/moveThoughtFacts.ts:1578`
-- `src/services/moveThoughtFacts.ts:1600`
-- `src/services/moveThoughtFacts.ts:1602`
+- `src/services/moveThoughtFacts.ts:1583`
+- `src/services/moveThoughtFacts.ts:1584`
+- `src/services/moveThoughtFacts.ts:1606`
+- `src/services/moveThoughtFacts.ts:1608`
 - `src/services/pictureLedger.test.ts:133`
 - `src/services/pictureLedger.test.ts:143`
 - `src/services/pictureLedger.test.ts:182`
@@ -699,8 +699,8 @@
 - `src/services/thinkAloud.ts:413`
 - `src/services/wonEnding.test.ts:97`
 - `src/services/wonEnding.test.ts:101`
-- `src/test/chatAnswersEveryComputer.test.ts:74`
-- `src/test/chatAnswersEveryComputer.test.ts:94`
+- `src/test/chatAnswersEveryComputer.test.ts:87`
+- `src/test/chatAnswersEveryComputer.test.ts:119`
 
 ### `readBoard` (function) — 356 call sites
 - `scripts/audit-campaign-tracks-prod.mjs:164`
@@ -851,11 +851,11 @@
 - `src/services/fortress.test.ts:80`
 - `src/services/gemCrushLines.computed.test.ts:117`
 - `src/services/groundedAnswer.ts:814`
-- `src/services/groundedAnswer.ts:1701`
-- `src/services/groundedAnswer.ts:1856`
-- `src/services/groundedAnswer.ts:1864`
-- `src/services/groundedAnswer.ts:1946`
-- `src/services/groundedAnswer.ts:2059`
+- `src/services/groundedAnswer.ts:1702`
+- `src/services/groundedAnswer.ts:1857`
+- `src/services/groundedAnswer.ts:1865`
+- `src/services/groundedAnswer.ts:1947`
+- `src/services/groundedAnswer.ts:2060`
 - `src/services/harmlessPin.test.ts:30`
 - `src/services/inBetweenMove.test.ts:19`
 - `src/services/intoTheirCamp.test.ts:125`
@@ -911,9 +911,9 @@
 - `src/services/minorMatchup.test.ts:134`
 - `src/services/minorMatchup.test.ts:137`
 - `src/services/moveInsight.ts:632`
-- `src/services/moveInsight.ts:1022`
-- `src/services/moveInsight.ts:1023`
-- `src/services/moveInsight.ts:1478`
+- `src/services/moveInsight.ts:1025`
+- `src/services/moveInsight.ts:1026`
+- `src/services/moveInsight.ts:1481`
 - `src/services/moveThoughtFacts.ts:1054`
 - `src/services/moveThoughtFacts.ts:1462`
 - `src/services/openingTheory.ts:75`
@@ -924,9 +924,9 @@
 - `src/services/pawnBreak.test.ts:91`
 - `src/services/pawnBreak.test.ts:100`
 - `src/services/pawnMajority.test.ts:86`
-- `src/services/pictureVerdict.test.ts:134`
-- `src/services/pictureVerdict.test.ts:136`
-- `src/services/pictureVerdict.test.ts:143`
+- `src/services/pictureVerdict.test.ts:135`
+- `src/services/pictureVerdict.test.ts:137`
+- `src/services/pictureVerdict.test.ts:144`
 - `src/services/positionFacts.ts:710`
 - `src/services/positionFacts.ts:743`
 - `src/services/positionFacts.ts:943`
@@ -1058,7 +1058,7 @@
 - `src/services/weighedMoves.test.ts:236`
 - `src/services/weighedMoves.test.ts:241`
 - `src/services/zugzwangRead.test.ts:73`
-- `src/test/oneCoachUnlocked.gate.test.ts:215`
+- `src/test/oneCoachUnlocked.gate.test.ts:251`
 
 ### `sayOnce` (function) — 3 call sites
 - `src/services/projectedLineVoice.ts:153`

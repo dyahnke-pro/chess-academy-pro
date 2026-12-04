@@ -1132,7 +1132,7 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
     // and the target, read off every fact above that is about that board,
     // with the engine's lines there. Each keeps the student move it names (a
     // plan is a move): the surface's door decides whether it may be said.
-    for (const { f, idea, weight } of pictureReads({ fenBefore: i.fenBefore, student, reads: pictureTriesOf(i.reads) })) {
+    for (const { f, idea, weight } of pictureReads({ fenBefore: i.fenBefore, student, reads: pictureTriesOf(i.reads), playedSan: i.san })) {
       facts.push({ ...f, source: 'picture', idea, weight });
     }
     const lines = (i.reads?.after ?? []).map((l) => ({ moves: l.moves, cp: l.mate == null ? l.evaluation : null, mate: l.mate ?? null }));
@@ -1569,10 +1569,16 @@ export function pictureTriesOf(reads: IntentReads | null): readonly WeighRead[] 
  *  and the try that survives them, through the one registry, from the mover's
  *  seat. Every surface reads it through the one fact set; the record files
  *  the same question (`moveInsight.planPosed`). */
-export function pictureReads(r: { fenBefore: string; student: Color; reads: readonly WeighRead[] | null }): Array<{ f: BoardFact<'pictureVerdict' | 'picturePlan'>; idea: IdeaKind; weight: number }> {
+export function pictureReads(r: { fenBefore: string; student: Color; reads: readonly WeighRead[] | null;
+  /** THE MOVE PLAYED on `fenBefore`, REQUIRED. The picture reads the board
+   *  BEFORE the move, so its plan is that board's best — which on this turn is
+   *  usually a road NOT taken, and the lead asserted it was the move played
+   *  ("So they go slower, with …Bb7" on a board where they had just taken with
+   *  …Nxf4). Null only where nothing was played. */
+  playedSan: string | null }): Array<{ f: BoardFact<'pictureVerdict' | 'picturePlan'>; idea: IdeaKind; weight: number }> {
   if (!r.reads) return [];
   const lines: AnalysisLine[] = r.reads.map((l, k) => ({ rank: k + 1, depth: 0, evaluation: l.evaluation, mate: l.mate, moves: [...l.moves] }));
-  const ctx = { fen: r.fenBefore, student: r.student, rating: DEFAULT_STUDENT_RATING, reads: r.reads, considered: consideredTries(r.fenBefore), refuted: null, lines };
+  const ctx = { fen: r.fenBefore, student: r.student, rating: DEFAULT_STUDENT_RATING, reads: r.reads, considered: consideredTries(r.fenBefore), refuted: null, lines, playedSan: r.playedSan };
   return [
     ...readBoardAll('pictureVerdict', ctx).map((f) => ({ f, idea: 'eval' as IdeaKind, weight: 58 })),
     ...readBoardAll('picturePlan', ctx).map((f) => ({ f, idea: 'plan' as IdeaKind, weight: 60 })),

@@ -1676,7 +1676,8 @@ export function assemblePositionAssessment(opts: {
   const picture = ((): BoardContexts['pictureVerdict'] | null => {
     if (!opts.fen || !opts.tempting) return null;
     try { if (new Chess(opts.fen).turn() !== sc) return null; } catch { return null; }
-    return { fen: opts.fen, student: sc, rating: opts.tempting.rating, reads: opts.tempting.reads, considered: consideredTries(opts.fen), refuted: null, lines: null };
+    // `playedSan: null` — chat reads the board as it stands.
+    return { fen: opts.fen, student: sc, rating: opts.tempting.rating, reads: opts.tempting.reads, considered: consideredTries(opts.fen), refuted: null, lines: null, playedSan: null };
   })();
 
   if (typeof studentMateIn === 'number' && studentMateIn !== 0) {

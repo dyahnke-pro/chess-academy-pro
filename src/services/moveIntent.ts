@@ -160,6 +160,20 @@ export interface IntentOptions {
    *  audit the same night: "Your f7 stops king to e8"). Set only through
    *  `intentWithFallback` and `decisiveReason`, where it is required. */
   holdPlayed?: boolean;
+  /**
+   * 🔴 THE MOVE WAS NOT PLAYED (2026-12-04). The purpose computer words a move
+   * in the present — "They play …Bb7 first, so that …e5 can hit your knight on
+   * f4" — which is right for the move played and an ASSERTION for a road not
+   * taken. `picturePlan` reads the board BEFORE the move, so its plan is that
+   * board's best, usually not what was played, and the sentence landed two
+   * away from "their knight on f4" about the board after the capture: both
+   * true, read together a contradiction.
+   *
+   * With this false the point survives and the move is not claimed ("That
+   * would get …e5 ready to hit your knight on f4"); whoever asked names the
+   * move in its own lead.
+   */
+  notPlayed?: boolean;
 }
 export const DEFAULT_INTENT: IntentOptions = { prepare: 'unlock', prevent: 'any+deny' };
 
@@ -537,7 +551,7 @@ export function moveIntent(
   // road already open (Danya NnQm). Otherwise the prepared move just comes.
   const done = prepares ? whatItDoes(fenAfter, prepares.uci, mover) : null;
   const does = done?.develops && prepares && !pathOf(prepares.uci).includes(playedFrom) ? { ...done, develops: undefined } : done;
-  const text = phrase(playedSan, prevents, prepares, seat, mover, fenAfter, does, why, threatDid, !!opts.holdPrepared, !!opts.holdPlayed);
+  const text = phrase(playedSan, prevents, prepares, seat, mover, fenAfter, does, why, threatDid, !!opts.holdPrepared, !!opts.holdPlayed, !!opts.notPlayed);
   // Nothing worth saying (a held move with no point): no intent at all.
   if (!text) return null;
   return { prevents, prepares, text, squares, about: seat };
@@ -591,9 +605,24 @@ function phrase(
   holdPrepared = false,
   /** The student's played move is "your move", not named. */
   holdPlayed = false,
+  /** The move was NOT played: say the point, claim no move. */
+  notPlayed = false,
 ): string {
   const dot = (s: string, side: 'w' | 'b'): string => (side === 'b' ? `…${s}` : s);
   const opp: 'w' | 'b' = mover === 'w' ? 'b' : 'w';
+  // A ROAD NOT TAKEN SAYS ITS POINT AND CLAIMS NO MOVE. Seat-neutral on
+  // purpose: the caller's lead already says whose move it would have been
+  // ("They could have gone slower, with …Bb7"), so naming it again here is
+  // both a repeat and, in the present tense, false.
+  if (notPlayed) {
+    const prepName = prepares ? dot(prepares.san, mover) : '';
+    if (does?.castle) return 'That would clear the way to castle.';
+    if (does?.develops) return `That would free the ${does.develops.piece} on ${does.develops.from} to come out${prepName ? ` with ${prepName}` : ''}.`;
+    if (does && prepName) return `That would get ${prepName} ready to ${does.verb}.`;
+    if (prepares) return `That would prepare ${prepName}.`;
+    if (prevents) return `That would stop ${dot(prevents.san, opp)}.`;
+    return '';
+  }
   const played = dot(san, mover);
   // A castle is done, not played: "You play castle queenside first" (prod
   // 2026-10-20) reads as a garble.
