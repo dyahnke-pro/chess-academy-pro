@@ -17,6 +17,8 @@ import { isOutpost } from './outpost';
 import { findLoosePieces } from './loosePieces';
 import { computeBoardDelta } from './boardDelta';
 import { costStakes, piecePoints, type FactStakes } from './factStakes';
+import { renderFlexRanking } from './teachingSentence';
+import { mostFlexible } from './flexibleMove';
 import { moverCp } from './winChance';
 import { findPawnBreaks, findWeakPawns } from './positionReadingService';
 import { computeMustDefend, flipSideToMove } from './threatOut';
@@ -86,6 +88,20 @@ export function anyMoveFine(fen: string, lines: Lines): Read | null {
   // says which move it means.
   // The board fact alone: clock advice ("save your time", "keep your clock
   // for the hard decisions") is never said (David 2026-11-19).
+  // 🔴 WHEN SEVERAL MOVES ARE SOUND, SAY WHICH TO PREFER (the ranking block of
+  // WO-DANYA-BENCH-01, 2026-12-04). "Several are equally good" is true and
+  // teaches nothing: the student still has to pick one, and Danya always picks
+  // — "Nf3 is more flexible than the other Alapin move", "e6 is one tier
+  // behind d5 and Nf6". So the candidates are ranked on the option principle
+  // the app already owns (`flexibleMove`): which leaves its own minors the
+  // most good squares. A leader only when it is strictly ahead; moves that
+  // keep the same number open really are interchangeable, and then the honest
+  // line below still speaks.
+  const rank = mostFlexible(fen, sans);
+  if (rank) {
+    const said = renderFlexRanking(rank, sans.slice(0, 3), Number(fen.split(' ')[5] ?? 1));
+    return { idea: said.idea, claim: 'srr:any-move-fine', namesMove: true, text: said.text };
+  }
   return { idea: rot(fen, 'Your next move is not a big decision — several are about equally good.', 'A few moves do the same job here. It is not a critical moment.', 'Nothing hinges on your next move — several do the same job.'), claim: 'srr:any-move-fine', namesMove: true, text: `Several moves are equally good for your next move — ${sans[0]}, ${sans[1]} or ${sans[2]}. Not every move is a big decision.` };
 }
 

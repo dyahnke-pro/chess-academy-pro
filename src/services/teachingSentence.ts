@@ -20,6 +20,7 @@
  * Pure: chess.js only.
  */
 import { CAPTURE_VALUE } from './pieceValues';
+import type { FlexOption } from './flexibleMove';
 import { PIECE_NAMES } from '../types/tacticTypes';
 import { Chess, type Square } from 'chess.js';
 import { rotateStem } from '../utils/rotateStem';
@@ -1257,4 +1258,53 @@ export function patternNoun(motif: string | null | undefined): string | null {
 export function patternClause(motif: string | null | undefined): string {
   const noun = patternNoun(motif);
   return noun ? ` — ${noun}` : '';
+}
+
+// ── WHICH OF SEVERAL SOUND MOVES TO PREFER (phase 2 of WO-DANYA-BENCH-01,
+// 2026-12-04) ──
+// MEASURED: of the 305 places we say one of Danya's ideas without his point,
+// 77 (25%) are a RANKING — the board offers several sound moves and his
+// teaching is WHICH to prefer and why ("Nf3 is more flexible than the other
+// Alapin move", "e6 is one tier behind d5 and Nf6"). It is the single largest
+// block, and it needed no new computer: `flexibleMove` already counted the
+// good squares a move keeps open, and only ever compared ONE move against
+// doing nothing. `mostFlexible` compares the candidates against EACH OTHER.
+//
+// The sentence lives here and not in the read because the one-renderer rule
+// says so (G4.5 / `oneRenderer.gate`), and the rule earns it twice over here:
+// the two registers differ by Learn's locked "names no move unasked", which a
+// producer writing its own prose gets wrong — the first cut did, naming the
+// leader in the held form.
+/** The ranking as both registers: `text` names the moves (Review, chat — the
+ *  student asked, or the moment is past), `idea` carries the same point with
+ *  no candidate named, for Learn, where naming it would hand over the find. */
+export function renderFlexRanking(
+  r: { san: string; keeps: number; next: string; nextKeeps: number; only: readonly FlexOption[] },
+  sans: readonly string[],
+  /** The MOMENT, per `rotateStem`: the move number off the board, so a replay
+   *  of the same position hears the same coach. Never a counter or a clock. */
+  stem: number,
+): { text: string; idea: string } {
+  // The squares named are exactly the ones the leader keeps and the runner-up
+  // gives up, so the clause is the board's own difference and never a count
+  // dressed up as a reason.
+  const why = r.only.length > 0
+    ? `: after it you still have ${andList(r.only.map(flexOptionWords))}, which ${r.next} gives up`
+    : ' — it commits to the least';
+  return {
+    text: `${andList([...sans])} are all sound here, and ${r.san} keeps the most open${why}.`,
+    idea: rotateStem([
+      'Several moves are sound for your next move, but one of them keeps more open than the others.',
+      'Any of these is playable for your next move — one of them commits to less than the rest.',
+      'Nothing here is wrong, so the question for your next move is which one keeps the most open.',
+    ], stem),
+  };
+}
+
+/** One option the board keeps, in players' words. A minor's square is the
+ *  square; a break is the pawn move; a castling right is the side. */
+function flexOptionWords(o: FlexOption): string {
+  if (o.kind === 'square') return `${PIECE_NAMES[o.piece] ?? 'piece'} to ${o.to}`;
+  if (o.kind === 'break') return `the ${o.to} break`;
+  return o.side === 'k' ? 'castling short' : 'castling long';
 }

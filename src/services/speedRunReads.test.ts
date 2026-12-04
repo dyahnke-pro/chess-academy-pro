@@ -23,7 +23,19 @@ describe('his habits of thought, computed (each checked against the existing com
   });
   it('any move is fine: three moves inside an inaccuracy of each other', () => {
     const fen = 'r1bq1rk1/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 w - - 0 8';
-    expect(anyMoveFine(fen, [line(['c1g5'], 30), line(['b1c3'], 25), line(['c2c3'], 20)])?.text).toMatch(/Several moves are equally good/);
+    // 🔴 IT PICKS ONE NOW (ranking, WO-DANYA-BENCH-01 phase 2, 2026-12-04).
+    // It used to say "Several moves are equally good … Not every move is a big
+    // decision", which is true and left the student still having to choose;
+    // Danya always picks ("Nf3 is more flexible than the other Alapin move").
+    // The honest tie line below still speaks when the board does not separate
+    // them — see the `['b3','b4']` case in flexRanking.test.ts.
+    const ranked = anyMoveFine(fen, [line(['c1g5'], 30), line(['b1c3'], 25), line(['c2c3'], 20)])?.text ?? '';
+    expect(ranked).toMatch(/all sound here/);
+    expect(ranked).toMatch(/keeps the most open/);
+    // The reason is the board's own difference, not a count said as a reason —
+    // here a real one the square-only first cut was silent on: c3 supports the
+    // d4 break and Nc3 sits on the square the c-pawn needs for it.
+    expect(ranked).toMatch(/after it you still have the d4 break, which Nc3 gives up/);
     expect(anyMoveFine(fen, [line(['c1g5'], 120), line(['b1c3'], 25), line(['c2c3'], 20)])).toBeNull();
   });
   it('the ugly move that is correct: the engine doubles your own pawns', () => {
@@ -245,9 +257,14 @@ describe('his habits of thought, computed (each checked against the existing com
   });
   it('a move-naming read carries its idea, spoken where the move is held', () => {
     const r = anyMoveFine('r1bq1rk1/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 w - - 0 8', [line(['c1g5'], 30), line(['b1c3'], 25), line(['c2c3'], 20)]);
-    expect(r?.idea).toMatch(/big decision|not a critical moment|Nothing hinges/);
+    // The held form carries the RANKING now, not "it is not a big decision".
+    expect(r?.idea).toMatch(/keeps more open|commits to less|keeps the most open/);
     // It names WHICH move it means — it sits beside the verdict on the last one.
     expect(r?.idea).toMatch(/next move/);
+    // 🔒 AND IT STILL NAMES NO CANDIDATE. Learn's locked rule (LEARN NAMES NO
+    // MOVE UNASKED) governs the held form, so the ranking's point is said
+    // there with the move withheld — the student still has to find which one.
+    // The first cut of the ranking named the leader here and this caught it.
     expect(r?.idea).not.toMatch(/Bg5|Nc3|c3/);
     expect(anyMoveFine(fenAt('e4 e5'), [line(['g1f3'], 30), line(['b1c3'], 25), line(['f1c4'], 20)])).toBeNull();
   });

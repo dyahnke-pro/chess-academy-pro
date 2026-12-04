@@ -532,3 +532,88 @@ export function flexibleMoveSquares(f: FlexibleMove): string[] {
   for (const sq of f.choice) s.add(sq);
   return [...s];
 }
+
+/**
+ * WHICH OF SEVERAL SOUND MOVES KEEPS THE MOST OPEN — the option principle
+ * applied to a CHOICE rather than to a move already played
+ * (phase 2 of WO-DANYA-BENCH-01, the ranking block, 2026-12-04).
+ *
+ * 🔴 WHY. Measured over 305 ideas of Danya's that we say without his point,
+ * 77 (25%) are a RANKING: several moves are sound, and his teaching is which
+ * one to prefer and why — "Nf3 is more flexible than the other Alapin move",
+ * "e6 is a flexible move, one tier behind d5 and Nf6", "d5 serves no purpose
+ * against the Morra; Nf6 is the better answer". The app had the candidates and
+ * said they were interchangeable: `speedRunReads.anyMoveFine` spoke "Several
+ * moves are equally good for your next move — Bg5, Qe2+ or Qa4. Not every move
+ * is a big decision." True, and it teaches nothing a student can use, because
+ * the student still has to pick one.
+ *
+ * `flexibleMove` above already judges a PLAYED move against its rivals on
+ * exactly this criterion. This asks the same question before the move: of the
+ * candidates, which leaves its own minors the most good squares.
+ *
+ * THE OPTIONS ARE COUNTED FROM THE MOVER'S OWN SEAT. After a candidate is
+ * played the turn flips, so the count is taken on the board put back to the
+ * mover (`sideToMoveAs`) — a what-if, the same shape as the castling watch's.
+ *
+ * A LEADER ONLY WHEN IT IS REALLY AHEAD. The margin is required: moves that
+ * keep the same number of squares open ARE interchangeable on this criterion,
+ * and saying otherwise would invent a preference the board does not hold. Then
+ * the honest "several are equally good" line still stands.
+ */
+export interface FlexRanking {
+  /** The candidate that keeps the most open. */
+  san: string;
+  /** Good squares its own minors still have after it. */
+  keeps: number;
+  /** The best of the rest, and what it keeps — the comparison to speak. */
+  next: string;
+  nextKeeps: number;
+  /** What the leader keeps and the runner-up gives up — a minor's square, a
+   *  pawn break or a castling right, whichever the board separates them on.
+   *  🔴 THE FIRST CUT COMPARED SQUARES ONLY, so whenever the difference was a
+   *  break or a castling right the read fell back on "it commits to the least"
+   *  — thin, where the computer already held the nameable reason. Every kind
+   *  the option principle counts is a kind it can say. */
+  only: FlexOption[];
+}
+
+/** One clear option more than every rival: below this they are interchangeable. */
+const FLEX_RANK_MARGIN = 1;
+
+export function mostFlexible(fen: string, sans: readonly string[]): FlexRanking | null {
+  const b = boardOf(fen);
+  if (!b || sans.length < 2) return null;
+  const me = b.turn();
+  const scored: Array<{ san: string; keeps: number; opts: Map<string, FlexOption> }> = [];
+  for (const san of sans) {
+    const played = moveOn(fen, san);
+    if (!played) continue;
+    // ONLY QUIET MOVES ARE COMPARABLE ON OPTIONS KEPT — the same requirement
+    // `flexibleMove` makes above. A check or a capture commits by its nature
+    // and is chosen for what it wins, not for what it leaves open; ranking it
+    // on flexibility would answer a question nobody asked. It is also what
+    // made the first cut return nothing at all on a board whose candidates
+    // included a check: the what-if board that puts the turn back to the mover
+    // is illegal while their king stands in check, so one such candidate
+    // voided the whole ranking instead of stepping out of it.
+    if (played.captured || played.promotion || /[+#]/.test(played.san)) continue;
+    const after = sideToMoveAs(playedFen(fen, san), me);
+    if (!after) continue;
+    const opts = flexOptions(after);
+    scored.push({ san, keeps: opts.length, opts: new Map(opts.map((o) => [keyOf(o), o])) });
+  }
+  if (scored.length < 2) return null;
+  scored.sort((x, y) => y.keeps - x.keeps);
+  const [lead, next] = scored;
+  if (!next || lead.keeps - next.keeps < FLEX_RANK_MARGIN) return null;
+  return {
+    san: lead.san, keeps: lead.keeps, next: next.san, nextKeeps: next.keeps,
+    only: [...lead.opts].filter(([k]) => !next.opts.has(k)).map(([, o]) => o),
+  };
+}
+
+/** The board after `san`, or the board itself when the move will not play. */
+function playedFen(fen: string, san: string): string {
+  try { const c = new Chess(fen); c.move(san); return c.fen(); } catch { return fen; }
+}
