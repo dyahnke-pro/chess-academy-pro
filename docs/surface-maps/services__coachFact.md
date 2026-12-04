@@ -4,16 +4,16 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**741 lines · 16 exports · 55 importers · 24 tests · 0 audits**
+**742 lines · 16 exports · 55 importers · 24 tests · 0 audits**
 
 ## Locked rules that govern this surface
 
 - **❤️ THE HEART OF THE APP — the coach THINKS OUT LOUD FOR the student (David 2026-10-07: "THIS IS THE HEART AND SOUL OF THE APP! THIS IS THE BEHAVIOR THAT TEACHES. THIS IS WHAT ALL THE COMPUTERS ARE BUILT FOR! SO WE CAN THINK OUT LOUD FOR THE USER!")** (CLAUDE.md:31) — names `coachFact`
-- **🔒🔒 ONE COACH, HOW TO THINK INCLUDED — every computer answers for every surface (David 2026-11-17: "Make sure how to think gets these computers. It should because we have a unified coach structure. That is a non negotiable rule.")** (CLAUDE.md:421) — names `COMPUTER_CATALOG`
-- **G4.5.15 ONE DECIDING COMPUTER — `coachDecider.decide()` is the only door (David 2026-09-16: "I want one unified deciding computer. Merge them if possible").** (CLAUDE.md:1565) — names `coachFact`
-- **🔒🔒 THE WHY STANDARD — FOUR MEASURES, NOT ONE NUMBER (David 2026-10-14: "Do we need 90%?" → "I like both plans")** (CLAUDE.md:2862) — names `FACT_GROUP`
-- **🔒🔒 LEARN NAMES NO MOVE UNASKED — ITS WHY IS SAID, THE MOVE WAITS FOR THE ASK (David 2026-10-10: "I do not want the better move stated in learn free play unless the user asks for it" → "Unify"; carve-out 3 2026-10-20: the better move once it is past).** (CLAUDE.md:6015) — names `HeldForm`
-- **The standard post-deploy ritual** (CLAUDE.md:7094) — names `coachFact`
+- **🔒🔒 ONE COACH, HOW TO THINK INCLUDED — every computer answers for every surface (David 2026-11-17: "Make sure how to think gets these computers. It should because we have a unified coach structure. That is a non negotiable rule.")** (CLAUDE.md:423) — names `COMPUTER_CATALOG`
+- **G4.5.15 ONE DECIDING COMPUTER — `coachDecider.decide()` is the only door (David 2026-09-16: "I want one unified deciding computer. Merge them if possible").** (CLAUDE.md:1572) — names `coachFact`
+- **🔒🔒 THE WHY STANDARD — FOUR MEASURES, NOT ONE NUMBER (David 2026-10-14: "Do we need 90%?" → "I like both plans")** (CLAUDE.md:2873) — names `FACT_GROUP`
+- **🔒🔒 LEARN NAMES NO MOVE UNASKED — ITS WHY IS SAID, THE MOVE WAITS FOR THE ASK (David 2026-10-10: "I do not want the better move stated in learn free play unless the user asks for it" → "Unify"; carve-out 3 2026-10-20: the better move once it is past).** (CLAUDE.md:6026) — names `HeldForm`
+- **The standard post-deploy ritual** (CLAUDE.md:7105) — names `coachFact`
 
 ## Who calls in
 
@@ -118,34 +118,36 @@
 - `src/services/pictureVerdict.ts:180`
 - `src/services/pictureVerdict.ts:451`
 
-### `placeFact` (function) — 15 call sites
-- `src/services/boardComputers.ts:3312`
-- `src/services/boardComputers.ts:8267`
+### `placeFact` (function) — 16 call sites
+- `src/services/boardComputers.ts:3420`
+- `src/services/boardComputers.ts:8375`
 - `src/services/learnTurnDoor.ts:826`
-- `src/services/moveThoughtFacts.ts:1314`
-- `src/services/moveThoughtFacts.ts:1331`
+- `src/services/moveThoughtFacts.ts:347`
+- `src/services/moveThoughtFacts.ts:1485`
+- `src/services/moveThoughtFacts.ts:1502`
 - `src/services/openingStory.ts:422`
-- `src/services/positionFacts.ts:499`
+- `src/services/positionFacts.ts:500`
 - `src/services/reviewFacet.ts:101`
 - `src/services/reviewFacet.ts:129`
 - `src/services/reviewFacet.ts:141`
 - `src/services/teachingFact.ts:96`
-- `src/services/thoughtComposer.ts:186`
+- `src/services/thoughtComposer.ts:208`
 - `src/services/thoughtReads.ts:128`
 - `src/test/chatAnswersInFull.gate.test.ts:43`
 - `src/test/doorFact.ts:22`
 
-### `stakesOf` (function) — 14 call sites
-- `src/services/boardComputers.ts:3313`
-- `src/services/boardComputers.ts:8267`
+### `stakesOf` (function) — 15 call sites
+- `src/services/boardComputers.ts:3421`
+- `src/services/boardComputers.ts:8375`
 - `src/services/coachFact.test.ts:128`
 - `src/services/coachFact.test.ts:134`
 - `src/services/coachFact.test.ts:135`
 - `src/services/learnTurnDoor.ts:827`
-- `src/services/moveThoughtFacts.ts:1315`
-- `src/services/moveThoughtFacts.ts:1332`
+- `src/services/moveThoughtFacts.ts:350`
+- `src/services/moveThoughtFacts.ts:1486`
+- `src/services/moveThoughtFacts.ts:1503`
 - `src/services/openingStory.ts:423`
-- `src/services/positionFacts.ts:507`
+- `src/services/positionFacts.ts:508`
 - `src/services/reviewFacet.ts:112`
 - `src/services/teachingFact.ts:98`
 - `src/services/thoughtReads.ts:128`

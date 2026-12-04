@@ -8,8 +8,8 @@
 
 ## Locked rules that govern this surface
 
-- **The tools are COMPUTERS** (CLAUDE.md:403) — names `planRace`
-- **G4.5.3 NEVER HAND OUT AN INSTRUCTION YOU HAVE NOT TESTED — and two plans only RACE when they run the same kind of plan (found reading the code, 2026-09-17).** (CLAUDE.md:1671) — names `planRace`
+- **The tools are COMPUTERS** (CLAUDE.md:405) — names `planRace`
+- **G4.5.3 NEVER HAND OUT AN INSTRUCTION YOU HAVE NOT TESTED — and two plans only RACE when they run the same kind of plan (found reading the code, 2026-09-17).** (CLAUDE.md:1682) — names `planRace`
 
 ## Who calls in
 
@@ -35,20 +35,20 @@
 ## Exports and every call site
 
 ### `stepsToPromote` (function) — 1 call site
-- `src/services/nextPlans.ts:897`
+- `src/services/nextPlans.ts:928`
 
 ### `pushesToPromote` (function) — 5 call sites
-- `src/services/nextPlans.ts:646`
-- `src/services/nextPlans.ts:788`
+- `src/services/nextPlans.ts:677`
+- `src/services/nextPlans.ts:819`
 - `src/services/planRace.test.ts:63`
 - `src/services/planRace.test.ts:65`
 - `src/services/reviewTeachingPoints.ts:308`
 
 ### `kingCatchesPasser` (function) — 5 call sites
 - `src/services/nextPlans.ts:414`
-- `src/services/nextPlans.ts:791`
-- `src/services/nextPlans.ts:797`
-- `src/services/nextPlans.ts:979`
+- `src/services/nextPlans.ts:822`
+- `src/services/nextPlans.ts:828`
+- `src/services/nextPlans.ts:1010`
 - `src/services/reviewTeachingPoints.ts:294`
 
 ### `detectPlanRace` (function) — 28 call sites
@@ -59,8 +59,8 @@
 - `src/services/fileCollisionWorth.test.ts:19`
 - `src/services/fileCollisionWorth.test.ts:27`
 - `src/services/kingAttackReads.test.ts:188`
-- `src/services/nextPlans.ts:786`
-- `src/services/nextPlans.ts:1006`
+- `src/services/nextPlans.ts:817`
+- `src/services/nextPlans.ts:1037`
 - `src/services/planRace.test.ts:23`
 - `src/services/planRace.test.ts:28`
 - `src/services/planRace.test.ts:35`
@@ -82,15 +82,15 @@
 - `src/services/reviewTeachingPoints.ts:295`
 
 ### `planRaceClause` (function) — 22 call sites
-- `src/services/boardComputers.ts:5865`
+- `src/services/boardComputers.ts:5973`
 - `src/services/conceptEngine.ts:640`
 - `src/services/fileCollisionWorth.test.ts:21`
 - `src/services/fileCollisionWorth.test.ts:41`
 - `src/services/kingAttackReads.test.ts:194`
 - `src/services/nextPlans.structure.test.ts:73`
 - `src/services/nextPlans.structure.test.ts:81`
-- `src/services/nextPlans.ts:813`
-- `src/services/nextPlans.ts:1007`
+- `src/services/nextPlans.ts:844`
+- `src/services/nextPlans.ts:1038`
 - `src/services/planRace.test.ts:24`
 - `src/services/planRace.test.ts:39`
 - `src/services/planRace.test.ts:40`
@@ -106,13 +106,13 @@
 - `src/services/planRace.test.ts:159`
 
 ### `fileClaimed` (function) — 4 call sites
-- `src/services/boardComputers.ts:4913`
+- `src/services/boardComputers.ts:5021`
 - `src/services/planRace.test.ts:142`
 - `src/services/planRace.test.ts:149`
 - `src/services/planRace.test.ts:150`
 
 ### `planRaceProof` (function) — 2 call sites
-- `src/services/boardComputers.ts:5868`
+- `src/services/boardComputers.ts:5976`
 - `src/services/kingAttackReads.test.ts:195`
 
 ### `OPPOSITE_WINGS_CLAIM` (const) — 0 call sites
@@ -122,7 +122,7 @@
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `oppositeWingsRace` (function) — 9 call sites
-- `src/services/boardComputers.ts:5517`
+- `src/services/boardComputers.ts:5625`
 - `src/services/kingAttackReads.ts:736`
 - `src/services/openingStory.test.ts:119`
 - `src/services/planRace.test.ts:199`
@@ -142,12 +142,12 @@
 - `src/services/orderReads.ts:114`
 
 ### `pawnSquareTaken` (function) — 3 call sites
-- `src/services/boardComputers.ts:1924`
+- `src/services/boardComputers.ts:1929`
 - `src/services/orderComputers.test.ts:189`
 - `src/services/orderTeaching.ts:106`
 
 ### `pawnSquareRaceProof` (function) — 3 call sites
-- `src/services/boardComputers.ts:1925`
+- `src/services/boardComputers.ts:1930`
 - `src/services/orderReads.ts:116`
 - `src/services/orderTeaching.ts:108`
 
