@@ -8,17 +8,17 @@
 
 ## Locked rules that govern this surface
 
-- **🎯 § MISSIONS — CAMPAIGN TEACHES ONE HABIT PER PHASE (David 2026-10-21, WO-MISSIONS-01)** (CLAUDE.md:86) — names `Surface`
-- **🧭 BEFORE ANY COACH BUILD — read the two coach docs first (David 2026-09-08, LOCKED: "I want you referring to the file every time you start a new build").** (CLAUDE.md:778) — names `Surface`
-- **G7. Playwright audits MUST be INTERACTIVE. No exceptions.** (CLAUDE.md:1869) — names `Surface`
-- **STEP 12 — Add common-mistakes entries (pitfalls)** (CLAUDE.md:2648) — names `Surface`
-- **🔒🔒 EVERY SPOKEN CONCLUSION CARRIES ITS PROOF — the proof is the thinking out loud (David 2026-10-07: "Anything that gets proven is stated out loud?" → "Yes. I have a feeling it will backfire but I think a decent starting spot.")** (CLAUDE.md:2910) — names `Rendered`
-- **🧠 Operate at full depth (non-negotiable)** (CLAUDE.md:3008) — names `Surface`
-- **🔒 DON'T BREAK THESE — Learn build, locked 2026-05-08** (CLAUDE.md:3874) — names `Surface`
-- **🔒🔒 NARRATION IS SELECTED BY THE STUDENT'S COMPUTED NEED — the app standard (David 2026-09-15, LOCKED: "Make it algo based. Narrate where the data tells us the user needs narration/teaching." → "New app standard?" → yes).** (CLAUDE.md:4865) — names `Surface`
-- **🔒🔒 INSTRUCTIONAL CONTENT IS FIRST-CLASS — teach what they TEACH, not only what they PLAY (David 2026-07-02, LOCKED)** (CLAUDE.md:5525) — names `Surface`
-- **🔒🔒 LEARN SPEAKS ON A MOMENT, AND IS QUIET OTHERWISE (David 2026-11-18: "So learn narrations are needed only when the player makes an error of some kind … And it knows when not to say anything. Like a chess coach." → "Or it can be used to reenforce proper move behavior" → "It gets more quiet if you make all the right moves. But it speaks on errors").** (CLAUDE.md:5945) — names `Surface`
-- **Shared types / services** (CLAUDE.md:6199) — names `fenAfter`
+- **🎯 § MISSIONS — CAMPAIGN TEACHES ONE HABIT PER PHASE (David 2026-10-21, WO-MISSIONS-01)** (CLAUDE.md:114) — names `Surface`
+- **🧭 BEFORE ANY COACH BUILD — read the two coach docs first (David 2026-09-08, LOCKED: "I want you referring to the file every time you start a new build").** (CLAUDE.md:806) — names `Surface`
+- **G7. Playwright audits MUST be INTERACTIVE. No exceptions.** (CLAUDE.md:1897) — names `Surface`
+- **STEP 12 — Add common-mistakes entries (pitfalls)** (CLAUDE.md:2676) — names `Surface`
+- **🔒🔒 EVERY SPOKEN CONCLUSION CARRIES ITS PROOF — the proof is the thinking out loud (David 2026-10-07: "Anything that gets proven is stated out loud?" → "Yes. I have a feeling it will backfire but I think a decent starting spot.")** (CLAUDE.md:2938) — names `Rendered`
+- **🧠 Operate at full depth (non-negotiable)** (CLAUDE.md:3036) — names `Surface`
+- **🔒 DON'T BREAK THESE — Learn build, locked 2026-05-08** (CLAUDE.md:3902) — names `Surface`
+- **🔒🔒 NARRATION IS SELECTED BY THE STUDENT'S COMPUTED NEED — the app standard (David 2026-09-15, LOCKED: "Make it algo based. Narrate where the data tells us the user needs narration/teaching." → "New app standard?" → yes).** (CLAUDE.md:4893) — names `Surface`
+- **🔒🔒 INSTRUCTIONAL CONTENT IS FIRST-CLASS — teach what they TEACH, not only what they PLAY (David 2026-07-02, LOCKED)** (CLAUDE.md:5553) — names `Surface`
+- **🔒🔒 LEARN SPEAKS ON A MOMENT, AND IS QUIET OTHERWISE (David 2026-11-18: "So learn narrations are needed only when the player makes an error of some kind … And it knows when not to say anything. Like a chess coach." → "Or it can be used to reenforce proper move behavior" → "It gets more quiet if you make all the right moves. But it speaks on errors").** (CLAUDE.md:5973) — names `Surface`
+- **Shared types / services** (CLAUDE.md:6227) — names `fenAfter`
 
 ## Who calls in
 
@@ -320,11 +320,11 @@
 - `src/services/openingStory.ts:191`
 - `src/services/openingStory.ts:335`
 - `src/services/openingStory.ts:456`
-- `src/services/openingStory.ts:516`
-- `src/services/openingStory.ts:535`
-- `src/services/openingStory.ts:536`
-- `src/services/openingStory.ts:599`
-- `src/services/openingStory.ts:633`
+- `src/services/openingStory.ts:525`
+- `src/services/openingStory.ts:544`
+- `src/services/openingStory.ts:545`
+- `src/services/openingStory.ts:608`
+- `src/services/openingStory.ts:642`
 - `src/services/openingTheory.test.ts:23`
 - `src/services/openingTheory.test.ts:29`
 - `src/services/openingTheory.test.ts:30`
@@ -462,106 +462,106 @@
 - `src/missions/checks/wrongRookPawn.test.ts:251`
 - `src/missions/scorers/steer.test.ts:8`
 - `src/missions/scorers/steer.test.ts:15`
-- `src/services/boardComputers.ts:1627`
-- `src/services/boardComputers.ts:1674`
-- `src/services/boardComputers.ts:1841`
-- `src/services/boardComputers.ts:2206`
-- `src/services/boardComputers.ts:2459`
-- `src/services/boardComputers.ts:2504`
-- `src/services/boardComputers.ts:2581`
-- `src/services/boardComputers.ts:2622`
-- `src/services/boardComputers.ts:2651`
-- `src/services/boardComputers.ts:2679`
-- `src/services/boardComputers.ts:2742`
-- `src/services/boardComputers.ts:2840`
-- `src/services/boardComputers.ts:3148`
-- `src/services/boardComputers.ts:3367`
-- `src/services/boardComputers.ts:3472`
-- `src/services/boardComputers.ts:3492`
-- `src/services/boardComputers.ts:3509`
+- `src/services/boardComputers.ts:1628`
+- `src/services/boardComputers.ts:1675`
+- `src/services/boardComputers.ts:1842`
+- `src/services/boardComputers.ts:2207`
+- `src/services/boardComputers.ts:2460`
+- `src/services/boardComputers.ts:2505`
+- `src/services/boardComputers.ts:2582`
+- `src/services/boardComputers.ts:2623`
+- `src/services/boardComputers.ts:2652`
+- `src/services/boardComputers.ts:2680`
+- `src/services/boardComputers.ts:2743`
+- `src/services/boardComputers.ts:2841`
+- `src/services/boardComputers.ts:3180`
+- `src/services/boardComputers.ts:3399`
+- `src/services/boardComputers.ts:3504`
 - `src/services/boardComputers.ts:3524`
-- `src/services/boardComputers.ts:3771`
-- `src/services/boardComputers.ts:3788`
-- `src/services/boardComputers.ts:3810`
-- `src/services/boardComputers.ts:3971`
-- `src/services/boardComputers.ts:3994`
-- `src/services/boardComputers.ts:4018`
-- `src/services/boardComputers.ts:4057`
-- `src/services/boardComputers.ts:4079`
+- `src/services/boardComputers.ts:3541`
+- `src/services/boardComputers.ts:3556`
+- `src/services/boardComputers.ts:3803`
+- `src/services/boardComputers.ts:3820`
+- `src/services/boardComputers.ts:3842`
+- `src/services/boardComputers.ts:4003`
+- `src/services/boardComputers.ts:4026`
+- `src/services/boardComputers.ts:4050`
+- `src/services/boardComputers.ts:4089`
 - `src/services/boardComputers.ts:4111`
-- `src/services/boardComputers.ts:4142`
-- `src/services/boardComputers.ts:4160`
+- `src/services/boardComputers.ts:4143`
+- `src/services/boardComputers.ts:4174`
 - `src/services/boardComputers.ts:4192`
-- `src/services/boardComputers.ts:4220`
-- `src/services/boardComputers.ts:4308`
+- `src/services/boardComputers.ts:4224`
+- `src/services/boardComputers.ts:4252`
 - `src/services/boardComputers.ts:4340`
-- `src/services/boardComputers.ts:4364`
-- `src/services/boardComputers.ts:4387`
-- `src/services/boardComputers.ts:4407`
-- `src/services/boardComputers.ts:4432`
-- `src/services/boardComputers.ts:4461`
-- `src/services/boardComputers.ts:4486`
-- `src/services/boardComputers.ts:4512`
-- `src/services/boardComputers.ts:4534`
-- `src/services/boardComputers.ts:4947`
-- `src/services/boardComputers.ts:4970`
-- `src/services/boardComputers.ts:4989`
+- `src/services/boardComputers.ts:4372`
+- `src/services/boardComputers.ts:4396`
+- `src/services/boardComputers.ts:4419`
+- `src/services/boardComputers.ts:4439`
+- `src/services/boardComputers.ts:4464`
+- `src/services/boardComputers.ts:4493`
+- `src/services/boardComputers.ts:4518`
+- `src/services/boardComputers.ts:4544`
+- `src/services/boardComputers.ts:4566`
+- `src/services/boardComputers.ts:4979`
 - `src/services/boardComputers.ts:5002`
-- `src/services/boardComputers.ts:5018`
+- `src/services/boardComputers.ts:5021`
 - `src/services/boardComputers.ts:5034`
-- `src/services/boardComputers.ts:5057`
-- `src/services/boardComputers.ts:5069`
-- `src/services/boardComputers.ts:5082`
-- `src/services/boardComputers.ts:5097`
-- `src/services/boardComputers.ts:5107`
-- `src/services/boardComputers.ts:5124`
-- `src/services/boardComputers.ts:5140`
-- `src/services/boardComputers.ts:5161`
-- `src/services/boardComputers.ts:5182`
-- `src/services/boardComputers.ts:5198`
-- `src/services/boardComputers.ts:5210`
-- `src/services/boardComputers.ts:5232`
-- `src/services/boardComputers.ts:5256`
-- `src/services/boardComputers.ts:5380`
-- `src/services/boardComputers.ts:5443`
-- `src/services/boardComputers.ts:5601`
-- `src/services/boardComputers.ts:5678`
-- `src/services/boardComputers.ts:6002`
-- `src/services/boardComputers.ts:6144`
-- `src/services/boardComputers.ts:6163`
-- `src/services/boardComputers.ts:6182`
-- `src/services/boardComputers.ts:6233`
-- `src/services/boardComputers.ts:6379`
-- `src/services/boardComputers.ts:6413`
-- `src/services/boardComputers.ts:6495`
-- `src/services/boardComputers.ts:6605`
-- `src/services/boardComputers.ts:6662`
-- `src/services/boardComputers.ts:6739`
-- `src/services/boardComputers.ts:6761`
-- `src/services/boardComputers.ts:6781`
-- `src/services/boardComputers.ts:6877`
-- `src/services/boardComputers.ts:6901`
-- `src/services/boardComputers.ts:6926`
-- `src/services/boardComputers.ts:6980`
-- `src/services/boardComputers.ts:7001`
-- `src/services/boardComputers.ts:7022`
-- `src/services/boardComputers.ts:7040`
-- `src/services/boardComputers.ts:7063`
-- `src/services/boardComputers.ts:7087`
+- `src/services/boardComputers.ts:5050`
+- `src/services/boardComputers.ts:5066`
+- `src/services/boardComputers.ts:5089`
+- `src/services/boardComputers.ts:5101`
+- `src/services/boardComputers.ts:5114`
+- `src/services/boardComputers.ts:5129`
+- `src/services/boardComputers.ts:5139`
+- `src/services/boardComputers.ts:5156`
+- `src/services/boardComputers.ts:5172`
+- `src/services/boardComputers.ts:5193`
+- `src/services/boardComputers.ts:5214`
+- `src/services/boardComputers.ts:5230`
+- `src/services/boardComputers.ts:5242`
+- `src/services/boardComputers.ts:5264`
+- `src/services/boardComputers.ts:5288`
+- `src/services/boardComputers.ts:5412`
+- `src/services/boardComputers.ts:5475`
+- `src/services/boardComputers.ts:5633`
+- `src/services/boardComputers.ts:5722`
+- `src/services/boardComputers.ts:6055`
+- `src/services/boardComputers.ts:6197`
+- `src/services/boardComputers.ts:6216`
+- `src/services/boardComputers.ts:6235`
+- `src/services/boardComputers.ts:6286`
+- `src/services/boardComputers.ts:6432`
+- `src/services/boardComputers.ts:6466`
+- `src/services/boardComputers.ts:6548`
+- `src/services/boardComputers.ts:6658`
+- `src/services/boardComputers.ts:6715`
+- `src/services/boardComputers.ts:6792`
+- `src/services/boardComputers.ts:6814`
+- `src/services/boardComputers.ts:6834`
+- `src/services/boardComputers.ts:6930`
+- `src/services/boardComputers.ts:6954`
+- `src/services/boardComputers.ts:6979`
+- `src/services/boardComputers.ts:7033`
+- `src/services/boardComputers.ts:7054`
+- `src/services/boardComputers.ts:7075`
+- `src/services/boardComputers.ts:7093`
 - `src/services/boardComputers.ts:7116`
-- `src/services/boardComputers.ts:7142`
-- `src/services/boardComputers.ts:7158`
-- `src/services/boardComputers.ts:7175`
-- `src/services/boardComputers.ts:7193`
-- `src/services/boardComputers.ts:7216`
-- `src/services/boardComputers.ts:7240`
-- `src/services/boardComputers.ts:7268`
-- `src/services/boardComputers.ts:7286`
-- `src/services/boardComputers.ts:7468`
-- `src/services/boardComputers.ts:7490`
-- `src/services/boardComputers.ts:7510`
-- `src/services/boardComputers.ts:7530`
-- `src/services/boardComputers.ts:8110`
+- `src/services/boardComputers.ts:7140`
+- `src/services/boardComputers.ts:7169`
+- `src/services/boardComputers.ts:7195`
+- `src/services/boardComputers.ts:7211`
+- `src/services/boardComputers.ts:7228`
+- `src/services/boardComputers.ts:7246`
+- `src/services/boardComputers.ts:7269`
+- `src/services/boardComputers.ts:7293`
+- `src/services/boardComputers.ts:7321`
+- `src/services/boardComputers.ts:7339`
+- `src/services/boardComputers.ts:7521`
+- `src/services/boardComputers.ts:7543`
+- `src/services/boardComputers.ts:7563`
+- `src/services/boardComputers.ts:7583`
+- `src/services/boardComputers.ts:8163`
 - `src/services/boardReadFacts.ts:134`
 - `src/services/movePurposeEngine.tempting.test.ts:22`
 - `src/services/openingRoads.ts:39`
@@ -675,16 +675,16 @@
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `renderNewThreat` (function) — 1 call site
-- `src/services/boardComputers.ts:6251`
+- `src/services/boardComputers.ts:6304`
 
 ### `MustDefendData` (interface) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `renderMustDefendHit` (function) — 1 call site
-- `src/services/boardComputers.ts:3232`
+- `src/services/boardComputers.ts:3264`
 
 ### `renderMustDefend` (function) — 1 call site
-- `src/services/boardComputers.ts:3228`
+- `src/services/boardComputers.ts:3260`
 
 ### `ThreatAnswerData` (type) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
@@ -835,7 +835,7 @@
 - `src/services/reviewTeachingPoints.ts:150`
 
 ### `renderLineEnd` (function) — 5 call sites
-- `src/services/boardComputers.ts:7706`
+- `src/services/boardComputers.ts:7759`
 - `src/services/lineEnds.measure.test.ts:62`
 - `src/services/lineEnds.test.ts:39`
 - `src/services/lineEnds.test.ts:54`
@@ -853,19 +853,19 @@
 - `src/services/weighedMoves.ts:1294`
 
 ### `renderXray` (function) — 1 call site
-- `src/services/boardComputers.ts:2979`
+- `src/services/boardComputers.ts:2980`
 
 ### `renderKnightReroute` (function) — 1 call site
-- `src/services/boardComputers.ts:2983`
+- `src/services/boardComputers.ts:2984`
 
 ### `renderRookLift` (function) — 1 call site
-- `src/services/boardComputers.ts:2990`
+- `src/services/boardComputers.ts:2991`
 
 ### `renderFianchetto` (function) — 1 call site
-- `src/services/boardComputers.ts:2998`
+- `src/services/boardComputers.ts:2999`
 
 ### `renderBlockade` (function) — 1 call site
-- `src/services/boardComputers.ts:3002`
+- `src/services/boardComputers.ts:3003`
 
 ### `patternNoun` (function) — 12 call sites
 - `src/services/patternNoun.test.ts:11`
@@ -882,7 +882,7 @@
 - `src/services/patternNoun.test.ts:62`
 
 ### `patternClause` (function) — 6 call sites
-- `src/services/coachFeatureService.ts:4955`
+- `src/services/coachFeatureService.ts:4989`
 - `src/services/ifTheyPlay.ts:306`
 - `src/services/patternNoun.test.ts:33`
 - `src/services/patternNoun.test.ts:38`

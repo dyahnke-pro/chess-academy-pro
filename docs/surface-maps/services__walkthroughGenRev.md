@@ -8,9 +8,9 @@
 
 ## Locked rules that govern this surface
 
-- **G1. 3-INSTRUMENT post-deploy audit after EVERY build — NON-NEGOTIABLE (David 2026-05-28, locked).** (CLAUDE.md:959) — names `WALKTHROUGH_GEN_REV`
-- **🔒 WHICH NOTES THE KEPT SURFACES MAY SPEAK — split by anchoring (David 2026-08-26).** (CLAUDE.md:5127) — names `WALKTHROUGH_GEN_REV`
-- **The standard post-deploy ritual** (CLAUDE.md:7139) — names `WALKTHROUGH_GEN_REV`
+- **G1. 3-INSTRUMENT post-deploy audit after EVERY build — NON-NEGOTIABLE (David 2026-05-28, locked).** (CLAUDE.md:987) — names `WALKTHROUGH_GEN_REV`
+- **🔒 WHICH NOTES THE KEPT SURFACES MAY SPEAK — split by anchoring (David 2026-08-26).** (CLAUDE.md:5155) — names `WALKTHROUGH_GEN_REV`
+- **The standard post-deploy ritual** (CLAUDE.md:7167) — names `WALKTHROUGH_GEN_REV`
 
 ## Who calls in
 

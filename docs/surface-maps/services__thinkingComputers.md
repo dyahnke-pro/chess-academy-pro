@@ -8,7 +8,7 @@
 
 ## Locked rules that govern this surface
 
-- **🔒🔒 ONE COACH, HOW TO THINK INCLUDED — every computer answers for every surface (David 2026-11-17: "Make sure how to think gets these computers. It should because we have a unified coach structure. That is a non negotiable rule.")** (CLAUDE.md:422) — names `thinkingComputers`
+- **🔒🔒 ONE COACH, HOW TO THINK INCLUDED — every computer answers for every surface (David 2026-11-17: "Make sure how to think gets these computers. It should because we have a unified coach structure. That is a non negotiable rule.")** (CLAUDE.md:450) — names `thinkingComputers`
 
 ## Who calls in
 
@@ -24,7 +24,7 @@
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `thinkStepOf` (function) — 4 call sites
-- `src/services/moveThoughtFacts.ts:1353`
+- `src/services/moveThoughtFacts.ts:1379`
 - `src/services/thinkingComputers.gate.test.ts:29`
 - `src/services/thinkingComputers.gate.test.ts:62`
 - `src/test/oneCoachUnlocked.gate.test.ts:163`

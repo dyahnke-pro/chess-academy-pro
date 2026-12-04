@@ -8,7 +8,7 @@
 
 ## Locked rules that govern this surface
 
-- **G4.5 NO HARD CAPS ON WHAT THE COACH SAYS — a CAP never decides, the RANKING COMPUTER decides (David 2026-09-16: "I DONT WANT ANYTHING LIMITED!!! We cannot set hard caps!!!" → 2026-09-17, correcting this section: "G4.5 is not correct. If the ranking computer decides it's important for the user to hear, they hear it").** (CLAUDE.md:1459) — names `campHoles`, `findPieceQuality`, `findWeakSquares`, `holeTargets`
+- **G4.5 NO HARD CAPS ON WHAT THE COACH SAYS — a CAP never decides, the RANKING COMPUTER decides (David 2026-09-16: "I DONT WANT ANYTHING LIMITED!!! We cannot set hard caps!!!" → 2026-09-17, correcting this section: "G4.5 is not correct. If the ranking computer decides it's important for the user to hear, they hear it").** (CLAUDE.md:1487) — names `campHoles`, `findPieceQuality`, `findWeakSquares`, `holeTargets`
 
 ## Who calls in
 
@@ -255,7 +255,7 @@
 - `src/services/bookMoveWhy.ts:348`
 - `src/services/bookMoveWhy.ts:462`
 - `src/services/bookMoveWhy.ts:481`
-- `src/services/coachFeatureService.ts:3899`
+- `src/services/coachFeatureService.ts:3933`
 - `src/services/frozenTarget.ts:49`
 - `src/services/groundedAnswer.ts:7662`
 - `src/services/moveIntent.ts:489`
@@ -352,7 +352,7 @@
 
 ### `signedCaptureRead` (function) — 4 call sites
 - `src/components/Coach/CoachTeachPage.tsx:13014`
-- `src/services/boardComputers.ts:5543`
+- `src/services/boardComputers.ts:5575`
 - `src/services/principleAttribution.ts:359`
 - `src/services/principleAttribution.ts:862`
 
@@ -396,8 +396,8 @@
 - `src/services/blockade.ts:106`
 - `src/services/bluffDetector.ts:54`
 - `src/services/bluffDetector.ts:148`
-- `src/services/boardComputers.ts:5500`
-- `src/services/boardComputers.ts:7295`
+- `src/services/boardComputers.ts:5532`
+- `src/services/boardComputers.ts:7348`
 - `src/services/boardState.ts:42`
 - `src/services/bothSaved.ts:51`
 - `src/services/breakTiming.ts:93`
@@ -468,8 +468,8 @@
 - `src/services/moveStops.ts:173`
 - `src/services/moveStops.ts:205`
 - `src/services/moveTiming.ts:60`
-- `src/services/nextPlans.ts:57`
-- `src/services/nextPlans.ts:983`
+- `src/services/nextPlans.ts:58`
+- `src/services/nextPlans.ts:1015`
 - `src/services/notYetPlayed.ts:66`
 - `src/services/openingSlip.ts:126`
 - `src/services/opensCheck.ts:71`
@@ -583,7 +583,7 @@
 
 ### `signedLegalSeeFor` (function) — 42 call sites
 - `src/components/Coach/CoachTeachPage.tsx:932`
-- `src/services/boardComputers.ts:2282`
+- `src/services/boardComputers.ts:2283`
 - `src/services/computedMaterialTruth.corpus.test.ts:199`
 - `src/services/computedMaterialTruth.corpus.test.ts:203`
 - `src/services/computedMaterialTruth.corpus.test.ts:206`
@@ -626,7 +626,7 @@
 - `src/services/trappedPiece.ts:97`
 
 ### `takingTheAttackerAnswers` (function) — 9 call sites
-- `src/services/boardComputers.ts:3222`
+- `src/services/boardComputers.ts:3254`
 - `src/services/boardUrgency.ts:77`
 - `src/services/groundedAnswer.ts:688`
 - `src/services/learnBoardTeaching.ts:1269`
@@ -649,7 +649,7 @@
 - `src/services/tacticsDetector.ts:135`
 
 ### `seeSequence` (function) — 7 call sites
-- `src/services/boardComputers.ts:8461`
+- `src/services/boardComputers.ts:8514`
 - `src/services/exchangeIdeas.ts:194`
 - `src/services/exchangeIdeas.ts:616`
 - `src/services/groundedAnswer.ts:2428`
@@ -757,7 +757,7 @@
 - `src/services/danyaExploitability.test.ts:100`
 - `src/services/groundedAnswer.ts:7286`
 - `src/services/minorMatchup.ts:88`
-- `src/services/nextPlans.ts:127`
+- `src/services/nextPlans.ts:128`
 - `src/services/pieceActivity.ts:80`
 - `src/services/pieceQuality.rimAndPin.test.ts:6`
 - `src/services/pieceValueRead.ts:532`
@@ -803,8 +803,8 @@
 - `src/services/pawnJudgement.ts:410`
 
 ### `holesClaim` (function) — 3 call sites
-- `src/services/boardPlanFacts.ts:197`
-- `src/services/boardPlanFacts.ts:198`
+- `src/services/boardPlanFacts.ts:205`
+- `src/services/boardPlanFacts.ts:206`
 - `src/services/positionalRead.ts:648`
 
 ### `holeTargets` (function) — 8 call sites
@@ -818,7 +818,7 @@
 - `src/services/minorMatchup.ts:94`
 
 ### `findColorComplexWeakness` (function) — 10 call sites
-- `src/services/boardComputers.ts:5951`
+- `src/services/boardComputers.ts:6004`
 - `src/services/colorComplexUse.test.ts:10`
 - `src/services/colorComplexUse.test.ts:14`
 - `src/services/colorComplexUse.test.ts:18`
@@ -831,8 +831,8 @@
 
 ### `findMinorityAttack` (function) — 14 call sites
 - `src/services/boardComputers.chatReads.test.ts:30`
-- `src/services/boardComputers.ts:5922`
-- `src/services/boardComputers.ts:5928`
+- `src/services/boardComputers.ts:5975`
+- `src/services/boardComputers.ts:5981`
 - `src/services/computedTruth.fuzz.test.ts:174`
 - `src/services/learnWalkBlumenfeld.test.ts:120`
 - `src/services/minorityLeverCheck.test.ts:12`
@@ -846,14 +846,14 @@
 - `src/services/positionalTruth.corpus.test.ts:119`
 
 ### `pieceScope` (function) — 5 call sites
-- `src/services/nextPlans.ts:233`
-- `src/services/nextPlans.ts:237`
+- `src/services/nextPlans.ts:234`
+- `src/services/nextPlans.ts:238`
 - `src/services/pieceRoute.ts:109`
 - `src/services/pieceRoute.ts:110`
 - `src/services/tensionRelease.ts:151`
 
 ### `findXrays` (function) — 8 call sites
-- `src/services/boardComputers.ts:2977`
+- `src/services/boardComputers.ts:2978`
 - `src/services/danyaBehaviors.ts:824`
 - `src/services/danyaExploitability.test.ts:24`
 - `src/services/danyaExploitability.test.ts:29`
@@ -863,7 +863,7 @@
 - `src/services/positionReadingService.test.ts:806`
 
 ### `findKnightReroute` (function) — 8 call sites
-- `src/services/boardComputers.ts:2981`
+- `src/services/boardComputers.ts:2982`
 - `src/services/danyaBehaviors.ts:812`
 - `src/services/groundedAnswer.ts:7241`
 - `src/services/moveInsight.ts:354`
@@ -873,14 +873,14 @@
 - `src/services/replayFence.modern1690.test.ts:156`
 
 ### `findFianchetto` (function) — 5 call sites
-- `src/services/boardComputers.ts:2997`
+- `src/services/boardComputers.ts:2998`
 - `src/services/danyaBehaviors.ts:857`
 - `src/services/groundedAnswer.ts:7243`
 - `src/services/positionReadingService.test.ts:822`
 - `src/services/positionReadingService.test.ts:825`
 
 ### `findRookLift` (function) — 8 call sites
-- `src/services/boardComputers.ts:2988`
+- `src/services/boardComputers.ts:2989`
 - `src/services/danyaBehaviors.ts:843`
 - `src/services/groundedAnswer.ts:7242`
 - `src/services/intoTheirCamp.ts:232`
@@ -897,7 +897,7 @@
 - `src/services/blockade.ts:104`
 - `src/services/blockade.ts:105`
 - `src/services/blockade.ts:113`
-- `src/services/boardComputers.ts:2999`
+- `src/services/boardComputers.ts:3000`
 - `src/services/groundedAnswer.ts:2005`
 - `src/services/verdictWithReasons.ts:170`
 
@@ -912,7 +912,7 @@
 - `src/services/positionalTruth.corpus.test.ts:134`
 
 ### `structureTransfer` (function) — 7 call sites
-- `src/services/boardComputers.ts:5583`
+- `src/services/boardComputers.ts:5615`
 - `src/services/groundedAnswer.ts:7208`
 - `src/services/positionReadingService.test.ts:947`
 - `src/services/positionReadingService.test.ts:948`

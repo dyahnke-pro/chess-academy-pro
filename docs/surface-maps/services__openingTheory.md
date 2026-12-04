@@ -8,7 +8,7 @@
 
 ## Locked rules that govern this surface
 
-- **The standard post-deploy ritual** (CLAUDE.md:7090) — names `openingTheory`
+- **The standard post-deploy ritual** (CLAUDE.md:7118) — names `openingTheory`
 
 ## Who calls in
 
@@ -48,8 +48,8 @@
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `openingTheoryFacts` (function) — 12 call sites
-- `src/services/boardComputers.ts:2489`
-- `src/services/boardComputers.ts:2507`
+- `src/services/boardComputers.ts:2490`
+- `src/services/boardComputers.ts:2508`
 - `src/services/openingTheory.test.ts:17`
 - `src/services/openingTheory.test.ts:23`
 - `src/services/openingTheory.test.ts:29`

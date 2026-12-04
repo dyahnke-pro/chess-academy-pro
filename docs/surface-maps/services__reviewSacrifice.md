@@ -4,7 +4,7 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**219 lines · 5 exports · 10 importers · 3 tests · 0 audits**
+**246 lines · 7 exports · 12 importers · 4 tests · 0 audits**
 
 ## Locked rules that govern this surface
 
@@ -12,9 +12,11 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 
 ## Who calls in
 
+- `src/services/boardComputers.ts`
 - `src/services/coachFeatureService.ts`
 - `src/services/exchangeSacrifice.ts`
 - `src/services/kingCentreFFile.test.ts`
+- `src/services/kingCentreWhy.test.ts`
 - `src/services/nextPlans.ts`
 - `src/services/planChoice.ts`
 - `src/services/planStopped.ts`
@@ -28,10 +30,11 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 ### `SAC_COST_BAR_CP` (const) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
-### `sacrificeCompensation` (function) — 19 call sites
+### `sacrificeCompensation` (function) — 20 call sites
 - `src/data/patternRegistry.ts:133`
-- `src/services/coachFeatureService.ts:3822`
-- `src/services/reviewFullData.ts:1218`
+- `src/services/boardComputers.ts:1961`
+- `src/services/boardComputers.ts:4864`
+- `src/services/reviewFullData.ts:857`
 - `src/services/reviewSacrifice.test.ts:14`
 - `src/services/reviewSacrifice.test.ts:18`
 - `src/services/reviewSacrifice.test.ts:22`
@@ -49,25 +52,35 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `src/services/reviewSacrifice.test.ts:102`
 - `src/services/reviewWalk2065.test.ts:39`
 
-### `enemyKingStuckInCenter` (function) — 14 call sites
-- `src/services/coachFeatureService.ts:4071`
-- `src/services/coachFeatureService.ts:4097`
-- `src/services/coachFeatureService.ts:4121`
+### `enemyKingStuckInCenter` (function) — 15 call sites
+- `src/services/boardComputers.ts:2055`
+- `src/services/boardComputers.ts:4906`
+- `src/services/coachFeatureService.ts:4191`
+- `src/services/coachFeatureService.ts:4217`
 - `src/services/kingCentreFFile.test.ts:9`
 - `src/services/kingCentreFFile.test.ts:12`
-- `src/services/nextPlans.ts:358`
+- `src/services/kingCentreWhy.test.ts:42`
+- `src/services/kingCentreWhy.test.ts:46`
+- `src/services/nextPlans.ts:370`
 - `src/services/planChoice.ts:81`
 - `src/services/planStopped.ts:61`
 - `src/services/reviewConcepts.ts:221`
-- `src/services/reviewFullData.ts:1095`
-- `src/services/reviewFullData.ts:1774`
 - `src/services/reviewSacrifice.test.ts:114`
 - `src/services/reviewSacrifice.test.ts:124`
 - `src/services/reviewSacrifice.test.ts:128`
 
+### `KingCentreRead` (interface) — 0 call sites
+- _no call sites outside this file — unused, or reached only through a re-export_
+
+### `enemyKingCentreRead` (function) — 4 call sites
+- `src/services/boardComputers.ts:5683`
+- `src/services/kingCentreWhy.test.ts:31`
+- `src/services/kingCentreWhy.test.ts:45`
+- `src/services/kingCentreWhy.test.ts:72`
+
 ### `describeSacBreaksKingShield` (function) — 7 call sites
-- `src/services/coachFeatureService.ts:3853`
-- `src/services/reviewFullData.ts:1241`
+- `src/services/boardComputers.ts:2000`
+- `src/services/boardComputers.ts:4877`
 - `src/services/reviewSacrifice.test.ts:61`
 - `src/services/reviewSacrifice.test.ts:66`
 - `src/services/reviewSacrifice.test.ts:78`
@@ -80,6 +93,7 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 ## Tests
 
 - `src/services/kingCentreFFile.test.ts`
+- `src/services/kingCentreWhy.test.ts`
 - `src/services/reviewSacrifice.test.ts`
 - `src/services/reviewWalk2065.test.ts`
 

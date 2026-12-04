@@ -8,10 +8,10 @@
 
 ## Locked rules that govern this surface
 
-- **G4.5.1 THE COMPUTER CUTS AT NARRATION TIME — never a branch in code (David 2026-09-16: "we don't make a cut on the code side, the computer that ranks the narrations does. At narrations time. If the battery is more important than the pin, then the pin stays quiet and the battery wins").** (CLAUDE.md:1494) — names `reviewFacet`
-- **G4.5.15 ONE DECIDING COMPUTER — `coachDecider.decide()` is the only door (David 2026-09-16: "I want one unified deciding computer. Merge them if possible").** (CLAUDE.md:1585) — names `reviewFacet`
-- **🔒🔒 EVERYTHING IS ALGO-BASED AND TAILORS TO THE USER — supreme law for every decision the coach makes (David 2026-09-17: "we are ALL ALGO BASED! we teach based off of recorded mistakes. but if no information on player then i guess we should teach at their level" → "everything from now on is algo based so it tailors to the user. write that down").** (CLAUDE.md:4626) — names `reviewFacet`
-- **🔒 WHICH NOTES THE KEPT SURFACES MAY SPEAK — split by anchoring (David 2026-08-26).** (CLAUDE.md:5102) — names `reworded`
+- **G4.5.1 THE COMPUTER CUTS AT NARRATION TIME — never a branch in code (David 2026-09-16: "we don't make a cut on the code side, the computer that ranks the narrations does. At narrations time. If the battery is more important than the pin, then the pin stays quiet and the battery wins").** (CLAUDE.md:1522) — names `reviewFacet`
+- **G4.5.15 ONE DECIDING COMPUTER — `coachDecider.decide()` is the only door (David 2026-09-16: "I want one unified deciding computer. Merge them if possible").** (CLAUDE.md:1613) — names `reviewFacet`
+- **🔒🔒 EVERYTHING IS ALGO-BASED AND TAILORS TO THE USER — supreme law for every decision the coach makes (David 2026-09-17: "we are ALL ALGO BASED! we teach based off of recorded mistakes. but if no information on player then i guess we should teach at their level" → "everything from now on is algo based so it tailors to the user. write that down").** (CLAUDE.md:4654) — names `reviewFacet`
+- **🔒 WHICH NOTES THE KEPT SURFACES MAY SPEAK — split by anchoring (David 2026-08-26).** (CLAUDE.md:5130) — names `reworded`
 
 ## Who calls in
 
@@ -30,15 +30,15 @@
 
 ### `reviewFacet` (function) — 3 call sites
 - `src/services/coachFeatureService.reviewNoise.test.ts:28`
-- `src/services/coachFeatureService.ts:2326`
+- `src/services/coachFeatureService.ts:2335`
 - `src/services/reviewFullData.ts:319`
 
 ### `reworded` (function) — 5 call sites
-- `src/services/coachFeatureService.ts:2918`
-- `src/services/coachFeatureService.ts:3062`
-- `src/services/coachFeatureService.ts:3084`
-- `src/services/coachFeatureService.ts:3171`
-- `src/services/coachFeatureService.ts:3211`
+- `src/services/coachFeatureService.ts:2927`
+- `src/services/coachFeatureService.ts:3071`
+- `src/services/coachFeatureService.ts:3093`
+- `src/services/coachFeatureService.ts:3180`
+- `src/services/coachFeatureService.ts:3220`
 
 ### `asIncoming` (function) — 1 call site
 - `src/services/reviewFullData.ts:351`

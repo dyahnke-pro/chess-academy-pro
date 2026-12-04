@@ -4,15 +4,15 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**6878 lines · 35 exports · 79 importers · 97 tests · 4 audits**
+**6912 lines · 35 exports · 79 importers · 97 tests · 4 audits**
 
 ## Locked rules that govern this surface
 
-- **Why determinism** (CLAUDE.md:457) — names `coachFeatureService`
-- **🔒🔒 NARRATION IS SELECTED BY THE STUDENT'S COMPUTED NEED — the app standard (David 2026-09-15, LOCKED: "Make it algo based. Narrate where the data tells us the user needs narration/teaching." → "New app standard?" → yes).** (CLAUDE.md:4861) — names `coachFeatureService`
-- **🔒🔒 LEARN SPEAKS ON A MOMENT, AND IS QUIET OTHERWISE (David 2026-11-18: "So learn narrations are needed only when the player makes an error of some kind … And it knows when not to say anything. Like a chess coach." → "Or it can be used to reenforce proper move behavior" → "It gets more quiet if you make all the right moves. But it speaks on errors").** (CLAUDE.md:5947) — names `dropHeardInLearn`
-- **🔒🔒 LEARN NAMES NO MOVE UNASKED — ITS WHY IS SAID, THE MOVE WAITS FOR THE ASK (David 2026-10-10: "I do not want the better move stated in learn free play unless the user asks for it" → "Unify"; carve-out 3 2026-10-20: the better move once it is past).** (CLAUDE.md:5982) — names `coachFeatureService`
-- **The standard post-deploy ritual** (CLAUDE.md:7090) — names `coachFeatureService`
+- **Why determinism** (CLAUDE.md:485) — names `coachFeatureService`
+- **🔒🔒 NARRATION IS SELECTED BY THE STUDENT'S COMPUTED NEED — the app standard (David 2026-09-15, LOCKED: "Make it algo based. Narrate where the data tells us the user needs narration/teaching." → "New app standard?" → yes).** (CLAUDE.md:4889) — names `coachFeatureService`
+- **🔒🔒 LEARN SPEAKS ON A MOMENT, AND IS QUIET OTHERWISE (David 2026-11-18: "So learn narrations are needed only when the player makes an error of some kind … And it knows when not to say anything. Like a chess coach." → "Or it can be used to reenforce proper move behavior" → "It gets more quiet if you make all the right moves. But it speaks on errors").** (CLAUDE.md:5975) — names `dropHeardInLearn`
+- **🔒🔒 LEARN NAMES NO MOVE UNASKED — ITS WHY IS SAID, THE MOVE WAITS FOR THE ASK (David 2026-10-10: "I do not want the better move stated in learn free play unless the user asks for it" → "Unify"; carve-out 3 2026-10-20: the better move once it is past).** (CLAUDE.md:6010) — names `coachFeatureService`
+- **The standard post-deploy ritual** (CLAUDE.md:7118) — names `coachFeatureService`
 
 ## Who calls in
 
@@ -132,7 +132,7 @@
 - `src/services/coachFeatureService.test.ts:892`
 
 ### `segmentLitSquares` (function) — 1 call site
-- `src/test/marksSweep.gate.test.ts:211`
+- `src/test/marksSweep.gate.test.ts:238`
 
 ### `SegmentMarks` (interface) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
@@ -141,7 +141,7 @@
 - `src/components/Coach/CoachGameReview.tsx:2342`
 - `src/components/Coach/CoachGameReview.tsx:3132`
 - `src/services/coachFeatureService.segmentMarks.test.ts:19`
-- `src/test/marksSweep.gate.test.ts:206`
+- `src/test/marksSweep.gate.test.ts:233`
 
 ### `segmentNamedArrows` (function) — 2 call sites
 - `src/services/namedMoveArrows.test.ts:67`
@@ -257,7 +257,7 @@
 - `src/services/coachFeatureService.trade.test.ts:19`
 - `src/services/coachNoRecall.test.ts:47`
 - `src/services/coachNoRecall.test.ts:59`
-- `src/services/danyaBench.measure.test.ts:526`
+- `src/services/danyaBench.measure.test.ts:453`
 - `src/services/gradeGatesTeachingCost.test.ts:31`
 - `src/services/gradeGatesTeachingCost.test.ts:36`
 - `src/services/habitBothSeats.test.ts:29`
@@ -289,7 +289,7 @@
 - `src/services/reviewNeedGate.test.ts:80`
 - `src/services/reviewNeedGate.test.ts:81`
 - `src/services/reviewNeedGate.test.ts:88`
-- `src/services/reviewNeedGate.test.ts:94`
+- `src/services/reviewNeedGate.test.ts:103`
 - `src/services/reviewOneClaimOnce.test.ts:24`
 - `src/services/reviewOneClaimOnce.test.ts:40`
 - `src/services/reviewOneClaimOnce.test.ts:61`

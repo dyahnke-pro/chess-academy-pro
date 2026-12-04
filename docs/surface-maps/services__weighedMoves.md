@@ -8,8 +8,8 @@
 
 ## Locked rules that govern this surface
 
-- **🔒🔒 LEARN NAMES NO MOVE UNASKED — ITS WHY IS SAID, THE MOVE WAITS FOR THE ASK (David 2026-10-10: "I do not want the better move stated in learn free play unless the user asks for it" → "Unify"; carve-out 3 2026-10-20: the better move once it is past).** (CLAUDE.md:6049) — names `squareChoice`
-- **The standard post-deploy ritual** (CLAUDE.md:7104) — names `weighedMoves`
+- **🔒🔒 LEARN NAMES NO MOVE UNASKED — ITS WHY IS SAID, THE MOVE WAITS FOR THE ASK (David 2026-10-10: "I do not want the better move stated in learn free play unless the user asks for it" → "Unify"; carve-out 3 2026-10-20: the better move once it is past).** (CLAUDE.md:6077) — names `squareChoice`
+- **The standard post-deploy ritual** (CLAUDE.md:7132) — names `weighedMoves`
 
 ## Who calls in
 
@@ -155,7 +155,7 @@
 - `src/services/weighedMoves.test.ts:323`
 
 ### `temptingRefuted` (function) — 12 call sites
-- `src/services/boardComputers.ts:3688`
+- `src/services/boardComputers.ts:3720`
 - `src/services/gameAnalysisService.weighed.test.ts:43`
 - `src/services/promotionSaidOnce.test.ts:27`
 - `src/services/temptingOnBoard.test.ts:68`
@@ -196,12 +196,12 @@
 
 ### `temptingOnBoard` (function) — 25 call sites
 - `src/services/boardComputers.ts:386`
-- `src/services/boardComputers.ts:3710`
+- `src/services/boardComputers.ts:3742`
 - `src/services/boardReadFacts.ts:288`
 - `src/services/boardReadFacts.ts:492`
 - `src/services/danyaTries.measure.test.ts:39`
 - `src/services/movePurposeEngine.tempting.test.ts:38`
-- `src/services/pictureVerdict.test.ts:34`
+- `src/services/pictureVerdict.test.ts:36`
 - `src/services/playCommentary.ts:401`
 - `src/services/reasonTries.test.ts:69`
 - `src/services/temptingOnBoard.test.ts:31`
@@ -246,14 +246,14 @@
 
 ### `standingRefutations` (function) — 22 call sites
 - `src/services/boardComputers.ts:387`
-- `src/services/boardComputers.ts:3715`
+- `src/services/boardComputers.ts:3747`
 - `src/services/boardReadFacts.engineFutures.test.ts:21`
 - `src/services/boardReadFacts.engineFutures.test.ts:24`
 - `src/services/boardReadFacts.ts:309`
 - `src/services/boardReadFacts.ts:320`
 - `src/services/boardReadFacts.ts:496`
 - `src/services/danyaTries.measure.test.ts:40`
-- `src/services/pictureVerdict.test.ts:35`
+- `src/services/pictureVerdict.test.ts:37`
 - `src/services/reasonTries.test.ts:70`
 - `src/services/replyJob.test.ts:61`
 - `src/services/weighedMoves.danyaChoices.test.ts:39`
@@ -311,7 +311,7 @@
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `alsoGood` (function) — 6 call sites
-- `src/services/boardComputers.ts:3745`
+- `src/services/boardComputers.ts:3777`
 - `src/services/weighedMoves.test.ts:130`
 - `src/services/weighedMoves.test.ts:133`
 - `src/services/weighedMoves.test.ts:154`
@@ -328,7 +328,7 @@
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `squareChoice` (function) — 17 call sites
-- `src/services/boardComputers.ts:3767`
+- `src/services/boardComputers.ts:3799`
 - `src/services/weighedMoves.test.ts:162`
 - `src/services/weighedMoves.test.ts:167`
 - `src/services/weighedMoves.test.ts:174`

@@ -4,14 +4,14 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**1614 lines · 18 exports · 49 importers · 42 tests · 0 audits**
+**1640 lines · 18 exports · 53 importers · 46 tests · 0 audits**
 
 ## Locked rules that govern this surface
 
-- **🔒🔒 ONE COACH, HOW TO THINK INCLUDED — every computer answers for every surface (David 2026-11-17: "Make sure how to think gets these computers. It should because we have a unified coach structure. That is a non negotiable rule.")** (CLAUDE.md:430) — names `moveThoughtFacts`
-- **🔒🔒 INSTRUCTIONAL CONTENT IS FIRST-CLASS — teach what they TEACH, not only what they PLAY (David 2026-07-02, LOCKED)** (CLAUDE.md:5609) — names `moveThoughtFacts`
-- **🔒🔒 LEARN NAMES NO MOVE UNASKED — ITS WHY IS SAID, THE MOVE WAITS FOR THE ASK (David 2026-10-10: "I do not want the better move stated in learn free play unless the user asks for it" → "Unify"; carve-out 3 2026-10-20: the better move once it is past).** (CLAUDE.md:5978) — names `moveThoughtFacts`
-- **The standard post-deploy ritual** (CLAUDE.md:7106) — names `moveThoughtFacts`
+- **🔒🔒 ONE COACH, HOW TO THINK INCLUDED — every computer answers for every surface (David 2026-11-17: "Make sure how to think gets these computers. It should because we have a unified coach structure. That is a non negotiable rule.")** (CLAUDE.md:458) — names `moveThoughtFacts`
+- **🔒🔒 INSTRUCTIONAL CONTENT IS FIRST-CLASS — teach what they TEACH, not only what they PLAY (David 2026-07-02, LOCKED)** (CLAUDE.md:5637) — names `moveThoughtFacts`
+- **🔒🔒 LEARN NAMES NO MOVE UNASKED — ITS WHY IS SAID, THE MOVE WAITS FOR THE ASK (David 2026-10-10: "I do not want the better move stated in learn free play unless the user asks for it" → "Unify"; carve-out 3 2026-10-20: the better move once it is past).** (CLAUDE.md:6006) — names `moveThoughtFacts`
+- **The standard post-deploy ritual** (CLAUDE.md:7134) — names `moveThoughtFacts`
 
 ## Who calls in
 
@@ -23,10 +23,12 @@
 - `src/services/bothSaved.test.ts`
 - `src/services/coachFact.test.ts`
 - `src/services/coachFeatureService.ts`
+- `src/services/criticalMomentOneReader.test.ts`
 - `src/services/danyaBench.measure.test.ts`
 - `src/services/decisionStakes.test.ts`
 - `src/services/defenceComputersChat.test.ts`
 - `src/services/desperado.test.ts`
+- `src/services/developSaidOnce.test.ts`
 - `src/services/exchangeNotFinished.test.ts`
 - `src/services/flexibleMove.test.ts`
 - `src/services/gamesCourse.ts`
@@ -47,6 +49,7 @@
 - `src/services/pawnsS4.wired.test.ts`
 - `src/services/picturePerSurface.test.ts`
 - `src/services/pieceRoute.test.ts`
+- `src/services/poolPositionRead.test.ts`
 - `src/services/practicalChance.test.ts`
 - `src/services/preparedIsPlayed.test.ts`
 - `src/services/queenChased.test.ts`
@@ -62,6 +65,7 @@
 - `src/services/writtenVsComputed.measure.test.ts`
 - `src/test/captureSaidOnce.gate.test.ts`
 - `src/test/composerSaysOnce.test.ts`
+- `src/test/factCarriesItsPoint.gate.test.ts`
 - `src/test/replayGame.ts`
 - `src/test/thoughtFactFixture.ts`
 
@@ -70,17 +74,18 @@
 ### `MoveThoughtInput` (interface) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
-### `moveThoughtFacts` (function) — 55 call sites
+### `moveThoughtFacts` (function) — 58 call sites
 - `scripts/board-read-dump.ts:106`
 - `src/services/blockade.test.ts:103`
 - `src/services/boardReadFacts.ts:478`
 - `src/services/bothSaved.test.ts:44`
 - `src/services/coachFact.test.ts:56`
 - `src/services/coachFact.test.ts:90`
-- `src/services/coachFeatureService.ts:2773`
+- `src/services/coachFeatureService.ts:2782`
 - `src/services/computerRoles.ts:71`
-- `src/services/danyaBench.measure.test.ts:461`
-- `src/services/danyaBench.measure.test.ts:1307`
+- `src/services/criticalMomentOneReader.test.ts:64`
+- `src/services/danyaBench.measure.test.ts:388`
+- `src/services/danyaBench.measure.test.ts:1234`
 - `src/services/decisionStakes.test.ts:40`
 - `src/services/decisionStakes.test.ts:63`
 - `src/services/desperado.test.ts:71`
@@ -115,6 +120,7 @@
 - `src/services/picturePerSurface.test.ts:51`
 - `src/services/picturePerSurface.test.ts:62`
 - `src/services/picturePerSurface.test.ts:88`
+- `src/services/poolPositionRead.test.ts:35`
 - `src/services/practicalChance.test.ts:66`
 - `src/services/preparedIsPlayed.test.ts:104`
 - `src/services/queenChased.test.ts:95`
@@ -125,16 +131,18 @@
 - `src/services/speedRunDepthWire.test.ts:116`
 - `src/services/weighedMoves.test.ts:246`
 - `src/test/captureSaidOnce.gate.test.ts:182`
+- `src/test/factCarriesItsPoint.gate.test.ts:122`
 - `src/test/thoughtFactFixture.ts:30`
 
 ### `decisionGap` (function) — 2 call sites
 - `src/services/decisionStakes.test.ts:42`
 - `src/services/decisionStakes.test.ts:68`
 
-### `lessonThought` (function) — 36 call sites
+### `lessonThought` (function) — 37 call sites
 - `src/hooks/useTeachWalkthrough.ts:1444`
-- `src/services/danyaBench.measure.test.ts:664`
+- `src/services/danyaBench.measure.test.ts:591`
 - `src/services/decisionStakes.test.ts:51`
+- `src/services/developSaidOnce.test.ts:41`
 - `src/services/exchangeNotFinished.test.ts:278`
 - `src/services/gamesCourse.ts:358`
 - `src/services/lessonVoice.story.test.ts:21`
@@ -234,10 +242,12 @@
 - `src/services/blockade.test.ts`
 - `src/services/bothSaved.test.ts`
 - `src/services/coachFact.test.ts`
+- `src/services/criticalMomentOneReader.test.ts`
 - `src/services/danyaBench.measure.test.ts`
 - `src/services/decisionStakes.test.ts`
 - `src/services/defenceComputersChat.test.ts`
 - `src/services/desperado.test.ts`
+- `src/services/developSaidOnce.test.ts`
 - `src/services/exchangeNotFinished.test.ts`
 - `src/services/flexibleMove.test.ts`
 - `src/services/gemCrushLines.computed.test.ts`
@@ -257,6 +267,7 @@
 - `src/services/pawnsS4.wired.test.ts`
 - `src/services/picturePerSurface.test.ts`
 - `src/services/pieceRoute.test.ts`
+- `src/services/poolPositionRead.test.ts`
 - `src/services/practicalChance.test.ts`
 - `src/services/preparedIsPlayed.test.ts`
 - `src/services/queenChased.test.ts`
@@ -272,6 +283,7 @@
 - `src/test/captureSaidOnce.gate.test.ts`
 - `src/test/chatAnswersInFull.gate.test.ts`
 - `src/test/composerSaysOnce.test.ts`
+- `src/test/factCarriesItsPoint.gate.test.ts`
 - `src/test/oneCoachUnlocked.gate.test.ts`
 
 ## Audits that reach it

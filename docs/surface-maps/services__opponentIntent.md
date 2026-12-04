@@ -4,7 +4,7 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**107 lines · 4 exports · 5 importers · 2 tests · 0 audits**
+**127 lines · 4 exports · 6 importers · 2 tests · 0 audits**
 
 ## Locked rules that govern this surface
 
@@ -13,6 +13,7 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 ## Who calls in
 
 - `src/components/Coach/CoachTeachPage.tsx`
+- `src/services/boardComputers.ts`
 - `src/services/opponentGap.test.ts`
 - `src/services/opponentGap.ts`
 - `src/services/opponentIntent.test.ts`
@@ -27,20 +28,20 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `buildOpponentIntent` (function) — 8 call sites
-- `src/components/Coach/CoachTeachPage.tsx:8271`
+- `src/components/Coach/CoachTeachPage.tsx:11252`
+- `src/services/boardComputers.ts:3043`
 - `src/services/opponentIntent.test.ts:18`
 - `src/services/opponentIntent.test.ts:24`
-- `src/services/opponentIntent.test.ts:31`
-- `src/services/opponentIntent.test.ts:39`
-- `src/services/opponentIntent.test.ts:43`
-- `src/services/opponentIntent.test.ts:47`
-- `src/services/positionFacts.ts:330`
+- `src/services/opponentIntent.test.ts:32`
+- `src/services/opponentIntent.test.ts:36`
+- `src/services/opponentIntent.test.ts:40`
+- `src/services/positionFacts.ts:735`
 
 ### `opponentIntentFacts` (function) — 4 call sites
+- `src/services/boardComputers.ts:3050`
 - `src/services/opponentIntent.test.ts:25`
-- `src/services/opponentIntent.test.ts:32`
-- `src/services/opponentIntent.test.ts:50`
-- `src/services/positionFacts.ts:774`
+- `src/services/opponentIntent.test.ts:42`
+- `src/services/opponentIntent.test.ts:45`
 
 ## Tests
 
@@ -49,4 +50,8 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 
 ## Audits that reach it
 
-_No audit script names this file or its exports. Runtime behaviour here is unproven._
+_Matched by NAME: audits that textually reference this file or its exports.
+A browser-driven prod audit that exercises this surface through the UI will NOT
+appear here — check the post-deploy matrix in CLAUDE.md for those._
+
+_No audit script names this file or its exports. Runtime behaviour here is unproven — but see the caveat above before concluding it is unaudited._

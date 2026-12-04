@@ -60,8 +60,8 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 ## Exports and every call site
 
 ### `describeStructure` (function) — 75 call sites
-- `src/services/boardComputers.ts:2010`
-- `src/services/boardComputers.ts:5899`
+- `src/services/boardComputers.ts:2011`
+- `src/services/boardComputers.ts:5952`
 - `src/services/boardStructure.test.ts:11`
 - `src/services/boardStructure.test.ts:27`
 - `src/services/boardStructure.test.ts:37`
@@ -91,9 +91,9 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `src/services/lookaheadPlan.ts:735`
 - `src/services/lookaheadPlan.ts:1480`
 - `src/services/lookaheadPlan.ts:1535`
-- `src/services/nextPlans.ts:174`
-- `src/services/nextPlans.ts:337`
-- `src/services/nextPlans.ts:990`
+- `src/services/nextPlans.ts:175`
+- `src/services/nextPlans.ts:338`
+- `src/services/nextPlans.ts:1022`
 - `src/services/outpostOneTest.test.ts:18`
 - `src/services/pinReaders.test.ts:131`
 - `src/services/pinReaders.test.ts:154`
@@ -121,7 +121,7 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `src/services/reviewOpponentCommentary.ts:91`
 - `src/services/reviewOpponentCommentary.ts:120`
 - `src/services/reviewPositionalAssessment.ts:99`
-- `src/services/reviewSacrifice.ts:142`
+- `src/services/reviewSacrifice.ts:166`
 - `src/services/reviewStrategicOrientation.ts:210`
 - `src/services/reviewTeachingPoints.ts:804`
 - `src/services/reviewTeachingPoints.ts:805`
