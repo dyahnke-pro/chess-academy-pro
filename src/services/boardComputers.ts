@@ -5785,8 +5785,17 @@ export const BOARD_COMPUTERS = {
     surfaces: {
       chat: { wired: 'services/groundedAnswer.ts' },
       play: { wired: 'services/positionFacts.ts' },
-      lesson: LESSON_READ,
-      review: { not: 'Review walks moves; the standing read answers an asked question' },
+      // 🔴 CORRECTED 2026-12-04. These two rows said `lesson: LESSON_READ`
+      // (which resolves to `positionFacts`) and `review: { not: 'Review walks
+      // moves; the standing read answers an asked question' }`. Both were
+      // false: a lesson composes through `lessonThought` → `moveThoughtFacts`,
+      // never `positionFacts`, so the lesson register never saw this read at
+      // all — measured absent from every one of his 286 dumped notes — and
+      // Review walking moves is no reason not to say "your king is still in
+      // the centre and castling is one move away" on the board a move made.
+      // Both now read it from the move's own fact pool.
+      lesson: { wired: 'services/moveThoughtFacts.ts' },
+      review: { wired: 'services/moveThoughtFacts.ts' },
       learn: { wired: 'services/positionFacts.ts' },
       tactics: TACTICS_COMPOSER,
       weaknesses: { not: 'a reading of the board — no question of the student\'s posed' },

@@ -363,6 +363,75 @@ called with a different board, seat or surface flag than Review uses, so some of
 the 181 may not be legitimately available on that turn. The near-miss bracket
 taught exactly this lesson, where half the credits were spurious.
 
+### 🔴 THE POOL'S SHARE IS 64%, NOT 35% — the 141/403 row above is pre-wire, mixed-age and scored in two vocabularies (2026-12-04)
+
+The `141/403 35%` row is kept above as the record of what was measured then.
+Read **64%** as the current number; three separate faults each pushed it down.
+
+1. **PRE-WIRE.** It predates the eleven-computer `poolDepth` wire.
+2. **MIXED-AGE DUMPS.** `audit-reports/danya-bench/` holds fourteen dumps from
+   three different days, and the same video's notes appear in several. The
+   `dump-rg-*` / `dump-w-*` sets were written BEFORE that wire, so they carry a
+   smaller pool for the SAME board — reading every file averages two builds and
+   reports a share belonging to neither. The newest dump per note id is the
+   only honest read.
+3. 🚨 **TWO VOCABULARIES — the enum split, inside the instrument.** His kinds
+   are the bench's 34 (`attack`, `activity`, `capture`); a fact's declared idea
+   is an `IdeaKind` (`threat`, `pressure`, `route`). Scoring one against the
+   other matches NOTHING. The bench always had the bridge (`IDEA_AS_KINDS`,
+   a `Record` over the union) but it was private to
+   `danyaBench.measure.test.ts`, so a second measurement reached for the
+   nearest public thing, `thoughtKey(f).idea`, and read **every candidate
+   computer at zero** — "no wire would help", which is the opposite of the
+   truth. Extracted to `danyaIdeaKinds.ts`; the bench imports it. This is the
+   `discovery` vs `discovered_attack` failure the Foundation calls fatal
+   rather than cosmetic, caught in the instrument instead of the product.
+
+**Measured, one vocabulary, newest dump per note (286 notes, 780 of his
+distinct ideas): 502 pooled = 64%.**
+
+### 🟢 AND THE WIRING LIST BY NAME IS NOT WHERE THE REST IS — measured before building (2026-12-04)
+
+`docs/computer-reach.json` names 96 computers that do not reach Review, 63 of
+which teach on another surface — a tempting by-name build list. Eighteen of
+them take only inputs the pool already holds, so their yield can be measured
+with no engine read: `reviewPoolWiring.measure.test.ts` asks, per candidate, how
+many of his **unpooled** ideas it covers on his own boards.
+
+| | |
+|---|---|
+| `positionRead` | fires on 123 of 286 boards, covers **11** |
+| `structureState` | 117 boards, 2 |
+| `conversion` | 11 boards, 1 |
+| the other fifteen | **0** between them |
+
+**The whole set buys 14 ideas — 1.8%** — and even that is inflated by lexicon
+cross-talk (one sentence credited for `castle` + `tempo` + `order` on the same
+note). So seventeen of the eighteen are NOT wired: a read per move each, for
+nothing. Only `positionRead` is, and it earns it — its three readers are the
+live composer, chat and the tapped answer, so neither Review nor the lessons
+ever said "your king is still in the centre and castling is one move away" or
+"they have three isolated pawns — long-term targets worth playing against".
+
+🚨 **AND THE REACH RECORD UNDER-REPORTS, so never wire off it alone.**
+`computer-reach.json` follows a STATIC call path while the registry is a
+dynamic dispatch, so a `readBoard('key')` inside Review's own facet builder
+reads there as `review: "no"`. `conversion` (`coachFeatureService.ts:2445`) and
+`principle` (`reviewFullData.ts:1113`) are both listed that way and are both
+already read for Review — wiring either into the pool would make Review read it
+TWICE, which `WriterSettings.moveReads` forbids in so many words ("never read
+twice, never read and dropped"). `conversion` was in the first cut of this wire
+for that reason and was removed. Grep for a reader before believing the record.
+
+**So the remaining ~36% is not a wire.** No unwired reader whose inputs the pool
+holds covers it, and his unpooled ideas concentrate in move-level kinds
+(`capture`, `attack`, `defend`, `activity`, `alternative`), not board-level
+ones. The 45 reach-gap computers whose inputs the pool does NOT hold (engine
+lines, ply arrays, record rows) cannot be measured from the dumps at all — they
+need the bench's reads, and the Review-shaped ones among them are
+`strategicReason`, `describeThreatRecognition`, `threatAnswer`, `looseTrigger`,
+`playedConcept`, `namedPawnStructure`, `deriveNextPlans`, `engineDeltaLines`.
+
 🔴 **AND THE "BUILD" HALF OF THAT SPLIT IS MOSTLY NOT A BUILD (David
 2026-12-03: "Make sure any new computers actually need to be built first").**
 The first read of the attribution said 66% of Review's gap needed computers
