@@ -677,9 +677,10 @@ export interface BoardContexts {
   opponentIntent: { fen: string; topLines: StockfishAnalysis['topLines'] };
   /** The critical moment counted off the fan: on the student's move, how many
    *  moves hold and what they hold (`anchor`: the reply that made the board);
-   *  on the opponent's, that they have one move — or, on a critical tier with
-   *  no count, that the position is sharp for them. */
-  criticalMoment: { fen: string; topLines: StockfishAnalysis['topLines']; mover: Color; studentToMove: boolean; ply: number; anchor: { san: string; fenBefore: string } | null; critical: boolean };
+   *  on the opponent's, that they have exactly one move. Silent where the
+   *  reader finds no critical moment: the tier cannot assert sharpness the
+   *  count did not find (2026-12-04, the deleted `critical` flag). */
+  criticalMoment: { fen: string; topLines: StockfishAnalysis['topLines']; mover: Color; studentToMove: boolean; ply: number; anchor: { san: string; fenBefore: string } | null };
   /** The piece a side leans on, as the perturbation probe found it — the
    *  probe is async and runs with the surface's eval, so the read is handed in. */
   leansOn: { fen: string; read: LeansOn; seat: FactSeat };
@@ -3053,19 +3054,45 @@ export const BOARD_COMPUTERS = {
     surfaces: LIVE_READ,
   },
   criticalMoment: {
-    read: ({ fen, topLines, mover, studentToMove, ply, anchor, critical }, fact) => safe(() => {
+    read: ({ fen, topLines, mover, studentToMove, ply, anchor }, fact) => safe(() => {
       const read = readCriticalMoment({ topLines, moverColor: mover });
       if (studentToMove) {
         const text = read ? criticalMomentStatement(read, ply, anchor) : null;
         if (!text || !read) return null;
-        // The decision is now; missing it costs the gap the fan measured.
-        return fact({ key: text, claims: [], text, proof: NO_PROOF.description, squares: criticalMomentSquares(anchor), stakes: costStakes(read.gapCp),
+        // The decision is now; missing it costs the gap the fan measured. The
+        // sentence STATES its evidence — "only one move keeps the win" IS the
+        // count — so `stated` is the honest reason, not `description`.
+        return fact({ key: text, claims: [], text, proof: NO_PROOF.stated, squares: criticalMomentSquares(anchor), stakes: costStakes(read.gapCp),
           seat: 'student', namesStudentMove: false, thread: LOCAL_THREAD, fen });
       }
-      // The count is the one computer's, never the tier's.
-      const text = opponentOnlyMoveStatement(read) ?? (critical ? 'This is where the opponent has to find something — the position is sharp for them.' : null);
-      if (!text) return null;
-      return fact({ key: text, claims: [], text, proof: NO_PROOF.description, squares: [], stakes: null,
+      // 🔴 ONE CRITICALITY, AND THE FALLBACK THAT IGNORED IT IS DELETED, NOT
+      // ANNOTATED (2026-12-04, the why structure).
+      //
+      // This read used to be `opponentOnlyMoveStatement(read) ?? (critical ?
+      // 'This is where the opponent has to find something — the position is
+      // sharp for them.' : null)`. The second arm fires exactly when
+      // `readCriticalMoment` returned NULL — its own reader found nothing
+      // critical — and asserts the position is sharp anyway on a caller's
+      // flag. And the flag carried no information: of its only two callers,
+      // the move's fact pool HARDCODED `critical: true`
+      // (`moveThoughtFacts`) and the board bundle hardcoded false, so it
+      // spoke on every opponent ply the reader declined and nowhere else.
+      // The parameter is gone with it, so no caller can assert sharpness
+      // the computer did not find.
+      //
+      // MEASURED over four model games: `readCriticalMoment` produced 48
+      // facts and 48 of them carried no why of any kind — every one this
+      // fallback, the largest single block of unjustified facts in the pool.
+      // A claim its own computer refuses is not a thin proof, it is a false
+      // claim, and "empty > generic" settles it.
+      //
+      // It is the SAME defect twice: `opponentOnlyMoveStatement`'s own comment
+      // records `positionFacts` saying "only one move keeps them in it" off
+      // the importance tier (2026-10-20) — a second counter of the claim with
+      // a hard-coded stake. That fix never reached this fallback.
+      const text = opponentOnlyMoveStatement(read);
+      if (!text || !read) return null;
+      return fact({ key: text, claims: [], text, proof: NO_PROOF.stated, squares: [], stakes: costStakes(read.gapCp),
         seat: 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen });
     }),
     computer: 'readCriticalMoment',

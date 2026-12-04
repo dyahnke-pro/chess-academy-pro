@@ -385,7 +385,7 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
     if (beforeLines.length > 0) {
       for (const f of readBoardAll('criticalMoment', {
         fen: i.fenBefore, topLines: beforeLines as never, mover: sideOf(i.fenBefore),
-        studentToMove: mine, ply: i.history.length, anchor: { san: i.san, fenBefore: i.fenBefore }, critical: true,
+        studentToMove: mine, ply: i.history.length, anchor: { san: i.san, fenBefore: i.fenBefore },
       })) {
         facts.push({ ...f, source: 'boardDepth', idea: 'choice', weight: 70,
           claims: f.claims.length > 0 ? f.claims : [depthClaim(f.kind, f.squares, i.fenBefore)] });

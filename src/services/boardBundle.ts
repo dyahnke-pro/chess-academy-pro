@@ -328,7 +328,7 @@ export const BUNDLE_ADAPTERS: { [K in ComputerId]: Adapter<K> } = {
   centralKingDanger: (b) => ({ fen: b.fen, student: b.student, namesMoves: true }),
   conversion: (b) => ({ fen: b.fen, student: b.student }),
   opponentIntent: (b) => ({ fen: b.fen, topLines: analysisOf(b) }),
-  criticalMoment: (b) => (b.lines.length > 0 ? { fen: b.fen, topLines: analysisOf(b), mover: toMove(b.fen), studentToMove: toMove(b.fen) === b.student, ply: plyOf(b), anchor: b.priorMove, critical: false } : null),
+  criticalMoment: (b) => (b.lines.length > 0 ? { fen: b.fen, topLines: analysisOf(b), mover: toMove(b.fen), studentToMove: toMove(b.fen) === b.student, ply: plyOf(b), anchor: b.priorMove } : null),
   leansOn: { needs: ["read: the perturbation probe (its own async engine run) — made where an engine is at hand, `engineComputers.readEngineComputers`"] },
   strategicPlan: (b) => { const best = replySan(b); return best && b.fen.split(' ')[1] === b.student ? { fen: b.fen, bestSan: best, student: b.student } : null; },
   structurePlan: (b) => ({ fen: b.fen, student: b.student, heard: null, said: null }),
