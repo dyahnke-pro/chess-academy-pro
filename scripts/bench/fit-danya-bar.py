@@ -133,6 +133,28 @@ def measure(notes, score, bar):
 
 MODEL = fit(TRAIN)
 score = scorer(MODEL)
+
+
+def auc(notes, score):
+    """How often a fact that covers one of his ideas outscores one that does
+    not, on videos never fitted on. 0.5 is a coin flip and means the score
+    knows nothing — which is what the FAMILY prior measured (0.479)."""
+    cov, non = [], []
+    for n in notes:
+        for f in n['facts']:
+            (cov if covered(n, f) else non).append(score(f))
+    if not cov or not non:
+        return None, 0, 0
+    cov.sort()
+    import bisect
+    # P(cov > non) exactly, counting ties as a half, over every pair.
+    wins = sum(bisect.bisect_left(cov, x) + 0.5 * (bisect.bisect_right(cov, x) - bisect.bisect_left(cov, x)) for x in non)
+    return 1 - wins / (len(cov) * len(non)), len(cov), len(non)
+
+a, nc, nn = auc(TEST, score)
+print(f'HELD-OUT AUC {a:.3f}  (family prior 0.479, the 9-video fit 0.677)'
+      if a is not None else 'HELD-OUT AUC — not enough labelled facts')
+print(f'  on {nc} covering and {nn} non-covering facts, videos never fitted on\n')
 print(f'{len(TRAIN)} notes fitted / {len(TEST)} held out, split by video. '
       f'corpus cover rate {100 * MODEL["base"]:.1f}%\n')
 base = measure(TRAIN, score, None)
