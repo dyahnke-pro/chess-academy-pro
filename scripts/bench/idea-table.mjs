@@ -25,13 +25,24 @@
  * in the one vocabulary, the facts built, what the composer kept and what it
  * held with its reason.
  *
- * 🔴 WHAT `no-computer` MEANS HERE, EXACTLY: no fact in the dump's pool carries
- * the idea. The dump's pool is the LESSON's (`moveThoughtFacts` + the lesson's
- * own facts) — it is not every computer in the app, so a `no-computer` row is a
- * candidate to CHECK, never a proven absence. Read the row's board before
- * building anything: the one thing this repo has paid for twice is a computer
- * built for an idea another surface already says (the `capture`/SAN note in
- * `danyaIdeaKinds.ts`, 16 of 41).
+ * 🔴 `no-computer` MEANS NO POOL CARRIES IT — EVERY COLUMN, NOT THE LESSON'S
+ * (corrected 2026-12-04, David: "Last time we ran an audit to see how many
+ * ideas we compute it was not that low. Can you double check your work").
+ *
+ * The first version read the dump's `facts` — the LESSON's pool — and nothing
+ * else, and reported a 41% build gap. Across every column the gap is 17%: 83%
+ * of his ideas ARE computed somewhere, 57% reach the lesson's spoken line. The
+ * 24 points between those two readings are facts another surface's pool has and
+ * the lesson's does not, which is a WIRE, and reporting them as missing
+ * computers would have sent a night's work to the wrong half of the problem.
+ *
+ * So `calculated` is the union over every column the dump carries plus the
+ * lesson's own facts, and `said` stays the lesson's line. A `no-computer` row
+ * is still a candidate to CHECK rather than a proven absence — the lexicon
+ * cannot see a claim worded far from it ("take it on d4" is not its "take on")
+ * — so read the board before building. The one thing this repo has paid for
+ * twice is a computer built for an idea the coach already speaks (the
+ * `capture`/SAN note in `danyaIdeaKinds.ts`, 16 of 41).
  *
  * 🔒 REFERENCE ONLY (§G9.1 step 8): his sentences stay in gitignored
  * `audit-reports/`; only the derived verdicts may be committed.
@@ -83,6 +94,12 @@ for (const file of files) {
     const kept = (r.composer?.kept ?? []).map((f) => ({ ...f, sq: squaresOf(f, to) }));
     const held = (r.composer?.held ?? []).map((f) => ({ ...f, sq: squaresOf(f, to) }));
     const built = (r.facts ?? []).map((f) => ({ ...f, sq: squaresOf(f, to) }));
+    // Every OTHER column's prose, read once a note: the pools that are not the
+    // lesson's. A fact one surface computes and the lesson's pool never sees is
+    // a WIRE, not a missing computer.
+    const otherPools = Object.entries(r.sources ?? {})
+      .filter(([id]) => id !== 'lesson' && id !== 'thought')
+      .flatMap(([, v]) => proseIdeas(Array.isArray(v) ? v.join(' ') : v, to));
     const keptIds = new Set(kept.map((f) => `${f.source}|${f.idea}|${f.text}`));
     const heldIds = new Set(held.map((f) => `${f.source}|${f.idea}|${f.text}`));
     for (const d of r.danya ?? []) {
@@ -90,7 +107,11 @@ for (const file of files) {
       const hits = (set) => set.filter((f) => kindsOf(f).includes(d.kind));
       const onPoint = (f) => !TARGETED.has(d.kind) || [...dsq].some((s) => f.sq.has(s));
       const kHit = hits(kept); const hHit = hits(held); const bHit = hits(built);
-      const pHit = proseIdeas(r.lesson, to).filter((p) => p.kind === d.kind && (!TARGETED.has(d.kind) || [...dsq].some((s) => p.sq.has(s))));
+      const onIdea = (p) => p.kind === d.kind && (!TARGETED.has(d.kind) || [...dsq].some((s) => p.sq.has(s)));
+      const pHit = proseIdeas(r.lesson, to).filter(onIdea);
+      // EVERY OTHER POOL: each column's own text. A fact one surface computes
+      // and the lesson's pool never sees is a WIRE, not a missing computer.
+      const oHit = otherPools.filter(onIdea);
       let reason; let who = null;
       if (kHit.some(onPoint)) { reason = 'said'; who = kHit.find(onPoint).source; }
       else if (pHit.length > 0) { reason = 'said'; who = 'prose'; }
@@ -99,7 +120,8 @@ for (const file of files) {
         const f = bHit.find(onPoint);
         reason = keptIds.has(`${f.source}|${f.idea}|${f.text}`) || heldIds.has(`${f.source}|${f.idea}|${f.text}`) ? 'held' : 'dropped-pre';
         who = f.computer ?? f.source;
-      } else if (bHit.length > 0) { reason = 'wrong-board'; who = bHit[0].computer ?? bHit[0].source; }
+      } else if (oHit.length > 0) { reason = 'other-pool'; who = 'another surface'; }
+      else if (bHit.length > 0) { reason = 'wrong-board'; who = bHit[0].computer ?? bHit[0].source; }
       else reason = 'no-computer';
       if (onlyKind && d.kind !== onlyKind) continue;
       rows.push({ id: r.id, san: r.san, fen: r.fenBefore, kind: d.kind, squares: [...dsq].join(' '), reason, who, his: (r.danyaText ?? '').slice(0, 160) });

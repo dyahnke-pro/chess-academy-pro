@@ -9367,22 +9367,49 @@ reads mined there (711/711 each).
    hand-reading the rows. It unions both halves now, and its header says a
    `no-computer` row is a CANDIDATE, never a verdict.
 
-**WHERE WE STAND (9 games, 780 ideas, fixed scorer): SAID 57%, WIRE 2%,
-BUILD 41%.** The wire is nearly closed; the gap is computers we do not have.
+**WHERE WE STAND (9 games, 780 ideas): SAID 57%, WIRE 27%, BUILD 17%.**
+
+🔴 THE FIRST READING SAID "WIRE 2%, BUILD 41%" AND IT WAS WRONG — deleted
+rather than annotated (the Lake Butler rule). David caught it: "Last time we
+ran an audit to see how many ideas we compute it was not that low. Can you
+double check your work." `idea-table.mjs` was reading the LESSON's fact pool
+and nothing else, so every idea another surface computes read as a missing
+computer. Across every pool:
+
+| verdict | ideas | share |
+|---|---|---|
+| said in the lesson's own line | 443 | 57% |
+| computed by ANOTHER pool, not said here (`other-pool`) | 192 | 25% |
+| computed and HELD by the composer | 15 | 2% |
+| computed on another board (`wrong-board`) | 26 | 3% |
+| no pool carries it (`no-computer`) | 104 | 13% |
+
+So **83% of his ideas are calculated** and 57% reach the lesson's line: the
+work is the 27% WIRE, not a wall of missing computers. Note-level the same data
+reads 84% computed / 76% said — and that is why the earlier audit's "93%" and
+this "57%" are both right: one counts a NOTE where any idea landed, the other
+counts every idea on its own.
+
+🔴 AND THE BENCH SCORES HIS SIDE FROM OUR OWN PARAPHRASE. `danyaText` is
+`voiced-teachings.json`'s `explains` + `teaches` + `plans` — median 20 words, a
+distillation of the video, not his speech. David asked for the transcripts
+(2026-12-04: "Not our short hand notes, but the YouTube video dump that's tied
+to fens"); `scripts/bench/transcript-align.mjs` reads them and the bench is NOT
+wired to it. Every number above is against the paraphrase until it is.
 
 | family | his | no computer | wrong board | said |
 |---|---|---|---|---|
-| line | 22 | 20 | 0 | 2 |
-| pin | 15 | 13 | 0 | 2 |
-| prepare | 15 | 13 | 0 | 2 |
-| prevent | 14 | 11 | 1 | 2 |
-| mate | 11 | 11 | 0 | 0 |
-| diagonal | 25 | 16 | 3 | 6 |
-| activity | 38 | 20 | 0 | 18 |
-| defend | 42 | 20 | 6 | 16 |
-| capture | 90 | 14 | 10 | 63 |
-| attack | 83 | **0** | 17 | 63 |
-| weakness | 36 | **0** | 13 | 19 |
+| diagonal | 25 | 12 | 1 | 6 |
+| mate | 11 | 9 | 0 | 0 |
+| prevent | 14 | 7 | 1 | 2 |
+| line | 22 | 7 | 0 | 2 |
+| pin | 15 | 7 | 0 | 2 |
+| file | 22 | 7 | 0 | 10 |
+| fork | 7 | 6 | 0 | 0 |
+| defend | 42 | 6 | 2 | 16 |
+| rescue | 12 | 5 | 0 | 4 |
+| weakness | 36 | **0** | 9 | 19 |
+| attack | 83 | **0** | 8 | 63 |
 
 `attack` and `weakness` are never ABSENT — we compute them on a square he does
 not name. That is a different fix from a missing computer.
