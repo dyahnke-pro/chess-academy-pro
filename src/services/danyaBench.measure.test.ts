@@ -30,6 +30,7 @@
 import { it, expect } from 'vitest';
 import { appendFileSync, existsSync, readFileSync, readdirSync, mkdirSync, writeFileSync } from 'node:fs';
 import { Chess } from 'chess.js';
+import { alignMoves } from '../../scripts/bench/transcript-align.mjs';
 import { analysisOf, evalOf, linesOf, moverCost, type EngineRead } from '../test/replayGame';
 import { newLessonVoice, BRIEFING_LINE_PLIES } from './reviewMoveBriefing';
 import { computeMoveFacets, NO_TEACHING_CONTEXT } from './reviewFullData';
@@ -377,6 +378,43 @@ function weighedFor(p: Position): StoredWeighReads | null {
   if (p.weighed) return p.weighed;
   if (p.before.length < 2) return null;
   return { depth: 14, reads: p.before.map((r) => ({ moves: [...r.pv], evaluation: evalOf(r), mate: r.mate, ...(r.earlier ? { earlier: [...r.earlier] } : {}) })) };
+}
+
+/** 🔴 HIS OWN WORDS AT THE MOVE, when `DANYA_BENCH_SPEECH=1` (David 2026-12-04:
+ *  "Not our short hand notes, but the YouTube video dump that's tied to fens").
+ *
+ *  The bench has always scored his side from `voiced-teachings.json` —
+ *  `explains` + `teaches` + `plans`, a median of TWENTY words. That is our
+ *  distillation of the video, so every coverage number it produced was measured
+ *  against our own paraphrase of him, and the ideas the distiller dropped were
+ *  never asked for at all.
+ *
+ *  `transcript-align.mjs` matches the raw auto-sub cues to the game's moves, so
+ *  a note's move can be scored against the speech he actually gave it — about
+ *  200 words where the note has 20. Alignment is 41–65% of a game's moves (he
+ *  does not say every move out loud), so a note with no span falls back to the
+ *  paraphrase and the run REPORTS the split: a number mixing the two without
+ *  saying so would be the same class of lie this flag exists to end.
+ *
+ *  🔒 REFERENCE ONLY (§G9.1 step 8): the spans are read from gitignored
+ *  `data/sources/`, never stored as narration and never committed. */
+const SPEECH = process.env.DANYA_BENCH_SPEECH === '1';
+let spokenNotes = 0;
+let paraphrasedNotes = 0;
+const speechByVideo = new Map<string, Map<number, string> | null>();
+function speechFor(p: Position): string | null {
+  if (!SPEECH) return null;
+  const video = videoOf(p.note.id);
+  if (!speechByVideo.has(video)) {
+    try {
+      const aligned = alignMoves(video);
+      const byPly = new Map<number, string>();
+      for (const m of aligned.moves) if (m.text) byPly.set(m.ply, m.text);
+      speechByVideo.set(video, byPly);
+    } catch { speechByVideo.set(video, null); }
+  }
+  const byPly = speechByVideo.get(video) ?? null;
+  return byPly?.get(p.note.lineSan.length) ?? null;
 }
 
 /** Review's own line for the move, with its `[tag]`s: the walk's segment
@@ -1206,7 +1244,8 @@ it.runIf(RUN)('Danya bench: built vs said, per idea and per source', async () =>
   const started = Date.now();
 
   for (const [n, p] of positions.entries()) {
-    const danyaText = [p.note.explains, p.note.teaches, p.note.plans].filter(Boolean).join(' ');
+    const danyaText = speechFor(p) ?? [p.note.explains, p.note.teaches, p.note.plans].filter(Boolean).join(' ');
+    if (SPEECH) { if (speechFor(p)) spokenNotes += 1; else paraphrasedNotes += 1; }
     danyaWords += words(p.note.explains);
     const d = distinctIdeas(ideasInText(danyaText, p.to));
     const said: Record<string, string> = {};
@@ -1444,7 +1483,9 @@ it.runIf(RUN)('Danya bench: built vs said, per idea and per source', async () =>
   if (missKinds.size > 0) writeFileSync(`audit-reports/danya-bench/misses${process.env.DANYA_BENCH_TAG ? `-${process.env.DANYA_BENCH_TAG}` : ''}.json`, JSON.stringify(misses, null, 1));
   if (process.env.DANYA_BENCH_LESSONGAP === '1') writeFileSync(`audit-reports/danya-bench/lessongap${process.env.DANYA_BENCH_TAG ? `-${process.env.DANYA_BENCH_TAG}` : ''}.json`, JSON.stringify(lessonGap, null, 1));
   if (process.env.DANYA_BENCH_TIMING === '1') writeFileSync(`audit-reports/danya-bench/timing${process.env.DANYA_BENCH_TAG ? `-${process.env.DANYA_BENCH_TAG}` : ''}.json`, JSON.stringify(timing, null, 1));
+  if (SPEECH) console.log(`[speech] his own words on ${spokenNotes} notes, our paraphrase on ${paraphrasedNotes} (${Math.round((100 * spokenNotes) / Math.max(1, spokenNotes + paraphrasedNotes))}% spoken)`);
   writeFileSync(`audit-reports/danya-bench/report${process.env.DANYA_BENCH_TAG ? `-${process.env.DANYA_BENCH_TAG}` : ''}.json`, JSON.stringify({
+    ...(SPEECH ? { speech: { spokenNotes, paraphrasedNotes } } : {}),
     notes: positions.length, own: positions.filter((p) => p.own).length, danyaWordsPerNote: danyaWords / positions.length,
     composers: COMPOSER, byKind: toObj(byKind), byStep: toObj(byStep),
     anyIdea: Object.fromEntries(noteHit), leadIdea: Object.fromEntries(lead), words: Object.fromEntries(wordStats), examples, variants,
