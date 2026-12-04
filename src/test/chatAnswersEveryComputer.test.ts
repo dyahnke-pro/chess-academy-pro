@@ -25,6 +25,14 @@ interface Case {
   id: ComputerId; q: ThoughtQuestion; history: string[]; fen?: string; san: string; student: 'w' | 'b'; reads: IntentReads | null;
   /** The computer's own read context, for the expected sentence. */
   ctx: Record<string, unknown>;
+  /**
+   * ONLY for a computer whose CLAIM is deliberately shared with another's, so
+   * a turn says it once: what the point reaching the answer looks like, when
+   * the fact that said it is the other one. Demanding this computer's own
+   * wording would forbid the subsumption the decider is required to do
+   * (G4.5.1). Every case without it keeps the strict contract.
+   */
+  point?: RegExp;
 }
 
 const SCANDI = ['e4', 'd5', 'exd5', 'Qxd5'];
@@ -35,7 +43,12 @@ const CASES: Case[] = [
   { id: 'blockade', q: 'why-best-move', history: NXD5, san: 'Nxd5', student: 'b', reads: null, ctx: {} },
   { id: 'pawnMajority', q: 'why-best-move', history: ALEKHINE, san: 'cxd6', student: 'b', reads: null, ctx: { prior: { fenBefore: play(ALEKHINE.slice(0, -1)), san: 'exd6' } } },
   { id: 'stalemateTrick', q: 'why-best-move', history: [], fen: '2k5/P7/1BP5/1K6/6p1/2P5/5P2/8 b - - 0 47', san: 'g3', student: 'b', reads: null, ctx: {} },
-  { id: 'intoTheirCamp', q: 'why-best-move', history: [], fen: '4rr2/p6k/1p1N3p/2p5/8/3P4/PPP4P/6RK b - - 2 28', san: 'Re2', student: 'b', reads: null, ctx: {} },
+  { id: 'intoTheirCamp', q: 'why-best-move', history: [], fen: '4rr2/p6k/1p1N3p/2p5/8/3P4/PPP4P/6RK b - - 2 28', san: 'Re2', student: 'b', reads: null, ctx: {},
+    // ITS CLAIM IS SHARED BY DESIGN: each target's `pressure` claim is the one
+    // the board teacher and the chain base make, so whichever fact wins says
+    // the hit once (see `intoTheirCamp`'s registry comment). The answer leads
+    // with it here — "Your rook on e2 hits c2, the base of their pawn chain."
+    point: /hits c2|pawn on c2/i },
   { id: 'perpetualCheck', q: 'why-best-move', history: [], fen: '6k1/RR4pp/8/8/3q4/6PP/7K/NN6 b - - 0 1', san: 'Qf2+', student: 'b',
     reads: reads([line(0, 'd4f2 h2h1 f2f1 h1h2')], [line(0, 'h2h1 f2f1 h1h2 f1f2')]), ctx: { replies: [{ cp: 0, mate: null, moves: ['h2h1', 'f2f1', 'h1h2', 'f1f2'] }] } },
   { id: 'exchangeSacrifice', q: 'why-best-move', history: [], fen: 'r3r1k1/ppb2pp1/1npq1pp1/8/2PP2B1/1P2B1PP/P4P2/R2Q1RK1 b - - 0 17', san: 'Rxe3', student: 'b',
@@ -79,7 +92,19 @@ describe('every new computer answers in chat (one coach)', () => {
       });
       expect(ans, `${c.id}: chat had no answer`).not.toBeNull();
       const said = (ans?.text ?? '').toLowerCase();
-      const hit = own.some((f) => sentences(f.text).some((s) => said.includes(s.toLowerCase())));
+      const spoke = own.some((f) => sentences(f.text).some((s) => said.includes(s.toLowerCase())));
+      // 🔴 A COMPUTER WHOSE CLAIM IS DELIBERATELY SHARED IS ANSWERED BY
+      // WHICHEVER FACT SAYS IT (2026-12-04). The default contract is strict:
+      // the computer's own sentence is in the answer. But a few computers
+      // couple their claim to another's ON PURPOSE so a turn says it once —
+      // `intoTheirCamp` makes each target's `pressure` claim, the same one the
+      // board teacher and the chain base make, with the reason in its own
+      // registry comment. Demanding its wording would forbid the subsumption
+      // the decider is REQUIRED to do (G4.5.1: facts that are one claim about
+      // one geometry collapse to the highest-ranked one), so where a case says
+      // its claim is shared, the point reaching the answer is the contract and
+      // `point` is what reaching looks like.
+      const hit = spoke || (c.point ? c.point.test(ans?.text ?? '') : false);
       expect(hit, `${c.id}: answer "${ans?.text}" — the computer said "${own.map((f) => f.text).join(' | ')}"`).toBe(true);
     });
   }
