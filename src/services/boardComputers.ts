@@ -18,7 +18,7 @@
 // call site — a claim with no caller fails.
 //
 // PURE: every computer here is pure; this module adds no chess of its own.
-import { ideaClaim, fileClaim, type IdeaKind } from './ideaKind';
+import { ideaClaim, fileClaim, moveClaim, type IdeaKind } from './ideaKind';
 import { Chess, type Color, type Move, type Square } from 'chess.js';
 import { legalSeeGainFor, signedLegalSeeFor, seeSequence } from './positionReadingService';
 import { NO_PROOF, squaresProof, isProof, legalLineProof, lineProofFromUci, type FactProof } from './proof';
@@ -674,7 +674,21 @@ export interface BoardContexts {
   conversion: { fen: string; student: Color };
   /** Who's better and why, at the turn of the game. `heard`: the say-once
    *  keys already spoken; `lastMove`: the move that produced `fen`. */
-  opponentIntent: { fen: string; topLines: StockfishAnalysis['topLines'] };
+  /** 🔒 THE SEAT IS REQUIRED (2026-12-04). The read names `topLines[0]` as
+   *  THE OPPONENT'S move, so it is only true on a board where the opponent is
+   *  to move — and a position alone cannot say whose board it is (CLAUDE.md,
+   *  THE SEAT IS PART OF THE SELECTION). Without it `moveThoughtFacts` pooled
+   *  this on every move of the walk: on a turn about THEIR move the board
+   *  after it has the STUDENT to move, so the student's own best move was
+   *  announced as the opponent's — "Keep an eye on the opponent's Be2", "the
+   *  opponent's b3 — it prepares to fianchetto the bishop to b2" (a White plan
+   *  given to Black). MEASURED on the decision baseline: 54 of its 168 changed
+   *  lines led with this sentence and 17 of those were on the student's own
+   *  board; the guard silences exactly those 17 and leaves the rest, where the
+   *  opponent really is to move. Required rather than defaulted, so a new
+   *  caller has to answer it — and it found two more callers that never had
+   *  (`boardBundle`'s adapter and `positionFacts`'s ranked read). */
+  opponentIntent: { fen: string; topLines: StockfishAnalysis['topLines']; student: Color };
   /** The critical moment counted off the fan: on the student's move, how many
    *  moves hold and what they hold (`anchor`: the reply that made the board);
    *  on the opponent's, that they have exactly one move. Silent where the
@@ -3039,7 +3053,14 @@ export const BOARD_COMPUTERS = {
   },
 
   opponentIntent: {
-    read: ({ fen, topLines }, fact) => safe(() => {
+    read: ({ fen, topLines, student }, fact) => safe(() => {
+      // THEIR strongest try is only on the board where THEY are to move. On
+      // the student's own board `topLines[0]` is the STUDENT'S best move, and
+      // calling it the opponent's is a seat error, not a thin fact — so this
+      // is silence, never a reworded sentence. The live composer has always
+      // guarded it (`positionFacts`: `!studentToMove`); the guard now lives
+      // at the computer, where no caller can miss it.
+      if (sideToMove(fen) === student) return null;
       const oi = buildOpponentIntent({ analysis: { topLines }, fen });
       if (!oi) return null;
       // WHY IT IS THEIR BEST TRY: the move's own job, from the ONE computer
@@ -3111,7 +3132,7 @@ export const BOARD_COMPUTERS = {
       // Their only move, played out from this board, is what stands behind
       // "only one move keeps them in it" — same conversion as the student's
       // side above, from the same fan.
-      const theirProof = lineProofFromUci(fen, (topLines[0]?.moves ?? []).slice(0, 6), 'them');
+      const theirProof = lineProofFromUci(fen, (topLines[0]?.moves ?? []).slice(0, 6), 'they');
       if (!theirProof) return null;
       return fact({ key: text, claims: [], text, proof: theirProof,
         squares: [], stakes: costStakes(read.gapCp),

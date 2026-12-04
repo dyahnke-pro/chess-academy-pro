@@ -373,7 +373,11 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
     // WO-STORY-MATRIX-01; Review and the lessons never did.
     const afterLines = i.reads?.after ?? [];
     if (afterLines.length > 0) {
-      for (const f of readBoardAll('opponentIntent', { fen: fenAfter, topLines: afterLines as never })) {
+      // The seat is REQUIRED: on a turn about THEIR move, the board after it
+      // has the STUDENT to move, so their "strongest try" would be the
+      // student's own best move wearing the opponent's name. The computer
+      // refuses that board; this says which seat is the student's.
+      for (const f of readBoardAll('opponentIntent', { fen: fenAfter, topLines: afterLines as never, student: studentSide })) {
         facts.push({ ...f, source: 'boardDepth', idea: 'threat', weight: 64,
           claims: f.claims.length > 0 ? f.claims : [depthClaim(f.kind, f.squares, fenAfter)] });
       }

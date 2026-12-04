@@ -731,6 +731,17 @@ export function composeThought(
     // "behind a line that named the move" says them once a move step has
     // spoken, whatever its own step ("You play e5 — … It also freezes their
     // e6 pawn", never "e5 freezes" a third time, colle800 16.e5).
+    //
+    // 🟠 OWED, AND NOT FIXED HERE (2026-12-04). Under the order ruling the
+    // move played no longer always leads the turn, so where the opponent's
+    // strongest try leads, a student fact can take its FOLLOWING form and its
+    // pronoun then points at THEIR move — "Keep an eye on the opponent's Nf6
+    // … The rule behind it: stake out the center and grab space with the pawn
+    // to d4". Measured: 8 of the decision baseline's 153 changed lines, all of
+    // that shape. Narrowing this to the same seat (`p.seat === f.seat`) was
+    // tried and changed none of the 8, so those take another path through this
+    // composer and the real one is not yet found — it is NOT shipped as a fix
+    // on the strength of the argument alone.
     const moveNamed = picked.some((p) => MOVE_STEPS.has(p.step));
     if (!lead) { if (pick(f, moveNamed && f.alsoText ? { ...f, text: f.alsoText } : f)) leadOf.set(f.step, f); continue; }
     pick(f, { ...f, text: f.alsoText ?? f.text });
