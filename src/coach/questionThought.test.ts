@@ -43,18 +43,22 @@ describe('"why is it best?" — what the move does, then the other moves', () =>
     // The move's job is said once, never again inside the comparison.
     expect(text!.match(/develops into the game/g)).toHaveLength(1);
   });
-  it('a real gap: what the move does, then what anything else gives up', () => {
+  it('a real gap: the move\'s job is said, and what anything else gives up', () => {
     const { text } = whyBest('sicilian1200', 36);
-    expect(text).toMatch(/^You (?:play|go) Qxc5/);
+    // 🔴 THE MOVE'S JOB IS REQUIRED TO BE SAID, NOT TO BE SAID FIRST (David
+    // 2026-12-03: "I want the importance to dictate what gets said first").
+    // This assertion read `/^You (?:play|go) Qxc5/` — the pinned opener that
+    // ruling DELETED. Here the gap itself is the highest-staked idea on the
+    // board (half a point), so it leads and the move's job follows, which is
+    // the ruling working rather than a regression. What is still required is
+    // that the job is SAID: a turn whose move job was computed and left out
+    // cannot be produced.
+    expect(text).toMatch(/You (?:play|go) Qxc5/);
     // Qxc5 takes back the bishop …Bxc5 took: the trade is what it does. It was
     // "played first, so that b4 comes next" — a take-back credited with a pawn
     // push (task 172). No single reason covers the gap, and the answer says so.
     expect(text).not.toMatch(/so that b4/);
-    // What anything else gives up closes the MOVE's part; the question also
-    // asks for the board's structure and tactics (`QUESTION_IDEAS`
-    // 'why-best-move'), which follow it when the board has them.
     expect(text).toMatch(/Anything else, like Ng5, gives up about half a point — for reasons further down the line\./);
-    expect(text!.indexOf('Anything else')).toBeGreaterThan(text!.indexOf('Qxc5'));
   });
   it('a choice the board refuses never silences the true one behind it', () => {
     // "h4 or dxc5 — both hold here" leads the choices step and is refused as

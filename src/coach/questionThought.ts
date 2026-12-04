@@ -46,14 +46,24 @@ interface QuestionSpec {
 export const QUESTION_IDEAS: Record<AskedQuestion, QuestionSpec> = {
   // What cannot wait, then the plan: the story, the structure, their plan,
   // and who stands better.
-  plan: { move: 'board', groups: ['danger', 'tactics', 'technique', 'story', 'structure', 'theirSide', 'verdict'] },
+  // 🔒 `setup` IS ASKED BY EVERY QUESTION (2026-12-04). The group holds the
+  // `latent-chance` facts — the x-ray already bearing through a blocker, the
+  // knight's better square, the rook lift, the fianchetto, the blockade, the
+  // latent fork: a tactic one quiet move sets up. No question asked for it,
+  // so chat could never say one of them however it was asked, which is the
+  // trap `chatAnswersInFull` exists to catch (the same shape as the trap a
+  // move sets, marked wired with nothing asking). Placed per question: a
+  // setup follows the tactics on a board question, and follows what the move
+  // does on a move question, because a latent chance is what the move
+  // PREPARES rather than what it does now.
+  plan: { move: 'board', groups: ['danger', 'tactics', 'setup', 'technique', 'story', 'structure', 'theirSide', 'verdict'] },
   // What is forcing on the board: what is attacked, the shots, the choices.
-  tactics: { move: 'board', groups: ['danger', 'tactics', 'choices'] },
+  tactics: { move: 'board', groups: ['danger', 'tactics', 'setup', 'choices'] },
   // Why the best move: what it does, the moves it beats, the order, the line.
-  'why-best-move': { move: 'best', groups: ['move', 'choices', 'notYet', 'line', 'bait', 'story', 'structure', 'tactics', 'technique', 'concepts', 'name'] },
+  'why-best-move': { move: 'best', groups: ['move', 'choices', 'notYet', 'line', 'bait', 'story', 'structure', 'tactics', 'setup', 'technique', 'concepts', 'name'] },
   // Why they played it: what their move is after, what it threatens, and the
   // habit it shows (their loose pieces, the empty check).
-  'opponent-move': { move: 'their-last', groups: ['move', 'theirSide', 'danger', 'line', 'bait', 'story', 'structure', 'tactics', 'technique', 'concepts', 'name', 'habit'] },
+  'opponent-move': { move: 'their-last', groups: ['move', 'theirSide', 'danger', 'line', 'bait', 'story', 'structure', 'tactics', 'setup', 'technique', 'concepts', 'name', 'habit'] },
 };
 
 /** The order a board question says its read in: the groups it asks for, then

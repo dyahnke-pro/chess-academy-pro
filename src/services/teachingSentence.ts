@@ -1148,3 +1148,53 @@ export function renderAnswersThreats(a: {
     heardOther: `the other ${jobs}, and yours leaves ${them} hanging.`,
   };
 }
+
+// ── THE MANEUVER READS (`boardComputers.maneuvers`) ──
+// MOVED HERE 2026-12-04. The maneuver wiring (2026-12-03) worded its five
+// reads inside `boardComputers.ts`, which took that file from 108 hand-written
+// teaching sentences to 115 and tripped the one-renderer gate — a count that
+// may only fall. The rule is the point, not the gate: a sentence worded inside
+// a computer is a sentence no voice rule can reach, so "already looks through
+// to" never learned to rotate and "belongs on" never learned a tense. Each
+// read below returns its spoken form and, where the idea names a move of the
+// student's, the HELD form Learn says instead (CLAUDE.md § LEARN NAMES NO MOVE
+// UNASKED): the idea in words that name no square to move to.
+
+/** A slider already bearing through one blocker at an enemy piece. States an
+ *  asset on the board, so no held form: it names no move. */
+export function renderXray(x: { sliderPiece: string; slider: string; targetPiece: string; target: string; blocker: string }): string {
+  const mine = PIECE_NAMES[x.sliderPiece] ?? 'piece';
+  const theirs = PIECE_NAMES[x.targetPiece] ?? 'piece';
+  return `Your ${mine} on ${x.slider} already looks through to their ${theirs} on ${x.target} — only the piece on ${x.blocker} is in the way.`;
+}
+
+/** A knight with a better square waiting, and the route to it. */
+export function renderKnightReroute(nr: { from: string; to: string; via?: string | null }): { text: string; held: string } {
+  return {
+    text: `Your knight on ${nr.from} belongs on ${nr.to}${nr.via ? `, and it gets there through ${nr.via}` : ''}.`,
+    held: `Your knight on ${nr.from} has a better square waiting on ${nr.to}.`,
+  };
+}
+
+/** A rook that can leave the back rank and swing across. */
+export function renderRookLift(rl: { rook: string; to: string }): { text: string; held: string } {
+  return {
+    text: `Your rook on ${rl.rook} can lift to ${rl.to} and swing across.`,
+    held: `Your rook on ${rl.rook} has a way off the back rank — look for the lift.`,
+  };
+}
+
+/** A bishop ALREADY home on its long diagonal with the diagonal open — an
+ *  asset standing on the board, never an opportunity, so present tense and no
+ *  held form. */
+export function renderFianchetto(square: string): string {
+  return `Your bishop on ${square} rakes the long diagonal — that is the piece this whole setup is built around.`;
+}
+
+/** A piece sitting in front of an enemy pawn: the one square a pawn can never
+ *  drive it off. */
+export function renderBlockade(bl: { blockerPiece: string; blocker: string; pawn: string; passed: boolean }): string {
+  const piece = PIECE_NAMES[bl.blockerPiece] ?? 'piece';
+  return `Your ${piece} on ${bl.blocker} blockades their ${bl.passed ? 'passed ' : ''}pawn on ${bl.pawn}: `
+    + 'in front of a pawn it can never be driven off by one.';
+}

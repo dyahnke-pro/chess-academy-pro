@@ -310,7 +310,8 @@ import { countWarning } from './countMethod';
 import { oppositeWingsRace } from './planRace';
 // THE ONE FACT SET'S READS (the basket, 2026-11-19).
 import { moveIdeaFact, moveLead, moveGerund, moveSeat, closeSentence, placedAs, castlePrepClaim, linePlays, followPvOf, orderMatters, horizonSaid, replyAnswers, boardTeacherThought, deepThought, FACT_SET_SURFACES, JOB_WEIGHT, STOCK_PHRASE, onlyMove, type MoveWords, type FactSetMultiKind } from './thoughtReads';
-import { renderMustDefend, renderMustDefendHit, renderNewThreat, renderLineEnd } from './teachingSentence';
+import { renderMustDefend, renderMustDefendHit, renderNewThreat, renderLineEnd,
+  renderXray, renderKnightReroute, renderRookLift, renderFianchetto, renderBlockade } from './teachingSentence';
 import type { PhraseMemory } from '../utils/phraseMemory';
 import { sayIdea } from '../utils/phraseMemory';
 import type { FollowLines } from './exchangeLedger';
@@ -2955,42 +2956,43 @@ export const BOARD_COMPUTERS = {
     // that): "a knight belongs on d5" rather than "reroute your knight b1–c3–d5".
     read: ({ fen, student, namesMoves }, fact) => safe(() => {
       const out: CoachFact[] = [];
-      const name = (sq: string): string => PIECE_NAMES[(new Chess(fen).get(sq as Square)?.type) ?? 'p'] ?? 'piece';
+      const pieceAt = (sq: string): string => new Chess(fen).get(sq as Square)?.type ?? 'p';
       const add = (key: string, text: string, squares: readonly string[], held?: { text: string; squares: readonly string[] }): void => {
         out.push(fact({ key, claims: [`maneuver:${key}`], text, proof: squaresProof(text, [...squares]) ?? NO_PROOF.description,
           squares: [...squares], stakes: null, seat: 'student', namesStudentMove: !!held && !namesMoves,
           thread: LOCAL_THREAD, fen,
           ...(held ? { heldForm: { text: held.text, proof: squaresProof(held.text, [...held.squares]) ?? NO_PROOF.description, squares: [...held.squares] } } : {}) }));
       };
+      // 🔒 THE WORDS ARE THE RENDERER'S (2026-12-04). These five read the board
+      // and hand their data to `teachingSentence`; the sentences used to be
+      // written here, which put seven teaching lines where no voice rule could
+      // reach them and tripped the one-renderer gate.
       const x = findXrays(fen, student)[0];
       if (x) {
-        add(`xray:${x.slider}:${x.target}`,
-          `Your ${PIECE_NAMES[x.sliderPiece] ?? 'piece'} on ${x.slider} already looks through to their ${PIECE_NAMES[x.targetPiece] ?? 'piece'} on ${x.target} — only the piece on ${x.blocker} is in the way.`,
-          [x.slider, x.blocker, x.target]);
+        add(`xray:${x.slider}:${x.target}`, renderXray(x), [x.slider, x.blocker, x.target]);
       }
       const nr = findKnightReroute(fen, student);
       if (nr) {
-        add(`reroute:${nr.from}:${nr.to}`,
-          `Your knight on ${nr.from} belongs on ${nr.to}${nr.via ? `, and it gets there through ${nr.via}` : ''}.`,
+        const said = renderKnightReroute(nr);
+        add(`reroute:${nr.from}:${nr.to}`, said.text,
           nr.via ? [nr.from, nr.via, nr.to] : [nr.from, nr.to],
-          { text: `Your knight on ${nr.from} has a better square waiting on ${nr.to}.`, squares: [nr.from, nr.to] });
+          { text: said.held, squares: [nr.from, nr.to] });
       }
       const rl = findRookLift(fen, student);
       if (rl) {
-        add(`lift:${rl.rook}:${rl.to}`,
-          `Your rook on ${rl.rook} can lift to ${rl.to} and swing across.`,
-          [rl.rook, rl.to],
-          { text: `Your rook on ${rl.rook} has a way off the back rank — look for the lift.`, squares: [rl.rook] });
+        const said = renderRookLift(rl);
+        add(`lift:${rl.rook}:${rl.to}`, said.text, [rl.rook, rl.to],
+          { text: said.held, squares: [rl.rook] });
       }
       // `findFianchetto` reports a bishop ALREADY on its long-diagonal home with
       // the diagonal open — an asset standing on the board, never an opportunity.
       // So present tense and no held form: it names no move, in Learn either.
       const fi = findFianchetto(fen, student);
-      if (fi) add(`fianchetto:${fi}`, `Your bishop on ${fi} rakes the long diagonal — that is the piece this whole setup is built around.`, [fi]);
+      if (fi) add(`fianchetto:${fi}`, renderFianchetto(fi), [fi]);
       const bl = findBlockades(fen, student)[0];
       if (bl) {
         add(`blockade:${bl.blocker}`,
-          `Your ${name(bl.blocker)} on ${bl.blocker} blockades their ${bl.passed ? 'passed ' : ''}pawn on ${bl.pawn}: in front of a pawn it can never be driven off by one.`,
+          renderBlockade({ blockerPiece: pieceAt(bl.blocker), blocker: bl.blocker, pawn: bl.pawn, passed: bl.passed }),
           [bl.blocker, bl.pawn]);
       }
       return out.length > 0 ? out : null;
