@@ -1158,10 +1158,25 @@ export async function computePositionFacts(input: PositionFactsInput): Promise<P
       // worth playing against"). A plan that goes after a pawn already says
       // the pawn is weak; the read's own note on it is the same claim, and its
       // squares sit too few beside the plan's for the door to see it.
-      const planSquares = new Set(askedPlanClauses.flatMap((c) => c.squares ?? []));
+      // 🔴 AND THE PRIORITY READ MAKES THE SAME CLAIM (2026-12-04, the same
+      // game at ply 55). The guard above was written for plan-vs-read and the
+      // pair that was left is read-vs-read: `priorityFirst` says "What's the
+      // priority here? ‖ Their pawn on h2 is isolated. No pawn beside it can
+      // defend it." and this read then says "Their pawn on h2 is isolated —
+      // that is a long-term target worth playing against" — the same claim,
+      // three sentences later, in one turn. Subsumption cannot see it: the two
+      // sit in different claim FAMILIES (`priority` vs `structure-plan`), and
+      // since B12 a collapse needs the same family. Say-once cannot either: it
+      // is a memory across turns, not within one. So the square the priority
+      // read targets joins the set this guard reads — the priority read is the
+      // richer of the two (the question, the mechanism and the stakes), so the
+      // thinner note is the one that stands down.
+      const weakClaimed = new Set(askedPlanClauses.flatMap((c) => c.squares ?? []));
+      const priority = readBoard('priorityFirst', { fen, student: studentColor, bestUci: analysis.topLines?.[0]?.moves?.[0] ?? null });
+      for (const sq of priority?.squares ?? []) weakClaimed.add(sq);
       for (const o of readBoardAll('positionRead', { fen, student: studentColor })) {
         const k = positionReadKey(o);
-        if (k.kind === 'structure' && /-iso-/.test(k.key) && o.squares.some((sq) => planSquares.has(sq))) continue;
+        if (k.kind === 'structure' && /-iso-/.test(k.key) && o.squares.some((sq) => weakClaimed.has(sq))) continue;
         askedPlanClauses.push(readClause(o, 'structure-plan', fen));
       }
     } catch { /* a read is a bonus, never a blocker */ }
