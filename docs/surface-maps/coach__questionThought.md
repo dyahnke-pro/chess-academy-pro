@@ -4,7 +4,7 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**155 lines · 7 exports · 7 importers · 7 tests · 0 audits**
+**155 lines · 7 exports · 7 importers · 8 tests · 0 audits**
 
 ## Locked rules that govern this surface
 
@@ -56,6 +56,7 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 
 ## Tests
 
+- `scripts/ship-check-lib/surface-scope.test.ts`
 - `src/coach/boardTurnAnswer.planOrder.test.ts`
 - `src/coach/questionThought.test.ts`
 - `src/services/danyaBench.measure.test.ts`

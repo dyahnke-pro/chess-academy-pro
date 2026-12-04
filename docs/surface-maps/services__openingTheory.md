@@ -4,7 +4,7 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**168 lines · 9 exports · 2 importers · 1 tests · 0 audits**
+**231 lines · 11 exports · 2 importers · 1 tests · 0 audits**
 
 ## Locked rules that govern this surface
 
@@ -29,6 +29,12 @@
 ### `RARE_SHARE` (const) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
+### `FORCED_SHARE` (const) — 0 call sites
+- _no call sites outside this file — unused, or reached only through a re-export_
+
+### `FORCED_RUNNER` (const) — 0 call sites
+- _no call sites outside this file — unused, or reached only through a re-export_
+
 ### `SCORE_EDGE` (const) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
@@ -41,7 +47,7 @@
 ### `TheoryFact` (interface) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
-### `openingTheoryFacts` (function) — 9 call sites
+### `openingTheoryFacts` (function) — 12 call sites
 - `src/services/boardComputers.ts:2482`
 - `src/services/boardComputers.ts:2500`
 - `src/services/openingTheory.test.ts:17`
@@ -51,6 +57,9 @@
 - `src/services/openingTheory.test.ts:33`
 - `src/services/openingTheory.test.ts:41`
 - `src/services/openingTheory.test.ts:53`
+- `src/services/openingTheory.test.ts:81`
+- `src/services/openingTheory.test.ts:137`
+- `src/services/openingTheory.test.ts:149`
 
 ## Tests
 

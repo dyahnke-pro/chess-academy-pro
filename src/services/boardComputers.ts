@@ -2480,7 +2480,7 @@ export const BOARD_COMPUTERS = {
       const w = ctx.words;
       const mine = w.moverIsStudent !== false;
       return openingTheoryFacts(w.fenBefore, w.san, mine).flatMap((t) => {
-        const f = moveIdeaFact(fact, w, { kind: t.kind, idea: 'theory', weight: 40, text: t.kind === 'book-standing' ? moveLead(w, t.clause) : t.sentence, alsoText: t.sentence, squares: t.squares, extraClaims: [`theory:${t.kind}:${t.names.join(',')}`] });
+        const f = moveIdeaFact(fact, w, { kind: t.kind, idea: 'theory', weight: 40, text: t.kind === 'book-standing' ? moveLead(w, t.clause) : t.sentence, alsoText: t.sentence, squares: t.squares, extraClaims: [`theory:${t.kind}:${t.names.join(',')}`, ...(t.claims ?? [])] });
         return f ? [t.kind === 'book-reply' && !mine ? { ...f, namesStudentMove: true } : f] : [];
       });
     }) : safe(() => {
@@ -2501,7 +2501,7 @@ export const BOARD_COMPUTERS = {
           if (t.kind === 'book-reply' && !mine) continue;
           const text = `${subject} ${t.clause}.`;
           const key = `theory:${k}:${t.kind}:${t.names.join(',')}`;
-          out.push(fact({ key, claims: [key], text, proof: squaresProof(text, t.squares) ?? NO_PROOF.name, squares: [...t.squares], stakes: null, seat: mine ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: spokenOn, role: 'teach' }));
+          out.push(fact({ key, claims: [key, ...(t.claims ?? [])], text, proof: squaresProof(text, t.squares) ?? NO_PROOF.name, squares: [...t.squares], stakes: null, seat: mine ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: spokenOn, role: 'teach' }));
         }
       }
       return out.length > 0 ? out : null;

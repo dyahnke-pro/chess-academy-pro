@@ -4,7 +4,7 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**803 lines · 31 exports · 8 importers · 8 tests · 3 audits**
+**803 lines · 31 exports · 8 importers · 9 tests · 3 audits**
 
 ## Locked rules that govern this surface
 
@@ -212,6 +212,7 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 
 ## Tests
 
+- `scripts/ship-check-lib/surface-scope.test.ts`
 - `src/services/gameThread.test.ts`
 - `src/services/learnNamesNoMove.os10.test.ts`
 - `src/services/namesStudentMove.leaks.test.ts`

@@ -916,9 +916,9 @@
 - `src/services/moveInsight.ts:1478`
 - `src/services/moveThoughtFacts.ts:1054`
 - `src/services/moveThoughtFacts.ts:1462`
-- `src/services/openingTheory.ts:51`
-- `src/services/openingTheory.ts:91`
-- `src/services/openingTheory.ts:160`
+- `src/services/openingTheory.ts:75`
+- `src/services/openingTheory.ts:122`
+- `src/services/openingTheory.ts:223`
 - `src/services/oppositeBishops.test.ts:64`
 - `src/services/oppositionRead.test.ts:43`
 - `src/services/pawnBreak.test.ts:91`

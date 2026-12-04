@@ -4,7 +4,7 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**2013 lines · 17 exports · 46 importers · 53 tests · 3 audits**
+**2013 lines · 17 exports · 46 importers · 54 tests · 3 audits**
 
 ## Locked rules that govern this surface
 
@@ -279,6 +279,7 @@
 
 ## Tests
 
+- `scripts/ship-check-lib/surface-scope.test.ts`
 - `src/hooks/useLiveCoach.needWire.test.tsx`
 - `src/hooks/usePhaseNarration.door.test.ts`
 - `src/services/askedReadOnePawn.test.ts`
