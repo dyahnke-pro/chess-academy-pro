@@ -13,6 +13,7 @@ import { masterMovesCachedSync, type LocalDbMove } from './masterPlayLookup';
 import { moveJob, MINE, THEIRS } from './bookMoveWhy';
 import { NO_FOLLOW } from './exchangeLedger';
 import { castlePrepClaim } from './thoughtReads';
+import { BOOK_JOB_IDEA, moveClaim, ideaClaim } from './ideaKind';
 import { shareAdverb } from '../utils/shareWords';
 import { scoreWords } from './explorerTranslate';
 import { rotateStem, stemKeyOf } from '../utils/rotateStem';
@@ -100,10 +101,35 @@ function aimOf(fen: string, san: string, mover: Color, mine: boolean): { clause:
     const mv = new Chess(fen).move(san);
     return {
       clause: job.clause.replace(/^it /, ''),
-      // The one key the move-job fact uses for the same claim, from the one
-      // place it is derived (`thoughtReads.castlePrepClaim`) — never a second
-      // spelling of it here.
-      claims: job.prepsCastle ? [castlePrepClaim(mv.from, mv.to)] : [],
+      // 🔴 THE BORROW CARRIES THE JOB'S OWN CLAIM, WHATEVER THE JOB IS
+      // (2026-12-04). This read only the castle-prep key — the one incident
+      // that prompted the mechanism — so for every OTHER job the standing
+      // borrowed the clause and left the claim behind, and the turn said one
+      // claim twice: "You go g4, which attacks their bishop on f5 — the main
+      // move here." then "It also kicks their bishop off f5, gaining time."
+      // (the composer had already held `moveJob`'s and `boardTeacher`'s own
+      // copies as `same-idea`; the unclaimed borrow walked through).
+      //
+      // Both keys come from the one place each is derived — `moveClaim` and
+      // `castlePrepClaim` — and the idea from the one job table
+      // (`BOOK_JOB_IDEA`), the same three the move-job fact itself uses, so
+      // there is no second spelling to drift.
+      // BOTH FORMS, as `thoughtReads` writes them for a fact of its own: the
+      // move-scoped key (`move:<uci>:idea:…`) and the BARE one (`idea:…`),
+      // which means "this claim about these squares, by whoever says it". The
+      // bare form is what the attacker/defender count on the same piece
+      // carries, so with only the move-scoped key the count stepped straight
+      // into the silenced kick's place and said f5 a second time anyway.
+      claims: [
+        ...(job.prepsCastle ? [castlePrepClaim(mv.from, mv.to)] : []),
+        ...(job.kind in BOOK_JOB_IDEA && (job.squares ?? []).length > 0
+          ? (() => {
+            const idea = BOOK_JOB_IDEA[job.kind];
+            const sq = (job.squares ?? []).filter((q) => q !== mv.from && q !== mv.to);
+            return sq.length > 0 ? [moveClaim(mv.from, mv.to, idea, sq), ideaClaim(idea, sq)] : [moveClaim(mv.from, mv.to, idea, job.squares ?? [])];
+          })()
+          : []),
+      ],
     };
   } catch { return null; }
 }

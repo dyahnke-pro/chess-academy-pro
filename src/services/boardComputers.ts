@@ -1693,7 +1693,7 @@ const TRADE_SURFACES: Record<CoachSurface, SurfaceAnswer> = {
 function moveIdeaClaim(fenBefore: string, san: string, kind: IdeaKind, squares: readonly string[]): string | null {
   try {
     const mv = new Chess(fenBefore).move(san);
-    return `move:${mv.from}${mv.to}:${ideaClaim(kind, squares.filter((q) => q !== mv.from && q !== mv.to))}`;
+    return moveClaim(mv.from, mv.to, kind, squares);
   } catch { return null; }
 }
 
@@ -3064,10 +3064,21 @@ export const BOARD_COMPUTERS = {
       if (studentToMove) {
         const text = read ? criticalMomentStatement(read, ply, anchor) : null;
         if (!text || !read) return null;
-        // The decision is now; missing it costs the gap the fan measured. The
-        // sentence STATES its evidence — "only one move keeps the win" IS the
-        // count — so `stated` is the honest reason, not `description`.
-        return fact({ key: text, claims: [], text, proof: NO_PROOF.stated, squares: criticalMomentSquares(anchor), stakes: costStakes(read.gapCp),
+        // 🔴 THE ONLY MOVE, PLAYED OUT, IS THE PROOF (2026-12-04). This handed
+        // in the bare no-proof escape on the argument that "only one move
+        // keeps the win" states its own evidence. It does not: the count is
+        // the CONCLUSION, and what stands behind it is the engine's own line
+        // for that move. That escape is the one no-proof reason that is not a
+        // reason (`proofStatedCeiling`), and this computer had its proof in
+        // hand — `topLines`, the fan the gap was measured from.
+        // NO PROOF, NO CONCLUSION: with neither the engine's line nor a
+        // square to show, this is a count said with nothing behind it, and
+        // "empty > generic" settles it — the fact is not emitted at all.
+        const proof = lineProofFromUci(fen, (topLines[0]?.moves ?? []).slice(0, 6), 'you')
+          ?? squaresProof(text, criticalMomentSquares(anchor));
+        if (!proof) return null;
+        return fact({ key: text, claims: [], text, proof,
+          squares: criticalMomentSquares(anchor), stakes: costStakes(read.gapCp),
           seat: 'student', namesStudentMove: false, thread: LOCAL_THREAD, fen });
       }
       // 🔴 ONE CRITICALITY, AND THE FALLBACK THAT IGNORED IT IS DELETED, NOT
@@ -3097,7 +3108,13 @@ export const BOARD_COMPUTERS = {
       // a hard-coded stake. That fix never reached this fallback.
       const text = opponentOnlyMoveStatement(read);
       if (!text || !read) return null;
-      return fact({ key: text, claims: [], text, proof: NO_PROOF.stated, squares: [], stakes: costStakes(read.gapCp),
+      // Their only move, played out from this board, is what stands behind
+      // "only one move keeps them in it" — same conversion as the student's
+      // side above, from the same fan.
+      const theirProof = lineProofFromUci(fen, (topLines[0]?.moves ?? []).slice(0, 6), 'them');
+      if (!theirProof) return null;
+      return fact({ key: text, claims: [], text, proof: theirProof,
+        squares: [], stakes: costStakes(read.gapCp),
         seat: 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen });
     }),
     computer: 'readCriticalMoment',
@@ -5689,7 +5706,14 @@ export const BOARD_COMPUTERS = {
           : `Their king is stuck in the centre on ${r.kingSquare}, and the ${file}-file beside it is already open — that file is the road your heavy pieces take to get at it.`,
         r.castlingGone ? 'And they gave up castling, so there is no shelter left to run to.' : 'Hit it before they get castled.',
       ].join(' ');
-      return fact({ key: `king-centre:${fen.split(' ')[0]}`, claims: ['king-centre'], text, proof: NO_PROOF.stated, squares: [r.kingSquare], stakes: null,
+      // A GEOMETRY CLAIM'S PROOF IS ITS SQUARES (`squaresProof`), certain on
+      // the board: the king stands on that square and the file beside it is
+      // open, both read off the position. `stated` was the escape, not a
+      // reason (`proofStatedCeiling`).
+      const centreProof = squaresProof(text, [r.kingSquare]);
+      if (!centreProof) return null;
+      return fact({ key: `king-centre:${fen.split(' ')[0]}`, claims: ['king-centre'], text,
+        proof: centreProof, squares: [r.kingSquare], stakes: null,
         seat: 'student', namesStudentMove: false, thread: LOCAL_THREAD, fen });
     }),
     computer: 'enemyKingStuckInCenter',

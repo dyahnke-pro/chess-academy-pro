@@ -38,7 +38,7 @@
  *
  * Pure: chess.js, the refuters' outputs and the engine reads handed in.
  */
-import { renderPictureVerdict, renderReturnTry } from './teachingSentence';
+import { renderPictureVerdict, renderReturnTry, renderSlowerWay } from './teachingSentence';
 import { Chess, type Color, type Square } from 'chess.js';
 import { eyeRead, bestOfReads, type WeighRead, type ConsideredTries, type TemptingRefuted, type StandingRefuted } from './weighedMoves';
 import { planOfTheBoard, type BoardPlan, type PlanLineIn } from './planOfTheBoard';
@@ -510,22 +510,12 @@ export function pictureVerdictOf(i: PictureVerdictIn): PictureConclusions | null
     const san = named(mover, best.san);
     const mine = mover === i.student;
     const stem = stemKeyOf(`${i.fen}|picture-plan`);
-    // A ROAD NOT TAKEN IS NOT THEIR MOVE. Where a move has been played on this
-    // board and the plan's move is a different one, the plan is what they
-    // COULD have done, and the lead has to say so — otherwise the sentences
-    // under it, computed on this board, read as if they followed the move
-    // played.
-    const lead = lift
-      ? (boardPlan && boardPlan.starts > 0
-        ? notTakenYet ? `The slower way was ${san} first, then ${lift}.` : `So the slower way: ${san} first, then ${lift}.`
-        : notTakenYet ? `The slower way was ${lift}, starting with ${san}.` : `So the slower way: ${lift}, starting with ${san}.`)
-      : mine
-        ? notTakenYet
-          ? rotateStem([`The quieter way was ${san}.`, `${san} first was the slower way.`], stem)
-          : rotateStem([`So first ${san}.`, `So the quiet ${san} instead.`], stem)
-        : notTakenYet
-          ? rotateStem([`Their quieter way was ${san}.`, `They could have gone slower, with ${san}.`], stem)
-          : rotateStem([`So their move is the quiet ${san}.`, `So they go slower, with ${san}.`], stem);
+    // A ROAD NOT TAKEN IS NOT THEIR MOVE — `renderSlowerWay` words it, in the
+    // past where a different move has already been played on this board. The
+    // tense table and the rotation live in the one renderer (CLAUDE.md rule 2);
+    // what is decided here is only WHETHER there is a slower way and what it
+    // consists of.
+    const lead = renderSlowerWay({ lift, startsPlan: !!boardPlan && boardPlan.starts > 0, notTakenYet, mine, san, stem });
     const jobs = [...links.map((l) => l.text), ...(intent ? [intent.text] : [])];
     const squares = [...new Set([bestUci.slice(0, 2), bestUci.slice(2, 4), ...links.flatMap((l) => [l.at, l.square]), ...(boardPlan?.squares ?? [])])];
     plan = { san, uci: bestUci, plan: boardPlan, named: lift, links, jobs, text: [lead, ...jobs].join(' '), squares };

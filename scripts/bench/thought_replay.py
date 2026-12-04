@@ -171,7 +171,9 @@ def same_idea(a, b):
 # SOURCE_DEPTH / IDEA_DEPTH / factDepth), mirrored; thoughtComposer.test.ts
 # holds this copy to the code.
 HIDDEN_SOURCES = {'deepFact', 'binding', 'bestLine', 'notYet', 'prophylaxis', 'baitSet', 'ifTheyPlay', 'counterThreat', 'moveOrder', 'refuted', 'alternatives', 'weighed', 'knownSlip', 'costReason', 'desperado', 'speedRun', 'boardDepth'}
-HIDDEN_IDEAS = {'tactic', 'set-up', 'mate', 'order', 'prevent', 'choice'}
+# `habit` joined 2026-12-04: what a side keeps doing, and the procedure that
+# finds it next time, is hidden like the plan it closes (IdeaKind.habit).
+HIDDEN_IDEAS = {'tactic', 'set-up', 'mate', 'order', 'prevent', 'choice', 'habit'}
 OBVIOUS_IDEAS = {'develop', 'castle', 'recapture', 'check', 'center', 'space'}
 NAMED_IS_WHY = {'develop', 'castle', 'recapture', 'check'}
 SAYS_MORE = {'tempo': ('threat', 'pressure'), 'win-material': ('threat', 'pressure'), 'tactic': ('threat', 'pressure'),

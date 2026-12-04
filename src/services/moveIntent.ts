@@ -19,6 +19,7 @@ import { flipSideToMove } from './threatOut';
 import { ruleForPurpose } from './moveFundamentals';
 import { Chess, type Square } from 'chess.js';
 import type { AnalysisLine } from '../types';
+import { renderIntentNotPlayed } from './teachingSentence';
 import { storedMate } from './engineConstants';
 import { rotateStem, stemKeyOf } from '../utils/rotateStem';
 import { legalSeeGainFor, legalSeeGainOn, standsSafe } from './positionReadingService';
@@ -615,13 +616,14 @@ function phrase(
   // ("They could have gone slower, with …Bb7"), so naming it again here is
   // both a repeat and, in the present tense, false.
   if (notPlayed) {
-    const prepName = prepares ? dot(prepares.san, mover) : '';
-    if (does?.castle) return 'That would clear the way to castle.';
-    if (does?.develops) return `That would free the ${does.develops.piece} on ${does.develops.from} to come out${prepName ? ` with ${prepName}` : ''}.`;
-    if (does && prepName) return `That would get ${prepName} ready to ${does.verb}.`;
-    if (prepares) return `That would prepare ${prepName}.`;
-    if (prevents) return `That would stop ${dot(prevents.san, opp)}.`;
-    return '';
+    return renderIntentNotPlayed({
+      castle: !!does?.castle,
+      develops: does?.develops ?? null,
+      verb: does?.verb ?? null,
+      prepName: prepares ? dot(prepares.san, mover) : '',
+      prepares: !!prepares,
+      prevents: prevents ? dot(prevents.san, opp) : null,
+    });
   }
   const played = dot(san, mover);
   // A castle is done, not played: "You play castle queenside first" (prod

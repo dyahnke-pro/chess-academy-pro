@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { Chess } from 'chess.js';
 import { __setLocalDbForTests } from './masterPlayLookup';
 import { openingTheoryFacts } from './openingTheory';
+import { moveClaim } from './ideaKind';
 
 const fenAfter = (sans: string): string => { const c = new Chess(); for (const s of sans.split(' ').filter(Boolean)) c.move(s); return c.fen(); };
 
@@ -143,11 +144,22 @@ describe('a borrowed job carries the job\'s say-once key', () => {
     expect(st!.claims ?? []).toContain('move:f1g2:castle-prep');
   });
 
-  it('borrows no key where the job makes no claim of its own', () => {
+  // 🔴 CORRECTED 2026-12-04. This asserted `claims` was EMPTY here, under the
+  // title "borrows no key where the job makes no claim of its own" — and the
+  // premise was false: the job DOES make a claim of its own (an attack on b5),
+  // and the castle-prep key was simply the only one the borrow passed through.
+  // So the test pinned the defect: a standing that leads with an attack
+  // borrowed the CLAUSE and left the CLAIM behind, and the turn said one claim
+  // twice ("attacks their bishop on f5" … "also kicks their bishop off f5").
+  // Rewritten to the contract, not deleted — the borrow is still gated on the
+  // job having a claim at all.
+  it('borrows the job\'s own claim, whatever the job is', () => {
     const c = new Chess();
     for (const m of ['e4', 'e5', 'Nf3', 'Nc6', 'Bb5']) c.move(m);
     const st = openingTheoryFacts(c.fen(), 'a6', true).find((f) => f.kind === 'book-standing');
     expect(st!.clause).toMatch(/attacks their bishop/);
-    expect(st!.claims ?? []).toEqual([]);
+    // The one key `moveClaim` builds for the move-job fact's own idea on its
+    // own squares (a7 -> a6, the bishop on b5), never a second spelling here.
+    expect(st!.claims ?? []).toContain(moveClaim('a7', 'a6', 'threat', ['b5']));
   });
 });

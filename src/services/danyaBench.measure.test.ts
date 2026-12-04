@@ -30,7 +30,6 @@
 import { it, expect } from 'vitest';
 import { appendFileSync, existsSync, readFileSync, readdirSync, mkdirSync, writeFileSync } from 'node:fs';
 import { Chess } from 'chess.js';
-import { alignMoves } from '../../scripts/bench/transcript-align.mjs';
 import { analysisOf, evalOf, linesOf, moverCost, type EngineRead } from '../test/replayGame';
 import { newLessonVoice, BRIEFING_LINE_PLIES } from './reviewMoveBriefing';
 import { computeMoveFacets, NO_TEACHING_CONTEXT } from './reviewFullData';
@@ -65,7 +64,7 @@ import type { StoredWeighReads } from '../types';
 const BENCH_STUDENT_RATING = 1500;
 import { composeThought, type ComposedThought, type ThoughtFact, type ThoughtSource, NOT_LED } from './thoughtComposer';
 import type { FactKind } from './reviewFacetRank';
-import { moveThoughtFacts, lessonThought, lessonComposed } from './moveThoughtFacts';
+import { moveThoughtFacts, lessonComposed } from './moveThoughtFacts';
 import { buildReviewSegmentsForTests, type ReviewMoveInput, type ReviewMoveSegment } from './coachFeatureService';
 import { classifyCpLoss } from './gameAnalysisService';
 
@@ -76,7 +75,7 @@ import { facetLines } from '../test/reviewFacetLines';
 import { writerFor } from './writerRegister';
 // THE ONE IDEA VOCABULARY (2026-12-04): his kinds and ours are named in one
 // place, so a second measurement cannot score against a different enum.
-import { type Kind, type Idea, LEXICON, ALL_KINDS, TARGETED, IDEA_AS_KINDS, covers, distinctIdeas, factIdeas, ideasInText, sentencesOf } from './danyaIdeaKinds';
+import { type Kind, type Idea, ALL_KINDS, IDEA_AS_KINDS, covers, distinctIdeas, factIdeas, ideasInText, sentencesOf } from './danyaIdeaKinds';
 
 // ── the corpus and the cached reads ─────────────────────────────────────────
 
@@ -86,6 +85,12 @@ type Read = EngineRead;
 interface Note {
   id: string; lineSan: string[]; phase: string; studentSide: 'white' | 'black';
   explains: string; teaches: string; plans: string;
+  /** The board this note is about, as the corpus stores it: pieces, side,
+   *  castling, en passant. It is what joins a note to HIS SPEECH in the video
+   *  dump (`speechFor`), which is keyed the same way — the ply cannot, because
+   *  the dump numbers plies from the video's own board and `lineSan.length`
+   *  numbers them from the line we stored. */
+  positionKey: string;
 }
 interface Position {
   note: Note;
@@ -389,32 +394,59 @@ function weighedFor(p: Position): StoredWeighReads | null {
  *  against our own paraphrase of him, and the ideas the distiller dropped were
  *  never asked for at all.
  *
- *  `transcript-align.mjs` matches the raw auto-sub cues to the game's moves, so
- *  a note's move can be scored against the speech he actually gave it — about
- *  200 words where the note has 20. Alignment is 41–65% of a game's moves (he
- *  does not say every move out loud), so a note with no span falls back to the
- *  paraphrase and the run REPORTS the split: a number mixing the two without
- *  saying so would be the same class of lie this flag exists to end.
+ *  🔴 THE SOURCE IS THE VIDEO DUMP, `data/video-narration/<videoId>.json`,
+ *  WHICH IS ALREADY TIED TO FENS (David 2026-12-04: "You are not looking at the
+ *  video dump for his speed runs and narrations tied to fens. Find them").
  *
- *  🔒 REFERENCE ONLY (§G9.1 step 8): the spans are read from gitignored
- *  `data/sources/`, never stored as narration and never committed. */
+ *  A first cut re-derived the alignment itself (`transcript-align.mjs`, matching
+ *  raw auto-sub cues to the game's moves) and reached 41–65% of a game's moves.
+ *  The dump was already on disk and already keyed: 439 videos, 22,888 moves,
+ *  21,277 of them carrying speech — 93%. So the aligner is DELETED rather than
+ *  kept beside it (the Lake Butler rule): two alignments of one video that
+ *  disagree is exactly the drift this repo renames things to avoid, and the
+ *  worse one was mine.
+ *
+ *  Matched on the POSITION KEY (pieces, side, castling, en passant), not the
+ *  ply: the dump numbers plies from the video's own board and a note's
+ *  `lineSan.length` numbers them from the line we stored, and the two part
+ *  company the moment a video rewinds or shows a side line. The key is the
+ *  same four fields `positionKey` already carries, so the join is exact and a
+ *  transposition lands on the right speech. Ply is the fallback.
+ *
+ *  A note with no speech still falls back to the paraphrase and the run REPORTS
+ *  the split: a number mixing the two without saying so would be the same class
+ *  of lie this flag exists to end.
+ *
+ *  🔒 REFERENCE ONLY (§G9.1 step 8): his words are read from gitignored
+ *  `data/`, never stored as narration and never committed. */
 const SPEECH = process.env.DANYA_BENCH_SPEECH === '1';
 let spokenNotes = 0;
 let paraphrasedNotes = 0;
-const speechByVideo = new Map<string, Map<number, string> | null>();
+interface VideoSpeech { byKey: Map<string, string>; byPly: Map<number, string> }
+const speechByVideo = new Map<string, VideoSpeech | null>();
+const posKey = (fen: string): string => fen.split(' ').slice(0, 4).join(' ');
 function speechFor(p: Position): string | null {
   if (!SPEECH) return null;
   const video = videoOf(p.note.id);
   if (!speechByVideo.has(video)) {
     try {
-      const aligned = alignMoves(video);
+      const raw = JSON.parse(readFileSync(`data/video-narration/${video}.json`, 'utf8')) as {
+        moves?: Array<{ ply?: number; fen?: string; said?: string }>;
+      };
+      const byKey = new Map<string, string>();
       const byPly = new Map<number, string>();
-      for (const m of aligned.moves) if (m.text) byPly.set(m.ply, m.text);
-      speechByVideo.set(video, byPly);
+      for (const m of raw.moves ?? []) {
+        const said = (m.said ?? '').trim();
+        if (!said) continue;
+        if (m.fen) byKey.set(posKey(m.fen), said);
+        if (typeof m.ply === 'number') byPly.set(m.ply, said);
+      }
+      speechByVideo.set(video, { byKey, byPly });
     } catch { speechByVideo.set(video, null); }
   }
-  const byPly = speechByVideo.get(video) ?? null;
-  return byPly?.get(p.note.lineSan.length) ?? null;
+  const v = speechByVideo.get(video) ?? null;
+  if (!v) return null;
+  return v.byKey.get(posKey(p.note.positionKey)) ?? v.byPly.get(p.note.lineSan.length) ?? null;
 }
 
 /** Review's own line for the move, with its `[tag]`s: the walk's segment

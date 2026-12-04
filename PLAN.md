@@ -9390,12 +9390,25 @@ reads 84% computed / 76% said — and that is why the earlier audit's "93%" and
 this "57%" are both right: one counts a NOTE where any idea landed, the other
 counts every idea on its own.
 
-🔴 AND THE BENCH SCORES HIS SIDE FROM OUR OWN PARAPHRASE. `danyaText` is
-`voiced-teachings.json`'s `explains` + `teaches` + `plans` — median 20 words, a
-distillation of the video, not his speech. David asked for the transcripts
-(2026-12-04: "Not our short hand notes, but the YouTube video dump that's tied
-to fens"); `scripts/bench/transcript-align.mjs` reads them and the bench is NOT
-wired to it. Every number above is against the paraphrase until it is.
+🔴 AND THE BENCH SCORED HIS SIDE FROM OUR OWN PARAPHRASE, SO EVERY NUMBER
+ABOVE IS AGAINST THE PARAPHRASE. `danyaText` was `voiced-teachings.json`'s
+`explains` + `teaches` + `plans` — median 20 words, a distillation of the
+video, not his speech. David (2026-12-04): "Not our short hand notes, but the
+YouTube video dump that's tied to fens" → "You are not looking at the video
+dump for his speed runs and narrations tied to fens. Find them."
+
+FIXED: `DANYA_BENCH_SPEECH=1` now reads **`data/video-narration/<videoId>.json`**,
+which was already on disk and already FEN-keyed — 439 videos, 22,888 moves,
+**21,277 carrying speech (93%)**. Joined on the POSITION KEY (pieces, side,
+castling, en passant — the four fields `positionKey` already carries), ply as
+the fallback, so a transposition or a video that rewinds still lands on the
+right speech.
+
+🔴 A first cut re-derived the alignment itself — `scripts/bench/transcript-align.mjs`,
+matching raw auto-sub cues to the game's moves, 41–65% of a game's moves — and
+it is DELETED, not kept beside the dump (the Lake Butler rule): two alignments
+of one video that disagree is the drift this repo renames things to avoid, and
+the worse one was mine. The dump needed no derivation at all.
 
 | family | his | no computer | wrong board | said |
 |---|---|---|---|---|

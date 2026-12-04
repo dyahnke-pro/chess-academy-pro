@@ -100,4 +100,13 @@
 // restates its line, the count and the kick are one claim, the pawn centre
 // names its row by its ends, the hole a pawn move leaves is a square, the
 // seventh counts the pawns it attacks, a journey names its stop on the way.
-export const WALKTHROUGH_GEN_REV = '2026-12-03-works-now';
+// 2026-12-04-importance-first: the lesson's beats move with the ORDER ruling
+// (G4.5.15 step 5, David 2026-12-03: "I want the importance to dictate what
+// gets said first") — a turn's facts now rank by their computed stakes ACROSS
+// the steps, with the step as the tie-break, so the same facts come out in a
+// different order; and Review's pool is declared rather than filtered inline
+// (`reviewPoolAdmits`), which changes which facts a beat has to rank at all.
+// ONE bump for the whole branch, per the batch-gen-rev rule: a bump
+// regenerates every lesson's prose into new strings, which miss the TTS clip
+// cache and re-synthesise.
+export const WALKTHROUGH_GEN_REV = '2026-12-04-importance-first';

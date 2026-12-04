@@ -598,6 +598,74 @@ export function renderMateThreatTwoJobs(t: { mine: boolean; san: string; mateSq:
 /** The band word for a step of the one ladder (`evalBand`), from the mover. */
 export const STEP_WORD: Readonly<Record<number, string>> = { [-3]: 'losing', [-2]: 'clearly worse', [-1]: 'slightly worse', 0: 'level', 1: 'slightly better', 2: 'clearly better', 3: 'winning' };
 
+/** A ROAD NOT TAKEN SAYS ITS POINT AND CLAIMS NO MOVE (`moveIntent`'s
+ *  `notPlayed`): the conditional form of a move's intent, for a move that
+ *  COULD have been played on this board but was not.
+ *
+ *  Seat-neutral on purpose: the caller's lead already says whose move it would
+ *  have been ("They could have gone slower, with …Bb7"), so naming it again
+ *  here is both a repeat and, in the present tense, false.
+ *
+ *  Worded here per CLAUDE.md rule 2. `moveIntent` still holds the INDICATIVE
+ *  forms — a declared backlog the gate's baseline carries, which only falls;
+ *  the conditional twins were new, so they start where every sentence belongs. */
+export function renderIntentNotPlayed(i: {
+  castle: boolean;
+  develops: { piece: string; from: string } | null;
+  /** The move's own verb, for "get X ready to <verb>". */
+  verb: string | null;
+  /** The move this one prepares, already seat-dotted by the caller. */
+  prepName: string;
+  prepares: boolean;
+  /** The opponent move this one stops, already seat-dotted by the caller. */
+  prevents: string | null;
+}): string {
+  if (i.castle) return 'That would clear the way to castle.';
+  if (i.develops) return `That would free the ${i.develops.piece} on ${i.develops.from} to come out${i.prepName ? ` with ${i.prepName}` : ''}.`;
+  if (i.verb && i.prepName) return `That would get ${i.prepName} ready to ${i.verb}.`;
+  if (i.prepares) return `That would prepare ${i.prepName}.`;
+  if (i.prevents) return `That would stop ${i.prevents}.`;
+  return '';
+}
+
+/** THE SLOWER WAY — the picture's plan lead (`pictureVerdict`).
+ *
+ *  🔴 A ROAD NOT TAKEN IS NOT THEIR MOVE. Where a move has already been played
+ *  on this board and the plan's move is a different one, the plan is what they
+ *  COULD have done, and the lead has to say so in the PAST — otherwise the
+ *  jobs under it, computed on this board, read as if they followed the move
+ *  played. `notTakenYet` is that distinction and nothing else.
+ *
+ *  Worded here and not at the computer, per CLAUDE.md rule 2: the computer
+ *  decides WHETHER there is a slower way and what it consists of; the renderer
+ *  decides how it is said, so the tense table and the rotation live in one
+ *  place with every other teaching sentence. */
+export function renderSlowerWay(s: {
+  /** The named plan the slow move leads to, when the plan has a name. */
+  lift: string | null;
+  /** The plan's own move starts the board plan (so the order is "san first, then lift"). */
+  startsPlan: boolean;
+  /** A different move has already been played on this board. */
+  notTakenYet: boolean;
+  mine: boolean;
+  san: string;
+  stem: number;
+}): string {
+  const { lift, san, stem } = s;
+  if (lift) {
+    if (s.startsPlan) return s.notTakenYet ? `The slower way was ${san} first, then ${lift}.` : `So the slower way: ${san} first, then ${lift}.`;
+    return s.notTakenYet ? `The slower way was ${lift}, starting with ${san}.` : `So the slower way: ${lift}, starting with ${san}.`;
+  }
+  if (s.mine) {
+    return s.notTakenYet
+      ? rotateStem([`The quieter way was ${san}.`, `${san} first was the slower way.`], stem)
+      : rotateStem([`So first ${san}.`, `So the quiet ${san} instead.`], stem);
+  }
+  return s.notTakenYet
+    ? rotateStem([`Their quieter way was ${san}.`, `They could have gone slower, with ${san}.`], stem)
+    : rotateStem([`So their move is the quiet ${san}.`, `So they go slower, with ${san}.`], stem);
+}
+
 export type PictureVerdictKind = 'works-now' | 'hard-to-finish' | 'no-direct-way' | 'tries-worsen' | 'plain';
 
 /** The picture's verdict (`pictureVerdict` decides which), worded: the full

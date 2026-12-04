@@ -54,7 +54,7 @@ function pooledIdeas(f: DumpFact): Idea[] {
 function factIdeas(f: { squares?: readonly string[]; text?: string; kind?: string }): Idea[] {
   const sq = new Set(f.squares ?? []);
   const out: Idea[] = [];
-  const declared = thoughtKey(f as never).idea as keyof typeof IDEA_AS_KINDS;
+  const declared = thoughtKey(f as never).idea as unknown as keyof typeof IDEA_AS_KINDS;
   for (const k of IDEA_AS_KINDS[declared] ?? []) out.push({ kind: k, squares: sq });
   const low = (f.text ?? '').toLowerCase();
   if (low) {

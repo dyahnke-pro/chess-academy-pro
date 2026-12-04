@@ -27,6 +27,7 @@ const TEST_SUPPORT: Record<string, string> = {
   'src/coach/ask/realQuestions.test.fixture.ts': 'fixture: real typed questions the routing tests replay',
   'src/coach/chatTurnEval.corpus.ts': 'held-out phrasings for the live chat-turn eval',
   'src/data/contentConsistency.ts': 'the opening-tab content gate (contentConsistency.test)',
+  'src/services/danyaIdeaKinds.ts': "the benchmark's idea vocabulary: our IdeaKind -> his tag kinds, and the scorer's readers (offline, decides nothing at runtime)",
   'src/data/grounding/groundingLib.ts': 'shared loader for the grounding gate tests',
   'src/data/narrationBoardClaims.sources.ts': 'source collector for the narration board-claims gate',
   'src/data/narrationSources.ts': 'the narration sources[] resolver the content gates call',

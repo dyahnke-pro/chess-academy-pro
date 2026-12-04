@@ -117,11 +117,39 @@ export function claimsFile(claims: readonly string[] | undefined): boolean {
  *  different claims, and collapsing them would silence a mate because a tempo
  *  was mentioned. Enough to fix the duplicate, narrow enough not to delete a
  *  threat (the square bar tried the wide version and deleted two: PLAN.md
- *  "RULED OUT, with numbers"). */
-const CLAIM_AS: Partial<Record<IdeaKind, IdeaKind>> = { pressure: 'threat' };
+ *  "RULED OUT, with numbers").
+ *
+ *  🔴 `tempo` JOINS THEM (2026-12-04). A tempo gain on a square IS the attack
+ *  on the piece standing there — `thoughtReads` already says so in its own
+ *  words ("a TEMPO is a claim about the piece it hits, whoever says it"), and
+ *  keyed apart the Caro Advance said both registers of one mechanism: "You go
+ *  g4, which attacks their bishop on f5 — the main move here." then "It also
+ *  kicks their bishop off f5, gaining time."
+ *
+ *  Still narrow, and deliberately not the family: `mate`, `check` and
+ *  `attack-king` stay their own claims, so a mate is never silenced because a
+ *  tempo was mentioned — the fear that ruled out the wide version. The key
+ *  carries the SQUARES, so only a tempo and a threat on the same square
+ *  collapse, and which one speaks is the stakes' decision, not this table's. */
+const CLAIM_AS: Partial<Record<IdeaKind, IdeaKind>> = { pressure: 'threat', tempo: 'threat' };
 
 export function ideaClaim(kind: IdeaKind, squares: readonly string[]): string {
   return `idea:${CLAIM_AS[kind] ?? kind}:${[...new Set(squares)].sort().join(',')}`;
+}
+
+/** THE CLAIM A MOVE'S IDEA ON SQUARES CARRIES (`move:<from><to>:idea:<kind>:<squares>`),
+ *  so a registry read, the briefing's own line and a clause BORROWED from the
+ *  move's job are one claim.
+ *
+ *  🔴 ONE SPELLING (2026-12-04). It was written out in three places —
+ *  `boardComputers.moveIdeaClaim`, `thoughtReads`'s fact builder, and nowhere
+ *  in `openingTheory`, which is how the standing came to borrow the job's
+ *  CLAUSE without its CLAIM and the turn said one claim twice ("You go g4,
+ *  which attacks their bishop on f5" then "It also kicks their bishop off
+ *  f5"). A key spelled in each caller is the duplicated-constant rot this repo
+ *  fixes with a single source, not a fourth copy. */
+export function moveClaim(from: string, to: string, kind: IdeaKind, squares: readonly string[]): string {
+  return `move:${from}${to}:${ideaClaim(kind, squares.filter((q) => q !== from && q !== to))}`;
 }
 
 /** WHAT KIND OF JOB AN IDEA IS — the move's material (it wins, trades, takes
