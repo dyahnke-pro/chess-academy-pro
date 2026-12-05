@@ -504,8 +504,9 @@ export function decide(
     : undefined;
   const live = bundle.facts.filter((f) => {
     // 2 — HIS VOICE (`hisVoice.ts`, David 2026-12-04): a noise computer's line
-    // is held on every surface, under its own name.
-    if (!inHisVoice(f)) { provenQuiet.push({ text: f.text, why: 'not-his-voice' }); return false; }
+    // is held on every surface the coach narrates, under its own name. What
+    // the student ASKED (a chat question, a tapped read) is answered in full.
+    if (posture !== 'asked' && !inHisVoice(f)) { provenQuiet.push({ text: f.text, why: 'not-his-voice' }); return false; }
     // 2a — THE BOARD (`boardState`), before anything is weighed: a claim the
     // board forbids here is not a candidate at all.
     const veto = boardVeto(f.kind, bundle.board, f.squares, FACT_ROLE[f.kind] === 'teach' ? mateSquares : undefined);

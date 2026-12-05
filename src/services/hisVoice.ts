@@ -33,17 +33,21 @@
 // speak. How much a move says is the surface's: a lesson says one reason a move
 // (`thoughtComposer`), Review every job.
 //
+// NOT IN THE TABLE, ON PURPOSE: the only-move moment ("only one move keeps
+// you on top — slow down", `readCriticalMoment`) is Learn's locked moment and
+// his own "here we really have to think"; the end of a line
+// (`lineEndReads`) carries the mating net it ends in.
+//
 // HELD, NEVER DELETED: every computer still runs and still feeds the student's
-// record; a held fact keeps its reason so a quiet move stays diagnosable. A
-// chat answers the question asked, so it does not read this table.
+// record; a held fact keeps its reason so a quiet move stays diagnosable.
+// What the student ASKED — a chat question, a tapped read — is answered in
+// full and does not read this table.
 
 /** The computers whose lines are not his voice, each with why. */
 export const NOT_HIS_VOICE: Readonly<Record<string, string>> = {
   // The engine's top move for them with no reason — "keep an eye on X, their
   // strongest try". He says what they WANT and why, never the bare move.
   buildOpponentIntent: 'the engine top move with no reason',
-  // "This is where the opponent has to find something — the position is sharp."
-  readCriticalMoment: 'a generic alarm',
   // "The plan from here: bring your other knight and both bishops into the
   // game" on every move. A CONCRETE plan with its moves and target ("your plan
   // is to kick their knight off e3: d5, then d4") is his, and speaks.
@@ -52,9 +56,8 @@ export const NOT_HIS_VOICE: Readonly<Record<string, string>> = {
   // Ne3"): a standing read said whatever the move.
   pictureLedger: 'a standing read of the board',
   picturePlan: 'a standing read of the board',
-  // Histories and end-of-line counts: what the board shows, not why.
+  // Where a piece came from: history, not why.
   itineraryAt: 'where a piece came from',
-  lineEndReads: 'a count at the end of a line',
 };
 
 /** Does this fact speak in his voice? The opening's NAME always does ("Plz
