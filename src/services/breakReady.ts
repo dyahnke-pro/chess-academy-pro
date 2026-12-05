@@ -4,6 +4,7 @@
 // move, count who controls that square: the pushing side's guards against the
 // other side's attackers. Pure chess.js — a count, never an engine claim.
 import { Chess, type Square, type Color } from 'chess.js';
+import { sideToMoveAs } from './threatOut';
 
 export interface BreakCount {
   /** The square the pawn would push to. */
@@ -15,21 +16,19 @@ export interface BreakCount {
   against: number;
 }
 
-const NUM = ['no', 'one', 'two', 'three', 'four', 'five', 'six'];
 
 /** The pawn pushes to a centre square the side to move after `san` could
  *  answer — read for the side that just moved (their next move). */
-export function breakAfter(fenBefore: string, san: string): BreakCount[] {
+function breakAfter(fenBefore: string, san: string): BreakCount[] {
   let c: Chess;
   try { c = new Chess(fenBefore); } catch { return []; }
   const mover: Color = c.turn();
   let mv;
   try { mv = c.move(san); } catch { return []; }
   // The mover's pushes as if it were their turn again.
-  const parts = c.fen().split(' ');
-  parts[1] = mover; parts[3] = '-';
-  let next: Chess;
-  try { next = new Chess(parts.join(' ')); } catch { return []; }
+  const again = sideToMoveAs(c.fen(), mover);
+  if (!again) return [];
+  const next = new Chess(again);
   const other: Color = mover === 'w' ? 'b' : 'w';
   const out: BreakCount[] = [];
   for (const m of next.moves({ verbose: true })) {
@@ -44,12 +43,12 @@ export function breakAfter(fenBefore: string, san: string): BreakCount[] {
   return out;
 }
 
-/** The sentence, from the student's seat, when the count says the break is
- *  not ready yet: their guards fewer than the student's attackers. */
-export function breakNotReadyLine(fenBefore: string, san: string, student: Color): string | null {
-  const c = new Chess(fenBefore);
+/** The count from the student's seat, when it says the break is not ready
+ *  yet: their guards fewer than the student's attackers. Their move only. */
+export function breakNotReady(fenBefore: string, san: string, student: Color): (BreakCount & { san: string }) | null {
+  let c: Chess;
+  try { c = new Chess(fenBefore); } catch { return null; }
   if (c.turn() === student) return null;
   const b = breakAfter(fenBefore, san).find((x) => x.against > x.support);
-  if (!b) return null;
-  return `Their ${san} prepares ${b.push}, but you hit ${b.square} ${NUM[b.against] ?? b.against} times to their ${NUM[b.support] ?? b.support} — the push isn't ready yet.`;
+  return b ? { ...b, san } : null;
 }

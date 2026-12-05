@@ -2672,3 +2672,74 @@ export function renderManeuver(m: ManeuverWords): string {
 export function renderStop(lead: string, stopSan: string, why: string): { text: string } {
   return { text: `${lead}. ${stopSan} ${why}.` };
 }
+
+// ── THE SPEEDRUN READS, 2026-12-05 (the choice-turn work on his 24 games) ──
+// Each computer returns data; these write its sentence. Habit lines are fixed
+// words on purpose: the same words every time is how a habit is built.
+
+
+/** THE ISOLATED d-PAWN's rules (`structureRules`), from the student's seat:
+ *  `owner*` is the side with the pawn, `other*` the side playing against it. */
+export interface IqpRuleWords {
+  key: 'iqp-owner' | 'iqp-coming' | 'iqp-tempo';
+  ownerWhose: 'your' | 'their';
+  ownerWho: 'you' | 'they';
+  otherWho: 'you' | 'they';
+  /** The d-pawn, and for `coming`/`tempo` the c-pawn the other side takes. */
+  pawn: string;
+  cPawn: string | null;
+  /** `tempo`: the bishop's home square, which takes back on the c-pawn's square. */
+  home: string | null;
+}
+export function renderIqpRule(w: IqpRuleWords): string {
+  switch (w.key) {
+    case 'iqp-owner': return `${w.ownerWho === 'you' ? 'You' : 'They'} want to keep the pieces on and play actively: the pawn on ${w.pawn} gives ${w.ownerWhose} pieces the squares beside it, and every trade makes it weaker.`;
+    case 'iqp-coming': return `Once ${w.otherWho} take on ${w.cPawn}, ${w.ownerWhose} pawn on ${w.pawn} will stand alone — an isolated pawn that ${w.otherWho} can play against.`;
+    case 'iqp-tempo': return `No rush to take on ${w.cPawn}: ${w.ownerWhose} bishop on ${w.home} would take back in one move. Wait until it has moved — then the capture makes it move twice, and ${w.otherWho} win a tempo.`;
+  }
+}
+
+/** WHAT THEIR MOVE GAVE UP (`lostSquares`): the square their moved piece no
+ *  longer guards, and the student's piece that steps onto it. */
+export function renderLostSquare(w: { piece: string; from: string; square: string; reachPiece: string }): string {
+  return w.piece === 'pawn'
+    ? `Their ${w.from[0]}-pawn moved up, so it no longer guards ${w.square} — and your ${w.reachPiece} can step in.`
+    : `Their ${w.piece} left ${w.from}, and ${w.square} lost its guard — your ${w.reachPiece} can jump in.`;
+}
+
+/** THEIR BREAK, COUNTED (`breakReady`): the push their move prepares, and the
+ *  student's attackers on its square against their guards. */
+export function renderBreakNotReady(w: { san: string; push: string; square: string; against: number; support: number }): string {
+  return `Their ${w.san} prepares ${w.push}, but you hit ${w.square} ${countWord(w.against)} times to their ${countWord(w.support)} — the push isn't ready yet.`;
+}
+
+/** THE POISONED-PAWN CHECK (`queenGrab`): the student's queen took a flank
+ *  pawn; the count of its squares after the grab is the answer. */
+export function renderQueenGrab(w: { square: string; exits: number }): string {
+  return `Before a queen grabs a pawn like this, ask one question: can it be trapped? From ${w.square} it has ${countWord(w.exits)} squares to go to${w.exits >= 3 ? ' — too many to be caught at once' : ' — count them carefully'}.`;
+}
+
+/** AFTER A RUN OF TRADES (`tradeRun`): the habit, fixed words. */
+export function renderTradeRunHabit(): string {
+  return 'After a run of trades, look at the board fresh: what is loose now, and what does their last capture hit?';
+}
+
+/** THE LINES COMPARED (`choiceTurn.lineCompare`): the move played, the line
+ *  that refutes it, what it costs — and the better move. */
+export function renderLineCompare(w: { played: string; best: string; moves: readonly string[]; lost: readonly string[]; took: readonly string[]; who: 'you' | 'they'; whose: 'your' | 'their' }): string | null {
+  const raw = tradeWords(w.lost, w.took);
+  if (!raw) return null;
+  const what = raw.replace(/^the queen/, `${w.whose} queen`);
+  const verb = /\bfor\b/.test(what) ? 'give up' : 'lose';
+  return `After ${w.moves.slice(0, 7).join(' ')}, ${w.who} ${verb} ${what}. ${w.best} keeps it.`;
+}
+
+/** NOT YET, FIRST THIS (`choiceTurn.moveOrder`). */
+export function renderMoveOrder(w: { played: string; first: string; cost: { moves: readonly string[]; lost: readonly string[]; took: readonly string[]; who: 'you' | 'they'; whose: 'your' | 'their' } | null }): string {
+  const head = `${w.played} is the right idea in the wrong order: first ${w.first}, then ${w.played}.`;
+  if (!w.cost || !w.cost.moves.length) return head;
+  const raw = tradeWords(w.cost.lost, w.cost.took);
+  if (!raw) return head;
+  const what = raw.replace(/^the queen/, `${w.cost.whose} queen`);
+  return `${head} Played right away, after ${w.cost.moves.slice(0, 6).join(' ')} ${w.cost.who} ${/\bfor\b/.test(what) ? 'give up' : 'lose'} ${what}.`;
+}

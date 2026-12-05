@@ -68,7 +68,15 @@ const WEAKNESSES_OWED_CEILING = 0;
 // `not`; kingActivityGap and zugzwangIfPassed are filed both ways.
 // 257 = 259 less mateLine, kingInOpen and kingReadsBestLine, filed both ways,
 // plus pieceTempo (an opportunity, reasoned); seventhRankMate came wired.
-const WEAKNESSES_UNWIRED_CEILING = 257;
+// 264 = 257 plus seven computers with a reasoned `not` (David 2026-12-05, the
+// choice-turn work: "1 I think" — raise it with a reason for each): `maneuvers`
+// (a route described, no single answer), `structureRule` (a rule of the
+// structure), `breakCount` (a count of their break), `queenGrab` (the habit
+// said with the grab; the poisoned pawn itself is posed by queenGrabTrap),
+// `tradeRun` (a habit after trades), `lineCompare` and `playedEarly` (the
+// mistake itself is filed by the move's cost — slip detector, puzzle and all;
+// these only word it). `lostSquare` came wired both ways (missed-weak-target).
+const WEAKNESSES_UNWIRED_CEILING = 264;
 
 /** Which functions of `moveThoughtFacts.ts` each surface's consumer calls:
  *  Learn's shared facts, Play's and a puzzle's tapped read (`boardReadFacts`)

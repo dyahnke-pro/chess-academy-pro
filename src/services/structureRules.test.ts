@@ -1,32 +1,29 @@
 import { describe, it, expect } from 'vitest';
 import { Chess } from 'chess.js';
 import { structureRules } from './structureRules';
+import { renderIqpRule } from './teachingSentence';
 
 const after = (sans: string): string => { const c = new Chess(); for (const s of sans.split(' ')) c.move(s); return c.fen(); };
+const words = (r: ReturnType<typeof structureRules>[number], student: 'w' | 'b'): string => renderIqpRule({
+  key: r.key, ownerWhose: r.owner === student ? 'your' : 'their', ownerWho: r.owner === student ? 'you' : 'they',
+  otherWho: r.owner === student ? 'they' : 'you', pawn: r.pawn, cPawn: r.cPawn, home: r.home,
+});
 
 describe('structureRules', () => {
-  it('names the isolated pawn coming, and the tempo rule while the f8 bishop is home', () => {
-    const r = structureRules(after('e4 c5 c3 e6 d4 d5 exd5 exd5 Nf3'), 'w');
+  it('the isolated pawn coming, and the tempo rule while the f8 bishop is home (his Alapin)', () => {
+    const r = structureRules(after('e4 c5 c3 e6 d4 d5 exd5 exd5 Nf3'));
     expect(r.map((x) => x.key)).toEqual(['iqp-coming', 'iqp-tempo']);
-    expect(r[1].text).toMatch(/No rush to take on c5: their bishop on f8/);
+    expect(words(r[1], 'w')).toMatch(/^No rush to take on c5: their bishop on f8 would take back in one move/);
   });
-  it('drops the tempo rule once the bishop has moved', () => {
-    const r = structureRules(after('e4 c5 c3 e6 d4 d5 exd5 exd5 Nf3 Nf6 Bb5+ Bd7 Bxd7+ Nbxd7 O-O Be7'), 'w');
-    expect(r.map((x) => x.key)).toEqual(['iqp-coming']);
+  it('no tempo rule once the bishop has moved', () => {
+    expect(structureRules(after('e4 c5 c3 e6 d4 d5 exd5 exd5 Nf3 Nf6 Bb5+ Bd7 Bxd7+ Nbxd7 O-O Be7')).map((x) => x.key)).toEqual(['iqp-coming']);
   });
-  it('reads the isolated pawn for both seats once it stands alone', () => {
-    const r = structureRules(after('e4 c5 c3 e6 d4 d5 exd5 exd5 Nf3 Nf6 Bb5+ Bd7 Bxd7+ Nbxd7 O-O Be7 dxc5'), 'w');
-    expect(r.map((x) => x.key)).toEqual(['iqp-against', 'iqp-owner']);
-    expect(r[0].text).toMatch(/Their pawn on d5 is isolated\. Trades favour you/);
-    expect(r[0].text).toMatch(/d4, the square in front/);
-    expect(r[1].text).toMatch(/^They want the opposite/);
+  it('once the pawn stands alone: the rule for its owner', () => {
+    const r = structureRules(after('e4 c5 c3 e6 d4 d5 exd5 exd5 Nf3 Nf6 Bb5+ Bd7 Bxd7+ Nbxd7 O-O Be7 dxc5'));
+    expect(r.map((x) => x.key)).toEqual(['iqp-owner']);
+    expect(words(r[0], 'w')).toMatch(/^They want to keep the pieces on/);
   });
-  it('names a passed pawn for each seat, with the rule that fits it', () => {
-    const r = structureRules('4k3/8/1P6/8/8/8/p7/4K3 w - - 0 1', 'w');
-    expect(r.find((x) => x.squares[0] === 'b6')?.text).toMatch(/^Your pawn on b6 is passed/);
-    expect(r.find((x) => x.squares[0] === 'a2')?.text).toMatch(/^Their pawn on a2 is passed\. The rule against a passer: blockade it/);
-  });
-  it('says nothing on a board with no such structure', () => {
-    expect(structureRules(new Chess().fen(), 'w')).toEqual([]);
+  it('nothing on a board with no such structure', () => {
+    expect(structureRules(new Chess().fen())).toEqual([]);
   });
 });

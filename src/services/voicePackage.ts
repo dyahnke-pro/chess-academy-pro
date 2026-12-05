@@ -701,7 +701,7 @@ export function nameOnce(text: string): string {
   // rook, "the rook" is any rook): a move of that piece kind ("…Re7", "Rxe8")
   // forgets the squares its kind was named on.
   const LETTER: Record<string, string> = { K: 'king', Q: 'queen', R: 'rook', B: 'bishop', N: 'knight' };
-  return text.replace(/\b(your|their|the)\s+(king|queen|rook|bishop|knight|pawn)\s+on\s+([a-h][1-8])\b|(?<![A-Za-z])([KQRBN])[a-h]?[1-8]?x?[a-h][1-8]\b/gi, (whole, owner: string | undefined, piece: string, sq: string, moved: string | undefined) => {
+  return text.replace(/\b(your|their|the)\s+(king|queen|rook|bishop|knight|pawn)\s+on\s+([a-h][1-8])\b|(?<![A-Za-z])([KQRBN])[a-h]?[1-8]?x?[a-h][1-8]\b/gi, (whole, owner: string | undefined, piece: string, sq: string, moved: string | undefined, offset: number) => {
     if (moved) {
       const kind = LETTER[moved];
       if (kind) for (const k of [...squaresOf.keys()]) if (k.endsWith(` ${kind}`)) squaresOf.delete(k);
@@ -722,7 +722,14 @@ export function nameOnce(text: string): string {
       ownerAt.set(`${p}@${sq}`, whose);
       named.add(sq);
     }
-    const again = !!first && named.has(sq) && named.size === 1;
+    // A pawn is named by its file, which no other pawn shares, so it is
+    // shortened whatever other pawns were named; and a pawn whose square the
+    // turn has already said twice in any form ("hits c2 … c2 holds d3") is
+    // said by its file too — never the same square a third time (sicilianClosed
+    // 56: "…Rxc2 … The worst is the pawn on c2").
+    const p0 = p === 'pawn';
+    const saidBefore = p0 ? (text.slice(0, offset).match(new RegExp(`\\b${sq}\\b`, 'g'))?.length ?? 0) : 0;
+    const again = (!!first && named.has(sq) && (named.size === 1 || p0)) || saidBefore >= 2;
     named.add(sq);
     squaresOf.set(kind, named);
     // A pawn said again keeps its file ("the d-pawn"): a bare "the pawn" is

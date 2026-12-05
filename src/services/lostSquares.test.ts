@@ -11,7 +11,7 @@ describe('lostSquares', () => {
     const r = lostSquares(fen, 'Nb5', 'b');
     expect(r.map((x) => x.square)).toContain('e4');
     expect(r.find((x) => x.square === 'e4')?.reach).toBe('Ne4');
-    expect(r.find((x) => x.square === 'e4')?.text).toMatch(/Their knight left c3, and e4 lost its guard/);
+    expect(r.find((x) => x.square === 'e4')?.reachPiece).toBe('n');
   });
   it('a square another of their pieces still guards is not lost', () => {
     const fen = '4k3/8/5n2/8/8/2NB4/8/4K3 w - - 0 1';

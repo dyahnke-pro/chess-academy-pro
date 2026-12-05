@@ -7,13 +7,92 @@ import { Chess } from 'chess.js';
 import { replayPlies, linesOf, type ReplayGame } from '../test/replayGame';
 import { moveThoughtFacts } from './moveThoughtFacts';
 import { writerFor } from './writerRegister';
-import { candidatesOf, differingFacts, isChoice, lineMaterial, tradeWords, type Candidate } from './choiceTurn';
+import { proofCut } from './exchangeLedger';
+const lineMaterial = (fen: string, line: readonly string[], horizon = 12): { net: number; took: string[]; lost: string[]; moves: string[] } => {
+  const mover = fen.split(' ')[1] === 'b' ? 'b' : 'w';
+  const cut = line.slice(0, horizon);
+  const proof = cut.length ? proofCut(fen, cut, mover, null, line.slice(horizon)) : null;
+  if (!proof || proof.mate || !proof.ledger) return { net: 0, took: [], lost: [], moves: [] };
+  return { net: proof.ledger.netPawns, took: [...proof.ledger.studentWon], lost: [...proof.ledger.opponentWon], moves: proof.sans.slice(0, proof.plies) };
+};
+import type { AnalysisLine } from '../types';
+import { tradeWords as tradeWords3 } from './teachingSentence';
+const tradeWords = (l: string[], t: string[]): string => (tradeWords3(l, t) ?? '').replace(/^the queen/, 'your queen');
 import type { ThoughtFact } from './thoughtComposer';
-import { structureRules } from './structureRules';
-import { lostSquares } from './lostSquares';
-import { breakNotReadyLine } from './breakReady';
 import { detectOpeningByOrder } from './openingDetectionService';
 import { isWaypointOpening } from './openingIdentity';
+
+// The prototype's own candidate reader (the app reads the same choice through
+// `lineCompare` / `playedEarly`, wired as registry computers).
+/** One move weighed: its SAN, its score in the mover's view, its line. */
+interface Candidate {
+  san: string;
+  /** Centipawns in the MOVER's view. */
+  cp: number;
+  /** The engine line from this move on, in SAN (the move first). */
+  line: string[];
+}
+
+/** The facts a computer said about one candidate, keyed by what they claim. */
+type FactsFor = (c: Candidate) => ThoughtFact[];
+
+/** What a fact claims, without the moving piece's own squares: two moves that
+ *  both "develop" or both "fight for d5" make the same claim. */
+function claimOf(f: ThoughtFact, own: ReadonlySet<string>): string {
+  const sq = [...new Set(f.squares)].filter((s) => !own.has(s)).sort().join(',');
+  return `${f.idea}|${sq}`;
+}
+
+function moveSquares(fen: string, san: string): Set<string> {
+  try { const m = new Chess(fen).move(san); return new Set([m.from, m.to]); } catch { return new Set(); }
+}
+
+/** THE DIFFERENCE: the facts of `a` no fact of `b` makes, and the reverse.
+ *  Only the move's own steps and the tactics — the standing reads of the board
+ *  are true after either move and are never the difference. */
+function differingFacts(fen: string, a: Candidate, b: Candidate, factsFor: FactsFor): { a: ThoughtFact[]; b: ThoughtFact[] } {
+  const STEPS = new Set(['yours', 'theirs', 'choices', 'notYet', 'line', 'danger']);
+  const keep = (f: ThoughtFact): boolean => STEPS.has(f.step) && f.text.trim().length > 0 && f.restates !== true;
+  const fa = factsFor(a).filter(keep);
+  const fb = factsFor(b).filter(keep);
+  const ka = new Set(fa.map((f) => claimOf(f, moveSquares(fen, a.san))));
+  const kb = new Set(fb.map((f) => claimOf(f, moveSquares(fen, b.san))));
+  return {
+    a: fa.filter((f) => !kb.has(claimOf(f, moveSquares(fen, a.san)))),
+    b: fb.filter((f) => !ka.has(claimOf(f, moveSquares(fen, b.san)))),
+  };
+}
+
+/** Is this a moment with a real choice? The best move beats the next by a
+ *  margin a player at the rating would feel, or the move played cost that. */
+function isChoice(cands: readonly Candidate[], playedCost: number | null, rating: number): boolean {
+  const bar = rating < 1400 ? 70 : rating < 2000 ? 50 : 35;
+  if (playedCost !== null && playedCost >= bar) return true;
+  return cands.length >= 2 && cands[0].cp - cands[1].cp >= bar;
+}
+
+/** The candidates from the engine's fan before the move: the best two, and the
+ *  move played when it is neither. Mover's view. */
+function candidatesOf(fen: string, fan: readonly AnalysisLine[], playedSan: string): Candidate[] {
+  const mover = new Chess(fen).turn();
+  const sign = mover === 'w' ? 1 : -1;
+  const toSan = (uciLine: readonly string[]): string[] => {
+    const c = new Chess(fen); const out: string[] = [];
+    for (const u of uciLine) {
+      try { const m = c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: (u[4] as 'q' | undefined) }); out.push(m.san); } catch { break; }
+    }
+    return out;
+  };
+  const all = fan.map((l) => ({ san: toSan(l.moves)[0], cp: sign * l.evaluation, line: toSan(l.moves) })).filter((c) => !!c.san);
+  const strip = (s: string): string => s.replace(/[+#!?]/g, '');
+  const top = all.slice(0, 2);
+  const played = all.find((c) => strip(c.san) === strip(playedSan));
+  if (played && !top.some((c) => c.san === played.san)) top.push(played);
+  return top;
+}
+
+
+
 
 const RUN = process.env.CHOICE_TURN === '1';
 
@@ -111,47 +190,20 @@ const clause = (f: ThoughtFact): string => {
     let nameLine = '';
     if (family && family !== lastFamily && !isWaypointOpening(family)) { nameLine = `This is the ${family}.`; lastFamily = family; lastVariation = variation; }
     else if (variation && variation !== lastVariation && !isWaypointOpening(family) && !/^Normal Variation$/.test(variation)) { nameLine = `${p.san} makes it the ${variation}.`; lastVariation = variation; }
-    // THE STRUCTURE'S RULES, each once, the moment the board shows them.
     const student = g.studentSide === 'white' ? 'w' : 'b';
-    const rules = structureRules(p.fenAfter, student).filter((r) => !ruleSaid.has(r.key === 'passer' ? `passer:${r.squares[0][0]}:${r.side}` : r.key)).filter((r) => !(r.key === 'iqp-coming' && ruleSaid.has('iqp-against')));
-    rules.forEach((r) => ruleSaid.add(r.key === 'passer' ? `passer:${r.squares[0][0]}:${r.side}` : r.key));
-    const ruleLine = rules.map((r) => r.text).join(' ');
-    // WHAT THEIR MOVE GAVE UP: a square it stopped guarding that the engine's
-    // reply actually uses.
-    let lostLine = '';
-    let lostQ = '';
-    if (!p.own && p.after[0]) {
-      let replySan = '';
-      try { const c2 = new Chess(p.fenAfter); replySan = c2.move({ from: p.after[0].uci.slice(0, 2), to: p.after[0].uci.slice(2, 4), promotion: (p.after[0].uci[4] as 'q' | undefined) }).san; } catch { /* */ }
-      const hit = lostSquares(p.fenBefore, p.san, student).find((l) => l.reach.replace(/[+#]/g, '') === replySan.replace(/[+#]/g, ''));
-      if (hit) {
-        lostLine = hit.text;
-        lostQ = `Their ${hit.piece === 'p' ? `${hit.from[0]}-pawn` : ({ n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king', p: 'pawn' } as Record<string, string>)[hit.piece]} just left ${hit.from}. Which square did it stop guarding?`;
-      }
-    }
-    // THEIR BREAK, COUNTED: a move that prepares a push the student still
-    // out-guards ("c6 prepares d5, but d5 is held three times").
-    const breakLine = !p.own ? breakNotReadyLine(p.fenBefore, p.san, student) ?? '' : '';
-    // AFTER A RUN OF TRADES, LOOK AGAIN (his "when a lot of exchanges happen
-    // it's a very common time to blunder — people forget to update their
-    // picture of the board"): said when the student is to move after two or
-    // more captures in the last three moves.
-    const recent = [...p.history.slice(-2), p.san].filter((s) => s.includes('x')).length;
+    // THE SPEEDRUN READS, now the app's own computers (structureRule,
+    // lostSquare, breakCount, tradeRun, queenGrab): read off the move's facts
+    // as every surface gets them, each said once a game.
+    const ffNow = fullFacts(p);
+    const pickOnce = (rx: RegExp): string => { const f = ffNow.find((x) => rx.test(x.text) && !ruleSaid.has(x.text)); if (!f) return ''; ruleSaid.add(f.text); return f.text; };
+    const ruleLine = [pickOnce(/^No rush to take on/), pickOnce(/will stand alone/), pickOnce(/want to keep the pieces on/)].filter(Boolean).join(' ');
+    const lostLine = pickOnce(/lost its guard|no longer guards/);
+    const lostM = lostLine.match(/^Their (\w+(?:-pawn)?) (?:left|moved up)(?: ([a-h][1-8]))?/);
+    const lostQ = lostM ? `Their ${lostM[1]} just ${lostM[2] ? `left ${lostM[2]}` : 'moved'}. Which square did it stop guarding?` : '';
+    const breakLine = pickOnce(/the push isn't ready yet/);
     let tradeLine = '';
-    if (!p.own && recent >= 2 && p.san.includes('x') && p.ply - lastTradeHabit >= 10) { tradeLine = 'After a run of trades, look at the board fresh: what is loose now, and what does their last capture hit?'; lastTradeHabit = p.ply; }
-    // THE POISONED-PAWN CHECK (his "the key question before ever taking like
-    // this — can the queen be trapped?"): the student's queen takes a pawn on a
-    // flank file. The count of its squares after the grab is the answer.
-    let grabLine = '';
-    if (p.own && /^Qx[abgh][1-8]/.test(p.san)) {
-      try {
-        const cg = new Chess(p.fenAfter); const parts = cg.fen().split(' '); parts[1] = p.mover; parts[3] = '-';
-        const own = new Chess(parts.join(' '));
-        const to = p.san.replace(/[+#]/g, '').slice(-2);
-        const exits = own.moves({ verbose: true }).filter((m) => m.from === to).length;
-        grabLine = `Before a queen grabs a pawn like this, ask one question: can it be trapped? From ${to} it has ${exits} squares to go to${exits >= 3 ? ' — too many to be caught at once' : ' — count them carefully'}.`;
-      } catch { /* */ }
-    }
+    if (p.ply - lastTradeHabit >= 10) { const f = ffNow.find((x) => /^After a run of trades/.test(x.text)); if (f) { tradeLine = f.text; lastTradeHabit = p.ply; } }
+    const grabLine = (ffNow.find((x) => /can it be trapped\?/.test(x.text))?.text) ?? '';
     // THE OPENING'S STORY (his "the Accelerated Dragon — fast, clean setup:
     // trade in the centre, fianchetto"): the story computer's beats, each said
     // once, the choice the student made first.

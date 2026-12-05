@@ -793,6 +793,13 @@ export function positionPosed(
     if (opts.lastMove) {
       const r = play(opts.lastMove.fenBefore, opts.lastMove.san);
       if (r && detectNewThreat(opts.lastMove.fenBefore, r.board.fen(), r.move.color)) add('missed-opponents-threat', 90);
+      // WHAT THEIR MOVE GAVE UP, BOTH WAYS (`lostSquare`, David 2026-12-05:
+      // "if it's a teachable error I want to track it"): their move left a
+      // square unguarded and the engine's best steps onto it — the board asks
+      // the student to take it. A move that does answers; one that does not,
+      // and costs, is filed by its cost.
+      const me0 = new Chess(fen).turn();
+      if (readBoard('lostSquare', { fenBefore: opts.lastMove.fenBefore, san: opts.lastMove.san, student: me0, reply: opts.bestLine?.[0] ?? null })) add('missed-weak-target', 70);
     }
     if (escapeSquareFirst(fen, opts.bestSan) || greekGift(fen, opts.bestSan) || doubleAttack(fen, opts.bestSan ?? '') || (opts.bestSan && skewer(fen, opts.bestSan))) add('missed-tactic', 85);
     const me = new Chess(fen).turn();

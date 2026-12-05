@@ -12,12 +12,11 @@ export interface LostSquare {
   /** Their piece that moved, and where it came from. */
   piece: PieceSymbol;
   from: string;
-  /** The student's move that lands there, SAN. */
+  /** The student's move that lands there, SAN, and the piece that plays it. */
   reach: string;
-  text: string;
+  reachPiece: PieceSymbol;
 }
 
-const NAME: Record<PieceSymbol, string> = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
 const SQUARES: Square[] = [];
 for (const f of 'abcdefgh') for (let r = 1; r <= 8; r++) SQUARES.push(`${f}${r}` as Square);
 
@@ -40,11 +39,7 @@ export function lostSquares(fenBefore: string, san: string, student: Color): Los
     // A student's piece (not a pawn, not the king) steps on it now.
     const reach = after.moves({ verbose: true }).find((m) => m.to === sq && m.piece !== 'p' && m.piece !== 'k');
     if (!reach) continue;
-    const who = NAME[mv.piece];
-    const text = mv.piece === 'p'
-      ? `Their ${mv.from[0]}-pawn moved up, so it no longer guards ${sq} — and your ${NAME[reach.piece]} can step in.`
-      : `Their ${who} left ${mv.from}, and ${sq} lost its guard — your ${NAME[reach.piece]} can jump in.`;
-    out.push({ square: sq, piece: mv.piece, from: mv.from, reach: reach.san, text });
+    out.push({ square: sq, piece: mv.piece, from: mv.from, reach: reach.san, reachPiece: reach.piece });
   }
   return out;
 }

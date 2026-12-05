@@ -116,7 +116,7 @@ import { urgentStrike } from './urgentStrike';
 import { discoveredAttacks } from './discoveredAttack';
 import { answeringMove } from './answeringMove';
 import { ownThreat } from './ownThreat';
-import { discoveredAttackWords, answeringMoveWords, ownThreatWords, renderManeuver, renderStop } from './teachingSentence';
+import { discoveredAttackWords, answeringMoveWords, ownThreatWords, renderManeuver, renderStop, renderIqpRule, renderLostSquare, renderBreakNotReady, renderQueenGrab, renderTradeRunHabit, renderLineCompare, renderMoveOrder } from './teachingSentence';
 import { misplacedQueen } from './misplacedQueen';
 import { theirWorstPiece } from './theirWorstPiece';
 import { kingInOpen } from './kingInOpen';
@@ -187,6 +187,11 @@ import { pawnCutsGuard, type PawnLineRead } from './pawnLines';
 import { chainBase } from './chainBase';
 import { pinnedPawnGuard } from './pinnedPawnGuard';
 import { castlingTakenAway } from './castlingTakenAway';
+import { structureRules } from './structureRules';
+import { lostSquares } from './lostSquares';
+import { breakNotReady } from './breakReady';
+import { queenGrab, tradeRun } from './queenGrab';
+import { lineCompare, playedEarly } from './choiceTurn';
 import { castlingWing } from './castlingWing';
 import { pieceMovedAgain } from './pieceMovedAgain';
 import { queenChased, queenChasedLine } from './queenChased';
@@ -1296,6 +1301,32 @@ export interface BoardContexts {
    *  move from the start, ending on `fenBefore`) hits the other side's early
    *  queen with tempo in the first twelve moves, either seat. */
   queenChased: { history: readonly string[]; fenBefore: string; san: string; student: Color };
+  /** THE ISOLATED d-PAWN'S RULES (`structureRules`, his Alapin speedrun): the
+   *  board after a move, either seat — the isolani coming, the tempo rule
+   *  while the bishop that takes back is home, the owner's rule. */
+  structureRule: { fen: string; student: Color };
+  /** WHAT THEIR MOVE GAVE UP (`lostSquares`, his "what squares does it no
+   *  longer control?"): their move `san` on `fenBefore`, kept only when the
+   *  engine's reply (`reply`, UCI, first move of the line after) lands there. */
+  lostSquare: { fenBefore: string; san: string; student: Color; reply: string | null };
+  /** THEIR BREAK, COUNTED (`breakReady`): their move prepares a centre push the
+   *  student still out-guards. */
+  breakCount: { fenBefore: string; san: string; student: Color };
+  /** THE POISONED-PAWN CHECK (`queenGrab`): the student's queen takes a flank
+   *  pawn; its squares from there. */
+  queenGrab: { fenBefore: string; san: string; student: Color };
+  /** AFTER A RUN OF TRADES (`tradeRun`): their capture after two or more in
+   *  three moves (`history` ends on `fenBefore`), the student to move. */
+  tradeRun: { history: readonly string[]; fenBefore: string; san: string; student: Color };
+  /** THE LINES COMPARED (`choiceTurn.lineCompare`, his "Bc5 lets Nd4 hit the
+   *  queen — you give it up for a knight; Bb6 keeps it"): the move `san` on
+   *  `fenBefore` against the engine's best there (`fan`, the lines before the
+   *  move), each played until the captures stop; `lineAfter` is the engine's
+   *  line after the move (UCI), the played line when the fan lacks it. */
+  lineCompare: { fenBefore: string; san: string; student: Color; fan: readonly AnalysisLine[]; lineAfter: readonly string[] | null; costCp: number | null };
+  /** NOT YET, FIRST THIS (`choiceTurn.moveOrder`): the move is the best
+   *  line's next move for its mover, played a move early (`costCp` its cost). */
+  playedEarly: { fenBefore: string; san: string; student: Color; fan: readonly AnalysisLine[]; costCp: number | null; lineAfter: readonly string[] | null };
   /** THE BLOCKADE (`blockade`, Danya's "a blockading knight on d5"): the move
    *  `san` on `fenBefore` (either seat) puts a piece directly in front of an
    *  enemy passed or isolated pawn, or walks the blockader of a passed pawn
@@ -7186,6 +7217,163 @@ export const BOARD_COMPUTERS = {
       tactics: TACTICS_NO_HISTORY,
       weaknesses: { not: 'the record half is principleAttribution\'s early-queen-sortie on the student\'s own queen move' },
       think: { not: 'it counts the queen\'s trips across the game\'s moves; a step board is one position' },
+    },
+  },
+  // THE SPEEDRUN READS (David 2026-12-05, his 24 speedrun games read move
+  // by move against ours): the isolani's rules, the square their move gave
+  // up, their break counted, the queen-grab check, the look-again after trades.
+  structureRule: {
+    read: ({ fen, student }, fact) => safe(() => {
+      const rules = structureRules(fen);
+      if (!rules.length) return null;
+      return rules.map((r) => {
+        const text = renderIqpRule({ key: r.key, ownerWhose: r.owner === student ? 'your' : 'their', ownerWho: r.owner === student ? 'you' : 'they',
+          otherWho: r.owner === student ? 'they' : 'you', pawn: r.pawn, cPawn: r.cPawn, home: r.home });
+        const key = `iqp:${r.key}:${r.owner}:${r.pawn}`;
+        return fact({ key, claims: [key], text, proof: squaresProof(text, r.squares) ?? NO_PROOF.description, squares: r.squares, stakes: null,
+          seat: r.side === student ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen });
+      });
+    }),
+    computer: 'structureRules',
+    kind: 'structure',
+    phase: NOT_ENDING,
+    surfaces: {
+      lesson: { wired: 'services/moveThoughtFacts.ts' }, learn: LEARN_VIA_THOUGHT, review: { wired: 'services/moveThoughtFacts.ts' },
+      play: PLAY_READ, chat: CHAT_VIA_THOUGHT, tactics: TACTICS_READ,
+      weaknesses: { not: 'a rule of the structure on the board, not a question the student answers or misses' }, think: THINK,
+    },
+  },
+  lostSquare: {
+    read: ({ fenBefore, san, student, reply }, fact) => safe(() => {
+      if (!reply) return null;
+      const after = boardAfter(fenBefore, san);
+      if (!after) return null;
+      const c = new Chess(after);
+      const r = c.move({ from: reply.slice(0, 2), to: reply.slice(2, 4), promotion: reply[4] });
+      const hit = lostSquares(fenBefore, san, student).find((l) => l.square === r.to && l.reachPiece === r.piece);
+      if (!hit) return null;
+      const text = renderLostSquare({ piece: PIECE_NAMES[hit.piece] ?? 'piece', from: hit.from, square: hit.square, reachPiece: PIECE_NAMES[hit.reachPiece] ?? 'piece' });
+      const squares = [hit.from, hit.square];
+      const key = `lost-square:${hit.from}:${hit.square}`;
+      return fact({ key, claims: [key], text, proof: squaresProof(text, squares) ?? NO_PROOF.description, squares, stakes: null,
+        seat: 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: after });
+    }),
+    computer: 'lostSquares',
+    kind: 'their-cost',
+    phase: ANY,
+    surfaces: {
+      lesson: { wired: 'services/moveThoughtFacts.ts' }, learn: LEARN_VIA_THOUGHT, review: { wired: 'services/moveThoughtFacts.ts' },
+      play: PLAY_READ, chat: CHAT_VIA_THOUGHT, tactics: TACTICS_READ,
+      weaknesses: { wired: 'services/moveInsight.ts' }, think: THINK,
+    },
+  },
+  breakCount: {
+    read: ({ fenBefore, san, student }, fact) => safe(() => {
+      const b = breakNotReady(fenBefore, san, student);
+      if (!b) return null;
+      const text = renderBreakNotReady({ san: b.san, push: b.push, square: b.square, against: b.against, support: b.support });
+      const key = `break-count:${b.square}`;
+      // One claim with the break's own read ("their one resource is the pawn
+      // break …e5 — your dxc5 stops it"): the same break, said once.
+      const mover = fenBefore.split(' ')[1] === 'b' ? '…' : '';
+      return fact({ key, claims: [key, `stops-break:${mover}${b.push}`], text, proof: squaresProof(text, [b.square]) ?? NO_PROOF.description, squares: [b.square], stakes: null,
+        seat: 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: boardAfter(fenBefore, san) ?? fenBefore });
+    }),
+    computer: 'breakNotReady',
+    kind: 'their-read',
+    phase: NOT_ENDING,
+    surfaces: {
+      lesson: { wired: 'services/moveThoughtFacts.ts' }, learn: LEARN_VIA_THOUGHT, review: { wired: 'services/moveThoughtFacts.ts' },
+      play: PLAY_READ, chat: CHAT_VIA_THOUGHT, tactics: TACTICS_READ,
+      weaknesses: { not: 'a count of their break, not a question the student answers' }, think: THINK,
+    },
+  },
+  queenGrab: {
+    read: ({ fenBefore, san, student }, fact) => safe(() => {
+      const g = queenGrab(fenBefore, san, student);
+      if (!g) return null;
+      const text = renderQueenGrab(g);
+      const key = `queen-grab:${g.square}`;
+      return fact({ key, claims: [key], text, proof: squaresProof(text, [g.square]) ?? NO_PROOF.description, squares: [g.square], stakes: null,
+        seat: 'student', namesStudentMove: false, thread: LOCAL_THREAD, fen: boardAfter(fenBefore, san) ?? fenBefore });
+    }),
+    computer: 'queenGrab',
+    kind: 'method',
+    phase: ANY,
+    surfaces: {
+      lesson: { wired: 'services/moveThoughtFacts.ts' }, learn: LEARN_VIA_THOUGHT, review: { wired: 'services/moveThoughtFacts.ts' },
+      play: PLAY_READ, chat: CHAT_VIA_THOUGHT, tactics: TACTICS_READ,
+      weaknesses: { not: 'a habit said with the grab, not a question the student answers' }, think: THINK,
+    },
+  },
+  tradeRun: {
+    read: ({ history, fenBefore, san, student }, fact) => safe(() => {
+      const mover: Color = fenBefore.split(' ')[1] === 'b' ? 'b' : 'w';
+      if (!tradeRun(history, san, mover === student)) return null;
+      const text = renderTradeRunHabit();
+      return fact({ key: 'trade-run', claims: ['trade-run'], text, proof: NO_PROOF.description, squares: [], stakes: null,
+        seat: 'student', namesStudentMove: false, thread: LOCAL_THREAD, fen: boardAfter(fenBefore, san) ?? fenBefore });
+    }),
+    computer: 'tradeRun',
+    kind: 'method',
+    phase: ANY,
+    surfaces: {
+      lesson: { wired: 'services/moveThoughtFacts.ts' }, learn: LEARN_VIA_THOUGHT, review: { wired: 'services/moveThoughtFacts.ts' },
+      play: PLAY_READ, chat: CHAT_VIA_THOUGHT, tactics: TACTICS_NO_HISTORY,
+      weaknesses: { not: 'a habit said after the trades, not a question the student answers' },
+      think: { not: 'it reads the moves played before the board; a step board is one position' },
+    },
+  },
+  lineCompare: {
+    read: ({ fenBefore, san, student, fan, lineAfter, costCp }, fact) => safe(() => {
+      let uci = '';
+      try { const m = new Chess(fenBefore).move(san); uci = `${m.from}${m.to}${m.promotion ?? ''}`; } catch { return null; }
+      const r = lineCompare(fenBefore, san, fan, lineAfter ? [uci, ...lineAfter] : null, costCp);
+      if (!r) return null;
+      const mine = new Chess(fenBefore).turn() === student;
+      const text = renderLineCompare({ played: r.played, best: r.best, moves: r.moves, lost: r.lost, took: r.took, who: mine ? 'you' : 'they', whose: mine ? 'your' : 'their' });
+      if (!text) return null;
+      const key = `line-compare:${r.played}:${r.best}`;
+      // One claim with the move's own "it lets them play X" (`allows:` the
+      // reply), so the line and the reply it starts are said once.
+      const replyUci = lineAfter?.[0] ?? '';
+      const squares = r.moves.map((s) => /([a-h][1-8])(?:=[QRBN])?[+#]?$/.exec(s)?.[1]).filter((s): s is string => !!s && r.moves.some((x) => x.includes('x') && x.includes(s)));
+      return fact({ key, claims: [key, ...(replyUci ? [`allows:${replyUci.slice(0, 4)}`] : [])], text, proof: legalLineProof(fenBefore, [], lineSeatAt(fenBefore, student)) ?? NO_PROOF.description, squares: [...new Set(squares)], stakes: null,
+        seat: mine ? 'student' : 'opponent', namesStudentMove: mine, thread: LOCAL_THREAD, fen: fenBefore });
+    }),
+    computer: 'lineCompare',
+    kind: 'contrast',
+    phase: ANY,
+    surfaces: {
+      lesson: { wired: 'services/moveThoughtFacts.ts' }, learn: LEARN_VIA_THOUGHT, review: { wired: 'services/moveThoughtFacts.ts' },
+      play: PLAY_READ, chat: CHAT_VIA_THOUGHT, tactics: TACTICS_READ,
+      weaknesses: { not: 'the cost is filed by the slip detector that grades the move; this words the line' }, think: THINK,
+    },
+  },
+  playedEarly: {
+    read: ({ fenBefore, san, student, fan, costCp, lineAfter }, fact) => safe(() => {
+      const r = playedEarly(fenBefore, san, fan, costCp);
+      if (!r) return null;
+      const mine = new Chess(fenBefore).turn() === student;
+      // What playing it now costs: the lines compared, said in the same breath
+      // ("…and e6 comes next. Right away, Bxd8 Bd4+ Kh1 Rxd8 gives up your
+      // queen for a bishop."), one claim with them.
+      let uci = '';
+      try { const m = new Chess(fenBefore).move(san); uci = `${m.from}${m.to}${m.promotion ?? ''}`; } catch { return null; }
+      const cost = lineCompare(fenBefore, san, fan, lineAfter ? [uci, ...lineAfter] : null, costCp);
+      const text = renderMoveOrder({ played: san, first: r.first, cost: cost ? { moves: cost.moves.slice(1), lost: cost.lost, took: cost.took, who: mine ? 'you' : 'they', whose: mine ? 'your' : 'their' } : null });
+      const key = `move-order:${r.first}:${san}`;
+      const claims = [key, ...(cost ? [`line-compare:${cost.played}:${cost.best}`, ...(lineAfter?.[0] ? [`allows:${lineAfter[0].slice(0, 4)}`] : [])] : [])];
+      return fact({ key, claims, text, proof: NO_PROOF.description, squares: [], stakes: null,
+        seat: mine ? 'student' : 'opponent', namesStudentMove: mine, thread: LOCAL_THREAD, fen: fenBefore });
+    }),
+    computer: 'playedEarly',
+    kind: 'not-yet',
+    phase: ANY,
+    surfaces: {
+      lesson: { wired: 'services/moveThoughtFacts.ts' }, learn: LEARN_VIA_THOUGHT, review: { wired: 'services/moveThoughtFacts.ts' },
+      play: PLAY_READ, chat: CHAT_VIA_THOUGHT, tactics: TACTICS_READ,
+      weaknesses: { not: 'the cost is filed by the slip detector that grades the move; this words its order' }, think: THINK,
     },
   },
   // His "you already have the dream: a blockading knight on d5" and "Black

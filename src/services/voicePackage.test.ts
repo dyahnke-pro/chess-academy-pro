@@ -619,8 +619,18 @@ describe('nameOnce — the full name once (human voice rule 3)', () => {
   });
   it('two pieces of one kind keep their squares', async () => {
     const { nameOnce } = await import('./voicePackage');
-    const t = 'It hits their pawn on d5. Their pawn on e4 is loose. And their pawn on d5 falls.';
+    const t = 'It hits their knight on d5. Their knight on e4 is loose. And their knight on d5 falls.';
     expect(nameOnce(t)).toBe(t);
+  });
+  it('a pawn keeps its file instead: no other pawn shares it', async () => {
+    const { nameOnce } = await import('./voicePackage');
+    expect(nameOnce('It hits their pawn on d5. Their pawn on e4 is loose. And their pawn on d5 falls.'))
+      .toBe('It hits their pawn on d5. Their pawn on e4 is loose. And their d-pawn falls.');
+  });
+  it('a pawn whose square was already said twice is said by its file (sicilianClosed 56)', async () => {
+    const { nameOnce } = await import('./voicePackage');
+    expect(nameOnce('Your rook hits c2. c2 holds d3. The worst is the pawn on c2.'))
+      .toBe('Your rook hits c2. c2 holds d3. The worst is the c-pawn.');
   });
   it('the same piece named with "the" is the piece already named', async () => {
     const { nameOnce } = await import('./voicePackage');

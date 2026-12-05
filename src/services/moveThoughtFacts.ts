@@ -648,6 +648,36 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
     for (const f of readBoardAll('queenChased', { history: i.history, fenBefore: i.fenBefore, san: i.san, student })) {
       facts.push({ ...f, namesStudentMove: false, source: 'teachingMove', idea: 'tempo', weight: 56 });
     }
+    // THE SPEEDRUN READS (2026-12-05, his 24 speedrun games): the isolani's
+    // rules on the board after the move, the square their move gave up (when
+    // the engine's reply steps onto it), their break counted, the queen-grab
+    // check, and the look-again after a run of trades.
+    for (const f of readBoardAll('structureRule', { fen: fenAfter, student })) {
+      facts.push({ ...f, namesStudentMove: false, source: 'teachingMove', idea: 'plan', weight: 50 });
+    }
+    for (const f of readBoardAll('lostSquare', { fenBefore: i.fenBefore, san: i.san, student, reply: i.reads?.after[0]?.moves[0] ?? null })) {
+      facts.push({ ...f, namesStudentMove: false, source: 'teachingMove', idea: 'weakness', weight: 58 });
+    }
+    for (const f of readBoardAll('breakCount', { fenBefore: i.fenBefore, san: i.san, student })) {
+      facts.push({ ...f, namesStudentMove: false, source: 'teachingMove', idea: 'prevent', weight: 52 });
+    }
+    for (const f of readBoardAll('queenGrab', { fenBefore: i.fenBefore, san: i.san, student })) {
+      facts.push({ ...f, namesStudentMove: false, source: 'teachingMove', idea: 'guard', weight: 54 });
+    }
+    for (const f of readBoardAll('tradeRun', { history: i.history, fenBefore: i.fenBefore, san: i.san, student })) {
+      facts.push({ ...f, namesStudentMove: false, source: 'teachingMove', idea: 'guard', weight: 40 });
+    }
+    // THE CHOICE (his unit: two moves weighed, the difference said): the move
+    // played against the engine's best, each line played out, and the move
+    // played one move early.
+    if (i.reads?.before.length) {
+      for (const f of readBoardAll('lineCompare', { fenBefore: i.fenBefore, san: i.san, student, fan: i.reads.before, lineAfter: i.reads.after[0]?.moves ?? null, costCp: i.costCp })) {
+        facts.push({ ...f, source: 'teachingMove', idea: 'choice', weight: 70 });
+      }
+      for (const f of readBoardAll('playedEarly', { fenBefore: i.fenBefore, san: i.san, student, fan: i.reads.before, costCp: i.costCp, lineAfter: i.reads.after[0]?.moves ?? null })) {
+        facts.push({ ...f, source: 'teachingMove', idea: 'order', weight: 66 });
+      }
+    }
     // The castling the move took away, and which way the king castled
     // against their pawns (S4, his speedruns).
     for (const f of [...readBoardAll('castlingTaken', { fenBefore: i.fenBefore, san: i.san, student }), ...readBoardAll('castlingWing', { fenBefore: i.fenBefore, san: i.san, student })]) {

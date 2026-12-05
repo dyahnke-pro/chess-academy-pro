@@ -7,123 +7,90 @@
 // candidates and their lines are the engine's, the facts are the computers'.
 import { Chess } from 'chess.js';
 import type { AnalysisLine } from '../types';
-import type { ThoughtFact } from './thoughtComposer';
+import { proofCut } from './exchangeLedger';
 
-/** One move weighed: its SAN, its score in the mover's view, its line. */
-export interface Candidate {
-  san: string;
-  /** Centipawns in the MOVER's view. */
-  cp: number;
-  /** The engine line from this move on, in SAN (the move first). */
-  line: string[];
-}
-
-/** The facts a computer said about one candidate, keyed by what they claim. */
-export type FactsFor = (c: Candidate) => ThoughtFact[];
-
-/** What a fact claims, without the moving piece's own squares: two moves that
- *  both "develop" or both "fight for d5" make the same claim. */
-function claimOf(f: ThoughtFact, own: ReadonlySet<string>): string {
-  const sq = [...new Set(f.squares)].filter((s) => !own.has(s)).sort().join(',');
-  return `${f.idea}|${sq}`;
-}
-
-function moveSquares(fen: string, san: string): Set<string> {
-  try { const m = new Chess(fen).move(san); return new Set([m.from, m.to]); } catch { return new Set(); }
-}
-
-/** THE DIFFERENCE: the facts of `a` no fact of `b` makes, and the reverse.
- *  Only the move's own steps and the tactics — the standing reads of the board
- *  are true after either move and are never the difference. */
-export function differingFacts(fen: string, a: Candidate, b: Candidate, factsFor: FactsFor): { a: ThoughtFact[]; b: ThoughtFact[] } {
-  const STEPS = new Set(['yours', 'theirs', 'choices', 'notYet', 'line', 'danger']);
-  const keep = (f: ThoughtFact): boolean => STEPS.has(f.step) && f.text.trim().length > 0 && f.restates !== true;
-  const fa = factsFor(a).filter(keep);
-  const fb = factsFor(b).filter(keep);
-  const ka = new Set(fa.map((f) => claimOf(f, moveSquares(fen, a.san))));
-  const kb = new Set(fb.map((f) => claimOf(f, moveSquares(fen, b.san))));
-  return {
-    a: fa.filter((f) => !kb.has(claimOf(f, moveSquares(fen, a.san)))),
-    b: fb.filter((f) => !ka.has(claimOf(f, moveSquares(fen, b.san)))),
-  };
-}
-
-/** Is this a moment with a real choice? The best move beats the next by a
- *  margin a player at the rating would feel, or the move played cost that. */
-export function isChoice(cands: readonly Candidate[], playedCost: number | null, rating: number): boolean {
-  const bar = rating < 1400 ? 70 : rating < 2000 ? 50 : 35;
-  if (playedCost !== null && playedCost >= bar) return true;
-  return cands.length >= 2 && cands[0].cp - cands[1].cp >= bar;
-}
-
-/** The candidates from the engine's fan before the move: the best two, and the
- *  move played when it is neither. Mover's view. */
-export function candidatesOf(fen: string, fan: readonly AnalysisLine[], playedSan: string): Candidate[] {
-  const mover = new Chess(fen).turn();
-  const sign = mover === 'w' ? 1 : -1;
-  const toSan = (uciLine: readonly string[]): string[] => {
-    const c = new Chess(fen); const out: string[] = [];
-    for (const u of uciLine) {
-      try { const m = c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: (u[4] as 'q' | undefined) }); out.push(m.san); } catch { break; }
-    }
-    return out;
-  };
-  const all = fan.map((l) => ({ san: toSan(l.moves)[0], cp: sign * l.evaluation, line: toSan(l.moves) })).filter((c) => !!c.san);
-  const strip = (s: string): string => s.replace(/[+#!?]/g, '');
-  const top = all.slice(0, 2);
-  const played = all.find((c) => strip(c.san) === strip(playedSan));
-  if (played && !top.some((c) => c.san === played.san)) top.push(played);
-  return top;
-}
-
-const VALUE: Record<string, number> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
-const NAME: Record<string, string> = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
-
-/** WHAT A LINE DOES TO THE MATERIAL: played from `fen` until the captures stop
- *  (at least `horizon` plies, then on while a capture is still answered). The
- *  pieces each side took, the net for the side that moves first, and the moves
- *  up to the last capture that counted. Pure chess.js. */
-export interface LineMaterial {
+/** WHAT A LINE DOES TO THE MATERIAL, read by the one material computer
+ *  (`exchangeLedger.proofCut`): the shortest prefix of the line that settles
+ *  its final result, from the first mover's seat (at most `horizon` plies
+ *  read). A line that settles nothing, or ends in mate, is no count (net 0). */
+interface LineMaterial {
   /** Pawns, in the first mover's view. */
   net: number;
   /** What the first mover took, and what it lost. */
   took: string[];
   lost: string[];
-  /** The line said, to the last capture that settled it. */
+  /** The line said, to the capture that settled it. */
   moves: string[];
 }
 
-export function lineMaterial(fen: string, line: readonly string[], horizon = 6): LineMaterial {
-  const c = new Chess(fen);
-  const took: string[] = []; const lost: string[] = [];
-  let net = 0; let last = -1;
-  for (let i = 0; i < line.length; i++) {
-    if (i >= horizon && !(i > 0 && last === i - 1)) break;
-    let m;
-    try { m = c.move(line[i]); } catch { break; }
-    const mine = i % 2 === 0;
-    let gain = 0;
-    if (m.captured) { gain += VALUE[m.captured]; (mine ? took : lost).push(m.captured); }
-    if (m.promotion) gain += VALUE[m.promotion] - 1;
-    if (gain) { net += mine ? gain : -gain; last = i; }
-  }
-  return { net, took, lost, moves: line.slice(0, last + 1) };
+function lineMaterial(fen: string, line: readonly string[], horizon = 12): LineMaterial {
+  const mover = fen.split(' ')[1] === 'b' ? 'b' : 'w';
+  const cut = line.slice(0, horizon);
+  const proof = cut.length ? proofCut(fen, cut, mover, null, line.slice(horizon)) : null;
+  if (!proof || proof.mate || !proof.ledger) return { net: 0, took: [], lost: [], moves: [] };
+  return { net: proof.ledger.netPawns, took: [...proof.ledger.studentWon], lost: [...proof.ledger.opponentWon], moves: proof.sans.slice(0, proof.plies) };
 }
 
-/** "the queen for a knight", "a pawn", from the pieces lost and taken back. */
-export function tradeWords(lost: readonly string[], took: readonly string[]): string {
-  const list = (ps: readonly string[]): string => {
-    const sorted = [...ps].sort((a, b) => VALUE[b] - VALUE[a]);
-    const counts = new Map<string, number>();
-    for (const p of sorted) counts.set(p, (counts.get(p) ?? 0) + 1);
-    const NUM = ['', 'a', 'two', 'three', 'four'];
-    const w = [...counts].map(([p, n]) => n === 1 ? `${'aeiou'.includes(NAME[p][0]) ? 'an' : 'a'} ${NAME[p]}` : `${NUM[n] ?? n} ${NAME[p]}s`);
-    return w.length <= 1 ? (w[0] ?? '') : `${w.slice(0, -1).join(', ')} and ${w[w.length - 1]}`;
-  };
-  // Pieces that cancel (a pawn each way) are not said.
-  const l = [...lost]; const t = [...took];
-  for (let i = l.length - 1; i >= 0; i--) { const j = t.indexOf(l[i]); if (j >= 0) { t.splice(j, 1); l.splice(i, 1); } }
-  if (l.length === 0) return '';
-  const big = l.some((p) => p === 'q') ? list(l).replace(/^a queen/, 'your queen') : list(l);
-  return t.length ? `${big} for ${list(t)}` : big;
+/** THE LINES COMPARED (his "after Bc5, Nd4 hits the queen, and you give it
+ *  up for a knight"): the move played against the engine's best, each line
+ *  played until the captures stop. A difference of a pawn or more, against the
+ *  move played, is the reason. `playedLine` (UCI, the move first) is the
+ *  engine's line for the move played — from the fan when it is there, else
+ *  the read after it. Mover's view throughout. */
+export interface LineCompare {
+  played: string;
+  best: string;
+  /** The played line in SAN, to the capture that settled it. */
+  moves: string[];
+  /** What the mover lost and took along it. */
+  lost: string[];
+  took: string[];
+  /** Pawns the played line loses against the best line. */
+  gap: number;
+}
+
+/** The cost a move must carry before its line is compared (centipawns). */
+const LINE_COMPARE_MIN_CP = 100;
+
+const uciLineToSan = (fen: string, uci: readonly string[]): string[] => {
+  const c = new Chess(fen); const out: string[] = [];
+  for (const u of uci) { try { out.push(c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] as 'q' | undefined }).san); } catch { break; } }
+  return out;
+};
+
+export function lineCompare(fenBefore: string, playedSan: string, fan: readonly AnalysisLine[], playedLine: readonly string[] | null, costCp: number | null): LineCompare | null {
+  // A material swing deep in a line the engine calls about even is not the
+  // reason: the move must cost a real point (the 1000–2000 error bar).
+  if (costCp === null || costCp < LINE_COMPARE_MIN_CP) return null;
+  if (!fan.length || !fan[0].moves.length) return null;
+  const bestLine = uciLineToSan(fenBefore, fan[0].moves);
+  if (!bestLine.length || bestLine[0].replace(/[+#]/g, '') === playedSan.replace(/[+#]/g, '')) return null;
+  const fromFan = fan.find((l) => { const s = uciLineToSan(fenBefore, l.moves.slice(0, 1))[0]; return s && s.replace(/[+#]/g, '') === playedSan.replace(/[+#]/g, ''); });
+  const played = fromFan ? uciLineToSan(fenBefore, fromFan.moves) : playedLine ? uciLineToSan(fenBefore, playedLine) : [];
+  if (played.length < 2) return null;
+  const mp = lineMaterial(fenBefore, played);
+  const mb = lineMaterial(fenBefore, bestLine);
+  const gap = mb.net - mp.net;
+  if (gap < 1 || mp.net >= 0 || !mp.lost.length) return null;
+  // A line said out loud is a few moves, never a score sheet.
+  if (mp.moves.length > 9) return null;
+  // A mate in the line is the mate's to say, not a count of material.
+  if (mp.moves.some((s) => s.endsWith('#'))) return null;
+  // Like for like cancels: "a knight for a knight" is no part of the reason.
+  const lost = [...mp.lost]; const took = [...mp.took];
+  for (let k = lost.length - 1; k >= 0; k--) { const j = took.indexOf(lost[k]); if (j >= 0) { took.splice(j, 1); lost.splice(k, 1); } }
+  if (!lost.length) return null;
+  return { played: played[0], best: bestLine[0], moves: mp.moves, lost, took, gap };
+}
+
+/** NOT YET, FIRST THIS (his "take on c3 first — c4 right away drops the pawn
+ *  on b4"): the move played is the best line's own next move for the mover,
+ *  and playing it now costs `costCp` or more. */
+export function playedEarly(fenBefore: string, playedSan: string, fan: readonly AnalysisLine[], costCp: number | null): { first: string; then: string } | null {
+  if (!fan.length || costCp === null || costCp < 70) return null;
+  const best = uciLineToSan(fenBefore, fan[0].moves.slice(0, 3));
+  if (best.length < 3) return null;
+  const strip = (s: string): string => s.replace(/[+#]/g, '');
+  if (strip(best[2]) !== strip(playedSan) || strip(best[0]) === strip(playedSan)) return null;
+  return { first: best[0], then: best[2] };
 }
