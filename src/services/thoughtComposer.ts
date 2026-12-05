@@ -512,15 +512,62 @@ export function hisIdea(f: ThoughtFact, topStake = 0, bar: number = GATE.bar): b
 export function handedToVoice(
   facts: readonly ThoughtFact[],
   bar: number = GATE.bar,
+  voice: boolean = false,
 ): { facts: ThoughtFact[]; held: ComposedThought['held'] } {
   const topStake = facts.reduce((m, f) => Math.max(m, stakeValue(f.stakes) ?? 0), 0);
   const held: ComposedThought['held'] = [];
   const kept = facts.filter((f) => {
-    if (!f.text.trim() || hisIdea(f, topStake, bar)) return true;
+    if (!f.text.trim() || (hisIdea(f, topStake, bar) && (!voice || inHisVoice(f)))) return true;
     held.push({ fact: f, why: 'not-his-idea' });
     return false;
   });
   return { facts: kept, held };
+}
+
+/** 🔴🔴 ONLY WHAT GETS US TO HIS VOICE SPEAKS (David 2026-12-04: "You are also
+ *  ok to silence all other spoken facts that do not get us to his voice").
+ *
+ *  Read on his own positions beside our lesson composer (12 notes of his
+ *  Nimzowitsch-Larsen speedrun): his idea was already computed — "Why that
+ *  square for their knight? On g4 it would leave their dark-squared bishop
+ *  hanging" is his "the knight was forced to c4 because the bishop hung" — and
+ *  came fourth or later, behind lines he never says on every move: "keep an eye
+ *  on the opponent's X — that's their strongest try here" (12 of 12), "the plan
+ *  from here: …" (12 of 12), "the position is sharp for them", the opening's
+ *  statistics and the board's verdict. He says the move's job, the choice it
+ *  answers (why this move or square and not that one), the consequence the
+ *  board hides, and the habit. Those are what speak; everything else is HELD
+ *  (`not-his-idea`), never deleted — its computer still runs and still feeds
+ *  the record.
+ *
+ *  A table, not a judgement made per fact: a new computer fails to compile
+ *  until it says whether it speaks in his voice. Lessons and Review only — a
+ *  chat answers the question the student asked. */
+export const IN_HIS_VOICE: Record<ThoughtSource, boolean> = {
+  // The move's job and what it does.
+  moveWhy: true, briefing: true, fundamental: true, boardTeacher: true, moveJob: true, purpose: true, studentMove: true,
+  pieceRoute: true, kingWalk: true, teachingMove: true, moveGains: true, moveThreat: true, gambitIdea: true, boardRead: true,
+  emptyCheck: true, theirAim: true,
+  // The choice: why this move and not that one, the order, the slip.
+  weighed: true, alternatives: true, refuted: true, notYet: true, moveOrder: true, knownSlip: true, costReason: true,
+  // The consequence the board hides.
+  deepFact: true, binding: true, bestLine: true, counterThreat: true, prophylaxis: true, ifTheyPlay: true, baitSet: true,
+  desperado: true, speedRun: true,
+  // Not his voice: the board's standing reads, the picture's verdicts, the
+  // opening's statistics and story beyond its name, the plan menus.
+  boardDepth: false, picture: false, evalRead: false, planChoice: false, structureLines: false,
+  openingTheory: false, openingStory: false,
+};
+/** The steps he does not narrate move by move: the board's plan and verdict. */
+export const QUIET_STEP: Record<ThoughtStep, boolean> = {
+  danger: false, name: false, yours: false, theirs: false, choices: false, notYet: false, line: false,
+  board: true, verdict: true, habit: false,
+};
+/** Does this fact speak in his voice? The opening's NAME always does ("Plz keep
+ *  naming the opening"), and so does what is attacked on the board right now. */
+export function inHisVoice(f: Pick<ThoughtFact, 'source' | 'step'>): boolean {
+  if (f.step === 'name' || f.step === 'danger') return true;
+  return IN_HIS_VOICE[f.source] && !QUIET_STEP[f.step];
 }
 
 /** 🔴🔴 IMPORTANCE DECIDES WHAT IS SAID FIRST (David 2026-12-03: "I want the
@@ -611,7 +658,10 @@ export function composeThought(
   // THE BAR RUNS FIRST (`handedToVoice` above): an idea he would not spend a
   // sentence on never reaches the voice. Held, never deleted — its computer
   // still ran and still fed the student's record.
-  const handed = handedToVoice(given2);
+  // HIS VOICE: lessons and Review say only what he would (`inHisVoice`); a
+  // chat answers the question asked.
+  const voiceOnly = surface !== 'chat';
+  const handed = handedToVoice(given2, GATE.bar, voiceOnly);
   const facts = handed.facts;
   const held: ComposedThought['held'] = [...handed.held];
   // ONE CLAIM, THE WORDS THAT SAY MORE: a fact whose idea another fact on the
@@ -713,9 +763,19 @@ export function composeThought(
       const said = (text: string): ThoughtFact => (job && jobsBefore >= 1 ? asSecondJob(f, text) : { ...f, text });
       // Behind another producer's line on this move: the caller kept only
       // what speaks there (`speaksBehindLead`), in its own words.
-      if (!lead) { if (pick(f, said(f.text))) leadOf.set(f.step, f); continue; }
+      if (!lead) {
+        // Behind Review's own line on this move, the same rule: only a hidden
+        // consequence is added in his voice.
+        if (voiceOnly && depth !== 'hidden') { held.push({ fact: f, why: 'not-his-idea' }); continue; }
+        if (pick(f, said(f.text))) leadOf.set(f.step, f);
+        continue;
+      }
       const firstJob = jobs.at(0) ?? lead;
       if (job && isByProduct(firstJob.idea, f.idea)) { held.push({ fact: f, why: 'by-product' }); continue; }
+      // ONE REASON A MOVE, IN HIS VOICE: behind the move's lead only a
+      // consequence the board hides is added ("which lands a discovered
+      // attack"); a second plain job ("It also stakes out the center") waits.
+      if (voiceOnly && depth !== 'hidden') { held.push({ fact: f, why: 'not-his-idea' }); continue; }
       pick(f, said(f.alsoText ?? f.text));
       continue;
     }
@@ -803,6 +863,8 @@ export function composeThought(
       // Behind a fact that already named the move, it speaks as one more of
       // the move's jobs (human voice rule 3: the move is named once).
       const lead = picked.find((p) => p.step === f.step) ?? null;
+      // In his voice a plain second job never comes back behind a lead.
+      if (voiceOnly && lead && MOVE_STEPS.has(f.step) && factDepth(f) !== 'hidden') continue;
       if (!pick(f, lead ? asSecondJob(f, f.alsoText ?? f.text) : f)) continue;
       const got = picked.pop();
       if (!got) continue;
