@@ -50,6 +50,13 @@ is its own claim is not teaching. Order: the computers behind his most common
 ideas first. Measure on the Alapin speedrun (uJro3yCDEgk): the four stages
 plus the proof share, then the side by side for David.
 
+
+**Progress, 2026-12-05 (branch `claude/danya-decision-test`, ea0a4d8e):**
+- ✅ Review reads 10 more computers through the one door (lines compared, first-this order, knight's square, structure rule, lost square, break count, queen grab, trade run, own threat, opens check). Review locks back to 30.
+- ✅ The opening is named on its move in Review (his "the Sicilian" on c5, "the Alapin" on c3) — the name no longer waits for an identity clause.
+- ✅ A quiet trap is a threat (`ownThreat.trapMoveOn`): Alapin 23.Rd1 now leads with "threatens a4 next, and their rook on b5 has no square left". Sweep over 430 speedruns (15,961 moves): 15 traps, every one a real caged rook or queen.
+- OWED from the Alapin table: the choice at move 4 (exd5 vs e5, the French Advance), the rook-pair rule, Nd4 dropping b2, the French-equivalence line on move 3 (true but not his framing).
+
 ## 🔴 THE NINE-GAME REMEASURE (2026-12-03, after the wire)
 
 David: "rerun the previous games to make sure your fixes worked. If they did and
