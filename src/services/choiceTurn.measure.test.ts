@@ -37,10 +37,11 @@ const clause = (f: ThoughtFact): string => {
 
 (RUN ? it : it.skip)('the Sicilian 1200 game, told as choices', () => {
   const games = (JSON.parse(readFileSync('src/test/fixtures/learn-replay-games.json', 'utf8')) as { games: (ReplayGame & { id: string })[] }).games;
-  const g = games.find((x) => x.id === 'sicilian1200')!;
+  const g = games.find((x) => x.id === (process.env.CHOICE_GAME ?? 'sicilian1200'))!;
   const plies = replayPlies(g);
   const out: string[] = [];
   const learn: string[] = [];
+  let ownCalm = 0;
   const PIECE: Record<string, string> = { N: 'knight', B: 'bishop', R: 'rook', Q: 'queen', K: 'king' };
   const pieceOf = (san: string): string => PIECE[san[0]] ?? (san.startsWith('O-O') ? 'king' : 'pawn');
   /** A QUESTION that leads to the move without naming it: built from the
@@ -53,6 +54,8 @@ const clause = (f: ThoughtFact): string => {
     const piece = pieceOf(bestSan);
     const yourPiece = piece === 'pawn' ? 'one of your pawns' : `your ${piece}`;
     const target = txt.match(/their (knight|bishop|rook|queen|pawn) on ([a-h][1-8])/);
+    if (f.idea === 'mate' || /checkmate|mate\b|#/.test(txt)) return 'Look at their king. Which of your pieces can threaten mate right now?';
+    if (f.idea === 'win-material' && !/their (knight|bishop|rook|queen|pawn) on/.test(txt)) return 'Count what is loose. Is there something you can take that they cannot take back well?';
     if (/luft|back rank|flight square/.test(txt)) return 'Your king has no air on the back rank. What does it need before the heavy pieces start checking?';
     if (/out of reach|steps out|is attacked|hanging/.test(txt) && from) return `Your ${piece} on ${from} can be hit. Where is it safe — and does that square leave anything else loose?`;
     if (target && ['threat', 'pressure', 'tactic', 'win-material'].includes(f.idea)) return `Their ${target[1]} on ${target[2]} — can ${yourPiece} hit it with gain of time?`;
@@ -95,7 +98,13 @@ const clause = (f: ThoughtFact): string => {
       if (!p.own) {
         const forcing = factsFor({ san: p.san, cp: 0, line: [p.san, ...p.line] }).find((f) => f.step === 'theirs' && ['threat', 'tactic', 'win-material'].includes(f.idea));
         learn.push(forcing ? `${p.ply}. (they ${p.san}) Q: What does their move want? → after you answer: ${forcing.text}` : `${p.ply}. (they ${p.san})`);
-      } else learn.push(`${p.ply}. (you ${p.san})`);
+      } else {
+        ownCalm++;
+        const raw = p.san.startsWith('O-O') ? 'Your king is still in the middle. What should it do before the center opens?'
+          : lead ? askFor(lead, p.san, p.fenBefore) : '';
+        const q = ownCalm % 3 === 0 && raw && !/most useful thing/.test(raw) ? raw : '';
+        learn.push(q ? `${p.ply}. Q: ${q} → you ${p.san}: Right. ${lead!.text}` : `${p.ply}. (you ${p.san})`);
+      }
       continue;
     }
     const best = cands[0];
@@ -130,9 +139,9 @@ const clause = (f: ThoughtFact): string => {
       if (here.length === 0) return '';
       const there = new Set(replyFacts(against.san, r, []).filter(forces).map((f) => `${f.idea}|${[...f.squares].sort().join(',')}`));
       const own = here.find((f) => !there.has(`${f.idea}|${[...f.squares].sort().join(',')}`));
-      return own ? said(r, own) : '';
+      return own ? said(r, own).replace(/^Your move now\b/, `${r} now`) : '';
     };
-    const lowerLead = (s: string): string => /^(Their|Your|It|The|This)\b/.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s;
+    const lowerLead = (s: string): string => /^(?:[NBRQK][a-hx1-8]|[a-h][1-8x]|O-O)/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1);
     const short = (fs: ThoughtFact[]): ThoughtFact[] => ranked(fs.filter((f) => (f.alsoText ?? f.text).length <= 140));
     // The move named once: its first fact says it, the next ones "It also …".
     const oneEach = (fs: ThoughtFact[]): ThoughtFact[] => { const seen = new Set<string>(); return fs.filter((f) => {
@@ -177,8 +186,27 @@ const clause = (f: ThoughtFact): string => {
       learn.push(`${p.ply}. (${p.own ? 'you' : 'they'} ${p.san})`);
       continue;
     }
+    // NOT YET, FIRST THIS: the move played is the best line's own next move —
+    // right idea, wrong order.
+    const strip = (s: string): string => s.replace(/[+#]/g, '');
+    const moveOrder = missed && !!best.line[2] && strip(best.line[2]) === strip(p.san) && best.cp - other.cp >= 70;
+    const habit = !missed ? ''
+      : moveOrder ? `Habit: before ${/x/.test(p.san) ? 'you take' : 'the plan move'}, look for a check or a hit on a big piece first.`
+      : (lineWhy || refute) ? 'Habit: before every move, ask what their checks, captures and attacks are after it.'
+      : (() => {
+        const lf = oneEach(short(diff.a))[0]?.text ?? '';
+        if (/file/.test(lf)) return 'Habit: when a file opens, ask which of your pieces belongs on it.';
+        if (/luft|back rank/.test(lf)) return 'Habit: give your king air before the heavy pieces come out.';
+        if (/their (knight|bishop|rook|queen) on/.test(lf) && /^[a-h]/.test(best.san)) return 'Habit: every move, look at their pieces your pawns can hit.';
+        return 'Habit: every move, ask which of their pieces you can hit.';
+      })();
     let say: string;
-    if (missed) {
+    if (moveOrder) {
+      const bf = oneEach(short(diff.a))[0];
+      const bc = bf ? (bf.alsoText ?? bf.text).trim().replace(MOVE_LED, '').replace(/\.$/, '') : '';
+      say = `${p.ply}. ${p.san}? Right idea, wrong order. First ${best.san}${bc && MOVE_LED.test((bf!.alsoText ?? bf!.text).trim()) ? ` — it ${bc} — and` : ', and'} ${p.san} comes next.`
+        + (bestWins ? ` ${bestWins}` : '') + (lineWhy ? ` Taking at once: ${lineWhy}` : '');
+    } else if (missed) {
       say = `${p.ply}. ${p.san}? ${best.san} was the move. ${otherSays}`
         + (lineWhy ? ` ${lineWhy}` : refute ? ` But after ${p.san}, ${lowerLead(refute)}` : '')
         + (bestSays ? ` ${bestSays}` : '');
@@ -187,20 +215,25 @@ const clause = (f: ThoughtFact): string => {
         + (lineWhy ? ` ${lineWhy}` : refute ? ` After ${other.san}, ${lowerLead(refute)}` : ` ${otherSays}`)
         + (bestSays ? ` ${bestSays}` : '');
     }
-    out.push(say.replace(/\s+/g, ' ').trim());
+    out.push(`${say} ${p.own ? habit : ''}`.replace(/\s+/g, ' ').replace(/ ,/g, ',').trim());
     if (p.own) {
       const lead = oneEach(short(diff.a))[0] ?? ranked(diff.a)[0];
       const q = askFor(lead, best.san, p.fenBefore);
-      const trap = (refute && missed) || (refute && other.san !== best.san)
-        ? ' And before the natural move: what can they take or hit if you play it?' : '';
-      const before = q ? `Q: ${q}${trap}` : trap ? `Q:${trap}` : '';
+      const replySan = lineWhy ? mOther.moves[1] : refute ? (refute.match(/^([NBRQK]?[a-h]?x?[a-h][1-8]|O-O)/) ?? [])[1] : undefined;
+      const hit = (refute || lineWhy).match(/your (queen|rook|bishop|knight|pawn) on [a-h][1-8]/);
+      const trap = !(refute || lineWhy) ? ''
+        : moveOrder ? ` Is there a move with tempo to play before you ${/x/.test(p.san) ? 'take' : 'do that'}?`
+        : replySan && hit ? ` And careful with the natural move: after it, can their ${pieceOf(replySan)} hit your ${hit[1]}?`
+        : replySan ? ` And careful with the natural move: what does their ${pieceOf(replySan)} do after it?`
+        : ' And before the natural move: what can they take or hit if you play it?';
+      const before = q ? `Q: ${q}${trap}` : trap ? `Q: ${trap.trim().replace(/^And c/, 'C').replace(/^And b/, 'B')}` : '';
       const tgt = (q.match(/their \w+ on [a-h][1-8]/i) ?? [''])[0].replace(/^Their/, 'their');
       const after = missed && !lineWhy && !refute
         ? `Fine, but there was more.${tgt ? ` Look again at ${tgt}.` : ' Look again before you settle.'} Want to take it back?`
         : missed
         ? `Not quite. ${lineWhy ? lineWhy.replace(new RegExp(`^After ${p.san.replace(/[+#]/g, '\\$&')}\\b`), 'After your move,') : refute ? `After your move, ${lowerLead(refute)}` : ''} Want to take it back and look again?`
         : missed ? '' : `Right. ${tell(best.san, diff.a, 1).replace(new RegExp(`^${best.san.replace(/[+#]/g, '\\$&')}\\b`), 'That')}`;
-      learn.push(`${p.ply}. ${before ? `${before} ` : ''}→ you ${p.san}: ${after}`.replace(/\s+/g, ' ').trim());
+      learn.push(`${p.ply}. ${before ? `${before} ` : ''}→ you ${p.san}: ${moveOrder ? `Right idea, wrong order. Look for the move that comes first. Want to take it back?` : after} ${habit}`.replace(/\s+/g, ' ').trim());
     } else {
       let warn = '';
       if (missed && bestWins) {
@@ -214,6 +247,6 @@ const clause = (f: ThoughtFact): string => {
     }
   }
   mkdirSync('audit-reports', { recursive: true });
-  writeFileSync('audit-reports/choice-turn-sicilian1200.txt', out.join('\n') + '\n');
-  writeFileSync('audit-reports/choice-turn-sicilian1200-learn.txt', learn.join('\n') + '\n');
+  writeFileSync(`audit-reports/choice-turn-${g.id}.txt`, out.join('\n') + '\n');
+  writeFileSync(`audit-reports/choice-turn-${g.id}-learn.txt`, learn.join('\n') + '\n');
 }, 600_000);

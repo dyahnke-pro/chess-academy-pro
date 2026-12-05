@@ -114,7 +114,10 @@ export function lineMaterial(fen: string, line: readonly string[], horizon = 6):
 export function tradeWords(lost: readonly string[], took: readonly string[]): string {
   const list = (ps: readonly string[]): string => {
     const sorted = [...ps].sort((a, b) => VALUE[b] - VALUE[a]);
-    const w = sorted.map((p) => `${'aeiou'.includes(NAME[p][0]) ? 'an' : 'a'} ${NAME[p]}`);
+    const counts = new Map<string, number>();
+    for (const p of sorted) counts.set(p, (counts.get(p) ?? 0) + 1);
+    const NUM = ['', 'a', 'two', 'three', 'four'];
+    const w = [...counts].map(([p, n]) => n === 1 ? `${'aeiou'.includes(NAME[p][0]) ? 'an' : 'a'} ${NAME[p]}` : `${NUM[n] ?? n} ${NAME[p]}s`);
     return w.length <= 1 ? (w[0] ?? '') : `${w.slice(0, -1).join(', ')} and ${w[w.length - 1]}`;
   };
   // Pieces that cancel (a pawn each way) are not said.
