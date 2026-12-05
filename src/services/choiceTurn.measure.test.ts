@@ -318,6 +318,8 @@ const clause = (f: ThoughtFact): string => {
       say = `${p.ply}. ${p.san}? ${best.san} was the move. ${otherSays}`
         + (lineWhy ? ` ${lineWhy}` : refute ? ` But after ${p.san}, ${lowerLead(refute)}` : '')
         + (bestSays ? ` ${bestSays}` : '');
+    } else if (playedCand.san !== best.san && !p.own) {
+      say = `${p.ply}. ${p.san} — ${tell(p.san, diff.b, 1) || 'a playable move.'} ${best.san} was a bit better: ${bestSays || 'it keeps more.'}`;
     } else if (playedCand.san !== best.san && p.own) {
       // A good move that is not the engine's first choice: its own reason, and
       // the other good move with its own — two roads, both fine.
