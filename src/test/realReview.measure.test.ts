@@ -4,14 +4,17 @@
 import { describe, it } from 'vitest';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { reviewSource, type FixtureGame } from './replaySources';
-import { setAlwaysSpeak } from '../services/hisMoments';
 
 const FILE = process.env.REAL_REVIEW_FILE;
 describe.skipIf(!FILE)('the real Review on one game', () => {
   it('writes every narrated move', async () => {
     const g = JSON.parse(readFileSync(FILE as string, 'utf8')) as FixtureGame;
-    const quiet = process.env.REAL_REVIEW_QUIET === '1';
-    setAlwaysSpeak(!quiet);
+    // What the app loads at boot: the opening names by position and their identities.
+    const { setOpeningIdentity } = await import('../services/openingIdentity');
+    const { setOpeningPositions } = await import('../services/openingPositions');
+    setOpeningIdentity(JSON.parse(readFileSync('public/data/opening-identity.json', 'utf8')));
+    setOpeningPositions(JSON.parse(readFileSync('public/data/opening-positions.json', 'utf8')) as Record<string, [string, number]>);
+    const quiet = false;
     const r = await reviewSource(g);
     mkdirSync('audit-reports', { recursive: true });
     writeFileSync(`audit-reports/real-review-${g.id}${quiet ? '-quiet' : ''}.txt`, r.spoken.join('\n') + '\n');

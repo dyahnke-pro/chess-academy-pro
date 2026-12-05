@@ -112,7 +112,6 @@ import { studentMoveTeaching, namedMoveArrows } from './learnBoardTeaching';
 import { FACET_ROLE, type FacetTag } from './reviewFacetRank';
 import { stepOf, FACT_GROUP, type ComputerName, type CoachFact } from './coachFact';
 import { reviewFacet, reworded, type ReviewFacet, type ReviewFacetParts } from './reviewFacet';
-import { pickMoments } from './hisMoments';
 import { type Proof } from './proof';
 import { newPhraseMemory } from '../utils/phraseMemory';
 import type { GamePly } from './gameEndReads';
@@ -2794,7 +2793,11 @@ function* reviewSegmentSteps(
         // verdict read after the tries, the plan that survives them, the
         // ledger, their counterplay and the target — no Review producer says
         // them, so the walk hears them from the one fact set.
-        }).filter((f) => (f.step === 'yours' || f.step === 'theirs' || f.step === 'notYet' || (f.step === 'board' && f.source === 'structureLines') || f.source === 'picture')
+        // THE OPENING, NAMED ON ITS MOVE (David 2026-12-05, his speedruns: "the
+        // Sicilian" on c5, "the Alapin — positionally healthy" on c3): the
+        // story's name, road and plan ride the walk; its statistics stay behind
+        // the Theory button (filtered just below).
+        }).filter((f) => (f.step === 'yours' || f.step === 'theirs' || f.step === 'notYet' || (f.step === 'board' && f.source === 'structureLines') || f.source === 'picture' || f.source === 'openingStory')
           // The book's statistics (main move or sideline, how it scores, the
           // usual reply) are the Theory button's (option B, David 2026-11-12);
           // the other main tries and their aims are theory the walk teaches.
@@ -3586,15 +3589,9 @@ function* reviewSegmentSteps(
       // are held as the segment's tail and said once the line is in. A ply
       // whose only words are the habit says it now — nothing comes before.
       const isHabit = teachesHabit;
-      // HIS MOMENTS (`hisMoments.ts`): of the facts the door kept, only the
-      // one or two things he would talk about on this move speak.
-      const momentParts = pickMoments(doorFacts.map((_, k) => ({ k, tag: facetOfPart(k)?.tag ?? null })), m.ply <= 20);
-      if (typeof process !== 'undefined' && process.env?.HIS_MOMENTS_DEBUG) for (let k = 0; k < doorFacts.length; k++) console.log('MOMENT', m.ply, momentParts.has(k) ? 'KEEP' : 'drop', facetOfPart(k)?.tag ?? 'none', doorFacts[k].text.slice(0, 110));
-      const bodyNarration = speakDoor(doorFacts.filter((_, k) => !isHabit(uncappedParts[k]) && momentParts.has(k)));
-      const habitNarration = bodyNarration ? speakDoor(doorFacts.filter((_, k) => isHabit(uncappedParts[k]))) : null;
-      // THE HABIT RIDES A MOMENT: he states a rule of thumb where it applies,
-      // never recited on a move he lets pass.
-      const doorNarration = bodyNarration;
+      const bodyNarration = speakDoor(doorFacts.filter((_, k) => !isHabit(uncappedParts[k])));
+      const habitNarration = speakDoor(doorFacts.filter((_, k) => isHabit(uncappedParts[k])));
+      const doorNarration = bodyNarration ?? habitNarration;
       const habitTail = bodyNarration && habitNarration ? habitNarration : null;
       segments.push({
         ply: m.ply,

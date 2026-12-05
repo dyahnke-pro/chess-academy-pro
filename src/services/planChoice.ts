@@ -316,7 +316,10 @@ export function methodPlanSentence(read: MethodRead, fen: string): { text: strin
   const mp = methodPlan(read, fen);
   if (!mp) return null;
   return {
-    text: `${methodLine(read, fen)} So the plan: ${mp.text}.${mp.why ? ` ${mp.whyAsk} ${openSentence(mp.why)}.` : ''}`,
+    // THE PLAN, NOT THE METHOD RECITED (David 2026-12-05, against his
+    // transcripts: he says the plan in its order and why — "first the knight,
+    // then the check, and only then take" — never the three questions read out).
+    text: `The plan: ${mp.text}.${mp.why ? ` ${mp.whyAsk} ${openSentence(mp.why)}.` : ''}`,
     squares: [...new Set([...methodSquares(read), ...mp.squares])],
     arrows: mp.arrows,
   };

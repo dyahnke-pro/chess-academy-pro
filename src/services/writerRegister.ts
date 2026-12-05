@@ -138,7 +138,7 @@ export const WRITER: Record<CoachSurface, WriterSettings> = {
   // reviewFullData / coachFeatureService.
   review: {
     tense: 'past', register: 'review', namesPlayedMove: true, namesStudentMoves: true,
-    namesBetterMove: 'always', theory: true, storyTheory: false, story: false, moveReads: false, unpricedCredit: 'refused',
+    namesBetterMove: 'always', theory: true, storyTheory: false, story: true, moveReads: false, unpricedCredit: 'refused',
     poolDepth: true, owner: false, plainBookMove: false, plainThreatsFromRecord: true,
   },
   // A lesson (Teach me X, the opening pages, a generated Watch): the move is
