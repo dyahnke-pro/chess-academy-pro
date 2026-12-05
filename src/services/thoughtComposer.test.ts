@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { NO_STAKES } from './factStakes';
 import { describe, it, expect } from 'vitest';
-import { composeThought, type ThoughtFact, type ThoughtRecord, NOT_LED, SOURCE_DEPTH, IN_HIS_VOICE, inHisVoice, IDEA_DEPTH, factDepth, IDEA_TIER, fundamentalsHeld, IDEA_SKILL } from './thoughtComposer';
+import { composeThought, type ThoughtFact, type ThoughtRecord, NOT_LED, SOURCE_DEPTH, IDEA_DEPTH, factDepth, IDEA_TIER, fundamentalsHeld, IDEA_SKILL } from './thoughtComposer';
 import { IDEA_FAMILY } from './ideaKind';
 import { NO_PROOF } from './proof';
 import policy from '../data/thought-policy.json';
@@ -301,42 +301,38 @@ describe('the fitted order', () => {
 });
 
 
-// ONLY WHAT GETS US TO HIS VOICE SPEAKS (David 2026-12-04: "You are also ok to
-// silence all other spoken facts that do not get us to his voice").
-describe('his voice: lessons and Review say the move, its choice and the hidden consequence', () => {
+// ONLY WHAT GETS US TO HIS VOICE SPEAKS (David 2026-12-04), from the one
+// table every door reads (`hisVoice.ts`); a lesson says one reason a move,
+// Review — the deep dive — every job.
+describe('his voice', () => {
   const job = fact({ idea: 'prevent', text: 'You play h3 — it keeps their bishop off g4.', squares: ['g4'], weight: 70 });
   const plain = fact({ idea: 'king-safety', text: 'You play h3 — it makes luft.', alsoText: 'It also makes luft.', weight: 60 });
   const hidden = fact({ source: 'deepFact', idea: 'set-up', text: 'You play h3 — then Bxh3 drops a bishop.', alsoText: 'Then Bxh3 drops a bishop.', squares: ['h3'], weight: 50 });
   const choice = fact({ step: 'choices', source: 'weighed', idea: 'choice', text: 'Why h3? On a3 it would leave the bishop free to pin.', squares: ['a3'], weight: 50 });
-  const eye = fact({ step: 'theirs', seat: 'opponent', source: 'boardDepth', idea: 'threat', text: "Keep an eye on the opponent's Nd4 — that's their strongest try here.", squares: ['d4'], weight: 60 });
-  const plan = fact({ step: 'board', source: 'teachingMove', idea: 'plan', text: 'The plan from here: bring your bishops out.', weight: 60 });
+  const eye = fact({ step: 'theirs', seat: 'opponent', source: 'boardDepth', computer: 'buildOpponentIntent', idea: 'threat', text: "Keep an eye on the opponent's Nd4 — that's their strongest try here.", squares: ['d4'], weight: 60 });
+  const menu = fact({ step: 'board', source: 'boardDepth', computer: 'boardPlanFacts', idea: 'plan', text: 'The plan from here: bring your bishops out.', weight: 60 });
+  it('a lesson says one reason a move: a plain second job waits, a hidden consequence is added', () => {
+    const out = composeThought([job, plain, hidden], 'lesson', null, NOT_LED, null);
+    expect(out.spoken).toContain('keeps their bishop off g4');
+    expect(out.spoken).toContain('drops a bishop');
+    expect(out.spoken).not.toContain('luft');
+    expect(out.held.find((h) => h.fact.id === plain.id)?.why).toBe('not-his-idea');
+  });
+  it('Review is the deep dive: every job speaks', () => {
+    expect(composeThought([job, plain, hidden], 'review', null, NOT_LED, null).spoken).toContain('luft');
+  });
   for (const surface of ['lesson', 'review'] as const) {
-    it(`${surface}: one reason a move — a plain second job waits, a hidden consequence is added`, () => {
-      const out = composeThought([job, plain, hidden], surface, null, NOT_LED, null);
-      expect(out.spoken).toContain('keeps their bishop off g4');
-      expect(out.spoken).toContain('drops a bishop');
-      expect(out.spoken).not.toContain('luft');
-      expect(out.held.find((h) => h.fact.id === plain.id)?.why).toBe('not-his-idea');
-    });
-    it(`${surface}: the choice speaks; the standing reads and the plan menu are held, never deleted`, () => {
-      const out = composeThought([job, choice, eye, plan], surface, null, NOT_LED, null);
+    it(`${surface}: the choice speaks; the bare engine move and the plan menu are held, never deleted`, () => {
+      const out = composeThought([job, choice, eye, menu], surface, null, NOT_LED, null);
       expect(out.spoken).toContain('Why h3?');
       expect(out.spoken).not.toContain('Keep an eye');
       expect(out.spoken).not.toContain('plan from here');
-      expect(out.held.filter((h) => h.why === 'not-his-idea').map((h) => h.fact.id).sort()).toEqual([eye.id, plan.id].sort());
+      expect(out.held.filter((h) => h.why === 'not-his-idea').map((h) => h.fact.id).sort()).toEqual([eye.id, menu.id].sort());
     });
   }
   it('a chat answers what was asked: every job and every read', () => {
     const out = composeThought([job, plain, eye], 'chat', null, NOT_LED, null);
     expect(out.spoken).toContain('luft');
     expect(out.spoken).toContain('Keep an eye');
-  });
-  it('the opening name and what is attacked now always speak, whatever their computer', () => {
-    expect(inHisVoice({ source: 'openingStory', step: 'name' })).toBe(true);
-    expect(inHisVoice({ source: 'picture', step: 'danger' })).toBe(true);
-    expect(inHisVoice({ source: 'openingStory', step: 'board' })).toBe(false);
-  });
-  it('every computer says whether it speaks in his voice (the table is the one place it is decided)', () => {
-    expect(Object.keys(IN_HIS_VOICE).sort()).toEqual(Object.keys(SOURCE_DEPTH).sort());
   });
 });

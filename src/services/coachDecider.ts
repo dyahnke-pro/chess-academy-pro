@@ -29,6 +29,7 @@
 //   5. ORDER — most-important-first, with the student's weaknesses raised.
 // Steps 1–2 decide WHETHER, 3–5 decide WHAT. Silence at any step is a computed
 // verdict with a reason attached — never an absence.
+import { inHisVoice } from './hisVoice';
 import { boardVeto, isMateKind, type BoardState } from './boardState';
 import { computeImportance, type ImportanceSignals, type ImportanceTier, type ImportanceVerdict } from './narrationImportance';
 import { selectFacts, supportedFacts, barForTier, type QuietFact } from './factSelector';
@@ -502,6 +503,9 @@ export function decide(
     ? new Set(bundle.facts.filter((f) => isMateKind(f.kind) && FACT_ROLE[f.kind] === 'teach').flatMap((f) => [...(f.squares ?? []), ...mateLineSquares(f.lines)]))
     : undefined;
   const live = bundle.facts.filter((f) => {
+    // 2 — HIS VOICE (`hisVoice.ts`, David 2026-12-04): a noise computer's line
+    // is held on every surface, under its own name.
+    if (!inHisVoice(f)) { provenQuiet.push({ text: f.text, why: 'not-his-voice' }); return false; }
     // 2a — THE BOARD (`boardState`), before anything is weighed: a claim the
     // board forbids here is not a candidate at all.
     const veto = boardVeto(f.kind, bundle.board, f.squares, FACT_ROLE[f.kind] === 'teach' ? mateSquares : undefined);
