@@ -20,7 +20,9 @@ describe('material by count alone', () => {
     for (const f of readdirSync(dir)) {
       if (!f.endsWith('.ts') || f.endsWith('.test.ts')) continue;
       const src = readFileSync(join(dir, f), 'utf8');
-      if (/>=\s*\d+\s*(\?|\)\s*return)\s*'(up )?(a piece|a rook|a queen|the queen|the exchange[^']*)'/.test(src)) bad.push(f);
+      // A threshold of two or more is points; `>= 1` of a piece type is a count
+      // of pieces (tradeWords' ledger), which names the piece it counts.
+      if (/>=\s*(?:[2-9]|\d{2,})\s*(\?|\)\s*return)\s*'(up )?(a piece|a rook|a queen|the queen|the exchange[^']*)'/.test(src)) bad.push(f);
       // …and the template form (narratedContinuation, 2026-10-07: `if (m >= 3)
       // return \`${side} is up a piece.\``) that dodged the quote above.
       if (/>=\s*\d+\s*\)\s*return\s*`[^`]*\b(up a piece|a rook's worth|a whole queen|up the exchange)/.test(src)) bad.push(f);
@@ -40,7 +42,9 @@ describe('boardEdgeWords — the one board namer', () => {
     expect(boardEdgeWords('r3k3/8/8/8/8/8/8/3QK3 w - - 0 1', 'w', 4)).toBe('material: a queen for a rook');
     expect(boardEdgeWords('4k3/8/8/8/8/8/PPP5/4K3 w - - 0 1', 'w', 3)).toBe('three pawns');
     // A settled lead the board does not show yet is said by count.
-    expect(boardEdgeWords('4k3/8/8/8/8/8/8/4K3 w - - 0 1', 'w', 3)).toBe('3 points');
+    // learn-mistakes-only bug 6: no point count spoken — "material".
+    expect(boardEdgeWords('4k3/8/8/8/8/8/8/4K3 w - - 0 1', 'w', 3)).toBe('material');
+    expect(boardEdgeWords('4k3/8/8/8/8/8/8/4K3 w - - 0 1', 'w', 5)).not.toMatch(/points/);
     expect(boardEdgeWords('4k3/8/8/3n4/8/8/8/4K3 w - - 0 1', 'b', 3)).toBe('a piece');
   });
 });

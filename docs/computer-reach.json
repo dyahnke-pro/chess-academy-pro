@@ -1,42 +1,42 @@
 {
  "about": "Which teaching computer reaches which surface, by a static call path from each surface root (scripts/computer-reach.mjs; the list is scripts/computer-reach/computers.json). learn: yes = through the focus runner, door = computed in a Learn turn and decided by Learn's turn door (spoken when the door keeps it); a door-only row says why in `door` (an adapter of computers the other surfaces read, or Learn-only by design).",
  "graph": {
-  "files": 1784,
-  "nodes": 18261
+  "files": 1816,
+  "nodes": 18631
  },
  "totals": {
-  "computers": 344,
-  "offTheSixSurfaces": 29,
+  "computers": 343,
+  "offTheSixSurfaces": 28,
   "learnDoorOnly": 18,
   "learnDoorOnlyUnexplained": 1,
-  "otherScreensOnly": 10,
+  "otherScreensOnly": 9,
   "dead": 1,
   "missingFromCode": 0,
   "surfaces": {
    "learn": {
-    "yes": 31,
-    "door": 228,
-    "no": 85
+    "yes": 34,
+    "door": 230,
+    "no": 79
    },
    "review": {
-    "yes": 248,
-    "no": 96
+    "yes": 240,
+    "no": 103
    },
    "lesson": {
-    "yes": 196,
-    "no": 148
+    "yes": 184,
+    "no": 159
    },
    "chat": {
-    "yes": 228,
-    "no": 116
+    "yes": 229,
+    "no": 114
    },
    "tapped": {
-    "yes": 193,
+    "yes": 192,
     "no": 151
    },
    "tactics": {
-    "yes": 211,
-    "no": 133
+    "yes": 200,
+    "no": 143
    }
   }
  },
@@ -64,7 +64,6 @@
   "otherScreensOnly": [
    "missions/patterns/index.ts#(module)",
    "services/bookMoveQuestion.ts#(module)",
-   "services/coachTemplates.ts#(module)",
    "services/coachTrainingService.ts#getCoachGreeting",
    "services/gemCrushLines.ts#(module)",
    "services/kidBoardAnswers.ts#(module)",
@@ -362,18 +361,15 @@
    "origin": "extra",
    "learn": "door",
    "review": "yes",
-   "lesson": "yes",
+   "lesson": "no",
    "chat": "yes",
    "tapped": "yes",
-   "tactics": "yes",
+   "tactics": "no",
    "app": true,
    "other": [
-    "openingsPage",
     "kid",
     "campaign",
-    "playSilent",
-    "insights",
-    "endgame"
+    "playSilent"
    ]
   },
   {
@@ -384,19 +380,16 @@
    "says": "The structure plan's trump, the plans it earns, development, breaks/levers, files, outposts, the worst piece",
    "origin": "map",
    "learn": "door",
-   "review": "yes",
-   "lesson": "yes",
+   "review": "no",
+   "lesson": "no",
    "chat": "yes",
    "tapped": "yes",
-   "tactics": "yes",
+   "tactics": "no",
    "app": true,
    "other": [
-    "openingsPage",
     "kid",
     "campaign",
-    "playSilent",
-    "insights",
-    "endgame"
+    "playSilent"
    ]
   },
   {
@@ -431,18 +424,16 @@
    "origin": "map",
    "learn": "door",
    "review": "yes",
-   "lesson": "yes",
+   "lesson": "no",
    "chat": "yes",
    "tapped": "yes",
-   "tactics": "yes",
+   "tactics": "no",
    "app": true,
    "other": [
     "openingsPage",
     "kid",
     "campaign",
-    "playSilent",
-    "insights",
-    "endgame"
+    "playSilent"
    ]
   },
   {
@@ -750,25 +741,6 @@
    "learnOverride": "greeting bubble on page open (CoachTeachPage 13452-13661), voice muted when the focus game starts"
   },
   {
-   "key": "services/coachTemplates.ts#(module)",
-   "name": "coachTemplates",
-   "file": "services/coachTemplates.ts",
-   "fn": "(module)",
-   "says": "",
-   "origin": "extra",
-   "learn": "no",
-   "review": "no",
-   "lesson": "no",
-   "chat": "no",
-   "tapped": "no",
-   "tactics": "no",
-   "app": true,
-   "other": [
-    "playSilent"
-   ],
-   "where": "components/Coach/CoachGamePage.tsx#CoachGamePage"
-  },
-  {
    "key": "services/coachTrainingService.ts#getCoachGreeting",
    "name": "getCoachGreeting",
    "file": "services/coachTrainingService.ts",
@@ -1003,18 +975,15 @@
    "origin": "map",
    "learn": "door",
    "review": "yes",
-   "lesson": "yes",
+   "lesson": "no",
    "chat": "yes",
    "tapped": "yes",
-   "tactics": "yes",
+   "tactics": "no",
    "app": true,
    "other": [
-    "openingsPage",
     "kid",
     "campaign",
-    "playSilent",
-    "insights",
-    "endgame"
+    "playSilent"
    ]
   },
   {
@@ -1083,18 +1052,15 @@
    "origin": "map",
    "learn": "door",
    "review": "yes",
-   "lesson": "yes",
+   "lesson": "no",
    "chat": "yes",
    "tapped": "yes",
-   "tactics": "yes",
+   "tactics": "no",
    "app": true,
    "other": [
-    "openingsPage",
     "kid",
     "campaign",
-    "playSilent",
-    "insights",
-    "endgame"
+    "playSilent"
    ]
   },
   {
@@ -1799,7 +1765,7 @@
    "fn": "classifyPhase",
    "says": "Opening / middlegame / endgame for a position (openingEnd for opening; queens off or bare king + piece for endgame)",
    "origin": "map",
-   "learn": "door",
+   "learn": "yes",
    "review": "yes",
    "lesson": "yes",
    "chat": "yes",
@@ -2435,7 +2401,7 @@
    "fn": "kingAttack",
    "says": "Attackers vs defenders of the enemy king zone (pin-aware), and whether the student's move is an attacking move (takes a shield pawn, removes",
    "origin": "map",
-   "learn": "door",
+   "learn": "yes",
    "review": "yes",
    "lesson": "yes",
    "chat": "yes",
@@ -2470,7 +2436,6 @@
     "kid",
     "campaign",
     "playSilent",
-    "insights",
     "endgame"
    ]
   },
@@ -2493,7 +2458,6 @@
     "kid",
     "campaign",
     "playSilent",
-    "insights",
     "endgame"
    ]
   },
@@ -2652,10 +2616,10 @@
     "ofReach": {
      "services/decisiveReason.ts#decisiveReason": {
       "review": "yes",
-      "lesson": "yes",
+      "lesson": "no",
       "chat": "yes",
       "tapped": "yes",
-      "tactics": "yes"
+      "tactics": "no"
      }
     }
    },
@@ -2952,24 +2916,6 @@
    ]
   },
   {
-   "key": "services/mastersPlanRead.ts#mastersPlanLine",
-   "name": "mastersPlanLine (the plan sentence)",
-   "file": "services/mastersPlanRead.ts",
-   "fn": "mastersPlanLine",
-   "says": "'The plan in this structure: your break is …c5 — masters from here usually play it, and theirs is d5' (or your piece's usual square + castli",
-   "origin": "map",
-   "learn": "no",
-   "review": "yes",
-   "lesson": "no",
-   "chat": "no",
-   "tapped": "no",
-   "tactics": "no",
-   "app": true,
-   "other": [
-    "playSilent"
-   ]
-  },
-  {
    "key": "services/mastersPlanRead.ts#mastersPlanRead",
    "name": "mastersPlanRead (the plan from master games)",
    "file": "services/mastersPlanRead.ts",
@@ -3212,14 +3158,17 @@
    "origin": "map",
    "learn": "yes",
    "review": "yes",
-   "lesson": "no",
-   "chat": "no",
+   "lesson": "yes",
+   "chat": "yes",
    "tapped": "no",
-   "tactics": "no",
+   "tactics": "yes",
    "app": true,
    "other": [
     "openingsPage",
-    "playSilent"
+    "kid",
+    "campaign",
+    "playSilent",
+    "endgame"
    ]
   },
   {
@@ -3885,19 +3834,16 @@
    "says": "Which piece is a side's worst/best and why: mobility (nextPlans), ablation by engine (pieceQuality), Stockfish's per-piece eval table (piece",
    "origin": "map",
    "learn": "door",
-   "review": "yes",
-   "lesson": "yes",
+   "review": "no",
+   "lesson": "no",
    "chat": "yes",
    "tapped": "yes",
    "tactics": "yes",
    "app": true,
    "other": [
-    "openingsPage",
     "kid",
     "campaign",
-    "playSilent",
-    "insights",
-    "endgame"
+    "playSilent"
    ]
   },
   {
@@ -4226,19 +4172,16 @@
    "says": "The opponent's top engine moves (their idea) and the student's PV reply, with the reply withheld in speech",
    "origin": "map",
    "learn": "door",
-   "review": "yes",
-   "lesson": "yes",
+   "review": "no",
+   "lesson": "no",
    "chat": "yes",
    "tapped": "yes",
-   "tactics": "yes",
+   "tactics": "no",
    "app": true,
    "other": [
-    "openingsPage",
     "kid",
     "campaign",
-    "playSilent",
-    "insights",
-    "endgame"
+    "playSilent"
    ]
   },
   {
@@ -4321,19 +4264,16 @@
    "says": "Before the student moves: the opening this board is (equivalence), what can wait (notYetIdea), a resource to hold (holdIdea), a capture that",
    "origin": "map",
    "learn": "door",
-   "review": "yes",
-   "lesson": "yes",
+   "review": "no",
+   "lesson": "no",
    "chat": "yes",
    "tapped": "yes",
-   "tactics": "yes",
+   "tactics": "no",
    "app": true,
    "other": [
-    "openingsPage",
     "kid",
     "campaign",
-    "playSilent",
-    "insights",
-    "endgame"
+    "playSilent"
    ]
   },
   {
@@ -4484,7 +4424,7 @@
    "fn": "detectPhaseTransition",
    "says": "The ply the game crosses into middlegame or endgame (fires once per boundary per game)",
    "origin": "map",
-   "learn": "door",
+   "learn": "yes",
    "review": "yes",
    "lesson": "no",
    "chat": "no",
@@ -4687,18 +4627,15 @@
    "origin": "map",
    "learn": "door",
    "review": "yes",
-   "lesson": "yes",
+   "lesson": "no",
    "chat": "yes",
    "tapped": "yes",
-   "tactics": "yes",
+   "tactics": "no",
    "app": true,
    "other": [
-    "openingsPage",
     "kid",
     "campaign",
-    "playSilent",
-    "insights",
-    "endgame"
+    "playSilent"
    ]
   },
   {
@@ -4812,7 +4749,6 @@
     "kid",
     "campaign",
     "playSilent",
-    "insights",
     "endgame"
    ]
   },
@@ -5266,19 +5202,15 @@
    "says": "An x-ray through a piece, a knight's route to an outpost, a rook lift, a fianchettoed bishop, a blockade of a passer",
    "origin": "map",
    "learn": "door",
-   "review": "yes",
-   "lesson": "yes",
+   "review": "no",
+   "lesson": "no",
    "chat": "yes",
-   "tapped": "yes",
-   "tactics": "yes",
+   "tapped": "no",
+   "tactics": "no",
    "app": true,
    "other": [
-    "openingsPage",
     "kid",
-    "campaign",
-    "playSilent",
-    "insights",
-    "endgame"
+    "campaign"
    ]
   },
   {
@@ -5925,7 +5857,7 @@
    "fn": "buildOpeningTheoryLecture",
    "says": "Walks the game's opening through the masters DB (≤24 plies): per branch the mainline (most played), ≤2 sidelines, the played move, sideline/",
    "origin": "map",
-   "learn": "no",
+   "learn": "door",
    "review": "yes",
    "lesson": "no",
    "chat": "no",
@@ -5946,7 +5878,7 @@
    "fn": "buildTheoryLectureBeats",
    "says": "Intro (sample size + identity), fast-forward of consensus moves, the naming beat, departure (bookMoveWhy for the student's own), sideline (b",
    "origin": "map",
-   "learn": "no",
+   "learn": "door",
    "review": "yes",
    "lesson": "no",
    "chat": "no",
@@ -5968,7 +5900,7 @@
    "fn": "familyName",
    "says": "The DB name each alternative commits to, said relative to the current opening ('…c5 (the Mieses Variation)'); 'The main alternative is X, wh",
    "origin": "map",
-   "learn": "no",
+   "learn": "door",
    "review": "yes",
    "lesson": "no",
    "chat": "no",
@@ -5986,7 +5918,7 @@
    "fn": "resolveCuratedOpeningIdeas",
    "says": "repertoire.json keyIdeas for the student's seat when every identifying token of the entry is in the game's name.",
    "origin": "map",
-   "learn": "no",
+   "learn": "door",
    "review": "yes",
    "lesson": "no",
    "chat": "no",
@@ -6261,19 +6193,16 @@
    "says": "Naroditsky's habits of thought read off the board/lines: keep tension, any move is fine, ugly but right, castle side, provoke, threat strong",
    "origin": "map",
    "learn": "door",
-   "review": "yes",
-   "lesson": "yes",
+   "review": "no",
+   "lesson": "no",
    "chat": "yes",
    "tapped": "yes",
-   "tactics": "yes",
+   "tactics": "no",
    "app": true,
    "other": [
-    "openingsPage",
     "kid",
     "campaign",
-    "playSilent",
-    "insights",
-    "endgame"
+    "playSilent"
    ]
   },
   {
@@ -6768,6 +6697,24 @@
    ]
   },
   {
+   "key": "services/theoryComposer.ts#mastersPlanLine",
+   "name": "mastersPlanLine (the plan sentence)",
+   "file": "services/theoryComposer.ts",
+   "fn": "mastersPlanLine",
+   "says": "'Your plan: b4 and a4, to break with c5. Their plan builds to d5.' (goal plus at most two key moves; a piece the plan brings in its own sentence with its job; castli",
+   "origin": "map",
+   "learn": "door",
+   "review": "yes",
+   "lesson": "no",
+   "chat": "no",
+   "tapped": "no",
+   "tactics": "no",
+   "app": true,
+   "other": [
+    "playSilent"
+   ]
+  },
+  {
    "key": "services/theoryDeparture.ts#findTheoryDeparture",
    "name": "theoryDeparture.findTheoryDeparture / walkBookLine",
    "file": "services/theoryDeparture.ts",
@@ -6797,19 +6744,16 @@
    "says": "Which speed-run facts a position yields, as typed clauses for the one door: their habit, your habit, hole access, the obvious stop that fail",
    "origin": "map",
    "learn": "door",
-   "review": "yes",
-   "lesson": "yes",
+   "review": "no",
+   "lesson": "no",
    "chat": "yes",
    "tapped": "yes",
-   "tactics": "yes",
+   "tactics": "no",
    "app": true,
    "other": [
-    "openingsPage",
     "kid",
     "campaign",
-    "playSilent",
-    "insights",
-    "endgame"
+    "playSilent"
    ]
   },
   {
@@ -6843,19 +6787,16 @@
    "says": "What a line achieves where it ENDS (mate, promotion, a pawn ending with the extra pawn, settled material, a file opened toward their king, t",
    "origin": "map",
    "learn": "door",
-   "review": "yes",
-   "lesson": "yes",
+   "review": "no",
+   "lesson": "no",
    "chat": "yes",
    "tapped": "yes",
-   "tactics": "yes",
+   "tactics": "no",
    "app": true,
    "other": [
-    "openingsPage",
     "kid",
     "campaign",
-    "playSilent",
-    "insights",
-    "endgame"
+    "playSilent"
    ]
   },
   {

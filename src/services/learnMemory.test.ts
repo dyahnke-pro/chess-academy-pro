@@ -54,7 +54,7 @@ describe('learnMemory — one per-game memory, one newGame()', () => {
     expect(slots.length).toBeGreaterThan(5);
     for (const k of slots) {
       const v = mem[k];
-      if (v instanceof Set) v.add('x');
+      if (v instanceof Set) (v as Set<unknown>).add('x');
       else if (v instanceof Map) (v as Map<string, unknown>).set('x', 1);
       else if (typeof v === 'number') (mem as unknown as Record<string, unknown>)[k] = 42;
       else (mem as unknown as Record<string, unknown>)[k] = 'x';
@@ -335,5 +335,19 @@ describe('the mate run is said once (Learn prod audit 2026-11-14)', () => {
     expect(mateRunContinues('mate:3', 'mate:5')).toBe(false);
     expect(mateRunContinues('win:nf6', 'mate:3')).toBe(false);
     expect(mateRunContinues('', 'mate:3')).toBe(false);
+  });
+});
+
+// learn-mistakes-only bug 1: the game's graded sound plies live with the game.
+describe('soundPlies — the habit computer\'s evidence rule', () => {
+  it('is cleared by a new game and trimmed by a takeback', () => {
+    let plies = 0;
+    const mem = createLearnMemory({ livePlies: () => plies });
+    mem.soundPlies.add(3); mem.soundPlies.add(5); mem.soundPlies.add(7);
+    mem.rewind(5);
+    expect([...mem.soundPlies].sort()).toEqual([3, 5]);
+    plies = 0;
+    mem.newGame();
+    expect(mem.soundPlies.size).toBe(0);
   });
 });

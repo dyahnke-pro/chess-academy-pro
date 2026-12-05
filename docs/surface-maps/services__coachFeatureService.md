@@ -4,15 +4,15 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**6879 lines · 35 exports · 79 importers · 97 tests · 4 audits**
+**6852 lines · 35 exports · 77 importers · 95 tests · 4 audits**
 
 ## Locked rules that govern this surface
 
-- **Why determinism** (CLAUDE.md:457) — names `coachFeatureService`
-- **🔒🔒 NARRATION IS SELECTED BY THE STUDENT'S COMPUTED NEED — the app standard (David 2026-09-15, LOCKED: "Make it algo based. Narrate where the data tells us the user needs narration/teaching." → "New app standard?" → yes).** (CLAUDE.md:4861) — names `coachFeatureService`
-- **🔒🔒 LEARN SPEAKS ON A MOMENT, AND IS QUIET OTHERWISE (David 2026-11-18: "So learn narrations are needed only when the player makes an error of some kind … And it knows when not to say anything. Like a chess coach." → "Or it can be used to reenforce proper move behavior" → "It gets more quiet if you make all the right moves. But it speaks on errors").** (CLAUDE.md:5947) — names `dropHeardInLearn`
-- **🔒🔒 LEARN NAMES NO MOVE UNASKED — ITS WHY IS SAID, THE MOVE WAITS FOR THE ASK (David 2026-10-10: "I do not want the better move stated in learn free play unless the user asks for it" → "Unify"; carve-out 3 2026-10-20: the better move once it is past).** (CLAUDE.md:5982) — names `coachFeatureService`
-- **The standard post-deploy ritual** (CLAUDE.md:7090) — names `coachFeatureService`
+- **Why determinism** (CLAUDE.md:454) — names `coachFeatureService`
+- **🔒🔒 NARRATION IS SELECTED BY THE STUDENT'S COMPUTED NEED — the app standard (David 2026-09-15, LOCKED: "Make it algo based. Narrate where the data tells us the user needs narration/teaching." → "New app standard?" → yes).** (CLAUDE.md:4849) — names `coachFeatureService`
+- **🔒🔒 LEARN SPEAKS ON A MOMENT, AND IS QUIET OTHERWISE (David 2026-11-18: "So learn narrations are needed only when the player makes an error of some kind … And it knows when not to say anything. Like a chess coach." → "Or it can be used to reenforce proper move behavior" → "It gets more quiet if you make all the right moves. But it speaks on errors").** (CLAUDE.md:5935) — names `dropHeardInLearn`
+- **🔒🔒 LEARN NAMES NO MOVE UNASKED — ITS WHY IS SAID, THE MOVE WAITS FOR THE ASK (David 2026-10-10: "I do not want the better move stated in learn free play unless the user asks for it" → "Unify"; carve-out 3 2026-10-20: the better move once it is past).** (CLAUDE.md:5970) — names `coachFeatureService`
+- **The standard post-deploy ritual** (CLAUDE.md:7016) — names `coachFeatureService`
 
 ## Who calls in
 
@@ -23,7 +23,6 @@
 - `src/hooks/useReviewPlayback.ts`
 - `src/services/advantageWasMissed.test.ts`
 - `src/services/batch2Wiring.test.ts`
-- `src/services/benchReviewWalk.measure.test.ts`
 - `src/services/coachFeatureService.causalChain.test.ts`
 - `src/services/coachFeatureService.cpLossSign.test.ts`
 - `src/services/coachFeatureService.introResult.test.ts`
@@ -83,7 +82,6 @@
 - `src/services/reviewRegister.test.ts`
 - `src/services/reviewRepeats.measure.test.ts`
 - `src/services/reviewStemVariety.test.ts`
-- `src/services/reviewTeachesOpening.test.ts`
 - `src/services/reviewUnpinOnce.test.ts`
 - `src/services/reviewWalk1500.test.ts`
 - `src/services/reviewWalk900.test.ts`
@@ -187,9 +185,8 @@
 ### `STORY_PROVEN_GAMES` (const) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
-### `buildReviewSegmentsForTests` (function) — 122 call sites
+### `buildReviewSegmentsForTests` (function) — 120 call sites
 - `src/services/batch2Wiring.test.ts:75`
-- `src/services/benchReviewWalk.measure.test.ts:138`
 - `src/services/coachFeatureService.causalChain.test.ts:30`
 - `src/services/coachFeatureService.causalChain.test.ts:44`
 - `src/services/coachFeatureService.causalChain.test.ts:50`
@@ -257,12 +254,12 @@
 - `src/services/coachFeatureService.trade.test.ts:19`
 - `src/services/coachNoRecall.test.ts:47`
 - `src/services/coachNoRecall.test.ts:59`
-- `src/services/danyaBench.measure.test.ts:526`
+- `src/services/danyaBench.measure.test.ts:426`
 - `src/services/gradeGatesTeachingCost.test.ts:31`
 - `src/services/gradeGatesTeachingCost.test.ts:36`
-- `src/services/habitBothSeats.test.ts:29`
-- `src/services/habitBothSeats.test.ts:35`
-- `src/services/habitBothSeats.test.ts:42`
+- `src/services/habitBothSeats.test.ts:46`
+- `src/services/habitBothSeats.test.ts:52`
+- `src/services/habitBothSeats.test.ts:59`
 - `src/services/loopCloses.review.integration.test.ts:90`
 - `src/services/loosePattern.test.ts:17`
 - `src/services/methodBeat.test.ts:82`
@@ -300,7 +297,6 @@
 - `src/services/reviewOneFailureSentence.test.ts:16`
 - `src/services/reviewOneLineOnce.test.ts:16`
 - `src/services/reviewRepeats.measure.test.ts:33`
-- `src/services/reviewTeachesOpening.test.ts:37`
 - `src/services/reviewTheirHabit.test.ts:24`
 - `src/services/reviewUnpinOnce.test.ts:19`
 - `src/services/reviewZugzwang.test.ts:22`
@@ -419,7 +415,7 @@
 - `src/services/advantageWasMissed.test.ts:11`
 - `src/services/advantageWasMissed.test.ts:14`
 - `src/services/advantageWasMissed.test.ts:15`
-- `src/services/reviewFullData.ts:594`
+- `src/services/reviewFullData.ts:589`
 - `src/services/reviewWithholding.ts:13`
 
 ### `detectBadHabits` (re-export) — 7 call sites
@@ -441,7 +437,6 @@
 - `src/services/advantageWasMissed.test.ts`
 - `src/services/badPieceOncePerPly.test.ts`
 - `src/services/batch2Wiring.test.ts`
-- `src/services/benchReviewWalk.measure.test.ts`
 - `src/services/coachDecider.test.ts`
 - `src/services/coachFeatureService.causalChain.test.ts`
 - `src/services/coachFeatureService.cpLossSign.test.ts`
@@ -510,7 +505,6 @@
 - `src/services/reviewRegister.test.ts`
 - `src/services/reviewRepeats.measure.test.ts`
 - `src/services/reviewStemVariety.test.ts`
-- `src/services/reviewTeachesOpening.test.ts`
 - `src/services/reviewTheirHabit.test.ts`
 - `src/services/reviewTurnLength.test.ts`
 - `src/services/reviewUnpinOnce.test.ts`

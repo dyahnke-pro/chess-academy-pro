@@ -25,6 +25,7 @@ import type { CoachSurface } from './boardComputers';
 import type { IntroTense } from '../utils/moveIntro';
 import type { TreeTense } from './ifTheyPlay';
 import type { SurfacePosture } from './coachDecider';
+import type { UnpricedCredit } from './engineConstants';
 
 export type { CoachSurface };
 
@@ -103,6 +104,10 @@ export interface WriterSettings {
    *  ideas were in NO fact on a Review turn, and of the named wire gap the
    *  single biggest holder was `positionFacts`' own clause set. */
   poolDepth: boolean;
+  /** What an unpriced move is to the one praise rule (`creditableCost`): a
+   *  lesson's move is a taught book line ('taught-line'); every graded game
+   *  refuses to credit a move it could not price ('refused'). */
+  unpricedCredit: UnpricedCredit;
   /** Name the king's owner and say "reasonably safe" when nothing is wrong
    *  (`kingExposure.owner`): chat's answer to a question; elsewhere the bare clause. */
   owner: boolean;
@@ -124,7 +129,7 @@ export const WRITER: Record<CoachSurface, WriterSettings> = {
   // plain true) and learnSharedFacts (tense past, theory/story true).
   learn: {
     tense: 'past', register: 'live', namesPlayedMove: false, namesStudentMoves: false,
-    namesBetterMove: 'once-past', theory: true, storyTheory: true, story: true, moveReads: true,
+    namesBetterMove: 'once-past', theory: true, storyTheory: true, story: true, moveReads: true, unpricedCredit: 'refused',
     poolDepth: true, owner: false, plainBookMove: true, plainThreatsFromRecord: false,
   },
   // Review: the game is over — names both moves and the better move, in the
@@ -133,14 +138,14 @@ export const WRITER: Record<CoachSurface, WriterSettings> = {
   // reviewFullData / coachFeatureService.
   review: {
     tense: 'past', register: 'review', namesPlayedMove: true, namesStudentMoves: true,
-    namesBetterMove: 'always', theory: true, storyTheory: false, story: false, moveReads: false,
+    namesBetterMove: 'always', theory: true, storyTheory: false, story: false, moveReads: false, unpricedCredit: 'refused',
     poolDepth: true, owner: false, plainBookMove: false, plainThreatsFromRecord: true,
   },
   // A lesson (Teach me X, the opening pages, a generated Watch): the move is
   // shown, in the present (`lessonThought`), named, with its theory and story.
   lesson: {
     tense: 'now', register: 'live', namesPlayedMove: true, namesStudentMoves: true,
-    namesBetterMove: 'always', theory: true, storyTheory: true, story: true, moveReads: true,
+    namesBetterMove: 'always', theory: true, storyTheory: true, story: true, moveReads: true, unpricedCredit: 'taught-line',
     poolDepth: true, owner: false, plainBookMove: false, plainThreatsFromRecord: false,
   },
   // Play volunteers nothing (PLAY_VOLUNTEERS_COACHING = false); what the
@@ -148,35 +153,35 @@ export const WRITER: Record<CoachSurface, WriterSettings> = {
   // read). This row is the asked answer's words.
   play: {
     tense: 'now', register: 'live', namesPlayedMove: true, namesStudentMoves: true,
-    namesBetterMove: 'always', theory: true, storyTheory: true, story: false, moveReads: true,
+    namesBetterMove: 'always', theory: true, storyTheory: true, story: false, moveReads: true, unpricedCredit: 'refused',
     poolDepth: false, owner: false, plainBookMove: false, plainThreatsFromRecord: false,
   },
   // Chat: answers what was asked, in the present (`questionThought`), naming
   // what was asked, the king's owner included.
   chat: {
     tense: 'now', register: 'live', namesPlayedMove: true, namesStudentMoves: true,
-    namesBetterMove: 'always', theory: true, storyTheory: true, story: true, moveReads: true,
+    namesBetterMove: 'always', theory: true, storyTheory: true, story: true, moveReads: true, unpricedCredit: 'refused',
     poolDepth: false, owner: true, plainBookMove: false, plainThreatsFromRecord: false,
   },
   // Tactics / My Mistakes: a puzzle being solved never hands over the answer
   // (mistakeNarration, slipCause: namesBetterMove false).
   tactics: {
     tense: 'now', register: 'live', namesPlayedMove: true, namesStudentMoves: false,
-    namesBetterMove: 'never', theory: false, storyTheory: false, story: false, moveReads: true,
+    namesBetterMove: 'never', theory: false, storyTheory: false, story: false, moveReads: true, unpricedCredit: 'refused',
     poolDepth: false, owner: false, plainBookMove: false, plainThreatsFromRecord: false,
   },
   // Weaknesses: the student's finished games, read back (autoAnalyzeGame,
   // principleAttribution name the moves).
   weaknesses: {
     tense: 'past', register: 'review', namesPlayedMove: true, namesStudentMoves: true,
-    namesBetterMove: 'always', theory: false, storyTheory: false, story: false, moveReads: true,
+    namesBetterMove: 'always', theory: false, storyTheory: false, story: false, moveReads: true, unpricedCredit: 'refused',
     poolDepth: false, owner: false, plainBookMove: false, plainThreatsFromRecord: true,
   },
   // Learn how to think (held from release): a question before the move asks,
   // it never answers.
   think: {
     tense: 'now', register: 'live', namesPlayedMove: true, namesStudentMoves: false,
-    namesBetterMove: 'never', theory: false, storyTheory: false, story: false, moveReads: true,
+    namesBetterMove: 'never', theory: false, storyTheory: false, story: false, moveReads: true, unpricedCredit: 'refused',
     poolDepth: false, owner: false, plainBookMove: false, plainThreatsFromRecord: false,
   },
 };
@@ -229,8 +234,8 @@ export function plainThreatsSeenFor(w: WriterSettings, recordGreen: boolean): bo
 }
 
 /** The settings a move's thought takes from its surface. */
-export function thoughtSettings(w: WriterSettings): { namesPlayedMove: boolean; theory: boolean; story: boolean; moveReads: boolean; poolDepth: boolean } {
-  return { namesPlayedMove: w.namesPlayedMove, theory: w.theory, story: w.story, moveReads: w.moveReads, poolDepth: w.poolDepth };
+export function thoughtSettings(w: WriterSettings): { namesPlayedMove: boolean; theory: boolean; story: boolean; moveReads: boolean; poolDepth: boolean; register: 'review' | 'live' } {
+  return { namesPlayedMove: w.namesPlayedMove, theory: w.theory, story: w.story, moveReads: w.moveReads, poolDepth: w.poolDepth, register: w.register };
 }
 
 // ─── THE DECIDER'S HALF ──────────────────────────────────────────────────────

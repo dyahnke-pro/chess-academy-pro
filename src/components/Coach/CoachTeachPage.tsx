@@ -26,7 +26,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Chess } from 'chess.js';
 import type { Square } from 'chess.js';
 import { registerCoachHands } from '../../services/coachActuator';
-import { ArrowLeft, Lightbulb, SkipBack, RefreshCw, Flag, Loader2, ChevronRight, ChevronLeft, ChevronsLeft, ChevronsRight, X, Check, MessageCircle, Zap, Undo2, RotateCcw, Volume2, Swords } from 'lucide-react';
+import { ArrowLeft, Lightbulb, SkipBack, RefreshCw, Flag, Loader2, ChevronRight, ChevronLeft, ChevronsLeft, ChevronsRight, X, Check, MessageCircle, Zap, RotateCcw, Volume2, Swords } from 'lucide-react';
 import { TeachGameOverCard, type TeachGameResult } from './TeachGameOverCard';
 import { boardInPlay, holdBackground, nextBoardGate, replyWait, VERDICT_HOLD_MS } from '../../services/foregroundActivity';
 import { LearnRewardBar } from './LearnRewardBar';
@@ -62,7 +62,7 @@ import { dialLevel } from '../../missions/ladder';
 import { MissionBanner } from './MissionBanner';
 import type { LearnMode, MissionCard, MissionId, MissionOutcome, MissionPhase, PatternId, PlantedShot, PlantScan } from '../../missions/missionCard';
 import { useLearnRecordWatch } from '../../hooks/useLearnRecordWatch';
-import { getMisconceptionTag } from '../../data/misconceptionTags';
+import { getMisconceptionTag, type MisconceptionTagId } from '../../data/misconceptionTags';
 import { ConsistentChessboard } from '../Chessboard/ConsistentChessboard';
 import { ChessBoard } from '../Board/ChessBoard';
 import type { NarrationArrow, NarrationHighlight, PunishLesson } from '../../types/walkthroughTree';
@@ -73,7 +73,7 @@ import { buildPositionalRead } from '../../services/positionalRead';
 import { intentRule, intentWithFallback, nullMoveFen } from '../../services/movePurpose';
 import { followUpOf, moveOrder } from '../../services/moveOrder';
 import { cheaperAttackerHit, kingPawnUnderFire, type CheaperHit, mistakeTurnLine, NAMES_NO_MOVE, namesMoves, namedSan, namesFromArrows, namesPlayableStudentMove, studentMovesInLine, type NamesStudentMove } from '../../services/learnBoardTeaching';
-import { habitSaidKey, learnMoveReason, learnReasonDue, learnReplyWait, preventsNamedIdea, preventStakes, STOPPED_THEIR_IDEA, warmOpeningIdentity, warmOpeningStory, notePromise, promiseEvent, payoffFor, noteSlip, announcesTheMove, studentMoveIsPrompted, lineArrowClaims, checkMethodTeaching, zugzwangTeaching, kingCourseTeaching, planChoiceTeaching, foundMoveTeaching, namedMoveArrows, openingBreakFor, cheaperAttackerLine, learnHangingWarning, learnThreatVoice, recordThreatAnswersAtMove, boardTeacherPoint, theirBoardPoint, theirDeepFactTeaching, bindingTeaching, studentDeepFactPromise, spokenIdeaCounts, slipQuestion, answerDangerQuestion, BLUNDER_CHECK_QUESTION, openingSummaryLine, recordHeld, recordTeachingEvidence, stalemateTeaching, studentMoveTeaching, tempoTeaching, theirMoveTeaching, counterThreatTeaching, playedConceptTeaching, loadProvenConcepts, recordConceptPlayed, tacticStakesFor, refutedAlternativeClaims, type TeachingFact, type ThreatProducer } from '../../services/learnBoardTeaching';
+import { habitSaidKey, learnMoveReason, learnReasonDue, learnReplyWait, preventsNamedIdea, preventStakes, STOPPED_THEIR_IDEA, warmOpeningIdentity, warmOpeningStory, notePromise, promiseEvent, payoffFor, noteSlip, announcesTheMove, studentMoveIsPrompted, lineArrowClaims, checkMethodTeaching, zugzwangTeaching, kingCourseTeaching, planChoiceTeaching, foundMoveTeaching, namedMoveArrows, openingBreakFor, cheaperAttackerLine, learnHangingWarning, learnThreatVoice, recordThreatAnswersAtMove, recordPlanAnswer, boardTeacherPoint, theirBoardPoint, theirDeepFactTeaching, bindingTeaching, studentDeepFactPromise, spokenIdeaCounts, slipQuestion, answerDangerQuestion, BLUNDER_CHECK_QUESTION, openingSummaryLine, recordHeld, recordTeachingEvidence, stalemateTeaching, learnStudentMoveTeaching, tempoTeaching, theirMoveTeaching, counterThreatTeaching, playedConceptTeaching, loadProvenConcepts, recordConceptPlayed, tacticStakesFor, refutedAlternativeClaims, type TeachingFact, type ThreatProducer } from '../../services/learnBoardTeaching';
 import { buildPlayCommentary, buildRejectedTempting, buildPriorityFirst, buildInstantReplyLine, studentMovePoint, studentMovePointFact, slipAnswerText, gainedBishopPair, BISHOP_PAIR_POINT, BISHOP_PAIR_CLAIMS } from '../../services/playCommentary';
 import { captureRunAfterMove, captureRunOfPgn, NO_PREV_CAPTURE } from '../../services/captureRun';
 
@@ -309,6 +309,7 @@ import { stripDisprovenSentences } from '../../services/boardClaimValidator';
 import { parseBoardTags } from '../../services/boardAnnotationService';
 import { voiceService } from '../../services/voiceService';
 import { mateContext } from '../../utils/mateContext';
+import { learnMistakeTurns, type PendingTheirMistake } from '../../services/learnMistakeTurn';
 import { speakLearn, registerLearnVoiceOwner, learnVoiceAllows, learnVoiceOwner } from '../../services/learnVoice';
 import { heldFoundText, heldVerdictText } from '../../services/deliberation';
 import { applyCoachSetting } from '../../services/coachSettingsAction';
@@ -344,7 +345,7 @@ import { tacticalReadFromLines, temptingTurnClause, uncertaintyClause, candidate
 import { findHangingBySee, signedLegalSeeFor, signedCaptureRead } from '../../services/positionReadingService';
 import { BehaviorScheduler, detectBehaviors, WISH_KEY_PREFIX, WISHES_A_GAME } from '../../services/danyaBehaviors';
 import { stockfishCache } from '../../services/stockfishCache';
-import { COACH_TURN_DEPTH, MISTAKE_CP, NEXT_BOARD_READ_MS } from '../../services/engineConstants';
+import { COACH_TURN_DEPTH, INACCURACY_CP, MISTAKE_CP, NEXT_BOARD_READ_MS } from '../../services/engineConstants';
 import type { StockfishAnalysis } from '../../types';
 import { fetchLichessExplorer } from '../../services/lichessExplorerService';
 import { getAdaptiveMove, getRandomLegalMove, getTargetStrength, replyMadeAChance, studentPlayingRating } from '../../services/coachGameEngine';
@@ -359,6 +360,10 @@ import { scheduleMarks } from '../../services/markPacing';
 import { markItems } from '../../services/markAnchors';
 import { withTimeout } from '../../coach/withTimeout';
 import { tryRouteIntent, ownTakebackPlies } from '../../services/coachSessionRouter';
+import { lookBackPlay, studentMovesAtView } from '../../services/lookBackMove';
+import { hintWhyDetail, lastSaidOfTurn, whyAnswer } from '../../services/whyAnswers';
+import { useTheoryView } from '../../hooks/useTheoryView';
+import { usePieceSound } from '../../hooks/usePieceSound';
 import { actionForCommand, actuate } from '../../services/coachActuator';
 import { readSpokenSquares } from '../../services/spokenSquares';
 import { isCounterRepertoireQuestion, isCandidateMoveQuestion, isLastGameMistakeQuestion, isBestMoveQuestion, isWhyBestMoveQuestion, isTacticsQuestion, isOpponentMoveQuestion, isNameOpeningQuestion, isTheoryQuestion, isEndgameQuestion, isTeachingMethodQuestion, isPlayerGamesQuestion, isPositionAssessmentQuestion, positionalTopic, looksLikeQuestionNotAnOpeningName, looksLikeConversationalReply, isStopCommand, LETS_PLAY_RE } from '../../coach/questionIntents';
@@ -1707,10 +1712,12 @@ export function CoachTeachPage({ mode }: {
    *  door keeps it on the spoken fact and this records the latest one. */
   const [whyReady, setWhyReady] = useState(false);
   const noteSpokenProofs = useCallback((kept: readonly { proof?: FactProof }[]): void => {
+    // Why answers the LAST thing said (2026-11-24): a turn without a proof
+    // replaces an older one.
+    learnMemRef.current.lastSaid = lastSaidOfTurn(kept);
+    setWhyReady(learnMemRef.current.lastSaid !== null);
     for (const f of kept) {
       if (isProof(f.proof)) {
-        learnMemRef.current.lastProof = f.proof;
-        setWhyReady(true);
         const pl = f.proof.line && f.proof.line.sans.length > 0 ? walkableLine(f.proof.line.fen, f.proof.line.sans, f.proof.line.sans[0]) : null;
         if (pl) stateLines([pl]);
       }
@@ -1719,6 +1726,10 @@ export function CoachTeachPage({ mode }: {
   const { walkFen: lineWalkFen, walkArrows: lineWalkArrows, tokenRef: lineWalkTokenRef,
     setWalkFen: setLineWalkFen, setWalkArrows: setLineWalkArrows, arrowsOf: lineArrowsOf,
     clear: clearLineWalk, walk: walkLine } = lineWalk;
+  /** DURING THE OPENING the bar's line slot is Theory (2026-11-24): the game
+   *  paused, the idea played forward from where it left book, then back. */
+  const { playMoveSound: playTheorySound } = usePieceSound();
+  const theoryView = useTheoryView({ sans: game.history, studentColor: playerColor, setWalkFen: setLineWalkFen, setWalkArrows: setLineWalkArrows, playMoveSound: playTheorySound, surface: 'learn' });
   // Read by the stable queue callback (named-move arrows need the seat).
   const playerColorRef = useRef(playerColor);
   playerColorRef.current = playerColor;
@@ -1870,6 +1881,17 @@ export function CoachTeachPage({ mode }: {
   const reviewing = reviewIndex !== null;
   const canStepBack = game.history.length > 0 && reviewIndex !== -1;
   const canStepForward = reviewing;
+  const reviewFen = reviewing
+    ? (reviewIndex === -1 ? STARTING_FEN : historyFens[reviewIndex] ?? game.fen)
+    : null;
+  /** BACK ONLY LOOKS; A DIFFERENT MOVE THERE IS THE TAKEBACK (David, the board
+   *  bar decisions, 2026-11-24). A looked-back board that is the student's to
+   *  move takes a move on its own game — the live game is untouched until the
+   *  move is played (`handleLookBackMove`). */
+  const lookBackGame = useChessGame(reviewFen ?? STARTING_FEN, playerColor);
+  const { setOrientation: setLookBackOrientation } = lookBackGame;
+  useEffect(() => { setLookBackOrientation(playerColor); }, [playerColor, setLookBackOrientation]);
+  const lookBackMovable = studentMovesAtView(reviewIndex, game.history.length, reviewFen, playerColor);
   const goToPrevMove = useCallback(() => {
     if (game.history.length === 0) return;
     setReviewIndex((prev) => (prev === null ? game.history.length - 2 : Math.max(-1, prev - 1)));
@@ -1887,9 +1909,6 @@ export function CoachTeachPage({ mode }: {
    *  detour, never a state the game can be left stranded in. */
   useEffect(() => { setReviewIndex(null); }, [game.history.length]);
 
-  const reviewFen = reviewing
-    ? (reviewIndex === -1 ? STARTING_FEN : historyFens[reviewIndex] ?? game.fen)
-    : null;
 
   /** A CALCULATED LINE ON THE BOARD (WO-DANYA-01 C, David 2026-09-24: "arrows
    *  draw the lines, button press to walk it"). While an answer that calculated
@@ -1962,7 +1981,7 @@ export function CoachTeachPage({ mode }: {
   const ownTakenBackRef = useRef(new Set<number>());
   /** The last move the student took back themselves: Hint pressed at its
    *  board makes that miss weigh in full. */
-  const lastOwnTakebackRef = useRef<{ gameId: string; fen: string; playedSan: string } | null>(null);
+  const lastOwnTakebackRef = useRef<{ gameId: string; fen: string; playedSan: string; studentSeat: 'white' | 'black' } | null>(null);
   const takeBackOwnRef = useRef(discussion.takeBackOwn);
   takeBackOwnRef.current = discussion.takeBackOwn;
   const takebackHintedRef = useRef(discussion.takebackHinted);
@@ -1975,7 +1994,7 @@ export function CoachTeachPage({ mode }: {
     if (!own) return;
     ownTakenBackRef.current.add(played.serial);
     if (played.gameId) {
-      const move = { gameId: played.gameId, fen: played.fen, playedSan: played.playedSan };
+      const move = { gameId: played.gameId, fen: played.fen, playedSan: played.playedSan, studentSeat: playerColorRef.current };
       lastOwnTakebackRef.current = move;
       takeBackOwnRef.current(move);
     }
@@ -2128,6 +2147,10 @@ export function CoachTeachPage({ mode }: {
     fenBefore: string; playedSan: string; evalAfterWhiteCp: number;
     afterIsMate: boolean; afterMateIn: number | null; fenAfter: string;
   } | null>(null);
+  /** THE COACH'S MOVE, read and priced, waiting for the student's reply: its
+   *  mistake lesson is said after that reply (`learnMistakeTurn`, seat
+   *  'them'), so no move the student could still play is ever named. */
+  const theirMistakeRef = useRef<PendingTheirMistake | null>(null);
   /** The moment Stockfish reports a forced mate FOR the student, the async engine
    *  pass flags it here (keyed by the FEN it read) so the instant package can call
    *  the mating NET at mate-in-N — not wait for the board to reach mate-in-1
@@ -2387,6 +2410,7 @@ export function CoachTeachPage({ mode }: {
     prompt: (ply) => { announcedPliesRef.current.add(ply); },
     steered: (ply) => { steeredPliesRef.current.add(ply); },
     gameId: () => learnMemRef.current.gameId,
+    studentSeat: () => playerColorRef.current,
     bestUciAt: (fen) => {
       // The deciding blunder was taken back: the record files it under the
       // skill the engine's best move names.
@@ -3044,6 +3068,22 @@ export function CoachTeachPage({ mode }: {
     return n > 0 ? takeBackPlies(n, true) : { ok: false, reason: 'There is nothing to take back.' };
   }, [takeBackPlies]);
   focusTakeBackRef.current = (count: number) => takeBackPlies(count, false);
+  /** A MOVE PLAYED ON A LOOKED-BACK BOARD: the game's own move there steps
+   *  forward; a different move takes back every ply after that board — the
+   *  student's own takeback, through the same door as every other
+   *  (`takeBackPlies(n, true)`) — and plays it as the student's move. */
+  const handleLookBackMove = useCallback((move: MoveResult): void => {
+    const play = lookBackPlay(reviewIndex, gameRef.current.history, reviewFen, playerColorRef.current, move.san);
+    if (play.kind === 'same') { setReviewIndex(play.nextIndex); return; }
+    if (play.kind !== 'replace') return;
+    if (!takeBackPlies(play.plies, true).ok) return;
+    setReviewIndex(null);
+    setMissionArrow(null);
+    const result = gameRef.current.makeMove(move.from, move.to, move.promotion);
+    if (!result) return;
+    liveFenRef.current = result.fen;
+    handleStudentMoveRef.current?.(result);
+  }, [reviewIndex, reviewFen, takeBackPlies]);
 
   /** SWAP THE COMPUTER'S LAST MOVE for another — ONE path for the typed
    *  correction ("no, play Nc3 instead", David 2026-09-17) and the adventure
@@ -3702,7 +3742,7 @@ export function CoachTeachPage({ mode }: {
         // when the move works as well as the key, broken otherwise.
         if (!cur.graded) {
           recordDrillEvidence({
-            fenBefore, playedSan: move.san, moverColor: fenBefore.split(' ')[1] === 'b' ? 'black' : 'white',
+            fenBefore, playedSan: move.san, moverColor: fenBefore.split(' ')[1] === 'b' ? 'black' : 'white', studentSeat: cur.drill.playerColor,
             clean: verdict === 'accept', bestSan: expected, missTag: missed?.tag ?? null, prompted: cur.hintUsed || !!cur.drill.told,
           });
         }
@@ -3745,7 +3785,7 @@ export function CoachTeachPage({ mode }: {
     if (!cur.graded) {
       const fenB = liveFenRef.current;
       recordDrillEvidence({
-        fenBefore: fenB, playedSan: move.san, moverColor: fenB.split(' ')[1] === 'b' ? 'black' : 'white',
+        fenBefore: fenB, playedSan: move.san, moverColor: fenB.split(' ')[1] === 'b' ? 'black' : 'white', studentSeat: cur.drill.playerColor,
         clean: true, bestSan: expected, prompted: cur.hintUsed || !!cur.drill.told,
       });
     }
@@ -8625,7 +8665,10 @@ export function CoachTeachPage({ mode }: {
             // record still needs — red or grey, never faded (green → silent,
             // amber → short) — which the coach sets up with its natural moves.
             const needs = STEER_SKILLS.filter((t) => !provenTagsRef.current?.has(t));
-            return { dials: FOCUS_DIALS, studentColor: playerColorRef.current, plantArmed: false, lineReply: null, pattern: null, phase: null, boss: null, focus: { id: focusId, punish, levels: focusRef.current.levels(), rung: focusRung, plant, needs } };
+            // THE ATTACK PLANT (`attackPlant`): a middlegame whose focus is
+            // the attack on the king — the coach may open its own king once.
+            const attackPlant = !punish && !plant && focusRef.current.attackAsk(plyOfFen(fen) + 2, fen);
+            return { dials: FOCUS_DIALS, studentColor: playerColorRef.current, plantArmed: false, lineReply: null, pattern: null, phase: null, boss: null, focus: { id: focusId, punish, levels: focusRef.current.levels(), rung: focusRung, plant, attackPlant, needs } };
           }
           const own = missionRef.current.dials(plyOfFen(fen));
           const dials = own ? { ...own, strengthOffset: own.strengthOffset + onRampRef.current } : null;
@@ -10577,12 +10620,15 @@ export function CoachTeachPage({ mode }: {
     // focus miss stops here, the coach has not replied, and the clue is said —
     // "Try again" takes back the user's move only, "Play on" runs this flow
     // for it (and the coach punishes).
+    // The focus said its own line on this move: no mistake lesson on top.
+    let ownsTheMoveForFocus = false;
     if (!opts?.ownerCleared && focusRef.current.ownsGame()) {
       const before = liveFenRef.current;
       const read = (studentBestReadRef.current && samePosition(studentBestReadRef.current.fen, before) ? studentBestReadRef.current.analysis : null)
         ?? (latestEvalRef.current?.fen === before ? latestEvalRef.current.analysis ?? null : null);
       focusBoardsRef.current = { fenBefore: before, fenAfter: move.fen };
       const verdict = focusRef.current.moved({ fenBefore: before, san: move.san, fenAfter: move.fen, student: playerColor === 'white' ? 'w' : 'b', cpLoss: null, lines: read?.topLines ?? null });
+      ownsTheMoveForFocus = verdict.credited;
       if (verdict.verdict === 'hold') {
         focusHeldMoveRef.current = { move, fenBefore: before };
         return;
@@ -10910,6 +10956,7 @@ export function CoachTeachPage({ mode }: {
         // motif touching its squares is a prompted answer.
         said: { fen: fenBefore, squares: [...keysUnder(learnMemRef.current.story.current().said.keys(), ALERT_KEY.threatOn(fenBefore, ''))] },
         gameId: learnMemRef.current.gameId,
+        studentSeat: playerColorRef.current,
       });
     } catch { /* the record is a bonus, never a blocker */ }
     prevStudentTurnFenRef.current = fenBefore;
@@ -10924,6 +10971,7 @@ export function CoachTeachPage({ mode }: {
         fenAfter: move.fen,
         playedSan: move.san,
         playerColor,
+        studentSeat: playerColorRef.current,
         inBook: studentMoveInBook,
         bookMoveSan: studentMoveInBook ? move.san : undefined,
         learned: !!openingName,
@@ -11015,6 +11063,17 @@ export function CoachTeachPage({ mode }: {
         const priceRead: Promise<MovePrice | null> = preStudentRead && !preStudentRead.isMate
           ? studentMovePrice(fenBefore, `${move.from}${move.to}${move.promotion ?? ''}`, preStudentRead, COACH_TURN_DEPTH)
           : Promise.resolve(null);
+        // THE GAME'S GRADED SOUND PLIES — the habit computer's evidence rule:
+        // a move whose settled price is under an inaccuracy is sound, so a
+        // piece it leaves en prise is a sacrifice, never "loose again".
+        {
+          const mem = learnMemRef.current;
+          const gameId = mem.gameId;
+          const ply = move.history.length;
+          void priceRead.then((p) => {
+            if (p && p.settled && p.costCp < INACCURACY_CP && mem.gameId === gameId) mem.soundPlies.add(ply);
+          }).catch(() => { /* an unpriced move stays ungraded */ });
+        }
         const verdictUrgent = !!preStudentRead && !studentMoveInBook && (studentCpLoss === null || studentGradeFault);
         // THE BOARD BETWEEN THE TWO MOVES, read once and used twice (see below),
         // sent BEFORE the post-reply warm read on every turn (Learn speed,
@@ -11451,6 +11510,8 @@ export function CoachTeachPage({ mode }: {
                       // what they keep doing (`depthClauses` → `opponentHabits`)
                       // always saw an empty game (swarm design 1 + 8, 2026-10-07).
                       history: [...move.history, m.san],
+                      // The game's graded sound plies (habit evidence).
+                      soundPlies: learnMemRef.current.soundPlies,
                       moverColor: probe.turn(),
                       studentColor: playerColor === 'white' ? 'w' : 'b',
                       rating,
@@ -12369,6 +12430,13 @@ export function CoachTeachPage({ mode }: {
                 if (settledPrice) {
                   studentCpLoss = settledPrice.costCp; studentPriceSettled = settledPrice.settled; studentPriceSearch = settledPrice.search ?? null;
                   turnSlipCp = studentMoveInBook ? null : saidSlipCp(settledPrice, { studentColor: playerColor, fenBefore, playedSan: move.san, bestSan: preStudentRead?.bestMove ? uciMoveToSan(preStudentRead.bestMove, fenBefore) : null, historySans: move.history, rating: activeProfile?.currentRating ?? DEFAULT_STUDENT_RATING });
+                  // THE BOARD'S PLAN, ANSWERED (plans round 3): two weaknesses,
+                  // regroup, passive defence, the king's own blocker — held or
+                  // missed by this move, on its settled price.
+                  if (preStudentRead?.topLines?.length) recordPlanAnswer({
+                    fen: fenBefore, playedSan: move.san, lines: preStudentRead.topLines, cpLoss: settledPrice.costCp,
+                    prompted: announcedPliesRef.current.has(move.history.length), gameId: learnMemRef.current.gameId, studentSeat: playerColorRef.current,
+                  });
                 }
                 if (liveFenRef.current !== fenAfterReply) { noteLateDropped('moved-before-price'); return; }
                 // ONE LATE WAVE, SPOKEN (OS-18): the door decides it and the voice says it
@@ -12657,6 +12725,33 @@ export function CoachTeachPage({ mode }: {
                     const tradeTable = tradeTo && reply && reply.replace(/^…/, '').includes(`x${tradeTo}`)
                       ? await stockfishEngine.evalBoard(fenBefore).then((raw) => (raw ? parseEvalTable(raw) : undefined)).catch(() => undefined)
                       : undefined;
+                    // ── THE MISTAKE TURN (WO-LEARN-MISTAKES-ONLY) ────────────────
+                    // Learn's one volunteered voice: their mistake (the coach's
+                    // last move) after the student's reply, then the student's,
+                    // or one good-decision line. Everything below still runs for
+                    // the record; the old door's waves are held (`learnVoice`).
+                    try {
+                      const studentW: 'w' | 'b' = playerColor === 'white' ? 'w' : 'b';
+                      const holdOf = (tag: string) => studentRecordRef.current.capabilities?.get(tag as MisconceptionTagId)?.hold;
+                      const pend = theirMistakeRef.current;
+                      theirMistakeRef.current = null;
+                      const turn = learnMistakeTurns({
+                        pending: pend, pendingOnBoard: !!pend && samePosition(pend.fenAfter, fenBefore),
+                        yours: {
+                          fenBefore, playedSan: move.san, moverColor: playerColor, before: preStudentRead, after: mid,
+                          costCp: cpLoss, bestSan: studentBestSan, priorMove: fenBefore ? priorMoveLeadingTo(lastBoardMoveRef.current, fenBefore) : null,
+                          theirReplySan: reply ? reply.replace(/^…/, '') : null, ply: move.history.length,
+                        },
+                        fenAfterReply, student: studentW, holdOf, memory: learnMemRef.current.mistakes() ?? null, focusOwnsMove: ownsTheMoveForFocus,
+                      });
+                      const next = turn.memory;
+                      const theirsText = turn.theirs;
+                      const yoursText = turn.yours;
+                      learnMemRef.current.noteMistakes(move.history.length, next);
+                      for (const line of [theirsText, yoursText]) {
+                        if (line) chainLine(line, () => speakLearn(line, { channel: 'mistake', forced: true, intent: 'learn-live' }));
+                      }
+                    } catch { /* the lesson never blocks the turn */ }
                     // THE THREAD ACROSS MOVES (David 2026-10-06): the student's move
                     // pays off an idea the coach said earlier — close the loop.
                     {
@@ -12669,7 +12764,7 @@ export function CoachTeachPage({ mode }: {
                       const tie = readBoard('tiedDefender', { fenBefore, fenAfterMove: move.fen, fenAfterReply, student: playerColor === 'white' ? 'w' : 'b' });
                       if (tie) queueSpokenHint(fenAfterReply, { computer: tie.computer, text: tie.text, lane: 'movePoint', proof: tie.proof, namesStudentMove: false, squares: tie.squares, claims: tie.claims });
                     }
-                    for (const h of studentMoveTeaching({ theory: true, namesStudentMoves: false,
+                    for (const h of learnStudentMoveTeaching({ theory: true, namesStudentMoves: false,
                       fenBefore, san: move.san, history: move.history, cpLoss, bothCp: bothCp && cpLoss !== null,
                       bestSan: studentBestSan, bestLine: preStudentRead.topLines?.[0], topLines: preStudentRead.topLines, reply: reply ?? null,
                       linesAfter: (mid?.topLines ?? []).map((l) => l.moves),
@@ -12683,7 +12778,7 @@ export function CoachTeachPage({ mode }: {
                       queueSpokenHint(fenAfterReply, { computer: h.computer, text: h.text, lane: h.lane, proof: h.proof, namesStudentMove: h.namesStudentMove, squares: h.squares, claims: h.claims, gradeFen: move.fen, arrows: h.arrows, stakes: h.stakes ?? undefined });
                       if (h.event) captureEvent(h.event.name, h.event.props);
                       // DUAL-USE (P4): the lane that teaches it also records it.
-                      recordTeachingEvidence(h, { fen: fenBefore, playedSan: move.san, prompted: announcedPliesRef.current.has(move.history.length), gameId: learnMemRef.current.gameId });
+                      recordTeachingEvidence(h, { fen: fenBefore, playedSan: move.san, prompted: announcedPliesRef.current.has(move.history.length), gameId: learnMemRef.current.gameId, studentSeat: playerColorRef.current });
                     }
                     // WHAT THEIR LAST MOVE WAS AIMED AT, AND HOW YOURS ANSWERS IT
                     // (the three facts, WO-THINK-01) — a reason for your move.
@@ -12997,7 +13092,7 @@ export function CoachTeachPage({ mode }: {
                           queueHint(fenAfterReply, foundPraise ? { ...found, text: `${foundPraise} ${found.text}` } : found, fenBefore);
                           // DUAL-USE (P4): a found only-move is calculation proven — unless
                           // the coach had just announced the critical moment (prompted).
-                          recordTeachingEvidence(found, { fen: fenBefore, playedSan: move.san, prompted: announcedPliesRef.current.has(move.history.length), gameId: learnMemRef.current.gameId });
+                          recordTeachingEvidence(found, { fen: fenBefore, playedSan: move.san, prompted: announcedPliesRef.current.has(move.history.length), gameId: learnMemRef.current.gameId, studentSeat: playerColorRef.current });
                         }
                       } catch { /* the verdict is a bonus, never a blocker */ }
                       if (gambitLine) queueSpokenHint(fenAfterReply, { computer: 'gambitPoint', text: gambitLine, lane: 'movePoint', proof: NO_PROOF.description, namesStudentMove: false, squares: [], claims: [`gambit:${move.to}`] });
@@ -13056,7 +13151,7 @@ export function CoachTeachPage({ mode }: {
                         if (order) {
                           // The follow-up that works NOW, as the move to play.
                           // DUAL-USE (P4): the right order played is calculation answered.
-                          recordHeld('calculation-depth', 80, { fen: fenBefore, playedSan: move.san, prompted: announcedPliesRef.current.has(move.history.length), gameId: learnMemRef.current.gameId });
+                          recordHeld('calculation-depth', 80, { fen: fenBefore, playedSan: move.san, prompted: announcedPliesRef.current.has(move.history.length), gameId: learnMemRef.current.gameId, studentSeat: playerColorRef.current });
                           queueSpokenHint(fenAfterReply, { computer: 'moveOrder', text: order.text, lane: 'moveOrder', proof: squaresProof(order.text, order.squares) ?? NO_PROOF.description, namesStudentMove: namesPlayableStudentMove(order.held ? NAMES_NO_MOVE : namesMoves((playerColor === 'white' ? 'w' : 'b'), fenAfterReply, { from: order.followUp.uci.slice(0, 2), to: order.followUp.uci.slice(2, 4) })), squares: order.squares, claims: [`order:${order.followUp.uci}`, `stops:${order.answer.uci}`], arrows: // A held order names neither move, so it draws neither.
                             order.held ? [] : [
                               { from: order.followUp.uci.slice(0, 2), to: order.followUp.uci.slice(2, 4), role: 'play', source: 'learn.moveOrder' },
@@ -13124,7 +13219,7 @@ export function CoachTeachPage({ mode }: {
                           if (move.history[move.history.length - 2] === test.prior && move.san === test.san) {
                             // A question without its answer is not a prompt: finding it is
                             // proof — unless the move itself was announced.
-                            recordHeld('calculation-depth', 90, { fen: fenBefore, playedSan: move.san, prompted: announcedPliesRef.current.has(move.history.length), gameId: learnMemRef.current.gameId });
+                            recordHeld('calculation-depth', 90, { fen: fenBefore, playedSan: move.san, prompted: announcedPliesRef.current.has(move.history.length), gameId: learnMemRef.current.gameId, studentSeat: playerColorRef.current });
                           }
                         } else if (test && move.history.length > test.ply) mateTestRef.current = null;
                         const playedUci = (() => { try { const m = new Chess(fenBefore).move(move.san); return `${m.from}${m.to}${m.promotion ?? ''}`; } catch { return null; } })();
@@ -13145,12 +13240,12 @@ export function CoachTeachPage({ mode }: {
                         // showed. Held here; a miss reaches the record through
                         // the game sweep (lane rows are held-only).
                         if (learned?.posed) {
-                          recordHeld(learned.posed.tag, learned.posed.posedImportance, { fen: fenBefore, playedSan: move.san, prompted: announcedPliesRef.current.has(move.history.length) || toldBoards(learnMemRef.current.story.current(), 'student').has(fenBefore.split(' ').slice(0, 2).join(' ')), gameId: learnMemRef.current.gameId });
+                          recordHeld(learned.posed.tag, learned.posed.posedImportance, { fen: fenBefore, playedSan: move.san, prompted: announcedPliesRef.current.has(move.history.length) || toldBoards(learnMemRef.current.story.current(), 'student').has(fenBefore.split(' ').slice(0, 2).join(' ')), gameId: learnMemRef.current.gameId, studentSeat: playerColorRef.current });
                         }
                         if (intent) {
                           // DUAL-USE (P4): an engine-proven purpose (prevents / prepares)
                           // is the no-plan question answered.
-                          recordHeld('no-plan', 60, { fen: fenBefore, playedSan: move.san, prompted: announcedPliesRef.current.has(move.history.length) || toldBoards(learnMemRef.current.story.current(), 'student').has(fenBefore.split(' ').slice(0, 2).join(' ')), gameId: learnMemRef.current.gameId });
+                          recordHeld('no-plan', 60, { fen: fenBefore, playedSan: move.san, prompted: announcedPliesRef.current.has(move.history.length) || toldBoards(learnMemRef.current.story.current(), 'student').has(fenBefore.split(' ').slice(0, 2).join(' ')), gameId: learnMemRef.current.gameId, studentSeat: playerColorRef.current });
                           // B1: the rule behind what the move prepares, once a game
                           // (the same ledger the principle lines use).
                           // Its keys ride as `principle:` claims, committed once the door keeps the line.
@@ -13431,6 +13526,19 @@ export function CoachTeachPage({ mode }: {
                     // The ONE price of the coach's move; unpriced stays null.
                     const coachPrice = bothCp ? await liveMovePrice(cm.fenBefore, uciOfSan(cm.fenBefore, cm.playedSan) ?? '', mid, COACH_TURN_DEPTH) : null;
                     const cpLoss: number | null = bothCp ? coachPrice?.costCp ?? null : 0;
+                    // THEIR MISTAKE LESSON waits for the student's reply (said
+                    // with it): the coach's move, its reads and its one price.
+                    {
+                      const afterRead = samePosition(nextBoardFen ?? '', cm.fenAfter) ? await nextBoardRead : null;
+                      theirMistakeRef.current = {
+                        fenBefore: cm.fenBefore, playedSan: cm.playedSan, fenAfter: cm.fenAfter, moverColor: coachColor,
+                        before: mid,
+                        after: afterRead ?? { isMate: cm.afterIsMate, mateIn: cm.afterMateIn, evaluation: cm.evalAfterWhiteCp, topLines: [] },
+                        costCp: cpLoss, bestSan: uciSanAt(cm.fenBefore, mid.bestMove),
+                        priorMove: fenBefore ? priorMoveLeadingTo({ fenBefore, san: move.san }, cm.fenBefore) : null,
+                        ply: move.history.length + 1,
+                      };
+                    }
                     // THE SAME MODEL THE STUDENT'S MOVE GOES THROUGH, pointed at
                     // the coach's. It asks the identical question, so it runs the
                     // identical lanes: name the thing conceded if code can —
@@ -13535,6 +13643,7 @@ export function CoachTeachPage({ mode }: {
                         } : null,
                         fenNow: fenAfterReply, student: playerColor === 'white' ? 'w' : 'b',
                         story: learnMemRef.current.story,
+                        soundPlies: learnMemRef.current.soundPlies,
                       });
                       for (const p of parts) queueSpokenHint(fenAfterReply, p);
                     }
@@ -13631,6 +13740,39 @@ export function CoachTeachPage({ mode }: {
         // No legal coach reply (game over) — narrate the student's move only,
         // still with play_move disabled (the LLM never moves).
         setOpponentThinking(false);
+        // THE MISTAKE TURN STILL HAPPENS WHEN NO REPLY COMES. The student's
+        // move ended the game (a stalemate or repetition that threw a win
+        // away), so the reply branch above — where the turn is composed —
+        // never runs. The turn is composed here on the same reads: their
+        // pending lesson, then the student's, with no reply to name. The
+        // `mistake-lesson` row is written (one per mistake turn, spoken or not).
+        try {
+          const mid = await midTurnRead;
+          const price = await priceRead;
+          if (preStudentRead && mid) {
+            const bothCp = !preStudentRead.isMate && !mid.isMate;
+            const pend = theirMistakeRef.current;
+            theirMistakeRef.current = null;
+            const turn = learnMistakeTurns({
+              pending: pend, pendingOnBoard: !!pend && samePosition(pend.fenAfter, fenBefore),
+              yours: {
+                fenBefore, playedSan: move.san, moverColor: playerColor, before: preStudentRead, after: mid,
+                costCp: bothCp ? price?.costCp ?? null : 0,
+                bestSan: preStudentRead.bestMove ? uciMoveToSan(preStudentRead.bestMove, fenBefore) : null,
+                priorMove, theirReplySan: null, ply: move.history.length,
+              },
+              fenAfterReply: move.fen, student: playerColor === 'white' ? 'w' : 'b',
+              holdOf: (tag: string) => studentRecordRef.current.capabilities?.get(tag as MisconceptionTagId)?.hold,
+              memory: learnMemRef.current.mistakes() ?? null, focusOwnsMove: ownsTheMoveForFocus,
+            });
+            learnMemRef.current.noteMistakes(move.history.length, turn.memory);
+            for (const line of [turn.theirs, turn.yours]) {
+              if (line) speechChainRef.current = speechChainRef.current
+                .then(() => speakLearn(line, { channel: 'mistake', forced: true, intent: 'learn-live' }))
+                .catch(() => undefined);
+            }
+          }
+        } catch { /* the lesson never blocks the end of the game */ }
         if (learnVoiceOwner() === 'open') void handleSubmit(`I played ${move.san}. Your move.`, {
           fenOverride: move.fen,
           gameOverStep: true,
@@ -14290,15 +14432,35 @@ export function CoachTeachPage({ mode }: {
    *  The arrows are drawn and stay; the chat message carries the Play-out
    *  button, and the line only moves when it is pressed. */
   const handleWhy = useCallback((): void => {
-    const proof = learnMemRef.current.lastProof;
-    if (!proof) return;
+    // WHY? ANSWERS THE LAST THING THE COACH SAID (David, the board bar
+    // decisions, 2026-11-24): a conclusion's proof, or after a hint the move
+    // with its reason — and that move is then told (prompted).
+    const answer = whyAnswer(learnMemRef.current.lastSaid, liveFenRef.current);
+    if (!answer) return;
+    if (answer.kind === 'hint') {
+      const { fen, uci } = answer;
+      announcedBoardsRef.current.add(fen.split(' ').slice(0, 2).join(' '));
+      void (async () => {
+        try {
+          const read = await stockfishEngine.analyzePosition(fen, 15);
+          const detail = await hintWhyDetail({ fen, uci }, read, {
+            studentColor: playerColorRef.current, rating: activeProfile?.currentRating ?? DEFAULT_STUDENT_RATING, pgn: gameRef.current.pgn,
+          });
+          if (liveFenRef.current !== fen || !detail.text) return;
+          if (detail.arrows.length > 0) setLineWalkArrows(detail.arrows);
+          await coachDrillSay(detail.text, detail.lines.length > 0 ? { lines: detail.lines } : undefined);
+        } catch { /* engine unavailable — nothing rather than a guess */ }
+      })();
+      return;
+    }
+    const { proof } = answer;
     // Full only for an exact proof — an engine line is never recited (proof.ts).
     const body = proof.exact ? proof.full : proof.short;
     const said = `${body.charAt(0).toUpperCase()}${body.slice(1)}${/[.!?]$/.test(body) ? '' : '.'}`;
     const line = proof.line && proof.line.sans.length > 0 ? walkableLine(proof.line.fen, proof.line.sans, proof.line.sans[0]) : null;
     if (line) setLineWalkArrows(lineArrowsOf(line));
     void coachDrillSay(said, line ? { lines: [line] } : undefined);
-  }, [coachDrillSay, lineArrowsOf, setLineWalkArrows]);
+  }, [coachDrillSay, lineArrowsOf, setLineWalkArrows, activeProfile?.currentRating]);
   const handleReadPosition = useCallback(() => {
     void positionNarration.narrate();
   }, [positionNarration]);
@@ -14376,6 +14538,8 @@ export function CoachTeachPage({ mode }: {
         // The arrow IS the answer: the move played from this board was told,
         // never proof (it must not turn the heat map green).
         if (hint) announcedBoardsRef.current.add(fen.split(' ').slice(0, 2).join(' '));
+        // The hint is what was said last: Why names its move with the reason.
+        if (hint) { learnMemRef.current.lastSaid = { kind: 'hint', fen, uci }; setWhyReady(true); }
         // THE IDEA BEHIND THE ARROW (David 2026-10-05: "I need an explanation
         // of the position with the main ideas") — a drill hint already spoke.
         if (!activeDrillRef.current) {
@@ -14894,7 +15058,7 @@ export function CoachTeachPage({ mode }: {
         {!walkthrough.isActive && (
           <div className="relative z-20 h-0">
             <div className="pointer-events-none absolute inset-x-0 bottom-0">
-              <JackpotBar streak={learnTally.streak} gain={jackpot.gain} />
+              {(activeProfile?.preferences.rewardEffectsOn ?? true) && <JackpotBar streak={learnTally.streak} gain={jackpot.gain} />}
               <LearnRewardBar provenTags={provenTags} />
               <SkillLevelBar move={skillMove} />
             </div>
@@ -15019,6 +15183,17 @@ export function CoachTeachPage({ mode }: {
                   onNothing={thinkingLesson.nothing}
                   onStop={thinkingLesson.stop}
                   onChoose={thinkingLesson.choose}
+                />
+              ) : !lineWalkFen && reviewFen && lookBackMovable ? (
+                <ConsistentChessboard
+                  game={lookBackGame}
+                  interactive={!opponentThinking && !generationStatus && !kickoffStatus && mission.view.phase !== 'paused' && !focus.view.paused && !focus.view.probing && !pendingCampaign && !missionBriefing && !pendingBoss}
+                  showFlipButton={false}
+                  showUndoButton={false}
+                  showResetButton={false}
+                  showVoiceMic={false}
+                  showLastMoveHighlight
+                  onMove={handleLookBackMove}
                 />
               ) : (lineWalkFen ?? reviewFen) ? (
                 <>
@@ -15316,11 +15491,13 @@ export function CoachTeachPage({ mode }: {
             hintLabel={hintBusy ? 'Thinking…' : heldMoveFen ? 'Show me' : undefined}
             onRead={handleReadPosition}
             reading={positionNarration.isNarrating}
-            onWhy={whyReady && learnMemRef.current.lastProof ? handleWhy : null}
+            onWhy={whyReady && whyAnswer(learnMemRef.current.lastSaid, game.fen) ? handleWhy : null}
             onPlayLine={playStated}
+            theory={theoryView.inOpening || theoryView.playing ? { onTheory: theoryView.play, playing: theoryView.playing, onStop: theoryView.stop } : null}
             testIds={{ back: 'teach-nav-prev', forward: 'teach-nav-next', hint: 'teach-hint-btn', read: 'teach-read-position-btn', why: 'teach-why-btn', line: 'teach-play-line-btn' }}
             extras={<>
               <button onClick={goToFirstMove} disabled={!canStepBack} className="flex items-center gap-1 px-2 py-1 rounded-md border text-[11px] font-medium whitespace-nowrap disabled:opacity-30 transition-colors border-cyan-500/30 text-cyan-400" aria-label="First move" data-testid="teach-nav-first"><ChevronsLeft size={12} /></button>
+              {theoryView.caption && <span className="w-full text-center text-[11px] text-theme-text-muted" data-testid="theory-caption">{theoryView.caption}</span>}
               <span className="px-1 text-xs text-theme-text-muted tabular-nums" data-testid="teach-nav-status">
                 {reviewing ? `Move ${reviewIndex === -1 ? 0 : reviewIndex + 1} / ${game.history.length}` : 'Live'}
               </span>
@@ -15328,7 +15505,6 @@ export function CoachTeachPage({ mode }: {
               {drillOnBoard && (
                 <button onClick={() => skipDrillRef.current()} className="flex items-center gap-1 px-2 py-1 rounded-md border text-[11px] font-medium whitespace-nowrap disabled:opacity-30 transition-colors border-sky-500/30 text-sky-400" aria-label="Next position — skip this one; it comes back later" data-testid="teach-drill-next-btn"><ChevronRight size={12} /><span>Next</span></button>
               )}
-              <button onClick={() => { if (takeBackMine().ok) setMissionArrow(null); }} disabled={busy || ownTakebackPlies(game.history.length, game.turn === (playerColor === 'white' ? 'w' : 'b') ? 'coach' : 'user') === 0 || !!focus.view.paused || focus.view.probing} className="flex items-center gap-1 px-2 py-1 rounded-md border text-[11px] font-medium whitespace-nowrap disabled:opacity-30 transition-colors border-amber-500/30 text-amber-400" aria-label="Take back last move" data-testid="teach-takeback"><Undo2 size={12} /><span>Takeback</span></button>
               <button onClick={() => { void handleResetBoard(); }} disabled={busy} className="flex items-center gap-1 px-2 py-1 rounded-md border text-[11px] font-medium whitespace-nowrap disabled:opacity-30 transition-colors border-cyan-500/30 text-cyan-400" aria-label="Restart" data-testid="teach-restart"><RotateCcw size={12} /><span>Restart</span></button>
               <button
                 onClick={() => {

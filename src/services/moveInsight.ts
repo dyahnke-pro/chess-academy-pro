@@ -26,7 +26,9 @@ import { walkableLine } from './proof';
 import type { WalkableLine } from '../types';
 import { CAPTURE_VALUE, sideMaterial } from './pieceValues';
 import { PIECE_NAMES } from '../types/tacticTypes';
-import { computeMustDefend } from './threatOut';
+import { computeMustDefend, sideToMoveAs } from './threatOut';
+import { standingThreat } from './ownThreat';
+import { namedShotTags } from './motifNaming';
 import { countKingAttack } from './kingSafety';
 import { settledNetForLine } from './exchangeLedger';
 import { sayMoveClause } from './spokenMove';
@@ -56,6 +58,7 @@ import type { CoachFact } from './coachFact';
 import type { EngineLine } from './engineLineRead';
 import { pictureConclusions, pictureAnswers, PICTURE_ANSWER_POSED } from './pictureLedger';
 import { baseFactsOf } from './boardBundle';
+import { desperadoAt } from './desperado';
 
 /** Which capability each king read POSES — exhaustive over the reads, so a new
  *  read fails to compile until someone decides. Null: a standing fact the
@@ -793,6 +796,13 @@ export function positionPosed(
     }
     if (escapeSquareFirst(fen, opts.bestSan) || greekGift(fen, opts.bestSan) || doubleAttack(fen, opts.bestSan ?? '') || (opts.bestSan && skewer(fen, opts.bestSan))) add('missed-tactic', 85);
     const me = new Chess(fen).turn();
+    // THE PASS THREAT, BOTH WAYS (`passThreat`): what they had if the student
+    // had passed is the same question as a threat their move created — the
+    // threat the student had to answer — so it poses the same skill, once
+    // (`add` dedupes by tag). The read fires where the move ANSWERED it, so
+    // this is the held half the record was dropping; the miss is filed by the
+    // move's own cost.
+    if (opts.played && readBoard('passThreat', { fenBefore: fen, san: opts.played.san, student: me })) add('missed-opponents-threat', 90);
     if (castleByHand(fen, me)) add('king-stuck-center', 70);
     if (fileToOpen(fen, me)) add('passive-rook', 60);
     if (noRetreat(fen, me)) add('misplaced-piece', 65);
@@ -821,6 +831,17 @@ export function positionPosed(
     // the skill the board asked for. The fact carries its skill
     // (`CoachFact.skill`), so teaching and the record speak one vocabulary.
     for (const f of registryPosedFacts(fen, me, opts.bestLine ?? [])) if (f.skill) add(f.skill as MisconceptionTagId, REGISTRY_POSED_WEIGHT[f.computer as RegistryPosedComputer] ?? 60);
+    // YOUR OWN THREAT, CARRIED OUT (`ownThreat`, both ways): a threat of the
+    // student's that stood before their reply and still stands after it — the
+    // reply ignored it — asks to be carried out. Filed under the shot the
+    // carrying move names (`namedShotTags`): held when a clean move takes it,
+    // missed when a costly move leaves it.
+    if (opts.lastMove && opts.lastMove.fenBefore.split(' ')[1] !== me) {
+      const now = standingThreat(fen);
+      const beforeFen = sideToMoveAs(opts.lastMove.fenBefore, me);
+      const was = now && beforeFen ? standingThreat(beforeFen) : null;
+      if (now && was && now.from === was.from && now.to === was.to && now.san) add(namedShotTags(fen, now.san)[0], OWN_THREAT_POSED);
+    }
     // THE PICTURE'S CONCLUSIONS, BOTH WAYS (WO-PICTURE-01): spoken by
     // `pictureTarget` / `pictureCounterplay`, filed here off the move played.
     if (opts.played) {
@@ -836,10 +857,20 @@ export function positionPosed(
         if (out.some((o) => o.tag === a.skill)) continue;
         out.push({ tag: a.skill, posedImportance: PICTURE_ANSWER_POSED[a.skill], ...(a.outcome === 'broken' ? { outcome: 'broken' as const } : {}) });
       }
+      // THE DESPERADO, both ways: a piece lost anyway (or one of two hanging)
+      // and the best move its sale (`desperadoAt`, the same read that teaches
+      // it). Played: held. Let go for nothing at a pawn's cost or more: broken.
+      const d = lines.length ? desperadoAt(fen, opts.played.san, lines[0].moves[0] ?? null) : null;
+      if (d && !out.some((o) => o.tag === 'missed-your-desperado')) {
+        out.push({ tag: 'missed-your-desperado', posedImportance: DESPERADO_POSED, ...(!d.found && (opts.played.cpLoss ?? 0) >= 100 ? { outcome: 'broken' as const } : {}) });
+      }
     }
   } catch { /* an unreadable board posed nothing */ }
   return out;
 }
+
+/** How sharply the desperado question is asked, on the heat map's scale. */
+const DESPERADO_POSED = 75;
 
 /** The best move as a one-move UCI line, when only its SAN is known. */
 function bestUciOf(fen: string, bestSan: string | undefined): string[] {
@@ -857,7 +888,8 @@ type RegistryPosedComputer = 'detectLatentFork' | 'detectLatentDanger' | 'detect
   | 'findTrappedPiece' | 'readConversion' | 'noSafeChecks' | 'kingRace' | 'kingActivityGap' | 'zugzwangIfPassed' | 'mateLine' | 'kingInOpen' | 'seventhRankMate'
   | 'queenlessMate' | 'selfBlock' | 'mateThreatLever' | 'queenKnightNet' | 'lateralRookDefence' | 'kingSiege'
   | 'keySquaresOn' | 'kpDrawReason' | 'wonEnding' | 'shoulderOn' | 'connectedPassersOn' | 'matingNet' | 'lineEndReads' | 'frozenTarget'
-  | 'pictureLedger';
+  | 'pictureLedger' | 'deflectionOn' | 'checkCensus' | 'attackLeader' | 'defenderArrival'
+  | 'discoveredAttacks' | 'answeringMove';
 
 /** How sharply each posed question is asked, on the heat map's scale. */
 const REGISTRY_POSED_WEIGHT: Record<RegistryPosedComputer, number> = {
@@ -891,7 +923,17 @@ const REGISTRY_POSED_WEIGHT: Record<RegistryPosedComputer, number> = {
   lineEndReads: 88,
   frozenTarget: 60,
   pictureLedger: 65,
+  deflectionOn: 80,
+  checkCensus: 70,
+  attackLeader: 65,
+  defenderArrival: 85,
+  discoveredAttacks: 85,
+  answeringMove: 85,
 };
+
+/** How sharply a threat of the student's own, left standing by their reply,
+ *  asks to be carried out (`ownThreat`'s follow-through). */
+const OWN_THREAT_POSED = 80;
 
 /** The registry's reads of the board the student moves on, each fact with
  *  the skill it poses (`skill`) — the knight fork two moves away (theirs or
@@ -959,16 +1001,28 @@ function registryReads(fen: string, me: 'w' | 'b', bestLineUci: readonly string[
     // A king with no square and a mate there (yours to find, theirs to stop),
     // and your own weak pawn frozen and out-counted (the student's to limit).
     ...readBoardAll('matingNet', { fen, student: me }),
+    // Every check leaving a king one square (yours to take away, or yours to
+    // keep open): the mating-square census.
+    ...readBoardAll('checkCensus', { fen, lines: null, student: me }),
+    // A deflection on the board: yours to play, or theirs (handed the move) to stop.
+    ...readBoardAll('deflection', { fen, student: me, namesMoves: false }),
     ...readBoardAll('frozenTarget', { fen, student: me }).filter((f) => f.skill),
     // Your king under siege as the board stands (the count of attackers and
     // defenders, unscored here: the engine's agreement is the teaching half's).
     ...readBoardAll('kingSiegeNow', { fen, student: me, studentCp: null }).filter((f) => f.skill),
+    // A discovered attack that wins against every reply (yours to play, theirs
+    // to stop), and the one move that holds against their threat.
+    ...readBoardAll('discoveredAttack', { fen, student: me, namesMoves: false }),
+    ...readBoardAll('answeringMove', { fen, student: me, namesMoves: false }).filter((f) => f.skill),
     ...((): ReturnType<typeof readBoardAll> => {
       if (!bestLineUci.length) return [];
       const lines = [{ moves: bestLineUci, cp: null, mate: null }];
       return [...readBoardAll('lineEndRead', { fen, student: me, bestUci: bestLineUci, studentCp: null }).filter((f) => f.skill),
         ...readBoardAll('selfBlock', { fen, lines, student: me }), ...readBoardAll('mateThreatLever', { fen, lines, student: me }), ...readBoardAll('queenKnightNet', { fen, lines, student: me }),
-        ...readBoardAll('lateralRookDefence', { fen, lines, student: me })];
+        ...readBoardAll('lateralRookDefence', { fen, lines, student: me }),
+        // The attack the line leads (which piece first), and the mate the
+        // defender's help cannot arrive in time for.
+        ...readBoardAll('attackLeader', { fen, lines, student: me, namesMoves: false }), ...readBoardAll('defenderArrival', { fen, lines, student: me })];
     })(),
     // The forced mate the engine's line plays for the student (two moves or
     // more; the line has to end in mate).

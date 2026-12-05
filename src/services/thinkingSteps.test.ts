@@ -21,6 +21,9 @@ const CHANGED_SINCE: Partial<Record<MisconceptionTagId, MethodHabit>> = {
   // A tag newer than the snapshot (2026-11-08): a quiet set-up is found by
   // calculating past the first move — the calculate step's habit.
   'missed-set-up': 'candidates',
+  // Newer still (2026-11-27, the attack-the-king focus): the attacking move is
+  // a candidate to look for first.
+  'missed-king-attack': 'candidates',
 };
 const OLD_COACH_TAG_HABIT: Partial<Record<MisconceptionTagId, MethodHabit | null>> = {
   'missed-opponents-threat': 'opponent-threat', 'hung-material': 'opponent-threat',
@@ -35,6 +38,8 @@ const OLD_COACH_TAG_HABIT: Partial<Record<MisconceptionTagId, MethodHabit | null
   'passed-pawn-neglected': null, 'passive-rook': null, other: null,
   // Newer than the snapshot (2026-11-19): the picture's positional rows lead no step.
   'missed-weak-target': null, 'missed-plan-route': null, 'allowed-counterplay': null,
+  // Newer than the snapshot (2026-11-27): the plan computer's round-3 rows lead no step either.
+  'missed-second-weakness': null, 'forced-a-locked-centre': null, 'abandoned-defence': null, 'castling-left-blocked': null,
   // Added 2026-10-19 (the per-motif incoming tags, after the re-key): each
   // refines missed-opponents-threat, so each takes its habit.
   'missed-their-fork': 'opponent-threat', 'missed-their-pin': 'opponent-threat', 'missed-their-skewer': 'opponent-threat',

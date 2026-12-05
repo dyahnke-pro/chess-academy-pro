@@ -11,6 +11,7 @@
  * reads: the USE capability profile (its hold rate per tag — the open motif
  * levels, and a first game's seed rung) and the rung rows.
  */
+import type { StudentSeat } from './recordSeat';
 import { Chess } from 'chess.js';
 import { db } from '../db/schema';
 import { getCapabilityProfile, recordLaneEvidence, type CapabilityProfile } from './capabilityEvidence';
@@ -23,6 +24,7 @@ import type { OwedPattern } from '../coach/focus/focusPlant';
 import type { SeatTally } from '../coach/focus/focusRunner';
 import { LEFT_LOOSE_TAG, type ChanceDifficulty } from '../coach/focus/focusChances';
 import type { RungGame, TacticsRung } from '../coach/focus/focusRung';
+import type { MissionPhase } from '../missions/missionCard';
 
 export interface LearnFocusResultRecord {
   id: string;
@@ -47,6 +49,9 @@ export interface LearnFocusResultRecord {
    *  carried); a bare tag is a row from before their side carried, and is
    *  yours. */
   carry?: Array<OwedPattern | MisconceptionTagId>;
+  /** The skill each phase taught (`focusRotation`), so the next game's
+   *  rotation moves on; absent on older rows. */
+  phases?: Partial<Record<MissionPhase, MisconceptionTagId>>;
   at: number;
   /** Rows older than WO-FOCUS-TACTICS-01 carried how the game was scaffolded. */
   mode?: string;
@@ -72,6 +77,13 @@ export function rungGamesFrom(rows: readonly LearnFocusResultRecord[]): RungGame
   return rows.flatMap((r) => (typeof r.rung === 'number' && r.atRung ? [{ rung: r.rung, found: r.atRung.found, missed: r.atRung.missed, at: r.at }] : []));
 }
 
+/** The skill each phase taught in the newest focus game that says (a tag a
+ *  later build retired is dropped). */
+export function lastPicksOf(rows: readonly LearnFocusResultRecord[]): Partial<Record<MissionPhase, MisconceptionTagId>> {
+  const phases = [...rows].reverse().find((r) => r.phases)?.phases ?? {};
+  return Object.fromEntries(Object.entries(phases).filter(([, t]) => isMisconceptionTagId(t))) as Partial<Record<MissionPhase, MisconceptionTagId>>;
+}
+
 export async function loadFocusSetupInput(): Promise<Omit<FocusSetupInput, 'rand'>> {
   const [profile, results] = await Promise.all([
     getCapabilityProfile('use').catch((): CapabilityProfile => new Map()),
@@ -87,7 +99,7 @@ export async function loadFocusSetupInput(): Promise<Omit<FocusSetupInput, 'rand
     if (p.seat === 'defend' && p.tag === LEFT_LOOSE_TAG) return [];
     return isMisconceptionTagId(p.tag) && (p.seat === 'exploit' || p.seat === 'defend') ? [p] : [];
   });
-  return { holds, games: rungGamesFrom(results), tempoBest: tempoBestOf(results), carry };
+  return { holds, games: rungGamesFrom(results), tempoBest: tempoBestOf(results), carry, lastPicks: lastPicksOf(results) };
 }
 
 /** A focus chance answered, on the record (one writer, the lane-evidence
@@ -95,9 +107,11 @@ export async function loadFocusSetupInput(): Promise<Omit<FocusSetupInput, 'rand
 export function recordFocusAnswer(r: {
   tag: MisconceptionTagId; outcome: 'held' | 'broken'; fen: string; san: string;
   prompted: boolean; steered: boolean; takenBack: boolean; gameId: string | null;
+  /** REQUIRED — the student's seat (`recordSeat`). */
+  studentSeat: StudentSeat;
 }): void {
   void recordLaneEvidence({
-    lane: 'focus', tag: r.tag, outcome: r.outcome, fen: r.fen, playedSan: r.san,
+    lane: 'focus', studentSeat: r.studentSeat, tag: r.tag, outcome: r.outcome, fen: r.fen, playedSan: r.san,
     posedImportance: FOCUS_POSED_IMPORTANCE, origin: 'learn', prompted: r.prompted, steered: r.steered,
     takenBack: r.takenBack, ...(r.gameId ? { sourceGameId: r.gameId } : {}),
   });
@@ -105,7 +119,7 @@ export function recordFocusAnswer(r: {
 
 /** The deciding blunder was taken back, so the game record never holds it:
  *  filed here, unprompted, under the skill the record's own classifier names. */
-export function recordDecidingMiss(r: { fen: string; san: string; bestUci: string | null; gameId: string | null }): void {
+export function recordDecidingMiss(r: { fen: string; san: string; bestUci: string | null; gameId: string | null; studentSeat: StudentSeat }): void {
   try {
     let bestSan: string | undefined;
     if (r.bestUci) {
@@ -113,6 +127,6 @@ export function recordDecidingMiss(r: { fen: string; san: string; bestUci: strin
     }
     const tag = classifyMisconceptionNow({ fen: r.fen, playedSan: r.san, ...(bestSan ? { bestSan } : {}) })?.tag;
     if (!tag || !isMisconceptionTagId(tag) || tag === 'other') return;
-    recordFocusAnswer({ tag, outcome: 'broken', fen: r.fen, san: r.san, prompted: false, steered: false, takenBack: true, gameId: r.gameId });
+    recordFocusAnswer({ tag, outcome: 'broken', fen: r.fen, san: r.san, prompted: false, steered: false, takenBack: true, gameId: r.gameId, studentSeat: r.studentSeat });
   } catch { /* a record, never a blocker */ }
 }

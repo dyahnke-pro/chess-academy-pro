@@ -91,7 +91,7 @@ export const THINKING_STEPS: Record<ThinkingStep, ThinkingStepDef> = {
   },
   candidates: {
     order: 8, name: 'Find the candidates', shortName: 'candidates', tier: 4, layer: 'plan',
-    tags: ['no-plan', 'bad-trade', 'overvalued-attack'],
+    tags: ['no-plan', 'bad-trade', 'overvalued-attack', 'missed-king-attack'],
   },
   calculate: {
     order: 9, name: 'Calculate to the end', shortName: 'calculate', tier: 3, layer: 'safety',
@@ -158,6 +158,7 @@ export const TAG_STEP: Record<MisconceptionTagId, ThinkingStep | null> = {
   'missed-their-double-check': 'their-move-changed',
   'missed-their-guard-removal': 'their-move-changed',
   'missed-their-overload': 'their-move-changed',
+  'missed-their-deflection': 'their-move-changed',
   // Your tactic, per motif (WO-MOTIFS-01): the shot was forcing, like the
   // catch-all — except the free piece (their targets) and the fork (hit two).
   'missed-your-free-piece': 'their-targets',
@@ -173,6 +174,7 @@ export const TAG_STEP: Record<MisconceptionTagId, ThinkingStep | null> = {
   'missed-your-guard-removal': 'forcing-moves',
   'missed-your-overload': 'forcing-moves',
   'missed-your-deflection': 'forcing-moves',
+  'missed-your-desperado': 'forcing-moves',
   'missed-your-zwischenzug': 'forcing-moves',
   'missed-your-trapped-piece': 'forcing-moves',
   'missed-your-clearance': 'forcing-moves',
@@ -187,11 +189,14 @@ export const TAG_STEP: Record<MisconceptionTagId, ThinkingStep | null> = {
   // A quiet set-up: the tactic was a move or two past the first one.
   'missed-set-up': 'calculate',
   'overvalued-attack': 'calculate',
+  'missed-king-attack': 'candidates',
   'bad-trade-material': 'calculate',
   'bad-trade': 'candidates',
   // "no plan" leads through CANDIDATES (not assess) because its habit is "you
   // picked before you compared" — re-keying must not change what the coach says.
   'no-plan': 'candidates',
+  // The plan computer's round-3 rows lead no step, as the picture's positional rows.
+  'missed-second-weakness': null, 'forced-a-locked-centre': null, 'abandoned-defence': null, 'castling-left-blocked': null,
   // — the moment deserved more clock than you gave it (knowing the position) —
   'botched-conversion': 'assess',
   'mistimed-pawn-break': 'assess',

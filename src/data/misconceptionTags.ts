@@ -268,6 +268,20 @@ export const MISCONCEPTION_TAGS = [
     coachCue: 'Cutting a defender off with an interposed piece was the best move and the played move missed it.',
     drill: { kind: 'tactic', puzzleThemes: ['interference'] },
   },
+  // THE ATTACK ON THE KING (Coach Build Board "4. Focuses", David
+  // 2026-11-24: "tactics or attack the king" is the middlegame's focus). The
+  // board's best move went after their king — took a shelter pawn, removed a
+  // defender, brought a piece to bear (`kingAttack`, the one attacking-move
+  // reader) — and beat everything else; the played move let the attack go.
+  // Scored by the focus's own judge (`kingAttackJudge`), held and missed.
+  {
+    id: 'missed-king-attack',
+    label: 'Let a king attack go',
+    bucket: 'tactical',
+    blurb: "Their king was open and the attack was the move — you played something else.",
+    coachCue: 'The best move attacked the enemy king (took a shelter pawn, removed a defender, brought a piece to bear) and clearly beat every other move; the played move was not an attacking move and cost.',
+    drill: { kind: 'tactic', puzzleThemes: ['kingsideAttack', 'attackingF2F7'] },
+  },
   {
     id: 'calculation-depth',
     label: 'Long tactical sequences',
@@ -354,6 +368,22 @@ export const MISCONCEPTION_TAGS = [
     blurb: 'They could take or chase the only guard of one of your pieces, and they won it.',
     coachCue: "An opponent's removal of your lone defender was on the board at your turn and your reply let it win material.",
     drill: { kind: 'tactic', puzzleThemes: ['defensiveMove', 'capturingDefender'] },
+  },
+  {
+    id: 'missed-their-deflection',
+    label: 'Let a defender be deflected',
+    bucket: 'tactical',
+    blurb: 'One of your pieces was guarding something, and they could make it take or answer something else, leaving its job undone.',
+    coachCue: "An opponent's deflection was on the board at your turn — a forcing move whose every answer loses material, the recapture pulling your guard off the square it held — and your reply let it win.",
+    drill: { kind: 'tactic', puzzleThemes: ['defensiveMove', 'deflection'] },
+  },
+  {
+    id: 'missed-your-desperado',
+    label: 'Missed a desperado',
+    bucket: 'tactical',
+    blurb: 'A piece of yours was lost anyway, and it could have taken something on its way out.',
+    coachCue: 'A piece of the student could not be saved (or one of two hanging pieces was lost), the best move was a capture by that piece, and the played move let it go for nothing.',
+    drill: { kind: 'tactic', puzzleThemes: ['hangingPiece'] },
   },
   {
     id: 'missed-their-overload',
@@ -522,6 +552,41 @@ export const MISCONCEPTION_TAGS = [
     coachCue: 'Use sparingly, only when no more specific tag fits: an aimless move with no concrete idea, target, or piece improvement behind it.',
     drill: { kind: 'principle' },
   },
+  // ── THE PLAN COMPUTER'S PLANS, both ways (plans round 3) ─────────
+  // Each is posed when `planOf` says it as the board's plan, held by the
+  // move that plays it, missed by a costly move that does not.
+  {
+    id: 'missed-second-weakness',
+    label: 'Missed the second weakness',
+    bucket: 'general',
+    blurb: "They had two weak pawns far apart: the plan was to press one and switch to the other.",
+    coachCue: 'The board held two unguardable pawns on distant wings and the move did nothing to tie them down or switch targets.',
+    drill: { kind: 'principle' },
+  },
+  {
+    id: 'forced-a-locked-centre',
+    label: 'Forced a locked position',
+    bucket: 'general',
+    blurb: "The centre was locked with no break ready: the plan was to regroup the pieces first.",
+    coachCue: 'A locked centre with no pawn break: the move pushed or captured instead of improving a piece.',
+    drill: { kind: 'principle' },
+  },
+  {
+    id: 'abandoned-defence',
+    label: 'Lashed out when defence was the plan',
+    bucket: 'general',
+    blurb: "Down material with nothing forcing, the plan was to defend — not to hit out.",
+    coachCue: 'Clearly worse with no forcing line: the move gave a check or took something that loosened the defence.',
+    drill: { kind: 'principle' },
+  },
+  {
+    id: 'castling-left-blocked',
+    label: 'Left castling blocked',
+    bucket: 'general',
+    blurb: "One piece stood between the king and castling, and it stayed there.",
+    coachCue: 'Everything else was developed; the one piece in the king\'s way did not move and the king did not castle.',
+    drill: { kind: 'principle' },
+  },
 
   // ── UNCATEGORIZED ────────────────────────────────────────────────
   // Catch-all holding pen (David 2026-05-21). When a real error exists
@@ -599,7 +664,7 @@ export const MISCONCEPTION_RULES_REV = '2026-11-19-round3';
  *  producers (L5) change what one sample game poses — the castling and
  *  loose-piece reads follow the board (castling that drops a piece, the
  *  centre fork trick and a sound sacrifice are not those questions). */
-export const POSITIVE_HALF_REV = '2026-11-21-shortener'; // 2026-11-21 the one shortener + habits owed by the record (the fingerprint had moved on the 11-21 commits; the constant had not); before: 2026-11-19 the red-test fixes (the fingerprint had moved with the picture/tries merges and the chain-base idea; the constant had not); before: 2026-11-19 the read fixes (the fingerprint moved in 9f3a91d; the constant had not); before: 2026-11-19 round 3: the tension released and the lever pushed with no pieces near it filed broken where the move ignored them at a cost; before: 2026-11-19 round 2: the quiet stop filed held/broken by the move, the move's structure judgements file their held tag on a clean move, checks that give the piece away under a threat and the king race pose their skills; before: 2026-11-19 both ways: the registry's standing reads pose their skill to the record (latent fork either seat, the pin in waiting either seat, the trade into a pin, the king in the centre, the king's shelter, the queen grab trap, a trapped piece either seat, the won game to convert); before: 2026-11-17 the speedrun regrade's producer fixes: a rescue that throws the queen away is no rescue (trapped piece), a kick that drops more than it hits is no tempo, a forked major that trades off the forker is no fork. Before: a rook that doubles, unmasks or lands on an outpost is a rook-activity find (`moveFundamentals`); before: the in-between move needs a sound waiting capture and a new threat (task 172), so a shot that was only a kick is filed under its own name; before: the quiet set-up (`missed-set-up`) is posed on every analysed move
+export const POSITIVE_HALF_REV = '2026-11-27-plans-focus'; // 2026-11-27 the pass threat poses the threat the student had to answer (`passThreat` read by moveInsight), once; before: 2026-11-27 the attack questions (census, attack leader, defender too late), the deflection both seats (missed-their-deflection) and the desperado (missed-your-desperado) pose their skills; before: 2026-11-27 the four merges: the three threat reads (discovered attack, answering move, own threat) pose their skills, the standing evidence; before: 2026-11-21 the one shortener + habits owed by the record (the fingerprint had moved on the 11-21 commits; the constant had not); before: 2026-11-19 the red-test fixes (the fingerprint had moved with the picture/tries merges and the chain-base idea; the constant had not); before: 2026-11-19 the read fixes (the fingerprint moved in 9f3a91d; the constant had not); before: 2026-11-19 round 3: the tension released and the lever pushed with no pieces near it filed broken where the move ignored them at a cost; before: 2026-11-19 round 2: the quiet stop filed held/broken by the move, the move's structure judgements file their held tag on a clean move, checks that give the piece away under a threat and the king race pose their skills; before: 2026-11-19 both ways: the registry's standing reads pose their skill to the record (latent fork either seat, the pin in waiting either seat, the trade into a pin, the king in the centre, the king's shelter, the queen grab trap, a trapped piece either seat, the won game to convert); before: 2026-11-17 the speedrun regrade's producer fixes: a rescue that throws the queen away is no rescue (trapped piece), a kick that drops more than it hits is no tempo, a forked major that trades off the forker is no fork. Before: a rook that doubles, unmasks or lands on an outpost is a rook-activity find (`moveFundamentals`); before: the in-between move needs a sound waiting capture and a new threat (task 172), so a shot that was only a kick is filed under its own name; before: the quiet set-up (`missed-set-up`) is posed on every analysed move
 // 2026-10-20: the rev fingerprint gate (recordRevs.gate.test.ts) found the
 // recorded held-skill rows of a real game had changed since 10-19 with this rev
 // unmoved, so devices kept the old green rows; then the one-price re-price moved

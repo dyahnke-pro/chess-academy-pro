@@ -895,6 +895,14 @@ export function computeMoveFacets(
   // threat this move CREATED: mate-in-one / safe royal fork / clean win.
   if (ctx.studentColorWB && ctx.moverColor === ctx.playerColor) {
     basketFacet(readBoard('newThreat', { fenBefore: ctx.fenBefore, fenAfter, mover: ctx.studentColorWB, student: ctx.studentColorWB, answerSan: null }));
+    // ── 3c. IF YOU HAD PASSED — the threat their last move left, and that
+    // this move answered it (mistakes round 2): the reason a quiet defence was
+    // right, said with the square it saved.
+    // A move that cost something is the error computer's to explain: "it
+    // stopped their threat" beside "it was a mistake" says two things at once.
+    if (ctx.classification !== 'mistake' && ctx.classification !== 'blunder' && ctx.classification !== 'inaccuracy') {
+      basketFacet(readBoard('passThreat', { fenBefore: ctx.fenBefore, san, student: ctx.studentColorWB }));
+    }
   }
 
   // ── 4. POSITIONAL VERDICT + THE FULL ASSET LIST (no cap) ──
@@ -979,7 +987,7 @@ export function computeMoveFacets(
     // of terminal event — a cross-kind tempo number (pawn pushes vs rook moves)
     // is incomparable, and a confidently wrong number is worse than silence.
     {
-      const race = readBoard('raceOfPlans', { fen: fenAfter, student: studentColorWB });
+      const race = readBoard('raceOfPlans', { fen: fenAfter, student: studentColorWB, register: REVIEW_WRITER.register });
       if (race) { basketFacet(race); const raw = facets[facets.length - 1]; recProof(raw, isProof(race.proof) ? race.proof : null); }
     }
   }
@@ -1018,7 +1026,7 @@ export function computeMoveFacets(
         const sacFailed = ctx.classification === 'mistake' || ctx.classification === 'blunder' || ctx.classification === 'miss';
         if (isStudent && !sacFailed) {
           sayFact(readBoard('sacMechanism', { sans: ctx.allSans, sacIdx: ply - 1 }), 'sac-why');
-          sayFact(readBoard('sacKingShield', { fenBefore, san }), 'sac-why');
+          if (studentColorWB) sayFact(readBoard('sacKingShield', { fenBefore, san, student: studentColorWB }), 'sac-why');
         }
       }
     }
@@ -1030,7 +1038,8 @@ export function computeMoveFacets(
   const goodish = ctx.classification === null || ctx.classification === 'good' || ctx.classification === 'book'
     || ctx.classification === 'great' || ctx.classification === 'excellent';
   if (isStudent && goodish && ctx.bestMoveSan && ctx.bestMoveSan.replace(/[+#!?]+$/, '') !== san.replace(/[+#!?]+$/, '')) {
-    if (studentColorWB) basketFacet(readBoard('contrast', { fenBefore, san, bestSan: ctx.bestMoveSan, student: studentColorWB }));
+    if (studentColorWB) basketFacet(readBoard('contrast', { fenBefore, san, bestSan: ctx.bestMoveSan, student: studentColorWB, unpricedCredit: REVIEW_WRITER.unpricedCredit,
+      costCp: ctx.costCp ?? (ctx.preMoveEval != null && ctx.evaluation != null && !isMateEval(ctx.preMoveEval) && !isMateEval(ctx.evaluation) ? (ctx.preMoveEval - ctx.evaluation) * (studentColorWB === 'w' ? 1 : -1) : null) }));
   }
 
   // ── 7d. TIMING (WO-LAYERS-01 step 7) — the student's move, played a turn
@@ -1477,6 +1486,8 @@ export function computeMoveFacets(
       add(readBoardAll('frozenTarget', { fen: fenAfter, student: studentColorWB })[0]);
       add(readBoardAll('theirWorstPiece', { fen: fenAfter, student: studentColorWB, bestLine: ctx.playedLineUci.length ? ctx.playedLineUci : null })[0]);
       add(readBoardAll('seventhRankMate', { fen: fenAfter, lines: null, student: studentColorWB })[0]);
+      add(readBoardAll('checkCensus', { fen: fenAfter, lines: null, student: studentColorWB })[0]);
+      for (const f of readBoardAll('deflection', { fen: fenAfter, student: studentColorWB, namesMoves: REVIEW_WRITER.namesPlayedMove })) add(f);
       add(readBoardAll('pieceTempo', { fen: fenAfter, lines: null, student: studentColorWB })[0]);
       if (ctx.evaluation != null && !isMateEval(ctx.evaluation) && ctx.playedLineUci.length) {
         const lines = [{ moves: ctx.playedLineUci, cp: ctx.evaluation, mate: null }];
@@ -1500,7 +1511,11 @@ export function computeMoveFacets(
         add(readBoardAll('queenKnightNet', { fen: fenAfter, lines, student: studentColorWB })[0]);
         add(readBoardAll('selfBlock', { fen: fenAfter, lines, student: studentColorWB })[0]);
         add(readBoardAll('mateThreatLever', { fen: fenAfter, lines, student: studentColorWB })[0]);
+        add(readBoardAll('attackLeader', { fen: fenAfter, lines, student: studentColorWB, namesMoves: REVIEW_WRITER.namesPlayedMove })[0]);
       }
+      // The defender too late for the mate: the record's one line, played
+      // out to mate on the board (unscored: the line's own mate proves it).
+      if (ctx.playedLineUci.length) add(readBoardAll('defenderArrival', { fen: fenAfter, lines: [{ moves: ctx.playedLineUci, cp: null, mate: null }], student: studentColorWB })[0]);
       add(readBoardAll('inaccessibleHole', { fenBefore, san, student: studentColorWB })[0]);
       // Both seats, worded from the student's: the box shrunk, the promotion
       // that comes with check, the lever with no pieces near it, and the

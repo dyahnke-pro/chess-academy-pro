@@ -16,7 +16,7 @@ import { fileTakenBack } from '../../services/takenBackPuzzles';
 import { useCallback, useMemo, useRef, useState } from 'react';
 import type { Color } from 'chess.js';
 import { logAppAudit } from '../../services/appAuditor';
-import { FOCUS_IDLE, focusOwnsGame, focusPlantAsk, stepFocus, type FocusEffect, type FocusEvent, type FocusResult, type FocusRunState, type PlantedSeat, type SayLine } from './focusRunner';
+import { FOCUS_IDLE, focusAttackAsk, focusOwnsGame, focusPlantAsk, stepFocus, type FocusEffect, type FocusEvent, type FocusResult, type FocusRunState, type PlantedSeat, type SayLine } from './focusRunner';
 import type { FocusPlantAsk } from './focusPlant';
 import type { CastleProbe } from './castlingWatch';
 import type { FocusChance, FocusMove, ReadLine } from './focusChances';
@@ -36,6 +36,9 @@ export interface FocusRunnerHands {
   steered: (ply: number) => void;
   /** The id of the game being played (the record's join key). */
   gameId: () => string | null;
+  /** The seat the student plays: every record write is checked against it
+   *  (`recordSeat`). */
+  studentSeat: () => 'white' | 'black';
   /** The engine's best move on this board, when the page holds a read of it. */
   bestUciAt: (fen: string) => string | null;
   /** Take back the user's last move (only theirs — the coach has not replied). */
@@ -79,7 +82,9 @@ export interface FocusRunner {
    *  and the coach waits; 'reply' — go on (`punish`: a focus miss stands);
    *  'probe' — the castling watch needs the what-if read first: hold the move,
    *  read `probe`'s boards and call `castleRead`. */
-  moved: (move: FocusMove) => { verdict: 'hold' | 'reply' | 'probe'; punish: boolean; probe?: CastleProbe };
+  /** `credited`: the focus said its own line on this move (a clue, a find) —
+   *  the move is the focus's, and no mistake lesson is said on top of it. */
+  moved: (move: FocusMove) => { verdict: 'hold' | 'reply' | 'probe'; punish: boolean; probe?: CastleProbe; credited: boolean };
   /** The castling probe's reads (the student's view, cp; null when a read failed). */
   castleRead: (fenBefore: string, realCp: number | null, whatIfCp: number | null) => void;
   tryAgain: () => void;
@@ -98,6 +103,9 @@ export interface FocusRunner {
   /** May the coach plant a chance before board `ply`, from board `fen`, and
    *  what pattern (`focusPlant`); null = play its own move. */
   plantAsk: (ply: number, fen: string) => FocusPlantAsk | null;
+  /** May the coach open its own king to the student's attack before board
+   *  `ply` (`attackPlant`, the middlegame's attack focus)? */
+  attackAsk: (ply: number, fen: string) => boolean;
   /** The student's own chances posed on this board (the exploit seat): what the
    *  Learn door holds until the student has moved (`ChanceHold`). */
   chancesToFind: (fen: string) => FocusChance[];
@@ -121,7 +129,7 @@ export function useFocusRunner(hands: FocusRunnerHands): FocusRunner {
   const writeResult = useCallback((result: FocusResult) => {
     void writeLearnFocusResult({
       gameId: handsRef.current.gameId() ?? `learn-${Date.now()}`, focus: result.focus, rung: result.rung,
-      tally: result.tally, atRung: result.atRung, presented: result.presented, tempoRun: result.tempo.longest, carry: result.carry, at: Date.now(),
+      tally: result.tally, atRung: result.atRung, presented: result.presented, tempoRun: result.tempo.longest, carry: result.carry, phases: result.phases, at: Date.now(),
     });
   }, []);
 
@@ -137,22 +145,33 @@ export function useFocusRunner(hands: FocusRunnerHands): FocusRunner {
         case 'steered': h.steered(e.ply); break;
         case 'record':
           for (const tag of e.chance.setupTag ? [e.chance.tag, e.chance.setupTag] : [e.chance.tag]) {
-            recordFocusAnswer({ tag, outcome: e.outcome, fen: e.fen, san: e.san, prompted: e.prompted, steered: e.steered, takenBack: e.takenBack, gameId: h.gameId() });
+            recordFocusAnswer({ tag, outcome: e.outcome, fen: e.fen, san: e.san, prompted: e.prompted, steered: e.steered, takenBack: e.takenBack, gameId: h.gameId(), studentSeat: h.studentSeat() });
           }
           break;
+        case 'record-skill':
+          recordFocusAnswer({ tag: e.tag, outcome: e.outcome, fen: e.fen, san: e.san, prompted: false, steered: e.steered, takenBack: false, gameId: h.gameId(), studentSeat: h.studentSeat() });
+          void logAppAudit({
+            kind: 'learn-focus-skill',
+            category: 'subsystem',
+            source: 'useFocusRunner',
+            summary: `${e.phase} ${e.tag}: ${e.outcome}${e.steered ? ' (steered)' : ''}${e.spoke ? ' — spoke' : ''}`,
+            details: JSON.stringify({ phase: e.phase, tag: e.tag, outcome: e.outcome, steered: e.steered, spoke: e.spoke, san: e.san }),
+            fen: e.fen,
+          });
+          break;
         case 'record-deciding':
-          recordDecidingMiss({ fen: e.fen, san: e.san, bestUci: h.bestUciAt(e.fen), gameId: h.gameId() });
+          recordDecidingMiss({ fen: e.fen, san: e.san, bestUci: h.bestUciAt(e.fen), gameId: h.gameId(), studentSeat: h.studentSeat() });
           break;
         case 'hold': break;
         case 'reward': h.reward(e.reward, e.square, e.ply, e.label); break;
         case 'undo': h.undo(); break;
-        case 'taken-back': fileTakenBack(e.fen, e.san, h.gameId(), e.spot); break;
+        case 'taken-back': fileTakenBack(e.fen, e.san, h.gameId(), e.spot, h.studentSeat()); break;
         case 'rewind': h.rewind(e.ply); break;
         case 'probe': break;
         case 'record-castle':
           // THE KING IN THE MIDDLE COST THE EVAL: one vocabulary — the miss
           // reddens the Weaknesses tile and feeds the drills.
-          recordFocusAnswer({ tag: 'king-stuck-center', outcome: 'broken', fen: e.fen, san: e.san, prompted: false, steered: false, takenBack: false, gameId: h.gameId() });
+          recordFocusAnswer({ tag: 'king-stuck-center', outcome: 'broken', fen: e.fen, san: e.san, prompted: false, steered: false, takenBack: false, gameId: h.gameId(), studentSeat: h.studentSeat() });
           break;
         case 'castle-row':
           void logAppAudit({
@@ -198,7 +217,7 @@ export function useFocusRunner(hands: FocusRunnerHands): FocusRunner {
       kind: 'learn-focus-chosen',
       category: 'subsystem',
       source: 'useFocusRunner',
-      summary: `${setup.focus} rung ${setup.rung} (${RUNG_TIERS[setup.rung].title}) — ${setup.reason}; window ${setup.window.length} game(s); defend ${setup.seatStates.defend}, exploit ${setup.seatStates.exploit}; levels ${setup.levels.join('+')}; target ply ${setup.targetPly}`,
+      summary: `${setup.focus} rung ${setup.rung} (${RUNG_TIERS[setup.rung].title}) — ${setup.reason}; phases ${setup.phases.opening.skill} / ${setup.phases.middlegame.skill} / ${setup.phases.endgame.skill}; window ${setup.window.length} game(s); defend ${setup.seatStates.defend}, exploit ${setup.seatStates.exploit}; levels ${setup.levels.join('+')}; target ply ${setup.targetPly}`,
       details: JSON.stringify(setup),
     });
     dispatch({ kind: 'start', setup }, { replyIsInline: true });
@@ -208,13 +227,14 @@ export function useFocusRunner(hands: FocusRunnerHands): FocusRunner {
     dispatch({ kind: 'board', ...b }, { replyIsInline: true });
   }, [dispatch]);
   const read = useCallback((fen: string, lines: readonly ReadLine[]) => { dispatch({ kind: 'read', fen, lines }, { replyIsInline: true }); }, [dispatch]);
-  const moved = useCallback((move: FocusMove): { verdict: 'hold' | 'reply' | 'probe'; punish: boolean; probe?: CastleProbe } => {
+  const moved = useCallback((move: FocusMove): { verdict: 'hold' | 'reply' | 'probe'; punish: boolean; probe?: CastleProbe; credited: boolean } => {
     const effects = dispatch({ kind: 'moved', move }, { replyIsInline: true });
-    if (effects.some((e) => e.kind === 'hold')) return { verdict: 'hold', punish: false };
+    const credited = effects.some((e) => e.kind === 'say');
+    if (effects.some((e) => e.kind === 'hold')) return { verdict: 'hold', punish: false, credited };
     const probe = effects.find((e): e is Extract<FocusEffect, { kind: 'probe' }> => e.kind === 'probe');
-    if (probe) return { verdict: 'probe', punish: false, probe: probe.probe };
+    if (probe) return { verdict: 'probe', punish: false, probe: probe.probe, credited };
     const reply = effects.find((e): e is Extract<FocusEffect, { kind: 'reply' }> => e.kind === 'reply');
-    return { verdict: 'reply', punish: !!reply?.punish };
+    return { verdict: 'reply', punish: !!reply?.punish, credited };
   }, [dispatch]);
   const tryAgain = useCallback(() => { dispatch({ kind: 'try-again' }, { replyIsInline: false }); }, [dispatch]);
   const playOn = useCallback(() => { dispatch({ kind: 'play-on' }, { replyIsInline: false }); }, [dispatch]);
@@ -229,6 +249,7 @@ export function useFocusRunner(hands: FocusRunnerHands): FocusRunner {
   const paused = useCallback(() => waiting(stateRef.current), []);
   const rung = useCallback((): TacticsRung | null => stateRef.current.setup?.rung ?? null, []);
   const plantAsk = useCallback((ply: number, fen: string): FocusPlantAsk | null => focusPlantAsk(stateRef.current, ply, fen), []);
+  const attackAsk = useCallback((ply: number, fen: string): boolean => focusAttackAsk(stateRef.current, ply, fen), []);
   /** Every chance posed to the student on this board, both seats — what the
    *  Learn door holds until the student has moved (`chanceHoldOf`, EXPLAIN AT
    *  THE MISS). */
@@ -237,6 +258,6 @@ export function useFocusRunner(hands: FocusRunnerHands): FocusRunner {
     return b && samePosition(b.fen, fen) ? [...b.chances] : [];
   }, []);
 
-  return useMemo(() => ({ view, setUp, start, stop, board, read, moved, castleRead, tryAgain, playOn, showMe, gameOver, ownsGame, focusId, levels, paused, rung, plantAsk, chancesToFind }),
-    [view, setUp, start, stop, board, read, moved, castleRead, tryAgain, playOn, showMe, gameOver, ownsGame, focusId, levels, paused, rung, plantAsk, chancesToFind]);
+  return useMemo(() => ({ view, setUp, start, stop, board, read, moved, castleRead, tryAgain, playOn, showMe, gameOver, ownsGame, focusId, levels, paused, rung, plantAsk, attackAsk, chancesToFind }),
+    [view, setUp, start, stop, board, read, moved, castleRead, tryAgain, playOn, showMe, gameOver, ownsGame, focusId, levels, paused, rung, plantAsk, attackAsk, chancesToFind]);
 }

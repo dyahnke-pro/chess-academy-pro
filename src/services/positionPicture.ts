@@ -338,6 +338,9 @@ export const PICTURE_ROLE: Record<ComputerName, PictureRole> = {
   tensionReleased: 'move',
   urgentStrike: 'plan',
   misplacedQueen: 'weakness',
+  discoveredAttacks: 'threat',
+  answeringMove: 'resource',
+  ownThreat: 'threat',
   theirWorstPiece: 'weakness',
   kingInOpen: 'weakness',
   kingActivityGap: 'standing',
@@ -358,6 +361,10 @@ export const PICTURE_ROLE: Record<ComputerName, PictureRole> = {
   queenlessMate: 'threat',
   matingNet: 'threat',
   lineEndReads: 'threat',
+  checkCensus: 'threat',
+  deflectionOn: 'threat',
+  attackLeader: 'plan',
+  defenderArrival: 'threat',
   frozenTarget: 'weakness',
   // The P3 conclusions (pictureLedger.ts) take the role of what they conclude;
   // they are computed from the picture and never read back into it

@@ -28,6 +28,8 @@ import type { MisconceptionTagId } from '../data/misconceptionTags';
 import { teachingFact, type TeachingFact } from './teachingFact';
 export type { TeachingFact } from './teachingFact';
 import { recordLaneEvidence } from './capabilityEvidence';
+import type { StudentSeat } from './recordSeat';
+import { planKindAnswer } from './planOf';
 import { recordTermForThreat, seesPlainThreats, threatInputFor, threatVisibility, threatVoice, type RecordTerm, type ThreatPattern, type ThreatProducer, type ThreatVoice, type VisibilityTerm } from './learnRecordTerms';
 import type { HeatState } from './heatMap';
 import { newThreatsAtTurn, recordThreatAnswer } from './threatAnswerEvidence';
@@ -97,6 +99,9 @@ export interface StudentMoveInput {
    *  the ONE price. Null when nobody could price it: every cost-graded hint
    *  stays quiet rather than read "unpriced" as "free". */
   cpLoss: number | null;
+  /** REQUIRED: what an unpriced move is to the praise rule
+   *  (`WriterSettings.unpricedCredit`: a lesson's taught line is credited). */
+  unpricedCredit: UnpricedCredit;
   /** Both engine reads are centipawns (no mate on either side). */
   bothCp: boolean;
   /** The engine's best move at `fenBefore`, SAN. */
@@ -185,6 +190,12 @@ function lineArrowsOf(f: CoachFact, student: 'w' | 'b', source: string): ArrowCl
 
 /** Everything the student's move teaches on the board, in no particular order —
  *  the Learn door ranks. */
+/** Learn's own read of the student's move: the register's credit rule comes
+ *  from the Learn writer, decided once here, never by the page. */
+export function learnStudentMoveTeaching(i: Omit<StudentMoveInput, 'unpricedCredit'>): TeachingFact[] {
+  return studentMoveTeaching({ ...i, unpricedCredit: LEARN_WRITER.unpricedCredit });
+}
+
 export function studentMoveTeaching(i: StudentMoveInput): TeachingFact[] {
   const out: TeachingFact[] = [];
   // Every fact here is about the student's move, computed on the board after
@@ -216,7 +227,7 @@ export function studentMoveTeaching(i: StudentMoveInput): TeachingFact[] {
   // better move with its reason, and a second reason here contradicted it
   // (Colle replay 2026-11-05, 20.Qxf4). The right recapture chosen answers the
   // capture-toward-centre question — held (P4 dual-use).
-  const rc = readBoard('recapture', { fenBefore: i.fenBefore, san: i.san, theirLast, reply: i.reply, faultCp, namesStudentMoves: i.namesStudentMoves });
+  const rc = readBoard('recapture', { fenBefore: i.fenBefore, san: i.san, theirLast, reply: i.reply, faultCp, namesStudentMoves: i.namesStudentMoves, costCp: i.cpLoss, unpricedCredit: i.unpricedCredit });
   if (rc) out.push(fromBoard('recapture', rc, { event: null, arrows: [], evidence: { tag: 'capture-toward-centre' as const, posedImportance: 60 } }));
 
   // THE LINE BEHIND A WINNING MOVE (David 2026-09-30: "teach more line
@@ -290,7 +301,7 @@ export function studentMoveTeaching(i: StudentMoveInput): TeachingFact[] {
 
   // BRINGING PIECES TO THEIR KING — "…heads for their king — Qg3 next": the
   // next hop, as the move to play.
-  const ka = readBoard('kingAttack', { fenBefore: i.fenBefore, san: i.san, reply: i.reply, cpLoss: i.cpLoss, namesStudentMoves: i.namesStudentMoves, linesAfter: i.linesAfter });
+  const ka = readBoard('kingAttack', { fenBefore: i.fenBefore, san: i.san, reply: i.reply, cpLoss: i.cpLoss, namesStudentMoves: i.namesStudentMoves, linesAfter: i.linesAfter, unpricedCredit: i.unpricedCredit });
   if (ka) {
     const next = ka.marks?.play;
     out.push(fromBoard('kingAttack', ka, {
@@ -555,7 +566,7 @@ export function namedMoveArrows(text: string, fen: string, student: 'w' | 'b', p
 
 /** A held row for a lane the page composes itself (moveOrder, moveIntent, a
  *  plan arriving) — the same writer, the same honesty about `prompted`. */
-export function recordHeld(tag: MisconceptionTagId, posedImportance: number, ctx: { fen: string; playedSan: string; prompted: boolean; gameId: string | null }): void {
+export function recordHeld(tag: MisconceptionTagId, posedImportance: number, ctx: { fen: string; playedSan: string; prompted: boolean; gameId: string | null; studentSeat: StudentSeat }): void {
   recordTeachingEvidence({ evidence: { tag, posedImportance } }, ctx);
 }
 
@@ -563,13 +574,30 @@ export function recordHeld(tag: MisconceptionTagId, posedImportance: number, ctx
  *  impure export here: the page hands every queued hint through it so a lane
  *  that teaches also records. `prompted` = the student was told the moment
  *  before they moved (the critical-moment announcement). */
-export function recordTeachingEvidence(h: Pick<TeachingFact, 'evidence'>, ctx: { fen: string; playedSan: string; prompted: boolean; gameId: string | null }): void {
+export function recordTeachingEvidence(h: Pick<TeachingFact, 'evidence'>, ctx: { fen: string; playedSan: string; prompted: boolean; gameId: string | null; studentSeat: StudentSeat }): void {
   if (!h.evidence) return;
   void recordLaneEvidence({
-    lane: 'teaching', tag: h.evidence.tag, outcome: 'held', fen: ctx.fen, playedSan: ctx.playedSan,
+    lane: 'teaching', studentSeat: ctx.studentSeat, tag: h.evidence.tag, outcome: 'held', fen: ctx.fen, playedSan: ctx.playedSan,
     posedImportance: h.evidence.posedImportance, origin: 'learn', prompted: ctx.prompted,
     ...(ctx.gameId ? { sourceGameId: ctx.gameId } : {}),
   });
+}
+
+/** THE PLAN, ANSWERED (plans round 3): the board's round-3 plan (two
+ *  weaknesses, regroup, passive defence, the king's own blocker) recorded held
+ *  or broken by the move played, through the lane door with the student's
+ *  seat. Fire-and-forget; a record, never a blocker. */
+export function recordPlanAnswer(ctx: { fen: string; playedSan: string; lines: readonly AnalysisLine[]; cpLoss: number | null; prompted: boolean; gameId: string | null; studentSeat: StudentSeat }): void {
+  try {
+    const m = new Chess(ctx.fen).move(ctx.playedSan);
+    const ans = planKindAnswer({ fen: ctx.fen, lines: ctx.lines, student: ctx.studentSeat === 'white' ? 'w' : 'b', playedUci: `${m.from}${m.to}${m.promotion ?? ''}`, cpLoss: ctx.cpLoss });
+    if (!ans) return;
+    void recordLaneEvidence({
+      lane: 'plan', studentSeat: ctx.studentSeat, tag: ans.tag, outcome: ans.outcome, fen: ctx.fen, playedSan: ctx.playedSan,
+      posedImportance: ans.posedImportance, origin: 'learn', prompted: ctx.prompted,
+      ...(ctx.gameId ? { sourceGameId: ctx.gameId } : {}),
+    });
+  } catch { /* an unreadable move records nothing */ }
 }
 
 /** THE PLAN LEARN READS (2026-10-14). The live walk over the masters file
@@ -687,7 +715,7 @@ export function studentMoveAnswerLines(history: readonly string[], ply: number, 
   if (!fenBefore || ply < 0 || ply >= history.length) return [];
   // The student asked ("was that a good move?"): theory may answer.
   const hints = studentMoveTeaching({
-    theory: CHAT_WRITER.theory, namesStudentMoves: CHAT_WRITER.namesStudentMoves,
+    theory: CHAT_WRITER.theory, namesStudentMoves: CHAT_WRITER.namesStudentMoves, unpricedCredit: CHAT_WRITER.unpricedCredit,
     fenBefore, san: history[ply], history: history.slice(0, ply + 1), cpLoss, bothCp: true,
     bestSan, bestLine: undefined, reply: history[ply + 1] ?? null, cpAfter: null,
     // No engine line after the move is read here: no follow-up is named.
@@ -823,6 +851,7 @@ import { promisesOpen, slipCount, type GamePromise, type StoryStore } from './ga
 import { positionOf } from '../utils/samePosition';
 import { captureRunOfMoves, type PrevCaptureContext } from './captureRun';
 import { NAMES_NO_MOVE, namesMoves, boardAfterSans } from './studentMoveNaming';
+import type { UnpricedCredit } from './engineConstants';
 
 export type { GamePromise } from './gameStory';
 
@@ -1082,11 +1111,13 @@ export function recordThreatAnswersAtMove(a: {
   engine?: { evalBeforeCp: number | null; cpLoss: number | null };
   said: { fen: string; squares: readonly string[] } | null;
   gameId: string | null;
+  /** REQUIRED — the student's seat (`recordSeat`). */
+  studentSeat: StudentSeat;
 }): void {
   const said = a.said && a.said.fen.split(' ').slice(0, 4).join(' ') === a.fen.split(' ').slice(0, 4).join(' ') ? new Set(a.said.squares) : new Set<string>();
   for (const t of newThreatsAtTurn(a.fen, a.prevFen)) {
     void recordThreatAnswer({
-      fen: a.fen, playedSan: a.playedSan, pattern: t.pattern, targets: t.targets,
+      fen: a.fen, studentSeat: a.studentSeat, playedSan: a.playedSan, pattern: t.pattern, targets: t.targets,
       prompted: t.targets.some((sq) => said.has(sq)) || said.has(t.attacker),
       origin: 'learn',
       ...(a.engine ? { engine: a.engine } : {}),

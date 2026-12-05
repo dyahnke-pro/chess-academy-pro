@@ -44,7 +44,8 @@
 
 /** "No think-aloud has fired yet." Far enough below any real ply that the
  *  first gap test passes. */
-import type { Proof } from './proof';
+import type { MistakeGameMemory } from './mistakeLesson';
+import type { LastSaid } from './whyAnswers';
 import type { LooseSpells } from './conceptKey';
 import { createStoryStore, identityHeard, noteOpening, openingAt, type StoryStore } from './gameStory';
 
@@ -81,9 +82,9 @@ export interface LearnMemory {
   lastReplyDictated: string | null;
   /** The last computed line, so two consecutive plies never repeat it. */
   lastComputed: string;
-  /** The proof behind the last conclusion the coach SPOKE — what "Why?" says
-   *  in full (proof.ts). Null until a proof-bearing conclusion is spoken. */
-  lastProof: Proof | null;
+  /** WHAT THE COACH SAID LAST, as "Why?" answers it (`whyAnswers`): a
+   *  conclusion's proof, a hint on its board, or nothing Why can answer. */
+  lastSaid: LastSaid;
   /** The tactic lane's last spoken KEY, so a standing tactic alerts once, not
    *  every ply (its words, and the threat lane's key and words, are the story's
    *  — `STORY_KEY`). This lived as a hand ref on the page, cleared inside ONE
@@ -94,6 +95,20 @@ export interface LearnMemory {
   /** The student's pieces loose now, each with the ply its spell began —
    *  `looseClaim` reads it to say a loose piece once, then once "still". */
   looseSpells: LooseSpells;
+  /** THE GAME'S GRADED SOUND PLIES (1-based): each student move whose one
+   *  price came in settled and under an inaccuracy. The habit computer's
+   *  evidence rule (`habitsOf`): a sound sacrifice is never "a piece left loose
+   *  again" — Learn passed an empty set and said exactly that
+   *  (learn-mistakes-only bug 1). Cleared by a new game; a takeback drops the
+   *  plies past the board it returns to. */
+  readonly soundPlies: Set<number>;
+  /** THE MISTAKE LESSON'S GAME MEMORY (`mistakeLesson.nextGameMemory`) as of
+   *  the latest turn, or null before the first: what this game has taught,
+   *  which repairs hold, the recent stems. Checkpointed by ply, so a rewind
+   *  forgets the turns past the board it returns to. */
+  mistakes(): MistakeGameMemory | null;
+  /** Fold a turn's memory in at its ply. */
+  noteMistakes(ply: number, memory: MistakeGameMemory): void;
   /** Tactic motif → the move number it was first taught (S6 transfer). */
   /** Structurally `MotifLedger` — this module imports nothing (pure memory). */
   readonly motifLastSpoken: Map<string, { move: number; instance: string; seen: number }>;
@@ -190,14 +205,20 @@ export function createLearnMemory(opts: { livePlies: () => number; onNewGame?: (
   const { livePlies, onNewGame } = opts;
   const story = createStoryStore(mintGameId());
   const motifLastSpoken = new Map<string, { move: number; instance: string; seen: number }>();
+  let mistakeLog: Array<{ ply: number; memory: MistakeGameMemory }> = [];
   const mem: LearnMemory = {
     story,
     get gameId(): string { return story.current().gameId; },
     stemCounts: new Map<string, number>(),
-    lastProof: null,
+    lastSaid: null,
     motifLastSpoken,
     lastTacticKey: '',
     looseSpells: new Map(),
+    soundPlies: new Set<number>(),
+    mistakes: () => mistakeLog.at(-1)?.memory ?? null,
+    noteMistakes(ply: number, memory: MistakeGameMemory): void {
+      mistakeLog = [...mistakeLog.filter((x) => x.ply < ply), { ply, memory }];
+    },
     heldMove: null,
     theirPrep: null,
     slipAnswer: null,
@@ -211,6 +232,8 @@ export function createLearnMemory(opts: { livePlies: () => number; onNewGame?: (
       return forgot;
     },
     rewind(plies: number): void {
+      for (const p of [...mem.soundPlies]) if (p > plies) mem.soundPlies.delete(p);
+      mistakeLog = mistakeLog.filter((x) => x.ply <= plies);
       story.rewind(plies);
     },
     jump(plies: number): void {
@@ -218,10 +241,12 @@ export function createLearnMemory(opts: { livePlies: () => number; onNewGame?: (
     },
     newGame(): void {
       mem.stemCounts.clear();
-      mem.lastProof = null;
+      mem.lastSaid = null;
       motifLastSpoken.clear();
       mem.lastTacticKey = '';
       mem.looseSpells = new Map();
+      mem.soundPlies.clear();
+      mistakeLog = [];
       mem.heldMove = null;
       mem.theirPrep = null;
       mem.slipAnswer = null;

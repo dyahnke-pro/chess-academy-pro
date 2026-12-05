@@ -19,6 +19,7 @@
  *   - no orphan lead ("It …", "after this").
  * Pure: chess.js only.
  */
+import { DEFENDER_RULE_TECHNIQUE, type DefenderRuleId } from './endgameDefenderRules';
 import { CAPTURE_VALUE } from './pieceValues';
 import { PIECE_NAMES } from '../types/tacticTypes';
 import { Chess, type Square } from 'chess.js';
@@ -27,6 +28,8 @@ import { andList, orList, countWord } from '../utils/andList';
 import { openSentence, continueSentence } from '../utils/openSentence';
 import { closeSentence } from '../utils/thinkPause';
 import { evalBandWords, type EvalBand } from './evalBand';
+import type { MistakeCauseKind } from './mistakeCause';
+import type { MisconceptionTagId } from '../data/misconceptionTags';
 
 /** The board a fact is about, relative to the board on screen. */
 export type FactRelation = 'now' | 'past' | 'line' | 'try';
@@ -561,6 +564,22 @@ export function renderQuietThreat(q: { san: string; follow: string; mates: boole
     : `${san} is quiet: it prepares ${q.follow}.`;
 }
 
+/** THE "WATCH FOR" LINE (Read this position): their likeliest reply to the
+ *  best move, and the answer that refutes it — a try, so it is said as an
+ *  "if": "After c7, watch for …Rd4: you play c8=Q — …". `because` is the
+ *  refutation alone (`TemptingRefuted.because`). Rotated on the board. */
+export function renderWatchFor(w: { best: string; reply: string; because: string;
+  /** REQUIRED — the side that plays the best move: the reply is the other side's. */
+  mover: 'w' | 'b'; key: number }): string {
+  const best = w.mover === 'b' && !w.best.startsWith('…') ? `…${w.best}` : w.best;
+  const reply = w.mover === 'w' && !w.reply.startsWith('…') ? `…${w.reply}` : w.reply;
+  const because = w.because.replace(/\.$/, '');
+  return rotateStem([
+    `After ${best}, watch for ${reply}: ${because}.`,
+    `Watch for ${reply} after ${best}: ${because}.`,
+  ], w.key);
+}
+
 /** A move's one-move threat (`detectNewThreat` on the briefing): the
  *  participle and the predicate forms. */
 export function renderAspectThreat(san: string, detail: string): { text: string; verb: string } {
@@ -589,6 +608,108 @@ export function renderMateThreatTwoJobs(t: { mine: boolean; san: string; mateSq:
   }
   const tail = t.trap ? 'every defence leaves your queen short of squares' : 'every defence leaves a piece of yours loose';
   return `${t.san} threatens mate on ${t.mateSq}, and ${tail} — stop the mate first, then pick the defence that gives up the least.`;
+}
+
+// ── THE ATTACK QUESTIONS (`attackReads`) ────────────────────────────────────
+
+/** The mating-square census: every check leaves the king one square. */
+export function renderCheckCensus(t: { mine: boolean; king: string; flight: string; checks: number; stem: number }): string {
+  const all = t.checks === 2 ? 'Both' : `All ${countWord(t.checks)}`;
+  if (t.mine) {
+    return rotateStem([
+      `${all} of your checks leave their king on ${t.king} one square: ${t.flight}. That square is all that stands between your checks and mate.`,
+      `Every check you have lets their king out the same way, to ${t.flight}. Take ${t.flight} away, and a check mates.`,
+      `Count their king's squares: after any of your checks it has only ${t.flight}. That one square is the whole defence.`,
+    ], t.stem);
+  }
+  return rotateStem([
+    `${all} of their checks leave your king on ${t.king} one square: ${t.flight}. Keep ${t.flight} open, or a check mates.`,
+    `Every check they have lets your king out the same way, to ${t.flight}. If ${t.flight} goes, a check is mate.`,
+    `Your king's only answer to any of their checks is ${t.flight}. Guard that square before it is taken away.`,
+  ], t.stem);
+}
+
+/** Which piece leads the attack, the follower, and the board's why. */
+export function renderAttackLeader(t: {
+  mine: boolean; names: boolean; leader: string; leaderSan: string; follower: string; followerSan: string;
+  followerSquare: string; check: boolean; covers: boolean; clears: boolean; stem: number;
+}): string {
+  const L = PIECE_WORD[t.leader]; const F = PIECE_WORD[t.follower];
+  const own = t.mine ? 'Your' : 'Their';
+  const why = t.check ? `It comes with check, so there is no time to stop the ${F}.`
+    : t.covers ? `It covers ${t.followerSquare}, the square the ${F} needs.`
+      : `It clears the way for the ${F}.`;
+  if (t.names) {
+    return rotateStem([
+      `${own} ${L} leads the attack: ${t.leaderSan} first, then the ${F} follows with ${t.followerSan}. ${why}`,
+      `The ${L} goes in first with ${t.leaderSan}, and the ${F} joins with ${t.followerSan}. ${why}`,
+    ], t.stem);
+  }
+  return rotateStem([
+    `${own} ${L} should lead this attack, with the ${F} behind it. ${why}`,
+    `The ${L} goes in first and the ${F} follows. ${why}`,
+  ], t.stem);
+}
+
+/** A deflection (`deflection.ts`): the forcing move, the guard it pulls off
+ *  its square, and what lands there. `now`: the side has the move on the
+ *  board on screen (every answer loses); otherwise it is the side's threat
+ *  (read handed the move), said as "would" — the other side moves first. */
+export function renderDeflection(t: {
+  mine: boolean; names: boolean; now: boolean; move: string; defender: string; from: string; target: string; square: string; follow: string; stem: number;
+}): string {
+  // The board fact, never the outcome word (the ledger's): the recapture
+  // leaves the target without its guard, and the capture there comes next —
+  // its SAN said once, with nothing after it that says the capture again.
+  const D = PIECE_WORD[t.defender]; const T = PIECE_WORD[t.target];
+  if (!t.now) {
+    if (t.mine && !t.names) {
+      return `Their ${D} on ${t.from} now has a second job: it guards the ${T} on ${t.square}. A forcing move of yours could pull it away.`;
+    }
+    if (t.mine) {
+      return rotateStem([
+        `Your move threatens ${t.move}: if their ${D} takes back, the ${T} on ${t.square} loses its guard, and ${t.follow} comes next.`,
+        `Next you threaten ${t.move}, pulling their ${D} off ${t.square}. That leaves the ${T} there for ${t.follow}.`,
+      ], t.stem);
+    }
+    return rotateStem([
+      `Watch their ${t.move}: if your ${D} takes back, your ${T} on ${t.square} loses its guard, and ${t.follow} comes next.`,
+      `Your ${D} on ${t.from} is guarding the ${T} on ${t.square}. Their ${t.move} would pull it away, and ${t.follow} would follow.`,
+    ], t.stem);
+  }
+  if (t.mine) {
+    if (!t.names) {
+      return rotateStem([
+        `Their ${D} on ${t.from} is guarding the ${T} on ${t.square}. Give it something to take, and the ${T} loses its guard.`,
+        `One job holds their ${T} on ${t.square}: the ${D} on ${t.from} guards it. Pull that ${D} away with a forcing move.`,
+      ], t.stem);
+    }
+    return rotateStem([
+      `${t.move} pulls their ${D} off ${t.square}: once it takes back, the ${T} there has lost its guard, and ${t.follow} follows. Every answer loses material.`,
+      `Their ${D} on ${t.from} guards the ${T} on ${t.square}. ${t.move} drags it away, and ${t.follow} follows. Every answer loses material.`,
+    ], t.stem);
+  }
+  return rotateStem([
+    `Their ${t.move} pulls your ${D} off ${t.square}: if it takes back, your ${T} there loses its guard, and ${t.follow} follows. Every answer loses material.`,
+    `Your ${D} on ${t.from} is guarding the ${T} on ${t.square}. Their ${t.move} pulls it away, and ${t.follow} follows. Every answer loses material.`,
+  ], t.stem);
+}
+
+/** The defender's nearest piece is too far to arrive before the mate. */
+export function renderDefenderArrival(t: { mine: boolean; king: string; piece: string; square: string; moves: number | null; mateIn: number; stem: number }): string {
+  const P = PIECE_WORD[t.piece];
+  const far = t.moves === null ? 'more than three moves' : `${countWord(t.moves)} moves`;
+  const mate = `${countWord(t.mateIn)} moves`;
+  if (t.mine) {
+    return rotateStem([
+      `Their ${P} on ${t.square} needs ${far} to help their king. Your mate takes ${mate}. It arrives too late.`,
+      `Help for their king is too far away: the ${P} on ${t.square} needs ${far}, and the mate comes in ${mate}.`,
+    ], t.stem);
+  }
+  return rotateStem([
+    `Your ${P} on ${t.square} needs ${far} to reach your king. Their mate takes ${mate}. It cannot arrive in time.`,
+    `Your king's help is too far away: the ${P} on ${t.square} needs ${far}, and their mate comes in ${mate}.`,
+  ], t.stem);
 }
 
 // ── THE STANDING AND THE VERDICT (family A2) ───────────────────────────────
@@ -656,6 +777,41 @@ export function renderStanding(v: { band: string; side: 'better' | 'worse'; reas
   const squaresIn = (t: string): number => new Set(t.match(/\b[a-h][1-8]\b/g) ?? []).size;
   if (why.length > 1 && squaresIn(why.join(' ')) > 2) return `${V} — ${why[0]}. ${why.slice(1).map((w) => `${openSentence(w)}.`).join(' ')}`;
   return `${V} — ${why.join(v.level && why.length === 2 ? ', but ' : ', ')}.`;
+}
+
+/** THE STANDING'S EVIDENCE REASONS (2026-11-26) — the data each computer
+ *  hands over, worded here once. Seat words come in already chosen: `own` is
+ *  the side the reason favours ("your" / "their"), `foe` the other. */
+export type StandingReasonData =
+  | { kind: 'trapped'; foe: 'your' | 'their'; piece: string; square: string }
+  | { kind: 'mating-net'; own: 'your' | 'their'; foe: 'your' | 'their'; king: string; attackers: number }
+  | { kind: 'unstoppable-square'; own: 'your' | 'their'; foe: 'your' | 'their'; pawn: string; king: string }
+  | { kind: 'unstoppable-line'; own: 'your' | 'their'; pawn: string; queens: boolean }
+  | { kind: 'tempo'; foe: 'your' | 'their'; queen: string }
+  | { kind: 'clamp'; own: 'your' | 'their'; foe: 'your' | 'their'; pawns: readonly string[]; wing: 'kingside' | 'queenside'; squares: number }
+  | { kind: 'line-wins'; who: 'you' | 'they'; points: number }
+  | { kind: 'even'; pawns: number; middlegame: boolean };
+
+/** A standing reason as a clause after the verdict and as its own sentence. */
+export function renderStandingReason(d: StandingReasonData): { clause: string; sentence: string } {
+  const both = (clause: string, tail = ''): { clause: string; sentence: string } => ({ clause, sentence: `${openSentence(clause)}${tail}.` });
+  switch (d.kind) {
+    case 'trapped': return both(`${d.foe} ${d.piece} on ${d.square} is trapped: every square it has loses it`);
+    case 'mating-net': return both(`${d.foe} king on ${d.king} has no square to step to, and ${countWord(d.attackers)} of ${d.own} pieces bear on it`);
+    case 'unstoppable-square': return both(`${d.own} pawn on ${d.pawn} cannot be caught: ${d.foe} king on ${d.king} is outside its square`);
+    case 'unstoppable-line': return both(`${d.own} passed pawn on ${d.pawn} goes through: the best line ${d.queens ? 'queens' : 'promotes'} it`);
+    case 'tempo': return both(`${d.foe} queen on ${d.queen} can be hit with tempo`, ': it has to move again');
+    case 'clamp': return both(`${d.own} pawns on ${andList([...d.pawns])} clamp ${d.foe} ${d.wing}, taking ${countWord(d.squares)} squares in front of ${d.foe} king`);
+    case 'line-wins': {
+      const g = d.points;
+      const words = g === 1 ? 'a pawn' : g === 2 ? 'two pawns' : g <= 4 ? 'a piece' : g <= 7 ? "a rook's worth" : "a queen's worth";
+      return both(`${d.who} win ${words} in the best line`);
+    }
+    case 'even': {
+      const pawnWords = d.pawns === 0 ? 'no pawns left' : `${countWord(d.pawns)} pawn${d.pawns === 1 ? '' : 's'} each`;
+      return both(d.middlegame ? `material is level, ${pawnWords}, and both kings keep their pawn cover` : `material is level, with ${pawnWords} and the same pieces`);
+    }
+  }
 }
 
 /** How a move moved the standing (student seat, cp swing); null when it
@@ -762,12 +918,12 @@ export function renderLedger(l: { fen: string; key: number; sides: ReadonlyArray
 }
 
 /** The target, with the count that chose it. */
-export function renderTarget(t: { mine: boolean; now: boolean; thing: string; runnerUp: string | null; attackers: number; defenders: number; levers: boolean; stem: number }): string {
+export function renderTarget(t: { mine: boolean; now: boolean; thing: string; attackers: number; defenders: number; levers: boolean; stem: number }): string {
   const units = t.levers ? 'pieces and pawns' : 'pieces';
   const why = `${countOf(t.attackers)} ${t.mine ? `of your ${units}` : `of their ${units}`} can get at it, and only ${countOf(t.defenders)} ${t.mine ? 'of theirs' : 'of yours'} can guard it`;
   const lead = t.now ? (t.mine ? 'The target is now' : 'Their target is now')
     : t.mine ? rotateStem(['The target is', 'Aim at'], t.stem) : rotateStem(['Their target is', 'They will aim at'], t.stem);
-  return t.runnerUp ? `${lead} ${t.thing}, not ${t.runnerUp}: ${why}.` : `${lead} ${t.thing}: ${why}.`;
+  return `${lead} ${t.thing}: ${why}.`;
 }
 
 /** The plan's target: the piece that wins the race and its way there, then
@@ -1147,4 +1303,1340 @@ export function renderAnswersThreats(a: {
     held: `one of them ${jobs}, and the other leaves ${them} hanging.`,
     heardOther: `the other ${jobs}, and yours leaves ${them} hanging.`,
   };
+}
+
+/** THE FORK A MOVE WALKED INTO (`whyItFailed` walks-into-fork): their piece
+ *  lands on `square` and hits every target at once. */
+export function renderWalkedIntoFork(f: { forker: string; square: string; targets: readonly string[] }): string {
+  const list = f.targets.length > 1 ? `${f.targets.slice(0, -1).join(', ')} and ${f.targets[f.targets.length - 1]}` : f.targets[0];
+  return `That let their ${f.forker} in on ${f.square}, where it hits ${list} at once.`;
+}
+
+// ══ THE MISTAKE LESSON (WO-LEARN-MISTAKES-ONLY) ═══════════════════════════
+// The phrasing tables and the slot renderer for `mistakeLesson` (selection,
+// record gate, silent_why and the audit row live there). Every stem: 5
+// phrasings, ≤14 words, no move, rotated on the board (mistakeLesson.test).
+// Written in the MOVER's voice; `seatWords` turns it for the other seat.
+
+export type LessonSlot = 'lesson' | 'consequence' | 'better' | 'repair' | 'habit';
+export const LESSON_SLOTS: readonly LessonSlot[] = ['lesson', 'consequence', 'better', 'repair', 'habit'];
+
+/** The fields a stem may name — each read from a computed value (`fillsFor`). */
+export type FillKey =
+  | 'piece' | 'sq'           // the piece the move moved, where it stands now
+  | 'tPiece' | 'target'      // the piece the mechanism is about (failedSquares[0] / lostSquare)
+  | 'opPiece' | 'opSq'       // the piece that refutes it (failedSquares[1]: guard, taker, attacker)
+  | 'king'                   // the mover's king
+  | 'checkPiece' | 'checkSq' // their first check in the reply line (mover's seat only)
+  | 'what'                   // the material the line wins, in words
+  | 'motif'                  // the tactic, with its article ("a fork")
+  | 'colour' | 'pawn' | 'n' | 'file'
+  | 'down'                   // a deficit in pawns, in words (compensation)
+  | 'cap'                    // the piece the better move takes
+  | 'a' | 'b'                // a fork's two targets
+  | 'theirMove'              // their reply once played, in words
+  | 'gives' | 'victim'       // the good decision's fields
+  | 'answer'                 // how an empty check was met
+  | 'trapped';               // the better move traps their queen (a flag)
+
+export interface SlotRecipe {
+  /** Every field the stems name; one missing → the slot is silent. */
+  needs: readonly FillKey[];
+  stems: readonly string[];
+}
+
+export interface LessonRecipe {
+  lesson: SlotRecipe | null;
+  consequence: SlotRecipe | null;
+  habit: SlotRecipe | null;
+  /** The habit family the AMBER clause comes from. */
+  family: HabitFamily;
+  /** The repair states this cause leaves, tried before the ledger's own. */
+  repairs: readonly RepairState[];
+}
+
+export const S = (needs: readonly FillKey[], stems: readonly string[]): SlotRecipe => ({ needs, stems });
+
+// ── the habit families (AMBER: one short clause) ───────────────────────────
+/** The slot fields a mistake stem may name (filled by `mistakeLesson.fillsFor`). */
+export type Fills = Partial<Record<FillKey, string>>;
+
+export type HabitFamily = 'checks' | 'captures' | 'loose' | 'tactics' | 'threats' | 'structure' | 'endgame' | 'tempo' | 'plan';
+export const HABIT_SHORT: Record<HabitFamily, readonly string[]> = {
+  checks: ['Checks first.', 'Look at their checks.', 'Count the checks first.', 'Their checks, every move.', 'First, every check they have.'],
+  captures: ['Count who takes back.', 'Recaptures first.', 'Count the recapture.', 'Who takes back?', 'Count the trade first.'],
+  loose: ['Check for loose pieces.', 'Anything loose?', 'Guard where it lands.', 'Look for loose pieces.', 'Is it guarded there?'],
+  tactics: ['Look for their tactic.', 'Watch for the trick.', 'What can they hit at once?', 'Check two-piece hits.', 'Scan for their shot.'],
+  threats: ['What does their move threaten?', 'Read their last move.', 'Threats first.', 'Ask what they attack.', 'Answer their threat first.'],
+  structure: ['Mind the pawns left behind.', 'Look at the pawns after.', 'Pawns decide the long game.', 'Check what the trade leaves.', 'Watch the structure.'],
+  endgame: ['Rule first, then moves.', 'Play the ending by its rule.', 'Method before calculation.', 'Know the ending\'s rule.', 'Endings: method first.'],
+  tempo: ['Make every move count.', 'Does it force anything?', 'No moves they can ignore.', 'Every move needs a job.', 'Ask what it makes them do.'],
+  plan: ['Ask what the position wants.', 'Improve your worst piece.', 'Find the plan first.', 'What does each piece need?', 'Look for the plan.'],
+};
+
+// ── the repair states (the plan to live with what the mistake left) ────────
+export type RepairState =
+  | 'colour-conceded' | 'colour-won'
+  | 'weak-pawn' | 'weak-pawn-theirs'
+  | 'passer-against' | 'passer-mine'
+  | 'down-queen' | 'down-piece-middlegame' | 'down-piece-endgame' | 'down-exchange' | 'down-pawn-middlegame' | 'down-pawn-endgame'
+  | 'up-material'
+  | 'king-exposed'
+  | 'initiative-lost' | 'initiative-won'
+  | 'technique-key-square' | 'technique-opposition' | 'technique-rook'
+  | 'leave-a-square'
+  | 'attack-their-king'
+  | 'down-material-queens-off'
+  // THE BOARD STATES (2026-11-26, the recovery checks round): what to do
+  // after a mistake when the board — not the material — is the problem.
+  | 'king-in-centre' | 'behind-in-development' | 'piece-trapped' | 'pinned-piece' | 'pawn-lever' | 'loose-pieces'
+  // The file the mistake opened (round 2): a rook belongs there.
+  | 'file-opened'
+  // The plan computer's plan, when no state above applies (`planRepair`).
+  | 'plan';
+
+export interface RepairRecipe {
+  needs: readonly FillKey[];
+  stems: readonly string[];
+  /** Sources the principle rests on (recovery/<state>.md). */
+  sources: readonly string[];
+}
+
+/** Every repair, worded to the STUDENT (never swapped). The check that it
+ *  applies on this board is `repairApplies`. */
+export const REPAIRS: Record<RepairState, RepairRecipe> = {
+  // Worded by the plan computer (`structurePlanWords`); never rendered from here.
+  plan: { needs: [], stems: [], sources: ['concept:pos-activity', 'https://en.wikipedia.org/wiki/Chess_strategy'] },
+  'king-in-centre': {
+    needs: ['target'],
+    stems: [
+      'Your king on {target} is still in the middle: tuck it away first.',
+      'Get your king off {target} and castled before the lines open.',
+      'The king on {target} is your first worry: castle it to safety.',
+      'With your king still on {target}, safety comes first: castle soon.',
+      'Bring the king on {target} to safety before you go after anything.',
+    ],
+    sources: ['Library: Capablanca cf-31', 'concept:pos-king-safety', 'https://www.chess.com/article/view/king-safety'],
+  },
+  'behind-in-development': {
+    needs: ['tPiece', 'target'],
+    stems: [
+      'You are behind in development: bring out the {tPiece} on {target} first.',
+      'Develop before you attack: your {tPiece} on {target} is still at home.',
+      'Get the {tPiece} on {target} into play. They have more pieces out.',
+      'First catch up: the {tPiece} on {target} has not moved yet.',
+      'Your {tPiece} on {target} is still asleep: develop it before anything else.',
+    ],
+    sources: ['Library: Capablanca cf-6', 'concept:pos-development', 'https://www.chess.com/article/view/chess-opening-principles'],
+  },
+  'piece-trapped': {
+    needs: ['tPiece', 'target'],
+    stems: [
+      'Your {tPiece} on {target} is trapped: get the most you can for it.',
+      'The {tPiece} on {target} has no safe square. Make them pay for it.',
+      'Your {tPiece} on {target} cannot escape: take something with it if you can.',
+      'Before the trapped {tPiece} on {target} falls, sell it for the most material.',
+      'No square saves the {tPiece} on {target}: cash it in now.',
+    ],
+    sources: ['concept:tac-trap', 'https://www.chess.com/terms/trapped-piece-chess'],
+  },
+  'pinned-piece': {
+    needs: ['tPiece', 'target', 'opPiece', 'opSq'],
+    stems: [
+      'Break the pin: their {opPiece} on {opSq} pins your {tPiece} on {target}.',
+      'The {opPiece} on {opSq} pins your {tPiece} on {target}: add a guard.',
+      'Unpin first: the {opPiece} on {opSq} holds your {tPiece} on {target}.',
+      'The {tPiece} on {target} cannot move freely while the {opPiece} on {opSq} pins it.',
+      'Guard the pinned {tPiece} on {target}, then break the line from {opSq}.',
+    ],
+    sources: ['concept:tac-pin', 'https://www.chess.com/terms/pin-chess'],
+  },
+  'pawn-lever': {
+    needs: ['pawn'],
+    stems: [
+      'Their pawn on {pawn} cramps you: strike at it with a pawn.',
+      'Hit back at the pawn on {pawn} with one of your pawns.',
+      'The pawn on {pawn} takes your space; challenge it with a pawn break.',
+      'Undermine the pawn on {pawn}: a pawn of yours can attack it.',
+      'Answer the pawn on {pawn} with a pawn break before it cramps you more.',
+    ],
+    sources: ['Library: Nimzowitsch ms-70', 'https://www.chess.com/article/view/pawn-breaks'],
+  },
+  'loose-pieces': {
+    needs: ['a', 'b'],
+    stems: [
+      'Your {a} and {b} have no guard: give each a defender.',
+      'Two loose pieces, the {a} and the {b}: tie them together.',
+      'Nothing guards your {a} or your {b}. Fix that before it costs you.',
+      'Guard the {a} and the {b}: loose pieces drop off.',
+      'Your {a} and {b} stand unprotected: cover them first.',
+    ],
+    sources: ['https://www.chess.com/article/view/loose-pieces-drop-off'],
+  },
+  'colour-conceded': {
+    needs: ['colour'],
+    stems: [
+      'Put your pawns on {colour} squares to help regain control of the {colour} squares.',
+      'Your pawns must guard the {colour} squares now that the bishop is gone.',
+      'Let your pawns do the bishop\'s work: set them on {colour} squares.',
+      'Pawns on {colour} squares can cover what the missing bishop used to.',
+      'Fill the gap with pawns: stand them on the {colour} squares.',
+    ],
+    sources: ['Library: Capablanca cf-12', 'Library: Nimzowitsch ms-70', 'https://www.chess.com/article/view/the-weak-dark-square-complex'],
+  },
+  'colour-won': {
+    needs: ['colour'],
+    stems: [
+      'Their {colour} squares are weak now: aim your pieces at them.',
+      'Nothing of theirs guards the {colour} squares any more. Move in there.',
+      'Plant a piece on a {colour} square. They can never chase it.',
+      'Use the {colour} squares they gave up: put your pieces there.',
+      'With that bishop gone, the {colour} squares are yours to take.',
+    ],
+    sources: ['Library: Nimzowitsch ms-70', 'https://www.chessprogramming.org/Color_Weakness'],
+  },
+  'weak-pawn': {
+    needs: ['pawn'],
+    stems: [
+      'Keep a piece close to the pawn on {pawn} so it holds.',
+      'Guard the pawn on {pawn} with pieces, and trade off what attacks it.',
+      'Look after the pawn on {pawn}: one defender for every attacker.',
+      'Make the pawn on {pawn} hard to win: defend it and keep pieces active.',
+      'Defend {pawn} with pieces, then push it to trade it off.',
+    ],
+    sources: ['Library: Nimzowitsch ms-12', 'concept:pos-weak-pawns', 'https://www.chess.com/article/view/weak-pawns'],
+  },
+  'weak-pawn-theirs': {
+    needs: [],
+    stems: [
+      'Pile up on their weak pawn: attack it more than it\'s defended.',
+      'Their weak pawn is the target now. Aim your pieces at it.',
+      'Fix the weak pawn in place first, then win it.',
+      'Put a piece in front of the weak pawn and bring more attackers.',
+      'Keep your pieces on the weak pawn. It can\'t move out of the way.',
+    ],
+    sources: ['Library: Nimzowitsch ms-12', 'concept:pos-weak-pawns'],
+  },
+  'passer-against': {
+    needs: ['pawn'],
+    stems: [
+      'Put a piece in front of the pawn on {pawn}. A knight blocks best.',
+      'Blockade the passed pawn on {pawn} before it runs.',
+      'Stop {pawn} first: a piece on the square in front of it.',
+      'A passed pawn must be held: get a piece in front of {pawn}.',
+      'Bring your king or a knight in front of the pawn on {pawn}.',
+    ],
+    sources: ['Library: Nimzowitsch ms-21 (blockade)', 'concept:end-passed-pawn', 'https://www.chess.com/terms/passed-pawn-chess'],
+  },
+  'passer-mine': {
+    needs: [],
+    stems: [
+      'Push your passed pawn while its road is safe.',
+      'Your passed pawn is free now: support it forward.',
+      'Get a rook behind the passed pawn and walk it up.',
+      'Your free pawn has a clear road. Use it.',
+      'Back the passed pawn with pieces and push it.',
+    ],
+    sources: ['Library: Nimzowitsch ms-21', 'concept:end-passed-pawn'],
+  },
+  'down-queen': {
+    needs: [],
+    stems: [
+      'Without the queen, keep every piece guarded and look for checks.',
+      'A queen down, hunt for perpetual check and leave nothing loose.',
+      'Down the queen, keep your pieces together and look for checks.',
+      'Lost the queen? Guard everything, and keep checking their king.',
+      'With the queen gone, make a wall: pieces guarded, pawns linked.',
+    ],
+    sources: ['https://en.wikipedia.org/wiki/Fortress_(chess)', 'concept:end-perpetual-check'],
+  },
+  'down-piece-middlegame': {
+    needs: [],
+    stems: [
+      'Down material, keep the queens on and make it messy.',
+      'Behind in material, avoid trades and go after their king.',
+      'Material down, every trade helps them, so keep pieces on.',
+      'Behind on material, play for an attack, not for trades.',
+      'Short of material, keep it complicated and keep pieces on.',
+    ],
+    sources: ['Library: Capablanca cf-31', 'https://www.chess.com/article/view/how-to-play-when-you-are-down-material'],
+  },
+  'down-piece-endgame': {
+    needs: [],
+    stems: [
+      'Down material in the ending, trade their pawns and keep yours.',
+      'Behind in the ending, every pawn traded brings the draw closer.',
+      'Material down late on, trade pawns: no pawns, no win.',
+      'In a lost-looking ending, swap off their pawns one by one.',
+      'Behind in material, make their last pawns disappear.',
+    ],
+    sources: ['Library: Capablanca cf-14', 'https://www.chess.com/article/view/drawing-techniques'],
+  },
+  'down-exchange': {
+    needs: [],
+    stems: [
+      'Down the exchange, make your minor piece stronger than their rook.',
+      'A rook for a minor piece: keep files closed and the minor busy.',
+      'Behind the exchange, keep lines shut so their rook has nowhere to go.',
+      'Give your minor piece a strong square and keep the files closed.',
+      'Down the exchange, a pawn more and a great minor can hold.',
+    ],
+    sources: ['Library: Nimzowitsch ms-40', 'https://www.chess.com/article/view/the-exchange-sacrifice'],
+  },
+  'down-pawn-middlegame': {
+    needs: [],
+    stems: [
+      'A pawn down, stay active: every piece should have a job.',
+      'Behind by a pawn, play for activity and keep the pressure on.',
+      'A pawn short, make your pieces count more than theirs.',
+      'Down a pawn, keep pieces busy and look for counterplay.',
+      'One pawn behind, active pieces make up for it.',
+    ],
+    sources: ['Library: Capablanca cf-31', 'concept:pos-activity'],
+  },
+  'down-pawn-endgame': {
+    needs: [],
+    stems: [
+      'A pawn down in the ending, trade pawns, not pieces.',
+      'Behind by a pawn late on, swap pawns off and keep your rook active.',
+      'In the ending a pawn down, fewer pawns means more drawing chances.',
+      'A pawn short in the endgame, trade pawns and activate your king.',
+      'Down a pawn in the ending, aim for a rook ending and trade pawns.',
+    ],
+    sources: ['Library: Capablanca cf-14', 'https://www.chess.com/article/view/rook-endgames'],
+  },
+  'up-material': {
+    needs: [],
+    stems: [
+      'You\'re ahead now: trade pieces, not pawns.',
+      'Ahead in material, simplify: every trade brings the win closer.',
+      'With more material, swap pieces and keep your pawns.',
+      'You have the extra material: trade down and keep it simple.',
+      'Ahead, offer trades of pieces and stop their counterplay first.',
+    ],
+    sources: ['Library: Capablanca cf-14', 'https://www.chess.com/article/view/how-to-convert-a-winning-position'],
+  },
+  'king-exposed': {
+    needs: [],
+    stems: [
+      'With your king open, trade queens and keep defenders close.',
+      'An open king wants the queens off and pieces nearby.',
+      'Keep defenders near your king and offer the queen trade.',
+      'Your king is bare: bring pieces back and don\'t push more pawns there.',
+      'Guard the open king first: defenders home, queens off if you can.',
+    ],
+    sources: ['Library: Capablanca cf-31', 'concept:pos-king-safety', 'https://www.chess.com/article/view/king-safety'],
+  },
+  'initiative-lost': {
+    needs: [],
+    stems: [
+      'Answer their threats first, then bring your pieces back into play.',
+      'Meet the threat, then improve a piece before you strike back.',
+      'They have the initiative: defend calmly, then hit back when it ends.',
+      'Stop their threat first, then make your own.',
+      'Defend with moves that also improve a piece.',
+    ],
+    sources: ['concept:pos-tempo', 'https://www.chess.com/article/view/the-initiative-in-chess'],
+  },
+  'initiative-won': {
+    needs: [],
+    stems: [
+      'A free move is best spent on a threat.',
+      'You have the time now. Bring a piece into the attack.',
+      'Use the tempo they handed you to improve your worst piece.',
+      'A free move is a gift: make it count with a threat.',
+      'Take the initiative they gave away: keep asking questions.',
+    ],
+    sources: ['concept:pos-tempo', 'https://www.chess.com/article/view/the-initiative-in-chess'],
+  },
+  'technique-key-square': {
+    needs: ['pawn'],
+    stems: [
+      'Get your king onto a key square in front of the pawn on {pawn}.',
+      'In king and pawn endings, the king leads: in front of {pawn}.',
+      'Your king belongs ahead of the pawn on {pawn}, not behind it.',
+      'March the king up in front of {pawn}. The pawn follows.',
+      'The king on a key square wins it: aim it in front of {pawn}.',
+    ],
+    sources: ['Library: Capablanca cf-3', 'https://en.wikipedia.org/wiki/King_and_pawn_versus_king_endgame'],
+  },
+  'technique-opposition': {
+    needs: [],
+    stems: [
+      'Face their king with one square between, and make them give way.',
+      'Take the opposition: kings facing, one square apart, them to move.',
+      'Stand opposite their king so it must step aside.',
+      'Kings face to face with one square between: the other must yield.',
+      'Win the opposition back and their king has to retreat.',
+    ],
+    sources: ['Library: Capablanca cf-3', 'https://en.wikipedia.org/wiki/Opposition_(chess)'],
+  },
+  'technique-rook': {
+    needs: ['pawn'],
+    stems: [
+      'Get your rook back behind the passed pawn on {pawn}.',
+      'Rooks belong behind passed pawns: put yours behind {pawn}.',
+      'From behind {pawn} the rook pushes it. In front it only blocks.',
+      'Bring the rook behind the pawn on {pawn} and keep it active.',
+      'Rook behind the passer on {pawn}: that is where it works.',
+    ],
+    sources: ['Library: Capablanca cf-14 (Tarrasch rule)', 'https://www.chess.com/article/view/rook-endgames'],
+  },
+  'down-material-queens-off': {
+    needs: [],
+    stems: [
+      'Queens are off and you\'re down material: keep the other pieces on.',
+      'Behind with the queens gone, don\'t trade: every swap helps them.',
+      'Down material without queens, keep the position tense and pieces on.',
+      'With queens traded and material down, go after their pawns, not trades.',
+      'Short of material with no queens, make it messy and keep pieces.',
+    ],
+    sources: ['https://www.chess.com/blog/attilaturzo/6-strategies-to-save-bad-positions', 'https://www.dummies.com/article/home-auto-hobbies/games/board-games/chess/examining-the-material-element-in-chess-200397/'],
+  },
+  'attack-their-king': {
+    needs: [],
+    stems: [
+      'Their king is open now: start with every check you have.',
+      'Go after the bare king: checks first, then bring more pieces.',
+      'Their king has no cover. Look at each check before anything else.',
+      'An open king is the target: bring pieces and check.',
+      'Their shield is gone, so attack the king with everything.',
+    ],
+    sources: ['concept:pos-king-safety', 'Library: Capablanca cf-31'],
+  },
+  'file-opened': {
+    needs: ['file'],
+    stems: [
+      'The {file}-file is open now. Put a rook on it first.',
+      'An open {file}-file: the first rook there owns it.',
+      'Take the open {file}-file with a rook before they do.',
+      'Get a rook to the {file}-file. Open files belong to rooks.',
+      'The {file}-file just opened. Your rook belongs there.',
+    ],
+    sources: ['Library: Nimzowitsch ms-3 (open files)', 'https://www.chess.com/terms/open-file-chess'],
+  },
+  'leave-a-square': {
+    needs: [],
+    stems: [
+      'You\'re winning: leave their king a square on every move.',
+      'Ahead, always give their king somewhere to go.',
+      'Keep their king a legal move until you can mate it.',
+      'Before each move, make sure their king can still step.',
+      'Win it with mate, not by leaving their king no moves.',
+    ],
+    sources: ['concept:end-stalemate', 'https://en.wikipedia.org/wiki/Stalemate'],
+  },
+};
+
+// ── the recipes ────────────────────────────────────────────────────────────
+export const HABIT = {
+  checks: S([], ['Every move, look at every check they could give.', 'Before you let go, count their checks.', 'Their checks first, every single move.', 'Look for their checks before you look for your plan.', 'Ask each move: what checks do they have?']),
+  myChecks: S([], ['Checks first, every move.', 'Every time, look at your checks before anything else.', 'Start with checks, then captures, then threats.', 'Look at every check you have before a quiet move.', 'Before a quiet move, try every check in your head.']),
+  recapture: S([], ['Before every capture, ask what takes back.', 'Count the recaptures before you take.', 'Every capture: who takes back, and what\'s left?', 'Before you take, count attackers and defenders.', 'Take only after you have counted the trade.']),
+  guards: S([], ['Count attackers and defenders before you attack.', 'Before you aim at a piece, count its guards.', 'Attackers against defenders, every time.', 'Count the guards before you call it a threat.', 'Ask what defends it before you go after it.']),
+  checkGrab: S([], ['Before a grab, look at their checks.', 'Check their checks before you take anything.', 'Before you capture, ask whether they have a check that hits back.', 'Look for a check that wins the piece back.', 'A grab waits until their checks are counted.']),
+  landing: S([], ['Before you let go, ask whether the piece is guarded where it lands.', 'Every move, check the landing square: who covers it?', 'Look where the piece is going, and who guards it there.', 'Is the new square guarded? Ask before you move.', 'Count the guards on the square you move to.']),
+  job: S([], ['Before a piece moves, ask what it is guarding.', 'What does this piece protect? Ask before it leaves.', 'Check a piece\'s job before you move it.', 'Every piece guards something: know what before it moves.', 'Ask what falls if this piece walks away.']),
+  forkSquares: S([], ['Look at the squares your pieces guard, not just the pieces.', 'Before you move, check which squares go unguarded.', 'Watch the squares as well as the pieces.', 'Ask which squares this move stops guarding.', 'Guard the squares their knight wants.']),
+  knight: S([], ['After your move, check every square their knight can reach.', 'Where can their knight jump next? Look before you let go.', 'Count the knight\'s squares before you put two pieces near it.', 'Check if one jump hits two of your pieces.', 'Before you move, trace their knight\'s next jumps.']),
+  captures: S([], ['Before you let go, scan their captures.', 'Every move, ask what they can take.', 'Look at their captures first.', 'List everything they could take after your move.', 'Ask what of yours is loose after this move.']),
+  threats: S([], ['Before you move, ask which of your pieces their reply would attack.', 'Before you let go, list the pieces of yours they could hit next.', 'Every move, ask: what can they attack after this?', 'Ask which piece of yours their best reply goes after.', 'Picture their strongest reply and the piece it hits.']),
+  readTheirs: S([], ['After every move of theirs, ask what it attacks.', 'Their move first: what does it threaten?', 'Before your plan, read their last move.', 'Read the threat in their move before your own idea.', 'Ask what their last move wants.']),
+  shield: S([], ['Count their checks before you open your king.', 'Before you move a pawn near your king, count their checks.', 'Every pawn move near your king, ask who gets in.', 'Keep the king\'s pawns until you know it is safe.', 'Ask who comes in before you open your king.']),
+  forcing: S([], ['Every move, look at checks, captures and threats first.', 'Checks, captures, threats: every time.', 'Before a quiet move, look for the forcing ones.', 'Look for a forcing move before you settle for a quiet one.', 'First ask what you can force.']),
+  trade: S([], ['Before you trade, look at the pawns that are left.', 'What does the trade do to your pawns? Ask first.', 'Count the weak pawns after the trade, not just the material.', 'Picture the pawns after the trade before you make it.', 'A trade leaves a structure: check it first.']),
+  bishop: S([], ['Before you trade a bishop, ask which colour you\'re giving away.', 'Which squares does this bishop hold? Ask before you trade it.', 'Trade a bishop only when you know whose squares those become.', 'Count the pawns on its colour before you trade a bishop.', 'Ask who rules that colour once the bishop is gone.']),
+  passer: S([], ['Before you trade pawns, ask whether one of theirs comes out free.', 'Watch for a pawn of theirs with an open road.', 'Every pawn trade, check what it leaves free.', 'Ask if your move frees one of their pawns.', 'Look for their pawn that nothing can stop.']),
+  sac: S([], ['After a sacrifice, ask every move whether this keeps them busy.', 'Down material, every move must threaten something.', 'After a sacrifice, never give them a quiet move.', 'A sacrifice pays only while you keep forcing.', 'Keep the pressure on until the material comes back.']),
+  stalemate: S([], ['When they have only the king, check its moves before every move.', 'Every move against a bare king, count its squares.', 'Before you move, make sure their king can still move.', 'Count their king\'s legal moves before each of yours.', 'In a won ending, ask: can their king still move?']),
+  method: S([], ['In the ending, play the rule before you calculate.', 'Know the rule of the ending first.', 'Endings: method first, then moves.', 'Ask which rule this ending follows before you move.', 'Find the ending\'s rule, then the move that keeps it.']),
+  tempo: S([], ['Before you move, ask what it makes them do.', 'If they can ignore it, don\'t play it.', 'Every move, ask: does this force anything?', 'Before a check, ask what it wins.', 'Ask what your move asks of them.']),
+  plan: S([], ['Ask what the position wants before you move.', 'Find your worst piece and improve it.', 'Every move, ask which piece is doing least.', 'Look for the plan before the move.', 'Ask where each piece belongs.']),
+} as const;
+
+
+export const RECIPES: Record<MistakeCauseKind, LessonRecipe> = {
+  'allowed-mate': {
+    lesson: S(['king'], [
+      'A boxed king dies to checks it can\'t block: your king on {king}.',
+      'Mate comes before material, and your king on {king} had too few squares.',
+      'Your king on {king} had no escape and no way to block.',
+      'Once your king on {king} is boxed in, every check is deadly.',
+      'Material means nothing once your king on {king} can be mated.',
+    ]),
+    consequence: S(['checkPiece', 'checkSq'], [
+      'Their {checkPiece} starts the checks from {checkSq}, and they don\'t stop.',
+      'It starts with their {checkPiece} checking on {checkSq}, and ends in mate.',
+      'Their {checkPiece} checks on {checkSq} first, and there\'s no way out.',
+      'The checks begin with their {checkPiece} on {checkSq}, then mate.',
+      'One check from their {checkPiece} on {checkSq}, and the mate follows.',
+    ]),
+    habit: HABIT.checks, family: 'checks', repairs: ['king-exposed'],
+  },
+  'missed-mate': {
+    lesson: S(['king'], [
+      'A forced mate beats any material, and their king on {king} was trapped.',
+      'Their king on {king} was short of squares: checks came first.',
+      'Mate was there against the king on {king}, worth more than every piece.',
+      'With their king on {king} boxed in, the checks win the game.',
+      'Their king on {king} had nowhere to go, so look at checks first.',
+    ]),
+    consequence: null,
+    habit: HABIT.myChecks, family: 'checks', repairs: [],
+  },
+  'took-guarded': {
+    lesson: S(['tPiece', 'target', 'opPiece'], [
+      'The {tPiece} on {target} had the {opPiece} behind it, so it wasn\'t free.',
+      'Before you capture, count who takes back: the {opPiece} guards {target}.',
+      'A piece is only free if nothing takes back. The {opPiece} guards {target}.',
+      'Taking on {target} with something worth more loses, because the {opPiece} recaptures.',
+      'The {opPiece} was guarding {target}, so the capture costs more than it wins.',
+    ]),
+    consequence: S(['what'], ['You lose {what}.', 'The trade gives away {what}.', 'When it settles, you\'ve lost {what}.', 'Count it out: that is {what}.', 'The capture ends up costing {what}.']),
+    habit: HABIT.recapture, family: 'captures', repairs: [],
+  },
+  'eyed-guarded': {
+    lesson: S(['tPiece', 'target', 'opPiece'], [
+      'A threat on a piece that\'s guarded enough wins nothing: the {opPiece} holds {target}.',
+      'The {tPiece} on {target} was guarded by the {opPiece}, so the aim was empty.',
+      'Count the guards before you aim: the {opPiece} covers the {tPiece} on {target}.',
+      'Aiming at the {tPiece} on {target} gets nothing while the {opPiece} guards it.',
+      'With the {opPiece} behind it, the {tPiece} on {target} was never in danger.',
+    ]),
+    consequence: null,
+    habit: HABIT.guards, family: 'captures', repairs: [],
+  },
+  'answered-by-check': {
+    lesson: S(['tPiece', 'target'], [
+      'Your {tPiece} on {target} is open to a check that also hits it.',
+      'A check that also hits your {tPiece} on {target} wins the time back.',
+      'Before you go after anything, look for their checks: your {tPiece} on {target}.',
+      'Your {tPiece} on {target} was loose to a check with a second threat.',
+      'One check of theirs can attack your king and the {tPiece} on {target}.',
+    ]),
+    consequence: S(['what'], ['The check wins back {what}.', 'The check costs {what}.', 'After the check, you\'ve lost {what}.', 'You end up losing {what}.', 'The in-between check nets them {what}.']),
+    habit: HABIT.checkGrab, family: 'checks', repairs: [],
+  },
+  'left-hanging': {
+    lesson: S(['tPiece', 'target'], [
+      'A piece nothing guards can just be taken: your {tPiece} on {target}.',
+      'Your {tPiece} on {target} stands where nothing defends it.',
+      'Where your piece lands, something has to cover it, and {target} had nothing.',
+      'An unguarded piece is a target: the {tPiece} on {target}.',
+      'Nothing of yours covers {target}, so the {tPiece} there is loose.',
+    ]),
+    consequence: S(['opPiece', 'tPiece', 'target'], [
+      'Their {opPiece} takes the {tPiece} on {target}.',
+      'The {tPiece} on {target} falls to their {opPiece}.',
+      'Their {opPiece} just picks off the {tPiece} on {target}.',
+      'Their {opPiece} captures the {tPiece} on {target}, and nothing takes back.',
+      'The {tPiece} on {target} is lost to their {opPiece}.',
+    ]),
+    habit: HABIT.landing, family: 'loose', repairs: [],
+  },
+  'abandoned-defender': {
+    lesson: S(['tPiece', 'target'], [
+      'A defender has a job, and the {tPiece} on {target} needed it.',
+      'Move a defender and what it guarded falls: the {tPiece} on {target}.',
+      'Your {tPiece} on {target} lost its only guard.',
+      'Every piece guards something, and this one held the {tPiece} on {target}.',
+      'The moved piece was holding the {tPiece} on {target}. Now nothing does.',
+    ]),
+    consequence: S(['opPiece', 'tPiece', 'target'], [
+      'Their {opPiece} can take the {tPiece} on {target} once the guard has gone.',
+      'With the guard gone, the {tPiece} on {target} drops to their {opPiece}.',
+      'Nothing holds the {tPiece} on {target} any more, and the {opPiece} takes it.',
+      'Their {opPiece} wins the {tPiece} on {target}.',
+      'The {tPiece} on {target} falls to their {opPiece}.',
+    ]),
+    habit: HABIT.job, family: 'loose', repairs: [],
+  },
+  'abandoned-fork-square': {
+    lesson: S(['target'], [
+      'A square can need a guard too: from {target} a knight hits two pieces.',
+      'A knight that lands on {target} forks two of your pieces.',
+      'Some squares are dangerous by themselves, and {target} is one.',
+      'The move stopped guarding {target}, the square their knight forks from.',
+      'Your pieces sit a knight\'s jump from {target}, and nothing covers it now.',
+    ]),
+    consequence: S(['target'], ['Their knight reaches {target} and hits two pieces.', 'Once their knight lands on {target}, two pieces are attacked.', 'From {target}, their knight forks, and one piece goes.', 'Their knight jumps to {target}, and you can save only one.', 'The fork on {target} wins material.']),
+    habit: HABIT.forkSquares, family: 'tactics', repairs: [],
+  },
+  'walks-into-fork': {
+    lesson: S(['target'], [
+      'Two pieces a jump from one square invite a fork: that square is {target}.',
+      'Your pieces both sit a jump from {target}, and their knight can land there.',
+      'When one square hits two of your pieces, a fork is waiting: {target}.',
+      'From {target}, one piece of theirs attacks two of yours.',
+      'The move left two pieces that {target} attacks at once.',
+    ]),
+    consequence: S(['target'], ['A piece of theirs lands on {target} and hits two, so one goes.', 'From {target} the fork hits two pieces, and you save one.', 'The fork from {target} wins material.', 'Two pieces are attacked from {target}. One is lost.', 'They fork from {target} and come out ahead.']),
+    habit: HABIT.knight, family: 'tactics', repairs: [],
+  },
+  'allowed-tactic': {
+    lesson: S(['motif', 'tPiece', 'target'], [
+      'Your move lets them play {motif} that wins your {tPiece} on {target}.',
+      'After your move, {motif} wins your {tPiece} on {target}.',
+      'Your {tPiece} on {target} falls to {motif} after this move.',
+      'The pieces now stand for {motif} against your {tPiece} on {target}.',
+      'One move gave them {motif}, and your {tPiece} on {target} is the prize.',
+    ]),
+    consequence: S(['what'], ['They win {what}.', 'That costs {what}.', 'You lose {what}.', 'It ends with {what} gone.', 'The tactic nets them {what}.']),
+    habit: HABIT.threats, family: 'tactics', repairs: [],
+  },
+  'allowed-capture': {
+    lesson: S(['tPiece', 'target'], [
+      'Something was left loose, and the {tPiece} on {target} gets taken.',
+      'A loose piece doesn\'t last: the {tPiece} on {target}.',
+      'Leave something unguarded and it goes: the {tPiece} on {target}.',
+      'The {tPiece} on {target} had too few defenders after your move.',
+      'Your {tPiece} on {target} could be won after the move.',
+    ]),
+    consequence: S(['what'], ['They win {what}.', 'That loses {what}.', 'They pick up {what}.', 'It costs {what}.', 'You give up {what}.']),
+    habit: HABIT.captures, family: 'loose', repairs: [],
+  },
+  'allowed-threat': {
+    lesson: S(['tPiece', 'target'], [
+      'Your {tPiece} on {target} can now be hit with tempo.',
+      'Your move left the {tPiece} on {target} open to an attack with tempo.',
+      'The {tPiece} on {target} is now easy for them to attack.',
+      'Your {tPiece} on {target} stands where an attack on it gains them time.',
+      'A piece they can hit with tempo hands them time: your {tPiece} on {target}.',
+    ]),
+    consequence: null,
+    habit: HABIT.threats, family: 'threats', repairs: ['initiative-lost'],
+  },
+  'king-hunt': {
+    lesson: S(['king'], [
+      'A king without pawn cover can be chased, and yours on {king} is open.',
+      'Open up the king on {king} and the checks keep coming.',
+      'The pawns in front of your king on {king} were its shield.',
+      'Your king on {king} has lost its cover.',
+      'With its shield gone, your king on {king} is a target.',
+    ]),
+    consequence: S(['checkPiece', 'checkSq'], ['Their {checkPiece} starts checking on {checkSq}, and more follow.', 'The king gets chased, starting with their {checkPiece} on {checkSq}.', 'Check after check, beginning with their {checkPiece} on {checkSq}.', 'Their {checkPiece} on {checkSq} opens a hunt for your king.', 'The hunt begins with their {checkPiece} on {checkSq}.']),
+    habit: HABIT.shield, family: 'checks', repairs: ['king-exposed'],
+  },
+  'ignored-threat': {
+    lesson: S(['tPiece', 'target'], [
+      'A threat doesn\'t go away by itself: the {tPiece} on {target} was attacked.',
+      'Read what their move attacks: the {tPiece} on {target}.',
+      'When they attack something, it comes before your plan: the {tPiece} on {target}.',
+      'The {tPiece} on {target} was hit, and the move left it there.',
+      'An attack on the {tPiece} on {target} needed an answer first.',
+    ]),
+    consequence: S(['tPiece', 'target'], ['The {tPiece} on {target} falls to the attack you left.', 'The attack lands, and the {tPiece} on {target} goes.', 'They carry out the threat and take the {tPiece} on {target}.', 'The {tPiece} on {target} is lost.', 'They win the {tPiece} on {target}.']),
+    habit: HABIT.readTheirs, family: 'threats', repairs: ['initiative-lost'],
+  },
+  'missed-win': {
+    lesson: S(['tPiece', 'target'], [
+      'When their piece is loose, look for the capture first: the {tPiece} on {target}.',
+      'A loose piece of theirs is a chance: the {tPiece} on {target}.',
+      'They left the {tPiece} on {target} hanging, so take it.',
+      'The {tPiece} on {target} could be won by force.',
+      'Their {tPiece} on {target} was there for the taking.',
+    ]),
+    consequence: S(['what'], ['It was there to win {what}.', 'That was {what} for the taking.', 'You could have won {what}.', 'The chance to win {what} is gone.', 'It would have netted {what}.']),
+    habit: HABIT.forcing, family: 'tactics', repairs: [],
+  },
+  stalemate: {
+    lesson: S(['king'], [
+      'A king with no move and no check is stalemate: their king on {king}.',
+      'Their king on {king} has no legal move, so a win becomes a draw.',
+      'Leave the king on {king} no squares without check and it\'s drawn.',
+      'Stalemate turns a win into a draw: the king on {king} needs a move.',
+      'The king on {king} is boxed in but not in check: stalemate.',
+    ]),
+    consequence: S([], ['The game is drawn.', 'It\'s a draw on the spot.', 'That\'s half a point thrown away.', 'The win becomes a draw.', 'A won game ends level.']),
+    habit: HABIT.stalemate, family: 'endgame', repairs: ['leave-a-square'],
+  },
+  'technique-broken': {
+    lesson: S(['n'], [
+      'Endings have rules that win by themselves: {n}.',
+      'In this ending the rule is {n}, and it does the work.',
+      'Some endings are won by method, not calculation: {n}.',
+      'The ending\'s rule, {n}, was broken here.',
+      'This ending is held or won by one rule: {n}.',
+    ]),
+    consequence: null,
+    habit: HABIT.method, family: 'endgame', repairs: [],
+  },
+  'passer-handed': {
+    lesson: S(['pawn'], [
+      'A passed pawn must be blockaded, and the one on {pawn} runs free.',
+      'Give them a passed pawn and you spend pieces stopping it: {pawn}.',
+      'A pawn with nothing in front of it runs, and {pawn} just got loose.',
+      'Their pawn on {pawn} has a clear road now.',
+      'Nothing of yours can stop the pawn on {pawn} by itself.',
+    ]),
+    consequence: S(['n'], ['It is {n} squares from queening.', 'It has {n} squares to go.', 'A queen is {n} steps away.', 'It needs {n} moves to queen.', '{n} squares stand between it and a queen.']),
+    habit: HABIT.passer, family: 'structure', repairs: [],
+  },
+  'compensation-lost': {
+    lesson: S(['down'], [
+      'Down {down} for an attack, every move must keep the pressure.',
+      'A sacrifice pays only while they\'re busy, and you\'re {down} down.',
+      'Down {down}, you have to keep asking questions.',
+      'You gave {down} for activity, so a quiet move lets them breathe.',
+      'With {down} invested, the attack can\'t pause.',
+    ]),
+    consequence: S(['down'], ['They have time to regroup, and you\'re just {down} down.', 'The attack fades, and you\'re left {down} down.', 'They consolidate, and the {down} doesn\'t come back.', 'Now it\'s simply {down} less.', 'The pressure is gone, and so is the {down}.']),
+    habit: HABIT.sac, family: 'tempo', repairs: [],
+  },
+  'traded-into-target': {
+    lesson: S(['pawn'], [
+      'A trade changes the pawns too: this one leaves your pawn on {pawn} weak.',
+      'After the trade, your pawn on {pawn} has no friends.',
+      'Every trade leaves a structure, and this one leaves {pawn} weak.',
+      'The swap left your pawn on {pawn} where pawns can\'t guard it.',
+      'Your pawn on {pawn} is alone after the trade.',
+    ]),
+    consequence: S(['pawn'], ['They can aim at {pawn} again and again.', 'The pawn on {pawn} becomes the thing they attack.', 'Their pieces can pile up on {pawn}.', '{pawn} is the target for the rest of the game.', 'They\'ll go after the pawn on {pawn}.']),
+    habit: HABIT.trade, family: 'structure', repairs: [],
+  },
+  'colour-conceded': {
+    lesson: S(['colour', 'target'], [
+      'Your {colour}-squared bishop is gone, so {target} has no guard.',
+      'Trading off your {colour}-squared bishop hands them the {colour} squares, starting with {target}.',
+      'Without your {colour}-squared bishop, nothing fights for {target}.',
+      'Your last {colour}-squared bishop held {target}. Now nothing guards it.',
+      'With the {colour}-squared bishop traded, {target} has lost its guard.',
+    ]),
+    consequence: S(['opSq'], [
+      'Their bishop on {opSq} will feel at home now.',
+      'Their bishop on {opSq} has those squares to itself.',
+      'Nothing challenges their bishop on {opSq} any more.',
+      'Their bishop on {opSq} rules that colour now.',
+      'Their bishop on {opSq} is the strongest piece on those squares.',
+    ]),
+    habit: HABIT.bishop, family: 'structure', repairs: [],
+  },
+  'tempo-wasted': {
+    lesson: S(['piece'], [
+      'Every move should add something, and the {piece} move can be ignored.',
+      'A move they can ignore is a move given away: the {piece}.',
+      'Time is a piece too, and the {piece} spent it.',
+      'The {piece} moved without forcing anything.',
+      'Their best reply doesn\'t need to answer the {piece}.',
+    ]),
+    consequence: null,
+    habit: HABIT.tempo, family: 'tempo', repairs: ['initiative-lost'],
+  },
+  positional: {
+    // The positional lesson is keyed on the tag (`POSITIONAL`); this row is
+    // only the fallback shape and is never filled.
+    lesson: null, consequence: null, habit: HABIT.plan, family: 'plan', repairs: [],
+  },
+  unexplained: { lesson: null, consequence: null, habit: null, family: 'plan', repairs: [] },
+};
+
+/** THE POSITIONAL LESSON, by the record tag the board files the move under.
+ *  A tag with no row here speaks nothing (missing-slot) — no generic line. */
+export const POSITIONAL: Partial<Record<Exclude<MisconceptionTagId, 'other'>, { lesson: SlotRecipe; consequence: SlotRecipe | null; repairs: readonly RepairState[] }>> = {
+  'weakened-king-safety': {
+    lesson: S(['king'], [
+      'The king on {king} has less cover than it needed.',
+      'Your king on {king} is more open after this.',
+      'Pawns and pieces near the king on {king} are its shelter.',
+      'Every pawn that leaves the king on {king} opens a door.',
+      'The king on {king} lost some of its shield.',
+    ]),
+    consequence: null,
+    repairs: ['king-exposed'],
+  },
+  'king-stuck-center': {
+    lesson: S(['king'], [
+      'A king left on {king} in the middle gets caught when lines open.',
+      'Your king on {king} still wants to castle.',
+      'A king belongs behind pawns, not on {king} in the centre.',
+      'The king on {king} is in the open middle.',
+      'Castling would have hidden the king on {king}.',
+    ]),
+    consequence: null,
+    repairs: ['king-exposed'],
+  },
+  'misplaced-piece': {
+    lesson: S(['tPiece', 'target'], [
+      'A piece is as good as its squares: your {tPiece} on {target} has few.',
+      'Your {tPiece} on {target} does less than it could.',
+      'The {tPiece} on {target} is out of play.',
+      'A piece belongs where it reaches most, unlike the {tPiece} on {target}.',
+      'Your {tPiece} on {target} has little to do there.',
+    ]),
+    consequence: null,
+    repairs: [],
+  },
+  'tempo-handed': {
+    lesson: S(['tPiece', 'target'], [
+      'Your move set their {tPiece} on {target} free.',
+      'Their {tPiece} on {target} reaches much more now.',
+      'A move that frees their pieces helps them: the {tPiece} on {target}.',
+      'Their {tPiece} on {target} has open lines after this.',
+      'The {tPiece} on {target} was boxed in. Now it isn\'t.',
+    ]),
+    consequence: null,
+    repairs: [],
+  },
+  'passive-rook': {
+    lesson: S(['file'], [
+      'Rooks want open files, and the {file} was waiting.',
+      'A rook belongs on an open file, and the {file} is one.',
+      'A rook belongs on the open {file}, not behind pawns.',
+      'The {file} was the rook\'s road into their camp.',
+      'Rooks need open lines: the {file} offered one.',
+    ]),
+    consequence: null,
+    repairs: [],
+  },
+  'passive-king-endgame': {
+    lesson: S(['king'], [
+      'In the endgame the king is a fighter, not on {king}.',
+      'Your king on {king} is far from the action.',
+      'Endings are won by active kings, and {king} is on the edge.',
+      'In the ending, bring the king from {king} toward the centre.',
+      'The king on {king} sits back while the ending is decided.',
+    ]),
+    consequence: null,
+    repairs: [],
+  },
+};
+
+
+export const MISTAKE_NUMBER_WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven'];
+/** Material in words for a count of pawns (the ledger's units). */
+export function materialWords(pawns: number): string | null {
+  // By count alone (`countWords.test`): a point total never names a piece —
+  // three points may be a knight or three pawns.
+  if (pawns === 2) return 'two pawns';
+  if (pawns === 1) return 'a pawn';
+  return pawns > 2 ? `${MISTAKE_NUMBER_WORDS[pawns] ?? String(pawns)} points of material` : null;
+}
+export const COLOUR_NAME = { dark: 'dark', light: 'light' } as const;
+
+/** An ending's rule in words: every defender rule (`DEFENDER_RULE_TECHNIQUE`),
+ *  and the three the king-and-pawn and rook readers say in their own words. */
+export type TechniqueRule = DefenderRuleId | 'key-square' | 'opposition';
+export const TECHNIQUE_RULE: Record<TechniqueRule, string> = {
+  ...DEFENDER_RULE_TECHNIQUE,
+  'key-square': 'the king in front of its pawn',
+  opposition: 'kings face to face, the other must give way',
+  'rook-behind-passer': 'rooks behind passed pawns',
+};
+
+
+/** Material in words, from the ledger's PIECES (never a net pawn count):
+ *  "a bishop for a pawn", "a knight", "two pawns". `lost`: the side's own
+ *  pieces that went; `got`: what it took in return. */
+export function tradeWords(lost: readonly string[], got: readonly string[]): string | null {
+  const NOUN: Record<string, [string, string]> = { p: ['a pawn', 'pawns'], n: ['a knight', 'knights'], b: ['a bishop', 'bishops'], r: ['a rook', 'rooks'], q: ['the queen', 'queens'] };
+  const VAL: Record<string, number> = { q: 9, r: 5, b: 3, n: 3, p: 1 };
+  const words = (xs: readonly string[]): string | null => {
+    if (!xs.length) return null;
+    const count = new Map<string, number>();
+    for (const x of xs) count.set(x, (count.get(x) ?? 0) + 1);
+    const parts = [...count.entries()].sort((a, b) => VAL[b[0]] - VAL[a[0]]).map(([t, n]) => (n === 1 ? NOUN[t][0] : `${MISTAKE_NUMBER_WORDS[n] ?? String(n)} ${NOUN[t][1]}`));
+    return andList(parts);
+  };
+  // The pieces traded over the line, both sides — never a net that cancels
+  // like for like ("a rook and a knight for a knight").
+  const l = words(lost);
+  if (!l) return null;
+  const g = words(got);
+  return g ? `${l} for ${g}` : l;
+}
+
+/** A MISSED TACTIC, by the one classifier's motif, with the piece its line
+ *  actually wins (net of what comes back). */
+export const MISSED_MOTIF: SlotRecipe = S(['motif', 'tPiece', 'target'], [
+  '{motif} was there to win their {tPiece} on {target}.',
+  'Their {tPiece} on {target} could be won with {motif}.',
+  'Look for {motif}: it would have won the {tPiece} on {target}.',
+  'With {motif}, the {tPiece} on {target} would have fallen.',
+  'The {tPiece} on {target} was there to be won by {motif}.',
+]);
+
+/** A queen the better move would have trapped (`queenNet` on the better
+ *  move): every square it had is gone. */
+export const TRAPPED_LESSON: SlotRecipe = S(['tPiece', 'target'], [
+  'Their {tPiece} on {target} could be trapped: it had no safe square left.',
+  'One move would have left their {tPiece} on {target} with nowhere to go.',
+  'Their {tPiece} on {target} was short of squares, and it could be trapped.',
+  'A piece with no way out is a target: their {tPiece} on {target}.',
+  'Their {tPiece} on {target} could be caught with no safe square.',
+]);
+
+/** THE CAUSE READERS' LESSONS (`causeReaders`, `mistakeCause.causeReaderKey`):
+ *  a move whose cost no material reason explains, told by what it gave away.
+ *  `yours` names the board; `theirs` names nothing the student's next move
+ *  could find. */
+export type CauseReaderKey = 'retreat' | 'missed-tempo' | 'wrong-order' | 'freed-square' | 'defender-hit' | 'pawn-let-go' | 'bishop-shut' | 'rook-activity';
+export const CAUSE_READER_LESSONS: Record<CauseReaderKey, { yours: SlotRecipe; theirs: SlotRecipe }> = {
+  retreat: {
+    yours: S(['piece'], ['Your {piece} went back home, and the time it spent coming out is gone.', 'A piece that goes back to its first rank gives the move away.', 'Your {piece} retreats for no reason, so you are a move behind.', 'Pieces belong forward: sending your {piece} back hands them a free move.', 'Nothing made the {piece} retreat, and the tempo is lost.']),
+    theirs: S(['piece'], ['Their {piece} went back for no reason.', 'They retreated a piece nothing was chasing.', 'Their {piece} retreat gives you a free move.', 'They spent a move putting their {piece} back.', 'Nothing forced their {piece} back, so you are a move up.']),
+  },
+  'missed-tempo': {
+    yours: S(['tPiece', 'target'], ['Hit their {tPiece} on {target} first. A quiet move let them breathe.', 'A move with tempo was there, hitting their {tPiece} on {target}.', 'Attack their {tPiece} on {target} before playing slowly.', 'Their {tPiece} on {target} could be hit, and the quiet move let it be.', 'You could hit their {tPiece} on {target}, and the quiet move let them off.']),
+    theirs: S(['tPiece', 'target'], ['They could have hit your {tPiece} on {target}, and played quietly.', 'Your {tPiece} on {target} was there to attack, and they let it be.', 'They let you breathe when they could have hit your {tPiece} on {target}.', 'Their quiet move left your {tPiece} on {target} alone.', 'They passed up a move with tempo against your {tPiece} on {target}.']),
+  },
+  'wrong-order': {
+    yours: S(['tPiece', 'target'], ['Force first: your {tPiece} to {target} comes before this move.', 'Your move was good one move later, after your {tPiece} to {target}.', 'Play the forcing move first, your {tPiece} to {target}, then this one.', 'Your {tPiece} to {target} first gains a move, and the order matters.', 'Your {tPiece} to {target} forces first, and this move comes after.']),
+    theirs: S([], ['They had the right idea in the wrong order.', 'Their move was better one move later, after a forcing one.', 'They skipped the forcing move that should come first.', 'Their order cost them a move.', 'They played it a move too soon.']),
+  },
+  'freed-square': {
+    yours: S(['target', 'tPiece', 'opSq'], ['Chasing that piece freed {target} for their {tPiece} on {opSq}.', 'A chase can hand them {target}, the square their {tPiece} on {opSq} needed.', 'A chased piece leaves {target} behind, and their {tPiece} on {opSq} takes it.', 'Their {tPiece} on {opSq} was in trouble, and now it has {target}.', 'Driving that piece off {target} gave their {tPiece} on {opSq} a way home.']),
+    theirs: S([], ['Their chase freed a square your piece needed.', 'They drove your piece off and opened a way out for another.', 'Their move gave your stuck piece somewhere to go.', 'The square they chased you off is now your way out.', 'Their chase helped your piece in trouble.']),
+  },
+  'defender-hit': {
+    yours: S(['tPiece', 'target', 'opPiece', 'opSq'], ['Hit the lone guard: the {opPiece} on {opSq} alone held their {tPiece} on {target}.', 'Attack the {opPiece} on {opSq} first, and the {tPiece} on {target} it holds falls.', 'One guard held their {tPiece} on {target}. Chase the {opPiece} on {opSq}.', 'Only the {opPiece} on {opSq} held their {tPiece} on {target}. Hit it.', 'Count the guards of their {tPiece} on {target}: only the {opPiece} on {opSq}.']),
+    theirs: S([], ['They missed that your piece had only one guard.', 'They could have chased the one defender of your piece.', 'Your piece hung on a single guard, and they let it be.', 'They did not hit the defender of your attacked piece.', 'One guard held your piece, and they missed it.']),
+  },
+  'pawn-let-go': {
+    yours: S(['pawn'], ['Your pawn on {pawn} is lost a few moves later.', 'A pawn can be lost in a short line: the one on {pawn}.', 'After the trades, your pawn on {pawn} has too few guards.', 'Look two moves ahead: the pawn on {pawn} falls there.', 'The pawn on {pawn} was guarded before. Now it goes.']),
+    theirs: S([], ['Their move lets a pawn of theirs go.', 'A pawn of theirs falls a few moves on.', 'They leave a pawn short of guards.', 'Their move costs them a pawn in the line.', 'One of their pawns can be won now.']),
+  },
+  'bishop-shut': {
+    yours: S(['target', 'pawn'], ['Your pawn on {pawn} blocks your own bishop on {target}.', 'The bishop on {target} is shut in behind the pawn on {pawn}.', 'Pawns on your bishop\'s colour block it: {target} has no squares now.', 'Your bishop on {target} lost its diagonal to the pawn on {pawn}.', 'A bishop behind its own pawns does little, like the one on {target}.']),
+    theirs: S([], ['Their pawn move shuts in their own bishop.', 'Their bishop is stuck behind their pawns now.', 'They blocked their own bishop with a pawn.', 'Their bishop has nowhere to go after that pawn move.', 'Their pawn sits on its bishop\'s colour, right in its way.']),
+  },
+  'rook-activity': {
+    yours: S(['target', 'file'], ['Rooks belong on open files, and yours left the {file}-file.', 'Your rook on {target} does less than it did on the {file}-file.', 'The open {file}-file is theirs to take now.', 'Your rook gave up the {file}-file for a quieter square.', 'A rook off the open file sits idle on {target}.']),
+    theirs: S([], ['Their rook left the open file.', 'They gave up an open file with their rook.', 'Their rook is quieter where it went.', 'The open file is yours to take now.', 'Their rook stepped off its best line.']),
+  },
+};
+
+/** A fork's targets and the piece it lands with, in words. */
+export const FORK_LESSON: { yours: SlotRecipe } = {
+  // Your missed fork: their two pieces, one move away from both.
+  yours: S(['a', 'b'], [
+      'Their {a} and {b} could both be hit by one move: a fork.',
+      'One move hit their {a} and {b} at once. One had to fall.',
+      'Their {a} and {b} stood one move from a fork.',
+      'Two of their pieces, the {a} and the {b}, sat one fork apart.',
+      'When one move hits two pieces, look for it: their {a} and {b}.',
+    ]),
+};
+
+/** THE BETTER MOVE'S JOB, said as a principle — never the move (Learn names
+ *  no move). Read from the better move on the board (`betterJob` in
+ *  mistakeLesson); no job read → the slot is silent. */
+export type BetterJob = 'cover-king' | 'force-mate' | 'take-loose' | 'save-piece' | 'guard-piece' | 'castle' | 'develop-threat' | 'develop' | 'take-attacker' | 'pawn-break' | 'push-passer' | 'king-up';
+export const BETTER_JOBS: Record<BetterJob, { yours: SlotRecipe; theirs: SlotRecipe }> = {
+  'cover-king': {
+    yours: S([], ['Give the king room before anything else.', 'Make an escape square for the king first.', 'King safety first: open a square for it.', 'Clear a flight square for the king before attacking.', 'First give the king air, then play on.']),
+    theirs: S([], ['They needed to give their king room first.', 'Their king needed an escape square before anything else.', 'Their first job was a flight square for the king.', 'King safety came first for them.', 'They had to give their king air.']),
+  },
+  'force-mate': {
+    yours: S([], ['Start with the checks: they force the mate.', 'Check first, and keep checking to the mate.', 'The forcing checks came before any quiet move.', 'Begin with a check and the king has no way out.', 'Checks first: the mate was forced.']),
+    theirs: S([], ['They had checks that forced mate.', 'Their checks led to a forced mate.', 'They could have mated by checking first.', 'A forced mate began with their check.', 'They missed checks that end the game.']),
+  },
+  'take-loose': {
+    yours: S(['cap'], ['Take the loose {cap} before anything else.', 'Win the undefended {cap} first.', 'Capture the hanging {cap} while it\'s there.', 'A loose {cap} comes first: take it.', 'Pick up the free {cap} first.']),
+    theirs: S(['cap'], ['They could have taken a loose {cap} first.', 'An undefended {cap} was there for them.', 'They left a free {cap} on the board.', 'Taking the loose {cap} was their job.', 'They passed up a hanging {cap}.']),
+  },
+  'save-piece': {
+    yours: S(['tPiece'], ['Move the attacked {tPiece} to safety first.', 'Rescue the {tPiece} before anything else.', 'Get the {tPiece} out of danger first.', 'The attacked {tPiece} needed to move first.', 'First save the {tPiece}, then play on.']),
+    theirs: S(['tPiece'], ['They needed to move their {tPiece} to safety.', 'Their {tPiece} had to get out of danger first.', 'Saving the {tPiece} was their first job.', 'Their attacked {tPiece} needed to move.', 'They had to rescue the {tPiece} first.']),
+  },
+  'guard-piece': {
+    yours: S(['tPiece'], ['Guard the {tPiece} before you push on.', 'Add a defender to the {tPiece} first.', 'Cover the {tPiece} before anything else.', 'First protect the {tPiece}, then play on.', 'The {tPiece} needed one more guard first.']),
+    theirs: S(['tPiece'], ['They needed to guard their {tPiece} first.', 'Their {tPiece} needed one more defender.', 'Protecting the {tPiece} was their job.', 'They had to cover the {tPiece} before anything else.', 'Their {tPiece} wanted a guard first.']),
+  },
+  castle: {
+    yours: S([], ['Get the king castled before you attack.', 'Castle first, then start the play.', 'Tuck the king away before anything else.', 'King safety first: castle.', 'Castle the king, then bring the rest out.']),
+    theirs: S([], ['They needed to castle first.', 'Their king wanted to castle before anything else.', 'Castling was their first job.', 'They should have tucked the king away.', 'Their king needed the safety of castling.']),
+  },
+  'develop-threat': {
+    yours: S([], ['Develop with a threat first.', 'Bring a piece out with an attack on something.', 'Develop and threaten in one move.', 'A developing move that hits something comes first.', 'Get a piece out that also makes a threat.']),
+    theirs: S([], ['They had a developing move with a threat.', 'Their best was to develop and attack at once.', 'They could have brought a piece out with a threat.', 'A developing threat was their move.', 'They needed to develop with tempo.']),
+  },
+  develop: {
+    yours: S([], ['Bring out another piece first.', 'Develop a piece before anything else.', 'Get the pieces out first.', 'Finish your development first.', 'Another piece into play comes first.']),
+    theirs: S([], ['They needed to bring out another piece.', 'Their development came first.', 'They should have got a piece out.', 'Another piece of theirs needed to come out.', 'Their job was to finish developing.']),
+  },
+  'take-attacker': {
+    yours: S(['opPiece'], ['Take out the attacking {opPiece} first.', 'Remove the {opPiece} that does the damage.', 'Capture the attacker, the {opPiece}, before anything else.', 'Get rid of the attacking {opPiece} first.', 'The {opPiece} doing the attacking should go first.']),
+    theirs: S([], ['They needed to take out your attacker.', 'Removing your attacking piece was their job.', 'They had to deal with your attacker first.', 'Their best was to capture the attacker.', 'They should have removed the attacking piece.']),
+  },
+  'pawn-break': {
+    yours: S([], ['Strike at their pawns with a break first.', 'Open the position with a pawn break.', 'Hit their pawn chain with a pawn first.', 'A pawn break was the timely plan.', 'Challenge their pawns with a break.']),
+    theirs: S([], ['They had a timely pawn break.', 'Their pawn break was the plan.', 'They needed to strike with a pawn.', 'A break against your pawns was their move.', 'They should have challenged your pawns.']),
+  },
+  'push-passer': {
+    yours: S([], ['Push the passed pawn while its road is open.', 'Advance the free pawn first.', 'The passed pawn wants to move: push it.', 'Run with the passed pawn first.', 'A passed pawn should be pushed while it can.']),
+    theirs: S([], ['They needed to push their passed pawn.', 'Their free pawn wanted to run.', 'Advancing the passed pawn was their job.', 'Their passed pawn should have moved.', 'They let their passed pawn stand still.']),
+  },
+  'king-up': {
+    yours: S([], ['Bring the king toward the middle first.', 'In the ending, march the king forward.', 'Activate the king before anything else.', 'The king belongs nearer the centre now.', 'Walk the king into the game.']),
+    theirs: S([], ['Their king needed to come forward.', 'They had to activate their king.', 'Their king belonged nearer the centre.', 'They should have walked the king up.', 'Their king needed to join the ending.']),
+  },
+};
+
+/** THE THEIR-SEAT FORMS — their mistake, told to the student. Never a square
+ *  the student can now strike (that is the student's next move): their piece
+ *  by type, or the idea. A cause with no row here is silent on their seat. */
+export const THEIR_SEAT: Partial<Record<MistakeCauseKind, { lesson: SlotRecipe; consequence: SlotRecipe | null }>> = {
+  'allowed-mate': {
+    lesson: S([], ['Their king is boxed in, with checks it can\'t block coming.', 'Their move leaves their king with no room.', 'Their king has no escape square now.', 'Their king is short of air, and that decides before material.', 'Their move lets their king get trapped.']),
+    consequence: null,
+  },
+  'king-hunt': {
+    lesson: S([], ['Their king has lost its pawn cover.', 'Their move opens up their own king.', 'Their king\'s shield is gone.', 'Without its pawns, their king is a target.', 'Their king stands bare now.']),
+    consequence: null,
+  },
+  'took-guarded': {
+    lesson: S([], ['They took a piece that was guarded, so it wasn\'t free.', 'Their capture runs into a recapture.', 'They grabbed something you could take back.', 'Their capture forgot to count the recapture.', 'The piece they took was defended.']),
+    consequence: S(['what'], ['The trade costs them {what}.', 'They lose {what} in the exchange.', 'When it settles, they\'ve given up {what}.', 'Their grab costs {what}.', 'They end up losing {what}.']),
+  },
+  'eyed-guarded': {
+    lesson: S([], ['Their attack hits a piece of yours that is guarded enough.', 'They aimed at something you had defended.', 'Their threat wins nothing: your piece is covered.', 'They attacked a guarded piece.', 'Their move looks at a piece that is safe.']),
+    consequence: null,
+  },
+  'answered-by-check': {
+    lesson: S(['tPiece'], ['Their move leaves their {tPiece} open to a check that also hits it.', 'A check of yours can hit their {tPiece} at the same time.', 'Their {tPiece} can be hit by a check with a second threat.', 'They left their {tPiece} where a check also attacks it.', 'One check can attack their king and their {tPiece}.']),
+    consequence: S(['what'], ['That check can win {what} back.', 'Their grab can cost {what}.', 'The check takes back {what}.', 'It can end with them losing {what}.', 'A check nets {what} back.']),
+  },
+  'left-hanging': {
+    lesson: S(['tPiece'], ['Their {tPiece} was left with nothing guarding it.', 'Their {tPiece} stands unguarded.', 'They left their {tPiece} loose.', 'Nothing of theirs covers their {tPiece} now.', 'Their {tPiece} has no defender.']),
+    consequence: null,
+  },
+  'abandoned-defender': {
+    lesson: S(['tPiece'], ['Their move pulled the guard away from their {tPiece}.', 'Their {tPiece} lost its only defender.', 'The piece that guarded their {tPiece} walked away.', 'Their {tPiece} is unguarded now that its defender moved.', 'They moved the piece that held their {tPiece}.']),
+    consequence: null,
+  },
+  'abandoned-fork-square': {
+    lesson: S([], ['Their move left a fork square unguarded.', 'They stopped guarding a square where one jump hits two pieces.', 'A square that forks two of their pieces is open now.', 'Their move uncovered a knight fork square.', 'One of their fork squares lost its guard.']),
+    consequence: null,
+  },
+  'walks-into-fork': {
+    lesson: S([], ['Their pieces now stand where one move hits two of them.', 'Their move lines two pieces up for a fork.', 'Two of their pieces are a fork apart.', 'They put two pieces where one move attacks both.', 'Their move walks into a fork.']),
+    consequence: null,
+  },
+  'allowed-tactic': {
+    lesson: S(['motif'], ['Their move leaves room for {motif} on your side.', 'After their move, you have {motif}.', 'Their pieces now stand where {motif} works for you.', 'Their move sets up {motif} for you.', 'There is {motif} for you after that.']),
+    consequence: S(['what'], ['It can win {what}.', 'That tactic nets {what}.', 'It costs them {what}.', 'They can lose {what}.', 'There is {what} to be won.']),
+  },
+  'allowed-capture': {
+    lesson: S(['tPiece'], ['Their {tPiece} is short of defenders after that move.', 'Their move leaves their {tPiece} loose.', 'Their {tPiece} can be won after that.', 'They left their {tPiece} without enough guards.', 'Their {tPiece} is the weak point now.']),
+    consequence: S(['what'], ['There is {what} to be won.', 'It can cost them {what}.', 'They can lose {what}.', 'Their move gives away {what}.', 'That drops {what}.']),
+  },
+  'allowed-threat': {
+    lesson: S(['tPiece'], ['Their move leaves their {tPiece} open to an attack with tempo.', 'Their {tPiece} can be hit with gain of time.', 'They left their {tPiece} where it can be chased.', 'Their {tPiece} becomes a target with tempo.', 'Their {tPiece} can be attacked and must move.']),
+    consequence: null,
+  },
+  'ignored-threat': {
+    lesson: S(['tPiece', 'target', 'opPiece'], ['They left their {tPiece} on {target} under attack, and your {opPiece} takes it.', 'Their {tPiece} on {target} was attacked, and your {opPiece} wins it.', 'They ignored the threat: your {opPiece} takes their {tPiece} on {target}.', 'Their move left the {tPiece} on {target} for your {opPiece}.', 'The attack on their {tPiece} on {target} went unanswered, so your {opPiece} takes it.']),
+    consequence: null,
+  },
+  stalemate: {
+    lesson: S([], ['Their move leaves your king no move and no check: stalemate.', 'They stalemated your king.', 'Your king has no legal move, and it isn\'t check.', 'Their move ends the game in stalemate.', 'They boxed your king in without check.']),
+    consequence: S([], ['The game is drawn.', 'It\'s a draw on the spot.', 'Their win turns into a draw.', 'Half a point comes your way.', 'The game ends level.']),
+  },
+  'technique-broken': {
+    lesson: S(['n'], ['They broke the ending\'s rule: {n}.', 'Their move breaks the method: {n}.', 'The ending has a rule, {n}, and they left it.', 'They ignored the ending\'s rule: {n}.', 'Their move goes against the rule: {n}.']),
+    consequence: null,
+  },
+  'passer-handed': {
+    lesson: S([], ['Their move lets one of your pawns run free.', 'You have a passed pawn after their move.', 'Their move clears the road for a pawn of yours.', 'One of your pawns is passed now.', 'They let a pawn of yours loose.']),
+    consequence: S(['n'], ['It is {n} squares from queening.', 'Your free pawn has {n} squares to go.', 'A queen is {n} steps away.', 'It needs {n} moves to queen.', '{n} squares stand between it and a queen.']),
+  },
+  'compensation-lost': {
+    lesson: S(['down'], ['They gave {down} for an attack, then let it stop.', 'Their quiet move lets the attack fade, {down} down.', 'Down {down}, they stopped asking questions.', 'They invested {down} and then played slowly.', 'Their attack needed every move, and they paused.']),
+    consequence: S(['down'], ['Now they are just {down} down.', 'You get time to regroup, {down} up.', 'The pressure is gone, and so is their {down}.', 'They\'re simply {down} short now.', 'You can consolidate the extra {down}.']),
+  },
+  'traded-into-target': {
+    lesson: S([], ['Their trade leaves one of their pawns weak.', 'After the trade, a pawn of theirs has no friends.', 'Their swap leaves a lonely pawn behind.', 'The trade gives them a weak pawn.', 'Their pawn structure is worse after the trade.']),
+    consequence: null,
+  },
+  'colour-conceded': {
+    lesson: S(['colour'], ['Their {colour}-squared bishop is gone, so their {colour} squares are weak.', 'They traded off their {colour}-squared bishop and its squares with it.', 'Without their {colour}-squared bishop, the {colour} squares are yours.', 'Their last {colour}-squared bishop has left the board.', 'They gave up the bishop that held the {colour} squares.']),
+    consequence: null,
+  },
+  'tempo-wasted': {
+    lesson: S(['piece'], ['Their {piece} move forces nothing.', 'You can ignore their {piece} move.', 'Their {piece} moved without a threat.', 'Their {piece} move asks nothing of you.', 'The {piece} move gives you a free hand.']),
+    consequence: null,
+  },
+};
+
+/** The positional forms for their seat, by tag (no square named). */
+export const POSITIONAL_THEM: Partial<Record<Exclude<MisconceptionTagId, 'other'>, { lesson: SlotRecipe; consequence: SlotRecipe | null }>> = {
+  'weakened-king-safety': {
+    lesson: S([], ['Their king has less cover than before.', 'Their move weakens their own king.', 'Their king is more open now.', 'Their king lost some of its shelter.', 'They loosened the pawns around their king.']),
+    consequence: null,
+  },
+  'king-stuck-center': {
+    lesson: S([], ['Their king is still in the middle.', 'They left their king uncastled in the centre.', 'Their king hasn\'t castled yet.', 'Their king stands on the open middle.', 'Their king is stuck in the centre.']),
+    consequence: null,
+  },
+  'misplaced-piece': {
+    lesson: S(['tPiece'], ['Their {tPiece} has few squares there.', 'Their {tPiece} is out of play.', 'They put their {tPiece} where it does little.', 'Their {tPiece} sits idle.', 'Their {tPiece} reaches little from there.']),
+    consequence: null,
+  },
+  'tempo-handed': {
+    lesson: S([], ['Their move gives one of your pieces more room.', 'They freed one of your pieces.', 'Your pieces breathe more after their move.', 'Their move opens lines for your pieces.', 'One of your pieces is unboxed now.']),
+    consequence: null,
+  },
+  'passive-rook': {
+    lesson: S([], ['Their rook stays behind its pawns.', 'They left an open file to you.', 'Their rook misses the open file.', 'Their rook isn\'t on an open line.', 'Their rook does little where it stands.']),
+    consequence: null,
+  },
+  'passive-king-endgame': {
+    lesson: S([], ['Their king stays back in the ending.', 'Their king is far from the action.', 'They kept the king passive in the endgame.', 'Their king isn\'t walking toward the centre.', 'Their king sits back while the ending is decided.']),
+    consequence: null,
+  },
+};
+
+export function fillStem(stem: string, fills: Fills): string {
+  return stem.replace(/\{(\w+)\}/g, (_, k: string) => fills[k as FillKey] ?? `{${k}}`);
+}
+
+/** Said one slot: rotated on `key`, skipping a stem the previous turn said
+ *  (`avoid`), or null when a field it needs is missing. Returns the stem
+ *  used, so the next turn can avoid it. */
+export function renderMistakeSlot(r: SlotRecipe | null | undefined, fills: Fills, key: number, avoid: ReadonlySet<string> = new Set()): { text: string; stem: string } | null {
+  if (!r || !r.stems.length) return null;
+  if (r.needs.some((k) => !fills[k])) return null;
+  for (let i = 0; i < r.stems.length; i += 1) {
+    const stem = rotateStem(r.stems, key + i);
+    if (avoid.has(stem) && i < r.stems.length - 1) continue;
+    return { text: openSentence(fillStem(stem, fills)), stem };
+  }
+  return null;
+}
+
+/** THEIR MOVE, ONCE PLAYED (refinement 4): the consequence may name it in
+ *  words ("their king took back on f7") — it is past, never the student's
+ *  next move. Used with a loss (`what`). */
+export const THEIR_MOVE_CONSEQUENCE: SlotRecipe = S(['theirMove', 'what'], [
+  'Then {theirMove}, and you\'ve lost {what}.',
+  '{theirMove}: that costs {what}.',
+  'When {theirMove}, that was {what} lost.',
+  'After {theirMove}, you\'ve given up {what}.',
+  '{theirMove}, which costs {what}.',
+]);
+
+/** AN EMPTY CHECK (`emptyCheckAt`): what answered it, and that it won
+ *  nothing. `answer`: "block" or "king step". */
+export const EMPTY_CHECK_LESSON: SlotRecipe = S(['piece', 'answer'], [
+  'Your {piece} gave a check that a simple {answer} ends. Nothing was won.',
+  'A check met by a {answer} wins nothing: your {piece} spent a move.',
+  'Your {piece}\'s check is answered by a {answer}, and the move is gone.',
+  'Checks only help when they win something. A {answer} ends this one.',
+  'A {answer} answers the check, and your {piece} gained nothing.',
+]);
+
+/** THE GOOD DECISION (refinement 1): one line on why a found decision worked,
+ *  only while that skill is red or grey. No move named. */
+export type GoodDecision = 'only-move' | 'prophylaxis';
+export const GOOD_DECISION: Record<GoodDecision, SlotRecipe> = {
+  'only-move': S(['gives'], [
+    'Only one move held here, and you found it: the rest {gives}.',
+    'That was the only move. All the others {gives}.',
+    'One move kept it together, and the others {gives}.',
+    'You found the one move: all the others {gives}.',
+    'Nothing else worked here. The other moves {gives}.',
+  ]),
+  prophylaxis: S(['victim'], [
+    'You stopped their idea before it came: your {victim} stays safe.',
+    'Prevention first: their plan against your {victim} is off.',
+    'You saw their threat to your {victim} coming and took it away.',
+    'Stopping their move against your {victim} was the right call.',
+    'Their idea against your {victim} never gets started now.',
+  ]),
+};
+
+// ── THE STRUCTURE'S PLANS (`structureOf` → `planOf`) ───────────────────────
+/** One structural plan in players' words, rotated on the board. `whose` is
+ *  "your"/"their"; `names` false keeps the student's own move unnamed (the
+ *  square and the target only). `later`: said as a plan for later. */
+export function structurePlanWords(
+  p: { kind: 'chain' | 'minority' | 'expansion' | 'majority' | 'isolani' | 'square' | 'bad-bishop' | 'two-weaknesses' | 'regroup' | 'king-blocked' | 'passive-defence'; squares?: readonly string[]; key: { from: string; to: string; hits: string | null } | null; first: { from: string; to: string } | null; target: string | null; piece?: { type: string; square: string }; owns?: boolean },
+  whose: 'your' | 'their',
+  names: boolean,
+  key: number,
+  later = false,
+): string | null {
+  const Whose = whose === 'your' ? 'Your' : 'Their';
+  const theirs = whose === 'your' ? 'their' : 'your';
+  const pawnOf = (from: string): string => `${from[0]}-pawn`;
+  const lead = later ? `${Whose} plan for later` : `${Whose} plan`;
+  switch (p.kind) {
+    case 'chain': {
+      if (!p.key?.hits) return null;
+      const how = names ? p.key.to : `the ${pawnOf(p.key.from)}`;
+      return rotateStem([
+        `${lead}: strike at the base of ${theirs} pawn chain, ${how} hitting ${p.key.hits}.`,
+        `${lead} is to hit the chain at its base: ${how} against ${p.key.hits}.`,
+        `${lead}: the pawn on ${p.key.hits} holds ${theirs} chain up, so ${how} goes after it.`,
+      ], key);
+    }
+    case 'minority': {
+      if (!p.key?.hits) return null;
+      return rotateStem([
+        `${lead} is the minority attack: the b-pawn runs to ${p.key.to} at the pawn on ${p.key.hits}.`,
+        `${lead}: two pawns against three, the b-pawn to ${p.key.to} to break up ${p.key.hits}.`,
+      ], key);
+    }
+    case 'expansion': {
+      if (!p.key?.hits || !p.first) return null;
+      const brk = names ? p.key.to : `the ${pawnOf(p.key.from)}`;
+      // The pawn that gains the space is named by its file, never its square:
+      // the break and its target are the two squares the plan is about.
+      const gain = `the ${pawnOf(p.first.from)}`;
+      return rotateStem([
+        `${lead}: the break ${brk} at ${p.key.hits}, once ${gain} has taken queenside space.`,
+        `${lead} is the break at ${p.key.hits} with ${brk}, after ${gain} gains space.`,
+      ], key);
+    }
+    case 'majority': {
+      if (!p.key) return null;
+      const wing = p.key.from.charCodeAt(0) <= 99 ? 'queenside' : 'kingside';
+      return rotateStem([
+        `${lead}: push the ${wing} majority, the ${pawnOf(p.key.from)} first, to make a passed pawn.`,
+        `${lead} is a passed pawn from the ${wing} majority, starting with the ${pawnOf(p.key.from)}.`,
+      ], key);
+    }
+    case 'isolani': {
+      if (!p.target) return null;
+      return p.owns
+        ? rotateStem([`${lead}: use the open lines around the isolated pawn on ${p.target}, and keep pieces on.`, `${lead}: activity first, with the isolated pawn on ${p.target} backing the pieces.`], key)
+        : rotateStem([`${lead}: blockade the isolated pawn on ${p.target}, then trade pieces toward it.`, `${lead}: hold the square in front of the isolated pawn on ${p.target}, then win it.`], key);
+    }
+    case 'square': {
+      if (!p.target || !p.piece) return null;
+      return rotateStem([
+        `${lead}: the fight for ${p.target}. No pawn of ${theirs} can cover it, and ${whose} ${PIECE_WORD[p.piece.type] ?? 'piece'} on ${p.piece.square} wants it.`,
+        `${lead} is ${p.target}: ${whose} pieces cover it more, and the ${PIECE_WORD[p.piece.type] ?? 'piece'} on ${p.piece.square} can land there.`,
+      ], key);
+    }
+    case 'bad-bishop': {
+      if (!p.piece) return null;
+      return rotateStem([
+        `${Whose} bishop on ${p.piece.square} is bad: its own pawns are fixed on its colour. Trade it off.`,
+        `${Whose} bishop on ${p.piece.square} is stuck behind its own pawns. ${lead}: trade it, or free its colour.`,
+      ], key);
+    }
+    case 'two-weaknesses': {
+      const [a, b] = p.squares ?? [];
+      if (!a || !b) return null;
+      return rotateStem([
+        `${lead}: two weak pawns, on ${a} and ${b}. Press ${a} first, then switch to ${b}.`,
+        `${lead} is the second weakness: tie ${theirs} pieces to ${a}, then go after ${b}.`,
+      ], key);
+    }
+    case 'regroup': {
+      return rotateStem([
+        `${lead}: the centre is locked and no pawn break works yet. Improve the pieces first.`,
+        `${lead}: no break is ready, so regroup the pieces to better squares before opening lines.`,
+      ], key);
+    }
+    case 'king-blocked': {
+      if (!p.piece) return null;
+      const w = PIECE_WORD[p.piece.type] ?? 'piece';
+      return rotateStem([
+        `${lead}: move the ${w} off ${p.piece.square}, then castle. It is the one piece in the king's way.`,
+        `${Whose} own ${w} on ${p.piece.square} blocks castling. ${lead}: develop it, then castle.`,
+      ], key);
+    }
+    case 'passive-defence': {
+      return rotateStem([
+        `${lead}: defend. Keep every piece guarded and trade off the attackers.`,
+        `${lead} is to hold: no loose pieces, and swap the pieces that attack.`,
+      ], key);
+    }
+  }
+}
+const PIECE_WORD: Record<string, string> = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
+
+/** The masters' break as a plan: "Their plan in the master games: the break
+ *  …c5." `brk` is the move, or the pawn when the student's move is held. */
+export function mastersBreakPlanWords(mine: boolean, brk: string): string {
+  return `${mine ? 'Your' : 'Their'} plan in the master games: the break ${brk}.`;
+}
+
+// ── THE THREE THREAT COMPUTERS (rebuilt 2026-11-27): the discovered attack,
+// the answering move, your own threat. Each computer returns data; the words
+// are written here. `names`: the move may be named (a read the student asked
+// for, Review, a lesson); Learn passes false for a move of the student's that
+// is still to play, and the sentence says the idea with no move in it.
+const THREAT_PIECE: Readonly<Record<string, string>> = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
+
+/** A discovered attack that wins by force (`discoveredAttack`), from the
+ *  student's seat. `mine`: the student plays it. */
+export function discoveredAttackWords(
+  d: { san: string; uncovered: { square: string; piece: string }; target: { square: string; piece: string }; mate: boolean },
+  mine: boolean, names: boolean, key: number,
+): string {
+  const own = mine ? 'your' : 'their';
+  const foe = mine ? 'their' : 'your';
+  const opens = `${own} ${THREAT_PIECE[d.uncovered.piece]} on ${d.uncovered.square} at ${foe} ${THREAT_PIECE[d.target.piece]} on ${d.target.square}`;
+  const holds = d.mate ? 'every reply runs into mate' : mine ? 'every reply still loses them material' : 'every reply still loses you material';
+  if (!mine) {
+    return rotateStem([
+      `Watch for their discovered attack: ${d.san} would uncover ${opens}, and ${holds}.`,
+      `Their ${d.san} is a discovered attack. It uncovers ${opens}, and ${holds}.`,
+    ], key);
+  }
+  return names
+    ? rotateStem([
+      `${d.san} is a discovered attack. It uncovers ${opens}, and ${holds}.`,
+      `A discovered attack is here: ${d.san} opens ${opens}, and ${holds}.`,
+    ], key)
+    : rotateStem([
+      `A discovered attack is here. One move opens ${opens}, and ${holds}.`,
+      `Look for the discovered attack: one move opens ${opens}, and ${holds}.`,
+    ], key);
+}
+
+/** The one answer to a threat (`answeringMove`), from the student's seat.
+ *  `mine`: the student must answer it. */
+export function answeringMoveWords(
+  a: { san: string; target: { square: string; piece: string }; failed: number },
+  mine: boolean, names: boolean, key: number,
+): string {
+  const piece = `${mine ? 'your' : 'their'} ${THREAT_PIECE[a.target.piece]} on ${a.target.square}`;
+  const others = a.failed === 1 ? 'The other natural answer loses it.' : `The other ${countWord(a.failed)} natural answers all lose it.`;
+  return names
+    ? rotateStem([`Only ${a.san} saves ${piece}. ${others}`, `${a.san} is the one answer for ${piece}. ${others}`], key)
+    : rotateStem([`Only one move saves ${piece}. ${others}`, `${openSentence(piece)} has one answer. ${others}`], key);
+}
+
+/** What the student's move now threatens (`ownThreat`), with the move that
+ *  carries it out. */
+export function ownThreatWords(
+  o: { carry: { san: string }; won: { square: string; piece: string } | null; mate: boolean },
+  names: boolean, key: number,
+): string {
+  if (o.mate) {
+    return names
+      ? rotateStem([`Your move now threatens mate with ${o.carry.san}.`, `Your move sets up ${o.carry.san}, and that is mate.`], key)
+      : rotateStem(['Your move now threatens mate in one.', 'Your move sets up a mate in one.'], key);
+  }
+  const won = o.won ? `their ${THREAT_PIECE[o.won.piece]} on ${o.won.square}` : 'material';
+  // The carrying move takes the piece it wins: the capture is said once, in
+  // piece words — "Nxf2, winning their queen on f2" says it twice (SAY A
+  // CAPTURE ONCE, `captureSaidOnce.gate`).
+  if (o.won && o.carry.san.includes('x') && o.carry.san.replace(/[+#]$/, '').replace(/=[QRBN]$/, '').endsWith(o.won.square)) {
+    return names
+      ? rotateStem([`Your move now threatens ${o.carry.san}, and ${won} falls.`, `Your move sets up ${o.carry.san}, and ${won} is lost.`], key)
+      : rotateStem([`Your move now threatens to take ${won}.`, `Your move sets up a capture of ${won}.`], key);
+  }
+  return names
+    ? rotateStem([`Your move now threatens ${o.carry.san}, winning ${won}.`, `Your move sets up ${o.carry.san}, and that wins ${won}.`], key)
+    : rotateStem([`Your move now threatens to win ${won}.`, `Your move sets up a win of ${won}.`], key);
+}
+
+/** THE PASS THREAT (`passThreat`): what they had if the student had passed,
+ *  and that the move played stopped it. Past tense — Review's register; the
+ *  piece words and the square come from the computer, never the prose. */
+export function renderPassThreat(t: { kind: 'mate' | 'wins'; attacker: string; victim: string | null; square: string; stem: number }): string {
+  return t.kind === 'mate'
+    ? rotateStem([
+      `If you had passed, their ${t.attacker} to ${t.square} would have been mate. Your move stopped it.`,
+      `Pass there and their ${t.attacker} mates on ${t.square}. Your move took that away.`,
+    ], t.stem)
+    : rotateStem([
+      `If you had passed, their ${t.attacker} would have taken your ${t.victim} on ${t.square}. Your move stopped it.`,
+      `Pass there and their ${t.attacker} takes your ${t.victim} on ${t.square}. Your move answered it.`,
+    ], t.stem);
 }

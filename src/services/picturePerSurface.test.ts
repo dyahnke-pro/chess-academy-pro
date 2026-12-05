@@ -40,7 +40,7 @@ const fan: AnalysisLine[] = READS.map(([evaluation, moves], k) => ({ rank: k + 1
 const afterBf7: AnalysisLine[] = [{ rank: 1, depth: 16, evaluation: 279, mate: null, moves: fan[0].moves.slice(1) }];
 const reads = { before: fan, after: afterBf7, passBefore: [], passAfter: [] };
 
-const lessonInput = (r: MoveThoughtInput['reads']): MoveThoughtInput => ({
+const lessonInput = (r: MoveThoughtInput['reads']): MoveThoughtInput => ({ unpricedCredit: 'refused', soundPlies: new Set<number>(),
   ...thoughtSettings(writerFor('lesson')), plainThreatsSeen: false, tense: 'now', phrases: null,
   fenBefore: FEN, san: 'Bf7', moverIsStudent: true, prev: NO_PREV_CAPTURE, line: null, theirLast: null, history: [], reads: r, costCp: 0,
 });
@@ -74,7 +74,7 @@ describe('the picture reaches every surface through the one fact set', { timeout
 
   it('Learn: the student\'s move hands the picture to the door on the thought lane', () => {
     const fenNow = (() => { const b = new Chess(FEN); b.move('Bf7'); b.move('f4'); return b.fen(); })();
-    const out = learnThoughtTurn({ studentMove: { fenBefore: FEN, san: 'Bf7', history: [], prev: NO_PREV_CAPTURE, theirLast: null, reads, costCp: 0 }, reply: null, fenNow, student: 'w', story: createStoryStore('t') });
+    const out = learnThoughtTurn({ soundPlies: new Set<number>(), studentMove: { fenBefore: FEN, san: 'Bf7', history: [], prev: NO_PREV_CAPTURE, theirLast: null, reads, costCp: 0 }, reply: null, fenNow, student: 'w', story: createStoryStore('t') });
     const v = out.find((f) => f.computer === 'pictureVerdict');
     expect(v?.lane).toBe('thought');
     // The plan names the student's move: the door holds it unless asked.
@@ -97,7 +97,7 @@ describe('the picture reaches every surface through the one fact set', { timeout
       b.move({ from: l.moves[0].slice(0, 2), to: l.moves[0].slice(2, 4) });
       byFen.set(b.fen(), [{ rank: 1, depth: 16, evaluation: l.evaluation, mate: null, moves: l.moves.slice(1) }]);
     }
-    const set = await boardReadFacts({ fen: FEN, studentColor: 'w', rating: 1800, before: fan.slice(0, 3), read: async (f) => byFen.get(f) ?? null,
+    const set = await boardReadFacts({ stage: 'full', fen: FEN, studentColor: 'w', rating: 1800, before: fan.slice(0, 3), read: async (f) => byFen.get(f) ?? null,
       withhold: false, tense: 'now', history: [], theory: false, readTempting: true, engineFutures: false, studentNeedContext: null, story: null });
     const pics = set.facts.filter((f) => f.computer === 'pictureVerdict' || f.computer === 'picturePlan');
     expect(pics.map((f) => f.computer).sort()).toEqual(['picturePlan', 'pictureVerdict']);
@@ -113,7 +113,7 @@ describe('the picture reaches every surface through the one fact set', { timeout
       b.move({ from: l.moves[0].slice(0, 2), to: l.moves[0].slice(2, 4) });
       byFen.set(b.fen(), [{ rank: 1, depth: 16, evaluation: l.evaluation, mate: null, moves: l.moves.slice(1) }]);
     }
-    const input = { fen: FEN, studentColor: 'w' as const, rating: 1800, before: fan.slice(0, 3), read: async (f: string) => byFen.get(f) ?? null,
+    const input = { stage: 'full' as const, fen: FEN, studentColor: 'w' as const, rating: 1800, before: fan.slice(0, 3), read: async (f: string) => byFen.get(f) ?? null,
       withhold: false, tense: 'now' as const, history: [], theory: false, readTempting: true, engineFutures: false, studentNeedContext: null };
     const fresh = await boardReadFacts({ ...input, story: null });
     const pics = fresh.facts.filter((f) => f.computer === 'pictureVerdict' || f.computer === 'picturePlan');
@@ -130,7 +130,7 @@ describe('the picture reaches every surface through the one fact set', { timeout
   });
 
   it('NEGATIVE: a puzzle still being solved never hears the verdict (it names the tries)', async () => {
-    const set = await boardReadFacts({ fen: FEN, studentColor: 'w', rating: 1800, before: fan.slice(0, 3), read: async () => null,
+    const set = await boardReadFacts({ stage: 'full', fen: FEN, studentColor: 'w', rating: 1800, before: fan.slice(0, 3), read: async () => null,
       withhold: true, tense: 'now', history: [], theory: false, readTempting: true, engineFutures: false, studentNeedContext: null, story: null });
     expect(set.facts.some((f) => f.computer === 'pictureVerdict' || f.computer === 'picturePlan')).toBe(false);
   });

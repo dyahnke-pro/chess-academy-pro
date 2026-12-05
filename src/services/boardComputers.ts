@@ -77,7 +77,8 @@ import { costStakes } from './factStakes';
 import { pawnBreak } from './pawnBreak';
 import { oppositeBishops } from './oppositeBishops';
 import { planSteps, planStepsText, planStepsKey, planStepsHeld } from './planSteps';
-import { planOfTheBoard } from './planOfTheBoard';
+import { planOf } from './planOf';
+import { masterMovesCachedSync } from './masterPlayLookup';
 import { compensation } from './compensation';
 import { openingTheoryFacts } from './openingTheory';
 import { moveStops } from './moveStops';
@@ -112,6 +113,10 @@ import { harmlessWeakPawns } from './harmlessWeakPawns';
 import { wingWithoutPieces } from './wingWithoutPieces';
 import type { EngineLine } from './engineLineRead';
 import { urgentStrike } from './urgentStrike';
+import { discoveredAttacks } from './discoveredAttack';
+import { answeringMove } from './answeringMove';
+import { ownThreat } from './ownThreat';
+import { discoveredAttackWords, answeringMoveWords, ownThreatWords } from './teachingSentence';
 import { misplacedQueen } from './misplacedQueen';
 import { theirWorstPiece } from './theirWorstPiece';
 import { kingInOpen } from './kingInOpen';
@@ -132,6 +137,8 @@ import { pieceTempo } from './pieceTempo';
 import { kingBoxMove } from './kingBox';
 import { matingNet } from './matingNet';
 import { lineEndReads } from './lineEnds';
+import { checkCensus, attackLeader, defenderArrival } from './attackReads';
+import { deflectionOn } from './deflection';
 import { frozenTarget } from './frozenTarget';
 import { pictureLedger, pictureCounterplay, pictureTarget, ledgerKey, ledgerText, ledgerSquares, counterplayText, targetText, moveAnswersTarget, planTargetText, moveWorksOnPlan } from './pictureLedger';
 import { centreDuo } from './centreDuo';
@@ -145,6 +152,7 @@ import { threatPurpose } from './threatPurpose';
 import { temptingCaptureRead, attackerDefenderCount, countSaid, royalDefenderTarget, rookOnSeventh, badEnemyBishop } from './reviewTeachingPoints';
 import { nameEndgamePhase } from './reviewMoveTeaching';
 import { passedPawnPush, findTrappedPiece } from './reviewTeachingPoints';
+import { passThreat, passThreatSentence } from './passThreat';
 import { enemyKingStuckInCenter, sacrificeCompensation, describeSacBreaksKingShield } from './reviewSacrifice';
 import { findMinorityAttack, findColorComplexWeakness, findXrays, findKnightReroute, findRookLift, findFianchetto, findBlockades } from './positionReadingService';
 import { planRaceClause, planRaceProof, pawnSquareTaken, pawnSquareRaceProof } from './planRace';
@@ -257,7 +265,7 @@ import { correctionAgainstHeard } from './heardCorrection';
 
 import { settledExchange } from './exchangeLedger';
 import { inFluxAfter } from './boardState';
-import { MISTAKE_CP } from './engineConstants';
+import { MISTAKE_CP, creditableCost, type UnpricedCredit } from './engineConstants';
 
 import { detectTactics, tacticDescription } from './tacticsDetector';
 import { verifyForkOnBoard } from './tacticVerification';
@@ -310,13 +318,13 @@ import { countWarning } from './countMethod';
 import { oppositeWingsRace } from './planRace';
 // THE ONE FACT SET'S READS (the basket, 2026-11-19).
 import { moveIdeaFact, moveLead, moveGerund, moveSeat, closeSentence, placedAs, castlePrepClaim, linePlays, followPvOf, orderMatters, horizonSaid, replyAnswers, boardTeacherThought, deepThought, FACT_SET_SURFACES, JOB_WEIGHT, STOCK_PHRASE, onlyMove, type MoveWords, type FactSetMultiKind } from './thoughtReads';
-import { renderMustDefend, renderMustDefendHit, renderNewThreat, renderLineEnd } from './teachingSentence';
+import { renderMustDefend, renderMustDefendHit, renderNewThreat, renderLineEnd, renderDeflection } from './teachingSentence';
 import type { PhraseMemory } from '../utils/phraseMemory';
 import { sayIdea } from '../utils/phraseMemory';
 import type { FollowLines } from './exchangeLedger';
 import type { IntentReads } from './moveIntent';
 import { moveIntent, intentRule } from './moveIntent';
-import { moveAspects, evalReading, signedBand } from './reviewMoveBriefing';
+import { moveAspects, evalReadingEvidence, signedBand } from './reviewMoveBriefing';
 import { moveJob, isBareJob, MINE } from './bookMoveWhy';
 import { BOOK_JOB_IDEA, FUNDAMENTAL_IDEA } from './ideaKind';
 import { computeMoveFundamentals } from './moveFundamentals';
@@ -527,7 +535,7 @@ export interface BoardContexts {
   /** How a mating sacrifice works (`explainMatingSacMechanism`). */
   sacMechanism: { sans: readonly string[]; sacIdx: number };
   /** The sacrifice that breaks the king's shield (`describeSacBreaksKingShield`). */
-  sacKingShield: { fenBefore: string; san: string };
+  sacKingShield: { fenBefore: string; san: string; student: Color };
   /** The board's structure state (`describeStructure`): files, outposts, pawns. */
   structureState: { fen: string };
   /** Who's better and why at the turn of the game (`phaseVerdictLine`). */
@@ -698,6 +706,10 @@ export interface BoardContexts {
   /** What the student must defend now — the null-move probe's read, said
    *  here (`looseSpells`: the spells of their loose pieces this game). */
   mustDefend: { fen: string; student: Color; read: MustDefend; studentToMove: boolean; studentCp: number; looseSpells: LooseSpells | null };
+  /** What they had if the student had passed on the board the move was played
+   *  from (the null-move probe and their mate in one), and that the move
+   *  answered it (`passThreat`). Review's reason for a good defensive move. */
+  passThreat: { fenBefore: string; san: string; student: Color };
   /** The habit to run on this board, present tense (`ply` rotates its stems,
    *  `said` its say-once ledger). */
   liveMethod: { fen: string; signals: LiveMethodSignals; ply: number; said: ReadonlySet<string> | undefined };
@@ -992,7 +1004,7 @@ export interface BoardContexts {
   openingNamed: { det: { name: string } | null; history: readonly string[]; spokenName: string | null; student: Color; transposed: boolean; fen: string };
   /** `student` REQUIRED: "what you get for it" is the student's payoff only; the opponent's sac is "what they get". */
   sacPayoff: { fenAfter: string; mover: Color; student: Color; moverPovEvalCp: number | null; moverPovBeforeCp: number | null; kingCentreTaught: boolean };
-  sacShield: { fenBefore: string; san: string };
+  sacShield: { fenBefore: string; san: string; student: Color };
   takeStock: { fenBefore: string; san: string; fen: string; student: Color; studentPovCp: number | null };
   kingHuntCue: { fen: string; student: Color };
   opponentTarget: { fenBefore: string; san: string; student: Color };
@@ -1002,7 +1014,13 @@ export interface BoardContexts {
    *  the bundle Review and the lessons also read). `faultCp` is the graded
    *  cost a lane may name as a fault (0 when the grader does not call it one);
    *  `reply` their answer when it is already on the board. */
-  recapture: { fenBefore: string; san: string; theirLast: string | null; reply: string | null; faultCp: number; namesStudentMoves: boolean };
+  recapture: { fenBefore: string; san: string; theirLast: string | null; reply: string | null; faultCp: number; namesStudentMoves: boolean;
+    /** REQUIRED: the move's RAW cost (null unpriced) — the praise rule
+     *  (`creditableCost`): a recapture that cost something is never credited,
+     *  whatever the grader's fault call (Rxg2 at 217 cp, still winning). */
+    costCp: number | null;
+    /** REQUIRED: what an unpriced move is to the praise rule (the surface's). */
+    unpricedCredit: UnpricedCredit };
   /** The engine's move the student played, and the mate its line forces. */
   mateLine: { fenBefore: string; san: string; bestSan: string | null; lineUci: readonly string[]; reply: string | null };
   /** The engine's move the student played, and the material its line wins
@@ -1023,7 +1041,7 @@ export interface BoardContexts {
   /** Was the trade a good deal (`prior`: their move before, for the trade ledger). */
   tradeDeal: { fenBefore: string; san: string; reply: string | null; faultCp: number; values: readonly PieceValue[] | undefined; prior: LastMove | null; namesStudentMoves: boolean; ply: number };
   /** Pieces brought to their king, on a move that did not cost a pawn. */
-  kingAttack: { fenBefore: string; san: string; reply: string | null; cpLoss: number | null; namesStudentMoves: boolean; linesAfter: ReadonlyArray<readonly string[]> };
+  kingAttack: { fenBefore: string; san: string; reply: string | null; cpLoss: number | null; namesStudentMoves: boolean; linesAfter: ReadonlyArray<readonly string[]>; unpricedCredit: UnpricedCredit };
   /** A rule broken for a reason, on a move the engine agrees with (`history`: the moves before it). */
   ruleException: { fenBefore: string; san: string; history: readonly string[]; reply: string | null; bothCp: boolean; cpLoss: number | null };
   /** Their threat the engine's move rightly ignored (`theirFenBefore`: the board before their move). */
@@ -1127,7 +1145,9 @@ export interface BoardContexts {
   passerPush: { fen: string; student: Color; pushed: string | null };
   minority: { fen: string; student: Color };
   colourComplex: { fen: string; student: Color };
-  raceOfPlans: { fen: string; student: Color };
+  /** REQUIRED `register`: 'review' about a finished game, 'live' on a board
+   *  still in play (the race said in the present). */
+  raceOfPlans: { fen: string; student: Color; register: 'review' | 'live' };
   /** WHAT THEIR MOVE COST THEM (`theirCost`): their move `san` on
    *  `fenBefore` opened a hole a knight of the student's reaches, shut in a
    *  bishop, or gave up castling — the student's to use. The key starts with
@@ -1148,8 +1168,8 @@ export interface BoardContexts {
    *  twice in the moves so far (`history`, from the start), with the plan
    *  against it; `sound`: the plies the grader called sound (never a habit's
    *  evidence), empty where no grades are in hand. One fact per habit. */
-  theirHabit: { history: readonly string[]; student: Color; sound: ReadonlySet<number> };
-  yourHabit: { history: readonly string[]; student: Color; sound: ReadonlySet<number> };
+  theirHabit: { history: readonly string[]; student: Color; sound: ReadonlySet<number> | null };
+  yourHabit: { history: readonly string[]; student: Color; sound: ReadonlySet<number> | null };
   /** A KNOWN ATTACKING STRUCTURE (`knownAttack`) on `fen` for the student, by
    *  its conditions; `studentCp`: the student's score, or null. */
   knownAttack: { fen: string; student: Color; studentCp: number | null };
@@ -1168,7 +1188,14 @@ export interface BoardContexts {
   bluff: { fenBefore: string; san: string; reply: string | null; student: Color };
   /** WHAT SEPARATES TWO GOOD MOVES (`contrast`): the student's sound `san`
    *  and the engine's `bestSan` on `fenBefore`, and what one leaves undefended. */
-  contrast: { fenBefore: string; san: string; bestSan: string; student: Color };
+  contrast: { fenBefore: string; san: string; bestSan: string; student: Color;
+    /** REQUIRED: the played move's cost, null unpriced. "Your move keeps …
+     *  defended" credits the move: the one praise rule (`creditableCost`) —
+     *  on a costly or unpriced move only the "leaves it with no guard" side is
+     *  said (learn-mistakes-only bug 3: …f5 at 174 cp was credited). */
+    costCp: number | null;
+    /** REQUIRED: what an unpriced move is to the praise rule (the surface's). */
+    unpricedCredit: UnpricedCredit };
   /** The rule a clean move kept. `taught` is the surface's say-once ledger of
    *  rules: full the first time, a stem after. */
   /** The new threat a move made (`mover` moved, `fenBefore` → `fenAfter`).
@@ -1281,7 +1308,7 @@ export interface BoardContexts {
   tradeOffer: { fenBefore: string; san: string; student: Color; costCp: number | null; afterCp: number | null };
   /** A rook trade for an open file: the challenge, or the trade that hands
    *  the file over. `line`: the engine's line after the move (uci). */
-  fileTrade: { fenBefore: string; san: string; student: Color; costCp: number | null; line: readonly string[] | null };
+  fileTrade: { fenBefore: string; san: string; student: Color; costCp: number | null; line: readonly string[] | null; unpricedCredit: UnpricedCredit };
   /** The trade into a won king-and-pawn ending, along the engine's line after
    *  the move (`after`, the opponent to move). */
   pawnEndingTrade: { fenBefore: string; san: string; student: Color; costCp: number | null; after: AnalysisLine | null };
@@ -1331,6 +1358,15 @@ export interface BoardContexts {
    *  engine's top lines on `fen` (White's view, UCI), best first or not. The
    *  strike that has to come now, before their reply closes it. */
   urgentStrike: { fen: string; lines: readonly EngineLine[]; student: Color };
+  /** THE THREE THREAT COMPUTERS (rebuilt 2026-11-27). `namesMoves`: a move of
+   *  the student's still to play may be named (Review, a lesson, chat, a read
+   *  the student asked for); Learn passes false and the words name no move.
+   *  The discovered attack that wins by force, both seats, on `fen`. */
+  discoveredAttack: { fen: string; student: Color; namesMoves: boolean };
+  /** The one move that holds against the threat the side to move faces. */
+  answeringMove: { fen: string; student: Color; namesMoves: boolean };
+  /** What `san`, played on `fenBefore`, now threatens, with its carrying move. */
+  ownThreat: { fenBefore: string; san: string; student: Color; namesMoves: boolean };
   /** A queen doing little, and the square the engine's line gives it. */
   misplacedQueen: { fen: string; lines: readonly EngineLine[]; student: Color };
   /** The other side's worst piece, staying out of the game in the engine's
@@ -1391,6 +1427,16 @@ export interface BoardContexts {
   /** A king with no square to go to, every flight covered, and a mate in one
    *  there (made or threatened) — whatever pieces draw the net. */
   matingNet: { fen: string; student: Color };
+  /** THE ATTACK QUESTIONS (`attackReads`): every check leaving the king one
+   *  square; which piece leads the attack and which follows; the defender
+   *  too far to arrive before the mate. */
+  checkCensus: { fen: string; lines: readonly EngineLine[] | null; student: Color };
+  attackLeader: { fen: string; lines: readonly EngineLine[]; student: Color; namesMoves: boolean };
+  defenderArrival: { fen: string; lines: readonly EngineLine[]; student: Color };
+  /** THE DEFLECTION, read on the board (`deflection.ts`): a forcing move
+   *  whose recapture pulls a guard off its square, proven against every
+   *  answer. Both seats: the side to move's, the other's handed the move. */
+  deflection: { fen: string; student: Color; namesMoves: boolean };
   /** A weak pawn that cannot move, no pawn able to come to its aid, and more
    *  pieces able to reach it than to guard it within two moves. */
   frozenTarget: { fen: string; student: Color };
@@ -1987,10 +2033,10 @@ export const BOARD_COMPUTERS = {
     surfaces: { ...reviewFacetSurfaces(), weaknesses: WEAK_SAC_TOLD },
   },
   sacKingShield: {
-    read: ({ fenBefore, san }, fact) => safe(() => {
-      const shield = describeSacBreaksKingShield(fenBefore, san);
+    read: ({ fenBefore, san, student }, fact) => safe(() => {
+      const shield = describeSacBreaksKingShield(fenBefore, san, student);
       if (!shield) return null;
-      return fact({ key: `shield:${san}`, claims: [`shield:${san}`], text: `${shield}.`, proof: NO_PROOF.description, squares: [], stakes: null, seat: 'student', namesStudentMove: false, thread: LOCAL_THREAD, fen: fenBefore });
+      return fact({ key: `shield:${san}`, claims: [`shield:${san}`], text: `${shield}.`, proof: NO_PROOF.description, squares: [], stakes: null, seat: sideToMove(fenBefore) === student ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: fenBefore });
     }),
     computer: 'describeSacBreaksKingShield',
     kind: 'sac-why',
@@ -3235,6 +3281,37 @@ export const BOARD_COMPUTERS = {
     phase: ANY,
     surfaces: LIVE_READ,
   },
+  passThreat: {
+    read: ({ fenBefore, san, student }, fact) => safe(() => {
+      const t = passThreat(fenBefore, san, student);
+      if (!t) return null;
+      const text = passThreatSentence(t);
+      if (!text) return null;
+      return fact({ key: `pass-threat:${fenBefore.split(' ')[0]}:${t.san}`, claims: [`pass-threat:${t.square}`], text,
+        // The proof is their move on the pass board, marked where it lands.
+        proof: NO_PROOF.description, squares: [t.square],
+        stakes: { points: t.kind === 'mate' ? 100 : 3, plies: 1 },
+        seat: 'student', namesStudentMove: true, thread: LOCAL_THREAD, fen: fenBefore });
+    }),
+    computer: 'computeMustDefend',
+    kind: 'threat',
+    phase: ANY,
+    surfaces: {
+      review: REVIEW,
+      // ONE COACH, UNLOCKED: the move's own facts carry it on every surface
+      // that reads a move; the decider says whether it speaks (Learn on a
+      // correction or a decision, Play only when the student taps).
+      learn: { wired: 'services/moveThoughtFacts.ts' },
+      lesson: { not: 'a lesson\'s line is a model line: the threat it answers is the lesson beat\'s own' },
+      play: PLAY_READ,
+      chat: CHAT_VIA_THOUGHT,
+      tactics: TACTICS_READ,
+      // BOTH WAYS: the record poses the same skill off this read — the
+      // threat the student had to answer (`missed-opponents-threat`), once.
+      weaknesses: { wired: 'services/moveInsight.ts' },
+      think: { not: 'a step board has no move played yet to have answered it' },
+    },
+  },
   liveMethod: {
     // The key carries the habit (`liveMethodKey`): a habit is said once a game,
     // under its kind (`HABIT_KIND`), and its stems rotate.
@@ -3815,17 +3892,25 @@ export const BOARD_COMPUTERS = {
     // Re1-e3-b3", "b4 then b5 to dislodge the c6 knight", "build the gun on
     // the d-file"), never a state ("their rook is well placed"): the one plan
     // the board's best line starts, both seats.
+    // THE PLAN COMPUTER (`planOf`): the line's plan, the structure's and the
+    // masters', ranked by evidence — only the best-supported said, and a
+    // plan for later once the best line plays it.
     read: ({ fen, lines, student, namesMoves }, fact) => safe(() => {
-      const p = planOfTheBoard({ fen, lines, student, namesMoves });
-      if (!p) return null;
+      const out = planOf({ fen, lines, student, namesMoves, movesAt: masterMovesCachedSync });
+      const said = [...out.mover, ...(out.later ? [out.later] : [])];
+      if (!said.length) return null;
       const mover: Color = fen.split(' ')[1] === 'b' ? 'b' : 'w';
       const mine = mover === student;
-      const key = `plan-of-board:${mover}:${p.kind}:${p.target ?? p.squares[0] ?? ''}`;
       const proof = legalLineProof(fen, lines[0]?.moves ?? [], lineSeatAt(fen, student)) ?? NO_PROOF.description;
-      // The step that led to the plan is one claim with its own computer's
-      // fact (their break the best move takes away is `breakStopped`'s).
-      return fact({ key, claims: [key, ...(p.why?.claims ?? []), ...p.claims], text: p.text, proof, squares: p.squares, stakes: null,
-        seat: mine ? 'student' : 'opponent', namesStudentMove: mine && namesMoves, thread: LOCAL_THREAD, fen });
+      return said.map((c) => {
+        const p = c.board;
+        const key = p ? `plan-of-board:${mover}:${p.kind}:${p.target ?? p.squares[0] ?? ''}` : c.claim;
+        // The step that led to the plan is one claim with its own computer's
+        // fact (their break the best move takes away is `breakStopped`'s).
+        const claims = p ? [key, ...(p.why?.claims ?? []), ...p.claims] : [key];
+        return fact({ key, claims, text: c.text, proof, squares: c.squares, stakes: null,
+          seat: mine ? 'student' : 'opponent', namesStudentMove: mine && namesMoves, thread: LOCAL_THREAD, fen });
+      });
     }),
     computer: 'planOfTheBoard',
     kind: 'plan-steps',
@@ -4832,12 +4917,12 @@ export const BOARD_COMPUTERS = {
     surfaces: { ...walkSurfaces(), weaknesses: WEAK_SAC_TOLD },
   },
   sacShield: {
-    read: ({ fenBefore, san }, fact) => safe(() => {
-      const clause = describeSacBreaksKingShield(fenBefore, san);
+    read: ({ fenBefore, san, student }, fact) => safe(() => {
+      const clause = describeSacBreaksKingShield(fenBefore, san, student);
       if (!clause) return null;
       const withCheck = /\+$/.test(san) ? ', and it lands with check' : '';
       return fact({ key: `sac-shield:${fenBefore.split(' ')[0]}:${san}`, claims: [`sac-shield:${san}`], text: `${clause}${withCheck}.`, proof: NO_PROOF.description, squares: [], stakes: null,
-        seat: 'student', namesStudentMove: false, thread: LOCAL_THREAD, fen: fenBefore });
+        seat: sideToMove(fenBefore) === student ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: fenBefore });
     }),
     computer: 'describeSacBreaksKingShield',
     kind: 'sac',
@@ -4925,11 +5010,11 @@ export const BOARD_COMPUTERS = {
   recapture: {
     // WHICH PIECE TAKES BACK, AND WHY — on a recapture the grader does not call
     // a fault. A faulty recapture is the one error computer's.
-    read: ({ fenBefore, san, theirLast, reply, faultCp, namesStudentMoves }, fact) => safe(() => {
+    read: ({ fenBefore, san, theirLast, reply, faultCp, namesStudentMoves, costCp, unpricedCredit }, fact) => safe(() => {
       const tookOn = theirLast ? /x([a-h][1-8])/.exec(theirLast)?.[1] ?? null : null;
       const to = moveTo(fenBefore, san);
       if (faultCp !== 0 || !tookOn || to !== tookOn || !san.includes('x')) return null;
-      const rc = recaptureChoice(fenBefore, san, reply, namesStudentMoves);
+      const rc = recaptureChoice(fenBefore, san, reply, namesStudentMoves, costCp, unpricedCredit);
       if (!rc) return null;
       const proof = squaresProof(rc, [to]);
       if (!proof) return null;
@@ -5033,7 +5118,8 @@ export const BOARD_COMPUTERS = {
     // THE BLUNDER CHECK, earned only by what the board did — with its stake
     // and its square: what they took is what rode on it (Learn audit 2026-10-14).
     read: ({ fenBefore, san, reply, faultCp, again, ply }, fact) => safe(() => {
-      const bc = blunderCheck(fenBefore, san, reply, faultCp, again);
+      const student = sideToMove(fenBefore);
+      const bc = blunderCheck(fenBefore, san, reply, faultCp, again, student);
       if (!bc) return null;
       let lost: { square: string; piece: string } | null = null;
       try {
@@ -5139,9 +5225,11 @@ export const BOARD_COMPUTERS = {
     // BRINGING PIECES TO THEIR KING — not on a move that cost a pawn; that
     // move's lesson is the cost. "…heads for their king — Qg3 next" names the
     // student's next move: drawn as the move to play (`marks.play`).
-    read: ({ fenBefore, san, reply, cpLoss, namesStudentMoves, linesAfter }, fact) => safe(() => {
-      if (cpLoss === null || cpLoss >= 100) return null;
-      const ka = kingAttack(fenBefore, san, false, namesStudentMoves, linesAfter);
+    read: ({ fenBefore, san, reply, cpLoss, namesStudentMoves, linesAfter, unpricedCredit }, fact) => safe(() => {
+      // The line credits the move: the one praise rule (`creditableCost`).
+      if (!creditableCost(cpLoss, unpricedCredit)) return null;
+      // Every caller reads the student's own move: the mover is the student.
+      const ka = kingAttack(fenBefore, san, false, namesStudentMoves, linesAfter, sideToMove(fenBefore));
       if (!ka) return null;
       const next = ka.next ? { from: ka.next.uci.slice(0, 2), to: ka.next.uci.slice(2, 4) } : null;
       return fact({ key: `${ka.kind}|${ka.next?.uci ?? '-'}`,
@@ -5969,8 +6057,8 @@ export const BOARD_COMPUTERS = {
     },
   },
   raceOfPlans: {
-    read: ({ fen, student }, fact) => safe(() => {
-      const race = planRaceClause(fen, student, 'review');
+    read: ({ fen, student, register }, fact) => safe(() => {
+      const race = planRaceClause(fen, student, register);
       if (!race) return null;
       const text = `${openSentence(race)}.`;
       return fact({ key: `race:${fen.split(' ')[0]}`, claims: ['plan-race'], text, proof: planRaceProof(fen, student) ?? NO_PROOF.description, squares: [], stakes: null,
@@ -6654,9 +6742,11 @@ export const BOARD_COMPUTERS = {
       if (!fenAfter) return null;
       const pov = (cp: number): number => cp * (student === 'w' ? 1 : -1);
       const m = (() => { try { return new Chess(w.fenBefore).move(w.san); } catch { return null; } })();
-      const text = evalReading(fenAfter, pov(before.evaluation), pov(after.evaluation), null, student, m ? { to: m.to, captured: m.captured ?? null } : null, lines);
-      if (!text) return null;
-      return moveIdeaFact(fact, w, { kind: 'eval', idea: 'eval', weight: 45, text, squares: [], extraClaims: [`standing:${signedBand(pov(after.evaluation))}`] });
+      // The standing with its evidence: the squares its reason rests on are
+      // lit, and the engine line that carries it out is played and arrowed.
+      const read = evalReadingEvidence(fenAfter, pov(before.evaluation), pov(after.evaluation), null, student, m ? { to: m.to, captured: m.captured ?? null } : null, lines);
+      if (!read) return null;
+      return moveIdeaFact(fact, w, { kind: 'eval', idea: 'eval', weight: 45, text: read.text, squares: read.squares, lines: read.proofLines, extraClaims: [`standing:${signedBand(pov(after.evaluation))}`] });
     }),
     computer: 'evalReading',
     kind: 'eval',
@@ -6764,11 +6854,12 @@ export const BOARD_COMPUTERS = {
     },
   },
   contrast: {
-    read: ({ fenBefore, san, bestSan, student }, fact) => safe(() => {
+    read: ({ fenBefore, san, bestSan, student, costCp, unpricedCredit }, fact) => safe(() => {
       const strip = (x: string): string => x.replace(/[+#!?]+$/, '');
       if (strip(bestSan) === strip(san)) return null;
       const c = contrastMoves(fenBefore, san, bestSan);
       if (!c) return null;
+      if (strip(c.keeps) === strip(san) && !creditableCost(costCp, unpricedCredit)) return null;
       const fenAfter = boardAfter(fenBefore, san) ?? fenBefore;
       // The piece it names must stand on that square on the REAL board after
       // the move played — the other candidate's board is hypothetical.
@@ -7138,8 +7229,8 @@ export const BOARD_COMPUTERS = {
     surfaces: TRADE_SURFACES,
   },
   fileTrade: {
-    read: ({ fenBefore, san, student, costCp, line }, fact) => safe(() => {
-      const t = fileTradeAt(fenBefore, san, costCp, line);
+    read: ({ fenBefore, san, student, costCp, line, unpricedCredit }, fact) => safe(() => {
+      const t = fileTradeAt(fenBefore, san, costCp, line, unpricedCredit);
       if (!t) return null;
       const mine = sideToMove(fenBefore) === student;
       const text = fileTradeLine(t, mine, fenBefore);
@@ -7547,6 +7638,105 @@ export const BOARD_COMPUTERS = {
       learn: LEARN_VIA_THOUGHT,
       tactics: TACTICS_READ,
       weaknesses: { not: 'its question needs the engine\'s other top lines on the board, and the record keeps one line a move' },
+    },
+  },
+  discoveredAttack: {
+    // "Nf2+ uncovers the bishop on g6 at the queen on d3": a discovery that
+    // wins against every reply, with the line. Both seats: the side to move's,
+    // and the other side's on the board handed to them.
+    read: ({ fen, student, namesMoves }, fact) => safe(() => {
+      const toMove = sideToMove(fen);
+      const passFen = flipSideToMove(fen);
+      const out: CoachFact[] = [];
+      for (const [board, side] of [[fen, toMove], [passFen, toMove === 'w' ? 'b' : 'w']] as const) {
+        if (!board) continue;
+        const d = discoveredAttacks(board)[0];
+        if (!d) continue;
+        const mine = side === student;
+        // The student's own discovery is their move to find: named only where
+        // the surface may name it; theirs is named (their move, not the student's).
+        const names = !mine || namesMoves;
+        const key = `discovered:${d.from}${d.to}:${d.target.square}`;
+        const text = discoveredAttackWords(d, mine, names, stemKeyOf(key));
+        const squares = [d.from, d.to, d.uncovered.square, d.target.square];
+        const proof = legalLineProof(board, d.line, lineSeatAt(board, student), true) ?? squaresProof(text, squares) ?? NO_PROOF.description;
+        out.push(fact({ key, claims: [key, `threat:${d.target.square}`], text, proof, squares,
+          stakes: d.mate ? mateStakes(mine ? 'you' : 'them', 3, true) : { points: d.gain * 100, plies: 3 },
+          seat: mine ? 'student' : 'opponent', namesStudentMove: mine && names, thread: LOCAL_THREAD, fen: board,
+          ...(names ? { lines: [{ fen: board, sans: d.line }] } : {}),
+          skill: mine ? 'missed-your-discovery' : 'missed-their-discovery' }));
+      }
+      return out.length ? out : null;
+    }),
+    computer: 'discoveredAttacks',
+    kind: 'tactic',
+    phase: ANY,
+    surfaces: {
+      lesson: { wired: 'services/moveThoughtFacts.ts' }, review: { wired: 'services/moveThoughtFacts.ts' }, play: PLAY_READ, chat: CHAT_VIA_THOUGHT, think: THINK,
+      learn: LEARN_VIA_THOUGHT,
+      tactics: TACTICS_READ,
+      weaknesses: { wired: 'services/moveInsight.ts' },
+    },
+  },
+  answeringMove: {
+    // "Only Bb3 saves your bishop on a4": every natural answer tried, one holds.
+    read: ({ fen, student, namesMoves }, fact) => safe(() => {
+      const a = answeringMove(fen);
+      if (!a) return null;
+      const mine = a.side === student;
+      const names = !mine || namesMoves;
+      const key = `answer:${a.target.square}:${a.from}${a.to}`;
+      const text = answeringMoveWords(a, mine, names, stemKeyOf(key));
+      const squares = names ? [a.from, a.to, a.target.square, a.threat.from] : [a.target.square, a.threat.from];
+      const proof = a.refuted && names ? legalLineProof(fen, [a.refuted.san, a.refuted.win], lineSeatAt(fen, student), true) ?? squaresProof(text, squares) ?? NO_PROOF.description
+        : squaresProof(text, squares) ?? NO_PROOF.description;
+      return fact({ key, claims: [key, `threat:${a.target.square}`], text, proof, squares, stakes: exchangeStakes(flipSideToMove(fen) ?? fen, [a.target.square]),
+        seat: mine ? 'opponent' : 'student', namesStudentMove: mine && names, thread: LOCAL_THREAD, fen,
+        ...(mine ? { skill: 'missed-opponents-threat' } : {}) });
+    }),
+    computer: 'answeringMove',
+    kind: 'must-defend',
+    phase: ANY,
+    surfaces: {
+      lesson: { wired: 'services/moveThoughtFacts.ts' }, review: { wired: 'services/moveThoughtFacts.ts' }, play: PLAY_READ, chat: CHAT_VIA_THOUGHT, think: THINK,
+      learn: LEARN_VIA_THOUGHT,
+      tactics: TACTICS_READ,
+      weaknesses: { wired: 'services/moveInsight.ts' },
+    },
+  },
+  ownThreat: {
+    // "Your move now threatens Nxd6, winning their pawn on d6": what the
+    // student's move threatens, and the move that carries it out. The other
+    // side's new threat is the threat lane's (`detectNewThreat`, the must-defend
+    // read): this read speaks the student's move only.
+    read: ({ fenBefore, san, student, namesMoves }, fact) => safe(() => {
+      const o = ownThreat(fenBefore, san);
+      if (!o || o.side !== student) return null;
+      const fenAfter = boardAfter(fenBefore, san) ?? fenBefore;
+      // One computer per claim: a mate or a fork the move threatens is the new
+      // threat's (`detectNewThreat`, said in the move's aspects).
+      if (detectNewThreat(fenBefore, fenAfter, student)?.landing === o.carry.to) return null;
+      const target = o.won?.square ?? o.carry.to;
+      const key = `own-threat:${o.carry.from}${o.carry.to}`;
+      // The carrying move is the student's NEXT move: named only where the surface may.
+      const text = ownThreatWords(o, namesMoves, stemKeyOf(key));
+      const squares = [...new Set(namesMoves ? [o.carry.from, o.carry.to, target] : [o.carry.from, target])];
+      // The hit on the piece is one claim whoever says it: the move's own
+      // "kicks their knight off f6" and "threatens exf6, winning it" are one
+      // idea (`ideaClaim('tempo', …)`, the say-once ledger keeps one).
+      return fact({ key, claims: [key, `threat:${o.carry.to}`, ideaClaim('tempo', [target])], text, proof: squaresProof(text, squares) ?? NO_PROOF.description, squares,
+        stakes: o.mate ? mateStakes('you', 2, false) : { points: o.gain * 100, plies: 2 },
+        seat: 'student', namesStudentMove: namesMoves, thread: LOCAL_THREAD, fen: fenAfter,
+        ...(namesMoves ? { marks: { play: { from: o.carry.from, to: o.carry.to } } } : {}) });
+    }),
+    computer: 'ownThreat',
+    kind: 'point',
+    phase: ANY,
+    surfaces: {
+      lesson: { wired: 'services/moveThoughtFacts.ts' }, review: { wired: 'services/moveThoughtFacts.ts' }, play: PLAY_READ, chat: CHAT_VIA_THOUGHT, think: THINK,
+      learn: LEARN_VIA_THOUGHT,
+      tactics: TACTICS_READ,
+      weaknesses: { wired: 'services/moveInsight.ts' },
     },
   },
   misplacedQueen: {
@@ -8049,6 +8239,119 @@ export const BOARD_COMPUTERS = {
       weaknesses: { wired: 'services/moveInsight.ts' },
     },
   },
+  // "Both of their checks leave your king one square: f1": the mating-square
+  // census. Both seats; the record files the student's king left one square
+  // (theirs to take away) and the student's own checks with one square left.
+  checkCensus: {
+    read: (ctx, fact) => safe(() => {
+      const r = checkCensus(ctx.fen, ctx.lines, ctx.student);
+      if (!r) return null;
+      const key = `census:${r.king}:${r.flight}`;
+      const mine = r.attacker === ctx.student;
+      const proof = legalLineProof(r.fen, r.line, lineSeatAt(r.fen, ctx.student), true) ?? squaresProof(r.text, [...r.squares]) ?? NO_PROOF.description;
+      return fact({ key, claims: [key], text: r.text, proof, squares: [...r.squares], stakes: null,
+        seat: mine ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: ctx.fen,
+        skill: mine ? 'missed-set-up' : 'weakened-king-safety' });
+    }),
+    computer: 'checkCensus',
+    kind: 'king-read',
+    phase: ANY,
+    surfaces: {
+      lesson: { wired: 'services/moveThoughtFacts.ts' }, review: REVIEW, play: PLAY_READ, chat: CHAT_VIA_THOUGHT, think: THINK,
+      learn: LEARN_VIA_THOUGHT,
+      tactics: TACTICS_READ,
+      weaknesses: { wired: 'services/moveInsight.ts' },
+    },
+  },
+  // "Your knight leads the attack: Ng5 first, then the queen follows with Qh5":
+  // the order of an attack off the engine's line, with the board's why. Both
+  // seats; the student's own is their move to find, named only where the
+  // surface may.
+  attackLeader: {
+    read: (ctx, fact) => safe(() => {
+      const r = attackLeader(ctx.fen, ctx.lines, ctx.student, ctx.namesMoves);
+      if (!r) return null;
+      const key = `attack-lead:${r.leader.from}${r.leader.to}:${r.follower.from}${r.follower.to}`;
+      const mine = r.side === ctx.student;
+      const names = !mine || ctx.namesMoves;
+      const proof = legalLineProof(ctx.fen, r.line, lineSeatAt(ctx.fen, ctx.student), false) ?? squaresProof(r.text, [...r.squares]) ?? NO_PROOF.description;
+      return fact({ key, claims: [key], text: r.text, proof, squares: [...r.squares], stakes: null,
+        seat: mine ? 'student' : 'opponent', namesStudentMove: mine && names, thread: LOCAL_THREAD, fen: ctx.fen,
+        ...(names ? { lines: [{ fen: ctx.fen, sans: r.line }] } : {}),
+        skill: mine ? 'missed-tactic' : 'missed-opponents-threat' });
+    }),
+    computer: 'attackLeader',
+    kind: 'king-read',
+    phase: ANY,
+    surfaces: {
+      lesson: { wired: 'services/moveThoughtFacts.ts' }, review: REVIEW, play: PLAY_READ, chat: CHAT_VIA_THOUGHT, think: THINK,
+      learn: LEARN_VIA_THOUGHT,
+      tactics: TACTICS_READ,
+      weaknesses: { wired: 'services/moveInsight.ts' },
+    },
+  },
+  // "Their queen on b6 needs two moves to help their king. Your mate takes
+  // two moves": the race the defender loses, proven by the mate line. Both
+  // seats; filed as the student's mate (theirs to find) or theirs (to stop).
+  defenderArrival: {
+    read: (ctx, fact) => safe(() => {
+      const r = defenderArrival(ctx.fen, ctx.lines, ctx.student);
+      if (!r) return null;
+      const key = `arrival:${r.king}:${r.nearest.square}`;
+      const mine = r.side === ctx.student;
+      const proof = mine ? squaresProof(r.text, [...r.squares]) ?? NO_PROOF.description
+        : legalLineProof(ctx.fen, r.line, lineSeatAt(ctx.fen, ctx.student), true) ?? squaresProof(r.text, [...r.squares]) ?? NO_PROOF.description;
+      return fact({ key, claims: [key], text: r.text, proof, squares: [...r.squares],
+        stakes: mateStakes(mine ? 'you' : 'them', r.mateIn * 2 - 1, true),
+        seat: mine ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: ctx.fen,
+        ...(mine ? {} : { lines: [{ fen: ctx.fen, sans: r.line }] }),
+        skill: mine ? 'missed-your-mate' : 'missed-their-mate' });
+    }),
+    computer: 'defenderArrival',
+    kind: 'king-read',
+    phase: ANY,
+    surfaces: {
+      lesson: { wired: 'services/moveThoughtFacts.ts' }, review: REVIEW, play: PLAY_READ, chat: CHAT_VIA_THOUGHT, think: THINK,
+      learn: LEARN_VIA_THOUGHT,
+      tactics: TACTICS_READ,
+      weaknesses: { wired: 'services/moveInsight.ts' },
+    },
+  },
+  // "Watch their Rxd5: if your queen takes back, it leaves f7": the guard
+  // pulled off its job, both seats, proven against every answer. One claim
+  // with the line's own deflection read (`tacticGeometry`, geo:deflection).
+  deflection: {
+    read: ({ fen, student, namesMoves }, fact) => safe(() => {
+      const toMove = sideToMove(fen);
+      const out: CoachFact[] = [];
+      for (const [board, side] of [[fen, toMove], [flipSideToMove(fen), toMove === 'w' ? 'b' : 'w']] as const) {
+        if (!board) continue;
+        const d = deflectionOn(board);
+        if (!d) continue;
+        const mine = side === student;
+        const names = !mine || namesMoves;
+        const claim = `geo:deflection:${d.defender.from}${d.target.square}`;
+        const text = renderDeflection({ mine, names, now: board === fen, move: d.move, defender: d.defender.piece, from: d.defender.from, target: d.target.piece, square: d.target.square, follow: d.follow, stem: stemKeyOf(claim) });
+        const squares = names ? [d.bait, d.defender.from, d.target.square] : [d.defender.from, d.target.square];
+        const proof = names ? legalLineProof(board, d.line, lineSeatAt(board, student), true) ?? squaresProof(text, squares) ?? NO_PROOF.description
+          : squaresProof(text, squares) ?? NO_PROOF.description;
+        out.push(fact({ key: `deflection:${d.bait}:${d.defender.from}${d.target.square}`, claims: [claim, `threat:${d.target.square}`], text, proof, squares,
+          stakes: { points: d.gain * 100, plies: 3 }, seat: mine ? 'student' : 'opponent', namesStudentMove: mine && names, thread: LOCAL_THREAD, fen: board,
+          ...(names ? { lines: [{ fen: board, sans: [...d.line] }] } : {}),
+          skill: mine ? 'missed-your-deflection' : 'missed-their-deflection' }));
+      }
+      return out.length ? out : null;
+    }),
+    computer: 'deflectionOn',
+    kind: 'tactic',
+    phase: ANY,
+    surfaces: {
+      lesson: { wired: 'services/moveThoughtFacts.ts' }, review: REVIEW, play: PLAY_READ, chat: CHAT_VIA_THOUGHT, think: THINK,
+      learn: LEARN_VIA_THOUGHT,
+      tactics: TACTICS_READ,
+      weaknesses: { wired: 'services/moveInsight.ts' },
+    },
+  },
   // "The a6 pawn will fall, while the entire queenside is frozen": the weak
   // pawn that cannot move, no pawn to its aid, out-counted over two moves.
   // Both seats; the record files the student's own frozen pawn.
@@ -8303,7 +8606,7 @@ export const BOARD_COMPUTERS = {
       if (!t && !planText) return null;
       const text = [t ? targetText(t, ctx.student) : null, planText].filter((x): x is string => !!x).join(' ');
       const planSquares = p && planText ? [p.best.entry.square, ...(p.best.decisive?.route ?? [])] : [];
-      const squares = [...new Set([...(t ? [t.best.entry.square, ...(t.runnerUp ? [t.runnerUp.entry.square] : [])] : []), ...planSquares])];
+      const squares = [...new Set([...(t ? [t.best.entry.square] : []), ...planSquares])];
       const first = ctx.lines[0]?.moves[0];
       // The row the record files the answer under (`pictureLedger.pictureAnswers`):
       // the target now when the best move goes at it, else the plan's route.
