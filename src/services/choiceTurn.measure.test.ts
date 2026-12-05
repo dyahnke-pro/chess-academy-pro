@@ -11,6 +11,7 @@ import { candidatesOf, differingFacts, isChoice, lineMaterial, tradeWords, type 
 import type { ThoughtFact } from './thoughtComposer';
 import { structureRules } from './structureRules';
 import { lostSquares } from './lostSquares';
+import { breakNotReadyLine } from './breakReady';
 import { detectOpeningByOrder } from './openingDetectionService';
 import { isWaypointOpening } from './openingIdentity';
 
@@ -97,6 +98,7 @@ const clause = (f: ThoughtFact): string => {
     if (/center|centre/.test(txt)) return 'What is the most useful thing to do in the center right now?';
     return '';
   };
+  let lastTradeHabit = -99;
   let lastFamily = ''; let lastVariation = '';
   const ruleSaid = new Set<string>();
   const heads: [number, string][] = [];
@@ -127,7 +129,17 @@ const clause = (f: ThoughtFact): string => {
         lostQ = `Their ${hit.piece === 'p' ? `${hit.from[0]}-pawn` : ({ n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king', p: 'pawn' } as Record<string, string>)[hit.piece]} just left ${hit.from}. Which square did it stop guarding?`;
       }
     }
-    const head = [nameLine, ruleLine, lostLine].filter(Boolean).join(' ');
+    // THEIR BREAK, COUNTED: a move that prepares a push the student still
+    // out-guards ("c6 prepares d5, but d5 is held three times").
+    const breakLine = !p.own ? breakNotReadyLine(p.fenBefore, p.san, student) ?? '' : '';
+    // AFTER A RUN OF TRADES, LOOK AGAIN (his "when a lot of exchanges happen
+    // it's a very common time to blunder — people forget to update their
+    // picture of the board"): said when the student is to move after two or
+    // more captures in the last three moves.
+    const recent = [...p.history.slice(-2), p.san].filter((s) => s.includes('x')).length;
+    let tradeLine = '';
+    if (!p.own && recent >= 2 && p.san.includes('x') && p.ply - lastTradeHabit >= 10) { tradeLine = 'After a run of trades, look at the board fresh: what is loose now, and what does their last capture hit?'; lastTradeHabit = p.ply; }
+    const head = [nameLine, ruleLine, lostLine, breakLine, tradeLine].filter(Boolean).join(' ');
     if (head) heads.push([p.ply, lostQ ? [nameLine, ruleLine].filter(Boolean).join(' ') + ` Q: ${lostQ} → after you answer: ${lostLine}` : head]);
     const nextIsCapture = (() => { const n = plies[p.ply]; return !!n && /x/.test(n.san); })();
     const bal = balanceAt(p.fenAfter);
@@ -182,7 +194,8 @@ const clause = (f: ThoughtFact): string => {
       if (planF) { saidOnce.add(planF.text); extra.push(planF.text); }
       if (balanceLine) extra.unshift(balanceLine);
       if (head) extra.push(head);
-      out.push(`${p.ply}. ${p.san} — ${lead ? lead.text : `${who} play ${p.san}.`}${why}${extra.length ? ' ' + extra.join(' ') : ''}`);
+      const checkNote = p.san.includes('+') && !/check/.test(lead?.text ?? '') ? ' It comes with check.' : '';
+      out.push(`${p.ply}. ${p.san} — ${lead ? lead.text : `${who} play ${p.san}.`}${checkNote}${why}${extra.length ? ' ' + extra.join(' ') : ''}`);
       const tempting = tryText.match(/([NBRQK]?[a-h]?x?[a-h][1-8]\+?) is tempting/);
       if (p.own && tempting) {
         learn.push(`${p.ply}. Q: ${tempting[1]} is tempting here. What is their answer to it — and what do you play instead? → you ${p.san}: ${tryText}`);
@@ -209,7 +222,7 @@ const clause = (f: ThoughtFact): string => {
         const raw = p.san.startsWith('O-O') ? 'Your king is still in the middle. What should it do before the center opens?'
           : which || (lead ? askFor(lead, p.san, p.fenBefore) : '') || (ownCalm % 2 === 0 ? where : '');
         const q = (which || ownCalm % 2 === 0) && raw && !/most useful thing/.test(raw) ? raw : '';
-        learn.push(q ? `${p.ply}. Q: ${q} → you ${p.san}: Right. ${lead!.text}` : `${p.ply}. (you ${p.san})`);
+        learn.push(q ? `${p.ply}. Q: ${q} → you ${p.san}: Right. ${lead?.text ?? ''}` : `${p.ply}. (you ${p.san})`);
       }
       continue;
     }
