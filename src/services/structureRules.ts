@@ -6,7 +6,7 @@
 // student's seat. Nothing here is an engine claim.
 import { Chess, type Square } from 'chess.js';
 
-export type StructureRuleKey = 'iqp-against' | 'iqp-owner' | 'iqp-coming' | 'iqp-tempo';
+export type StructureRuleKey = 'iqp-against' | 'iqp-owner' | 'iqp-coming' | 'iqp-tempo' | 'passer';
 
 export interface StructureRule {
   key: StructureRuleKey;
@@ -75,6 +75,29 @@ export function structureRules(fen: string, student: 'w' | 'b'): StructureRule[]
           out.push({ key: 'iqp-tempo', side: other, squares: [cp, home],
             text: `No rush to take on ${cp}: ${whose(owner)} bishop on ${home} would take back in one move. Wait until it has moved — then the capture makes it move twice, and ${who(other)} win a tempo.` });
         }
+      }
+    }
+  }
+  // A PASSED PAWN: no enemy pawn ahead on its file or the two beside it. The
+  // rule every coach says: passed pawns must be pushed — and the piece that
+  // belongs behind it is the rook. Only past the opening (the pawn on its
+  // fourth rank or further), so a pawn race is real.
+  for (const owner of ['w', 'b'] as const) {
+    const other = owner === 'w' ? 'b' : 'w';
+    for (const f of FILES) {
+      for (const sq of pawnsOn(c, owner, f)) {
+        const r = Number(sq[1]);
+        if (owner === 'w' ? r < 5 : r > 4) continue;
+        const ahead = (rr: number): boolean => (owner === 'w' ? rr > r : rr < r);
+        const blocked = [-1, 0, 1].some((d) => {
+          const ff = FILES[FILES.indexOf(f) + d];
+          return !!ff && pawnsOn(c, other, ff).some((s) => ahead(Number(s[1])));
+        });
+        if (blocked) continue;
+        out.push({ key: 'passer', side: owner, squares: [sq],
+          text: owner === student
+            ? `Your pawn on ${sq} is passed — nothing of theirs can stop it with a pawn. The rule: passed pawns must be pushed, and a rook belongs behind it.`
+            : `Their pawn on ${sq} is passed. The rule against a passer: blockade it — put a piece on the square in front of it, ideally a knight.` });
       }
     }
   }

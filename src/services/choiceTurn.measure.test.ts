@@ -113,8 +113,8 @@ const clause = (f: ThoughtFact): string => {
     else if (variation && variation !== lastVariation && !isWaypointOpening(family) && !/^Normal Variation$/.test(variation)) { nameLine = `${p.san} makes it the ${variation}.`; lastVariation = variation; }
     // THE STRUCTURE'S RULES, each once, the moment the board shows them.
     const student = g.studentSide === 'white' ? 'w' : 'b';
-    const rules = structureRules(p.fenAfter, student).filter((r) => !ruleSaid.has(r.key)).filter((r) => !(r.key === 'iqp-coming' && ruleSaid.has('iqp-against')));
-    rules.forEach((r) => ruleSaid.add(r.key));
+    const rules = structureRules(p.fenAfter, student).filter((r) => !ruleSaid.has(r.key === 'passer' ? `passer:${r.squares[0][0]}:${r.side}` : r.key)).filter((r) => !(r.key === 'iqp-coming' && ruleSaid.has('iqp-against')));
+    rules.forEach((r) => ruleSaid.add(r.key === 'passer' ? `passer:${r.squares[0][0]}:${r.side}` : r.key));
     const ruleLine = rules.map((r) => r.text).join(' ');
     // WHAT THEIR MOVE GAVE UP: a square it stopped guarding that the engine's
     // reply actually uses.
@@ -139,7 +139,29 @@ const clause = (f: ThoughtFact): string => {
     const recent = [...p.history.slice(-2), p.san].filter((s) => s.includes('x')).length;
     let tradeLine = '';
     if (!p.own && recent >= 2 && p.san.includes('x') && p.ply - lastTradeHabit >= 10) { tradeLine = 'After a run of trades, look at the board fresh: what is loose now, and what does their last capture hit?'; lastTradeHabit = p.ply; }
-    const head = [nameLine, ruleLine, lostLine, breakLine, tradeLine].filter(Boolean).join(' ');
+    // THE POISONED-PAWN CHECK (his "the key question before ever taking like
+    // this — can the queen be trapped?"): the student's queen takes a pawn on a
+    // flank file. The count of its squares after the grab is the answer.
+    let grabLine = '';
+    if (p.own && /^Qx[abgh][1-8]/.test(p.san)) {
+      try {
+        const cg = new Chess(p.fenAfter); const parts = cg.fen().split(' '); parts[1] = p.mover; parts[3] = '-';
+        const own = new Chess(parts.join(' '));
+        const to = p.san.replace(/[+#]/g, '').slice(-2);
+        const exits = own.moves({ verbose: true }).filter((m) => m.from === to).length;
+        grabLine = `Before a queen grabs a pawn like this, ask one question: can it be trapped? From ${to} it has ${exits} squares to go to${exits >= 3 ? ' — too many to be caught at once' : ' — count them carefully'}.`;
+      } catch { /* */ }
+    }
+    // THE OPENING'S STORY (his "the Accelerated Dragon — fast, clean setup:
+    // trade in the centre, fianchetto"): the story computer's beats, each said
+    // once, the choice the student made first.
+    let storyLine = '';
+    if (p.ply <= 24) {
+      const st = fullFacts(p).filter((f) => ((f as { source?: string }).source === 'openingStory' || /transposes into/.test(f.text)) && !saidOnce.has(f.text) && !/^Turn the board around/.test(f.text));
+      const pick = st.find((f) => /^You chose the|^They chose the/.test(f.text)) ?? st.find((f) => f.step === 'name') ?? st.find((f) => /crossroads/.test(f.text));
+      if (pick) { saidOnce.add(pick.text); storyLine = pick.text; }
+    }
+    const head = [nameLine, storyLine, ruleLine, lostLine, breakLine, tradeLine, grabLine].filter(Boolean).join(' ');
     if (head) heads.push([p.ply, lostQ ? [nameLine, ruleLine].filter(Boolean).join(' ') + ` Q: ${lostQ} → after you answer: ${lostLine}` : head]);
     const nextIsCapture = (() => { const n = plies[p.ply]; return !!n && /x/.test(n.san); })();
     const bal = balanceAt(p.fenAfter);
@@ -194,7 +216,10 @@ const clause = (f: ThoughtFact): string => {
       if (planF) { saidOnce.add(planF.text); extra.push(planF.text); }
       if (balanceLine) extra.unshift(balanceLine);
       if (head) extra.push(head);
-      const checkNote = p.san.includes('+') && !/check/.test(lead?.text ?? '') ? ' It comes with check.' : '';
+      const backRank = p.own ? (student === 'w' ? '1' : '8') : (student === 'w' ? '8' : '1');
+      let fromSq = ''; try { fromSq = new Chess(p.fenBefore).move(p.san).from; } catch { /* */ }
+      const tempoNote = !p.san.includes('+') && /^[NBQ]/.test(p.san) && fromSq.endsWith(backRank) && /attacks (their|your) (queen|rook|bishop|knight)/.test(lead?.text ?? '') ? ' It develops with tempo.' : '';
+      const checkNote = (p.san.includes('+') && !/check/.test(lead?.text ?? '') ? ' It comes with check.' : '') + tempoNote;
       out.push(`${p.ply}. ${p.san} — ${lead ? lead.text : `${who} play ${p.san}.`}${checkNote}${why}${extra.length ? ' ' + extra.join(' ') : ''}`);
       const tempting = tryText.match(/([NBRQK]?[a-h]?x?[a-h][1-8]\+?) is tempting/);
       if (p.own && tempting) {
@@ -233,7 +258,7 @@ const clause = (f: ThoughtFact): string => {
     const rating = (g as { rating?: number }).rating ?? 1200;
     const missBar = rating < 1000 ? 150 : rating < 2000 ? 100 : 50;
     const missed = playedCand.san !== best.san && (p.costCp ?? 0) >= missBar;
-    const other = missed ? playedCand : (cands.find((c) => c.san !== best.san) ?? cands[1]);
+    const other = (missed || playedCand.san !== best.san) ? playedCand : (cands.find((c) => c.san !== best.san) ?? cands[1]);
     const diff = differingFacts(p.fenBefore, best, other, factsFor);
     const gapPawns = (best.cp - other.cp) / 100;
     const sayTwo = (san: string, fs: ThoughtFact[]): string => [...new Set(ranked(fs).slice(0, 2).map((f) => said(san, f)))].join(' ');
@@ -271,7 +296,7 @@ const clause = (f: ThoughtFact): string => {
       const words = (f.text.match(/\b(luft|outpost|open file|c-file|e-file|d-file)\b/) ?? [''])[0];
       const k2 = words ? `w|${words}` : '';
       if (seen.has(key) || (k2 && seen.has(k2))) return false; seen.add(key); if (k2) seen.add(k2); return true; }); };
-    const tell = (san: string, fs: ThoughtFact[], n: number): string => oneEach(short(fs)).slice(0, n).map((f, k) => {
+    const tell = (san: string, fs: ThoughtFact[], n: number): string => oneEach(short(fs.filter((f) => f.step === 'yours' || f.step === 'theirs' || /tempting|^After /.test(f.text)))).slice(0, n).map((f, k) => {
       const t = (f.alsoText ?? f.text).trim().replace(/\.$/, '')
         .replace(/^Your move now\b/, `${san} now`).replace(new RegExp(`^Their ${san.replace(/[+#]/g, '\\$&')}\\b`), san);
       if (!MOVE_LED.test(t)) return k === 0 && !t.startsWith(san) && !/^After /.test(t) ? `After ${san}, ${lowerLead(t)}.` : t.startsWith(san) ? `${t}.` : '';
@@ -326,7 +351,7 @@ const clause = (f: ThoughtFact): string => {
       const bf = oneEach(short(diff.a))[0];
       const bc = bf ? (bf.alsoText ?? bf.text).trim().replace(MOVE_LED, '').replace(/\.$/, '') : '';
       say = `${p.ply}. ${p.san}? Right idea, wrong order. First ${best.san}${bc && MOVE_LED.test((bf!.alsoText ?? bf!.text).trim()) ? ` — it ${bc} — and` : ', and'} ${p.san} comes next.`
-        + (bestWins ? ` ${bestWins}` : '') + (lineWhy ? ` Taking at once: ${lineWhy}` : '');
+        + (bestWins ? ` ${bestWins}` : '') + (lineWhy ? ` ${/x/.test(p.san) ? 'Taking' : 'Playing it'} at once: ${lineWhy}` : '');
     } else if (missed) {
       say = `${p.ply}. ${p.san}? ${best.san} was the move. ${otherSays}`
         + (lineWhy ? ` ${lineWhy}` : refute ? ` But after ${p.san}, ${lowerLead(refute)}` : '')

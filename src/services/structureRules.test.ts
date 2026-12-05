@@ -21,6 +21,11 @@ describe('structureRules', () => {
     expect(r[0].text).toMatch(/d4, the square in front/);
     expect(r[1].text).toMatch(/^They want the opposite/);
   });
+  it('names a passed pawn for each seat, with the rule that fits it', () => {
+    const r = structureRules('4k3/8/1P6/8/8/8/p7/4K3 w - - 0 1', 'w');
+    expect(r.find((x) => x.squares[0] === 'b6')?.text).toMatch(/^Your pawn on b6 is passed/);
+    expect(r.find((x) => x.squares[0] === 'a2')?.text).toMatch(/^Their pawn on a2 is passed\. The rule against a passer: blockade it/);
+  });
   it('says nothing on a board with no such structure', () => {
     expect(structureRules(new Chess().fen(), 'w')).toEqual([]);
   });
