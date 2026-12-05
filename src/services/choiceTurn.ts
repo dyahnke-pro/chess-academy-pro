@@ -1,0 +1,77 @@
+// THE CHOICE TURN (David 2026-12-04, the one-game prototype): Danya's unit is
+// a choice between two or three moves, and a fact is said only when it is the
+// DIFFERENCE between them ("Bd3 is weaker than Bc4 because it doesn't hit the
+// knight on d5"). The board computers already say what each move does; this
+// reads them for each candidate on the same board and keeps what one move does
+// that the other does not. Nothing here computes chess of its own: the
+// candidates and their lines are the engine's, the facts are the computers'.
+import { Chess } from 'chess.js';
+import type { AnalysisLine } from '../types';
+import type { ThoughtFact } from './thoughtComposer';
+
+/** One move weighed: its SAN, its score in the mover's view, its line. */
+export interface Candidate {
+  san: string;
+  /** Centipawns in the MOVER's view. */
+  cp: number;
+  /** The engine line from this move on, in SAN (the move first). */
+  line: string[];
+}
+
+/** The facts a computer said about one candidate, keyed by what they claim. */
+export type FactsFor = (c: Candidate) => ThoughtFact[];
+
+/** What a fact claims, without the moving piece's own squares: two moves that
+ *  both "develop" or both "fight for d5" make the same claim. */
+function claimOf(f: ThoughtFact, own: ReadonlySet<string>): string {
+  const sq = [...new Set(f.squares)].filter((s) => !own.has(s)).sort().join(',');
+  return `${f.idea}|${sq}`;
+}
+
+function moveSquares(fen: string, san: string): Set<string> {
+  try { const m = new Chess(fen).move(san); return new Set([m.from, m.to]); } catch { return new Set(); }
+}
+
+/** THE DIFFERENCE: the facts of `a` no fact of `b` makes, and the reverse.
+ *  Only the move's own steps and the tactics — the standing reads of the board
+ *  are true after either move and are never the difference. */
+export function differingFacts(fen: string, a: Candidate, b: Candidate, factsFor: FactsFor): { a: ThoughtFact[]; b: ThoughtFact[] } {
+  const STEPS = new Set(['yours', 'theirs', 'choices', 'notYet', 'line', 'danger']);
+  const keep = (f: ThoughtFact): boolean => STEPS.has(f.step) && f.text.trim().length > 0 && f.restates !== true;
+  const fa = factsFor(a).filter(keep);
+  const fb = factsFor(b).filter(keep);
+  const ka = new Set(fa.map((f) => claimOf(f, moveSquares(fen, a.san))));
+  const kb = new Set(fb.map((f) => claimOf(f, moveSquares(fen, b.san))));
+  return {
+    a: fa.filter((f) => !kb.has(claimOf(f, moveSquares(fen, a.san)))),
+    b: fb.filter((f) => !ka.has(claimOf(f, moveSquares(fen, b.san)))),
+  };
+}
+
+/** Is this a moment with a real choice? The best move beats the next by a
+ *  margin a player at the rating would feel, or the move played cost that. */
+export function isChoice(cands: readonly Candidate[], playedCost: number | null, rating: number): boolean {
+  const bar = rating < 1400 ? 70 : rating < 2000 ? 50 : 35;
+  if (playedCost !== null && playedCost >= bar) return true;
+  return cands.length >= 2 && cands[0].cp - cands[1].cp >= bar;
+}
+
+/** The candidates from the engine's fan before the move: the best two, and the
+ *  move played when it is neither. Mover's view. */
+export function candidatesOf(fen: string, fan: readonly AnalysisLine[], playedSan: string): Candidate[] {
+  const mover = new Chess(fen).turn();
+  const sign = mover === 'w' ? 1 : -1;
+  const toSan = (uciLine: readonly string[]): string[] => {
+    const c = new Chess(fen); const out: string[] = [];
+    for (const u of uciLine) {
+      try { const m = c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: (u[4] as 'q' | undefined) }); out.push(m.san); } catch { break; }
+    }
+    return out;
+  };
+  const all = fan.map((l) => ({ san: toSan(l.moves)[0], cp: sign * l.evaluation, line: toSan(l.moves) })).filter((c) => !!c.san);
+  const strip = (s: string): string => s.replace(/[+#!?]/g, '');
+  const top = all.slice(0, 2);
+  const played = all.find((c) => strip(c.san) === strip(playedSan));
+  if (played && !top.some((c) => c.san === played.san)) top.push(played);
+  return top;
+}
