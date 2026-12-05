@@ -171,6 +171,9 @@ export function reviewInputs(game: ReplayGame): ReviewMoveInput[] {
       // Depth 14 clears TRUSTED_LINE_DEPTH, so the walk may rest a claim on them.
       ...(p.best ? { pv: { afterBest: p.best.pv.slice(1), afterPlayed: p.reply?.pv ?? [], depth: 14 }, bestMoveEval: evalOf(p.best) } : {}),
       ...(p.costCp !== null ? { costCp: p.costCp } : {}),
+      // THE CANDIDATES' READS, as the deep dive stores them (MoveAnnotation.
+      // weighed): the fan before the move, one line per candidate.
+      ...(p.before.length ? { weighed: { depth: 14, reads: p.before.map((b) => ({ moves: [...b.pv], evaluation: evalOf(b), mate: b.mate })) } } : {}),
     };
   });
 }

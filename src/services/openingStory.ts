@@ -20,7 +20,9 @@
 import { openSentence } from '../utils/openSentence';
 import { Chess, type Square } from 'chess.js';
 import { detectOpeningByOrder } from './openingDetectionService';
-import { openingNameForBoard } from './openingAnnouncement';
+import { openingNameForBoard, openingInWords } from './openingAnnouncement';
+import { roadNotTaken } from './roadNotTaken';
+import { renderRoadNotTaken } from './teachingSentence';
 import { openingPositionsLoaded } from './openingPositions';
 import { IDENTITY_CLAIM, isWaypointOpening, openingIdentityLine, identityFor, planFor, type IdentityFacts, type LiveIdentityBoard } from './openingIdentity';
 import { mastersPlanRead, planStillAhead, mastersBreakIdea, PLAN_WALK, MIN_ROOT_GAMES, MIN_BREAK_SHARE, type MovesAt, type MastersPlanRead } from './mastersPlanRead';
@@ -479,6 +481,22 @@ export function openingStoryAt(i: OpeningStoryInput): StoryBeatFact[] {
         text: road ? `You chose ${road}${reason ? `: ${reason.text}` : '.'}${aims}` : reason?.text ?? '',
         squares: reason?.squares ?? [], proof: reason?.proof ?? countProof(`masters split between ${andList(spokenRoads([sNew, alt.name]))}`, fork.families),
         key: `story:branch:${positionOf(fork.fen)}`,
+      });
+    }
+  }
+
+  // 4b — THE ROAD NOT TAKEN (WO-WHY-01, his Alapin on 4.exd5: "e5 is an
+  // Advance French — or take on d5"): the student's book move against the
+  // masters' other main move, which leads into ANOTHER opening. Said when the
+  // branch beat above (a move that changed the name) did not speak.
+  if (studentPly >= 0 && studentPly === lastPly && !out.some((f) => f.storyBeat === 'branch-choice')) {
+    const r = roadNotTaken(history.slice(0, studentPly), history[studentPly], movesAt);
+    if (r) {
+      const key = `story:road:${history.slice(0, studentPly).join(' ')}`;
+      say('branch-choice', {
+        rests: 'plan',
+        text: renderRoadNotTaken({ alt: r.alt, altWords: openingInWords(r.altName), played: r.played, playedWords: openingInWords(r.playedName.split(':')[0]), mine: true, names: i.namesStudentMoves }, key.length),
+        squares: [], proof: NO_PROOF.name, key,
       });
     }
   }

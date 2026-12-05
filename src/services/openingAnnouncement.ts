@@ -65,6 +65,13 @@ function tailOfFamily(parts: readonly string[], family: string): string {
 export function spokenOpeningLabel(name: string): string {
   return spoken(name);
 }
+/** An opening's name as a player says it in a sentence: "the Advance
+ *  Variation of the French Defense", "the Sicilian Defense". */
+export function openingInWords(name: string): string {
+  const [family, ...rest] = spoken(name).split(':');
+  const parts = rest.join(':').split(',').map((p) => p.trim()).filter(Boolean);
+  return parts.length ? tailOfFamily(parts, family.trim()) : `the ${family.trim()}`;
+}
 /** THE NAME PLAYERS USE, where the database's is not it (David 2026-11-16:
  *  "most people call it 'the fantasy' variation"). Keyed by the family and
  *  the database's part, so a namesake in another family keeps its own name. */

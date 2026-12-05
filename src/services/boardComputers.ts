@@ -7236,7 +7236,7 @@ export const BOARD_COMPUTERS = {
     }),
     computer: 'structureRules',
     kind: 'structure',
-    phase: NOT_ENDING,
+    phase: ANY,
     surfaces: {
       lesson: { wired: 'services/moveThoughtFacts.ts' }, learn: LEARN_VIA_THOUGHT, review: { wired: 'services/reviewFullData.ts' },
       play: PLAY_READ, chat: CHAT_VIA_THOUGHT, tactics: TACTICS_READ,

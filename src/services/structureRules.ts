@@ -8,7 +8,7 @@
 // a passed pawn is the fundamentals' "passed pawns must be pushed".
 import { Chess, type Square, type Color } from 'chess.js';
 
-export type StructureRuleKey = 'iqp-owner' | 'iqp-coming' | 'iqp-tempo';
+export type StructureRuleKey = 'iqp-owner' | 'iqp-coming' | 'iqp-tempo' | 'rook-pair';
 
 export interface StructureRule {
   key: StructureRuleKey;
@@ -44,6 +44,27 @@ export function structureRules(fen: string): StructureRule[] {
   let c: Chess;
   try { c = new Chess(fen); } catch { return []; }
   const out: StructureRule[] = [];
+  // TWO PIECES AGAINST A ROOK (his Alapin, after …Rxe5: "the presence of an
+  // additional pair of rooks favours the side of the two pieces" — the rook
+  // keeps the minor pieces anchored). The board alone: one side has two more
+  // minor pieces, the other one more rook, queens equal, and each side still
+  // has a rook of its own.
+  {
+    const count = (side: Color, t: string): Square[] => {
+      const sq: Square[] = [];
+      for (const row of c.board()) for (const x of row) if (x && x.color === side && x.type === t) sq.push(x.square);
+      return sq;
+    };
+    for (const owner of ['w', 'b'] as const) {
+      const other: Color = owner === 'w' ? 'b' : 'w';
+      const minors = (s: Color): number => count(s, 'n').length + count(s, 'b').length;
+      const rooks = count(owner, 'r'); const theirRooks = count(other, 'r');
+      if (minors(owner) - minors(other) === 2 && theirRooks.length - rooks.length === 1 && rooks.length >= 1
+        && count(owner, 'q').length === count(other, 'q').length) {
+        out.push({ key: 'rook-pair', owner, side: owner, pawn: '', cPawn: null, home: null, squares: [...rooks, ...theirRooks] });
+      }
+    }
+  }
   for (const owner of ['w', 'b'] as const) {
     const other: Color = owner === 'w' ? 'b' : 'w';
     const iso = isolatedD(c, owner);

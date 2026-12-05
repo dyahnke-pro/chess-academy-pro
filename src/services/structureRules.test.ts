@@ -26,4 +26,11 @@ describe('structureRules', () => {
   it('nothing on a board with no such structure', () => {
     expect(structureRules(new Chess().fen())).toEqual([]);
   });
+  it('two pieces against a rook, rooks still on: the extra pair helps the pieces (his Alapin, after …Rxe5)', () => {
+    const r = structureRules(after('e4 c5 c3 e6 d4 d5 exd5 exd5 Nf3 Nf6 Bb5+ Bd7 Bxd7+ Nbxd7 O-O Be7 dxc5 Bxc5 Re1+ Ne4 Qxd5 Bxf2+ Kf1 Bxe1 Qxe4+ Qe7 Qxe7+ Kxe7 Kxe1 Rhe8 Be3 Kf8 Kf2 Ne5 Nxe5 Rxe5'));
+    const pair = r.find((x) => x.key === 'rook-pair');
+    expect(pair?.owner).toBe('w');
+    expect(words(pair!, 'w')).toMatch(/^With two pieces against a rook, keep the other pair of rooks on/);
+    expect(words(pair!, 'b')).toMatch(/^With a rook against their two pieces, trading the other pair of rooks helps you/);
+  });
 });

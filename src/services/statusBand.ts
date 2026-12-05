@@ -20,10 +20,17 @@ function statusBand(studentCp: number): StatusBand {
  * "say-once standing fact" done right, so it's the general's opening read, never
  * a per-ply "you're better" drumbeat.
  */
+/** The swing (cp) a band change must also clear to be said. */
+export const STATUS_MIN_SWING = 50;
+
 export function statusBandChange(studentCp: number, prevStudentCp: number): string {
   const cur = statusBand(studentCp);
   const prev = statusBand(prevStudentCp);
   if (cur === prev) return '';
+  // A SWING TOO SMALL TO BE NEWS: +3.00 to +2.73 crosses the winning line and
+  // changes nothing on the board (his Alapin, 19.Nd2 — the walk said "the
+  // edge is gone, it's level again" at +2.7).
+  if (Math.abs(studentCp - prevStudentCp) < STATUS_MIN_SWING) return '';
   const improved = STATUS_RANK[cur] > STATUS_RANK[prev];
   if (improved) {
     if (cur === 'winning') return `You're winning this now — technique from here.`;
@@ -32,5 +39,7 @@ export function statusBandChange(studentCp: number, prevStudentCp: number): stri
   }
   if (cur === 'lost') return `This has slipped away — make it as hard as you can.`;
   if (cur === 'worse') return `You've drifted to the worse side here.`;
+  // Down from winning but still better: the edge is not gone.
+  if (cur === 'better') return `You're still better, but the win isn't clear any more.`;
   return `The edge is gone — it's level again.`;
 }

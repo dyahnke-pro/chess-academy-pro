@@ -2687,7 +2687,7 @@ export function renderStop(lead: string, stopSan: string, why: string): { text: 
 /** THE ISOLATED d-PAWN's rules (`structureRules`), from the student's seat:
  *  `owner*` is the side with the pawn, `other*` the side playing against it. */
 export interface IqpRuleWords {
-  key: 'iqp-owner' | 'iqp-coming' | 'iqp-tempo';
+  key: 'iqp-owner' | 'iqp-coming' | 'iqp-tempo' | 'rook-pair';
   ownerWhose: 'your' | 'their';
   ownerWho: 'you' | 'they';
   otherWho: 'you' | 'they';
@@ -2701,6 +2701,9 @@ export function renderIqpRule(w: IqpRuleWords): string {
   switch (w.key) {
     case 'iqp-owner': return `${w.ownerWho === 'you' ? 'You' : 'They'} want to keep the pieces on and play actively: the pawn on ${w.pawn} gives ${w.ownerWhose} pieces the squares beside it, and every trade makes it weaker.`;
     case 'iqp-coming': return `Once ${w.otherWho} take on ${w.cPawn}, ${w.ownerWhose} pawn on ${w.pawn} will stand alone — an isolated pawn that ${w.otherWho} can play against.`;
+    case 'rook-pair': return w.ownerWho === 'you'
+      ? 'With two pieces against a rook, keep the other pair of rooks on: your rook holds your minor pieces together and meets their rook when it swings from side to side.'
+      : 'With a rook against their two pieces, trading the other pair of rooks helps you: without their rook, their minor pieces are harder to hold together.';
     case 'iqp-tempo': return `No rush to take on ${w.cPawn}: ${w.ownerWhose} bishop on ${w.home} would take back in one move. Wait until it has moved — then the capture makes it move twice, and ${w.otherWho} win a tempo.`;
   }
 }
@@ -2717,6 +2720,19 @@ export function renderLostSquare(w: { piece: string; from: string; square: strin
  *  student's attackers on its square against their guards. */
 export function renderBreakNotReady(w: { san: string; push: string; square: string; against: number; support: number }): string {
   return `Their ${w.san} prepares ${w.push}, but you hit ${w.square} ${countWord(w.against)} times to their ${countWord(w.support)} — the push isn't ready yet.`;
+}
+
+/** THE ROAD NOT TAKEN (`roadNotTaken`): the masters' other main move here
+ *  leads into another opening. The opening names come in already worded
+ *  (`openingInWords`); the move played is named only where the surface may. */
+export function renderRoadNotTaken(w: { alt: string; altWords: string; played: string; playedWords: string; mine: boolean; names: boolean }, key: number): string {
+  const keeps = w.names ? `${w.mine ? 'Your' : 'Their'} ${w.played} keeps it ${w.playedWords}.` : `${w.mine ? 'Your' : 'Their'} move keeps it ${w.playedWords}.`;
+  // Where no move is named (Learn), the road is said by where it leads.
+  if (!w.names) return `The other main road here led into ${w.altWords}. ${keeps}`;
+  return rotateStem([
+    `The other main road here was ${w.alt}, which turns the game into ${w.altWords}. ${keeps}`,
+    `${w.mine ? 'You' : 'They'} had two roads here: ${w.alt} leads into ${w.altWords}. ${keeps}`,
+  ], key);
 }
 
 /** THE POISONED-PAWN CHECK (`queenGrab`): the student's queen took a flank
