@@ -11,12 +11,12 @@ import { renderButLine, renderPictureVerdict } from './teachingSentence';
 //
 // After: "…Qa5+ looks natural, but Nc3 meets it. It wins nothing: the trades
 // leave the material level, and it gives back part of your edge."
-const WHY = '…Nxe3 is tempting, but fxe3 takes the sting out of it. It wins nothing';
+const WHY = '…Nxe3 is tempting, but after fxe3 the idea goes flat. It wins nothing';
 
 describe('the verdict never names a try without its why', () => {
   it('one try speaks its own refuting sentence, not its name', () => {
     const r = renderButLine([{ name: '…Nxe3', why: WHY }], null, 3);
-    expect(r.text).toContain('fxe3 takes the sting out of it');
+    expect(r.text).toContain('after fxe3 the idea goes flat');
     expect(r.text).not.toBe('…Nxe3 fails.');
     expect(r.saidWhy).toBe(true);
   });
@@ -38,7 +38,7 @@ describe('the verdict never names a try without its why', () => {
   it('the verdict carries the flag out, so the try fact knows whether to repeat', () => {
     const one = renderPictureVerdict({ kind: 'hard-to-finish', step: 2, mine: true, works: null, butTries: [{ name: '…Nxe3', why: WHY }], oneTarget: null, noCounterplay: false, stem: 1 });
     expect(one.saidTryWhy).toBe(true);
-    expect(one.text).toContain('takes the sting out of it');
+    expect(one.text).toContain('the idea goes flat');
     const many = renderPictureVerdict({ kind: 'hard-to-finish', step: 2, mine: true, works: null, butTries: [{ name: 'c4', why: 'x' }, { name: 'Qc5', why: 'y' }], oneTarget: null, noCounterplay: false, stem: 1 });
     expect(many.saidTryWhy).toBe(false);
   });
@@ -58,13 +58,13 @@ describe('the verdict never names a try without its why', () => {
       // Not vacuous: the try is genuinely absent from every form it can speak.
       for (const text of [v.text, v.afterStanding, v.joined]) {
         expect(text).not.toContain('Nxe3');
-        expect(text).not.toContain('sting');
+        expect(text).not.toContain('goes flat');
       }
       expect(`${v.text} ${v.afterStanding}`).toContain('Rxe5');
     }
     // The forms that DO carry the butLine still claim their try.
     const says = renderPictureVerdict({ kind: 'no-direct-way', step: 0, mine: true, works: null, butTries: [{ name: '…Nxe3', why: WHY }], oneTarget: null, noCounterplay: false, stem: 1 });
     expect(says.saidTryWhy).toBe(true);
-    expect(says.text).toContain('sting');
+    expect(says.text).toContain('goes flat');
   });
 });

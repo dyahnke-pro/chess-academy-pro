@@ -5933,7 +5933,7 @@ async function augmentWithProjections(
       // knight held the eval by making a threat of its own). "Takes the sting
       // out of it" is a causal claim, so it needs a causal link on the board.
       if (!moveMeetsThreat(s.fenBefore, s.san, threatSan)) continue;
-      s.narration = `A quiet, preventive move — this is prophylaxis. Your opponent was set up for ${threatSan}, and this takes the sting out of it before it starts. Stopping their idea is often worth more than making one of your own.`;
+      s.narration = `A quiet, preventive move — this is prophylaxis. Your opponent was set up for ${threatSan}, and this makes it go flat before it starts. Stopping their idea is often worth more than making one of your own.`;
       s.narrationSource = 'orientation';
       prophyBudget -= 1;
     }

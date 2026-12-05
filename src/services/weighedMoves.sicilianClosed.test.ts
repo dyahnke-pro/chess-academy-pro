@@ -26,7 +26,7 @@ describe('a try is worded for its mover, named once, one cost (sicilianClosed100
   });
   it('#31 after Raf1: …Bxc3 is named once and says its cost once', () => {
     const t = tryAfter(30, 'Bxc3');
-    expect(t).toBe('…Bxc3 is tempting, but bxc3 takes the sting out of it. It wins nothing: the trades leave the material level, and it gives back part of your edge.');
+    expect(t).toBe('…Bxc3 is tempting, but after bxc3 the idea goes flat. It wins nothing: the trades leave the material level, and it gives back part of your edge.');
     expect(t).toMatch(/^…Bxc3 /);
     expect(t.split('Bxc3').length - 1).toBe(1);
     expect((t.match(/edge/g) ?? []).length).toBeLessThanOrEqual(1);

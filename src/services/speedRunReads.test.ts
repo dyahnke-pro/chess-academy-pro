@@ -173,7 +173,7 @@ describe('his habits of thought, computed (each checked against the existing com
   });
   it('take the sting out: Ne5 blocks the rook — the bishop is neither moved nor guarded', () => {
     const fen = '4r1k1/8/8/8/4B3/5N2/8/6K1 w - - 0 1';
-    expect(takeTheSting(fen, 'w', 'Ne5')?.text).toMatch(/takes the sting out/);
+    expect(takeTheSting(fen, 'w', 'Ne5')?.text).toMatch(/goes flat/);
     expect(takeTheSting(fen, 'w', 'Bd3')).toBeNull();
   });
   it('a check is not the sting taken out: it stops the capture for one move only', () => {

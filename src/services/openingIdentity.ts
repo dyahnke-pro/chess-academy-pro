@@ -139,7 +139,7 @@ const FIANCHETTO_HOME: Record<string, string> = { g7: 'f8', b7: 'c8', g2: 'f1', 
 // "King's Knight Opening" is 1.e4 e5 2.Nf3 — the Ruy, the Italian, the Scotch
 // and the Petrov all pass through it, so its "master line" is one of theirs
 // (walk 2026-10-02: "a quiet opening … almost no captures" said of a Scotch).
-const WAYPOINT = /^(?:King's Pawn Game|Queen's Pawn Game|Indian Defense|King's Pawn|Queen's Pawn|King's Knight Opening)(?::|$)/;
+const WAYPOINT = /^(?:King's Pawn Game|Queen's Pawn Game|Indian Defense|West Indian Defense|King's Pawn|Queen's Pawn|King's Knight Opening)(?::|$)/;
 export function isWaypointOpening(name: string): boolean { return WAYPOINT.test(name.trim()); }
 
 /** `theory` is REQUIRED: the clauses that rest on master games — the usual

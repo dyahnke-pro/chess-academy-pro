@@ -387,7 +387,7 @@ export function bishopOffPlan(fenBefore: string, san: string, student: 'w' | 'b'
     const push = sayMoveNoun(pSan, after.fen());
     const aim = ray[ray.length - 1];
     const text = rotateStem([
-      `${cap(theirs)} aims at ${aim}, but one pawn takes the sting out: ${push} shuts the diagonal, and the pawn is safe there.`,
+      `${cap(theirs)} aims at ${aim}, but one pawn makes it go flat: ${push} shuts the diagonal, and the pawn is safe there.`,
       `One pawn answers ${theirs}: ${push} closes the diagonal toward ${aim}.`,
     ], stemKeyOf(after.fen()));
     const squares = [mv.to, p.to, aim];

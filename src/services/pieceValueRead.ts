@@ -354,15 +354,15 @@ export function pieceQualityLines(
         const pn = NAME[best.v.piece.toLowerCase()];
         const mv = playedFrom(m);
         if (mv && (mv.to === best.v.square || (ch && mv.from === ch.from && mv.to === ch.to))) return `You found it — ${mv.san} went after their ${pn} on ${best.v.square}, the piece doing the most work.`;
-        return stillOn(m.fenNow, best.v.square, best.v.piece, best.v.color) ? `Their ${pn} on ${best.v.square} was doing the most work — trading it off takes the sting out of the position.` : null;
+        return stillOn(m.fenNow, best.v.square, best.v.piece, best.v.color) ? `Their ${pn} on ${best.v.square} was doing the most work — trading it off lets the air out of their position.` : null;
       };
       const piece = `The ${NAME[best.v.piece.toLowerCase()]} on ${best.v.square}`;
       out.push({
         kind: 'their-best-piece',
         onceKey: key,
         squares: [best.v.square, ...(ch ? [ch.to] : [])],
-        text: askThenAnswer('Which of their pieces is doing the most work?', `${piece}${ch ? ` — ${ch.san} challenges it` : ''}, and trading it off takes the sting out of the position.`, followUp),
-        ...(ch ? { heldText: askThenAnswer('Which of their pieces is doing the most work?', `${piece} — one of your moves challenges it, and trading it off takes the sting out of the position.`, followUp) } : {}),
+        text: askThenAnswer('Which of their pieces is doing the most work?', `${piece}${ch ? ` — ${ch.san} challenges it` : ''}, and trading it off lets the air out of their position.`, followUp),
+        ...(ch ? { heldText: askThenAnswer('Which of their pieces is doing the most work?', `${piece} — one of your moves challenges it, and trading it off lets the air out of their position.`, followUp) } : {}),
         arrows: ch ? [{ from: ch.from, to: ch.to, role: 'play', source: 'pieceQuality.challenge' }] : undefined,
       });
     }

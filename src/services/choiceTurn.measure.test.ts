@@ -9,7 +9,9 @@ import { moveThoughtFacts } from './moveThoughtFacts';
 import { writerFor } from './writerRegister';
 import { candidatesOf, differingFacts, isChoice, lineMaterial, tradeWords, type Candidate } from './choiceTurn';
 import type { ThoughtFact } from './thoughtComposer';
-import { buildDeliberation, deliberationFacts } from './deliberation';
+import { structureRules } from './structureRules';
+import { detectOpeningByOrder } from './openingDetectionService';
+import { isWaypointOpening } from './openingIdentity';
 
 const RUN = process.env.CHOICE_TURN === '1';
 
@@ -42,6 +44,7 @@ const clause = (f: ThoughtFact): string => {
   const out: string[] = [];
   const learn: string[] = [];
   let ownCalm = 0;
+  let lastPlanQ = -99;
   const saidOnce = new Set<string>();
   let named = false;
   /** Every computer's facts on the move played, with both reads — the tries,
@@ -93,7 +96,25 @@ const clause = (f: ThoughtFact): string => {
     if (/center|centre/.test(txt)) return 'What is the most useful thing to do in the center right now?';
     return '';
   };
+  let lastFamily = ''; let lastVariation = '';
+  const ruleSaid = new Set<string>();
+  const heads: [number, string][] = [];
   for (const p of plies) {
+    // THE NAME, AS IT NARROWS (his "you know you're facing the Sicilian", then
+    // "c3 — the Alapin"): the move order's own name, family first, then the
+    // variation, each said once. A transposition's other name is not the name.
+    const nm = p.ply <= 24 ? detectOpeningByOrder([...p.history, p.san])?.name ?? '' : '';
+    const [family, variation] = [nm.split(':')[0].trim(), (nm.split(':')[1] ?? '').split(',')[0].trim()];
+    let nameLine = '';
+    if (family && family !== lastFamily && !isWaypointOpening(family)) { nameLine = `This is the ${family}.`; lastFamily = family; lastVariation = variation; }
+    else if (variation && variation !== lastVariation && !isWaypointOpening(family) && !/^Normal Variation$/.test(variation)) { nameLine = `${p.san} makes it the ${variation}.`; lastVariation = variation; }
+    // THE STRUCTURE'S RULES, each once, the moment the board shows them.
+    const student = g.studentSide === 'white' ? 'w' : 'b';
+    const rules = structureRules(p.fenAfter, student).filter((r) => !ruleSaid.has(r.key)).filter((r) => !(r.key === 'iqp-coming' && ruleSaid.has('iqp-against')));
+    rules.forEach((r) => ruleSaid.add(r.key));
+    const ruleLine = rules.map((r) => r.text).join(' ');
+    const head = [nameLine, ruleLine].filter(Boolean).join(' ');
+    if (head) heads.push([p.ply, head]);
     const nextIsCapture = (() => { const n = plies[p.ply]; return !!n && /x/.test(n.san); })();
     const bal = balanceAt(p.fenAfter);
     const balanceLine = !nextIsCapture && bal && bal !== lastBalance && lastBalance !== '' && /piece|rook/.test(bal)
@@ -108,6 +129,11 @@ const clause = (f: ThoughtFact): string => {
       reads: { before: linesOf(p.before), after: [], passBefore: [], passAfter: [] }, costCp: null,
     });
     const cands = candidatesOf(p.fenBefore, linesOf(p.before), p.san);
+    // Every move the fan weighed, mover's view: the set a slip is measured against.
+    const candidatesOfAll = (): Candidate[] => {
+      const sign = p.mover === 'w' ? 1 : -1;
+      return linesOf(p.before).map((l) => { try { const m = new Chess(p.fenBefore).move({ from: l.moves[0].slice(0, 2), to: l.moves[0].slice(2, 4), promotion: (l.moves[0][4] as 'q' | undefined) }); return { san: m.san, cp: sign * l.evaluation, line: [m.san] }; } catch { return null; } }).filter((c): c is Candidate => c !== null);
+    };
     const played = cands.find((c) => c.san.replace(/[+#]/g, '') === p.san.replace(/[+#]/g, ''));
     const decided = cands.length > 0 && ((cands[0].cp >= 300 && cands[0].cp - (p.costCp ?? 0) >= 300) || cands[0].cp <= -300);
     const choice = !decided && cands.length >= 2 && isChoice(cands, p.costCp, g.rating ?? 1200);
@@ -121,7 +147,7 @@ const clause = (f: ThoughtFact): string => {
         const d = differingFacts(p.fenBefore, self, runner, factsFor);
         const rf = ranked(d.b.filter((f) => f.step === 'yours' || f.step === 'theirs'))[0];
         const sf = ranked(d.a.filter((f) => f.step === 'yours' || f.step === 'theirs'))[0];
-        if (rf && sf && sf.text !== lead?.text) {
+        if (rf && sf && sf.text !== lead?.text && rf.idea !== sf.idea) {
           const c = (f: ThoughtFact): string => (f.alsoText ?? f.text).trim().replace(MOVE_LED, '').replace(/\.$/, '');
           const led = (f: ThoughtFact): boolean => MOVE_LED.test((f.alsoText ?? f.text).trim());
           const rs = led(rf) ? `It ${c(rf)}` : `After ${runner.san}, ${c(rf).charAt(0).toLowerCase()}${c(rf).slice(1)}`;
@@ -133,16 +159,15 @@ const clause = (f: ThoughtFact): string => {
       // fails, the plan when a new one appears, the opening's name once.
       const ff = fullFacts(p);
       const extra: string[] = [];
-      const nameF = !named ? ff.find((f) => f.step === 'name') : undefined;
-      if (nameF) { named = true; extra.push(nameF.text); }
       const soMove = (s: string): string | null => (s.match(/So (?:first|the quiet) ([^ .]+)/) ?? [])[1] ?? null;
-      const tryFs = ff.filter((f) => (f.step === 'verdict' || f.step === 'choices' || f.step === 'notYet' || (f.step === 'board' && /^So /.test(f.text))) && TRY.test(f.text) && !saidOnce.has(f.text)
+      const tryFs = ff.filter((f) => (f.step === 'verdict' || f.step === 'choices' || f.step === 'notYet' || (f.step === 'board' && /^So /.test(f.text))) && TRY.test(f.text) && (p.own || /tempting/.test(f.text)) && !saidOnce.has(f.text)
         && (soMove(f.text) === null || soMove(f.text)!.replace(/[+#]/g, '') === p.san.replace(/[+#]/g, '')));
       const tryText = tryFs.map((f) => f.text).join(' ');
       if (tryText) { tryFs.forEach((f) => saidOnce.add(f.text)); extra.push(tryText); }
       const planF = ff.find((f) => (f.idea === 'plan') && /plan|wanted|wants/i.test(f.text) && !/^So /.test(f.text) && !saidOnce.has(f.text));
       if (planF) { saidOnce.add(planF.text); extra.push(planF.text); }
       if (balanceLine) extra.unshift(balanceLine);
+      if (head) extra.push(head);
       out.push(`${p.ply}. ${p.san} — ${lead ? lead.text : `${who} play ${p.san}.`}${why}${extra.length ? ' ' + extra.join(' ') : ''}`);
       const tempting = tryText.match(/([NBRQK]?[a-h]?x?[a-h][1-8]\+?) is tempting/);
       if (p.own && tempting) {
@@ -150,19 +175,25 @@ const clause = (f: ThoughtFact): string => {
         ownCalm++;
         continue;
       }
-      if (p.own && planF && /^Your plan/.test(planF.text)) {
+      if (p.own && planF && /^Your plan/.test(planF.text) && ownCalm - lastPlanQ >= 4) {
+        lastPlanQ = ownCalm;
         learn.push(`${p.ply}. Q: What is your plan from here? → you ${p.san}: ${planF.text}`);
         ownCalm++;
         continue;
       }
       if (!p.own) {
-        const forcing = factsFor({ san: p.san, cp: 0, line: [p.san, ...p.line] }).find((f) => (f.step === 'theirs' || f.step === 'yours') && ['threat', 'tactic', 'win-material', 'mate'].includes(f.idea) && /queen|rook|king|fork|mate|nothing guards|wins/.test(f.text));
+        const forcing = factsFor({ san: p.san, cp: 0, line: [p.san, ...p.line] }).find((f) => (f.step === 'theirs' || f.step === 'yours') && ['threat', 'tactic', 'win-material', 'mate'].includes(f.idea) && /queen|rook|king|fork|mate|nothing guards|wins/.test(f.text) && !/offering to trade|offers a trade/.test(f.text));
         learn.push(forcing ? `${p.ply}. (they ${p.san}) Q: What does their move want? → after you answer: ${forcing.text}` : `${p.ply}. (they ${p.san})`);
       } else {
         ownCalm++;
+        let mv: { from: string; to: string; piece: string } | null = null;
+        try { mv = new Chess(p.fenBefore).move(p.san); } catch { mv = null; }
+        // WHICH ONE? Two of the same piece can go there (his "which rook do
+        // you go to d8 with?"): the SAN's own disambiguation says so.
+        const which = /^[NBRQ][a-h1-8]x?[a-h][1-8]/.test(p.san.replace(/[+#]/g, '')) && mv ? `Which ${pieceOf(p.san)} goes to ${mv.to}?` : '';
         const raw = p.san.startsWith('O-O') ? 'Your king is still in the middle. What should it do before the center opens?'
-          : lead ? askFor(lead, p.san, p.fenBefore) : '';
-        const q = ownCalm % 3 === 0 && raw && !/most useful thing/.test(raw) ? raw : '';
+          : which || (lead ? askFor(lead, p.san, p.fenBefore) : '');
+        const q = (which || ownCalm % 3 === 0) && raw && !/most useful thing/.test(raw) ? raw : '';
         learn.push(q ? `${p.ply}. Q: ${q} → you ${p.san}: Right. ${lead!.text}` : `${p.ply}. (you ${p.san})`);
       }
       continue;
@@ -171,7 +202,9 @@ const clause = (f: ThoughtFact): string => {
     // The move played, even where the fan never weighed it: its own line is
     // the game's, and its score is the best's less what it cost.
     const playedCand: Candidate = played ?? { san: p.san, cp: best.cp - (p.costCp ?? 0), line: [p.san, ...p.line] };
-    const missed = playedCand.san !== best.san && (p.costCp ?? 0) >= 50;
+    const rating = (g as { rating?: number }).rating ?? 1200;
+    const missBar = rating < 1000 ? 150 : rating < 2000 ? 100 : 50;
+    const missed = playedCand.san !== best.san && (p.costCp ?? 0) >= missBar;
     const other = missed ? playedCand : (cands.find((c) => c.san !== best.san) ?? cands[1]);
     const diff = differingFacts(p.fenBefore, best, other, factsFor);
     const gapPawns = (best.cp - other.cp) / 100;
@@ -213,7 +246,7 @@ const clause = (f: ThoughtFact): string => {
     const tell = (san: string, fs: ThoughtFact[], n: number): string => oneEach(short(fs)).slice(0, n).map((f, k) => {
       const t = (f.alsoText ?? f.text).trim().replace(/\.$/, '')
         .replace(/^Your move now\b/, `${san} now`).replace(new RegExp(`^Their ${san.replace(/[+#]/g, '\\$&')}\\b`), san);
-      if (!MOVE_LED.test(t)) return k === 0 && !t.startsWith(san) ? `After ${san}, ${lowerLead(t)}.` : t.startsWith(san) ? `${t}.` : '';
+      if (!MOVE_LED.test(t)) return k === 0 && !t.startsWith(san) && !/^After /.test(t) ? `After ${san}, ${lowerLead(t)}.` : t.startsWith(san) ? `${t}.` : '';
       const c = t.replace(MOVE_LED, '');
       return k === 0 ? `${san} ${c}.` : `It also ${c}.`;
     }).filter(Boolean).join(' ');
@@ -270,11 +303,18 @@ const clause = (f: ThoughtFact): string => {
       say = `${p.ply}. ${p.san}? ${best.san} was the move. ${otherSays}`
         + (lineWhy ? ` ${lineWhy}` : refute ? ` But after ${p.san}, ${lowerLead(refute)}` : '')
         + (bestSays ? ` ${bestSays}` : '');
+    } else if (playedCand.san !== best.san && p.own) {
+      // A good move that is not the engine's first choice: its own reason, and
+      // the other good move with its own — two roads, both fine.
+      say = `${p.ply}. ${p.san} — ${tell(p.san, diff.b, 1) || `a fine move.`} ${best.san} was the other good road: ${bestSays || 'about as strong.'}`;
     } else {
       say = `${p.ply}. ${p.san} — the other move here was ${other.san}.`
         + (lineWhy ? ` ${lineWhy}` : refute ? ` After ${other.san}, ${lowerLead(refute)}` : ` ${otherSays}`)
         + (bestSays ? ` ${bestSays}` : '');
     }
+    const alts = missed ? candidatesOfAll().filter((c) => c.san !== best.san && best.cp - c.cp <= 30).map((c) => c.san) : [];
+    if (alts.length) say = say.replace(`${best.san} was the move.`, `${best.san} was the move — ${alts.length === 1 ? `${alts[0]} was fine too` : `${alts.slice(0, -1).join(', ')} and ${alts[alts.length - 1]} were fine too`}.`);
+    if (head) say += ` ${head}`;
     out.push(`${say} ${p.own ? habit : ''}`.replace(/\s+/g, ' ').replace(/ ,/g, ',').trim());
     if (p.own) {
       const lead = oneEach(short(diff.a))[0] ?? ranked(diff.a)[0];
@@ -292,7 +332,8 @@ const clause = (f: ThoughtFact): string => {
         ? `Fine, but there was more.${tgt ? ` Look again at ${tgt}.` : ' Look again before you settle.'} Want to take it back?`
         : missed
         ? `Not quite. ${lineWhy ? lineWhy.replace(new RegExp(`^After ${p.san.replace(/[+#]/g, '\\$&')}\\b`), 'After your move,') : refute ? `After your move, ${lowerLead(refute)}` : ''} Want to take it back and look again?`
-        : missed ? '' : `Right. ${tell(best.san, diff.a, 1).replace(new RegExp(`^${best.san.replace(/[+#]/g, '\\$&')}\\b`), 'That')}`;
+                : playedCand.san !== best.san ? `Good — that works too. ${tell(p.san, diff.b, 1) || ''} ${best.san} was the other road.`
+        : missed ? '' : `Right. ${(tell(best.san, diff.a, 1) || (factsFor(best).find((f) => f.step === 'yours' || f.step === 'theirs')?.text ?? '')).replace(new RegExp(`^${best.san.replace(/[+#]/g, '\\$&')}\\b`), 'That')}`;
       if (!before && !missed) { learn.push(`${p.ply}. (you ${p.san})`); continue; }
       learn.push(`${p.ply}. ${before ? `${before} ` : ''}→ you ${p.san}: ${moveOrder ? `Right idea, wrong order. Look for the move that comes first. Want to take it back?` : after} ${habit}`.replace(/\s+/g, ' ').trim());
     } else {
@@ -308,6 +349,7 @@ const clause = (f: ThoughtFact): string => {
     }
   }
   mkdirSync('audit-reports', { recursive: true });
+  for (const [ply, h] of heads) { const i = learn.findIndex((l) => l.startsWith(`${ply}. `)); if (i >= 0) learn[i] += ` ${h}`; }
   writeFileSync(`audit-reports/choice-turn-${g.id}.txt`, out.join('\n') + '\n');
   writeFileSync(`audit-reports/choice-turn-${g.id}-learn.txt`, learn.join('\n') + '\n');
 }, 600_000);

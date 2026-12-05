@@ -505,7 +505,7 @@ export function takeTheSting(fen: string, me: 'w' | 'b', bestSan: string | null)
     // check stops the capture for one move only.
     const after = captureRead(best.board.fen(), cell.square, them);
     if (after === null || after > 0) continue;
-    return { claim: `srr:sting:${cell.square}`, stakes: { points: legalSeeGainFor(fen, cell.square, them), plies: 1 }, ideaSquares: [cell.square], idea: `Your ${name(cell.type)} on ${cell.square} is attacked, but you don't have to move it or guard it. Look for the move that makes taking it fail.`, namesMove: true, text: `Your ${name(cell.type)} on ${cell.square} is attacked, but ${sayMoveClause(bestSan, fen)} neither moves it nor guards it — it takes the sting out, so taking it no longer works for them.`, squares: [cell.square] };
+    return { claim: `srr:sting:${cell.square}`, stakes: { points: legalSeeGainFor(fen, cell.square, them), plies: 1 }, ideaSquares: [cell.square], idea: `Your ${name(cell.type)} on ${cell.square} is attacked, but you don't have to move it or guard it. Look for the move that makes taking it fail.`, namesMove: true, text: `Your ${name(cell.type)} on ${cell.square} is attacked, but ${sayMoveClause(bestSan, fen)} neither moves it nor guards it — and their capture goes flat: taking it no longer works for them.`, squares: [cell.square] };
   }
   return null;
 }
