@@ -116,7 +116,7 @@ import { urgentStrike } from './urgentStrike';
 import { discoveredAttacks } from './discoveredAttack';
 import { answeringMove } from './answeringMove';
 import { ownThreat } from './ownThreat';
-import { discoveredAttackWords, answeringMoveWords, ownThreatWords } from './teachingSentence';
+import { discoveredAttackWords, answeringMoveWords, ownThreatWords, renderManeuver, renderStop } from './teachingSentence';
 import { misplacedQueen } from './misplacedQueen';
 import { theirWorstPiece } from './theirWorstPiece';
 import { kingInOpen } from './kingInOpen';
@@ -3011,32 +3011,32 @@ export const BOARD_COMPUTERS = {
       const x = findXrays(fen, student)[0];
       if (x) {
         add(`xray:${x.slider}:${x.target}`,
-          `Your ${PIECE_NAMES[x.sliderPiece] ?? 'piece'} on ${x.slider} already looks through to their ${PIECE_NAMES[x.targetPiece] ?? 'piece'} on ${x.target} — only the piece on ${x.blocker} is in the way.`,
+          renderManeuver({ kind: 'xray', slider: x.slider, sliderPiece: x.sliderPiece, target: x.target, targetPiece: x.targetPiece, blocker: x.blocker }),
           [x.slider, x.blocker, x.target]);
       }
       const nr = findKnightReroute(fen, student);
       if (nr) {
         add(`reroute:${nr.from}:${nr.to}`,
-          `Your knight on ${nr.from} belongs on ${nr.to}${nr.via ? `, and it gets there through ${nr.via}` : ''}.`,
+          renderManeuver({ kind: 'reroute', from: nr.from, to: nr.to, via: nr.via ?? null }),
           nr.via ? [nr.from, nr.via, nr.to] : [nr.from, nr.to],
-          { text: `Your knight on ${nr.from} has a better square waiting on ${nr.to}.`, squares: [nr.from, nr.to] });
+          { text: renderManeuver({ kind: 'reroute-held', from: nr.from, to: nr.to }), squares: [nr.from, nr.to] });
       }
       const rl = findRookLift(fen, student);
       if (rl) {
         add(`lift:${rl.rook}:${rl.to}`,
-          `Your rook on ${rl.rook} can lift to ${rl.to} and swing across.`,
+          renderManeuver({ kind: 'lift', rook: rl.rook, to: rl.to }),
           [rl.rook, rl.to],
-          { text: `Your rook on ${rl.rook} has a way off the back rank — look for the lift.`, squares: [rl.rook] });
+          { text: renderManeuver({ kind: 'lift-held', rook: rl.rook }), squares: [rl.rook] });
       }
       // `findFianchetto` reports a bishop ALREADY on its long-diagonal home with
       // the diagonal open — an asset standing on the board, never an opportunity.
       // So present tense and no held form: it names no move, in Learn either.
       const fi = findFianchetto(fen, student);
-      if (fi) add(`fianchetto:${fi}`, `Your bishop on ${fi} rakes the long diagonal — that is the piece this whole setup is built around.`, [fi]);
+      if (fi) add(`fianchetto:${fi}`, renderManeuver({ kind: 'fianchetto', bishop: fi }), [fi]);
       const bl = findBlockades(fen, student)[0];
       if (bl) {
         add(`blockade:${bl.blocker}`,
-          `Your ${name(bl.blocker)} on ${bl.blocker} blockades their ${bl.passed ? 'passed ' : ''}pawn on ${bl.pawn}: in front of a pawn it can never be driven off by one.`,
+          renderManeuver({ kind: 'blockade', piece: name(bl.blocker), blocker: bl.blocker, pawn: bl.pawn, passed: !!bl.passed }),
           [bl.blocker, bl.pawn]);
       }
       return out.length > 0 ? out : null;
@@ -6712,7 +6712,7 @@ export const BOARD_COMPUTERS = {
       const raw = `would ${verb} your ${POISON_NAME[stop.victim.piece] ?? 'piece'} on ${stop.victim.square}`;
       const why = w.moverIsStudent !== false ? raw : toOtherSeat(raw);
       const stops = `takes ${stop.intent.to} away`;
-      return moveIdeaFact(fact, w, { kind: 'stop', idea: 'prevent', weight: 72, text: `${moveLead(w, stops)}. ${stop.intent.san} ${why}.`, alsoText: `It also ${stops}. ${stop.intent.san} ${why}.`, squares: stop.squares });
+      return moveIdeaFact(fact, w, { kind: 'stop', idea: 'prevent', weight: 72, text: renderStop(moveLead(w, stops), stop.intent.san, why).text, alsoText: renderStop(`It also ${stops}`, stop.intent.san, why).text, squares: stop.squares });
     }),
     computer: 'findProphylaxis',
     kind: 'point',

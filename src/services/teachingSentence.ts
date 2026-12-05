@@ -2627,16 +2627,48 @@ export function ownThreatWords(
 }
 
 /** THE PASS THREAT (`passThreat`): what they had if the student had passed,
- *  and that the move played stopped it. Past tense — Review's register; the
+ *  and that the move played stopped it. Past tense in EVERY form — the claim
+ *  is about the board before the move (a present "Pass there and their knight
+ *  takes your rook on a1" was read against a board whose rook had left a1,
+ *  the corpus sweep 2026-12-04). Review's register; the
  *  piece words and the square come from the computer, never the prose. */
 export function renderPassThreat(t: { kind: 'mate' | 'wins'; attacker: string; victim: string | null; square: string; stem: number }): string {
   return t.kind === 'mate'
     ? rotateStem([
       `If you had passed, their ${t.attacker} to ${t.square} would have been mate. Your move stopped it.`,
-      `Pass there and their ${t.attacker} mates on ${t.square}. Your move took that away.`,
+      `Had you passed, their ${t.attacker} would have mated on ${t.square}. Your move took that away.`,
     ], t.stem)
     : rotateStem([
       `If you had passed, their ${t.attacker} would have taken your ${t.victim} on ${t.square}. Your move stopped it.`,
-      `Pass there and their ${t.attacker} takes your ${t.victim} on ${t.square}. Your move answered it.`,
+      `Had you passed, their ${t.attacker} would have taken your ${t.victim} on ${t.square}. Your move answered it.`,
     ], t.stem);
+}
+
+/** THE MANEUVER READS (`boardComputers.maneuvers`): one idea a sentence, each
+ *  naming the piece and its squares. Worded here because one renderer writes
+ *  every teaching sentence; the computer only says which maneuver it found. */
+export type ManeuverWords =
+  | { kind: 'xray'; slider: string; sliderPiece: string; target: string; targetPiece: string; blocker: string }
+  | { kind: 'reroute'; from: string; to: string; via: string | null }
+  | { kind: 'reroute-held'; from: string; to: string }
+  | { kind: 'lift'; rook: string; to: string }
+  | { kind: 'lift-held'; rook: string }
+  | { kind: 'fianchetto'; bishop: string }
+  | { kind: 'blockade'; piece: string; blocker: string; pawn: string; passed: boolean };
+export function renderManeuver(m: ManeuverWords): string {
+  switch (m.kind) {
+    case 'xray': return `Your ${PIECE_NAMES[m.sliderPiece] ?? 'piece'} on ${m.slider} already looks through to their ${PIECE_NAMES[m.targetPiece] ?? 'piece'} on ${m.target} — only the piece on ${m.blocker} is in the way.`;
+    case 'reroute': return `Your knight on ${m.from} belongs on ${m.to}${m.via ? `, and it gets there through ${m.via}` : ''}.`;
+    case 'reroute-held': return `Your knight on ${m.from} has a better square waiting on ${m.to}.`;
+    case 'lift': return `Your rook on ${m.rook} can lift to ${m.to} and swing across.`;
+    case 'lift-held': return `Your rook on ${m.rook} has a way off the back rank — look for the lift.`;
+    case 'fianchetto': return `Your bishop on ${m.bishop} rakes the long diagonal — that is the piece this whole setup is built around.`;
+    case 'blockade': return `Your ${m.piece} on ${m.blocker} blockades their ${m.passed ? 'passed ' : ''}pawn on ${m.pawn}: in front of a pawn it can never be driven off by one.`;
+  }
+}
+
+/** THE STOP (`boardComputers.takesAway`), two sentences: the stop, then what it
+ *  stops ("Their a6 takes b5 away. Bb5 would pin their knight on c6."). */
+export function renderStop(lead: string, stopSan: string, why: string): { text: string } {
+  return { text: `${lead}. ${stopSan} ${why}.` };
 }

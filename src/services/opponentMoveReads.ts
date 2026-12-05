@@ -541,9 +541,13 @@ export function helpedYou(fenBefore: string, san: string, student: 'w' | 'b', to
   if (!reason) return null;
   const proof = legalLineProof(after.fen(), topLines[0].moves.slice(0, 4), lineSeatAt(after.fen(), student));
   if (!proof) return null;
+  // Their move is said by its piece and square, which the board lights: the
+  // move itself was played a ply before the board the walk shows, so its SAN
+  // had no arrow to draw (the marks sweep, 2026-12-04).
+  const moved = `${PIECE[mv.piece]} on ${mv.to}`;
   const text = rotateStem([
-    `Their ${theirs} helps you: ${reason}.`,
-    `Their ${theirs} does you a favour: ${reason}.`,
+    `Their ${moved} helps you: ${reason}.`,
+    `Their ${moved} does you a favour: ${reason}.`,
   ], stemKeyOf(after.fen()));
   const squares = [mv.to, best.from, best.to];
   return { kind: 'helped-you', text, proof: { ...proof, squares }, squares, namesMove: true, claim: `helped-you:${mv.to}:${best.to}` };

@@ -67,30 +67,54 @@ const clause = (f: ThoughtFact): string => {
     const diff = differingFacts(p.fenBefore, best, other, factsFor);
     const gapPawns = (best.cp - other.cp) / 100;
     const sayTwo = (san: string, fs: ThoughtFact[]): string => [...new Set(ranked(fs).slice(0, 2).map((f) => said(san, f)))].join(' ');
-    // WHY THE OTHER FALLS SHORT: what the reply to it does, when that reply
-    // forces something ("…Nd4 hits your queen").
-    const replyWhy = (c: Candidate): string => {
-      const r = c.line[1];
-      if (!r) return '';
-      let fen: string; try { const ch = new Chess(p.fenBefore); ch.move(c.san); fen = ch.fen(); } catch { return ''; }
-      const fs = moveThoughtFacts({
+    // WHY THE OTHER FALLS SHORT: what the reply to it FORCES — a mate, a
+    // win, a threat, a hit on a big or loose piece — and only when the same
+    // reply does not do the same thing after the better move (the difference
+    // check, run on the reply too).
+    const replyFacts = (mv: string, reply: string, line: readonly string[]): ThoughtFact[] => {
+      let fen: string; try { const ch = new Chess(p.fenBefore); ch.move(mv); fen = ch.fen(); } catch { return []; }
+      return moveThoughtFacts({
         register: 'review', soundPlies: null, unpricedCredit: 'refused', moveReads: false, poolDepth: false,
         namesPlayedMove: true, plainThreatsSeen: false, story: false, theory: false, tense: 'now',
-        fenBefore: fen, san: r, moverIsStudent: !p.own, prev: { square: null, capturedValue: 0, net: 0 }, line: c.line.slice(2),
-        history: [...p.history, c.san], theirLast: { fenBefore: p.fenBefore, san: c.san }, phrases: null, reads: null, costCp: null,
-      }).filter((f) => FORCING.has(f.idea) && (f.step === 'yours' || f.step === 'theirs'));
-      return fs[0] ? `After ${c.san}, ${said(r, fs[0])}` : '';
+        fenBefore: fen, san: reply, moverIsStudent: !p.own, prev: { square: null, capturedValue: 0, net: 0 }, line: [...line],
+        history: [...p.history, mv], theirLast: { fenBefore: p.fenBefore, san: mv }, phrases: null, reads: null, costCp: null,
+      }).filter((f) => f.step === 'yours' || f.step === 'theirs');
     };
-    const take = (san: string, fs: ThoughtFact[], n: number): string => [...new Set(ranked(fs).slice(0, n).map((f) => said(san, f)))].join(' ');
-    const refute = replyWhy(other);
-    const otherSays = take(other.san, diff.b, 1);
-    const bestSays = take(best.san, diff.a, 2);
+    const forces = (f: ThoughtFact): boolean => !/offering to trade|offers a trade|to trade/.test(f.text)
+      && (['mate', 'win-material', 'threat', 'tactic'].includes(f.idea)
+        || (f.idea === 'pressure' && /queen|rook|nothing guards|no guard|hangs/.test(f.text)));
+    const replyWhy = (c: Candidate, against: Candidate): string => {
+      const r = c.line[1];
+      if (!r) return '';
+      const here = replyFacts(c.san, r, c.line.slice(2)).filter(forces);
+      if (here.length === 0) return '';
+      const there = new Set(replyFacts(against.san, r, []).filter(forces).map((f) => `${f.idea}|${[...f.squares].sort().join(',')}`));
+      const own = here.find((f) => !there.has(`${f.idea}|${[...f.squares].sort().join(',')}`));
+      return own ? said(r, own) : '';
+    };
+    const short = (fs: ThoughtFact[]): ThoughtFact[] => ranked(fs.filter((f) => (f.alsoText ?? f.text).length <= 140));
+    // The move named once: its first fact says it, the next ones "It also …".
+    const tell = (san: string, fs: ThoughtFact[], n: number): string => short(fs).slice(0, n).map((f, k) => {
+      const t = (f.alsoText ?? f.text).trim().replace(/\.$/, '')
+        .replace(/^Your move now\b/, `${san} now`).replace(new RegExp(`^Their ${san.replace(/[+#]/g, '\\$&')}\\b`), san);
+      if (!MOVE_LED.test(t)) return `${t}.`;
+      const c = t.replace(MOVE_LED, '');
+      return k === 0 ? `${san} ${c}.` : `It also ${c}.`;
+    }).join(' ');
+    const lowerLead = (s: string): string => /^(Their|Your|It|The|This)\b/.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s;
+    const refute = replyWhy(other, best);
+    const otherSays = tell(other.san, diff.b, 1);
+    const bestSays = tell(best.san, diff.a, 2);
     if (!refute && !bestSays) { out.push(`${p.ply}. ${p.san}`); continue; }
     let say: string;
     if (missed) {
-      say = `${p.ply}. ${p.san}? ${best.san} was the move. ${otherSays} ${refute ? `But ${refute.charAt(0).toLowerCase()}${refute.slice(1)}` : ''} ${bestSays ? `${best.san}, instead: ${bestSays.replace(new RegExp(`^${best.san.replace(/[+]/g, '\\+')} `), '')}` : ''}`;
+      say = `${p.ply}. ${p.san}? ${best.san} was the move. ${otherSays}`
+        + (refute ? ` But after ${p.san}, ${lowerLead(refute)}` : '')
+        + (bestSays ? ` ${bestSays}` : '');
     } else {
-      say = `${p.ply}. ${p.san} — the other move was ${other.san}. ${refute || otherSays} ${bestSays}`;
+      say = `${p.ply}. ${p.san} — the other move here was ${other.san}.`
+        + (refute ? ` After ${other.san}, ${lowerLead(refute)}` : ` ${otherSays}`)
+        + (bestSays ? ` ${bestSays}` : '');
     }
     out.push(say.replace(/\s+/g, ' ').trim());
   }

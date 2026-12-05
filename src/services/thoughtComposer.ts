@@ -529,6 +529,10 @@ export function handedToVoice(
  *  pure noise made is held as `not-his-idea` on every surface but chat. */
 export { inHisVoice } from './hisVoice';
 
+/** The ideas a lesson's one-reason rule never holds behind the move's lead:
+ *  what wins, mates or must be answered now. */
+const FORCING_IDEAS: ReadonlySet<IdeaKind> = new Set<IdeaKind>(['mate', 'win-material', 'threat', 'pressure', 'tactic', 'rescue', 'attack-king', 'promote', 'check']);
+
 /** 🔴🔴 IMPORTANCE DECIDES WHAT IS SAID FIRST (David 2026-12-03: "I want the
  *  importance to dictate what gets said first").
  *
@@ -732,7 +736,10 @@ export function composeThought(
       // ONE REASON A MOVE, IN HIS VOICE: behind the move's lead only a
       // consequence the board hides is added ("which lands a discovered
       // attack"); a second plain job ("It also stakes out the center") waits.
-      if (voiceOnly && depth !== 'hidden') { held.push({ fact: f, why: 'not-his-idea' }); continue; }
+      // A FORCING job is never a plain second job: "their queen attacks your
+      // queen on c8, and it hangs" is the turn's danger, whatever led it (the
+      // merge's composerSaysOnce read, 2026-12-04). Only a quiet job waits.
+      if (voiceOnly && depth !== 'hidden' && !FORCING_IDEAS.has(f.idea)) { held.push({ fact: f, why: 'not-his-idea' }); continue; }
       pick(f, said(f.alsoText ?? f.text));
       continue;
     }
@@ -821,7 +828,7 @@ export function composeThought(
       // the move's jobs (human voice rule 3: the move is named once).
       const lead = picked.find((p) => p.step === f.step) ?? null;
       // In his voice a plain second job never comes back behind a lead.
-      if (voiceOnly && lead && MOVE_STEPS.has(f.step) && factDepth(f) !== 'hidden') continue;
+      if (voiceOnly && lead && MOVE_STEPS.has(f.step) && factDepth(f) !== 'hidden' && !FORCING_IDEAS.has(f.idea)) continue;
       if (!pick(f, lead ? asSecondJob(f, f.alsoText ?? f.text) : f)) continue;
       const got = picked.pop();
       if (!got) continue;

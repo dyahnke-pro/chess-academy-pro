@@ -54,7 +54,6 @@ export const NOT_HIS_VOICE: Readonly<Record<string, string>> = {
   boardPlanFacts: 'a generic plan said on every move',
   // The picture's ledger and its stock plan line ("So their move is the quiet
   // Ne3"): a standing read said whatever the move.
-  pictureLedger: 'a standing read of the board',
   picturePlan: 'a standing read of the board',
   // Where a piece came from: history, not why.
   itineraryAt: 'where a piece came from',
