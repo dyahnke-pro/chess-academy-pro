@@ -44,9 +44,10 @@ interface QuestionSpec {
 /** 🔒 One row per question: a new question fails to compile until it says
  *  which move it is about and which ideas answer it. */
 export const QUESTION_IDEAS: Record<AskedQuestion, QuestionSpec> = {
-  // What cannot wait, then the plan: the story, the structure, their plan,
-  // and who stands better.
-  plan: { move: 'board', groups: ['danger', 'tactics', 'technique', 'story', 'structure', 'theirSide', 'verdict'] },
+  // What cannot wait, then the plan: the story, the structure, the piece
+  // maneuvers that set up the next idea (a knight's better square, a rook
+  // lift, an x-ray), their plan, and who stands better.
+  plan: { move: 'board', groups: ['danger', 'tactics', 'technique', 'story', 'structure', 'setup', 'theirSide', 'verdict'] },
   // What is forcing on the board: what is attacked, the shots, the choices.
   tactics: { move: 'board', groups: ['danger', 'tactics', 'choices'] },
   // Why the best move: what it does, the moves it beats, the order, the line.

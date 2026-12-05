@@ -55,6 +55,9 @@ function presentTense(text: string): string {
     // it would attack your rook on c8") describes the board BEFORE the move
     // that was played, never the one this ply reads.
     /\bit would\b/i,
+    // The pass threat: what they had on the board BEFORE the move, had the
+    // student passed (`renderPassThreat`) — a board that never happened.
+    /\bif you had passed\b/i, /\bhad you passed\b/i,
   ];
   let cut = text.length;
   for (const re of markers) {

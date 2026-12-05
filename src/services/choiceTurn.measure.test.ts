@@ -37,11 +37,38 @@ const clause = (f: ThoughtFact): string => {
 
 (RUN ? it : it.skip)('the Sicilian 1200 game, told as choices', () => {
   const games = (JSON.parse(readFileSync('src/test/fixtures/learn-replay-games.json', 'utf8')) as { games: (ReplayGame & { id: string })[] }).games;
-  const g = games.find((x) => x.id === (process.env.CHOICE_GAME ?? 'sicilian1200'))!;
+  const g = process.env.CHOICE_FILE ? JSON.parse(readFileSync(process.env.CHOICE_FILE, 'utf8')) as ReplayGame & { id: string; rating?: number } : games.find((x) => x.id === (process.env.CHOICE_GAME ?? 'sicilian1200'))!;
   const plies = replayPlies(g);
   const out: string[] = [];
   const learn: string[] = [];
   let ownCalm = 0;
+  const saidOnce = new Set<string>();
+  let named = false;
+  /** Every computer's facts on the move played, with both reads — the tries,
+   *  the verdict, the plan, the name — as the app's own walk reads them. */
+  const fullFacts = (p: ReturnType<typeof replayPlies>[number]): ThoughtFact[] => moveThoughtFacts({
+    register: 'review', soundPlies: null, unpricedCredit: 'refused', moveReads: false, poolDepth: false,
+    namesPlayedMove: true, plainThreatsSeen: false, story: p.ply <= 20, theory: p.ply <= 20, tense: 'now',
+    fenBefore: p.fenBefore, san: p.san, moverIsStudent: p.own, prev: p.prev, line: p.line, history: p.history, theirLast: p.theirLast, phrases: null,
+    reads: { before: linesOf(p.before), after: linesOf(p.after), passBefore: [], passAfter: [] }, costCp: p.costCp,
+  });
+  // THE BALANCE IN WORDS: said when the kind of material each side holds
+  // changes and the captures have stopped ("two pieces for a rook").
+  let lastBalance = '';
+  const balanceAt = (fen: string): string => {
+    const b = fen.split(' ')[0];
+    const n = (ch: string): number => [...b].filter((x) => x === ch).length;
+    const minors = (n('N') + n('B')) - (n('n') + n('b'));
+    const rooks = n('R') - n('r'); const queens = n('Q') - n('q');
+    const pawns = n('P') - n('p');
+    const W = ['', 'a', 'two', 'three'];
+    const pc = (k: number): string => `${W[k] ?? k} piece${k > 1 ? 's' : ''}`;
+    if (minors > 0 && rooks < 0 && queens === 0) return `${pc(minors)} for ${-rooks === 1 ? 'a rook' : `${-rooks} rooks`}${pawns ? `, and ${pawns > 0 ? `you are ${pawns} pawn${pawns > 1 ? 's' : ''} up` : `${-pawns} pawn${pawns < -1 ? 's' : ''} down`} too` : ''}`;
+    if (minors < 0 && rooks > 0 && queens === 0) return `a rook for ${pc(-minors)}`;
+    if (minors === 0 && rooks === 0 && queens === 0) return pawns ? `${pawns > 0 ? 'a' : 'a'} pawn${Math.abs(pawns) > 1 ? 's' : ''} ${pawns > 0 ? 'up' : 'down'}` : 'level';
+    return '';
+  };
+  const TRY = /tempting|takes the sting|\? Then|fails|both fail|So first|So the quiet/;
   const PIECE: Record<string, string> = { N: 'knight', B: 'bishop', R: 'rook', Q: 'queen', K: 'king' };
   const pieceOf = (san: string): string => PIECE[san[0]] ?? (san.startsWith('O-O') ? 'king' : 'pawn');
   /** A QUESTION that leads to the move without naming it: built from the
@@ -52,6 +79,8 @@ const clause = (f: ThoughtFact): string => {
     let from = '';
     try { from = new Chess(fen).move(bestSan).from; } catch { /* */ }
     const piece = pieceOf(bestSan);
+    if (/x/.test(bestSan) && piece !== 'pawn') return 'Count what is loose. Is there something you can take that they cannot take back well?';
+    if (piece === 'king' && !bestSan.startsWith('O-O')) return '';
     const yourPiece = piece === 'pawn' ? 'one of your pawns' : `your ${piece}`;
     const target = txt.match(/their (knight|bishop|rook|queen|pawn) on ([a-h][1-8])/);
     if (f.idea === 'mate' || /checkmate|mate\b|#/.test(txt)) return 'Look at their king. Which of your pieces can threaten mate right now?';
@@ -65,17 +94,23 @@ const clause = (f: ThoughtFact): string => {
     return '';
   };
   for (const p of plies) {
+    const nextIsCapture = (() => { const n = plies[p.ply]; return !!n && /x/.test(n.san); })();
+    const bal = balanceAt(p.fenAfter);
+    const balanceLine = !nextIsCapture && bal && bal !== lastBalance && lastBalance !== '' && /piece|rook/.test(bal)
+      ? `Count it up: ${p.own ? 'you have' : 'they have'} ${bal}.` : '';
+    if (!nextIsCapture && bal) lastBalance = bal;
     const who = p.own ? 'You' : 'They';
     const factsFor = (c: Candidate): ThoughtFact[] => moveThoughtFacts({
       register: 'review', soundPlies: null, unpricedCredit: 'refused', moveReads: false, poolDepth: false,
-      namesPlayedMove: true, plainThreatsSeen: false, story: false, theory: false, tense: 'now',
+      namesPlayedMove: true, plainThreatsSeen: false, story: p.ply <= 20, theory: p.ply <= 20, tense: 'now',
       fenBefore: p.fenBefore, san: c.san, moverIsStudent: p.own, prev: p.prev, line: c.line.slice(1),
       history: p.history, theirLast: p.theirLast, phrases: null,
       reads: { before: linesOf(p.before), after: [], passBefore: [], passAfter: [] }, costCp: null,
     });
     const cands = candidatesOf(p.fenBefore, linesOf(p.before), p.san);
     const played = cands.find((c) => c.san.replace(/[+#]/g, '') === p.san.replace(/[+#]/g, ''));
-    const choice = cands.length >= 2 && isChoice(cands, p.costCp, g.rating ?? 1200);
+    const decided = cands.length > 0 && ((cands[0].cp >= 300 && cands[0].cp - (p.costCp ?? 0) >= 300) || cands[0].cp <= -300);
+    const choice = !decided && cands.length >= 2 && isChoice(cands, p.costCp, g.rating ?? 1200);
     if (!choice) {
       // A calm move: its one job, nothing else.
       const lead = factsFor({ san: p.san, cp: 0, line: [p.san, ...p.line] }).find((f) => (f.step === 'yours' || f.step === 'theirs') && f.restates !== true);
@@ -94,9 +129,34 @@ const clause = (f: ThoughtFact): string => {
           why = ` Why not ${runner.san}? ${rs} — but ${ss}.`;
         }
       }
-      out.push(`${p.ply}. ${p.san} — ${lead ? lead.text : `${who} play ${p.san}.`}${why}`);
+      // HIS SHAPE ON A QUIET MOVE: the move's job, the tempting try and why it
+      // fails, the plan when a new one appears, the opening's name once.
+      const ff = fullFacts(p);
+      const extra: string[] = [];
+      const nameF = !named ? ff.find((f) => f.step === 'name') : undefined;
+      if (nameF) { named = true; extra.push(nameF.text); }
+      const soMove = (s: string): string | null => (s.match(/So (?:first|the quiet) ([^ .]+)/) ?? [])[1] ?? null;
+      const tryFs = ff.filter((f) => (f.step === 'verdict' || f.step === 'choices' || f.step === 'notYet' || (f.step === 'board' && /^So /.test(f.text))) && TRY.test(f.text) && !saidOnce.has(f.text)
+        && (soMove(f.text) === null || soMove(f.text)!.replace(/[+#]/g, '') === p.san.replace(/[+#]/g, '')));
+      const tryText = tryFs.map((f) => f.text).join(' ');
+      if (tryText) { tryFs.forEach((f) => saidOnce.add(f.text)); extra.push(tryText); }
+      const planF = ff.find((f) => (f.idea === 'plan') && /plan|wanted|wants/i.test(f.text) && !/^So /.test(f.text) && !saidOnce.has(f.text));
+      if (planF) { saidOnce.add(planF.text); extra.push(planF.text); }
+      if (balanceLine) extra.unshift(balanceLine);
+      out.push(`${p.ply}. ${p.san} — ${lead ? lead.text : `${who} play ${p.san}.`}${why}${extra.length ? ' ' + extra.join(' ') : ''}`);
+      const tempting = tryText.match(/([NBRQK]?[a-h]?x?[a-h][1-8]\+?) is tempting/);
+      if (p.own && tempting) {
+        learn.push(`${p.ply}. Q: ${tempting[1]} is tempting here. What is their answer to it — and what do you play instead? → you ${p.san}: ${tryText}`);
+        ownCalm++;
+        continue;
+      }
+      if (p.own && planF && /^Your plan/.test(planF.text)) {
+        learn.push(`${p.ply}. Q: What is your plan from here? → you ${p.san}: ${planF.text}`);
+        ownCalm++;
+        continue;
+      }
       if (!p.own) {
-        const forcing = factsFor({ san: p.san, cp: 0, line: [p.san, ...p.line] }).find((f) => f.step === 'theirs' && ['threat', 'tactic', 'win-material'].includes(f.idea));
+        const forcing = factsFor({ san: p.san, cp: 0, line: [p.san, ...p.line] }).find((f) => (f.step === 'theirs' || f.step === 'yours') && ['threat', 'tactic', 'win-material', 'mate'].includes(f.idea) && /queen|rook|king|fork|mate|nothing guards|wins/.test(f.text));
         learn.push(forcing ? `${p.ply}. (they ${p.san}) Q: What does their move want? → after you answer: ${forcing.text}` : `${p.ply}. (they ${p.san})`);
       } else {
         ownCalm++;
@@ -233,6 +293,7 @@ const clause = (f: ThoughtFact): string => {
         : missed
         ? `Not quite. ${lineWhy ? lineWhy.replace(new RegExp(`^After ${p.san.replace(/[+#]/g, '\\$&')}\\b`), 'After your move,') : refute ? `After your move, ${lowerLead(refute)}` : ''} Want to take it back and look again?`
         : missed ? '' : `Right. ${tell(best.san, diff.a, 1).replace(new RegExp(`^${best.san.replace(/[+#]/g, '\\$&')}\\b`), 'That')}`;
+      if (!before && !missed) { learn.push(`${p.ply}. (you ${p.san})`); continue; }
       learn.push(`${p.ply}. ${before ? `${before} ` : ''}→ you ${p.san}: ${moveOrder ? `Right idea, wrong order. Look for the move that comes first. Want to take it back?` : after} ${habit}`.replace(/\s+/g, ' ').trim());
     } else {
       let warn = '';

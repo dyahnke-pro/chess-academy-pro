@@ -232,10 +232,13 @@ export function habitsOf(
       ? `They keep pushing the pawns in front of their own king — ${num(reads.kingPawnPushes)} so far, and every push leaves a hole beside it. Aim your pieces at those squares.`
       : `You keep pushing the pawns in front of your own king — ${num(reads.kingPawnPushes)} so far, and every push leaves a hole beside it for their pieces. Leave those pawns at home unless the push wins something.` });
   }
+  // The board NOW: the count is about the pieces still at home, never about
+  // the board at move 24 (David's Alapin, 2026-12-04: "Two of your minor
+  // pieces are still at home" at ply 45, both long developed).
   const c = new Chess();
-  for (const s of sans.slice(0, 24)) { try { c.move(s); } catch { break; } }
+  for (const s of sans) { try { c.move(s); } catch { break; } }
   const home = homeMinorCount(c, side);
-  if (Math.min(sans.length, 24) >= 16 && home >= 2) {
+  if (sans.length >= 16 && home >= 2) {
     out.push({ kind: 'undeveloped', text: seat === 'their'
       ? `They still have ${num(home)} minor pieces at home — the more they wait, the more you attack.`
       : rotateStem([`You still have ${num(home)} minor pieces at home. Bring them out before anything else: a piece at home can't join the fight.`, `${openSentence(num(home))} of your minor pieces are still at home. Get them out first — a piece at home can't join the fight.`], sans.length) });
