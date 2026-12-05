@@ -13,6 +13,43 @@
 > the index. Update `OUTLINE.md` in the SAME COMMIT as the work, or the next
 > session picks up something already finished.
 
+## 🔴🔴 WO-WHY-01 — THE DECISION PATH IS NOT THE LOSS; THE REASON IS (2026-12-05, David: "My thought is that the why computers need to be strengthened" → "Ok. Go")
+
+**Measured stage by stage** (his ideas, of 403, against what we compute and say):
+
+| stage | his ideas through |
+|---|---|
+| computed (`boardComputers` via `moveThoughtFacts`) | 322 (80%) |
+| pooled for the turn | 141 (35%) → 502 of 780 (64%) after the wiring fix |
+| decided (`coachDecider.decide`, `factSelector`, `reviewFacetRank`) | 129 (32%) |
+| spoken (`teachingSentence`) | 122 (30%) |
+
+- **The decider costs ~9%**, mostly saying one idea once (David's rule). The
+  composer keeps ~75%. The loss was BEFORE the decider (computed, never pooled) —
+  a wiring gap, fixed.
+- **Quality is the open gap:** of the ideas we said, 5% carried his point.
+  Ranking, order and naming the pattern caused 58% of that and are fixed.
+- **THE WHY (31% of the gap):** 93% of facts carry no real proof — 57% give the
+  claim as its own justification (`stated`), 36% none. The decider picks the
+  idea; it cannot supply a reason the fact does not carry.
+
+**🔴 A WRONG TURN, UNDONE (2026-12-05 morning):** a second picker after the
+decider (`hisMoments`) and one reason a move in Review cut what the decider
+had chosen correctly and broke the one-door rule. Both reverted (78798a8f). The
+lesson: measure which stage loses the idea before changing a stage.
+
+**THE BENCHMARK** is his transcripts, never our voiced rewrites: the video
+bank's timestamps cut his speech per move (`/tmp/tx/align.py` pattern), and his
+18,368 hand-tagged ideas (`danya-speedrun-ideas.zip`, Drive) join by timestamp
+(`scripts/bench/build-idea-training.mjs`).
+
+**THE WORK:** every computer's fact carries a real `Proof` — the consequence
+line (what happens if it is ignored), the comparison (what the other move
+allows), or the plan step (what it prepares, in order). A fact whose only proof
+is its own claim is not teaching. Order: the computers behind his most common
+ideas first. Measure on the Alapin speedrun (uJro3yCDEgk): the four stages
+plus the proof share, then the side by side for David.
+
 ## 🔴 THE NINE-GAME REMEASURE (2026-12-03, after the wire)
 
 David: "rerun the previous games to make sure your fixes worked. If they did and
