@@ -35,10 +35,13 @@ describe('the robotic patterns only fall', () => {
   // A word said twice back to back ("four pawns against two and and that
   // pawn") is a broken splice, never a style: no spoken line may carry one.
   it('no spoken line repeats a word back to back', () => {
-    const doubled = /\b(\w+) \1\b/i;
+    // A WORD, not a move: a line of moves repeats a recapture on its square
+    // ("Bxg5 Bxg5 Qxg5"), which is the line, not a splice.
+    const doubled = /\b([A-Za-z]+) \1\b(?![0-9])/i;
     const hits = Object.entries(baseline).flatMap(([key, rec]) => rec.spoken.filter((l) => doubled.test(l)).map((l) => `${key} ${l}`));
     expect(hits).toEqual([]);
     expect(doubled.test('four pawns against two and and that pawn')).toBe(true);
+    expect(doubled.test('After Ng5 Bxg5 Bxg5 Qxg5, you lose a knight.')).toBe(false);
   });
 
   it('negative control: the robotic patterns are found', () => {

@@ -64,4 +64,8 @@ describe('a structure named as a goal or a principle is not a board claim (revie
     expect(falseConfigurationClaim('Your passed pawn on d5 decides it.', START)).toBe('passed pawn');
     expect(falseConfigurationClaim('Your rook owns the open file.', START)).toBe('open file');
   });
+  it('a structure still to come is no claim about this board (the IQP before the c-pawn is taken)', () => {
+    expect(falseConfigurationClaim('Once you take on c5, their pawn on d5 will stand alone — an isolated pawn that you can play against.', START)).toBeNull();
+    expect(falseConfigurationClaim('Their isolated pawn on d5 is weak.', START)).toBe('isolated pawn');
+  });
 });

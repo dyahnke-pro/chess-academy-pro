@@ -635,6 +635,10 @@ export function computeMoveFacets(
     // punishment did.
     // errorWhy reads from the MOVER's seat; the review speaks from the
     // student's, so its proof is re-said from there (as its text is).
+    // ONE CLAIM FOR THE BETTER MOVE: the verdict that names it and the order
+    // read ("g5 first — e6 right away …", `playedEarly`) say one idea; the door
+    // keeps one (decision baseline, sicilianClosed1000 ply 28: g5 said three times).
+    if (strongerSentence && ew?.bestSan) qf.claims = [...(qf.claims ?? []), `better-move:${ew.bestSan.replace(/[+#]/g, '')}`];
     if (costsPoints || fellShort) recProof(qf, ew?.proof ? proofForStudent(ew.proof, ctx.studentColorWB) : lineProofFromUci(fenBefore, ctx.bestLineUci, lineSeatAt(fenBefore, ctx.studentColorWB)));
     // …and when what it allowed runs past one board ("It let you play Bf6,
     // which threatens Qxg7#"), the board walks the reply and the move its why
@@ -1440,7 +1444,7 @@ export function computeMoveFacets(
       // board BEFORE the move — Learn's question — and after the move it can
       // be false: "the knight on e4 is NOT free, the d-pawn guards it" said
       // after Qxd5 took that pawn.)
-      add(readBoardAll('structureRule', { fen: fenAfter, student: studentColorWB })[0]);
+      for (const r of readBoardAll('structureRule', { fen: fenAfter, student: studentColorWB })) add(r);
       add(readBoardAll('lostSquare', { fenBefore, san, student: studentColorWB, reply: ctx.playedLineUci[0] ?? null })[0]);
       add(readBoardAll('breakCount', { fenBefore, san, student: studentColorWB })[0]);
       add(readBoardAll('queenGrab', { fenBefore, san, student: studentColorWB })[0]);

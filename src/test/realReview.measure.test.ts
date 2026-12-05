@@ -18,8 +18,9 @@ describe.skipIf(!FILE)('the real Review on one game', () => {
     const { __setLocalDbForTests } = await import('../services/masterPlayLookup');
     __setLocalDbForTests(JSON.parse(readFileSync('public/data/openings-masters-db.json', 'utf8')));
     const quiet = false;
-    const r = await reviewSource(g);
+    const r = await reviewSource(g, true);
     mkdirSync('audit-reports', { recursive: true });
     writeFileSync(`audit-reports/real-review-${g.id}${quiet ? '-quiet' : ''}.txt`, r.spoken.join('\n') + '\n');
+    if (process.env.REAL_REVIEW_ROWS) writeFileSync(`audit-reports/real-review-${g.id}-rows.json`, JSON.stringify(r.rows, null, 1));
   }, 1_800_000);
 });

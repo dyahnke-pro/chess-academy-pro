@@ -139,7 +139,7 @@ export function falseConfigurationClaim(text: string, fen: string): string | nul
  *  an open file". The review door refused both (measurement 2026-09-30), and
  *  the Learn plan line shares the checker. A match counts only when no
  *  aspiration word comes before it in its own sentence. */
-const ASPIRATION = /\b(?:toward|towards|build|builds|create|creates|make|makes|needs?|wants?|aims?|plan|taking shape|to get|would|could|if)\b/i;
+const ASPIRATION = /\b(?:toward|towards|build|builds|create|creates|make|makes|needs?|wants?|aims?|plan|taking shape|to get|would|could|if|will|once)\b/i;
 function claimsThePresent(text: string, re: RegExp): boolean {
   const global = new RegExp(re.source, re.flags.includes('g') ? re.flags : `${re.flags}g`);
   for (const m of text.matchAll(global)) {

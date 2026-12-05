@@ -10,6 +10,7 @@
 // bishop on its diagonal and takes the sting out of …Nxe4"), the tempting
 // alternative and why it falls short, and the consequence. Every job below is
 // a fact the board proves; a job the board cannot show is never said.
+import { classifyPhase } from './gamePhaseService';
 import { Chess, type Color, type Square, type PieceSymbol } from 'chess.js';
 import { seatPieceWords } from './pieceRef';
 import { CAPTURE_VALUE, MATERIAL_VALUE } from './pieceValues';
@@ -795,6 +796,40 @@ export function whatItAsks(fenAfter: string, target: string, mover: Color, w: Se
 }
 
 /** "it guards d5" + "it gets out of reach" → one clause, in that order. */
+/** AN ANCHOR FOR A PIECE (his Alapin 22.b4: "b3 is not the only way to
+ *  defend the b-pawn — b4 creates an anchor point for the bishop on c5"): the
+ *  pawn move newly guards a square in their half, empty, that no pawn of
+ *  theirs hits, and a knight or bishop of the mover's can land on it next
+ *  move. Null otherwise. */
+export function anchorSquare(before: Chess, mv: { piece: string; to: string; board: Chess }, mover: Color): { square: Square; piece: 'n' | 'b'; from: Square } | null {
+  if (mv.piece !== 'p') return null;
+  // Past the opening only: an opening pawn's square for a piece is the book's
+  // business (his anchor was 22.b4, in the ending).
+  const afterFen = mv.board.fen();
+  if (classifyPhase(afterFen, { fullMove: Number(afterFen.split(' ')[5]) || 1 }) === 'opening') return null;
+  const them: Color = mover === 'w' ? 'b' : 'w';
+  const ahead = mover === 'w' ? 1 : -1;
+  const rank = Number(mv.to[1]) + ahead;
+  if (rank < 1 || rank > 8) return null;
+  const theirHalf = mover === 'w' ? rank >= 5 : rank <= 4;
+  if (!theirHalf) return null;
+  const files = [mv.to.charCodeAt(0) - 1, mv.to.charCodeAt(0) + 1].filter((f) => f >= 97 && f <= 104).map((f) => `${String.fromCharCode(f)}${rank}` as Square);
+  const pawnGuards = (b: Chess, sq: Square, side: Color): boolean => b.attackers(sq, side).some((a) => b.get(a)?.type === 'p');
+  for (const sq of files) {
+    if (mv.board.get(sq)) continue;
+    if (pawnGuards(before, sq, mover) || pawnGuards(mv.board, sq, them)) continue;
+    // A knight or bishop of the mover's that reaches it next move, legally.
+    const fenM = mv.board.fen().split(' ');
+    fenM[1] = mover; fenM[3] = '-';
+    let m: Chess;
+    try { m = new Chess(fenM.join(' ')); } catch { continue; }
+    const lands = m.moves({ verbose: true }).find((x) => x.to === sq && (x.piece === 'n' || x.piece === 'b'));
+    if (!lands) continue;
+    return { square: sq, piece: lands.piece === 'n' ? 'n' : 'b', from: lands.from };
+  }
+  return null;
+}
+
 const andThen = (first: string, second: string): string => `${first}, and ${second.replace(/^it /, '')}`;
 
 /**
@@ -879,6 +914,13 @@ function rankedMoveJob(fen: string, san: string, mv: NonNullable<ReturnType<type
   if (attack && guard && held && held.type !== 'p') {
     return { ...guard, kind: 'attack', squares: [...attack.squares, ...guard.squares], clause: andThen(attack.clause, guard.clause), ...(guard.compact ? { compact: andThen(attack.clause, guard.compact) } : {}) };
   }
+  // THE ANCHOR rides with the pawn's other job ("…, and gives your bishop an
+  // anchor on c5"), or is the job.
+  const anc = anchorSquare(before, mv, mover);
+  const anchorClause = anc ? `it gives ${w.own} ${NAME[anc.piece]} an anchor on ${anc.square}, a square no pawn of ${w.other === 'your' ? 'yours' : 'theirs'} can hit` : null;
+  const lead = attack ?? rescue ?? guard;
+  if (lead && anc && anchorClause) return { ...lead, squares: [...lead.squares, anc.square], clause: andThen(lead.clause, anchorClause), ...(lead.forms ? { forms: lead.forms.map((f) => andThen(f, anchorClause)) } : {}), };
+  if (!lead && anc && anchorClause) return { kind: 'prepares', squares: [anc.square, anc.from], clause: anchorClause };
   return attack
     ?? rescue
     ?? guard

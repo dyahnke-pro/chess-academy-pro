@@ -260,12 +260,11 @@ function computeEquivalence(history: readonly string[], student: 'w' | 'b'): Ope
       // moves names their owners).
       const wOwner = student === 'w' ? 'your' : 'their';
       const bOwner = student === 'b' ? 'your' : 'their';
-      // The move just played is "this move" — it was named a breath ago (the
-      // voice gate, 2026-11-12: "Take back your c3 … Your c3 prepares d4").
-      const lastSan = (history[history.length - 1] ?? '').replace(/[+#]$/, '');
-      const lastByWhite = history.length % 2 === 1;
-      const wSaid = lastByWhite && w.replace(/[+#]$/, '') === lastSan ? 'this move' : `${wOwner} ${w}`;
-      const bSaid = !lastByWhite && bl.replace(/[+#]$/, '') === lastSan ? 'this move' : `${bOwner} …${bl}`;
+      // Each inserted move is named with its owner. "This move" read as
+      // nothing where the move had not been named a breath before (Alapin
+      // review, 3…d5: "with your c3 and this move thrown in").
+      const wSaid = `${wOwner} ${w}`;
+      const bSaid = `${bOwner} …${bl}`;
       const text = rotateStem([
         `This is the ${hit.name} with ${wSaid} and ${bSaid} thrown in.`,
         `Take back ${wSaid} and ${bSaid} and this is the ${hit.name}.`,

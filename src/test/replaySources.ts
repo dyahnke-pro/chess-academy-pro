@@ -20,8 +20,8 @@ export async function withRows<T>(fn: () => T | Promise<T>): Promise<{ rows: Coa
 
 export const clausesSaid = (pf: PositionFactsResult): string => pf.clauses.map((c) => `[${c.kind}] ${c.text}`).join(' ');
 
-export async function reviewSource(g: FixtureGame): Promise<SourceRecord> {
-  const { rows, result } = await withRows(() => reviewSegments(g, g.rating));
+export async function reviewSource(g: FixtureGame, weighed = false): Promise<SourceRecord> {
+  const { rows, result } = await withRows(() => reviewSegments(g, g.rating, undefined, weighed));
   return { rows, spoken: result.map((s) => `${s.ply}: ${s.narration ?? ''}`) };
 }
 

@@ -2624,7 +2624,9 @@ export function ownThreatWords(
   // CAPTURE ONCE, `captureSaidOnce.gate`).
   if (o.won && o.carry.san.includes('x') && o.carry.san.replace(/[+#]$/, '').replace(/=[QRBN]$/, '').endsWith(o.won.square)) {
     return names
-      ? rotateStem([`Your move now threatens ${o.carry.san}, and ${won} falls.`, `Your move sets up ${o.carry.san}, and ${won} is lost.`], key)
+      // The square is in the move already ("exf6"): the piece is said by
+      // name only, so f6 is not said twice (robotic-count square-repeat).
+      ? rotateStem([`Your move now threatens ${o.carry.san}, winning their ${THREAT_PIECE[o.won.piece]}.`, `Your move sets up ${o.carry.san}, and their ${THREAT_PIECE[o.won.piece]} is lost.`], key)
       : rotateStem([`Your move now threatens to take ${won}.`, `Your move sets up a capture of ${won}.`], key);
   }
   return names

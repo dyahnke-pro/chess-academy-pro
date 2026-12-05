@@ -149,7 +149,11 @@ export function lessonLines(game: ReplayGame): string[] {
 /** Review's move inputs, graded from the two reads the way the analysis
  *  stores them (the eval after, the best eval before, the best move, the
  *  cost, both lines). The opponent's moves are the other seat. */
-export function reviewInputs(game: ReplayGame): ReviewMoveInput[] {
+/** `weighed`: feed the candidates' reads as the deep dive stores them
+ *  (MoveAnnotation.weighed). The decision baseline is held without them (its
+ *  ceilings were set so); the real-game measure feeds them. OWED: with them,
+ *  Review's robotic count rises 3 → 8 (squares said three times on one ply). */
+export function reviewInputs(game: ReplayGame, weighed = false): ReviewMoveInput[] {
   // THE BOOK, AS THE APP GRADES IT (`gameAnalysisService`): a move inside the
   // game's leading book plies is 'book' unless it is a blunder or better; the
   // replay graded every book move by its cost alone, so 7.h4 (the Tal
@@ -173,7 +177,7 @@ export function reviewInputs(game: ReplayGame): ReviewMoveInput[] {
       ...(p.costCp !== null ? { costCp: p.costCp } : {}),
       // THE CANDIDATES' READS, as the deep dive stores them (MoveAnnotation.
       // weighed): the fan before the move, one line per candidate.
-      ...(p.before.length ? { weighed: { depth: 14, reads: p.before.map((b) => ({ moves: [...b.pv], evaluation: evalOf(b), mate: b.mate })) } } : {}),
+      ...(weighed && p.before.length ? { weighed: { depth: 14, reads: p.before.map((b) => ({ moves: [...b.pv], evaluation: evalOf(b), mate: b.mate })) } } : {}),
     };
   });
 }
@@ -189,6 +193,6 @@ export function knownSlipIndexFromDisk(): KnownSlipIndex {
 /** Review's walk over the whole game, one segment a move — in the walk's
  *  default mode (`isReviewUncapped()` is true unless `?uncapped=0`), before the
  *  engine projections the async build adds, with the club gem index in hand. */
-export function reviewSegments(game: ReplayGame, rating: number, story?: StoryStore): ReviewMoveSegment[] {
-  return buildReviewSegmentsForTests(reviewInputs(game), game.studentSide, null, true, rating, [], undefined, null, new Map(), new Map(), null, story, new Map(), knownSlipIndexFromDisk());
+export function reviewSegments(game: ReplayGame, rating: number, story?: StoryStore, weighed = false): ReviewMoveSegment[] {
+  return buildReviewSegmentsForTests(reviewInputs(game, weighed), game.studentSide, null, true, rating, [], undefined, null, new Map(), new Map(), null, story, new Map(), knownSlipIndexFromDisk());
 }

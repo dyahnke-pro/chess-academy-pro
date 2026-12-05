@@ -7230,12 +7230,15 @@ export const BOARD_COMPUTERS = {
         const text = renderIqpRule({ key: r.key, ownerWhose: r.owner === student ? 'your' : 'their', ownerWho: r.owner === student ? 'you' : 'they',
           otherWho: r.owner === student ? 'they' : 'you', pawn: r.pawn, cPawn: r.cPawn, home: r.home });
         const key = `iqp:${r.key}:${r.owner}:${r.pawn}`;
-        return fact({ key, claims: [key], text, proof: squaresProof(text, r.squares) ?? NO_PROOF.description, squares: r.squares, stakes: null,
+        // A RULE OF THUMB TEACHES (his "every trade makes it weaker", "the
+        // extra pair of rooks favours the two pieces"): its reason is in the
+        // sentence, so it is no description waiting for a teaching point.
+        return fact({ key, claims: [key], text, proof: squaresProof(text, r.squares) ?? NO_PROOF.stated, squares: r.squares, stakes: null, role: 'teach',
           seat: r.side === student ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen });
       });
     }),
     computer: 'structureRules',
-    kind: 'structure',
+    kind: 'judgement',
     phase: ANY,
     surfaces: {
       lesson: { wired: 'services/moveThoughtFacts.ts' }, learn: LEARN_VIA_THOUGHT, review: { wired: 'services/reviewFullData.ts' },
@@ -7363,8 +7366,12 @@ export const BOARD_COMPUTERS = {
       const cost = lineCompare(fenBefore, san, fan, lineAfter ? [uci, ...lineAfter] : null, costCp);
       const text = renderMoveOrder({ played: san, first: r.first, cost: cost ? { moves: cost.moves.slice(1), lost: cost.lost, took: cost.took, who: mine ? 'you' : 'they', whose: mine ? 'your' : 'their' } : null });
       const key = `move-order:${r.first}:${san}`;
-      const claims = [key, ...(cost ? [`line-compare:${cost.played}:${cost.best}`, ...(lineAfter?.[0] ? [`allows:${lineAfter[0].slice(0, 4)}`] : [])] : [])];
-      return fact({ key, claims, text, proof: NO_PROOF.description, squares: [], stakes: null,
+      const claims = [key, `better-move:${r.first.replace(/[+#]/g, '')}`, ...(cost ? [`line-compare:${cost.played}:${cost.best}`, ...(lineAfter?.[0] ? [`allows:${lineAfter[0].slice(0, 4)}`] : [])] : [])];
+      // The first move's square: what lets the door fold it with the verdict
+      // that names the same better move (the claim `better-move:`).
+      let firstTo: string | null = null;
+      try { firstTo = new Chess(fenBefore).move(r.first).to; } catch { firstTo = null; }
+      return fact({ key, claims, text, proof: NO_PROOF.description, squares: firstTo ? [firstTo] : [], stakes: null,
         seat: mine ? 'student' : 'opponent', namesStudentMove: mine, thread: LOCAL_THREAD, fen: fenBefore });
     }),
     computer: 'playedEarly',
