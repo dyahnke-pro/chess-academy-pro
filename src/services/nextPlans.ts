@@ -463,9 +463,27 @@ export function deriveNextPlanFacts(
   // besieging" the moment it stepped, which is the plan churn that test
   // exists to stop. A true isolani keeps its fallback to any file (an isolated
   // a-pawn really is a target); this reading does not.
+  // 🔴 AND ONLY WHERE THE SQUARE IN FRONT OF IT IS A HOLE (2026-12-04, the
+  // merge's voice gate). A pawn left behind whose stop square a pawn of its
+  // own still covers is the Sicilian's d6 behind e6: a backward pawn guarded
+  // from the front, where the "blockader" on d5 is simply taken by …exd5. The
+  // plan read "plant your knight on d5" and, in the same answer, "break with
+  // d5" — two plans for one square, one of them losing a piece. A true
+  // isolani never has this (no pawn beside it), so it keeps its fallback.
+  const stopOf = (sq: string): string => `${sq[0]}${enemy === 'w' ? Number(sq[1]) + 1 : Number(sq[1]) - 1}`;
+  const enemyPawnCovers = (sq: string): boolean => {
+    const f = sq.charCodeAt(0); const r = Number(sq[1]) + (enemy === 'w' ? -1 : 1);
+    if (r < 1 || r > 8) return false;
+    return [f - 1, f + 1].some((x) => {
+      if (x < 97 || x > 104) return false;
+      const pc = chess.get(`${String.fromCharCode(x)}${r}` as Square);
+      return !!pc && pc.type === 'p' && pc.color === enemy;
+    });
+  };
   const leftBehindSiege = siegeable(struct.pawns.leftBehindPawns[enemy]
     .filter((sq) => !struct.pawns.isolatedPawns[enemy].includes(sq))
-    .filter((sq) => 'cdef'.includes(sq[0])));
+    .filter((sq) => 'cdef'.includes(sq[0]))
+    .filter((sq) => !enemyPawnCovers(stopOf(sq))));
   // THE CENTRE-FILE PREFERENCE COMES FIRST, ACROSS BOTH READINGS — and that
   // is a fix, not just an addition. On his board after 13…bxc6 the isolated
   // list holds only a7, a rook's pawn on its home rank behind its own wall,
