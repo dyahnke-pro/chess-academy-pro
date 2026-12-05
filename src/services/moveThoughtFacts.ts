@@ -9,7 +9,7 @@
 // their bishop off g4") and stacking two that said one thing.
 import { plyOfFen } from '../utils/plyOfFen';
 import { type IntroTense } from '../utils/moveIntro';
-import { Chess, type Color } from 'chess.js';
+import { Chess, type Color, type Square } from 'chess.js';
 import { type PrevCaptureContext } from './captureRun';
 import { type PhraseMemory } from '../utils/phraseMemory';
 import { NO_PROOF, squaresProof, lineProof } from './proof';
@@ -32,7 +32,7 @@ import { counterThreatTeaching, planChoiceTeaching, studentMoveTeaching, NAMES_N
 import type { LearnLane } from './learnTurnDoor';
 import { readBoard, readBoardAll, readKey, type BoardFact } from './boardComputers';
 import { writerFor } from './writerRegister';
-import { closeSentence as close, deepTag, thoughtKey, type MoveWords } from './thoughtReads';
+import { closeSentence as close, deepTag, thoughtKey, STOCK_PHRASE, type MoveWords } from './thoughtReads';
 import { pvLineFromUci } from './pvPlayback';
 import { DECISIVE_LINE_CP } from './threatPurpose';
 /** A SAN line from a board, as UCI (moves it cannot play end it). */
@@ -230,7 +230,7 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
   // claim is THIS move's idea on its squares, its idea and weight ride its key
   // (`thoughtKey`), and the step it speaks in follows from its kind.
   const push = (fs: readonly CoachFact[], source: ThoughtSource): void => {
-    for (const f of fs) { const k = thoughtKey(f); facts.push({ ...f, source, idea: k.idea, weight: k.weight, restates: k.restates }); }
+    for (const f of fs) { const k = thoughtKey(f); facts.push({ ...f, source, idea: k.idea, weight: k.weight, restates: k.restates || routineMove(f, k.idea, source) }); }
   };
 
   // THE BRIEFING'S ASPECTS — the threat, the material, the trade, the tactic,
@@ -1682,4 +1682,20 @@ export function knownSlipReads(r: { fenBefore: string; fenAfter: string; san: st
 
 function sideOf(fen: string): 'w' | 'b' {
   return fen.split(' ')[1] === 'b' ? 'b' : 'w';
+}
+
+/** A ROUTINE MOVE PASSES IN SILENCE (David 2026-12-05, reading the Nimzo-Larsen
+ *  tape: "these sentences are garbage"; the transcripts: a book move,
+ *  development or castling goes by without a word unless it answers something).
+ *  A stock phrase — develop, centre, castle, space — from the move's own
+ *  readers, naming no unit of theirs, only restates what anyone sees: the
+ *  quiet-move rule (`composeThought`) says nothing for a step of nothing else.
+ *  "d4 opens up the center, challenging their pawn on c5" names their pawn and
+ *  is the move's answer; "e5 stakes out the center and grabs space" is not. */
+function routineMove(f: CoachFact, idea: IdeaKind, source: ThoughtSource): boolean {
+  if (!STOCK_PHRASE.has(idea) || (source !== 'fundamental' && source !== 'moveJob')) return false;
+  let board: Chess;
+  try { board = new Chess(f.fen); } catch { return false; }
+  const theirs = board.turn();
+  return !f.squares.some((sq) => board.get(sq as Square)?.color === theirs);
 }

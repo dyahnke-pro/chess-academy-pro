@@ -8,6 +8,8 @@ import { replayPlies, linesOf, type ReplayGame } from '../test/replayGame';
 import { moveThoughtFacts } from './moveThoughtFacts';
 import { writerFor } from './writerRegister';
 import { proofCut } from './exchangeLedger';
+const STOCK = /stakes out the center and grabs space|tucks (your|their) king into safety|opens the diagonal for the bishop|^(You|They) (go|play) \S+(,| —| which)? ?(it |which )?develops into the game|clears the way to castle|prepares to fianchetto|completes (your|their) development|can come to [a-h][1-8] and hold there|fights for [a-h][1-8] from the side|half-opens the [a-h]-file/;
+
 const lineMaterial = (fen: string, line: readonly string[], horizon = 12): { net: number; took: string[]; lost: string[]; moves: string[] } => {
   const mover = fen.split(' ')[1] === 'b' ? 'b' : 'w';
   const cut = line.slice(0, horizon);
@@ -213,6 +215,8 @@ const clause = (f: ThoughtFact): string => {
       const pick = st.find((f) => /^You chose the|^They chose the/.test(f.text)) ?? st.find((f) => f.step === 'name') ?? st.find((f) => /crossroads/.test(f.text));
       if (pick) { saidOnce.add(pick.text); storyLine = pick.text; }
     }
+    // THE NAME ONCE: the story's "You chose the X" names it already.
+    if (storyLine && variation && storyLine.includes(variation)) nameLine = '';
     const head = [nameLine, storyLine, ruleLine, lostLine, breakLine, tradeLine, grabLine].filter(Boolean).join(' ');
     if (head) heads.push([p.ply, lostQ ? [nameLine, ruleLine].filter(Boolean).join(' ') + ` Q: ${lostQ} → after you answer: ${lostLine}` : head]);
     const nextIsCapture = (() => { const n = plies[p.ply]; return !!n && /x/.test(n.san); })();
@@ -247,7 +251,11 @@ const clause = (f: ThoughtFact): string => {
       // tactic name against a pawn-centre line (d_1PI3xfMiUE4 ply 10: "Why not
       // Nxe5? … but dxe5 stakes out the center").
       const sameTake = (a: string, b: string): boolean => a.includes('x') && b.includes('x') && a.replace(/[+#]/g, '').slice(-2) === b.replace(/[+#]/g, '').slice(-2);
-      if (runner && played && self.cp - runner.cp >= 20 && !sameTake(runner.san, p.san)) {
+      // HIS "WHY NOT": only a TEMPTING move — a capture or a check — that falls
+      // well short. Two job descriptions side by side is not a why (David
+      // 2026-12-05 on "Why not d6? It opens the diagonal… — but Nc6 develops").
+      const isTempting = (san: string): boolean => /x|\+/.test(san);
+      if (runner && played && self.cp - runner.cp >= 60 && isTempting(runner.san) && !sameTake(runner.san, p.san)) {
         const d = differingFacts(p.fenBefore, self, runner, factsFor);
         const rf = ranked(d.b.filter((f) => f.step === 'yours' || f.step === 'theirs'))[0];
         const sf = ranked(d.a.filter((f) => f.step === 'yours' || f.step === 'theirs'))[0];
@@ -276,7 +284,19 @@ const clause = (f: ThoughtFact): string => {
       let fromSq = ''; try { fromSq = new Chess(p.fenBefore).move(p.san).from; } catch { /* */ }
       const tempoNote = !p.san.includes('+') && /^[NBQ]/.test(p.san) && fromSq.endsWith(backRank) && /attacks (their|your) (queen|rook|bishop|knight)/.test(lead?.text ?? '') ? ' It develops with tempo.' : '';
       const checkNote = (p.san.includes('+') && !/check/.test(lead?.text ?? '') ? ' It comes with check.' : '') + tempoNote;
-      out.push(`${p.ply}. ${p.san} — ${lead ? lead.text : `${who} play ${p.san}.`}${checkNote}${why}${extra.length ? ' ' + extra.join(' ') : ''}`);
+      // HE LETS ROUTINE MOVES PASS (David 2026-12-05, "these sentences are
+      // garbage"): a move whose only fact is a stock job — the centre, the
+      // diagonal, castling, development — is not narrated. It speaks when it
+      // answers something, carries a check or tempo, or brings a real idea.
+      if (process.env.CHOICE_DUMP && lead) console.log('LEADFACT', p.ply, lead.idea, lead.source, lead.computer, JSON.stringify(lead.squares), lead.text);
+      const stock = !!lead && STOCK.test(lead.text) && !/which (your|their) .* attacks|attacks (your|their)/.test(lead.text);
+      // THE OPENING ONCE: "e5 makes it the Modern Variation. You chose the
+      // Modern Variation: …" says the name twice.
+      const named = extra.map((x) => (x.match(/You chose the ([^:,.]+)/) ?? [])[1]).find(Boolean);
+      const extras = named ? extra.filter((x) => !new RegExp(`makes it the ${named.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`).test(x)) : extra;
+      const body = stock && !checkNote && !why ? '' : (lead ? lead.text : `${who} play ${p.san}.`) + checkNote + why;
+      const spokenLine = [body, ...extras].filter(Boolean).join(' ').trim();
+      out.push(`${p.ply}. ${p.san} — ${spokenLine || "(silent)"}`);
       const tempting = tryText.match(/([NBRQK]?[a-h]?x?[a-h][1-8]\+?) is tempting/);
       if (p.own && tempting) {
         learn.push(`${p.ply}. Q: ${tempting[1]} is tempting here. What is their answer to it — and what do you play instead? → you ${p.san}: ${tryText}`);
@@ -302,7 +322,7 @@ const clause = (f: ThoughtFact): string => {
         const where = mv && !/x/.test(p.san) && !['p', 'k'].includes(mv.piece) ? `Where does your ${pieceOf(p.san)} on ${mv.from} belong?` : '';
         const raw = p.san.startsWith('O-O') ? 'Your king is still in the middle. What should it do before the center opens?'
           : which || (lead ? askFor(lead, p.san, p.fenBefore) : '') || (ownCalm % 2 === 0 ? where : '');
-        const q = (which || ownCalm % 2 === 0) && raw && !/most useful thing/.test(raw) ? raw : '';
+        const q = (which || ownCalm % 2 === 0) && raw && !/most useful thing/.test(raw) && !(lead && STOCK.test(lead.text)) ? raw : '';
         learn.push(q ? `${p.ply}. Q: ${q} → you ${p.san}: Right. ${lead?.text ?? ''}` : `${p.ply}. (you ${p.san})`);
       }
       continue;
