@@ -1172,7 +1172,12 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
     // and the target, read off every fact above that is about that board,
     // with the engine's lines there. Each keeps the student move it names (a
     // plan is a move): the surface's door decides whether it may be said.
-    for (const { f, idea, weight } of pictureReads({ fenBefore: i.fenBefore, student, reads: pictureTriesOf(i.reads) })) {
+    // THE STUDENT'S MOVE ONLY (David's Alapin, 2026-12-04): the verdict reads
+    // the board the move was made on, and on THEIR move that board is gone by
+    // the time it is said — "every direct try on your d-pawn on d5 fails" was
+    // spoken after …exd5, with d5 now their pawn. Their choices are said by
+    // the tries that refute them (`standingRefutations`), on their own board.
+    for (const { f, idea, weight } of mine ? pictureReads({ fenBefore: i.fenBefore, student, reads: pictureTriesOf(i.reads) }) : []) {
       facts.push({ ...f, source: 'picture', idea, weight });
     }
     const lines = (i.reads?.after ?? []).map((l) => ({ moves: l.moves, cp: l.mate == null ? l.evaluation : null, mate: l.mate ?? null }));

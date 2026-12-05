@@ -10,6 +10,7 @@ import { writerFor } from './writerRegister';
 import { candidatesOf, differingFacts, isChoice, lineMaterial, tradeWords, type Candidate } from './choiceTurn';
 import type { ThoughtFact } from './thoughtComposer';
 import { structureRules } from './structureRules';
+import { lostSquares } from './lostSquares';
 import { detectOpeningByOrder } from './openingDetectionService';
 import { isWaypointOpening } from './openingIdentity';
 
@@ -113,8 +114,21 @@ const clause = (f: ThoughtFact): string => {
     const rules = structureRules(p.fenAfter, student).filter((r) => !ruleSaid.has(r.key)).filter((r) => !(r.key === 'iqp-coming' && ruleSaid.has('iqp-against')));
     rules.forEach((r) => ruleSaid.add(r.key));
     const ruleLine = rules.map((r) => r.text).join(' ');
-    const head = [nameLine, ruleLine].filter(Boolean).join(' ');
-    if (head) heads.push([p.ply, head]);
+    // WHAT THEIR MOVE GAVE UP: a square it stopped guarding that the engine's
+    // reply actually uses.
+    let lostLine = '';
+    let lostQ = '';
+    if (!p.own && p.after[0]) {
+      let replySan = '';
+      try { const c2 = new Chess(p.fenAfter); replySan = c2.move({ from: p.after[0].uci.slice(0, 2), to: p.after[0].uci.slice(2, 4), promotion: (p.after[0].uci[4] as 'q' | undefined) }).san; } catch { /* */ }
+      const hit = lostSquares(p.fenBefore, p.san, student).find((l) => l.reach.replace(/[+#]/g, '') === replySan.replace(/[+#]/g, ''));
+      if (hit) {
+        lostLine = hit.text;
+        lostQ = `Their ${hit.piece === 'p' ? `${hit.from[0]}-pawn` : ({ n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king', p: 'pawn' } as Record<string, string>)[hit.piece]} just left ${hit.from}. Which square did it stop guarding?`;
+      }
+    }
+    const head = [nameLine, ruleLine, lostLine].filter(Boolean).join(' ');
+    if (head) heads.push([p.ply, lostQ ? [nameLine, ruleLine].filter(Boolean).join(' ') + ` Q: ${lostQ} → after you answer: ${lostLine}` : head]);
     const nextIsCapture = (() => { const n = plies[p.ply]; return !!n && /x/.test(n.san); })();
     const bal = balanceAt(p.fenAfter);
     const balanceLine = !nextIsCapture && bal && bal !== lastBalance && lastBalance !== '' && /piece|rook/.test(bal)
@@ -191,9 +205,10 @@ const clause = (f: ThoughtFact): string => {
         // WHICH ONE? Two of the same piece can go there (his "which rook do
         // you go to d8 with?"): the SAN's own disambiguation says so.
         const which = /^[NBRQ][a-h1-8]x?[a-h][1-8]/.test(p.san.replace(/[+#]/g, '')) && mv ? `Which ${pieceOf(p.san)} goes to ${mv.to}?` : '';
+        const where = mv && !/x/.test(p.san) && !['p', 'k'].includes(mv.piece) ? `Where does your ${pieceOf(p.san)} on ${mv.from} belong?` : '';
         const raw = p.san.startsWith('O-O') ? 'Your king is still in the middle. What should it do before the center opens?'
-          : which || (lead ? askFor(lead, p.san, p.fenBefore) : '');
-        const q = (which || ownCalm % 3 === 0) && raw && !/most useful thing/.test(raw) ? raw : '';
+          : which || (lead ? askFor(lead, p.san, p.fenBefore) : '') || (ownCalm % 2 === 0 ? where : '');
+        const q = (which || ownCalm % 2 === 0) && raw && !/most useful thing/.test(raw) ? raw : '';
         learn.push(q ? `${p.ply}. Q: ${q} → you ${p.san}: Right. ${lead!.text}` : `${p.ply}. (you ${p.san})`);
       }
       continue;
@@ -349,7 +364,7 @@ const clause = (f: ThoughtFact): string => {
     }
   }
   mkdirSync('audit-reports', { recursive: true });
-  for (const [ply, h] of heads) { const i = learn.findIndex((l) => l.startsWith(`${ply}. `)); if (i >= 0) learn[i] += ` ${h}`; }
+  for (const [ply, h] of heads) { const i = learn.findIndex((l) => l.startsWith(`${ply}. `)); if (i >= 0) learn[i] += ` ${learn[i].includes('Q:') ? h.replace(/ ?Q: .*?→ after you answer: /, ' ') : h}`; }
   writeFileSync(`audit-reports/choice-turn-${g.id}.txt`, out.join('\n') + '\n');
   writeFileSync(`audit-reports/choice-turn-${g.id}-learn.txt`, learn.join('\n') + '\n');
 }, 600_000);
