@@ -75,3 +75,52 @@ export function candidatesOf(fen: string, fan: readonly AnalysisLine[], playedSa
   if (played && !top.some((c) => c.san === played.san)) top.push(played);
   return top;
 }
+
+const VALUE: Record<string, number> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
+const NAME: Record<string, string> = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
+
+/** WHAT A LINE DOES TO THE MATERIAL: played from `fen` until the captures stop
+ *  (at least `horizon` plies, then on while a capture is still answered). The
+ *  pieces each side took, the net for the side that moves first, and the moves
+ *  up to the last capture that counted. Pure chess.js. */
+export interface LineMaterial {
+  /** Pawns, in the first mover's view. */
+  net: number;
+  /** What the first mover took, and what it lost. */
+  took: string[];
+  lost: string[];
+  /** The line said, to the last capture that settled it. */
+  moves: string[];
+}
+
+export function lineMaterial(fen: string, line: readonly string[], horizon = 6): LineMaterial {
+  const c = new Chess(fen);
+  const took: string[] = []; const lost: string[] = [];
+  let net = 0; let last = -1;
+  for (let i = 0; i < line.length; i++) {
+    if (i >= horizon && !(i > 0 && last === i - 1)) break;
+    let m;
+    try { m = c.move(line[i]); } catch { break; }
+    const mine = i % 2 === 0;
+    let gain = 0;
+    if (m.captured) { gain += VALUE[m.captured]; (mine ? took : lost).push(m.captured); }
+    if (m.promotion) gain += VALUE[m.promotion] - 1;
+    if (gain) { net += mine ? gain : -gain; last = i; }
+  }
+  return { net, took, lost, moves: line.slice(0, last + 1) };
+}
+
+/** "the queen for a knight", "a pawn", from the pieces lost and taken back. */
+export function tradeWords(lost: readonly string[], took: readonly string[]): string {
+  const list = (ps: readonly string[]): string => {
+    const sorted = [...ps].sort((a, b) => VALUE[b] - VALUE[a]);
+    const w = sorted.map((p) => `${'aeiou'.includes(NAME[p][0]) ? 'an' : 'a'} ${NAME[p]}`);
+    return w.length <= 1 ? (w[0] ?? '') : `${w.slice(0, -1).join(', ')} and ${w[w.length - 1]}`;
+  };
+  // Pieces that cancel (a pawn each way) are not said.
+  const l = [...lost]; const t = [...took];
+  for (let i = l.length - 1; i >= 0; i--) { const j = t.indexOf(l[i]); if (j >= 0) { t.splice(j, 1); l.splice(i, 1); } }
+  if (l.length === 0) return '';
+  const big = l.some((p) => p === 'q') ? list(l).replace(/^a queen/, 'your queen') : list(l);
+  return t.length ? `${big} for ${list(t)}` : big;
+}
