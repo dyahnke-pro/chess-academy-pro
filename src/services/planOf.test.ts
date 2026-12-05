@@ -67,3 +67,13 @@ describe('planOf: plans ranked by evidence, only the strongest said', () => {
     expect(none.other).toBeNull();
   });
 });
+
+describe('planOf — a king that walks gives up the castling plan (2026-12-05)', () => {
+  it('after …Qxd2+ the best line Kxd2 never reads "move the bishop off f1, then castle"', async () => {
+    const { planOf: po } = await import('./planOf');
+    const fen = 'r4rk1/pp3pbp/3p2p1/4pb2/8/8/PP1qPPPP/R3KB1R w KQ - 0 18';
+    const lines = [{ rank: 1, depth: 0, evaluation: 0, mate: null, moves: ['e1d2', 'a8c8', 'e2e4', 'f5e6', 'f1d3', 'f8d8'] }];
+    const out = po({ fen, lines: lines as never, student: 'b', namesMoves: true, movesAt: () => null });
+    expect([...out.mover, ...(out.later ? [out.later] : [])].map((c) => c.text).join(' ')).not.toMatch(/then castle/);
+  });
+});

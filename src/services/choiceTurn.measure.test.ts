@@ -327,7 +327,7 @@ const clause = (f: ThoughtFact): string => {
     const otherSays = tell(other.san, diff.b, 1);
     const bestSays = bestWins ? `${bestWins} ${tell(best.san, diff.a.filter((f) => !/real point/.test(f.text)), 1)}`.trim() : tell(best.san, diff.a, 2);
     if (!refute && !bestSays) {
-      const lead = factsFor(best).find((f) => (f.step === 'yours' || f.step === 'theirs') && f.restates !== true);
+      const lead = factsFor(playedCand).find((f) => (f.step === 'yours' || f.step === 'theirs') && f.restates !== true);
       out.push(`${p.ply}. ${p.san} — ${lead ? lead.text : `${who} play ${p.san}.`}`);
       learn.push(`${p.ply}. (${p.own ? 'you' : 'they'} ${p.san})`);
       continue;

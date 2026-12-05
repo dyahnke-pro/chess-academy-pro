@@ -161,7 +161,10 @@ function pieceEvidence(fen: string, lines: readonly AnalysisLine[], mover: Color
       switch (s.kind) {
         case 'two-weaknesses': return hitsWeakness;
         case 'regroup': return moves.length > 0 && moves.every((m) => m.piece !== 'p' && !m.captured && !/[+#]/.test(m.san));
-        case 'king-blocked': return moves.some((m) => m.from === s.target || /^O-O/.test(m.san));
+        // A line where the king walks (not castling) has given up castling:
+        // "move the bishop, then castle" is no plan there (Kxd2 after a queen
+        // trade read "move the bishop off f1, then castle", 2026-12-05).
+        case 'king-blocked': return !moves.some((m) => m.piece === 'k' && !/^O-O/.test(m.san)) && moves.some((m) => m.from === s.target || /^O-O/.test(m.san));
         default: return false;
       }
     })();
