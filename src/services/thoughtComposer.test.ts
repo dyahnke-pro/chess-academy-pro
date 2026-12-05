@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { NO_STAKES } from './factStakes';
 import { describe, it, expect } from 'vitest';
-import { composeThought, type ThoughtFact, type ThoughtRecord, NOT_LED, SOURCE_DEPTH, IDEA_DEPTH, factDepth, IDEA_TIER, fundamentalsHeld, IDEA_SKILL } from './thoughtComposer';
+import { composeThought, type ThoughtFact, type ThoughtRecord, NOT_LED, SOURCE_DEPTH, IN_HIS_VOICE, inHisVoice, IDEA_DEPTH, factDepth, IDEA_TIER, fundamentalsHeld, IDEA_SKILL } from './thoughtComposer';
 import { IDEA_FAMILY } from './ideaKind';
 import { NO_PROOF } from './proof';
 import policy from '../data/thought-policy.json';
@@ -16,6 +16,10 @@ function fact(over: Partial<ThoughtFact> & Pick<ThoughtFact, 'text' | 'idea'>): 
   };
 }
 const said = (facts: ThoughtFact[], record: ThoughtRecord | null = null): string => composeThought(facts, 'lesson', null, NOT_LED, record).spoken;
+/** A chat answer says every job the move has (the student asked); a lesson and
+ *  Review say only what is in his voice (`inHisVoice`, David 2026-12-04). The
+ *  composer's grouping of several jobs is tested where several jobs speak. */
+const saidChat = (facts: ThoughtFact[], record: ThoughtRecord | null = null): string => composeThought(facts, 'chat', null, NOT_LED, record).spoken;
 
 /** The record's states as the one shortener's levels (green silent, short short). */
 const levelsOf = (states: Record<string, string>): Map<string, 'short' | 'silent'> =>
@@ -53,13 +57,13 @@ describe('the one composer (WO-ONE-COACH-01)', () => {
   it('a further job speaks behind the lead whatever its weight', () => {
     const lead = fact({ idea: 'prevent', text: 'You play h3 — it keeps their bishop off g4.', squares: ['g4'], weight: 70 });
     const faint = fact({ idea: 'king-safety', text: 'You play h3 — it makes luft.', alsoText: 'It also makes luft.', weight: 1 });
-    expect(said([lead, faint])).toBe('You play h3 — it keeps their bishop off g4. It also makes luft.');
+    expect(saidChat([lead, faint])).toBe('You play h3 — it keeps their bishop off g4. It also makes luft.');
   });
   it('a move says every job it has', () => {
     const lead = fact({ idea: 'outpost', text: 'You play Bf6 — it lands on the f6 outpost.', squares: ['f6'], weight: 80 });
     const mate = fact({ idea: 'threat', text: 'You play Bf6 — it threatens Qg7#.', alsoText: 'It also threatens Qg7#.', squares: ['g7'], weight: 75 });
     const rook = fact({ idea: 'diagonal', text: 'You play Bf6 — it opens the long diagonal.', alsoText: 'It also opens the long diagonal.', squares: ['a1'], weight: 70 });
-    const out = composeThought([lead, mate, rook], 'lesson', null, NOT_LED, null);
+    const out = composeThought([lead, mate, rook], 'chat', null, NOT_LED, null);
     expect(out.held).toEqual([]);
     expect(out.kept.map((f) => f.kind)).toEqual(['move-job', 'two-jobs', 'two-jobs']);
   });
@@ -69,7 +73,7 @@ describe('the one composer (WO-ONE-COACH-01)', () => {
   it('an obvious fact comes after one that says why, whatever their raw weights', () => {
     const obvious = fact({ source: 'fundamental', idea: 'develop', text: 'You play Nc3 — it develops into the game.', alsoText: 'It also develops into the game.', squares: [], weight: 95 });
     const why = fact({ source: 'moveJob', idea: 'guard', text: 'You play Nc3 — it guards your pawn on e4.', alsoText: 'It also guards your pawn on e4.', squares: ['e4'], weight: 40 });
-    expect(said([obvious, why])).toBe('You play Nc3 — it guards your pawn on e4. It also develops into the game.');
+    expect(saidChat([obvious, why])).toBe('You play Nc3 — it guards your pawn on e4. It also develops into the game.');
   });
   it('a hidden consequence on the same squares is never folded into the plainer fact', () => {
     const guard = fact({ idea: 'guard', text: 'You play d6 — it adds a guard to your pawn on e5.', squares: ['e5'], weight: 64 });
@@ -119,9 +123,9 @@ describe('the one composer (WO-ONE-COACH-01)', () => {
   it('the second job is said as its own kind, in its step, for either seat', () => {
     const lead = fact({ idea: 'prevent', text: 'You play h3 — it keeps their bishop off g4.', squares: ['g4'], weight: 70 });
     const close = fact({ idea: 'king-safety', text: 'You play h3 — it makes luft.', alsoText: 'It also makes luft.', weight: 60 });
-    const mine = composeThought([lead, close], 'lesson', null, NOT_LED, null).kept;
+    const mine = composeThought([lead, close], 'chat', null, NOT_LED, null).kept;
     expect(mine.map((f) => [f.kind, f.step])).toEqual([['move-job', 'yours'], ['two-jobs', 'yours']]);
-    const theirs = composeThought([lead, close].map((f) => ({ ...f, seat: 'opponent' as const, step: 'theirs' as const })), 'lesson', null, NOT_LED, null).kept;
+    const theirs = composeThought([lead, close].map((f) => ({ ...f, seat: 'opponent' as const, step: 'theirs' as const })), 'chat', null, NOT_LED, null).kept;
     expect(theirs.map((f) => [f.kind, f.step])).toEqual([['move-job', 'theirs'], ['two-jobs', 'theirs']]);
   });
 
@@ -137,7 +141,7 @@ describe('the one composer (WO-ONE-COACH-01)', () => {
     const space = fact({ idea: 'outpost', text: 'You play g5 — it takes the g5 outpost.', squares: ['g5'], weight: 80 });
     const kick = fact({ idea: 'tempo', text: 'You play g5 — it kicks their knight off f4.', alsoText: 'It also kicks their knight off f4.', squares: ['f4'], weight: 75 });
     const cover = fact({ kind: 'aspect-own-king-cover', idea: 'king-safety', text: "You play g5 — it loosens your own king's cover, and a pawn never moves back.", alsoText: "It also loosens your own king's cover, and a pawn never moves back.", weight: 70 });
-    const out = composeThought([space, kick, cover], 'lesson', null, NOT_LED, null);
+    const out = composeThought([space, kick, cover], 'chat', null, NOT_LED, null);
     expect(out.kept.map((f) => f.kind)).toEqual(['move-job', 'two-jobs', 'aspect-own-king-cover']);
     expect(out.kept.filter((f) => f.kind === 'two-jobs')).toHaveLength(1);
   });
@@ -145,7 +149,7 @@ describe('the one composer (WO-ONE-COACH-01)', () => {
   it('behind another line on the move, every job of its own speaks as one more job', () => {
     const job = fact({ idea: 'prepare', text: 'You play Nbd2 — it prepares e4.', squares: ['e4'], weight: 60 });
     const next = fact({ idea: 'guard', text: 'You play Nbd2 — it guards c4.', alsoText: 'It also guards c4.', squares: ['c4'], weight: 55 });
-    const out = composeThought([job, next], 'review', null, new Set(['yours']), null);
+    const out = composeThought([job, next], 'chat', null, new Set(['yours']), null);
     expect(out.kept.map((f) => f.kind)).toEqual(['two-jobs', 'two-jobs']);
   });
 
@@ -192,8 +196,8 @@ describe('the one composer (WO-ONE-COACH-01)', () => {
     // Say the fuller fact on an earlier move, so that on the move under test
     // it is already said and the hold on `job` is a hold on a promise — the
     // ply-56 shape, where the board read and the splice land in ONE turn.
-    composeThought([more], 'lesson', memory, NOT_LED, null);
-    const turn = composeThought([job, more, board], 'lesson', memory, NOT_LED, null);
+    composeThought([more], 'chat', memory, NOT_LED, null);
+    const turn = composeThought([job, more, board], 'chat', memory, NOT_LED, null);
     // The board step says the claim, so the re-admission must not happen.
     expect(turn.spoken).toContain('hits their pawn on c2');
     expect(turn.spoken).not.toContain('it attacks c2');
@@ -269,9 +273,9 @@ describe('facts, key concepts and advanced concepts weigh by the record', () => 
     expect(notHeld).not.toBe(held);
     expect(held).toMatch(/weak d5/);
   });
-  it('a weighting, never a gate: both are said either way', () => {
+  it('a weighting, never a gate: both are said either way (a chat says every job)', () => {
     for (const r of [rec({}), keyGreen, null]) {
-      const out = said([key, adv], r);
+      const out = saidChat([key, adv], r);
       expect(out).toMatch(/long diagonal/);
       expect(out).toMatch(/weak d5/);
     }
@@ -296,3 +300,43 @@ describe('the fitted order', () => {
   });
 });
 
+
+// ONLY WHAT GETS US TO HIS VOICE SPEAKS (David 2026-12-04: "You are also ok to
+// silence all other spoken facts that do not get us to his voice").
+describe('his voice: lessons and Review say the move, its choice and the hidden consequence', () => {
+  const job = fact({ idea: 'prevent', text: 'You play h3 — it keeps their bishop off g4.', squares: ['g4'], weight: 70 });
+  const plain = fact({ idea: 'king-safety', text: 'You play h3 — it makes luft.', alsoText: 'It also makes luft.', weight: 60 });
+  const hidden = fact({ source: 'deepFact', idea: 'set-up', text: 'You play h3 — then Bxh3 drops a bishop.', alsoText: 'Then Bxh3 drops a bishop.', squares: ['h3'], weight: 50 });
+  const choice = fact({ step: 'choices', source: 'weighed', idea: 'choice', text: 'Why h3? On a3 it would leave the bishop free to pin.', squares: ['a3'], weight: 50 });
+  const eye = fact({ step: 'theirs', seat: 'opponent', source: 'boardDepth', idea: 'threat', text: "Keep an eye on the opponent's Nd4 — that's their strongest try here.", squares: ['d4'], weight: 60 });
+  const plan = fact({ step: 'board', source: 'teachingMove', idea: 'plan', text: 'The plan from here: bring your bishops out.', weight: 60 });
+  for (const surface of ['lesson', 'review'] as const) {
+    it(`${surface}: one reason a move — a plain second job waits, a hidden consequence is added`, () => {
+      const out = composeThought([job, plain, hidden], surface, null, NOT_LED, null);
+      expect(out.spoken).toContain('keeps their bishop off g4');
+      expect(out.spoken).toContain('drops a bishop');
+      expect(out.spoken).not.toContain('luft');
+      expect(out.held.find((h) => h.fact.id === plain.id)?.why).toBe('not-his-idea');
+    });
+    it(`${surface}: the choice speaks; the standing reads and the plan menu are held, never deleted`, () => {
+      const out = composeThought([job, choice, eye, plan], surface, null, NOT_LED, null);
+      expect(out.spoken).toContain('Why h3?');
+      expect(out.spoken).not.toContain('Keep an eye');
+      expect(out.spoken).not.toContain('plan from here');
+      expect(out.held.filter((h) => h.why === 'not-his-idea').map((h) => h.fact.id).sort()).toEqual([eye.id, plan.id].sort());
+    });
+  }
+  it('a chat answers what was asked: every job and every read', () => {
+    const out = composeThought([job, plain, eye], 'chat', null, NOT_LED, null);
+    expect(out.spoken).toContain('luft');
+    expect(out.spoken).toContain('Keep an eye');
+  });
+  it('the opening name and what is attacked now always speak, whatever their computer', () => {
+    expect(inHisVoice({ source: 'openingStory', step: 'name' })).toBe(true);
+    expect(inHisVoice({ source: 'picture', step: 'danger' })).toBe(true);
+    expect(inHisVoice({ source: 'openingStory', step: 'board' })).toBe(false);
+  });
+  it('every computer says whether it speaks in his voice (the table is the one place it is decided)', () => {
+    expect(Object.keys(IN_HIS_VOICE).sort()).toEqual(Object.keys(SOURCE_DEPTH).sort());
+  });
+});

@@ -553,9 +553,12 @@ export const IN_HIS_VOICE: Record<ThoughtSource, boolean> = {
   // The consequence the board hides.
   deepFact: true, binding: true, bestLine: true, counterThreat: true, prophylaxis: true, ifTheyPlay: true, baitSet: true,
   desperado: true, speedRun: true,
+  // The two plans or structures the best lines offer: "we can do X or Y" is
+  // his choice, said of the plans.
+  planChoice: true, structureLines: true,
   // Not his voice: the board's standing reads, the picture's verdicts, the
-  // opening's statistics and story beyond its name, the plan menus.
-  boardDepth: false, picture: false, evalRead: false, planChoice: false, structureLines: false,
+  // opening's statistics and story beyond its name.
+  boardDepth: false, picture: false, evalRead: false,
   openingTheory: false, openingStory: false,
 };
 /** The steps he does not narrate move by move: the board's plan and verdict. */
@@ -567,8 +570,11 @@ export const QUIET_STEP: Record<ThoughtStep, boolean> = {
  *  naming the opening"), and so does what is attacked on the board right now. */
 export function inHisVoice(f: Pick<ThoughtFact, 'source' | 'step'>): boolean {
   if (f.step === 'name' || f.step === 'danger') return true;
-  return IN_HIS_VOICE[f.source] && !QUIET_STEP[f.step];
+  return IN_HIS_VOICE[f.source] && (!QUIET_STEP[f.step] || CHOICE_OF_PLANS.has(f.source));
 }
+/** A choice between two plans is filed as a plan (the board step), but it is
+ *  his "we can do X or Y" — it speaks wherever it is filed. */
+const CHOICE_OF_PLANS: ReadonlySet<ThoughtSource> = new Set<ThoughtSource>(['planChoice', 'structureLines']);
 
 /** 🔴🔴 IMPORTANCE DECIDES WHAT IS SAID FIRST (David 2026-12-03: "I want the
  *  importance to dictate what gets said first").
