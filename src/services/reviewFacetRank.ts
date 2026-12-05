@@ -39,7 +39,7 @@ export type FacetTag =
   // The plan thread's worst-piece plan, said as the student's wish (round 5):
   // placed everywhere exactly as the plan now.
   | 'plan-worst-piece'
-  | 'note' | 'method' | 'refuted' | 'bluff' | 'technique' | 'contrast' | 'timing' | 'praise'
+  | 'note' | 'method' | 'refuted' | 'bluff' | 'technique' | 'contrast' | 'timing' | 'not-yet' | 'praise'
   | 'rule' | 'stopped' | 'stock' | 'trade' | 'point' | 'their-cost'
   // Attack, sacrifices and kings (kingAttackReads, batch 4) — one name on
   // both sides, like `method`.
@@ -229,7 +229,7 @@ export const FACET_RANK: Record<FacetTag, number> = {
   // Two good moves, one difference — the plan layer's fine choice.
   contrast: 32,
   // WHEN, not just what — the move a turn early would have lost.
-  timing: 31,
+  timing: 31, 'not-yet': 31,
   // THE RACE OUTRANKS THE PLAN IT CORRECTS. `plan-now` says "push your passer";
   // `plan-race` says whether that plan arrives in time. Hearing the instruction
   // first and the disqualification second is backwards — the student has already
@@ -336,7 +336,7 @@ export const FACET_ROLE: Record<FacetTag, FacetRole> = {
   'attack-pattern': 'teach',
   status: 'teach',
   judgement: 'teach',
-  timing: 'teach',
+  timing: 'teach', 'not-yet': 'teach',
   'king-read': 'teach',
   equivalence: 'teach',
   'capture-choice': 'teach',

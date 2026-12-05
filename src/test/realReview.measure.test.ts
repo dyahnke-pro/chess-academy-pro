@@ -14,6 +14,9 @@ describe.skipIf(!FILE)('the real Review on one game', () => {
     const { setOpeningPositions } = await import('../services/openingPositions');
     setOpeningIdentity(JSON.parse(readFileSync('public/data/opening-identity.json', 'utf8')));
     setOpeningPositions(JSON.parse(readFileSync('public/data/opening-positions.json', 'utf8')) as Record<string, [string, number]>);
+    // The masters book the app fetches at boot (the opening story reads it).
+    const { __setLocalDbForTests } = await import('../services/masterPlayLookup');
+    __setLocalDbForTests(JSON.parse(readFileSync('public/data/openings-masters-db.json', 'utf8')));
     const quiet = false;
     const r = await reviewSource(g);
     mkdirSync('audit-reports', { recursive: true });

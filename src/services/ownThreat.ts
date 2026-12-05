@@ -16,6 +16,7 @@
 import { Chess, type Color } from 'chess.js';
 import { sideToMoveAs } from './threatOut';
 import { immediateWin, type ImmediateWin } from './immediateWin';
+import { trappedOnBoard } from './reviewTeachingPoints';
 
 export interface OwnThreat {
   /** The move just played, SAN, and its side. */
@@ -27,6 +28,34 @@ export interface OwnThreat {
   won: { square: string; piece: string } | null;
   gain: number;
   mate: boolean;
+  /** The carrying move is quiet and TRAPS the piece (his "Rd1 — a4 next and
+   *  the rook on b5 has nowhere to go"): it wins next move, not this one. */
+  trap: boolean;
+}
+
+const TRAP_VALUE: Record<string, number> = { r: 5, q: 9 };
+
+/** A QUIET move for the side to move on `fen` that leaves a rook or queen of
+ *  theirs trapped (`trappedOnBoard`: attacked, every square loses it), the
+ *  moving piece safe where it lands. Null when none. */
+export function trapMoveOn(fen: string): { san: string; from: string; to: string; square: string; piece: string; gain: number } | null {
+  let c: Chess;
+  try { c = new Chess(fen); } catch { return null; }
+  const me = c.turn();
+  const them: Color = me === 'w' ? 'b' : 'w';
+  // A piece of theirs already trapped is the standing threat's, not a new trap.
+  if (trappedOnBoard(fen, them)) return null;
+  for (const m of c.moves({ verbose: true })) {
+    if (m.captured || m.san.includes('+')) continue;
+    c.move(m.san);
+    const lands = c.attackers(m.to, them).length === 0 || c.attackers(m.to, me).length > 0;
+    const t = lands ? trappedOnBoard(c.fen(), them) : null;
+    c.undo();
+    if (!t) continue;
+    const type = t.piece === 'queen' ? 'q' : 'r';
+    return { san: m.san, from: m.from, to: m.to, square: t.square, piece: type, gain: TRAP_VALUE[type] ?? 5 };
+  }
+  return null;
 }
 
 /** A threat worth naming wins at least this much (pawns: more than a pawn —
@@ -55,7 +84,17 @@ export function ownThreat(fenBefore: string, san: string): OwnThreat | null {
   const again = sideToMoveAs(c.fen(), me);
   if (!again) return null;
   const now = standingThreat(again);
-  if (!now || !now.san || !now.from || !now.to) return null;
+  if (!now || !now.san || !now.from || !now.to) {
+    // NO CAPTURE YET, BUT A TRAP (WO-WHY-01, his Alapin 23.Rd1: "a4 next and
+    // the rook on b5 is trapped"): a quiet move that cages a rook or queen,
+    // new with this move.
+    const trap = trapMoveOn(again);
+    if (!trap) return null;
+    const before = sideToMoveAs(fenBefore, me);
+    if (before && trapMoveOn(before)) return null;
+    if (immediateWin(c.fen()).gain >= trap.gain) return null;
+    return { san: played.san, side: me, carry: { san: trap.san, from: trap.from, to: trap.to }, won: { square: trap.square, piece: trap.piece }, gain: trap.gain, mate: false, trap: true };
+  }
   // NEW: the board before the move did not already give this much.
   const was = immediateWin(fenBefore);
   if (!now.mate && now.gain <= was.gain) return null;
@@ -64,5 +103,5 @@ export function ownThreat(fenBefore: string, san: string): OwnThreat | null {
   // of yours, it is a piece left loose (the error computer's).
   const theirs = immediateWin(c.fen());
   if (!now.mate && theirs.gain >= now.gain) return null;
-  return { san: played.san, side: me, carry: { san: now.san, from: now.from, to: now.to }, won: now.won, gain: now.gain, mate: now.mate };
+  return { san: played.san, side: me, carry: { san: now.san, from: now.from, to: now.to }, won: now.won, gain: now.gain, mate: now.mate, trap: false };
 }

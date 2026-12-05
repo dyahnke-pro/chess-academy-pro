@@ -2702,7 +2702,7 @@ export const BOARD_COMPUTERS = {
     surfaces: {
       lesson: { wired: 'services/moveThoughtFacts.ts' },
       learn: LEARN_VIA_THOUGHT,
-      review: { wired: 'services/moveThoughtFacts.ts' },
+      review: { wired: 'services/reviewFullData.ts' },
       play: PLAY_READ,
       chat: { wired: 'services/moveThoughtFacts.ts' },
       tactics: TACTICS_READ,
@@ -2759,7 +2759,7 @@ export const BOARD_COMPUTERS = {
     surfaces: {
       lesson: { wired: 'services/moveThoughtFacts.ts' },
       learn: LEARN_VIA_THOUGHT,
-      review: { wired: 'services/moveThoughtFacts.ts' },
+      review: { wired: 'services/reviewFullData.ts' },
       play: PLAY_READ,
       chat: { wired: 'services/moveThoughtFacts.ts' },
       tactics: TACTICS_READ,
@@ -7238,7 +7238,7 @@ export const BOARD_COMPUTERS = {
     kind: 'structure',
     phase: NOT_ENDING,
     surfaces: {
-      lesson: { wired: 'services/moveThoughtFacts.ts' }, learn: LEARN_VIA_THOUGHT, review: { wired: 'services/moveThoughtFacts.ts' },
+      lesson: { wired: 'services/moveThoughtFacts.ts' }, learn: LEARN_VIA_THOUGHT, review: { wired: 'services/reviewFullData.ts' },
       play: PLAY_READ, chat: CHAT_VIA_THOUGHT, tactics: TACTICS_READ,
       weaknesses: { not: 'a rule of the structure on the board, not a question the student answers or misses' }, think: THINK,
     },
@@ -7262,7 +7262,7 @@ export const BOARD_COMPUTERS = {
     kind: 'their-cost',
     phase: ANY,
     surfaces: {
-      lesson: { wired: 'services/moveThoughtFacts.ts' }, learn: LEARN_VIA_THOUGHT, review: { wired: 'services/moveThoughtFacts.ts' },
+      lesson: { wired: 'services/moveThoughtFacts.ts' }, learn: LEARN_VIA_THOUGHT, review: { wired: 'services/reviewFullData.ts' },
       play: PLAY_READ, chat: CHAT_VIA_THOUGHT, tactics: TACTICS_READ,
       weaknesses: { wired: 'services/moveInsight.ts' }, think: THINK,
     },
@@ -7283,7 +7283,7 @@ export const BOARD_COMPUTERS = {
     kind: 'their-read',
     phase: NOT_ENDING,
     surfaces: {
-      lesson: { wired: 'services/moveThoughtFacts.ts' }, learn: LEARN_VIA_THOUGHT, review: { wired: 'services/moveThoughtFacts.ts' },
+      lesson: { wired: 'services/moveThoughtFacts.ts' }, learn: LEARN_VIA_THOUGHT, review: { wired: 'services/reviewFullData.ts' },
       play: PLAY_READ, chat: CHAT_VIA_THOUGHT, tactics: TACTICS_READ,
       weaknesses: { not: 'a count of their break, not a question the student answers' }, think: THINK,
     },
@@ -7301,7 +7301,7 @@ export const BOARD_COMPUTERS = {
     kind: 'method',
     phase: ANY,
     surfaces: {
-      lesson: { wired: 'services/moveThoughtFacts.ts' }, learn: LEARN_VIA_THOUGHT, review: { wired: 'services/moveThoughtFacts.ts' },
+      lesson: { wired: 'services/moveThoughtFacts.ts' }, learn: LEARN_VIA_THOUGHT, review: { wired: 'services/reviewFullData.ts' },
       play: PLAY_READ, chat: CHAT_VIA_THOUGHT, tactics: TACTICS_READ,
       weaknesses: { not: 'a habit said with the grab, not a question the student answers' }, think: THINK,
     },
@@ -7318,7 +7318,7 @@ export const BOARD_COMPUTERS = {
     kind: 'method',
     phase: ANY,
     surfaces: {
-      lesson: { wired: 'services/moveThoughtFacts.ts' }, learn: LEARN_VIA_THOUGHT, review: { wired: 'services/moveThoughtFacts.ts' },
+      lesson: { wired: 'services/moveThoughtFacts.ts' }, learn: LEARN_VIA_THOUGHT, review: { wired: 'services/reviewFullData.ts' },
       play: PLAY_READ, chat: CHAT_VIA_THOUGHT, tactics: TACTICS_NO_HISTORY,
       weaknesses: { not: 'a habit said after the trades, not a question the student answers' },
       think: { not: 'it reads the moves played before the board; a step board is one position' },
@@ -7345,7 +7345,7 @@ export const BOARD_COMPUTERS = {
     kind: 'contrast',
     phase: ANY,
     surfaces: {
-      lesson: { wired: 'services/moveThoughtFacts.ts' }, learn: LEARN_VIA_THOUGHT, review: { wired: 'services/moveThoughtFacts.ts' },
+      lesson: { wired: 'services/moveThoughtFacts.ts' }, learn: LEARN_VIA_THOUGHT, review: { wired: 'services/reviewFullData.ts' },
       play: PLAY_READ, chat: CHAT_VIA_THOUGHT, tactics: TACTICS_READ,
       weaknesses: { not: 'the cost is filed by the slip detector that grades the move; this words the line' }, think: THINK,
     },
@@ -7371,7 +7371,7 @@ export const BOARD_COMPUTERS = {
     kind: 'not-yet',
     phase: ANY,
     surfaces: {
-      lesson: { wired: 'services/moveThoughtFacts.ts' }, learn: LEARN_VIA_THOUGHT, review: { wired: 'services/moveThoughtFacts.ts' },
+      lesson: { wired: 'services/moveThoughtFacts.ts' }, learn: LEARN_VIA_THOUGHT, review: { wired: 'services/reviewFullData.ts' },
       play: PLAY_READ, chat: CHAT_VIA_THOUGHT, tactics: TACTICS_READ,
       weaknesses: { not: 'the cost is filed by the slip detector that grades the move; this words its order' }, think: THINK,
     },
@@ -7921,7 +7921,7 @@ export const BOARD_COMPUTERS = {
     kind: 'point',
     phase: ANY,
     surfaces: {
-      lesson: { wired: 'services/moveThoughtFacts.ts' }, review: { wired: 'services/moveThoughtFacts.ts' }, play: PLAY_READ, chat: CHAT_VIA_THOUGHT, think: THINK,
+      lesson: { wired: 'services/moveThoughtFacts.ts' }, review: { wired: 'services/reviewFullData.ts' }, play: PLAY_READ, chat: CHAT_VIA_THOUGHT, think: THINK,
       learn: LEARN_VIA_THOUGHT,
       tactics: TACTICS_READ,
       weaknesses: { wired: 'services/moveInsight.ts' },

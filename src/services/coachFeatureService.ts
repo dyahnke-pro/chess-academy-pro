@@ -2601,7 +2601,11 @@ function* reviewSegmentSteps(
             // and job through the bookMove computer.
             const dep = bookDeparture(history);
             const theirBareDeparture = !teaching && !!dep && dep.mover !== studentColorWB && history.length - dep.ply <= 1;
-            if ((teaching || namedOpening) && !theirBareDeparture) {
+            // THE NAME ON ITS MOVE (David 2026-12-05, his speedruns: "the
+            // Sicilian" on c5, "the Alapin" on c3; "Plz keep naming the
+            // opening"): the first name is said even before its identity has a
+            // clause — the name is what the student looks up.
+            if (!theirBareDeparture) {
               const raw = fact(idRead?.computer ?? 'openingAnnouncementForGame', 'opening', `${announce}${teaching ? ` ${teaching}` : ''}`, { identity: idRead ? `hint:${readKey(idRead)}` : `hint:opening-name:${det.name}`, squares: idRead?.squares ?? [] });
               facets.push(raw);
               const said = det.name;
@@ -2797,7 +2801,7 @@ function* reviewSegmentSteps(
         // Sicilian" on c5, "the Alapin — positionally healthy" on c3): the
         // story's name, road and plan ride the walk; its statistics stay behind
         // the Theory button (filtered just below).
-        }).filter((f) => (f.step === 'yours' || f.step === 'theirs' || f.step === 'notYet' || (f.step === 'board' && f.source === 'structureLines') || f.source === 'picture' || f.source === 'openingStory')
+        }).filter((f) => (f.step === 'yours' || f.step === 'theirs' || f.step === 'notYet' || (f.step === 'board' && f.source === 'structureLines') || f.source === 'picture' || f.group === 'story' || f.step === 'name')
           // The book's statistics (main move or sideline, how it scores, the
           // usual reply) are the Theory button's (option B, David 2026-11-12);
           // the other main tries and their aims are theory the walk teaches.

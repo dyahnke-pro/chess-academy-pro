@@ -2604,9 +2604,15 @@ export function answeringMoveWords(
 /** What the student's move now threatens (`ownThreat`), with the move that
  *  carries it out. */
 export function ownThreatWords(
-  o: { carry: { san: string }; won: { square: string; piece: string } | null; mate: boolean },
+  o: { carry: { san: string }; won: { square: string; piece: string } | null; mate: boolean; trap?: boolean },
   names: boolean, key: number,
 ): string {
+  if (o.trap && o.won) {
+    const caged = `their ${THREAT_PIECE[o.won.piece]} on ${o.won.square}`;
+    return names
+      ? rotateStem([`Your move threatens ${o.carry.san} next, and ${caged} has no square left — it is trapped.`, `Now ${o.carry.san} would trap ${caged}: every square it has is covered.`], key)
+      : rotateStem([`Your move sets a trap: one quiet move next and ${caged} has no square left.`, `Now ${caged} is one quiet move from being trapped.`], key);
+  }
   if (o.mate) {
     return names
       ? rotateStem([`Your move now threatens mate with ${o.carry.san}.`, `Your move sets up ${o.carry.san}, and that is mate.`], key)

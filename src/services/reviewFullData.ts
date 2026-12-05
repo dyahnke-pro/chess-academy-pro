@@ -1432,6 +1432,29 @@ export function computeMoveFacets(
       add(readBoardAll('breakStopped', { fenBefore, san, student: studentColorWB, costCp: ctx.costCp })[0]);
       // Getting into their camp, both seats (Danya's speedruns).
       add(readBoardAll('intoTheirCamp', { fenBefore, san, student: studentColorWB })[0]);
+      // THE SPEEDRUN READS (WO-WHY-01, 2026-12-05): computed for every
+      // surface by the one fact set, never handed to Review until now — the
+      // isolani's rules, the square their move gave up, their break counted,
+      // the queen-grab check, the look-again after trades, the move's own
+      // threat and the check it opens. (The tempting capture is a read of the
+      // board BEFORE the move — Learn's question — and after the move it can
+      // be false: "the knight on e4 is NOT free, the d-pawn guards it" said
+      // after Qxd5 took that pawn.)
+      add(readBoardAll('structureRule', { fen: fenAfter, student: studentColorWB })[0]);
+      add(readBoardAll('lostSquare', { fenBefore, san, student: studentColorWB, reply: ctx.playedLineUci[0] ?? null })[0]);
+      add(readBoardAll('breakCount', { fenBefore, san, student: studentColorWB })[0]);
+      add(readBoardAll('queenGrab', { fenBefore, san, student: studentColorWB })[0]);
+      add(readBoardAll('tradeRun', { history: ctx.allSans.slice(0, ply - 1), fenBefore, san, student: studentColorWB })[0]);
+      add(readBoardAll('ownThreat', { fenBefore, san, student: studentColorWB, namesMoves: REVIEW_WRITER.namesStudentMoves })[0]);
+      add(readBoardAll('opensCheck', { fenBefore, san, line: ctx.allSans.slice(ply, ply + 6), student: studentColorWB, tense: REVIEW_WRITER.tense })[0]);
+      // The record's best line is the fan's first line, from the board before
+      // the move: the lines compared and the order read off it (WO-WHY-01 —
+      // his "Bc5 lets Nd4 hit the bishop", "take on c3 first").
+      const fan: AnalysisLine[] = ctx.bestLineUci.length ? [{ rank: 1, evaluation: ctx.preMoveEval ?? 0, moves: [...ctx.bestLineUci], mate: null }] : [];
+      const lineAfter = ctx.playedLineUci.length ? ctx.playedLineUci : null;
+      add(readBoardAll('lineCompare', { fenBefore, san, student: studentColorWB, fan, lineAfter, costCp: ctx.costCp })[0]);
+      add(readBoardAll('playedEarly', { fenBefore, san, student: studentColorWB, fan, costCp: ctx.costCp, lineAfter })[0]);
+      add(readBoardAll('knightSquareTaken', { fenBefore, san, student: studentColorWB, costCp: ctx.costCp })[0]);
       // The early queen chased with tempo, both seats, off the game's own
       // moves before this one.
       add(readBoardAll('queenChased', { history: ctx.allSans.slice(0, ply - 1), fenBefore, san, student: studentColorWB })[0]);
