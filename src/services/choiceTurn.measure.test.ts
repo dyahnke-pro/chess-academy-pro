@@ -243,7 +243,11 @@ const clause = (f: ThoughtFact): string => {
       let why = '';
       const runner = cands.find((c) => c.san.replace(/[+#]/g, '') !== p.san.replace(/[+#]/g, ''));
       const self = played ?? cands[0];
-      if (runner && played && self.cp - runner.cp >= 20) {
+      // Two ways to take the same piece are one idea: the 'why not' would set a
+      // tactic name against a pawn-centre line (d_1PI3xfMiUE4 ply 10: "Why not
+      // Nxe5? … but dxe5 stakes out the center").
+      const sameTake = (a: string, b: string): boolean => a.includes('x') && b.includes('x') && a.replace(/[+#]/g, '').slice(-2) === b.replace(/[+#]/g, '').slice(-2);
+      if (runner && played && self.cp - runner.cp >= 20 && !sameTake(runner.san, p.san)) {
         const d = differingFacts(p.fenBefore, self, runner, factsFor);
         const rf = ranked(d.b.filter((f) => f.step === 'yours' || f.step === 'theirs'))[0];
         const sf = ranked(d.a.filter((f) => f.step === 'yours' || f.step === 'theirs'))[0];
