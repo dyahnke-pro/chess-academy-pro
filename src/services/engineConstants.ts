@@ -290,6 +290,17 @@ export const TRUSTED_LINE_DEPTH = 13;
  *  whole. One number, so the three can never drift apart. */
 export const REVIEW_READ_DEPTH = 16;
 
+/** 🔒 A READ ALREADY TAKEN IS REUSED (David 2026-11-24 plan, built 2026-12-06:
+ *  "If a user goes to review a learn game it should review instantly because
+ *  we cache the game"). Learn reads every position it judges at the coach-turn
+ *  depth, and the engine files each such read in the position cache; a review
+ *  takes any stored read at least this deep instead of reading the position
+ *  again (on an iPhone a depth-16 read is ~17 s a position). Positions with no
+ *  such read are still read at `REVIEW_READ_DEPTH`, and a flagged move is
+ *  still deepened. The grade is the depth the student was graded at live —
+ *  one verdict per move. */
+export const REVIEW_REUSE_DEPTH = COACH_TURN_DEPTH;
+
 /** 🔒 A COST REASON'S DEEP READ (WO-DECIDER-02, David 2026-10-28: "Stockfish
  *  12 runs on the phone, does that look 12 moves deep? Does looking that deep
  *  benefit us?"). Every move that cost a pawn or more gets one more search of

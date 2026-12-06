@@ -132,3 +132,35 @@ describe('holdBatchAnalysis — a counted hold', () => {
     expect(__testables.batchHolds()).toBe(0);
   });
 });
+
+describe('one read-ahead per game (2026-12-06: a Learn game\'s review prepared ahead)', () => {
+  it('a Review opened while the game\'s reads run joins them: every position is read once', async () => {
+    const first = startReviewReads(FENS);
+    const second = startReviewReads(FENS);
+    await Promise.all([first.done, second.done]);
+    const counts = new Map<number, number>();
+    for (const c of calls) { const i = FENS.indexOf(c.fen); counts.set(i, (counts.get(i) ?? 0) + 1); }
+    expect([...counts.values()].every((n) => n === 1)).toBe(true);
+    expect(counts.size).toBe(FENS.length);
+  });
+
+  it('background reads never borrow the singleton engine (the drill\'s): with no pool worker they read nothing', async () => {
+    const reads = startReviewReads(FENS, [], { background: true });
+    await reads.done;
+    expect(calls.length).toBe(0);
+    // A foreground open afterwards reads the game itself.
+    const open = startReviewReads(FENS);
+    await open.done;
+    expect(calls.length).toBe(FENS.length);
+  });
+});
+
+describe('a read Learn already took is reused (2026-12-06)', () => {
+  it('a stored read at the coach-turn depth answers the review: the position is not searched again', async () => {
+    const { REVIEW_REUSE_DEPTH } = await import('./engineConstants');
+    await storePositionEvals(FENS.slice(0, 5).map((fen, i) => ({ fen, evaluation: CURVE[i], depth: REVIEW_REUSE_DEPTH, bestMove: 'd2d4' })));
+    const reads = startReviewReads(FENS);
+    await reads.done;
+    expect(calls.map((c) => FENS.indexOf(c.fen))).toEqual([5, 6, 7, 8]);
+  });
+});

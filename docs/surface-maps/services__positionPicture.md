@@ -4,7 +4,7 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**469 lines · 10 exports · 10 importers · 5 tests · 0 audits**
+**472 lines · 10 exports · 10 importers · 5 tests · 0 audits**
 
 ## Locked rules that govern this surface
 
@@ -51,7 +51,7 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `src/services/positionPicture.test.ts:40`
 
 ### `buildPicture` (function) — 21 call sites
-- `src/services/coachDecider.ts:557`
+- `src/services/coachDecider.ts:562`
 - `src/services/phoneCost.measure.test.ts:66`
 - `src/services/pictureAnswers.test.ts:51`
 - `src/services/pictureLedger.test.ts:50`
@@ -67,16 +67,16 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 - `src/services/pictureLedger.test.ts:290`
 - `src/services/pictureLedger.test.ts:295`
 - `src/services/pictureLedger.test.ts:303`
-- `src/services/pictureLedger.ts:996`
+- `src/services/pictureLedger.ts:997`
 - `src/services/positionPicture.test.ts:22`
 - `src/services/positionPicture.test.ts:31`
 - `src/services/positionPicture.test.ts:39`
-- `src/services/thoughtComposer.ts:656`
+- `src/services/thoughtComposer.ts:894`
 
 ### `isDetailOf` (function) — 3 call sites
-- `src/services/coachDecider.ts:565`
-- `src/services/thoughtComposer.ts:658`
-- `src/services/thoughtComposer.ts:663`
+- `src/services/coachDecider.ts:570`
+- `src/services/thoughtComposer.ts:896`
+- `src/services/thoughtComposer.ts:901`
 
 ## Tests
 

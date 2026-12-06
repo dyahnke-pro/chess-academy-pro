@@ -89,7 +89,8 @@ describe('generateInsightsForGame — the record half of the loop (WO-LOOP-01)',
     const src = readFileSync('src/services/gameAnalysisService.ts', 'utf8');
     // The review grades in `finishReviewReads` (2026-10-13: one grader for a
     // single game — `analyzeSingleGame` and the review page both end there).
-    const start = src.indexOf('export async function finishReviewReads(');
+    // `finishReviewReads` coalesces per game (2026-12-06); the grade is `finishReviewReadsOnce`.
+    const start = src.indexOf('async function finishReviewReadsOnce(');
     // Bound by the NEXT export, not the first `\n}\n` — that lands inside a
     // nested block and silently reads an empty body.
     const end = src.indexOf('\nexport ', start + 1);

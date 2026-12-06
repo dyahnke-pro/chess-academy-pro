@@ -97,13 +97,23 @@ describe('every game is the tactics focus: the pre-game line, then quiet unless 
     const { effects } = run([
       { kind: 'start', setup: red },
       board(LOOSE_KNIGHT, 7), { kind: 'moved', move: move(LOOSE_KNIGHT, 'dxe5') },
-      board(LOOSE_KNIGHT, 9), { kind: 'moved', move: move(LOOSE_KNIGHT, 'dxe5') },
-      board(LOOSE_KNIGHT, 11),
+      board(LOOSE_KNIGHT, 13), { kind: 'moved', move: move(LOOSE_KNIGHT, 'dxe5') },
+      board(LOOSE_KNIGHT, 19),
     ]);
     expect(kinds(effects[1])).toEqual(['say:ask', 'prompt']);
     expect(kinds(effects[3])).toEqual(['say:ask', 'prompt']);
     expect(effects[5].some((e) => e.kind === 'say')).toBe(false);
     expect(questionRow(effects[5])).toMatchObject({ state: 'red', foundThisGame: 2, dial: 'after-only', asked: false });
+  });
+  it('one question every three moves at most (David 2026-12-06: "No fire hose")', () => {
+    const red = at(0, { tagStates: statesAll('red') });
+    const { effects } = run([
+      { kind: 'start', setup: red },
+      board(LOOSE_KNIGHT, 7), { kind: 'moved', move: move(LOOSE_KNIGHT, 'Qd2') },
+      board(LOOSE_KNIGHT, 9),
+    ]);
+    expect(kinds(effects[1])).toEqual(['say:ask', 'prompt']);
+    expect(effects[3].some((e) => e.kind === 'say' && e.line === 'ask')).toBe(false);
   });
   it('a miss on a GREEN skill gets no clue and no pause: recorded, punished, explained by the door', () => {
     const { effects } = run([{ kind: 'start', setup: at(0, { tagStates: statesAll('green') }) }, board(LOOSE_KNIGHT, 7), { kind: 'moved', move: move(LOOSE_KNIGHT, 'Qd2') }]);

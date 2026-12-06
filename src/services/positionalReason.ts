@@ -202,10 +202,12 @@ export function boardReason(fen: string, playedSan: string, bestSan: string | nu
     { tag: 'space-conceded', note: `${movedSan} gives up space in the centre the better move kept.` });
   const mine = biggestShift(fen, playedSan, played, bestSan, bestBoard, mover);
   if (mine && mine.gap >= 3) push(activity(bestBoard, mover) - activity(played, mover), 4,
-    { tag: 'misplaced-piece', note: `${moverOwn === 'your' ? 'Your' : 'Their'} ${PIECE[mine.type] ?? 'piece'} on ${mine.at} reaches ${mine.gap} fewer squares after ${movedSan} than after the better move.`, at: mine.at, piece: PIECE[mine.type] ?? 'piece', whose: 'mover' });
+    // NO COUNTS SPOKEN (David 2026-12-06: "your rook on h1 reaches 9 fewer
+    // squares" is a number, not chess) — the gap decides the words.
+    { tag: 'misplaced-piece', note: `${moverOwn === 'your' ? 'Your' : 'Their'} ${PIECE[mine.type] ?? 'piece'} on ${mine.at} ${mine.gap >= 6 ? 'is shut in' : 'has less room'} after ${movedSan} — the better move kept it free.`, at: mine.at, piece: PIECE[mine.type] ?? 'piece', whose: 'mover' });
   const theirs = biggestShift(fen, bestSan, bestBoard, playedSan, played, enemy);
   if (theirs && theirs.gap >= 3) push(activity(played, enemy) - activity(bestBoard, enemy), 4,
-    { tag: 'tempo-handed', note: `${movedSan} frees ${enemyOwn} ${PIECE[theirs.type] ?? 'piece'} on ${theirs.at}: it reaches ${theirs.gap} more squares than after the better move.`, at: theirs.at, piece: PIECE[theirs.type] ?? 'piece', whose: 'other' });
+    { tag: 'tempo-handed', note: `${movedSan} frees ${enemyOwn} ${PIECE[theirs.type] ?? 'piece'} on ${theirs.at} — the better move kept it boxed in.`, at: theirs.at, piece: PIECE[theirs.type] ?? 'piece', whose: 'other' });
   return gaps.length > 0 ? gaps.sort((a, b) => b.gap - a.gap)[0].reason : null;
 }
 

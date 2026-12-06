@@ -4,15 +4,15 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**703 lines · 16 exports · 59 importers · 24 tests · 0 audits**
+**749 lines · 16 exports · 59 importers · 24 tests · 0 audits**
 
 ## Locked rules that govern this surface
 
 - **❤️ THE HEART OF THE APP — the coach THINKS OUT LOUD FOR the student (David 2026-10-07: "THIS IS THE HEART AND SOUL OF THE APP! THIS IS THE BEHAVIOR THAT TEACHES. THIS IS WHAT ALL THE COMPUTERS ARE BUILT FOR! SO WE CAN THINK OUT LOUD FOR THE USER!")** (CLAUDE.md:31) — names `coachFact`
-- **🔒🔒 ONE COACH, HOW TO THINK INCLUDED — every computer answers for every surface (David 2026-11-17: "Make sure how to think gets these computers. It should because we have a unified coach structure. That is a non negotiable rule.")** (CLAUDE.md:435) — names `COMPUTER_CATALOG`
-- **G4.5.15 ONE DECIDING COMPUTER — `coachDecider.decide()` is the only door (David 2026-09-16: "I want one unified deciding computer. Merge them if possible").** (CLAUDE.md:1579) — names `coachFact`
-- **🔒🔒 THE WHY STANDARD — FOUR MEASURES, NOT ONE NUMBER (David 2026-10-14: "Do we need 90%?" → "I like both plans")** (CLAUDE.md:2876) — names `FACT_GROUP`
-- **The standard post-deploy ritual** (CLAUDE.md:7046) — names `coachFact`
+- **🔒🔒 ONE COACH, HOW TO THINK INCLUDED — every computer answers for every surface (David 2026-11-17: "Make sure how to think gets these computers. It should because we have a unified coach structure. That is a non negotiable rule.")** (CLAUDE.md:437) — names `COMPUTER_CATALOG`
+- **G4.5.15 ONE DECIDING COMPUTER — `coachDecider.decide()` is the only door (David 2026-09-16: "I want one unified deciding computer. Merge them if possible").** (CLAUDE.md:1586) — names `coachFact`
+- **🔒🔒 THE WHY STANDARD — FOUR MEASURES, NOT ONE NUMBER (David 2026-10-14: "Do we need 90%?" → "I like both plans")** (CLAUDE.md:2887) — names `FACT_GROUP`
+- **The standard post-deploy ritual** (CLAUDE.md:7098) — names `coachFact`
 
 ## Who calls in
 
@@ -98,56 +98,60 @@
 
 ### `isCoachFactKind` (function) — 2 call sites
 - `src/services/coachMoment.measure.test.ts:43`
-- `src/services/learnTurnDoor.ts:793`
+- `src/services/learnTurnDoor.ts:811`
 
-### `stepOf` (function) — 17 call sites
+### `stepOf` (function) — 19 call sites
 - `src/services/boardComputers.test.ts:81`
-- `src/services/coachFact.test.ts:90`
-- `src/services/coachFact.test.ts:91`
-- `src/services/coachFeatureService.ts:2756`
-- `src/services/coachFeatureService.ts:3385`
-- `src/services/learnTurnDoor.ts:346`
-- `src/services/learnTurnDoor.ts:1086`
-- `src/services/learnTurnDoor.ts:1147`
-- `src/services/learnTurnDoor.ts:1170`
-- `src/services/learnTurnDoor.ts:1174`
-- `src/services/learnTurnDoor.ts:1228`
-- `src/services/learnTurnDoor.ts:1261`
-- `src/services/learnTurnDoor.ts:1422`
-- `src/services/learnTurnDoor.ts:1446`
-- `src/services/learnTurnDoor.ts:1504`
-- `src/services/pictureVerdict.ts:176`
-- `src/services/pictureVerdict.ts:445`
+- `src/services/coachFact.test.ts:96`
+- `src/services/coachFact.test.ts:97`
+- `src/services/coachFact.test.ts:101`
+- `src/services/coachFact.test.ts:102`
+- `src/services/coachFeatureService.ts:2762`
+- `src/services/coachFeatureService.ts:3412`
+- `src/services/learnTurnDoor.ts:347`
+- `src/services/learnTurnDoor.ts:1107`
+- `src/services/learnTurnDoor.ts:1168`
+- `src/services/learnTurnDoor.ts:1191`
+- `src/services/learnTurnDoor.ts:1195`
+- `src/services/learnTurnDoor.ts:1249`
+- `src/services/learnTurnDoor.ts:1282`
+- `src/services/learnTurnDoor.ts:1444`
+- `src/services/learnTurnDoor.ts:1472`
+- `src/services/learnTurnDoor.ts:1530`
+- `src/services/pictureVerdict.ts:180`
+- `src/services/pictureVerdict.ts:451`
 
-### `placeFact` (function) — 15 call sites
-- `src/services/boardComputers.ts:3356`
-- `src/services/boardComputers.ts:8450`
-- `src/services/learnTurnDoor.ts:809`
-- `src/services/moveThoughtFacts.ts:1343`
-- `src/services/moveThoughtFacts.ts:1360`
+### `placeFact` (function) — 16 call sites
+- `src/services/boardComputers.ts:3497`
+- `src/services/boardComputers.ts:8678`
+- `src/services/learnTurnDoor.ts:827`
+- `src/services/moveThoughtFacts.ts:361`
+- `src/services/moveThoughtFacts.ts:1528`
+- `src/services/moveThoughtFacts.ts:1545`
 - `src/services/openingStory.ts:422`
-- `src/services/positionFacts.ts:503`
-- `src/services/reviewFacet.ts:85`
-- `src/services/reviewFacet.ts:113`
-- `src/services/reviewFacet.ts:125`
+- `src/services/positionFacts.ts:504`
+- `src/services/reviewFacet.ts:101`
+- `src/services/reviewFacet.ts:129`
+- `src/services/reviewFacet.ts:141`
 - `src/services/teachingFact.ts:96`
-- `src/services/thoughtComposer.ts:186`
+- `src/services/thoughtComposer.ts:209`
 - `src/services/thoughtReads.ts:128`
 - `src/test/chatAnswersInFull.gate.test.ts:43`
 - `src/test/doorFact.ts:22`
 
-### `stakesOf` (function) — 14 call sites
-- `src/services/boardComputers.ts:3357`
-- `src/services/boardComputers.ts:8450`
-- `src/services/coachFact.test.ts:116`
-- `src/services/coachFact.test.ts:122`
-- `src/services/coachFact.test.ts:123`
-- `src/services/learnTurnDoor.ts:810`
-- `src/services/moveThoughtFacts.ts:1344`
-- `src/services/moveThoughtFacts.ts:1361`
+### `stakesOf` (function) — 15 call sites
+- `src/services/boardComputers.ts:3498`
+- `src/services/boardComputers.ts:8678`
+- `src/services/coachFact.test.ts:128`
+- `src/services/coachFact.test.ts:134`
+- `src/services/coachFact.test.ts:135`
+- `src/services/learnTurnDoor.ts:828`
+- `src/services/moveThoughtFacts.ts:364`
+- `src/services/moveThoughtFacts.ts:1529`
+- `src/services/moveThoughtFacts.ts:1546`
 - `src/services/openingStory.ts:423`
-- `src/services/positionFacts.ts:511`
-- `src/services/reviewFacet.ts:96`
+- `src/services/positionFacts.ts:512`
+- `src/services/reviewFacet.ts:112`
 - `src/services/teachingFact.ts:98`
 - `src/services/thoughtReads.ts:128`
 - `src/test/doorFact.ts:24`

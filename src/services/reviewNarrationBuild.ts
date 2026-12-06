@@ -17,7 +17,7 @@ import { useAppStore } from '../stores/appStore';
 import { resolvePlayerColor } from './playerIdentity';
 import { adaptGameRecordExplained } from './reviewGameAdapter';
 import { resolveCoachNarration } from '../utils/coachNarration';
-import { TRUSTED_LINE_DEPTH, REVIEW_READ_DEPTH } from './engineConstants';
+import { TRUSTED_LINE_DEPTH, REVIEW_REUSE_DEPTH } from './engineConstants';
 import { generateReviewNarration, type ReviewMoveInput, type ReviewNarration } from './coachFeatureService';
 import { storyOf, storyThrough, spliceStory, type StorySeed } from './gameStory';
 import { getCachedReviewNarration, storeReviewNarration, reviewNarrationCacheKey } from './reviewNarrationCache';
@@ -158,7 +158,7 @@ export async function prebuildReviewNarration(gameId: string, reason: string): P
     if (!game || !Array.isArray(game.annotations) || game.annotations.length === 0) return false;
     // Only a game graded from review-depth reads is narrated ahead of time —
     // a build from the sweep's draft grades is a walk nobody may hear.
-    if ((game.analysisDepth ?? 0) < REVIEW_READ_DEPTH) return false;
+    if ((game.analysisDepth ?? 0) < REVIEW_REUSE_DEPTH) return false;
     const profile = useAppStore.getState().activeProfile ?? (await db.profiles.toCollection().first()) ?? null;
     const playerColor = resolvePlayerColor(game, {
       profileName: profile?.name,

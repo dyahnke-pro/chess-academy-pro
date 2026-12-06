@@ -594,6 +594,16 @@ function phrase(
 ): string {
   const dot = (s: string, side: 'w' | 'b'): string => (side === 'b' ? `…${s}` : s);
   const opp: 'w' | 'b' = mover === 'w' ? 'b' : 'w';
+  // A STOP IS SAID ONLY WHEN IT STOPPED A THREAT (David 2026-12-06: "Let's hear
+  // what it has to say. No fire hose tho"). "Your move stops …Bb4, which would
+  // bring the bishop into the game" and "stops …Qe7, which would take your
+  // half-open e-file" stop a developing move — a quiet move's plan is said, or
+  // nothing. A stop stands on mate, a check or capture, a counted why, or a
+  // stopped move that would hit, take, pin or fork.
+  const quietDid = !!threatDid && (threatDid.castle || !!threatDid.develops || !/^(hit|take|pin|fork)\b/.test(threatDid.verb));
+  const stopThreat = !!prevents && (prevents.mate || !!why || /[+#x]/.test(prevents.san) || !quietDid);
+  const stopped = stopThreat ? prevents : null;
+  if (!stopped && !prepares) return '';
   const played = dot(san, mover);
   // A castle is done, not played: "You play castle queenside first" (prod
   // 2026-10-20) reads as a garble.
@@ -605,8 +615,8 @@ function phrase(
   // "…Rad8 prepares …Qd2, to hit the queen on c1" — theirs, unsaid).
   if (does && /^hit the /.test(does.verb)) does = { ...does, verb: does.verb.replace(/^hit the /, seat === 'student' ? 'hit their ' : 'hit your ') };
   if (seat === 'student') {
-    const capWords = prevents && !prevents.mate ? stoppedCapture(prevents.san, threatDid, 'their', 'your') : null;
-    const stop = prevents ? capWords ?? dot(prevents.san, opp) : '';
+    const capWords = stopped && !stopped.mate ? stoppedCapture(stopped.san, threatDid, 'their', 'your') : null;
+    const stop = stopped ? capWords ?? dot(stopped.san, opp) : '';
     // Said alone (a review ply with nothing else to say) a bare "Qh4 — now
     // …axb4 doesn't work" names no seat (review audit 2026-10-28, ply 49).
     const yours = holdPlayed ? 'Your move' : castles ? 'Castling' : `Your ${played}`;
@@ -622,15 +632,15 @@ function phrase(
     // A HELD prepared move with no point it was computed to have says nothing
     // (prod Learn 2026-10-29: "Your c5 gets a pawn push ready." — which push,
     // and for what?): held, it cannot be named; pointless, there is no reason.
-    if (prevents && prepares && held && does) return `${yours} does two jobs: it stops ${stop}, and ${does.develops ? `it frees your ${does.develops.piece} on ${does.develops.from}` : `it gets ${prep} ready to ${does.verb}`}.`;
-    if (prevents && prepares && !held) return `${yours} does two jobs: it stops ${stop}, and it prepares ${prep}${does?.develops ? `, freeing your ${does.develops.piece} on ${does.develops.from}` : does ? `, to ${does.verb}` : ''}.`;
+    if (stopped && prepares && held && does) return `${yours} does two jobs: it stops ${stop}, and ${does.develops ? `it frees your ${does.develops.piece} on ${does.develops.from}` : `it gets ${prep} ready to ${does.verb}`}.`;
+    if (stopped && prepares && !held) return `${yours} does two jobs: it stops ${stop}, and it prepares ${prep}${does?.develops ? `, freeing your ${does.develops.piece} on ${does.develops.from}` : does ? `, to ${does.verb}` : ''}.`;
     // "doesn't work", never "isn't possible" — the stopped move is still
     // LEGAL, it just loses (walk 2026-09-30: said five times in one game).
     const wouldDo = threatDid && !threatDid.castle && !capWords ? threatDid.verb.replace(/^(hit|take) the /, '$1 your ') : null;
-    if (prevents?.mate) { const m = unmarked(stop); return rotateStem([`${yours} stops ${m}, which was mate.`, `${pointOf}: ${m} was mate, and now it isn't.`], key); }
-    if (prevents && why) return `${yours} stops ${stop}: ${why}.`;
-    if (prevents && wouldDo) return `${yours} stops ${stop}, which would ${wouldDo}.`;
-    if (prevents) return rotateStem([`${yours} stops ${stop}.`, `${pointOf}: it rules out ${stop}.`], key);
+    if (stopped?.mate) { const m = unmarked(stop); return rotateStem([`${yours} stops ${m}, which was mate.`, `${pointOf}: ${m} was mate, and now it isn't.`], key); }
+    if (stopped && why) return `${yours} stops ${stop}: ${why}.`;
+    if (stopped && wouldDo) return `${yours} stops ${stop}, which would ${wouldDo}.`;
+    if (stopped) return rotateStem([`${yours} stops ${stop}.`, `${pointOf}: it rules out ${stop}.`], key);
     // Every stem names the seat (review audit 2026-10-15: "…e5 first, so that
     // …Bd6 can bring the bishop into the game" said whose move to no one).
     if (does?.castle && held) return `${yourMove} clears the last piece from between your king and rook.`;
@@ -642,14 +652,14 @@ function phrase(
     if (held) return '';
     return rotateStem([`${yourMove} prepares ${prep}.`, ...first(`so that ${prep} comes next.`)], key);
   }
-  const capWords = prevents && !prevents.mate ? stoppedCapture(prevents.san, threatDid, 'your', 'their') : null;
-  const stop = prevents ? capWords ?? `your ${dot(prevents.san, opp)}` : '';
+  const capWords = stopped && !stopped.mate ? stoppedCapture(stopped.san, threatDid, 'your', 'their') : null;
+  const stop = stopped ? capWords ?? `your ${dot(stopped.san, opp)}` : '';
   const prep = prepares ? dot(prepares.san, mover) : '';
-  if (prevents && prepares) return `Their ${played} does two jobs: it stops ${stop}, and it prepares ${prep}${does?.develops ? `, freeing their ${does.develops.piece} on ${does.develops.from}` : does ? `, to ${does.verb}` : ''}.`;
+  if (stopped && prepares) return `Their ${played} does two jobs: it stops ${stop}, and it prepares ${prep}${does?.develops ? `, freeing their ${does.develops.piece} on ${does.develops.from}` : does ? `, to ${does.verb}` : ''}.`;
   const theirWouldDo = threatDid && !threatDid.castle && !capWords ? threatDid.verb.replace(/^(hit|take) the /, '$1 their ') : null;
-  if (prevents?.mate) return `Their ${played} stops ${stop.replace(/[+#]$/, '')}, which was mate.`;
-  if (prevents && theirWouldDo) return `Their ${played} stops ${stop}, which would ${theirWouldDo}.`;
-  if (prevents) return rotateStem([`Their ${played} stops ${stop}.`, `The point of their ${played}: it rules out ${stop}.`], key);
+  if (stopped?.mate) return `Their ${played} stops ${stop.replace(/[+#]$/, '')}, which was mate.`;
+  if (stopped && theirWouldDo) return `Their ${played} stops ${stop}, which would ${theirWouldDo}.`;
+  if (stopped) return rotateStem([`Their ${played} stops ${stop}.`, `The point of their ${played}: it rules out ${stop}.`], key);
   if (does?.castle) return rotateStem([`Their ${played} clears the way to castle.`, `${theyPlay} first, so they can castle next.`], key);
   if (does?.develops) return rotateStem([`${theyPlay} first, to free their ${does.develops.piece} on ${does.develops.from} for ${prep}.`, `Their ${played} frees their ${does.develops.piece} on ${does.develops.from} to come out with ${prep}.`], key);
   if (does) return rotateStem([`Their ${played} prepares ${prep}, to ${does.verb}.`, `${theyPlay} first, so that ${prep} can ${does.verb}.`], key);

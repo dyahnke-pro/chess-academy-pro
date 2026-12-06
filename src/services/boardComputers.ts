@@ -3844,13 +3844,15 @@ export const BOARD_COMPUTERS = {
       const r = alsoGood({ fenBefore, san, student, rating, reads });
       if (!r) return null;
       const mine = new Chess(fenBefore).turn() === student;
-      const held = mine ? { text: r.heldText, proof: NO_PROOF.method, squares: [] as string[] } : null;
+      // The student's own move has no held form (`heldText` null): it names
+      // the other move, so Learn holds it and Review says it.
+      const held = mine && r.heldText ? { text: r.heldText, proof: NO_PROOF.method, squares: [] as string[] } : null;
       // "Both keep the win, take your pick" is ONE idea however many moves
       // it is said of: one claim, so the say-once ledger says it once a game
       // (the Danya Review tapes said it 55 times in 20 games).
       const claims = r.difference === null ? ['also-good:both-win'] : [r.key];
       return fact({ key: r.key, claims, text: r.text, proof: squaresProof(r.text, r.squares) ?? NO_PROOF.description, squares: r.squares, stakes: null,
-        seat: mine ? 'student' : 'opponent', namesStudentMove: !!held, thread: LOCAL_THREAD, fen: fenBefore, ...(held ? { heldForm: held } : {}) });
+        seat: mine ? 'student' : 'opponent', namesStudentMove: mine, thread: LOCAL_THREAD, fen: fenBefore, ...(held ? { heldForm: held } : {}) });
     }),
     computer: 'alsoGood',
     kind: 'contrast',

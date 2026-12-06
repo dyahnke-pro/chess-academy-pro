@@ -198,12 +198,16 @@ export async function saveLearnGame(record: GameRecord, profile: UserProfile | n
   await db.games.add(record);
   if (!profile) return;
   const graded = (record.annotations ?? []).map((a) => ({ classification: a.classification, san: a.san }));
-  // No `prepareReview` here, unlike Play: Play's student goes straight to the
-  // review, Learn's stays on the recap card and plays its misses out. The
-  // review's full re-analysis on the engine workers starved that drill's move
-  // judgement (prod focus audit 2026-11-07: an off-key move never landed);
-  // the review prepares itself when it is opened, as it always has for Learn.
   recordFinishedGame(record.id, profile, { reportEffects: 'game-finished' }, graded);
+  // THE REVIEW IS PREPARED NOW, so it opens at once (David 2026-12-06: "If a
+  // user goes to review a learn game it should review instantly"). In the
+  // BACKGROUND: the reads pause while a board is in play — the recap card's
+  // "Play it out" drill, a new game — and never take the singleton the drill's
+  // move is judged on, which is what starved that drill when this first ran
+  // (prod focus audit 2026-11-07). A Review opened before it finishes joins it.
+  void import('./gameAnalysisService')
+    .then((m) => m.prepareReview(record.id, 'learn-end', { background: true }))
+    .catch(() => undefined);
 }
 
 /** WHY A LEARN GAME ENDED, for its game-over card — the computer Review reads

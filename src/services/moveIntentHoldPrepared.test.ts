@@ -35,3 +35,13 @@ describe('a held prepared move is said by its piece', () => {
     expect(phrase('c5', null, pawn, 'student', 'b', FEN_AFTER, null, null, null, false)).toMatch(/c4/);
   });
 });
+
+describe('a stop is said only when it stopped a threat (David 2026-12-06: "No fire hose")', () => {
+  it('a stopped developing move is not said; a stopped hit is', () => {
+    const stop = { uci: 'd8a5', san: 'Qa5', threatCp: 150 };
+    const quiet = phrase('d4', stop, null, 'student', 'w', FEN_AFTER, null, null, { verb: 'bring the queen into the game', castle: false });
+    expect(quiet).toBe('');
+    const hit = phrase('d4', stop, null, 'student', 'w', FEN_AFTER, null, null, { verb: 'hit the knight on c3', castle: false });
+    expect(hit).toMatch(/stops …Qa5/);
+  });
+});

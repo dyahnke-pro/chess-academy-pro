@@ -4,11 +4,11 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**158 lines · 9 exports · 3 importers · 2 tests · 0 audits**
+**181 lines · 9 exports · 3 importers · 2 tests · 0 audits**
 
 ## Locked rules that govern this surface
 
-- **The standard post-deploy ritual** (CLAUDE.md:7038) — names `openingTheory`
+- **The standard post-deploy ritual** (CLAUDE.md:7083) — names `openingTheory`
 
 ## Who calls in
 
@@ -42,9 +42,9 @@
 ### `TheoryFact` (interface) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
-### `openingTheoryFacts` (function) — 11 call sites
-- `src/services/boardComputers.ts:2460`
-- `src/services/boardComputers.ts:2478`
+### `openingTheoryFacts` (function) — 12 call sites
+- `src/services/boardComputers.ts:2527`
+- `src/services/boardComputers.ts:2545`
 - `src/services/openingTheory.test.ts:17`
 - `src/services/openingTheory.test.ts:23`
 - `src/services/openingTheory.test.ts:29`
@@ -53,6 +53,7 @@
 - `src/services/openingTheory.test.ts:39`
 - `src/services/openingTheory.test.ts:47`
 - `src/services/openingTheory.test.ts:55`
+- `src/services/openingTheory.test.ts:67`
 - `src/services/theorySheets.measure.test.ts:93`
 
 ## Tests

@@ -1329,9 +1329,9 @@ export interface AlsoGood {
   /** What separates them, or null when both simply keep a won game. */
   difference: (MoveDifference & { favours: string; other: string }) | null;
   text: string;
-  /** The form that names no move and no square (Learn, the student's move,
-   *  while the other move may still be theirs to play). */
-  heldText: string;
+  /** The form Learn may say: null on the student's own move (it would have
+   *  to name the other move to teach anything), the full text otherwise. */
+  heldText: string | null;
   squares: string[];
   key: string;
 }
@@ -1342,14 +1342,6 @@ export interface AlsoGood {
  * WITH the one thing the board shows between them (`moveDifference`). Two
  * moves the board cannot tell apart are not compared out loud.
  */
-/** The held same-worth line's openers (the move is never named: Learn holds
- *  the student's move, and the other one is still theirs to find). */
-const SAME_WORTH_STEMS: readonly string[] = [
-  'Another move was worth the same here',
-  'A second move did just as well here',
-  'You had another move of the same worth',
-];
-
 export function alsoGood(args: { fenBefore: string; san: string; student: Color; rating: number; reads: readonly WeighRead[] }): AlsoGood | null {
   const played = moveOn(args.fenBefore, args.san);
   if (!played) return null;
@@ -1382,9 +1374,11 @@ export function alsoGood(args: { fenBefore: string; san: string; student: Color;
     // ROTATED on the board (prod focus audit 2026-11-09: "Another move was
     // worth the same here —" opened seven lines of one game). Each stem names
     // the other move, so "the other" in the difference has its referent.
-    const heldText = mover === args.student
-      ? `${rotateStem(SAME_WORTH_STEMS, stemKeyOf(args.fenBefore))} — ${d.favours === played.san ? d.held : d.heldOther}.`
-      : text;
+    // THE STUDENT'S OWN MOVE HAS NO HELD FORM (David 2026-12-06: "No fire
+    // hose"): without the other move's name, "Another move was worth the same
+    // — one of them steps your pawn off e4, and the other leaves it hanging"
+    // teaches nothing. Learn holds it; Review, which names moves, says `text`.
+    const heldText = mover === args.student ? null : text;
     return { san: c.san, uci: c.uci, gapCp, difference: d, text, heldText,
       squares: [...new Set([played.to, c.to, ...d.squares])], key: `also-good:${uciOf(played)}:${c.uci}` };
   }
@@ -1394,7 +1388,7 @@ export function alsoGood(args: { fenBefore: string; san: string; student: Color;
   if (bothWin) {
     const c = bothWin.c;
     const text = `${dotted(played.san, mover)} or ${dotted(c.san, mover)} — both keep the win, so take your pick.`;
-    const heldText = mover === args.student ? 'Another move kept the win just as well — when you are winning, there is often more than one road.' : text;
+    const heldText = mover === args.student ? null : text;
     return { san: c.san, uci: c.uci, gapCp: bothWin.gap, difference: null, text, heldText,
       squares: [played.to, c.to], key: `also-good:${uciOf(played)}:${c.uci}` };
   }

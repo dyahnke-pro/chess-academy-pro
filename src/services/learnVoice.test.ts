@@ -7,27 +7,32 @@ vi.mock('./appAuditor', () => ({ logAppAudit: vi.fn() }));
 import { learnVoiceAllows, registerLearnVoiceOwner, speakLearn } from './learnVoice';
 import type { VoiceOwner } from './learnTurnDoor';
 
-// LEARN SPEAKS ONLY AFTER A MISTAKE (WO-LEARN-MISTAKES-ONLY, David
-// 2026-11-23): the mistake lesson is Learn's one volunteered voice. The old
-// turn door's waves and every other volunteered line are held on every game;
-// what the user asked for, a lesson, and the owner's own lines always speak.
-// Only a mission silences the mistake lesson.
+// THE TURN DOOR SPEAKS AGAIN (David 2026-12-06: "Let's hear what it has to
+// say. No fire hose tho"), beside the mistake lesson. Free-play lines stay
+// held; what the user asked for, a lesson, and the owner's own lines always
+// speak. Only a mission silences the door and the mistake lesson.
 
 describe('the Learn voice door', () => {
   beforeEach(() => speakComputed.mockClear());
 
-  it('open (nothing owning the game): the door and free-play lines are held, the rest speak', async () => {
+  it('open (nothing owning the game): free-play lines are held, the rest speak', async () => {
     for (const channel of ['owner', 'asked', 'lesson', 'mistake', 'door', 'free-play'] as const) {
       await speakLearn(channel, { channel, forced: true, intent: 'learn' });
     }
-    expect(speakComputed.mock.calls.map((c) => c[0])).toEqual(['owner', 'asked', 'lesson', 'mistake']);
+    expect(speakComputed.mock.calls.map((c) => c[0])).toEqual(['owner', 'asked', 'lesson', 'mistake', 'door']);
   });
 
-  it.each(['open', 'focus:tactics'] as const)('%s: the mistake lesson speaks, the door never does', (owner) => {
+  it.each(['open', 'focus:tactics'] as const)('%s: the mistake lesson and the turn door speak', (owner) => {
     const off = registerLearnVoiceOwner((): VoiceOwner => owner);
     expect(learnVoiceAllows('mistake')).toBe(true);
-    expect(learnVoiceAllows('door')).toBe(false);
+    expect(learnVoiceAllows('door')).toBe(true);
     expect(learnVoiceAllows('free-play')).toBe(false);
+    off();
+  });
+
+  it('a mission owns the game: the turn door is held', () => {
+    const off = registerLearnVoiceOwner((): VoiceOwner => 'mission');
+    expect(learnVoiceAllows('door')).toBe(false);
     off();
   });
 

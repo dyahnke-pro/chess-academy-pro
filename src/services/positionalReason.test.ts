@@ -50,10 +50,10 @@ describe('boardReason names its piece', () => {
   const fen = '6k1/p4pp1/2p5/1pp1P3/3q1PPp/P3NQ1P/b1P1K3/8 b - - 0 30';
   it('the piece that loses squares', () => {
     expect(boardReason(fen, 'c4', 'g6', 'endgame', (fen).split(' ')[1] as 'w' | 'b')?.note ?? boardReason(fen, 'c4', 'g6', 'middlegame', (fen).split(' ')[1] as 'w' | 'b')?.note)
-      .toBe('Your bishop on a2 reaches 3 fewer squares after …c4 than after the better move.');
+      .toMatch(/^Your bishop on a2 (has less room|is shut in) after …c4 — the better move kept it free\.$/);
   });
   it('their piece it frees', () => {
-    expect(boardReason(fen, 'c4', 'Qe5', 'middlegame', (fen).split(' ')[1] as 'w' | 'b')?.note).toBe('…c4 frees their knight on e3: it reaches 6 more squares than after the better move.');
+    expect(boardReason(fen, 'c4', 'Qe5', 'middlegame', (fen).split(' ')[1] as 'w' | 'b')?.note).toBe('…c4 frees their knight on e3 — the better move kept it boxed in.');
   });
   it('the rook and its file', () => {
     expect(boardReason('r2r2k1/qp3ppp/1np1p1b1/p7/P2P2N1/2P5/1P1QBPPP/R4RK1 w - - 0 22', 'd5', 'Rfe1', 'middlegame', ('r2r2k1/qp3ppp/1np1p1b1/p7/P2P2N1/2P5/1P1QBPPP/R4RK1 w - - 0 22').split(' ')[1] as 'w' | 'b')?.note)
@@ -71,8 +71,8 @@ describe('boardReason never reads a check as a freed piece', () => {
 describe('a positional reason names pieces from the student\'s seat (Danya have-check: "…Nb8 … Your knight on b8" for their knight)', () => {
   it('their move reads "Their knight"; the same move as the student\'s reads "Your knight"', () => {
     const b = new Chess('r2q1rk1/pb3p1p/1pnppp2/2p5/2PPP3/BPNQ4/P5PP/R4RK1 w - - 0 15'); b.move('d5');
-    expect(boardReason(b.fen(), 'Nb8', 'Qe8', 'middlegame', 'w')?.note).toBe('Their knight on b8 reaches 4 fewer squares after …Nb8 than after the better move.');
-    expect(boardReason(b.fen(), 'Nb8', 'Qe8', 'middlegame', 'b')?.note).toBe('Your knight on b8 reaches 4 fewer squares after …Nb8 than after the better move.');
+    expect(boardReason(b.fen(), 'Nb8', 'Qe8', 'middlegame', 'w')?.note).toMatch(/^Their knight on b8 (has less room|is shut in) after …Nb8 — the better move kept it free\.$/);
+    expect(boardReason(b.fen(), 'Nb8', 'Qe8', 'middlegame', 'b')?.note).toMatch(/^Your knight on b8 (has less room|is shut in) after …Nb8 — the better move kept it free\.$/);
   });
 });
 

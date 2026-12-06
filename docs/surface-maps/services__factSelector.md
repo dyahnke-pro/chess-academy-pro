@@ -4,16 +4,16 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**355 lines · 10 exports · 8 importers · 4 tests · 1 audits**
+**357 lines · 10 exports · 8 importers · 4 tests · 1 audits**
 
 ## Locked rules that govern this surface
 
-- **G4.5 NO HARD CAPS ON WHAT THE COACH SAYS — a CAP never decides, the RANKING COMPUTER decides (David 2026-09-16: "I DONT WANT ANYTHING LIMITED!!! We cannot set hard caps!!!" → 2026-09-17, correcting this section: "G4.5 is not correct. If the ranking computer decides it's important for the user to hear, they hear it").** (CLAUDE.md:1376) — names `factSelector`
-- **G4.5.1 THE COMPUTER CUTS AT NARRATION TIME — never a branch in code (David 2026-09-16: "we don't make a cut on the code side, the computer that ranks the narrations does. At narrations time. If the battery is more important than the pin, then the pin stays quiet and the battery wins").** (CLAUDE.md:1475) — names `factSelector`
-- **G4.5.15 ONE DECIDING COMPUTER — `coachDecider.decide()` is the only door (David 2026-09-16: "I want one unified deciding computer. Merge them if possible").** (CLAUDE.md:1545) — names `factSelector`, `selectFacts`, `supportedFacts`
-- **🔒🔒 EVERY ALGO-BASED BUILD SHIPS WITH AN AUDIT TOOL — the decision must be observable, not just its prose (David 2026-09-20: "I want audit tools on all algo based builds").** (CLAUDE.md:4725) — names `factSelector`
-- **🔒🔒 TWO AUDITS EVERY RUN — ONE PER SURFACE (David 2026-09-16: "Have you ran a learn with coach session? I want two audits each run. One for each surface").** (CLAUDE.md:6946) — names `factSelector`
-- **The standard post-deploy ritual** (CLAUDE.md:7055) — names `factSelector`
+- **G4.5 NO HARD CAPS ON WHAT THE COACH SAYS — a CAP never decides, the RANKING COMPUTER decides (David 2026-09-16: "I DONT WANT ANYTHING LIMITED!!! We cannot set hard caps!!!" → 2026-09-17, correcting this section: "G4.5 is not correct. If the ranking computer decides it's important for the user to hear, they hear it").** (CLAUDE.md:1392) — names `factSelector`
+- **G4.5.1 THE COMPUTER CUTS AT NARRATION TIME — never a branch in code (David 2026-09-16: "we don't make a cut on the code side, the computer that ranks the narrations does. At narrations time. If the battery is more important than the pin, then the pin stays quiet and the battery wins").** (CLAUDE.md:1491) — names `factSelector`
+- **G4.5.15 ONE DECIDING COMPUTER — `coachDecider.decide()` is the only door (David 2026-09-16: "I want one unified deciding computer. Merge them if possible").** (CLAUDE.md:1561) — names `factSelector`, `selectFacts`, `supportedFacts`
+- **🔒🔒 EVERY ALGO-BASED BUILD SHIPS WITH AN AUDIT TOOL — the decision must be observable, not just its prose (David 2026-09-20: "I want audit tools on all algo based builds").** (CLAUDE.md:4750) — names `factSelector`
+- **🔒🔒 TWO AUDITS EVERY RUN — ONE PER SURFACE (David 2026-09-16: "Have you ran a learn with coach session? I want two audits each run. One for each surface").** (CLAUDE.md:6991) — names `factSelector`
+- **The standard post-deploy ritual** (CLAUDE.md:7100) — names `factSelector`
 
 ## Who calls in
 
@@ -38,7 +38,7 @@
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `barForTier` (function) — 5 call sites
-- `src/services/coachDecider.ts:538`
+- `src/services/coachDecider.ts:543`
 - `src/services/factSelector.test.ts:79`
 - `src/services/factSelector.test.ts:80`
 - `src/services/factSelector.test.ts:81`
@@ -48,24 +48,24 @@
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `claimFamily` (function) — 1 call site
-- `src/services/learnTurnDoor.ts:1101`
+- `src/services/learnTurnDoor.ts:1122`
 
 ### `ClaimGrain` (type) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `sameClaim` (function) — 9 call sites
-- `src/services/coachFeatureService.ts:2672`
-- `src/services/ideaKind.ts:126`
-- `src/services/learnTurnDoor.ts:1101`
-- `src/services/readDecider.ts:414`
-- `src/services/readDecider.ts:443`
-- `src/services/readDecider.ts:558`
-- `src/services/thoughtComposer.ts:442`
-- `src/services/thoughtComposer.ts:471`
-- `src/services/thoughtComposer.ts:544`
+- `src/services/coachFeatureService.ts:2678`
+- `src/services/ideaKind.ts:158`
+- `src/services/learnTurnDoor.ts:1122`
+- `src/services/readDecider.ts:417`
+- `src/services/readDecider.ts:446`
+- `src/services/readDecider.ts:562`
+- `src/services/thoughtComposer.ts:597`
+- `src/services/thoughtComposer.ts:635`
+- `src/services/thoughtComposer.ts:716`
 
 ### `selectFacts` (function) — 18 call sites
-- `src/services/coachDecider.ts:532`
+- `src/services/coachDecider.ts:537`
 - `src/services/factSelector.test.ts:23`
 - `src/services/factSelector.test.ts:33`
 - `src/services/factSelector.test.ts:40`
@@ -85,7 +85,7 @@
 - `src/services/factSelector.test.ts:172`
 
 ### `supportedFacts` (function) — 10 call sites
-- `src/services/coachDecider.ts:548`
+- `src/services/coachDecider.ts:553`
 - `src/services/supportedFacts.test.ts:20`
 - `src/services/supportedFacts.test.ts:26`
 - `src/services/supportedFacts.test.ts:33`

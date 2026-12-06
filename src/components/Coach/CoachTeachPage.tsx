@@ -28,7 +28,7 @@ import type { Square } from 'chess.js';
 import { registerCoachHands } from '../../services/coachActuator';
 import { ArrowLeft, Lightbulb, SkipBack, RefreshCw, Flag, Loader2, ChevronRight, ChevronLeft, ChevronsLeft, ChevronsRight, X, Check, MessageCircle, Zap, RotateCcw, Volume2, Swords } from 'lucide-react';
 import { TeachGameOverCard, type TeachGameResult } from './TeachGameOverCard';
-import { boardInPlay, holdBackground, nextBoardGate, replyWait, VERDICT_HOLD_MS } from '../../services/foregroundActivity';
+import { boardInPlay, holdBackground, holdForBoard, nextBoardGate, replyWait, VERDICT_HOLD_MS } from '../../services/foregroundActivity';
 import { LearnRewardBar } from './LearnRewardBar';
 import { JackpotBar } from './JackpotBar';
 import { useJackpot } from '../../hooks/useJackpot';
@@ -282,6 +282,8 @@ const COLOR_FOR: Partial<Record<VoiceFactKind, string>> = {
  *  the lead-the-eye yellow for every other kind — a square named in any line is
  *  lit, never only the five kinds that had a colour. One rule for every wave. */
 const markColorOf = (kind: VoiceFactKind): string => COLOR_FOR[kind] ?? '#eab308';
+/** A square a line names, lit while it is said: the key-square yellow. */
+const NAMED_SQUARE_COLOR = '#eab308';
 
 const PRIORITY_FIRST_MIN_PLY_GAP = 10;
 import { captureEvent } from '../../services/analytics';
@@ -339,6 +341,7 @@ import { stripUngroundedTacticSentences } from '../../services/tacticClaimValida
 import { applyCandidateArrows, candidateHighlightMarkers, gradeNarrationText } from '../../services/coachAnswerGates';
 import { dedupeArrowsBySquarePair } from '../../utils/arrowGrounding';
 import { admitArrow, admitArrows, keptLineArrowGroups, narrationArrowsThroughDoor, withAdmitted, type ArrowClaim } from '../../services/arrowDoor';
+import { squaresNamedNotMoves } from '../../services/arrowEngine';
 // ONE depth for the whole turn — the hint lane and the lane that grades the
 // student must not read the same board at different depths. See the constant.
 import { tacticalReadFromLines, temptingTurnClause, uncertaintyClause, candidateCompareRead } from '../../services/tacticalRead';
@@ -1159,7 +1162,12 @@ export function CoachTeachPage({ mode }: {
   // closes — a scenario board with no moves yet counts; every background pass
   // and the batch sweep wait on it.
   const learnGameLive = boardInPlay({ historyLength: game.history.length, fen: game.fen, isGameOver: game.isGameOver }) || walkthrough.isActive;
-  useEffect(() => (learnGameLive ? holdBackground() : undefined), [learnGameLive]);
+  useEffect(() => {
+    if (!learnGameLive) return undefined;
+    const releaseBackground = holdBackground();
+    const releaseBoard = holdForBoard();
+    return () => { releaseBackground(); releaseBoard(); };
+  }, [learnGameLive]);
 
   const [messages, setMessages] = useState<ChatMessageType[]>([]);
   // The coach's last line, read by a follow-up like "stop what?" (hand walk
@@ -1746,6 +1754,36 @@ export function CoachTeachPage({ mode }: {
   }, [stateLines]);
   /** Each kept fact's own lines on the board, its moves in order, with the
    *  fact's sentence (a question's lines are its answer: they wait). */
+  /** A line's marks plus every move it names (an arrow, coloured by the one
+   *  arrow door) and every square it names (a highlight), each said by its own
+   *  sentence. Null when the line names nothing and carried no marks. */
+  const withNamedMarks = useCallback((said: string, marks: TrackMarks | undefined, boardFen: string): TrackMarks | null => {
+    const seat: 'w' | 'b' = playerColorRef.current === 'white' ? 'w' : 'b';
+    const base: TrackMarks = marks ?? { arrows: [], highlights: [] };
+    const have = new Set([...base.arrows.map((a) => `${a.startSquare}${a.endSquare}`), ...(base.lines ?? []).flatMap((l) => l.arrows.map((a) => `${a.startSquare}${a.endSquare}`))]);
+    const lit = new Set(base.highlights.map((h) => h.square));
+    const arrows = [...base.arrows];
+    const highlights = [...base.highlights];
+    for (const sentence of said.split(/(?<=[.!?])\s+/)) {
+      let named: BoardArrow[] = [];
+      try { named = admitArrows(namedMoveArrows(sentence, boardFen, seat), { fen: boardFen, studentColor: playerColorRef.current }).arrows; } catch { named = []; }
+      for (const a of named) {
+        const k = `${a.startSquare}${a.endSquare}`;
+        if (have.has(k)) continue;
+        have.add(k);
+        arrows.push({ ...a, said: sentence });
+      }
+      let squares: string[] = [];
+      try { squares = squaresNamedNotMoves(sentence, [boardFen]); } catch { squares = []; }
+      for (const sq of squares) {
+        if (lit.has(sq)) continue;
+        lit.add(sq);
+        highlights.push({ square: sq, color: NAMED_SQUARE_COLOR, said: sentence });
+      }
+    }
+    if (arrows.length === 0 && highlights.length === 0 && (base.lines ?? []).length === 0) return null;
+    return { ...base, arrows, highlights };
+  }, []);
   const linesOfKept = useCallback((kept: VoicePackage['kept'], boardFen: string): Array<{ arrows: BoardArrow[]; said: string }> => {
     const seat = playerColorRef.current;
     return kept.filter((f) => !f.text.includes(THINK_MARK)).flatMap((f) =>
@@ -12117,6 +12155,23 @@ export function CoachTeachPage({ mode }: {
             };
             const speakTrackA = (line: string, marks?: TrackMarks, opts?: { verdict?: boolean }): void => {
               if (trackAGenRef.current !== myTrackAGen) return;
+              // A LINE THE VOICE HOLDS IS NOT SAID, AND DRAWS NOTHING (David
+              // 2026-12-06: "a lot of silence with squares being highlighted …
+              // no arrows being drawn when moves were mentioned"). The turn door
+              // is held while Learn speaks only after a mistake
+              // (`learnVoiceAllows`), yet these lines were logged "spoke" and
+              // their highlights went up on the on-air deadline with no audio
+              // (G8.5: no marks without words).
+              if (!learnVoiceAllows('door')) {
+                void logAppAudit({
+                  kind: 'coach-narration-dropped',
+                  category: 'narration',
+                  source: 'CoachTeachPage.trackA',
+                  summary: `held — Learn's turn voice is closed: "${stripThink(line).slice(0, 80)}"`,
+                  fen: liveFenRef.current,
+                });
+                return;
+              }
               let owedAfter = '';
               if (!trackAStarted) {
                 trackAStarted = true;
@@ -12169,7 +12224,14 @@ export function CoachTeachPage({ mode }: {
                 const said = qa
                   ? speakLearn(qa[0], { channel: 'door', forced: true, intent: 'learn-live' })
                   : speakLearn(line, { channel: 'door', forced: true, intent: 'learn-live' });
-                if (marks) void voiceService.untilOnAir(ON_AIR_WAIT_MS).then(() => revealMarks(stripThink(qa ? qa[0] : line), marks));
+                // EVERY STATED MOVE GETS AN ARROW, EVERY NAMED SQUARE A
+                // HIGHLIGHT (David 2026-12-06), on every line this wave speaks —
+                // the fact's own marks plus whatever else its words name, each
+                // anchored to the sentence that says it (`namedMoveArrows`,
+                // `squaresNamedNotMoves`: computed from the board, G0).
+                const saidNow = stripThink(qa ? qa[0] : line);
+                const full = withNamedMarks(saidNow, marks, liveFenRef.current ?? fenAfterReply);
+                if (full) void voiceService.untilOnAir(ON_AIR_WAIT_MS).then(() => revealMarks(saidNow, full));
                 return said;
               });
               if (owedAfter) chainLine(owedAfter, () => speakLearn(owedAfter, { channel: 'door', forced: true, intent: 'learn-live' }));
@@ -12748,8 +12810,11 @@ export function CoachTeachPage({ mode }: {
                       const theirsText = turn.theirs;
                       const yoursText = turn.yours;
                       learnMemRef.current.noteMistakes(move.history.length, next);
+                      // NO FIRE HOSE (David 2026-12-06): when the turn door
+                      // already spoke this turn, it said the mistake in its
+                      // own words; the lesson is not said on top of it.
                       for (const line of [theirsText, yoursText]) {
-                        if (line) chainLine(line, () => speakLearn(line, { channel: 'mistake', forced: true, intent: 'learn-live' }));
+                        if (line && !trackAStarted) chainLine(line, () => speakLearn(line, { channel: 'mistake', forced: true, intent: 'learn-live' }));
                       }
                     } catch { /* the lesson never blocks the turn */ }
                     // THE THREAD ACROSS MOVES (David 2026-10-06): the student's move

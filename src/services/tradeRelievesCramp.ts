@@ -102,8 +102,8 @@ export function tradeRelievesCramp(fen: string, lines: readonly EngineLine[], st
       const theirPiece = `${you ? 'their' : 'your'} ${PIECE_NAME[m.captured]} on ${m.to}`;
       const text = mobility
         ? (you
-          ? `${openSentence(theirPiece)} sits in your half, and your pieces have fewer squares than theirs, ${mobility.mine} against ${mobility.theirs}. Trade it off with ${m.san}: every trade eases the cramp.`
-          : `${openSentence(theirPiece)} is the piece cramping them, and their pieces have fewer squares than yours, ${mobility.mine} against ${mobility.theirs}. Expect ${m.san} to trade it off.`)
+          ? `${openSentence(theirPiece)} sits in your half, and your pieces have less room than theirs. Trade it off with ${m.san}: every trade eases the cramp.`
+          : `${openSentence(theirPiece)} is the piece cramping them, and their pieces have less room than yours. Expect ${m.san} to trade it off.`)
         : you
         ? rotateStem([
           `You have less room to work with, so trades help you. ${m.san} takes off ${theirPiece}, and every pair that comes off leaves your pieces more space.`,

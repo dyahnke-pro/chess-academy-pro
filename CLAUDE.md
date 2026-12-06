@@ -217,19 +217,21 @@ chance for the user to find the focus."
   the coach may open its own king once (`attackPlant`); in an ending the
   student leads by a piece, it prefers equal trades inside its own window
   (`focusTrades`, same strength).
-- 🔒 **LEARN SPEAKS ONLY AFTER A MISTAKE, AS ONE LESSON** (WO-LEARN-MISTAKES-ONLY,
-  David 2026-11-23/24; spec `docs/plans/2026-11-23-learn-mistakes-only.md`). 🔴
-  This REPLACES "THE QUESTION BEFORE THE MOVE FOLLOWS THE RECORD", DELETED (the
-  Lake Butler rule). Nothing is said before the student moves. After a move, Learn
-  speaks only on a mistake by either side, at the floor in force: a mistake
-  (≥ 100 cp) speaks; an inaccuracy speaks only when a computer shows the mechanism.
-  The turn is: the principle broken (this board inside it) → what it costs → the
-  better move as a PRINCIPLE → how to recover (a second principle, checked on the
-  board) → the habit (record RED/GREY only). No move is ever named in Learn. Each
-  slot has 5 rotated phrasings of at most 14 words. The coach's own mistake is said
-  only when the student's record on the skill that punishes it is RED/GREY (AMBER
-  one clause, GREEN silent). A mistake with no computable cause is silent and
-  logged (`mistake-lesson` → PostHog `mistake_lesson`), never guessed.
+- 🔒 **LEARN THINKS OUT LOUD AGAIN — NO FIRE HOSE** (David 2026-12-06: "Let's
+  hear what it has to say. No fire hose tho"). 🔴 This REPLACES "LEARN SPEAKS ONLY
+  AFTER A MISTAKE, AS ONE LESSON" (WO-LEARN-MISTAKES-ONLY, 2026-11-23/24), DELETED
+  (the Lake Butler rule): that rule held the turn door's voice while its lines were
+  still logged as spoken and their squares still lit, so a preview game ran in
+  silence with highlights and no arrows. The turn door speaks (`learnVoice`
+  channel `door`, held only by a mission); the mistake lesson speaks on a turn the
+  door left silent, never on top of it. Kept quiet by rule, at the producers: a
+  "your move stops X" is said only when X was a real threat (`moveIntent`); no
+  counts are spoken ("has less room", never "9 fewer squares"); a second move of
+  the same worth is not volunteered on the student's own move (`alsoGood` has no
+  held form); the focus asks before a move at most once every three moves
+  (`ASK_SPACING_PLIES`). A line the voice holds draws nothing; every move a spoken
+  line names gets an arrow and every square it names a highlight
+  (`withNamedMarks`). Gates: `learnVoice.test.ts`, `heldLineNoMarks.gate.test.ts`.
 - **THE RUNG — the only thing the record decides** (`focusRung.ts`, one scale
   `TacticsRung` 0–3 read by the chance reader, the plant and the student):
   0 Beginner (the piece that just moved there) · 1 Intermediate (a two-move
@@ -6022,8 +6024,9 @@ too (`planThreadTurn` `holdPlayable`, the two-plans line's waypoints).
 🔄 **THE BETTER MOVE, ONCE PAST — REVIEW AND CHAT ONLY (David 2026-11-24).** 🔴
 Carve-outs 3 and 4 (the better move named in Learn once past; pointers by the
 record) are DELETED for Learn (the Lake Butler rule). Learn says the better move's
-JOB as a principle and never names a move (§ LEARN FOCUS, "LEARN SPEAKS ONLY AFTER
-A MISTAKE"). Review and chat still name the better move, with its job.
+JOB as a principle and never names it (§ LEARN FOCUS, the mistake lesson; the
+turn door holds a line that names the student's move). Review and chat still name
+the better move, with its job.
 
 🔒 **NOR THE MOVE THEY JUST PLAYED (David 2026-11-09: "the user knows that,
 they see it play out").** Learn says "your move" ("Your move was a blunder —

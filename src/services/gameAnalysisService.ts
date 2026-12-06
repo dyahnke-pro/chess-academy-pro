@@ -3,7 +3,7 @@ import { retryAfterSuspension } from './idbResilience';
 import { noteAnalysis, lastSessionWasKilled } from './sessionWatch';
 import { headerOf, scanGames, type GameHeader } from './gameScan';
 import { applyVerdict, getVerdicts, saveVerdict, toVerdictLabel, verdictKey, verdictOutranks, VERDICT_TRUST_DEPTH } from './moveVerdictStore';
-import { holdBackground, backgroundHolds, holdBackfills } from './foregroundActivity';
+import { holdBackground, backgroundHolds, holdBackfills, waitWhileBoardHeld } from './foregroundActivity';
 import { finishedBoardEval } from './finishedBoard';
 import { Capacitor } from '@capacitor/core';
 import { reviewBudget, deterministicAnalysisForAudit, DETERMINISTIC_FAN_NODES, DETERMINISTIC_FAN_WATCHDOG_MS } from './analysisDeterminism';
@@ -224,7 +224,7 @@ async function waitWhilePaused(): Promise<void> {
 // subsystems share the same value. Local alias kept for readability.
 import {
   MATE_EVAL_THRESHOLD, mateEvalFor, storedMate, mateDistanceOf, SHORT_MATE_MOVES, MATE_HORIZON_CP, INACCURACY_CP, MISTAKE_CP, BLUNDER_CP,
-  REVIEW_READ_DEPTH,
+  REVIEW_READ_DEPTH, REVIEW_REUSE_DEPTH,
 } from './engineConstants';
 import { capEval, winPctLost, bandForWinPctLost, winPercent, provesOnlyMove } from './accuracyService';
 import type { PvEngine, MoveScorer, ScoredMove } from './pvPlayback';
@@ -2545,10 +2545,11 @@ export async function generateInsightsForGame(
 export async function analyzeSingleGame(
   gameId: string,
   onProgress?: (phase: string) => void,
+  opts: { background?: boolean } = {},
 ): Promise<MoveAnnotation[] | null> {
   const inFlight = _singleGameInFlight.get(gameId);
   if (inFlight) return inFlight;
-  const run = analyzeSingleGameUncoalesced(gameId, onProgress);
+  const run = analyzeSingleGameUncoalesced(gameId, onProgress, opts);
   _singleGameInFlight.set(gameId, run);
   try { return await run; } finally { _singleGameInFlight.delete(gameId); }
 }
@@ -2556,6 +2557,7 @@ export async function analyzeSingleGame(
 async function analyzeSingleGameUncoalesced(
   gameId: string,
   onProgress?: (phase: string) => void,
+  opts: { background?: boolean } = {},
 ): Promise<MoveAnnotation[] | null> {
   const game = await db.games.get(gameId);
   if (!game) return null;
@@ -2575,7 +2577,7 @@ async function analyzeSingleGameUncoalesced(
   const reviewStartedAt = Date.now();
   try {
     const { fens } = replayPgnToFens(game.pgn);
-    const reads = startReviewReads(fens, reviewPassFens(fens, game.studentSide));
+    const reads = startReviewReads(fens, reviewPassFens(fens, game.studentSide), opts);
     const plies = Math.max(1, fens.length - 1);
     const unsubscribe = reads.onProgress((r) => {
       onProgress?.(`Analyzing move ${Math.max(0, Math.min(plies, r))} of ${plies}…`);
@@ -2640,7 +2642,7 @@ export function gameNeedsAnalysis(
     // fix. Records predating `analysisDepth` (depth 12) read as stale and
     // refresh once. (One-time per game; re-stamped on completion.) Gated
     // to the on-open path so the batch sweep never triggers it en masse.
-    return depthUpgrade && (game.analysisDepth ?? 0) < ANALYSIS_DEPTH;
+    return depthUpgrade && (game.analysisDepth ?? 0) < REVIEW_REUSE_DEPTH;
   }
 
   // Legacy fallback for games imported before the fullyAnalyzed flag.
@@ -3166,7 +3168,7 @@ export async function analyzeAllGames(
  *  ~3-8 s, so this only ever fires on a dead worker. */
 const REVIEW_READ_SAFETY_MS = 30_000;
 
-export { REVIEW_READ_DEPTH };
+export { REVIEW_READ_DEPTH, REVIEW_REUSE_DEPTH };
 
 export interface ReviewReads {
   /** Highest ply-position index i with positions 0..i all read (-1: none). */
@@ -3187,7 +3189,35 @@ export interface ReviewReads {
 /** `extra` are positions read AFTER every game position (the student's pass
  *  reads — what a move stops, `reviewPassFens`): they never hold up the walk,
  *  `readyThrough` or `done`, and an unread one simply gives no intent. */
-export function startReviewReads(gameFens: readonly string[], extra: readonly string[] = []): ReviewReads {
+/** One read-ahead per game: a Review opened while the game's background
+ *  reads still run JOINS them (2026-12-06) — a second run would read the same
+ *  positions again and spawn more engines (a fresh asm worker is ~45 s on a
+ *  phone). Keyed by the positions; gone once the run settles. */
+const _readsRunning = new Map<string, { core: ReviewReads; refs: number; foreground: () => void }>();
+
+/** `background`: the reads were started for a game nobody is looking at yet
+ *  (a Learn game just ended). They pause between positions while a board is in
+ *  play (`waitWhileBoardHeld`) and never borrow the singleton engine — the one
+ *  a drill's move is judged on. A foreground caller joining them lifts both. */
+export function startReviewReads(gameFens: readonly string[], extra: readonly string[] = [], opts: { background?: boolean } = {}): ReviewReads {
+  const key = [...gameFens, '|', ...extra].join('\n');
+  const running = _readsRunning.get(key);
+  if (running) {
+    running.refs += 1;
+    if (!opts.background) running.foreground();
+    let left = false;
+    return { ...running.core, stop: () => { if (left) return; left = true; running.refs -= 1; if (running.refs <= 0) running.core.stop(); } };
+  }
+  let background = opts.background === true;
+  const entry = { core: null as unknown as ReviewReads, refs: 1, foreground: () => { background = false; } };
+  _readsRunning.set(key, entry);
+  const core = readReviewPositions(gameFens, extra, () => background, () => { if (_readsRunning.get(key) === entry) _readsRunning.delete(key); });
+  entry.core = core;
+  let left = false;
+  return { ...core, stop: () => { if (left) return; left = true; entry.refs -= 1; if (entry.refs <= 0) core.stop(); } };
+}
+
+function readReviewPositions(gameFens: readonly string[], extra: readonly string[], isBackground: () => boolean, settled: () => void): ReviewReads {
   const total = gameFens.length;
   const fens = [...gameFens, ...extra];
   const read: boolean[] = fens.map(() => false);
@@ -3220,17 +3250,21 @@ export function startReviewReads(gameFens: readonly string[], extra: readonly st
   void (async () => {
     // The read itself may already exist — this game opened before, or the
     // position is shared with another game — so the cache is asked first.
-    const cachedHits = await lookupPositionEvals(fens, REVIEW_DEEP_DEPTH);
+    const cachedHits = await lookupPositionEvals(fens, REVIEW_REUSE_DEPTH);
     cachedHits.forEach((_, i) => { read[i] = true; });
     advance();
     if (gameRead()) finish();
-    if (read.every(Boolean) || stopped) { finish(); resolveAll(); return; }
+    if (read.every(Boolean) || stopped) { finish(); resolveAll(); settled(); return; }
     let workers: DedicatedWorker[] = [];
     try {
       workers = await acquirePool(Math.max(1, Math.min(WORKER_POOL_SIZE, total)));
     } catch { workers = []; }
     const readOne = async (i: number, w: DedicatedWorker | null): Promise<void> => {
       try {
+        // Another run (a background prepare, a review open before) may have
+        // read it since this one started: the cache is asked again first.
+        const hit = await lookupPositionEvals([fens[i]], REVIEW_REUSE_DEPTH);
+        if (hit.size > 0) { read[i] = true; advance(); if (gameRead()) finish(); return; }
         const a = w
           ? await w.analyzePosition(fens[i], REVIEW_DEEP_DEPTH, REVIEW_READ_SAFETY_MS)
           : await (async () => {
@@ -3249,6 +3283,9 @@ export function startReviewReads(gameFens: readonly string[], extra: readonly st
       w?.newGame();
       for (;;) {
         if (stopped) return;
+        // In the background a board in play comes first: wait between
+        // positions (the one in flight finishes — one search at most).
+        if (isBackground()) { await waitWhileBoardHeld(); if (stopped) return; }
         const i = nextIndex();
         if (i < 0) return;
         taken[i] = true;
@@ -3256,13 +3293,16 @@ export function startReviewReads(gameFens: readonly string[], extra: readonly st
       }
     };
     try {
-      await Promise.all(workers.length > 0 ? workers.map((w) => run(w)) : [run(null)]);
+      // No pool worker in the background: read nothing rather than take the
+      // singleton a drill's move is judged on — the review reads on open.
+      await Promise.all(workers.length > 0 ? workers.map((w) => run(w)) : isBackground() ? [] : [run(null)]);
     } finally {
       if (workers.length > 0) releasePool(workers);
       finish();
       resolveAll();
+      settled();
     }
-  })().catch(() => { finish(); resolveAll(); });
+  })().catch(() => { finish(); resolveAll(); settled(); });
   return {
     readyThrough: () => ready,
     total,
@@ -3299,7 +3339,28 @@ export async function gradeReviewThrough(game: GameRecord, plies: number): Promi
  *  as the game's analysis (one grade, read by every surface), and record what
  *  it found for the student's record — from the trusted reads, never the
  *  sweep's draft. */
-export async function finishReviewReads(gameId: string): Promise<MoveAnnotation[] | null> {
+const _finishInFlight = new Map<string, Promise<MoveAnnotation[] | null>>();
+
+export function finishReviewReads(gameId: string): Promise<MoveAnnotation[] | null> {
+  // ONE GRADE PER GAME: a Review opened on a game whose background prepare is
+  // still running reaches the end of the same reads, and both ask for the
+  // grade — it is graded and its record filed once (the 2026-10-20 rule: one
+  // game's slips were filed 24 times).
+  const running = _finishInFlight.get(gameId);
+  if (running) return running;
+  const run = (async () => {
+    const game = await db.games.get(gameId);
+    if (game?.fullyAnalyzed && (game.analysisDepth ?? 0) >= REVIEW_REUSE_DEPTH && game.annotations && game.annotations.length > 0) {
+      return game.annotations;
+    }
+    return finishReviewReadsOnce(gameId);
+  })();
+  _finishInFlight.set(gameId, run);
+  void run.finally(() => { _finishInFlight.delete(gameId); }).catch(() => undefined);
+  return run;
+}
+
+async function finishReviewReadsOnce(gameId: string): Promise<MoveAnnotation[] | null> {
   const game = await db.games.get(gameId);
   if (!game) return null;
   await warmBookLine(replayPgnToFens(game.pgn).moves, 'review-grade');
@@ -3327,9 +3388,9 @@ export async function finishReviewReads(gameId: string): Promise<MoveAnnotation[
   return result.annotations;
 }
 
-export async function prepareReview(gameId: string, reason: string): Promise<void> {
+export async function prepareReview(gameId: string, reason: string, opts: { background?: boolean } = {}): Promise<void> {
   const fresh = await db.games.get(gameId);
-  if (fresh && gameNeedsAnalysis(fresh)) await analyzeSingleGame(gameId);
+  if (fresh && gameNeedsAnalysis(fresh)) await analyzeSingleGame(gameId, undefined, opts);
   const { prebuildReviewNarration } = await import('./reviewNarrationBuild');
   await prebuildReviewNarration(gameId, reason);
 }

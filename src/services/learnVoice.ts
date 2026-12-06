@@ -15,9 +15,10 @@
  *                   mistake by either side, or the one good-decision line
  *                   (WO-LEARN-MISTAKES-ONLY, David 2026-11-23). Dropped only
  *                   while a mission owns the game;
- *   - `door`      — the old turn door's waves (instant, late, phase, the
- *                   answer it owed): HELD. Learn says nothing before the move
- *                   and nothing but the lesson after it;
+ *   - `door`      — the turn door's waves (instant, late, phase, the answer
+ *                   it owed): SPOKEN again (David 2026-12-06: "Let's hear
+ *                   what it has to say. No fire hose tho") — the coach thinks
+ *                   out loud through the game; only a mission silences it;
  *   - `free-play` — any other line the coach volunteers during a live game:
  *                   HELD, for the same reason.
  * The
@@ -49,8 +50,8 @@ export function learnVoiceOwner(): VoiceOwner {
 
 /** May a line on this channel speak now? */
 export function learnVoiceAllows(channel: LearnVoiceChannel): boolean {
-  if (channel === 'mistake') return ownerOf() !== 'mission';
-  return channel !== 'door' && channel !== 'free-play';
+  if (channel === 'mistake' || channel === 'door') return ownerOf() !== 'mission';
+  return channel !== 'free-play';
 }
 
 export function speakLearn(

@@ -8,7 +8,7 @@
 
 ## Locked rules that govern this surface
 
-- **🎯 § LEARN FOCUS — LEARN FREE PLAY IS ONE ALWAYS-ON TACTICS FOCUS, AT A RUNG THE RECORD SETS (David 2026-10-22, WO-FOCUS-TACTICS-01)** (CLAUDE.md:220) — names `coachMoment`
+_No CLAUDE.md section names this file or its exports. That is itself worth knowing: nothing is written down, so the blast radius below is the only guide._
 
 ## Who calls in
 
@@ -31,10 +31,10 @@
 ### `turnPartOf` (function) — 3 call sites
 - `src/services/coachMoment.measure.test.ts:45`
 - `src/services/ifTheyPlay.test.ts:202`
-- `src/services/learnTurnDoor.ts:1465`
+- `src/services/learnTurnDoor.ts:1470`
 
 ### `isMoment` (function) — 1 call site
-- `src/services/learnTurnDoor.ts:1466`
+- `src/services/learnTurnDoor.ts:1471`
 
 ### `MomentDial` (type) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
@@ -46,7 +46,7 @@
 - _no call sites outside this file — unused, or reached only through a re-export_
 
 ### `momentDial` (function) — 1 call site
-- `src/coach/focus/focusRunner.ts:382`
+- `src/coach/focus/focusRunner.ts:405`
 
 ## Tests
 

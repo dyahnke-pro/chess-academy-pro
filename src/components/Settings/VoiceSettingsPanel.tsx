@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { resolveVoiceSpeed, VOICE_SPEED_MIN, VOICE_SPEED_MAX, VOICE_SPEED_STEP } from '../../services/voiceSpeed';
 import { useAppStore } from '../../stores/appStore';
 import { db } from '../../db/schema';
 import { CLOUD_VOICES, getTtsUrl, voiceService, sanitizeForTTS, type VoiceTier } from '../../services/voiceService';
@@ -34,7 +35,7 @@ export function VoiceSettingsPanel(): JSX.Element {
   const activeProfile = useAppStore((s) => s.activeProfile);
   const setActiveProfile = useAppStore((s) => s.setActiveProfile);
 
-  const [voiceSpeed, setVoiceSpeed] = useState(() => activeProfile?.preferences.voiceSpeed ?? 1.0);
+  const [voiceSpeed, setVoiceSpeed] = useState(() => resolveVoiceSpeed(activeProfile?.preferences.voiceSpeed, activeProfile?.preferences.voiceSpeedChosen));
   const [status, setStatus] = useState<string | null>(null);
   // Live voice-tier indicator — polls the singleton so the user can
   // see at a glance whether they're getting the premium Polly voice
@@ -85,7 +86,7 @@ export function VoiceSettingsPanel(): JSX.Element {
     setVoiceSpeed(speed);
     speechService.setRate(speed);
     if (!activeProfile) return;
-    const updatedPrefs = { ...activeProfile.preferences, voiceSpeed: speed };
+    const updatedPrefs = { ...activeProfile.preferences, voiceSpeed: speed, voiceSpeedChosen: true };
     await db.profiles.update(activeProfile.id, changedPreferences(activeProfile.preferences, updatedPrefs));
     setActiveProfile({ ...activeProfile, preferences: updatedPrefs });
     voiceService.clearCache();
@@ -332,15 +333,15 @@ export function VoiceSettingsPanel(): JSX.Element {
       {/* ── Voice Speed (shared) ───────────────────────────────── */}
       <div>
         <label className="text-xs font-medium block mb-1" style={{ color: 'var(--color-text-muted)' }}>
-          Voice Speed: {voiceSpeed}x
+          Voice Speed: {voiceSpeed.toFixed(2)}x
         </label>
         <div className="flex items-center gap-3">
           <span className="text-xs" style={{ color: 'var(--color-text-muted)' }}>0.75x</span>
           <input
             type="range"
-            min="0.75"
-            max="1.5"
-            step="0.25"
+            min={VOICE_SPEED_MIN}
+            max={VOICE_SPEED_MAX}
+            step={VOICE_SPEED_STEP}
             value={voiceSpeed}
             onChange={(e) => void handleVoiceSpeedChange(parseFloat(e.target.value))}
             className="flex-1"

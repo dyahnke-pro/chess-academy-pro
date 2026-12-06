@@ -1,4 +1,5 @@
 import { useState, useEffect, Suspense, type ReactNode } from 'react';
+import { resolveVoiceSpeed } from './services/voiceSpeed';
 import { lazyPage } from './utils/lazyPage';
 import { PageFallback } from './components/ui/PageFallback';
 import { BrowserRouter, Routes, Route, Navigate, useNavigate } from 'react-router-dom';
@@ -471,9 +472,7 @@ export function App(): JSX.Element {
         if (profile.preferences.systemVoiceURI) {
           speechService.setVoice(profile.preferences.systemVoiceURI);
         }
-        if (profile.preferences.voiceSpeed) {
-          speechService.setRate(profile.preferences.voiceSpeed);
-        }
+        speechService.setRate(resolveVoiceSpeed(profile.preferences.voiceSpeed, profile.preferences.voiceSpeedChosen));
 
         // Warm up the voice pipeline early so the first narration has no cold-start delay
         void voiceService.warmup();

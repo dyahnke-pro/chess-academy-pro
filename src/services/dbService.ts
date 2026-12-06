@@ -1,4 +1,5 @@
 import { db } from '../db/schema';
+import { DEFAULT_VOICE_SPEED } from './voiceSpeed';
 import { createDefaultSrsFields } from './srsEngine';
 import { DEFAULT_THEME_ID } from './themeService';
 import { OPENING_ID_ALIASES } from './openingService';
@@ -75,7 +76,7 @@ export async function getOrCreateMainProfile(): Promise<UserProfile> {
       elevenlabsVoiceId: null,
       cloudEnabled: true,
       pollyVoice: 'ruth',
-      voiceSpeed: 1.0,
+      voiceSpeed: DEFAULT_VOICE_SPEED,
       kokoroEnabled: true,
       kokoroVoiceId: 'af_bella',
       systemVoiceURI: null,

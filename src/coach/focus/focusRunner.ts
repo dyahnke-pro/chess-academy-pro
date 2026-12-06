@@ -174,8 +174,15 @@ export interface MissedChance {
   label: string;
 }
 
+/** Plies between two questions asked before a move: three moves each side. */
+export const ASK_SPACING_PLIES = 6;
+
 export interface FocusRunState {
   setup: FocusSetup | null;
+  /** The ply of the last question asked before a move (`askLine`): the next
+   *  waits `ASK_SPACING_PLIES` (David 2026-12-06: "No fire hose" — "Check
+   *  your pieces — is anything loose?" was asked three times in a few moves). */
+  lastAskPly: number | null;
   /** THE SKILLS FOUND THIS GAME, counted per record tag: two finds of a skill
    *  and the coach asks it no more this game (`coachMoment.momentDial`). */
   found: Partial<Record<MisconceptionTagId, number>>;
@@ -261,7 +268,7 @@ const EMPTY_TALLY = (): Record<FocusSeat, SeatTally> => ({
 
 const NO_CASTLE: CastleState = { reminded: false, boards: [], probe: null };
 
-export const FOCUS_IDLE: FocusRunState = { setup: null, found: {}, board: null, pause: null, decidingUsed: false, carried: [], tally: EMPTY_TALLY(), atRung: { found: 0, missed: 0 }, missed: [], plant: NO_PLANTS, castle: NO_CASTLE, tempo: NO_RUN, stood: [], lastMove: null, spoke: false, phase: 'opening', phaseFlags: createPhaseTransitionState(), opening: NO_OPENING_JUDGE, attackShown: false };
+export const FOCUS_IDLE: FocusRunState = { setup: null, lastAskPly: null, found: {}, board: null, pause: null, decidingUsed: false, carried: [], tally: EMPTY_TALLY(), atRung: { found: 0, missed: 0 }, missed: [], plant: NO_PLANTS, castle: NO_CASTLE, tempo: NO_RUN, stood: [], lastMove: null, spoke: false, phase: 'opening', phaseFlags: createPhaseTransitionState(), opening: NO_OPENING_JUDGE, attackShown: false };
 
 export type FocusEvent =
   | { kind: 'start'; setup: FocusSetup }
@@ -484,9 +491,11 @@ function onBoard(s: FocusRunState, b: BoardState): FocusStep {
     const lead = leadChance(chances);
     if (lead) {
       const d = chanceDial(setup, s.found, lead);
-      const ask = d.dial === 'ask-first' && askedChance === null;
+      const spaced = s.lastAskPly === null || b.ply - s.lastAskPly >= ASK_SPACING_PLIES;
+      const ask = d.dial === 'ask-first' && askedChance === null && spaced;
       if (ask) {
         askedChance = lead.key;
+        s = { ...s, lastAskPly: b.ply };
         effects.push({ kind: 'say', text: askLine(lead, b.ply), line: 'ask' });
         if (!prompted) { prompted = true; effects.push({ kind: 'prompt', ply: b.ply }); }
       }

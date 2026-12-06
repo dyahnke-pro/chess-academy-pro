@@ -2,7 +2,7 @@ import { Capacitor } from '@capacitor/core';
 import { markForegroundActivity, waitForForegroundQuiet } from './foregroundActivity';
 import { StockfishNative } from 'capacitor-stockfish-native';
 import type { StockfishAnalysis, AnalysisLine } from '../types';
-import { mateEvalFor, limitStrengthElo } from './engineConstants';
+import { mateEvalFor, limitStrengthElo, REVIEW_REUSE_DEPTH } from './engineConstants';
 import { stockfishCache } from './stockfishCache';
 import { logAppAudit } from './appAuditor';
 import { finishedBoardEval } from './finishedBoard';
@@ -2724,6 +2724,14 @@ class StockfishEngine {
         // what a depth-14 ask would get here).
         if (reached > 0 && reached < this.pending.cacheDepth && this.pending.onVariantClock && !this.pending.stopSent) {
           stockfishCache.set(this.pending.cacheFen, this.pending.cacheDepth, analysis, this.pending.multiPv);
+        }
+        // A READ THE REVIEW CAN REUSE (2026-12-06): an unrestricted search that
+        // REACHED the reuse depth is filed in the position cache, so the game's
+        // review reads it instead of searching the board again.
+        if (reached >= REVIEW_REUSE_DEPTH) {
+          const top = analysis.topLines[0] as AnalysisLine | undefined;
+          const entry = { fen: this.pending.cacheFen, evaluation: analysis.evaluation, depth: reached, bestMove: analysis.bestMove || null, pv: top?.moves ?? [], earlier: top?.earlier?.moves ?? null };
+          void import('./positionEvalCache').then((m) => m.storePositionEvals([entry])).catch(() => undefined);
         }
       }
 

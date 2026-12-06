@@ -2,6 +2,7 @@
 // Fallback chain: Amazon Polly → Web Speech API
 // Only this file may call TTS APIs.
 
+import { resolveVoiceSpeed, DEFAULT_VOICE_SPEED } from './voiceSpeed';
 import { onCoachStop } from '../coach/coachStopEvents';
 import { WEB_ORIGIN, isNativeApp } from '../utils/webOrigin';
 import { speechService } from './speechService';
@@ -834,7 +835,7 @@ class VoiceService {
   // User-configurable per-profile via `prefs.voiceSpeed` in Settings.
   // Default 1.0 (natural Polly rate); user request 2026-05-07: bumped
   // accelerated default down to natural pace.
-  private speed = 1.0;
+  private speed = DEFAULT_VOICE_SPEED;
   /** Whether the Polly endpoint is currently considered usable. Set by
    *  warmup() on probe success, cleared (temporarily) by speakCloud on
    *  failure. Comes back automatically after POLLY_COOLDOWN_MS so a
@@ -1156,7 +1157,7 @@ class VoiceService {
       coachPersonalityVoices: prefs.coachPersonalityVoices,
       coachPersonalitySecondaryVoices: prefs.coachPersonalitySecondaryVoices,
       systemVoiceURI: prefs.systemVoiceURI ?? null,
-      voiceSpeed: prefs.voiceSpeed ?? 1.0,
+      voiceSpeed: resolveVoiceSpeed(prefs.voiceSpeed, prefs.voiceSpeedChosen),
     };
     this.prefsCacheTime = now;
     return this.cachedPrefs;
@@ -1890,7 +1891,7 @@ class VoiceService {
 
     const prefs = await this.loadPrefs();
     if (!prefs) {
-      this.speed = 0.95;
+      this.speed = DEFAULT_VOICE_SPEED;
       await this.speakFallback(text);
       this.lastTier = 'web-speech';
       this.lastSpeakDiagnostic.tier = 'web-speech';

@@ -44,6 +44,40 @@ export function holdBackground(): () => void {
 }
 
 /**
+ * A BOARD IN PLAY (2026-12-06, a Learn game's review prepared ahead). A Learn
+ * game ending starts its review's reads in the background, so Review opens
+ * at once; those reads pause, between positions, whenever a board is in play
+ * on Learn — a new game, or a recap "Play it out" drill — so they can never
+ * starve the move a student is making (prod focus audit 2026-11-07). Separate
+ * from `holds`: a review being read holds the batch, but must not pause the
+ * review's own prepared reads.
+ */
+let boardHolds = 0;
+
+/** Hold background review reads while a board is in play. */
+export function holdForBoard(): () => void {
+  boardHolds += 1;
+  let released = false;
+  return () => {
+    if (released) return;
+    released = true;
+    boardHolds = Math.max(0, boardHolds - 1);
+  };
+}
+
+/** Is a board in play anywhere a background review read must yield to? */
+export function boardHeld(): boolean {
+  return boardHolds > 0;
+}
+
+/** Resolves once no board is in play. */
+export async function waitWhileBoardHeld(
+  sleep: (ms: number) => Promise<void> = (ms) => new Promise((r) => { setTimeout(r, ms); }),
+): Promise<void> {
+  while (boardHolds > 0) await sleep(500);
+}
+
+/**
  * 🔒 ONE HEAVY RECORD READER AT A TIME (2026-11-25, an App Store user's web
  * view killed again and again on /weaknesses). The batch analysis already
  * re-reads every game it analyses — misconceptions, mistake puzzles, missed

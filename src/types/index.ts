@@ -1096,6 +1096,8 @@ export interface UserPreferences {
   cloudEnabled: boolean;
   pollyVoice: string;
   voiceSpeed: number;
+  /** True once the student moved the speed slider (voiceSpeed.ts). */
+  voiceSpeedChosen?: boolean;
   // Kokoro TTS (open-source, in-browser)
   kokoroEnabled: boolean;
   kokoroVoiceId: string;

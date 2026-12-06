@@ -21,7 +21,7 @@ import { useNavigate, useParams, useSearchParams, useLocation } from 'react-rout
 import { Loader2 } from 'lucide-react';
 import { CoachGameReview } from './CoachGameReview';
 import { db } from '../../db/schema';
-import { gameNeedsAnalysis, replayPgnToFens, startReviewReads, gradeReviewThrough, finishReviewReads, holdBatchAnalysis, REVIEW_READ_DEPTH, type ReviewReads } from '../../services/gameAnalysisService';
+import { gameNeedsAnalysis, replayPgnToFens, startReviewReads, gradeReviewThrough, finishReviewReads, holdBatchAnalysis, REVIEW_REUSE_DEPTH, type ReviewReads } from '../../services/gameAnalysisService';
 import { ensureSampleGameSeeded } from '../../services/reviewSampleGames';
 import { useAppStore } from '../../stores/appStore';
 import { resolvePlayerColor } from '../../services/playerIdentity';
@@ -121,7 +121,7 @@ export function CoachReviewSessionPage(): JSX.Element {
         // whole; any other game is read position by position at review depth,
         // and the walk is graded only as far as those reads go. The sweep's
         // draft curve never grades a move the student hears.
-        if (!gameNeedsAnalysis(rec) && (rec.analysisDepth ?? 0) >= REVIEW_READ_DEPTH) {
+        if (!gameNeedsAnalysis(rec) && (rec.analysisDepth ?? 0) >= REVIEW_REUSE_DEPTH) {
           setGradedThrough(null);
           setGame(rec);
           return;

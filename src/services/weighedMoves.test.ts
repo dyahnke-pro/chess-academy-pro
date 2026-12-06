@@ -151,9 +151,11 @@ describe('(L) two good moves — on his games', () => {
       { evaluation: -20, mate: null, moves: ['f6d5', 'f4g3'] },
       { evaluation: -25, mate: null, moves: ['f6h5', 'f4g3'] },
     ];
+    // NO HELD FORM ON THE STUDENT'S OWN MOVE (David 2026-12-06: "No fire
+    // hose"): Learn holds it; Review, which names moves, says the text.
     const r = alsoGood({ fenBefore: fen, san: 'Nh5', student: 'b', rating: 1500, reads });
-    expect(r?.heldText).toMatch(/^(Another move was worth the same here|A second move did just as well here|You had another move of the same worth) — your knight reaches only 3 squares from h5, against 7 from the other square it had\.$/);
-    expect(r?.heldText).not.toMatch(/d5|Nd5/);
+    expect(r?.heldText).toBeNull();
+    expect(r?.text).toMatch(/both hold here/);
   });
 });
 
@@ -235,8 +237,8 @@ describe('through the one registry, to every surface', () => {
     // a live board it is held in a form that names no move and no square.
     const l = readBoard('alsoGood', { fenBefore: game('SXsVWpN8e1A').fenBefore, san: 'f6+', student: 'w', rating: 1500, reads: game('SXsVWpN8e1A').reads });
     expect(l?.namesStudentMove).toBe(true);
-    expect(l?.heldForm?.text).toBe('Another move kept the win just as well — when you are winning, there is often more than one road.');
-    expect(l?.heldForm?.squares).toEqual([]);
+    // No held form (David 2026-12-06): Learn holds the line, Review says it.
+    expect(l?.heldForm).toBeUndefined();
     // Their move, the same worth: nothing of the student's is named.
     expect(readBoard('alsoGood', { fenBefore: game('SXsVWpN8e1A').fenBefore, san: 'f6+', student: 'b', rating: 1500, reads: game('SXsVWpN8e1A').reads })?.namesStudentMove).toBe(false);
   });
@@ -278,19 +280,19 @@ describe('through the one registry, to every surface', () => {
   });
 });
 
-describe('the same-worth opener rotates on the board (prod focus audit 2026-11-09)', () => {
+describe("the same-worth line on the student's own move (prod focus audit 2026-11-09, David 2026-12-06)", () => {
   // Record game 3 said "Another move was worth the same here —" seven times.
-  it('three stems, picked by the board, never by chance', () => {
+  it("the student's own move has no held form on any board (David 2026-12-06)", () => {
     const fen = 'r1bq1rk1/pp1pppbp/2n2np1/4P3/Q4B2/2P5/PP3PPP/RN2KBNR b KQ - 0 10';
     const reads: WeighRead[] = [
       { evaluation: -20, mate: null, moves: ['f6d5', 'f4g3'] },
       { evaluation: -25, mate: null, moves: ['f6h5', 'f4g3'] },
     ];
-    const stem = (f: string): string | undefined => alsoGood({ fenBefore: f, san: 'Nh5', student: 'b', rating: 1500, reads })?.heldText.split(' — ')[0];
-    expect(stem(fen), 'the same board, the same words').toBe(stem(fen));
-    // The same position on different move counters is a different key.
-    const stems = new Set(Array.from({ length: 12 }, (_, i) => stem(fen.replace(/ 0 10$/, ` 0 ${10 + i}`))));
-    expect(stems.size).toBeGreaterThan(1);
+    for (let i = 0; i < 6; i++) {
+      expect(alsoGood({ fenBefore: fen.replace(/ 0 10$/, ` 0 ${10 + i}`), san: 'Nh5', student: 'b', rating: 1500, reads })?.heldText).toBeNull();
+    }
+    // Their move keeps its text as its held form.
+    expect(alsoGood({ fenBefore: fen, san: 'Nh5', student: 'w', rating: 1500, reads })?.heldText).toMatch(/both hold here/);
   });
 });
 
