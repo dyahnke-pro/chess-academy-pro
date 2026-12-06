@@ -86,3 +86,33 @@ describe('a GUARDED piece that loses the exchange is never "left hanging" (task 
     expect(causeLine(cause!, 1)).toMatch(/left your knight hanging/);
   });
 });
+
+describe('the review question tells the truth about the game move (2026-12-05 measure)', () => {
+  const base = {
+    ply: 1, san: 'Nd5', fenBefore: '4k3/8/4p3/8/2P5/2N5/8/4K3 w - - 0 1', classification: 'mistake',
+    evalBefore: 0, evalAfter: -200, bestMoveUci: null, bestMoveSan: null, playerColor: 'white' as const, secondReads: NO_SECOND_READ,
+  };
+  it('a piece is left hanging only when their reply takes it (Nd6 "still keeps you on top" was called hanging)', async () => {
+    const { turningCause } = await import('./turningPoints');
+    expect(turningCause({ ...base, replyLineUci: ['e6d5'] }, null)?.kind).toBe('hung');
+    expect(turningCause({ ...base, replyLineUci: ['e8d7'] }, null)).toBeNull();
+  });
+  it('after a hung piece, the better move\'s why is its own job, not a far plan off the line (Ba6: "Nf3 heads on to g5")', () => {
+    const tp = selectTurningPoints([{
+      ply: 3, san: 'Ba6', fenBefore: 'rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2', classification: 'blunder',
+      evalBefore: 30, evalAfter: -320, bestMoveUci: 'g1f3', bestMoveSan: 'Nf3', playerColor: 'white', secondReads: NO_SECOND_READ,
+      verdictReason: 'it would head on to g5', replyLineUci: ['b8a6'],
+    }], 'white').get(3);
+    expect(tp?.cause?.kind).toBe('hung');
+    expect(tp?.why).toMatch(/develop/);
+    expect(tp?.why).not.toMatch(/g5/);
+  });
+  it('a sacrifice is never explained by what it gives up alone (…Rxh2 "gives up the rook for the pawn")', () => {
+    const tp = selectTurningPoints([{
+      ply: 30, san: 'Ng4', fenBefore: 'r2qk2r/pp3pp1/3bbnn1/3p4/3Pp3/1PN1P1P1/PB1N2BP/2RQ1RK1 b kq - 0 15', classification: 'mistake',
+      evalBefore: -250, evalAfter: -60, bestMoveUci: 'h8h2', bestMoveSan: 'Rxh2', playerColor: 'black', secondReads: NO_SECOND_READ,
+    }], 'black').get(30);
+    expect(tp).toBeDefined();
+    expect(turningReveal(tp!, true)).not.toMatch(/gives up/);
+  });
+});

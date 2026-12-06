@@ -26,7 +26,8 @@ import { betterMoveReason, errorWhy, type SecondReads } from './inaccuracyCall';
 // The second reads a turning segment carries, through the door the review
 // page already reads.
 export { recordSecondReads, NO_SECOND_READ } from './inaccuracyCall';
-import { isMateEval } from './engineConstants';
+import { isMateEval, storedMate } from './engineConstants';
+import { combinationReadOn } from './deepCombination';
 import { winChancePercent } from './winChance';
 import { positionOf } from '../utils/samePosition';
 import { withArticle } from '../utils/andList';
@@ -107,6 +108,9 @@ export interface TurningPoint {
   cause: TurningCause | null;
   /** How many slips of this game share the cause, up to and including this one. */
   causeCount: number;
+  /** The best move gives material up: what the engine's line gets for it, a
+   *  whole sentence said after the move (`combinationReadOn`). */
+  combo?: string;
   /** A moment that brings its own words (a critical moment's reveal, which
    *  names the other tries and why they fail): said in place of the computed
    *  reveal, found or not. */
@@ -155,8 +159,19 @@ export function turningCause(seg: TurningSegmentLike, next: TurningSegmentLike |
   }
   // HUNG: the played move left one of the student's pieces (knight or more) en prise.
   const mover = seg.fenBefore.split(' ')[1] === 'b' ? 'b' : 'w';
+  // A piece is HUNG only when their best reply on that board takes it: SEE can
+  // call a piece en prise that the engine's line never touches (Nd6, which
+  // "still keeps you on top", was said to be left hanging — 2026-12-05).
+  let replyTo: string | null = null;
+  if (next && positionOf(next.fenBefore) === positionOf(played.fenAfter) && next.bestMoveSan) {
+    try { replyTo = new Chess(next.fenBefore).move(next.bestMoveSan)?.to ?? null; } catch { replyTo = null; }
+    if (!replyTo) return null;
+  } else if (seg.replyLineUci && seg.replyLineUci[0]) {
+    replyTo = seg.replyLineUci[0].slice(2, 4);
+  }
   const hung = findHangingBySee(played.fenAfter)
     .filter((h) => h.color === mover && h.piece !== 'p' && h.piece !== 'k')
+    .filter((h) => replyTo === null || h.square === replyTo)
     .sort((a, b) => b.gain - a.gain)[0];
   if (hung) return { id: `hung:${hung.piece}`, kind: 'hung', tactic: null, piece: hung.piece, ...(hung.defended ? { guarded: true } : {}) };
   return null;
@@ -230,10 +245,11 @@ export function turningReveal(tp: TurningPoint, found: boolean): string {
   const head = found
     ? (tp.why ? `That's it: ${tp.bestSan} — ${present(tp.why)}.` : `That's it: ${tp.bestSan}.`)
     : (tp.why ? `The move was ${tp.bestSan} — ${tp.why}.` : `The move was ${tp.bestSan}.`);
-  if (found) return head;
+  const withCombo = tp.combo ? `${head} ${tp.combo}` : head;
+  if (found) return withCombo;
   const allowed = tp.allowed ? ` Your ${tp.playedSan} let them ${tp.allowed}.` : '';
   const cause = tp.cause ? ` ${causeLine(tp.cause, tp.causeCount, !!tp.allowed)}` : '';
-  return `${head}${allowed}${cause}`;
+  return `${withCombo}${allowed}${cause}`;
 }
 
 /** The segment fields the ONE turn ranking reads (both sides' moves). */
@@ -334,13 +350,15 @@ export function selectTurningPoints(
     // THE WHY, from the computers every coach surface speaks: what the best
     // line wins (`betterMoveReason`, read off the line), else the move's own
     // job (`moveWhy`).
-    let why: string | null = seg.verdictReason ?? null;
     // A MOVE THAT HUNG A PIECE: the better move is any safe one, so its why is
     // its own job ("it develops and hits the pawn on e5"), never a far plan
-    // read off the engine's line ("head on to c6, by way of d4", 2026-12-05).
-    if (!why && cause?.kind === 'hung') {
+    // read off the engine's line ("head on to g5", 2026-12-05) — the move's
+    // job is read FIRST, ahead of the verdict's line reason.
+    let why: string | null = null;
+    if (cause?.kind === 'hung') {
       try { const w = moveWhy(seg.fenBefore, seg.bestMoveSan, mover, prev && prev.ply === seg.ply - 1 ? captureRunAfterMove(null, prev.fenBefore, prev.san) : null); why = w ? `it ${w}` : null; } catch { why = null; }
     }
+    if (!why) why = seg.verdictReason ?? null;
     if (!why) try {
       const prior = prev && prev.ply === seg.ply - 1 ? { fenBefore: prev.fenBefore, san: prev.san } : null;
       why = seg.bestLineUci && seg.bestLineUci.length > 0
@@ -350,6 +368,18 @@ export function selectTurningPoints(
     if (!why) {
       try { const w = moveWhy(seg.fenBefore, seg.bestMoveSan, mover, prev && prev.ply === seg.ply - 1 ? captureRunAfterMove(null, prev.fenBefore, prev.san) : null); why = w ? `it ${w}` : null; } catch { why = null; }
     }
+    // A SACRIFICE: the best move gives material up, so its why is what the
+    // engine's line gets for it (`combinationReadOn`), said as its own
+    // sentence — never the bare "it gives up the rook for the pawn", which
+    // reads as the reason NOT to play it (d_24yObE8SLzY …Rxh2, 2026-12-05).
+    let combo: string | null = null;
+    try {
+      const evalB = seg.evalBefore ?? null;
+      const read = combinationReadOn(seg.fenBefore, moverColor === 'white' ? 'w' : 'b', seg.bestLineUci ?? null,
+        evalB !== null && !isMateEval(evalB) ? evalB : null, storedMate(evalB));
+      if (read) { combo = read.text; why = null; }
+    } catch { combo = null; }
+    if (!combo && why && /^(it )?(would )?gives? up\b/.test(why)) why = null;
     // WHAT THE PLAYED MOVE ALLOWED — their own best line after it.
     // From the ONE error computer (David 2026-10-10: "Unity!").
     let allowed: string | null = null;
@@ -371,6 +401,7 @@ export function selectTurningPoints(
       ply: seg.ply, fenBefore: seg.fenBefore, playedSan: seg.san,
       bestSan: seg.bestMoveSan, bestUci: seg.bestMoveUci,
       swing, question: turningQuestion(cause), why, allowed, cause, causeCount,
+      ...(combo ? { combo } : {}),
     });
   }
   const chosen = all.sort((a, b) => b.swing - a.swing || a.ply - b.ply).slice(0, Math.max(0, asked));
