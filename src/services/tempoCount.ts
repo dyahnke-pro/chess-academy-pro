@@ -13,6 +13,7 @@ import { Chess, type Square } from 'chess.js';
 import { MATERIAL_VALUE } from './pieceValues';
 import { homeSquaresOf } from './development';
 import { rotateStem, stemKeyOf } from '../utils/rotateStem';
+import { renderTempo } from './teachingSentence';
 
 interface TempoCount {
   text: string;
@@ -102,12 +103,7 @@ export function tempoCount(history: readonly string[], student: 'w' | 'b'): Temp
   const mine = minorsOut(student);
   const theirs = minorsOut(them);
   if (mine <= theirs) return null;
-  const name = NAME[last.piece];
-  const theirsSaid = theirs === 0 ? 'none' : (WORD[theirs] ?? String(theirs));
-  const pieces = (k: number): string => `${WORD[k] ?? k} minor piece${k === 1 ? '' : 's'}`;
-  const text = backHome
-    ? `Their ${name} went all the way back home: ${WORD[n] ?? n} ${name} moves, and it stands where it started. You have ${pieces(mine)} out to their ${theirsSaid}. Use the time: develop and castle.`
-    : `That's their ${name}'s ${ORDINAL[n] ?? `${n}th`} move already, and you have ${pieces(mine)} out to their ${theirsSaid}. Every extra move with one piece is a move you get for free.`;
+  const text = renderTempo({ piece: NAME[last.piece], moves: n, ordinal: ORDINAL[n] ?? `${n}th`, backHome, mine, theirs });
   return { text, squares: [last.to as Square], pieceId: last.id, moves: n };
 }
 

@@ -24,7 +24,7 @@
 import type { LearnLane } from './learnTurnDoor';
 
 /** `true`: the lane speaks in Learn. A string: why it is held there. */
-export const LEARN_DANYA_SHAPE: Record<LearnLane, true | string> = {
+const LEARN_DANYA_SHAPE: Record<LearnLane, true | string> = {
   // ── the name and what the opening is ──
   opening: true,
   openingIdentity: true,

@@ -1,19 +1,20 @@
 import { describe, it, expect } from 'vitest';
-import { boardHeld, holdForBoard, waitWhileBoardHeld } from './foregroundActivity';
+import { holdForBoard, waitWhileBoardHeld } from './foregroundActivity';
+
+const fast = (ms: number): Promise<void> => new Promise((r) => { setTimeout(r, Math.min(ms, 5)); });
 
 describe('a board in play holds background review reads', () => {
   it('is held while any hold is live, released once each', async () => {
-    expect(boardHeld()).toBe(false);
+    await waitWhileBoardHeld(fast);
     const a = holdForBoard();
     const b = holdForBoard();
     a(); a();
-    expect(boardHeld()).toBe(true);
     let waited = false;
-    const wait = waitWhileBoardHeld((ms) => new Promise((r) => { setTimeout(r, Math.min(ms, 5)); })).then(() => { waited = true; });
+    const wait = waitWhileBoardHeld(fast).then(() => { waited = true; });
     await new Promise((r) => setTimeout(r, 20));
     expect(waited).toBe(false);
     b();
     await wait;
-    expect(boardHeld()).toBe(false);
+    expect(waited).toBe(true);
   });
 });

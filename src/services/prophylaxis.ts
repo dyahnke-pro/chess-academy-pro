@@ -23,7 +23,8 @@ import type { Proof } from './proof';
 import type { SpokenLine } from './voicePackage';
 import type { TacticType } from '../types';
 import { CAPTURE_VALUE } from './pieceValues';
-import { rotateStem, stemKeyOf } from '../utils/rotateStem';
+import { stemKeyOf } from '../utils/rotateStem';
+import { renderTheirIdea } from './teachingSentence';
 import { PIECE_NAMES } from '../types/tacticTypes';
 
 type ProphylaxisKind = 'pin' | 'kick' | 'fork';
@@ -49,8 +50,6 @@ interface Prophylaxis {
 const MOTIF: Record<ProphylaxisKind, TacticType | null> = { pin: 'pin', fork: 'fork', kick: null };
 const VERB: Record<ProphylaxisKind, string> = { pin: 'pin', fork: 'fork', kick: 'hit' };
 
-/** His question before their idea, rotated by the board (never `Math.random`). */
-const THEIR_IDEA_ASK = ['What do they want here?', "What's their next move?", 'What are they after?'] as const;
 
 const NAME = PIECE_NAMES as Readonly<Record<PieceSymbol, string>>;
 const VAL = CAPTURE_VALUE as Readonly<Record<PieceSymbol, number>>;
@@ -325,8 +324,9 @@ export function prophylaxisIdea(p: Prophylaxis): { text: string; proof: Proof; s
   return {
     // HIS QUESTION, THEN ITS ANSWER (David 2026-12-06, his Scandinavian
     // speedrun 0:58: "what is his next move going to be … he wants to go
-    // bishop g4"). The stopping move stays the student's to find.
-    text: `${rotateStem(THEIR_IDEA_ASK, stemKeyOf(p.threat.squares.join('')))} ${p.intent.san}, to ${VERB[p.kind]} your ${NAME[p.victim.piece]} on ${p.victim.square}. Find the move that stops it.`,
+    // bishop g4"). No hint line: "the facts around what you should play are
+    // enough to lead someone to find the right move. like danya does".
+    text: renderTheirIdea({ key: stemKeyOf(p.threat.squares.join('')), san: p.intent.san, verb: VERB[p.kind], victim: NAME[p.victim.piece], square: p.victim.square }),
     proof: prophylaxisThreatProof(p),
     squares: [...p.threat.squares],
     lines: [p.threat.line],

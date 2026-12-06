@@ -1,8 +1,12 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { NAMES_NO_MOVE } from './studentMoveNaming';
 import { NO_PROOF } from './proof';
 import { LANE_PHASE, laneOutOfPhase, LEARN_MOMENT_LOCK } from './learnTurnDoor';
 import { decideTurn } from '../test/learnDoorFixtures';
+// The door's mechanics, over every lane: which lanes speak in Learn is
+// `learnDanyaShape`'s own table (learnDanyaShape.test.ts).
+vi.mock('./learnDanyaShape', () => ({ speaksInLearn: () => true }));
+
 
 // David's Smith-Morra, after 34.Kf3 (2026-10-19): a knight-and-rook ending.
 const ENDING = '5r2/pp4k1/3p1R2/2nN2P1/4P3/5K2/8/8 b - - 0 34';

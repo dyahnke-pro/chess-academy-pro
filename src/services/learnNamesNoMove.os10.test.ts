@@ -12,6 +12,10 @@ import { latentForkClause, detectLatentFork, type LatentFork } from './latentFor
 import { namesMoves, namesPlayableStudentMove, namedSan, studentMovesInLine, NAMES_NO_MOVE } from './studentMoveNaming';
 import { NO_PROOF } from './proof';
 import { decideTurn, type LaneFixture } from '../test/learnDoorFixtures';
+// The door's mechanics, over every lane: which lanes speak in Learn is
+// `learnDanyaShape`'s own table (learnDanyaShape.test.ts).
+vi.mock('./learnDanyaShape', () => ({ speaksInLearn: () => true }));
+
 
 const fens = (moves: readonly string[]): string[] => {
   const c = new Chess();

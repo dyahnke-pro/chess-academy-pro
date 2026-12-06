@@ -65,11 +65,6 @@ export function holdForBoard(): () => void {
   };
 }
 
-/** Is a board in play anywhere a background review read must yield to? */
-export function boardHeld(): boolean {
-  return boardHolds > 0;
-}
-
 /** Resolves once no board is in play. */
 export async function waitWhileBoardHeld(
   sleep: (ms: number) => Promise<void> = (ms) => new Promise((r) => { setTimeout(r, ms); }),

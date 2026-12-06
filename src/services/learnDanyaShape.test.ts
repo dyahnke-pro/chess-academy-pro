@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { LEARN_DANYA_SHAPE, speaksInLearn } from './learnDanyaShape';
+import { speaksInLearn } from './learnDanyaShape';
 import { decideTurn } from '../test/learnDoorFixtures';
 import { NO_PROOF } from './proof';
 import { NAMES_NO_MOVE } from './studentMoveNaming';
@@ -13,10 +13,9 @@ describe('Learn speaks in his shape (David 2026-12-06)', () => {
     }
   });
 
-  it('the descriptions of the move just played are held — every lane says why', () => {
+  it('the descriptions of the move just played are held', () => {
     for (const lane of ['thought', 'movePoint', 'moveIntent', 'positionFacts', 'openingTheory', 'trade'] as const) {
       expect(speaksInLearn(lane)).toBe(false);
-      expect(typeof LEARN_DANYA_SHAPE[lane]).toBe('string');
     }
   });
 

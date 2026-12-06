@@ -2767,3 +2767,25 @@ export function renderMoveOrder(w: { played: string; first: string; cost: { move
   const what = raw.replace(/^the queen/, `${w.cost.whose} queen`);
   return `${head} Played right away, after ${w.cost.moves.slice(0, 6).join(' ')} ${w.cost.who} ${/\bfor\b/.test(what) ? 'give up' : 'lose'} ${what}.`;
 }
+
+// ── THEIR IDEA, ASKED THEN ANSWERED (David 2026-12-06, his Scandinavian
+// speedrun 0:58: "what is his next move going to be … he wants to go bishop
+// g4"). No hint line: "the facts around what you should play are enough to
+// lead someone to find the right move. like danya does". ──
+const THEIR_IDEA_ASK = ['What do they want here?', "What's their next move?", 'What are they after?'] as const;
+
+/** Their wanted move as his question and its answer; the stop stays the
+ *  student's to find. `key` rotates the question (never `Math.random`). */
+export function renderTheirIdea(d: { key: number; san: string; verb: string; victim: string; square: string }): string {
+  return `${rotateStem(THEIR_IDEA_ASK, d.key)} ${d.san}, to ${d.verb} your ${d.victim} on ${d.square}.`;
+}
+
+/** TIME THEY GAVE YOU (`tempoCount`): their piece moved again, or walked back
+ *  home (David 2026-12-06: 2…Qxd5 3.Nc3 Qd8 — "what can be done to take
+ *  advantage of it"), and the student has more minor pieces out. */
+export function renderTempo(d: { piece: string; moves: number; ordinal: string; backHome: boolean; mine: number; theirs: number }): string {
+  const out = `You have ${countWord(d.mine)} minor piece${d.mine === 1 ? '' : 's'} out to their ${d.theirs === 0 ? 'none' : countWord(d.theirs)}.`;
+  return d.backHome
+    ? `Their ${d.piece} went all the way back home: ${countWord(d.moves)} ${d.piece} moves, and it stands where it started. ${out} Use the time: develop and castle.`
+    : `That's their ${d.piece}'s ${d.ordinal} move already. ${out} Every extra move with one piece is a move you get for free.`;
+}

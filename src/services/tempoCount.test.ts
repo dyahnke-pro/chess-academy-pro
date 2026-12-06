@@ -5,7 +5,7 @@ describe('tempoCount — the count half of tempo (P2 #7)', () => {
   it('the Scandinavian queen chased a third time while White develops', () => {
     const h = 'e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 Bf5 Bd2 Qb6'.split(' ');
     const t = tempoCount(h, 'w');
-    expect(t?.text).toMatch(/^That's their queen's third move already, and you have three minor pieces out to their two/);
+    expect(t?.text).toMatch(/^That's their queen's third move already. You have three minor pieces out to their two./);
     expect(t?.squares).toEqual(['b6']);
     expect(t?.pieceId).toBe('d8');
   });

@@ -6,13 +6,17 @@
 // its producers offered on every move: a plan, a board read, their threat
 // before the student had moved, the opening's story. Each of these tests fails
 // on that door.
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { NO_PROOF } from './proof';
 import { NAMES_NO_MOVE } from './studentMoveNaming';
 import { onLearnTurn, type LearnTurnRow } from './coachDecisionEvents';
 import { learnMoment, LEARN_MOMENT_LOCK } from './learnTurnDoor';
 import { decideTurn, laneFacts, type LaneFixture } from '../test/learnDoorFixtures';
+// The door's mechanics, over every lane: which lanes speak in Learn is
+// `learnDanyaShape`'s own table (learnDanyaShape.test.ts).
+vi.mock('./learnDanyaShape', () => ({ speaksInLearn: () => true }));
+
 
 const FEN = 'r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4';
 const fact = (lane: LaneFixture['lane'], text: string, squares: string[], extra: Partial<LaneFixture> = {}): LaneFixture => ({
