@@ -842,3 +842,5 @@ the real current entry chunk    200  application/javascript  unchanged
 - 🟠 Words a turn 64→70 on the bench (mostly the theory lines); a lesson blunder whose cost is a missed shot is silent
 - 🟠 Bench re-run on the new code (Wikibooks, pass reads loaded), 50 fresh misses read, a Learn and a Review game on David's record, ship-check, push to the branch
 - 🟠 OWED: A8 history (the model-game index is async, ply ≥ 10); A1 aliases/ECO; D structure plans by name; B7 precision; Review pays ~26 ms a move for theory + stops (memo if Review open slows)
+
+- 🟠 **WO-DANYA-SHAPE** (2026-12-06) — Learn speaks his shape; play/review split; game-by-game opening ideas, every point computed. Plan: docs/plans/2026-12-06-danya-shape.md. First game 6si_sctYAS0 on lock before agents.
