@@ -35,6 +35,7 @@ import { sayMoveClause } from './spokenMove';
 import { tempoCount } from './tempoCount';
 import { chainLever } from './chainLever';
 import { openCentre } from './openCentre';
+import { kingDefender } from './kingDefender';
 import { readPosition } from './positionalRead';
 import { detectKingExposure, kingExposureClause } from './kingSafety';
 import { findEnablingMove, enablingMoveLine, enablingMoveProof } from './enablingMove';
@@ -510,6 +511,7 @@ export interface BoardContexts {
    *  engine's own top lines start with it. */
   prophylaxis: { fen: string; engineFirstMoves: readonly string[] };
   chainLever: { fen: string; student: Color; engineFirstMoves: readonly string[] };
+  kingDefender: { fenBefore: string; fen: string; student: Color; engineFirstMoves: readonly string[] };
   openCentre: { fen: string; student: Color; theirMove: { from: string; to: string; piece: string } | null; engineFirstMoves: readonly string[] };
   /** Their move is the pin or kick a quiet move of the student's would have
    *  stopped: `prevFen` the board before the student's last move, `studentSan`
@@ -1944,6 +1946,30 @@ export const BOARD_COMPUTERS = {
       chat: { not: 'chat answers a break through pawnBreak' },
       tactics: { not: 'a puzzle is a tactic, not the centre' },
       weaknesses: { not: 'advice before a move; the capture played is graded by its cost' },
+      think: { not: 'a step board asks its own question' },
+    },
+  },
+  kingDefender: {
+    // Their king stepped in to guard a pawn, and a king is a poor defender
+    // (David 2026-12-06, 6si_sctYAS0 14…Kf7): proven by the engine's own top
+    // move being a check; the check is never named.
+    read: ({ fenBefore, fen, student, engineFirstMoves }, fact) => safe(() => {
+      const r = kingDefender(fenBefore, fen, student, engineFirstMoves);
+      if (!r) return null;
+      return fact({ key: r.key, claims: [r.key], text: r.text, proof: r.proof ?? NO_PROOF.description, squares: r.squares, stakes: null,
+        seat: 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen });
+    }),
+    computer: 'kingDefender',
+    kind: 'their-cost',
+    phase: ANY,
+    surfaces: {
+      learn: LEARN,
+      lesson: { not: 'a lesson walks a model line, not their defence' },
+      review: { not: 'the review register is the next build of WO-DANYA-SHAPE' },
+      play: { not: 'Play volunteers nothing' },
+      chat: { not: 'chat answers through the tactic lanes' },
+      tactics: { not: 'a puzzle asks the shot itself' },
+      weaknesses: { not: 'advice before a move; the check played is graded by its cost' },
       think: { not: 'a step board asks its own question' },
     },
   },

@@ -55,7 +55,7 @@ import type { GamePhase } from '../types';
 import { STORY_KIND, type StoryBeat } from './openingStory';
 import type { ThreadLine } from './gameStory';
 import { samePosition } from '../utils/samePosition';
-import { speaksInLearn } from './learnDanyaShape';
+import { factSpeaksInLearn } from './learnDanyaShape';
 import type { FocusId } from '../coach/focus/focusCard';
 import { averageWordsOf } from './writerRegister';
 export { buildVoicePackage, describeVoicePackage, keptLines, markableSquares, spokenSentenceKeys } from './voicePackage';
@@ -191,6 +191,7 @@ export type LearnLane =
   | 'theirPurpose'
   | 'chainLever'
   | 'openCentre'
+  | 'kingDefender'
   | 'theirIntent'
   | 'tempo'
   | 'fileRace'
@@ -301,7 +302,7 @@ export const DNA_BEAT: Record<LearnLane, DnaBeat> = {
   positionFacts: 'point', commentary: 'point', positional: 'point', kingSafety: 'point',
   behavior: 'point',
   phase: 'verdict', character: 'verdict',
-  threat: 'now', dangerLevels: 'now', threatAnswer: 'now', prophylaxis: 'now', chainLever: 'now', openCentre: 'now', priorityFirst: 'now',
+  threat: 'now', dangerLevels: 'now', threatAnswer: 'now', prophylaxis: 'now', chainLever: 'now', openCentre: 'now', kingDefender: 'their', priorityFirst: 'now',
   checkMethod: 'now', stalemate: 'now', autopilot: 'now', keepPressing: 'now', pawnEnding: 'now',
   openingEquivalence: 'name', tradeLedger: 'affirm', notYetPlayed: 'affirm', holdResource: 'affirm', captureChoice: 'affirm',
   breakRace: 'affirm', kickMap: 'point', patternFails: 'refute',
@@ -459,7 +460,7 @@ type LanePhase = 'any' | 'not-ending';
 const phaseOfComputer = (phase: ReadonlySet<string>): LanePhase => (phase.has('any') || phase.has('endgame') ? 'any' : 'not-ending');
 const STORY_PHASE = phaseOfComputer(BOARD_COMPUTERS.openingStory.phase);
 export const LANE_PHASE: Record<LearnLane, LanePhase> = {
-  tactic: 'any', prophylaxis: phaseOfComputer(BOARD_COMPUTERS.prophylaxis.phase), chainLever: 'not-ending', openCentre: 'not-ending', threat: 'any', dangerLevels: 'any', playedConcept: 'any',
+  tactic: 'any', prophylaxis: phaseOfComputer(BOARD_COMPUTERS.prophylaxis.phase), chainLever: 'not-ending', openCentre: 'not-ending', kingDefender: 'any', threat: 'any', dangerLevels: 'any', playedConcept: 'any',
   commentary: 'not-ending', behavior: 'not-ending', positional: 'not-ending',
   openingIdea: STORY_PHASE, openingIdentity: STORY_PHASE, openingEquivalence: 'not-ending',
   openingRoads: STORY_PHASE, openingChoice: STORY_PHASE, openingCost: STORY_PHASE, openingTheirs: STORY_PHASE, openingStory: STORY_PHASE,
@@ -619,6 +620,7 @@ export const LEARN_LANES: Record<LearnLane, LaneRule> = {
   // 2026-12-06, his Nimzowitsch French: b3 and a4 hit the chain, "take the base").
   chainLever: { factKind: BOARD_COMPUTERS.chainLever.kind, kind: 'computed', why: 'their pawn chain, its base, and the pawns of yours that reach it — one move before the lever', lead: 64 },
   openCentre: { factKind: BOARD_COMPUTERS.openCentre.kind, kind: 'computed', why: 'their pawn offers to open the centre and the student is the better developed — the side that wants it open', lead: 66 },
+  kingDefender: { factKind: BOARD_COMPUTERS.kingDefender.kind, kind: 'computed', why: 'their king stepped in to guard a pawn — a king is a poor defender', lead: 67 },
   rejectedTempting: { factKind: 'refuted', kind: 'computed', why: 'the tempting move and its refutation', lead: 66 },
   // The book move the student left, named with the job it does on the board
   // and what their move left undone (bookMoveWhy) — the "but" of their move.
@@ -738,6 +740,10 @@ export const LEARN_LANES: Record<LearnLane, LaneRule> = {
  *  the one fact (`learnFact`, WO-STORY-MATRIX-01 P1-6e). */
 export interface LearnFactParts {
   lane: LearnLane;
+  /** Whose move or plan the fact is about, when its producer knows (the shared
+   *  lesson set carries it): placed in that side's step. Absent: read from the
+   *  lane, the student's seat. */
+  seat?: 'student' | 'opponent';
   /** THE COMPUTER THAT MADE IT — REQUIRED: a catalog row (`COMPUTER_CATALOG`),
    *  so every Learn fact says which computer it came from, like every other
    *  surface's. A producer that already holds the one fact hands its own. */
@@ -828,8 +834,8 @@ function laneKind(lane: LearnLane, factKind: string | undefined): CoachFactKind 
  *  step is about: theirs in their step, the student's otherwise. */
 export function learnFact(id: string, f: LearnFactParts): LaneFact {
   const kind = laneKind(f.lane, f.factKind);
-  const step: ThoughtStep = f.ownMoveReason ? 'yours' : thoughtStepOf(f.lane, f.factKind);
-  const seat = step === 'theirs' ? 'opponent' : 'student';
+  const step: ThoughtStep = f.ownMoveReason ? 'yours' : f.seat ? stepOf(kind, f.seat) : thoughtStepOf(f.lane, f.factKind);
+  const seat = f.seat ?? (step === 'theirs' ? 'opponent' : 'student');
   return {
     id, kind, group: placeFact(kind, seat).group, step, computer: f.computer, text: f.text, fen: f.fen,
     squares: f.squares ?? [], claims: f.claims ?? [], stakes: stakesOf(kind, f.stakes), proof: f.proof, seat,
@@ -1069,7 +1075,7 @@ export function decideTurn(
     if (!inHisVoice(f)) { if (!voiceHeld.includes(f.lane)) voiceHeld.push(f.lane); continue; }
     // HIS SHAPE IN LEARN (`learnDanyaShape.ts`, David 2026-12-06): their idea,
     // how to meet it, danger, a real mistake, a tactic, the name — the rest is held.
-    if (!speaksInLearn(f.lane)) { if (!voiceHeld.includes(f.lane)) voiceHeld.push(f.lane); continue; }
+    if (!factSpeaksInLearn(f)) { if (!voiceHeld.includes(f.lane)) voiceHeld.push(f.lane); continue; }
     if (factOutOfPhase(f)) { if (!phaseHeld.includes(f.lane)) phaseHeld.push(f.lane); for (const c of f.claims) heldThisTurn?.add(c); continue; }
     if (heldThisTurn && f.claims.some((c) => heldThisTurn.has(c))) { if (!heldEarlier.includes(f.lane)) heldEarlier.push(f.lane); continue; }
     // LEARN NAMES NO MOVE UNASKED (OS-10): a fact that names a move the

@@ -65,6 +65,7 @@ export function sharedFactsForLearn(
     out.push({
       lane: 'thought',
       factKind: f.kind,
+      ...(f.seat === 'student' || f.seat === 'opponent' ? { seat: f.seat } : {}),
       computer: f.computer,
       text: f.text,
       fen: f.fen,

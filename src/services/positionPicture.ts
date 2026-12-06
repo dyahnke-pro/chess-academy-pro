@@ -329,6 +329,7 @@ export const PICTURE_ROLE: Record<ComputerName, PictureRole> = {
   pawnBreak: 'resource',
   chainLever: 'resource',
   openCentre: 'resource',
+  kingDefender: 'resource',
   queenHunt: 'threat',
   secondAttacker: 'plan',
   outOfReach: 'asset',

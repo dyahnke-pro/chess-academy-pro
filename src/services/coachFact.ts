@@ -574,6 +574,7 @@ export const COMPUTER_CATALOG = {
   pawnBreak: { file: 'services/pawnBreak.ts', says: 'the pawn break and what it is for: the pawn it strikes (the base of their chain), the file it opens for the rooks, the bishop it frees' },
   chainLever: { file: 'services/chainLever.ts', says: 'their pawn chain, its base and the student\'s pawns that reach it — said one move before the lever, proven by the engine\'s own top move' },
   openCentre: { file: 'services/openCentre.ts', says: 'their pawn offers to open the centre and the student is better developed — said before the capture, proven by the engine\'s own top move' },
+  kingDefender: { file: 'services/kingDefender.ts', says: 'their king stepped in to guard a pawn, and a king is a poor defender — proven by the engine wanting a check' },
   queenHunt: { file: 'services/queenHunt.ts', says: 'a queen hit by a smaller piece with no safe square to run to, or one (and the move that traps it there); or a queen that leaves a square one move would have trapped it on' },
   secondAttacker: { file: 'services/secondAttacker.ts', says: 'a piece joins another against a target: the count of attackers and guards, and what taking there now wins (or the mate it threatens)' },
   outOfReach: { file: 'services/outOfReach.ts', says: 'a piece put where no pawn and no smaller piece can chase it, against the square where it could be chased' },

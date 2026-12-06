@@ -22,6 +22,7 @@
 // decides whether it is his shape.
 
 import type { LearnLane } from './learnTurnDoor';
+import type { FactGroup } from './coachFact';
 
 /** `true`: the lane speaks in Learn. A string: why it is held there. */
 const LEARN_DANYA_SHAPE: Record<LearnLane, true | string> = {
@@ -33,6 +34,7 @@ const LEARN_DANYA_SHAPE: Record<LearnLane, true | string> = {
   prophylaxis: true,
   chainLever: true,
   openCentre: true,
+  kingDefender: true,
   theirPurpose: true,
   theirIntent: true,
   theirMoveCost: true,
@@ -123,9 +125,33 @@ const LEARN_DANYA_SHAPE: Record<LearnLane, true | string> = {
   pawnBreak: 'a description of the move just played',
   oppositeBishops: 'a standing board read',
   planSteps: 'a generic plan line',
-  thought: 'the shared lesson set — Review and the lessons say it',
+  thought: 'the shared lesson set: speaks by the group of its idea (`THOUGHT_GROUP_SPEAKS`), never wholesale',
 };
 
 export function speaksInLearn(lane: LearnLane): boolean {
   return LEARN_DANYA_SHAPE[lane] === true;
+}
+
+/** THE SHARED LESSON SET SPEAKS BY ITS IDEA, NOT AS A LANE (the Danya bench on
+ *  his French game, 2026-12-06: holding the whole `thought` lane threw away his
+ *  structure, breaks, weaknesses and alternatives — built 100%, said 0–33%).
+ *  His kinds speak; a description of the student's own move, its grade and the
+ *  bait it set are held. A `Record`, so a new group is decided here. */
+const THOUGHT_GROUP_SPEAKS: Record<FactGroup, true | string> = {
+  danger: true, name: true, theirSide: true, choices: true, notYet: true, line: true,
+  story: true, structure: true, tactics: true, setup: true, technique: true, concepts: true,
+  move: 'speaks only about their move — a description of the student\'s own move is not his voice',
+  grade: 'the grade speaks through the mistake lane, with its why',
+  verdict: 'a standing verdict, not his voice in play',
+  habit: 'the habit speaks through the mistake lesson, after the loss',
+  bait: 'a description of the student\'s own move',
+};
+
+/** Does this fact speak in Learn? A lane in his shape speaks; the shared
+ *  lesson set speaks by its idea's group, and its `move` group only about
+ *  their move. */
+export function factSpeaksInLearn(f: { lane: LearnLane; group: FactGroup; seat: string }): boolean {
+  if (f.lane !== 'thought') return speaksInLearn(f.lane);
+  if (f.group === 'move') return f.seat === 'opponent';
+  return THOUGHT_GROUP_SPEAKS[f.group] === true;
 }

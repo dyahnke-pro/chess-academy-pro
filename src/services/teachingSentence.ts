@@ -2810,3 +2810,9 @@ export function renderOpenCentre(d: { pawn: string; mine: number; theirs: number
   const king = d.castled ? ', your king is castled, and theirs is still in the middle' : ', and their king is still in the middle';
   return `Their ${d.pawn} pawn offers to open the centre. You have ${countWord(d.mine)} pieces in play to their ${countWord(d.theirs)}${king}. The side that is better developed wants the centre open.`;
 }
+
+/** THE KING AS A DEFENDER (`kingDefender`, David 2026-12-06: "the king is not
+ *  a good defender in these kinds of positions"). */
+export function renderKingDefender(d: { kingSq: string; guarded: string; piece: string }): string {
+  return `Their king came to ${d.kingSq} to guard the ${d.piece} on ${d.guarded}. A king is a poor defender: one check and it has to move.`;
+}

@@ -21,7 +21,7 @@ describe('Learn speaks in his shape (David 2026-12-06)', () => {
 
   it('the door holds the line heard on 2026-12-06 and speaks their idea', () => {
     const d = decideTurn([
-      { lane: 'thought', namesStudentMove: NAMES_NO_MOVE, proof: NO_PROOF.stated, text: 'Your pawn on e4 stakes out the center and grabs space.', fen: FEN, squares: ['e4'] },
+      { lane: 'thought', factKind: 'does', namesStudentMove: NAMES_NO_MOVE, proof: NO_PROOF.stated, text: 'Your pawn on e4 stakes out the center and grabs space.', fen: FEN, squares: ['e4'] },
       { lane: 'theirIntent', namesStudentMove: NAMES_NO_MOVE, proof: NO_PROOF.stated, text: 'What do they want? Their pawn on d5 hits your pawn on e4.', fen: FEN, squares: ['d5', 'e4'] },
     ]);
     expect(d.held).toContain('thought');
@@ -37,5 +37,16 @@ describe('Learn speaks in his shape (David 2026-12-06)', () => {
     ], undefined, undefined, null, null, false, null, null, 'open', null, { now: FEN, studentMove: before });
     expect(d.held).toContain('prophylaxis');
     expect(d.spoke).toContain('theirIntent');
+  });
+
+  it('the shared set speaks by its idea: their move and the structure speak, your own move is held', () => {
+    const d = decideTurn([
+      { lane: 'thought', factKind: 'does', seat: 'opponent', namesStudentMove: NAMES_NO_MOVE, proof: NO_PROOF.stated, text: 'Their pawn on d5 hits your pawn on e4.', fen: FEN, squares: ['d5', 'e4'] },
+    ]);
+    expect(d.spoke).toContain('thought');
+    const own = decideTurn([
+      { lane: 'thought', factKind: 'does', seat: 'student', namesStudentMove: NAMES_NO_MOVE, proof: NO_PROOF.stated, text: 'Your pawn on e4 stakes out the center.', fen: FEN, squares: ['e4'] },
+    ]);
+    expect(own.spoke).not.toContain('thought');
   });
 });

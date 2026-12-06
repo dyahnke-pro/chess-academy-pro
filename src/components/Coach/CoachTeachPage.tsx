@@ -11656,6 +11656,9 @@ export function CoachTeachPage({ mode }: {
                       const firsts = studentBest.topLines.map((l) => l.moves[0]).filter((mv): mv is string => !!mv);
                       const oc = m ? readBoard('openCentre', { fen: probe.fen(), student: playerColor === 'white' ? 'w' : 'b', theirMove: { from: m.from, to: m.to, piece: m.piece }, engineFirstMoves: firsts }) : null;
                       if (oc) queueSpokenHint(probe.fen(), { computer: oc.computer, text: oc.text, lane: 'openCentre', proof: oc.proof, namesStudentMove: false, squares: oc.squares, claims: oc.claims });
+                      // THE KING AS A DEFENDER (`kingDefender`).
+                      const kd = readBoard('kingDefender', { fenBefore: move.fen, fen: probe.fen(), student: playerColor === 'white' ? 'w' : 'b', engineFirstMoves: firsts });
+                      if (kd) queueSpokenHint(probe.fen(), { computer: kd.computer, text: kd.text, lane: 'kingDefender', proof: kd.proof, namesStudentMove: false, squares: kd.squares, claims: kd.claims });
                     }
                     if (phRead && !(moveAdviceHere?.speak && !held) && phRead.heldForm) {
                       // Their target square and your piece only — the stopping

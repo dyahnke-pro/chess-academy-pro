@@ -21,7 +21,7 @@ import { readBoard } from './boardComputers';
 import { laneFacts, decidePhaseWave, type PhaseFixture } from '../test/learnDoorFixtures';
 // The door's mechanics, tested over every lane: which lanes speak in Learn is
 // `learnDanyaShape`'s own table, tested in learnDanyaShape.test.ts.
-vi.mock('./learnDanyaShape', () => ({ speaksInLearn: () => true }));
+vi.mock('./learnDanyaShape', () => ({ speaksInLearn: () => true, factSpeaksInLearn: () => true }));
 
 
 /** After 1.e4 c5 2.d4 cxd4 3.c3 dxc3 4.Nxc3 d6 5.Bc4 Nc6 6.Nf3 g6 7.O-O Bg7 —

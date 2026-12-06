@@ -14,7 +14,7 @@ import { NO_PROOF } from './proof';
 import { decideTurn, type LaneFixture } from '../test/learnDoorFixtures';
 // The door's mechanics, over every lane: which lanes speak in Learn is
 // `learnDanyaShape`'s own table (learnDanyaShape.test.ts).
-vi.mock('./learnDanyaShape', () => ({ speaksInLearn: () => true }));
+vi.mock('./learnDanyaShape', () => ({ speaksInLearn: () => true, factSpeaksInLearn: () => true }));
 
 
 const fens = (moves: readonly string[]): string[] => {

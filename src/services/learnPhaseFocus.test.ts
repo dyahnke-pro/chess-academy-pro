@@ -5,7 +5,7 @@ import { LANE_PHASE, laneOutOfPhase, LEARN_MOMENT_LOCK } from './learnTurnDoor';
 import { decideTurn } from '../test/learnDoorFixtures';
 // The door's mechanics, over every lane: which lanes speak in Learn is
 // `learnDanyaShape`'s own table (learnDanyaShape.test.ts).
-vi.mock('./learnDanyaShape', () => ({ speaksInLearn: () => true }));
+vi.mock('./learnDanyaShape', () => ({ speaksInLearn: () => true, factSpeaksInLearn: () => true }));
 
 
 // David's Smith-Morra, after 34.Kf3 (2026-10-19): a knight-and-rook ending.

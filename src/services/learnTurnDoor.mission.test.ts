@@ -15,7 +15,7 @@ import { NAMES_NO_MOVE } from './studentMoveNaming';
 import { laneFacts, decidePhaseWave, type LaneFixture } from '../test/learnDoorFixtures';
 // The door's mechanics, tested over every lane: which lanes speak in Learn is
 // `learnDanyaShape`'s own table, tested in learnDanyaShape.test.ts.
-vi.mock('./learnDanyaShape', () => ({ speaksInLearn: () => true }));
+vi.mock('./learnDanyaShape', () => ({ speaksInLearn: () => true, factSpeaksInLearn: () => true }));
 
 
 const FEN = 'r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3';
