@@ -115,6 +115,15 @@ async function writePrefs(next: ReviewReminderPrefs): Promise<void> {
   store.setActiveProfile({ ...now, preferences: { ...now.preferences, reviewReminders: next } });
 }
 
+/** Reminders can run: native, AND the installed app was built with the
+ *  notifications plugin. The reminder code reaches phones by over-the-air
+ *  update before the App Store binary carrying the plugin does, and calling
+ *  it there throws "\"LocalNotifications\" plugin is not implemented on ios"
+ *  (PostHog, 2026-12-06: four unhandled rejections on two phones). */
+export function remindersAvailable(): boolean {
+  return Capacitor.isNativePlatform() && Capacitor.isPluginAvailable('LocalNotifications');
+}
+
 async function permissionGranted(): Promise<boolean> {
   try {
     return (await LocalNotifications.checkPermissions()).display === 'granted';
@@ -125,7 +134,7 @@ async function permissionGranted(): Promise<boolean> {
 
 /** Re-plan the one reminder. Safe to call often; a no-op off native. */
 export async function syncReviewReminder(now = Date.now()): Promise<void> {
-  if (!Capacitor.isNativePlatform()) return;
+  if (!remindersAvailable()) return;
   const settled = settleLastReminder(readPrefs(), now);
   try {
     await LocalNotifications.cancel({ notifications: [{ id: REMINDER_ID }] });
@@ -165,7 +174,7 @@ export async function markReviewEngaged(now = Date.now()): Promise<void> {
 /** The student's answer to the reminder card. Yes asks iOS for permission. */
 export async function answerReminderPrompt(yes: boolean): Promise<boolean> {
   let granted = false;
-  if (yes && Capacitor.isNativePlatform()) {
+  if (yes && remindersAvailable()) {
     try {
       granted = (await LocalNotifications.requestPermissions()).display === 'granted';
     } catch {
@@ -181,7 +190,7 @@ export async function answerReminderPrompt(yes: boolean): Promise<boolean> {
 /** Should the reminder card show? Native, never answered, and something is
  *  already in review (the card follows the first Learn that adds positions). */
 export async function shouldOfferReminders(): Promise<boolean> {
-  if (!Capacitor.isNativePlatform()) return false;
+  if (!remindersAvailable()) return false;
   if (readPrefs().prompted) return false;
   return (await db.srsOpeningCards.count()) > 0;
 }
@@ -202,14 +211,14 @@ export async function setRemindersEnabled(enabled: boolean, hour?: number | null
 let listening = false;
 /** Boot: listen for a tap (opens the review) and plan the next reminder. */
 export function startReviewReminders(): void {
-  if (!Capacitor.isNativePlatform() || listening) return;
+  if (!remindersAvailable() || listening) return;
   listening = true;
-  void LocalNotifications.addListener('localNotificationActionPerformed', (action) => {
+  LocalNotifications.addListener('localNotificationActionPerformed', (action) => {
     if (action.notification.id !== REMINDER_ID) return;
     captureEvent('review_reminder_opened', {});
     void markReviewEngaged();
     coachNavigate('/openings/srs');
-  });
+  }).catch(() => { /* no listener without the plugin — reminders stay off */ });
   // Leaving the app is when the count is freshest — plan from it.
   void CapApp.addListener('appStateChange', ({ isActive }) => {
     if (!isActive) void syncReviewReminder();

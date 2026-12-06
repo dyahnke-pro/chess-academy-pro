@@ -5,8 +5,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { useAppStore } from '../../stores/appStore';
-import { Capacitor } from '@capacitor/core';
-import { NO_REMINDERS, STOP_AFTER, setRemindersEnabled } from '../../services/reviewReminders';
+import { NO_REMINDERS, STOP_AFTER, remindersAvailable, setRemindersEnabled } from '../../services/reviewReminders';
 import { db } from '../../db/schema';
 import { exportUserData } from '../../services/dbService';
 import { resolveDeviceIdentity, setInternalDevice } from '../../services/deviceIdentity';
@@ -909,7 +908,7 @@ function CoachTab({ profile, setProfile }: TabProps): JSX.Element {
 // ─── Review Reminders (WO-COURSE-01 F) ───────────────────────────────────────
 
 function ReviewRemindersSection({ profile, setProfile }: TabProps): JSX.Element | null {
-  if (!Capacitor.isNativePlatform()) return null;
+  if (!remindersAvailable()) return null;
   const prefs = profile.preferences.reviewReminders ?? NO_REMINDERS;
   const refresh = (): void => {
     const p = useAppStore.getState().activeProfile;
