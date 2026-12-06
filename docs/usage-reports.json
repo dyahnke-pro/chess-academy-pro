@@ -1,7 +1,7 @@
 {
   "_rule": "CLAUDE.md § USAGE REPORTS ARE A CLEAN SLATE. Report ONLY events with timestamp >= watermark. After reporting, append the window to history and move the watermark to the report time. Old windows are reported only when David asks.",
   "exclude": "Every device_id in the Vercel env OWNER_DEVICE_IDS is David, never a user. Exclude them from every count (web and native) before any other filter.",
-  "watermark": "2026-11-22T02:05:12Z",
+  "watermark": "2026-12-06T22:35:39Z",
   "history": [
     {
       "window": [
@@ -68,6 +68,27 @@
       "feedback": 0,
       "last_real_event": "2026-11-20T23:53Z",
       "headline": "10 real users (Zurich, Dubai, Oswego, Bangkok, Itzehoe, Italy, Baghdad, Miami, Dusseldorf, Palm Desert); only 3 used it on more than one day (Zurich 3 days, Dubai 2, Oswego 2); no paywall, no purchases; nobody since Nov 20"
+    },
+    {
+      "window": [
+        "2026-11-22T02:05:12Z",
+        "2026-12-06T22:35:39Z"
+      ],
+      "label": "Nov 22 - Dec 6",
+      "grade": "C",
+      "real_users_native": 20,
+      "real_users_iphone": 16,
+      "mac_running_ios_app": 4,
+      "new_users": 12,
+      "returning_users": 8,
+      "multi_day_users_iphone": 7,
+      "purchases": 4,
+      "revenue_usd": 3.96,
+      "paywall_hits": 1,
+      "checkout_started": 1,
+      "feedback": 0,
+      "last_real_event": "2026-12-06T15:47Z",
+      "headline": "First sales: one Miami iPhone user (here since Sept 27) bought four openings at $0.99 on Dec 5 night (Naroditsky Alapin, Gotham Anti-Sicilian, Petrov, Philidor). Tirana opened the $89.99 annual checkout and cancelled in 5s. 20 real devices, 12 new; Learn with Coach (17) and Openings (12) most used; coach chat and game review only 3 users each."
     }
   ]
 }
