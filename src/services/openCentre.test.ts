@@ -18,6 +18,16 @@ describe('openCentre — the better-developed side wants the centre open (6si_sc
     expect(r?.text).toMatch(/Their f6 pawn offers to open the centre/);
     expect(r?.text).toMatch(/two pieces in play to their one/);
     expect(r?.text).not.toMatch(/exf6|takes/);
+    // He says it is maybe not the best (David 2026-12-06): said, and the
+    // engine's best waits behind the line button.
+    expect(r?.text).toMatch(/isn't the engine's first choice, but you stay winning/);
+    expect(r?.bestLine?.[0]).toBe('Nbd2');
+  });
+  it("the engine's own pick: no note, no line", () => {
+    const { fen, last } = board(G);
+    const r = openCentre(fen, 'w', last, { uci: 'e5f6', studentCp: 320 }, { uci: 'e5f6', studentCp: 320 });
+    expect(r?.text).not.toMatch(/first choice/);
+    expect(r?.bestLine).toBeNull();
   });
   it('silent past the margin', () => {
     const { fen, last } = board(G);

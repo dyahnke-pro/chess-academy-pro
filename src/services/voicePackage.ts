@@ -168,6 +168,11 @@ export interface VoiceFact {
 export interface SpokenLine {
   fen: string;
   sans: readonly string[];
+  /** The line waits for the student's ask (the Show-the-line button): never
+   *  drawn while the sentence is said, so Learn hands over no move unasked
+   *  (David 2026-12-06: the engine's best line, "with a show the line
+   *  button"). Walked with each move's why when tapped. */
+  onAsk?: boolean;
 }
 
 /** Every square the package is allowed to draw — the squares of the facts that
@@ -762,6 +767,7 @@ export function keptLines(pkg: { kept: readonly VoiceFact[] }, student: 'w' | 'b
   const out: DrawnLine[] = [];
   for (const f of pkg.kept) {
     for (const line of f.lines ?? []) {
+      if (line.onAsk) continue;
       let board: Chess;
       try { board = new Chess(line.fen); } catch { continue; }
       const arrows: LineArrow[] = [];

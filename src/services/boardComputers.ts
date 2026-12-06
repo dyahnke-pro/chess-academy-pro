@@ -1933,7 +1933,7 @@ export const BOARD_COMPUTERS = {
       const r = openCentre(fen, student, theirMove, best, capture);
       if (!r) return null;
       return fact({ key: r.key, claims: [r.key], text: r.text, proof: r.proof ?? NO_PROOF.description, squares: r.squares, stakes: null,
-        seat: 'student', namesStudentMove: false, thread: LOCAL_THREAD, fen });
+        seat: 'student', namesStudentMove: false, thread: LOCAL_THREAD, fen, ...(r.bestLine && r.bestLine.length ? { lines: [{ fen, sans: r.bestLine, onAsk: true }] } : {}) });
     }),
     computer: 'openCentre',
     kind: 'pawn-break',

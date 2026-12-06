@@ -2806,9 +2806,14 @@ export function renderChainLever(d: { chain: readonly string[]; base: string; le
 /** THE CENTRE OPENS FOR THE BETTER-DEVELOPED SIDE (`openCentre`, David
  *  2026-12-06, the Nimzowitsch French: "who benefits in the event that the
  *  centre opens up? the side that's better developed"). */
-export function renderOpenCentre(d: { pawn: string; mine: number; theirs: number; castled: boolean }): string {
+export function renderOpenCentre(d: { pawn: string; mine: number; theirs: number; castled: boolean; notTop: 'winning' | 'better' | 'level' | null }): string {
   const king = d.castled ? ', your king is castled, and theirs is still in the middle' : ', and their king is still in the middle';
-  return `Their ${d.pawn} pawn offers to open the centre. You have ${countWord(d.mine)} pieces in play to their ${countWord(d.theirs)}${king}. The side that is better developed wants the centre open.`;
+  // HE SAYS WHEN IT IS NOT THE BEST (David 2026-12-06: "he does say its maybe
+  // not the best move. we need to say that too"): the principle, then the
+  // honest note — the engine's best waits behind the line button.
+  const stand = d.notTop === 'winning' ? 'you stay winning' : d.notTop === 'better' ? 'you keep the better game' : 'it stays level';
+  const honest = d.notTop ? ` It isn't the engine's first choice, but ${stand}.` : '';
+  return `Their ${d.pawn} pawn offers to open the centre. You have ${countWord(d.mine)} pieces in play to their ${countWord(d.theirs)}${king}. The side that is better developed wants the centre open.${honest}`;
 }
 
 /** THE KING AS A DEFENDER (`kingDefender`, David 2026-12-06: "the king is not

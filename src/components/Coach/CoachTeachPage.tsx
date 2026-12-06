@@ -328,6 +328,7 @@ import type { ResolvedStep } from '../../coach/requestSteps';
 import type { ChatMessage as ChatMessageType, ChatChoice, BoardArrow, BoardHighlight, WalkableLine } from '../../types';
 import { stockfishEngine } from '../../services/stockfishEngine';
 import { openCentreCapture } from '../../services/openCentre';
+import { plyFactsForMove } from '../../services/pvPlayback';
 import { seatCp } from '../../services/winChance';
 import { computePositionFacts, clauseClaims, conceptInstanceKey, convertKey } from '../../services/positionFacts';
 import { gradePlayedMove, learnGradeLine, liveMovePrice, priceLabel, studentMovePrice, uciOfSan, type MovePrice, type PriceSearch } from '../../services/playedMoveGrade';
@@ -1746,12 +1747,17 @@ export function CoachTeachPage({ mode }: {
   /** THE LAST LINE THE COACH SAID goes into the one walker's "line just
    *  stated" slot (David 2026-11-08: "lines get multiple arrows and a play out
    *  line button"): any kept fact's own line, not only a proof's. */
-  const noteSpokenLines = useCallback((kept: readonly { lines?: readonly { fen: string; sans: readonly string[] }[]; text: string }[]): void => {
+  const noteSpokenLines = useCallback((kept: readonly { lines?: readonly { fen: string; sans: readonly string[]; onAsk?: boolean }[]; text: string }[]): void => {
     for (const f of kept) {
       if (f.text.includes(THINK_MARK)) continue;
       const line = f.lines?.find((l) => l.sans.length >= 2);
       const walkable = line ? walkableLine(line.fen, line.sans, line.sans[0]) : null;
-      if (walkable) stateLines([walkable]);
+      // A line that waited for the ask is walked WITH each move's why (the
+      // engine's best line behind Show the line, David 2026-12-06).
+      if (walkable && line?.onAsk) {
+        const me: 'w' | 'b' = playerColorRef.current === 'white' ? 'w' : 'b';
+        stateLines([{ ...walkable, plies: walkable.plies.map((p) => ({ ...p, why: plyFactsForMove(p.fenBefore, p.san, undefined, p.fenBefore.split(' ')[1] === me) })) }]);
+      } else if (walkable) stateLines([walkable]);
     }
   }, [stateLines]);
   /** Each kept fact's own lines on the board, its moves in order, with the
@@ -11664,15 +11670,15 @@ export function CoachTeachPage({ mode }: {
                       const ocSide: 'w' | 'b' = playerColor === 'white' ? 'w' : 'b';
                       const ocMove = m ? { from: m.from, to: m.to, piece: m.piece } : null;
                       const ocUci = openCentreCapture(probe.fen(), ocSide, ocMove);
-                      const ocScored = studentBest.topLines.filter((l) => l.moves[0] && l.mate == null).map((l) => ({ uci: l.moves[0], studentCp: seatCp({ evaluation: l.evaluation, mate: null }, ocSide) }));
+                      const ocScored = studentBest.topLines.filter((l) => l.moves[0] && l.mate == null).map((l) => ({ uci: l.moves[0], studentCp: seatCp({ evaluation: l.evaluation, mate: null }, ocSide), line: l.moves }));
                       let ocCapture = ocUci ? ocScored.find((x) => x.uci === ocUci) ?? null : null;
                       if (ocUci && !ocCapture) {
                         const r = await stockfishEngine.analyzeBounded(probe.fen(), 12, { searchmoves: ocUci }, 900).catch(() => null);
                         const l = r?.topLines?.[0];
-                        if (l && l.mate == null && l.moves[0] === ocUci) ocCapture = { uci: ocUci, studentCp: seatCp({ evaluation: l.evaluation, mate: null }, ocSide) };
+                        if (l && l.mate == null && l.moves[0] === ocUci) ocCapture = { uci: ocUci, studentCp: seatCp({ evaluation: l.evaluation, mate: null }, ocSide), line: l.moves };
                       }
                       const oc = ocUci ? readBoard('openCentre', { fen: probe.fen(), student: ocSide, theirMove: ocMove, best: ocScored[0] ?? null, capture: ocCapture }) : null;
-                      if (oc) queueSpokenHint(probe.fen(), { computer: oc.computer, text: oc.text, lane: 'openCentre', proof: oc.proof, namesStudentMove: false, squares: oc.squares, claims: oc.claims });
+                      if (oc) queueSpokenHint(probe.fen(), { computer: oc.computer, text: oc.text, lane: 'openCentre', proof: oc.proof, namesStudentMove: false, squares: oc.squares, claims: oc.claims, lines: oc.lines });
                       // THE KING AS A DEFENDER (`kingDefender`).
                       const kd = readBoard('kingDefender', { fenBefore: move.fen, fen: probe.fen(), student: playerColor === 'white' ? 'w' : 'b', engineFirstMoves: firsts });
                       if (kd) queueSpokenHint(probe.fen(), { computer: kd.computer, text: kd.text, lane: 'kingDefender', proof: kd.proof, namesStudentMove: false, squares: kd.squares, claims: kd.claims });

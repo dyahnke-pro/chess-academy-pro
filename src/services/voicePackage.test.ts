@@ -645,3 +645,14 @@ describe('nameOnce — the full name once (human voice rule 3)', () => {
     expect(nameOnce('Their bishop on c5 is loose. The bishop on e7 is not.')).toBe('Their bishop on c5 is loose. The bishop on e7 is not.');
   });
 });
+
+describe('a line that waits for the ask is never drawn (2026-12-06)', () => {
+  it('keptLines skips onAsk lines', async () => {
+    const { keptLines } = await import('./voicePackage');
+    const fen = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
+    const f = { text: 'x', lines: [{ fen, sans: ['e4', 'e5'], onAsk: true }, { fen, sans: ['d4'] }] } as unknown as import('./voicePackage').VoiceFact;
+    const out = keptLines({ kept: [f] }, 'w');
+    expect(out).toHaveLength(1);
+    expect(out[0].arrows[0].san).toBe('d4');
+  });
+});

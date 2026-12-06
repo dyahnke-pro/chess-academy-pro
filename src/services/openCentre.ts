@@ -24,13 +24,16 @@ export interface OpenCentre {
   text: string;
   /** Their pawn that came, the student's pawn in contact with it. */
   squares: string[];
+  /** The engine's best line, SAN from `fen`, when the capture is not its first
+   *  choice — walked on the student's ask, never drawn unasked. */
+  bestLine: string[] | null;
   proof: Proof | null;
 }
 
 const CENTRE_FILES = new Set(['c', 'd', 'e', 'f']);
 
 /** A move the engine read on this board, scored from the STUDENT's seat (cp). */
-export interface ScoredFirst { uci: string; studentCp: number }
+export interface ScoredFirst { uci: string; studentCp: number; /** The engine's line from `fen`, UCI, when known. */ line?: readonly string[] }
 
 /** THE MARGIN (David 2026-12-06: "agreed. do it"): the capture is taught when it
  *  stays within a pawn of the engine's best and keeps the student in the same
@@ -70,7 +73,18 @@ export function openCentre(fen: string, student: Color, theirMove: { from: strin
   const theirs = developmentScore(pieces, them);
   const theirKing = pieces.find((p) => p.type === 'k' && p.color === them)?.square ?? '';
   const myKing = pieces.find((p) => p.type === 'k' && p.color === student)?.square ?? '';
-  const text = renderOpenCentre({ pawn: theirMove.to, mine, theirs, castled: myKing[0] !== 'e' });
+  const notTop = best.uci !== uci ? statusBand(capture.studentCp) : null;
+  const text = renderOpenCentre({ pawn: theirMove.to, mine, theirs, castled: myKing[0] !== 'e', notTop: notTop === 'winning' || notTop === 'better' || notTop === 'level' ? notTop : null });
   const squares = [theirMove.to, uci.slice(0, 2), theirKing];
-  return { key: `open-centre:${theirMove.to}`, text, squares, proof: squaresProof(text, squares) };
+  return { key: `open-centre:${theirMove.to}`, text, squares, proof: squaresProof(text, squares), bestLine: notTop ? sanLine(fen, best.line ?? [best.uci]) : null };
+}
+
+/** A UCI line as SAN from `fen`, stopping at the first move that does not play. */
+function sanLine(fen: string, uci: readonly string[]): string[] {
+  const c = new Chess(fen);
+  const out: string[] = [];
+  for (const u of uci) {
+    try { const m = c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u.length > 4 ? u[4] : undefined }); if (!m) break; out.push(m.san); } catch { break; }
+  }
+  return out;
 }
