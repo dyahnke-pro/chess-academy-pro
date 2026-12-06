@@ -72,6 +72,17 @@ shape change (intended). Fix all before `main`.
 - **Transcripts are REFERENCE ONLY.** Never quoted, never shipped, never
   committed (CLAUDE.md plagiarism guard). Ideas are written in our words.
 
+### A second source: Nimzowitsch, *My System* (1930)
+
+David uploaded the scan 2026-12-06 ("this might also help"). Public domain in
+the US (1930 + 95 years). OCR'd to `data/sources/nimzowitsch/page-<n>.txt`
+(gitignored; `/tmp/ocr.sh` re-runs it from the upload). REFERENCE ONLY: it
+defines what a computer checks — the pawn chain attacked at its base, the
+blockade, prophylaxis, overprotection, open files and the seventh rank, the
+elastic centre — never a line the coach speaks. The first game is his own
+opening (the Nimzowitsch French), and Danya's point 6 (take the base of the
+chain first) is his chain rule.
+
 ## 3. Play vs Review (the split)
 
 `node scripts/bench/play-review-split.mjs /tmp/bank/data/video-narration` →
