@@ -176,6 +176,11 @@ export function planThreadTurn(
      *  or null when the surface has none. "Take their pawn first" is said only
      *  when it is the move the engine plays. */
     studentBestUci: string | null;
+    /** REQUIRED: Learn says the plan as its goal alone — "now it's to win
+     *  their weak pawn on e6" — the way he names a plan mid-game (David
+     *  2026-12-06, WO-DANYA-SHAPE game 1: the how, the count and the "why
+     *  in that order" ran 80 words a turn). Review, the deep dive, says it all. */
+    goalOnly: boolean;
   },
 ): PlanThreadLine[] {
   const out: PlanThreadLine[] = [];
@@ -243,23 +248,23 @@ export function planThreadTurn(
   if (t.lastStatedPly !== null && args.ply - t.lastStatedPly < PLAN_THREAD_HOLD_PLIES) return out;   // a wobble
   // The how-to is taught once a game per plan; a plan restated names its goal.
   const fullBody = top.text.replace(/^the plan from here is to /i, '');
-  const body = t.howSaid.has(top.id) ? fullBody.split(/\. Here's how: /)[0] : fullBody;
+  const body = t.howSaid.has(top.id) || args.goalOnly ? fullBody.split(/\. Here's how: /)[0] : fullBody;
   const said = t.wasStopped
     ? `The new plan is to ${body}.`
     : t.stated || t.lastStatedPly !== null
       ? planChangeSentence(body, 'infinitive')
-      : `${cap(top.text)}.`;
+      : args.goalOnly ? `${cap(top.text.split(/\. Here's how: /)[0])}.` : `${cap(top.text)}.`;
   // HOW IT WAS FOUND, the first time a plan is stated: the three questions,
   // a pause to think, then the answers and the plan they lead to.
   // The method leads only where its answers ARE the plan: a passed pawn or an
   // extra piece to convert outranks all three questions, and saying the
   // questions before an unrelated plan is what made them not line up.
   const methodOwns = top.kind !== 'passer' && top.kind !== 'convert';
-  const read = !t.methodSaid && methodOwns ? methodRead(args.fenAfter, args.student, args.holdPlayable, args.studentBestUci) : null;
+  const read = !t.methodSaid && methodOwns && !args.goalOnly ? methodRead(args.fenAfter, args.student, args.holdPlayable, args.studentBestUci) : null;
   const mp = read ? methodPlanSentence(read, args.fenAfter) : null;
   // WHY THIS ONE — the reason it outranks the next plan on the board. Asked as
   // a question when no method question already opened the line (one pause).
-  const why = whyThisPlan(plans);
+  const why = args.goalOnly ? null : whyThisPlan(plans);
   const alt = plans.find((p) => p.kind !== top.kind);
   const whyText = why
     ? read
@@ -276,7 +281,7 @@ export function planThreadTurn(
   if (read && mp) t.methodSaid = true;
   // The how-to is marked said only when it WAS said: the method's own plan
   // carries the steps instead, so the plan's how waits for its next statement.
-  else t.howSaid.add(top.id);
+  else if (!args.goalOnly) t.howSaid.add(top.id);
   const squares = read && mp ? mp.squares : top.squares;
   const aim = planAimKey(top.kind, top.squares[0] ?? top.file ?? null);
   out.push({ kind: PLAN_STATED_KIND[top.kind], text, squares, claim: `plan:student:struct:${top.id}:${args.ply}`, seat: 'student', proof: NO_PROOF.description, ...(aim ? { aim } : {}), ...(read && mp?.arrows.length ? { arrows: mp.arrows } : {}) });

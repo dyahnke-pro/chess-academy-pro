@@ -147,11 +147,20 @@ const THOUGHT_GROUP_SPEAKS: Record<FactGroup, true | string> = {
   bait: 'a description of the student\'s own move',
 };
 
+/** COMPUTERS OF THE SHARED SET THAT ARE A STANDING READ, NOT HIS IDEA (game 1
+ *  walk, 2026-12-06): the ledger — "You can get at two of their weak spots.
+ *  The worst is…", "On your side of the ledger: the rook on a1…" — said on
+ *  moves 8, 9, 13, 15 and 19. He names ONE target when it matters (the
+ *  target computer still speaks: "the target is now the pawn on c4"); he never
+ *  reads the inventory aloud mid-game. Review and chat still say it. */
+const STANDING_READS: ReadonlySet<string> = new Set(['pictureLedger']);
+
 /** Does this fact speak in Learn? A lane in his shape speaks; the shared
  *  lesson set speaks by its idea's group, and its `move` group only about
  *  their move. */
-export function factSpeaksInLearn(f: { lane: LearnLane; group: FactGroup; seat: string }): boolean {
+export function factSpeaksInLearn(f: { lane: LearnLane; group: FactGroup; seat: string; computer?: string }): boolean {
   if (f.lane !== 'thought') return speaksInLearn(f.lane);
+  if (f.computer && STANDING_READS.has(f.computer)) return false;
   if (f.group === 'move') return f.seat === 'opponent';
   return THOUGHT_GROUP_SPEAKS[f.group] === true;
 }

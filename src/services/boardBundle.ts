@@ -18,6 +18,7 @@ import { Chess, type Color } from 'chess.js';
 import { readBoardAll, type BoardContexts, type ComputerId } from './boardComputers';
 import type { CoachFact } from './coachFact';
 import type { EngineLine } from './engineLineRead';
+import { openCentreCapture } from './openCentre';
 import type { AnalysisLine } from '../types';
 import { afterCapture, NO_PREV_CAPTURE, type PrevCaptureContext } from './captureRun';
 import type { MoveWords } from './thoughtReads';
@@ -275,7 +276,7 @@ export const BUNDLE_ADAPTERS: { [K in ComputerId]: Adapter<K> } = {
   pinBreakTheirs: { needs: ["pinned: the pinned piece the caller's own pin read found"] },
   prophylaxis: (b) => ({ fen: b.fen, engineFirstMoves: b.lines.map((l) => l.moves[0]).filter((m): m is string => !!m) }),
   chainLever: (b) => ({ fen: b.fen, student: b.student, engineFirstMoves: b.lines.map((l) => l.moves[0]).filter((m): m is string => !!m) }),
-  openCentre: (b) => { const MOVE = theirMove(b); let tm: { from: string; to: string; piece: string } | null = null; if (MOVE) { try { const m = new Chess(MOVE.fenBefore).move(MOVE.san); tm = { from: m.from, to: m.to, piece: m.piece }; } catch { tm = null; } } return { fen: b.fen, student: b.student, theirMove: tm, engineFirstMoves: b.lines.map((l) => l.moves[0]).filter((m): m is string => !!m) }; },
+  openCentre: (b) => { const MOVE = theirMove(b); let tm: { from: string; to: string; piece: string } | null = null; if (MOVE) { try { const m = new Chess(MOVE.fenBefore).move(MOVE.san); tm = { from: m.from, to: m.to, piece: m.piece }; } catch { tm = null; } } const scored = b.lines.filter((l) => l.moves[0] && l.mate == null && l.cp != null).map((l) => ({ uci: l.moves[0], studentCp: lineScoreFor({ evaluation: l.cp ?? 0, mate: null }, b.student) })); const uci = openCentreCapture(b.fen, b.student, tm); return { fen: b.fen, student: b.student, theirMove: tm, best: scored[0] ?? null, capture: scored.find((x) => x.uci === uci) ?? null }; },
   kingDefender: (b) => { const MOVE = theirMove(b); return MOVE ? { fenBefore: MOVE.fenBefore, fen: b.fen, student: b.student, engineFirstMoves: b.lines.map((l) => l.moves[0]).filter((m): m is string => !!m) } : null; },
   prophylaxisMissed: (b) => { const MOVE = theirMove(b); const s = earlierOf(b); return MOVE && s ? { prevFen: s.fenBefore, studentSan: s.san, fenBefore: MOVE.fenBefore, san: MOVE.san, student: b.student } : null; },
   enablingMove: (b) => ({ fen: b.fen, pv: b.lines[0]?.moves ?? [] }),
@@ -321,7 +322,7 @@ export const BUNDLE_ADAPTERS: { [K in ComputerId]: Adapter<K> } = {
   priorityFirst: (b) => { const best = b.lines[0]?.moves[0]; return best && toMove(b.fen) === b.student ? { fen: b.fen, student: b.student, bestUci: best } : null; },
   threatCost: { needs: ["line, squares: the threat warning another computer just said"] },
   threatAnswer: { needs: ["squares, shape: the threat just named by another computer"] },
-  planThread: (b) => { const MOVE = theirMove(b); const s = earlierOf(b); return MOVE && s !== undefined ? { thread: emptyPlanThread(), ply: plyOf(b), fenBefore: MOVE.fenBefore, fenAfter: b.fen, student: b.student, studentPovCp: studentCp(b), studentMove: asMove(s), holdPlayable: false, studentBestUci: b.lines[0]?.moves[0] ?? null } : null; },
+  planThread: (b) => { const MOVE = theirMove(b); const s = earlierOf(b); return MOVE && s !== undefined ? { thread: emptyPlanThread(), ply: plyOf(b), fenBefore: MOVE.fenBefore, fenAfter: b.fen, student: b.student, studentPovCp: studentCp(b), studentMove: asMove(s), holdPlayable: false, goalOnly: false, studentBestUci: b.lines[0]?.moves[0] ?? null } : null; },
   structureMove: (b) => { const m = studentMove(b); return m ? { fenBefore: m.fenBefore, san: m.san, student: b.student, cpLoss: m.loss, bestSan: priorBest(b), bestUci: b.priorLines?.[0]?.moves ?? [], reply: replySan(b), namesBetterMove: true, namesStudentMoves: true } : null; },
   structureTheirMove: (b) => { const MOVE = moveOf(b); return MOVE ? { fenBefore: MOVE.fenBefore, san: MOVE.san, student: b.student } : null; },
   statusBand: (b) => { const now = studentCp(b); const prev = seatCp(b.priorLines?.[0], b.student); return now !== null && prev !== null ? { fen: b.fen, student: b.student, studentCp: now, prevStudentCp: prev } : null; },

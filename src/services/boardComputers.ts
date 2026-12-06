@@ -34,7 +34,7 @@ import { criticalityThresholds } from './criticalityScan';
 import { sayMoveClause } from './spokenMove';
 import { tempoCount } from './tempoCount';
 import { chainLever } from './chainLever';
-import { openCentre } from './openCentre';
+import { openCentre, type ScoredFirst } from './openCentre';
 import { kingDefender } from './kingDefender';
 import { readPosition } from './positionalRead';
 import { detectKingExposure, kingExposureClause } from './kingSafety';
@@ -512,7 +512,7 @@ export interface BoardContexts {
   prophylaxis: { fen: string; engineFirstMoves: readonly string[] };
   chainLever: { fen: string; student: Color; engineFirstMoves: readonly string[] };
   kingDefender: { fenBefore: string; fen: string; student: Color; engineFirstMoves: readonly string[] };
-  openCentre: { fen: string; student: Color; theirMove: { from: string; to: string; piece: string } | null; engineFirstMoves: readonly string[] };
+  openCentre: { fen: string; student: Color; theirMove: { from: string; to: string; piece: string } | null; best: ScoredFirst | null; capture: ScoredFirst | null };
   /** Their move is the pin or kick a quiet move of the student's would have
    *  stopped: `prevFen` the board before the student's last move, `studentSan`
    *  that move, `fenBefore`/`san` their move now. */
@@ -650,7 +650,7 @@ export interface BoardContexts {
   threatAnswer: { fen: string; squares: readonly string[]; shape: 'line' | 'hit'; bestUci: string | null; whiteCp: number | null; student: Color; ply: number; namesMove: boolean };
   /** The student's plan, carried across moves: its stop proven off their
    *  move, then the next plan (mutates the thread held in the surface's memory). */
-  planThread: { thread: PlanThread; ply: number; fenBefore: string; fenAfter: string; student: Color; studentPovCp?: number | null; studentMove?: { fenBefore: string; san: string } | null; holdPlayable: boolean; studentBestUci: string | null };
+  planThread: { thread: PlanThread; ply: number; fenBefore: string; fenAfter: string; student: Color; studentPovCp?: number | null; studentMove?: { fenBefore: string; san: string } | null; holdPlayable: boolean; studentBestUci: string | null; goalOnly: boolean };
   /** The line tactics (tacticGeometry): interference, clearance, decoy and
    *  deflection, the discovery audit, their in-between move, the fork that
    *  serves a plan, the kick that fails, the counterfactual fork, the pawn
@@ -1928,9 +1928,9 @@ export const BOARD_COMPUTERS = {
   openCentre: {
     // Their pawn offers to open the centre and the student is better
     // developed (David 2026-12-06, 6si_sctYAS0 12…f6): the facts that lead to
-    // the capture, proven by the engine's own top move; never the capture.
-    read: ({ fen, student, theirMove, engineFirstMoves }, fact) => safe(() => {
-      const r = openCentre(fen, student, theirMove, engineFirstMoves);
+    // the capture, within a pawn of the engine's best; never the capture.
+    read: ({ fen, student, theirMove, best, capture }, fact) => safe(() => {
+      const r = openCentre(fen, student, theirMove, best, capture);
       if (!r) return null;
       return fact({ key: r.key, claims: [r.key], text: r.text, proof: r.proof ?? NO_PROOF.description, squares: r.squares, stakes: null,
         seat: 'student', namesStudentMove: false, thread: LOCAL_THREAD, fen });

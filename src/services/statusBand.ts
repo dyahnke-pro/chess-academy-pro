@@ -4,9 +4,9 @@
 import { evalBand } from './evalBand';
 
 /** STATUS bands from the student's POV (cp). The general's opening read. */
-type StatusBand = 'lost' | 'worse' | 'level' | 'better' | 'winning';
+export type StatusBand = 'lost' | 'worse' | 'level' | 'better' | 'winning';
 const STATUS_RANK: Record<StatusBand, number> = { lost: 0, worse: 1, level: 2, better: 3, winning: 4 };
-function statusBand(studentCp: number): StatusBand {
+export function statusBand(studentCp: number): StatusBand {
   // The one ladder (evalBand, census 2026-10-10) — this kept 90/300.
   const band = evalBand(studentCp);
   if (band === 'level') return 'level';

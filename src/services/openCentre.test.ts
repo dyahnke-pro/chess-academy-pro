@@ -10,19 +10,29 @@ const board = (sans: string): { fen: string; last: { from: string; to: string; p
 };
 
 describe('openCentre — the better-developed side wants the centre open (6si_sctYAS0, 12…f6)', () => {
-  it('after 12…f6, with the engine wanting exf6: said, and the capture is not named', () => {
+  // The real reads (Stockfish 18, depth 16): Nbd2 +4.05, exf6 +3.09.
+  const best = { uci: 'b1d2', studentCp: 405 };
+  it('his exf6, a pawn below the best and still winning: said, the capture not named', () => {
     const { fen, last } = board(G);
-    const r = openCentre(fen, 'w', last, ['e5f6', 'd4d5']);
+    const r = openCentre(fen, 'w', last, best, { uci: 'e5f6', studentCp: 309 });
     expect(r?.text).toMatch(/Their f6 pawn offers to open the centre/);
     expect(r?.text).toMatch(/two pieces in play to their one/);
     expect(r?.text).not.toMatch(/exf6|takes/);
   });
-  it('silent when the engine does not want the capture', () => {
+  it('silent past the margin', () => {
     const { fen, last } = board(G);
-    expect(openCentre(fen, 'w', last, ['b1d2'])).toBeNull();
+    expect(openCentre(fen, 'w', last, best, { uci: 'e5f6', studentCp: 280 })).toBeNull();
+  });
+  it('silent when the capture changes the standing (better to level)', () => {
+    const { fen, last } = board(G);
+    expect(openCentre(fen, 'w', last, { uci: 'b1d2', studentCp: 90 }, { uci: 'e5f6', studentCp: 10 })).toBeNull();
+  });
+  it('silent with no score for the capture', () => {
+    const { fen, last } = board(G);
+    expect(openCentre(fen, 'w', last, best, null)).toBeNull();
   });
   it('silent on a non-pawn move', () => {
     const { fen } = board(G);
-    expect(openCentre(fen, 'w', { from: 'g8', to: 'f6', piece: 'n' }, ['e5f6'])).toBeNull();
+    expect(openCentre(fen, 'w', { from: 'g8', to: 'f6', piece: 'n' }, best, { uci: 'e5f6', studentCp: 309 })).toBeNull();
   });
 });
