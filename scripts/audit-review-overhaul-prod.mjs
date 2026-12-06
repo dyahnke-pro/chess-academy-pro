@@ -547,7 +547,12 @@ function isStudentPly(n) { return (n % 2 === 1) === (GAME.studentSide === 'white
     log(`  [profile] saved ${out}`);
   }
   const playState = await page.locator('[data-testid="review-play-pause-btn"]').first().getAttribute('data-state').catch(() => null);
-  await add('AUTO advances-by-itself', advanced && playState === 'playing', `from ply ${p0} → ${(await readWalkPly(page))?.n} with no Forward click; play/pause state=${playState}`);
+  // A question stop pauses the walk by design (2026-12-05): paused there is not a stall.
+  // The game's plan asks questions: the walk pauses at the first one (the
+  // plan row names how many), so "paused" there is the stop, not a stall.
+  const questionOpen = (await until(async () => has(page, '[data-testid="review-turning-question"]'), 3000, 250))
+    || listener.getCapturedEvents().some((e) => e.kind === 'review-turning-plan' && /asked=[1-9]/.test(String(e.summary ?? '')));
+  await add('AUTO advances-by-itself', advanced && (playState === 'playing' || questionOpen), `from ply ${p0} → ${(await readWalkPly(page))?.n} with no Forward click; play/pause state=${playState}`);
   if (process.env.AUTO_ONLY === '1') { await listener.stop(); await browser.close(); process.exit(advanced ? 0 : 1); }
 
   // ── FUND (E) — land on ply 12 and read the narration ────────────────────
@@ -564,6 +569,7 @@ function isStudentPly(n) { return (n % 2 === 1) === (GAME.studentSide === 'white
   const turningQs = [];
   const turningReveals = [];
   const turningLeaks = [];
+  const turningTries = [];
   const resolveCards = async () => {
     if (await has(page, '[data-testid="review-turning-question"]')) {
       const q = await txt(page, '[data-testid="review-turning-question"]');
@@ -572,7 +578,39 @@ function isStudentPly(n) { return (n % 2 === 1) === (GAME.studentSide === 'white
       // once the reveal names it (never hand over the move before the ask).
       const beforeAsk = spoken().slice(-4).map((x) => x.text);
       log(`  [turning] ask: ${q}`);
-      await page.locator('[data-testid="review-forward-btn"]').first().click({ timeout: 2000, force: true }).catch(() => undefined);
+      // A TRY FIRST (David 2026-12-05: "the answer is in the form of the move"):
+      // a legal move played on the board, the way a student answers. A wrong
+      // try must be refuted (their reply played out, why it fails, "Try
+      // again") before the second try; then forward = "I don't know".
+      const fenAsked = await page.locator('[data-testid="review-turning-question"]').first().getAttribute('data-fen').catch(() => null);
+      // The student's own game move first — the try a coach most wants to
+      // refute — found by replaying the game to the question's board.
+      let tryMove = null;
+      try {
+        const g = new Chess();
+        g.loadPgn(PGN);
+        const hist = g.history({ verbose: true });
+        const key = (f) => (f ?? '').split(' ').slice(0, 4).join(' ');
+        tryMove = hist.find((m) => key(m.before) === key(fenAsked)) ?? null;
+      } catch { tryMove = null; }
+      if (!tryMove) {
+        try { const mv = new Chess(fenAsked ?? '').moves({ verbose: true }).filter((m) => !m.promotion); tryMove = mv.find((m) => m.piece !== 'k') ?? mv[0] ?? null; } catch { tryMove = null; }
+      }
+      if (tryMove) {
+        const cell = (sq) => page.locator(`[data-testid="review-walk-board"] [data-square="${sq}"]`).first();
+        const heardBefore = spoken().length;
+        await cell(tryMove.from).click({ force: true }).catch(() => undefined);
+        await page.waitForTimeout(200);
+        await cell(tryMove.to).click({ force: true }).catch(() => undefined);
+        const answered = await until(async () => spoken().slice(heardBefore).some((x) => /Try again|Look again|That's it|The move was/.test(x.text)) || has(page, '[data-testid="review-turning-reveal"]'), 12000, 300);
+        const said = spoken().slice(heardBefore).map((x) => x.text).join(' | ') || (await has(page, '[data-testid="review-turning-reveal"]') ? `(revealed) ${await txt(page, '[data-testid="review-turning-reveal"]')}` : '');
+        turningTries.push({ q, tried: tryMove.san, answered, said });
+        log(`  [turning] try ${tryMove.san}: ${answered ? said.slice(0, 300) : '(no answer within 12s)'}`);
+        // The refutation's line plays on the board (about a second a move):
+        // let it finish before answering "I don't know".
+        await page.waitForTimeout(7000);
+      }
+      if (await has(page, '[data-testid="review-turning-question"]')) await page.locator('[data-testid="review-forward-btn"]').first().click({ timeout: 2000, force: true }).catch(() => undefined);
       const shown = await until(async () => has(page, '[data-testid="review-turning-reveal"]'), 8000, 300);
       const r = shown ? await txt(page, '[data-testid="review-turning-reveal"]') : '';
       turningReveals.push(r);
@@ -1419,7 +1457,13 @@ function isStudentPly(n) { return (n % 2 === 1) === (GAME.studentSide === 'white
   // passed leads with a fundamentals verdict when one attached; at least one
   // must have (a game with a flagged move and no fundamental anywhere means
   // the attributor is not wired into the live narration).
-  const leads = [...flaggedLeads.entries()];
+  // A PLY THE REVIEW ASKED ABOUT is taught by its question and reveal
+  // (2026-12-05): its narration gives way to the reveal, so it is read there —
+  // every asked ply must have drawn a reveal, never an empty stop.
+  const askedPlies = new Set((/considered=\d+ (.*)$/.exec(String(listener.getCapturedEvents().filter((e) => e.kind === 'review-turning-plan').pop()?.summary ?? ''))?.[1] ?? '')
+    .split(' ').filter((t) => /^\d+:ask/.test(t)).map((t) => Number(t.split(':')[0])));
+  const leads = [...flaggedLeads.entries()].filter(([p]) => !askedPlies.has(Number(p)));
+  if (askedPlies.size) await add('TURNING asked-plies-revealed', turningReveals.some((r) => r.length > 0) || turningTries.some((t) => /^\(revealed\)/.test(t.said)), `${askedPlies.size} asked ply(s) [${[...askedPlies].join(', ')}]; reveals: ${turningReveals.filter(Boolean).length}`);
   const withFund = leads.filter(([, v]) => isFundLead(v.lead));
   // A game where the student was flagged NOWHERE cannot test this. Reporting
   // 0/0 as a hard FAIL is a vacuous red, and a red that is always wrong trains
@@ -1427,8 +1471,10 @@ function isStudentPly(n) { return (n % 2 === 1) === (GAME.studentSide === 'white
   // silent no-op is a failed test — the converse is that an untestable
   // precondition is NOT TESTED, never a defect).
   if (leads.length === 0) {
-    await add('FUNDLEAD flagged-student-plies-lead-with-fundamentals', dbFlagged.n === 0,
-      dbFlagged.n === 0
+    await add('FUNDLEAD flagged-student-plies-lead-with-fundamentals', dbFlagged.n === 0 || (askedPlies.size > 0 && flaggedLeads.size <= askedPlies.size),
+      dbFlagged.n === 0 || (askedPlies.size > 0 && flaggedLeads.size <= askedPlies.size)
+        ? askedPlies.size ? `every flagged ply was asked (${[...askedPlies].join(', ')}) — taught by its question and reveal` : 'n/a — the ENGINE RECORD confirms 0 flagged student plies in this game, so there is nothing to lead with (not a product result)'
+        : dbFlagged.n === 0
         ? 'n/a — the ENGINE RECORD confirms 0 flagged student plies in this game, so there is nothing to lead with (not a product result)'
         : `the engine record carries ${dbFlagged.n} flagged student ply(s) (${dbFlagged.at.join(', ')}) and the walk surfaced NONE — the walk stopped seeing them`);
   } else {
@@ -1539,11 +1585,13 @@ function isStudentPly(n) { return (n % 2 === 1) === (GAME.studentSide === 'white
   // reopen — a reopen wedge (#21) must not swallow them (prod 2026-10-06).
   const leaks = turningLeaks.filter(Boolean);
   await add('TURNING the-answer-is-never-said-before-the-ask', leaks.length === 0, `${turningLeaks.length} checked${leaks.length ? ` — ${leaks[0].ans} was said before asking: "${leaks[0].said.slice(0, 120)}"` : ''}`);
-  // REVIEW ASKS NO QUESTIONS (David 2026-10-10: "Remove the question from
-  // review for now"). Neither the turning-point nor the critical-moment card.
-  await add('TURNING no-question-asked', turningQs.length === 0, `${turningQs.length} asked${turningQs[0] ? `; e.g. "${turningQs[0]}"` : ''}`);
+  // REVIEW ASKS AT ITS TURNING POINTS, ANSWERED ON THE BOARD (David
+  // 2026-12-05). Every try the driver played was answered — refuted ("Try
+  // again") or found — and the chip card never opens.
+  const unanswered = turningTries.filter((t) => !t.answered);
+  await add('TURNING every-try-answered', unanswered.length === 0, `${turningTries.length} tries on ${turningQs.length} question(s)${unanswered.length ? ` — ${unanswered[0].tried} drew nothing` : turningTries[0] ? `; e.g. ${turningTries[0].tried}: "${turningTries[0].said.slice(0, 160)}"` : ''}`);
   await add('CRIT no-question-card', !(await has(page, '[data-testid="review-critical-card"]')), 'the critical-moment card must not open');
-  const whyless = turningReveals.filter((r) => !/^The move was \S+ — it /.test(r));
+  const whyless = turningReveals.filter((r) => r && !/^(The move was|That's it:?) \S+ — it |didn.t work|kept|held/.test(r));
   await add('TURNING every-reveal-names-the-move-and-why', whyless.length === 0, `${turningReveals.length} reveals${whyless.length ? ` — ${whyless.length} without a why, e.g. "${whyless[0]}"` : turningReveals[0] ? `; e.g. "${turningReveals[0]}"` : ''}`);
   // REASON, NOT STATS (David 2026-10-06) — no line of the first walk carries a number.
   {
@@ -2054,7 +2102,8 @@ function isStudentPly(n) { return (n % 2 === 1) === (GAME.studentSide === 'white
   const planRow = listener.getCapturedEvents().filter((e) => e.kind === 'review-turning-plan').pop();
   const planAsked = Number(/asked=(\d+)/.exec(String(planRow?.summary ?? ''))?.[1] ?? NaN);
   log(`  [turning-plan] ${planRow?.summary ?? 'NO ROW'}`);
-  await add('TURNING plan-row-names-every-verdict', !!planRow && Number.isFinite(planAsked) && planAsked === 0 && turningQs.length === planAsked,
+  // A reopened review asks again (a second walk): count each question once.
+  await add('TURNING plan-row-names-every-verdict', !!planRow && Number.isFinite(planAsked) && new Set(turningQs).size <= planAsked,
     planRow ? `${planRow.summary} — heard ${turningQs.length} question(s)` : 'no review-turning-plan row — the plan was never computed');
   const voiced = listener.getCapturedEvents().filter((e) => e.kind === 'coach-narration-spoken');
   const unmuted = voiced.filter((e) => !/voice=audit-muted/.test(String(e.summary ?? '')));

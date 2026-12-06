@@ -23,6 +23,7 @@ import { explorationAnchorAction } from '../../services/reviewExplorationAnchor'
 import { usePieceSound } from '../../hooks/usePieceSound';
 import { walkableLine } from '../../services/proof';
 import { stockfishEngine } from '../../services/stockfishEngine';
+import { readWrongTry, type RefutationEngine } from '../../services/wrongTryRefutation';
 import { MoveListPanel } from './MoveListPanel';
 import { ReviewSummaryCard } from './ReviewSummaryCard';
 import { relativeResult, RESULT_LABEL } from '../../services/studentResult';
@@ -230,14 +231,35 @@ function lineArrow(fenBefore: string, uci: string, studentColor: 'white' | 'blac
 }
 
 
-/** REVIEW ASKS NO QUESTIONS (David 2026-10-10: "Remove the question from
- *  review for now. I don't like that one."). Both stops are off: the
- *  turning-point find-the-move and the critical-moment "find one" card. The
- *  turning plan is still computed — it names the game's turn for the theme and
- *  the end summary — and a critical moment is SAID (its reveal) instead of
- *  asked. One switch, so turning them back on is one line.
- *  Gate: `CoachGameReview.noQuestions.test.ts`. */
-export const REVIEW_ASKS_QUESTIONS = false;
+/** REVIEW ASKS AT ITS TURNING POINTS (David 2026-12-05: "the goal of review
+ *  is to have a coach sitting next to you telling you the best way to deal with
+ *  your opponent's threats and why each other attempt fails. Asking questions
+ *  along the way" → "the answer is in the form of the move … playing it on the
+ *  board"). This REPLACES the 2026-10-10 "Remove the question from review for
+ *  now", deleted (the Lake Butler rule). The board stops before the move; the
+ *  student plays a move; a wrong try is refuted on the board; the second shows
+ *  the move. Gate: `CoachGameReview.noQuestions.test.ts`. */
+export const REVIEW_ASKS_QUESTIONS = true;
+
+/** THE CRITICAL-MOMENT CARD STAYS OFF: it asks with chips to tap, and the
+ *  answer is a move played on the board (David 2026-12-05). The moment is
+ *  said instead (its reveal). */
+export const REVIEW_ASKS_CRITICAL_CARD = false;
+
+/** Tries at a turning point before the coach shows the move (David
+ *  2026-12-05): the first wrong try is refuted on the board, the second shows
+ *  the answer. */
+export const REVIEW_TRIES_PER_QUESTION = 2;
+
+/** The engine a wrong try is refuted with: queued (the review's own reads are
+ *  never cancelled) and capped, so a busy engine never freezes the question. */
+const REFUTE_BUDGET_MS = 4000;
+const reviewRefutationEngine: RefutationEngine = {
+  analyzePosition: (fen, depth) => Promise.race([
+    stockfishEngine.queueAnalysis(fen, depth),
+    new Promise<never>((_, reject) => setTimeout(() => reject(new Error('refute-timeout')), REFUTE_BUDGET_MS)),
+  ]),
+};
 
 /** A ply's spoken line (its arrows, in order) as a line the one walker plays. */
 function spokenArrowsLine(arrows: ReadonlyArray<{ uci: string; fenBefore: string; fenAfter: string }>): WalkableLine | null {
@@ -897,6 +919,8 @@ export function CoachGameReview(props: CoachGameReviewProps): JSX.Element {
   /** The turning point a question is open on (null otherwise). Never opens
    *  while REVIEW_ASKS_QUESTIONS is off. */
   const [turningActive, setTurningActive] = useState<TurningPoint | null>(null);
+  const turningActiveRef = useRef<TurningPoint | null>(null);
+  useEffect(() => { turningActiveRef.current = turningActive; }, [turningActive]);
   /** The reveal text a turning point produced (shown as a plain line, no buttons). */
   const [turningRevealText, setTurningRevealText] = useState<string | null>(null);
 
@@ -1069,14 +1093,17 @@ export function CoachGameReview(props: CoachGameReviewProps): JSX.Element {
   const [shotHintText, setShotHintText] = useState<string | null>(null);
   const [shotReveal, setShotReveal] = useState<string | null>(null);
   const shotAttemptsRef = useRef(0);
+  /** A wrong try at a turning point is being refuted on the board — the next
+   *  try waits until it has been shown and said. */
+  const refutingRef = useRef(false);
   /** Bumped on a wrong attempt — remounts the walk board so the wrong move
    *  snaps back to the challenge position (the takeback). */
   const [shotBoardEpoch, setShotBoardEpoch] = useState(0);
   /** A turning point's ONE try is over (found, missed, or forward pressed):
    *  say the move, its why, what the played move allowed and the cause, then
    *  walk on by itself when auto-play is running. No buttons. */
-  const revealTurning = useCallback((tp: TurningPoint, found: boolean): void => {
-    const text = turningReveal(tp, found);
+  const revealTurning = useCallback((tp: TurningPoint, found: boolean, lead?: string): void => {
+    const text = lead ? `${lead} ${turningReveal(tp, true).replace(/^That's it:? /, '')}` : turningReveal(tp, found);
     // The reveal IS this ply's teaching: its narration would name the same
     // move again with a second reason (unity U3).
     taughtPliesRef.current.add(tp.ply);
@@ -1261,7 +1288,31 @@ export function CoachGameReview(props: CoachGameReviewProps): JSX.Element {
         ply: atPly, register: criticalMoment.register, count: criticalMoment.count,
         stake: criticalMoment.stake, gap_cp: criticalMoment.gapCp, held: criticalMoment.found,
       });
-      if (REVIEW_ASKS_QUESTIONS && criticalMoment.register === 'ask') {
+      // A CRITICAL MOMENT THEY MISSED IS ASKED ON THE BOARD (David 2026-12-05:
+      // "the answer is in the form of the move"): one move held and they did
+      // not play it. Same stop as a turning point — their try refuted, a
+      // second try, then the reveal, which names the other tries and why they
+      // fail. A moment they found is never asked (§G4.5.2): it is said.
+      if (REVIEW_ASKS_QUESTIONS && criticalMoment.register === 'ask' && criticalMoment.question) {
+        const best = criticalMoment.holdingSans[0];
+        let uci: string | null = null;
+        try { const m = new Chess(criticalMoment.fenBefore).move(best); uci = m ? `${m.from}${m.to}${m.promotion ?? ''}` : null; } catch { uci = null; }
+        if (best && uci) {
+          questionPlyRef.current = atPly;
+          const tp: TurningPoint = {
+            ply: atPly, fenBefore: criticalMoment.fenBefore, playedSan: criticalMoment.playedSan, bestSan: best, bestUci: uci,
+            swing: 0, question: criticalMoment.question, why: null, allowed: null, cause: null, causeCount: 0,
+            reveal: { found: `That's it. ${criticalMoment.reveal.replace(/^You played [^.]+\. /, '')}`, shown: criticalMoment.reveal },
+          };
+          shotAttemptsRef.current = 0;
+          setShotReveal(null);
+          setTurningActive(tp);
+          setShotState({ challenge: { question: tp.question, answerSan: best, from: uci.slice(0, 2), to: uci.slice(2, 4), fen: tp.fenBefore, hint: tp.reveal?.shown ?? '', hintLadder: [tp.reveal?.shown ?? ''], confirm: tp.reveal?.found ?? '', retry: tp.reveal?.shown ?? '' }, playedSan: tp.playedSan, costPawns: null });
+          void reviewSay(tp.question).catch(() => undefined);
+          return { advanced: false, stop: 'critical-ask' };
+        }
+      }
+      if (REVIEW_ASKS_CRITICAL_CARD && criticalMoment.register === 'ask') {
         questionPlyRef.current = atPly;
         setCriticalCard(criticalMoment);
         setCriticalReveal(null);
@@ -3397,11 +3448,56 @@ export function CoachGameReview(props: CoachGameReviewProps): JSX.Element {
                     });
                     // A TURNING POINT gets ONE try (David 2026-10-06): found or
                     // not, the answer comes now — never "look again".
+                    // THE COACH BESIDE YOU (David 2026-12-05: "the best way to
+                    // deal with your opponent's threats and why each other
+                    // attempt fails … the answer is in the form of the move"):
+                    // the student's try IS the question's answer. Found → why it
+                    // works. A wrong try → THAT move refuted on the board (their
+                    // best reply played out, and why it fails), then a second
+                    // try. A second miss → the move and its why.
                     if (turningActive && verdict !== 'stale') {
+                      if (refutingRef.current) { setShotBoardEpoch((e) => e + 1); return; }
                       playMoveSound(moveResult.san);
-                      if (verdict === 'found') reward({ kind: 'solved', square: moveResult.to, label: 'Found it' });
-                      else { reward({ kind: 'miss', square: moveResult.to }); setShotBoardEpoch((e) => e + 1); }
-                      revealTurning(turningActive, verdict === 'found');
+                      if (verdict === 'found') {
+                        reward({ kind: 'solved', square: moveResult.to, label: 'Found it' });
+                        revealTurning(turningActive, true);
+                        return;
+                      }
+                      reward({ kind: 'miss', square: moveResult.to });
+                      shotAttemptsRef.current += 1;
+                      if (shotAttemptsRef.current >= REVIEW_TRIES_PER_QUESTION) {
+                        setShotBoardEpoch((e) => e + 1);
+                        revealTurning(turningActive, false);
+                        return;
+                      }
+                      const tp = turningActive;
+                      const fenAsked = shotState.challenge.fen;
+                      const tried = moveResult.san;
+                      refutingRef.current = true;
+                      captureEvent('review_turning_point_try', { ply: tp.ply, tried, played_in_game: tried === tp.playedSan });
+                      // The best move's eval, the mover's side: a try that keeps
+                      // as much answers the question too.
+                      const segAsked = walkNarration?.segments.find((sg) => sg.ply === tp.ply);
+                      const moverSign = fenAsked.split(' ')[1] === 'w' ? 1 : -1;
+                      const bestCp = segAsked?.evalBefore != null ? segAsked.evalBefore * moverSign : null;
+                      // A critical moment held by one move only (it brings its own reveal): no
+                      // other try holds there, so none is graded as holding.
+                      void readWrongTry(fenAsked, tried, reviewRefutationEngine, tried === tp.playedSan || tp.reveal ? null : bestCp).then((r) => {
+                        if (turningActiveRef.current !== tp) return;
+                        if (r?.kind === 'holds') {
+                          reward({ kind: 'solved', square: moveResult.to, label: 'Holds' });
+                          revealTurning(tp, true, `${r.text} ${tp.bestSan} was the engine's pick.`);
+                          return undefined;
+                        }
+                        setShotBoardEpoch((e) => e + 1);
+                        const yours = tried === tp.playedSan ? 'That is what you played in the game. ' : '';
+                        if (r?.kind === 'refuted') {
+                          if (r.line) lineWalk.walk(r.line);
+                          return reviewSay(`${yours}${r.text} Try again.`).catch(() => undefined);
+                        }
+                        if (r?.kind === 'also-good') return reviewSay(`${yours}${r.text} Try again.`).catch(() => undefined);
+                        return reviewSay(`${yours}Not that one. Look again.`).catch(() => undefined);
+                      }).finally(() => { refutingRef.current = false; });
                       return;
                     }
                     if (verdict === 'found') {
@@ -3687,7 +3783,7 @@ export function CoachGameReview(props: CoachGameReviewProps): JSX.Element {
                 line, no box, no buttons: the move on the board is the answer
                 (one try); forward counts as "I don't know". */}
             {shotState && turningActive && (
-              <p data-testid="review-turning-question" className="mx-3 my-1 text-sm text-purple-100">{shotState.challenge.question}</p>
+              <p data-testid="review-turning-question" data-fen={shotState.challenge.fen} className="mx-3 my-1 text-sm text-purple-100">{shotState.challenge.question}</p>
             )}
             {shotReveal && shotReveal === turningRevealText && (
               <p data-testid="review-turning-reveal" className="mx-3 my-1 text-sm text-emerald-100">{shotReveal}</p>

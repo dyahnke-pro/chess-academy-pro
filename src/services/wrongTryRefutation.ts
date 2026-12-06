@@ -18,9 +18,17 @@ type WrongTryRead =
        *  surface carries (one-coach P3) — what a record keeps. */
       proof: Proof }
   /** The try is still good, just not the puzzle's line — said honestly. */
-  | { kind: 'also-good'; text: string };
+  | { kind: 'also-good'; text: string }
+  /** A game review's question: the try keeps the position as well as the
+   *  best move did (`holdsAtCp`) — it answers the question too. */
+  | { kind: 'holds'; text: string };
 
 const DEPTH = 12;
+/** A review try this close to the best move (cp, the mover's side) holds. */
+export const TRY_HOLDS_CP = 100;
+/** A review try that loses less than this, with nothing concrete against it,
+ *  is playable — never "the chance is gone" (a puzzle's word). */
+export const TRY_SMALL_LOSS_CP = 200;
 /** A try that keeps the mover this far ahead is "still good", not wrong. */
 const STILL_WINNING_CP = 250;
 
@@ -42,6 +50,10 @@ export async function readWrongTry(
   fen: string,
   trySan: string,
   engine: RefutationEngine = stockfishEngine,
+  /** A review's question (not a puzzle): the best move's eval, the mover's
+   *  side. A try within `TRY_HOLDS_CP` of it holds — it is not refuted (David
+   *  2026-12-05, a review stop at move 2 refuted a3 for "letting them develop"). */
+  holdsAtCp: number | null = null,
 ): Promise<WrongTryRead | null> {
   let afterTry: string;
   let moverSign: 1 | -1;
@@ -62,6 +74,9 @@ export async function readWrongTry(
     return null;
   }
   const moverEval = read.evaluation * moverSign; // after the try, mover POV
+  if (holdsAtCp !== null && moverEval >= holdsAtCp - TRY_HOLDS_CP) {
+    return { kind: 'holds', text: `${trySan} works too — it keeps the position as well as the best move does.` };
+  }
   if (moverEval >= STILL_WINNING_CP) {
     return { kind: 'also-good', text: `${trySan} still keeps you on top, but there's a sharper move here.` };
   }
@@ -86,6 +101,12 @@ export async function readWrongTry(
   }
   if (!taught) return null;
   if (taught.kind === 'not-best') return { kind: 'also-good', text: taught.text };
+  // A REVIEW TRY THAT ONLY GIVES UP A LITTLE is playable: the puzzle's "the
+  // chance is gone" reads a level position as a lost win (2026-12-05: a3 at
+  // move 2 was "refuted" for letting them develop).
+  if (holdsAtCp !== null && taught.kind === 'chance-gone' && holdsAtCp - moverEval < TRY_SMALL_LOSS_CP) {
+    return { kind: 'also-good', text: `${trySan} is playable, but it gives up some of your edge. There is a stronger move here.` };
+  }
   const shown = taught.uci.length ? lineProofFromUci(taught.fenAfter, taught.uci, 'they') : null;
   return { kind: 'refuted', text: taught.text, replySan: reply.san, replyFrom: reply.from, replyTo: reply.to, line, proof: shown ?? proof };
   return null;

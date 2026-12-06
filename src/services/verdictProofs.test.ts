@@ -10,6 +10,6 @@ describe('52-errors #43–46: a verdict says what to look at', () => {
   });
 
   it('#46 a hanging piece is the turning question, not a bare "Find the move."', () => {
-    expect(turningQuestion({ id: 'hung:b', kind: 'hung', tactic: null, piece: 'b' })).toBe('This is where the game turned. Your bishop was left hanging — find the move that keeps it.');
+    expect(turningQuestion({ id: 'hung:b', kind: 'hung', tactic: null, piece: 'b' })).toBe('Before you move, check that the square you go to is safe. What do you play?');
   });
 });

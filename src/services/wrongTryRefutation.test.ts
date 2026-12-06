@@ -58,3 +58,13 @@ describe('composeWrongTryLine — one line per miss', () => {
     expect(composeWrongTryLine('Look for a fork.', 'Look for a fork.', null)).toBe('Look for a fork.');
   });
 });
+
+describe('a review try (holdsAtCp)', () => {
+  it('a try that keeps the position as well as the best move holds', async () => {
+    const { readWrongTry } = await import('./wrongTryRefutation');
+    const start = 'rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2';
+    const engine = { analyzePosition: async () => ({ bestMove: 'g8f6', evaluation: -26, isMate: false, mateIn: null, depth: 12, topLines: [{ rank: 1, evaluation: -26, moves: ['g8f6'], mate: null }], nodesPerSecond: 0 }) };
+    const r = await readWrongTry(start, 'a3', engine as never, 39);
+    expect(r?.kind).toBe('holds');
+  });
+});

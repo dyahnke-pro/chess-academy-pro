@@ -107,6 +107,10 @@ export interface TurningPoint {
   cause: TurningCause | null;
   /** How many slips of this game share the cause, up to and including this one. */
   causeCount: number;
+  /** A moment that brings its own words (a critical moment's reveal, which
+   *  names the other tries and why they fail): said in place of the computed
+   *  reveal, found or not. */
+  reveal?: { found: string; shown: string };
 }
 
 const PIECE_NAME: Record<PieceSymbol, string> = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
@@ -193,28 +197,34 @@ export function causeLine(cause: TurningCause, count: number, punishmentSaid = f
   return `Again a piece left where it can be won — that's ${countWord(count)} this game. ${habit}`;
 }
 
-/** The question for a turning point: the piece and the goal, never the square. */
+/** The question for a turning point: what the position asks of the student,
+ *  the piece and the goal — never the square or the move. Asked on the board
+ *  BEFORE the game move, so it speaks of what is about to happen, not of what
+ *  the game move did (David 2026-12-05: "a coach sitting next to you … asking
+ *  questions along the way that help guide you to the right answer"). */
 export function turningQuestion(cause: TurningCause | null): string {
-  if (cause?.kind === 'missed-free') return 'This is where the game turned. Something of theirs was there for the taking — find it.';
+  if (cause?.kind === 'missed-free') return 'Something of theirs is there for the taking. What do you play?';
   if (cause?.kind === 'missed') {
     const piece = cause.piece ? PIECE_NAME[cause.piece] : 'piece';
-    return `This is where the game turned. Your ${piece} had ${withArticle(tacticWord(cause.tactic ?? ''))} here — find it.`;
+    return `Your ${piece} has ${withArticle(tacticWord(cause.tactic ?? ''))} here. Can you find it?`;
   }
   if (cause?.kind === 'walked-into') {
     const piece = cause.piece ? PIECE_NAME[cause.piece] : 'piece';
-    return `This is where the game turned. Their ${piece} was about to strike — find the move that keeps you safe.`;
+    return `Their ${piece} is ready to strike. What does it want, and what do you play?`;
   }
+  // The piece is not hanging yet — the game move is what left it there — so
+  // the question asks for the habit, not about a piece that looks safe.
   if (cause?.kind === 'hung') {
-    const piece = cause.piece ? PIECE_NAME[cause.piece] : 'piece';
     return cause.guarded
-      ? `This is where the game turned. Your ${piece} was left where it loses the exchange — find the move that keeps it.`
-      : `This is where the game turned. Your ${piece} was left hanging — find the move that keeps it.`;
+      ? 'Before you move, count what attacks the square you go to against what guards it. What do you play?'
+      : 'Before you move, check that the square you go to is safe. What do you play?';
   }
-  return 'This is where the game turned. Find the move.';
+  return 'There is a better move here than the one you played. Find it.';
 }
 
-/** Spoken after the student's one try. */
+/** Spoken when the student finds it, or after the second miss. */
 export function turningReveal(tp: TurningPoint, found: boolean): string {
+  if (tp.reveal) return found ? tp.reveal.found : tp.reveal.shown;
   // Found, the counterfactual reads present: "it would take the rook" → "it takes the rook".
   const present = (w: string): string => w.replace(/^it would (\w+)/, (_m, v: string) => `it ${/(s|sh|ch|x|z)$/.test(v) ? `${v}es` : `${v}s`}`);
   const head = found
@@ -325,6 +335,12 @@ export function selectTurningPoints(
     // line wins (`betterMoveReason`, read off the line), else the move's own
     // job (`moveWhy`).
     let why: string | null = seg.verdictReason ?? null;
+    // A MOVE THAT HUNG A PIECE: the better move is any safe one, so its why is
+    // its own job ("it develops and hits the pawn on e5"), never a far plan
+    // read off the engine's line ("head on to c6, by way of d4", 2026-12-05).
+    if (!why && cause?.kind === 'hung') {
+      try { const w = moveWhy(seg.fenBefore, seg.bestMoveSan, mover, prev && prev.ply === seg.ply - 1 ? captureRunAfterMove(null, prev.fenBefore, prev.san) : null); why = w ? `it ${w}` : null; } catch { why = null; }
+    }
     if (!why) try {
       const prior = prev && prev.ply === seg.ply - 1 ? { fenBefore: prev.fenBefore, san: prev.san } : null;
       why = seg.bestLineUci && seg.bestLineUci.length > 0
