@@ -21,6 +21,17 @@ measurement or David's call · 🟡 open, low rank · ⛔ owned by another sessi
 
 ---
 
+## 000zn. WO-USER-ERRORS-01 — the App Store errors of Nov 22–Dec 6, fixed at the cause (David 2026-12-06)
+- ✅ False "app killed" alarms (32 on 7 phones): the session watch now hears iOS's own app state (`sessionWatch.ts`).
+- ✅ A slow voice check no longer marks a working cloud voice dead (`voiceService.warmup`).
+- ✅ The chat model has no move tool and no prompt tells it to move; a typed "your move" is answered by book/engine (`modelNeverMoves.gate.test.ts`).
+- ✅ The mic releases a still-running recognizer before starting ("Ongoing speech recognition").
+- ✅ An engine that stays backgrounded is reported as suspended, never as a crash.
+- ✅ Families (Italian, Vienna, Sicilian, Caro-Kann, French, Ruy Lopez) get drill lines: their sub-lines are "Family: Sub" (`familyDrillBranches.test.ts`).
+- ✅ Update reports carry the installed app's real version (`otaObserver`).
+- 🟠 The updater reports the installed app as 0.0.0 — why, needs a phone; then gate bundles that need a newer app.
+- ✅ Already fixed before this pass, in the Nov 26 build: voice skipping lines, the leak alarm, database retries, one explorer request, typed usernames.
+
 ## 000zm. WO-PICTURE-01 — the facts form one picture, nothing dropped (David 2026-11-19, `docs/plans/2026-11-19-position-picture.md`)
 - 🔴 P1 index every fact by object/side/role · P4 the merge step attaches as a support instead of dropping
 - 🔴 P2 try-and-refute (plan's direct try, forcing, autopilot, safe; reply + its job; cost in standing)

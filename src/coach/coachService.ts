@@ -269,16 +269,10 @@ export interface CoachServiceOptions {
    *  non-streaming — intermediate text isn't user-facing. */
   onChunk?: (chunk: string) => void;
   /** Maximum number of provider round-trips for tool result loop-back.
-   *  Default `1` preserves BRAIN-01..03 single-pass behavior. Move-
-   *  selector surface uses `3` so the brain can fetch data via
-   *  cerebellum tools, see results, and emit a `play_move` decision in
-   *  a follow-up turn. WO-BRAIN-04. */
+   *  Default `1` preserves BRAIN-01..03 single-pass behavior. A surface
+   *  that wants the brain to fetch data via cerebellum tools and answer
+   *  from the results raises it. WO-BRAIN-04. */
   maxToolRoundTrips?: number;
-  /** Callback the `play_move` cerebrum tool uses to actually play a
-   *  move on the calling surface. Returning `{ ok: false, reason }`
-   *  surfaces the failure back to the LLM in the next round-trip so it
-   *  can choose differently. WO-BRAIN-04. */
-  onPlayMove?: ToolExecutionContext['onPlayMove'];
   /** Callback the `take_back_move` cerebrum tool uses to revert the
    *  board by N half-moves. WO-COACH-OPERATOR-FOUNDATION-01. */
   onTakeBackMove?: ToolExecutionContext['onTakeBackMove'];
@@ -385,25 +379,6 @@ function formatToolResultsAsFollowUpAsk(
     if (r.error) payload.push(`error=${r.error}`);
     lines.push(`- ${r.name}: ${payload.join(' ')}`);
   }
-  // Explicit anti-replay rule. Production audit (build a67a4eb) showed
-  // the brain emitting `play_move d5` twice in a row across trips —
-  // trip 2's d5 succeeded, then trip 3 emitted d5 again (rejected
-  // because d5 was already on the board). The brain was reading
-  // "play_move ok" as "the call worked" without realizing the move
-  // is now permanently committed. Spell it out.
-  const succeededMoves = results
-    .filter((r) => r.name === 'play_move' && r.ok)
-    .map((r) => {
-      const result = r.result as { san?: string } | undefined;
-      return result?.san ?? null;
-    })
-    .filter((san): san is string => san !== null);
-  if (succeededMoves.length > 0) {
-    lines.push(
-      '',
-      `IMPORTANT: ${succeededMoves.join(', ')} ${succeededMoves.length === 1 ? 'is' : 'are'} ALREADY ON THE BOARD. Do NOT call play_move again with ${succeededMoves.length === 1 ? 'that move' : 'those moves'} — it would either fail (the move is no longer legal from the new position) or play a different move with the same name (different piece). The board has advanced. Your job now is to narrate WHAT YOU JUST DID and prompt the student's next move. Use NO more play_move calls this turn unless you genuinely want to play a NEW different move.`,
-    );
-  }
   lines.push(
     '',
     'Use these results to decide. Either call additional tools or give your final answer.',
@@ -447,7 +422,7 @@ function previewToolResult(
     const fen = typeof r.fen === 'string' ? r.fen : null;
     return fen ? `fen=${fen.split(' ')[0]}…` : null;
   }
-  if (name === 'play_move' || name === 'take_back_move') {
+  if (name === 'take_back_move') {
     const san = typeof r.san === 'string' ? r.san : null;
     return san ? `san=${san}` : null;
   }
@@ -1028,8 +1003,9 @@ async function askImpl(input: CoachAskInput, options: CoachServiceOptions = {}):
   });
 
   // WO-FOUNDATION-02 trace harness — list the tool names the LLM
-  // sees in the toolbelt so we can verify play_move / take_back_move
-  // / reset_board / set_board_position are present.
+  // sees in the toolbelt so we can verify take_back_move / reset_board /
+  // set_board_position are present. play_move is not among them: the
+  // model never moves a piece (G0, 2026-12-06).
 
   const providerName = options.provider ?? resolveProviderName();
   const provider = options.providerOverride ?? pickProvider(providerName);
@@ -1056,8 +1032,6 @@ async function askImpl(input: CoachAskInput, options: CoachServiceOptions = {}):
   // a surface with a live board got navigated away from it.
   const viaActuator = async (r: Promise<{ ok: boolean; reason?: string }>): Promise<{ ok: boolean; reason?: string }> => r;
   const ctx: ToolExecutionContext = {
-    onPlayMove: options.onPlayMove
-      ?? ((san: string) => viaActuator(actuate({ hand: 'play-move', san }))),
     onTakeBackMove: options.onTakeBackMove
       ?? ((count: number) => viaActuator(actuate({ hand: 'take-back', count }))),
     onSetBoardPosition: options.onSetBoardPosition
@@ -1124,7 +1098,6 @@ async function askImpl(input: CoachAskInput, options: CoachServiceOptions = {}):
   // pass it; if it's `function`, the chain up to here is intact.
    
   console.log('[coachService.ask] ctx-built:', {
-    onPlayMove: typeof ctx.onPlayMove,
     onTakeBackMove: typeof ctx.onTakeBackMove,
     onResetBoard: typeof ctx.onResetBoard,
     onSetBoardPosition: typeof ctx.onSetBoardPosition,
@@ -1134,7 +1107,7 @@ async function askImpl(input: CoachAskInput, options: CoachServiceOptions = {}):
     kind: 'coach-brain-tool-parse-result',
     category: 'subsystem',
     source: 'coachService.ask',
-    summary: `ctx-built: onPlayMove=${typeof ctx.onPlayMove} onTakeBackMove=${typeof ctx.onTakeBackMove} onResetBoard=${typeof ctx.onResetBoard} onSetBoardPosition=${typeof ctx.onSetBoardPosition} onNavigate=${typeof ctx.onNavigate}`,
+    summary: `ctx-built: onTakeBackMove=${typeof ctx.onTakeBackMove} onResetBoard=${typeof ctx.onResetBoard} onSetBoardPosition=${typeof ctx.onSetBoardPosition} onNavigate=${typeof ctx.onNavigate}`,
   });
 
   const dispatchedIds: string[] = [];
@@ -1156,7 +1129,7 @@ async function askImpl(input: CoachAskInput, options: CoachServiceOptions = {}):
   const playerNames = new Set<string>();
   // The board FEN the FINAL prose describes — starts at the live FEN and
   // advances to the result of any board-changing tool this turn
-  // (set_board_position / play_move / reset_board). The board-claim gate
+  // (set_board_position / take_back_move / reset_board). The board-claim gate
   // (below) validates the answer's piece-on-square / pin claims against
   // THIS fen so "the knight on a3" can't be spoken when a3 is empty.
   let boardFenForClaims = input.liveState.fen ?? null;
@@ -1194,8 +1167,8 @@ async function askImpl(input: CoachAskInput, options: CoachServiceOptions = {}):
     // event-handler tick (production audit, build 5df4252: brain saw
     // post-e4 FEN at envelope assembly but starting-position FEN at
     // playMoveTool validation, rejecting "e5" as illegal for white).
-    // From trip 2 on, the surface has long since re-rendered AND the
-    // brain itself may have played a move via play_move, so the latest
+    // From trip 2 on, the surface has long since re-rendered AND a
+    // board tool may have changed the position, so the latest
     // gameRef value is the truth and the refresh is what keeps
     // chess.js validation in sync with the live board.
     if (trip > 1 && options.getLiveFen) {
@@ -1933,7 +1906,7 @@ async function askImpl(input: CoachAskInput, options: CoachServiceOptions = {}):
     // set_intended_opening, ...) run concurrently via Promise.allSettled
     // so a single LLM trip emitting "look it up + eval the position"
     // doesn't pay sequential network + worker latency. Write tools
-    // (play_move, take_back_move, reset_board, set_board_position,
+    // (take_back_move, reset_board, set_board_position,
     // navigate_to_route) run sequentially after the read wave to
     // preserve causality — the LLM's intent for these is order-
     // dependent. Tool classification lives on the Tool definition
@@ -2118,59 +2091,19 @@ async function askImpl(input: CoachAskInput, options: CoachServiceOptions = {}):
     // Phase 2: write tools sequentially, in original emit order.
     // Refresh liveFen BEFORE each write tool so a prior write in the
     // same trip is visible to the next. Production audit (build
-    // 21c79dd) caught the brain emitting [set_board_position(endgame
-    // FEN), play_move(Kd5)] in one trip; play_move's pre-validation
-    // read the STALE starting FEN (snapshotted at trip 1 setup) and
-    // rejected Kd5 as illegal because there's no king at d5 in the
-    // starting position. The fix mirrors the trip>1 refresh above —
-    // any previous write (set_board_position, play_move,
+    // 21c79dd) caught a write tool validating against the STALE
+    // starting FEN after a set_board_position earlier in the same trip.
+    // The fix mirrors the trip>1 refresh above —
+    // any previous write (set_board_position,
     // take_back_move, reset_board) updates the surface's
     // liveFenRef, and this getter pulls the latest value before the
     // next write validates against it.
-    // Track play_move rejections in this trip. After the second one,
-    // short-circuit subsequent play_move calls with a stronger error
-    // that breaks the brain out of the "demo by sequencing play_move"
-    // pattern. Production audit (build 42fb9a0) caught the brain
-    // emitting 9 sequential play_move calls in one trip on a "Vienna
-    // trap" lesson — every one rejected (sovereignty + illegal-move
-    // chain) — instead of using start_walkthrough_for_opening. The
-    // prompt rule wasn't enough; this is the code-level backstop.
-    let playMoveRejectionsThisTrip = 0;
     for (const call of writeCalls) {
       if (options.getLiveFen) {
         const fresh = options.getLiveFen();
         if (fresh) ctx.liveFen = fresh;
       }
-      // Break the cascade: if play_move has already been rejected
-      // twice this trip, refuse subsequent play_move calls with
-      // explicit redirect guidance. Other tools (set_board_position,
-      // take_back_move, etc.) pass through normally.
-      if (call.name === 'play_move' && playMoveRejectionsThisTrip >= 2) {
-        const error =
-          `play_move SHORT-CIRCUITED — this trip has already had ${playMoveRejectionsThisTrip} play_move rejections. ` +
-          `STOP attempting to walk through a sequence via play_move. play_move is for ONE move on YOUR color's turn during practical play, not a way to enact hypothetical lines. ` +
-          `If the student asked for a guided opening lesson ("teach me [opening]" / "show me the trap"), call start_walkthrough_for_opening with the opening name — that routes them to a surface where each move animates sequentially. ` +
-          `If you just want to show one position to discuss, call set_board_position ONCE with the FEN and explain in prose — name the key moves in SAN and the app draws the arrows (do NOT emit [BOARD: arrow] markers yourself).`;
-        toolResults.push({ name: call.name, ok: false, error });
-        void logAppAudit({
-          kind: 'tool-call-error',
-          category: 'subsystem',
-          source: 'coachService.ask',
-          summary: `play_move short-circuited after ${playMoveRejectionsThisTrip} rejections this trip`,
-          details: JSON.stringify({ id: call.id, args: call.args, rejectionsThisTrip: playMoveRejectionsThisTrip }),
-        });
-        continue;
-      }
-      const beforeLen = toolResults.length;
       await dispatchOne(call);
-      // Count rejections of play_move only — other tool failures don't
-      // indicate the cascading-demo pattern.
-      if (call.name === 'play_move') {
-        const last = toolResults[toolResults.length - 1];
-        if (last && beforeLen < toolResults.length && !last.ok) {
-          playMoveRejectionsThisTrip += 1;
-        }
-      }
     }
 
     // If we have round-trips remaining AND we dispatched any tools,

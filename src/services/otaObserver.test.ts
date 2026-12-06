@@ -11,6 +11,10 @@ vi.mock('@capacitor/core', () => ({
   Capacitor: { isNativePlatform: () => isNative },
 }));
 
+vi.mock('@capacitor/app', () => ({
+  App: { getInfo: async () => ({ version: '4.0.10', build: '512', id: 'x', name: 'x' }) },
+}));
+
 vi.mock('@capgo/capacitor-updater', () => ({
   CapacitorUpdater: {
     current: async () => ({
@@ -62,6 +66,9 @@ describe('otaObserver', () => {
     expect(boot?.props?.running).toBe('1a2b3c4');
     expect(boot?.props?.builtin).toBe('deadbee');
     expect(boot?.props?.nativeVersion).toBe('3.2.0');
+    // The installed app's real version, read from iOS (2026-12-06).
+    expect(boot?.props?.appVersion).toBe('4.0.10');
+    expect(boot?.props?.appBuild).toBe('512');
     // audit-stream mirror fired too
     expect(audits.some((a) => a.kind === 'ota-boot')).toBe(true);
   });

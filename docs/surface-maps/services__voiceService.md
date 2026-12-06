@@ -4,20 +4,20 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**3256 lines · 18 exports · 114 importers · 114 tests · 30 audits**
+**3268 lines · 18 exports · 116 importers · 115 tests · 31 audits**
 
 ## Locked rules that govern this surface
 
-- **G1. 3-INSTRUMENT post-deploy audit after EVERY build — NON-NEGOTIABLE (David 2026-05-28, locked).** (CLAUDE.md:862) — names `CLOUD_VOICES`, `voiceService`
-- **G4. TTS = streaming canonical. Buffered MP3 is gone.** (CLAUDE.md:1327) — names `voiceService`
-- **G5. Verbosity setting is RESPECTED, not hinted at.** (CLAUDE.md:1724) — names `voiceService`
-- **G9.1 The PRO-REP DEEP BUILD DOCTRINE — locked (David 2026-05-28, emphatic).** (CLAUDE.md:2147) — names `sanitizeForTTS`
-- **Golden rules (the most important — read these every time)** (CLAUDE.md:2803) — names `voiceService`
-- **🔒 DON'T BREAK THESE — Learn build, locked 2026-05-08** (CLAUDE.md:3931) — names `voiceService`
-- **🧒 Kids section — non-negotiables** (CLAUDE.md:4108) — names `voiceService`
-- **Strict Narration Timing (IMPORTANT)** (CLAUDE.md:4413) — names `voiceService`
-- **Shared types / services** (CLAUDE.md:6193) — names `voiceService`
-- **The standard post-deploy ritual** (CLAUDE.md:7074) — names `voiceService`
+- **G1. 3-INSTRUMENT post-deploy audit after EVERY build — NON-NEGOTIABLE (David 2026-05-28, locked).** (CLAUDE.md:876) — names `CLOUD_VOICES`, `voiceService`
+- **G4. TTS = streaming canonical. Buffered MP3 is gone.** (CLAUDE.md:1341) — names `voiceService`
+- **G5. Verbosity setting is RESPECTED, not hinted at.** (CLAUDE.md:1738) — names `voiceService`
+- **G9.1 The PRO-REP DEEP BUILD DOCTRINE — locked (David 2026-05-28, emphatic).** (CLAUDE.md:2161) — names `sanitizeForTTS`
+- **Golden rules (the most important — read these every time)** (CLAUDE.md:2817) — names `voiceService`
+- **🔒 DON'T BREAK THESE — Learn build, locked 2026-05-08** (CLAUDE.md:3945) — names `voiceService`
+- **🧒 Kids section — non-negotiables** (CLAUDE.md:4122) — names `voiceService`
+- **Strict Narration Timing (IMPORTANT)** (CLAUDE.md:4427) — names `voiceService`
+- **Shared types / services** (CLAUDE.md:6186) — names `voiceService`
+- **The standard post-deploy ritual** (CLAUDE.md:7067) — names `voiceService`
 
 ## Who calls in
 
@@ -120,12 +120,14 @@
 - `src/hooks/useStrictNarration.ts`
 - `src/hooks/useTeachWalkthrough.test.tsx`
 - `src/hooks/useTeachWalkthrough.ts`
+- `src/hooks/useTheoryView.ts`
 - `src/hooks/useWalkthroughRunner.test.tsx`
 - `src/hooks/useWalkthroughRunner.ts`
 - `src/services/coachAgentRunner.ts`
 - `src/services/sanitizeForTTS.test.ts`
 - `src/services/speakComputed.ts`
 - `src/services/streamingSpeaker.ts`
+- `src/services/theoryPlayback.ts`
 - `src/services/ttsProsody.test.ts`
 - `src/services/upNextHome.ts`
 - `src/services/voiceService.fallover.test.ts`
@@ -235,7 +237,7 @@
 - `src/utils/sanToSpeech.test.ts:22`
 
 ### `sanitizeForTTS` (function) — 68 call sites
-- `src/components/Openings/OpeningDetailPage.tsx:766`
+- `src/components/Openings/OpeningDetailPage.tsx:767`
 - `src/components/Settings/VoiceSettingsPanel.tsx:119`
 - `src/components/Settings/VoiceSettingsPanel.tsx:161`
 - `src/hooks/useProseReader.ts:66`
@@ -401,6 +403,7 @@
 - `src/hooks/useNarration.test.tsx`
 - `src/hooks/usePhaseNarration.door.test.ts`
 - `src/hooks/usePositionNarration.degrade.test.ts`
+- `src/hooks/usePositionNarration.staged.test.ts`
 - `src/hooks/usePositionNarration.test.ts`
 - `src/hooks/useReviewPlayback.test.ts`
 - `src/hooks/useStrictNarration.finished.test.ts`
@@ -460,6 +463,7 @@ appear here — check the post-deploy matrix in CLAUDE.md for those._
 - `scripts/audit-play-vienna-live.mjs`
 - `scripts/audit-pro-naroditsky-prod.mjs`
 - `scripts/audit-punish-gems-loop.mjs`
+- `scripts/audit-read-latency.mjs`
 - `scripts/audit-read-position-prod.mjs`
 - `scripts/audit-review-noise-walk.mjs`
 - `scripts/audit-review-overhaul-prod.mjs`

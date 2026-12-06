@@ -6,7 +6,7 @@
  * given an actuator fallback and three were not — no marker said the three were
  * different, they were simply missed. The result was invisible for two weeks:
  * `set_board_position` and `navigate_to_route` worked from any surface, while
- * `play_move`, `take_back_move` and `reset_board` answered "there is no board on
+ * `take_back_move` and `reset_board` (and the since-removed `play_move`) answered "there is no board on
  * this surface" on surfaces that were showing a board.
  *
  * A missed line in a defaults block cannot be seen by reading the block — every
@@ -37,7 +37,6 @@ function ctxLiteral(): string {
  *  when the surface passed none. Record-shaped so a new board callback has to
  *  be answered for here rather than quietly inheriting "undefined". */
 const BOARD_CALLBACKS: Record<string, string> = {
-  onPlayMove: "'play-move'",
   onTakeBackMove: "'take-back'",
   onSetBoardPosition: "'set-position'",
   onResetBoard: "'reset-board'",
@@ -52,7 +51,7 @@ describe('the tool context defaults every board hand to the actuator', () => {
   it('reads the literal non-vacuously', () => {
     const lit = ctxLiteral();
     expect(lit.length).toBeGreaterThan(200);
-    expect(lit).toContain('onPlayMove');
+    expect(lit).toContain('onTakeBackMove');
   });
 
   it.each(Object.entries(BOARD_CALLBACKS))(

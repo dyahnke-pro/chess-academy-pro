@@ -642,3 +642,40 @@ describe('the device-voice tier is bounded and the warmup backs off (2026-11-26)
     expect([1, 2, 3, 4, 5, 9].map(warmupRetryMs)).toEqual([20_000, 40_000, 80_000, 120_000, 120_000, 120_000]);
   });
 });
+
+// 🔒 A SLOW PROBE IS NOT A DEAD VOICE (2026-12-06): a 3 s timeout on a fresh
+// synthesis marked a working voice dead on slow networks (838 on one phone).
+describe('the cloud-voice probe', () => {
+  const cloudProfile = async (): Promise<void> => {
+    await db.profiles.put(buildUserProfile({ id: 'main', preferences: { voiceEnabled: true, cloudEnabled: true } }));
+  };
+  const hangingFetch = (): ReturnType<typeof vi.fn> => vi.fn((_url: string, init?: RequestInit) => new Promise((_res, rej) => {
+    init?.signal?.addEventListener('abort', () => rej(new DOMException('Fetch is aborted', 'AbortError')));
+  }));
+
+  it('a probe that times out leaves the voice live for the first real line', async () => {
+    vi.resetModules();
+    await cloudProfile();
+    vi.stubGlobal('fetch', hangingFetch());
+    try {
+      const { voiceService: vs } = await import('./voiceService');
+      await vs.warmup(); // the probe's own 3 s timeout fires
+      expect(vs.isPollyLive()).toBe(true);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  }, 10_000);
+
+  it('a network error still marks the voice down', async () => {
+    vi.resetModules();
+    await cloudProfile();
+    vi.stubGlobal('fetch', vi.fn(() => Promise.reject(new TypeError('Load failed'))));
+    try {
+      const { voiceService: vs } = await import('./voiceService');
+      await vs.warmup();
+      expect(vs.isPollyLive()).toBe(false);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+});

@@ -118,7 +118,7 @@ const NATIVE_REARM_BACKOFF_MS = 400;
  *  unlike a permission denial or a missing plugin. Drives the decision to try
  *  the re-arm again instead of killing the conversation. */
 export function isTransientAudioSessionError(message: string): boolean {
-  return /already in use|in use by another|is busy|cannot activate|session activation|activation failed|561017449|560557684/i.test(
+  return /already in use|in use by another|is busy|cannot activate|session activation|activation failed|ongoing speech recognition|561017449|560557684/i.test(
     message,
   );
 }
@@ -699,6 +699,13 @@ class VoiceInputService {
       try { this.voiceServiceRef = (await import('./voiceService')).voiceService; } catch { /* echo guard degrades to off */ }
 
       await SpeechRecognition.removeAllListeners();
+      // 🔒 RELEASE A RECOGNIZER STILL RUNNING BEFORE STARTING (2026-12-06).
+      // A tap while the previous session was still up made the plugin throw
+      // "Ongoing speech recognition", and the student was told the mic was
+      // unavailable and to enable Dictation (4 on one App Store phone). Stop
+      // it first — after the old listeners are gone, so its 'stopped' event
+      // cannot re-arm the old conversation.
+      await SpeechRecognition.stop().catch(() => undefined);
       await SpeechRecognition.addListener('partialResults', (data: { matches: string[] }) => {
         const m = data.matches?.[0]?.trim();
         if (!m) return;

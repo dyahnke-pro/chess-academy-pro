@@ -4,7 +4,7 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**17836 lines · 4 exports · 4 importers · 91 tests · 12 audits**
+**17792 lines · 4 exports · 4 importers · 92 tests · 12 audits**
 
 ## Locked rules that govern this surface
 
@@ -114,6 +114,7 @@
 - `src/test/learnVerdictWave.gate.test.ts`
 - `src/test/lessonGameChip.gate.test.ts`
 - `src/test/mistakeTurnWired.gate.test.ts`
+- `src/test/modelNeverMoves.gate.test.ts`
 - `src/test/moveIntentReads.gate.test.ts`
 - `src/test/oneCoachDoor.gate.test.ts`
 - `src/test/oneCoachUnlocked.gate.test.ts`

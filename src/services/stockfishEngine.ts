@@ -1582,11 +1582,18 @@ class StockfishEngine {
       });
     }
     this.restartGen += 1;
+    // 🔒 STILL IN THE BACKGROUND IS NOT A CRASH (2026-12-06). The re-arm above
+    // clears the hidden flag and only a visibilitychange sets it again, so a
+    // page that stayed hidden through both windows reached here and filed an
+    // exception for an engine iOS had simply frozen. The teardown still runs;
+    // only its report reads the page as it is now.
+    const stillHidden = this._hiddenDuringPending
+      || (typeof document !== 'undefined' && document.visibilityState === 'hidden');
     void logAppAudit({
-      kind: 'stockfish-analysis-stalled',
+      kind: stillHidden ? 'stockfish-analysis-suspended' : 'stockfish-analysis-stalled',
       category: 'subsystem',
       source: 'stockfishEngine.recoverStuckAnalysis',
-      summary: `${reason} — resetting worker (variant=${this.workerVariant ?? '?'})`,
+      summary: `${reason} — resetting worker (variant=${this.workerVariant ?? '?'}, hidden=${stillHidden})`,
     });
     try { this.worker?.terminate(); } catch { /* already gone */ }
     this.worker = null;

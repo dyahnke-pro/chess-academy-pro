@@ -138,6 +138,13 @@ export function __resetSessionWatchForTests(): void {
   previousRead = null;
   started = false;
   landedFrom = null;
+  appActive = null;
+}
+
+/** The native app went active (true) or left the foreground (false). */
+let appActive: ((isActive: boolean) => void) | null = null;
+export function noteAppActive(isActive: boolean): void {
+  appActive?.(isActive);
 }
 
 /** Start the watch once at boot. Reports the previous session if it was
@@ -167,6 +174,22 @@ export async function startSessionWatch(): Promise<void> {
     beat();
   });
   window.addEventListener('pagehide', () => { clean = true; beat(); });
+  // 🔒 THE NATIVE APP STATE IS THE BACKGROUND SIGNAL (2026-12-06). On iOS the
+  // web view's `visibilitychange` does not always fire when the app goes to
+  // the background (voiceInputService met the same gap for the mic), so the
+  // session was never marked clean and iOS clearing the app hours later read
+  // as a kill in front of the student: 32 alarms on 7 phones, gaps of 25 h,
+  // 69 h and 6 days, each one holding Weaknesses and sending the launch home.
+  // `appStateChange` fires on resign-active, while the page still runs, so
+  // the write lands before iOS freezes the app.
+  if (Capacitor.isNativePlatform()) {
+    void import('@capacitor/app')
+      .then(({ App }) => App.addListener('appStateChange', ({ isActive }: { isActive: boolean }) => {
+        noteAppActive(isActive);
+      }))
+      .catch(() => { /* plugin unavailable — visibilitychange and pagehide still cover it */ });
+  }
+  appActive = (isActive: boolean) => { clean = !isActive; beat(); };
   cleanNow = async () => {
     clean = true;
     await write({ startedAt, lastBeat: Date.now(), route: routeNow(), clean, poolWorkers, analysing });

@@ -303,7 +303,6 @@ import { isAuditMarkedPage, logAppAudit, mintTurnId, setCurrentTurnId } from '..
 import { buildLearnGameRecord, learnGameEndWhy, rememberHeardVerdict, saveLearnGame as saveLearnGameRecord, type LearnGameEnding, type LearnLiveGrade } from '../../services/learnGameRecord';
 import { uciMoveToSan, uciToSans } from '../../utils/uciToSan';
 import { resolveCoachNarration } from '../../utils/coachNarration';
-import { recoverCoachMoveFromText } from '../../utils/recoverCoachMove';
 import { sanitizeCoachText, sanitizeCoachStream, formatForSpeech, SENTENCE_END_RE } from '../../services/sanitizeCoachText';
 import { stripDisprovenSentences } from '../../services/boardClaimValidator';
 import { parseBoardTags } from '../../services/boardAnnotationService';
@@ -7704,22 +7703,14 @@ export function CoachTeachPage({ mode }: {
           // per turn; with liveFenRef preventing redundant retries
           // the budget can come down without losing coverage.
           maxToolRoundTrips: 4,
-          // GROUNDING TRUTH: on the engine-driven step-by-step path the
-          // engine already played the coach's reply, so play_move is removed
-          // from the brain's toolbelt — the LLM physically cannot pick or
-          // play a move; it only narrates.
-          excludeTools: engineDrivenStep ? ['play_move'] : undefined,
           personality: activeProfile?.preferences.coachPersonality,
           profanity: activeProfile?.preferences.coachProfanity,
           mockery: activeProfile?.preferences.coachMockery,
           flirt: activeProfile?.preferences.coachFlirt,
           verbosity: activeProfile?.preferences.coachResponseLength,
-          // Refresh ctx.liveFen at the start of every brain trip. The
-          // brain's play_move validation re-reads from this getter so
-          // trip N+1 sees the post-trip-N board state. Without it the
-          // brain hallucinates extra moves on the wrong side.
+          // Refresh ctx.liveFen at the start of every brain trip, so a
+          // board-changing tool in trip N is seen by trip N+1.
           getLiveFen: () => liveFenRef.current,
-          onPlayMove: (san: string) => handlePlayMove(san),
           onTakeBackMove: (count: number) => handleTakeBack(count),
           onSetBoardPosition: (newFen: string) => handleSetBoardPosition(newFen),
           onResetBoard: () => handleResetBoard(),
@@ -7927,68 +7918,33 @@ export function CoachTeachPage({ mode }: {
       tryExtractVoiceMarker();
       tryExtractChoicesMarker();
 
-      // ── play_move SAFETY NET (David 2026-06-02: "coach didn't move a
-      //    piece!!"). On a step-by-step move turn the brain is told to
-      //    play its single reply via the play_move tool. A non-reasoner
-      //    model sometimes WRITES the move in prose ("I'll mirror with
-      //    d5") without ever calling the tool, so the board never updates
-      //    — an old, intermittent bug the deepseek-chat latency fix made
-      //    easier to hit. If NO play_move fired this turn, recover the
-      //    coach's intended move from the response: the FIRST legal SAN
-      //    for the side to move that the text actually names. handlePlayMove
-      //    re-validates and refuses to touch the student's pieces, so a
-      //    stray SAN can never move the wrong side — worst case we play a
-      //    sound move the coach itself named, which always beats a frozen
-      //    board.
-      // Skip on the engine-driven path — the engine ALREADY played the
-      // coach's reply in code, so there is nothing to recover (and firing
-      // would double-move).
-      if (!engineDrivenStep && isStepByStepReport && !result.dispatchedToolNames.includes('play_move')) {
+      // ── THE COACH'S REPLY ON A STEP-BY-STEP TURN COMES FROM THE ENGINE
+      //    (G0, 2026-12-06). A typed "I played e4. Your move." used to
+      //    rely on the model playing its reply through a move tool, and
+      //    when it only WROTE the move, a safety net played the first
+      //    legal move it named in its prose — the model choosing the
+      //    coach's move. The model has no move tool now; the reply is the
+      //    one the board's own moves get: book, then the rating-matched
+      //    engine, through resolveCoachReplyMove. Skipped on the
+      //    engine-driven path, where the engine already moved.
+      if (!engineDrivenStep && isStepByStepReport) {
         const liveFen = liveFenRef.current;
         const sideToMove = liveFen.split(' ')[1] === 'w' ? 'white' : 'black';
-        if (sideToMove !== playerColor) {
+        const looksLikeQuestion = /\?\s*$/.test(result.text.trim());
+        if (sideToMove !== playerColor && !looksLikeQuestion) {
           try {
-            const scan = `${spokenForTurn.join(' ')} ${result.text}`;
-            let chosen = recoverCoachMoveFromText(liveFen, scan);
-            let recoverySource: 'narration' | 'db-explorer' = 'narration';
-            // When the response names NO legal SAN, the OLD safety net froze
-            // the board → "coach forgot its move." That happens when the
-            // master-play grounding gate served its stock "I can't verify
-            // which moves are sound" fallback (PostHog 2026-06-04:
-            // master-play-enforcement-fallback on /coach/teach) or the
-            // reasoner returned prose without a move. The board must NEVER
-            // freeze on a step-by-step turn, so fall back to the most-played
-            // book continuation from the explorer (DB = source of truth).
-            // GUARD: skip when the brain genuinely asked a question (a
-            // clarifying "which variation?" turn legitimately doesn't move) —
-            // the stock fallback isn't phrased as a question, a real ask is.
-            const looksLikeQuestion = /\?\s*$/.test(result.text.trim());
-            if (!chosen && !looksLikeQuestion) {
-              try {
-                const explorer = await fetchLichessExplorer(liveFen, 'lichess');
-                chosen = explorer.moves[0]?.san ?? null;
-                if (chosen) recoverySource = 'db-explorer';
-              } catch { /* network / rate-limit — leave chosen null */ }
-            }
-            if (chosen) {
-              const recovered = handlePlayMove(chosen);
-              void logAppAudit({
-                kind: 'coach-surface-migrated',
-                category: 'subsystem',
-                source: 'CoachTeachPage.playMoveSafetyNet',
-                summary: `no play_move dispatched on a step-by-step turn — recovered "${chosen}" via ${recoverySource} (${recovered.ok ? 'played' : 'rejected: ' + (recovered.reason ?? 'unknown')})`,
-                fen: liveFen,
-              });
-            } else {
-              void logAppAudit({
-                kind: 'coach-surface-migrated',
-                category: 'subsystem',
-                source: 'CoachTeachPage.playMoveSafetyNet',
-                summary: `no play_move dispatched and no move recovered (narration + explorer both empty${looksLikeQuestion ? '; response was a question — board left for the student to answer' : ''}) — board unchanged`,
-                fen: liveFen,
-              });
-            }
-          } catch { /* parse/validation failure — leave the board as-is */ }
+            const chosen = await resolveCoachReplyMoveRef.current?.(liveFen) ?? null;
+            const played = chosen ? handlePlayMove(chosen) : null;
+            void logAppAudit({
+              kind: 'coach-surface-migrated',
+              category: 'subsystem',
+              source: 'CoachTeachPage.stepReply',
+              summary: chosen
+                ? `step-by-step reply "${chosen}" from book/engine (${played?.ok ? 'played' : 'rejected: ' + (played?.reason ?? 'unknown')})`
+                : 'step-by-step reply: book and engine returned no move — board unchanged',
+              fen: liveFen,
+            });
+          } catch { /* engine failure — leave the board as-is */ }
         }
       }
 

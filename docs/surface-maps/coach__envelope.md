@@ -4,14 +4,14 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**1055 lines · 7 exports · 5 importers · 3 tests · 7 audits**
+**1044 lines · 7 exports · 5 importers · 5 tests · 7 audits**
 
 ## Locked rules that govern this surface
 
-- **G6. Arrows on every step-by-step coach move — DRAWN BY CODE, never by the model, never validated after the fact.** (CLAUDE.md:1320) — names `envelope`
-- **STEP 11.5 — 🚨 Build + commit the GAME REFERENCES (NON-NEGOTIABLE — David 2026-06-01)** (CLAUDE.md:2142) — names `envelope`
-- **🔒🔒 ONE PERSPECTIVE ACROSS THE WHOLE APP — student = "you/your", opponent = "they/their", NEVER "we/our" (David 2026-08-28, LOCKED: "We should always have the coach narrate the same perspective across app." → "'They/their' for opponent speech. Because we do narrate their moves as well." → "Then yes. Lock in and make changes across entire app.").** (CLAUDE.md:3989) — names `envelope`
-- **The standard post-deploy ritual** (CLAUDE.md:6398) — names `envelope`
+- **G6. Arrows on every step-by-step coach move — DRAWN BY CODE, never by the model, never validated after the fact.** (CLAUDE.md:1813) — names `envelope`
+- **STEP 11.5 — 🚨 Build + commit the GAME REFERENCES (NON-NEGOTIABLE — David 2026-06-01)** (CLAUDE.md:2635) — names `envelope`
+- **🔒🔒 ONE PERSPECTIVE ACROSS THE WHOLE APP — student = "you/your", opponent = "they/their", NEVER "we/our" (David 2026-08-28, LOCKED: "We should always have the coach narrate the same perspective across app." → "'They/their' for opponent speech. Because we do narrate their moves as well." → "Then yes. Lock in and make changes across entire app.").** (CLAUDE.md:4513) — names `envelope`
+- **The standard post-deploy ritual** (CLAUDE.md:7040) — names `envelope`
 
 ## Who calls in
 
@@ -23,7 +23,7 @@
 
 ## Exports and every call site
 
-### `assembleEnvelope` (function) — 27 call sites
+### `assembleEnvelope` (function) — 26 call sites
 - `src/coach/__tests__/envelope.test.ts:24`
 - `src/coach/__tests__/envelope.test.ts:47`
 - `src/coach/__tests__/envelope.test.ts:60`
@@ -44,13 +44,12 @@
 - `src/coach/__tests__/envelope.test.ts:286`
 - `src/coach/__tests__/envelope.test.ts:308`
 - `src/coach/__tests__/envelope.test.ts:350`
-- `src/coach/__tests__/envelope.test.ts:379`
-- `src/coach/__tests__/envelope.test.ts:403`
-- `src/coach/__tests__/envelope.test.ts:417`
-- `src/coach/__tests__/envelope.test.ts:434`
-- `src/coach/__tests__/envelope.test.ts:467`
+- `src/coach/__tests__/envelope.test.ts:378`
+- `src/coach/__tests__/envelope.test.ts:404`
+- `src/coach/__tests__/envelope.test.ts:418`
+- `src/coach/__tests__/envelope.test.ts:451`
 - `src/coach/__tests__/ping.integration.test.ts:124`
-- `src/coach/coachService.ts:1001`
+- `src/coach/coachService.ts:977`
 
 ### `formatAnnotationContextSubBlock` (function) — 1 call site
 - `src/services/narrationGrounding.ts:130`
@@ -64,16 +63,15 @@
 ### `formatBookGroundingSubBlock` (function) — 1 call site
 - `src/services/narrationGrounding.ts:131`
 
-### `formatEnvelopeAsSystemPrompt` (function) — 11 call sites
+### `formatEnvelopeAsSystemPrompt` (function) — 10 call sites
 - `src/coach/__tests__/envelope.test.ts:207`
 - `src/coach/__tests__/envelope.test.ts:226`
 - `src/coach/__tests__/envelope.test.ts:246`
 - `src/coach/__tests__/envelope.test.ts:273`
 - `src/coach/__tests__/envelope.test.ts:274`
-- `src/coach/__tests__/envelope.test.ts:387`
-- `src/coach/__tests__/envelope.test.ts:411`
-- `src/coach/__tests__/envelope.test.ts:422`
-- `src/coach/__tests__/envelope.test.ts:439`
+- `src/coach/__tests__/envelope.test.ts:386`
+- `src/coach/__tests__/envelope.test.ts:412`
+- `src/coach/__tests__/envelope.test.ts:423`
 - `src/coach/__tests__/ping.integration.test.ts:60`
 - `src/coach/providers/deepseek.ts:58`
 
@@ -82,7 +80,7 @@
 - `src/coach/__tests__/envelope.test.ts:294`
 - `src/coach/__tests__/envelope.test.ts:326`
 - `src/coach/__tests__/envelope.test.ts:358`
-- `src/coach/__tests__/envelope.test.ts:471`
+- `src/coach/__tests__/envelope.test.ts:455`
 - `src/coach/__tests__/ping.integration.test.ts:61`
 - `src/coach/__tests__/ping.integration.test.ts:128`
 - `src/coach/providers/deepseek.ts:59`
@@ -92,6 +90,8 @@
 - `src/coach/__tests__/envelope.test.ts`
 - `src/coach/__tests__/ping.integration.test.ts`
 - `src/coach/providers/deepseek.test.ts`
+- `src/test/modelNeverMoves.gate.test.ts`
+- `src/test/noSpokenSemicolon.gate.test.ts`
 
 ## Audits that reach it
 

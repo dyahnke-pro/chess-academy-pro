@@ -42,7 +42,8 @@ describe('the coach toolbelt is COMPLETE and INVOCABLE', () => {
   });
 
   it('every registered tool is resolvable BY NAME — the dispatcher can reach it', () => {
-    expect(COACH_TOOLS.length).toBeGreaterThanOrEqual(23);
+    // 22 since play_move left the toolbelt (G0, 2026-12-06: the model never moves a piece).
+    expect(COACH_TOOLS.length).toBeGreaterThanOrEqual(22);
     for (const t of COACH_TOOLS) {
       const found = getTool(t.name);
       expect(found, `getTool('${t.name}') returned nothing`).toBeDefined();

@@ -35,7 +35,7 @@ describe('assembleEnvelope', () => {
     expect(env.liveState.surface).toBe('ping');
     // 23 tools after the 2026-06-10 dead-tool cut (removed `speak`,
     // `request_hint_tier` BRAIN-05 stubs + punted `lichess_puzzle_fetch`).
-    expect(env.toolbelt.length).toBe(23);
+    expect(env.toolbelt.length).toBe(22);
     expect(env.ask).toBe('hello');
   });
 
@@ -367,7 +367,6 @@ describe('formatEnvelopeAsUserMessage', () => {
     // Contract sentinel: a unique phrase from the block header so the
     // assertion fails clearly if the contract gets removed or renamed.
     const CONTRACT_SENTINEL = 'WALKTHROUGH PROMISE — IF YOU SAY YOU\'LL WALK ME THROUGH';
-    const verbosityScalingSentinel = 'VERBOSITY SCALING';
 
     it.each([
       ['teach', true],
@@ -387,7 +386,9 @@ describe('formatEnvelopeAsUserMessage', () => {
         const prompt = formatEnvelopeAsSystemPrompt(env);
         if (shouldInclude) {
           expect(prompt).toContain(CONTRACT_SENTINEL);
-          expect(prompt).toContain(verbosityScalingSentinel);
+          // G0 (2026-12-06): the contract keeps the promise with the
+          // database walkthrough, never by the model playing moves.
+          expect(prompt).toContain('start_walkthrough_for_opening');
         }
       },
     );
@@ -412,23 +413,6 @@ describe('formatEnvelopeAsUserMessage', () => {
         expect(prompt).not.toContain(CONTRACT_SENTINEL);
       },
     );
-
-    it('contract sits inside the surface block, before VERBOSITY (so verbosity scaling reads as authoritative)', () => {
-      const env = assembleEnvelope({
-        toolbelt: getToolDefinitions(),
-        input: { surface: 'teach', ask: 'walk me through', liveState: { surface: 'teach' } },
-        verbosity: 'normal',
-      });
-      const prompt = formatEnvelopeAsSystemPrompt(env);
-      const contractIdx = prompt.indexOf(CONTRACT_SENTINEL);
-      const verbosityIdx = prompt.indexOf('═══ VERBOSITY: NORMAL ═══');
-      expect(contractIdx).toBeGreaterThan(0);
-      expect(verbosityIdx).toBeGreaterThan(0);
-      // VERBOSITY block appears AFTER the contract — the contract
-      // references it ("the surrounding VERBOSITY block governs...") so
-      // the ordering must keep the verbosity block downstream.
-      expect(verbosityIdx).toBeGreaterThan(contractIdx);
-    });
 
     it('contract is suppressed when suppressSurfaceMode is set', () => {
       const env = assembleEnvelope({

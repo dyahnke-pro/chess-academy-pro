@@ -998,9 +998,17 @@ class VoiceService {
     // requests, which is the property the audit now asserts.
     if (prefs?.cloudEnabled && prefs.voiceEnabled && !this.isAuditMuted()) {
       // Probe Polly availability with a short timeout
+      // 🔒 A SLOW PROBE IS NOT A DEAD VOICE (2026-12-06). The probe is a fresh,
+      // uncached synthesis, and from Baghdad and Agadir it often takes longer
+      // than its 3 s: the abort marked a working voice dead (838 failures on
+      // one phone), so the session opened in the device voice. Only an answer
+      // from the server, or a network error, condemns the voice; a timeout
+      // leaves it live and the first real line, with its own timeout and its
+      // own fallback, decides.
+      let probeTimedOut = false;
       try {
         const controller = new AbortController();
-        const timeout = setTimeout(() => controller.abort(), 3000);
+        const timeout = setTimeout(() => { probeTimedOut = true; controller.abort(); }, 3000);
         // Probe uses plain text (SSML=false) — no need to pay the
         // SSML parse cost for a one-char warmup, and it avoids any
         // chance of empty-SSML edge cases on Polly.
@@ -1025,6 +1033,10 @@ class VoiceService {
           this.warmupFailed(`probe http ${res.status}`);
         }
       } catch (e) {
+        if (probeTimedOut) {
+          this.pollyAvailable = true;
+          return;
+        }
         this.warmupFailed(e instanceof Error ? e.message : String(e));
       }
     }

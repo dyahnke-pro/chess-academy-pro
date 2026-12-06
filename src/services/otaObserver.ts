@@ -81,11 +81,29 @@ export async function startOtaObserver(): Promise<void> {
     /* older plugin without getBuiltinVersion */
   }
 
+  // 🔒 THE INSTALLED APP'S OWN VERSION, FROM iOS (2026-12-06). The updater
+  // reports `native` as 0.0.0 on every App Store phone, so no report could
+  // say which installed app an over-the-air bundle landed on — the reminders
+  // code reached phones whose app did not carry its plugin, and nothing could
+  // show which. The App plugin reads the bundle's version and build number.
+  let appVersion = 'unknown';
+  let appBuild = 'unknown';
+  try {
+    const { App } = await import('@capacitor/app');
+    const info = await App.getInfo();
+    appVersion = info.version || 'unknown';
+    appBuild = info.build || 'unknown';
+  } catch {
+    /* plugin absent — the updater's own field is all there is */
+  }
+
   const base: Record<string, unknown> = {
     running,
     runningId,
     runningStatus,
     nativeVersion,
+    appVersion,
+    appBuild,
     builtin,
   };
 
@@ -137,7 +155,7 @@ export async function startOtaObserver(): Promise<void> {
   emitWhenAnalyticsReady(
     'ota-boot',
     'ota_boot',
-    `OTA boot — running=${running} (status=${runningStatus}) builtin=${builtin} native=${nativeVersion}`,
+    `OTA boot — running=${running} (status=${runningStatus}) builtin=${builtin} native=${nativeVersion} app=${appVersion} (${appBuild})`,
   );
 
   const add = async (

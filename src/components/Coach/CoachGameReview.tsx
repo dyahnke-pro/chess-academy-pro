@@ -2807,7 +2807,6 @@ export function CoachGameReview(props: CoachGameReviewProps): JSX.Element {
           // regresses), the surface itself enforces the rule. The
           // refusal reasons name [BOARD: arrow:...] so the brain
           // learns to use the marker mandate instead.
-          onPlayMove: (): { ok: false; reason: string } => ({ ok: false, reason: REVIEW_LOCKED.play }),
           onTakeBackMove: (): { ok: false; reason: string } => ({ ok: false, reason: REVIEW_LOCKED.takeBack }),
           onSetBoardPosition: (): { ok: false; reason: string } => ({ ok: false, reason: REVIEW_LOCKED.setPosition }),
           onResetBoard: (): { ok: false; reason: string } => ({ ok: false, reason: REVIEW_LOCKED.reset }),

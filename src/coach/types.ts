@@ -786,16 +786,6 @@ export type ToolKind = 'read' | 'write';
  *  effects (play a move, navigate the router) on behalf of the calling
  *  surface. Cerebellum tools ignore the context. WO-BRAIN-04. */
 export interface ToolExecutionContext {
-  /** Called by `play_move` to actually play the chosen SAN. The
-   *  callback returns `{ ok, reason? }` to tell the brain whether the
-   *  move landed (e.g. legal) so the LLM can react in a follow-up
-   *  round-trip. Boolean returns are also accepted. */
-  onPlayMove?: (
-    san: string,
-  ) =>
-    | Promise<{ ok: boolean; reason?: string } | boolean>
-    | { ok: boolean; reason?: string }
-    | boolean;
   /** Called by `take_back_move` to revert the board by N half-moves.
    *  WO-COACH-OPERATOR-FOUNDATION-01. */
   onTakeBackMove?: (

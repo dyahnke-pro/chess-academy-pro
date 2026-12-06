@@ -138,7 +138,9 @@ describe('every personality preserves the OPERATOR contract', () => {
       });
       expect(prompt).toMatch(/You have hands\. They work\. Use them\./);
       expect(prompt).toMatch(/hard rules that override anything else/);
-      expect(prompt).toMatch(/play_move/);
+      // G0 (2026-12-06): the model never moves a piece, in every voice.
+      expect(prompt).not.toMatch(/play_move/);
+      expect(prompt).toMatch(/YOU NEVER PLAY ONE/);
       expect(prompt).toMatch(/stockfish_eval first/);
     });
   }

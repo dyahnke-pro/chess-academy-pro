@@ -88,13 +88,10 @@ describe('coachService multi-turn loop', () => {
           { id: 'tc-1', name: 'stockfish_eval', args: { fen: 'fen1', depth: 12 } },
         ],
       },
-      // Turn 2 — emit play_move with a SAN. (No FEN ctx in this test
-      // so the validator skips the legality check — the play_move
-      // tool returns ok=false because no onPlayMove is wired, but the
-      // loop continues on tool errors.)
+      // Turn 2 — a second read tool.
       {
-        text: 'Playing Nf3.',
-        toolCalls: [{ id: 'tc-2', name: 'play_move', args: { san: 'Nf3' } }],
+        text: 'Checking the book.',
+        toolCalls: [{ id: 'tc-2', name: 'local_opening_book', args: { fen: 'startpos' } }],
       },
       // Turn 3 — final acknowledgment, no more tools.
       { text: 'Done.', toolCalls: [] },

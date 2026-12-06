@@ -12,11 +12,11 @@
  * `puzzles.json` already serves themed puzzles). Cutting them also
  * drops three tool schemas from every agentic-turn prompt.
  *
- * Spine wires these (all 23 registered + reachable — verified 2026-09-08):
+ * Spine wires these (all 22 registered + reachable — play_move removed 2026-12-06):
  *   cerebellum (read-only): stockfish_eval, stockfish_classify_move,
  *     lichess_opening_lookup, lichess_master_games, lichess_game_export,
  *     local_opening_book, lookup_player_games, lookup_player_opening_moves.
- *   cerebrum (actions): navigate_to_route, play_move, take_back_move,
+ *   cerebrum (actions): navigate_to_route, take_back_move,
  *     set_board_position, reset_board, save_position, restore_saved_position,
  *     set_intended_opening, favorite_opening, save_opening_to_repertoire,
  *     clear_memory, record_hint_request, record_blunder, quiz_user_for_move,
@@ -41,7 +41,6 @@ import { setIntendedOpeningTool } from './cerebrum/setIntendedOpening';
 import { favoriteOpeningTool } from './cerebrum/favoriteOpening';
 import { saveOpeningToRepertoireTool } from './cerebrum/saveOpeningToRepertoire';
 import { clearMemoryTool } from './cerebrum/clearMemory';
-import { playMoveTool } from './cerebrum/playMove';
 import { takeBackMoveTool } from './cerebrum/takeBackMove';
 import { setBoardPositionTool } from './cerebrum/setBoardPosition';
 import { savePositionTool } from './cerebrum/savePosition';
@@ -52,7 +51,14 @@ import { recordBlunderTool } from './cerebrum/recordBlunder';
 import { quizUserForMoveTool } from './cerebrum/quizUserForMove';
 import { startWalkthroughForOpeningTool } from './cerebrum/startWalkthroughForOpening';
 
-/** Registered tools, ordered as in COACH-BRAIN-00. */
+/** Registered tools, ordered as in COACH-BRAIN-00.
+ *
+ *  🔒 THE MODEL NEVER MOVES A PIECE (G0, 2026-12-06). `play_move` is gone:
+ *  the coach's moves come from the engine (`getAdaptiveMove`) and a spoken
+ *  or typed "play e4" goes through the fixed router (`coachSessionRouter`).
+ *  With the tool in the toolbelt the model played its "reply" after the
+ *  engine already had, on the student's turn — ten refused moves on one
+ *  App Store phone. Gate: `modelNeverMoves.gate.test.ts`. */
 export const COACH_TOOLS: Tool[] = [
   // Cerebellum
   stockfishEvalTool,
@@ -69,7 +75,6 @@ export const COACH_TOOLS: Tool[] = [
   favoriteOpeningTool,
   saveOpeningToRepertoireTool,
   clearMemoryTool,
-  playMoveTool,
   takeBackMoveTool,
   setBoardPositionTool,
   savePositionTool,

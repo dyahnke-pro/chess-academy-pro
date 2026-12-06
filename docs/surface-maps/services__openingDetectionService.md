@@ -4,12 +4,12 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**2292 lines · 32 exports · 67 importers · 35 tests · 2 audits**
+**2304 lines · 33 exports · 70 importers · 36 tests · 2 audits**
 
 ## Locked rules that govern this surface
 
-- **🔒 DON'T BREAK THESE — Learn build, locked 2026-05-08** (CLAUDE.md:3900) — names `OpeningEntry`, `detectOpening`, `findContinuationsAtPly`, `findOpeningByPgnPrefix`, `findSiblingExtensionBranches`, `isTeachable`, `openingDetectionService`
-- **🔒🔒 INSTRUCTIONAL CONTENT IS FIRST-CLASS — teach what they TEACH, not only what they PLAY (David 2026-07-02, LOCKED)** (CLAUDE.md:5587) — names `isTeachable`
+- **🔒 DON'T BREAK THESE — Learn build, locked 2026-05-08** (CLAUDE.md:3914) — names `OpeningEntry`, `detectOpening`, `findContinuationsAtPly`, `findOpeningByPgnPrefix`, `findSiblingExtensionBranches`, `isTeachable`, `openingDetectionService`
+- **🔒🔒 INSTRUCTIONAL CONTENT IS FIRST-CLASS — teach what they TEACH, not only what they PLAY (David 2026-07-02, LOCKED)** (CLAUDE.md:5601) — names `isTeachable`
 
 ## Who calls in
 
@@ -30,7 +30,6 @@
 - `src/data/voicedWalkthroughs.test.ts`
 - `src/data/voicedWalkthroughs.ts`
 - `src/services/analyticsService.ts`
-- `src/services/askedLineLeft.ts`
 - `src/services/autoAnalyzeGame.ts`
 - `src/services/boardComputers.ts`
 - `src/services/bookDeparture.ts`
@@ -41,11 +40,13 @@
 - `src/services/coachGameEngine.ts`
 - `src/services/coachSessionRouter.ts`
 - `src/services/computedVoiceAudit.report.test.ts`
+- `src/services/familyDrillBranches.test.ts`
 - `src/services/fantasyName.test.ts`
 - `src/services/firstRunPickers.test.ts`
 - `src/services/gameInsightsService.ts`
 - `src/services/gamesCourse.ts`
 - `src/services/gamesCourseRecord.ts`
+- `src/services/groundedAnswer.ts`
 - `src/services/inGameChatIntent.ts`
 - `src/services/isBookLine.test.ts`
 - `src/services/linePickerPopularity.test.ts`
@@ -80,6 +81,8 @@
 - `src/services/reviewGameAdapter.ts`
 - `src/services/reviewOpeningTheory.ts`
 - `src/services/teachKidRouting.test.ts`
+- `src/services/theoryPlayback.ts`
+- `src/services/theoryReads.ts`
 
 ## Exports and every call site
 
@@ -92,17 +95,17 @@
 ### `isTeachable` (function) — 1 call site
 - `src/services/masterclassRedirect.ts:136`
 
-### `detectOpening` (function) — 35 call sites
+### `detectOpening` (function) — 36 call sites
 - `scripts/patterns/mineCore.ts:120`
-- `src/coach/coachService.ts:937`
+- `src/coach/coachService.ts:912`
 - `src/coach/sources/annotationContext.ts:79`
 - `src/coach/sources/middlegamePlan.ts:51`
 - `src/coach/sources/modelGames.ts:57`
 - `src/coach/sources/playerGames.ts:160`
-- `src/components/Coach/CoachGamePage.tsx:1570`
-- `src/components/Coach/CoachGamePage.tsx:3155`
-- `src/components/Coach/CoachGamePage.tsx:3227`
-- `src/components/Coach/CoachTeachPage.tsx:11284`
+- `src/components/Coach/CoachGamePage.tsx:1583`
+- `src/components/Coach/CoachGamePage.tsx:3170`
+- `src/components/Coach/CoachGamePage.tsx:3243`
+- `src/components/Coach/CoachTeachPage.tsx:11298`
 - `src/services/builtReplies.ts:39`
 - `src/services/builtReplies.ts:63`
 - `src/services/clubReplies.ts:182`
@@ -128,14 +131,17 @@
 - `src/services/openingDetectionService.test.ts:61`
 - `src/services/openingKey.test.ts:26`
 - `src/services/openingKey.ts:39`
+- `src/services/theoryPlayback.ts:91`
 
-### `detectOpeningByOrder` (function) — 6 call sites
-- `src/components/Coach/CoachTeachPage.tsx:9642`
-- `src/services/boardComputers.ts:6334`
+### `detectOpeningByOrder` (function) — 8 call sites
+- `src/components/Coach/CoachTeachPage.tsx:9640`
+- `src/services/boardComputers.ts:6422`
 - `src/services/coachFeatureService.ts:2569`
 - `src/services/openingPositions.test.ts:27`
 - `src/services/openingPositions.test.ts:37`
 - `src/services/openingStory.ts:192`
+- `src/services/theoryReads.ts:292`
+- `src/services/theoryReads.ts:298`
 
 ### `detectOpeningTranspositional` (function) — 11 call sites
 - `src/services/coachApi.ts:5747`
@@ -144,11 +150,11 @@
 - `src/services/openingTransposition.test.ts:13`
 - `src/services/openingTransposition.test.ts:17`
 - `src/services/reviewGameAdapter.ts:175`
-- `src/services/reviewOpeningTheory.ts:342`
-- `src/services/reviewOpeningTheory.ts:343`
-- `src/services/reviewOpeningTheory.ts:689`
-- `src/services/reviewOpeningTheory.ts:690`
-- `src/services/reviewOpeningTheory.ts:818`
+- `src/services/reviewOpeningTheory.ts:346`
+- `src/services/reviewOpeningTheory.ts:347`
+- `src/services/reviewOpeningTheory.ts:693`
+- `src/services/reviewOpeningTheory.ts:694`
+- `src/services/reviewOpeningTheory.ts:794`
 
 ### `NamedMoveLine` (type) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
@@ -161,7 +167,7 @@
 ### `resolveNamedMoveQuery` (function) — 1 call site
 - `src/services/openingFuzzyMatcher.ts:496`
 
-### `findShortestCanonicalPgn` (function) — 10 call sites
+### `findShortestCanonicalPgn` (function) — 9 call sites
 - `src/services/openingDetectionService.test.ts:367`
 - `src/services/openingDetectionService.test.ts:397`
 - `src/services/openingDetectionService.test.ts:423`
@@ -169,23 +175,21 @@
 - `src/services/openingDetectionService.test.ts:576`
 - `src/services/openingDetectionService.test.ts:590`
 - `src/services/openingDetectionService.test.ts:620`
-- `src/services/openingGenerator.ts:2808`
-- `src/services/openingGenerator.ts:3131`
-- `src/services/openingGenerator.ts:3221`
+- `src/services/openingGenerator.ts:2809`
+- `src/services/openingGenerator.ts:3229`
 
 ### `resolveOpeningEntry` (function) — 91 call sites
 - `src/coach/ask/playName.ts:53`
 - `src/coach/requestSteps.ts:90`
-- `src/components/Coach/CoachTeachPage.tsx:5943`
-- `src/components/Coach/CoachTeachPage.tsx:6638`
-- `src/components/Coach/CoachTeachPage.tsx:13822`
-- `src/components/Coach/CoachTeachPage.tsx:16004`
+- `src/components/Coach/CoachTeachPage.tsx:5981`
+- `src/components/Coach/CoachTeachPage.tsx:6676`
+- `src/components/Coach/CoachTeachPage.tsx:13919`
+- `src/components/Coach/CoachTeachPage.tsx:16135`
 - `src/data/voicedWalkthroughs.test.ts:96`
 - `src/data/voicedWalkthroughs.test.ts:111`
 - `src/data/voicedWalkthroughs.test.ts:113`
 - `src/data/voicedWalkthroughs.ts:110`
 - `src/data/voicedWalkthroughs.ts:197`
-- `src/services/askedLineLeft.ts:40`
 - `src/services/builtReplies.ts:37`
 - `src/services/builtReplies.ts:59`
 - `src/services/coachApi.ts:6417`
@@ -193,6 +197,7 @@
 - `src/services/coachSessionRouter.ts:253`
 - `src/services/fantasyName.test.ts:19`
 - `src/services/firstRunPickers.test.ts:16`
+- `src/services/groundedAnswer.ts:8131`
 - `src/services/masterclassWalkthroughAdapter.ts:330`
 - `src/services/namedMoveResolution.test.ts:26`
 - `src/services/namedMoveResolution.test.ts:37`
@@ -239,18 +244,18 @@
 - `src/services/openingFuzzyMatcher.ts:473`
 - `src/services/openingFuzzyMatcher.ts:497`
 - `src/services/openingFuzzyMatcher.ts:531`
-- `src/services/openingGenerator.ts:129`
-- `src/services/openingGenerator.ts:296`
-- `src/services/openingGenerator.ts:1821`
-- `src/services/openingGenerator.ts:2604`
-- `src/services/openingGenerator.ts:2805`
-- `src/services/openingGenerator.ts:2942`
-- `src/services/openingGenerator.ts:2954`
-- `src/services/openingGenerator.ts:2977`
-- `src/services/openingGenerator.ts:3129`
-- `src/services/openingGenerator.ts:3219`
-- `src/services/openingGenerator.ts:3743`
-- `src/services/openingGenerator.ts:4158`
+- `src/services/openingGenerator.ts:130`
+- `src/services/openingGenerator.ts:297`
+- `src/services/openingGenerator.ts:1822`
+- `src/services/openingGenerator.ts:2605`
+- `src/services/openingGenerator.ts:2806`
+- `src/services/openingGenerator.ts:2943`
+- `src/services/openingGenerator.ts:2955`
+- `src/services/openingGenerator.ts:2978`
+- `src/services/openingGenerator.ts:3130`
+- `src/services/openingGenerator.ts:3227`
+- `src/services/openingGenerator.ts:3751`
+- `src/services/openingGenerator.ts:4166`
 - `src/services/openingMatchup.ts:100`
 - `src/services/openingNameResolution.test.ts:37`
 - `src/services/openingNameResolution.test.ts:49`
@@ -277,8 +282,8 @@
 - `src/components/Coach/CoachTeachPage.deepDive.test.ts:71`
 - `src/components/Coach/CoachTeachPage.deepDive.test.ts:113`
 - `src/components/Coach/CoachTeachPage.deepDive.test.ts:127`
-- `src/components/Coach/CoachTeachPage.tsx:807`
-- `src/components/Coach/CoachTeachPage.tsx:812`
+- `src/components/Coach/CoachTeachPage.tsx:810`
+- `src/components/Coach/CoachTeachPage.tsx:815`
 - `src/services/openingDbGrounding.ts:222`
 - `src/services/openingSublines.ts:100`
 
@@ -300,14 +305,14 @@
 - `src/coach/tools/cerebellum/localOpeningBook.ts:84`
 - `src/components/Coach/CoachGamePage.tsx:531`
 - `src/components/Coach/CoachGamePage.tsx:584`
-- `src/components/Coach/CoachGamePage.tsx:2178`
-- `src/components/Coach/CoachGamePage.tsx:3156`
+- `src/components/Coach/CoachGamePage.tsx:2191`
+- `src/components/Coach/CoachGamePage.tsx:3171`
 - `src/components/Coach/CoachTeachPage.deepDive.test.ts:55`
 - `src/components/Coach/CoachTeachPage.deepDive.test.ts:74`
 - `src/components/Coach/CoachTeachPage.teachRescue.test.ts:37`
 - `src/components/Coach/CoachTeachPage.teachRescue.test.ts:43`
-- `src/components/Coach/CoachTeachPage.tsx:6913`
-- `src/components/Coach/CoachTeachPage.tsx:8541`
+- `src/components/Coach/CoachTeachPage.tsx:6951`
+- `src/components/Coach/CoachTeachPage.tsx:8536`
 - `src/services/coachLaneWiring.test.ts:380`
 - `src/services/inGameChatIntent.ts:164`
 - `src/services/inGameChatIntent.ts:175`
@@ -327,33 +332,41 @@
 
 ### `getOpeningNameByEco` (function) — 8 call sites
 - `src/services/analyticsService.ts:1482`
-- `src/services/gameInsightsService.ts:583`
-- `src/services/gameInsightsService.ts:629`
-- `src/services/gameInsightsService.ts:903`
-- `src/services/gameInsightsService.ts:1056`
-- `src/services/gameInsightsService.ts:1093`
-- `src/services/gameInsightsService.ts:1142`
-- `src/services/mistakePuzzleService.ts:74`
+- `src/services/gameInsightsService.ts:674`
+- `src/services/gameInsightsService.ts:720`
+- `src/services/gameInsightsService.ts:978`
+- `src/services/gameInsightsService.ts:1129`
+- `src/services/gameInsightsService.ts:1166`
+- `src/services/gameInsightsService.ts:1215`
+- `src/services/mistakePuzzleService.ts:75`
 
 ### `findContinuationsAtPly` (function) — 7 call sites
-- `src/services/autoAnalyzeGame.ts:397`
+- `src/services/autoAnalyzeGame.ts:402`
 - `src/services/openingDetectionService.test.ts:331`
 - `src/services/openingDetectionService.test.ts:340`
 - `src/services/openingDetectionService.test.ts:354`
-- `src/services/openingGenerator.ts:3241`
+- `src/services/openingGenerator.ts:3249`
 - `src/services/principleAttribution.section14.test.ts:108`
 - `src/services/principleAttribution.ts:1935`
 
 ### `ForkBranch` (interface) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
-### `findSiblingExtensionBranches` (function) — 7 call sites
-- `src/components/Coach/CoachTeachPage.tsx:749`
+### `shortestSameNamePgn` (function) — 2 call sites
+- `src/services/familyDrillBranches.test.ts:12`
+- `src/services/openingGenerator.ts:3139`
+
+### `findSiblingExtensionBranches` (function) — 11 call sites
+- `src/components/Coach/CoachTeachPage.tsx:752`
+- `src/services/familyDrillBranches.test.ts:13`
+- `src/services/familyDrillBranches.test.ts:14`
+- `src/services/familyDrillBranches.test.ts:38`
 - `src/services/openingDetectionService.test.ts:578`
 - `src/services/openingDetectionService.test.ts:592`
 - `src/services/openingDetectionService.test.ts:622`
-- `src/services/openingGenerator.ts:2810`
-- `src/services/openingGenerator.ts:3133`
+- `src/services/openingGenerator.ts:2811`
+- `src/services/openingGenerator.ts:3141`
+- `src/services/openingGenerator.ts:3143`
 - `src/services/openingSublines.ts:104`
 
 ### `resolveTeachSpine` (function) — 8 call sites
@@ -364,7 +377,7 @@
 - `src/services/openingDetectionService.teachSpine.test.ts:91`
 - `src/services/openingDetectionService.teachSpine.test.ts:93`
 - `src/services/openingDetectionService.teachSpine.test.ts:99`
-- `src/services/openingGenerator.ts:1837`
+- `src/services/openingGenerator.ts:1838`
 
 ### `findRelatedDbEntries` (function) — 7 call sites
 - `src/services/openingDbGrounding.ts:210`
@@ -373,7 +386,7 @@
 - `src/services/openingDetectionService.test.ts:215`
 - `src/services/openingDetectionService.test.ts:220`
 - `src/services/openingDetectionService.test.ts:225`
-- `src/services/openingGenerator.ts:156`
+- `src/services/openingGenerator.ts:157`
 
 ### `LinePickerOption` (interface) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
@@ -383,21 +396,21 @@
 - `src/services/builtReplies.ts:40`
 
 ### `resolveCuratedVariation` (function) — 9 call sites
-- `src/components/Coach/CoachTeachPage.tsx:6267`
-- `src/components/Coach/CoachTeachPage.tsx:6921`
+- `src/components/Coach/CoachTeachPage.tsx:6305`
+- `src/components/Coach/CoachTeachPage.tsx:6959`
 - `src/services/openingDetectionService.test.ts:544`
 - `src/services/openingDetectionService.test.ts:550`
 - `src/services/openingDetectionService.test.ts:554`
 - `src/services/openingDetectionService.test.ts:555`
 - `src/services/openingDetectionService.test.ts:565`
-- `src/services/openingGenerator.ts:1821`
-- `src/services/openingGenerator.ts:2604`
+- `src/services/openingGenerator.ts:1822`
+- `src/services/openingGenerator.ts:2605`
 
 ### `findLinePickerOptions` (function) — 18 call sites
 - `src/components/Coach/CoachTeachPage.deepDive.test.ts:115`
 - `src/components/Coach/CoachTeachPage.deepDive.test.ts:129`
-- `src/components/Coach/CoachTeachPage.tsx:6556`
-- `src/components/Coach/CoachTeachPage.tsx:6785`
+- `src/components/Coach/CoachTeachPage.tsx:6594`
+- `src/components/Coach/CoachTeachPage.tsx:6823`
 - `src/components/Coach/teachPlaySublinePicker.test.ts:30`
 - `src/components/Coach/teachPlaySublinePicker.test.ts:43`
 - `src/components/Coach/teachPlaySublinePicker.test.ts:47`
@@ -415,7 +428,7 @@
 
 ### `getNextOpeningBookMove` (function) — 11 call sites
 - `src/coach/tools/cerebellum/localOpeningBook.ts:100`
-- `src/services/coachGameEngine.ts:327`
+- `src/services/coachGameEngine.ts:329`
 - `src/services/openingDetectionService.test.ts:109`
 - `src/services/openingDetectionService.test.ts:115`
 - `src/services/openingDetectionService.test.ts:121`
@@ -430,16 +443,16 @@
 - `src/services/openingDetectionService.test.ts:7`
 
 ### `inferStudentSideFromName` (function) — 24 call sites
-- `src/components/Coach/CoachTeachPage.tsx:2965`
-- `src/components/Coach/CoachTeachPage.tsx:6200`
-- `src/components/Coach/CoachTeachPage.tsx:6291`
-- `src/components/Coach/CoachTeachPage.tsx:6292`
-- `src/components/Coach/CoachTeachPage.tsx:6534`
-- `src/components/Coach/CoachTeachPage.tsx:6609`
-- `src/components/Coach/CoachTeachPage.tsx:6616`
-- `src/components/Coach/CoachTeachPage.tsx:6641`
-- `src/components/Coach/CoachTeachPage.tsx:6950`
-- `src/components/Coach/CoachTeachPage.tsx:7729`
+- `src/components/Coach/CoachTeachPage.tsx:2987`
+- `src/components/Coach/CoachTeachPage.tsx:6238`
+- `src/components/Coach/CoachTeachPage.tsx:6329`
+- `src/components/Coach/CoachTeachPage.tsx:6330`
+- `src/components/Coach/CoachTeachPage.tsx:6572`
+- `src/components/Coach/CoachTeachPage.tsx:6647`
+- `src/components/Coach/CoachTeachPage.tsx:6654`
+- `src/components/Coach/CoachTeachPage.tsx:6679`
+- `src/components/Coach/CoachTeachPage.tsx:6988`
+- `src/components/Coach/CoachTeachPage.tsx:7759`
 - `src/components/Coach/teachPlaySublinePicker.test.ts:91`
 - `src/data/voicedWalkthroughs.test.ts:6`
 - `src/services/allSectionDepth.measure.test.ts:74`
@@ -447,18 +460,18 @@
 - `src/services/allSectionDepth.measure.test.ts:203`
 - `src/services/gamesCourseRecord.ts:62`
 - `src/services/openingDatabaseBrief.ts:48`
-- `src/services/openingGenerator.ts:1855`
-- `src/services/openingGenerator.ts:2619`
-- `src/services/openingGenerator.ts:3138`
-- `src/services/openingGenerator.ts:3225`
-- `src/services/openingGenerator.ts:3783`
+- `src/services/openingGenerator.ts:1856`
+- `src/services/openingGenerator.ts:2620`
+- `src/services/openingGenerator.ts:3146`
+- `src/services/openingGenerator.ts:3233`
+- `src/services/openingGenerator.ts:3791`
 - `src/services/punishStageSeat.test.ts:35`
 - `src/services/punishStageSeat.test.ts:87`
 
 ### `studentSideForPlay` (function) — 13 call sites
-- `src/components/Coach/CoachTeachPage.tsx:6533`
-- `src/components/Coach/CoachTeachPage.tsx:15578`
-- `src/components/Coach/CoachTeachPage.tsx:15628`
+- `src/components/Coach/CoachTeachPage.tsx:6571`
+- `src/components/Coach/CoachTeachPage.tsx:15709`
+- `src/components/Coach/CoachTeachPage.tsx:15759`
 - `src/components/Coach/teachPlaySublinePicker.test.ts:59`
 - `src/components/Coach/teachPlaySublinePicker.test.ts:60`
 - `src/components/Coach/teachPlaySublinePicker.test.ts:64`
@@ -486,6 +499,7 @@
 - `src/services/analysisTelemetry.test.ts`
 - `src/services/computedVoiceAudit.report.test.ts`
 - `src/services/evalCommentAnnotations.test.ts`
+- `src/services/familyDrillBranches.test.ts`
 - `src/services/fantasyName.test.ts`
 - `src/services/firstRunPickers.test.ts`
 - `src/services/gameAnalysisService.deepAgrees.test.ts`

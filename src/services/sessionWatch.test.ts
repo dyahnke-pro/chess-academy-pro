@@ -78,3 +78,25 @@ describe('landingAfterKill', () => {
     expect(landingAfterKill(killed, '/weaknesses', false)).toBeNull();
   });
 });
+
+// 🔒 THE NATIVE APP STATE MARKS THE SESSION CLEAN (2026-12-06): iOS does not
+// always fire visibilitychange in the app, so a backgrounded session stayed
+// "in front" and iOS clearing it later read as a kill (32 false alarms).
+describe('the native app state marks the session clean', () => {
+  it('leaving the foreground writes clean; coming back writes in front again', async () => {
+    const { db } = await import('../db/schema');
+    const sw = await import('./sessionWatch');
+    sw.__resetSessionWatchForTests();
+    await db.meta.delete('session-watch');
+    await sw.startSessionWatch();
+    const read = async (): Promise<boolean> => {
+      await new Promise((r) => setTimeout(r, 20));
+      return JSON.parse((await db.meta.get('session-watch'))?.value ?? '{}').clean as boolean;
+    };
+    expect(await read()).toBe(false); // in front, page visible
+    sw.noteAppActive(false);
+    expect(await read()).toBe(true); // no visibilitychange fired, still clean
+    sw.noteAppActive(true);
+    expect(await read()).toBe(false);
+  });
+});

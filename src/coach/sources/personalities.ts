@@ -2,7 +2,7 @@
  * Personality source — the VOICE of the coach.
  *
  * The OPERATOR-mode body (in `identity.ts`) ships the contract: user
- * sovereignty over moves, play_move-when-mentioned, stockfish_eval
+ * sovereignty over moves, name-the-move (never play it), stockfish_eval
  * grounding, etc. THOSE RULES NEVER CHANGE. Personality is layered on
  * top of that contract — it only affects how the coach SAYS things,
  * never what the coach is allowed to do.

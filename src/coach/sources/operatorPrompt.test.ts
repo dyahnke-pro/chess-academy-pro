@@ -26,7 +26,8 @@ describe('OPERATOR prompt — tool-call protocol', () => {
     expect(prompt).toMatch(/\[\[ACTION:tool_name/);
     expect(prompt).toMatch(/\[\[ACTION:set_board_position/);
     expect(prompt).toMatch(/\[\[ACTION:stockfish_eval/);
-    expect(prompt).toMatch(/\[\[ACTION:play_move/);
+    // G0 (2026-12-06): the model has no move tool, and the prompt never shows one.
+    expect(prompt).not.toMatch(/\[\[ACTION:play_move/);
   });
 
   it('does NOT tell the LLM to use "STRUCTURED tool_calls only" (the bug we hit)', () => {

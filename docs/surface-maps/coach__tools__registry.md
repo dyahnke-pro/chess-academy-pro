@@ -4,15 +4,18 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**106 lines · 3 exports · 18 importers · 17 tests · 6 audits**
+**111 lines · 3 exports · 54 importers · 41 tests · 7 audits**
 
 ## Locked rules that govern this surface
 
-- **G9. Pro-repertoire builds MUST look and feel like masterclass builds — only the spine source differs (David 2026-05-28, locked).** (CLAUDE.md:1382) — names `registry`
-- **G9.1 The PRO-REP DEEP BUILD DOCTRINE — locked (David 2026-05-28, emphatic).** (CLAUDE.md:1548) — names `registry`
-- **STEP 8 — Register the lesson (runtime only)** (CLAUDE.md:1890) — names `registry`
-- **STEP 15 — Validate** (CLAUDE.md:2069) — names `registry`
-- **🔒🔒 A BUNDLED CORPUS CARRIES ONLY NOTES THE APP CAN ANCHOR — the floating half is FETCHED (David 2026-09-19: "no more non-positioned phrases at boot" … "i still want danyas corpus loaded at boot time if able. faster responses").** (CLAUDE.md:4176) — names `registry`
+- **🎯 § MISSIONS — CAMPAIGN TEACHES ONE HABIT PER PHASE (David 2026-10-21, WO-MISSIONS-01)** (CLAUDE.md:121) — names `registry`
+- **🔒🔒 ONE COACH, HOW TO THINK INCLUDED — every computer answers for every surface (David 2026-11-17: "Make sure how to think gets these computers. It should because we have a unified coach structure. That is a non negotiable rule.")** (CLAUDE.md:438) — names `registry`
+- **G9. Pro-repertoire builds MUST look and feel like masterclass builds — only the spine source differs (David 2026-05-28, locked).** (CLAUDE.md:2011) — names `registry`
+- **G9.1 The PRO-REP DEEP BUILD DOCTRINE — locked (David 2026-05-28, emphatic).** (CLAUDE.md:2177) — names `registry`
+- **STEP 8 — Register the lesson (runtime only)** (CLAUDE.md:2519) — names `registry`
+- **STEP 15 — Validate** (CLAUDE.md:2698) — names `registry`
+- **🔒🔒 A BUNDLED CORPUS CARRIES ONLY NOTES THE APP CAN ANCHOR — the floating half is FETCHED (David 2026-09-19: "no more non-positioned phrases at boot" … "i still want danyas corpus loaded at boot time if able. faster responses").** (CLAUDE.md:5022) — names `registry`
+- **🔒🔒 INSTRUCTIONAL CONTENT IS FIRST-CLASS — teach what they TEACH, not only what they PLAY (David 2026-07-02, LOCKED)** (CLAUDE.md:5610) — names `registry`
 
 ## Who calls in
 
@@ -21,6 +24,12 @@
 - `src/coach/__tests__/ping.integration.test.ts`
 - `src/coach/coachService.ts`
 - `src/coach/tools/registry.completeness.test.ts`
+- `src/components/Campaign/MissionCardSheet.test.tsx`
+- `src/components/Campaign/RecapSheet.test.tsx`
+- `src/components/Campaign/campaignMap.test.ts`
+- `src/components/Campaign/campaignMap.ts`
+- `src/components/Coach/CoachTeachPage.tsx`
+- `src/components/Coach/MissionBanner.test.tsx`
 - `src/data/lessons/lessonDepth.test.ts`
 - `src/data/lessons/lessonIntegrity.test.ts`
 - `src/data/lessons/lessonSources.test.ts`
@@ -33,18 +42,49 @@
 - `src/data/narrationFactCheck.test.ts`
 - `src/data/openingManifests.test.ts`
 - `src/data/perspectiveVoice.test.ts`
+- `src/missions/bosses/advancedBosses.test.ts`
+- `src/missions/bosses/attacker.ts`
+- `src/missions/bosses/attempts.test.ts`
+- `src/missions/bosses/attempts.ts`
+- `src/missions/bosses/bossRecord.ts`
+- `src/missions/bosses/bosses.test.ts`
+- `src/missions/bosses/dynamo.ts`
+- `src/missions/bosses/grabber.ts`
+- `src/missions/bosses/grinder.ts`
+- `src/missions/bosses/index.ts`
+- `src/missions/bosses/mirror.ts`
+- `src/missions/checks/checkmateKing.test.ts`
+- `src/missions/checks/kpOutflanking.test.ts`
+- `src/missions/checks/kpTriangulation.test.ts`
+- `src/missions/checks/rookCutOff.test.ts`
+- `src/missions/checks/wrongRookPawn.test.ts`
+- `src/missions/dialState.test.ts`
+- `src/missions/missionRecord.test.ts`
+- `src/missions/missionRecord.ts`
+- `src/missions/missionRunner.test.ts`
+- `src/missions/moveScoring.test.ts`
+- `src/missions/progression.test.ts`
+- `src/missions/registry.test.ts`
+- `src/missions/tracks.test.ts`
+- `src/missions/useMissionRunner.test.ts`
+- `src/missions/watchers.ts`
+- `src/missions/weakness.test.ts`
+- `src/missions/weakness.ts`
 - `src/services/middlegamePlanner.test.ts`
+- `src/services/missionDialEngine.test.ts`
+- `src/test/modelNeverMoves.gate.test.ts`
 
 ## Exports and every call site
 
 ### `COACH_TOOLS` (const) — 0 call sites
 - _no call sites outside this file — unused, or reached only through a re-export_
 
-### `getTool` (function) — 4 call sites
-- `src/coach/coachService.ts:1741`
-- `src/coach/coachService.ts:1761`
+### `getTool` (function) — 5 call sites
+- `src/coach/coachService.ts:1949`
+- `src/coach/coachService.ts:1969`
 - `src/coach/tools/registry.completeness.test.ts:47`
 - `src/coach/tools/registry.completeness.test.ts:48`
+- `src/test/modelNeverMoves.gate.test.ts:18`
 
 ### `getToolDefinitions` (function) — 26 call sites
 - `src/coach/__tests__/envelope.test.ts:25`
@@ -65,14 +105,14 @@
 - `src/coach/__tests__/envelope.test.ts:287`
 - `src/coach/__tests__/envelope.test.ts:309`
 - `src/coach/__tests__/envelope.test.ts:351`
-- `src/coach/__tests__/envelope.test.ts:380`
-- `src/coach/__tests__/envelope.test.ts:404`
-- `src/coach/__tests__/envelope.test.ts:418`
-- `src/coach/__tests__/envelope.test.ts:435`
-- `src/coach/__tests__/envelope.test.ts:468`
+- `src/coach/__tests__/envelope.test.ts:379`
+- `src/coach/__tests__/envelope.test.ts:405`
+- `src/coach/__tests__/envelope.test.ts:419`
+- `src/coach/__tests__/envelope.test.ts:452`
 - `src/coach/__tests__/ping.integration.test.ts:125`
-- `src/coach/coachService.ts:971`
+- `src/coach/coachService.ts:987`
 - `src/coach/tools/registry.completeness.test.ts:56`
+- `src/test/modelNeverMoves.gate.test.ts:16`
 
 ## Tests
 
@@ -80,6 +120,11 @@
 - `src/coach/__tests__/envelope.test.ts`
 - `src/coach/__tests__/ping.integration.test.ts`
 - `src/coach/tools/registry.completeness.test.ts`
+- `src/components/Campaign/BriefingFlow.test.tsx`
+- `src/components/Campaign/MissionCardSheet.test.tsx`
+- `src/components/Campaign/RecapSheet.test.tsx`
+- `src/components/Campaign/campaignMap.test.ts`
+- `src/components/Coach/MissionBanner.test.tsx`
 - `src/data/lessons/lessonDepth.test.ts`
 - `src/data/lessons/lessonIntegrity.test.ts`
 - `src/data/lessons/lessonSources.test.ts`
@@ -92,7 +137,26 @@
 - `src/data/narrationFactCheck.test.ts`
 - `src/data/openingManifests.test.ts`
 - `src/data/perspectiveVoice.test.ts`
+- `src/missions/bosses/advancedBosses.test.ts`
+- `src/missions/bosses/attempts.test.ts`
+- `src/missions/bosses/bosses.test.ts`
+- `src/missions/checks/checkmateKing.test.ts`
+- `src/missions/checks/kpOutflanking.test.ts`
+- `src/missions/checks/kpTriangulation.test.ts`
+- `src/missions/checks/rookCutOff.test.ts`
+- `src/missions/checks/wrongRookPawn.test.ts`
+- `src/missions/dialState.test.ts`
+- `src/missions/missionRecord.test.ts`
+- `src/missions/missionRunner.test.ts`
+- `src/missions/moveScoring.test.ts`
+- `src/missions/progression.test.ts`
+- `src/missions/registry.test.ts`
+- `src/missions/tracks.test.ts`
+- `src/missions/useMissionRunner.test.ts`
+- `src/missions/weakness.test.ts`
 - `src/services/middlegamePlanner.test.ts`
+- `src/services/missionDialEngine.test.ts`
+- `src/test/modelNeverMoves.gate.test.ts`
 
 ## Audits that reach it
 
@@ -104,5 +168,6 @@ appear here — check the post-deploy matrix in CLAUDE.md for those._
 - `scripts/audit-board-verdict-triage.mjs`
 - `scripts/audit-coach-teach-unknown-line.mjs`
 - `scripts/audit-learn-comprehensive.mjs`
+- `scripts/audit-lib/mission-lines.mjs`
 - `scripts/audit-narration-coverage.mjs`
 - `scripts/audit-pattern-school-prod.mjs`

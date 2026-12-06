@@ -4,34 +4,32 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**1013 lines · 32 exports · 1043 importers · 279 tests · 38 audits**
+**1003 lines · 32 exports · 994 importers · 319 tests · 38 audits**
 
 ## Locked rules that govern this surface
 
-- **G1. 3-INSTRUMENT post-deploy audit after EVERY build — NON-NEGOTIABLE (David 2026-05-28, locked).** (CLAUDE.md:884) — names `types`
-- **🔒 DON'T BREAK THESE — Learn build, locked 2026-05-08** (CLAUDE.md:3753) — names `Provider`, `ProviderName`, `types`
-- **TypeScript** (CLAUDE.md:4204) — names `types`
-- **React** (CLAUDE.md:4214) — names `types`
-- **File Organization** (CLAUDE.md:4225) — names `types`
-- **🔒🔒 THE RATING IS ALGO-BASED AND TAILORED TO THE USER — there is no hand-set preset, and the teaching layer must READ THE ADAPTIVE ONE (David 2026-09-17: "we use algo based ratings now, tailered specifically to the user").** (CLAUDE.md:4718) — names `types`
-- **🔒🔒 NARRATION IS SELECTED BY THE STUDENT'S COMPUTED NEED — the app standard (David 2026-09-15, LOCKED: "Make it algo based. Narrate where the data tells us the user needs narration/teaching." → "New app standard?" → yes).** (CLAUDE.md:4757) — names `CoachSurface`
-- **🔒🔒 INSTRUCTIONAL CONTENT IS FIRST-CLASS — teach what they TEACH, not only what they PLAY (David 2026-07-02, LOCKED)** (CLAUDE.md:5224) — names `types`
-- **Naming** (CLAUDE.md:5893) — names `CoachPersonality`
-- **Testing Best Practices** (CLAUDE.md:5938) — names `Provider`
-- **Shared types / services** (CLAUDE.md:6005) — names `types`
-- **The standard post-deploy ritual** (CLAUDE.md:6874) — names `TacticsLiveContext`
+- **G1. 3-INSTRUMENT post-deploy audit after EVERY build — NON-NEGOTIABLE (David 2026-05-28, locked).** (CLAUDE.md:980) — names `types`
+- **🔒 DON'T BREAK THESE — Learn build, locked 2026-05-08** (CLAUDE.md:3865) — names `Provider`, `ProviderName`, `types`
+- **TypeScript** (CLAUDE.md:4316) — names `types`
+- **React** (CLAUDE.md:4326) — names `types`
+- **File Organization** (CLAUDE.md:4337) — names `types`
+- **🔒🔒 THE RATING IS ALGO-BASED AND TAILORED TO THE USER — there is no hand-set preset, and the teaching layer must READ THE ADAPTIVE ONE (David 2026-09-17: "we use algo based ratings now, tailered specifically to the user").** (CLAUDE.md:4830) — names `types`
+- **🔒🔒 NARRATION IS SELECTED BY THE STUDENT'S COMPUTED NEED — the app standard (David 2026-09-15, LOCKED: "Make it algo based. Narrate where the data tells us the user needs narration/teaching." → "New app standard?" → yes).** (CLAUDE.md:4869) — names `CoachSurface`
+- **🔒🔒 INSTRUCTIONAL CONTENT IS FIRST-CLASS — teach what they TEACH, not only what they PLAY (David 2026-07-02, LOCKED)** (CLAUDE.md:5336) — names `types`
+- **🔒🔒 LEARN SPEAKS ON A MOMENT, AND IS QUIET OTHERWISE (David 2026-11-18: "So learn narrations are needed only when the player makes an error of some kind … And it knows when not to say anything. Like a chess coach." → "Or it can be used to reenforce proper move behavior" → "It gets more quiet if you make all the right moves. But it speaks on errors").** (CLAUDE.md:5948) — names `CoachSurface`
+- **Naming** (CLAUDE.md:6063) — names `CoachPersonality`
+- **Testing Best Practices** (CLAUDE.md:6108) — names `Provider`
+- **Shared types / services** (CLAUDE.md:6175) — names `types`
+- **The standard post-deploy ritual** (CLAUDE.md:7049) — names `TacticsLiveContext`
 
 ## Who calls in
 
 - `api/_lib/tts/google.ts`
 - `api/_lib/tts/googleVoices.ts`
 - `api/tts.ts`
-- `scripts/_gen-alapin.mjs`
-- `scripts/_gen-dragon.mjs`
-- `scripts/_gen-italian.mjs`
-- `scripts/_gen-najdorf.mjs`
-- `scripts/_gen-scotch.mjs`
-- `scripts/_gen-svesh.mjs`
+- `scripts/board-facts-dump.ts`
+- `scripts/board-read-dump.ts`
+- `scripts/board-read-stored.ts`
 - `scripts/course-replies/clubRepliesShown.measure.test.ts`
 - `scripts/scaffold-opening.mjs`
 - `src/coach/__tests__/coachService.test.ts`
@@ -74,7 +72,6 @@
 - `src/coach/tools/cerebrum/clearMemory.ts`
 - `src/coach/tools/cerebrum/favoriteOpening.ts`
 - `src/coach/tools/cerebrum/navigateToRoute.ts`
-- `src/coach/tools/cerebrum/playMove.ts`
 - `src/coach/tools/cerebrum/quizUserForMove.ts`
 - `src/coach/tools/cerebrum/recordBlunder.ts`
 - `src/coach/tools/cerebrum/recordHintRequest.ts`
@@ -98,7 +95,6 @@
 - `src/components/Board/GhostPieceOverlay.tsx`
 - `src/components/Board/LichessLines.tsx`
 - `src/components/Board/VoiceChatMic.tsx`
-- `src/components/Board/WalkLineButton.tsx`
 - `src/components/Coach/ChatMessage.test.tsx`
 - `src/components/Coach/ChatMessage.tsx`
 - `src/components/Coach/ChatMessage.walkLines.test.tsx`
@@ -125,6 +121,7 @@
 - `src/components/Coach/GameChatPanel.test.tsx`
 - `src/components/Coach/GameChatPanel.tsx`
 - `src/components/Coach/GameReviewWeaknessCapture.tsx`
+- `src/components/Coach/GameSettingsButton.tsx`
 - `src/components/Coach/GlobalCoachDrawer.tsx`
 - `src/components/Coach/HintButton.tsx`
 - `src/components/Coach/KeyMomentNav.tsx`
@@ -218,6 +215,7 @@
 - `src/components/Openings/ModelGamesSection.tsx`
 - `src/components/Openings/MoveTree.tsx`
 - `src/components/Openings/OpeningCard.tsx`
+- `src/components/Openings/OpeningDetailPage.lockedOpening.test.tsx`
 - `src/components/Openings/OpeningDetailPage.memory.test.tsx`
 - `src/components/Openings/OpeningDetailPage.test.tsx`
 - `src/components/Openings/OpeningDetailPage.tsx`
@@ -287,10 +285,6 @@
 - `src/data/journeyChapters.ts`
 - `src/data/kidGameConfigs.ts`
 - `src/data/lessons/accelDragon.ts`
-- `src/data/lessons/albinCountergambit.ts`
-- `src/data/lessons/albinCountergambitVariations.ts`
-- `src/data/lessons/alekhineDefence.ts`
-- `src/data/lessons/alekhineDefenceVariations.ts`
 - `src/data/lessons/antiAlapinBlack.ts`
 - `src/data/lessons/antiAlapinBlackVariations.ts`
 - `src/data/lessons/antiAlekhineModern.ts`
@@ -347,64 +341,23 @@
 - `src/data/lessons/antiTrompowskyBlack.ts`
 - `src/data/lessons/antiTrompowskyBlackVariations.ts`
 - `src/data/lessons/belgradeGambit.ts`
-- `src/data/lessons/benkoGambit.ts`
-- `src/data/lessons/benkoGambitVariations.ts`
-- `src/data/lessons/benoniDefence.ts`
-- `src/data/lessons/benoniDefenceVariations.ts`
-- `src/data/lessons/birdsOpening.ts`
-- `src/data/lessons/birdsOpeningVariations.ts`
-- `src/data/lessons/budapestGambit.ts`
-- `src/data/lessons/budapestGambitVariations.ts`
-- `src/data/lessons/caroKann.ts`
+- `src/data/lessons/caroKannTrapLessons.test.ts`
 - `src/data/lessons/caroKannTrapLessons.ts`
-- `src/data/lessons/caroKannVariations.ts`
-- `src/data/lessons/catalanOpening.ts`
-- `src/data/lessons/catalanOpeningVariations.ts`
 - `src/data/lessons/danishGambit.ts`
 - `src/data/lessons/danishGambitVariations.ts`
-- `src/data/lessons/dutchDefence.ts`
-- `src/data/lessons/dutchDefenceVariations.ts`
-- `src/data/lessons/englishOpening.ts`
-- `src/data/lessons/englishOpeningVariations.ts`
 - `src/data/lessons/englundGambit.ts`
 - `src/data/lessons/englundGambitVariations.ts`
-- `src/data/lessons/evansGambit.ts`
-- `src/data/lessons/evansGambitVariations.ts`
-- `src/data/lessons/fourKnightsGame.ts`
-- `src/data/lessons/fourKnightsGameVariations.ts`
-- `src/data/lessons/frenchDefence.ts`
-- `src/data/lessons/frenchDefenceVariations.ts`
 - `src/data/lessons/glekSystem.ts`
 - `src/data/lessons/glekSystemVariations.ts`
-- `src/data/lessons/grunfeldDefence.ts`
-- `src/data/lessons/grunfeldDefenceVariations.ts`
 - `src/data/lessons/index.ts`
-- `src/data/lessons/italianGame.ts`
+- `src/data/lessons/italianGameTrapLessons.test.ts`
 - `src/data/lessons/italianGameTrapLessons.ts`
-- `src/data/lessons/italianGameVariations.ts`
-- `src/data/lessons/kingsGambit.ts`
-- `src/data/lessons/kingsGambitVariations.ts`
-- `src/data/lessons/kingsIndianAttack.ts`
-- `src/data/lessons/kingsIndianAttackVariations.ts`
-- `src/data/lessons/kingsIndianDefence.ts`
-- `src/data/lessons/kingsIndianDefenceVariations.ts`
 - `src/data/lessons/lessonDepth.test.ts`
 - `src/data/lessons/lessonTabIntegrity.test.ts`
-- `src/data/lessons/londonSystem.ts`
-- `src/data/lessons/londonSystemVariations.ts`
 - `src/data/lessons/marshallAttack.ts`
 - `src/data/lessons/marshallAttackVariations.ts`
 - `src/data/lessons/narrationGrounding.test.ts`
-- `src/data/lessons/nimzoIndian.ts`
-- `src/data/lessons/nimzoIndianVariations.ts`
-- `src/data/lessons/oldIndianDefence.ts`
-- `src/data/lessons/oldIndianDefenceVariations.ts`
-- `src/data/lessons/petrovDefence.ts`
-- `src/data/lessons/petrovDefenceVariations.ts`
-- `src/data/lessons/philidorDefence.ts`
-- `src/data/lessons/philidorDefenceVariations.ts`
-- `src/data/lessons/pircDefence.ts`
-- `src/data/lessons/pircVariations.ts`
+- `src/data/lessons/pircIntegrity.test.ts`
 - `src/data/lessons/proAmanAntiCaro.ts`
 - `src/data/lessons/proAmanAntiCaroVariations.ts`
 - `src/data/lessons/proAmanCaroKann.ts`
@@ -472,42 +425,6 @@
 - `src/data/lessons/proEricRosenSicilianVariations.ts`
 - `src/data/lessons/proEricRosenStafford.ts`
 - `src/data/lessons/proEricRosenStaffordVariations.ts`
-- `src/data/lessons/proGothamchessAntiSicilian.ts`
-- `src/data/lessons/proGothamchessAntiSicilianVariations.ts`
-- `src/data/lessons/proGothamchessCaroAdvance.ts`
-- `src/data/lessons/proGothamchessCaroAdvanceVariations.ts`
-- `src/data/lessons/proGothamchessCaroKann.ts`
-- `src/data/lessons/proGothamchessCaroKannVariations.ts`
-- `src/data/lessons/proGothamchessClosedSicilian.ts`
-- `src/data/lessons/proGothamchessClosedSicilianVariations.ts`
-- `src/data/lessons/proGothamchessEnglish.ts`
-- `src/data/lessons/proGothamchessEnglishVariations.ts`
-- `src/data/lessons/proGothamchessFantasyCaro.ts`
-- `src/data/lessons/proGothamchessFantasyCaroVariations.ts`
-- `src/data/lessons/proGothamchessFrenchDefense.ts`
-- `src/data/lessons/proGothamchessFrenchDefenseVariations.ts`
-- `src/data/lessons/proGothamchessItalian.ts`
-- `src/data/lessons/proGothamchessItalianVariations.ts`
-- `src/data/lessons/proGothamchessKIA.ts`
-- `src/data/lessons/proGothamchessKIAVariations.ts`
-- `src/data/lessons/proGothamchessLondon.ts`
-- `src/data/lessons/proGothamchessLondonVariations.ts`
-- `src/data/lessons/proGothamchessMilnerBarry.ts`
-- `src/data/lessons/proGothamchessMilnerBarryVariations.ts`
-- `src/data/lessons/proGothamchessPircDefense.ts`
-- `src/data/lessons/proGothamchessPircDefenseVariations.ts`
-- `src/data/lessons/proGothamchessPonziani.ts`
-- `src/data/lessons/proGothamchessPonzianiVariations.ts`
-- `src/data/lessons/proGothamchessQGD.ts`
-- `src/data/lessons/proGothamchessQGDVariations.ts`
-- `src/data/lessons/proGothamchessScandinavian.ts`
-- `src/data/lessons/proGothamchessScandinavianVariations.ts`
-- `src/data/lessons/proGothamchessStaffordRefute.ts`
-- `src/data/lessons/proGothamchessStaffordRefuteVariations.ts`
-- `src/data/lessons/proGothamchessTrompowsky.ts`
-- `src/data/lessons/proGothamchessTrompowskyVariations.ts`
-- `src/data/lessons/proGothamchessVienna.ts`
-- `src/data/lessons/proGothamchessViennaVariations.ts`
 - `src/data/lessons/proHikaruCaroKann.ts`
 - `src/data/lessons/proHikaruCaroKannVariations.ts`
 - `src/data/lessons/proHikaruClosedSicilian.ts`
@@ -552,41 +469,12 @@
 - `src/data/lessons/proSamayRainaSicilianBlack.ts`
 - `src/data/lessons/proSamayRainaSicilianBlackVariations.ts`
 - `src/data/lessons/punishGems.ts`
-- `src/data/lessons/qgd.ts`
-- `src/data/lessons/qgdVariations.ts`
-- `src/data/lessons/queensGambit.ts`
-- `src/data/lessons/queensGambitAccepted.ts`
-- `src/data/lessons/queensGambitAcceptedVariations.ts`
-- `src/data/lessons/queensGambitVariations.ts`
-- `src/data/lessons/queensIndianDefence.ts`
-- `src/data/lessons/queensIndianDefenceVariations.ts`
 - `src/data/lessons/registry.ts`
-- `src/data/lessons/retiOpening.ts`
-- `src/data/lessons/retiOpeningVariations.ts`
-- `src/data/lessons/ruyLopez.ts`
 - `src/data/lessons/ruyTrapLessons.ts`
-- `src/data/lessons/ruyVariations.ts`
-- `src/data/lessons/scandinavianDefence.ts`
-- `src/data/lessons/scandinavianDefenceVariations.ts`
-- `src/data/lessons/schliemannDefence.ts`
-- `src/data/lessons/schliemannDefenceVariations.ts`
 - `src/data/lessons/scotchGambit.ts`
 - `src/data/lessons/scotchGambitVariations.ts`
-- `src/data/lessons/scotchGame.ts`
+- `src/data/lessons/scotchGameTrapLessons.test.ts`
 - `src/data/lessons/scotchGameTrapLessons.ts`
-- `src/data/lessons/scotchGameVariations.ts`
-- `src/data/lessons/semiSlav.ts`
-- `src/data/lessons/semiSlavVariations.ts`
-- `src/data/lessons/sicilianAlapin.ts`
-- `src/data/lessons/sicilianAlapinVariations.ts`
-- `src/data/lessons/sicilianDragon.ts`
-- `src/data/lessons/sicilianDragonVariations.ts`
-- `src/data/lessons/sicilianNajdorf.ts`
-- `src/data/lessons/sicilianNajdorfVariations.ts`
-- `src/data/lessons/sicilianSveshnikov.ts`
-- `src/data/lessons/sicilianSveshnikovVariations.ts`
-- `src/data/lessons/slavDefence.ts`
-- `src/data/lessons/slavDefenceVariations.ts`
 - `src/data/lessons/smithMorraGambit.ts`
 - `src/data/lessons/smithMorraGambitVariations.ts`
 - `src/data/lessons/staffordGambit.ts`
@@ -601,15 +489,10 @@
 - `src/data/lessons/sublineNarrationHelpD.ts`
 - `src/data/lessons/sublineNarrationHelpE.ts`
 - `src/data/lessons/sublineNarrationHelpF.ts`
-- `src/data/lessons/trompowskyAttack.ts`
-- `src/data/lessons/trompowskyAttackVariations.ts`
-- `src/data/lessons/twoKnightsDefence.ts`
-- `src/data/lessons/twoKnightsDefenceVariations.ts`
-- `src/data/lessons/vienna.ts`
 - `src/data/lessons/viennaGambit.ts`
 - `src/data/lessons/viennaGambitVariations.ts`
 - `src/data/lessons/viennaTrapLessons.ts`
-- `src/data/lessons/viennaVariations.ts`
+- `src/data/lessons/watch/watchCourse.ts`
 - `src/data/lessons/wlppNarration.test.ts`
 - `src/data/modelGames-orientation.test.ts`
 - `src/data/narrationBoardClaims.sources.ts`
@@ -634,6 +517,7 @@
 - `src/hooks/useHintSystem.ts`
 - `src/hooks/useLineWalk.ts`
 - `src/hooks/useLiveCoach.ts`
+- `src/hooks/useLiveMarks.ts`
 - `src/hooks/usePhaseNarration.ts`
 - `src/hooks/usePositionNarration.ts`
 - `src/hooks/usePracticePosition.ts`
@@ -646,7 +530,7 @@
 - `src/hooks/useStruggleDetection.ts`
 - `src/hooks/useStudentNeed.test.tsx`
 - `src/hooks/useStudentNeed.ts`
-- `src/hooks/useWrongTryRefutation.ts`
+- `src/hooks/useTheoryView.ts`
 - `src/missions/tracks.ts`
 - `src/services/__fixtures__/davidRecord.ts`
 - `src/services/accuracyService.test.ts`
@@ -667,7 +551,13 @@
 - `src/services/autoImportScheduler.ts`
 - `src/services/badHabitDetector.ts`
 - `src/services/boardAnnotationService.ts`
+- `src/services/boardBundle.ts`
 - `src/services/boardComputers.ts`
+- `src/services/boardReadFacts.engineFutures.test.ts`
+- `src/services/boardReadFacts.ts`
+- `src/services/boardReadStore.test.ts`
+- `src/services/boardReadStore.ts`
+- `src/services/boardReadWorkerCore.ts`
 - `src/services/boardUtils.ts`
 - `src/services/bookDeparturePrecompute.ts`
 - `src/services/bookDepartureWeakness.ts`
@@ -681,10 +571,12 @@
 - `src/services/capabilityDateRepair.ts`
 - `src/services/capabilityEvidence.ts`
 - `src/services/chatBoardRead.ts`
+- `src/services/checkRun.ts`
 - `src/services/chesscomService.ts`
 - `src/services/claimChecker.measure.test.ts`
 - `src/services/classroomOpener.ts`
 - `src/services/clubGems.ts`
+- `src/services/clubTree.ts`
 - `src/services/coachAgent.ts`
 - `src/services/coachAnswerGates.test.ts`
 - `src/services/coachAnswerGates.ts`
@@ -725,6 +617,7 @@
 - `src/services/conversionDetector.ts`
 - `src/services/costReason.ts`
 - `src/services/countBoth.test.ts`
+- `src/services/countedWhenTradeEnds.test.ts`
 - `src/services/courseMoves.test.ts`
 - `src/services/courseMoves.ts`
 - `src/services/courseTrainer.ts`
@@ -744,10 +637,12 @@
 - `src/services/deepTree.ts`
 - `src/services/deliberation.ts`
 - `src/services/demotedRows.ts`
+- `src/services/depthCount.measure.test.ts`
 - `src/services/discussionPractice.ts`
 - `src/services/drillVocabulary.test.ts`
 - `src/services/endgameProfileService.test.ts`
 - `src/services/endgameProgressService.ts`
+- `src/services/engineComputers.ts`
 - `src/services/engineDeltaLines.test.ts`
 - `src/services/engineDeltaLines.ts`
 - `src/services/enginePlanContext.test.ts`
@@ -759,12 +654,15 @@
 - `src/services/facedReplies.ts`
 - `src/services/falseAlarm.test.ts`
 - `src/services/falseAlarm.ts`
+- `src/services/falseFactsGeometry.test.ts`
 - `src/services/findSquareService.ts`
 - `src/services/fixtureGames.test.tsx`
 - `src/services/fromYourGamesService.test.ts`
 - `src/services/fromYourGamesService.ts`
 - `src/services/fundamentalsPipeline.realGame.test.ts`
 - `src/services/fundamentalsRecordLoop.integration.test.ts`
+- `src/services/gambitIdea.test.ts`
+- `src/services/gambitIdea.ts`
 - `src/services/gameAnalysisService.drain.test.ts`
 - `src/services/gameAnalysisService.records.test.ts`
 - `src/services/gameAnalysisService.test.ts`
@@ -779,6 +677,7 @@
 - `src/services/gamePhaseService.test.ts`
 - `src/services/gamePhaseService.ts`
 - `src/services/gameReviewService.test.ts`
+- `src/services/gameScan.ts`
 - `src/services/gameStyleClassifier.ts`
 - `src/services/gamesCourse.test.ts`
 - `src/services/gamesCourse.ts`
@@ -790,6 +689,7 @@
 - `src/services/groundedAnswer.teaching.test.ts`
 - `src/services/groundedAnswer.test.ts`
 - `src/services/groundedAnswer.ts`
+- `src/services/heardCorrection.ts`
 - `src/services/heatMap.test.ts`
 - `src/services/heatMap.ts`
 - `src/services/holdRate.test.ts`
@@ -809,12 +709,17 @@
 - `src/services/inaccuracyVoice.ts`
 - `src/services/journeyService.test.ts`
 - `src/services/journeyService.ts`
+- `src/services/keyDefender.test.ts`
+- `src/services/keyDefender.ts`
 - `src/services/kidPuzzleService.test.ts`
 - `src/services/kidPuzzleService.ts`
 - `src/services/kidRatingService.ts`
+- `src/services/kingSiegeNow.test.ts`
 - `src/services/learnBoardTeaching.ts`
 - `src/services/learnGameRecord.ts`
+- `src/services/learnNamesOwnMove.test.ts`
 - `src/services/learnRecordTerms.ts`
+- `src/services/learnReplyWait.test.ts`
 - `src/services/learnTurnDoor.ts`
 - `src/services/lichessExplorerService.ts`
 - `src/services/lichessPuzzleService.test.ts`
@@ -834,6 +739,7 @@
 - `src/services/masterclassWalkthroughAdapter.ts`
 - `src/services/measuredCpLoss.test.ts`
 - `src/services/mentionedMoveArrows.ts`
+- `src/services/methodComputers.chat.test.ts`
 - `src/services/middlegamePlanService.ts`
 - `src/services/middlegamePlanner.ts`
 - `src/services/miniGameEngine.test.ts`
@@ -846,6 +752,7 @@
 - `src/services/misconceptionService.ts`
 - `src/services/missedTacticService.test.ts`
 - `src/services/missedTacticService.ts`
+- `src/services/mistakeCause.ts`
 - `src/services/mistakeNarration.boardTruth.test.ts`
 - `src/services/mistakeNarration.test.ts`
 - `src/services/mistakeNarration.ts`
@@ -859,7 +766,9 @@
 - `src/services/moveCost.ts`
 - `src/services/moveInsight.ts`
 - `src/services/moveIntent.castleHeld.test.ts`
+- `src/services/moveIntent.emptyPrepares.test.ts`
 - `src/services/moveIntent.measure.test.ts`
+- `src/services/moveIntent.pass3.test.ts`
 - `src/services/moveIntent.quietPlan.test.ts`
 - `src/services/moveIntent.takesAway.test.ts`
 - `src/services/moveIntent.test.ts`
@@ -870,8 +779,12 @@
 - `src/services/movePurpose.ts`
 - `src/services/movePurposeEngine.ts`
 - `src/services/moveRating.ts`
+- `src/services/moveThoughtFacts.ts`
+- `src/services/moveThreat.test.ts`
+- `src/services/moveThreat.ts`
 - `src/services/moveVerdictStore.ts`
 - `src/services/narratedContinuation.ts`
+- `src/services/narrationArrows.ts`
 - `src/services/narrationI18n.test.ts`
 - `src/services/narrationI18n.ts`
 - `src/services/needScore.ts`
@@ -897,23 +810,37 @@
 - `src/services/openingVolumeFloor.ts`
 - `src/services/opponentGap.ts`
 - `src/services/opponentIntent.ts`
+- `src/services/orderMatters.test.ts`
+- `src/services/pacedAnnotations.test.ts`
+- `src/services/pacedAnnotations.ts`
+- `src/services/pawnEndingTrade.ts`
 - `src/services/phaseScopedReview.test.ts`
+- `src/services/picturePerSurface.test.ts`
+- `src/services/pictureVerdict.ts`
 - `src/services/pieceMazeService.ts`
 - `src/services/pieceOptions.test.ts`
 - `src/services/pieceOptions.ts`
 - `src/services/pieceRaceService.ts`
 - `src/services/pieceSweepService.ts`
+- `src/services/planAnswer.test.ts`
 - `src/services/planArcFade.test.ts`
+- `src/services/planOf.round3.test.ts`
+- `src/services/planOf.test.ts`
+- `src/services/planOf.ts`
 - `src/services/playedMoveGrade.ts`
 - `src/services/playerIdentity.ts`
 - `src/services/playerRatingService.ts`
 - `src/services/positionFacts.ts`
+- `src/services/positionReadComposer.staged.test.ts`
 - `src/services/positionReadComposer.ts`
 - `src/services/positionReadComposer.withhold.test.ts`
 - `src/services/positionReadingService.test.ts`
 - `src/services/positionReadingService.ts`
 - `src/services/positionTrapScan.test.ts`
 - `src/services/positionTrapScan.ts`
+- `src/services/practicalChance.test.ts`
+- `src/services/practicalChance.ts`
+- `src/services/preparedIsPlayed.test.ts`
 - `src/services/principleQuiz.test.ts`
 - `src/services/principleQuiz.ts`
 - `src/services/proForkWalkthrough.test.ts`
@@ -921,10 +848,12 @@
 - `src/services/proGameReferenceService.ts`
 - `src/services/proOpeningForks.test.ts`
 - `src/services/proRepertoireService.ts`
+- `src/services/promotionChoice.ts`
 - `src/services/promptedFind.wire.test.ts`
 - `src/services/proof.ts`
 - `src/services/prophylaxis.ts`
 - `src/services/puzzleDepth.ts`
+- `src/services/puzzleMethod.ts`
 - `src/services/puzzleMissService.ts`
 - `src/services/puzzleService.test.ts`
 - `src/services/puzzleService.ts`
@@ -932,7 +861,9 @@
 - `src/services/puzzlesFamilyFallbackNotify.ts`
 - `src/services/pvPlayback.test.ts`
 - `src/services/pvPlayback.ts`
+- `src/services/quietSetUpOwnGames.test.ts`
 - `src/services/ratingIdempotence.test.ts`
+- `src/services/readDecider.speaks.test.ts`
 - `src/services/recordMirror.test.ts`
 - `src/services/recordMirror.ts`
 - `src/services/recordReaders.oneRead.test.ts`
@@ -940,6 +871,7 @@
 - `src/services/recordReprice.test.ts`
 - `src/services/recordReprice.ts`
 - `src/services/recordRevs.gate.test.ts`
+- `src/services/recordSeat.test.ts`
 - `src/services/refutedAlternative.test.ts`
 - `src/services/reviewBuildYields.test.ts`
 - `src/services/reviewFullData.ts`
@@ -968,11 +900,13 @@
 - `src/services/skillMetersRefit.measure.test.ts`
 - `src/services/slipCause.ts`
 - `src/services/smartSearchService.ts`
+- `src/services/spokenRead.measure.test.ts`
 - `src/services/spotCue.measure.test.ts`
 - `src/services/spotCue.ts`
 - `src/services/srsEngine.ts`
 - `src/services/srsOpeningService.test.ts`
 - `src/services/srsOpeningService.ts`
+- `src/services/stampScan.test.ts`
 - `src/services/stockfishCache.test.ts`
 - `src/services/stockfishCache.ts`
 - `src/services/stockfishEngine.test.ts`
@@ -988,6 +922,7 @@
 - `src/services/syncService.test.ts`
 - `src/services/syncService.ts`
 - `src/services/tabLine.ts`
+- `src/services/tabPlans.snapshot.test.ts`
 - `src/services/tabPlans.test.ts`
 - `src/services/tabPlans.ts`
 - `src/services/tacticAlertService.test.ts`
@@ -1017,14 +952,22 @@
 - `src/services/teachingSelector.ts`
 - `src/services/themeService.test.ts`
 - `src/services/themeService.ts`
+- `src/services/theoryPlayback.ts`
 - `src/services/thinkAloud.ts`
 - `src/services/thinkingLessonStart.ts`
 - `src/services/thinkingTransfer.load.test.ts`
+- `src/services/thoughtReads.ts`
 - `src/services/threatAnswerEvidence.measure.test.ts`
 - `src/services/threatHalfBackfill.test.ts`
 - `src/services/timeTroubleDetector.test.ts`
 - `src/services/timeTroubleDetector.ts`
+- `src/services/tradeComputers.test.ts`
+- `src/services/tradeKept.ts`
+- `src/services/tradeWords.ts`
 - `src/services/trainingSessionLedger.ts`
+- `src/services/trapRecall.measure.test.ts`
+- `src/services/tryReadBudget.test.ts`
+- `src/services/tryReadBudget.ts`
 - `src/services/variationTabs.hiddenLines.test.ts`
 - `src/services/variationTabs.ts`
 - `src/services/voiceService.ts`
@@ -1042,21 +985,30 @@
 - `src/services/weaknessSpine.memo.test.ts`
 - `src/services/weaknessSpine.test.ts`
 - `src/services/weaknessSpine.ts`
+- `src/services/weaknessesReadOnce.test.ts`
+- `src/services/whyAnswers.ts`
 - `src/services/whyBestMove.test.ts`
 - `src/services/whyBestMove.ts`
+- `src/services/wordMarks.ts`
 - `src/services/wrongTapTag.ts`
 - `src/services/wrongTryRefutation.test.ts`
 - `src/services/wrongTryRefutation.ts`
+- `src/services/zugzwangRead.ts`
 - `src/stores/appStore.ts`
 - `src/stores/coachSessionStore.test.ts`
 - `src/stores/coachSessionStore.ts`
 - `src/test/benchmarks/dexie.perf.test.ts`
 - `src/test/benchmarks/stockfish.perf.test.ts`
+- `src/test/boardReadBench.ts`
+- `src/test/chatAnswersEveryComputer.test.ts`
+- `src/test/danyaBoardRead.ts`
+- `src/test/engineReads.ts`
 - `src/test/everySurfaceSpeaks.test.ts`
 - `src/test/factories.ts`
 - `src/test/learnNamesNoMoveOs11.gate.test.ts`
 - `src/test/motifReaderCases.ts`
 - `src/test/replayGame.ts`
+- `src/test/watchArrowSides.gate.test.ts`
 - `src/utils/arrowGrounding.ts`
 - `src/utils/coachNarration.ts`
 - `src/utils/commonMistakeLine.test.ts`
@@ -1221,6 +1173,7 @@
 - `src/components/Openings/LessonPlayer.test.tsx`
 - `src/components/Openings/LessonPlayer.voice.test.tsx`
 - `src/components/Openings/MiddlegamePlansSection.test.tsx`
+- `src/components/Openings/OpeningDetailPage.lockedOpening.test.tsx`
 - `src/components/Openings/OpeningDetailPage.memory.test.tsx`
 - `src/components/Openings/OpeningDetailPage.test.tsx`
 - `src/components/Openings/OpeningPlayMode.test.tsx`
@@ -1250,10 +1203,14 @@
 - `src/data/commonMistakeNarration.test.ts`
 - `src/data/courseSublinesOnTab.gate.test.ts`
 - `src/data/fairyTaleChapters.test.ts`
+- `src/data/lessons/caroKannTrapLessons.test.ts`
+- `src/data/lessons/italianGameTrapLessons.test.ts`
 - `src/data/lessons/lessonDepth.test.ts`
 - `src/data/lessons/lessonTabIntegrity.test.ts`
 - `src/data/lessons/narrationGrounding.test.ts`
+- `src/data/lessons/pircIntegrity.test.ts`
 - `src/data/lessons/proEricRosenLessonArrows.test.ts`
+- `src/data/lessons/scotchGameTrapLessons.test.ts`
 - `src/data/lessons/wlppNarration.test.ts`
 - `src/data/modelGames-orientation.test.ts`
 - `src/data/narrationFactCheck.test.ts`
@@ -1273,6 +1230,8 @@
 - `src/services/autoAnalyzeGame.livePv.test.ts`
 - `src/services/autoAnalyzeGame.reason.test.ts`
 - `src/services/autoAnalyzeGameMisconceptions.test.ts`
+- `src/services/boardReadFacts.engineFutures.test.ts`
+- `src/services/boardReadStore.test.ts`
 - `src/services/bucketPipelineAudit.test.ts`
 - `src/services/builtReplies.gems.test.ts`
 - `src/services/builtReplies.storedOnly.test.ts`
@@ -1295,6 +1254,7 @@
 - `src/services/conceptSchedule.test.ts`
 - `src/services/conversionDetector.test.ts`
 - `src/services/countBoth.test.ts`
+- `src/services/countedWhenTradeEnds.test.ts`
 - `src/services/courseMoves.test.ts`
 - `src/services/criticalMoment.frame.test.ts`
 - `src/services/criticalMoment.oneCount.test.ts`
@@ -1303,6 +1263,7 @@
 - `src/services/decisiveReason.recapture.test.ts`
 - `src/services/decisiveReason.turnDepth.test.ts`
 - `src/services/deepTree.test.ts`
+- `src/services/depthCount.measure.test.ts`
 - `src/services/drillVocabulary.test.ts`
 - `src/services/endgameProfileService.test.ts`
 - `src/services/engineDeltaLines.test.ts`
@@ -1310,10 +1271,12 @@
 - `src/services/exploredMoveGrade.test.ts`
 - `src/services/explorerTeachLine.test.ts`
 - `src/services/falseAlarm.test.ts`
+- `src/services/falseFactsGeometry.test.ts`
 - `src/services/fixtureGames.test.tsx`
 - `src/services/fromYourGamesService.test.ts`
 - `src/services/fundamentalsPipeline.realGame.test.ts`
 - `src/services/fundamentalsRecordLoop.integration.test.ts`
+- `src/services/gambitIdea.test.ts`
 - `src/services/gameAnalysisService.drain.test.ts`
 - `src/services/gameAnalysisService.records.test.ts`
 - `src/services/gameAnalysisService.test.ts`
@@ -1335,7 +1298,11 @@
 - `src/services/homeOpeningSteer.test.ts`
 - `src/services/humanReply.test.ts`
 - `src/services/journeyService.test.ts`
+- `src/services/keyDefender.test.ts`
 - `src/services/kidPuzzleService.test.ts`
+- `src/services/kingSiegeNow.test.ts`
+- `src/services/learnNamesOwnMove.test.ts`
+- `src/services/learnReplyWait.test.ts`
 - `src/services/lichessPuzzleService.test.ts`
 - `src/services/liveTacticsContext.discoveryLookahead.test.ts`
 - `src/services/liveTacticsContext.playable.test.ts`
@@ -1345,6 +1312,7 @@
 - `src/services/loopCloses.test.ts`
 - `src/services/masterclassWalkthroughAdapter.test.ts`
 - `src/services/measuredCpLoss.test.ts`
+- `src/services/methodComputers.chat.test.ts`
 - `src/services/miniGameEngine.test.ts`
 - `src/services/miniGameService.test.ts`
 - `src/services/misconceptionRulesBackfill.dedupe.test.ts`
@@ -1356,12 +1324,15 @@
 - `src/services/mistakePuzzleService.test.ts`
 - `src/services/moveCost.keyMoments.test.ts`
 - `src/services/moveIntent.castleHeld.test.ts`
+- `src/services/moveIntent.emptyPrepares.test.ts`
 - `src/services/moveIntent.measure.test.ts`
+- `src/services/moveIntent.pass3.test.ts`
 - `src/services/moveIntent.quietPlan.test.ts`
 - `src/services/moveIntent.takesAway.test.ts`
 - `src/services/moveIntent.test.ts`
 - `src/services/moveIntentLink.test.ts`
 - `src/services/moveOrder.test.ts`
+- `src/services/moveThreat.test.ts`
 - `src/services/narrationI18n.test.ts`
 - `src/services/oneOpeningKey.test.ts`
 - `src/services/openingDatabaseBrief.test.ts`
@@ -1369,26 +1340,38 @@
 - `src/services/openingNarrationService.test.ts`
 - `src/services/openingTrapDetector.test.ts`
 - `src/services/openingVolumeFloor.test.ts`
+- `src/services/orderMatters.test.ts`
+- `src/services/pacedAnnotations.test.ts`
 - `src/services/phaseScopedReview.test.ts`
+- `src/services/picturePerSurface.test.ts`
 - `src/services/pieceOptions.test.ts`
+- `src/services/planAnswer.test.ts`
 - `src/services/planArcFade.test.ts`
+- `src/services/planOf.round3.test.ts`
+- `src/services/planOf.test.ts`
 - `src/services/positionFacts.test.ts`
 - `src/services/positionFacts.weakness.test.ts`
+- `src/services/positionReadComposer.staged.test.ts`
 - `src/services/positionReadComposer.withhold.test.ts`
 - `src/services/positionReadingService.test.ts`
 - `src/services/positionTrapScan.test.ts`
+- `src/services/practicalChance.test.ts`
+- `src/services/preparedIsPlayed.test.ts`
 - `src/services/principleQuiz.test.ts`
 - `src/services/proForkWalkthrough.test.ts`
 - `src/services/proOpeningForks.test.ts`
 - `src/services/promptedFind.wire.test.ts`
 - `src/services/puzzleService.test.ts`
 - `src/services/pvPlayback.test.ts`
+- `src/services/quietSetUpOwnGames.test.ts`
 - `src/services/ratingIdempotence.test.ts`
+- `src/services/readDecider.speaks.test.ts`
 - `src/services/recordMirror.test.ts`
 - `src/services/recordReaders.oneRead.test.ts`
 - `src/services/recordReprice.measure.test.ts`
 - `src/services/recordReprice.test.ts`
 - `src/services/recordRevs.gate.test.ts`
+- `src/services/recordSeat.test.ts`
 - `src/services/refutedAlternative.test.ts`
 - `src/services/reviewBuildYields.test.ts`
 - `src/services/reviewReminders.test.ts`
@@ -1402,14 +1385,17 @@
 - `src/services/shareableInsightsService.test.ts`
 - `src/services/skillDifficultyCalibrate.measure.test.ts`
 - `src/services/skillMetersRefit.measure.test.ts`
+- `src/services/spokenRead.measure.test.ts`
 - `src/services/spotCue.measure.test.ts`
 - `src/services/srsOpeningService.test.ts`
+- `src/services/stampScan.test.ts`
 - `src/services/stockfishCache.test.ts`
 - `src/services/stockfishEngine.test.ts`
 - `src/services/studentMovePrice.test.ts`
 - `src/services/studentNeedLoader.test.ts`
 - `src/services/sweepPassesEngineLines.test.ts`
 - `src/services/syncService.test.ts`
+- `src/services/tabPlans.snapshot.test.ts`
 - `src/services/tabPlans.test.ts`
 - `src/services/tacticAlertService.test.ts`
 - `src/services/tacticClaimValidator.test.ts`
@@ -1427,6 +1413,9 @@
 - `src/services/threatAnswerEvidence.measure.test.ts`
 - `src/services/threatHalfBackfill.test.ts`
 - `src/services/timeTroubleDetector.test.ts`
+- `src/services/tradeComputers.test.ts`
+- `src/services/trapRecall.measure.test.ts`
+- `src/services/tryReadBudget.test.ts`
 - `src/services/variationTabs.hiddenLines.test.ts`
 - `src/services/walkthroughAdapter.test.ts`
 - `src/services/weaknessAnalyzer.test.ts`
@@ -1436,13 +1425,16 @@
 - `src/services/weaknessSpine.endingOnce.test.ts`
 - `src/services/weaknessSpine.memo.test.ts`
 - `src/services/weaknessSpine.test.ts`
+- `src/services/weaknessesReadOnce.test.ts`
 - `src/services/whyBestMove.test.ts`
 - `src/services/wrongTryRefutation.test.ts`
 - `src/stores/coachSessionStore.test.ts`
 - `src/test/benchmarks/dexie.perf.test.ts`
 - `src/test/benchmarks/stockfish.perf.test.ts`
+- `src/test/chatAnswersEveryComputer.test.ts`
 - `src/test/everySurfaceSpeaks.test.ts`
 - `src/test/learnNamesNoMoveOs11.gate.test.ts`
+- `src/test/watchArrowSides.gate.test.ts`
 - `src/utils/commonMistakeLine.test.ts`
 - `src/utils/openingShelf.test.ts`
 - `src/utils/wlppLadder.test.ts`

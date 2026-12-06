@@ -1424,9 +1424,22 @@ export interface ForkBranch {
  *  represented by the most-general member of the group). Caps at 3
  *  branches to keep the fork picker readable — matches the trim of
  *  the entry-level picker (top 3 popular variations only). */
+/** The shortest PGN filed under exactly this name: the position its sub-lines
+ *  branch from (the same reference `findSiblingExtensionBranches` uses). */
+export function shortestSameNamePgn(canonicalName: string): string | null {
+  const matches = openingsData.filter((e) => e.name === canonicalName);
+  if (matches.length === 0) return null;
+  return matches.reduce((a, b) => (a.pgn.length < b.pgn.length ? a : b)).pgn;
+}
+
 export function findSiblingExtensionBranches(
   canonicalName: string,
   canonicalPgn: string,
+  /** How a sub-line's name hangs off this one. A variation's own sub-lines
+   *  are "<name>, <sub>"; a FAMILY's are "<name>: <sub>" ("Sicilian Defense:
+   *  Najdorf Variation"). The walkthrough fork picker reads the first; the
+   *  drill asks for the second when a family has none of the first. */
+  childSeparator: ', ' | ': ' = ', ',
 ): ForkBranch[] {
   const entries = openingsData;
   // The DB sometimes carries multiple entries with the same canonical
@@ -1441,7 +1454,7 @@ export function findSiblingExtensionBranches(
     ? exactNameMatches.reduce((a, b) => (a.pgn.length < b.pgn.length ? a : b)).pgn
     : canonicalPgn;
   const canonPlies = refPgn.split(/\s+/).filter(Boolean);
-  const namePrefix = canonicalName + ', ';
+  const namePrefix = canonicalName + childSeparator;
   const pgnPrefix = canonPlies.join(' ') + ' ';
   const candidates = entries.filter((e) => {
     if (e.name === canonicalName) return false;
@@ -1536,7 +1549,7 @@ export function findSiblingExtensionBranches(
       return {
         san,
         label: subName,
-        fullName: `${canonicalName}, ${subName}`,
+        fullName: `${canonicalName}${childSeparator}${subName}`,
         count: group.count,
         extensionMoves,
       };

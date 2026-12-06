@@ -1092,16 +1092,6 @@ export const GameChatPanel = forwardRef<GameChatPanelHandle, GameChatPanelProps>
               // WO-COACH-OPERATOR-FOUNDATION-01 — board-state callbacks.
               // Wrapped so a thrown error from the parent surfaces as
               // a structured tool error instead of escaping the spine.
-              onPlayMove: onPlayMove
-                ? async (san: string): Promise<{ ok: boolean; reason?: string }> => {
-                    try {
-                      const r = await Promise.resolve(onPlayMove(san));
-                      return typeof r === 'boolean' ? { ok: r } : r;
-                    } catch (err) {
-                      return { ok: false, reason: err instanceof Error ? err.message : String(err) };
-                    }
-                  }
-                : undefined,
               onTakeBackMove: onTakeBackMove
                 ? async (count: number): Promise<{ ok: boolean; reason?: string }> => {
                     try {
@@ -1471,16 +1461,6 @@ export const GameChatPanel = forwardRef<GameChatPanelHandle, GameChatPanelProps>
             // the in-game branch. The drawer surface (post-game / home
             // chat) might trigger a play-against / position-set when
             // the user is mid-review and wants to try a line.
-            onPlayMove: onPlayMove
-              ? async (san: string): Promise<{ ok: boolean; reason?: string }> => {
-                  try {
-                    const r = await Promise.resolve(onPlayMove(san));
-                    return typeof r === 'boolean' ? { ok: r } : r;
-                  } catch (err) {
-                    return { ok: false, reason: err instanceof Error ? err.message : String(err) };
-                  }
-                }
-              : undefined,
             onTakeBackMove: onTakeBackMove
               ? async (count: number): Promise<{ ok: boolean; reason?: string }> => {
                   try {

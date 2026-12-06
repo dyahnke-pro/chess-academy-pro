@@ -278,6 +278,16 @@ describe('voiceInputService — turn-taking conversation mode (native)', () => {
     un();
   });
 
+  // 🔒 2026-12-06: a tap while a session was still up threw "Ongoing speech
+  // recognition" and told the student to enable Dictation.
+  it('a start releases any recognizer still running before it starts', async () => {
+    pluginStop.mockClear();
+    const un = await startConversation({ onResult: vi.fn() });
+    expect(pluginStop).toHaveBeenCalled();
+    expect(pluginStop.mock.invocationCallOrder[0]).toBeLessThan(pluginStart.mock.invocationCallOrder[0]);
+    un();
+  });
+
   it('yieldForPlayback is a no-op when the mic is off', async () => {
     vi.useFakeTimers();
     pluginStop.mockClear();
@@ -298,6 +308,7 @@ describe('isTransientAudioSessionError', () => {
       'Session activation failed',
       'Error 561017449', // AVAudioSessionErrorCodeIsBusy
       'code 560557684',
+      'Ongoing speech recognition',
     ]) {
       expect(isTransientAudioSessionError(msg)).toBe(true);
     }

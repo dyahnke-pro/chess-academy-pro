@@ -101,6 +101,10 @@ describe('a suspended page is not an engine fault', () => {
     eng.recoverStuckAnalysis('no bestmove in 30000ms');
     expect(eng.pending, 'the second failure must tear down').toBeNull();
     expect(eng._nativeFallbackAttempted, 'and demote, exactly as before').toBe(true);
+    // 🔒 2026-12-06: the page is still hidden, so the teardown is reported as
+    // a suspension, never as an exception.
+    const teardown = audits.find((a) => /resetting worker/.test(a.summary));
+    expect(teardown?.kind).toBe('stockfish-analysis-suspended');
   });
 
   it('a foreground stall still demotes immediately — the original fix is intact', async () => {
@@ -110,6 +114,7 @@ describe('a suspended page is not an engine fault', () => {
     expect(eng.pending).toBeNull();
     expect(eng._nativeFallbackAttempted).toBe(true);
     expect(audits.some((a) => /demoted to asm/.test(a.summary))).toBe(true);
+    expect(audits.find((a) => /resetting worker/.test(a.summary))?.kind).toBe('stockfish-analysis-stalled');
   });
 
   it('an analysis dispatched while ALREADY hidden is forgiven too', async () => {

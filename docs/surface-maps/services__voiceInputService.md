@@ -4,7 +4,7 @@
 > regenerates this and fails the push if it differs, which is how the map is
 > proven FRESH rather than merely present. Read it before you change the file.
 
-**1168 lines · 3 exports · 5 importers · 7 tests · 2 audits**
+**1190 lines · 3 exports · 5 importers · 7 tests · 2 audits**
 
 ## Locked rules that govern this surface
 
@@ -21,8 +21,8 @@ _No CLAUDE.md section names this file or its exports. That is itself worth knowi
 ## Exports and every call site
 
 ### `isTransientAudioSessionError` (function) — 2 call sites
-- `src/services/voiceInputService.turnTaking.test.ts:268`
-- `src/services/voiceInputService.turnTaking.test.ts:280`
+- `src/services/voiceInputService.turnTaking.test.ts:313`
+- `src/services/voiceInputService.turnTaking.test.ts:325`
 
 ### `shouldDropAsNoise` (function) — 9 call sites
 - `src/services/voiceInputService.test.ts:385`

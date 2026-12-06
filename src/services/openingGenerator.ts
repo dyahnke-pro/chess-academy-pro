@@ -44,6 +44,7 @@ import {
   resolveCuratedVariation,
   findSiblingExtensionBranches,
   findShortestCanonicalPgn,
+  shortestSameNamePgn,
   resolveTeachSpine,
   findContinuationsAtPly,
   inferStudentSideFromName,
@@ -3128,12 +3129,19 @@ async function generateDrillFromDb(
 ): Promise<DrillLine[] | null> {
   const entry = resolveOpeningEntry(openingName);
   if (!entry || entry.moves.length === 0) return null;
-  const shortPgn = findShortestCanonicalPgn(entry.canonicalName);
-  const spineMoves = shortPgn ? shortPgn.split(/\s+/).filter(Boolean) : entry.moves;
-  const branches = findSiblingExtensionBranches(
-    entry.canonicalName,
-    spineMoves.join(' '),
-  );
+  // 🔒 THE SPINE IS THE POSITION THE BRANCHES LEAVE FROM (2026-12-06). The
+  // drill used the walkthrough's spine, which for a family runs 16-20 plies
+  // deep, and asked only for "<name>, <sub>" children, which a family does not
+  // have — its sub-lines are "<name>: <sub>". So no family (Vienna, Sicilian,
+  // Caro-Kann, French, Ruy Lopez, the Italian) ever had a drill, and the stage
+  // failed in silence. The spine is the name's own shortest line, and a family
+  // with no comma children drills its colon children.
+  const refPgn = shortestSameNamePgn(entry.canonicalName) ?? entry.moves.join(' ');
+  const spineMoves = refPgn.split(/\s+/).filter(Boolean);
+  let branches = findSiblingExtensionBranches(entry.canonicalName, refPgn);
+  if (branches.length === 0 && !entry.canonicalName.includes(':')) {
+    branches = findSiblingExtensionBranches(entry.canonicalName, refPgn, ': ');
+  }
   if (branches.length === 0) return null;
   const studentSide = inferStudentSideFromName(entry.canonicalName);
   // NOT a narration cap (G4.5): this sizes an EXERCISE SET, it does not decide
