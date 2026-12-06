@@ -14,7 +14,7 @@ describe('every Learn free-play game is the tactics focus; the record decides ho
   it('a fresh record: rung 0, seeded, the Beginner motifs, the one pre-game line', () => {
     const s = setUpFocusGame({ holds: new Map(), games: [], rand: () => 0, tempoBest: 0, carry: [], lastPicks: {} });
     expect(s).toMatchObject({ focus: 'tactics', rung: 0, reason: 'seed', window: [], levels: ['beginner'], line: pregameLine(s.phases) });
-    expect(s.line).toContain('in the opening, developing each knight and bishop once');
+    expect(s.line).toContain('developing each knight and bishop once in the opening');
     expect(s.seatStates).toEqual({ defend: 'grey', exploit: 'grey' });
   });
   it('a first focus game is seeded from your side\'s hold — short is rung 1, green rung 2 — never the rating', () => {

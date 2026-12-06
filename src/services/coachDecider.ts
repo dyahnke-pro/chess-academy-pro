@@ -135,6 +135,9 @@ interface LearnTurnRequest {
    *  Learn focus game (`ChanceHold`) — what points at it waits until they have
    *  moved. Null with no focus, or no such chance. */
   chance: import('./learnTurnDoor').ChanceHold | null;
+  /** REQUIRED: the boards the turn may talk about (`TurnBoards`) — a fact on
+   *  a board that is gone is never said. */
+  boards: import('./learnTurnDoor').TurnBoards;
 }
 type DoorRequest = MomentRequest | LearnTurnRequest;
 const DOOR_RULE: Record<DoorPosture, 'moment' | 'learn-turn'> = { walk: 'moment', interrupt: 'moment', asked: 'moment', learn: 'learn-turn' };
@@ -142,7 +145,7 @@ export function coachTurn(req: LearnTurnRequest): TurnDecision;
 export function coachTurn(req: MomentRequest): CoachDecision;
 export function coachTurn(req: DoorRequest): TurnDecision | CoachDecision {
   if (DOOR_RULE[req.posture] === 'learn-turn' && req.posture === 'learn') {
-    return decideTurn(req.facts, req.alreadySaid, req.priorKeys, req.priorLead, req.green, req.beginner ?? false, req.turn, req.turnHolds, req.owner, req.chance);
+    return decideTurn(req.facts, req.alreadySaid, req.priorKeys, req.priorLead, req.green, req.beginner ?? false, req.turn, req.turnHolds, req.owner, req.chance, req.boards);
   }
   const m = req as MomentRequest;
   return decide(m.signals, m.student, m.bundle, m.posture, m.method);

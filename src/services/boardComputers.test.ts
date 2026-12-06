@@ -102,7 +102,7 @@ describe('boardComputers — the one registry', () => {
     // It names the student's move, so a surface that holds the move says its
     // held form: their idea, without the stopping move.
     expect(ph?.namesStudentMove).toBe(true);
-    expect(ph?.heldForm?.text).toMatch(/One move stops it/);
+    expect(ph?.heldForm?.text).toMatch(/Find the move that stops it/);
     expect(ph?.heldForm?.text).not.toMatch(/\bh3\b/);
     expect(ph?.marks?.play).toEqual({ from: 'h2', to: 'h3' });
     expect(ph?.marks?.theirs?.to).toBeDefined();

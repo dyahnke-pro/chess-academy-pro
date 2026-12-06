@@ -42,7 +42,7 @@ describe('prevent, one move early, with the move held', () => {
     const { readBoard } = await import('./boardComputers');
     const fenW = after(['e4', 'e5', 'Nf3', 'd6', 'd4', 'Nf6', 'Nc3', 'Nc6']);
     const r = readBoard('prophylaxis', { fen: fenW, engineFirstMoves: ['h2h3'] });
-    expect(r?.heldForm?.text).toBe('Watch Bg4 — it would pin your knight on f3. One move stops it before it lands.');
+    expect(r?.heldForm?.text).toMatch(/^(What do they want here\?|What's their next move\?|What are they after\?) Bg4, to pin your knight on f3\. Find the move that stops it\.$/);
     expect(r?.heldForm?.text).not.toMatch(/h3/);
     expect(r?.heldForm?.squares).not.toContain('h3');
     expect(r?.marks?.theirs).toEqual({ from: 'c8', to: 'g4' });

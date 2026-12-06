@@ -13,6 +13,6 @@ describe('prophylaxis, held', () => {
     expect(prophylaxisLine(p!)).toContain(p!.prevention.san);
     const idea = prophylaxisIdea(p!).text;
     expect(idea).not.toContain(p!.prevention.san);
-    expect(idea).toMatch(/^Watch …?Bg4 — it would pin your knight on f3\. One move stops it before it lands\.$/);
+    expect(idea).toMatch(/^(What do they want here\?|What's their next move\?|What are they after\?) …?Bg4, to pin your knight on f3\. Find the move that stops it\.$/);
   });
 });

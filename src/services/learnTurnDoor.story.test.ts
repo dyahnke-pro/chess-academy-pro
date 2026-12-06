@@ -1,10 +1,14 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { Chess } from 'chess.js';
 import { NO_PROOF } from './proof';
 import { NAMES_NO_MOVE } from './studentMoveNaming';
 import { STORY_LANE, DNA_BEAT, LEARN_MOMENT_LOCK } from './learnTurnDoor';
 import { onLearnTurn } from './coachDecisionEvents';
 import { decideTurn, type LaneFixture } from '../test/learnDoorFixtures';
+// The door's mechanics, tested over every lane: which lanes speak in Learn is
+// `learnDanyaShape`'s own table, tested in learnDanyaShape.test.ts.
+vi.mock('./learnDanyaShape', () => ({ speaksInLearn: () => true }));
+
 
 // THE OPENING'S STORY IN THE DOOR (OS-3, 2026-10-19). On a calm opening move
 // the story is the teaching, each beat where it belongs in the turn — the

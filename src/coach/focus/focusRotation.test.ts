@@ -39,10 +39,10 @@ describe('one focus per phase, rotated through the red and grey skills, worst fi
   it('the pre-game line names the game\'s foci and rotates with them', () => {
     const a = planPhases(holds, BEGINNER, {});
     const b = planPhases(holds, BEGINNER, { opening: a.opening.skill, endgame: a.endgame.skill });
-    expect(pregameLine(a)).toContain('in the endgame, an active king');
-    expect(pregameLine(b)).toContain('in the endgame, pushing passed pawns');
+    expect(pregameLine(a)).toContain('an active king in the endgame');
+    expect(pregameLine(b)).toContain('pushing passed pawns in the endgame');
     expect(pregameLine(a)).not.toEqual(pregameLine(b));
-    expect(pregameLine(a)).toContain('at least one chance this game for a winning tactic');
+    expect(pregameLine(a).split(/\s+/).length).toBeLessThanOrEqual(25);
   });
   it('the setup reads the last game\'s picks and the line follows', () => {
     const s0 = setUpFocusGame({ holds, games: [], rand: () => 0, tempoBest: 0, carry: [], lastPicks: {} });

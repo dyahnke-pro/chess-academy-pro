@@ -5,7 +5,7 @@
  * the door is the one voice (David 2026-10-30), holding only what points at
  * the student's own chance until they have moved.
  */
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { coachTurn } from './coachDecider';
 
 import { onLearnTurn, type LearnTurnRow } from './coachDecisionEvents';
@@ -13,6 +13,10 @@ import { NO_PROOF } from './proof';
 import { mateStakes } from './factStakes';
 import { NAMES_NO_MOVE } from './studentMoveNaming';
 import { laneFacts, decidePhaseWave, type LaneFixture } from '../test/learnDoorFixtures';
+// The door's mechanics, tested over every lane: which lanes speak in Learn is
+// `learnDanyaShape`'s own table, tested in learnDanyaShape.test.ts.
+vi.mock('./learnDanyaShape', () => ({ speaksInLearn: () => true }));
+
 
 const FEN = 'r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3';
 const FACTS: LaneFixture[] = [

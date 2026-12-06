@@ -55,6 +55,7 @@ import type { GamePhase } from '../types';
 import { STORY_KIND, type StoryBeat } from './openingStory';
 import type { ThreadLine } from './gameStory';
 import { samePosition } from '../utils/samePosition';
+import { speaksInLearn } from './learnDanyaShape';
 import type { FocusId } from '../coach/focus/focusCard';
 import { averageWordsOf } from './writerRegister';
 export { buildVoicePackage, describeVoicePackage, keptLines, markableSquares, spokenSentenceKeys } from './voicePackage';
@@ -63,7 +64,7 @@ export type { VoicePackage, VoiceFactKind } from './voicePackage';
 export type { FactStakes } from './factStakes';
 
 /** Why the door held a lane on a turn. */
-type HoldReason = 'not-his-voice' | 'mission' | 'quiet-turn' | 'names-chance' | 'names-move' | 'held-this-turn' | 'lane-said' | 'mate-turn' | 'verdict-turn' | 'mid-exchange' | 'danger-waits' | 'subsumed' | 'restates' | 'off-topic' | 'same-step' | 'second-thought' | 'marginal' | 'contradicts' | 'out-of-phase' | 'price-unsettled' | 'one-method';
+type HoldReason = 'stale-board' | 'not-his-voice' | 'mission' | 'quiet-turn' | 'names-chance' | 'names-move' | 'held-this-turn' | 'lane-said' | 'mate-turn' | 'verdict-turn' | 'mid-exchange' | 'danger-waits' | 'subsumed' | 'restates' | 'off-topic' | 'same-step' | 'second-thought' | 'marginal' | 'contradicts' | 'out-of-phase' | 'price-unsettled' | 'one-method';
 
 /** WHO OWNS THE VOICE OF THIS TURN (WO-MISSIONS-01, WO-LEARN-FOCUS-01).
  *  - `open`: no focus, no mission — the door decides.
@@ -927,6 +928,24 @@ export function fadeWhenGreen(lane: LearnLane, text: string, green: FadeLevels |
 /** Lanes that always ride for a beginner: the principle, said every time. */
 const BEGINNER_ALWAYS: ReadonlySet<LearnLane> = new Set<LearnLane>(['fundamental', 'ruleException']);
 
+/** The boards a Learn turn may talk about (`decideTurn`'s `boards`). */
+export interface TurnBoards { now: string; studentMove: string | null }
+
+/** About a move already played: the student's move (its verdict, its cost, the
+ *  tactic it played) or their reply to it (what it was for, what it cost them,
+ *  the time it lost). Said from the board between the two moves. */
+const ABOUT_A_PLAYED_MOVE: ReadonlySet<LearnLane> = new Set<LearnLane>([
+  'mistake', 'drawback', 'fundamental', 'blunderCheck', 'mistakeHabit', 'kneeJerk', 'autopilot', 'countMethod',
+  'checkMethod', 'foundMove', 'playedConcept', 'knownSlip', 'heldMove', 'slipAnswer', 'keepPressing',
+  'theirPurpose', 'theirIntent', 'theirMoveCost', 'gap', 'coachMistake', 'tempo', 'opening', 'openingIdentity',
+]);
+
+function onSpeakableBoard(f: LaneFact, boards: TurnBoards): boolean {
+  const on = (fen: string | null): boolean => !!fen && (samePosition(f.fen, fen) || (!!f.altFen && samePosition(f.altFen, fen)));
+  if (on(boards.now)) return true;
+  return on(boards.studentMove) && ABOUT_A_PLAYED_MOVE.has(f.lane);
+}
+
 /** The door. Every Learn free-play utterance is assembled here. */
 /** THEIR MOVE'S VERDICT AND COST — what it threw away or handed over. Like the
  *  'but' of the student's own move, these are not the reason for the move; one
@@ -969,6 +988,12 @@ export function decideTurn(
   owner: VoiceOwner = 'open',
   /** The student's own chance on the board they move on next (`ChanceHold`). */
   chance: ChanceHold | null = null,
+  /** THE BOARDS THIS TURN MAY TALK ABOUT (David 2026-12-06, his Scandinavian:
+   *  "their counterplay is …d5" said with …d5 on the board, "…e6 hitting your
+   *  pawn on d5" after their queen took it). `now`: the board on screen;
+   *  `studentMove`: the board after the student's move, before their reply.
+   *  Null: the caller has no live board (a test of the door's mechanics). */
+  boards: TurnBoards | null = null,
 ): TurnDecision {
   const decideStart = Date.now();
   if (owner === 'mission') return ownedTurn(facts, turn, decideStart);
@@ -995,6 +1020,7 @@ export function decideTurn(
   const chanceHeld: LearnLane[] = [];
   const heldEarlier: LearnLane[] = [];
   const voiceHeld: LearnLane[] = [];
+  const staleHeld: LearnLane[] = [];
   // ONE COMPUTER, ONE VOICE A TURN (the say-once Learn's page used to filter
   // by hand, `saidComputers`): a fact from the shared set (`thought`) whose
   // computer one of Learn's own lanes offers in this wave is the same read
@@ -1029,7 +1055,15 @@ export function decideTurn(
     offered.push(f.lane);
     if (f.lane === 'thought' && laneComputers.has(f.computer as string)) { if (!laneSaid.includes(f.lane)) laneSaid.push(f.lane); continue; }
     // HIS VOICE (`hisVoice.ts`, one table for every door, David 2026-12-04).
+    // A FACT ABOUT A BOARD THAT IS GONE IS NEVER SAID (2026-12-06). A fact on
+    // the board after the student's move speaks only when it is about a move
+    // already played — the student's move or their reply to it; a forecast
+    // read there ("their counterplay is …d5") was answered by the reply.
+    if (boards && !onSpeakableBoard(f, boards)) { if (!staleHeld.includes(f.lane)) staleHeld.push(f.lane); continue; }
     if (!inHisVoice(f)) { if (!voiceHeld.includes(f.lane)) voiceHeld.push(f.lane); continue; }
+    // HIS SHAPE IN LEARN (`learnDanyaShape.ts`, David 2026-12-06): their idea,
+    // how to meet it, danger, a real mistake, a tactic, the name — the rest is held.
+    if (!speaksInLearn(f.lane)) { if (!voiceHeld.includes(f.lane)) voiceHeld.push(f.lane); continue; }
     if (factOutOfPhase(f)) { if (!phaseHeld.includes(f.lane)) phaseHeld.push(f.lane); for (const c of f.claims) heldThisTurn?.add(c); continue; }
     if (heldThisTurn && f.claims.some((c) => heldThisTurn.has(c))) { if (!heldEarlier.includes(f.lane)) heldEarlier.push(f.lane); continue; }
     // LEARN NAMES NO MOVE UNASKED (OS-10): a fact that names a move the
@@ -1324,6 +1358,7 @@ export function decideTurn(
   for (const l of heldEarlier) hold(l, 'held-this-turn');
   for (const l of laneSaid) hold(l, 'lane-said');
   for (const l of voiceHeld) hold(l, 'not-his-voice');
+  for (const l of staleHeld) hold(l, 'stale-board');
   // "NOTHING HINGES ON YOUR NEXT MOVE" NEVER SITS BESIDE A STAKE (Alekhine
   // walk 2026-10-19: "Watch c2 — a knight forks there in 2…" then "Nothing
   // hinges on your next move"). Both were true — every top move met the fork —

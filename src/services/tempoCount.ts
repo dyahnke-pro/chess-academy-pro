@@ -88,7 +88,12 @@ export function tempoCount(history: readonly string[], student: 'w' | 'b'): Temp
   // A capture is not a wasted move — it took something.
   if (!last || last.color !== them || !(last.piece in NAME) || last.captured) return null;
   const n = moved.get(last.id) ?? 0;
-  if (n < 3) return null;
+  // BACK HOME (David 2026-12-06, his game: 2…Qxd5 3.Nc3 Qd8 — "our coach
+  // should point out this queen move … and what can be done to take advantage
+  // of it"): a piece that walks back to its own starting square has spent its
+  // moves for nothing, even at two. Not a mistake by the engine — the time.
+  const backHome = last.to === last.id && n >= 2;
+  if (n < 3 && !backHome) return null;
   // THE development reading's home squares (`homeSquaresOf`) — never a copy here.
   const minorsOut = (side: 'w' | 'b'): number => [...homeSquaresOf('n', side), ...homeSquaresOf('b', side)].filter((home) => {
     for (const [sq, id] of idAt) if (id === home && sq !== home) return true;
@@ -98,7 +103,11 @@ export function tempoCount(history: readonly string[], student: 'w' | 'b'): Temp
   const theirs = minorsOut(them);
   if (mine <= theirs) return null;
   const name = NAME[last.piece];
-  const text = `That's their ${name}'s ${ORDINAL[n] ?? `${n}th`} move already, and you have ${WORD[mine] ?? mine} minor pieces out to their ${WORD[theirs] ?? theirs} — every extra move with one piece is a move you get for free.`;
+  const theirsSaid = theirs === 0 ? 'none' : (WORD[theirs] ?? String(theirs));
+  const pieces = (k: number): string => `${WORD[k] ?? k} minor piece${k === 1 ? '' : 's'}`;
+  const text = backHome
+    ? `Their ${name} went all the way back home: ${WORD[n] ?? n} ${name} moves, and it stands where it started. You have ${pieces(mine)} out to their ${theirsSaid}. Use the time: develop and castle.`
+    : `That's their ${name}'s ${ORDINAL[n] ?? `${n}th`} move already, and you have ${pieces(mine)} out to their ${theirsSaid}. Every extra move with one piece is a move you get for free.`;
   return { text, squares: [last.to as Square], pieceId: last.id, moves: n };
 }
 

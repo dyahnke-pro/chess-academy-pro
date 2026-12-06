@@ -2,7 +2,7 @@ import { claimKey, spokenSentenceKeys } from './voicePackage';
 import { NO_PROOF } from './proof';
 import type { HeatTile as HeatTileT } from './heatMap';
 import { NAMES_NO_MOVE } from './studentMoveNaming';
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { LEARN_LANES, STORY_LANE, type LearnLane } from './learnTurnDoor';
 import { costStakes, isStaked, mateStakes } from './factStakes';
@@ -10,6 +10,10 @@ import { preventsNamedIdea, preventStakes, STOPPED_THEIR_IDEA } from './learnBoa
 import { readBoard, readBoardAll } from './boardComputers';
 import { laneFacts, decideTurn } from '../test/learnDoorFixtures';
 import { onEverything, type EverythingRow } from './everythingEvents';
+// The door's mechanics, tested over every lane: which lanes speak in Learn is
+// `learnDanyaShape`'s own table, tested in learnDanyaShape.test.ts.
+vi.mock('./learnDanyaShape', () => ({ speaksInLearn: () => true }));
+
 
 const FEN = 'r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3';
 const TEACH = readFileSync('src/components/Coach/CoachTeachPage.tsx', 'utf8');

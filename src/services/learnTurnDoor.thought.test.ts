@@ -6,7 +6,7 @@
 // move: every fact a producer marked as teaching was "important", so a turn
 // stacked "don't cash in on g4 yet", "nothing attacks f7 yet", "a pawn break is
 // ready now" and "their knight sits in front of c2" in one breath.
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { NO_PROOF } from './proof';
 import { NAMES_NO_MOVE } from './studentMoveNaming';
 import { costStakes } from './factStakes';
@@ -15,6 +15,10 @@ import { STORY_KIND, type StoryBeat } from './openingStory';
 import { BOARD_COMPUTERS } from './boardComputers';
 import { decideTurn, type LaneFixture } from '../test/learnDoorFixtures';
 import { onLearnTurn } from './coachDecisionEvents';
+// The door's mechanics, tested over every lane: which lanes speak in Learn is
+// `learnDanyaShape`'s own table, tested in learnDanyaShape.test.ts.
+vi.mock('./learnDanyaShape', () => ({ speaksInLearn: () => true }));
+
 
 const FEN = 'r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3';
 // The thought's mechanics run on a turn Learn speaks on (the moment rule, David

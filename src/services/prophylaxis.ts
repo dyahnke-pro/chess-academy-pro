@@ -23,6 +23,7 @@ import type { Proof } from './proof';
 import type { SpokenLine } from './voicePackage';
 import type { TacticType } from '../types';
 import { CAPTURE_VALUE } from './pieceValues';
+import { rotateStem, stemKeyOf } from '../utils/rotateStem';
 import { PIECE_NAMES } from '../types/tacticTypes';
 
 type ProphylaxisKind = 'pin' | 'kick' | 'fork';
@@ -47,6 +48,9 @@ interface Prophylaxis {
 
 const MOTIF: Record<ProphylaxisKind, TacticType | null> = { pin: 'pin', fork: 'fork', kick: null };
 const VERB: Record<ProphylaxisKind, string> = { pin: 'pin', fork: 'fork', kick: 'hit' };
+
+/** His question before their idea, rotated by the board (never `Math.random`). */
+const THEIR_IDEA_ASK = ['What do they want here?', "What's their next move?", 'What are they after?'] as const;
 
 const NAME = PIECE_NAMES as Readonly<Record<PieceSymbol, string>>;
 const VAL = CAPTURE_VALUE as Readonly<Record<PieceSymbol, number>>;
@@ -319,7 +323,10 @@ export function prophylaxisThreatProof(p: Prophylaxis): Proof {
  *  move's (that square would hand over the held move). */
 export function prophylaxisIdea(p: Prophylaxis): { text: string; proof: Proof; squares: string[]; lines: SpokenLine[]; motif?: TacticType } {
   return {
-    text: `Watch ${p.intent.san} — it would ${VERB[p.kind]} your ${NAME[p.victim.piece]} on ${p.victim.square}. One move stops it before it lands.`,
+    // HIS QUESTION, THEN ITS ANSWER (David 2026-12-06, his Scandinavian
+    // speedrun 0:58: "what is his next move going to be … he wants to go
+    // bishop g4"). The stopping move stays the student's to find.
+    text: `${rotateStem(THEIR_IDEA_ASK, stemKeyOf(p.threat.squares.join('')))} ${p.intent.san}, to ${VERB[p.kind]} your ${NAME[p.victim.piece]} on ${p.victim.square}. Find the move that stops it.`,
     proof: prophylaxisThreatProof(p),
     squares: [...p.threat.squares],
     lines: [p.threat.line],
