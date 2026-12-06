@@ -82,8 +82,8 @@
 ### `getTool` (function) — 5 call sites
 - `src/coach/coachService.ts:1949`
 - `src/coach/coachService.ts:1969`
-- `src/coach/tools/registry.completeness.test.ts:47`
 - `src/coach/tools/registry.completeness.test.ts:48`
+- `src/coach/tools/registry.completeness.test.ts:49`
 - `src/test/modelNeverMoves.gate.test.ts:18`
 
 ### `getToolDefinitions` (function) — 26 call sites
@@ -111,7 +111,7 @@
 - `src/coach/__tests__/envelope.test.ts:452`
 - `src/coach/__tests__/ping.integration.test.ts:125`
 - `src/coach/coachService.ts:987`
-- `src/coach/tools/registry.completeness.test.ts:56`
+- `src/coach/tools/registry.completeness.test.ts:57`
 - `src/test/modelNeverMoves.gate.test.ts:16`
 
 ## Tests
