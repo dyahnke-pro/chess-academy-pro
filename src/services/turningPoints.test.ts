@@ -116,3 +116,10 @@ describe('the review question tells the truth about the game move (2026-12-05 me
     expect(turningReveal(tp!, true)).not.toMatch(/gives up/);
   });
 });
+
+describe('the found reveal turns every verb present', () => {
+  it('"it would head on to b6, and trade it" → "it heads on to b6, and trades it"', () => {
+    const tp = { ply: 9, fenBefore: '', playedSan: 'Nxe5', bestSan: 'Na4', bestUci: 'c3a4', swing: 30, question: '', why: 'it would head on to b6, and trade it for the bishop when it arrives there', allowed: null, cause: null, causeCount: 0 };
+    expect(turningReveal(tp, true)).toBe("That's it: Na4 — it heads on to b6, and trades it for the bishop when it arrives there.");
+  });
+});

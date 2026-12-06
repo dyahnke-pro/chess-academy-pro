@@ -241,7 +241,13 @@ export function turningQuestion(cause: TurningCause | null): string {
 export function turningReveal(tp: TurningPoint, found: boolean): string {
   if (tp.reveal) return found ? tp.reveal.found : tp.reveal.shown;
   // Found, the counterfactual reads present: "it would take the rook" → "it takes the rook".
-  const present = (w: string): string => w.replace(/^it would (\w+)/, (_m, v: string) => `it ${/(s|sh|ch|x|z)$/.test(v) ? `${v}es` : `${v}s`}`);
+  const third = (v: string): string => (/(s|sh|ch|x|z)$/.test(v) ? `${v}es` : `${v}s`);
+  // Every verb the "would" governs turns present: "it would head on to b6, and
+  // trade it" → "it heads on to b6, and trades it" (2026-12-05 measure).
+  const present = (w: string): string => (/^it would /.test(w)
+    ? w.replace(/^it would (\w+)/, (_m, v: string) => `it ${third(v)}`)
+      .replace(/, and ([a-z]+)(?= (it|the|your|their|a|an|on|to)\b)/g, (m, v: string) => (/s$/.test(v) ? m : `, and ${third(v)}`))
+    : w);
   const head = found
     ? (tp.why ? `That's it: ${tp.bestSan} — ${present(tp.why)}.` : `That's it: ${tp.bestSan}.`)
     : (tp.why ? `The move was ${tp.bestSan} — ${tp.why}.` : `The move was ${tp.bestSan}.`);
