@@ -189,6 +189,8 @@ export type LearnLane =
   | 'phase'
   | 'character'
   | 'theirPurpose'
+  | 'chainLever'
+  | 'openCentre'
   | 'theirIntent'
   | 'tempo'
   | 'fileRace'
@@ -299,7 +301,7 @@ export const DNA_BEAT: Record<LearnLane, DnaBeat> = {
   positionFacts: 'point', commentary: 'point', positional: 'point', kingSafety: 'point',
   behavior: 'point',
   phase: 'verdict', character: 'verdict',
-  threat: 'now', dangerLevels: 'now', threatAnswer: 'now', prophylaxis: 'now', priorityFirst: 'now',
+  threat: 'now', dangerLevels: 'now', threatAnswer: 'now', prophylaxis: 'now', chainLever: 'now', openCentre: 'now', priorityFirst: 'now',
   checkMethod: 'now', stalemate: 'now', autopilot: 'now', keepPressing: 'now', pawnEnding: 'now',
   openingEquivalence: 'name', tradeLedger: 'affirm', notYetPlayed: 'affirm', holdResource: 'affirm', captureChoice: 'affirm',
   breakRace: 'affirm', kickMap: 'point', patternFails: 'refute',
@@ -457,7 +459,7 @@ type LanePhase = 'any' | 'not-ending';
 const phaseOfComputer = (phase: ReadonlySet<string>): LanePhase => (phase.has('any') || phase.has('endgame') ? 'any' : 'not-ending');
 const STORY_PHASE = phaseOfComputer(BOARD_COMPUTERS.openingStory.phase);
 export const LANE_PHASE: Record<LearnLane, LanePhase> = {
-  tactic: 'any', prophylaxis: phaseOfComputer(BOARD_COMPUTERS.prophylaxis.phase), threat: 'any', dangerLevels: 'any', playedConcept: 'any',
+  tactic: 'any', prophylaxis: phaseOfComputer(BOARD_COMPUTERS.prophylaxis.phase), chainLever: 'not-ending', openCentre: 'not-ending', threat: 'any', dangerLevels: 'any', playedConcept: 'any',
   commentary: 'not-ending', behavior: 'not-ending', positional: 'not-ending',
   openingIdea: STORY_PHASE, openingIdentity: STORY_PHASE, openingEquivalence: 'not-ending',
   openingRoads: STORY_PHASE, openingChoice: STORY_PHASE, openingCost: STORY_PHASE, openingTheirs: STORY_PHASE, openingStory: STORY_PHASE,
@@ -613,6 +615,10 @@ export const LEARN_LANES: Record<LearnLane, LaneRule> = {
   priorityFirst: { factKind: BOARD_COMPUTERS.priorityFirst.kind, kind: 'computed', why: 'the priority before the move', lead: 68 },
   // PROPHYLAXIS (census rank 2): the quiet move that stops their pin or kick before it lands.
   prophylaxis: { factKind: BOARD_COMPUTERS.prophylaxis.kind, kind: 'computed', why: 'the quiet move that stops their next pin or kick before it lands', lead: 66 },
+  // THEIR CHAIN AND ITS BASE, one move before the lever (`chainLever`, David
+  // 2026-12-06, his Nimzowitsch French: b3 and a4 hit the chain, "take the base").
+  chainLever: { factKind: BOARD_COMPUTERS.chainLever.kind, kind: 'computed', why: 'their pawn chain, its base, and the pawns of yours that reach it — one move before the lever', lead: 64 },
+  openCentre: { factKind: BOARD_COMPUTERS.openCentre.kind, kind: 'computed', why: 'their pawn offers to open the centre and the student is the better developed — the side that wants it open', lead: 66 },
   rejectedTempting: { factKind: 'refuted', kind: 'computed', why: 'the tempting move and its refutation', lead: 66 },
   // The book move the student left, named with the job it does on the board
   // and what their move left undone (bookMoveWhy) — the "but" of their move.

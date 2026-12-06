@@ -274,6 +274,8 @@ export const BUNDLE_ADAPTERS: { [K in ComputerId]: Adapter<K> } = {
   pinBreakOwn: (b) => ({ fen: b.fen, student: b.student }),
   pinBreakTheirs: { needs: ["pinned: the pinned piece the caller's own pin read found"] },
   prophylaxis: (b) => ({ fen: b.fen, engineFirstMoves: b.lines.map((l) => l.moves[0]).filter((m): m is string => !!m) }),
+  chainLever: (b) => ({ fen: b.fen, student: b.student, engineFirstMoves: b.lines.map((l) => l.moves[0]).filter((m): m is string => !!m) }),
+  openCentre: (b) => { const MOVE = theirMove(b); let tm: { from: string; to: string; piece: string } | null = null; if (MOVE) { try { const m = new Chess(MOVE.fenBefore).move(MOVE.san); tm = { from: m.from, to: m.to, piece: m.piece }; } catch { tm = null; } } return { fen: b.fen, student: b.student, theirMove: tm, engineFirstMoves: b.lines.map((l) => l.moves[0]).filter((m): m is string => !!m) }; },
   prophylaxisMissed: (b) => { const MOVE = theirMove(b); const s = earlierOf(b); return MOVE && s ? { prevFen: s.fenBefore, studentSan: s.san, fenBefore: MOVE.fenBefore, san: MOVE.san, student: b.student } : null; },
   enablingMove: (b) => ({ fen: b.fen, pv: b.lines[0]?.moves ?? [] }),
   tradeLedger: (b) => ({ history: b.history, student: b.student }),

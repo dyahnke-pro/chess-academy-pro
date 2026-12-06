@@ -257,6 +257,8 @@ export const THINK_STEP: Record<ComputerName, ThinkAnswer> = {
   evalReading: 'assess',
   compensation: 'assess',
   pawnBreak: 'assess',
+  chainLever: 'assess',
+  openCentre: 'assess',
   pawnCutsGuard: 'their-targets',
   chainBase: 'assess',
   pinnedPawnGuard: 'their-targets',

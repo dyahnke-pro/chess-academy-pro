@@ -23,7 +23,7 @@ import { DEFENDER_RULE_TECHNIQUE, type DefenderRuleId } from './endgameDefenderR
 import { CAPTURE_VALUE } from './pieceValues';
 import { PIECE_NAMES } from '../types/tacticTypes';
 import { Chess, type Square } from 'chess.js';
-import { rotateStem } from '../utils/rotateStem';
+import { rotateStem, stemKeyOf } from '../utils/rotateStem';
 import { andList, orList, countWord } from '../utils/andList';
 import { openSentence, continueSentence } from '../utils/openSentence';
 import { closeSentence } from '../utils/thinkPause';
@@ -2788,4 +2788,25 @@ export function renderTempo(d: { piece: string; moves: number; ordinal: string; 
   return d.backHome
     ? `Their ${d.piece} went all the way back home: ${countWord(d.moves)} ${d.piece} moves, and it stands where it started. ${out} Use the time: develop and castle.`
     : `That's their ${d.piece}'s ${d.ordinal} move already. ${out} Every extra move with one piece is a move you get for free.`;
+}
+
+/** THEIR CHAIN, ITS BASE, AND YOUR PAWNS THAT REACH IT (`chainLever`, David
+ *  2026-12-06, his Nimzowitsch French): the facts that lead to the lever,
+ *  never the lever. `levers` are the student's pawns' files. */
+export function renderChainLever(d: { chain: readonly string[]; base: string; levers: readonly string[]; key: string }): string {
+  const held = andList(d.chain.filter((s) => s !== d.base));
+  const files = [...new Set(d.levers)];
+  const pawns = files.length === 1 ? `your ${files[0]}-pawn` : `your ${andList(files.map((f) => `${f}-`)).slice(0, -1)}-pawns`;
+  return rotateStem([
+    `Their chain is ${andList(d.chain)}. ${d.base} is its base: no pawn holds it, and it holds ${held}. ${cap(pawns)} can get at it.`,
+    `Look at their pawn chain, ${andList(d.chain)}. The base is ${d.base}, the one pawn holding ${held}, and ${pawns} can reach the chain.`,
+  ], stemKeyOf(d.key));
+}
+
+/** THE CENTRE OPENS FOR THE BETTER-DEVELOPED SIDE (`openCentre`, David
+ *  2026-12-06, the Nimzowitsch French: "who benefits in the event that the
+ *  centre opens up? the side that's better developed"). */
+export function renderOpenCentre(d: { pawn: string; mine: number; theirs: number; castled: boolean }): string {
+  const king = d.castled ? ', your king is castled, and theirs is still in the middle' : ', and their king is still in the middle';
+  return `Their ${d.pawn} pawn offers to open the centre. You have ${countWord(d.mine)} pieces in play to their ${countWord(d.theirs)}${king}. The side that is better developed wants the centre open.`;
 }

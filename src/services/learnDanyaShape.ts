@@ -31,6 +31,8 @@ const LEARN_DANYA_SHAPE: Record<LearnLane, true | string> = {
   openingEquivalence: 'theory aside — Review and chat say it',
   // ── their idea, and how to meet it ──
   prophylaxis: true,
+  chainLever: true,
+  openCentre: true,
   theirPurpose: true,
   theirIntent: true,
   theirMoveCost: true,

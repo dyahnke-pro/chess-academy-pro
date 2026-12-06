@@ -33,6 +33,8 @@ import { hookCreated } from './moveInsight';
 import { criticalityThresholds } from './criticalityScan';
 import { sayMoveClause } from './spokenMove';
 import { tempoCount } from './tempoCount';
+import { chainLever } from './chainLever';
+import { openCentre } from './openCentre';
 import { readPosition } from './positionalRead';
 import { detectKingExposure, kingExposureClause } from './kingSafety';
 import { findEnablingMove, enablingMoveLine, enablingMoveProof } from './enablingMove';
@@ -507,6 +509,8 @@ export interface BoardContexts {
   /** The quiet move that stops their next pin, kick or fork — only when the
    *  engine's own top lines start with it. */
   prophylaxis: { fen: string; engineFirstMoves: readonly string[] };
+  chainLever: { fen: string; student: Color; engineFirstMoves: readonly string[] };
+  openCentre: { fen: string; student: Color; theirMove: { from: string; to: string; piece: string } | null; engineFirstMoves: readonly string[] };
   /** Their move is the pin or kick a quiet move of the student's would have
    *  stopped: `prevFen` the board before the student's last move, `studentSan`
    *  that move, `fenBefore`/`san` their move now. */
@@ -1894,6 +1898,54 @@ export const BOARD_COMPUTERS = {
     kind: 'timing',
     phase: ANY,
     surfaces: { lesson: LESSON_READ, learn: LEARN, review: { not: 'Review says the stop after it was missed (prophylaxisMissed), never as advice on a game already played' }, play: COMPOSER, chat: COMPOSER, tactics: TACTICS_COMPOSER, weaknesses: { wired: 'services/moveInsight.ts' }, think: THINK },
+  },
+  chainLever: {
+    // Their chain, its base, and the student's pawns that reach it — the
+    // facts that lead to the lever, one move before it (David 2026-12-06, the
+    // Nimzowitsch French 6si_sctYAS0: b3 and a4, "the base of the pawn chain").
+    read: ({ fen, student, engineFirstMoves }, fact) => safe(() => {
+      const r = chainLever(fen, student, engineFirstMoves);
+      if (!r) return null;
+      return fact({ key: r.key, claims: [r.key], text: r.text, proof: r.proof ?? NO_PROOF.description, squares: r.squares, stakes: null,
+        seat: 'student', namesStudentMove: false, thread: LOCAL_THREAD, fen });
+    }),
+    computer: 'chainLever',
+    kind: 'pawn-break',
+    phase: ANY,
+    surfaces: {
+      learn: LEARN,
+      lesson: { not: 'a lesson names the break as it is played (pawnBreak)' },
+      review: { not: 'Review names the break as it is played (pawnBreak); the review register is the next build of WO-DANYA-SHAPE' },
+      play: { not: 'Play volunteers nothing' },
+      chat: { not: 'chat answers a break through pawnBreak' },
+      tactics: { not: 'a puzzle is a tactic, not a pawn chain' },
+      weaknesses: { not: 'advice before a move; the break played is graded by its cost' },
+      think: { not: 'a step board asks its own question' },
+    },
+  },
+  openCentre: {
+    // Their pawn offers to open the centre and the student is better
+    // developed (David 2026-12-06, 6si_sctYAS0 12…f6): the facts that lead to
+    // the capture, proven by the engine's own top move; never the capture.
+    read: ({ fen, student, theirMove, engineFirstMoves }, fact) => safe(() => {
+      const r = openCentre(fen, student, theirMove, engineFirstMoves);
+      if (!r) return null;
+      return fact({ key: r.key, claims: [r.key], text: r.text, proof: r.proof ?? NO_PROOF.description, squares: r.squares, stakes: null,
+        seat: 'student', namesStudentMove: false, thread: LOCAL_THREAD, fen });
+    }),
+    computer: 'openCentre',
+    kind: 'pawn-break',
+    phase: ANY,
+    surfaces: {
+      learn: LEARN,
+      lesson: { not: 'a lesson names the break as it is played (pawnBreak)' },
+      review: { not: 'the review register is the next build of WO-DANYA-SHAPE' },
+      play: { not: 'Play volunteers nothing' },
+      chat: { not: 'chat answers a break through pawnBreak' },
+      tactics: { not: 'a puzzle is a tactic, not the centre' },
+      weaknesses: { not: 'advice before a move; the capture played is graded by its cost' },
+      think: { not: 'a step board asks its own question' },
+    },
   },
   prophylaxisMissed: {
     read: ({ prevFen, studentSan, fenBefore, san, student }, fact) => safe(() => {

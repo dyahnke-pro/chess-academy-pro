@@ -11646,6 +11646,17 @@ export function CoachTeachPage({ mode }: {
                     const phRead = studentBest?.topLines
                       ? readBoard('prophylaxis', { fen: probe.fen(), engineFirstMoves: studentBest.topLines.map((l) => l.moves[0]).filter((m): m is string => !!m) })
                       : null;
+                    // THEIR CHAIN AND ITS BASE, one move before the lever (`chainLever`,
+                    // WO-DANYA-SHAPE): the facts that lead to it, proven by the
+                    // engine's own top move; never the lever itself.
+                    if (studentBest?.topLines) {
+                      const cl = readBoard('chainLever', { fen: probe.fen(), student: playerColor === 'white' ? 'w' : 'b', engineFirstMoves: studentBest.topLines.map((l) => l.moves[0]).filter((mv): mv is string => !!mv) });
+                      if (cl) queueSpokenHint(probe.fen(), { computer: cl.computer, text: cl.text, lane: 'chainLever', proof: cl.proof, namesStudentMove: false, squares: cl.squares, claims: cl.claims });
+                      // THE CENTRE OPENS FOR THE BETTER-DEVELOPED SIDE (`openCentre`).
+                      const firsts = studentBest.topLines.map((l) => l.moves[0]).filter((mv): mv is string => !!mv);
+                      const oc = m ? readBoard('openCentre', { fen: probe.fen(), student: playerColor === 'white' ? 'w' : 'b', theirMove: { from: m.from, to: m.to, piece: m.piece }, engineFirstMoves: firsts }) : null;
+                      if (oc) queueSpokenHint(probe.fen(), { computer: oc.computer, text: oc.text, lane: 'openCentre', proof: oc.proof, namesStudentMove: false, squares: oc.squares, claims: oc.claims });
+                    }
                     if (phRead && !(moveAdviceHere?.speak && !held) && phRead.heldForm) {
                       // Their target square and your piece only — the stopping
                       // square would hand over the held move.
