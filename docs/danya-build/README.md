@@ -290,6 +290,17 @@ of 30 matches: ~25 right, so "computed" is inflated by ~15%), `fit-composer.py`.
   move-job family (moveJob / boardTeacher / fundamentals / moveAspects) saying one
   claim several ways. Review has too few labels (84) to fit.
 
+## Future work (David 2026-12-07: "add 1 and 2 for later work")
+Proof that the computers are general, not fitted to the boards they were built from:
+1. Score every computer and the decider on videos NOT used to build or train them
+   (held out), per register.
+2. Run every new computer over David's ~950 real games and count the positions it fires
+   on; one that fires almost nowhere was written too narrowly, widen it.
+Also later: steer Learn's opponent toward lines the table covers (a tie-break inside the
+human-move model's plausible moves, never a weaker move; the focus chance outranks it)
+— only if the computers fall short (David: "If the computers rock out the narrations …
+this build won't be needed"). Measure first how often his games reach table positions.
+
 ## Known open issues
 - `oneRenderer` gate counts templates in statusBand / wrongTryRefutation /
   CoachGameReview (pre-existing). Pre-existing failing tests: moveThoughtFacts ×2,
