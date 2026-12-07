@@ -2880,9 +2880,20 @@ export function renderStandingWords(d: { band: EvalBand; favoursStudent: boolean
 
 /** The move's grade. `subject` names the move ("Nc6", "Your move"), `owner`
  *  says whose pieces ("your" / "their"). */
-export function renderMoveVerdict(v: { grade: 'clear-best' | 'good' | 'simplest' | 'better-recapture' | 'inaccuracy' | 'mistake' | 'blunder' | 'practical' | 'hastens'; nature: 'retreat' | 'again' | 'develop' | 'grab' | null; piece: string; bestSan: string | null; runnerUp: { san: string; gapCp: number } | null; costWords: string; gapWords: string | null; square: string | null; main: boolean }, subject: string, owner: 'your' | 'their', key: string): string {
+export function renderMoveVerdict(v: { grade: 'clear-best' | 'good' | 'simplest' | 'better-recapture' | 'inaccuracy' | 'mistake' | 'blunder' | 'practical' | 'hastens'; nature: 'retreat' | 'again' | 'develop' | 'grab' | null; piece: string; bestSan: string | null; runnerUp: { san: string; gapCp: number } | null; costWords: string; gapWords: string | null; square: string | null; main: boolean; turning?: { before: 'level' | 'better'; now: 'level' | 'slightly' | 'clearly' | 'decisive' } | null }, subject: string, owner: 'your' | 'their', key: string): string {
   const k = stemKeyOf(key);
   const piece = PIECE_WORD[v.piece] ?? 'piece';
+  // WHERE THE GAME TURNED: the error that took a level (or better) board to a
+  // clearly worse or lost one, with the move that held.
+  if (v.turning && (v.grade === 'inaccuracy' || v.grade === 'mistake' || v.grade === 'blunder')) {
+    const who = owner === 'your' ? 'you' : 'they';
+    const was = v.turning.before === 'level' ? 'the game was level' : `${who} were better`;
+    const now = v.turning.now === 'decisive' ? 'losing' : 'clearly worse';
+    return rotateStem([
+      `${subject} is where the game turned: ${was}, and now ${who} are ${now}${v.bestSan ? `. ${v.bestSan} kept it` : ''}.`,
+      `${subject} is the turning point: before it ${was}; after it ${who} are ${now}. It gives up ${v.costWords}.`,
+    ], k);
+  }
   // THE MAIN MISTAKE SO FAR (relative: the biggest swing of that side's game
   // up to here), said with what it cost.
   if (v.main && (v.grade === 'inaccuracy' || v.grade === 'mistake' || v.grade === 'blunder')) {

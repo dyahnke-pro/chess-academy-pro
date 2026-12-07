@@ -167,6 +167,11 @@ export interface MoveVerdict {
   /** The biggest swing among this side's moves in the game so far (a
    *  RELATIVE claim, read off `priorCostsCp`): the main mistake so far. */
   main: boolean;
+  /** WHERE THE GAME TURNED (an engine-true reading of "the decisive mistake"):
+   *  a graded error that took a board that was level or better for the mover
+   *  and left it clearly worse or lost. `before` is the best line's band for
+   *  the mover, `now` the band the move left (both mover POV). */
+  turning: { before: 'level' | 'better'; now: EvalBand } | null;
 }
 
 const MINOR_HOME: Record<Side, readonly string[]> = { w: ['b1', 'g1', 'c1', 'f1'], b: ['b8', 'g8', 'c8', 'f8'] };
@@ -223,7 +228,8 @@ export function moveVerdictOf(fenBefore: string, san: string, before: readonly E
   // THE MAIN MISTAKE SO FAR is relative: this move cost more than every
   // earlier move of the same side (at least three of them to compare with).
   const main = !!priorCostsCp && priorCostsCp.length >= MAIN_PRIOR_MOVES && cost > Math.max(...priorCostsCp);
-  const base = { san: move.san, mover, costCp: Math.round(cost), bestSan, after: standAfter, square: null as string | null, runnerUp: null as MoveVerdict['runnerUp'], main };
+  const turned = !isBest && bestCp > -50 && playedCp <= -150 ? { before: bestCp >= 50 ? 'better' as const : 'level' as const, now: evalBand(playedCp) } : null;
+  const base = { san: move.san, mover, costCp: Math.round(cost), bestSan, after: standAfter, square: null as string | null, runnerUp: null as MoveVerdict['runnerUp'], main, turning: null as MoveVerdict['turning'] };
 
   // PRICED IN WINNING CHANCES, NOT CENTIPAWNS: a pawn and a quarter thrown
   // away at +4 still leaves the game won, the same pawn at 0 decides it.
@@ -239,14 +245,14 @@ export function moveVerdictOf(fenBefore: string, san: string, before: readonly E
     if (!isBest && move.captured && cost >= 15) return { ...base, grade: 'simplest', nature: null };
     return null;
   }
-  if (drop >= BLUNDER_ES) return { ...base, grade: 'blunder', nature: null };
-  if (drop >= MISTAKE_ES) return { ...base, grade: 'mistake', nature: null };
+  if (drop >= BLUNDER_ES) return { ...base, grade: 'blunder', nature: null, turning: turned };
+  if (drop >= MISTAKE_ES) return { ...base, grade: 'mistake', nature: null, turning: turned };
   // HIS PRACTICAL MOVE, THE ENGINE'S PREFERENCE (David's rule): a move that
   // keeps the same band but is not one of the equal moves is a good practical
   // choice — said together with the engine's move. Only a move that changes
   // the band is an inaccuracy.
   const sameBand = signedBandOf(bestCp) === signedBandOf(playedCp);
-  if (drop >= INACCURACY_ES && !sameBand) return { ...base, grade: 'inaccuracy', nature: null };
+  if (drop >= INACCURACY_ES && !sameBand) return { ...base, grade: 'inaccuracy', nature: null, turning: turned };
   if (!isBest && bestSan && sameBand && drop >= SAME_CHOICE_ES && cost >= PRACTICAL_FLOOR_CP) return { ...base, grade: 'practical', nature: null };
 
   // A capture that holds, beside the other capture on the same square that
