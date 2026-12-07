@@ -1,0 +1,113 @@
+{
+ "video": "6si_sctYAS0",
+ "missed": [
+  {
+   "t": 1303.5,
+   "fen": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w - - 0 1",
+   "idea": "Typical French maneuver for Black: knight e7 to f5",
+   "kind": "piece-square",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 1303.5,
+   "fen": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w - - 0 1",
+   "idea": "In the Qe2 Nxd4 line, keeping the queen on that diagonal stops Black castling",
+   "kind": "king-safety",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 1303.5,
+   "fen": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w - - 0 1",
+   "idea": "In the c3/Nbd2 plan, if ...Qb5 then Qe2 is simplest",
+   "kind": "plan",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 1303.5,
+   "fen": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w - - 0 1",
+   "idea": "After Ba3 and Nd6, Black's Na5 is loose and Rb1 kicks the queen: about +5",
+   "kind": "plan",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 1208,
+   "fen": "r1bqkbnr/pp3ppp/2n1p3/3pP3/3p4/3B1N2/PPP2PPP/RNBQ1RK1 b - - 0 1",
+   "idea": "Black has several ways to equalize, but the line has real content",
+   "kind": "evaluation",
+   "computedBy": [],
+   "ourLineSaid": false
+  }
+ ],
+ "wrong": [],
+ "kindFix": [
+  {
+   "index": 11,
+   "kind": "threat-answered"
+  },
+  {
+   "index": 50,
+   "kind": "threat-answered"
+  },
+  {
+   "index": 53,
+   "kind": "evaluation"
+  }
+ ],
+ "matchFix": [
+  {
+   "index": 37,
+   "computedBy": [
+    "pawnBreak"
+   ],
+   "ourLineSaid": true,
+   "why": "pawnBreak on axb5 note names b5 as the base of their chain, the same claim"
+  },
+  {
+   "index": 44,
+   "computedBy": [
+    "picturePlan"
+   ],
+   "ourLineSaid": false,
+   "why": "picturePlan on O-O note: O-O prepares Nbd2 to hit c4 = knight to d2 to hunt c4"
+  },
+  {
+   "index": 46,
+   "computedBy": [
+    "pictureVerdict",
+    "depthClauses"
+   ],
+   "ourLineSaid": true,
+   "why": "pictureVerdict (said) says Nbd2 first runs into ...Bb4 - the b4 check/pin reason to castle first"
+  },
+  {
+   "index": 58,
+   "computedBy": [
+    "moveJob",
+    "computeMoveFundamentals",
+    "buildReviewMoveTeachingFact",
+    "deepFact"
+   ],
+   "ourLineSaid": true,
+   "why": "deepFact (said) on Re1 note: Re1 takes e6 a move later - Re1 aims at e6"
+  },
+  {
+   "index": 48,
+   "computedBy": [
+    "picturePlan",
+    "pictureTarget"
+   ],
+   "ourLineSaid": true,
+   "why": "planOfTheBoard proposes a knight blockade on c3, a different plan from his c3 pawn + Nbd2"
+  }
+ ],
+ "agreement": {
+  "theirIdeas": 135,
+  "confirmed": 135,
+  "missed": 5,
+  "wrong": 0
+ }
+}

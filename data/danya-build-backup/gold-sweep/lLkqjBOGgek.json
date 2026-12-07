@@ -1,0 +1,189 @@
+{
+ "video": "lLkqjBOGgek",
+ "added": [
+  {
+   "t": 18.5,
+   "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+   "idea": "Solid QGD serves as a gateway to learning sharper openings later",
+   "kind": "practical",
+   "about": "general",
+   "recap": false
+  },
+  {
+   "t": 34,
+   "fen": "rnbqk1nr/ppp1bppp/4p3/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+   "idea": "...Be7-first move order is a top grandmaster's choice (Andrew Tang)",
+   "kind": "other-game",
+   "about": "general",
+   "recap": false
+  },
+  {
+   "t": 108.5,
+   "fen": "rnbqk1nr/pp3ppp/2pb4/3p4/3P1B2/2N2N2/PP2PPPP/R2QKB1R w KQkq - 2 7",
+   "idea": "Don't obey 'don't move a piece twice' blindly; judge the position",
+   "kind": "principle",
+   "about": "general",
+   "recap": false
+  },
+  {
+   "t": 200,
+   "fen": "rn2k1nr/pp3ppp/2pq4/3p1b2/3P4/2N1PN2/PP3PPP/R2QKB1R w KQkq - 1 9",
+   "idea": "Black equalizing doesn't mean White made a mistake",
+   "kind": "principle",
+   "about": "general",
+   "recap": false
+  },
+  {
+   "t": 241.5,
+   "fen": "rn2k1nr/pp3ppp/2pq4/3p1b2/3P4/2N1PN2/PP2BPPP/R2QK2R b KQkq - 2 9",
+   "idea": "Master quiet, boring positions first to handle complex ones later",
+   "kind": "principle",
+   "about": "general",
+   "recap": false
+  },
+  {
+   "t": 378,
+   "fen": "r4rk1/pp1n1ppp/2pq1n2/3p1b2/3P4/2N1PN1P/PP1QBPP1/R4RK1 b - - 2 12",
+   "idea": "Nh4 is an idea beyond most 1400-level players",
+   "kind": "practical",
+   "about": "general",
+   "recap": false
+  },
+  {
+   "t": 642.5,
+   "fen": "r3r1k1/pp1n1ppp/2pq4/5b2/3Pp3/4P2P/PP1QBPPN/R3R1K1 b - - 1 15",
+   "idea": "Patient play isn't lame: view it from the opponent's side",
+   "kind": "habit",
+   "about": "general",
+   "recap": false
+  },
+  {
+   "t": 658.5,
+   "fen": "r3r1k1/pp3ppp/2pq1n2/5b2/3Pp3/4P2P/PP1QBPPN/R3R1K1 w - - 2 16",
+   "idea": "Nf1-g3 maneuver is known from the Ruy Lopez and Giuoco Piano",
+   "kind": "other-game",
+   "about": "general",
+   "recap": false
+  },
+  {
+   "t": 685,
+   "fen": "r3r1k1/pp3ppp/2pq1n2/5b2/3Pp3/4P2P/PP1QBPPN/R1R3K1 b - - 3 16",
+   "idea": "No way to know in advance an attack fails; that's why attacks fail",
+   "kind": "principle",
+   "about": "general",
+   "recap": false
+  },
+  {
+   "t": 733.5,
+   "fen": "r3r1k1/pp3ppp/2pq4/3n1b2/3Pp3/P3P2P/1P1QBPPN/R1R3K1 b - - 0 17",
+   "idea": "Ask what each piece does, but central occupation has value itself",
+   "kind": "habit",
+   "about": "general",
+   "recap": false
+  },
+  {
+   "t": 982,
+   "fen": "r5k1/1p4pp/2pqr3/3n1p2/p2Pp3/P3P2P/1PRQ1PP1/R4NK1 w - - 0 23",
+   "idea": "Context decides: OTB he'd ignore a5, here deny counterplay",
+   "kind": "practical",
+   "about": "general",
+   "recap": false
+  },
+  {
+   "t": 982,
+   "fen": "r5k1/1p4pp/2pqr3/3n1p2/p2Pp3/P3P2P/1PRQ1PP1/R4NK1 w - - 0 23",
+   "idea": "Saving a pawn can cost time that lets the defender regroup",
+   "kind": "principle",
+   "about": "general",
+   "recap": false
+  },
+  {
+   "t": 1204.5,
+   "fen": "5rk1/1p4p1/2p5/7p/p2Qp3/P5PP/1P2n1PN/5RK1 w - - 1 31",
+   "idea": "Wouldn't release the bind for one pawn; two pawns justifies it",
+   "kind": "practical",
+   "about": "board",
+   "recap": false
+  },
+  {
+   "t": 1226,
+   "fen": "5rk1/1p4p1/2p5/7p/p2Qp3/P6P/1P2n1PN/5R1K b - - 3 33",
+   "idea": "When ahead in material, trade pieces",
+   "kind": "principle",
+   "about": "general",
+   "recap": false
+  },
+  {
+   "t": 1357.5,
+   "fen": "8/8/2p5/1pK1kNp1/p3p1Pp/P7/1P3n2/8 w - - 2 45",
+   "idea": "In clear endings trust judgment; no calculation needed",
+   "kind": "practical",
+   "about": "general",
+   "recap": false
+  },
+  {
+   "t": 1422.5,
+   "fen": "rnbqk1nr/ppp1bppp/4p3/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+   "idea": "The Queen's Gambit can produce rich positional wins like this",
+   "kind": "practical",
+   "about": "general",
+   "recap": true
+  },
+  {
+   "t": 1493,
+   "fen": "rnbqk1nr/ppp1bppp/8/3p4/3P4/2N5/PP2PPPP/R1BQKBNR w KQkq - 0 9",
+   "idea": "Study the opening on your own with an opening explorer",
+   "kind": "habit",
+   "about": "general",
+   "recap": false
+  },
+  {
+   "t": 1638.5,
+   "fen": "r4rk1/pp1n1ppp/2pb1n2/3p1b2/3P4/2N1PN1P/PP2BPP1/R2Q1KR1 w - - 1 16",
+   "idea": "Adapting to unfamiliar positions develops around 1900-2000 strength",
+   "kind": "practical",
+   "about": "general",
+   "recap": false
+  },
+  {
+   "t": 1778,
+   "fen": "rnb1k1nr/pp2bppp/2pB4/3p4/3P4/2N1PN2/PP3PPP/R2QKB1R b KQkq - 0 11",
+   "idea": "A good pawn structure can still be a poor king shelter",
+   "kind": "principle",
+   "about": "general",
+   "recap": false
+  },
+  {
+   "t": 1778,
+   "fen": "rnb1k1nr/pp2bppp/2pB4/3p4/3P4/2N1PN2/PP3PPP/R2QKB1R b KQkq - 0 11",
+   "idea": "Many QGD lines do feature queenside castling for Black",
+   "kind": "history",
+   "about": "general",
+   "recap": false
+  },
+  {
+   "t": 1858.5,
+   "fen": "rnbqk2r/pp2bppp/2p2n2/3p2B1/3P4/2N1P3/PP3PPP/R2QKBNR w KQkq - 1 7",
+   "idea": "The term 'minority attack' originates from the Carlsbad structure",
+   "kind": "history",
+   "about": "general",
+   "recap": false
+  },
+  {
+   "t": 1858.5,
+   "fen": "rnbqk2r/pp2bppp/2p2n2/3p2B1/3P4/2N1P3/PP3PPP/R2QKBNR w KQkq - 1 7",
+   "idea": "Defending the minority attack is a deep topic, books and long lectures",
+   "kind": "history",
+   "about": "general",
+   "recap": false
+  }
+ ],
+ "dropped_reason_counts": {
+  "small talk": 2,
+  "chatter": 6,
+  "general advice": 8,
+  "another game": 2,
+  "recap": 2,
+  "not about this position": 2
+ }
+}

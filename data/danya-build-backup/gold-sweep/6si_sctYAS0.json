@@ -1,0 +1,123 @@
+{
+ "video": "6si_sctYAS0",
+ "added": [
+  {
+   "t": 69.5,
+   "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3",
+   "idea": "A sharp line also trains closed-structure and positional understanding",
+   "kind": "practical",
+   "about": "general",
+   "recap": false
+  },
+  {
+   "t": 115,
+   "fen": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/8/PPP2PPP/RNBQKBNR w KQkq - 0 4",
+   "idea": "The Advance French is fully viable and popular even at top level",
+   "kind": "history",
+   "about": "general",
+   "recap": false
+  },
+  {
+   "t": 844.5,
+   "fen": "2r2b1r/p2k2pp/1qn1Rn2/3P2N1/2p5/8/2P2PPP/RNBQ2K1 w - - 1 18",
+   "idea": "Low-rated players rattle off openings and only start thinking too late",
+   "kind": "habit",
+   "about": "general",
+   "recap": false
+  },
+  {
+   "t": 844.5,
+   "fen": "2r2b1r/p2k2pp/1qn1Rn2/3P2N1/2p5/8/2P2PPP/RNBQ2K1 w - - 1 18",
+   "idea": "Practise visualising mating lines in your head before moving",
+   "kind": "habit",
+   "about": "general",
+   "recap": false
+  },
+  {
+   "t": 944.5,
+   "fen": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
+   "idea": "Nimzowitsch's My System introduced overprotection and prophylaxis to chess vocabulary",
+   "kind": "history",
+   "about": "general",
+   "recap": false
+  },
+  {
+   "t": 944.5,
+   "fen": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
+   "idea": "Nf3 here was first played in 1826; Nimzowitsch adopted it later",
+   "kind": "history",
+   "about": "general",
+   "recap": false
+  },
+  {
+   "t": 1160.5,
+   "fen": "r1bqk1nr/pp3ppp/2n1p3/2bpP3/3p4/3B1N2/PPPN1PPP/R1BQ1RK1 b kq - 5 7",
+   "idea": "This Greek gift pattern wins many practical games in this line",
+   "kind": "practical",
+   "about": "general",
+   "recap": false
+  },
+  {
+   "t": 1303.5,
+   "fen": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+   "idea": "Closed positions turn on nuances: who places pieces better wins",
+   "kind": "principle",
+   "about": "general",
+   "recap": false
+  },
+  {
+   "t": 1303.5,
+   "fen": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+   "idea": "g4 kicking a knight from f5 is a common French resource",
+   "kind": "principle",
+   "about": "general",
+   "recap": false
+  },
+  {
+   "t": 1303.5,
+   "fen": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+   "idea": "No rush to win c4; one knight guards, the other collects it",
+   "kind": "decision-weight",
+   "about": "try",
+   "recap": false
+  },
+  {
+   "t": 1303.5,
+   "fen": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+   "idea": "An attack with only the queen involved is not yet convincing",
+   "kind": "principle",
+   "about": "general",
+   "recap": false
+  },
+  {
+   "t": 1303.5,
+   "fen": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+   "idea": "Main lesson: switch plans immediately when the opponent changes the structure",
+   "kind": "plan-change",
+   "about": "general",
+   "recap": true
+  },
+  {
+   "t": 1303.5,
+   "fen": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+   "idea": "Extra pawn plus wrecked Black structure: technically winning, about +3",
+   "kind": "evaluation",
+   "about": "board",
+   "recap": true
+  },
+  {
+   "t": 1873.5,
+   "fen": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
+   "idea": "Attack a pawn chain with pawns to leave the opponent a jumble of weaknesses",
+   "kind": "principle",
+   "about": "general",
+   "recap": true
+  }
+ ],
+ "dropped_reason_counts": {
+  "general advice": 6,
+  "opening history": 3,
+  "recap": 3,
+  "tangent/post-game analysis": 2
+ }
+}

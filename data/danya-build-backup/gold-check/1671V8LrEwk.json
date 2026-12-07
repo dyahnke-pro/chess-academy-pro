@@ -1,0 +1,87 @@
+{
+ "video": "1671V8LrEwk",
+ "missed": [
+  {
+   "t": 88,
+   "fen": "r1bqk2r/pppp1ppp/2n2n2/8/1bBPP3/5N2/PP1B1PPP/RN1QK2R b KQkq - 2 7",
+   "idea": "The main Bxd2+ Nbxd2 d5 line leads to a dry, colourless position",
+   "kind": "evaluation",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 432.5,
+   "fen": "r4rk1/p1p2ppp/1pn1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 w - - 0 17",
+   "idea": "b6 weakens Black's light squares (c6 in particular)",
+   "kind": "weakness",
+   "computedBy": [
+    "inaccessibleHole"
+   ],
+   "ourLineSaid": true
+  },
+  {
+   "t": 475,
+   "fen": null,
+   "idea": "Side example (Rosentalis endgame): b7 grab with b6 runs into endless rook checks",
+   "kind": "why-not-move",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 475,
+   "fen": null,
+   "idea": "Side example: White's weak e4/e5 pawns and the a3 rook cutting off the king are Black's real edge",
+   "kind": "weakness",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 475,
+   "fen": null,
+   "idea": "Side example: g5 makes luft on g7 and fixes White's kingside pawns so the king can walk via g6; g6 lets h4 cage the king",
+   "kind": "endgame-technique",
+   "computedBy": [],
+   "ourLineSaid": false
+  }
+ ],
+ "wrong": [],
+ "kindFix": [
+  {
+   "index": 58,
+   "kind": "other"
+  }
+ ],
+ "matchFix": [
+  {
+   "index": 4,
+   "computedBy": [
+    "openingTheoryFacts"
+   ],
+   "ourLineSaid": true,
+   "why": "c3 as main reply is said in the Bc5 note ('usual reply is c3', said:true); the c3 note's own copy is unsaid"
+  },
+  {
+   "index": 10,
+   "computedBy": [
+    "moveJob",
+    "buildReviewMoveTeachingFact"
+   ],
+   "ourLineSaid": true,
+   "why": "moveJob 'gives check and takes bishop out of reach' (said) carries the check-with-tempo idea"
+  },
+  {
+   "index": 45,
+   "computedBy": [
+    "pictureCounterplay"
+   ],
+   "ourLineSaid": true,
+   "why": "inaccessibleHole is about a weak c6 square that 'does not matter', not the knight losing its pawn guard; pictureCounterplay (Qa4 hits the c6 knight) carries the loose-knight point"
+  }
+ ],
+ "agreement": {
+  "theirIdeas": 75,
+  "confirmed": 75,
+  "missed": 5,
+  "wrong": 0
+ }
+}

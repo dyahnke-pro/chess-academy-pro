@@ -1,0 +1,141 @@
+{
+ "video": "Y-a6cV08zDM",
+ "added": [
+  {
+   "t": 21.5,
+   "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+   "idea": "Play ...e5 since most club players still meet 1.e4 that way",
+   "kind": "practical",
+   "about": "general",
+   "recap": false
+  },
+  {
+   "t": 205.5,
+   "fen": "r1bqk1nr/ppppbppp/2n5/8/2B1P3/1QPp1N2/PP3PPP/RNB1K2R b KQkq - 1 6",
+   "idea": "Dodging main theory doesn't always work; opponent knew the sharp Qb3",
+   "kind": "practical",
+   "about": "board",
+   "recap": false
+  },
+  {
+   "t": 308.5,
+   "fen": "r1bq1knr/pp1pbBpp/2p5/n4Q2/4P3/2Pp1N2/PP3PPP/RNB1K2R b KQ - 1 9",
+   "idea": "After a miscalculation don't panic; name the key issue and respond",
+   "kind": "habit",
+   "about": "general",
+   "recap": false
+  },
+  {
+   "t": 562.5,
+   "fen": "r1b2k1r/pp1pq1p1/2p2bB1/5Qp1/2n5/2PpB3/PP3PPP/RN2K2R w KQ - 4 15",
+   "idea": "Clock: need to speed up a little here",
+   "kind": "practical",
+   "about": "general",
+   "recap": false
+  },
+  {
+   "t": 577.5,
+   "fen": "r1b2k1r/pp1pq1p1/2p2bB1/5Qp1/2n5/2PpB3/PP3PPP/RN3RK1 b - - 5 15",
+   "idea": "When a genuinely complex line appears, stop and calculate it through",
+   "kind": "habit",
+   "about": "general",
+   "recap": false
+  },
+  {
+   "t": 690,
+   "fen": "r1b2k1r/pp2q1p1/2p2bn1/3p2p1/8/2PQB3/PP3PPP/RN3RK1 b - - 0 18",
+   "idea": "Before converting, list your assets to choose the winning method",
+   "kind": "habit",
+   "about": "general",
+   "recap": false
+  },
+  {
+   "t": 855.5,
+   "fen": "r6r/pp2k1p1/2p2b2/3p4/6N1/2P5/PP4PP/5RK1 w - - 1 27",
+   "idea": "Charting the plan's order in advance lets you play fast",
+   "kind": "habit",
+   "about": "general",
+   "recap": false
+  },
+  {
+   "t": 855.5,
+   "fen": "r6r/pp2k1p1/2p2b2/3p4/6N1/2P5/PP4PP/5RK1 w - - 1 27",
+   "idea": "No need to premove in a won ending with enough time",
+   "kind": "practical",
+   "about": "general",
+   "recap": false
+  },
+  {
+   "t": 855.5,
+   "fen": "r6r/pp2k1p1/2p2b2/3p4/6N1/2P5/PP4PP/5RK1 w - - 1 27",
+   "idea": "For a professional, 11 seconds is plenty to finish a won ending",
+   "kind": "practical",
+   "about": "general",
+   "recap": false
+  },
+  {
+   "t": 1062,
+   "fen": "r1bqkbnr/pppp1ppp/2n5/8/2BpP3/5N2/PPP2PPP/RNBQK2R b KQkq - 1 4",
+   "idea": "Suspect cheating? Review the game with an engine before accusing",
+   "kind": "practical",
+   "about": "general",
+   "recap": false
+  },
+  {
+   "t": 1062,
+   "fen": "r1bqkbnr/pppp1ppp/2n5/8/2BpP3/5N2/PPP2PPP/RNBQK2R b KQkq - 1 4",
+   "idea": "Accuracy scores mean little in short games; 90+ is rare below 2200",
+   "kind": "practical",
+   "about": "general",
+   "recap": false
+  },
+  {
+   "t": 1062,
+   "fen": "r1bqkbnr/pppp1ppp/2n5/8/2BpP3/5N2/PPP2PPP/RNBQK2R b KQkq - 1 4",
+   "idea": "Cheaters often pick 2nd/3rd engine moves; one mistake doesn't clear them",
+   "kind": "practical",
+   "about": "general",
+   "recap": false
+  },
+  {
+   "t": 1292,
+   "fen": "r1bqk1nr/ppppbppp/2n5/8/2BpP3/5N2/PPP2PPP/RNBQK2R w KQkq - 2 5",
+   "idea": "Time spent per move is a strong indicator in fair-play checks",
+   "kind": "practical",
+   "about": "general",
+   "recap": false
+  },
+  {
+   "t": 1499.5,
+   "fen": "r1bq1k1r/pp1pbBpp/2p4B/n4Q2/4P3/2Pp1N2/PP3PPP/RN2K2R b KQ - 0 11",
+   "idea": "Even strong players hallucinate; it happens, keep going",
+   "kind": "practical",
+   "about": "general",
+   "recap": false
+  },
+  {
+   "t": 1302.5,
+   "fen": "r1bqkb1r/ppp2ppp/2n2n2/3pP3/2Bp4/5N2/PPP2PPP/RNBQK2R w KQkq d6 0 6",
+   "idea": "He has a student who plays the Scotch Gambit successfully",
+   "kind": "other-game",
+   "about": "general",
+   "recap": false
+  },
+  {
+   "t": 1688,
+   "fen": "r1b2k1r/pp1p2p1/2p2b2/n5p1/4B3/2Pp4/PP3PPP/RNB1K2R b KQ - 0 16",
+   "idea": "Engines need depth before they find the Qe4 resource",
+   "kind": "other",
+   "about": "try",
+   "recap": false
+  }
+ ],
+ "dropped_reason_counts": {
+  "small talk": 1,
+  "chatter": 5,
+  "clock talk": 4,
+  "recap": 1,
+  "off-topic": 4,
+  "another game": 1
+ }
+}

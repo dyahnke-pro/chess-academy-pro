@@ -1,0 +1,108 @@
+{
+ "video": "lLkqjBOGgek",
+ "missed": [
+  {
+   "t": 529.5,
+   "fen": "r3r1k1/pp1n1ppp/2pq4/5b2/3Pp3/4P2P/PP1QBPPN/R3R1K1 b - - 1 15",
+   "idea": "Middle way: ...Qg6, and after Kh1 bring a knight back via f6",
+   "kind": "plan",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 616,
+   "fen": "r3r1k1/pp3ppp/2pq1n2/5b2/3Pp3/4P2P/PP1QBPPN/R3R1K1 w - - 2 16",
+   "idea": "Alternative lift ...Re6; if Nf1, swing it to h6 instead",
+   "kind": "plan",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 642.5,
+   "fen": "r3r1k1/pp1n1ppp/2pq4/5b2/3Pp3/4P2P/PP1QBPPN/R3R1K1 b - - 1 15",
+   "idea": "Slow squeezing leaves White with no useful moves",
+   "kind": "decision-weight",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 982,
+   "fen": "r5k1/1p4pp/2pqr3/3n1p2/p2Pp3/P3P2P/1PRQ1PP1/R4NK1 w - - 0 23",
+   "idea": "Almost any kingside attacking move is good here",
+   "kind": "decision-weight",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 1048.5,
+   "fen": "5rk1/1p4pp/2pqr3/3n1p2/p2Pp3/P3P2P/1PRQ1PP1/2R2NK1 w - - 2 24",
+   "idea": "Once ...f4 breaks through, the d5 knight can head for d3",
+   "kind": "plan",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 1140,
+   "fen": "5rk1/1p4p1/2pqr3/7p/p2Ppn2/P1R4P/1P1Q1PPN/5RK1 b - - 1 27",
+   "idea": "White's kingside is about to give way",
+   "kind": "evaluation",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 1275,
+   "fen": "8/6p1/2p1k3/1p6/p2np1Pp/P3N2P/1P3K2/8 w - - 0 39",
+   "idea": "The h4 pawn can later be supported by ...g5",
+   "kind": "endgame-technique",
+   "computedBy": [],
+   "ourLineSaid": false
+  }
+ ],
+ "wrong": [
+  {
+   "index": 15,
+   "why": "Anchored at t=152.5 where White's dark bishop is already traded (Bxd6 Qxd6): Bg5 is impossible on that board. The question belongs at t=108.5 (Bg5 instead of Bxd6), where ...Ne7 is legal."
+  },
+  {
+   "index": 16,
+   "why": "Same anchoring error as 15: no white bishop can go to g5 on the t=152.5 board."
+  },
+  {
+   "index": 32,
+   "why": "He only says ...h6 is aimed against Nh4 / London style; the 'retreat square for the f5 bishop' mechanism is the author's inference, and the bishop already has g6 and e6 on that board (python-chess)."
+  },
+  {
+   "index": 107,
+   "why": "Board-false: a knight on d3 attacks c1,e1,b2,f2,b4,f4,c5,e5, not d4 (python-chess). Only the rank-3 cut is a knight claim; d4 is already hit by the d6 queen."
+  }
+ ],
+ "kindFix": [
+  {
+   "index": 71,
+   "kind": "threat-answered"
+  },
+  {
+   "index": 133,
+   "kind": "move-purpose"
+  }
+ ],
+ "matchFix": [],
+ "agreement": {
+  "theirIdeas": 163,
+  "confirmed": 159,
+  "missed": 7,
+  "wrong": 4
+ },
+ "notes": {
+  "matchSkipped": "input notes are empty; computedBy/ourLineSaid all empty and correct by construction",
+  "boardChecks": "34 concrete claims machine-checked with python-chess (scripts/chk_lLk.py); 32 true, 2 false/mis-anchored (15, 107). Rest are evaluative/plan claims with no checkable geometry.",
+  "undecided": "130 (queen check gives mate in two): no Qe8+ mate-in-2 found within 3 moves of the last board (scripts/m2b.py); video cuts before the final moves, so left unflagged.",
+  "verifiedTrue": [
+   "110 two pawns: Ne2+ forces Kh1 (only legal move) so Nxg3+/Ne2+ nets +2",
+   "156 after Nh4 Be6 ...g5 every knight square is covered",
+   "71 b4 axb4 axb4 Rxa1 wins an undefended rook",
+   "47 f3 knight's only retreat is h2"
+  ],
+  "duplicate": "36 repeats 157 (queenside castling) anchored on a board where Black already castled kingside"
+ }
+}

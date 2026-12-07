@@ -1,0 +1,117 @@
+{
+ "video": "2Mys0GRUgM4",
+ "missed": [
+  {
+   "t": 329.5,
+   "fen": "r2q1rk1/3b1pbp/2nQ1np1/pN2p3/2P1P3/4BP2/PP4PP/2KR1BNR b",
+   "idea": "After Qxd6 Black's position is already dreadful (two pawns down, tied up)",
+   "kind": "evaluation",
+   "computedBy": [
+    "evalReading"
+   ],
+   "ourLineSaid": true
+  },
+  {
+   "t": 441.5,
+   "fen": null,
+   "idea": "Black's ...Be3 is a good, active move",
+   "kind": "evaluation",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 441.5,
+   "fen": null,
+   "idea": "Rb1 to guard b2 against the b-file pressure before going h5",
+   "kind": "move-purpose",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 441.5,
+   "fen": null,
+   "idea": "...a4 carries no threat, so just take the pawn",
+   "kind": "threat-answered",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 441.5,
+   "fen": null,
+   "idea": "Qd7+ begins the king hunt",
+   "kind": "tactic-found",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 441.5,
+   "fen": null,
+   "idea": "Rf1+ is the tempting first check but lets the king run; avoid it",
+   "kind": "why-not-move",
+   "computedBy": [],
+   "ourLineSaid": false
+  }
+ ],
+ "wrong": [
+  {
+   "index": 51,
+   "why": "copies a 7-word run of his sentence ('pins the knight and threatens to win'); reword"
+  }
+ ],
+ "kindFix": [
+  {
+   "index": 1,
+   "kind": "opening-name"
+  },
+  {
+   "index": 9,
+   "kind": "evaluation"
+  },
+  {
+   "index": 91,
+   "kind": "other"
+  }
+ ],
+ "matchFix": [
+  {
+   "index": 25,
+   "computedBy": [
+    "computeMoveFundamentals"
+   ],
+   "ourLineSaid": false,
+   "why": "buildReviewMoveTeachingFact speaks of opposite-wing pawn races, not tucking the king away as the plan's step; computeMoveFundamentals (castle to safety) carries it but is unsaid"
+  },
+  {
+   "index": 38,
+   "computedBy": [
+    "evalReading",
+    "boardPlanFacts"
+   ],
+   "ourLineSaid": true,
+   "why": "a5 note evalReading (said) and boardPlanFacts both state d6 is attacked repeatedly and unguarded (count two direct hits vs his three incl. x-ray rook) - same claim"
+  },
+  {
+   "index": 42,
+   "computedBy": [
+    "boardPlanFacts"
+   ],
+   "ourLineSaid": false,
+   "why": "Qxd6 note boardPlanFacts 'convert extra material: trade pieces' carries trades-are-good-when-two-pawns-up (unsaid)"
+  },
+  {
+   "index": 58,
+   "computedBy": [
+    "habitsOf",
+    "readCriticalMoment"
+   ],
+   "ourLineSaid": true,
+   "why": "readCriticalMoment (said) 'exactly one move keeps the win, slow down' carries the be-careful-now idea alongside habitsOf"
+  }
+ ],
+ "agreement": {
+  "theirIdeas": 97,
+  "confirmed": 96,
+  "missed": 6,
+  "wrong": 1
+ }
+}

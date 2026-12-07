@@ -1,0 +1,15 @@
+{"video": "26ZXZEiudhA",
+ "missed": [
+  {"t": 373, "fen": "r2rb1k1/2p1n1pp/pp2pp2/3n4/P2PRqN1/1P1B1N1P/2P2PP1/R2Q2K1 b - - 3 22", "idea": "He expected ...Bf7 to guard e6 as Black's defence to Re4", "kind": "threat-answered", "about": "try", "noteId": "vc-26ZXZEiudhA-43", "computedBy": [], "ourLineSaid": false},
+  {"t": 544, "fen": "r1br2k1/1pp1bppp/p1n1pn2/6B1/PqBP4/5N1P/1PP1NPP1/R2Q1RK1 w - - 4 12", "idea": "After Bb3 ...Na5 the bishop must move and then ...Qxb2 becomes a problem; b3 avoids both", "kind": "why-not-move", "about": "try", "noteId": "vc-26ZXZEiudhA-23", "computedBy": [], "ourLineSaid": false}
+ ],
+ "wrong": [
+  {"index": 58, "why": "The specific detail '...Qxg4' is not on the board: before g3, g4 is guarded by h3 (and f3 by g2). He only says moving the queen lets Black take a knight / keep his queen; the app's own buildDeliberation says Qd2 loses a pawn after ...Qxd2 and ...Nxd4. Keep the idea (ignore ...Nc3, take the queen with g3) but drop the invented capture."}
+ ],
+ "kindFix": [],
+ "matchFix": [
+  {"index": 37, "computedBy": [], "ourLineSaid": false, "why": "depthClauses says a5, Neg5 or h4 are equally good (Nc5 is not even in its list); it does not carry 'Nc5 is tempting but need not be rushed'."},
+  {"index": 44, "computedBy": [], "ourLineSaid": false, "why": "inaccessibleHole says the c6 hole left by ...b6 does NOT matter, the opposite conclusion of 'weaknesses to exploit later'. Nearest real carrier is pictureLedger on the Nd3 note (their weak a6 pawn), said:false."}
+ ],
+ "agreement": {"theirIdeas": 71, "confirmed": 70, "missed": 2, "wrong": 1}
+}

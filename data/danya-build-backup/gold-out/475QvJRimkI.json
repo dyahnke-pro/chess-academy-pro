@@ -1,0 +1,976 @@
+{
+ "video": "475QvJRimkI",
+ "ideas": [
+  {
+   "t": 24,
+   "fen": "rnbqkbnr/pp1ppppp/2p5/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+   "noteId": "vc-475QvJRimkI-2",
+   "san": "c6",
+   "idea": "Black answers 1.e4 with the Caro-Kann",
+   "kind": "opening-name",
+   "about": "board",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 34.5,
+   "fen": "rnbqkbnr/pp1ppppp/2p5/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+   "noteId": "vc-475QvJRimkI-5",
+   "san": "f3",
+   "idea": "White chooses the Fantasy Variation with f3",
+   "kind": "opening-name",
+   "about": "board",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 40.5,
+   "fen": "rnbqkbnr/pp3ppp/2p5/4p3/3PP3/8/PPP3PP/RNBQKBNR w KQkq - 0 5",
+   "noteId": "vc-475QvJRimkI-8",
+   "san": "e5",
+   "idea": "...e5 is one of the most respected answers to the Fantasy",
+   "kind": "opening-name",
+   "about": "board",
+   "computedBy": [
+    "openingTheoryFacts"
+   ],
+   "ourLineSaid": true
+  },
+  {
+   "t": 40.5,
+   "fen": "rnbqkbnr/pp3ppp/2p5/4p3/3PP3/8/PPP3PP/RNBQKBNR w KQkq - 0 5",
+   "noteId": "vc-475QvJRimkI-9",
+   "san": "Nf3",
+   "idea": "Taking dxe5 fails to ...Qh4+ hitting the loose e4 pawn",
+   "kind": "why-not-move",
+   "about": "try",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 52,
+   "fen": "rnbqkbnr/pp3ppp/2p5/4p3/3PP3/5N2/PPP3PP/RNBQKB1R b KQkq - 1 5",
+   "noteId": "vc-475QvJRimkI-9",
+   "san": "Nf3",
+   "idea": "Nf3 is the theory move here, covering h4 against the check",
+   "kind": "move-purpose",
+   "about": "board",
+   "computedBy": [
+    "openingTheoryFacts"
+   ],
+   "ourLineSaid": true
+  },
+  {
+   "t": 55.5,
+   "fen": "rn1qkbnr/pp3ppp/2p5/4p3/3PP1b1/5N2/PPP3PP/RNBQKB1R w KQkq - 2 6",
+   "noteId": "vc-475QvJRimkI-10",
+   "san": "Bg4",
+   "idea": "...Bg4 is a book-recommended, very solid line",
+   "kind": "opening-name",
+   "about": "board",
+   "computedBy": [
+    "openingTheoryFacts"
+   ],
+   "ourLineSaid": true
+  },
+  {
+   "t": 55.5,
+   "fen": "rn1qkbnr/pp3ppp/2p5/4p3/3PP1b1/5N2/PPP3PP/RNBQKB1R w KQkq - 2 6",
+   "noteId": "vc-475QvJRimkI-11",
+   "san": "Bc4",
+   "idea": "Bc4 is the main reply in this line",
+   "kind": "opening-name",
+   "about": "board",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 55.5,
+   "fen": "rn1qkbnr/pp3ppp/2p5/4p3/3PP1b1/5N2/PPP3PP/RNBQKB1R w KQkq - 2 6",
+   "noteId": "vc-475QvJRimkI-11",
+   "san": "Bc4",
+   "idea": "Bc4 threatens Bxf7+ followed by Nxe5",
+   "kind": "threat-made",
+   "about": "board",
+   "computedBy": [
+    "knownSlip"
+   ],
+   "ourLineSaid": true
+  },
+  {
+   "t": 55.5,
+   "fen": "rn1qkbnr/pp3ppp/2p5/4p3/3PP1b1/5N2/PPP3PP/RNBQKB1R w KQkq - 2 6",
+   "noteId": "vc-475QvJRimkI-12",
+   "san": "Nd7",
+   "idea": "Black answers Bc4 with ...Nd7 to guard e5",
+   "kind": "move-purpose",
+   "about": "try",
+   "computedBy": [
+    "moveJob"
+   ],
+   "ourLineSaid": true
+  },
+  {
+   "t": 55.5,
+   "fen": "rn1qkbnr/pp3ppp/2p5/4p3/3PP1b1/5N2/PPP3PP/RNBQKB1R w KQkq - 2 6",
+   "noteId": "vc-475QvJRimkI-11",
+   "san": "Bc4",
+   "idea": "Alternative c3 allows ...Bxf3 and ...exd4 grabbing a pawn, compensation unclear",
+   "kind": "why-not-move",
+   "about": "try",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 140.5,
+   "fen": "r2qkbnr/pp1n1ppp/2p5/4p3/2BPP1b1/5N2/PPP3PP/RNBQ1RK1 b kq - 5 7",
+   "noteId": "vc-475QvJRimkI-13",
+   "san": "O-O",
+   "idea": "Castle now and keep developing",
+   "kind": "move-purpose",
+   "about": "board",
+   "computedBy": [
+    "buildReviewMoveTeachingFact"
+   ],
+   "ourLineSaid": true
+  },
+  {
+   "t": 145.5,
+   "fen": "r2qkb1r/pp1n1ppp/2p2n2/4p3/2BPP1b1/5N2/PPP3PP/RNBQ1RK1 w kq - 6 8",
+   "noteId": "vc-475QvJRimkI-15",
+   "san": "c3",
+   "idea": "d5 push fails: ...Bxf3 then Black regains the pawn",
+   "kind": "why-not-move",
+   "about": "try",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 167.5,
+   "fen": "r2qkb1r/pp1n1ppp/2p2n2/4p3/2BPP1b1/2P2N2/PP4PP/RNBQ1RK1 b kq - 0 8",
+   "noteId": "vc-475QvJRimkI-15",
+   "san": "c3",
+   "idea": "c3 shores up d4 against the constant ...exd4 threat",
+   "kind": "move-purpose",
+   "about": "board",
+   "computedBy": [
+    "computeMoveFundamentals"
+   ],
+   "ourLineSaid": true
+  },
+  {
+   "t": 167.5,
+   "fen": "r2qkb1r/pp1n1ppp/2p2n2/4p3/2BPP1b1/2P2N2/PP4PP/RNBQ1RK1 b kq - 0 8",
+   "noteId": "vc-475QvJRimkI-15",
+   "san": "c3",
+   "idea": "c3 is the book move in this position",
+   "kind": "opening-name",
+   "about": "board",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 170,
+   "fen": "r2qkb1r/pp1n1ppp/2p2n2/4p2b/2BPP3/2P2N2/PP4PP/RNBQ1RK1 w kq - 1 9",
+   "noteId": "vc-475QvJRimkI-17",
+   "san": "Qe1",
+   "idea": "Nbd2 right away would block the c1 bishop",
+   "kind": "why-not-move",
+   "about": "try",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 170,
+   "fen": "r2qkb1r/pp1n1ppp/2p2n2/4p2b/2BPP3/2P2N2/PP4PP/RNBQ1RK1 w kq - 1 9",
+   "noteId": "vc-475QvJRimkI-17",
+   "san": "Qe1",
+   "idea": "Develop the bishop to g5 first, then Nbd2",
+   "kind": "plan",
+   "about": "try",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 170,
+   "fen": "r2qkb1r/pp1n1ppp/2p2n2/4p2b/2BPP3/2P2N2/PP4PP/RNBQ1RK1 w kq - 1 9",
+   "noteId": "vc-475QvJRimkI-17",
+   "san": "Qe1",
+   "idea": "Qe1 steps out of the pin so the f3 knight can move",
+   "kind": "move-purpose",
+   "about": "try",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 226,
+   "fen": "r2qkb1r/pp1n1ppp/2p2n2/4p2b/2BPP3/2P2N2/PP4PP/RNB1QRK1 b kq - 2 9",
+   "noteId": "vc-475QvJRimkI-17",
+   "san": "Qe1",
+   "idea": "Qe1 is flexible and reinforces the e4 pawn",
+   "kind": "move-purpose",
+   "about": "board",
+   "computedBy": [
+    "moveJob",
+    "alsoGood"
+   ],
+   "ourLineSaid": true
+  },
+  {
+   "t": 226,
+   "fen": "r2qkb1r/pp1n1ppp/2p2n2/4p2b/2BPP3/2P2N2/PP4PP/RNB1QRK1 b kq - 2 9",
+   "noteId": "vc-475QvJRimkI-17",
+   "san": "Qe1",
+   "idea": "Qe1 takes the sting out of ...exd4",
+   "kind": "threat-answered",
+   "about": "board",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 226,
+   "fen": "r2qkb1r/pp1n1ppp/2p2n2/4p2b/2BPP3/2P2N2/PP4PP/RNB1QRK1 b kq - 2 9",
+   "noteId": "vc-475QvJRimkI-17",
+   "san": "Qe1",
+   "idea": "Unpinned knight can go Nh4-f5 with the queen swinging to g3",
+   "kind": "plan",
+   "about": "try",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 226,
+   "fen": "r2qkb1r/pp1n1ppp/2p2n2/4p2b/2BPP3/2P2N2/PP4PP/RNB1QRK1 b kq - 2 9",
+   "noteId": "vc-475QvJRimkI-17",
+   "san": "Qe1",
+   "idea": "Fantasy is an attacking line: aim for a kingside attack",
+   "kind": "plan",
+   "about": "board",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 289,
+   "fen": "r2qkb1r/pp1n1ppp/2p2n2/4p2b/2BPP3/2P2N2/PP4PP/RNBQ1RK1 w kq - 1 9",
+   "noteId": "vc-475QvJRimkI-17",
+   "san": "Qe1",
+   "idea": "Qb3 creates no threat since the h5 bishop guards f7",
+   "kind": "why-not-move",
+   "about": "try",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 289,
+   "fen": "r2qkb1r/pp1n1ppp/2p2n2/4p2b/2BPP3/2P2N2/PP4PP/RNBQ1RK1 w kq - 1 9",
+   "noteId": "vc-475QvJRimkI-17",
+   "san": "Qe1",
+   "idea": "Qb3 runs into ...b5, though the bishop could drop to b3",
+   "kind": "why-not-move",
+   "about": "try",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 312.5,
+   "fen": "r2qkb1r/pp1n1ppp/2p2n2/4p3/2BPP1b1/5N2/PPP3PP/RNBQ1RK1 w kq - 6 8",
+   "noteId": "vc-475QvJRimkI-15",
+   "san": "c3",
+   "idea": "Keep the bishop on the a2-g8 diagonal to pressure f7",
+   "kind": "piece-square",
+   "about": "board",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 313.5,
+   "fen": "r2qkb1r/pp1n1ppp/2p2n2/4p3/2BPP1b1/2P2N2/PP4PP/RNBQ1RK1 b kq - 0 8",
+   "noteId": "vc-475QvJRimkI-15",
+   "san": "c3",
+   "idea": "The e4 pawn looks loose but ...Nxe4 fails tactically",
+   "kind": "tactic-found",
+   "about": "try",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 327,
+   "fen": "r2qkb1r/pp1n1ppp/2p2n2/4p2b/2BPP3/2P2N2/PP4PP/RNB1QRK1 b kq - 2 9",
+   "noteId": "vc-475QvJRimkI-17",
+   "san": "Qe1",
+   "idea": "Black will probably develop ...Bd6, maybe ...Be7",
+   "kind": "plan",
+   "about": "try",
+   "computedBy": [
+    "buildOpponentIntent"
+   ],
+   "ourLineSaid": false
+  },
+  {
+   "t": 341,
+   "fen": "r2qkb1r/pp1n1ppp/2p2n2/4p3/2BPP3/2P2b2/PP4PP/RNB1QRK1 w kq - 0 10",
+   "noteId": "vc-475QvJRimkI-18",
+   "san": "Bxf3",
+   "idea": "...Bxf3 gives up the light bishop, a key defender of f7",
+   "kind": "trade",
+   "about": "board",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 341,
+   "fen": "r2qkb1r/pp1n1ppp/2p2n2/4p3/2BPP3/2P2b2/PP4PP/RNB1QRK1 w kq - 0 10",
+   "noteId": "vc-475QvJRimkI-18",
+   "san": "Bxf3",
+   "idea": "White light bishop is now unopposed",
+   "kind": "piece-square",
+   "about": "board",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 341,
+   "fen": "r2qkb1r/pp1n1ppp/2p2n2/4p3/2BPP3/2P2b2/PP4PP/RNB1QRK1 w kq - 0 10",
+   "noteId": "vc-475QvJRimkI-19",
+   "san": "Rxf3",
+   "idea": "The recapture is a real decision, not automatic",
+   "kind": "decision-weight",
+   "about": "board",
+   "computedBy": [
+    "readCriticalMoment"
+   ],
+   "ourLineSaid": true
+  },
+  {
+   "t": 341,
+   "fen": "r2qkb1r/pp1n1ppp/2p2n2/4p3/2BPP3/2P2b2/PP4PP/RNB1QRK1 w kq - 0 10",
+   "noteId": "vc-475QvJRimkI-19",
+   "san": "Rxf3",
+   "idea": "gxf3 would reinforce e4",
+   "kind": "move-purpose",
+   "about": "try",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 341,
+   "fen": "r2qkb1r/pp1n1ppp/2p2n2/4p3/2BPP3/2P2b2/PP4PP/RNB1QRK1 w kq - 0 10",
+   "noteId": "vc-475QvJRimkI-19",
+   "san": "Rxf3",
+   "idea": "gxf3 opens the g-file for attack",
+   "kind": "move-purpose",
+   "about": "try",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 341,
+   "fen": "r2qkb1r/pp1n1ppp/2p2n2/4p3/2BPP3/2P2b2/PP4PP/RNB1QRK1 w kq - 0 10",
+   "noteId": "vc-475QvJRimkI-19",
+   "san": "Rxf3",
+   "idea": "gxf3 prepares f4 to break up e5",
+   "kind": "pawn-break",
+   "about": "try",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 407.5,
+   "fen": "r2qkb1r/pp1n1ppp/2p2n2/4p3/2BPP3/2P2b2/PP4PP/RNB1QRK1 w kq - 0 10",
+   "noteId": "vc-475QvJRimkI-19",
+   "san": "Rxf3",
+   "idea": "After gxf3 ...Bd6, f4 and e5 forks bishop and knight",
+   "kind": "tactic-missed",
+   "about": "try",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 415,
+   "fen": "r2qk2r/pp1n1ppp/2pb1n2/4p3/2BPP3/2P2R2/PP4PP/RNB1Q1K1 w kq - 1 11",
+   "noteId": "vc-475QvJRimkI-21",
+   "san": "Bg5",
+   "idea": "Bg5 does not really hit the f6 knight; it is defended",
+   "kind": "why-not-move",
+   "about": "board",
+   "computedBy": [
+    "explainTemptingCapture"
+   ],
+   "ourLineSaid": true
+  },
+  {
+   "t": 415,
+   "fen": "r2qk2r/pp1n1ppp/2pb1n2/4p3/2BPP3/2P2R2/PP4PP/RNB1Q1K1 w kq - 1 11",
+   "noteId": "vc-475QvJRimkI-21",
+   "san": "Bg5",
+   "idea": "Qh4 brings the queen over for a kingside attack",
+   "kind": "plan",
+   "about": "try",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 415,
+   "fen": "r2qk2r/pp1n1ppp/2pb1n2/4p3/2BPP3/2P2R2/PP4PP/RNB1Q1K1 w kq - 1 11",
+   "noteId": "vc-475QvJRimkI-21",
+   "san": "Bg5",
+   "idea": "Avoid Nd2 since it blocks the c1 bishop",
+   "kind": "why-not-move",
+   "about": "try",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 415,
+   "fen": "r2qk2r/pp1n1ppp/2pb1n2/4p3/2BPP3/2P2R2/PP4PP/RNB1Q1K1 w kq - 1 11",
+   "noteId": "vc-475QvJRimkI-21",
+   "san": "Bg5",
+   "idea": "After Bg5, ...Qb6 forks d4 and b2",
+   "kind": "threat-answered",
+   "about": "try",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 415,
+   "fen": "r2qk2r/pp1n1ppp/2pb1n2/4p3/2BPP3/2P2R2/PP4PP/RNB1Q1K1 w kq - 1 11",
+   "noteId": "vc-475QvJRimkI-21",
+   "san": "Bg5",
+   "idea": "Against ...Qb6, Qf2 answers; ...Nxe4 then Bxf7+ hurts the king",
+   "kind": "tactic-found",
+   "about": "try",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 508,
+   "fen": "r2qk2r/pp1n1ppp/2pb1n2/4p1B1/2BPP3/2P2R2/PP4PP/RN2Q1K1 b kq - 2 11",
+   "noteId": "vc-475QvJRimkI-21",
+   "san": "Bg5",
+   "idea": "White is better if development is completed safely",
+   "kind": "evaluation",
+   "about": "board",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 508,
+   "fen": "r2qk2r/pp1n1ppp/2pb1n2/4p1B1/2BPP3/2P2R2/PP4PP/RN2Q1K1 b kq - 2 11",
+   "noteId": "vc-475QvJRimkI-21",
+   "san": "Bg5",
+   "idea": "Black counterplay: undermine and collapse the d4 centre",
+   "kind": "weakness",
+   "about": "board",
+   "computedBy": [
+    "pictureCounterplay"
+   ],
+   "ourLineSaid": true
+  },
+  {
+   "t": 541.5,
+   "fen": "r2qkb1r/pp1n1ppp/2p2n2/4p3/2BPP3/2P2b2/PP4PP/RNB1QRK1 w kq - 0 10",
+   "noteId": "vc-475QvJRimkI-21",
+   "san": "Bg5",
+   "idea": "If d4 falls a black knight lands on e5, decisive",
+   "kind": "weakness",
+   "about": "try",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 541.5,
+   "fen": "r2qkb1r/pp1n1ppp/2p2n2/4p3/2BPP3/2P2b2/PP4PP/RNB1QRK1 w kq - 0 10",
+   "noteId": "vc-475QvJRimkI-19",
+   "san": "Rxf3",
+   "idea": "In hindsight gxf3 was the better recapture",
+   "kind": "evaluation",
+   "about": "board",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 555.5,
+   "fen": "r2qk2r/pp1n1ppp/2pb1n2/4p1B1/2BPP3/2P2R2/PP4PP/RN2Q1K1 b kq - 0 11",
+   "noteId": "vc-475QvJRimkI-21",
+   "san": "Bg5",
+   "idea": "Expect ...O-O or ...Qb6 next",
+   "kind": "plan",
+   "about": "try",
+   "computedBy": [
+    "buildOpponentIntent"
+   ],
+   "ourLineSaid": false
+  },
+  {
+   "t": 555.5,
+   "fen": "r2qk2r/pp1n1ppp/2pb1n2/4p1B1/2BPP3/2P2R2/PP4PP/RN2Q1K1 b kq - 0 11",
+   "noteId": "vc-475QvJRimkI-21",
+   "san": "Bg5",
+   "idea": "Next finish development with Nb1-d2",
+   "kind": "plan",
+   "about": "board",
+   "computedBy": [
+    "boardPlanFacts"
+   ],
+   "ourLineSaid": false
+  },
+  {
+   "t": 555.5,
+   "fen": "r2qk2r/pp1n1ppp/2pb1n2/4p1B1/2BPP3/2P2R2/PP4PP/RN2Q1K1 b kq - 0 11",
+   "noteId": "vc-475QvJRimkI-21",
+   "san": "Bg5",
+   "idea": "Kh1 would unpin d4 against a later ...Qb6",
+   "kind": "move-purpose",
+   "about": "try",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 555.5,
+   "fen": "r2qk2r/pp1n1ppp/2pb1n2/4p1B1/2BPP3/2P2R2/PP4PP/RN2Q1K1 b kq - 0 11",
+   "noteId": "vc-475QvJRimkI-21",
+   "san": "Bg5",
+   "idea": "Race: White finishes development and attacks, Black hits first",
+   "kind": "plan",
+   "about": "board",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 629,
+   "fen": "r3k2r/ppqn1ppp/2pb1n2/4p1B1/2BPP3/2P2R2/PP4PP/RN2Q1K1 w kq - 1 12",
+   "noteId": "vc-475QvJRimkI-22",
+   "san": "Qc7",
+   "idea": "...Qc7 likely prepares queenside castling",
+   "kind": "move-purpose",
+   "about": "board",
+   "computedBy": [
+    "moveJob"
+   ],
+   "ourLineSaid": false
+  },
+  {
+   "t": 629,
+   "fen": "r3k2r/ppqn1ppp/2pb1n2/4p1B1/2BPP3/2P2R2/PP4PP/RN2Q1K1 w kq - 1 12",
+   "noteId": "vc-475QvJRimkI-23",
+   "san": "Nd2",
+   "idea": "Nd2 allows ...exd4 cxd4 ...Bxh2+ but the pawn is worth it",
+   "kind": "trade",
+   "about": "try",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 629,
+   "fen": "r3k2r/ppqn1ppp/2pb1n2/4p1B1/2BPP3/2P2R2/PP4PP/RN2Q1K1 w kq - 1 12",
+   "noteId": "vc-475QvJRimkI-23",
+   "san": "Nd2",
+   "idea": "...exd4 would hand White a strong centre",
+   "kind": "evaluation",
+   "about": "try",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 665.5,
+   "fen": "r3k2r/ppqn1ppp/2pb1n2/4p1B1/2BPP3/2P2R2/PP1N2PP/R3Q1K1 b kq - 2 12",
+   "noteId": "vc-475QvJRimkI-23",
+   "san": "Nd2",
+   "idea": "Nd2 is the obvious move here",
+   "kind": "decision-weight",
+   "about": "board",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 668.5,
+   "fen": "r3kr2/ppqn1ppp/2pb1n2/4p1B1/2BPP3/2P2R2/PP1N2PP/R3Q1K1 w q - 3 13",
+   "noteId": "vc-475QvJRimkI-24",
+   "san": "Rf8",
+   "idea": "...Rf8 defends f7",
+   "kind": "move-purpose",
+   "about": "board",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 668.5,
+   "fen": "r3kr2/ppqn1ppp/2pb1n2/4p1B1/2BPP3/2P2R2/PP1N2PP/R3Q1K1 w q - 3 13",
+   "noteId": "vc-475QvJRimkI-24",
+   "san": "Rf8",
+   "idea": "...Rf8 signals Black will castle queenside",
+   "kind": "plan",
+   "about": "board",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 668.5,
+   "fen": "r3kr2/ppqn1ppp/2pb1n2/4p1B1/2BPP3/2P2R2/PP1N2PP/R3Q1K1 w q - 3 13",
+   "noteId": "vc-475QvJRimkI-25",
+   "san": "Bd3",
+   "idea": "Cannot stop ...O-O-O, only prepare for it",
+   "kind": "plan",
+   "about": "board",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 719.5,
+   "fen": "r3kr2/ppqn1ppp/2pb1n2/4p1B1/3PP3/2PB1R2/PP1N2PP/R3Q1K1 b q - 4 13",
+   "noteId": "vc-475QvJRimkI-25",
+   "san": "Bd3",
+   "idea": "f7 no longer matters once Black castles long",
+   "kind": "plan-change",
+   "about": "board",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 719.5,
+   "fen": "r3kr2/ppqn1ppp/2pb1n2/4p1B1/3PP3/2PB1R2/PP1N2PP/R3Q1K1 b q - 4 13",
+   "noteId": "vc-475QvJRimkI-25",
+   "san": "Bd3",
+   "idea": "Bd3 keeps e4 protected so the centre holds",
+   "kind": "move-purpose",
+   "about": "board",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 719.5,
+   "fen": "r3kr2/ppqn1ppp/2pb1n2/4p1B1/3PP3/2PB1R2/PP1N2PP/R3Q1K1 b q - 4 13",
+   "noteId": "vc-475QvJRimkI-25",
+   "san": "Bd3",
+   "idea": "Bd3 frees c4 for the knight",
+   "kind": "piece-square",
+   "about": "board",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 719.5,
+   "fen": "r3kr2/ppqn1ppp/2pb1n2/4p1B1/3PP3/2PB1R2/PP1N2PP/R3Q1K1 b q - 4 13",
+   "noteId": "vc-475QvJRimkI-27",
+   "san": "Nc4",
+   "idea": "Knight on c4 hits the d6 bishop and e5",
+   "kind": "piece-square",
+   "about": "board",
+   "computedBy": [
+    "computeMoveFundamentals"
+   ],
+   "ourLineSaid": true
+  },
+  {
+   "t": 719.5,
+   "fen": "r3kr2/ppqn1ppp/2pb1n2/4p1B1/3PP3/2PB1R2/PP1N2PP/R3Q1K1 b q - 4 13",
+   "noteId": "vc-475QvJRimkI-27",
+   "san": "Nc4",
+   "idea": "Happy to take ...Bd6 for the bishop pair",
+   "kind": "trade",
+   "about": "try",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 719.5,
+   "fen": "r3kr2/ppqn1ppp/2pb1n2/4p1B1/3PP3/2PB1R2/PP1N2PP/R3Q1K1 b q - 4 13",
+   "noteId": "vc-475QvJRimkI-26",
+   "san": "O-O-O",
+   "idea": "Pawn storms are slow; three moves to arrive",
+   "kind": "plan",
+   "about": "board",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 799,
+   "fen": "2kr1r2/ppqn1ppp/2pb1n2/4p1B1/3PP3/2PB1R2/PP1N2PP/R3Q1K1 w - - 5 14",
+   "noteId": "vc-475QvJRimkI-27",
+   "san": "Nc4",
+   "idea": "Opposite castling can be played with pieces, not just pawns",
+   "kind": "plan",
+   "about": "board",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 804,
+   "fen": "2kr1r2/ppqn1ppp/2pb1n2/4p1B1/2NPP3/2PB1R2/PP4PP/R3Q1K1 b - - 6 14",
+   "noteId": "vc-475QvJRimkI-27",
+   "san": "Nc4",
+   "idea": "...exd4 ...Bxh2+ still allowed; centre compensates, bishop stuck on h2",
+   "kind": "trade",
+   "about": "try",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 855.5,
+   "fen": "2k1rr2/ppqn1ppp/2pb1n2/4p1B1/2NPP3/2PB1RQ1/PP4PP/R5K1 b - - 8 15",
+   "noteId": "vc-475QvJRimkI-29",
+   "san": "Qg3",
+   "idea": "Qg3 prevents ...exd4 because Nxd6+ wins the bishop",
+   "kind": "move-purpose",
+   "about": "board",
+   "computedBy": [
+    "detectLatentDanger"
+   ],
+   "ourLineSaid": true
+  },
+  {
+   "t": 855.5,
+   "fen": "2k1rr2/ppqn1ppp/2pb1n2/4p1B1/2NPP3/2PB1RQ1/PP4PP/R5K1 b - - 8 15",
+   "noteId": "vc-475QvJRimkI-29",
+   "san": "Qg3",
+   "idea": "Dynamic position: what was fine last move now is a threat",
+   "kind": "plan-change",
+   "about": "board",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 855.5,
+   "fen": "2k1rr2/ppqn1ppp/2pb1n2/4p1B1/2NPP3/2PB1RQ1/PP4PP/R5K1 b - - 8 15",
+   "noteId": "vc-475QvJRimkI-29",
+   "san": "Qg3",
+   "idea": "If ...Nh5, queen retreats to h3 eyeing d7",
+   "kind": "threat-answered",
+   "about": "try",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 855.5,
+   "fen": "2k1rr2/ppqn1ppp/2pb1n2/4p1B1/2NPP3/2PB1RQ1/PP4PP/R5K1 b - - 8 15",
+   "noteId": "vc-475QvJRimkI-29",
+   "san": "Qg3",
+   "idea": "White better but the Caro is very solid",
+   "kind": "evaluation",
+   "about": "board",
+   "computedBy": [
+    "evalReading"
+   ],
+   "ourLineSaid": true
+  },
+  {
+   "t": 855.5,
+   "fen": "2k1rr2/ppqn1ppp/2pb1n2/4p1B1/2NPP3/2PB1RQ1/PP4PP/R5K1 b - - 8 15",
+   "noteId": "vc-475QvJRimkI-30",
+   "san": "Ng8",
+   "idea": "The d6 bishop can be taken whenever wanted",
+   "kind": "trade",
+   "about": "try",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 957.5,
+   "fen": "2k1rrn1/ppqn1ppp/2pb4/4p1B1/2NPP3/2PB1RQ1/PP4PP/R5K1 w - - 9 16",
+   "noteId": "vc-475QvJRimkI-30",
+   "san": "Ng8",
+   "idea": "Bd3 is a defensive piece guarding e4",
+   "kind": "piece-square",
+   "about": "board",
+   "computedBy": [
+    "pictureLedger"
+   ],
+   "ourLineSaid": true
+  },
+  {
+   "t": 957.5,
+   "fen": "2k1rrn1/ppqn1ppp/2pb4/4p1B1/2NPP3/2PB1RQ1/PP4PP/R5K1 w - - 9 16",
+   "noteId": "vc-475QvJRimkI-30",
+   "san": "Ng8",
+   "idea": "Black wants ...f6 or ...f5",
+   "kind": "plan",
+   "about": "try",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 957.5,
+   "fen": "2k1rrn1/ppqn1ppp/2pb4/4p1B1/2NPP3/2PB1RQ1/PP4PP/R5K1 w - - 9 16",
+   "noteId": "vc-475QvJRimkI-31",
+   "san": "Be3",
+   "idea": "Raf1 is tempting but runs into ...f6",
+   "kind": "why-not-move",
+   "about": "try",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 1002,
+   "fen": "2k1rrn1/ppqn1ppp/2pb4/4p3/2NPP3/2PBBRQ1/PP4PP/R5K1 b - - 10 16",
+   "noteId": "vc-475QvJRimkI-31",
+   "san": "Be3",
+   "idea": "Be3 solidifies the centre",
+   "kind": "move-purpose",
+   "about": "board",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 1002,
+   "fen": "2k1rrn1/ppqn1ppp/2pb4/4p3/2NPP3/2PBBRQ1/PP4PP/R5K1 b - - 10 16",
+   "noteId": "vc-475QvJRimkI-31",
+   "san": "Be3",
+   "idea": "Bishop finished its job on g5, now defend",
+   "kind": "piece-square",
+   "about": "board",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 1002,
+   "fen": "2k1rrn1/ppqn1ppp/2pb4/4p3/2NPP3/2PBBRQ1/PP4PP/R5K1 b - - 10 16",
+   "noteId": "vc-475QvJRimkI-31",
+   "san": "Be3",
+   "idea": "After Be3 the g7 pawn hangs to the queen",
+   "kind": "threat-made",
+   "about": "board",
+   "computedBy": [
+    "computeMoveFundamentals"
+   ],
+   "ourLineSaid": false
+  },
+  {
+   "t": 1021,
+   "fen": "2k1rrn1/ppqn1p1p/2pb2p1/4p3/2NPP3/2PBBRQ1/PP4PP/R5K1 w - - 0 17",
+   "noteId": "vc-475QvJRimkI-32",
+   "san": "g6",
+   "idea": "...g6 is a lasting weakness to exploit",
+   "kind": "weakness",
+   "about": "board",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 1021,
+   "fen": "2k1rrn1/ppqn1p1p/2pb2p1/4p3/2NPP3/2PBBRQ1/PP4PP/R5K1 w - - 0 17",
+   "noteId": "vc-475QvJRimkI-32",
+   "san": "g6",
+   "idea": "...f5 is not a threat now",
+   "kind": "threat-answered",
+   "about": "board",
+   "computedBy": [
+    "breakNotReady"
+   ],
+   "ourLineSaid": true
+  },
+  {
+   "t": 1021,
+   "fen": "2k1rrn1/ppqn1p1p/2pb2p1/4p3/2NPP3/2PBBRQ1/PP4PP/R5K1 w - - 0 17",
+   "noteId": "vc-475QvJRimkI-32",
+   "san": "g6",
+   "idea": "Taking the d6 bishop may be urgent before it retreats",
+   "kind": "trade",
+   "about": "try",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 1021,
+   "fen": "2k1rrn1/ppqn1p1p/2pb2p1/4p3/2NPP3/2PBBRQ1/PP4PP/R5K1 w - - 0 17",
+   "noteId": "vc-475QvJRimkI-32",
+   "san": "g6",
+   "idea": "Plan: Raf1, provoke ...f6, take bishop, reroute",
+   "kind": "plan",
+   "about": "try",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 1021,
+   "fen": "2k1rrn1/ppqn1p1p/2pb2p1/4p3/2NPP3/2PBBRQ1/PP4PP/R5K1 w - - 0 17",
+   "noteId": "vc-475QvJRimkI-32",
+   "san": "g6",
+   "idea": "a4 queenside pawn push to grab space",
+   "kind": "plan",
+   "about": "try",
+   "computedBy": [
+    "knownAttack"
+   ],
+   "ourLineSaid": true
+  },
+  {
+   "t": 1071.5,
+   "fen": "2k1rrn1/ppqn1p1p/2pb2p1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 b - - 1 17",
+   "noteId": "vc-475QvJRimkI-33",
+   "san": "Raf1",
+   "idea": "Raf1 doubles the rooks on the f-file",
+   "kind": "move-purpose",
+   "about": "board",
+   "computedBy": [
+    "computeMoveFundamentals",
+    "pressureOf"
+   ],
+   "ourLineSaid": true
+  },
+  {
+   "t": 1074,
+   "fen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
+   "noteId": "vc-475QvJRimkI-34",
+   "san": "f6",
+   "idea": "Qh3 hits h7 and x-rays the d7 knight",
+   "kind": "move-purpose",
+   "about": "try",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 1074,
+   "fen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
+   "noteId": "vc-475QvJRimkI-34",
+   "san": "f6",
+   "idea": "Pinning pressure on Nd7 strains e5 and f6",
+   "kind": "plan",
+   "about": "try",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 1074,
+   "fen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
+   "noteId": "vc-475QvJRimkI-34",
+   "san": "f6",
+   "idea": "...f6 was provoked to restrict the g8 knight",
+   "kind": "piece-square",
+   "about": "board",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 1074,
+   "fen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
+   "noteId": "vc-475QvJRimkI-34",
+   "san": "f6",
+   "idea": "Qh3 first was possible, maybe better",
+   "kind": "why-not-move",
+   "about": "try",
+   "computedBy": [],
+   "ourLineSaid": false
+  }
+ ],
+ "summary": {
+  "ideas": 82,
+  "computed": 23,
+  "said": 18,
+  "missingByKind": {
+   "plan": 12,
+   "why-not-move": 9,
+   "move-purpose": 8,
+   "trade": 6,
+   "piece-square": 5,
+   "opening-name": 4,
+   "threat-answered": 3,
+   "evaluation": 3,
+   "tactic-found": 2,
+   "weakness": 2,
+   "plan-change": 2,
+   "pawn-break": 1,
+   "tactic-missed": 1,
+   "decision-weight": 1
+  }
+ }
+}

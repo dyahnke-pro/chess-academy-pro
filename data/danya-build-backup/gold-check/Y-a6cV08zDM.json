@@ -1,0 +1,84 @@
+{
+ "video": "Y-a6cV08zDM",
+ "missed": [
+  {
+   "t": 562.5,
+   "fen": "r1b2k1r/pp1pq1p1/2p2bB1/5Qp1/2n5/2PpB3/PP3PPP/RN2K2R w KQ - 4 15",
+   "idea": "White cannot pin Black's queen with Bc5 because the e3 bishop is itself pinned to the king by Qe7",
+   "kind": "threat-answered",
+   "about": "try",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 1407,
+   "fen": "r1bqk1nr/ppppbppp/2n5/8/2BpP3/2P2N2/PP3PPP/RNBQK2R w KQkq - 1 6",
+   "idea": "With the bishop on e7 the queen cannot reach e7 to defend f7 and c5, so dxc3 Qd5 has no answer",
+   "kind": "why-not-move",
+   "about": "try",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 1822,
+   "fen": "r4k1r/pp4p1/2p2bQ1/3pqbp1/8/2P1B2P/PP3PP1/RN3RK1 w - - 1 21",
+   "idea": "Bc5+ check does not help White; Black simply plays Kg8",
+   "kind": "why-not-move",
+   "about": "try",
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 686,
+   "fen": "r1b2k1r/pp2q1p1/2p2bn1/3p2p1/8/2PpB3/PP3PPP/RN1Q1RK1 w - - 0 18",
+   "idea": "Tactically sharp opponents often crack first; keep composure and outlast them in calculation",
+   "kind": "other",
+   "about": "board",
+   "computedBy": [],
+   "ourLineSaid": false
+  }
+ ],
+ "wrong": [
+  {
+   "index": 23,
+   "why": "False on the board per Stockfish d18: after Bxf7+ Kf8, Qd5 (+0.65) is about as good as Qa4 (+0.70) and Qb5 (+0.72). He stated it live but later moved the blame: he calls Ng5 the real mistake (1562-1568) and says Qd5 'would have been' OK apart from c6 fears. Keep it only as his in-game view, tagged as refuted."
+  },
+  {
+   "index": 26,
+   "why": "False on the board: Qf5 keeps the f7 bishop guarded and Black's knight on a5 is now guarded by Qd8 (c7 vacated). He breaks off this conclusion in the same sentence when he spots the queen move. The true point (c6 attacks the queen and opens d8-a5 to guard the knight) is already idea 25."
+  },
+  {
+   "index": 33,
+   "why": "He does mention d6, but per Stockfish d18 ...d6 is +2.12 for White after Qf5 (Nf6 -0.14 is best). As a board claim 'd6 also works' is false; at most keep it tagged as his unverified suggestion."
+  },
+  {
+   "index": 118,
+   "why": "He says it, but per Stockfish d18 Bb3 in the Nf6 position is -2.26, worse than the game's Ng5 (-1.41); the engine's best is e5 (-0.10), which is his own idea 123. As a board claim 'better was Bb3' is false."
+  }
+ ],
+ "kindFix": [
+  {
+   "index": 12,
+   "kind": "why-not-move"
+  },
+  {
+   "index": 104,
+   "kind": "why-not-move"
+  },
+  {
+   "index": 136,
+   "kind": "threat-answered"
+  },
+  {
+   "index": 125,
+   "kind": "why-not-move"
+  }
+ ],
+ "matchFix": [],
+ "agreement": {
+  "theirIdeas": 147,
+  "confirmed": 143,
+  "missed": 4,
+  "wrong": 4
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "video": "2Mys0GRUgM4",
+ "added": [
+  {
+   "t": 238.5,
+   "fen": "r2q1rk1/p2b1pbp/2np1np1/1p2p3/2P1P3/2N1BP2/PP1Q2PP/2KR1BNR w - - 0 11",
+   "idea": "General bias: players over-value moves that create threats; resist it",
+   "kind": "habit",
+   "about": "general",
+   "recap": false
+  },
+  {
+   "t": 441.5,
+   "fen": "2rq1rk1/2Qb1p1p/2n2bp1/pN2p3/2P1P3/P4P2/1P4PP/2KR1BNR b - - 1 16",
+   "idea": "Right after winning material is when most players go wrong",
+   "kind": "practical",
+   "about": "general",
+   "recap": false
+  },
+  {
+   "t": 441.5,
+   "fen": "2rq1rk1/2Qb1p1p/2n2bp1/pN2p3/2P1P3/P4P2/1P4PP/2KR1BNR b - - 1 16",
+   "idea": "Consolidation took about four precise moves; then convert the extra piece",
+   "kind": "plan",
+   "about": "board",
+   "recap": true
+  },
+  {
+   "t": 1108,
+   "fen": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+   "idea": "Early e5 is objectively bad but scores well if Black misses the refutation",
+   "kind": "practical",
+   "about": "general",
+   "recap": false
+  },
+  {
+   "t": 1108,
+   "fen": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+   "idea": "He used to play this King's Indian line himself as Black",
+   "kind": "other-game",
+   "about": "general",
+   "recap": false
+  }
+ ],
+ "dropped_reason_counts": {
+  "general advice": 2,
+  "another game": 1,
+  "recap": 1,
+  "chatter": 1
+ }
+}

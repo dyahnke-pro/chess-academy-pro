@@ -1,0 +1,76 @@
+{
+ "video": "26ZXZEiudhA",
+ "added": [
+  {
+   "t": 84,
+   "fen": "r1b1kb1r/ppp1pppp/2nq1n2/8/3P4/2N2N1P/PPP2PP1/R1BQKB1R b KQkq - 0 6",
+   "idea": "h3 is unglamorous but irritating to face: it kills the opponent's main idea",
+   "kind": "practical",
+   "about": "board",
+   "recap": false
+  },
+  {
+   "t": 426,
+   "fen": "r2rb1k1/2p1n1pp/pp2R3/5p2/P2P1qN1/1PnB1NPP/2P2P2/R2Q2K1 b - - 0 24",
+   "idea": "Don't panic at a surprising defence; ask what it costs the opponent",
+   "kind": "habit",
+   "about": "general",
+   "recap": false
+  },
+  {
+   "t": 426,
+   "fen": "r2rb1k1/2p1n1pp/pp2R3/5p2/P2P1qN1/1PnB1NPP/2P2P2/R2Q2K1 b - - 0 24",
+   "idea": "Once winning, look for the line that wins the most material",
+   "kind": "habit",
+   "about": "general",
+   "recap": false
+  },
+  {
+   "t": 426,
+   "fen": "r2rb1k1/2p1n1pp/pp2R3/5p2/P2P1qN1/1PnB1NPP/2P2P2/R2Q2K1 b - - 0 24",
+   "idea": "Good moves follow consistent logic; none should look mysterious",
+   "kind": "principle",
+   "about": "general",
+   "recap": false
+  },
+  {
+   "t": 540.5,
+   "fen": "rnbqkbnr/ppp1pppp/8/3P4/8/8/PPPP1PPP/RNBQKBNR b KQkq - 0 2",
+   "idea": "Low on the clock: simplify choices and play fast",
+   "kind": "practical",
+   "about": "general",
+   "recap": false
+  },
+  {
+   "t": 544,
+   "fen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
+   "idea": "The ...Qd6 Scandinavian now even has a dedicated book",
+   "kind": "history",
+   "about": "general",
+   "recap": false
+  },
+  {
+   "t": 544,
+   "fen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
+   "idea": "Recap: develop, stop Black's ideas with h3 and a4, secure d4 with c3",
+   "kind": "plan",
+   "about": "board",
+   "recap": true
+  },
+  {
+   "t": 544,
+   "fen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
+   "idea": "Recap: then just improve the pieces, Re1 x-ray, knights to central squares",
+   "kind": "plan",
+   "about": "board",
+   "recap": true
+  }
+ ],
+ "dropped_reason_counts": {
+  "general advice": 3,
+  "clock talk": 1,
+  "opening history": 1,
+  "recap": 2,
+  "chatter": 1
+ }
+}

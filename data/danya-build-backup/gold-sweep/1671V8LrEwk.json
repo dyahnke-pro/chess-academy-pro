@@ -1,0 +1,91 @@
+{
+ "video": "1671V8LrEwk",
+ "added": [
+  {
+   "t": 28,
+   "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+   "idea": "At this level, stick to traditional, solid openings",
+   "kind": "practical",
+   "about": "general",
+   "recap": false
+  },
+  {
+   "t": 88,
+   "fen": "r1bqk2r/pppp1ppp/2n2n2/8/1bBPP3/5N2/PP1B1PPP/RN1QK2R b KQkq - 2 7",
+   "idea": "The Bxd2+ main line arose in his US Championship game vs Sevian",
+   "kind": "other-game",
+   "about": "general",
+   "recap": false
+  },
+  {
+   "t": 145,
+   "fen": "r1bqk2r/pppp1ppp/2n5/8/1bBPn3/2N2N2/PP1B1PPP/R2QK2R b KQkq - 1 8",
+   "idea": "Nxe4 here is little known even among Italian players",
+   "kind": "history",
+   "about": "general",
+   "recap": false
+  },
+  {
+   "t": 475,
+   "fen": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
+   "idea": "Before relaxing, check: what can go wrong, is everything protected?",
+   "kind": "habit",
+   "about": "general",
+   "recap": false
+  },
+  {
+   "t": 475,
+   "fen": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
+   "idea": "In endgames, choose the luft pawn deliberately rather than automatic h6",
+   "kind": "endgame-technique",
+   "about": "general",
+   "recap": false
+  },
+  {
+   "t": 475,
+   "fen": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
+   "idea": "Recommends Hellsten's Mastering Endgame Strategy as an advanced study book",
+   "kind": "practical",
+   "about": "general",
+   "recap": false
+  },
+  {
+   "t": 475,
+   "fen": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
+   "idea": "Rosentalis gave back the b7 pawn to keep his positional trumps",
+   "kind": "other-game",
+   "about": "general",
+   "recap": false
+  },
+  {
+   "t": 475,
+   "fen": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
+   "idea": "Rosentalis example: g5 gives winning chances, not a forced win; should be a draw",
+   "kind": "other-game",
+   "about": "general",
+   "recap": false
+  },
+  {
+   "t": 1101,
+   "fen": "r1bqk2r/pppp1ppp/2n2n2/8/1bBPP3/5N2/PP1B1PPP/RN1QK2R b KQkq - 2 7",
+   "idea": "Endgame lesson: find moves that do two jobs at once",
+   "kind": "principle",
+   "about": "general",
+   "recap": true
+  },
+  {
+   "t": 1133,
+   "fen": "r1bqk2r/pppp1ppp/2n2n2/8/1bBPP3/5N2/PP1B1PPP/RN1QK2R b KQkq - 2 7",
+   "idea": "Giving up a second pawn ended the game quickly",
+   "kind": "evaluation",
+   "about": "board",
+   "recap": true
+  }
+ ],
+ "dropped_reason_counts": {
+  "another game": 3,
+  "general advice": 4,
+  "opening history": 2,
+  "recap": 2
+ }
+}
