@@ -187,7 +187,7 @@ def main():
                     eany = evaluate([n for n in notes if n['r']['video'] in vs], lambda n: set(n['kept'][door]), 'hisAny')
                     print(f"  door {door:5s} {name:8s} P={e['P']:.3f} (any-register {eany['P']:.3f}) R={e['R']:.3f} said/computed lines={e['lines']}")
         # held out: leave-one-game-out, and the 5/2 split
-        for scheme in ('loo', 'split'):
+        for scheme in (() if '--score-only' in sys.argv else ('loo', 'split')):
             for v in vids:
                 train = [x for x in vids if x != v] if scheme == 'loo' else [x for x in vids if x not in HELD] if v in HELD else None
                 if train is None:

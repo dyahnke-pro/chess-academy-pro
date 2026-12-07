@@ -117,6 +117,29 @@ duplicates, voice, generality), tagger (scripts/danya-table/, DeepSeek offline, 
 4. Train the composer and Learn's decider on the table; measure on held-out videos.
 5. Only then replay a game for David. Then main, when David says.
 
+## Composer re-measured on all 7 gold games (danya-build-composer2, 2026-12-07)
+Tools: `scripts/danya-gold/gold-moves.py` (ties each gold idea to its game move; 864 of
+920 have a board in the game), `src/services/composerGold.measure.test.ts` (walks every
+move of the 7 games as a lesson does, one memory a game; LIVE = lesson writer + lesson
+composer, REVIEW = Review writer + the 'review' composer surface; reads from
+`scripts/bench/danya-reads.mjs`, depth 14), `scripts/danya-gold/judge-claims.py`
+(offline deepseek-reasoner: which facts state the SAME CLAIM as each idea; hand check
+of 30 matches: ~25 right, so "computed" is inflated by ~15%), `fit-composer.py`.
+- Computed: LIVE 402/643 = 62.5% (judge), REVIEW 84/221 = 38%.
+- Before: LIVE old door P .09 R .55; shipped selector (old facts) P .20 R .38 (held-out
+  2: P .15 R .39). REVIEW door P .07 R .77.
+- After refit on today's facts (k3/2), real composer, held out: LIVE leave-one-game-out
+  P .26 R .32; 5-train/2-held-out P .23 R .35. REVIEW (own table, flag REVIEW_SELECT
+  still 'order'): LOO P .13 R .33; 5/2 P .09 R .36.
+- Why it stops there: a per-fact score over (computer, idea, about-the-move, mover,
+  new) tops out near P .3 held out at any k (python sweep; stake/weight ranks and
+  line-length/played-move features add 1–2 points). Recall is lost at the selector
+  (252 of 402 computed live ideas held as not-his-idea), 200 of those in tryLines:
+  ~39 try lines a move, each his at 1–2% whatever its claim kind or engine rank, except
+  lines about the move actually played (15%). Noise said: evalWords grades, and the
+  move-job family (moveJob / boardTeacher / fundamentals / moveAspects) saying one
+  claim several ways. Review has too few labels (84) to fit.
+
 ## Known open issues
 - `oneRenderer` gate counts templates in statusBand / wrongTryRefutation /
   CoachGameReview (pre-existing). Pre-existing failing tests: moveThoughtFacts ×2,
