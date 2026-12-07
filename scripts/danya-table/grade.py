@@ -58,6 +58,7 @@ def ctx(moves, i, w=1):
 
 
 SIDE = {'v': 'unknown'}
+JUDGE_MODEL = os.environ.get('DANYA_JUDGE_MODEL')  # None = the tagger's model; deepseek-reasoner reads boards better
 
 
 def head(moves, i):
@@ -76,7 +77,7 @@ def judge_precision(i, moves, tags, gold, by):
     gids = [gi for j in range(i - W, i + W + 1) for gi in by.get(j, [])]
     g_txt = '\n'.join(f"G{gi}: ({gold[gi]['kind']}) {gold[gi]['idea']}" for gi in gids) or '(none)'
     c_txt = '\n'.join(f"C{k}: ({x['kind']}) {x['text']}" for k, x in enumerate(ideas))
-    out = common.chat(JUDGE_P, head(moves, i) + f"GOLD:\n{g_txt}\n\nTAGGER:\n{c_txt}", max_tokens=3000)
+    out = common.chat(JUDGE_P, head(moves, i) + f"GOLD:\n{g_txt}\n\nTAGGER:\n{c_txt}", max_tokens=16000 if JUDGE_MODEL else 3000, model=JUDGE_MODEL)
     res = []
     for v in out.get('verdicts', []):
         try:
@@ -97,7 +98,7 @@ def judge_recall(i, moves, tags, gold, by):
     cands = [(j, k, x) for j in range(i - W, i + W + 1) if 0 <= j < len(tags) for k, x in enumerate(tags[j]['ideas'])]
     c_txt = '\n'.join(f"C{n}: ({x['kind']}) {x['text']}" for n, (j, k, x) in enumerate(cands)) or '(none)'
     g_txt = '\n'.join(f"G{gi}: ({gold[gi]['kind']}) {gold[gi]['idea']}" for gi in gids)
-    out = common.chat(JUDGE_R, head(moves, i) + f"GOLD:\n{g_txt}\n\nTAGGER:\n{c_txt}", max_tokens=3000)
+    out = common.chat(JUDGE_R, head(moves, i) + f"GOLD:\n{g_txt}\n\nTAGGER:\n{c_txt}", max_tokens=16000 if JUDGE_MODEL else 3000, model=JUDGE_MODEL)
     res = {}
     for v in out.get('verdicts', []):
         try:
