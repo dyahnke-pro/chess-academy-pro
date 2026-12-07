@@ -14,7 +14,7 @@
 //   COMPOSER_GOLD=/tmp/c2 [COMPOSER_GOLD_TABLES=<dir of select-<reg>-<video>.json>] \
 //   COMPOSER_GOLD_TAG=<name> npx vitest run src/services/composerGold.measure.test.ts
 import { it } from 'vitest';
-import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { Chess } from 'chess.js';
 import { linesOf, moverCost, type EngineRead } from '../test/replayGame';
 import { newLessonVoice, BRIEFING_LINE_PLIES } from './reviewMoveBriefing';
@@ -134,7 +134,11 @@ it.runIf(RUN)('the composer on his gold games, both registers', { timeout: 6 * 3
   const moves = loadMoves().filter((m) => onlyVideos.length === 0 || onlyVideos.includes(m.video)).slice(0, Number(process.env.COMPOSER_GOLD_LIMIT ?? 1e9));
   const doors: Door[] = (process.env.COMPOSER_GOLD_DOORS ?? 'order,danya').split(',') as Door[];
   const regs: Register[] = (process.env.COMPOSER_GOLD_REGS ?? 'live,review').split(',') as Register[];
-  const rows: string[] = [];
+  // WRITTEN ROW BY ROW, RESUMABLE: a killed worker (the shared machine runs
+  // out of memory) loses one move, never the run; a rerun walks the moves
+  // already written only to rebuild each game's memory.
+  const outFile = `${DIR}/out/facts-${process.env.COMPOSER_GOLD_TAG ?? 'run'}.jsonl`;
+  const done = new Set<string>(existsSync(outFile) ? readFileSync(outFile, 'utf8').split('\n').filter(Boolean).map((l) => { try { return (JSON.parse(l) as { key: string }).key; } catch { return ''; } }) : []);
   // one say-once memory per (game, register, door): the lesson walks the game
   const memories = new Map<string, ReturnType<typeof newLessonVoice> | ThoughtMemory>();
   const started = Date.now();
@@ -195,12 +199,11 @@ it.runIf(RUN)('the composer on his gold games, both registers', { timeout: 6 * 3
       }
       row[reg] = { facts: (facts ?? []).map((f) => ({ id: f.id, computer: f.computer, idea: f.idea, step: f.step, source: f.source, group: f.group, squares: f.squares, text: f.text, alsoText: f.alsoText ?? '', kind: f.kind, seat: f.seat, weight: f.weight, stake: stakeValue(f.stakes) ?? null, try: tryMeta(f.id, fenBefore, fenAfterMove, playedUci), tryEye: f.tryEye ?? null })), kept };
     }
-    rows.push(JSON.stringify(row));
+    if (!done.has(m.key)) appendFileSync(outFile, JSON.stringify(row) + '\n');
     if (n % 25 === 0) writeFileSync(`${DIR}/out/progress-${process.env.COMPOSER_GOLD_TAG ?? 'run'}.log`, `${n}/${moves.length} ${Math.round((Date.now() - started) / 1000)}s\n`);
   }
   setComposerSelectForTests(null);
   setReviewSelectForTests(null);
   setDanyaSelectTableForTests(null, 'lesson');
   setDanyaSelectTableForTests(null, 'review');
-  writeFileSync(`${DIR}/out/facts-${process.env.COMPOSER_GOLD_TAG ?? 'run'}.jsonl`, rows.join('\n') + '\n');
 });
