@@ -855,6 +855,7 @@ function passerHow(chess: Chess, passer: string, color: Color): { distance: stri
       const clearTo = (r0: number): boolean => { for (let r = r0 + step; r !== rank; r += step) if (chess.get(`${passer[0]}${r}` as Square)) return false; return true; };
       for (let r = rank - step; r >= 1 && r <= 8; r -= step) { const p = chess.get(`${passer[0]}${r}` as Square); if (p) { if (own(`${passer[0]}${r}`) && p.type === 'r') return ''; break; } }
       const asMe = withMover(chess.fen(), color);
+      if (!asMe) return '';
       const b = new Chess(asMe);
       const cands = b.moves({ verbose: true }).filter((m) => m.piece === 'r' && !m.captured && m.to[0] === passer[0] && (color === 'w' ? Number(m.to[1]) < rank : Number(m.to[1]) > rank) && clearTo(Number(m.to[1])));
       if (cands.length === 0) return '';
