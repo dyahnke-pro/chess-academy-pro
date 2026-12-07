@@ -3412,6 +3412,11 @@ export function renderWhyNot(d: WhyNotData): string {
     case 'king-runs':
       first = `${d.name} only chases the king: ${r.reply} steps it to ${r.to}`;
       break;
+    case 'grab-trapped':
+      first = r.reply
+        ? rotateStem([`${d.name} grabs the ${r.took}, but after ${r.reply} ${own} ${r.piece} on ${r.square} is trapped`, `${d.name} wins a ${r.took}, then ${r.reply} leaves ${own} ${r.piece} on ${r.square} with no way out`], d.stem)
+        : `${d.name} grabs the ${r.took}, but ${own} ${r.piece} on ${r.square} has no way out`;
+      break;
     case 'hole':
       first = rotateStem([
         `${d.name} gives up the ${r.square} square for good: no pawn of ${d.mine ? 'yours' : 'theirs'} can cover it again, and ${opp} ${r.by.piece} on ${r.by.square} can get there`,
