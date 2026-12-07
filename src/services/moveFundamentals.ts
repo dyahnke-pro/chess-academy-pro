@@ -1064,7 +1064,10 @@ export function computeMoveFundamentals(
         };
         const homeRank = enemy === 'w' ? '1' : '8';
         for (const em of bA.moves({ verbose: true })) {
-          if ((em.piece !== 'n' && em.piece !== 'b') || em.captured || em.from[1] !== homeRank) continue;
+          // a minor still at home, or a knight jumping to a central square (his
+          // "…Nd7 before …Nf6 so White cannot play Ne5")
+          const central = 'cdef'.includes(em.to[0]) && '3456'.includes(em.to[1]);
+          if ((em.piece !== 'n' && em.piece !== 'b') || em.captured || (em.from[1] !== homeRank && !(em.piece === 'n' && central))) continue;
           if (!hit(em.to)) continue;
           if (!bB.moves({ verbose: true }).some((x) => x.from === em.from && x.to === em.to)) continue;
           if (landLoses(bB, em) !== false || landLoses(bA, em) !== true) continue;
