@@ -75,3 +75,44 @@ export function developWhenAhead(fen: string): DevelopWhenAhead[] {
   }
   return out;
 }
+
+/** THE MINOR GUARDED ONLY BY THE QUEEN (his "a queen guarding a minor piece
+ *  invites tactics"): a knight or bishop attacked by the other side whose one
+ *  defender is its own queen. */
+export interface QueenGuardsMinor { side: Color; minor: Square; queen: Square; attackers: Square[] }
+
+export function queenGuardsMinor(fen: string): QueenGuardsMinor[] {
+  let c: Chess;
+  try { c = new Chess(fen); } catch { return []; }
+  const out: QueenGuardsMinor[] = [];
+  for (const x of c.board().flat()) {
+    if (!x || (x.type !== 'n' && x.type !== 'b')) continue;
+    const them: Color = x.color === 'w' ? 'b' : 'w';
+    const attackers = c.attackers(x.square, them);
+    if (attackers.length === 0) continue;
+    const defenders = c.attackers(x.square, x.color);
+    if (defenders.length !== 1 || c.get(defenders[0])?.type !== 'q') continue;
+    out.push({ side: x.color, minor: x.square, queen: defenders[0], attackers });
+  }
+  return out;
+}
+
+/** TWO BISHOPS AGAINST TWO KNIGHTS ON AN OPEN BOARD (his "on an open board two
+ *  knights usually suffer against two bishops"): one side has both bishops and
+ *  no knight, the other both knights and no bishop, and the centre is open —
+ *  at most two pawns on the d- and e-files. */
+export interface BishopsVsKnights { bishops: Color; centrePawns: number }
+
+export function bishopsVsKnights(fen: string): BishopsVsKnights | null {
+  let c: Chess;
+  try { c = new Chess(fen); } catch { return null; }
+  const cells = c.board().flat();
+  const count = (side: Color, t: string): number => cells.filter((x) => x && x.color === side && x.type === t).length;
+  const centrePawns = cells.filter((x) => x && x.type === 'p' && (x.square[0] === 'd' || x.square[0] === 'e')).length;
+  if (centrePawns > 2) return null;
+  for (const side of ['w', 'b'] as const) {
+    const them: Color = side === 'w' ? 'b' : 'w';
+    if (count(side, 'b') === 2 && count(side, 'n') === 0 && count(them, 'n') === 2 && count(them, 'b') === 0) return { bishops: side, centrePawns };
+  }
+  return null;
+}

@@ -4189,3 +4189,23 @@ export function renderDevelopWhenAhead(v: { mine: boolean; lead: number; home: r
     ? `You are ${up} up, but your ${at} have not moved: finish developing before anything else — an extra piece only counts once it plays.`
     : `They are ${up} up, but their ${at} are still at home: the extra material only counts once they develop, and that gives you time.`;
 }
+
+/** THE MINOR GUARDED ONLY BY THE QUEEN (`principleTriggers.queenGuardsMinor`).
+ *  `mine`: the student's minor. */
+export function renderQueenGuardsMinor(v: { mine: boolean; minor: string; minorPiece: string; queen: string; attackers: readonly string[] }): string {
+  const own = v.mine ? 'Your' : 'Their';
+  const name = SQ_PIECE[v.minorPiece] ?? 'piece';
+  return rotateStem([
+    `${own} ${name} on ${v.minor} is attacked and guarded only by the queen on ${v.queen}. A queen guarding a minor piece invites tactics: hit the queen, or the ${name}, and one of the jobs fails.`,
+    `The ${name} on ${v.minor} leans on the queen on ${v.queen} alone — a loose arrangement that tactics feed on.`,
+  ], stemKeyOf(`${v.minor}|${v.queen}`));
+}
+
+/** TWO BISHOPS AGAINST TWO KNIGHTS ON AN OPEN BOARD (`principleTriggers.bishopsVsKnights`).
+ *  `mine`: the bishops are the student's. */
+export function renderBishopsVsKnights(v: { mine: boolean; centrePawns: number }): string {
+  const open = v.centrePawns === 0 ? 'no pawns left on the d- and e-files' : `only ${countWord(v.centrePawns)} pawn${v.centrePawns === 1 ? '' : 's'} left in the centre`;
+  return v.mine
+    ? `Your two bishops against their two knights, with ${open}: on an open board the knights usually suffer — open it further and use the long diagonals.`
+    : `Their two bishops against your two knights, with ${open}: on an open board the knights usually suffer — keep it closed and find your knights fixed squares.`;
+}

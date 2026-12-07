@@ -217,8 +217,8 @@ import { goodForBad } from './goodForBad';
 import { simplifyAhead } from './simplifyAhead';
 import { noMateYet } from './noMateYet';
 import { uncontestedBishop } from './uncontestedBishop';
-import { kingQueenLine, developWhenAhead } from './principleTriggers';
-import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad, renderSimplifyAhead, renderNoMateYet, renderQueenCornered, renderUncontestedBishop, renderKingQueenLine, renderDevelopWhenAhead } from './teachingSentence';
+import { kingQueenLine, developWhenAhead, queenGuardsMinor, bishopsVsKnights } from './principleTriggers';
+import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad, renderSimplifyAhead, renderNoMateYet, renderQueenCornered, renderUncontestedBishop, renderKingQueenLine, renderDevelopWhenAhead, renderQueenGuardsMinor, renderBishopsVsKnights } from './teachingSentence';
 import { blockade, blockadeLine } from './blockade';
 import { tradeOfferAt, tradeOfferLine } from './tradeOffer';
 import { fileTradeAt, fileTradeLine } from './fileTrade';
@@ -3397,6 +3397,18 @@ export const BOARD_COMPUTERS = {
         const board = new Chess(fen);
         const key = `develop-when-ahead:${dw.side}`;
         out.push(fact({ key, claims: [key], text: renderDevelopWhenAhead({ mine, lead: dw.lead, home: dw.home, homeTypes: dw.home.map((h) => board.get(h)?.type ?? 'n') }), proof: NO_PROOF.description, squares: dw.home, stakes: null,
+          seat: mine ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen }));
+      }
+      for (const qm of queenGuardsMinor(fen)) {
+        const mine = qm.side === student;
+        const key = `queen-guards-minor:${qm.minor}`;
+        out.push(fact({ key, claims: [key], text: renderQueenGuardsMinor({ mine, minor: qm.minor, minorPiece: new Chess(fen).get(qm.minor)?.type ?? 'n', queen: qm.queen, attackers: qm.attackers }), proof: NO_PROOF.description, squares: [qm.minor, qm.queen, ...qm.attackers], stakes: null,
+          seat: mine ? 'opponent' : 'student', namesStudentMove: false, thread: LOCAL_THREAD, fen }));
+      }
+      const bk = bishopsVsKnights(fen);
+      if (bk) {
+        const mine = bk.bishops === student;
+        out.push(fact({ key: `bishops-vs-knights:${bk.bishops}`, claims: [`bishops-vs-knights:${bk.bishops}`], text: renderBishopsVsKnights({ mine, centrePawns: bk.centrePawns }), proof: NO_PROOF.description, squares: [], stakes: null,
           seat: mine ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen }));
       }
       // NO MATE YET (his "no immediate mate exists for White").
