@@ -237,15 +237,27 @@ His ideas computed 28%, said 20%. Picking by fact type tops out ~1 line in 4 bei
 - The grader pins each gold idea to the moment on screen at its time (it used exact-time
   then first-occurrence of the board, which sent review ideas to the live moment).
 
+## No video counts as done until (David 2026-12-07: "All runs should meet the gold standard")
+1. tagged, 2. checked by the Haiku checker, 3. every flag read by the lead and merged,
+4. its boards checked against the SCREEN by the piece reader (the gold standard: 99.6%
+of squares). The board check is a script on David's Mac (frames at each idea's time →
+`piece-reader.py` → the real board, analysis lines and other-game boards flagged as on
+gold), never an agent reading images: an agent misreads pieces and costs the limit.
+Why it is required: in 67 of the first 100 videos over a quarter of his words sit on the
+last board the tracker saw (-Y5bZoD6TM0: 30 minutes of a second game on game 1's move 34).
+Also from that video: the colour is unknown more than 10 minutes past a game's end
+(`common.SIDE_AFTER_END_S`), so the tagger decides it from what he says.
+
 ## In flight (2026-12-07 evening)
-- The 100-video Haiku run: 100 bank files (`r100src`), 3,619 chunks, 174 jobs. Every
-  finished video goes through the checker and the lead's check before it counts.
+- The Haiku run, CAPPED AT 40 VIDEOS (David 2026-12-07: "get some computers made before
+  data runs out"): `jobs50.json` holds the 40 (`jobs100.json` the full list for later).
+  Every finished video goes through the checker and the lead's check before it counts.
 - One agent builds the missing computers (`danya-build-computers`); one fixes the
   decider/composer noise and the try-line usefulness (`danya-build-composer3`).
 - Usage: all agents stop by ~9:15–9:30 PM CT (David's weekly limit, resets tomorrow).
 
 ## Next
-1. When the 100 videos are tagged and checked: STOP Haiku (David: "I don't want to get
+1. When the 40 videos are tagged and checked: STOP Haiku (David: "I don't want to get
    too far ahead of our skis"). Agents move to building the missing computers.
 2. The needsRewrite paraphrase pass.
 3. Frame check of recovered games (identity/colour flags: -Y5bZoD6TM0 after t~690,
