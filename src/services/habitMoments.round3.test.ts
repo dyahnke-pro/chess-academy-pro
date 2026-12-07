@@ -5,7 +5,7 @@
 import { describe, it, expect, beforeAll } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { Chess, type Square } from 'chess.js';
-import { habitMoments, type HabitMoment } from './habitMoments';
+import { habitMoments, STUDY_SHELF, type HabitMoment } from './habitMoments';
 import { renderHabitMoment } from './teachingSentence';
 import { __setLocalDbForTests, mastersMovesSync } from './masterPlayLookup';
 import { legalSeeGainFor } from './positionReadingService';
@@ -162,5 +162,46 @@ describe('habitMoments round 3 — a centre piece a pawn can still chase is no o
     const lines = (cp: number, ucis: string[]): AnalysisLine[] => ucis.map((u, k) => ({ rank: k + 1, evaluation: cp - k * 30, mate: null, moves: [u] }) as AnalysisLine);
     const ms = habitMoments({ fenBefore: fen, san: 'Nce5', history: [], student: 'w', before: lines(60, ['c4e5', 'd4c5', 'c1g5']), after: lines(60, ['c6e5', 'd7c7', 'f8e7']) });
     expect(ms.map((m) => m.kind)).not.toContain('centre-piece');
+  });
+});
+
+describe('habitMoments — where to study it (1671#85)', () => {
+  it('two pawns up against isolated a3 and c3: the library chapter on the isolani in the ending', () => {
+    const m = find('1671V8LrEwk:31', 'study-pointer');
+    expect(m).toMatchObject({ theme: 'isolated-pawns', squares: ['a3', 'c3'] });
+    expect(renderHabitMoment(m!, 'b6', 'k')).toMatch(/Nimzowitsch's My System teaches it in "The isolani as an end game weakness"/);
+    expect(kinds('1671V8LrEwk:31', 'w')).not.toContain('study-pointer');
+  });
+  it('every shelf heading is a page of the app\'s library', () => {
+    for (const s of Object.values(STUDY_SHELF)) {
+      const book = JSON.parse(readFileSync(`src/data/library/${s.book}.json`, 'utf8')) as { bookTitle: string; pages: Array<{ heading?: string }> };
+      expect(book.bookTitle).toBe(s.title);
+      expect(book.pages.some((p) => p.heading === s.heading), s.heading).toBe(true);
+    }
+  });
+});
+
+describe('habitMoments — how findable their best reply is (the model of real players, every reply read)', () => {
+  it('after …O-O, Nh4 is a natural move at club level: the model-true answer to "beyond 1400 players"', () => {
+    const f = fx['lLkqjBOGgek:21'] as Fx & { every?: Array<{ uci: string; cp: number }> };
+    const m = habitMoments({ fenBefore: f.fenBefore, san: f.san, history: f.history, student: 'b', before: lines(f.before), after: lines(f.after), every: f.every ?? null })
+      .find((x) => x.kind === 'reply-findable');
+    expect(m).toMatchObject({ best: 'Nh4', band: 'natural' });
+    expect(kinds('lLkqjBOGgek:21')).not.toContain('reply-findable'); // no every-reply read, no claim
+  });
+});
+
+describe('habitMoments — what club players play here, and how it scores (shipped club data)', () => {
+  it('after 1.e4, …e5 is the club players\' most common answer', () => {
+    expect(find('Y-a6cV08zDM:1', 'club-practice')).toMatchObject({ band: 'most-played', pct: 36 });
+  });
+  it('5.e5 against the King\'s Indian: most played, scores like the rest, the engine a little behind', () => {
+    expect(find('clubSamisch', 'club-practice', 'w')).toMatchObject({ band: 'dubious-scores', best: 'Bg5', score: 52 });
+  });
+  it('the Greek gift scores 80% for club players here', () => {
+    expect(find('clubGreek', 'club-practice', 'w')).toMatchObject({ band: 'scores-well', motif: 'greek-gift', score: 80 });
+  });
+  it('a board the club data does not hold says nothing', () => {
+    expect(kinds('lLkqjBOGgek:43')).not.toContain('club-practice');
   });
 });

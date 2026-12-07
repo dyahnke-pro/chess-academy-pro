@@ -1297,7 +1297,7 @@ export interface BoardContexts {
    *  the centre opened, the king walking out, the assets to convert, the won
    *  ending's order, the move that wins most. `history`: the moves before it
    *  from the start (empty when unknown); `before`/`after`: the engine reads. */
-  habitMoments: { words: MoveWords; student: Color; history: readonly string[]; before: readonly AnalysisLine[]; after: readonly AnalysisLine[] };
+  habitMoments: { words: MoveWords; student: Color; history: readonly string[]; before: readonly AnalysisLine[]; after: readonly AnalysisLine[]; every?: ReadonlyArray<{ uci: string; cp: number }> | null };
   /** WHAT THE MOVE IS FOR (`purposeIdeas`): the room it clears for the next
    *  move in a line, where the piece heads, the x-ray it lines up, the pin it
    *  steps out of, the queen brought out, the pressure it adds, two threats at
@@ -7262,12 +7262,12 @@ export const BOARD_COMPUTERS = {
   habitMoments: {
     // HIS RULES OF THUMB, TRIGGERED (Danya gold 2026-12-06): computed by
     // `habitMoments` off the board, the game so far and the engine's reads.
-    read: ({ words: w, student, history, before, after }, fact) => safe(() => {
+    read: ({ words: w, student, history, before, after, every }, fact) => safe(() => {
       const out: CoachFact[] = [];
       const fenAfter = boardAfter(w.fenBefore, w.san);
       if (!fenAfter) return out;
       const key = `${w.fenBefore}|${w.san}`;
-      for (const m of habitMoments({ fenBefore: w.fenBefore, san: w.san, history, student, before, after })) {
+      for (const m of habitMoments({ fenBefore: w.fenBefore, san: w.san, history, student, before, after, every: every ?? null })) {
         const text = renderHabitMoment(m, w.san.replace(/[!?]+$/, ''), key);
         const squares = m.kind === 'ahead-check' ? m.loose.map((u) => u.square) : m.kind === 'fork-scan' ? m.forks.flatMap((f) => [f.square, ...f.targets.map((t) => t.square)])
           : m.kind === 'threat-bias' ? [m.hit.square] : m.kind === 'centre-locked' ? [m.white, m.black] : m.kind === 'second-move' ? [m.to] : m.kind === 'chain-defence' ? [m.pawn, m.target]

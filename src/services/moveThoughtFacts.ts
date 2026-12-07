@@ -1253,7 +1253,7 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
       // HIS RULES OF THUMB, TRIGGERED (`habitMoments`, Danya gold): material
       // just won, the grab, a threat over-valued, the centre locked or opened,
       // a piece moved twice, the assets and the won ending's order.
-      push(readBoardAll('habitMoments', { words, student, history: i.history, before: i.reads.before, after: i.reads.after }), 'teachingMove');
+      push(readBoardAll('habitMoments', { words, student, history: i.history, before: i.reads.before, after: i.reads.after, every: i.reads.everyAfter?.replies ?? null }), 'teachingMove');
     }
   }
   // PIECE SQUARES, PAWN WEAKNESSES AND THE KING (`squareReads`, Danya gold):
