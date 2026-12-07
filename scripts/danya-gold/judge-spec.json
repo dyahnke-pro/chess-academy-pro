@@ -1,0 +1,15 @@
+{
+ "seats": { "26ZXZEiudhA": "w", "2Mys0GRUgM4": "w", "6si_sctYAS0": "w" },
+ "ideas": [
+  { "v": "6si_sctYAS0", "k": 63, "tasks": ["6si_sctYAS0:18"], "expect": ["development is costing them|slow development is costing them"] },
+  { "v": "6si_sctYAS0", "k": 65, "tasks": ["6si_sctYAS0:Kf7"], "expect": ["no time to finish developing"] },
+  { "v": "6si_sctYAS0", "k": 68, "tasks": ["6si_sctYAS0:Ng5"], "expect": ["queenside is still undeveloped"] },
+  { "v": "26ZXZEiudhA", "k": 49, "tasks": ["26ZXZEiudhA:18"], "expect": ["position is getting more passive"] },
+  { "v": "6si_sctYAS0", "k": 19, "tasks": ["6si_sctYAS0:9"], "fixture": "danyaSquares", "expect": ["chain is safe"] },
+  { "v": "2Mys0GRUgM4", "k": 32, "tasks": ["2Mys0GRUgM4:12"], "expect": ["nothing isolated, doubled or backward"] },
+  { "v": "2Mys0GRUgM4", "k": 48, "tasks": ["2Mys0GRUgM4:16"], "expect": ["king on c1 is safe", "can't use your king"] },
+  { "v": "6si_sctYAS0", "k": 59, "tasks": ["6si_sctYAS0:18"], "expect": ["threatens Rxe6\\+.*not just material"] },
+  { "v": "6si_sctYAS0", "k": 29, "tasks": ["6si_sctYAS0:5"], "expect": ["queenside is under fire"] },
+  { "v": "26ZXZEiudhA", "k": 57, "exclude": "refuted by the engine on its board: after Rxe6 nothing attacks the queen on f4, and the engine's best reply …fxg4 wins a piece for Black (-2.2), so Black does not have to give the queen" }
+ ]
+}
