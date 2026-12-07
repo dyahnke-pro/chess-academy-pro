@@ -4,14 +4,16 @@
 "classes": [
 "attacking"
 ],
-"ply": 11
+"ply": 11,
+"side": "w"
 },
 "r1bqk1nr/pppp1ppp/2n5/2b1p3/1PB1P3/5N2/P1PP1PPP/RNBQK2R b KQkq -": {
 "name": "Italian Game: Evans Gambit",
 "classes": [
 "attacking"
 ],
-"ply": 7
+"ply": 7,
+"side": "w"
 },
 "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R b KQkq -": {
 "name": "Italian Game: Classical Variation",
@@ -19,63 +21,72 @@
 "positional",
 "solid"
 ],
-"ply": 7
+"ply": 7,
+"side": "w"
 },
 "r1bqkb1r/pp1ppppp/2n2n2/8/3NP3/8/PPP2PPP/RNBQKB1R w KQkq -": {
 "name": "Sicilian Defense: Open",
 "classes": [
 "dynamic"
 ],
-"ply": 8
+"ply": 8,
+"side": "b"
 },
 "r1bqkb1r/pppp1ppp/2n2n2/1B2p3/4P3/2N2N2/PPPP1PPP/R1BQK2R b KQkq -": {
 "name": "Four Knights Game: Spanish Variation",
 "classes": [
 "solid"
 ],
-"ply": 7
+"ply": 7,
+"side": "w"
 },
 "r1bqkb1r/pppp1ppp/2n2n2/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq -": {
 "name": "Ruy Lopez: Berlin Defense",
 "classes": [
 "positional"
 ],
-"ply": 6
+"ply": 6,
+"side": "w"
 },
 "r1bqkb1r/pppp1ppp/2n2n2/4N3/4P3/8/PPPP1PPP/RNBQKB1R w KQkq -": {
 "name": "Petrov's Defense: Stafford Gambit",
 "classes": [
 "attacking"
 ],
-"ply": 6
+"ply": 6,
+"side": "b"
 },
 "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq -": {
 "name": "Italian Game: Two Knights Defense",
 "classes": [
 "attacking"
 ],
-"ply": 6
+"ply": 6,
+"side": "b"
 },
 "r1bqkb1r/pppp1ppp/2n2n2/4p3/3PP3/2N2N2/PPP2PPP/R1BQKB1R b KQkq -": {
 "name": "Four Knights Game: Scotch Variation",
 "classes": [
 "attacking"
 ],
-"ply": 7
+"ply": 7,
+"side": "w"
 },
 "r1bqkb1r/pppp1ppp/2n2n2/4p3/4P3/2N2NP1/PPPP1P1P/R1BQKB1R b KQkq -": {
 "name": "Four Knights Game: Glek System",
 "classes": [
 "positional"
 ],
-"ply": 7
+"ply": 7,
+"side": "w"
 },
 "r1bqkbnr/1p1p1ppp/p1n1p3/8/2B1P3/2N2N2/PP3PPP/R1BQK2R w KQkq -": {
 "name": "Sicilian Defense: Smith-Morra Gambit Accepted, Paulsen Formation",
 "classes": [
 "positional"
 ],
-"ply": 12
+"ply": 12,
+"side": "b"
 },
 "r1bqkbnr/1ppp1ppp/p1n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq -": {
 "name": "Ruy Lopez: Morphy Defense",
@@ -83,42 +94,48 @@
 "positional",
 "dynamic"
 ],
-"ply": 6
+"ply": 6,
+"side": "w"
 },
 "r1bqkbnr/pp1p1ppp/2n5/4p3/3NP3/8/PPP2PPP/RNBQKB1R w KQkq -": {
 "name": "Sicilian Defense: Löwenthal Variation",
 "classes": [
 "attacking"
 ],
-"ply": 8
+"ply": 8,
+"side": "b"
 },
 "r1bqkbnr/pp1ppp1p/2n3p1/8/2PNP3/8/PP3PPP/RNBQKB1R b KQkq -": {
 "name": "Sicilian Defense: Accelerated Dragon, Maróczy Bind",
 "classes": [
 "solid"
 ],
-"ply": 9
+"ply": 9,
+"side": "b"
 },
 "r1bqkbnr/pp1ppp1p/2n3p1/8/3NP3/2N5/PPP2PPP/R1BQKB1R b KQkq -": {
 "name": "Sicilian Defense: Accelerated Dragon, Modern Variation",
 "classes": [
 "attacking"
 ],
-"ply": 9
+"ply": 9,
+"side": "b"
 },
 "r1bqkbnr/pp1ppppp/2n5/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq -": {
 "name": "Sicilian Defense: Nyezhmetdinov-Rossolimo Attack",
 "classes": [
 "positional"
 ],
-"ply": 5
+"ply": 5,
+"side": "w"
 },
 "r1bqkbnr/pp3ppp/2npp3/8/2B1P3/2N2N2/PP3PPP/R1BQK2R w KQkq -": {
 "name": "Sicilian Defense: Smith-Morra Gambit Accepted, Scheveningen Formation",
 "classes": [
 "attacking"
 ],
-"ply": 12
+"ply": 12,
+"side": "w"
 },
 "r1bqkbnr/pppp1ppp/2n5/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq -": {
 "name": "Scotch Game",
@@ -126,28 +143,32 @@
 "dynamic",
 "attacking"
 ],
-"ply": 5
+"ply": 5,
+"side": "w"
 },
 "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2P2N2/PP1P1PPP/RNBQKB1R b KQkq -": {
 "name": "Ponziani Opening",
 "classes": [
 "attacking"
 ],
-"ply": 5
+"ply": 5,
+"side": "w"
 },
 "r1bqkbnr/pppp2pp/2n5/1B2pp2/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq -": {
 "name": "Ruy Lopez: Schliemann Defense",
 "classes": [
 "attacking"
 ],
-"ply": 6
+"ply": 6,
+"side": "b"
 },
 "rn1qkbnr/pp2pppp/2p5/3pPb2/3P3P/8/PPP2PP1/RNBQKBNR b KQkq -": {
 "name": "Caro-Kann Defense: Advance Variation, Tal Variation",
 "classes": [
 "attacking"
 ],
-"ply": 7
+"ply": 7,
+"side": "w"
 },
 "rn1qkbnr/pp2pppp/2p5/3pPb2/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq -": {
 "name": "Caro-Kann Defense: Advance Variation, Short Variation",
@@ -155,35 +176,40 @@
 "solid",
 "positional"
 ],
-"ply": 7
+"ply": 7,
+"side": "b"
 },
 "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq -": {
 "name": "Scandinavian Defense: Gubinsky-Melts Defense",
 "classes": [
 "solid"
 ],
-"ply": 6
+"ply": 6,
+"side": "b"
 },
 "rnbqk1nr/ppp2ppp/4p3/3p4/1b1PP3/2N5/PPP2PPP/R1BQKBNR w KQkq -": {
 "name": "French Defense: Winawer Variation",
 "classes": [
 "attacking"
 ],
-"ply": 6
+"ply": 6,
+"side": "w"
 },
 "rnbqk1nr/ppppppbp/6p1/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq -": {
 "name": "Modern Defense",
 "classes": [
 "attacking"
 ],
-"ply": 4
+"ply": 4,
+"side": "w"
 },
 "rnbqk2r/pppp1ppp/4pn2/8/1bPP4/2N5/PP2PPPP/R1BQKBNR w KQkq -": {
 "name": "Nimzo-Indian Defense",
 "classes": [
 "positional"
 ],
-"ply": 6
+"ply": 6,
+"side": "b"
 },
 "rnbqk2r/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq -": {
 "name": "King's Indian Defense: Normal Variation",
@@ -191,7 +217,8 @@
 "attacking",
 "dynamic"
 ],
-"ply": 7
+"ply": 7,
+"side": "b"
 },
 "rnbqkb1r/1p2pppp/p2p1n2/6B1/3NP3/2N5/PPP2PPP/R2QKB1R b KQkq -": {
 "name": "Sicilian Defense: Najdorf Variation",
@@ -199,21 +226,24 @@
 "attacking",
 "dynamic"
 ],
-"ply": 11
+"ply": 11,
+"side": "b"
 },
 "rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N1B3/PPP2PPP/R2QKB1R b KQkq -": {
 "name": "Sicilian Defense: Najdorf Variation, English Attack",
 "classes": [
 "attacking"
 ],
-"ply": 11
+"ply": 11,
+"side": "w"
 },
 "rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N3P1/PPP2P1P/R1BQKB1R b KQkq -": {
 "name": "Sicilian Defense: Najdorf Variation, Zagreb Variation",
 "classes": [
 "dynamic"
 ],
-"ply": 11
+"ply": 11,
+"side": "b"
 },
 "rnbqkb1r/pp1ppppp/5n2/2p5/2PP4/8/PP2PPPP/RNBQKBNR w KQkq -": {
 "name": "Benoni Defense",
@@ -221,28 +251,32 @@
 "positional",
 "dynamic"
 ],
-"ply": 4
+"ply": 4,
+"side": "b"
 },
 "rnbqkb1r/pp2pp1p/3p1np1/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq -": {
 "name": "Sicilian Defense: Dragon Variation",
 "classes": [
 "attacking"
 ],
-"ply": 10
+"ply": 10,
+"side": "b"
 },
 "rnbqkb1r/pp2pppp/2p2n2/8/2pP4/2N2N2/PP2PPPP/R1BQKB1R w KQkq -": {
 "name": "Slav Defense: Two Knights Attack",
 "classes": [
 "solid"
 ],
-"ply": 8
+"ply": 8,
+"side": "b"
 },
 "rnbqkb1r/pp3ppp/2p1pn2/3p4/2PP4/2N2N2/PP2PPPP/R1BQKB1R w KQkq -": {
 "name": "Semi-Slav Defense",
 "classes": [
 "dynamic"
 ],
-"ply": 8
+"ply": 8,
+"side": "b"
 },
 "rnbqkb1r/ppp1pp1p/5np1/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq -": {
 "name": "Grünfeld Defense",
@@ -250,7 +284,8 @@
 "dynamic",
 "positional"
 ],
-"ply": 6
+"ply": 6,
+"side": null
 },
 "rnbqkb1r/ppp1pppp/3p1n2/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq -": {
 "name": "Old Indian Defense",
@@ -258,21 +293,24 @@
 "solid",
 "positional"
 ],
-"ply": 4
+"ply": 4,
+"side": "b"
 },
 "rnbqkb1r/ppp1pppp/5n2/3P4/8/8/PPPP1PPP/RNBQKBNR w KQkq -": {
 "name": "Scandinavian Defense: Modern Variation",
 "classes": [
 "solid"
 ],
-"ply": 4
+"ply": 4,
+"side": "b"
 },
 "rnbqkb1r/ppp2ppp/3p1n2/4N3/4P3/8/PPPP1PPP/RNBQKB1R w KQkq -": {
 "name": "Petrov's Defense",
 "classes": [
 "solid"
 ],
-"ply": 6
+"ply": 6,
+"side": "b"
 },
 "rnbqkb1r/ppp2ppp/4pn2/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq -": {
 "name": "French Defense: Classical Variation",
@@ -280,14 +318,16 @@
 "solid",
 "positional"
 ],
-"ply": 6
+"ply": 6,
+"side": "b"
 },
 "rnbqkb1r/pppp1ppp/4pn2/6B1/3P4/8/PPP1PPPP/RN1QKBNR w KQkq -": {
 "name": "Trompowsky Attack: Classical Defense",
 "classes": [
 "attacking"
 ],
-"ply": 4
+"ply": 4,
+"side": "w"
 },
 "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/5N2/PP2PPPP/RNBQKB1R b KQkq -": {
 "name": "Indian Defense: Anti-Nimzo-Indian",
@@ -295,63 +335,72 @@
 "positional",
 "solid"
 ],
-"ply": 5
+"ply": 5,
+"side": null
 },
 "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/6P1/PP2PP1P/RNBQKBNR b KQkq -": {
 "name": "Catalan Opening",
 "classes": [
 "positional"
 ],
-"ply": 5
+"ply": 5,
+"side": null
 },
 "rnbqkb1r/pppp1ppp/5n2/4p3/2B1P3/2N5/PPPP1PPP/R1BQK1NR b KQkq -": {
 "name": "Vienna Game: Stanley Variation",
 "classes": [
 "positional"
 ],
-"ply": 5
+"ply": 5,
+"side": "w"
 },
 "rnbqkb1r/pppp1ppp/5n2/4p3/4PP2/2N5/PPPP2PP/R1BQKBNR b KQkq -": {
 "name": "Vienna Game: Vienna Gambit",
 "classes": [
 "attacking"
 ],
-"ply": 5
+"ply": 5,
+"side": "w"
 },
 "rnbqkb1r/pppppp1p/5np1/8/2PP4/5N2/PP2PPPP/RNBQKB1R b KQkq -": {
 "name": "King's Indian Defense: Normal Variation, King's Knight Variation",
 "classes": [
 "dynamic"
 ],
-"ply": 5
+"ply": 5,
+"side": "b"
 },
 "rnbqkb1r/pppppp1p/5np1/8/8/5NP1/PPPPPP1P/RNBQKB1R w KQkq -": {
 "name": "King's Indian Attack: Symmetrical Defense",
 "classes": [
 "positional"
 ],
-"ply": 4
+"ply": 4,
+"side": "w"
 },
 "rnbqkb1r/pppppppp/5n2/8/2P5/2N5/PP1PPPPP/R1BQKBNR b KQkq -": {
 "name": "English Opening: Anglo-Indian Defense, Queen's Knight Variation",
 "classes": [
 "positional"
 ],
-"ply": 3
+"ply": 3,
+"side": "w"
 },
 "rnbqkb1r/pppppppp/5n2/8/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq -": {
 "name": "Indian Defense: Accelerated London System",
 "classes": [
 "solid"
 ],
-"ply": 3
+"ply": 3,
+"side": "w"
 },
 "rnbqkb1r/pppppppp/5n2/8/3P4/5N2/PPP1PPPP/RNBQKB1R b KQkq -": {
 "name": "Indian Defense: Knights Variation",
 "classes": [
 "solid"
 ],
-"ply": 3
+"ply": 3,
+"side": "w"
 },
 "rnbqkb1r/pppppppp/8/3nP3/8/8/PPPP1PPP/RNBQKBNR w KQkq -": {
 "name": "Alekhine Defense: Normal Variation",
@@ -359,7 +408,8 @@
 "dynamic",
 "positional"
 ],
-"ply": 4
+"ply": 4,
+"side": "b"
 },
 "rnbqkbnr/pp1p1ppp/4p3/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq -": {
 "name": "Sicilian Defense: French Variation",
@@ -367,14 +417,16 @@
 "dynamic",
 "positional"
 ],
-"ply": 4
+"ply": 4,
+"side": "b"
 },
 "rnbqkbnr/pp1ppppp/2p5/8/2P1P3/8/PP1P1PPP/RNBQKBNR b KQkq -": {
 "name": "Caro-Kann Defense: Accelerated Panov Attack",
 "classes": [
 "dynamic"
 ],
-"ply": 3
+"ply": 3,
+"side": "w"
 },
 "rnbqkbnr/pp1ppppp/8/2p5/4P3/2P5/PP1P1PPP/RNBQKBNR b KQkq -": {
 "name": "Sicilian Defense: Alapin Variation",
@@ -382,7 +434,8 @@
 "positional",
 "solid"
 ],
-"ply": 3
+"ply": 3,
+"side": "b"
 },
 "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq -": {
 "name": "Caro-Kann Defense",
@@ -390,35 +443,40 @@
 "solid",
 "positional"
 ],
-"ply": 5
+"ply": 5,
+"side": "b"
 },
 "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/5P2/PPP3PP/RNBQKBNR b KQkq -": {
 "name": "Caro-Kann Defense: Fantasy Variation",
 "classes": [
 "attacking"
 ],
-"ply": 5
+"ply": 5,
+"side": "w"
 },
 "rnbqkbnr/pp2pppp/2p5/3p4/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq -": {
 "name": "Caro-Kann Defense: Two Knights Attack",
 "classes": [
 "solid"
 ],
-"ply": 5
+"ply": 5,
+"side": "b"
 },
 "rnbqkbnr/pp2pppp/3p4/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq -": {
 "name": "Sicilian Defense: Moscow Variation",
 "classes": [
 "positional"
 ],
-"ply": 5
+"ply": 5,
+"side": "w"
 },
 "rnbqkbnr/pp2pppp/8/2ppP3/3P4/8/PPP2PPP/RNBQKBNR w KQkq -": {
 "name": "Caro-Kann Defense: Advance Variation, Botvinnik-Carls Defense",
 "classes": [
 "solid"
 ],
-"ply": 6
+"ply": 6,
+"side": "b"
 },
 "rnbqkbnr/ppp1pppp/3p4/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq -": {
 "name": "Pirc Defense",
@@ -426,21 +484,24 @@
 "attacking",
 "dynamic"
 ],
-"ply": 3
+"ply": 3,
+"side": "w"
 },
 "rnbqkbnr/ppp1pppp/8/3p4/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq -": {
 "name": "Queen's Pawn Game: Accelerated London System",
 "classes": [
 "attacking"
 ],
-"ply": 3
+"ply": 3,
+"side": "b"
 },
 "rnbqkbnr/ppp1pppp/8/3p4/3P4/2N5/PPP1PPPP/R1BQKBNR b KQkq -": {
 "name": "Queen's Pawn Game: Chigorin Variation",
 "classes": [
 "attacking"
 ],
-"ply": 3
+"ply": 3,
+"side": "w"
 },
 "rnbqkbnr/ppp1pppp/8/3p4/3P4/5N2/PPP1PPPP/RNBQKB1R b KQkq -": {
 "name": "Queen's Pawn Game: Zukertort Variation",
@@ -448,49 +509,56 @@
 "positional",
 "solid"
 ],
-"ply": 3
+"ply": 3,
+"side": null
 },
 "rnbqkbnr/ppp1pppp/8/3p4/8/5NP1/PPPPPP1P/RNBQKB1R b KQkq -": {
 "name": "King's Indian Attack",
 "classes": [
 "attacking"
 ],
-"ply": 3
+"ply": 3,
+"side": "w"
 },
 "rnbqkbnr/ppp1pppp/8/8/2pP4/8/PP2PPPP/RNBQKBNR w KQkq -": {
 "name": "Queen's Gambit Accepted",
 "classes": [
 "dynamic"
 ],
-"ply": 4
+"ply": 4,
+"side": "b"
 },
 "rnbqkbnr/ppp1pppp/8/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq -": {
 "name": "Scandinavian Defense: Valencian Variation",
 "classes": [
 "solid"
 ],
-"ply": 6
+"ply": 6,
+"side": "b"
 },
 "rnbqkbnr/ppp2ppp/3p4/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq -": {
 "name": "Philidor Defense",
 "classes": [
 "attacking"
 ],
-"ply": 5
+"ply": 5,
+"side": "w"
 },
 "rnbqkbnr/ppp2ppp/3p4/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq -": {
 "name": "Philidor Defense",
 "classes": [
 "solid"
 ],
-"ply": 5
+"ply": 5,
+"side": "b"
 },
 "rnbqkbnr/ppp2ppp/4p3/3P4/3P4/8/PPP2PPP/RNBQKBNR b KQkq -": {
 "name": "French Defense: Exchange Variation",
 "classes": [
 "solid"
 ],
-"ply": 5
+"ply": 5,
+"side": "w"
 },
 "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq -": {
 "name": "Queen's Gambit Declined",
@@ -498,63 +566,72 @@
 "positional",
 "solid"
 ],
-"ply": 4
+"ply": 4,
+"side": "b"
 },
 "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/8/PPPN1PPP/R1BQKBNR b KQkq -": {
 "name": "French Defense: Tarrasch Variation",
 "classes": [
 "positional"
 ],
-"ply": 5
+"ply": 5,
+"side": "w"
 },
 "rnbqkbnr/ppp2ppp/4p3/8/3Pp3/2N5/PPP2PPP/R1BQKBNR w KQkq -": {
 "name": "French Defense: Rubinstein Variation",
 "classes": [
 "solid"
 ],
-"ply": 6
+"ply": 6,
+"side": "b"
 },
 "rnbqkbnr/ppp2ppp/8/3pp3/2PP4/8/PP2PPPP/RNBQKBNR w KQkq -": {
 "name": "Queen's Gambit Declined: Albin Countergambit",
 "classes": [
 "attacking"
 ],
-"ply": 4
+"ply": 4,
+"side": "b"
 },
 "rnbqkbnr/ppp2ppp/8/3pp3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq -": {
 "name": "Elephant Gambit",
 "classes": [
 "solid"
 ],
-"ply": 4
+"ply": 4,
+"side": "w"
 },
 "rnbqkbnr/pppp1ppp/8/4p3/2P5/2N5/PP1PPPPP/R1BQKBNR b KQkq -": {
 "name": "English Opening: King's English Variation, Reversed Sicilian",
 "classes": [
 "positional"
 ],
-"ply": 3
+"ply": 3,
+"side": "w"
 },
 "rnbqkbnr/pppp1ppp/8/4p3/3PP3/8/PPP2PPP/RNBQKBNR b KQkq -": {
 "name": "Center Game",
 "classes": [
 "attacking"
 ],
-"ply": 3
+"ply": 3,
+"side": null
 },
 "rnbqkbnr/pppp1ppp/8/4p3/4PP2/8/PPPP2PP/RNBQKBNR b KQkq -": {
 "name": "King's Gambit",
 "classes": [
 "attacking"
 ],
-"ply": 3
+"ply": 3,
+"side": "w"
 },
 "rnbqkbnr/pppp2pp/8/4pp2/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq -": {
 "name": "Latvian Gambit",
 "classes": [
 "solid"
 ],
-"ply": 4
+"ply": 4,
+"side": "w"
 },
 "rnbqkbnr/ppppp1pp/8/5p2/3P4/6P1/PPP1PP1P/RNBQKBNR b KQkq -": {
 "name": "Dutch Defense: Fianchetto Attack",
@@ -562,13 +639,15 @@
 "attacking",
 "dynamic"
 ],
-"ply": 3
+"ply": 3,
+"side": "b"
 },
 "rnbqkbnr/ppppp1pp/8/5p2/3PP3/8/PPP2PPP/RNBQKBNR b KQkq -": {
 "name": "Dutch Defense: Staunton Gambit",
 "classes": [
 "attacking"
 ],
-"ply": 3
+"ply": 3,
+"side": "w"
 }
 }

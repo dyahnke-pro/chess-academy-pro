@@ -37,14 +37,14 @@ export type HabitMoment =
   | { kind: 'fork-scan'; seat: 'student'; grab: string; forks: Array<{ knight: string; square: string; targets: Unit[] }> }
   | { kind: 'threat-bias'; seat: 'student'; threatSan: string; hit: Unit; quietSan: string; gapCp: number }
   | { kind: 'centre-locked'; mine: boolean; white: string; black: string; early: boolean }
-  | { kind: 'second-move'; mine: boolean; piece: PieceSymbol; to: string; home: number }
+  | { kind: 'second-move'; mine: boolean; piece: PieceSymbol; to: string; home: number; closed: boolean }
   | { kind: 'chain-defence'; mine: boolean; pawn: string; lever: string; target: string }
   | { kind: 'open-centre'; mine: boolean; king: string }
   | { kind: 'king-walk'; mine: boolean; king: string }
   | { kind: 'assets'; material: string; passers: string[]; bishopPair: boolean; kingHome: string | null }
   | { kind: 'won-ending'; wing: 'queenside' | 'kingside' | null; passers: string[] }
   | { kind: 'win-most'; seat: 'student'; best: string; next: string; gapCp: number }
-  | { kind: 'ahead-trade'; seat: 'student'; lead: number }
+  | { kind: 'ahead-trade'; seat: 'student'; lead: number; coming: boolean }
   | { kind: 'defender-back'; mine: boolean; piece: PieceSymbol; to: string; covers: string[] }
   | { kind: 'see-the-mate'; seat: 'student'; moves: number }
   | { kind: 'book-standing'; mine: boolean; band: 'main' | 'respected' | 'rare'; pct: number; games: number; total: number }
@@ -71,7 +71,7 @@ export type HabitMoment =
   | { kind: 'save-or-play'; seat: 'student'; pawn: string; best: string; gapCp: number }
   | { kind: 'cash-in'; seat: 'student'; lead: number; plies: number }
   | { kind: 'castle-side'; seat: 'student'; wing: 'kingside' | 'queenside'; gap: string; healthy: boolean }
-  | { kind: 'opening-character'; name: string; classes: OpeningClass[] }
+  | { kind: 'opening-character'; name: string; classes: OpeningClass[]; mine: boolean | null; against: boolean }
   | { kind: 'out-of-book'; mine: boolean; total: number; games: number };
 
 export type HabitJob = { job: 'blocks-check' } | { job: 'develops'; piece: PieceSymbol } | { job: 'threatens'; unit: Unit } | { job: 'defends'; unit: Unit } | { job: 'wins'; unit: Unit };
@@ -240,7 +240,7 @@ function closedCentre(c: Chess, locked: number): boolean {
 
 // ───────────── round 3 helpers ─────────────
 const key4 = (fen: string): string => fen.split(' ').slice(0, 4).join(' ');
-const CHARACTER = OPENING_CHARACTER as Record<string, { name: string; classes: OpeningClass[]; ply: number }>;
+const CHARACTER = OPENING_CHARACTER as Record<string, { name: string; classes: OpeningClass[]; ply: number; side?: 'w' | 'b' | null }>;
 /** The board after `moves` from the start, or null. */
 function boardAfter(moves: readonly string[]): Chess | null {
   const c = new Chess();
@@ -358,7 +358,8 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
   const lockedBefore = lockedPawnPairs(before).filter((p) => CENTRE_FILES.has(p.white[0]));
   const lockedAfter = lockedPawnPairs(after).filter((p) => CENTRE_FILES.has(p.white[0]));
   if (mv.piece === 'p' && !closedCentre(before, lockedBefore.length) && closedCentre(after, lockedAfter.length)) {
-    out.push({ kind: 'centre-locked', mine, white: lockedAfter[0].white, black: lockedAfter[0].black, early: Number(i.fenBefore.split(' ')[5] ?? 99) <= 5 });
+    const made = lockedAfter.find((p) => p.white === mv.to || p.black === mv.to) ?? lockedAfter[0];
+    out.push({ kind: 'centre-locked', mine, white: made.white, black: made.black, early: Number(i.fenBefore.split(' ')[5] ?? 99) <= 5 });
   }
 
   // THE SECOND MOVE OF A PIECE, AND THE CENTRE CLOSED. Opening; a minor that
@@ -368,7 +369,7 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
   if (fullmove <= 12 && (mv.piece === 'n' || mv.piece === 'b') && !mv.captured && !HOME[`${mover}${mv.piece}`].includes(mv.from)
     && legalSeeGainFor(i.fenBefore, mv.from as Square, other(mover)) <= 0 && lockedBefore.length > 0 && cost != null && cost <= SOUND_CP) {
     const home = minorsHome(after, mover);
-    if (home > 0) out.push({ kind: 'second-move', mine, piece: mv.piece, to: mv.to, home });
+    if (home > 0) out.push({ kind: 'second-move', mine, piece: mv.piece, to: mv.to, home, closed: closedCentre(before, lockedBefore.length) });
   }
 
   // A CHAIN IS WORTH ITS DEFENCE. A pawn move guards an own pawn in the other
@@ -427,7 +428,8 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
 
   // A WON ENDING — CHART THE ORDER. No queens, the student winning.
   const queensOff = !after.board().flat().some((p) => p && p.type === 'q');
-  if (queensOff && studentAfter != null && studentAfter >= WINNING_CP) {
+  const pieceMaterial = (s: Color): number => after.board().flat().reduce((n, p) => n + (p && p.color === s && p.type !== 'p' && p.type !== 'k' ? MATERIAL_VALUE[p.type] : 0), 0);
+  if (queensOff && studentAfter != null && studentAfter >= WINNING_CP && pieceMaterial('w') <= 16 && pieceMaterial('b') <= 16) {
     const pawns = (s: Color, wing: 'q' | 'k'): number => after.board().flat().filter((p) => p && p.type === 'p' && p.color === s && (wing === 'q' ? p.square[0] <= 'd' : p.square[0] >= 'e')).length;
     const wing = pawns(i.student, 'q') > pawns(other(i.student), 'q') ? 'queenside' : pawns(i.student, 'k') > pawns(other(i.student), 'k') ? 'kingside' : null;
     out.push({ kind: 'won-ending', wing, passers: passersOf(fenAfter, i.student) });
@@ -446,8 +448,9 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
     // The lead counts what the engine's line wins by force (a piece hanging
     // to the next move is already the student's).
     const pvEnd = playedLine ? (() => { const c2 = boardOf(i.fenBefore); for (const u of playedLine.moves.slice(0, 4)) { try { c2!.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); } catch { break; } } return c2 ? sign(i.student) * materialBalance(c2.fen()) : -99; })() : -99;
-    const lead = Math.max(sign(i.student) * materialBalance(i.fenBefore), pvEnd);
-    if (lead >= LEAD) out.push({ kind: 'ahead-trade', seat: 'student', lead });
+    const now = sign(i.student) * materialBalance(i.fenBefore);
+    const lead = Math.max(now, pvEnd);
+    if (lead >= LEAD) out.push({ kind: 'ahead-trade', seat: 'student', lead, coming: now < LEAD });
   }
 
   // A DEFENDER COMES HOME. A minor steps back to its own back rank, and the
@@ -543,7 +546,8 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
     const theirs = i.history[i.history.length - 1];
     const tShare = pb ? bookShare(pb.fen(), theirs) : null;
     const mShare = bookShare(i.fenBefore, i.san);
-    if (tShare && mShare && tShare.total >= 200 && tShare.pct < 5 && mShare.pct >= 10 && (playedCost == null || playedCost <= 30)) {
+    const recaptureNow = (() => { const pb2 = boardAfter(i.history.slice(0, -1)); try { const t = pb2?.move(theirs); return !!t?.captured && t.to === mv.to; } catch { return false; } })();
+    if (tShare && mShare && tShare.total >= 200 && tShare.pct >= 1 && tShare.pct < 5 && mShare.pct >= 10 && mShare.pct < 95 && !recaptureNow && (playedCost == null || playedCost <= 30)) {
       out.push({ kind: 'sideline-answer', seat: 'student', theirs, theirPct: tShare.pct, pct: mShare.pct });
     }
     // Past the book: the master games stop at their move, and the student
@@ -663,11 +667,12 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
   // game level.
   if (!mine && i.history.length >= 2 && moverAfter != null && Math.abs(moverAfter) <= 50 && mv.piece !== 'p' && mv.piece !== 'k') {
     const sk = kingSquare(after, i.student);
-    const kingWing = sk ? (sk[0] >= 'e' ? 'k' : 'q') : null;
+    const homeRank = i.student === 'w' ? '1' : '8';
+    const kingWing = sk && sk[1] === homeRank && fullmoveNo >= 12 ? (sk[0] >= 'g' ? 'k' : sk[0] <= 'c' ? 'q' : null) : null;
     const onWing = (sq: string, w: 'k' | 'q'): boolean => (w === 'k' ? sq[0] >= 'f' : sq[0] <= 'c');
     const prevB = boardAfter(i.history.slice(0, -2));
     let pm; try { pm = prevB?.move(i.history[i.history.length - 2]); } catch { pm = null; }
-    if (kingWing && pm && pm.color === mover && pm.piece !== 'p' && onWing(pm.to, kingWing)
+    if (kingWing && pm && pm.color === mover && pm.piece !== 'p' && pm.piece !== 'k' && onWing(pm.to, kingWing)
       && onWing(mv.to, kingWing === 'k' ? 'q' : 'k') && !onWing(mv.from, kingWing === 'k' ? 'q' : 'k')) {
       out.push({ kind: 'attack-stalled', mine: false, went: pm.san, wing: kingWing === 'k' ? 'kingside' : 'queenside' });
     }
@@ -688,10 +693,12 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
   // THE SQUEEZE. After the student's sound quiet move only one reply of theirs
   // keeps the score; the next gives up clearly more.
   const theirLast = i.history.length > 0 ? (() => { const pb = boardAfter(i.history.slice(0, -1)); try { return pb?.move(i.history[i.history.length - 1]) ?? null; } catch { return null; } })() : null;
-  const recapture = !!mv.captured && !!theirLast?.captured && theirLast.to === mv.to;
+  // A pawn that takes back is patient; a piece grabbing back is not the squeeze.
+  const recapture = mv.piece === 'p' && !!mv.captured && !!theirLast?.captured && theirLast.to === mv.to;
   if (mine && (!mv.captured || recapture) && !after.inCheck() && (recapture || !newThreat(i.fenBefore, i.san)) && playedCost != null && playedCost <= 20 && i.after.length >= 3) {
     const theirs = i.after.map((l) => ({ cp: cpFor(l, other(mover)), san: sanOf(fenAfter, l.moves[0]) }));
-    if (theirs[0].cp != null && theirs[1].cp != null && theirs[0].san && theirs[1].san && theirs[0].cp - theirs[1].cp >= 60 && Math.abs(theirs[0].cp) < 300) {
+    const onlyRecaptures = (i.after[0]?.moves[0] ?? '').slice(2, 4) === mv.to;
+    if (!onlyRecaptures && theirs[0].cp != null && theirs[1].cp != null && theirs[0].san && theirs[1].san && theirs[0].cp - theirs[1].cp >= 60 && Math.abs(theirs[0].cp) < 300) {
       out.push({ kind: 'squeeze', seat: 'student', only: theirs[0].san, next: theirs[1].san, gapCp: theirs[0].cp - theirs[1].cp });
     }
   }
@@ -749,12 +756,13 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
     const back = mover === 'w' ? 1 : 2; const files = wing === 'queenside' ? ['a', 'b', 'c'] : ['f', 'g', 'h'];
     const gaps = files.filter((f) => { const p = after.get(`${f}${back === 1 ? 2 : 7}` as Square); return !(p?.type === 'p' && p.color === mover); });
     const pawnsThere = files.filter((f) => after.board().flat().some((p) => p && p.type === 'p' && p.color === mover && p.square[0] === f)).length;
-    if (gaps.length === 1 && pawnsThere === 3) out.push({ kind: 'castle-side', seat: 'student', wing, gap: `${gaps[0]}${back === 1 ? 2 : 7}`, healthy: true });
+    const perFile = files.map((f) => after.board().flat().filter((p) => p && p.type === 'p' && p.color === mover && p.square[0] === f).length);
+    if (gaps.length === 1 && pawnsThere === 3 && perFile.every((n) => n === 1) && (playedCost == null || playedCost <= 30)) out.push({ kind: 'castle-side', seat: 'student', wing, gap: `${gaps[0]}${back === 1 ? 2 : 7}`, healthy: true });
   }
 
   // THE OPENING'S CHARACTER, on the move that makes it (curated styles).
   const ch = CHARACTER[key4(fenAfter)];
-  if (ch && i.history.length + 1 === ch.ply) out.push({ kind: 'opening-character', name: ch.name, classes: ch.classes });
+  if (ch && i.history.length + 1 === ch.ply) out.push({ kind: 'opening-character', name: ch.name, classes: ch.classes, mine: ch.side == null ? null : ch.side === i.student, against: ch.side === 'w' && !ch.name.includes(':') && /Defen[cs]e$/.test(ch.name) });
 
   // OUT OF THE BOOK. The move no master game here has played.
   {

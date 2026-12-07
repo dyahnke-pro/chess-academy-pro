@@ -32,7 +32,7 @@ for fn in SRC:
         b.push_san(s); path.append(key4(b.fen()))
     except Exception: pass
     name = re.sub(r'^Anti-[^:]+:\s*', '', e['name']).replace(' vs Caro-Kann', '').strip()
-    entries.append({'name': name, 'classes': cs, 'path': path, 'src': fn})
+    entries.append({'name': name, 'classes': cs, 'path': path, 'src': fn, 'side': {'white': 'w', 'black': 'b'}.get((e.get('color') or '').lower())})
 CONFLICT = {('attacking', 'solid'), ('attacking', 'positional'), ('dynamic', 'solid')}
 def clash(a, b): return (a, b) in CONFLICT or (b, a) in CONFLICT
 # The board's name is the opening database's (the deepest named board on the
@@ -66,6 +66,9 @@ for e in entries:
     # The players' name where the database's is not it (openingAnnouncement
     # COMMON_PART): the Maróczy of the Caro-Kann is the Fantasy Variation.
     name = name.replace('Caro-Kann Defense: Maróczy Variation', 'Caro-Kann Defense: Fantasy Variation')
-    table[board] = {'name': name, 'classes': keep, 'ply': k + 1}
+    # Whose opening it is: the side the curated entries through here are for.
+    sides = [o['side'] for o in here if o['side']]
+    side = max(set(sides), key=sides.count) if sides and sides.count(max(set(sides), key=sides.count)) * 2 > len(sides) else None
+    table[board] = {'name': name, 'classes': keep, 'ply': k + 1, 'side': side}
     break
 print(json.dumps(dict(sorted(table.items())), indent=0, ensure_ascii=False))

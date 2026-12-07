@@ -3714,7 +3714,7 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
     case 'centre-locked':
       return `With the pawns on ${m.white} and ${m.black} blocking each other and no pawn left to take another, the centre is locked. In a closed centre nothing is decided by force: the game turns on small things, and the side that places its pieces better wins it.${m.early ? ' A line that locks the centre this early is a school for closed positions: the plans come from the pawn chain, not from tactics.' : ''}`;
     case 'second-move':
-      return `${m.home === 1 ? 'A minor piece is' : `${countWord(m.home)} minor pieces are`} still at home, yet moving ${yours(m.mine)} ${PIECE_NAMES[m.piece as keyof typeof PIECE_NAMES]} again to ${m.to} is fine here: the centre is closed, so the lost time is not punished. "Don't move a piece twice" is a rule to weigh against the position, not to obey blindly.`;
+      return `${m.home === 1 ? 'A minor piece is' : `${countWord(m.home)} minor pieces are`} still at home, yet moving ${yours(m.mine)} ${PIECE_NAMES[m.piece as keyof typeof PIECE_NAMES]} again to ${m.to} is fine here: ${m.closed ? 'the centre is closed, so the lost time is not punished' : 'nothing on the board punishes the lost time, and the engine has it among the best moves'}. "Don't move a piece twice" is a rule to weigh against the position, not to obey blindly.`;
     case 'chain-defence':
       return `${san} props up ${yours(m.mine)} pawn on ${m.pawn}. A pawn chain is worth what its defence is worth, not the space it takes: ${m.lever} is coming to hit ${m.target}.`;
     case 'open-centre':
@@ -3730,7 +3730,7 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
       return `This ending is won, so name your priorities and chart their order before you play: ${plan}. With the plan set in advance you can play quickly, trusting judgement over calculation.`;
     }
     case 'ahead-trade':
-      return `You are ${habitPawnsLead(m.lead)} up, and ${san} trades like for like. When you are ahead, trade pieces: every trade leaves your extra material counting for more.`;
+      return `${m.coming ? `Once this line wins its material you are ${habitPawnsLead(m.lead)} up` : `You are ${habitPawnsLead(m.lead)} up`}, and ${san} trades like for like. When you are ahead, trade pieces: every trade leaves your extra material counting for more.`;
     case 'defender-back':
       return `${san} looks passive, but a piece that defends is underrated: from ${m.to} the ${PIECE_NAMES[m.piece as keyof typeof PIECE_NAMES]} covers ${andList(m.covers)}.`;
     case 'see-the-mate':
@@ -3803,12 +3803,15 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
     case 'opening-character': {
       const has = (c: OpeningClass): boolean => m.classes.includes(c);
       const what = andList(m.classes.map((c) => (c === 'solid' ? 'solid' : c === 'positional' ? 'positional' : c === 'attacking' ? 'attacking' : 'dynamic')));
-      const gloss = has('attacking') ? 'it is played for the initiative, so play it in that spirit: develop fast and go after the king'
+      const gloss = has('attacking') ? (m.mine === false ? 'they play it for the initiative, so expect their pieces to come at your king and keep yours safe first' : 'it is played for the initiative, so play it in that spirit: develop fast and go after the king')
         : has('positional') && has('solid') ? 'its games are won slowly, by structure and piece placement, which makes it a sound base to learn before sharper openings'
         : has('positional') ? 'its games are won by structure and piece placement more than by early tactics'
         : has('solid') ? 'its structure is sound and its risks are few — a good base to learn before sharper openings'
         : 'its play is double-edged, with chances and risks for both sides';
-      return `This is ${openingInWords(m.name)}, a${/^[aeiou]/.test(what) ? 'n' : ''} ${what} opening: ${gloss}.`;
+      // The style is the curated line's: White's system against a defence is
+      // said as the line against it, never as the defence itself.
+      const named = m.against ? `${m.mine === false ? 'their' : m.mine ? 'your' : 'White\'s'} line against ${openingInWords(m.name)}` : `${m.mine === false ? 'their ' : m.mine ? 'your ' : ''}${openingInWords(m.name).replace(/^the /, m.mine == null ? 'the ' : '')}`;
+      return `This is ${named}, a${/^[aeiou]/.test(what) ? 'n' : ''} ${what} ${m.against ? 'one' : 'opening'}: ${gloss}.`;
     }
     case 'out-of-book':
       return `${san} takes the game out of the book: ${m.games === 0 ? `none of the ${m.total} master games here played it` : `the master database follows none of its ${m.games} games past this move`}, so from now on both sides are on their own. After the game, look this position up in an opening explorer.`;

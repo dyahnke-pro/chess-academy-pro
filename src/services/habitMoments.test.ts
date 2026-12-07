@@ -35,7 +35,7 @@ describe('habitMoments', () => {
     expect(run('2Mys0GRUgM4:20', 'w').find((x) => x.kind === 'threat-bias')).toMatchObject({ threatSan: 'cxb5', quietSan: 'Nxb5', hit: { square: 'c6', piece: 'n' } });
   });
   it('e5 in the French closes the centre; a book move with tension does not', () => {
-    expect(run('6si_sctYAS0:4', 'w').find((x) => x.kind === 'centre-locked')).toMatchObject({ white: 'd4', black: 'd5' });
+    expect(run('6si_sctYAS0:4', 'w').find((x) => x.kind === 'centre-locked')).toMatchObject({ white: 'e5', black: 'e6' });
     expect(kinds(run('1671V8LrEwk:3', 'b'))).not.toContain('centre-locked');
   });
   it('…Bd6 moves the bishop twice with the centre closed; …Nc6 is a first move', () => {
