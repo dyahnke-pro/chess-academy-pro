@@ -1231,6 +1231,37 @@
    "ourLineSaid": false,
    "register": "review",
    "source": "adjudicated"
+  },
+  {
+   "t": 288,
+   "tEstimated": false,
+   "fen": null,
+   "noteId": null,
+   "san": null,
+   "idea": "Don't burn minutes on basic choices like a knight square; it breeds time trouble",
+   "kind": "practical",
+   "about": "general",
+   "computedBy": [],
+   "ourLineSaid": false,
+   "register": "live",
+   "source": "extend-A",
+   "recap": false,
+   "checkerFlag": null,
+   "boardMissing": "general / no single board",
+   "screenFen": "r1bq1rk1/pppp1ppp/2n5/8/2B5/P1P5/3N1PPP/R2Q1RK1 w - - 1 13"
+  },
+  {
+   "t": 24.5,
+   "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+   "noteId": null,
+   "san": null,
+   "idea": "Speedrun premise: play traditional, old-school openings",
+   "kind": "practical",
+   "about": "general",
+   "computedBy": [],
+   "ourLineSaid": false,
+   "register": "live",
+   "source": "extend-B"
   }
  ],
  "gameEndsAt": 432.5,
@@ -1294,5 +1325,6 @@
    "g3",
    "d4"
   ]
- }
+ },
+ "extended": "2026-12-07: ideas from the talk the bank lost, from his original captions; two blind taggers (A/B), merged, the lead checked a sample of single-tagger ideas (26/40 confirmed, ~2 wrong, rest unplaceable)."
 }

@@ -1989,7 +1989,36 @@
    "ourLineSaid": false,
    "register": "review",
    "source": "adjudicated"
+  },
+  {
+   "t": 1883.0,
+   "fen": null,
+   "noteId": null,
+   "san": null,
+   "idea": "He has met the French with e5 almost exclusively across his speedruns",
+   "kind": "other-game",
+   "about": "general",
+   "computedBy": [],
+   "ourLineSaid": false,
+   "register": "review",
+   "source": "extend-B",
+   "tEstimated": true,
+   "boardMissing": "review summary; no specific board"
+  },
+  {
+   "t": 1016,
+   "fen": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+   "noteId": null,
+   "san": null,
+   "idea": "Nimzowitsch first realized the best reply to ...cxd4 is not Nxd4",
+   "kind": "history",
+   "about": "board",
+   "computedBy": [],
+   "ourLineSaid": false,
+   "register": "review",
+   "source": "extend-B"
   }
  ],
- "gameEndsAt": 915
+ "gameEndsAt": 915,
+ "extended": "2026-12-07: ideas from the talk the bank lost, from his original captions; two blind taggers (A/B), merged, the lead checked a sample of single-tagger ideas (26/40 confirmed, ~2 wrong, rest unplaceable)."
 }
