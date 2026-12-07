@@ -57,8 +57,16 @@ def ctx(moves, i, w=1):
                      for j in range(i - w, i + w + 1) if 0 <= j < len(moves))
 
 
+SIDE = {'v': 'unknown'}
+
+
 def head(moves, i):
-    return f"Moves just played: {' '.join(moves[i].get('line') or [])}\nBoard: {common.board_text(moves[i]['fen'])}\n\nHis words:\n{ctx(moves, i)}\n\n"
+    side = SIDE['v']
+    who = (f"The streamer plays {side.capitalize()}: in his words 'we/I/our/my' is {side.capitalize()} and 'he/she/his/her/my opponent' is the other side, also in his post-game review. "
+           if side in ('white', 'black') else '')
+    stm = 'White' if moves[i]['fen'].split()[1] == 'w' else 'Black'
+    return (f"{who}{stm} is to move on this board. Check every chess claim against the board before calling it false: a claim that is true on the board and matches what he means is not false.\n"
+            f"Moves just played: {' '.join(moves[i].get('line') or [])}\nBoard: {common.board_text(moves[i]['fen'])}\n\nHis words:\n{ctx(moves, i)}\n\n")
 
 
 def judge_precision(i, moves, tags, gold, by):
@@ -130,7 +138,9 @@ def main():
             continue
         gold = json.load(open(os.path.join(a.gold, f)))['ideas']
         moves = [m for m in json.load(open(os.path.join(a.bank, f)))['moves'] if m.get('fen')]
-        tags = json.load(open(tp))['moments']
+        tdoc = json.load(open(tp))
+        tags = tdoc['moments']
+        SIDE['v'] = tdoc.get('streamer') or 'unknown'
         by, orphan = gold_index(gold, moves)
         orphans += len(orphan)
         with ThreadPoolExecutor(a.workers) as ex:

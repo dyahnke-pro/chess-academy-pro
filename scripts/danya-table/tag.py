@@ -20,7 +20,7 @@ WINDOW = int(os.environ.get('DANYA_TABLE_WINDOW', '6'))
 WINDOW_WORDS = 320
 VERIFY_MODEL = os.environ.get('DANYA_VERIFY_MODEL', 'deepseek-reasoner')
 SEG_WORDS = 160
-PROMPT_REV = 'v8'
+PROMPT_REV = 'v9'
 
 SYSTEM = """You tag a chess teacher's spoken commentary from a speedrun video, one moment (one move on screen) at a time.
 For each TARGET moment, list EVERY distinct idea he expresses in his words AT THAT MOMENT. Context moments are only for understanding; never tag them.
@@ -35,6 +35,9 @@ Checklist, do not skip any of these when he says them:
  - his evaluation of the position or of a move, and how much a choice matters.
 Faithfulness (most important): state ONLY what he says or clearly means. Never add your own chess explanation, purpose, or evaluation; if he only names a move with no point, do not invent one. Keep sides right: "we/I/our/my" is the streamer's side (given below); "he/she/they/my opponent" is the other side. Write sides as White/Black, never "we".
 His words are an auto-transcript: 'knight e5' means Ne5, 'takes' means x, 'rook ad' may be Rad8; use the piece lists to name the real move; 'age file' is the h-file, 'queenie five' Qe5. Correct a garbled square only when the board makes it certain.
+The board shown is NOT always the board he talks about: in a long stretch of talk, a post-game review, or a line far ahead, he may describe a later or earlier position or a side example. Then write the moves exactly as he says them and set about to "try"; NEVER change a move he names so it fits the board shown (he says Qb6, you write Qb6, not Qxc7).
+Sides in review: after the game he still speaks as his own side ("we/our" = the streamer's side, "he/she/his/her" = his opponent), also when he walks through a line from the opponent's point of view; "his king is unsafe" is the opponent's king.
+Never add a reason, a defender, a recapture, or a follow-up move he does not name; if he says "the knight is defended" without saying by what, do not name the defender.
 
 kind (pick one):
  opening-name: names the opening/variation or says a move is the main line/theory.
