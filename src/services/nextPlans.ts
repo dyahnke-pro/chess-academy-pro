@@ -722,6 +722,26 @@ function passerHow(chess: Chess, passer: string, color: Color): { distance: stri
       squares.push(by[0].sq, front);
     }
   } catch { cover = ''; }
+  // A ROOK BELONGS BEHIND THE PASSER (his "the other rook to d8 to support
+  // the d5 pawn"; Tarrasch's rule): a rook of yours that lands on the
+  // passer's file behind it in one move, with nothing between it and the
+  // pawn — named when no rook of yours stands there yet.
+  const behind = ((): string => {
+    try {
+      const step = color === 'w' ? 1 : -1;
+      const own = (sq: string): boolean => { const p = chess.get(sq as Square); return !!p && p.color === color && (p.type === 'r' || p.type === 'q'); };
+      const clearTo = (r0: number): boolean => { for (let r = r0 + step; r !== rank; r += step) if (chess.get(`${passer[0]}${r}` as Square)) return false; return true; };
+      for (let r = rank - step; r >= 1 && r <= 8; r -= step) { const p = chess.get(`${passer[0]}${r}` as Square); if (p) { if (own(`${passer[0]}${r}`) && p.type === 'r') return ''; break; } }
+      const asMe = withMover(chess.fen(), color);
+      const b = new Chess(asMe);
+      const cands = b.moves({ verbose: true }).filter((m) => m.piece === 'r' && !m.captured && m.to[0] === passer[0] && (color === 'w' ? Number(m.to[1]) < rank : Number(m.to[1]) > rank) && clearTo(Number(m.to[1])));
+      if (cands.length === 0) return '';
+      const c = cands.sort((x, y) => Math.abs(Number(y.to[1]) - rank) - Math.abs(Number(x.to[1]) - rank))[0];
+      squares.push(c.to);
+      return `A rook belongs behind it: ${color === 'b' ? '…' : ''}${c.san} puts one there. `;
+    } catch { return ''; }
+  })();
+  cover += behind;
   // Said as a word (prod Review audit 2026-11-11: "It is 6 squares from
   // queening" — a person says "six").
   return { distance: `It is ${countWord(left)} push${left === 1 ? '' : 'es'} from queening.`, cover, squares };
