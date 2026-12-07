@@ -304,7 +304,14 @@ of 30 matches: ~25 right, so "computed" is inflated by ~15%), `fit-composer.py`.
   responsible for double checking the computer builds for duplicates") and merges any it
   finds on its own branch (danya-build-dedupe*), so the builders keep building.
   Done so far: why-not skewer and discovered (now named by the one classifier and the one
-  skewer rule), the met-with-a-pin flag and the x-ray fundamental (findPins / findXrays).
+  skewer rule), the met-with-a-pin flag and the x-ray fundamental (findPins / findXrays) —
+  branch danya-build-dedupe2, merged into danya-build-computers2 when its builder stops.
+  Builder 1 (danya-build-computers) audited by the lead: goodForBad, kingQueenLine,
+  queenCornered, complexMoot already ask the shared reads (its own dedupe commit 29ea9f23);
+  uncontestedBishop, uncastledTarget, breakWaits, harmlessCheck compute claims no existing
+  read makes (detectCentralKingDanger needs an enemy heavy piece on the file; the
+  "check that does nothing" in coachFeatureService/pvPlayback is a silencing rule, not a
+  computer).
 
 ## Narration-table merge rules added (2026-12-07)
 - A checker fix that only says a FIELD is wrong (pieces/moves/squares) keeps the idea and
