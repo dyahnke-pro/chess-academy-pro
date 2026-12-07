@@ -77,7 +77,7 @@ def judge_precision(i, moves, tags, gold, by):
     gids = [gi for j in range(i - W, i + W + 1) for gi in by.get(j, [])]
     g_txt = '\n'.join(f"G{gi}: ({gold[gi]['kind']}) {gold[gi]['idea']}" for gi in gids) or '(none)'
     c_txt = '\n'.join(f"C{k}: ({x['kind']}) {x['text']}" for k, x in enumerate(ideas))
-    out = common.chat(JUDGE_P, head(moves, i) + f"GOLD:\n{g_txt}\n\nTAGGER:\n{c_txt}", max_tokens=16000 if JUDGE_MODEL else 3000, model=JUDGE_MODEL)
+    out = common.chat(JUDGE_P, head(moves, i) + f"GOLD:\n{g_txt}\n\nTAGGER:\n{c_txt}", max_tokens=32000 if JUDGE_MODEL else 3000, model=JUDGE_MODEL)
     res = []
     for v in out.get('verdicts', []):
         try:
@@ -98,7 +98,7 @@ def judge_recall(i, moves, tags, gold, by):
     cands = [(j, k, x) for j in range(i - W, i + W + 1) if 0 <= j < len(tags) for k, x in enumerate(tags[j]['ideas'])]
     c_txt = '\n'.join(f"C{n}: ({x['kind']}) {x['text']}" for n, (j, k, x) in enumerate(cands)) or '(none)'
     g_txt = '\n'.join(f"G{gi}: ({gold[gi]['kind']}) {gold[gi]['idea']}" for gi in gids)
-    out = common.chat(JUDGE_R, head(moves, i) + f"GOLD:\n{g_txt}\n\nTAGGER:\n{c_txt}", max_tokens=16000 if JUDGE_MODEL else 3000, model=JUDGE_MODEL)
+    out = common.chat(JUDGE_R, head(moves, i) + f"GOLD:\n{g_txt}\n\nTAGGER:\n{c_txt}", max_tokens=32000 if JUDGE_MODEL else 3000, model=JUDGE_MODEL)
     res = {}
     for v in out.get('verdicts', []):
         try:
@@ -117,6 +117,18 @@ def judge_recall(i, moves, tags, gold, by):
                 verdict = 'missed'
         res[gi] = {'v': verdict, 'why': v.get('why'), 'kind': kind, 'ctext': ctext}
     return [dict(g=gi, **r) for gi, r in res.items()]
+
+
+FAILED = []
+
+
+def safe(fn, i, *a):
+    """One moment the judge cannot answer is reported, never a crash that loses the run."""
+    try:
+        return fn(i, *a)
+    except Exception as e:  # noqa: BLE001
+        FAILED.append((fn.__name__, i, str(e)[:80]))
+        return []
 
 
 def main():
@@ -145,8 +157,8 @@ def main():
         by, orphan = gold_index(gold, moves)
         orphans += len(orphan)
         with ThreadPoolExecutor(a.workers) as ex:
-            prec = [r for rs in ex.map(lambda i: judge_precision(i, moves, tags, gold, by), range(len(moves))) for r in rs]
-            rec = [r for rs in ex.map(lambda i: judge_recall(i, moves, tags, gold, by), range(len(moves))) for r in rs]
+            prec = [r for rs in ex.map(lambda i: safe(judge_precision, i, moves, tags, gold, by), range(len(moves))) for r in rs]
+            rec = [r for rs in ex.map(lambda i: safe(judge_recall, i, moves, tags, gold, by), range(len(moves))) for r in rs]
         end_t = common.game_end_t(moves)
         for r in prec:
             verdicts[r['v']] += 1
@@ -177,6 +189,8 @@ def main():
     R, T = sum(rec_k.values()), sum(tot_k.values())
     P = verdicts['gold'] + verdicts['real']
     N = sum(verdicts.values())
+    if FAILED:
+        print(f"JUDGE FAILED on {len(FAILED)} moments (not graded): {FAILED[:5]}")
     print(f"RECALL {R}/{T} = {R / max(T, 1):.1%}   (excluded: {orphans} gold ideas outside the bank, {sum(unsup_k.values())} gold ideas the judge finds unsupported by his words - listed for hand review)")
     print(f"PRECISION {P}/{N} = {P / max(N, 1):.1%}   (gold-matched {verdicts['gold']}, real-not-in-gold {verdicts['real']}, false {verdicts['false']})")
     for rg, c in sorted(reg.items()):
