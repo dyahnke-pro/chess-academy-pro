@@ -27,6 +27,7 @@ import { materialBalance, MATERIAL_VALUE } from './pieceValues';
 import { legalSeeGainFor } from './positionReadingService';
 import { lockedPawnPairs, isPassedPawnAt } from './boardStructure';
 import type { AnalysisLine } from '../types';
+import { mastersMovesSync } from './masterPlayLookup';
 
 export interface Unit { square: string; piece: PieceSymbol }
 export type HabitMoment =
@@ -40,7 +41,11 @@ export type HabitMoment =
   | { kind: 'king-walk'; mine: boolean; king: string }
   | { kind: 'assets'; material: string; passers: string[]; bishopPair: boolean; kingHome: string | null }
   | { kind: 'won-ending'; wing: 'queenside' | 'kingside' | null; passers: string[] }
-  | { kind: 'win-most'; seat: 'student'; best: string; next: string; gapCp: number };
+  | { kind: 'win-most'; seat: 'student'; best: string; next: string; gapCp: number }
+  | { kind: 'ahead-trade'; seat: 'student'; lead: number }
+  | { kind: 'defender-back'; mine: boolean; piece: PieceSymbol; to: string; covers: string[] }
+  | { kind: 'see-the-mate'; seat: 'student'; moves: number }
+  | { kind: 'book-standing'; mine: boolean; band: 'main' | 'respected' | 'rare'; pct: number; games: number; total: number };
 
 const other = (c: Color): Color => (c === 'w' ? 'b' : 'w');
 const boardOf = (fen: string): Chess | null => { try { return new Chess(fen); } catch { return null; } };
@@ -184,6 +189,21 @@ const JUST_WON_PLIES = 12;
 const WINNING_CP = 300;
 const SOUND_CP = 30;
 
+/** No pawn on c–f can take a pawn on c–f, and a head-to-head pair stands there. */
+function closedCentre(c: Chess, locked: number): boolean {
+  if (locked === 0) return false;
+  for (const row of c.board()) for (const p of row) {
+    if (!p || p.type !== 'p' || !CENTRE_FILES.has(p.square[0])) continue;
+    const dir = p.color === 'w' ? 1 : -1;
+    for (const df of [-1, 1]) {
+      const s = `${String.fromCharCode(p.square.charCodeAt(0) + df)}${Number(p.square[1]) + dir}`;
+      const q = /^[a-h][1-8]$/.test(s) ? c.get(s as Square) : undefined;
+      if (q && q.type === 'p' && q.color !== p.color && CENTRE_FILES.has(s[0])) return false;
+    }
+  }
+  return true;
+}
+
 export function habitMoments(i: HabitInput): HabitMoment[] {
   const out: HabitMoment[] = [];
   const before = boardOf(i.fenBefore);
@@ -237,7 +257,7 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
   // THE CENTRE LOCKS. The move makes the first head-to-head pawn pair on c–f.
   const lockedBefore = lockedPawnPairs(before).filter((p) => CENTRE_FILES.has(p.white[0]));
   const lockedAfter = lockedPawnPairs(after).filter((p) => CENTRE_FILES.has(p.white[0]));
-  if (mv.piece === 'p' && lockedBefore.length === 0 && lockedAfter.length > 0) {
+  if (mv.piece === 'p' && !closedCentre(before, lockedBefore.length) && closedCentre(after, lockedAfter.length)) {
     out.push({ kind: 'centre-locked', mine, white: lockedAfter[0].white, black: lockedAfter[0].black });
   }
 
@@ -275,7 +295,7 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
   if (mv.piece === 'p' && mv.captured && CENTRE_FILES.has(mv.from[0])) {
     const theirKing = kingSquare(after, other(mover));
     const home = other(mover) === 'w' ? 'e1' : 'e8';
-    if (theirKing === home && development(after, mover) - development(after, other(mover)) >= 1 && cost != null && cost <= 50) {
+    if (theirKing === home && development(after, mover) - development(after, other(mover)) >= 1 && moverAfter != null && moverAfter >= 100) {
       out.push({ kind: 'open-centre', mine, king: home });
     }
   }
@@ -317,8 +337,42 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
   if (mine && playedLine === i.before[0]) {
     const a = cpFor(i.before[0], mover); const b = cpFor(i.before[1], mover);
     const nextSan = sanOf(i.fenBefore, i.before[1]?.moves[0]);
-    if (a != null && b != null && nextSan && b >= WINNING_CP && a - b >= 150 && a < 10000) {
+    if (a != null && b != null && nextSan && a >= 150 && b >= 40 && a - b >= 100 && a < 10000 && mv.captured) {
       out.push({ kind: 'win-most', seat: 'student', best: mv.san, next: nextSan, gapCp: a - b });
+    }
+  }
+  // AHEAD — TRADE. The student, ahead by two pawns or more, trades like for like.
+  if (mine && mv.captured && mv.captured !== 'p' && MATERIAL_VALUE[mv.captured] === MATERIAL_VALUE[mv.piece] && cost != null && cost <= 50) {
+    const lead = sign(i.student) * materialBalance(i.fenBefore);
+    if (lead >= LEAD) out.push({ kind: 'ahead-trade', seat: 'student', lead });
+  }
+
+  // A DEFENDER COMES HOME. A minor steps back to its own back rank, and the
+  // engine has it among its best (within a fifth of a pawn).
+  if ((mv.piece === 'n' || mv.piece === 'b') && !mv.captured && mv.to[1] === (mover === 'w' ? '1' : '8') && mv.from[1] !== mv.to[1] && cost != null && cost <= 20) {
+    const probe = boardOf(fenAfter.replace(/ [wb] /, ` ${mover} `).replace(/ [a-h][36] /, ' - '));
+    const covers = probe ? [...new Set(probe.moves({ verbose: true }).filter((m) => m.from === mv.to).map((m) => m.to))] : [];
+    const front = covers.filter((sq) => { const p = after.get(sq as Square); return !p || p.color === mover; });
+    if (front.length >= 2) out.push({ kind: 'defender-back', mine, piece: mv.piece, to: mv.to, covers: front });
+  }
+
+  // A FORCED MATE IS ON: see it whole before you move.
+  if (mine && i.before[0]?.mate != null && sign(mover) * i.before[0].mate > 0 && Math.abs(i.before[0].mate) <= 6 && playedLine === i.before[0]) {
+    out.push({ kind: 'see-the-mate', seat: 'student', moves: Math.abs(i.before[0].mate) });
+  }
+
+  // WHERE THE MOVE STANDS IN MASTER PRACTICE.
+  const book = mastersMovesSync(i.fenBefore);
+  if (book && book.length > 0) {
+    const total = book.reduce((n, m) => n + m.games, 0);
+    const hit = book.find((m) => m.san === mv.san);
+    const top = [...book].sort((a, b) => b.games - a.games)[0];
+    if (total >= 200) {
+      const games = hit?.games ?? 0;
+      const pct = Math.round((100 * games) / total);
+      if (hit && hit === top && pct >= 45) out.push({ kind: 'book-standing', mine, band: 'main', pct, games, total });
+      else if (hit && pct >= 10) out.push({ kind: 'book-standing', mine, band: 'respected', pct, games, total });
+      else if (pct < 5 && cost != null && cost <= 50) out.push({ kind: 'book-standing', mine, band: 'rare', pct, games, total });
     }
   }
   return out;

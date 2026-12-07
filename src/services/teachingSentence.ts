@@ -3397,7 +3397,18 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
       const plan = m.wing ? `the passed pawn will come from your ${m.wing} majority, so bring your king and rooks in first and push the majority after` : m.passers.length ? `your passed pawn on ${andList(m.passers)} is the way through, so bring the king and rooks up behind it first` : 'activate your king and rooks first, then go after their pawns';
       return `This ending is won, so chart the order before you play: ${plan}. With the plan set in advance you can play quickly, trusting judgement over calculation.`;
     }
+    case 'ahead-trade':
+      return `You are ${habitPawnsLead(m.lead)} up, and ${san} trades like for like. When you are ahead, trade pieces: every trade leaves your extra material counting for more.`;
+    case 'defender-back':
+      return `${san} looks passive, but a piece that defends is underrated: from ${m.to} the ${PIECE_NAMES[m.piece as keyof typeof PIECE_NAMES]} covers ${andList(m.covers)}.`;
+    case 'see-the-mate':
+      return `There is a forced mate in ${m.moves} here. See the whole line in your head, every check and every reply, before you play the first move.`;
+    case 'book-standing':
+      return m.band === 'main' ? `${san} is the main road: ${m.pct}% of master games here go this way, so it is the solid, well-trodden line to learn first.`
+        : m.band === 'respected' ? `${san} is a fully respected master line: ${m.pct}% of master games here choose it.`
+        : m.games === 0 ? `${san} is a rare move here: none of the ${m.total} master games in the database tried it, so many opponents will not know it.`
+        : `${san} is a rare move here: only ${m.games} of ${m.total} master games tried it, so many opponents will not know it.`;
     case 'win-most':
-      return `Several moves win here, so look for the one that wins the most: ${m.best} gains clearly more than ${m.next}.`;
+      return `More than one move keeps an edge here, so look for the one that wins the most: ${m.best} gains clearly more than ${m.next}.`;
   }
 }
