@@ -226,6 +226,32 @@ of 30 matches: ~25 right, so "computed" is inflated by ~15%), `fit-composer.py`.
   move-job family (moveJob / boardTeacher / fundamentals / moveAspects) saying one
   claim several ways. Review has too few labels (84) to fit.
 
+## The handover, re-measured on 8 gold games (danya-build-composer3, 2026-12-07)
+Held out: KNwKz9Ssi8c + lLkqjBOGgek, never fitted on (`fit-composer.py` HELD, `--write`
+fits on the other 6 only). Theory-surface ideas count in their register (David). Tools:
+`gold-moves.py` (8 videos, screenFen boards, off-game analysis boards composed from their
+own board), `select-study.py`, `pass-sim2.py` (simulation + `--write` of
+`src/data/danya-pass.json` and the selector tables). Claims judged for 421/479 moves; the
+DeepSeek balance ran out with 58 KNwKz moves unjudged (held-out = lLkqj + 10 KNwKz moves).
+- REAL composer, held out, LIVE: before P .109 R .352 → after **P .138 R .473** (3.5 lines a
+  move). Computed 91/180 = 51% of his held-out live ideas. REVIEW door unchanged (order,
+  P .034 R .889); the selector there simulates at P .05 R .44 — not flipped.
+- What changed: `danyaPass.ts` — a fact passes only when its KIND (`factKind`, id with
+  squares/numbers blanked) has a training rate above tau (63 of 118 computers never match
+  him and pass nothing); a try that is not the move played and hangs material at a glance is
+  held; one claim one owner across computers (same group+idea+square). The locked
+  top-staked exemption admitted EVERY tie at the top stake (~5 facts a move, tries share one
+  cost) — now ONE fact (P .08 → .13 in simulation). Selector refit with the kind rate.
+- Tries usefulness (David): `TryLine.eye` (human-model P at the student's rating, face loss,
+  played) on every try; the student's rating is a REQUIRED `MoveThoughtInput.studentRating`
+  (`studentRatingNow()`). Measured on his tries (training videos, 10.8k try facts): human P
+  AUC .52–.53 (top bin 3.1% vs 1.6%), face loss AUC .47–.49 (does NOT separate — his named
+  tries hang things as often as not), played move AUC .63 (7.7% vs 1.7%), cost .59. The
+  record-outranks-rating part is not built.
+- Why it stops far below .95: half his ideas are not computed; among a move's ~60 true facts
+  no deterministic feature tried (computer, kind, about-the-move, novelty, stakes, human P,
+  face loss, played) tells which 1–3 he voices beyond AUC ~.6–.7; judge labels ~15% noisy.
+
 ## Known open issues
 - `oneRenderer` gate counts templates in statusBand / wrongTryRefutation /
   CoachGameReview (pre-existing). Pre-existing failing tests: moveThoughtFacts ×2,
