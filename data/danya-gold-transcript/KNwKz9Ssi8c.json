@@ -92,7 +92,9 @@
       "fenWas": "rnb1kb1r/pp3ppp/4pn2/2pq4/3P4/N1P2N2/PP3PPP/R1BQKB1R b KQkq - 1 6",
       "fenSource": "screen",
       "screenCheck": "set from screen",
-      "surface": "theory"
+      "surface": "theory",
+      "dropped": true,
+      "dropReason": "anecdote (David 2026-12-07: example games from another board are cut; anecdotes are not chess teaching)"
     },
     {
       "t": 1240.0,

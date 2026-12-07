@@ -4679,7 +4679,9 @@
       "checkerFlag": null,
       "boardMissing": "general / no single board",
       "tOld": 2382.6,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "dropped": true,
+      "dropReason": "other-game board (David 2026-12-07: example games from another board are cut; anecdotes are not chess teaching)"
     },
     {
       "t": 2371.6,

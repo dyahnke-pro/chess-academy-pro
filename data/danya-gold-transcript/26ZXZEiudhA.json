@@ -1840,7 +1840,9 @@
       "checkerFlag": null,
       "boardMissing": "general / no single board",
       "tOld": 738.1,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "dropped": true,
+      "dropReason": "anecdote (David 2026-12-07: example games from another board are cut; anecdotes are not chess teaching)"
     },
     {
       "t": 751.4,
@@ -1859,7 +1861,9 @@
       "checkerFlag": null,
       "boardMissing": "general / no single board",
       "tOld": 756.8,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "dropped": true,
+      "dropReason": "other-game board (David 2026-12-07: example games from another board are cut; anecdotes are not chess teaching)"
     },
     {
       "t": 761.4,
@@ -1878,7 +1882,9 @@
       "checkerFlag": null,
       "boardMissing": "general / no single board",
       "tOld": 769.9,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "dropped": true,
+      "dropReason": "other-game board (David 2026-12-07: example games from another board are cut; anecdotes are not chess teaching)"
     },
     {
       "t": 788.2,
@@ -1897,7 +1903,9 @@
       "checkerFlag": null,
       "boardMissing": "general / no single board",
       "tOld": 790.2,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "dropped": true,
+      "dropReason": "other-game board (David 2026-12-07: example games from another board are cut; anecdotes are not chess teaching)"
     },
     {
       "t": 713.5,
@@ -1916,7 +1924,9 @@
       "checkerFlag": null,
       "boardMissing": "general / no single board",
       "tOld": 815.2,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "dropped": true,
+      "dropReason": "anecdote (David 2026-12-07: example games from another board are cut; anecdotes are not chess teaching)"
     },
     {
       "t": 826.2,

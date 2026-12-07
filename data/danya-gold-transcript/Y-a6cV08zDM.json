@@ -2823,7 +2823,9 @@
       "register": "review",
       "tOld": 1302.5,
       "tSource": "ledger",
-      "surface": "theory"
+      "surface": "theory",
+      "dropped": true,
+      "dropReason": "anecdote (David 2026-12-07: example games from another board are cut; anecdotes are not chess teaching)"
     },
     {
       "t": 1687.0,

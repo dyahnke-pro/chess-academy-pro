@@ -1376,7 +1376,9 @@
       "register": "review",
       "tOld": 475,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "screen not in bank",
+      "dropped": true,
+      "dropReason": "other-game board (David 2026-12-07: example games from another board are cut; anecdotes are not chess teaching)"
     },
     {
       "t": 964.9,
@@ -1391,7 +1393,9 @@
       "register": "review",
       "tOld": 475,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "screen not in bank",
+      "dropped": true,
+      "dropReason": "other-game board (David 2026-12-07: example games from another board are cut; anecdotes are not chess teaching)"
     },
     {
       "t": 984.1,
@@ -1406,7 +1410,9 @@
       "register": "review",
       "tOld": 475,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "screen not in bank",
+      "dropped": true,
+      "dropReason": "other-game board (David 2026-12-07: example games from another board are cut; anecdotes are not chess teaching)"
     },
     {
       "t": 22.0,
@@ -1513,7 +1519,9 @@
       "source": "sweep",
       "register": "review",
       "tOld": 475,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "dropped": true,
+      "dropReason": "other-game board (David 2026-12-07: example games from another board are cut; anecdotes are not chess teaching)"
     },
     {
       "t": 1038.2,
@@ -1528,7 +1536,9 @@
       "source": "sweep",
       "register": "review",
       "tOld": 475,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "dropped": true,
+      "dropReason": "other-game board (David 2026-12-07: example games from another board are cut; anecdotes are not chess teaching)"
     },
     {
       "t": 1088.0,

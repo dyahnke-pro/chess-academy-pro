@@ -1527,7 +1527,9 @@
       "register": "live",
       "tOld": 38,
       "tSource": "ledger",
-      "surface": "theory"
+      "surface": "theory",
+      "dropped": true,
+      "dropReason": "anecdote (David 2026-12-07: example games from another board are cut; anecdotes are not chess teaching)"
     },
     {
       "t": 123.7,
@@ -8468,7 +8470,9 @@
       "tEstimated": true,
       "boardMissing": "bank has no board for this point; he names no reconstructible move path",
       "tOld": 2640.7,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "dropped": true,
+      "dropReason": "anecdote (David 2026-12-07: example games from another board are cut; anecdotes are not chess teaching)"
     },
     {
       "t": 2717.3,
