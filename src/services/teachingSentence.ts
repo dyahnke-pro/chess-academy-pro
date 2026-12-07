@@ -3414,6 +3414,9 @@ export function renderWhyNot(d: WhyNotData): string {
     case 'king-runs':
       first = `${d.name} only chases the king: ${r.reply} steps it to ${r.to}`;
       break;
+    case 'castles-into-hook':
+      first = `${d.name} puts ${own} king behind a hook: ${opp} pawn on ${r.pawn} can march to ${r.contact} and hit ${own} pawn on ${r.hook}, prying a file open`;
+      break;
     case 'doubles':
       first = `${d.name} doubles ${own} pawns on the ${r.file}-file`;
       break;
