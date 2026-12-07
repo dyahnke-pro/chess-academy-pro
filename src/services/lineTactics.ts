@@ -495,18 +495,31 @@ export function lineTactics(i: LineTacticsInput): LineTactic[] {
   }
   // A shot that punishes two or more tries is the board's threat, not any
   // one try's fault: said once, with how many tries run into it.
+  // Keyed by the striking move alone: …Qxc4 that takes a bishop after some
+  // tries and pins a knight after others is still one threat, said as what
+  // it does after most of them.
   const shotKey = (r: LineTactic): string | null => (r.strike.motif === 'mate' || r.strike.motif === 'greek-gift' ? null
-    : `${r.strike.motif}:${r.strike.path[r.strike.at]}:${r.strike.targets.map((u) => u.square).join('-')}`);
+    : `${r.strike.at}:${r.strike.path[r.strike.at]}`);
   const groups = new Map<string, LineTactic[]>();
   for (const r of tryReads) { const k = shotKey(r); if (k) groups.set(k, [...(groups.get(k) ?? []), r]); }
   const said = new Set<string>();
   for (const r of tryReads) {
     const k = shotKey(r);
     const g = k ? groups.get(k)! : [r];
-    if (g.length < 2) { out.push(r); continue; }
+    if (new Set(g.map((x) => x.tryFirst)).size < 2) { out.push(r); continue; }
     if (said.has(k!)) continue;
     said.add(k!);
-    out.push({ role: 'standing', strike: r.strike, fen: i.fen, tryFirst: null, played: null, count: new Set(g.map((x) => x.tryFirst)).size });
+    // The reading most of the tries share (motif and targets), the first of it.
+    const sig = (x: LineTactic): string => `${x.strike.motif}:${x.strike.targets.map((u) => u.square).join('-')}`;
+    const tally = new Map<string, number>();
+    for (const x of g) tally.set(sig(x), (tally.get(sig(x)) ?? 0) + 1);
+    const [top, n] = [...tally.entries()].sort((a, b) => b[1] - a[1])[0];
+    // No reading shared by two tries: each stays its own "if".
+    if (n < 2) { out.push(...g); continue; }
+    const lead = g.find((x) => sig(x) === top)!;
+    out.push({ role: 'standing', strike: lead.strike, fen: i.fen, tryFirst: null, played: null, count: new Set(g.filter((x) => sig(x) === top).map((x) => x.tryFirst)).size });
+    // A try the same move punishes differently (it forks the queen there) keeps its own "if".
+    out.push(...g.filter((x) => sig(x) !== top));
   }
   return out;
 }

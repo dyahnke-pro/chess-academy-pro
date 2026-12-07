@@ -107,3 +107,19 @@ describe('a shot that punishes many tries is said once (reviewer, 2026-12-06)', 
     expect(b.attackers('c7', 'w')).toContain('e6');
   });
 });
+
+describe('one standing read per striking move', () => {
+  it('a move that takes after some tries and pins after others is said once', () => {
+    const fen = 'r3qrk1/2p1b1pp/p1nppn2/1p2p1N1/4P3/P1NP3P/1PP2PP1/R1BQ1RK1 b - - 3 12';
+    const lines = [
+      { moves: ['c6d8', 'a3a4', 'h7h6', 'g5f3', 'b5b4'], cp: -16, mate: null },
+      { moves: ['a8b8', 'g5e6', 'f8f7', 'e6c7', 'e8c8'], cp: 310, mate: null },
+      { moves: ['h7h5', 'g5e6', 'e8g6', 'e6c7', 'a8c8'], cp: 328, mate: null },
+      { moves: ['e8d8', 'g5e6', 'd8d7', 'e6f8', 'a8f8'], cp: 377, mate: null },
+    ];
+    const r = lineTactics({ fen, prior: null, priorLines: null, lines, tries: null }).filter((x) => x.strike.path[x.strike.at] === 'g5e6');
+    expect(r.filter((x) => x.role === 'standing')).toHaveLength(1);
+    // …Qd8 Nxe6 forks the queen: its own "if", not folded into the rook-and-pawn fork.
+    expect(r.filter((x) => x.role === 'try').map((x) => x.tryFirst)).toEqual(['e8d8']);
+  });
+});
