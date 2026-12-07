@@ -5,6 +5,8 @@
 export type PlanGoldEntry = ({ match: RegExp } | { all: RegExp[] } | { exclude: string } | { miss: string }) & { board?: string; via?: string };
 
 export const PLAN_GOLD: Record<string, PlanGoldEntry> = {
+  'KNwKz9Ssi8c:8': { match: /b5 hits (your|their) knight on c4/ },
+  'KNwKz9Ssi8c:9': { match: /b5 hits (your|their) knight on c4 and opens b7 for (your|their) bishop on c8/ },
   'Y-a6cV08zDM:75': { all: [/bishop on c8 is still at home and (your|their) rooks are not connected: development is the priority/, /Rxe3\+ takes (your|their) pawn on e3/] },
   'lLkqjBOGgek:78': { via: 'planOfTheBoard', match: /plan is to kick (your|their) knight off g4\. The h-pawn does it: h5/ },
   '2Mys0GRUgM4:31': { match: /a pawn up, so opening lines with dxc6 suits/ },
