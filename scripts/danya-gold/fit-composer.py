@@ -125,8 +125,9 @@ def build(reg):
                 idx = [j for j, f in enumerate(facts) if f['text'] in texts]
                 for j in idx:
                     facts[j]['hisAny'] = 1
-                # a Theory-tab idea trains no Learn/lesson/Review door
-                if i.get('register') == reg and i.get('surface') != 'theory':
+                # a Theory-tab idea also belongs to its register's door
+                # (David 2026-12-07: theory ideas feed both)
+                if i.get('register') == reg:
                     for j in idx:
                         facts[j]['his'] = 1
                     ideas.append({'k': i['k'], 'idx': idx, 'kind': i['kind'], 'idea': i['idea'], 'matchedElsewhere': bool(texts) and not idx})
