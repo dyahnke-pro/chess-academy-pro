@@ -163,6 +163,8 @@ async function fetchAll() {
 
 function build() {
   const cache = loadCache();
+  // Boards the book file already holds stay the book's (one source a board).
+  const book = JSON.parse(readFileSync('public/data/openings-masters-db.json', 'utf8')).positions;
   const positions = {}; const trend = {};
   for (const r of cache.values()) {
     if (r.w) {
@@ -177,7 +179,7 @@ function build() {
     }
     const moves = r.moves.map((m) => ({ san: m.san, games: m.white + m.draws + m.black, white: m.white, draws: m.draws, black: m.black, rating: m.rating }))
       .filter((m) => m.games > 0).sort((a, b) => b.games - a.games);
-    if (moves.length > 0) positions[r.k] = moves;
+    if (moves.length > 0 && !book[r.k]) positions[r.k] = moves;
   }
   const out = {
     meta: { source: 'lichess masters explorer via /api/lichess-explorer', builtAt: new Date().toISOString().slice(0, 10), positions: Object.keys(positions).length, trendPositions: Object.keys(trend).length, trendWindows: TREND_WINDOWS },

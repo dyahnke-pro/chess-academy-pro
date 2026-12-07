@@ -40,7 +40,8 @@
    ],
    "expect": [
     "Fried Liver|Ng5"
-   ]
+   ],
+   "missWhy": "needs the club-level reply to the other road (…Nf6 Ng5, the Fried Liver): a rating-band explorer read, not the masters' book"
   },
   {
    "v": "1671V8LrEwk",
@@ -755,7 +756,8 @@
    ],
    "expect": [
     "main move|main line"
-   ]
+   ],
+   "exclude": "refuted by the masters' games: in this order (5.Nf3 c6 6.Bf4) …Bd6 is 4 of 36 master games, …Bf5 18 — the main-line claim holds in the e3 order (lLk#137, produced)"
   },
   {
    "v": "lLkqjBOGgek",
@@ -888,7 +890,8 @@
    ],
    "expect": [
     "main move|main line"
-   ]
+   ],
+   "exclude": "refuted by the masters' games: same board as #11, …Bd6 is third (4 of 36)"
   },
   {
    "v": "lLkqjBOGgek",
@@ -912,7 +915,8 @@
    ],
    "expect": [
     "main move here"
-   ]
+   ],
+   "exclude": "refuted by the masters' games: after …Bd6 here masters played Bg3 2, Bxd6 2, Bg5 1 — no main move"
   },
   {
    "v": "lLkqjBOGgek",
