@@ -59,7 +59,7 @@ export const PLAN_GOLD: Record<string, PlanGoldEntry> = {
   '6si_sctYAS0:9': { match: /c3 keeps a pawn behind it, while Bd3 develops and lets cxd4 take the base of your chain\. The engine rates the developing line about half a pawn lower/ },
   '6si_sctYAS0:14': { match: /If they castle short, your bishop on d3 is already aimed at h7.*Greek gift setup/ },
   '6si_sctYAS0:17': { miss: 'the purpose of an earlier move (provoking …c4) is not read' },
-  '6si_sctYAS0:20': { miss: 'no line says to switch to kingside development because the queenside is closed' },
+  '6si_sctYAS0:20': { match: /Next comes development: O-O/ },
   '6si_sctYAS0:26': { match: /a4 hits (your|their) pawn on b5/ },
   '6si_sctYAS0:38': { match: /bxc4 changes the structure: after dxc4 takes back, their pawn on c4/ },
   '6si_sctYAS0:43': { match: /pawn on d4 has no pawn guarding it.*c3 gives it one/ },
