@@ -170,5 +170,53 @@
 "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2": {
 "fenBefore": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
 "san": "Nf6"
+},
+"rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4": {
+"fenBefore": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/8/PPP2PPP/RNBQKBNR w KQkq - 0 4",
+"san": "Nf3"
+},
+"r1bqkbnr/pp3ppp/2n1p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R w KQkq - 2 5": {
+"fenBefore": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
+"san": "Nc6"
+},
+"rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/8/PPP2PPP/RNBQKBNR w KQkq - 0 4": {
+"fenBefore": "rnbqkbnr/ppp2ppp/4p3/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3",
+"san": "c5"
+},
+"r1bqkbnr/pp3ppp/2n1p3/3pP3/3p4/3B1N2/PPP2PPP/RNBQK2R w KQkq - 2 6": {
+"fenBefore": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/3B1N2/PPP2PPP/RNBQK2R b KQkq - 1 5",
+"san": "Nc6"
+},
+"r1bqk1nr/pp3ppp/2n1p3/2bpP3/3p4/3B1N2/PPP2PPP/RNBQ1RK1 w kq - 4 7": {
+"fenBefore": "r1bqkbnr/pp3ppp/2n1p3/3pP3/3p4/3B1N2/PPP2PPP/RNBQ1RK1 b kq - 3 6",
+"san": "Bc5"
+},
+"r1bqk2r/pp3ppp/1bn1p1B1/3pP3/3p4/1N3N2/PPP2PPP/R1BQR1K1 b kq - 0 12": {
+"fenBefore": "r1bqk2r/pp3ppp/1bn1p1n1/3pP3/3p4/1N1B1N2/PPP2PPP/R1BQR1K1 w kq - 14 12",
+"san": "Bxg6"
+},
+"r1bqkbnr/pp3ppp/2n1p3/3pP3/3p4/3B1N2/PPP2PPP/RNBQ1RK1 b kq - 3 6": {
+"fenBefore": "r1bqkbnr/pp3ppp/2n1p3/3pP3/3p4/3B1N2/PPP2PPP/RNBQK2R w KQkq - 2 6",
+"san": "O-O"
+},
+"r1bqkbnr/pp4pp/2n1pp2/3pP3/3p4/3B1N2/PPP2PPP/RNBQ1RK1 w kq - 0 7": {
+"fenBefore": "r1bqkbnr/pp3ppp/2n1p3/3pP3/3p4/3B1N2/PPP2PPP/RNBQ1RK1 b kq - 3 6",
+"san": "f6"
+},
+"r1bqkbnr/pp4pp/2n1p3/1B1pp3/3p4/5N2/PPP2PPP/RNBQ1RK1 w kq - 0 8": {
+"fenBefore": "r1bqkbnr/pp4pp/2n1pp2/1B1pP3/3p4/5N2/PPP2PPP/RNBQ1RK1 b kq - 1 7",
+"san": "fxe5"
+},
+"rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5": {
+"fenBefore": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
+"san": "cxd4"
+},
+"rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w - - 0 1": {
+"fenBefore": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
+"san": "cxd4"
+},
+"r1br2k1/1pp1bppp/p1nqpn2/6B1/P1BP4/2N2N1P/1PP2PP1/R2Q1RK1 w - - 1 11": {
+"fenBefore": "r1b2rk1/1pp1bppp/p1nqpn2/6B1/P1BP4/2N2N1P/1PP2PP1/R2Q1RK1 b - - 0 10",
+"san": "Rd8"
 }
 }

@@ -145,6 +145,30 @@ describe('greek-gift-setup, outpost-trade, if-kicked', () => {
   });
 });
 
+describe('base-choice, line-regain, the lever order, both seats', () => {
+  it('c3 holds d4; Bd3 develops and lets …cxd4 take the base, priced by the engine', () => {
+    expect(kind(at('r1bqkbnr/pp3ppp/2n1p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R w KQkq - 2 5'), 'base-choice', 'w')).toMatchObject({ base: 'd4', hold: 'c3', develop: 'Bd3', capture: 'cxd4', played: false });
+  });
+  it('after Nf3 the base is left to …cxd4, where c3 would have held it', () => {
+    const before = 'rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/8/PPP2PPP/RNBQKBNR w KQkq - 0 4';
+    expect(kind(at(after(before, 'Nf3'), { fenBefore: before, san: 'Nf3' }), 'base-choice', 'w')).toMatchObject({ hold: 'c3', capture: 'cxd4', played: true });
+  });
+  it('no base-choice after c3 itself', () => {
+    const before = 'rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/8/PPP2PPP/RNBQKBNR w KQkq - 0 4';
+    expect(kind(at(after(before, 'c3'), { fenBefore: before, san: 'c3' }), 'base-choice')).toBeUndefined();
+  });
+  it('after …fxg6, Nbxd4 wins the pawn back', () => {
+    expect(kind(at('r1bqk2r/pp3ppp/1bn1p1B1/3pP3/3p4/1N3N2/PPP2PPP/R1BQR1K1 b kq - 0 12'), 'line-regain', 'w')).toMatchObject({ after: 'fxg6', regain: 'Nbxd4' });
+  });
+  it('b3 before a4: after a4 the b5 pawn steps on to b4 and the lever hits nothing', () => {
+    expect(kind(at(CHAIN), 'chain-lever', 'w')?.order).toEqual({ first: 'b3', later: 'a4', link: 'b5', step: 'b4' });
+  });
+  it('the side not to move gets its plan from the mover\'s best line (Black\'s Bd6 on White\'s turn)', () => {
+    const p = kind(at('r2qkb1r/pp1n1ppp/2p2n2/4p2b/2BPP3/2P2N2/PP4PP/RNBQ1RK1 w kq - 1 9'), 'develop-next', 'b');
+    expect(p?.moves[0]).toBe('Bd6');
+  });
+});
+
 describe('the weak-pawn plan hits a pawn deep in your half (boardPlanFacts)', () => {
   it('names Nd2, never "plant your knight on c3"', () => {
     const text = boardPlanFacts(DEEP, 'white')?.plans.map((p) => p.text).join(' ') ?? '';

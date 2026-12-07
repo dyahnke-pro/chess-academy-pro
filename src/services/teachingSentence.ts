@@ -2928,7 +2928,8 @@ export function renderPlanIdea(p: PlanIdea, student: 'w' | 'b', key: string): st
         const prep = l.prep && !p.levers.slice(0, i).some((x) => x.move === l.prep) ? `${l.prep} prepares ${l.move}, which ` : `${i === 0 ? '' : 'Then '}${l.move} `;
         return `${openSentence(prep)}hits ${their} pawn on ${l.hits}.`;
       });
-      return [lead, ...steps].join(' ');
+      const why = p.order ? `${p.order.first} comes first: after ${p.order.later}, ${their} pawn on ${p.order.link} steps on to ${p.order.step} and ${p.order.later} hits nothing.` : null;
+      return [lead, ...steps, ...(why ? [why] : [])].join(' ');
     }
     case 'pawn-guard':
       return `${Your} pawn on ${p.pawn} has no pawn guarding it, and ${their} pieces hit it ${p.attackers === 1 ? 'once' : p.attackers === 2 ? 'twice' : `${NUM[p.attackers] ?? p.attackers} times`}. A pawn is the steadiest guard: ${p.blocker ? `once ${your} ${PIECE[p.blocker.piece]} on ${p.blocker.square} moves, ` : ''}${p.move} gives it one.`;
@@ -2961,7 +2962,7 @@ export function renderPlanIdea(p: PlanIdea, student: 'w' | 'b', key: string): st
     }
     case 'develop-next':
       return p.moves.length === 1
-        ? (mine ? `Next comes development: ${p.moves[0]}${castleWords(p.moves[0])}.` : `Their next move is likely development: ${p.moves[0]}${castleWords(p.moves[0])}.`)
+        ? (mine ? `Next comes development: ${p.moves[0]}${castleWords(p.moves[0])}.` : `Their plan is development: ${p.moves[0]}${castleWords(p.moves[0])}.`)
         : `${openSentence(mine ? 'the development plan' : 'their development plan')}: ${p.moves[0]} first, then ${andList(p.moves.slice(1))}.`;
     case 'swing':
       return `${p.first ? '' : 'In the best line, '}${p.move} swings ${your} ${PIECE[p.piece] ?? 'piece'} to the kingside, toward ${their} king.`;
@@ -2969,6 +2970,15 @@ export function renderPlanIdea(p: PlanIdea, student: 'w' | 'b', key: string): st
       return `${Your} ${p.move} gives up castling short, so ${your} king on ${p.king} will go long.`;
     case 'pawn-freed':
       return `${Your} ${p.move} frees ${your} pawn on ${p.pawn}: ${orList(p.pushes)} can come now, and a push hits ${their} pawn on ${p.hits}.`;
+    case 'base-choice': {
+      if (p.played) return `${Your} ${p.develop} develops and lets ${p.capture} take ${your} pawn on ${p.base}, the base of ${your} chain. ${p.hold} would have kept a pawn behind it.`;
+      const price = p.costCp < 25 ? 'about the same' : p.costCp < 60 ? 'about half a pawn lower' : 'close to a pawn lower';
+      return `Two ways to meet the pressure on ${your} pawn on ${p.base}: ${p.hold} keeps a pawn behind it, while ${p.develop} develops and lets ${p.capture} take the base of ${your} chain. The engine rates the developing line ${price}: that is the price of the time.`;
+    }
+    case 'material-open':
+      return `${mine ? 'You are' : 'They are'} ${p.ahead >= 2 ? `${NUM[Math.floor(p.ahead)] ?? Math.floor(p.ahead)} pawns` : 'a pawn'} up, so opening lines with ${p.move} suits ${mine ? 'you' : 'them'}: the ${p.file}-file has no pawn of ${mine ? 'yours' : 'theirs'} on it now.`;
+    case 'line-regain':
+      return `After ${p.after}, ${p.regain} wins the ${p.pawns >= 3 ? 'material' : p.pawns >= 2 ? 'two pawns' : 'pawn'} back.`;
     case 'greek-gift-setup':
       return `If ${mine ? 'they' : 'you'} castle short, ${your} bishop on ${p.bishop} is already aimed at h${p.king[1] === '8' ? '7' : '2'}. With ${your} knight on ${p.knight} one jump from g${p.king[1] === '8' ? '5' : '4'} and the queen behind it, that is the Greek gift setup.`;
     case 'outpost-trade':

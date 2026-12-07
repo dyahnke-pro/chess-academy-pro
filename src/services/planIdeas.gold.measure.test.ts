@@ -39,6 +39,8 @@ describe.runIf(process.env.PLAN_GOLD === '1')('plan ideas against the transcript
         const texts: string[] = [];
         for (const b of boards) for (const student of ['w', 'b'] as const) {
           for (const fct of readBoardAll('planIdeas', { fen: b.fen, prior: b.prior, lines: READS[b.fen] ?? [], student })) texts.push(fct.text);
+          // An idea another computer already carries on the same board (named in the entry).
+          if (entry && 'via' in entry && entry.via === 'tensionKept') for (const fct of readBoardAll('tensionKept', { fen: b.fen, lines: READS[b.fen] ?? [], student })) texts.push(fct.text);
         }
         const hit = entry && 'match' in entry ? texts.find((t) => entry.match.test(t))
           : entry && 'all' in entry && entry.all.every((re) => texts.some((t) => re.test(t))) ? entry.all.map((re) => texts.find((t) => re.test(t))).join(' / ') : undefined;
@@ -50,5 +52,5 @@ describe.runIf(process.env.PLAN_GOLD === '1')('plan ideas against the transcript
     const counted = onBoard - excluded;
     console.log(`${rows.join('\n')}\n\nplan ideas on a board: ${onBoard}; excluded ${excluded}; covered ${covered}/${counted} = ${Math.round((100 * covered) / Math.max(1, counted))}%`);
     expect(onBoard).toBeGreaterThan(0);
-  });
+  }, 300_000);
 });
