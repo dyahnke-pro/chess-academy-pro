@@ -26,6 +26,7 @@ import type { GamePromise } from './learnBoardTeaching';
 import { countWord, withArticle } from '../utils/andList';
 import { openSentence } from '../utils/openSentence';
 import { pieceRef } from './pieceRef';
+import { renderDecisionWeight, renderDecisionWeightIdea } from './teachingSentence';
 
 const name = (p: string): string => PIECE_NAMES[p] ?? 'piece';
 /** PHRASING ROTATES, NEVER ROLLS (CLAUDE.md §THE FOUNDATION): keyed on the
@@ -71,7 +72,7 @@ export function keepTension(fen: string, me: 'w' | 'b', bestSan: string | null):
 
 /** "ANY MOVE IS FINE" (A12, his "know which decisions matter — spend ten
  *  seconds"): the top three moves sit within a hair of each other. */
-export function anyMoveFine(fen: string, lines: Lines): Read | null {
+export function anyMoveFine(fen: string, lines: Lines, played: string | null = null): Read | null {
   // Out of the opening only: "several moves are equal" on move one is true and teaches nothing.
   if (lines.length < 3 || Number(fen.split(' ')[5] ?? 1) < 8) return null;
   const cps = lines.slice(0, 3).map((l) => moverCp(fen, l));
@@ -80,13 +81,22 @@ export function anyMoveFine(fen: string, lines: Lines): Read | null {
   if (Math.max(...cps) - Math.min(...cps) >= criticalityThresholds().notable || Math.abs(cps[0]) > 300) return null;
   const sans = lines.slice(0, 3).map((l) => sanOf(fen, l.moves[0])).filter((x): x is string => !!x);
   if (sans.length < 3) return null;
+  // 🔴 THE BOARD IS READ FOR THE MOVE ON IT (2026-12-06). A lesson and
+  // Review read this board BEFORE the move they narrate, after the move is
+  // played — so "for your next move" was said about the move just made. When
+  // the board carries a played move, the read speaks of THAT move, and only
+  // when it is one of the equal moves (otherwise the choice did matter, and
+  // the move's own grade says so).
+  if (played !== null) {
+    const clean = (s: string): string => s.replace(/[+#!?]/g, '');
+    if (!sans.some((s) => clean(s) === clean(played))) return null;
+    return { idea: renderDecisionWeightIdea(true, fen), claim: 'srr:any-move-fine', namesMove: true, text: renderDecisionWeight({ moves: sans, played, mine: true }, fen) };
+  }
   // It speaks of the move IN FRONT of the student, and often beside the
-  // verdict on the one they just played (Learn tape 2026-10-15: "This is not a
-  // critical moment…" then "Rook takes d3 was the only move…") — so every stem
-  // says which move it means.
-  // The board fact alone: clock advice ("save your time", "keep your clock
-  // for the hard decisions") is never said (David 2026-11-19).
-  return { idea: rot(fen, 'Your next move is not a big decision — several are about equally good.', 'A few moves do the same job here. It is not a critical moment.', 'Nothing hinges on your next move — several do the same job.'), claim: 'srr:any-move-fine', namesMove: true, text: `Several moves are equally good for your next move — ${sans[0]}, ${sans[1]} or ${sans[2]}. Not every move is a big decision.` };
+  // verdict on the one they just played (Learn tape 2026-10-15) — so every
+  // stem says which move it means. The board fact alone: clock advice is
+  // never said (David 2026-11-19).
+  return { idea: renderDecisionWeightIdea(false, fen), claim: 'srr:any-move-fine', namesMove: true, text: renderDecisionWeight({ moves: sans, played: null, mine: true }, fen) };
 }
 
 /** D2 THE UGLY MOVE THAT IS CORRECT ("the hardest move to make"): the engine's
@@ -370,10 +380,12 @@ export function skipMiddleman(fen: string, bestSan: string | null): Read | null 
 
 /** THE USEFUL WAITING MOVE: no move matters much, and the engine's is a small
  *  rook-pawn step — air for the king while they have to commit first. */
-export function usefulWaiting(fen: string, lines: Lines): Read | null {
+export function usefulWaiting(fen: string, lines: Lines, played: string | null = null): Read | null {
   if (!anyMoveFine(fen, lines)) return null;
   const bestSan = sanOf(fen, lines[0]?.moves?.[0]);
   if (!bestSan || !/^[abgh][36]$/.test(bestSan)) return null;
+  // Read for a move already played: only that move can be the waiting move.
+  if (played !== null && played.replace(/[+#!?]/g, '') !== bestSan) return null;
   // A PAWN STEP THAT HITS A PIECE IS NOT A WAIT (Danya, the double attack #1:
   // "Black must act immediately or White's attack becomes unbearable" — g6
   // kicks the queen on f5 with tempo, and the read called it a move that
@@ -386,7 +398,7 @@ export function usefulWaiting(fen: string, lines: Lines): Read | null {
     return !!p && p.color !== r.move.color && p.type !== 'p';
   });
   if (hitsPiece) return null;
-  return { idea: 'Nothing has to happen yet — a useful waiting move is enough, and it makes them commit first.', claim: 'srr:waiting', namesMove: true, text: `Nothing has to happen yet — ${bestSan} is a useful waiting move: it costs nothing, gives your king air, and makes them commit first.`, squares: [bestSan] };
+  return { idea: 'Nothing has to happen yet — a useful waiting move is enough, and it makes them commit first.', claim: 'srr:waiting', namesMove: true, text: `Nothing has to happen yet — ${bestSan} is a useful waiting move: it costs nothing, gives your king air, and makes them commit first.`, squares: [r.move.to] };
 }
 
 /** KEEP A SQUARE VACANT FOR THE KNIGHT: your knight's route to its outpost
@@ -721,6 +733,10 @@ export function speedRunReads(args: {
   /** REQUIRED: in book here — null when unknown, and then the out-of-book
    *  habits stay quiet. */
   inTheory: boolean | null;
+  /** The move already played from this board, when the surface reads the
+   *  board BEFORE the move it narrates (a lesson, Review). Null/absent: the
+   *  move in front of the side to move (Learn, the live read). */
+  played?: string | null;
 }): SpeedRunRead[] {
   const bestSan = sanOf(args.fen, args.lines[0]?.moves?.[0]);
   // RELEVANCE (David 2026-10-06: "make sure all narrations are relevant"): with
@@ -762,7 +778,7 @@ export function speedRunReads(args: {
     tag('playAnyway', playAnyway(args.fen, args.lines)),
     tag('keepSquareForKnight', keepSquareForKnight(args.fen, args.me, bestSan)),
     tag('rightPieceForHole', rightPieceForHole(args.fen, args.me)),
-    tag('usefulWaiting', usefulWaiting(args.fen, args.lines)) ?? tag('anyMoveFine', anyMoveFine(args.fen, args.lines)),
+    tag('usefulWaiting', usefulWaiting(args.fen, args.lines, args.played ?? null)) ?? tag('anyMoveFine', anyMoveFine(args.fen, args.lines, args.played ?? null)),
   ].filter((r): r is SpeedRunRead => !!r).filter((r) => {
     // RELEVANCE (prod tape 2026-10-06, 80 words a move): a read with no stake
     // of its own speaks only where the decision matters — the gap between the

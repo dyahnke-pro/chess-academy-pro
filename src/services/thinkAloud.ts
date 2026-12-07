@@ -344,6 +344,11 @@ export function depthClauses(args: {
   /** REQUIRED: the plies (1-based) the grader called sound — the habit's
    *  evidence rule (`habitsOf`); null where the game's moves are ungraded. */
   sound: ReadonlySet<number> | null;
+  /** The move already played from `fen`, when the surface reads the board
+   *  BEFORE the move it narrates (a lesson, Review's walk). Absent: the move
+   *  in front of the side to move (Learn, positionFacts). The speed-run reads
+   *  that speak of "your next move" speak of THIS move instead. */
+  played?: string;
 }): DepthClause[] {
   const out: DepthClause[] = [];
   try {
@@ -405,7 +410,7 @@ export function depthClauses(args: {
     // His habits of thought that name no move: keep the tension, which side to
     // castle, "any move is fine". The ones that name the engine's move (the
     // ugly move, the provoked commitment) wait for nameMove below.
-    const reads = toMove === args.studentColor ? speedRunReads({ fen: args.fen, me: args.studentColor, lines: args.topLines, inTheory: inBookCachedSync(args.fen, MIN_BOOK_GAMES), ...(args.lastOpponentMove ? { lastMove: args.lastOpponentMove } : {}), ...((): { lastOwnMove?: { fenBefore: string; san: string } } => { const o = ownLastMove(args.history, args.fen); return o ? { lastOwnMove: o } : {}; })() }) : [];
+    const reads = toMove === args.studentColor ? speedRunReads({ fen: args.fen, me: args.studentColor, lines: args.topLines, inTheory: inBookCachedSync(args.fen, MIN_BOOK_GAMES), played: args.played ?? null, ...(args.lastOpponentMove ? { lastMove: args.lastOpponentMove } : {}), ...((): { lastOwnMove?: { fenBefore: string; san: string } } => { const o = ownLastMove(args.history, args.fen); return o ? { lastOwnMove: o } : {}; })() }) : [];
     const push = (r: (typeof reads)[number], text: string): void => { out.push({ kind: SPEED_RUN_KIND[r.id], text, ...(r.ideaNames && text === r.idea ? { namesStudentMove: namesMoves(args.studentColor, args.fen, r.ideaNames) } : {}), ...(text === r.text ? (r.squares ? { squares: r.squares } : {}) : (r.ideaSquares ? { squares: r.ideaSquares } : {})), ...(r.stakes ? { stakes: r.stakes } : {}), ...(r.claim ? { claim: r.claim } : {}), ...(r.promise ? { promise: r.promise } : {}) }); };
     // ATTACK, SACRIFICES AND KINGS (batch 4) — each read carries its proof.
     const kings = toMove === args.studentColor ? kingAttackReads({ fen: args.fen, me: args.studentColor, lines: args.topLines }) : [];

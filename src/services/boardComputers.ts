@@ -334,6 +334,8 @@ import type { FollowLines } from './exchangeLedger';
 import type { IntentReads } from './moveIntent';
 import { moveIntent, intentRule } from './moveIntent';
 import { moveAspects, evalReadingEvidence, signedBand } from './reviewMoveBriefing';
+import { moveVerdictOf, standingOf, decisionWeightOf, pawnsWords } from './evalWords';
+import { renderMoveVerdict, renderStandingWords, renderDecisionWeight } from './teachingSentence';
 import { moveJob, isBareJob, MINE } from './bookMoveWhy';
 import { BOOK_JOB_IDEA, FUNDAMENTAL_IDEA } from './ideaKind';
 import { computeMoveFundamentals } from './moveFundamentals';
@@ -1239,6 +1241,11 @@ export interface BoardContexts {
   takesAway: { words: MoveWords };
   gambitOffer: { words: MoveWords; after: readonly AnalysisLine[]; student: Color; costCp: number | null };
   standingRead: { words: MoveWords; student: Color; before: AnalysisLine; after: AnalysisLine; lines: readonly AnalysisLine[] | null };
+  /** EVAL WORDS (`evalWords`): the move's worth in a player's words (clearly
+   *  best, a sound grab, the simplest, an inaccuracy, a mistake), the standing
+   *  it leaves, and whether the choice mattered at all — off the board's own
+   *  MultiPV read (`before`, best first) and the read after the move. */
+  evalWords: { words: MoveWords; student: Color; before: readonly AnalysisLine[]; after: readonly AnalysisLine[] };
   movePurpose: { words: MoveWords; reads: IntentReads; line: readonly string[] | null; costCp: number | null; ruleBoard: { fen: string; taught: ReadonlySet<string> } | null };
   onlyMoveRead: { words: MoveWords; fan: readonly AnalysisLine[] };
   principle: { fenBefore: string; san: string; student: Color; taught: ReadonlySet<string>; stemKey: number; namesPlayedMove: boolean };
@@ -6891,6 +6898,48 @@ export const BOARD_COMPUTERS = {
     }),
     computer: 'evalReading',
     kind: 'eval',
+    phase: ANY,
+    surfaces: FACT_SET_SURFACES,
+  },
+  evalWords: {
+    // HIS GRADES AND HIS "THIS ONE DOESN'T MATTER" (Danya gold, evaluation +
+    // decision-weight): priced off the engine's reads, worded by the renderer.
+    read: ({ words: w, student, before, after }, fact) => safe(() => {
+      const out: CoachFact[] = [];
+      const fenAfter = boardAfter(w.fenBefore, w.san);
+      if (!fenAfter || before.length === 0) return out;
+      const mover = sideToMove(w.fenBefore);
+      const mine = mover === student;
+      const subject = w.moverIsStudent === true && !w.namesPlayedMove ? 'Your move' : w.san.replace(/[!?]+$/, '');
+      const v = moveVerdictOf(w.fenBefore, w.san, before, after);
+      const weight = decisionWeightOf(w.fenBefore, before, w.san, after[0] ? seatCp(after[0], mover) : null);
+      if (v) {
+        const piece = (() => { try { return new Chess(w.fenBefore).move(w.san).piece; } catch { return 'p'; } })();
+        const text = renderMoveVerdict({ ...v, piece, costWords: pawnsWords(v.costCp), gapWords: v.runnerUp ? pawnsWords(v.runnerUp.gapCp) : null }, subject, mine ? 'your' : 'their', `${w.fenBefore}|${w.san}`);
+        const f = moveIdeaFact(fact, w, { kind: 'quality', idea: 'eval', weight: v.grade === 'good' ? 40 : 66, text, squares: v.square ? [v.square] : [], extraClaims: [`grade:${w.fenBefore.split(' ')[0]}:${w.san}`] });
+        if (f) out.push(f);
+      }
+      if (weight) {
+        const text = renderDecisionWeight({ moves: weight.moves, played: weight.played, mine }, w.fenBefore);
+        const f = moveIdeaFact(fact, w, { kind: 'contrast', idea: 'choice', weight: 44, text, squares: [], extraClaims: ['srr:any-move-fine'] });
+        if (f) out.push(f);
+      }
+      const st = standingOf(fenAfter, after);
+      if (st) {
+        const favoursStudent = st.favours === null ? null : st.favours === student;
+        const studentCp = st.cp * (student === 'w' ? 1 : -1);
+        const text = renderStandingWords({ band: st.band, favoursStudent, materialEdge: st.materialEdge, endgame: st.endgame, mate: st.mate }, fenAfter);
+        // The standing is a fact about the board the move made, not a job of
+        // the move: its own claim (one claim with `standingRead`), never the
+        // move's `move:<from><to>:idea:eval` claim the grade carries.
+        const claim = `standing:${signedBand(studentCp)}`;
+        out.push(placedAs(fact({ key: `standing~eval~42~0~~${claim}`, claims: [claim], text, proof: NO_PROOF.description, squares: [], stakes: null,
+          seat: mine ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: fenAfter }), 'eval', null));
+      }
+      return out;
+    }),
+    computer: 'evalWords',
+    kind: 'quality',
     phase: ANY,
     surfaces: FACT_SET_SURFACES,
   },

@@ -1,0 +1,125 @@
+// Eval words on real boards from the transcript gold (saved Stockfish reads,
+// depth 16 MultiPV 5) — positive and negative cases, and the "any move is
+// fine" read said for the move a lesson has just played.
+import { describe, it, expect } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { moveVerdictOf, standingOf, decisionWeightOf } from './evalWords';
+import { renderMoveVerdict, renderDecisionWeight, renderStandingWords } from './teachingSentence';
+import { anyMoveFine } from './speedRunReads';
+import { depthClauses } from './thinkAloud';
+import { readBoardAll } from './boardComputers';
+import type { AnalysisLine } from '../types';
+
+interface Fx { fenBefore?: string; san?: string; before: AnalysisLine[]; after?: AnalysisLine[] }
+const FX = JSON.parse(readFileSync('src/services/__fixtures__/danyaEvalWords.reads.json', 'utf8')) as Record<string, Fx>;
+const at = (id: string): Fx & { fenBefore: string; san: string } => FX[id] as Fx & { fenBefore: string; san: string };
+const ranked = (ls: AnalysisLine[]): AnalysisLine[] => ls.map((l, i) => ({ ...l, rank: i + 1 }));
+const verdict = (id: string) => { const f = at(id); return moveVerdictOf(f.fenBefore, f.san, f.before, f.after ?? []); };
+
+describe('moveVerdictOf — the move\'s worth in a player\'s words', () => {
+  it('Nc3 throwing away the pawn is a mistake (1671, move 8)', () => {
+    expect(verdict('vc-1671V8LrEwk-15')?.grade).toBe('mistake');
+  });
+  it('…f6 opening the centre undeveloped is a mistake (6si, move 12)', () => {
+    expect(verdict('vc-6si_sctYAS0-24')?.grade).toBe('mistake');
+  });
+  it('exf6 at +4 is not the best but the simplest — never a "mistake" in a won game', () => {
+    const v = verdict('vc-6si_sctYAS0-25');
+    expect(v?.grade).toBe('simplest');
+  });
+  it('a4 is clearly the best, with the next best named', () => {
+    const v = verdict('vc-6si_sctYAS0-15');
+    expect(v?.grade).toBe('clear-best');
+    expect(v?.runnerUp?.san).toBe('O-O');
+  });
+  it('Ne2 is a retreat that is still good; Be2 is the kicked bishop moved again', () => {
+    expect(verdict('vc-26ZXZEiudhA-21')?.nature).toBe('retreat');
+    expect(verdict('vc-6si_sctYAS0-11')?.nature).toBe('again');
+  });
+  it('a plain good move with nothing to say about it stays silent (Ne4, 26ZX move 16)', () => {
+    expect(verdict('vc-26ZXZEiudhA-31')).toBeNull();
+  });
+  it('renders the grade with the cost in pawns', () => {
+    const v = verdict('vc-1671V8LrEwk-15');
+    expect(v).not.toBeNull();
+    if (!v) return;
+    const t = renderMoveVerdict({ ...v, piece: 'n', costWords: 'about a pawn and a half', gapWords: null }, 'Nc3', 'their', 'k');
+    expect(t).toMatch(/^Nc3 is (a|a real) mistake/);
+  });
+});
+
+describe('standingOf — who stands better, and the count when it is the reason', () => {
+  it('two pawns up at -2.2 (1671 after …Nc6)', () => {
+    const f = at('vc-1671V8LrEwk-24');
+    const fenAfter = 'r1bq1rk1/pppp1ppp/2n5/8/2B5/P1P5/3N1PPP/R2Q1RK1 w - - 1 13';
+    const s = standingOf(fenAfter, f.after ?? []);
+    expect(s?.materialEdge).toBe(2);
+    expect(renderStandingWords({ band: s!.band, favoursStudent: true, materialEdge: s!.materialEdge, endgame: s!.endgame, mate: s!.mate }, 'k')).toBe('You are clearly better — you are two pawns up.');
+  });
+  it('a pawn up at +6.9 is winning for another reason: the count is not said', () => {
+    const fen = 'r4b1r/p2k2pp/1qn1Rn2/3P2N1/2p5/8/2P2PPP/RNBQ2K1 b - - 0 17';
+    const s = standingOf(fen, FX[fen].before);
+    expect(s?.band).toBe('decisive');
+    expect(s?.materialEdge).toBe(0);
+  });
+  it('a queenless level board is a level endgame', () => {
+    const fen = 'r1b4r/ppppk1pp/8/8/3Pn3/5N2/PP3PPP/RN2K2R w KQ - 0 13';
+    const s = standingOf(fen, FX[fen].before);
+    expect(s?.band).toBe('level');
+    expect(s?.endgame).toBe(true);
+  });
+});
+
+describe('decisionWeightOf — whether the choice mattered', () => {
+  it('Nc6 was one of several equal retreats (1671 move 12)', () => {
+    const f = at('vc-1671V8LrEwk-24');
+    const d = decisionWeightOf(f.fenBefore, f.before, 'Nc6');
+    expect(d?.moves).toEqual(expect.arrayContaining(['Ne6', 'Nc6', 'd5']));
+  });
+  it('never both "clearly the best" and "any of these" on one board (Be2, 6si move 6)', () => {
+    const f = at('vc-6si_sctYAS0-11');
+    expect(verdict('vc-6si_sctYAS0-11')?.grade).toBe('clear-best');
+    expect(decisionWeightOf(f.fenBefore, f.before, 'Be2')).toBeNull();
+  });
+  it('a move worse than the equal set is not "one of them" (…Qb4, 26ZX)', () => {
+    const f = at('vc-26ZXZEiudhA-22');
+    expect(decisionWeightOf(f.fenBefore, f.before, 'Qb4', -74)).toBeNull();
+  });
+  it('the played form names the move played and the others', () => {
+    const t = renderDecisionWeight({ moves: ['Nc6', 'Ne6', 'd5'], played: 'Nc6', mine: true }, 'x');
+    expect(t).toMatch(/Nc6/);
+    expect(t).not.toMatch(/next move/);
+  });
+});
+
+describe('"any move is fine" read for the move a lesson just played (root-cause fix)', () => {
+  const f = at('vc-26ZXZEiudhA-33'); // a5, c3, Rc1 within a pawn; Nc5 was played
+  const top = ranked(f.before);
+  it('the next-move form still speaks of the next move (Learn, live boards)', () => {
+    expect(anyMoveFine(f.fenBefore, top)?.text).toMatch(/your next move/);
+  });
+  it('read for a played move outside the equal set, it says nothing', () => {
+    expect(anyMoveFine(f.fenBefore, top, 'Nc5')).toBeNull();
+  });
+  it('read for a played move inside the set, it speaks of THAT move, never "your next move"', () => {
+    const r = anyMoveFine(f.fenBefore, top, 'c3');
+    expect(r?.text).toMatch(/c3/);
+    expect(r?.text).not.toMatch(/next move/);
+    expect(r?.idea).not.toMatch(/next move/);
+  });
+  it('depthClauses with the played move never says "your next move"', () => {
+    const out = depthClauses({ theory: true, sound: null, fen: f.fenBefore, history: [], topLines: top, studentColor: 'w', nameMove: true, played: 'Nc5' });
+    expect(out.some((c) => /next move/.test(c.text))).toBe(false);
+    const live = depthClauses({ theory: true, sound: null, fen: f.fenBefore, history: [], topLines: top, studentColor: 'w', nameMove: true });
+    expect(live.some((c) => /next move/.test(c.text))).toBe(true);
+  });
+});
+
+describe('the registry reads it for the lesson fact set', () => {
+  it('evalWords returns the grade and the standing for …f6', () => {
+    const f = at('vc-6si_sctYAS0-24');
+    const out = readBoardAll('evalWords', { words: { fenBefore: f.fenBefore, san: f.san, moverIsStudent: false, tense: 'past', namesPlayedMove: true }, student: 'w', before: ranked(f.before), after: ranked(f.after ?? []) });
+    expect(out.map((x) => x.text).join(' ')).toMatch(/f6 is (a|a real) mistake/);
+    expect(out.some((x) => /You are winning/.test(x.text))).toBe(true);
+  });
+});

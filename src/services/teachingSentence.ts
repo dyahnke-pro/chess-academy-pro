@@ -2828,3 +2828,75 @@ export function renderClosedCentreKick(d: { pawn: string; piece: string; square:
 export function renderKingDefender(d: { kingSq: string; guarded: string; piece: string }): string {
   return `Their king came to ${d.kingSq} to guard the ${d.piece} on ${d.guarded}. A king is a poor defender: one check and it has to move.`;
 }
+
+// ───────────── EVAL WORDS (`evalWords`): the move's worth, the standing,
+// whether the choice mattered — in a player's words. ─────────────
+
+
+/** The standing in one short sentence, from the student's seat. `owner`
+ *  'you' = the student is the favoured side. */
+export function renderStandingWords(d: { band: EvalBand; favoursStudent: boolean | null; materialEdge: number; endgame: boolean; mate: boolean }, key: string): string {
+  const k = stemKeyOf(key);
+  if (d.favoursStudent === null || d.band === 'level') {
+    return d.endgame ? rotateStem(['It is a level endgame.', 'The endgame is level.'], k) : rotateStem(['It is level.', 'The game is balanced.'], k);
+  }
+  const who = d.favoursStudent ? 'You are' : 'They are';
+  if (d.mate) return d.favoursStudent ? 'You have a forced mate.' : 'They have a forced mate.';
+  const words = d.band === 'decisive' ? 'winning' : d.band === 'clearly' ? 'clearly better' : 'slightly better';
+  const count = d.materialEdge >= 1 && d.band !== 'slightly'
+    ? ` — ${d.favoursStudent ? 'you are' : 'they are'} ${d.materialEdge === 1 ? 'a pawn' : d.materialEdge === 2 ? 'two pawns' : d.materialEdge === 3 ? 'a piece' : `${countWord(d.materialEdge)} points`} up`
+    : '';
+  const ending = d.endgame ? ' in this endgame' : '';
+  return `${who} ${words}${ending}${count}.`;
+}
+
+/** The move's grade. `subject` names the move ("Nc6", "Your move"), `owner`
+ *  says whose pieces ("your" / "their"). */
+export function renderMoveVerdict(v: { grade: 'clear-best' | 'good' | 'simplest' | 'better-recapture' | 'inaccuracy' | 'mistake' | 'blunder'; nature: 'retreat' | 'again' | 'develop' | 'grab' | null; piece: string; bestSan: string | null; runnerUp: { san: string; gapCp: number } | null; costWords: string; gapWords: string | null; square: string | null }, subject: string, owner: 'your' | 'their', key: string): string {
+  const k = stemKeyOf(key);
+  const piece = PIECE_WORD[v.piece] ?? 'piece';
+  switch (v.grade) {
+    case 'blunder': return `${subject} is a blunder: it gives away ${v.costWords}${v.bestSan ? `, where ${v.bestSan} held` : ''}.`;
+    case 'mistake': return rotateStem([`${subject} is a mistake: it costs ${v.costWords}.`, `${subject} is a real mistake. It gives up ${v.costWords}.`], k);
+    case 'inaccuracy': return rotateStem([`${subject} is a small inaccuracy: it gives up ${v.costWords}.`, `${subject} is a mild inaccuracy, ${v.costWords} worse than the best.`], k);
+    case 'simplest': return `${subject} is not the engine's first choice, but it is the simplest: the capture keeps the game won.`;
+    case 'better-recapture': return `Both ways of taking back on ${v.square} hold, but ${v.bestSan} was the slightly better recapture.`;
+    case 'clear-best': {
+      const next = v.runnerUp && v.gapWords ? ` The next best, ${v.runnerUp.san}, gives up ${v.gapWords}.` : '';
+      const what = v.nature === 'retreat' ? 'goes backwards' : v.nature === 'again' ? `moves ${owner} ${piece} again after the pawn kicked it` : v.nature === 'develop' ? `brings out ${owner} ${piece}` : v.nature === 'grab' ? 'takes the pawn' : null;
+      return what ? `${subject} ${what}, and it is clearly the best move here.${next}` : `${subject} is clearly the best move here.${next}`;
+    }
+    case 'good':
+      if (v.nature === 'retreat') return rotateStem([`${subject} goes backwards, and it is still a good move. A retreat is not a bad move by itself.`, `${subject} retreats ${owner} ${piece}, and that is fine: backwards moves can be the best ones.`], k);
+      if (v.nature === 'again') return `${subject} moves ${owner} ${piece} again after the pawn kicked it, and here that costs nothing: a lost move matters little when nothing can punish it.`;
+      if (v.nature === 'develop') return `${subject} brings out ${owner} ${piece}, and it is the natural, best move here.`;
+      if (v.nature === 'grab') return rotateStem([`${subject} takes the pawn, and the grab is sound: it costs nothing.`, `${subject} grabs a pawn, and it holds.`], k);
+      return `${subject} is a good move.`;
+  }
+}
+
+/** Whether the choice mattered: several moves about equally good. `played`
+ *  null = the move in front of the side to move; otherwise the move already
+ *  made, which is one of them. `mine`: the student chooses. */
+export function renderDecisionWeight(d: { moves: readonly string[]; played: string | null; mine: boolean }, key: string): string {
+  const k = stemKeyOf(key);
+  if (d.played === null) {
+    return d.mine
+      ? `Several moves are equally good for your next move: ${orList(d.moves)}. Not every move is a big decision.`
+      : `Several moves are about equally good for them here: ${orList(d.moves)}.`;
+  }
+  const clean = (s: string): string => s.replace(/[+#!?]/g, '');
+  const others = d.moves.filter((m) => clean(m) !== clean(d.played as string));
+  return rotateStem([
+    `${d.played} was not a big decision: ${orList(others)} ${others.length === 1 ? 'was' : 'were'} about as good.`,
+    `The choice hardly mattered here: ${andList([d.played, ...others])} are about equally good.`,
+  ], k);
+}
+
+/** The same weighing without naming a move (a surface that holds the move):
+ *  of the move in front of the student, or of the one just played. */
+export function renderDecisionWeightIdea(played: boolean, key: string): string {
+  return played
+    ? rotateStem(['That was not a big decision — several moves were about equally good.', 'Nothing hinged on that move — several did the same job.'], stemKeyOf(key))
+    : rotateStem(['Your next move is not a big decision — several are about equally good.', 'A few moves do the same job here. It is not a critical moment.', 'Nothing hinges on your next move — several do the same job.'], stemKeyOf(key));
+}

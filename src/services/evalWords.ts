@@ -1,0 +1,252 @@
+// EVAL WORDS — how good a move is and how much the choice mattered, in a
+// player's words, priced off the engine's own reads (G0: the engine decides,
+// this module only reads its numbers; teachingSentence writes the sentence).
+//
+// Three reads, all DATA:
+//   - `moveVerdictOf`: the move's grade (clearly best, a sound grab, the
+//     simplest way to stay winning, a small inaccuracy, a mistake, a blunder)
+//     from what it costs against the board's best line, with what the move
+//     itself is (a retreat, a second move of a piece, a developing move, a
+//     capture) when that is the point worth saying;
+//   - `standingOf`: who stands better on a board, by the one band ladder
+//     (`evalBand`), with the material count when the count is the reason and
+//     the endgame named when the queens are gone;
+//   - `decisionWeightOf`: whether the choice mattered — several moves inside
+//     the same expected score ("any of these"), read for a move already played
+//     or for the move in front of the side to move.
+// Pure: chess.js only.
+import { Chess } from 'chess.js';
+import { evalBand, type EvalBand } from './evalBand';
+import { expectedScore, seatCp } from './winChance';
+import { materialBalance } from './pieceValues';
+
+export interface EvalLine { evaluation: number; mate: number | null; moves: readonly string[] }
+type Side = 'w' | 'b';
+
+/** Two moves are "about equally good" when their expected scores sit closer
+ *  than this — under half a pawn in a level game, more when one side is
+ *  winning (the win is the same win whichever way it is kept). The SAME bar
+ *  as an inaccuracy, so "clearly the best" and "any of these" can never both
+ *  be said of one board. */
+export const SAME_CHOICE_ES = 0.04;
+/** A won (or lost) board: past this, a cost that keeps the band is not an
+ *  error the player needs to hear. */
+const DECIDED_CP = 300;
+/** Below this move number the opening's book owns the choice. */
+const FIRST_FREE_MOVE = 6;
+/** What a move gives away, in expected score (a draw is 0.5): the bars sit
+ *  where the centipawn bars sit on a level board (half a pawn, a pawn, two
+ *  pawns), and stretch as the game is decided. */
+export const INACCURACY_ES = 0.04;
+export const MISTAKE_ES = 0.09;
+export const BLUNDER_ES = 0.18;
+/** A win kept: past this the game stays clearly won. */
+const KEPT_WIN_CP = 250;
+
+const sideOf = (fen: string): Side => (fen.split(' ')[1] === 'b' ? 'b' : 'w');
+const uciOfMove = (m: { from: string; to: string; promotion?: string }): string => `${m.from}${m.to}${m.promotion ?? ''}`;
+function sanAt(fen: string, uci: string | undefined): string | null {
+  if (!uci || uci.length < 4) return null;
+  try { return new Chess(fen).move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] }).san; } catch { return null; }
+}
+
+// ───────────────────────── standing ─────────────────────────
+
+export interface Standing {
+  /** White-POV centipawns (mate folded to ±MATE_CP by `seatCp`). */
+  cp: number;
+  band: EvalBand;
+  /** The side the band favours, null on a level board. */
+  favours: Side | null;
+  /** Material, in pawns, for the side the band favours (0 when level or the
+   *  count disagrees with the engine — then the count is not the reason). */
+  materialEdge: number;
+  /** The queens are gone: the board is an endgame. */
+  endgame: boolean;
+  /** A forced mate is on the board for `favours`. */
+  mate: boolean;
+}
+
+export function standingOf(fen: string, lines: readonly EvalLine[]): Standing | null {
+  const top = lines[0];
+  if (!top) return null;
+  let board: Chess;
+  try { board = new Chess(fen); } catch { return null; }
+  const cp = seatCp(top, 'w');
+  const band = evalBand(cp);
+  const favours: Side | null = band === 'level' ? null : cp > 0 ? 'w' : 'b';
+  const bal = materialBalance(fen);
+  const edge = favours ? (favours === 'w' ? bal : -bal) : 0;
+  const queens = board.board().flat().filter((c) => c?.type === 'q').length;
+  // The count is the reason only when it carries most of the engine's number
+  // (a pawn up at +7 is winning for another reason).
+  const explains = edge > 0 && edge >= Math.abs(cp) / 100 - 1.5;
+  return { cp, band, favours, materialEdge: explains ? edge : 0, endgame: queens === 0, mate: top.mate != null };
+}
+
+// ───────────────────────── decision weight ─────────────────────────
+
+export interface DecisionWeight {
+  /** The moves (SAN) that are about equally good, best first. */
+  moves: string[];
+  /** The move played from this board, when the read is about a move already
+   *  made — always one of `moves`. Null: the read is about the next move. */
+  played: string | null;
+  /** The side that chooses. */
+  mover: Side;
+}
+
+/** Several moves inside one expected score (`SAME_CHOICE_ES`) of the best.
+ *  `playedCp` is the played move's own value (mover POV) when it is not one of
+ *  `lines`. `played` (SAN) reads it for a move already made: it speaks only when that
+ *  move is one of them — otherwise the choice DID matter and the move's own
+ *  grade says so. */
+export function decisionWeightOf(fen: string, lines: readonly EvalLine[], played: string | null, playedCp: number | null = null): DecisionWeight | null {
+  if (lines.length < 2) return null;
+  if (Number(fen.split(' ')[5] ?? 1) < FIRST_FREE_MOVE) return null;
+  const mover = sideOf(fen);
+  const es = (l: EvalLine): number => expectedScore(seatCp(l, mover));
+  const best = es(lines[0]);
+  // A board with a forced mate in hand is never "any move".
+  if (lines[0].mate != null) return null;
+  const close = lines.filter((l) => best - es(l) < SAME_CHOICE_ES);
+  if (close.length < 2) return null;
+  const sans = close.map((l) => sanAt(fen, l.moves[0])).filter((s): s is string => !!s);
+  if (sans.length < 2) return null;
+  if (played === null) return { moves: sans, played: null, mover };
+  const clean = (s: string): string => s.replace(/[+#!?]/g, '');
+  if (sans.some((s) => clean(s) === clean(played))) return { moves: sans, played, mover };
+  // The played move outside the read's top lines: its own read after the
+  // move (mover POV) says whether it was one of the equal moves too.
+  if (playedCp === null || best - expectedScore(playedCp) >= SAME_CHOICE_ES) return null;
+  return { moves: [...sans, played], played, mover };
+}
+
+// ───────────────────────── the move's verdict ─────────────────────────
+
+export type MoveGrade =
+  | 'clear-best' // the best move, by a margin over the next
+  | 'good'       // the best or within a hair, said only for what the move is
+  | 'simplest'   // not the best, a capture that keeps a won game won
+  | 'better-recapture' // a capture that holds, but the other capture on that square was a touch better
+  | 'inaccuracy' | 'mistake' | 'blunder';
+
+export type MoveNature = 'retreat' | 'again' | 'develop' | 'grab' | null;
+
+export interface MoveVerdict {
+  san: string;
+  mover: Side;
+  grade: MoveGrade;
+  /** What the move cost against the best line, mover POV centipawns (≥ 0). */
+  costCp: number;
+  /** The best move (SAN) when the played move was not it. */
+  bestSan: string | null;
+  /** clear-best: the next best move and how much it gives up. */
+  runnerUp: { san: string; gapCp: number } | null;
+  /** What the move is, when that is the point worth saying with a good grade. */
+  nature: MoveNature;
+  /** The square both recaptures take on (better-recapture). */
+  square: string | null;
+  /** The mover's standing after the move, by the band ladder. */
+  after: Standing | null;
+}
+
+const MINOR_HOME: Record<Side, readonly string[]> = { w: ['b1', 'g1', 'c1', 'f1'], b: ['b8', 'g8', 'c8', 'f8'] };
+
+/** Is the piece on `sq` attacked by a pawn of the other side on `fen`? */
+function kickedByPawn(fen: string, sq: string, color: Side): boolean {
+  const file = sq.charCodeAt(0); const rank = Number(sq[1]);
+  const dir = color === 'w' ? 1 : -1; // an enemy pawn attacking it stands one rank ahead of it
+  let b: Chess;
+  try { b = new Chess(fen); } catch { return false; }
+  return [-1, 1].some((d) => {
+    const f = String.fromCharCode(file + d); const r = rank + dir;
+    if (f < 'a' || f > 'h' || r < 1 || r > 8) return false;
+    const p = b.get(`${f}${r}` as never);
+    return !!p && p.type === 'p' && p.color !== color;
+  });
+}
+
+function natureOf(fen: string, m: { from: string; to: string; piece: string; color: Side; captured?: string }): MoveNature {
+  if (m.captured) return m.captured === 'p' ? 'grab' : null;
+  if (m.piece === 'p' || m.piece === 'k') return null;
+  // A piece a pawn kicked, moved again: the second move of it costs nothing
+  // here (his "you can afford to move the same piece twice").
+  if ((m.piece === 'n' || m.piece === 'b') && kickedByPawn(fen, m.from, m.color)) return 'again';
+  const back = (r: string): number => (m.color === 'w' ? Number(r) : 9 - Number(r));
+  if (back(m.to[1]) < back(m.from[1])) return 'retreat';
+  if ((m.piece === 'n' || m.piece === 'b') && MINOR_HOME[m.color].includes(m.from)) return 'develop';
+  return null;
+}
+
+/**
+ * The verdict on `san` played at `fenBefore`. `before` is the board's own read
+ * (best first, MultiPV), `after` the read of the board the move made. Null
+ * when there is nothing a player would say about the move's worth: a plain
+ * good move, a lost game made no more lost, or reads too thin to price it.
+ */
+export function moveVerdictOf(fenBefore: string, san: string, before: readonly EvalLine[], after: readonly EvalLine[]): MoveVerdict | null {
+  const top = before[0];
+  if (!top) return null;
+  let move: ReturnType<Chess['move']>; let fenAfter: string;
+  try { const c = new Chess(fenBefore); move = c.move(san); fenAfter = c.fen(); } catch { return null; }
+  const mover = move.color as Side;
+  const uci = uciOfMove(move);
+  const own = before.find((l) => l.moves[0] === uci);
+  const playedCp = own ? seatCp(own, mover) : after[0] ? seatCp(after[0], mover) : null;
+  if (playedCp === null) return null;
+  const bestCp = seatCp(top, mover);
+  const isBest = top.moves[0] === uci;
+  const cost = isBest ? 0 : Math.max(0, bestCp - playedCp);
+  const bestSan = isBest ? null : sanAt(fenBefore, top.moves[0]);
+  const standAfter = standingOf(fenAfter, after.length ? after : own ? [{ ...own, moves: own.moves.slice(1) }] : []);
+  const base = { san: move.san, mover, costCp: Math.round(cost), bestSan, after: standAfter, square: null as string | null, runnerUp: null as MoveVerdict['runnerUp'] };
+
+  // PRICED IN WINNING CHANCES, NOT CENTIPAWNS: a pawn and a quarter thrown
+  // away at +4 still leaves the game won, the same pawn at 0 decides it.
+  const drop = expectedScore(bestCp) - expectedScore(playedCp);
+  // A lost game stays lost: no grade is news.
+  if (bestCp <= -DECIDED_CP && playedCp <= -DECIDED_CP) return null;
+  // A won game kept clearly won: a capture that does it is the simplest way;
+  // nothing else short of a real mistake is news.
+  if (bestCp >= DECIDED_CP && playedCp >= KEPT_WIN_CP && drop < MISTAKE_ES) {
+    if (!isBest && move.captured && cost >= 15) return { ...base, grade: 'simplest', nature: null };
+    return null;
+  }
+  if (drop >= BLUNDER_ES) return { ...base, grade: 'blunder', nature: null };
+  if (drop >= MISTAKE_ES) return { ...base, grade: 'mistake', nature: null };
+  if (drop >= INACCURACY_ES) return { ...base, grade: 'inaccuracy', nature: null };
+
+  // A capture that holds, beside the other capture on the same square that
+  // was a touch better (his "in hindsight the other recapture").
+  if (!isBest && move.captured && cost >= 15) {
+    let bestMove: ReturnType<Chess['move']> | null = null;
+    try { bestMove = new Chess(fenBefore).move({ from: top.moves[0].slice(0, 2), to: top.moves[0].slice(2, 4), promotion: top.moves[0][4] }); } catch { bestMove = null; }
+    if (bestMove?.captured && bestMove.to === move.to) return { ...base, grade: 'better-recapture', nature: null, square: move.to };
+  }
+
+  // The best by a margin: the next best gives up at least an inaccuracy.
+  if (isBest && before.length >= 2) {
+    const next = before[1];
+    const gap = bestCp - seatCp(next, mover);
+    const nextSan = sanAt(fenBefore, next.moves[0]);
+    if (expectedScore(bestCp) - expectedScore(seatCp(next, mover)) >= INACCURACY_ES && nextSan) return { ...base, grade: 'clear-best', nature: natureOf(fenBefore, move as never), runnerUp: { san: nextSan, gapCp: Math.round(gap) } };
+  }
+  // A good move speaks only for what it is — the retreat that is still good,
+  // the second move of a piece that costs nothing, the developing move that is
+  // the best, the pawn grab that holds.
+  const nature = cost <= 15 ? natureOf(fenBefore, move as never) : null;
+  if (!nature) return null;
+  return { ...base, grade: 'good', nature };
+}
+
+/** The pawns a centipawn gap is worth, in the words players use. */
+export function pawnsWords(cp: number): string {
+  const p = Math.abs(cp) / 100;
+  if (p < 0.75) return 'about half a pawn';
+  if (p < 1.25) return 'about a pawn';
+  if (p < 1.75) return 'about a pawn and a half';
+  if (p < 2.5) return 'about two pawns';
+  if (p < 4) return 'about a piece';
+  return 'more than a piece';
+}

@@ -355,6 +355,9 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
     fen: i.fenBefore,
     history: i.history,
     topLines: i.reads?.before ?? [],
+    // The board is read BEFORE the move this turn narrates: the reads about
+    // "your next move" speak of the move played.
+    played: i.san,
     studentColor: mine ? sideOf(i.fenBefore) : sideOf(i.fenBefore) === 'w' ? 'b' : 'w',
     nameMove: i.namesPlayedMove,
     theory: i.theory,
@@ -1172,6 +1175,12 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
       // ONE STANDING IS ONE CLAIM: "you're losing — you're down a pawn" said on
       // move after move was the same claim (the say-once memory holds it).
       push(readBoardAll('standingRead', { words, student, before: before0, after: after0, lines: i.reads?.after ?? null }), 'evalRead');
+    }
+    // HIS GRADES IN A PLAYER'S WORDS (`evalWords`): the move's worth off the
+    // board's own MultiPV read, whether the choice mattered, and the standing
+    // it leaves (one claim with the standing above: `standing:<band>`).
+    if (i.reads && i.reads.before.length > 0) {
+      push(readBoardAll('evalWords', { words, student, before: i.reads.before, after: i.reads.after }), 'evalRead');
     }
   }
   // THE REPLY TREE (his "if Black plays Qe7, you play d4, cementing the
