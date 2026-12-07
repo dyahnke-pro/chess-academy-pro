@@ -108,6 +108,24 @@ describe('unguardable pawn: a pawn blocked by an enemy pawn never comes to guard
   });
 });
 
+describe('knight-starved', () => {
+  it('the knight on h2: h5 takes g4 and e4 takes f3', () => {
+    const p = of(read('5rk1/1p4p1/2pqr3/3n3p/p2Ppp2/P3P2P/1PRQ1PPN/5RK1 w - - 0 26'), 'knight-starved')[0];
+    expect(p).toMatchObject({ side: 'b', knight: 'h2' });
+    expect(p.takes.map((t) => t.square).sort()).toEqual(['f3', 'g4']);
+  });
+  it('not on the start board', () => {
+    expect(of(read('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1'), 'knight-starved')).toEqual([]);
+  });
+});
+
+describe('material-open: ahead by the capture itself', () => {
+  it('dxc6 wins a pawn and opens the d-file', () => {
+    const p = of(read('rn1q1rk1/p2b1pbp/2Pp1np1/1p2p3/2P1P3/2N1BP2/PP1Q2PP/2KR1BNR b - - 0 10', { fenBefore: 'rn1q1rk1/p2b1pbp/2pp1np1/1p1Pp3/2P1P3/2N1BP2/PP1Q2PP/2KR1BNR w - - 0 10', san: 'dxc6' }), 'material-open')[0];
+    expect(p).toMatchObject({ side: 'w', move: 'dxc6', file: 'd' });
+  });
+});
+
 describe('swing on a good line', () => {
   it('…Rg6 as a good option, not the best line', () => {
     const t = said('5rk1/1p4p1/2pqr3/7p/p2Ppn2/P6P/1PRQ1PPN/5RK1 w - - 0 27', 'w');

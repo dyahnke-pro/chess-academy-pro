@@ -2987,7 +2987,7 @@ function dotPlan(p: PlanIdea): PlanIdea {
     case 'pawn-offer': return { ...p, take: own(p.take), push: ownN(p.push), best: own(p.best) };
     case 'if-kicked': return { ...p, their: opp(p.their) };
     case 'target-shift': return { ...p, move: opp(p.move) };
-    case 'open-file-king': case 'greek-gift-setup': case 'target-gone': case 'develop-lag': return p;
+    case 'open-file-king': case 'greek-gift-setup': case 'target-gone': case 'develop-lag': case 'knight-starved': return p;
     case 'line-plan': return { ...p, steps: p.steps.map((st) => ({ ...st, move: own(st.move), after: st.after === null ? null : opp(st.after) })) };
     case 'cannot-stop': return { ...p, move: own(p.move) };
     case 'ending-plan': return { ...p, king: ownN(p.king), rooks: p.rooks.map((r) => ({ ...r, move: own(r.move) })) };
@@ -3144,6 +3144,8 @@ export function renderPlanIdea(raw: PlanIdea, student: 'w' | 'b', key: string): 
     }
     case 'clear-queening':
       return `${Your} ${PIECE[p.piece] ?? 'piece'} on ${p.square} stands on the queening square of ${your} pawn on ${p.pawn}: ${p.move} clears it, and the pawn comes through with ${p.promote}.`;
+    case 'knight-starved':
+      return `${openSentence(their)} knight on ${p.knight} has no square to go to: ${andList(p.takes.map((t) => `${your} pawn on ${t.pawn} takes ${t.square}`))}.`;
     case 'regain-later': {
       const times = (n: number): string => (n === 1 ? 'once' : n === 2 ? 'twice' : `${NUM[n] ?? n} times`);
       return `${mine ? 'You are' : 'They are'} material down, but ${their} pawn on ${p.pawn} can wait: it is guarded ${times(p.guarded)} and hit ${times(p.hit)}, so ${p.capture} now loses material. ${andList(p.prep)} ${p.prep.length > 1 ? 'come' : 'comes'} first and ${p.prep.length > 1 ? 'add' : 'adds'} an attacker; win it back later.`;

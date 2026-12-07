@@ -2,9 +2,12 @@
 // (video:index), the claim a produced line must carry, or why it is excluded
 // (no board fact can carry it, or the gold's board is not the board the idea
 // is about), or why it is still missed. Our words, never his.
-export type PlanGoldEntry = ({ match: RegExp } | { all: RegExp[] } | { exclude: string } | { miss: string }) & { board?: string; via?: 'tensionKept' };
+export type PlanGoldEntry = ({ match: RegExp } | { all: RegExp[] } | { exclude: string } | { miss: string }) & { board?: string; via?: string };
 
 export const PLAN_GOLD: Record<string, PlanGoldEntry> = {
+  '2Mys0GRUgM4:31': { match: /a pawn up, so opening lines with dxc6 suits/ },
+  '475QvJRimkI:20': { match: /Nh4 swings (your|their) knight to the kingside, toward (your|their) king/ },
+  'lLkqjBOGgek:101': { all: [/knight on h2 has no square to go to: (your|their) pawn on h5 takes g4/, /f3 strikes at (your|their) pawn on g2/] },
   '6si_sctYAS0:94': { match: /pawn on d4 can wait: .*Nxd4 now loses material\. Nbd2 and Nb3 come first .*win it back later/ },
   '475QvJRimkI:34': { exclude: 'refuted by the engine: Qh4 is -1.17 at depth 16 against Kh1 +0.45 (…Qb6 hits b2 and d4)' },
   'lLkqjBOGgek:54': { match: /Nf1 heads for g3/ },
@@ -59,11 +62,9 @@ export const PLAN_GOLD: Record<string, PlanGoldEntry> = {
   '2Mys0GRUgM4:15': { match: /d5 closes the centre, Qd2.*castle long/ },
   '2Mys0GRUgM4:16': { match: /Bh6 trades off .* bishop on g7.*h-pawn goes .*h5 .*open the h-file/ },
   '2Mys0GRUgM4:23': { match: /a6 prepares b5, which hits/ },
-  '2Mys0GRUgM4:31': { miss: 'no computer reads "a pawn ahead, so opening the centre is now fine"' },
   '2Mys0GRUgM4:96': { exclude: 'advice about a different setup (an early castle) on the board after 1.d4 Nf6, where no such castle exists' },
   '475QvJRimkI:15': { match: /Bg5 first, then Nbd2/ },
   '475QvJRimkI:19': { miss: 'White\'s plan (Nh4-f5, Qg3) on a board with Black to move: the swing read only follows the side to move\'s best line' },
-  '475QvJRimkI:20': { miss: 'the opening\'s character (an attacking line) is not read as a plan' },
   '475QvJRimkI:45': { miss: 'a development-versus-attack race; no computer counts tempi of development against an attack' },
   '475QvJRimkI:51': { match: /Rf8 gives up castling short, so their king on e8 will go long/ },
   '475QvJRimkI:58': { match: /pawn storm is slow here: the pawn on b2 needs two moves/ },

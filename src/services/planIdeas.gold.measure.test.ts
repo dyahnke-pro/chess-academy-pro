@@ -47,7 +47,7 @@ describe.runIf(process.env.PLAN_GOLD === '1')('plan ideas against the transcript
         for (const b of boards) for (const student of ['w', 'b'] as const) {
           for (const fct of readBoardAll('planIdeas', { fen: b.fen, prior: b.prior, lines: READS[b.fen] ?? [], priorLines: b.prior ? READS[b.prior.fenBefore] ?? [] : [], student })) texts.push(fct.text);
           // An idea another computer already carries on the same board (named in the entry).
-          if (entry && 'via' in entry && entry.via === 'tensionKept') for (const fct of readBoardAll('tensionKept', { fen: b.fen, lines: READS[b.fen] ?? [], student })) texts.push(fct.text);
+          if (entry && 'via' in entry && entry.via) for (const fct of readBoardAll(entry.via as never, { fen: b.fen, prior: b.prior, lines: READS[b.fen] ?? [], priorLines: b.prior ? READS[b.prior.fenBefore] ?? [] : [], student } as never)) texts.push(fct.text);
         }
         // The gold's regexes name moves without the Black-move mark ("…"): the
         // mark is how a move is said, not part of the claim.

@@ -82,6 +82,7 @@ export type PlanIdea =
   | { kind: 'develop-lag'; side: Color; home: string[]; rooksApart: boolean; kingHome: boolean; lead: number }
   | { kind: 'ending-plan'; side: Color; king: string | null; rooks: Array<{ move: string; file: string; open: boolean }> }
   | { kind: 'regain-later'; side: Color; pawn: string; capture: string; hit: number; guarded: number; prep: string[] }
+  | { kind: 'knight-starved'; side: Color; knight: string; takes: Array<{ pawn: string; square: string }> }
   | { kind: 'clear-queening'; side: Color; piece: string; square: string; pawn: string; move: string; promote: string };
 
 /** What one move of a plan does, read off the board before and after it. */
@@ -867,12 +868,14 @@ function materialOpen(fen: string, lines: readonly EngineLine[], prior: { fenBef
   try { m = new Chess(prior.fenBefore).move(prior.san); } catch { return null; }
   if (m.piece !== 'p' || !m.captured) return null;
   const side = m.color;
-  const ahead = materialBalance(prior.fenBefore) * (side === 'w' ? 1 : -1);
+  // Ahead before the capture, or ahead by it (the pawn it wins): either way
+  // the side opening lines is the one with more material.
+  const ahead = Math.max(materialBalance(prior.fenBefore), materialBalance(fen)) * (side === 'w' ? 1 : -1);
   if (ahead < 1) return null;
   const c = load(fen);
   if (!c || pawns(c, side).some((p) => p[0] === m.from[0])) return null;
   const ls = sortedLines(lines, c.turn());
-  if (ls.length && lineScore(ls[0], side) < 100) return null;
+  if (ls.length && lineScore(ls[0], side) < 50) return null;
   return { kind: 'material-open', side, move: m.san, ahead, file: m.from[0] };
 }
 
@@ -1437,6 +1440,26 @@ function regainLater(c: Chess, fen: string, lines: readonly EngineLine[]): PlanI
   return null;
 }
 
+// ── knight-starved ─────────────────────────────────────────────────────────
+/** Their knight with no safe square to go to, every square it could use taken
+ *  by a pawn of yours (or its own pieces): your pawns restrain it. */
+function knightStarved(c: Chess, side: Color): PlanIdea | null {
+  const them = other(side);
+  for (const n of c.findPiece({ type: 'n', color: them })) {
+    const jumps = [[1, 2], [2, 1], [-1, 2], [-2, 1], [1, -2], [2, -1], [-1, -2], [-2, -1]].map(([df, dr]) => sq(fileOf(n) + df, rankOf(n) + dr)).filter((x): x is Square => !!x);
+    const takes: Array<{ pawn: string; square: string }> = [];
+    let free = 0;
+    for (const j of jumps) {
+      const occ = c.get(j);
+      if (occ && occ.color === them) continue;
+      const pawn = c.attackers(j, side).find((a) => c.get(a)?.type === 'p');
+      if (pawn) takes.push({ pawn, square: j }); else free += 1;
+    }
+    if (free === 0 && takes.length > 0) return { kind: 'knight-starved', side, knight: n, takes };
+  }
+  return null;
+}
+
 /** Every plan idea on the board, both seats. */
 export function planIdeas(input: PlanIdeasInput): PlanIdea[] {
   const c = load(input.fen);
@@ -1459,6 +1482,7 @@ export function planIdeas(input: PlanIdeasInput): PlanIdea[] {
     push(greekGiftSetup(c, side));
     push(minorityAttack(c, input.fen, side));
     push(openFileKing(c, side));
+    push(guard(() => knightStarved(c, side), null));
     if (input.lines.length) {
       for (const r of route(input.fen, input.lines, side)) out.push(r);
       push(kingIn(input.fen, input.lines, side));
@@ -1526,6 +1550,7 @@ export function planIdeaSquares(p: PlanIdea): string[] {
     case 'ending-plan': return [...(p.king ? sqOf(p.king) : []), ...p.rooks.flatMap((r) => sqOf(r.move))];
     case 'clear-queening': return [p.square, p.pawn];
     case 'regain-later': return [p.pawn, ...p.prep.flatMap(sqOf)];
+    case 'knight-starved': return [p.knight, ...p.takes.map((t) => t.square)];
   }
 }
 
@@ -1538,7 +1563,7 @@ const PLAN_IDEA_KIND: Record<PlanIdea['kind'], IdeaKind> = {
   'base-choice': 'choice', 'material-open': 'plan', 'line-regain': 'win-material',
   route: 'route', 'pawn-offer': 'choice', 'minority-attack': 'structure', 'king-in': 'king-activity', 'rook-behind': 'file', 'open-file-king': 'attack-king', 'grab-or-develop': 'choice',
   'greek-gift-setup': 'attack-king', 'outpost-trade': 'outpost', 'if-kicked': 'attack-king',
-  'line-plan': 'plan', 'cannot-stop': 'prepare', 'target-gone': 'king-safety', 'develop-lag': 'develop', 'ending-plan': 'king-activity', 'clear-queening': 'passed-pawn', 'regain-later': 'win-material',
+  'line-plan': 'plan', 'cannot-stop': 'prepare', 'target-gone': 'king-safety', 'develop-lag': 'develop', 'ending-plan': 'king-activity', 'clear-queening': 'passed-pawn', 'regain-later': 'win-material', 'knight-starved': 'pressure',
 };
 export function planIdeaKind(key: string): IdeaKind {
   return PLAN_IDEA_KIND[key.split(':')[1] as PlanIdea['kind']] ?? 'plan';
