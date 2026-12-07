@@ -22,7 +22,8 @@ from sklearn.linear_model import LogisticRegression
 
 DIR, TAG = sys.argv[1], sys.argv[2]
 FEATS = sys.argv[sys.argv.index('--features') + 1] if '--features' in sys.argv else 'v1'
-HELD = ['lLkqjBOGgek', 'Y-a6cV08zDM']
+# KNwKz9Ssi8c and lLkqjBOGgek are never fitted on (the build's held-out pair)
+HELD = ['KNwKz9Ssi8c', 'lLkqjBOGgek']
 SQ = re.compile(r'[a-h][1-8]')
 SAN = re.compile(r'(?<![\w])(?:O-O(?:-O)?|[KQRBN][a-h]?[1-8]?x?[a-h][1-8]|[a-h]x[a-h][1-8]|[a-h][1-8])(?:=[QRBN])?[+#]?(?![\w])')
 C = float(os.environ.get('FIT_C', '0.1'))
@@ -124,7 +125,8 @@ def build(reg):
                 idx = [j for j, f in enumerate(facts) if f['text'] in texts]
                 for j in idx:
                     facts[j]['hisAny'] = 1
-                if i.get('register') == reg:
+                # a Theory-tab idea trains no Learn/lesson/Review door
+                if i.get('register') == reg and i.get('surface') != 'theory':
                     for j in idx:
                         facts[j]['his'] = 1
                     ideas.append({'k': i['k'], 'idx': idx, 'kind': i['kind'], 'idea': i['idea'], 'matchedElsewhere': bool(texts) and not idx})
@@ -189,7 +191,7 @@ def main():
         # held out: leave-one-game-out, and the 5/2 split
         for scheme in (() if '--score-only' in sys.argv else ('loo', 'split')):
             for v in vids:
-                train = [x for x in vids if x != v] if scheme == 'loo' else [x for x in vids if x not in HELD] if v in HELD else None
+                train = [x for x in vids if x != v and x not in HELD] if scheme == 'loo' else [x for x in vids if x not in HELD] if v in HELD else None
                 if train is None:
                     continue
                 t = fold_fit(notes, set(train))
@@ -208,7 +210,7 @@ def main():
                     e = evaluate(sub, lambda n: pick(n, bar, ko, kt))
                     print(f"    k{ko}/{kt} bar{bar:.1f}  P={e['P']:.3f} R={e['R']:.3f} lines/move={e['lines']/max(e['moves'],1):.2f}")
         if '--write' in sys.argv:
-            t = fold_fit(notes, set(vids)); t.update({'bar': BAR, 'kOwn': KO, 'kTheirs': KT})
+            t = fold_fit(notes, set(vids) - set(HELD)); t.update({'bar': BAR, 'kOwn': KO, 'kTheirs': KT})
             out[reg] = t
     if '--write' in sys.argv:
         json.dump(out['live'], open('src/data/danya-select.json', 'w'), indent=0, sort_keys=True)

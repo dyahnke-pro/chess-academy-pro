@@ -4113,7 +4113,7 @@ export const BOARD_COMPUTERS = {
         const mine = t.mover === student;
         const text = renderTryLine(t, student, stemKeyOf(`${fen}|try|${t.key}`));
         return fact({ key: t.key, claims: t.claims, text, proof: squaresProof(text, t.squares) ?? NO_PROOF.description, squares: t.squares,
-          stakes: costStakes(t.costCp), seat: mine ? 'student' : 'opponent', namesStudentMove: mine && t.uci !== played, thread: LOCAL_THREAD, fen });
+          stakes: costStakes(t.costCp), seat: mine ? 'student' : 'opponent', namesStudentMove: mine && t.uci !== played, thread: LOCAL_THREAD, fen, tryEye: t.eye });
       }).filter((f) => f.text.length > 0);
     }),
     computer: 'tryLines',

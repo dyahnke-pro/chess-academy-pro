@@ -45,6 +45,7 @@ function tryMeta(id: string, fenBefore: string, fenAfter: string | null, played:
   const uci = m[1];
   for (const [board, fen] of [['before', fenBefore], ['after', fenAfter]] as const) {
     if (!fen) continue;
+    if (!eyeRead(fen, DEFAULT_STUDENT_RATING).some((e) => e.uci === uci)) continue;
     const out: Record<string, unknown> = { uci, board, played: board === 'before' && uci === played };
     // ON ITS FACE: what one capture of theirs wins right after the try,
     // against what it won before it (a hung piece anyone sees).
@@ -192,7 +193,7 @@ it.runIf(RUN)('the composer on his gold games, both registers', { timeout: 6 * 3
         const heldWhy = new Map(composed.held.map((h) => [h.fact.id, h.why]));
         kept[`${door}Held`] = all.map((f) => heldWhy.get(f.id) ?? '') as unknown as number[];
       }
-      row[reg] = { facts: (facts ?? []).map((f) => ({ id: f.id, computer: f.computer, idea: f.idea, step: f.step, source: f.source, group: f.group, squares: f.squares, text: f.text, alsoText: f.alsoText ?? '', kind: f.kind, seat: f.seat, weight: f.weight, stake: stakeValue(f.stakes) ?? null, try: tryMeta(f.id, fenBefore, fenAfterMove, playedUci) })), kept };
+      row[reg] = { facts: (facts ?? []).map((f) => ({ id: f.id, computer: f.computer, idea: f.idea, step: f.step, source: f.source, group: f.group, squares: f.squares, text: f.text, alsoText: f.alsoText ?? '', kind: f.kind, seat: f.seat, weight: f.weight, stake: stakeValue(f.stakes) ?? null, try: tryMeta(f.id, fenBefore, fenAfterMove, playedUci), tryEye: f.tryEye ?? null })), kept };
     }
     rows.push(JSON.stringify(row));
     if (n % 25 === 0) writeFileSync(`${DIR}/out/progress-${process.env.COMPOSER_GOLD_TAG ?? 'run'}.log`, `${n}/${moves.length} ${Math.round((Date.now() - started) / 1000)}s\n`);

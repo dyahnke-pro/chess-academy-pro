@@ -19,9 +19,9 @@
 // chess.js and the engine reads handed in (no engine call).
 import { Chess, type Color, type Move, type PieceSymbol, type Square } from 'chess.js';
 import { seatCp } from './winChance';
-import { legalSeeGainFor } from './positionReadingService';
+import { legalSeeGainFor, bestCaptureGainFor } from './positionReadingService';
 import { weighedPicks } from './whyNotMove';
-import type { WeighRead } from './weighedMoves';
+import { eyeRead, type WeighRead } from './weighedMoves';
 import { planIdeas, planIdeaSquares, type PlanIdea } from './planIdeas';
 import { openingAtPosition } from './openingPositions';
 
@@ -127,6 +127,24 @@ export interface TryLine {
   squares: string[];
   key: string;
   claims: string[];
+  /** WOULD A PLAYER GO DOWN THIS LINE (David 2026-12-07: "only lines that LOOK
+   *  like they work", tempting at the student's level): how often a player at
+   *  the rating picks the try's first move (`eyeRead`, the human model), what
+   *  one capture of theirs wins right after it beyond what it won before (a
+   *  hung piece anyone sees), and whether it is the move played. */
+  eye: TryEye;
+}
+
+export interface TryEye { p: number; faceLoss: number; played: boolean }
+
+/** The eye on one try's first move: P at the rating, the face loss. */
+function tryEye(fen: string, m: Move, eye: ReadonlyMap<string, number>, played: string | null): TryEye {
+  const them: Color = m.color === 'w' ? 'b' : 'w';
+  return {
+    p: eye.get(uciOf(m)) ?? 0,
+    faceLoss: Math.max(0, bestCaptureGainFor(m.after, them) - bestCaptureGainFor(fen, them)),
+    played: played !== null && m.san === played,
+  };
 }
 
 /** How far into a try's line its boards are read (his tries run 2–5 moves; the material count needs the line to settle). */
@@ -940,6 +958,7 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
       if (after && play(after, u) && after.attackers(m.to, other(mover)).some((x) => after.get(x)?.type === 'p')) picks.add(u);
     }
   }
+  const eye = new Map(eyeRead(args.fen, args.rating).map((r) => [r.uci, r.p]));
   const rootOpening = openingAtPosition(args.fen)?.name ?? null;
   const rootPlans = new Set(planIdeas({ fen: args.fen, prior: null, lines: ranked.slice(0, 3).map((r) => ({ moves: r.moves, cp: r.mate === null ? r.evaluation : null, mate: r.mate })) }).map(planKey));
   const out: TryLine[] = [];
@@ -953,7 +972,7 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
     const sqs = [m.from, m.to, ...squaresOf(claim)];
     const key = `try:${uciOf(m)}:${claim.kind}:${squaresOf(claim).join(',')}`;
     if (out.some((x) => x.key === key)) return;
-    out.push({ name: dotted(m.san, m.color), uci: uciOf(m), piece: m.piece, mover, path, pathUci, claim, costCp: cost, bestName: isBest ? null : dotted(bestMove.san, mover), squares: [...new Set(sqs)], key, claims: [key, `try:${claim.kind}:${squaresOf(claim).join(',')}`] });
+    out.push({ name: dotted(m.san, m.color), uci: uciOf(m), piece: m.piece, mover, path, pathUci, claim, costCp: cost, bestName: isBest ? null : dotted(bestMove.san, mover), squares: [...new Set(sqs)], key, claims: [key, `try:${claim.kind}:${squaresOf(claim).join(',')}`], eye: tryEye(args.fen, m, eye, args.played) });
   };
   for (const uci of picks) {
     const m = legal.get(uci);

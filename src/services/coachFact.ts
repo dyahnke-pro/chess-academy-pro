@@ -728,6 +728,12 @@ export interface CoachFact {
    *  better" led the verdict on four moves running): when `claim` was already
    *  said in this voice, the fact is said as `text`, without it. */
   onceSaid?: { claim: string; text: string };
+  /** A TRY's first move as a player at the student's level eyes it
+   *  (`tryLines.TryEye`): how often they pick it, what it hangs at a glance,
+   *  whether it is the move played. The handover reads it (`danyaPass`): a
+   *  line nobody would go down, or one that drops a piece on its face, is
+   *  held. Only a try carries it. */
+  tryEye?: { p: number; faceLoss: number; played: boolean };
   /** The moves it draws, each only when the fact is said: their move it
    *  warns about, the move it asks the student to play (engine-vouched), a
    *  route walked hop by hop on its own boards. */
