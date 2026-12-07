@@ -32,13 +32,17 @@ def frames(v, out_dir, every=5.0):
     if os.path.exists(os.path.join(d, 'DONE')):
         return
     ytdlp = os.environ.get('YTDLP', '.venv/bin/yt-dlp')
-    url = subprocess.run([ytdlp, '-q', '-g', '-f', 'bv*[height<=720][ext=mp4]/bv*[height<=720]', '--',
-                          'https://www.youtube.com/watch?v=' + v], capture_output=True, text=True).stdout.split('\n')[0]
-    if not url:
-        print(v, 'no stream url'); return
+    # download once at full speed (reading the stream live runs at about real time),
+    # cut frames locally, then delete the video: the Mac has ~10 GB free
+    vid = os.path.join(d, 'video.mp4')
+    subprocess.run([ytdlp, '-q', '-f', 'bv*[height<=720][ext=mp4]/bv*[height<=720]', '-o', vid, '--',
+                    'https://www.youtube.com/watch?v=' + v], check=False)
+    if not os.path.exists(vid):
+        print(v, 'download failed'); return
     tmp = os.path.join(d, '%06d.jpg')
-    subprocess.run(['ffmpeg', '-nostdin', '-loglevel', 'error', '-i', url, '-vf', 'fps=1/%s' % every,
+    subprocess.run(['ffmpeg', '-nostdin', '-loglevel', 'error', '-i', vid, '-vf', 'fps=1/%s' % every,
                     '-q:v', '3', '-y', tmp], check=False)
+    os.remove(vid)
     for f in sorted(os.listdir(d)):
         if f.endswith('.jpg') and f[:-4].isdigit() and len(f) == 10:
             t = (int(f[:-4]) - 1) * every + every / 2
