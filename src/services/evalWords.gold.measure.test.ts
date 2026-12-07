@@ -15,7 +15,7 @@ const RUN = process.env.DANYA_EVALWORDS === '1';
 const KINDS = new Set(['evaluation', 'decision-weight', 'endgame-technique']);
 
 interface Spec { v: string; k: number; exclude?: string; move?: string; board?: string; expect?: string }
-interface Fx { fenBefore?: string; fen?: string; san?: string; before: AnalysisLine[]; after?: AnalysisLine[] }
+interface Fx { fenBefore?: string; fen?: string; san?: string; before: AnalysisLine[]; after?: AnalysisLine[]; moverPriorCostsCp?: number[] }
 
 const lines = (ls: AnalysisLine[]): AnalysisLine[] => ls.map((l, i) => ({ ...l, rank: i + 1 }));
 
@@ -49,7 +49,7 @@ describe.skipIf(!RUN)('eval words against the transcript gold', () => {
           const mover = new Chess(f.fenBefore as string).turn();
           texts = readBoardAll('evalWords', {
             words: { fenBefore: f.fenBefore as string, san: f.san as string, moverIsStudent: mover === seat, tense: 'past', namesPlayedMove: true },
-            student: seat, before: lines(f.before), after: lines(f.after ?? []),
+            student: seat, before: lines(f.before), after: lines(f.after ?? []), priorCostsCp: f.moverPriorCostsCp ?? null,
           }).map((x) => x.text);
         } else if (s.board) {
           const f = fx[s.board];

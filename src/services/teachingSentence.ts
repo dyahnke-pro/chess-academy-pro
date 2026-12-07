@@ -2875,10 +2875,20 @@ export function renderStandingWords(d: { band: EvalBand; favoursStudent: boolean
 
 /** The move's grade. `subject` names the move ("Nc6", "Your move"), `owner`
  *  says whose pieces ("your" / "their"). */
-export function renderMoveVerdict(v: { grade: 'clear-best' | 'good' | 'simplest' | 'better-recapture' | 'inaccuracy' | 'mistake' | 'blunder'; nature: 'retreat' | 'again' | 'develop' | 'grab' | null; piece: string; bestSan: string | null; runnerUp: { san: string; gapCp: number } | null; costWords: string; gapWords: string | null; square: string | null }, subject: string, owner: 'your' | 'their', key: string): string {
+export function renderMoveVerdict(v: { grade: 'clear-best' | 'good' | 'simplest' | 'better-recapture' | 'inaccuracy' | 'mistake' | 'blunder' | 'practical' | 'hastens'; nature: 'retreat' | 'again' | 'develop' | 'grab' | null; piece: string; bestSan: string | null; runnerUp: { san: string; gapCp: number } | null; costWords: string; gapWords: string | null; square: string | null; main: boolean }, subject: string, owner: 'your' | 'their', key: string): string {
   const k = stemKeyOf(key);
   const piece = PIECE_WORD[v.piece] ?? 'piece';
+  // THE MAIN MISTAKE SO FAR (relative: the biggest swing of that side's game
+  // up to here), said with what it cost.
+  if (v.main && (v.grade === 'inaccuracy' || v.grade === 'mistake' || v.grade === 'blunder')) {
+    return `${subject} is ${owner} main mistake of the game so far: it gives up ${v.costWords}${v.bestSan ? `, where ${v.bestSan} was the move` : ''}.`;
+  }
   switch (v.grade) {
+    case 'practical': return rotateStem([
+      `${subject} is a good practical move: the game stays where it was. The engine prefers ${v.bestSan}, ${v.costWords} better.`,
+      `${subject} is a sound practical choice, though the engine prefers ${v.bestSan} by ${v.costWords}.`,
+    ], k);
+    case 'hastens': return `${subject} makes it worse: ${v.bestSan} would have held out longer.`;
     case 'blunder': return `${subject} is a blunder: it gives away ${v.costWords}${v.bestSan ? `, where ${v.bestSan} held` : ''}.`;
     case 'mistake': return rotateStem([`${subject} is a mistake: it costs ${v.costWords}.`, `${subject} is a real mistake. It gives up ${v.costWords}.`], k);
     case 'inaccuracy': return rotateStem([`${subject} is a small inaccuracy: it gives up ${v.costWords}.`, `${subject} is a mild inaccuracy, ${v.costWords} worse than the best.`], k);

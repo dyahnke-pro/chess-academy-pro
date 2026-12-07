@@ -123,6 +123,10 @@ export interface MoveThoughtInput {
   /** What the move cost its mover against the best move (cp, >= 0), from
    *  one search; null when the surface does not know. */
   costCp: number | null;
+  /** The mover's EARLIER moves in this game, what each cost (cp, ≥ 0): the
+   *  main mistake so far is relative. Null/absent where the surface does not
+   *  know the game's costs (a lesson's taught line). */
+  moverPriorCostsCp?: readonly number[] | null;
   /** REQUIRED: may this surface speak opening THEORY (the named opening this
    *  board equals, the book move)? Only where the student asked for it —
    *  Review's Theory button, chat, a lesson (David 2026-11-06: "Keep the
@@ -1216,7 +1220,7 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
     // board's own MultiPV read, whether the choice mattered, and the standing
     // it leaves (one claim with the standing above: `standing:<band>`).
     if (i.reads && i.reads.before.length > 0) {
-      push(readBoardAll('evalWords', { words, student, before: i.reads.before, after: i.reads.after }), 'evalRead');
+      push(readBoardAll('evalWords', { words, student, before: i.reads.before, after: i.reads.after, priorCostsCp: i.moverPriorCostsCp ?? null }), 'evalRead');
     }
   }
   // PIECE SQUARES, PAWN WEAKNESSES AND THE KING (`squareReads`, Danya gold):
