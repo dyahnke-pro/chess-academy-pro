@@ -186,9 +186,9 @@ def main():
                     cand = None
             if cand:
                 it['moves'].append({'role': 'next', 'history': h, 'fenBefore': board, 'san': cand})
-            # recall: a review idea about a move played earlier in the game (Review
-            # walks every ply, so the fact computed at that move is the one it says)
-            if h and it['register'] == 'review':
+            # recall: an idea about a move played earlier in the game (Review walks
+            # every ply and Learn spoke at that ply: the fact computed at that move)
+            if h:
                 norm = lambda x: x.replace('…', '').replace('...', '').replace('+', '').replace('#', '')
                 for s0 in ([i['san']] if i.get('san') else []) + SAN_RE.findall(i['idea']):
                     idx = [j for j in range(len(h)) if norm(h[j]) == norm(s0)]
@@ -198,6 +198,38 @@ def main():
                     b0, _ = play(h[:j])
                     if all(m['san'] != h[j] or m['fenBefore'] != b0.fen() for m in it['moves']):
                         it['moves'].append({'role': 'recall', 'history': h[:j], 'fenBefore': b0.fen(), 'san': h[j]})
+            # alt: a try that is not legal on the board is an alternative to a
+            # move already played (the board before it) or a move one ply on —
+            # read it where it is legal, the nearest board first
+            try_legal = False
+            if i.get('san'):
+                try:
+                    bb.parse_san(i['san'].replace('…', '').replace('...', ''))
+                    try_legal = True
+                except Exception:
+                    pass
+            if it['about'] == 'try' and i.get('san') and not try_legal:
+                t0 = i['san'].replace('…', '').replace('...', '')
+                spots = []
+                if h:
+                    for back in range(1, PAST + 1):
+                        if len(h) >= back:
+                            spots.append((h[:-back], play(h[:-back])[0].fen()))
+                nx = nxt.get(key(board)) if key(board) in nxt else None
+                if nx:
+                    try:
+                        b2 = chess.Board(board); sn = b2.san(b2.parse_san(nx)); b2.push_san(nx)
+                        spots.insert(1, ((h + [sn]) if h is not None else None, b2.fen()))
+                    except Exception:
+                        pass
+                for hh, fb in spots:
+                    try:
+                        s1 = chess.Board(fb).san(chess.Board(fb).parse_san(t0))
+                    except Exception:
+                        continue
+                    if all(m['san'] != s1 or m['fenBefore'] != fb for m in it['moves']):
+                        it['moves'].append({'role': 'alt', 'history': hh, 'fenBefore': fb, 'san': s1})
+                    break
             # named: any other move the idea names that is legal on the board —
             # the question surface ("what about Bf5?"), graded apart
             for s0 in SAN_RE.findall(i['idea']):
@@ -248,6 +280,16 @@ def main():
             continue
         b2 = chess.Board(it['board']); b2.push_san(best)
         it['moves'].append({'role': 'best', 'history': it['history'], 'fenBefore': it['board'], 'san': best, 'fenAfter': b2.fen()})
+        if it['about'] == 'try' and it.get('san') and not any(m['role'] == 'alt' or (m['role'] == 'next' and m['san'].replace('+', '').replace('#', '') == it['san'].replace('…', '').replace('+', '').replace('#', '')) for m in it['moves']):
+            try:
+                s1 = b2.san(b2.parse_san(it['san'].replace('…', '').replace('...', '')))
+                b3 = chess.Board(b2.fen()); b3.push_san(s1)
+                it['moves'].append({'role': 'alt', 'history': (it['history'] + [best]) if it['history'] is not None else None, 'fenBefore': b2.fen(), 'san': s1, 'fenAfter': b3.fen()})
+                for f3 in (b3.fen(), pass_fen(b3.fen())):
+                    if f3 and key(f3) not in have:
+                        extra.add(f3)
+            except Exception:
+                pass
         for f2 in (b2.fen(), pass_fen(b2.fen())):
             if f2 and key(f2) not in have:
                 extra.add(f2)
