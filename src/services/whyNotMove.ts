@@ -711,8 +711,13 @@ function holeReason(fen: string, m: Move): WhyNotReason | null {
     const sq = `${String.fromCharCode(f)}${r}` as Square;
     const on = after.get(sq);
     if (on && on.color === m.color) continue;
-    // A central square (the c- to f-files): a hole on the rim is no lasting harm.
-    if (sq[0] < 'c' || sq[0] > 'f') continue;
+    // A central square (the c- to f-files): a hole on the rim is no lasting
+    // harm — unless it is beside their own castled king (his "not …g5: too
+    // many kingside weaknesses").
+    const kSq = before.board().flat().find((p) => p && p.type === 'k' && p.color === m.color)?.square ?? null;
+    const byKing = !!kSq && kSq[1] === (m.color === 'w' ? '1' : '8') && 'abcgh'.includes(kSq[0])
+      && Math.abs(kSq.charCodeAt(0) - sq.charCodeAt(0)) <= 1 && Math.abs(Number(kSq[1]) - Number(sq[1])) <= 2;
+    if ((sq[0] < 'c' || sq[0] > 'f') && !byKing) continue;
     if (isOutpost(before, sq, them, false) || !isOutpost(after, sq, them, false)) continue;
     // a minor of theirs within reach of the square
     let by: { piece: string; square: string } | null = null;
