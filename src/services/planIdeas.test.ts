@@ -184,7 +184,13 @@ describe('minority attack, rook behind, open file, route, grab or develop', () =
     expect(kind(at('r1b2k1r/pp2q1p1/2p2bn1/3p2p1/8/2PQB3/PP3PPP/RN3RK1 b - - 0 18'), 'open-file-king', 'b')).toMatchObject({ file: 'h', rook: 'h8', king: 'g1', half: true });
   });
   it('a knight route from a good line: …Nf6 and …Nd5', () => {
-    expect(kind(at('r3r1k1/pp1n1ppp/2pq4/5b2/3Pp3/4P2P/PP1QBPPN/R3R1K1 b - - 1 15'), 'route', 'b')?.moves).toEqual(['Nf6', 'Nd5']);
+    expect(at('r3r1k1/pp1n1ppp/2pq4/5b2/3Pp3/4P2P/PP1QBPPN/R3R1K1 b - - 1 15').filter((p) => p.kind === 'route' && p.side === 'b').map((p) => (p as { moves: string[] }).moves)).toContainEqual(['Nf6', 'Nd5']);
+  });
+  it('a single jump out of a passive post: Ng3 from f1', () => {
+    expect(at('r5k1/1p4pp/2pqr3/3n1p2/p2Pp3/P3P2P/1PRQ1PP1/R4NK1 w - - 0 23').some((p) => p.kind === 'route' && p.side === 'w' && p.moves[0] === 'Ng3' && p.from === 'f1')).toBe(true);
+  });
+  it('a gambit pawn: ignore it, take it, or push past it, each priced', () => {
+    expect(kind(at('r1bqk1nr/ppppbppp/2n5/8/2BpP3/2P2N2/PP3PPP/RNBQK2R b KQkq - 0 5'), 'pawn-offer', 'b')).toMatchObject({ offer: 'c3', take: 'dxc3', push: 'd3', best: 'Na5' });
   });
   it('d5, freeing the c8 bishop, beats grabbing b2 (engine depth 16 on the board before)', () => {
     const before = 'r1b2k1r/pp1pq1p1/2p2bB1/6p1/2n5/2PQB3/PP3PPP/RN2K2R b KQ - 0 16';

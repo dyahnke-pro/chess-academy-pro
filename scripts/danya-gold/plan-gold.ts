@@ -5,6 +5,11 @@
 export type PlanGoldEntry = ({ match: RegExp } | { all: RegExp[] } | { exclude: string } | { miss: string }) & { board?: string; via?: 'tensionKept' };
 
 export const PLAN_GOLD: Record<string, PlanGoldEntry> = {
+  'lLkqjBOGgek:54': { match: /Nf1 and then Ng3, the route/ },
+  'lLkqjBOGgek:86': { match: /Ng3 brings (your|their) knight on f1 back into play/ },
+  'lLkqjBOGgek:90': { match: /Ng3 brings (your|their) knight on f1 back into play/ },
+  'Y-a6cV08zDM:13': { match: /pawn on c3 is offered\. Three answers: Na5 ignores it .*taking with dxc3 is .*d3 gives the pawn back/ },
+  'Y-a6cV08zDM:105': { board: 'r1bqk1nr/ppppbppp/2n5/8/2BpP3/2P2N2/PP3PPP/RNBQK2R b KQkq - 0 5', match: /d3 gives the pawn back on (your|their) own terms/ },
   'Y-a6cV08zDM:134': { match: /Development before grabbing pawns: d5, which frees (your|their) bishop on c8, is worth .* more than Nxb2/ },
   'Y-a6cV08zDM:137': { match: /Development before grabbing pawns: d5, which frees (your|their) bishop on c8, is worth .* more than Nxb2/ },
   'Y-a6cV08zDM:83': { match: /queenside majority.*c5 and then d4/ },
