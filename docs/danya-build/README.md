@@ -46,6 +46,11 @@ summary, THIS FILE wins.
 - **Use many agents, at the same level of detail; agents strengthen the work, never
   detract.** Each builder gets its own worktree; the lead merges. A reviewer agent checks
   merged work for false lines / duplicates / voice / generality.
+- **Play and review are separate (David 2026-12-06).** His live commentary while playing
+  trains Learn/lessons (present tense, what he thinks at the board); his post-game review
+  trains Review (retrospective, deeper, every job). Every gold idea carries `register`
+  (live | review | unknown, from the video's game-end time `gameEndsAt`); the table and
+  the composer fit each surface on its own register. Never train Learn on review talk.
 - **Small tests first** (8-note bench subsets, not 40-minute runs) when testing a change.
 - Keep David posted on progress, with honest numbers (say the inflated number AND the
   real one when exclusions are large).
