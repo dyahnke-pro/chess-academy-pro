@@ -1,8 +1,9 @@
 import json,glob,os,sys,chess,chess.engine
-out='/tmp/bankreads/reads.jsonl'
+shard,nsh=(int(x) for x in (sys.argv[1] if len(sys.argv)>1 else '0/1').split('/'))
+out='/tmp/bankreads/reads.jsonl' if nsh==1 else f'/tmp/bankreads/reads-{shard}.jsonl'
 done=set()
-if os.path.exists(out):
-  for l in open(out):
+for fp in glob.glob('/tmp/bankreads/reads*.jsonl'):
+  for l in open(fp):
     try: done.add(json.loads(l)['fen'])
     except: pass
 fens=[]
@@ -18,6 +19,7 @@ for f in sorted(glob.glob('/tmp/bank/*.json')):
     k=b.fen()
     if k in seen or b.is_game_over(): continue
     seen.add(k); fens.append(k)
+fens=fens[shard::nsh]
 print('todo',len(fens),'done',len(done),flush=True)
 e=chess.engine.SimpleEngine.popen_uci('/usr/games/stockfish'); e.configure({'Threads':1,'Hash':64})
 with open(out,'a') as o:
