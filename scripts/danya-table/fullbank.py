@@ -50,6 +50,35 @@ def timed_words(path):
     return out
 
 
+def add_recovered(bank, boards):
+    """Moments for the real game's plies the pixel tracker lost (recover-boards.py):
+    each recovered ply with an estimated time becomes a board on screen from that time.
+    Marked boardSource 'recovered' (the time is estimated, the board is the real game)."""
+    moves = bank.get('moves') or []
+    for g in boards.get('games') or []:
+        sans = []
+        fit = g.get('fit') or {}
+        # When the clock fit anchored on his REVIEW (he steps through the same moves after
+        # the game) the map's start time disagrees by minutes: then the live game is timed
+        # by its start plus the game's own clock, every ply (31 of 622 games, 2026-12-07).
+        by_clock = g.get('hintStartT') is not None and abs(fit.get('hintStartMinusFitted') or 0) > 60
+        for r in g.get('moves') or []:
+            sans.append(r.get('san'))
+            if by_clock:
+                if r.get('elapsed') is None:
+                    continue
+                t = g['hintStartT'] + r['elapsed']
+            else:
+                t = r.get('tEstimated')
+                if t is None or r.get('tTracked') is not None:
+                    continue
+            moves.append({'ply': r['ply'], 't': t, 'fen': r['fen'], 'line': list(sans), 'said': '',
+                          'boardSource': 'recovered', 'gameId': g.get('gameId')})
+    moves.sort(key=lambda m: m['t'])
+    bank['moves'] = moves
+    return bank
+
+
 def rebuild(bank, words):
     moves = bank.get('moves') or []
     ts = [m['t'] for m in moves]
@@ -68,6 +97,7 @@ def main():
     ap.add_argument('--bank', required=True)
     ap.add_argument('--vtt', action='append', required=True)
     ap.add_argument('--out', required=True)
+    ap.add_argument('--boards', help='recover-boards.py output dir (<id>.json); adds the lost boards')
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     done = missing = 0
@@ -84,6 +114,8 @@ def main():
         if not bank.get('moves'):
             continue
         kept_old += sum(len((m.get('said') or '').split()) for m in bank['moves'])
+        if a.boards and os.path.exists(os.path.join(a.boards, f)):
+            add_recovered(bank, json.load(open(os.path.join(a.boards, f))))
         words = timed_words(vtt)
         rebuild(bank, words)
         kept_new += len(words)
