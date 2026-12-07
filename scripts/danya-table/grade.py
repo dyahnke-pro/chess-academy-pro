@@ -122,6 +122,7 @@ def main():
     verdicts = collections.Counter()
     orphans = 0
     misses, unsupported, falses, extras, found = [], [], [], [], []
+    reg = collections.defaultdict(collections.Counter)
     for f in sorted(os.listdir(a.gold)):
         vid = f[:-5]
         tp = os.path.join(a.tags, f)
@@ -135,8 +136,10 @@ def main():
         with ThreadPoolExecutor(a.workers) as ex:
             prec = [r for rs in ex.map(lambda i: judge_precision(i, moves, tags, gold, by), range(len(moves))) for r in rs]
             rec = [r for rs in ex.map(lambda i: judge_recall(i, moves, tags, gold, by), range(len(moves))) for r in rs]
+        end_t = common.game_end_t(moves)
         for r in prec:
             verdicts[r['v']] += 1
+            reg[common.register_of(moves[r['i']]['t'], end_t)]['p_' + r['v']] += 1
             if r['v'] == 'false':
                 falses.append({'video': vid, 't': moves[r['i']]['t'], 'text': r['text'], 'why': r['why']})
             if r['v'] == 'real':
@@ -151,6 +154,9 @@ def main():
                 unsupported.append({'video': vid, 't': g.get('t'), 'kind': g['kind'], 'idea': g['idea'], 'why': r.get('why')})
                 continue
             tot_k[g['kind']] += 1
+            gr = g.get('register') or common.register_of(g.get('t'), end_t)
+            reg[gr]['r_tot'] += 1
+            reg[gr]['r_found'] += r['v'] == 'found'
             if r['v'] == 'found':
                 rec_k[g['kind']] += 1
                 kind_ok[g['kind']] += r.get('kind') == g['kind']
@@ -162,6 +168,9 @@ def main():
     N = sum(verdicts.values())
     print(f"RECALL {R}/{T} = {R / max(T, 1):.1%}   (excluded: {orphans} gold ideas outside the bank, {sum(unsup_k.values())} gold ideas the judge finds unsupported by his words - listed for hand review)")
     print(f"PRECISION {P}/{N} = {P / max(N, 1):.1%}   (gold-matched {verdicts['gold']}, real-not-in-gold {verdicts['real']}, false {verdicts['false']})")
+    for rg, c in sorted(reg.items()):
+        pn = c['p_gold'] + c['p_real'] + c['p_false']
+        print(f"  [{rg}] recall {c['r_found']}/{c['r_tot']} = {c['r_found'] / max(c['r_tot'], 1):.1%}   precision {c['p_gold'] + c['p_real']}/{pn} = {(c['p_gold'] + c['p_real']) / max(pn, 1):.1%}")
     for k in sorted(tot_k, key=lambda k: -tot_k[k]):
         print(f"  {k:18s} recall {rec_k[k]:3d}/{tot_k[k]:3d} = {rec_k[k] / tot_k[k]:.0%}   same-kind {kind_ok[k]}/{rec_k[k]}   unsupported {unsup_k[k]}")
     print('USAGE', json.dumps(common.USAGE))

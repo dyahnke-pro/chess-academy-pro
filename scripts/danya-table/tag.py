@@ -17,7 +17,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common  # noqa: E402
 
 WINDOW = int(os.environ.get('DANYA_TABLE_WINDOW', '6'))
-PROMPT_REV = 'v6'
+WINDOW_WORDS = 320
+VERIFY_MODEL = os.environ.get('DANYA_VERIFY_MODEL', 'deepseek-reasoner')
+SEG_WORDS = 160
+PROMPT_REV = 'v8'
 
 SYSTEM = """You tag a chess teacher's spoken commentary from a speedrun video, one moment (one move on screen) at a time.
 For each TARGET moment, list EVERY distinct idea he expresses in his words AT THAT MOMENT. Context moments are only for understanding; never tag them.
@@ -69,8 +72,9 @@ Return strict JSON: {"moments":[{"i":<target index>,"ideas":[{"kind":..,"about":
 
 def moment_block(i, m, target):
     tag = 'TARGET' if target else 'context'
-    return (f"[{tag} i={i} t={m['t']}] moves just played: {' '.join(m.get('line') or []) or '-'}\n"
-            f"FEN: {m['fen']}\nBoard: {common.board_text(m['fen'])}\nHe says: \"{(m.get('said') or '').strip()}\"")
+    return (f"[{tag} i={i} t={m['t']}] moves just played: {common.line_by_side(m['fen'], m.get('line'))}\n"
+            f"FEN: {m['fen']}\nBoard: {common.board_text(m['fen'])}\nLegal now: {common.legal_sans(m['fen'])}\n"
+            f"He says: \"{(m.get('said') or '').strip()}\"")
 
 
 SIDE = """A chess streamer comments on his own online game. From the opening moves and his words, decide which colour HE plays.
@@ -107,7 +111,7 @@ def verify_window(moves, lo, hi, title, side, tagged):
         blocks.append(b)
     who = {'white': 'The streamer (we/I) plays White.', 'black': 'The streamer (we/I) plays Black.'}.get(side, 'Decide from context which side the streamer plays.')
     kinds = 'Kinds: ' + ', '.join(common.KINDS) + '. about: board | try | general.'
-    out = common.chat(VERIFY, f"Video: {title}\n{who}\n{kinds}\n\n" + '\n\n'.join(blocks), max_tokens=6000)
+    out = common.chat(VERIFY, f"Video: {title}\n{who}\n{kinds}\n\n" + '\n\n'.join(blocks), max_tokens=20000, model=VERIFY_MODEL)
     res = dict(tagged)
     for mo in out.get('moments', []):
         try:
@@ -171,25 +175,47 @@ def tag_video(path, out_dir, progress, lock):
     v = json.load(open(path))
     moves = [m for m in v.get('moves') or [] if m.get('fen')]
     moments, stats = [], {'claimsDropped': 0, 'quoteDropped': 0, 'malformed': 0, 'windowsFailed': 0}
-    tagged = {}
     side = streamer_side(moves, v.get('title', ''))
-    for lo in range(0, len(moves), WINDOW):
-        hi = min(len(moves), lo + WINDOW)
+    # units: a long moment (post-game talk, a long think) is split into word chunks, each tagged
+    # on the same board, so no part of what he says is skimmed.
+    units = []
+    for mi, m in enumerate(moves):
+        w = (m.get('said') or '').split()
+        parts = [w[k:k + SEG_WORDS] for k in range(0, len(w), SEG_WORDS)] or [[]]
+        for n, part in enumerate(parts):
+            u = dict(m, said=(f'(part {n + 1}/{len(parts)}) ' if len(parts) > 1 else '') + ' '.join(part))
+            u['mi'] = mi
+            units.append(u)
+    windows, lo, words = [], 0, 0
+    for k, u in enumerate(units):
+        wl = len(u['said'].split())
+        if k > lo and (k - lo >= WINDOW or words + wl > WINDOW_WORDS):
+            windows.append((lo, k))
+            lo, words = k, 0
+        words += wl
+    windows.append((lo, len(units)))
+    tagged_u = {}
+    for lo, hi in windows:
         try:
-            first = tag_window(moves, lo, hi, v.get('title', ''), side)
-            tagged.update(verify_window(moves, lo, hi, v.get('title', ''), side, first))
+            first = tag_window(units, lo, hi, v.get('title', ''), side)
+            tagged_u.update(verify_window(units, lo, hi, v.get('title', ''), side, first))
         except Exception as e:  # one failed window must not lose the video
             stats['windowsFailed'] += 1
             print(f'{vid} window {lo} failed: {e}', file=sys.stderr)
+    tagged = {}
+    for k, ideas in tagged_u.items():
+        tagged.setdefault(units[k]['mi'], []).extend(ideas)
+    end_t = common.game_end_t(moves)
     for i, m in enumerate(moves):
         ideas, d, q, b = clean(tagged.get(i, []), m, moves[i - 1] if i else None)
         stats['claimsDropped'] += d
         stats['quoteDropped'] += q
         stats['malformed'] += b
-        moments.append({'ply': m.get('ply'), 't': m.get('t'), 'fen': m['fen'], 'ideas': ideas})
+        moments.append({'ply': m.get('ply'), 't': m.get('t'), 'register': common.register_of(m.get('t'), end_t),
+                        'fen': m['fen'], 'ideas': ideas})
     if stats['windowsFailed']:
         return f'FAILED {stats["windowsFailed"]} windows (not saved, retry later)'
-    rec = {'video': vid, 'streamer': side, 'promptRev': PROMPT_REV, 'model': common.MODEL, 'moments': moments, 'stats': stats}
+    rec = {'video': vid, 'streamer': side, 'gameEndsAt': end_t, 'promptRev': PROMPT_REV, 'model': common.MODEL, 'verifyModel': VERIFY_MODEL, 'moments': moments, 'stats': stats}
     tmp = dst + '.tmp'
     json.dump(rec, open(tmp, 'w'))
     os.replace(tmp, dst)

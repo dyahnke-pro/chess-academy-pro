@@ -33,9 +33,9 @@ def api_key():
     return k
 
 
-def chat(system, user, max_tokens=4000, retries=5):
+def chat(system, user, max_tokens=4000, retries=5, model=None):
     body = json.dumps({
-        'model': MODEL,
+        'model': model or MODEL,
         'temperature': 0,
         'max_tokens': max_tokens,
         'response_format': {'type': 'json_object'},
@@ -166,3 +166,35 @@ def shares_run(text, said, n=6):
         if ' ' + ' '.join(w[i:i + n]) + ' ' in s:
             return True
     return False
+
+
+def game_end_t(moves):
+    """The game ends at the first moment that reaches the main game's highest ply; later
+    moments are his post-game review (rewinds during the game stay live side-analysis)."""
+    plies = [m.get('ply') or 0 for m in moves]
+    if not plies:
+        return None
+    top = max(plies)
+    return next(m['t'] for m in moves if (m.get('ply') or 0) == top)
+
+
+def register_of(t, end_t):
+    return 'live' if end_t is None or t is None or t <= end_t else 'review'
+
+
+def line_by_side(fen, line):
+    """The moves just played, each labelled with the side that played it."""
+    line = list(line or [])
+    if not line:
+        return '-'
+    turn = chess.Board(fen).turn  # side to move now; the last move was the other side's
+    out = []
+    for k, san in enumerate(reversed(line)):
+        mover = (not turn) if k % 2 == 0 else turn
+        out.append(('White ' if mover else 'Black ') + san)
+    return ', '.join(reversed(out))
+
+
+def legal_sans(fen):
+    b = chess.Board(fen)
+    return ' '.join(sorted(b.san(m) for m in b.legal_moves))
