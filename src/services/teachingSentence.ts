@@ -3430,7 +3430,7 @@ export function shareFraction(share: number): string {
  *  main line goes on when it is long. */
 export function renderHeavyTheory(t: { subject: { san: string; mine: boolean } | null; depthMoves: number | null; lead: string | null }): string {
   const runs = t.depthMoves !== null ? ` Masters keep its main line going for ${t.depthMoves} more moves.` : '';
-  if (t.subject === null && t.lead !== null) return `${t.lead} walks into heavy theory: most of the book's named lines from there go through it.${runs}`;
+  if (t.subject === null && t.lead !== null) return `${t.lead} walks into heavy theory: most of the book's named lines from this position go through it.${runs}`;
   if (t.subject === null) {
     return rotateStem([
       `It walks into heavy theory: most of the book's named lines from here go through it.${runs}`,

@@ -2737,12 +2737,12 @@ export const BOARD_COMPUTERS = {
       // (its claim is the move and its ply).
       const trend = lineTrendFact([...ctx.history, w.san], ctx.student);
       if (trend) {
-        const f = moveIdeaFact(fact, w, { kind: 'book-standing', idea: 'theory', weight: 38, text: trend.text, squares: [], tag: `trend-${trend.ply}`, extraClaims: [`theory:trend:${trend.ply}:${trend.names.join(',')}`] });
+        const f = moveIdeaFact(fact, w, { kind: 'book-standing', idea: 'theory', weight: 38, text: trend.text, squares: trend.squares, tag: `trend-${trend.ply}`, extraClaims: [`theory:trend:${trend.ply}:${trend.names.join(',')}`] });
         if (f) out.push(f);
       }
       // HEAVY THEORY: the move (or the usual reply to it) the book's named lines run through.
-      for (const heavy of heavyTheoryFacts([...ctx.history, w.san], ctx.student, null)) {
-        const f = moveIdeaFact(fact, w, { kind: 'book-standing', idea: 'theory', weight: 39, text: heavy.text, squares: [], tag: `heavy-${heavy.names.join('-')}`, extraClaims: [`theory:heavy:${ctx.history.length}:${heavy.names.join(',')}`] });
+      for (const heavy of heavyTheoryFacts([...ctx.history, w.san], ctx.student, mine && !w.namesPlayedMove ? 'Your move' : `${mine ? 'Your' : 'Their'} ${w.fenBefore.split(' ')[1] === 'b' ? '…' : ''}${w.san.replace(/[+#!?]+$/, '')}`)) {
+        const f = moveIdeaFact(fact, w, { kind: 'book-standing', idea: 'theory', weight: 39, text: heavy.text, squares: heavy.squares, tag: `heavy-${heavy.names.join('-')}`, extraClaims: [`theory:heavy:${ctx.history.length}:${heavy.names.join(',')}`] });
         if (f) out.push(f);
       }
       return out;
@@ -2773,7 +2773,7 @@ export const BOARD_COMPUTERS = {
         const spokenOn = new Chess();
         for (const san of history) spokenOn.move(san);
         const key = `theory:heavy:${history.length - 1}:${heavy.names.join(',')}`;
-        out.push(fact({ key, claims: [key], text: heavy.text, proof: NO_PROOF.name, squares: [], stakes: null, seat: lastMover === student ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: spokenOn.fen(), role: 'teach' }));
+        out.push(fact({ key, claims: [key], text: heavy.text, proof: NO_PROOF.name, squares: [...heavy.squares], stakes: null, seat: lastMover === student ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: spokenOn.fen(), role: 'teach' }));
       }
       const trend = lineTrendFact(history, student);
       if (trend) {

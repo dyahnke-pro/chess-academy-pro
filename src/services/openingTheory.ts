@@ -51,6 +51,9 @@ export const HEAVY_SHARE_RATIO = 2;
  *  their games) at each of this many plies after the move. */
 export const BOOK_LINE_PLIES = 3;
 export const FIRM_SHARE = 0.45;
+/** The first moves name the opening rather than choose a road in it: the
+ *  heavy-theory and trend reads start at this ply (0-based: Black's third). */
+export const ROAD_MIN_PLY = 5;
 /** The masters' main line is said with it when it runs this many plies on. */
 export const SAY_DEPTH_PLIES = 8;
 /** THE TREND: each era needs this many master games at the board, and the
@@ -270,6 +273,9 @@ export function lineTrend(moves: readonly string[]): LineTrend | null {
     const mover = board.turn();
     let played: string;
     try { played = board.move(moves[k]).san; } catch { break; }
+    if (k < ROAD_MIN_PLY) continue;
+    // A LINE: the move ends a line the book names (the Lichess DB, G3).
+    if (!bookLinesThrough(moves.slice(0, k)).some((t) => t.length === 1 && clean(t[0]) === clean(played))) continue;
     const counts = trendCountsSync(fen);
     if (!counts) continue;
     const rows = Object.entries(counts);
@@ -297,11 +303,14 @@ export function lineTrend(moves: readonly string[]): LineTrend | null {
 
 /** The trend said as a fact about the line ("…Qd6 has grown popular …"),
  *  the move named as it was played (a past move: relation `past`). */
-export function lineTrendFact(moves: readonly string[], student: Color): { text: string; names: string[]; ply: number } | null {
+export function lineTrendFact(moves: readonly string[], student: Color): { text: string; names: string[]; ply: number; squares: string[] } | null {
   const t = lineTrend(moves);
   if (!t) return null;
   const text = renderLineTrend({ san: dotted(t.san, t.mover), mine: t.mover === student, oldShare: t.oldShare, recentShare: t.recentShare, dir: t.dir });
-  return { text, names: [t.san], ply: t.ply };
+  const b = new Chess();
+  let to = '';
+  try { for (const m of moves.slice(0, t.ply)) b.move(m); to = b.move(moves[t.ply]).to; } catch { return null; }
+  return { text, names: [t.san], ply: t.ply, squares: [to] };
 }
 
 /** HEAVY THEORY on the last of `moves`: the book's named lines from the board
@@ -309,7 +318,7 @@ export function lineTrendFact(moves: readonly string[], student: Color): { text:
  *  times the next move's), so playing it walks into the theory. With the
  *  masters' main line from the board after it, in plies (`bookDepth`). */
 export function heavyTheory(moves: readonly string[]): { lines: number; depth: number } | null {
-  if (moves.length === 0) return null;
+  if (moves.length <= ROAD_MIN_PLY) return null;
   const last = clean(moves[moves.length - 1]);
   const byNext = new Map<string, number>();
   for (const tail of bookLinesThrough(moves.slice(0, -1))) byNext.set(clean(tail[0]), (byNext.get(clean(tail[0])) ?? 0) + 1);
@@ -325,12 +334,12 @@ export function heavyTheory(moves: readonly string[]): { lines: number; depth: n
 /** The heavy-theory facts for the move played (`moves` ends with it) and for
  *  the masters' usual reply to it — each said where it is the road most of
  *  the book's named lines take. */
-export function heavyTheoryFacts(moves: readonly string[], student: Color, lead: string | null): Array<{ text: string; names: string[] }> {
+export function heavyTheoryFacts(moves: readonly string[], student: Color, lead: string | null): Array<{ text: string; names: string[]; squares: string[] }> {
   if (moves.length === 0) return [];
-  const out: Array<{ text: string; names: string[] }> = [];
+  const out: Array<{ text: string; names: string[]; squares: string[] }> = [];
   const said = (plies: number): number | null => (plies >= SAY_DEPTH_PLIES ? Math.floor(plies / 2) : null);
   const own = heavyTheory(moves);
-  if (own) out.push({ text: renderHeavyTheory({ subject: null, depthMoves: said(own.depth), lead }), names: [clean(moves[moves.length - 1])] });
+  if (own) out.push({ text: renderHeavyTheory({ subject: null, depthMoves: said(own.depth), lead }), names: [clean(moves[moves.length - 1])], squares: [] });
   const board = new Chess();
   try { for (const m of moves) board.move(m); } catch { return out; }
   const them: Color = board.turn();
@@ -340,7 +349,9 @@ export function heavyTheoryFacts(moves: readonly string[], student: Color, lead:
   const top = [...replies].sort((a, b) => b.games - a.games)[0];
   if (total < THEORY_MIN_GAMES || top.games / total < 0.45) return out;
   const reply = heavyTheory([...moves, top.san]);
-  if (reply) out.push({ text: renderHeavyTheory({ subject: { san: dotted(clean(top.san), them), mine: them === student }, depthMoves: said(reply.depth), lead }), names: [clean(top.san)] });
+  let replyTo = '';
+  try { replyTo = new Chess(board.fen()).move(top.san).to; } catch { return out; }
+  if (reply) out.push({ text: renderHeavyTheory({ subject: { san: dotted(clean(top.san), them), mine: them === student }, depthMoves: said(reply.depth), lead }), names: [clean(top.san)], squares: [replyTo] });
   return out;
 }
 

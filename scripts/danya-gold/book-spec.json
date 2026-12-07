@@ -305,8 +305,25 @@
    "v": "475QvJRimkI",
    "k": 82,
    "idea": "Book continuation after Bc4 Nd7: White castles, Black develops ...Ngf6",
-   "nomove": true,
-   "fen": "rn1qkbnr/pp3ppp/2p5/4p3/3PP1b1/5N2/PPP3PP/RNBQKB1R w KQkq - 2 6"
+   "fen": "rn1qkbnr/pp3ppp/2p5/4p3/3PP1b1/5N2/PPP3PP/RNBQKB1R w KQkq - 2 6",
+   "history": [
+    "e4",
+    "c6",
+    "d4",
+    "d5",
+    "f3",
+    "dxe4",
+    "fxe4",
+    "e5",
+    "Nf3",
+    "Bg4"
+   ],
+   "fenBefore": "rn1qkbnr/pp3ppp/2p5/4p3/3PP1b1/5N2/PPP3PP/RNBQKB1R w KQkq - 2 6",
+   "san": "Bc4",
+   "expect": [
+    "(main line goes on|Theory continues) …Nd7, O-O, …Ngf6"
+   ],
+   "board": "move order of the line he names (the bank board carries a stale side to move)"
   },
   {
    "v": "475QvJRimkI",
@@ -441,8 +458,19 @@
    "v": "6si_sctYAS0",
    "k": 141,
    "idea": "The Advance French is fully viable and popular even at top level",
-   "nomove": true,
-   "fen": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/8/PPP2PPP/RNBQKBNR w KQkq - 0 4"
+   "fen": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/8/PPP2PPP/RNBQKBNR w KQkq - 0 4",
+   "history": [
+    "e4",
+    "e6",
+    "d4",
+    "d5"
+   ],
+   "fenBefore": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3",
+   "san": "e5",
+   "expect": [
+    "main move|key decision"
+   ],
+   "board": "move order of the line he names (the bank board carries a stale side to move)"
   },
   {
    "v": "Y-a6cV08zDM",
@@ -688,8 +716,23 @@
    "v": "lLkqjBOGgek",
    "k": 4,
    "idea": "cxd5 exd5 with Bf4 is White's other main setup",
-   "nomove": true,
-   "fen": "rnbqk1nr/ppp1bppp/8/3p4/3P4/2N5/PP2PPPP/R1BQKBNR w KQkq - 0 5"
+   "fen": "rnbqk1nr/ppp1bppp/8/3p4/3P4/2N5/PP2PPPP/R1BQKBNR w KQkq - 0 5",
+   "history": [
+    "d4",
+    "d5",
+    "c4",
+    "e6",
+    "Nc3",
+    "Be7",
+    "cxd5",
+    "exd5"
+   ],
+   "fenBefore": "rnbqk1nr/ppp1bppp/8/3p4/3P4/2N5/PP2PPPP/R1BQKBNR w KQkq - 0 5",
+   "san": "Bf4",
+   "expect": [
+    "main move"
+   ],
+   "board": "move order of the line he names (the bank board carries a stale side to move)"
   },
   {
    "v": "lLkqjBOGgek",
@@ -802,8 +845,27 @@
    "v": "lLkqjBOGgek",
    "k": 139,
    "idea": "White's main move g4 leads to very sharp play",
-   "nomove": true,
-   "fen": "rn1qk1nr/pp2bppp/2p5/3p1b2/3P1BP1/2N1P3/PP3P1P/R2QKBNR w KQkq - 1 13"
+   "fen": "rn1qk1nr/pp2bppp/2p5/3p1b2/3P1BP1/2N1P3/PP3P1P/R2QKBNR w KQkq - 1 13",
+   "history": [
+    "d4",
+    "d5",
+    "c4",
+    "e6",
+    "Nc3",
+    "Be7",
+    "cxd5",
+    "exd5",
+    "Bf4",
+    "c6",
+    "e3",
+    "Bf5"
+   ],
+   "fenBefore": "rn1qk1nr/pp2bppp/2p5/3p1b2/3P1B2/2N1P3/PP3PPP/R2QKBNR w KQkq - 1 7",
+   "san": "g4",
+   "expect": [
+    "main move"
+   ],
+   "board": "move order of the line he names (the bank board carries a stale side to move)"
   },
   {
    "v": "lLkqjBOGgek",
@@ -883,14 +945,29 @@
    "k": 146,
    "idea": "Bd3 is still main line; ...Bxd3 or ...Ne7, equal",
    "nomove": true,
-   "fen": "rnbqk1nr/ppp1bppp/4p3/3P4/3P4/2N2N2/PP2PPPP/R1BQKB1R w KQkq - 1 8"
+   "fen": "rnbqk1nr/ppp1bppp/4p3/3P4/3P4/2N2N2/PP2PPPP/R1BQKB1R w KQkq - 1 8",
+   "note": "the bank board (white pawn on d5, black pawn on e6) is not on the line he describes (…Bxd3 / …Ne7 after Bd3); no board found"
   },
   {
    "v": "lLkqjBOGgek",
    "k": 159,
    "idea": "cxd5 exd5 gives the Carlsbad structure",
-   "nomove": true,
-   "fen": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2"
+   "fen": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+   "history": [
+    "d4",
+    "d5",
+    "c4",
+    "e6",
+    "Nc3",
+    "Be7",
+    "cxd5"
+   ],
+   "fenBefore": "rnbqk1nr/ppp1bppp/4p3/3P4/3P4/2N5/PP2PPPP/R1BQKBNR b KQkq - 0 4",
+   "san": "exd5",
+   "expect": [
+    "Carlsbad"
+   ],
+   "board": "move order of the line he names (the bank board carries a stale side to move)"
   },
   {
    "v": "lLkqjBOGgek",

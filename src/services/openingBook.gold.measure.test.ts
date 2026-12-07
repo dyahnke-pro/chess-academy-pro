@@ -52,7 +52,7 @@ describe.skipIf(!RUN)('the opening book against the transcript gold', () => {
       counted += 1;
       const said = lessonLines(s, file.seats[s.v]);
       const hits = (s.expect ?? []).map((e) => said.find((t) => new RegExp(e, 'i').test(t)));
-      if (s.expect && s.expect.length > 0 && hits.every(Boolean)) { produced += 1; console.log(`OK ${head}\n     → ${[...new Set(hits)].join(' | ')}`); continue; }
+      if (s.expect && s.expect.length > 0 && hits.every(Boolean)) { produced += 1; console.log(`OK ${head}\n     → ${[...new Set(hits)].join(' | ')}${process.env.DANYA_BOOK_ALL === '1' ? `\n     said: ${said.join(' / ')}` : ''}`); continue; }
       console.log(`MISS ${head} [${s.san} on ${s.fenBefore}]\n     wanted ${(s.expect ?? []).join(' & ')}\n     said: ${said.join(' / ')}`);
     }
     console.log(`\nTOTAL ${counted + excluded}; excluded ${excluded}; produced ${produced}/${counted} (${Math.round((100 * produced) / Math.max(1, counted))}%)`);
