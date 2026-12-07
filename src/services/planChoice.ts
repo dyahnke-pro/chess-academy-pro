@@ -186,6 +186,7 @@ function cctRead(
 
 /** What makes each plan's target worth playing for, on its own squares. */
 const WORTH: Record<PlanKind, (p: PlanFact) => string> = {
+  'pawn-colour': (p) => `their bishop on ${p.squares[0]} can only ever reach squares of one colour, so a pawn on the other colour is a pawn it can never attack`,
   'king-attack': (p) => `their king on ${p.squares[0]} is still in the centre, and a king you can reach is the biggest target on the board`,
   // A PASSER IS NAMED BY ITS FILE (David's Smith-Morra replay 2026-10-19,
   // move 49: "nothing of theirs can stop your pawn on d6" spoken after he had

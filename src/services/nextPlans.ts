@@ -22,7 +22,7 @@ import { enemyKingStuckInCenter } from './reviewSacrifice';
 import { openSentence } from '../utils/openSentence';
 import { withMover } from '../utils/sideToMove';
 import { detectPlanRace, kingCatchesPasser, planRaceClause, pushesToPromote, stepsToPromote } from './planRace';
-import { countWord } from '../utils/andList';
+import { countWord, andList } from '../utils/andList';
 import { absolutePinRay } from './pinGeometry';
 
 export const PIECE_NOUN: Record<string, string> = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
@@ -276,7 +276,7 @@ export function deriveNextPlans(
 }
 
 /** The plan kinds `deriveNextPlanFacts` emits — one per numbered branch. */
-export type PlanKind = 'king-attack' | 'passer' | 'weak-pawn' | 'open-file' | 'outpost' | 'worst-piece' | 'convert' | 'bishop-pair';
+export type PlanKind = 'king-attack' | 'passer' | 'weak-pawn' | 'open-file' | 'outpost' | 'worst-piece' | 'convert' | 'bishop-pair' | 'pawn-colour';
 
 /** THE ONE CLAIM OF A PLAN `deriveNextPlanFacts` makes: its kind and the
  *  file it works on (a passer is one plan however the pawn moves — exf4
@@ -743,6 +743,27 @@ export function deriveNextPlanFacts(
               [target, fianSq, enemyKing.square], null);
           }
         }
+      }
+    }
+  }
+
+  // PAWNS AWAY FROM THEIR LONE BISHOP'S COLOUR (his "Black wants pawns on
+  // dark squares for a blockade against the light bishop"): they have one
+  // bishop, the student has none of that colour, and two or more of the
+  // student's pawns stand on its colour where it can hit them.
+  {
+    const light = (sq: string): boolean => (sq.charCodeAt(0) - 96 + Number(sq[1])) % 2 === 1;
+    const theirB = all.filter((c) => c.type === 'b' && c.color === enemy);
+    const myB = all.filter((c) => c.type === 'b' && c.color === studentColorWB);
+    if (theirB.length === 1 && (!queensOn || myB.length === 0)) {
+      const col = light(theirB[0].square);
+      const exposed = all.filter((c) => c.type === 'p' && c.color === studentColorWB && light(c.square) === col).map((c) => c.square).sort();
+      const onOther = all.filter((c) => c.type === 'p' && c.color === studentColorWB && light(c.square) !== col).length;
+      if (!myB.some((b) => light(b.square) === col) && exposed.length >= 2 && exposed.length > onOther) {
+        const cw = col ? 'light' : 'dark'; const ow = col ? 'dark' : 'light';
+        add('pawn-colour', `keep your pawns off the ${cw} squares, where their bishop on ${theirB[0].square} can reach them`, `putting your pawns on ${ow} squares`,
+          `your pawns on ${andList(exposed)} stand on ${cw} squares, the only ones their bishop can ever attack: move them to ${ow} squares when you can, and the bishop has nothing to bite`,
+          [theirB[0].square, ...exposed], null);
       }
     }
   }
