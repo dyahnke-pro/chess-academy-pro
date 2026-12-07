@@ -35,6 +35,7 @@ const LEARN_DANYA_SHAPE: Record<LearnLane, true | string> = {
   chainLever: true,
   openCentre: true,
   kingDefender: true,
+  closedCentreKick: true,
   theirPurpose: true,
   theirIntent: true,
   theirMoveCost: true,

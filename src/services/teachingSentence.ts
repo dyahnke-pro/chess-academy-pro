@@ -2816,6 +2816,13 @@ export function renderOpenCentre(d: { pawn: string; mine: number; theirs: number
   return `Their ${d.pawn} pawn offers to open the centre. You have ${countWord(d.mine)} pieces in play to their ${countWord(d.theirs)}${king}. The side that is better developed wants the centre open.${honest}`;
 }
 
+/** THE CENTRE LOCKED, A KICK COSTS LITTLE (`closedCentreKick`, David
+ *  2026-12-06: "with the centre relatively closed you can afford to move the
+ *  same piece twice"). */
+export function renderClosedCentreKick(d: { pawn: string; piece: string; square: string }): string {
+  return `Their pawn on ${d.pawn} kicks your ${d.piece} on ${d.square}. With the centre locked, a lost move costs little here: moving the ${d.piece} again is fine.`;
+}
+
 /** THE KING AS A DEFENDER (`kingDefender`, David 2026-12-06: "the king is not
  *  a good defender in these kinds of positions"). */
 export function renderKingDefender(d: { kingSq: string; guarded: string; piece: string }): string {

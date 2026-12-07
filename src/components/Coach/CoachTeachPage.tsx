@@ -11679,6 +11679,9 @@ export function CoachTeachPage({ mode }: {
                       }
                       const oc = ocUci ? readBoard('openCentre', { fen: probe.fen(), student: ocSide, theirMove: ocMove, best: ocScored[0] ?? null, capture: ocCapture }) : null;
                       if (oc) queueSpokenHint(probe.fen(), { computer: oc.computer, text: oc.text, lane: 'openCentre', proof: oc.proof, namesStudentMove: false, squares: oc.squares, claims: oc.claims, lines: oc.lines });
+                      // THE CENTRE LOCKED, A KICK COSTS LITTLE (`closedCentreKick`).
+                      const cck = m ? readBoard('closedCentreKick', { fen: probe.fen(), student: playerColor === 'white' ? 'w' : 'b', theirMove: { from: m.from, to: m.to, piece: m.piece }, engineFirstMoves: firsts }) : null;
+                      if (cck) queueSpokenHint(probe.fen(), { computer: cck.computer, text: cck.text, lane: 'closedCentreKick', proof: cck.proof, namesStudentMove: false, squares: cck.squares, claims: cck.claims });
                       // THE KING AS A DEFENDER (`kingDefender`).
                       const kd = readBoard('kingDefender', { fenBefore: move.fen, fen: probe.fen(), student: playerColor === 'white' ? 'w' : 'b', engineFirstMoves: firsts });
                       if (kd) queueSpokenHint(probe.fen(), { computer: kd.computer, text: kd.text, lane: 'kingDefender', proof: kd.proof, namesStudentMove: false, squares: kd.squares, claims: kd.claims });

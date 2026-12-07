@@ -36,6 +36,7 @@ import { tempoCount } from './tempoCount';
 import { chainLever } from './chainLever';
 import { openCentre, type ScoredFirst } from './openCentre';
 import { kingDefender } from './kingDefender';
+import { closedCentreKick } from './closedCentreKick';
 import { readPosition } from './positionalRead';
 import { detectKingExposure, kingExposureClause } from './kingSafety';
 import { findEnablingMove, enablingMoveLine, enablingMoveProof } from './enablingMove';
@@ -512,6 +513,7 @@ export interface BoardContexts {
   prophylaxis: { fen: string; engineFirstMoves: readonly string[] };
   chainLever: { fen: string; student: Color; engineFirstMoves: readonly string[] };
   kingDefender: { fenBefore: string; fen: string; student: Color; engineFirstMoves: readonly string[] };
+  closedCentreKick: { fen: string; student: Color; theirMove: { from: string; to: string; piece: string } | null; engineFirstMoves: readonly string[] };
   openCentre: { fen: string; student: Color; theirMove: { from: string; to: string; piece: string } | null; best: ScoredFirst | null; capture: ScoredFirst | null };
   /** Their move is the pin or kick a quiet move of the student's would have
    *  stopped: `prevFen` the board before the student's last move, `studentSan`
@@ -1946,6 +1948,30 @@ export const BOARD_COMPUTERS = {
       chat: { not: 'chat answers a break through pawnBreak' },
       tactics: { not: 'a puzzle is a tactic, not the centre' },
       weaknesses: { not: 'advice before a move; the capture played is graded by its cost' },
+      think: { not: 'a step board asks its own question' },
+    },
+  },
+  closedCentreKick: {
+    // Their pawn kicks a piece, and with the centre locked a lost move costs
+    // little (David 2026-12-06, 6si_sctYAS0 5…c4): proven by the engine's own
+    // top move moving that piece; the move is never named.
+    read: ({ fen, student, theirMove, engineFirstMoves }, fact) => safe(() => {
+      const r = closedCentreKick(fen, student, theirMove, engineFirstMoves);
+      if (!r) return null;
+      return fact({ key: r.key, claims: [r.key], text: r.text, proof: r.proof ?? NO_PROOF.description, squares: r.squares, stakes: null,
+        seat: 'student', namesStudentMove: false, thread: LOCAL_THREAD, fen });
+    }),
+    computer: 'closedCentreKick',
+    kind: 'their-cost',
+    phase: ANY,
+    surfaces: {
+      learn: LEARN,
+      lesson: { not: 'a lesson walks a model line, not their kick' },
+      review: { not: 'the review register is the next build of WO-DANYA-SHAPE' },
+      play: { not: 'Play volunteers nothing' },
+      chat: { not: 'chat answers through the threat lanes' },
+      tactics: { not: 'a puzzle asks the shot itself' },
+      weaknesses: { not: 'advice before a move; the retreat played is graded by its cost' },
       think: { not: 'a step board asks its own question' },
     },
   },
