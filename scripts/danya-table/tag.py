@@ -196,12 +196,18 @@ def tag_video(path, out_dir, progress, lock):
     windows.append((lo, len(units)))
     tagged_u = {}
     for lo, hi in windows:
-        try:
-            first = tag_window(units, lo, hi, v.get('title', ''), side)
-            tagged_u.update(verify_window(units, lo, hi, v.get('title', ''), side, first))
-        except Exception as e:  # one failed window must not lose the video
+        last = None
+        for _attempt in range(3):  # a malformed reply is retried before it costs the video
+            try:
+                first = tag_window(units, lo, hi, v.get('title', ''), side)
+                tagged_u.update(verify_window(units, lo, hi, v.get('title', ''), side, first))
+                last = None
+                break
+            except Exception as e:
+                last = e
+        if last is not None:  # one failed window must not lose the video
             stats['windowsFailed'] += 1
-            print(f'{vid} window {lo} failed: {e}', file=sys.stderr)
+            print(f'{vid} window {lo} failed: {last}', file=sys.stderr)
     tagged = {}
     for k, ideas in tagged_u.items():
         tagged.setdefault(units[k]['mi'], []).extend(ideas)
