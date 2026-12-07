@@ -3426,7 +3426,9 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
       const verdict = c.gainer === t.mover && t.costCp >= 60 ? ` Even so, the engine prefers ${t.bestName}.`
         : c.gainer !== t.mover && t.costCp < 60 && t.bestName ? ` The engine still rates ${t.name} fine: ${tryWho(t.mover, student)} get enough for it.` : '';
       if (c.back) return `If ${line}, ${who} win back ${what}.${verdict}`;
-      if (c.net < worth) return `If ${line}, ${who} come out ${c.net === 1 ? 'a pawn' : `${c.net} pawns' worth`} up.${verdict}`;
+      const up = c.net === 1 ? 'a pawn' : `${c.net} pawns' worth`;
+      if (!c.named) return `If ${line}, ${who} come out ${up} up.${verdict}`;
+      if (c.net < worth) return `If ${line}, ${who} win ${what} and come out ${up} up.${verdict}`;
       return `${rotateStem([`If ${line}, ${who} win ${what}.`, `${line} wins ${what} for ${c.gainer === student ? 'you' : 'them'}.`], stem)}${verdict}`;
     }
     case 'centre': return `${lead}, ${c.side === student ? 'you have' : 'they have'} two pawns side by side in the centre, on ${c.squares[0]} and ${c.squares[1]}: a strong centre.`;

@@ -30,7 +30,7 @@ export interface TryUnit { piece: PieceSymbol; square: Square; color: Color }
 export type TryClaim =
   /** The line wins a unit for `gainer` (net, at its quiet end); `back`: the
    *  gainer had been behind in the line and the capture levels it. */
-  | { kind: 'wins'; gainer: Color; unit: TryUnit; back: boolean; net: number }
+  | { kind: 'wins'; gainer: Color; unit: TryUnit; back: boolean; net: number; named: boolean }
   /** The line gives `side` two centre pawns side by side it did not have. */
   | { kind: 'centre'; side: Color; squares: [Square, Square] }
   /** A knight takes a bishop and `side` keeps the only two bishops. */
@@ -220,9 +220,19 @@ function winsRead(w: LineWalk, mover: Color): { claim: TryClaim; at: number } | 
     // recapture).
     const back = (low <= -2 && endFor >= -0.5 && endFor <= 0.5) || (startFor <= -1 && endFor >= 1 && endFor <= -startFor + 0.5);
     if (endFor < 1 && !back) continue;
-    const m = w.moves[at];
-    const unit: TryUnit = { piece: m.captured as PieceSymbol, square: m.to, color: other(gainer) };
-    return { claim: { kind: 'wins', gainer, unit, back, net: Math.max(0, endFor) }, at };
+    // The unit named is the one the gainer really nets: its biggest capture
+    // worth more than everything taken back from it, or the capture worth
+    // exactly the net (a pawn won in a trade of pieces); else the capture
+    // that settles it, said with the net.
+    const caps = w.moves.slice(0, q + 1).map((x, i) => ({ x, i })).filter(({ x }) => x.captured);
+    const lost = caps.filter(({ x }) => x.color !== gainer).reduce((n, { x }) => n + V[x.captured as PieceSymbol], 0);
+    const mine = caps.filter(({ x }) => x.color === gainer);
+    const big = [...mine].sort((a, c) => V[c.x.captured as PieceSymbol] - V[a.x.captured as PieceSymbol])[0];
+    const exact = [...mine].reverse().find(({ x }) => V[x.captured as PieceSymbol] === Math.round(endFor));
+    const named = !!(big && V[big.x.captured as PieceSymbol] > lost) || !!exact;
+    const pick = big && V[big.x.captured as PieceSymbol] > lost ? big : exact ?? mine[mine.length - 1];
+    const unit: TryUnit = { piece: pick.x.captured as PieceSymbol, square: pick.x.to, color: other(gainer) };
+    return { claim: { kind: 'wins', gainer, unit, back, net: Math.max(0, endFor), named: named || back }, at };
   }
   return null;
 }
@@ -717,6 +727,8 @@ function guardKillsReads(fen: string, lossTries: Array<{ name: string; uci: stri
   for (const t of lossTries) {
     for (const g of picks) {
       if (g.color !== t.lost.color || uciOf(g) === t.uci || g.captured) continue;
+      const here = boardOf(fen)?.get(t.lost.square);
+      if (!here || here.type !== t.lost.piece || here.color !== t.lost.color) continue;
       const b = boardOf(fen);
       if (!b || !play(b, uciOf(g))) continue;
       if (b.attackers(t.lost.square, t.lost.color).length === 0) continue;
