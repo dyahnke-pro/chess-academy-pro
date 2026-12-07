@@ -71,8 +71,11 @@ def pool_of(row):
                     continue
                 if t not in meta:
                     texts.append(t)
-                    meta[t] = {'computer': f.get('computer'), 'kind': f.get('kind'), 'pool': set(), 'kept': set(), 'held': {}}
+                    meta[t] = {'computer': f.get('computer'), 'kind': f.get('kind'), 'pool': set(), 'kept': set(), 'held': {}, 'roles': set()}
                 m = meta[t]
+                m['roles'].add(mv['role'])
+                if mv['role'] == 'named':
+                    continue  # a move only a question would read: counts for "on ask" alone
                 m['pool'].add(reg)
                 if f.get('kept'):
                     m['kept'].add(reg)
@@ -119,7 +122,9 @@ def main():
             jobs.append((sig, payload))
         groups[gk] = (ids, sig)
     print(f'{len(groups)} boards, {len(jobs)} to judge', flush=True)
-    if jobs:
+    if jobs and os.environ.get('BENCH_NO_LLM') == '1':
+        print(f'BENCH_NO_LLM: {len(jobs)} boards left unjudged', flush=True)
+    elif jobs:
         with cf.ThreadPoolExecutor(int(os.environ.get('BENCH_JUDGE_THREADS', '8'))) as ex:
             for n, (sig, res) in enumerate(ex.map(ask, jobs)):
                 if 'error' not in res:
@@ -154,10 +159,16 @@ def verdict(it, same, wrong, meta, judged):
          'board': it['board'], 'about': it['about'], 'checkerFlag': it['checkerFlag'], 'judged': judged,
          'same': [{'text': t, 'computer': meta[t]['computer'], 'kept': sorted(meta[t]['kept']), 'held': meta[t]['held']} for t in same],
          'wrong': [{'text': t, 'computer': meta[t]['computer']} for t in wrong]}
+    o['calculatedOnAsk'] = bool(same)
+    asked = [t for t in same if meta[t]['roles'] == {'named'}]
+    same = [t for t in same if meta[t]['roles'] != {'named'}]
+    o['onlyOnAsk'] = bool(asked) and not same
     o['calculated'] = bool(same)
     o['said'] = any(reg in meta[t]['kept'] for t in same)
     if o['said']:
         o['reason'] = None
+    elif o['onlyOnAsk']:
+        o['reason'] = 'only-on-ask'
     elif not same:
         o['reason'] = 'wrong-answer' if wrong else 'no-computer'
     elif not any(reg in meta[t]['pool'] for t in same):
@@ -177,6 +188,7 @@ def report(out):
             t[k]['n'] += 1
             t[k]['calc'] += o['calculated']
             t[k]['said'] += o['said']
+            t[k]['ask'] += o.get('calculatedOnAsk', False)
             if o['reason']:
                 t[k][o['reason']] += 1
         return t
@@ -188,13 +200,13 @@ def report(out):
                'reasons': dict(reasons)}
     json.dump({'summary': summary, 'ideas': sorted(out, key=lambda o: o['id'])}, open(OUTP, 'w'), indent=1)
     pct = lambda a, b: f'{100 * a / b:5.1f}%' if b else '  -  '
-    print(f"ALL  n={tot['n']} calculated {tot['calc']} ({pct(tot['calc'], tot['n'])}) said {tot['said']} ({pct(tot['said'], tot['n'])})")
+    print(f"ALL  n={tot['n']} calculated {tot['calc']} ({pct(tot['calc'], tot['n'])}) said {tot['said']} ({pct(tot['said'], tot['n'])}) calculated-when-asked {tot['ask']} ({pct(tot['ask'], tot['n'])})")
     for k, v in by_reg.items():
-        print(f"  {k:8} n={v['n']:4} calc {pct(v['calc'], v['n'])} said {pct(v['said'], v['n'])}")
+        print(f"  {k:8} n={v['n']:4} calc {pct(v['calc'], v['n'])} said {pct(v['said'], v['n'])} on-ask {pct(v['ask'], v['n'])}")
     print('reasons', dict(reasons))
     print(f"{'kind':20} {'n':>4} {'calc':>7} {'said':>7}  reasons")
     for k, v in sorted(by_kind.items(), key=lambda x: -x[1]['n']):
-        rs = {r: v[r] for r in ('no-computer', 'wrong-answer', 'decider-drops', 'gate-holds', 'nothing-reads', 'no-board') if v[r]}
+        rs = {r: v[r] for r in ('no-computer', 'wrong-answer', 'only-on-ask', 'decider-drops', 'gate-holds', 'nothing-reads', 'no-board') if v[r]}
         print(f"{str(k):20} {v['n']:4} {pct(v['calc'], v['n'])} {pct(v['said'], v['n'])}  {rs}")
 
 

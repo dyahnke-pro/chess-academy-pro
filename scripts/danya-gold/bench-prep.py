@@ -29,6 +29,9 @@ SEATS = json.load(open(os.path.join(ROOT, 'scripts/danya-gold/book-spec.json')))
 SEATS.setdefault('KNwKz9Ssi8c', 'w')
 DEPTH = int(os.environ.get('BENCH_DEPTH', '12'))
 MPV = 5
+PAST = int(os.environ.get('BENCH_PAST', '5'))
+import re
+SAN_RE = re.compile(r'(?<![A-Za-z0-9])(?:\.\.\.|…)?([KQRBN][a-h]?[1-8]?x?[a-h][1-8][+#]?|[a-h]x[a-h][1-8](?:=[QRBN])?[+#]?|[a-h][1-8](?:=[QRBN])?[+#]?|O-O-O|O-O)(?![a-z0-9])')
 
 
 def key(fen):
@@ -164,6 +167,11 @@ def main():
             if h:
                 b0, _ = play(h[:-1])
                 it['moves'].append({'role': 'into', 'history': h[:-1], 'fenBefore': b0.fen(), 'san': h[-1]})
+            # past: the moves before it (a lesson and a Review walk read every ply)
+            for back in range(2, PAST + 1):
+                if h and len(h) >= back:
+                    b0, _ = play(h[:-back])
+                    it['moves'].append({'role': 'past', 'history': h[:-back], 'fenBefore': b0.fen(), 'san': h[-back]})
             # next: his named move (a try), else the game's next move
             cand = None
             if i.get('san'):
@@ -178,6 +186,15 @@ def main():
                     cand = None
             if cand:
                 it['moves'].append({'role': 'next', 'history': h, 'fenBefore': board, 'san': cand})
+            # named: any other move the idea names that is legal on the board —
+            # the question surface ("what about Bf5?"), graded apart
+            for s0 in SAN_RE.findall(i['idea']):
+                try:
+                    s1 = bb.san(bb.parse_san(s0))
+                except Exception:
+                    continue
+                if all(m['san'] != s1 or m['fenBefore'] != board for m in it['moves']):
+                    it['moves'].append({'role': 'named', 'history': h, 'fenBefore': board, 'san': s1})
     # engine reads
     fens = set()
     for it in items:
@@ -203,7 +220,34 @@ def main():
                 pass
     todo = sorted(f for f in fens if key(f) not in have)
     print(f'{len(items)} ideas; {dict(why)}; {len(fens)} boards, {len(todo)} to read', flush=True)
-    if use_engine and todo:
+    have = read_all(todo, rp, have) if use_engine and todo else have
+    # best: the engine's first move on the board, when it is not `next`
+    extra = set()
+    for it in items:
+        r = have.get(key(it['board'])) if it['board'] else None
+        if not r or not r['lines']:
+            continue
+        b = chess.Board(it['board'])
+        try:
+            best = b.san(chess.Move.from_uci(r['lines'][0]['uci'][0]))
+        except Exception:
+            continue
+        if any(m['role'] == 'next' and m['san'] == best for m in it['moves']):
+            continue
+        b2 = chess.Board(it['board']); b2.push_san(best)
+        it['moves'].append({'role': 'best', 'history': it['history'], 'fenBefore': it['board'], 'san': best, 'fenAfter': b2.fen()})
+        for f2 in (b2.fen(), pass_fen(b2.fen())):
+            if f2 and key(f2) not in have:
+                extra.add(f2)
+    if use_engine and extra:
+        print(f'{len(extra)} more boards to read (after the best moves)', flush=True)
+        have = read_all(sorted(extra), rp, have)
+    json.dump(items, open(os.path.join(OUT, 'items.json'), 'w'), indent=0)
+    print('moves', collections.Counter(m['role'] for it in items for m in it['moves']), 'unread after-boards:', len([1 for it in items for m in it['moves'] if key(m['fenAfter']) not in have]))
+
+
+def read_all(todo, rp, have):
+    if True:
         eng = chess.engine.SimpleEngine.popen_uci('/usr/games/stockfish')
         eng.configure({'Threads': int(os.environ.get('BENCH_THREADS', '2')), 'Hash': 128})
         with open(rp, 'a') as out:
@@ -221,27 +265,9 @@ def main():
                 if n % 50 == 0:
                     out.flush(); print(f'read {n}/{len(todo)}', flush=True)
         eng.quit()
-        have = {}
-        for l in open(rp):
-            x = json.loads(l); have[key(x['fen'])] = x
-    # best: the engine's first move on the board, when it is not `next`
-    for it in items:
-        r = have.get(key(it['board'])) if it['board'] else None
-        if not r or not r['lines']:
-            continue
-        b = chess.Board(it['board'])
-        try:
-            best = b.san(chess.Move.from_uci(r['lines'][0]['uci'][0]))
-        except Exception:
-            continue
-        if any(m['role'] == 'next' and m['san'] == best for m in it['moves']):
-            continue
-        b2 = chess.Board(it['board']); b2.push_san(best)
-        it['moves'].append({'role': 'best', 'history': it['history'], 'fenBefore': it['board'], 'san': best, 'fenAfter': b2.fen()})
-        if key(b2.fen()) not in have:
-            it['needsRead'] = True
-    json.dump(items, open(os.path.join(OUT, 'items.json'), 'w'), indent=0)
-    print('moves', collections.Counter(m['role'] for it in items for m in it['moves']), 'needs a second read pass:', sum(1 for it in items if it.get('needsRead')))
-
+    have = {}
+    for l in open(rp):
+        x = json.loads(l); have[key(x['fen'])] = x
+    return have
 
 main()

@@ -35,7 +35,7 @@ import type { IntentReads } from './moveIntent';
 const DIR = 'data/danya-build-benchmark';
 const RUN = process.env.DANYA_BENCHMARK === '1' && existsSync(`${DIR}/items.json`);
 
-interface BenchMove { role: 'into' | 'next' | 'best'; history: string[] | null; fenBefore: string; san: string; fenAfter: string }
+interface BenchMove { role: 'into' | 'next' | 'best' | 'past' | 'named'; history: string[] | null; fenBefore: string; san: string; fenAfter: string }
 interface Item { id: string; video: string; board: string | null; student: 'w' | 'b'; history: string[] | null; moves: BenchMove[]; register: string }
 
 const key = (fen: string): string => fen.split(' ').slice(0, 4).join(' ');
@@ -66,11 +66,29 @@ it.runIf(RUN)('his ideas on their boards: what our computers calculate and say',
 
   const reads = loadReads();
   const only = new Set((process.env.DANYA_BENCHMARK_IDS ?? '').split(',').filter(Boolean));
+  const studentOf = new Map((JSON.parse(readFileSync(`${DIR}/items.json`, 'utf8')) as Item[]).map((i) => [i.id, i.student]));
   const [si, sn] = (process.env.DANYA_BENCHMARK_SHARD ?? '0/1').split('/').map(Number);
   const items = (JSON.parse(readFileSync(`${DIR}/items.json`, 'utf8')) as Item[])
     .filter((i) => only.size === 0 || only.has(i.id))
     .filter((_, k) => k % sn === si);
+  // A MOVE READ ONCE IS READ ONCE (DANYA_BENCHMARK_REUSE=1): a move cache keyed
+  // by board, move, seat and route, seeded from earlier runs' rows. Only for a
+  // run on UNCHANGED computers — after a build, run without it.
   const cache = new Map<string, unknown>();
+  const cacheKey = (fenBefore: string, san: string, student: string, routed: boolean): string => `${key(fenBefore)}|${san}|${student}|${routed ? 1 : 0}`;
+  if (process.env.DANYA_BENCHMARK_REUSE === '1') {
+    for (const f of (process.env.DANYA_BENCHMARK_REUSE_FROM ?? 'audit-reports/danya-benchmark-facts.jsonl').split(',')) {
+      if (!existsSync(f)) continue;
+      for (const l of readFileSync(f, 'utf8').split('\n')) {
+        if (!l) continue;
+        try {
+          const r = JSON.parse(l) as { id: string; moves: Array<{ san: string; fenBefore: string; routed: boolean; live: unknown; review: unknown; own: boolean }> };
+          const stu = (JSON.parse(JSON.stringify(studentOf.get(r.id) ?? 'w')) as string);
+          for (const m of r.moves) cache.set(cacheKey(m.fenBefore, m.san, stu, m.routed), { routed: m.routed, own: m.own, live: m.live, review: m.review });
+        } catch { /* skip */ }
+      }
+    }
+  }
   const rows: string[] = [];
   const started = Date.now();
   mkdirSync('audit-reports', { recursive: true });
@@ -79,7 +97,7 @@ it.runIf(RUN)('his ideas on their boards: what our computers calculate and say',
     n++;
     const row: Record<string, unknown> = { id: it2.id, moves: [] as unknown[] };
     for (const m of it2.moves) {
-      const ck = `${m.fenBefore}|${m.san}|${(m.history ?? []).length}|${it2.student}`;
+      const ck = cacheKey(m.fenBefore, m.san, it2.student, m.history !== null);
       let out = cache.get(ck);
       if (!out) {
         out = readMove(m, it2.student, reads);
