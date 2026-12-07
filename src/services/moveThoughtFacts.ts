@@ -1064,7 +1064,7 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
             // to the centre, development next, the swing to the king, and
             // what this move changed (a king going long, a pawn freed, a new
             // target). Both seats; the engine's lines veto and order.
-            ...readBoardAll('planIdeas', { fen: after, prior: { fenBefore: i.fenBefore, san: i.san }, lines, student }).map((f) => ({ f, idea: planIdeaKind(f.claims[0] ?? ''), weight: 50 })),
+            ...readBoardAll('planIdeas', { fen: after, prior: { fenBefore: i.fenBefore, san: i.san }, lines, priorLines: (i.reads?.before ?? []).map((l) => ({ moves: l.moves, cp: l.evaluation, mate: l.mate ?? null })), student }).map((f) => ({ f, idea: planIdeaKind(f.claims[0] ?? ''), weight: 50 })),
             // The tactic in the line (transcript gold, tactic-found/missed):
             // the shot the move lands, the one the board's best line holds or
             // the move walked into, the one the mover's best move had, the

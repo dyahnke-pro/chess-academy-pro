@@ -1501,7 +1501,7 @@ export interface BoardContexts {
    *  guard, the pawn deep in your half, the fianchetto attack, the slow storm,
    *  the majority, the rooks to the centre, development next, the swing to
    *  the king, and what the move that reached `fen` changed. Both seats. */
-  planIdeas: { fen: string; prior: { fenBefore: string; san: string } | null; lines: readonly EngineLine[]; student: Color };
+  planIdeas: { fen: string; prior: { fenBefore: string; san: string } | null; lines: readonly EngineLine[]; priorLines?: readonly EngineLine[]; student: Color };
   /** THE TACTIC IN A LINE (`lineTactics`): the shot the move played lands,
    *  the one the board's best line holds (or the move walked into), the one
    *  the mover's best move had, the tries of the side to move it punishes
@@ -8683,7 +8683,7 @@ export const BOARD_COMPUTERS = {
   // and ordering where the plan names the next move.
   planIdeas: {
     read: (ctx, fact) => safe(() => {
-      const ps = planIdeas({ fen: ctx.fen, prior: ctx.prior, lines: ctx.lines });
+      const ps = planIdeas({ fen: ctx.fen, prior: ctx.prior, lines: ctx.lines, priorLines: ctx.priorLines ?? [] });
       if (ps.length === 0) return null;
       return ps.map((p) => {
         const squares = planIdeaSquares(p);

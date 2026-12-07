@@ -169,6 +169,30 @@ describe('base-choice, line-regain, the lever order, both seats', () => {
   });
 });
 
+describe('minority attack, rook behind, open file, route, grab or develop', () => {
+  const CARLSBAD = 'r3k2r/pp1n1ppp/2pq1n2/3p1b2/3P4/2N1PN1P/PP2BPP1/R2Q1RK1 b kq - 0 11';
+  it('the Carlsbad minority attack: b4 and b5 at c6', () => {
+    expect(kind(at(CARLSBAD), 'minority-attack', 'w')).toMatchObject({ pawns: ['b4', 'b5'], target: 'c6' });
+  });
+  it('no minority attack with a white c-pawn on the board (the start board)', () => {
+    expect(kind(at(new Chess().fen()), 'minority-attack')).toBeUndefined();
+  });
+  it('…Rf8 puts the rook behind f5, backing …f4 (the best line plays it)', () => {
+    expect(kind(at('r5k1/1p4pp/2pqr3/p2n1p2/3Pp3/P3P2P/1PRQ1PP1/R4NK1 b - - 1 22'), 'rook-behind', 'b')).toMatchObject({ move: 'Rf8', pawn: 'f5', push: 'f4' });
+  });
+  it('the h-file half-open toward the white king, a black rook on h8', () => {
+    expect(kind(at('r1b2k1r/pp2q1p1/2p2bn1/3p2p1/8/2PQB3/PP3PPP/RN3RK1 b - - 0 18'), 'open-file-king', 'b')).toMatchObject({ file: 'h', rook: 'h8', king: 'g1', half: true });
+  });
+  it('a knight route from a good line: …Nf6 and …Nd5', () => {
+    expect(kind(at('r3r1k1/pp1n1ppp/2pq4/5b2/3Pp3/4P2P/PP1QBPPN/R3R1K1 b - - 1 15'), 'route', 'b')?.moves).toEqual(['Nf6', 'Nd5']);
+  });
+  it('d5, freeing the c8 bishop, beats grabbing b2 (engine depth 16 on the board before)', () => {
+    const before = 'r1b2k1r/pp1pq1p1/2p2bB1/6p1/2n5/2PQB3/PP3PPP/RN2K2R b KQ - 0 16';
+    const p = planIdeas({ fen: after(before, 'Nxb2'), prior: { fenBefore: before, san: 'Nxb2' }, lines: R[after(before, 'Nxb2')] ?? [], priorLines: R[before] });
+    expect(kind(p, 'grab-or-develop', 'b')).toMatchObject({ grab: 'Nxb2', develop: 'd5', frees: 'c8', played: 'Nxb2' });
+  });
+});
+
 describe('the weak-pawn plan hits a pawn deep in your half (boardPlanFacts)', () => {
   it('names Nd2, never "plant your knight on c3"', () => {
     const text = boardPlanFacts(DEEP, 'white')?.plans.map((p) => p.text).join(' ') ?? '';
