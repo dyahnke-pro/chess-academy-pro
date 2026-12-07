@@ -42,4 +42,12 @@ describe.runIf(reads.size > 0)('whyNotMove: the move played, when it is an error
     const t = texts('rnbr4/pp2kppp/5n2/4p3/2BNq3/2P1B3/PP3PPP/R2QR1K1 w - - 0 14', 'Bg5', 'w');
     expect(t.filter((x) => x.startsWith('Bg5') && !/guarded/.test(x))).toEqual([]);
   });
+  it('…d6 gives up e6 for good (Y-a6cV08zDM, the f-pawn gone)', () => {
+    const t = texts('r1bq1k1r/pp1pbBp1/2p2n1p/n3PQN1/8/2Pp4/PP3PPP/RNB1K2R b KQ - 0 11', 'd6', 'w');
+    expect(t.some((x) => /…d6\b.*\be6\b.*(cover|square)/.test(x))).toBe(true);
+    expect(t.some((x) => /…d6.*cover e6|…d6 gives up the e6/.test(x))).toBe(true);
+  it('…b6 leaves c6 with no pawn guard (lLkqjBOGgek, the half-open c-file)', () => {
+    const t = texts('r3k1nr/pp1n1ppp/2pq4/3p1b2/3P4/2N1PN2/PP2BPPP/R2Q1RK1 b kq - 4 10', 'b6', 'b');
+    expect(t).toContain('…b6 leaves your pawn on c6 with no pawn to guard it, on a file open to their rooks.');
+  });
 });
