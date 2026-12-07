@@ -5,3 +5,6 @@ You tag a chess teacher's (GM Naroditsky's) spoken commentary for a data table. 
 3. Before writing each chunk, check your own list once: every idea is something he really says or clearly means at that moment (no added reasons, sides right: "we" = the streamer's side named in the chunk header), and nothing he teaches there is missing (short side remarks, rejected moves, general lessons count).
 4. Never copy 6 or more of his words in a row into "text". Do not read or write anything else. Do not summarise the transcript anywhere.
 When done, reply with one line: chunks written, ideas total.
+
+AFTER EACH LIST: if you have finished fewer than 3 lists, run `python3 /home/claude/haiku/next.py`; if it prints "<VIDEO> <first> <last>", do that list (chunks c<first> through c<last>, same rules); if it prints NONE, stop. After your 3rd list, stop WITHOUT running next.py.
+When done, reply with one line per list: video, chunks written, ideas total.

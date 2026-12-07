@@ -126,6 +126,10 @@ def validate(idea, fen, prev_fen, line):
                 pass
         if ok:
             good_moves.append(mm)
+        elif mm:
+            # a move on ANOTHER board (his review lines, side examples) is not false:
+            # keep it, marked, so the idea is not stripped of its moves (2026-12-07)
+            idea.setdefault('movesOffBoard', []).append(mm)
             try:
                 seq_board.push(seq_board.parse_san(mm))
             except Exception:
@@ -149,6 +153,7 @@ def validate(idea, fen, prev_fen, line):
         if any(b.piece_at(chess.parse_square(sq)) == want for b in scope):
             good_pieces.append({'piece': pc, 'color': col, 'square': sq})
         else:
+            idea.setdefault('piecesOffBoard', []).append({'piece': pc, 'color': col, 'square': sq})
             dropped += 1
     idea['pieces'] = good_pieces
     sqs = []

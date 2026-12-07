@@ -175,7 +175,7 @@ def tag_window(moves, lo, hi, title, side='unknown'):
     return res
 
 
-def clean(ideas, m, prev):
+def clean(ideas, m, prev, keep_quotes=False):
     kept, dropped_claims, dropped_quote, bad = [], 0, 0, 0
     for idea in ideas:
         if not isinstance(idea, dict):
@@ -187,7 +187,8 @@ def clean(ideas, m, prev):
         if not text:
             bad += 1
             continue
-        if common.shares_run(text, m.get('said') or ''):
+        quote = common.shares_run(text, m.get('said') or '')
+        if quote and not keep_quotes:
             dropped_quote += 1
             continue
         # no hard word cap (David 2026-12-07: "make it an average"): a cut sentence
@@ -195,6 +196,11 @@ def clean(ideas, m, prev):
         it = {'kind': k, 'about': a, 'text': text, 'moves': idea.get('moves') or [],
               'squares': idea.get('squares') or [], 'pieces': idea.get('pieces') or []}
         it, d = common.validate(it, m['fen'], prev['fen'] if prev else None, m.get('line'))
+        if quote:
+            # kept, never shipped as is: a rewrite pass puts it in our words (no idea lost
+            # to the quote guard - 9% of ideas were, 2026-12-07)
+            it['needsRewrite'] = True
+            dropped_quote += 1
         dropped_claims += d
         kept.append(it)
     return kept, dropped_claims, dropped_quote, bad
