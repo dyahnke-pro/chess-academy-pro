@@ -3471,6 +3471,7 @@ export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): str
   }
   void stem;
   return '';
+}
 
 // ───────────── BOARD JUDGEMENTS (`boardJudgements`): development and time,
 // passivity, a healthy structure, a safe king, a threat the engine proves
