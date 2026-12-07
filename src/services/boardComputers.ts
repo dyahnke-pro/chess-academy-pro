@@ -5037,7 +5037,7 @@ export const BOARD_COMPUTERS = {
     computer: 'openingAnnouncementForGame',
     kind: 'opening',
     phase: ANY,
-    surfaces: { ...walkSurfaces(), weaknesses: WEAK_OPENING_TOLD },
+    surfaces: { ...walkSurfaces(), lesson: LESSON_BOARD, weaknesses: WEAK_OPENING_TOLD },
   },
   sacPayoff: {
     // The student's sacrifice: what they get for it. A clause about a king

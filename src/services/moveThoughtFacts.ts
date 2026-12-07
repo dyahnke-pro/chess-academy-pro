@@ -42,6 +42,9 @@ function sansToUci(fen: string, sans: readonly string[]): string[] {
   return out;
 }
 import { detectTactics } from './tacticsDetector';
+import { openingNameForBoard } from './openingAnnouncement';
+import { detectOpeningByOrder } from './openingDetectionService';
+import { isWaypointOpening } from './openingIdentity';
 import { thinkStepOf } from './thinkingComputers';
 import type { ThinkingStep } from './thinkingSteps';
 import type { WeighRead } from './weighedMoves';
@@ -97,6 +100,9 @@ export interface MoveThoughtInput {
    *  finished game, 'live' at a board still in play — the plan race is said
    *  in the present on a live board (learn-mistakes-only bug 9). */
   register: 'review' | 'live';
+  /** REQUIRED: does this thought name the opening on the move that makes it
+   *  (`WriterSettings.namesOpening`)? */
+  namesOpening: boolean;
   /** REQUIRED: what an unpriced move is to the praise rule
    *  (`WriterSettings.unpricedCredit` — a lesson's taught line is credited). */
   unpricedCredit: UnpricedCredit;
@@ -493,6 +499,24 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
   // only each move's. A lesson shows its line, so its moves may be named.
   {
     const studentColor: 'w' | 'b' = mine === (sideOf(i.fenBefore) === 'w') ? 'w' : 'b';
+    // THE NAME FIRST, as news on the move that makes it (gold labels
+    // 2026-12-06: his speed runs open on "it's a Caro-Kann", "this is the
+    // Fantasy Variation"; no lesson said it). The same computer Review names
+    // it with (`openingNamed`); what the game already called it is the name
+    // two plies back, so the name is said once, on the move that made it.
+    if (i.story && i.namesOpening) {
+      const after = [...i.history, i.san];
+      const { det, transposed } = openingNameForBoard(detectOpeningByOrder(after), fenAfter, after.length);
+      if (det && !isWaypointOpening(det.name)) {
+        const back = i.history.slice(0, Math.max(0, i.history.length - 1));
+        const prevFen = (() => { try { const c = new Chess(); for (const s of back) c.move(s); return c.fen(); } catch { return null; } })();
+        const prev = prevFen && back.length > 0 ? openingNameForBoard(detectOpeningByOrder(back), prevFen, back.length).det?.name ?? null : null;
+        const spokenName = prev && !isWaypointOpening(prev) ? prev : null;
+        for (const f of readBoardAll('openingNamed', { det, history: after, spokenName, student: studentColor, transposed, fen: fenAfter })) {
+          facts.push({ ...f, namesStudentMove: false, source: 'openingStory', idea: 'plan', weight: 38 });
+        }
+      }
+    }
     for (const f of i.story ? readBoardAll('openingStory', { history: [...i.history, i.san], fen: fenAfter, student: studentColor, namesStudentMoves: true, theory: i.theory }) : []) {
       facts.push({ ...f, namesStudentMove: false, source: 'openingStory', idea: 'plan', weight: 38 });
     }

@@ -155,7 +155,9 @@ export function openingAnnouncement(
     const tailParts = /^\s*[:,]/.test(rest)
       ? rest.split(/[:,]/).map((x) => x.trim())
       : spoken(det.name).slice(newFamily.length).split(/[:,]/).map((x) => x.trim());
-    const tailNamed = tailParts.filter((x) => x && !GENERIC_TAIL.test(x));
+    // The players' name for a part, as `spoken` says it (the Maróczy is "the
+    // Fantasy Variation" — gold labels 2026-12-06).
+    const tailNamed = tailParts.filter((x) => x && !GENERIC_TAIL.test(x)).map((x) => COMMON_PART[`${spokenFamily}|${x}`] ?? x);
     const tail = tailNamed.join(', ');
     // "Main Line" names nothing the student can look up — the family is enough.
     // (nor do the DB's filler labels — "Normal Variation", "Rare Defenses",
