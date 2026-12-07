@@ -4232,3 +4232,16 @@ export function renderPawnShutsKing(v: { mine: boolean; names: boolean; san: str
   }
   return `Their ${v.san} takes ${sq} from your king on ${v.king}: it cannot step there now.`;
 }
+
+/** THE PAWN MOVE THAT GIVES A BISHOP A RETREAT (`retreatMade`). `mine`: the
+ *  student's move. Moves come marked (Black's with the ellipsis). */
+export function renderRetreatMade(v: { mine: boolean; san: string; bishop: string; retreat: string; chasers: readonly string[] }): string {
+  const chase = orList(v.chasers);
+  if (v.mine) {
+    return rotateStem([
+      `${v.san} gives your bishop on ${v.bishop} a way back to ${v.retreat}: if they chase it with ${chase}, it steps back and stays on its diagonal.`,
+      `${v.san} makes room on ${v.retreat}, so your bishop on ${v.bishop} has a retreat when ${chase} hits it.`,
+    ], stemKeyOf(`${v.san}|${v.bishop}`));
+  }
+  return `Their ${v.san} gives their bishop on ${v.bishop} a way back to ${v.retreat} if you chase it with ${chase}.`;
+}

@@ -211,6 +211,7 @@ import { sideStuck } from './sideStuck';
 import { castleFirst, kingTuck, uncastledTarget } from './castleFirst';
 import { harmlessCheck } from './harmlessCheck';
 import { pawnShutsKing } from './pawnShutsKing';
+import { retreatMade } from './retreatMade';
 import { complexMoot } from './complexMoot';
 import { rookBlocked, fileOpener } from './fileReads';
 import { breakWaits } from './breakWaits';
@@ -219,7 +220,7 @@ import { simplifyAhead } from './simplifyAhead';
 import { noMateYet } from './noMateYet';
 import { uncontestedBishop } from './uncontestedBishop';
 import { kingQueenLine, developWhenAhead, queenGuardsMinor, bishopsVsKnights, rookVsMinors } from './principleTriggers';
-import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderPawnShutsKing, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad, renderSimplifyAhead, renderNoMateYet, renderQueenCornered, renderUncontestedBishop, renderKingQueenLine, renderDevelopWhenAhead, renderQueenGuardsMinor, renderBishopsVsKnights, renderRookVsMinors } from './teachingSentence';
+import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderPawnShutsKing, renderRetreatMade, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad, renderSimplifyAhead, renderNoMateYet, renderQueenCornered, renderUncontestedBishop, renderKingQueenLine, renderDevelopWhenAhead, renderQueenGuardsMinor, renderBishopsVsKnights, renderRookVsMinors } from './teachingSentence';
 import { blockade, blockadeLine } from './blockade';
 import { tradeOfferAt, tradeOfferLine } from './tradeOffer';
 import { fileTradeAt, fileTradeLine } from './fileTrade';
@@ -4775,6 +4776,20 @@ export const BOARD_COMPUTERS = {
         const text = renderPawnShutsKing({ mine, names: true, san: psk.mover === 'b' ? `…${moveSan}` : moveSan, king: psk.king, squares: psk.squares });
         const key = `pawn-shuts-king:${psk.pawn}:${psk.squares.join(',')}`;
         out.push(fact({ key, claims: [key], text, proof: NO_PROOF.description, squares: [psk.pawn, ...psk.squares], stakes: null,
+          seat: mine ? 'student' : 'opponent', namesStudentMove: mine, thread: LOCAL_THREAD, fen: fenAfter }));
+      }
+      // THE PAWN MOVE THAT GIVES A BISHOP A RETREAT (his "…h6 gives the f5
+      // bishop a retreat against Nh4").
+      const rm = retreatMade(fenBefore, san);
+      if (rm) {
+        const mine = rm.mover === student;
+        let moveSan = san;
+        try { moveSan = new Chess(fenBefore).move(san).san; } catch { /* keep */ }
+        const mark = (x: string, side: 'w' | 'b'): string => (side === 'b' ? `…${x}` : x);
+        const text = renderRetreatMade({ mine, san: mark(moveSan, rm.mover), bishop: rm.bishop, retreat: rm.retreat,
+          chasers: rm.chasers.map((x) => mark(x, rm.mover === 'w' ? 'b' : 'w')) });
+        const key = `retreat-made:${rm.bishop}:${rm.retreat}`;
+        out.push(fact({ key, claims: [key], text, proof: NO_PROOF.description, squares: [rm.bishop, rm.retreat], stakes: null,
           seat: mine ? 'student' : 'opponent', namesStudentMove: mine, thread: LOCAL_THREAD, fen: fenAfter }));
       }
       // THE HARMLESS CHECK: the move checks, and a knight or bishop blocks it
