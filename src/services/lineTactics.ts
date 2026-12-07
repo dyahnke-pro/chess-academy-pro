@@ -498,7 +498,9 @@ export function lineTactics(i: LineTacticsInput): LineTactic[] {
   // Keyed by the striking move alone: …Qxc4 that takes a bishop after some
   // tries and pins a knight after others is still one threat, said as what
   // it does after most of them.
-  const shotKey = (r: LineTactic): string | null => (r.strike.motif === 'mate' || r.strike.motif === 'greek-gift' ? null
+  // A mate is the same threat when the same mating moves follow the try.
+  const shotKey = (r: LineTactic): string | null => (r.strike.motif === 'greek-gift' ? null
+    : r.strike.motif === 'mate' ? `mate:${r.strike.at}:${r.strike.path.slice(r.strike.at).join(',')}`
     : `${r.strike.at}:${r.strike.path[r.strike.at]}`);
   const groups = new Map<string, LineTactic[]>();
   for (const r of tryReads) { const k = shotKey(r); if (k) groups.set(k, [...(groups.get(k) ?? []), r]); }

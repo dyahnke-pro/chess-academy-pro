@@ -3146,6 +3146,10 @@ export function renderLineTactic(r: LineTactic, student: 'w' | 'b'): string {
     const line = sans.slice(s.at).join(' ');
     const n = s.mateIn ?? 1;
     const blocks = s.blocks.length > 0 ? ` ${andList(markedSans(r.fen, s.sans).filter((x) => s.blocks.includes(x.replace(/^…/, ''))))} only blocks for one move.` : '';
+    if (r.role === 'standing') {
+      const whose = (r.fen.split(' ')[1] === 'b' ? 'b' : 'w') === student ? 'your' : 'their';
+      return closeSentence(`${openSentence(countWord(r.count ?? 2))} of ${whose} moves here run into ${line}, mate in ${n}`);
+    }
     const lead = r.role === 'try' ? `If ${pre.join(' ')}, ` : r.role === 'walks-into' ? '' : pre.length > 0 ? `After ${pre.join(' ')}, ` : '';
     const body = r.role === 'played' ? `${move} mates in ${n}: ${line}.` : `${lead}${line} is mate in ${n}.`;
     return closeSentence(`${body}${blocks}`);
@@ -3163,10 +3167,8 @@ export function renderLineTactic(r: LineTactic, student: 'w' | 'b'): string {
     case 'walks-into': return closeSentence(`${r.played ?? 'That move'} walks into ${move}, which ${rest}`);
     case 'line': return closeSentence(pre.length > 0 ? `After ${pre.join(' ')}, ${move} ${rest}` : `${move} ${rest}`);
     case 'standing': {
-      const NUM = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
-      const n = r.count ?? 2;
       const whose = (r.fen.split(' ')[1] === 'b' ? 'b' : 'w') === student ? 'your' : 'their';
-      return closeSentence(`${openSentence(NUM[n] ?? String(n))} of ${whose} moves here run into ${move}, which ${rest}`);
+      return closeSentence(`${openSentence(countWord(r.count ?? 2))} of ${whose} moves here run into ${move}, which ${rest}`);
     }
     case 'try': {
       const [first, ...mid] = pre;
