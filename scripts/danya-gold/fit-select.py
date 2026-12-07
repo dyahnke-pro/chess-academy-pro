@@ -27,6 +27,9 @@ FACTS = 'scripts/danya-gold/select-facts.jsonl'
 GOLD = 'data/danya-gold-transcript/%s.json'
 OUT = 'src/data/danya-select.json'
 C = 0.1
+# The lesson/Learn selector reads his LIVE ideas only (play and review are
+# separate registers; Review is the deep dive and keeps its own door).
+REGISTER = sys.argv[sys.argv.index('--register') + 1] if '--register' in sys.argv else 'live'
 K_OWN, K_THEIRS, BAR = 5, 3, 0.0
 STOP = set('the a an and of to in on it its is your their you they this that with for at as be by or from which can now here move moves'.split())
 SQ = re.compile(r'[a-h][1-8]')
@@ -52,7 +55,7 @@ def load():
             f['his'] = 0
         ideas = []
         for gi in gold.get(k, []):
-            if not gi['computedBy']:
+            if not gi['computedBy'] or gi.get('register', 'live') != REGISTER:
                 continue
             cands = [f for f in r['facts'] if f['computer'] in gi['computedBy']]
             if not cands:
