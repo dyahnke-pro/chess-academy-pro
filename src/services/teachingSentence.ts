@@ -3240,6 +3240,8 @@ function strikeRest(s: Strike, student: 'w' | 'b'): string {
       return `uncovers ${s.uncovered ? unitWords(s.uncovered, student) : 'a piece'} onto ${t[0]}`;
     case 'greek-gift':
       return 'is the Greek gift: the bishop takes on h7 with check and the knight follows with check';
+    case 'f7-shot':
+      return `is the stock shot on ${s.striker.square}: the bishop takes the pawn with check, and the king is pulled off its home square`;
     case 'loose':
       return `takes ${t[0]}, which had no guard`;
     case 'outweighs':
