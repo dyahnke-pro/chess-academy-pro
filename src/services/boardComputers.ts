@@ -4031,7 +4031,10 @@ export const BOARD_COMPUTERS = {
       if (all.length === 0) return null;
       return all.map((w) => {
         const mine = w.mover === student;
-        const best = w.best ? `${fen.split(' ')[1] === 'b' ? '…' : ''}${w.best}` : null;
+        // The engine's verdict beside the move PLAYED is evalWords' grade of
+        // that move (one claim, one computer): named only against another move.
+        const playedSan = played ? ((): string | null => { try { return new Chess(fen).move(played).san; } catch { return null; } })() : null;
+        const best = w.best && w.best !== playedSan ? `${fen.split(' ')[1] === 'b' ? '…' : ''}${w.best}` : null;
         const text = renderWhyNot({ name: whyNotName(w), mine, played: w.played, reason: w.reason, best: w.best, bestName: best, costCp: w.costCp, engineBest: w.engineBest, stem: stemKeyOf(`${fen}|whynot|${w.uci}`) });
         return fact({ key: w.key, claims: w.claims, text, proof: squaresProof(text, w.squares) ?? NO_PROOF.description, squares: w.squares,
           stakes: costStakes(w.costCp ?? 0), seat: mine ? 'student' : 'opponent', namesStudentMove: mine && !w.played, thread: LOCAL_THREAD, fen });
@@ -8747,7 +8750,9 @@ export const BOARD_COMPUTERS = {
         const squares = [...new Set([s.striker.square, ...s.targets.map((u) => u.square), ...(s.behind ? [s.behind.square] : [])])];
         const key = `line-tactic:${r.role}:${s.motif}:${(r.tryFirst ?? '')}${s.path[s.at] ?? ''}:${s.targets.map((u) => u.square).join('-')}`;
         const text = renderLineTactic(r, ctx.student);
-        out.push(fact({ key, claims: [key], text, proof: squaresProof(text, squares) ?? NO_PROOF.description, squares, stakes: null,
+        // A try's tactic is that try's one claim (`try:<uci>`, shared with
+        // `whyNotMove`): one try, one computer says it.
+        out.push(fact({ key, claims: r.tryFirst ? [key, `try:${r.tryFirst}`] : [key], text, proof: squaresProof(text, squares) ?? NO_PROOF.description, squares, stakes: null,
           seat: s.seat === ctx.student ? 'student' : 'opponent', namesStudentMove: s.seat === ctx.student && r.role !== 'played', thread: LOCAL_THREAD, fen: ctx.fen }));
       }
       for (const p of standingHitPins(ctx.fen)) {
