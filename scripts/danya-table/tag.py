@@ -32,7 +32,10 @@ Checklist, do not skip any of these when he says them:
  - every concrete tactic, threat, fork, pin, trap, or forcing line, including the answer to a question he asks aloud ('what's the move here? ... the fork on g5');
  - every general lesson: when he ties a lesson to a move, output TWO ideas - the move idea, and the lesson alone as principle/habit/practical;
  - remarks on the opponent's thinking or clock, the rating level, books, other games/players, history or popularity of a line;
- - his evaluation of the position or of a move, and how much a choice matters.
+ - his evaluation of the position or of a move, and how much a choice matters;
+ - in a line he walks (review or a side line), EVERY step's consequence: "if X then Y", "after X, Y wins", "X loses at once, Y lasts longer" - one idea per consequence;
+ - every comparison of moves: "X is not best but the simplest", "X is slightly better than Y because...", "X instead of Y was also winning";
+ - a general lesson said in passing (timing, castling, development, technique) even when it is half a sentence.
 Faithfulness (most important): state ONLY what he says or clearly means. Never add your own chess explanation, purpose, or evaluation; if he only names a move with no point, do not invent one. Keep sides right: "we/I/our/my" is the streamer's side (given below); "he/she/they/my opponent" is the other side. Write sides as White/Black, never "we".
 His words are an auto-transcript: 'knight e5' means Ne5, 'takes' means x, 'rook ad' may be Rad8; use the piece lists to name the real move; 'age file' is the h-file, 'queenie five' Qe5. Correct a garbled square only when the board makes it certain.
 The board shown is NOT always the board he talks about: in a long stretch of talk, a post-game review, or a line far ahead, he may describe a later or earlier position or a side example. Then write the moves exactly as he says them and set about to "try"; NEVER change a move he names so it fits the board shown (he says Qb6, you write Qb6, not Qxc7).
