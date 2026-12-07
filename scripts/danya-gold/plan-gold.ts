@@ -5,6 +5,18 @@
 export type PlanGoldEntry = ({ match: RegExp } | { all: RegExp[] } | { exclude: string } | { miss: string }) & { board?: string; via?: 'tensionKept' };
 
 export const PLAN_GOLD: Record<string, PlanGoldEntry> = {
+  '475QvJRimkI:52': { match: /O-O-O comes in every good line for them: you cannot stop it/ },
+  '475QvJRimkI:53': { match: /king on e8 can only castle long now, so (your|their) pawn on f7 stops mattering as a target/ },
+  'Y-a6cV08zDM:81': { match: /queens off, the plan is activity: Kd6 brings (your|their) king toward the centre and Rae8 puts a rook on the open e-file/ },
+  'lLkqjBOGgek:128': { match: /knight on h1 stands on the queening square of (your|their) pawn on h2: Nf2 clears it, and the pawn comes through with h1=Q/ },
+  'lLkqjBOGgek:121': { match: /Ke5 brings (your|their) king toward the centre, b4 strikes at/ },
+  '6si_sctYAS0:103': { match: /knight on g8, bishop on c8 and bishop on f8 are still at home.*development is the priority/ },
+  'lLkqjBOGgek:82': { match: /h5 hits (your|their) knight on g4, f5 backs/ },
+  'lLkqjBOGgek:163': { match: /Qg6 aims at (your|their) pawn on g2 in front of (your|their) king, Nf6 heads for d5/ },
+  'lLkqjBOGgek:55': { match: /Qg6 aims at (your|their) pawn on g2 in front of (your|their) king/ },
+  'lLkqjBOGgek:103': { match: /A good option: Rg6 swings/ },
+  'Y-a6cV08zDM:118': { exclude: 'refuted by the engine (the checker\'s flag): Bb3 there is -2.26, worse than the game move; the engine\'s e5 is his own idea 123' },
+  'Y-a6cV08zDM:35': { exclude: 'refuted by the engine: developing with Nbd2 is -2.15 against e5 (0.00), which hits the knight first; the engine-true plan (e5, exf6, O-O) is said by line-plan' },
   // A recap graded on the board it summarises: the structure change after …f6.
   '6si_sctYAS0:151': { board: 'r3kbnr/p5pp/1qn1pp2/4P3/2pP4/5N2/2P2PPP/RNBQ1RK1 w kq - 0 13', match: /f6 changes the plan/ },
   'lLkqjBOGgek:54': { match: /Nf1 and then Ng3, the route/ },
@@ -51,8 +63,6 @@ export const PLAN_GOLD: Record<string, PlanGoldEntry> = {
   '475QvJRimkI:34': { miss: 'Qh4 is not among the engine\'s good first moves at depth 14 (Nd2, Kh1, Bb3), so no line carries it' },
   '475QvJRimkI:45': { miss: 'a development-versus-attack race; no computer counts tempi of development against an attack' },
   '475QvJRimkI:51': { match: /Rf8 gives up castling short, so their king on e8 will go long/ },
-  '475QvJRimkI:52': { miss: 'judgement ("you cannot stop it, only prepare"); the fact under it is the castle signal, said on the move before' },
-  '475QvJRimkI:53': { miss: 'no computer says a target (f7) stops mattering once the king leaves for the other wing' },
   '475QvJRimkI:58': { match: /pawn storm is slow here: the pawn on b2 needs two moves/ },
   '475QvJRimkI:59': { match: /Attack with pieces instead: Nc4 is among the best/ },
   '475QvJRimkI:62': { miss: 'judgement about the position\'s character ("dynamic"), no specific claim' },
@@ -76,7 +86,6 @@ export const PLAN_GOLD: Record<string, PlanGoldEntry> = {
   '6si_sctYAS0:92': { match: /development plan: O-O first/ },
   '6si_sctYAS0:94': { miss: 'regaining a pawn later rather than now is not read' },
   '6si_sctYAS0:100': { match: /After fxg6, Nbxd4 wins the pawn back/ },
-  '6si_sctYAS0:103': { miss: 'the board is after White castled, with Black to move; the kingside development he means is already played' },
   '6si_sctYAS0:104': { via: 'tensionKept', match: /Keep the tension\. If you take on f6 with the e-pawn/ },
   '6si_sctYAS0:107': { miss: 'why a move is good after a change (a try) is not read' },
   '6si_sctYAS0:117': { miss: 'the h-pawn alternative to a4 (dark-square holes, denying Ng6) is not read' },

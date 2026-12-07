@@ -33,7 +33,7 @@ import { evalBandWords, type EvalBand } from './evalBand';
 import type { HabitMoment, Unit } from './habitMoments';
 import type { MistakeCauseKind } from './mistakeCause';
 import type { MisconceptionTagId } from '../data/misconceptionTags';
-import type { PlanIdea } from './planIdeas';
+import type { PlanIdea, StepDoes } from './planIdeas';
 import type { LineTactic, Strike, StrikeUnit, HitPin, DropRead } from './lineTactics';
 import type { PurposeIdea } from './purposeIdeas';
 import type { TryLine, TryUnit } from './tryLines';
@@ -2987,7 +2987,11 @@ function dotPlan(p: PlanIdea): PlanIdea {
     case 'pawn-offer': return { ...p, take: own(p.take), push: ownN(p.push), best: own(p.best) };
     case 'if-kicked': return { ...p, their: opp(p.their) };
     case 'target-shift': return { ...p, move: opp(p.move) };
-    case 'open-file-king': case 'greek-gift-setup': return p;
+    case 'open-file-king': case 'greek-gift-setup': case 'target-gone': case 'develop-lag': return p;
+    case 'line-plan': return { ...p, steps: p.steps.map((st) => ({ ...st, move: own(st.move), after: st.after === null ? null : opp(st.after) })) };
+    case 'cannot-stop': return { ...p, move: own(p.move) };
+    case 'ending-plan': return { ...p, king: ownN(p.king), rooks: p.rooks.map((r) => ({ ...r, move: own(r.move) })) };
+    case 'clear-queening': return { ...p, move: own(p.move), promote: own(p.promote) };
   }
 }
 
@@ -3047,7 +3051,7 @@ export function renderPlanIdea(raw: PlanIdea, student: 'w' | 'b', key: string): 
         ? (mine ? `Next comes development: ${p.moves[0]}${castleWords(p.moves[0])}.` : `Their plan is development: ${p.moves[0]}${castleWords(p.moves[0])}.`)
         : `${openSentence(mine ? 'the development plan' : 'their development plan')}: ${p.moves[0]} first, then ${andList(p.moves.slice(1))}.`;
     case 'swing':
-      return `${p.first ? '' : 'In the best line, '}${p.move} swings ${your} ${PIECE[p.piece] ?? 'piece'} to the kingside, toward ${their} king.`;
+      return `${p.first ? '' : p.best ? 'In the best line, ' : 'A good option: '}${p.move} swings ${your} ${PIECE[p.piece] ?? 'piece'} to the kingside, toward ${their} king.`;
     case 'castle-signal':
       return `${Your} ${p.move} gives up castling short, so ${your} king on ${p.king} will go long.`;
     case 'pawn-freed':
@@ -3089,6 +3093,56 @@ export function renderPlanIdea(raw: PlanIdea, student: 'w' | 'b', key: string): 
       return `${p.move} offers to trade ${their} bishop on ${p.bishop}, the only piece guarding ${p.hole}. With that bishop gone, ${your} knight on ${p.knight} has a square on ${p.hole} no pawn can ever chase it from.`;
     case 'if-kicked':
       return `If ${mine ? 'they play' : 'you play'} ${p.their} to hit ${your} bishop, it drops back to ${p.to}, aimed at ${their} king on ${p.king}.`;
+    case 'line-plan': {
+      const unit = (piece: string, square: string): string => `${their} ${PIECE[piece] ?? 'pawn'} on ${square}`;
+      const doesWords = (d: StepDoes): string | null => {
+        switch (d.k) {
+          case 'hits': return `hits ${unit(d.piece, d.square)}`;
+          case 'frees': return `opens ${d.square} for ${your} bishop on ${d.bishop}`;
+          case 'develops': return 'develops';
+          case 'castles': return `puts ${your} king in safety`;
+          case 'file': return `puts a rook on the ${d.open ? 'open' : 'half-open'} ${d.file}-file`;
+          case 'lift': return 'lifts the rook';
+          case 'toward-king': return `brings more force toward ${their} king`;
+          case 'king-in': return `brings ${your} king toward the centre`;
+          case 'centre': return `centralises on ${d.square}`;
+          case 'takes': return `takes ${unit(d.piece, d.square)}`;
+          case 'breaks': return `strikes at ${their} pawn on ${d.square}`;
+          case 'passer': return 'pushes the passed pawn';
+          case 'queens': return 'queens';
+          case 'shield': return `aims at ${their} pawn on ${d.square} in front of ${their} king`;
+          case 'guards': return `backs ${your} pawn on ${d.square}`;
+          case 'heads': return `heads for ${d.square}`;
+        }
+      };
+      const parts = p.steps.map((st, i) => {
+        const what = st.does.map(doesWords).filter((x): x is string => !!x);
+        const lead = i === 0 ? '' : i === p.steps.length - 1 ? 'then ' : '';
+        return `${lead}${st.after ? `after ${st.after}, ` : ''}${st.move}${what.length ? ` ${andList(what)}` : ''}`;
+      });
+      const head = p.improve ? `${mine ? 'Improve your pieces' : 'They improve their pieces'}, one by one` : `${openSentence(mine ? (p.best ? 'your plan in the best line' : 'a good plan for you') : (p.best ? 'their plan in the best line' : 'a good plan for them'))}`;
+      return `${head}: ${parts.join(', ')}.`;
+    }
+    case 'cannot-stop':
+      return mine ? `${p.move} comes in every good line: they cannot stop it, only get ready for it.` : `${p.move} comes in every good line for them: you cannot stop it, only get ready for it.`;
+    case 'target-gone':
+      return `${openSentence(their)} king on ${p.king} can only castle long now, so ${their} pawn on ${p.pawn} stops mattering as a target: ${your} ${p.move} leaves it alone.`;
+    case 'develop-lag': {
+      const N: Record<string, string> = { N: 'knight', B: 'bishop' };
+      const homes = andList(p.home.map((h) => `${N[h[0]]} on ${h.slice(1)}`));
+      const rooks = p.rooksApart ? ` and ${mine ? 'your' : 'their'} rooks are not connected` : '';
+      return mine
+        ? `Your ${homes} ${p.home.length > 1 ? 'are' : 'is'} still at home${rooks}: development is the priority.`
+        : `Their ${homes} ${p.home.length > 1 ? 'are' : 'is'} still at home${rooks}: you are ahead in development, so strike before they finish developing.`;
+    }
+    case 'ending-plan': {
+      const out: string[] = [];
+      if (p.king) out.push(`${p.king} brings ${your} king toward the centre`);
+      if (p.rooks.length) out.push(`${andList(p.rooks.map((r) => r.move))} put${p.rooks.length > 1 ? '' : 's'} ${p.rooks.length > 1 ? `${your} rooks` : `a rook`} on the ${andList([...new Set(p.rooks.map((r) => `${r.open ? 'open' : 'half-open'} ${r.file}-file`))])}`);
+      return `With the queens off, the plan is activity: ${andList(out)}.`;
+    }
+    case 'clear-queening':
+      return `${Your} ${PIECE[p.piece] ?? 'piece'} on ${p.square} stands on the queening square of ${your} pawn on ${p.pawn}: ${p.move} clears it, and the pawn comes through with ${p.promote}.`;
     case 'target-shift':
       return `${openSentence(their)} ${p.move} changes the plan: ${their} pawn on ${p.pawn} has no pawn left that can guard it, so it is a new target${p.was.length ? `, next to ${andList(p.was)}` : ''}.${p.shieldsKing ? ` It is also the pawn in front of ${their} king on ${p.shieldsKing}.` : ''}`;
   }
