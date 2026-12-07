@@ -68,6 +68,10 @@ export type MoveFundamentalId =
   /** MATE IF IT MOVES (his "Rd1: if the knight moves, mate on d8"): one
    *  piece of theirs now holds the mate the moved piece threatens behind it. */
   | 'mate-if-moves'
+  /** CUTS THE GUARD (his "Nf6 blocks the queen-bishop connection"): the
+   *  move stands between their piece and the unit it guarded, which is now
+   *  there to be won. */
+  | 'cuts-guard'
   /** A pawn move that frees a home-square bishop's diagonal (d3 opens c1; g3
    *  prepares the fianchetto). Its own idea, so "develop" taught on move 3 does
    *  not silence it on move 9 (hand walk 2026-09-24). */
@@ -126,6 +130,7 @@ export const FUNDAMENTAL_CLAIM_FAMILY: Record<MoveFundamentalId, string | null> 
   'unpins': null,
   'x-ray': null,
   'mate-if-moves': null,
+  'cuts-guard': null,
   'open-diagonal': null,
   tempo: null,
   'attack-defender': null,
@@ -223,6 +228,7 @@ export const MOVE_FUNDAMENTAL_TAG: Record<MoveFundamentalId, MisconceptionTagId 
   'unpins': null,
   'x-ray': null,
   'mate-if-moves': null,
+  'cuts-guard': null,
   outpost: 'misplaced-piece',
   // No tag names "ceded the centre" — `space-conceded` is the space axis, not
   // the centre one, and mapping here would file centre evidence under space.
@@ -1231,6 +1237,45 @@ export function computeMoveFundamentals(
     } catch { /* no read */ }
   }
 
+  // ── CUTS THE GUARD (his "Nf6 blocks the queen-bishop connection", "Na5
+  //    breaks its link with the bishop"): the moved piece stands between a
+  //    rook, bishop or queen of theirs and a unit of theirs it guarded, and
+  //    that unit, now without the guard, is there for the mover to win.
+  try {
+    const pre = new Chess(fenBefore);
+    const p2 = after.fen().split(' '); p2[1] = mover; p2[3] = '-';
+    const asMover = p2.join(' ');
+    const between = (a: string, b: string, x: string): boolean => {
+      const df = Math.sign(b.charCodeAt(0) - a.charCodeAt(0)); const dr = Math.sign(Number(b[1]) - Number(a[1]));
+      for (let f = a.charCodeAt(0) + df, r = Number(a[1]) + dr; `${String.fromCharCode(f)}${r}` !== b && f >= 97 && f <= 104 && r >= 1 && r <= 8; f += df, r += dr) if (`${String.fromCharCode(f)}${r}` === x) return true;
+      return false;
+    };
+    let found = false;
+    for (const row of pre.board()) {
+      if (found) break;
+      for (const u of row) {
+        if (!u || u.color !== enemy || u.type === 'k' || u.square === mv.to) continue;
+        const guardSq = pre.attackers(u.square, enemy).find((g) => ['r', 'b', 'q'].includes(pre.get(g)?.type ?? '') && between(g, u.square, mv.to) && !after.attackers(u.square, enemy).includes(g));
+        if (!guardSq || !after.attackers(u.square, mover).length) continue;
+        if (legalSeeGainFor(fenBefore.split(' ')[1] === mover ? (() => { const q = fenBefore.split(' '); q[3] = '-'; return q.join(' '); })() : fenBefore, u.square, mover) > 0) continue;
+        if (legalSeeGainFor(asMover, u.square, mover) <= 0) continue;
+        const gn = PIECE_NAME[pre.get(guardSq)!.type] ?? 'piece';
+        const un = PIECE_NAME[u.type] ?? 'piece';
+        out.push({
+          id: 'cuts-guard',
+          weight: 54,
+          led: `cuts their ${gn} on ${guardSq} off from their ${un} on ${u.square}, which is loose now`,
+          selfContained: `steps between their ${gn} and their ${un} on ${u.square}, leaving the ${un} without that guard`,
+          imperative: `cut the line from their ${gn} to their ${un} on ${u.square}`,
+          pointer: `find the square between their ${gn} and the ${un} it guards`,
+          squares: [mv.to, guardSq, u.square],
+        });
+        found = true;
+        break;
+      }
+    }
+  } catch { /* no read */ }
+
   // ── THE SQUARE, WHILE IT IS FREE (Danya gold: "…Bf5 now, before Bd3 takes
   //    the square away"). A minor developing to a square it lands on safely
   //    now, where one developing move of theirs (a knight or bishop off its
@@ -1772,6 +1817,7 @@ const PRINCIPLE_REASON: Record<MoveFundamental['id'], string | null> = {
   'unpins': 'a pinned piece is half a piece: free it before you need it',
   'x-ray': 'a line through pieces is still a line: when they move, it opens',
   'mate-if-moves': 'a piece that blocks a mate is tied to its square: it cannot move',
+  'cuts-guard': 'a guard along a line can be cut: step in between, and what it held is loose',
 };
 
 
@@ -1851,6 +1897,7 @@ const REASON_NAMES_SIDES: Record<MoveFundamental['id'], boolean> = {
   'unpins': true,
   'x-ray': true,
   'mate-if-moves': true,
+  'cuts-guard': true,
 };
 
 /** The reason a rule gives is TRUE on this board. The tempo reason talks about
@@ -1938,6 +1985,7 @@ const REPEAT_TEACHES: Record<MoveFundamental['id'], boolean> = {
   'unpins': false,
   'x-ray': false,
   'mate-if-moves': false,
+  'cuts-guard': false,
 };
 
 /** Which positive fundamentals are opening PRINCIPLES a beginner is taught.
@@ -1963,6 +2011,7 @@ const IS_OPENING_PRINCIPLE: Record<MoveFundamental['id'], boolean> = {
   'unpins': false,
   'x-ray': false,
   'mate-if-moves': false,
+  'cuts-guard': false,
   // Kicking a piece with a pawn to gain time is taught as a rule of the
   // opening — his 9.f4 "chasing the knight away".
   tempo: true,
