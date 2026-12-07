@@ -93,7 +93,7 @@ import { moveStops } from './moveStops';
 import { pieceOutFirst } from './pieceOutFirst';
 import { lineCut } from './lineCut';
 import { harmlessPin, harmlessPinLine } from './harmlessPin';
-import { queenNet, queenNetLine , queenCornered } from './queenNet';
+import { queenNet, queenNetLine, queenCornered } from './queenNet';
 import { bothSaved, bothSavedLine, type ReplyLine } from './bothSaved';
 import { perpetualCheck, perpetualStartedBy, perpetualLine, winningAnyway, windmill, windmillStartedBy, windmillLine } from './repeatingChecks';
 import { minorMatchup } from './minorMatchup';
