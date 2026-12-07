@@ -75,6 +75,9 @@ export type MoveFundamentalId =
   /** MAKES A SQUARE SAFE TO DEVELOP TO (his "with g4 covered, the dark
    *  bishop can develop to e3"). */
   | 'readies-development'
+  /** COVERS THE FORK SQUARE (his "from a6 the knight defends c7"): a square
+   *  their knight could land on safely to fork two big pieces is covered now. */
+  | 'covers-fork'
   /** A pawn move that frees a home-square bishop's diagonal (d3 opens c1; g3
    *  prepares the fianchetto). Its own idea, so "develop" taught on move 3 does
    *  not silence it on move 9 (hand walk 2026-09-24). */
@@ -135,6 +138,7 @@ export const FUNDAMENTAL_CLAIM_FAMILY: Record<MoveFundamentalId, string | null> 
   'mate-if-moves': null,
   'cuts-guard': null,
   'readies-development': null,
+  'covers-fork': null,
   'open-diagonal': null,
   tempo: null,
   'attack-defender': null,
@@ -234,6 +238,7 @@ export const MOVE_FUNDAMENTAL_TAG: Record<MoveFundamentalId, MisconceptionTagId 
   'mate-if-moves': null,
   'cuts-guard': null,
   'readies-development': null,
+  'covers-fork': null,
   outpost: 'misplaced-piece',
   // No tag names "ceded the centre" — `space-conceded` is the space axis, not
   // the centre one, and mapping here would file centre evidence under space.
@@ -1313,6 +1318,53 @@ export function computeMoveFundamentals(
     } catch { /* no read */ }
   }
 
+  // ── COVERS THE FORK SQUARE (his "from a6 the knight defends c7", "…Bd6
+  //    tries to guard c7"): a square their knight could reach and land on
+  //    safely before the move, hitting two of the mover's king, queen and
+  //    rooks, is one it lands on and loses after the move.
+  try {
+    const flip = (fen: string): string => { const p2 = fen.split(' '); p2[1] = enemy; p2[3] = '-'; return p2.join(' '); };
+    const forks = (fen: string): Array<{ from: string; to: string; hits: string[] }> => {
+      const b = new Chess(flip(fen));
+      if (b.inCheck()) return [];
+      const res: Array<{ from: string; to: string; hits: string[] }> = [];
+      for (const x of b.moves({ verbose: true })) {
+        if (x.piece !== 'n') continue;
+        const c = new Chess(b.fen()); c.move({ from: x.from, to: x.to });
+        const f0 = x.to.charCodeAt(0); const r0 = Number(x.to[1]);
+        const hits: string[] = [];
+        for (const [df, dr] of [[1, 2], [2, 1], [-1, 2], [-2, 1], [1, -2], [2, -1], [-1, -2], [-2, -1]]) {
+          const f = f0 + df; const r = r0 + dr;
+          if (f < 97 || f > 104 || r < 1 || r > 8) continue;
+          const q = c.get(`${String.fromCharCode(f)}${r}` as Square);
+          if (q && q.color === mover && ['k', 'q', 'r'].includes(q.type)) hits.push(`${String.fromCharCode(f)}${r}`);
+        }
+        if (hits.length < 2) continue;
+        if (legalSeeGainFor(c.fen(), x.to as Square, mover) > 0) continue;
+        res.push({ from: x.from, to: x.to, hits });
+      }
+      return res;
+    };
+    const was = forks(fenBefore);
+    if (was.length > 0) {
+      const now = forks(after.fen());
+      const gone = was.find((w) => !now.some((n) => n.to === w.to) && after.attackers(w.to as Square, mover).includes(mv.to as Square));
+      if (gone) {
+        const nm = (sq: string): string => { const q = after.get(sq as Square) ?? new Chess(fenBefore).get(sq as Square); return q ? (PIECE_NAME[q.type] ?? 'piece') : 'piece'; };
+        const what = gone.hits.slice(0, 2).map((h) => `${nm(h)}`).join(' and ');
+        out.push({
+          id: 'covers-fork',
+          weight: 55,
+          led: `covers ${gone.to}, where their knight would fork your ${what}`,
+          selfContained: `guards ${gone.to}, the square their knight on ${gone.from} wanted for a fork`,
+          imperative: `cover ${gone.to} before their knight lands there with a fork`,
+          pointer: `find the square where their knight forks, and cover it`,
+          squares: [mv.to, gone.to, gone.from],
+        });
+      }
+    }
+  } catch { /* no read */ }
+
   // ── THE SQUARE, WHILE IT IS FREE (Danya gold: "…Bf5 now, before Bd3 takes
   //    the square away"). A minor developing to a square it lands on safely
   //    now, where one developing move of theirs (a knight or bishop off its
@@ -1856,6 +1908,7 @@ const PRINCIPLE_REASON: Record<MoveFundamental['id'], string | null> = {
   'mate-if-moves': 'a piece that blocks a mate is tied to its square: it cannot move',
   'cuts-guard': 'a guard along a line can be cut: step in between, and what it held is loose',
   'readies-development': 'make the square safe first, then develop to it',
+  'covers-fork': 'find the squares where their knight forks, and cover them before it gets there',
 };
 
 
@@ -1937,6 +1990,7 @@ const REASON_NAMES_SIDES: Record<MoveFundamental['id'], boolean> = {
   'mate-if-moves': true,
   'cuts-guard': true,
   'readies-development': true,
+  'covers-fork': true,
 };
 
 /** The reason a rule gives is TRUE on this board. The tempo reason talks about
@@ -2026,6 +2080,7 @@ const REPEAT_TEACHES: Record<MoveFundamental['id'], boolean> = {
   'mate-if-moves': false,
   'cuts-guard': false,
   'readies-development': false,
+  'covers-fork': false,
 };
 
 /** Which positive fundamentals are opening PRINCIPLES a beginner is taught.
@@ -2053,6 +2108,7 @@ const IS_OPENING_PRINCIPLE: Record<MoveFundamental['id'], boolean> = {
   'mate-if-moves': false,
   'cuts-guard': false,
   'readies-development': false,
+  'covers-fork': false,
   // Kicking a piece with a pawn to gain time is taught as a rule of the
   // opening — his 9.f4 "chasing the knight away".
   tempo: true,
