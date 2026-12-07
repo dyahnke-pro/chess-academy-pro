@@ -17,6 +17,8 @@
 // repeated here. Pure: chess.js.
 import { Chess, type Square } from 'chess.js';
 import { pawnHook } from './moveInsight';
+import { stormNotWanted } from './planIdeas';
+import type { EngineLine } from './engineLineRead';
 import { squaresProof, type Proof } from './proof';
 import { rotateStem, stemKeyOf } from '../utils/rotateStem';
 
@@ -41,7 +43,7 @@ function wing(sq: string): 'king' | 'queen' | null {
 /** The known attacking structure on this board for `me`, or null.
  *  `studentCp` is the engine's read from `me`'s seat, when the surface has it:
  *  a structure is never recommended from a worse position. */
-export function knownAttack(fen: string, me: 'w' | 'b', studentCp: number | null): KnownAttack | null {
+export function knownAttack(fen: string, me: 'w' | 'b', studentCp: number | null, lines: readonly EngineLine[] | null): KnownAttack | null {
   let c: Chess;
   try { c = new Chess(fen); } catch { return null; }
   if (studentCp !== null && studentCp < 0) return null;
@@ -62,6 +64,13 @@ export function knownAttack(fen: string, me: 'w' | 'b', studentCp: number | null
   if (Math.abs(hook.hook.charCodeAt(0) - theirs.charCodeAt(0)) > 1) return null;
   const pawn = c.get(hook.pawn as Square);
   if (!pawn || pawn.type !== 'p' || pawn.color !== me) return null;
+  // 🔴 THE PATTERN IS KNOWLEDGE, BUT THE ENGINE VETOES IT ON THIS BOARD
+  // (transcript gold, Caro Fantasy 475QvJRimkI, after …O-O-O: "the pawn storm
+  // from b2 to b5 is the plan" was said while none of the engine's good moves
+  // pushes the b-pawn — it attacks with Nc4, h3, Bh4, and the storm is two
+  // moves from contact). With the side to move's lines in hand, a storm no
+  // good move starts is not the plan; `planIdeas` says the slow storm instead.
+  if (lines && stormNotWanted(fen, lines, me) === true) return null;
   const text = rotateStem([
     `This is a known attacking structure: kings on opposite wings, and their pawn on ${hook.hook} is a hook. Your pawn from ${hook.pawn} reaches ${hook.contact}, and since your own king is on the other wing, the pawn storm simply works here.`,
     `A textbook pattern: castled on opposite sides, a hook on ${hook.hook} in front of their king, and your king safe on the other wing — so the pawn storm from ${hook.pawn} to ${hook.contact} is the plan, with nothing of yours left behind.`,

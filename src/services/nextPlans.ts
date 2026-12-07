@@ -522,7 +522,23 @@ export function deriveNextPlanFacts(
     const blockader = all.find((c) => c.type === 'n' && c.color === studentColorWB && knightNear(c.square))
       ?? all.find((c) => c.type === 'b' && c.color === studentColorWB && isLightSquare(c.square) === sqLight)
       ?? null;
-    const blockBit = occupant && occupant.color === studentColorWB && occupant.type === 'p'
+    // 🔴 A PAWN THAT HAS ALREADY CROSSED INTO YOUR HALF IS HIT, NOT BLOCKADED
+    // (transcript gold, French Advance 6si_sctYAS0 after …dxc4: "plant your
+    // knight on c3, in front of it" — c3 is the square White's own c-pawn
+    // wants, a knight there does not touch c4, and the engine's best lines
+    // play c3 and Nfd2 / Nbd2, the knight going where it HITS the pawn). The
+    // blockade is the method against a pawn on its own half that could still
+    // run; one already deep in yours is won by the pieces that attack it: a
+    // knight of yours that reaches, in one jump, a square from which it hits
+    // the pawn and no pawn of theirs covers.
+    const ownPawnStops = occupant?.color === studentColorWB && occupant.type === 'p';
+    const deep = !ownPawnStops && (enemy === 'b' ? Number(weak[1]) <= 4 : Number(weak[1]) >= 5);
+    const hitSquare = deep ? knightHitSquare(chess, weak, studentColorWB) : null;
+    const blockBit = deep
+      ? hitSquare
+        ? `bring your knight on ${hitSquare.from} to ${hitSquare.to}, where it hits it`
+        : null
+      : occupant && occupant.color === studentColorWB && occupant.type === 'p'
       ? `your pawn on ${block} already stops it from advancing`
       : occupant && occupant.color === studentColorWB && (occupant.type === 'n' || occupant.type === 'b')
         ? `keep your ${occupant.type === 'n' ? 'knight' : 'bishop'} on ${block}, in front of it, so it can never advance`
@@ -550,7 +566,9 @@ export function deriveNextPlanFacts(
     // #4: d5 "cannot be attacked directly" — White's own d4 pawn stands on
     // the file): the heavy pieces cannot reach it down the file, so the
     // attack comes from the side.
-    const fileShut = occupant?.color === studentColorWB && occupant.type === 'p';
+    // Any pawn of yours on the file between the target and your back rank
+    // shuts it (the c2 pawn behind c4), not only one on the square in front.
+    const fileShut = (occupant?.color === studentColorWB && occupant.type === 'p') || ownPawnBehind(chess, weak, studentColorWB);
     // THE DEFENDERS ARE THE ONES ON THE BOARD (Danya, never resign
     // prematurely #0: "trade off its defenders" in a pawn ending, where
     // nothing guards it and there are no pieces to bring). Its guards that
@@ -1236,4 +1254,35 @@ export function isolaniStructure(fen: string, studentColor: Color): { name: stri
     }
   }
   return null;
+}
+
+
+/** A knight of `me` that reaches, in one jump, an empty square hitting
+ *  `target` that no enemy pawn covers — the nearest such knight and square. */
+function knightHitSquare(chess: Chess, target: string, me: Color): { from: string; to: string } | null {
+  const them: Color = me === 'w' ? 'b' : 'w';
+  const jumps = (sq: string): string[] => [[1, 2], [2, 1], [-1, 2], [-2, 1], [1, -2], [2, -1], [-1, -2], [-2, -1]]
+    .map(([df, dr]) => [sq.charCodeAt(0) - 97 + df, Number(sq[1]) + dr]).filter(([fi, r]) => fi >= 0 && fi < 8 && r >= 1 && r <= 8)
+    .map(([fi, r]) => `${String.fromCharCode(97 + fi)}${r}`);
+  const hitFrom = new Set(jumps(target));
+  for (const row of chess.board()) for (const p of row) {
+    if (!p || p.color !== me || p.type !== 'n') continue;
+    for (const to of jumps(p.square)) {
+      if (!hitFrom.has(to) || chess.get(to as Square)) continue;
+      const pawnCovered = chess.attackers(to as Square, them).some((a) => chess.get(a)?.type === 'p');
+      if (!pawnCovered) return { from: p.square, to };
+    }
+  }
+  return null;
+}
+
+/** A pawn of `me` on `target`'s file between it and `me`'s back rank. */
+function ownPawnBehind(chess: Chess, target: string, me: Color): boolean {
+  const f = target[0]; const r = Number(target[1]);
+  for (let x = 1; x <= 8; x += 1) {
+    if (me === 'w' ? x >= r : x <= r) continue;
+    const p = chess.get(`${f}${x}` as Square);
+    if (p && p.type === 'p' && p.color === me) return true;
+  }
+  return false;
 }

@@ -399,7 +399,7 @@ export function depthClauses(args: {
     if (toMove === args.studentColor) {
       const top = args.topLines[0];
       const cp = top ? seatCp(top, args.studentColor === 'w' ? 'w' : 'b') : null;
-      const ka = readBoard('knownAttack', { fen: args.fen, student: args.studentColor, studentCp: cp });
+      const ka = readBoard('knownAttack', { fen: args.fen, student: args.studentColor, studentCp: cp, lines: args.topLines.map((l) => ({ moves: l.moves, cp: l.evaluation, mate: l.mate })) });
       if (ka && isProof(ka.proof)) out.push({ kind: 'attack-pattern', text: ka.text, proof: ka.proof, squares: [...ka.squares], claim: readKey(ka) });
     }
     // His habits of thought that name no move: keep the tension, which side to

@@ -120,7 +120,7 @@ import { urgentStrike } from './urgentStrike';
 import { discoveredAttacks } from './discoveredAttack';
 import { answeringMove } from './answeringMove';
 import { ownThreat } from './ownThreat';
-import { discoveredAttackWords, answeringMoveWords, ownThreatWords, renderManeuver, renderStop, renderIqpRule, renderLostSquare, renderBreakNotReady, renderQueenGrab, renderTradeRunHabit, renderLineCompare, renderMoveOrder } from './teachingSentence';
+import { discoveredAttackWords, answeringMoveWords, ownThreatWords, renderManeuver, renderStop, renderIqpRule, renderLostSquare, renderBreakNotReady, renderQueenGrab, renderTradeRunHabit, renderLineCompare, renderMoveOrder, renderPlanIdea } from './teachingSentence';
 import { misplacedQueen } from './misplacedQueen';
 import { theirWorstPiece } from './theirWorstPiece';
 import { kingInOpen } from './kingInOpen';
@@ -166,6 +166,7 @@ import { threatStoppedBy, playItAnyway } from './opponentMovePurpose';
 import { trickSidestepped } from './forkTrick';
 import { habitsOf, opponentHabits } from './thinkAloud';
 import { knownAttack } from './attackLibrary';
+import { planIdeas, planIdeaSquares } from './planIdeas';
 import { readTiming, timingClause } from './moveTiming';
 import { detectBluff, bluffClause } from './bluffDetector';
 import { contrastMoves, contrastClause } from './moveContrast';
@@ -1185,7 +1186,7 @@ export interface BoardContexts {
   yourHabit: { history: readonly string[]; student: Color; sound: ReadonlySet<number> | null };
   /** A KNOWN ATTACKING STRUCTURE (`knownAttack`) on `fen` for the student, by
    *  its conditions; `studentCp`: the student's score, or null. */
-  knownAttack: { fen: string; student: Color; studentCp: number | null };
+  knownAttack: { fen: string; student: Color; studentCp: number | null; lines: readonly EngineLine[] | null };
   /** READING THEIR MOVE (`readTheirMove`): what their move `san` on
    *  `fenBefore` threatens quietly, needs, lifted, wrongly expected or handed
    *  the student — one entry per kind of fact it makes. `lines`: the engine's
@@ -1449,6 +1450,11 @@ export interface BoardContexts {
    *  engine's lines on `fen` (White's view, UCI; a line's cp null when the
    *  surface keeps no score). One wing held with no way in, so the second front. */
   secondFront: { fen: string; lines: readonly EngineLine[]; student: Color };
+  /** THE PLAN READ OFF THE STRUCTURE (`planIdeas`): chain levers, the pawn
+   *  guard, the pawn deep in your half, the fianchetto attack, the slow storm,
+   *  the majority, the rooks to the centre, development next, the swing to
+   *  the king, and what the move that reached `fen` changed. Both seats. */
+  planIdeas: { fen: string; prior: { fenBefore: string; san: string } | null; lines: readonly EngineLine[]; student: Color };
   /** The raiding rook that slides along its rank to guard. */
   lateralRookDefence: { fen: string; lines: readonly EngineLine[]; student: Color };
   /** A pawn push that gives up a square for good and buries a minor. */
@@ -6343,8 +6349,8 @@ export const BOARD_COMPUTERS = {
     },
   },
   knownAttack: {
-    read: ({ fen, student, studentCp }, fact) => safe(() => {
-      const ka = knownAttack(fen, student, studentCp);
+    read: ({ fen, student, studentCp, lines }, fact) => safe(() => {
+      const ka = knownAttack(fen, student, studentCp, lines);
       if (!ka) return null;
       return fact({ key: ka.claim, claims: [ka.claim], text: ka.text, proof: ka.proof, squares: [...ka.squares], stakes: null,
         seat: 'student', namesStudentMove: false, thread: LOCAL_THREAD, fen });
@@ -8387,6 +8393,31 @@ export const BOARD_COMPUTERS = {
       learn: LEARN_VIA_THOUGHT,
       tactics: TACTICS_READ,
       weaknesses: { wired: 'services/moveInsight.ts' }, // `planPosed`: live Learn, both ways (no-plan)
+    },
+  },
+  // The plan a strong player reads off the structure (transcript gold,
+  // 2026-12-06): one fact per plan, both seats, the engine's lines vetoing
+  // and ordering where the plan names the next move.
+  planIdeas: {
+    read: (ctx, fact) => safe(() => {
+      const ps = planIdeas({ fen: ctx.fen, prior: ctx.prior, lines: ctx.lines });
+      if (ps.length === 0) return null;
+      return ps.map((p) => {
+        const squares = planIdeaSquares(p);
+        const key = `plan-idea:${p.kind}:${p.side}:${squares.join('-')}`;
+        const text = renderPlanIdea(p, ctx.student, `${ctx.fen}|${key}`);
+        return fact({ key, claims: [key], text, proof: squaresProof(text, squares) ?? NO_PROOF.description, squares, stakes: null,
+          seat: p.side === ctx.student ? 'student' : 'opponent', namesStudentMove: p.side === ctx.student, thread: LOCAL_THREAD, fen: ctx.fen });
+      });
+    }),
+    computer: 'planIdeas',
+    kind: 'structure-plan',
+    phase: ANY,
+    surfaces: {
+      lesson: { wired: 'services/moveThoughtFacts.ts' }, review: { wired: 'services/moveThoughtFacts.ts' }, play: PLAY_READ, chat: CHAT_VIA_THOUGHT, think: THINK,
+      learn: LEARN_VIA_THOUGHT,
+      tactics: { not: 'a plan is read over several moves; a puzzle asks for one forcing line' },
+      weaknesses: { not: 'a plan the board offers, not a question the student answered or missed' },
     },
   },
   // "The rooks fulfil a defensive duty on the g-file": the raiding rook guards sideways. Both seats.

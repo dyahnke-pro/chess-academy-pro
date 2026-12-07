@@ -363,6 +363,7 @@ export const PICTURE_ROLE: Record<ComputerName, PictureRole> = {
   tactify: 'try',
   seventhRankMate: 'asset',
   secondFront: 'plan',
+  planIdeas: 'plan',
   lateralRookDefence: 'resource',
   squareForPiece: 'plan',
   tradeRelievesCramp: 'plan',
