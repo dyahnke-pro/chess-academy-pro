@@ -344,6 +344,8 @@ import { evalWords, pawnsWords } from './evalWords';
 import { squareReads } from './squareReads';
 import { boardJudgements } from './boardJudgements';
 import { renderDevelopmentLag, renderWingAtHome, renderPassiveTurn, renderSoundStructure, renderKingSafe, renderDecisiveThreat, renderWingPressure } from './teachingSentence';
+import { habitMoments } from './habitMoments';
+import { renderHabitMoment } from './teachingSentence';
 import { renderMoveVerdict, renderStandingWords, renderDecisionWeight, renderSquareGuards, renderOwnSquareTaken, renderVacatedFor, renderRimSquare, renderKnightReroute, renderQueenAdrift, renderBishopLeft, renderGuardLost, renderOverextended, renderChainRelief, renderLuft, renderKingStuck, renderOpeningRoads, renderFileTarget } from './teachingSentence';
 import { moveJob, isBareJob, MINE } from './bookMoveWhy';
 import { BOOK_JOB_IDEA, FUNDAMENTAL_IDEA } from './ideaKind';
@@ -1280,6 +1282,13 @@ export interface BoardContexts {
    *  `history`: the game up to the move; `after` / `passAfter`: the engine's
    *  reads after the move and of the null move after it (empty when absent). */
   boardJudgements: { words: MoveWords; student: Color; history: readonly string[]; after: readonly AnalysisLine[]; passAfter: readonly AnalysisLine[] };
+  /** HABIT MOMENTS (`habitMoments`): his rules of thumb on the move they
+   *  belong to — material just won, the grab and the fork scan, a threat
+   *  over-valued, the centre locked, a piece moved twice, a chain's defence,
+   *  the centre opened, the king walking out, the assets to convert, the won
+   *  ending's order, the move that wins most. `history`: the moves before it
+   *  from the start (empty when unknown); `before`/`after`: the engine reads. */
+  habitMoments: { words: MoveWords; student: Color; history: readonly string[]; before: readonly AnalysisLine[]; after: readonly AnalysisLine[] };
   /** WHAT THE MOVE IS FOR (`purposeIdeas`): the room it clears for the next
    *  move in a line, where the piece heads, the x-ray it lines up, the pin it
    *  steps out of, the queen brought out, the pressure it adds, two threats at
@@ -7168,6 +7177,29 @@ export const BOARD_COMPUTERS = {
     }),
     computer: 'purposeIdeas',
     kind: 'point',
+    phase: ANY,
+    surfaces: FACT_SET_SURFACES,
+  },
+  habitMoments: {
+    // HIS RULES OF THUMB, TRIGGERED (Danya gold 2026-12-06): computed by
+    // `habitMoments` off the board, the game so far and the engine's reads.
+    read: ({ words: w, student, history, before, after }, fact) => safe(() => {
+      const out: CoachFact[] = [];
+      const fenAfter = boardAfter(w.fenBefore, w.san);
+      if (!fenAfter) return out;
+      const key = `${w.fenBefore}|${w.san}`;
+      for (const m of habitMoments({ fenBefore: w.fenBefore, san: w.san, history, student, before, after })) {
+        const text = renderHabitMoment(m, w.san.replace(/[!?]+$/, ''), key);
+        const squares = m.kind === 'ahead-check' ? m.loose.map((u) => u.square) : m.kind === 'fork-scan' ? m.forks.flatMap((f) => [f.square, ...f.targets.map((t) => t.square)])
+          : m.kind === 'threat-bias' ? [m.hit.square] : m.kind === 'centre-locked' ? [m.white, m.black] : m.kind === 'second-move' ? [m.to] : m.kind === 'chain-defence' ? [m.pawn, m.target]
+          : m.kind === 'open-centre' ? [m.king] : m.kind === 'king-walk' ? [m.king] : m.kind === 'assets' ? m.passers : m.kind === 'won-ending' ? m.passers : m.kind === 'defender-back' ? m.covers : [];
+        const f = moveIdeaFact(fact, w, { kind: 'method', idea: m.kind === 'threat-bias' ? 'choice' : 'plan', weight: 30, text, squares, extraClaims: [`habit:${m.kind}`] });
+        if (f) out.push(f);
+      }
+      return out;
+    }),
+    computer: 'habitMoments',
+    kind: 'method',
     phase: ANY,
     surfaces: FACT_SET_SURFACES,
   },

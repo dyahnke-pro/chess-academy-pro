@@ -1,0 +1,469 @@
+{
+ "seats": {
+  "1671V8LrEwk": "b",
+  "26ZXZEiudhA": "w",
+  "2Mys0GRUgM4": "w",
+  "475QvJRimkI": "w",
+  "6si_sctYAS0": "w",
+  "Y-a6cV08zDM": "b",
+  "lLkqjBOGgek": "b"
+ },
+ "extra": {
+  "1671V8LrEwk": [
+   3,
+   20,
+   55,
+   60
+  ],
+  "6si_sctYAS0": [
+   53,
+   69,
+   133,
+   81,
+   1
+  ],
+  "2Mys0GRUgM4": [
+   0,
+   53,
+   9
+  ]
+ },
+ "ideas": [
+  {
+   "v": "1671V8LrEwk",
+   "k": 83,
+   "tasks": [
+    "1671V8LrEwk:31"
+   ],
+   "expect": [
+    "before you relax.*loose"
+   ]
+  },
+  {
+   "v": "1671V8LrEwk",
+   "k": 55,
+   "tasks": [
+    "1671V8LrEwk:31"
+   ],
+   "expect": [
+    "sound moves, not brilliant calculation"
+   ]
+  },
+  {
+   "v": "1671V8LrEwk",
+   "k": 20,
+   "tasks": [
+    "1671V8LrEwk:19"
+   ],
+   "expect": [
+    "scan for forks"
+   ]
+  },
+  {
+   "v": "2Mys0GRUgM4",
+   "k": 104,
+   "tasks": [
+    "2Mys0GRUgM4:30"
+   ],
+   "expect": [
+    "right after winning material"
+   ]
+  },
+  {
+   "v": "2Mys0GRUgM4",
+   "k": 103,
+   "tasks": [
+    "2Mys0GRUgM4:20"
+   ],
+   "expect": [
+    "over-value threats"
+   ]
+  },
+  {
+   "v": "475QvJRimkI",
+   "k": 102,
+   "tasks": [
+    "475QvJRimkI:25"
+   ],
+   "expect": [
+    "pawn storm is slow.*Attack with pieces"
+   ]
+  },
+  {
+   "v": "475QvJRimkI",
+   "k": 103,
+   "tasks": [
+    "475QvJRimkI:27"
+   ],
+   "expect": [
+    "pawn storm is slow.*Attack with pieces"
+   ]
+  },
+  {
+   "v": "6si_sctYAS0",
+   "k": 147,
+   "tasks": [
+    "6si_sctYAS0:4"
+   ],
+   "expect": [
+    "side that places its pieces better"
+   ]
+  },
+  {
+   "v": "6si_sctYAS0",
+   "k": 153,
+   "tasks": [
+    "6si_sctYAS0:4"
+   ],
+   "expect": [
+    "hit the chain at its base"
+   ]
+  },
+  {
+   "v": "6si_sctYAS0",
+   "k": 133,
+   "tasks": [
+    "6si_sctYAS0:11"
+   ],
+   "expect": [
+    "worth what its defence is worth"
+   ]
+  },
+  {
+   "v": "6si_sctYAS0",
+   "k": 53,
+   "tasks": [
+    "6si_sctYAS0:24"
+   ],
+   "expect": [
+    "Open lines favour the side with more pieces out"
+   ]
+  },
+  {
+   "v": "6si_sctYAS0",
+   "k": 69,
+   "tasks": [
+    "6si_sctYAS0:29"
+   ],
+   "expect": [
+    "no time to play fast"
+   ]
+  },
+  {
+   "v": "Y-a6cV08zDM",
+   "k": 156,
+   "tasks": [
+    "Y-a6cV08zDM:33",
+    "Y-a6cV08zDM:34"
+   ],
+   "expect": [
+    "list your assets"
+   ]
+  },
+  {
+   "v": "Y-a6cV08zDM",
+   "k": 157,
+   "tasks": [
+    "Y-a6cV08zDM:51"
+   ],
+   "expect": [
+    "chart the order"
+   ]
+  },
+  {
+   "v": "Y-a6cV08zDM",
+   "k": 158,
+   "tasks": [
+    "Y-a6cV08zDM:51"
+   ],
+   "expect": [
+    "you can play quickly"
+   ]
+  },
+  {
+   "v": "lLkqjBOGgek",
+   "k": 184,
+   "tasks": [
+    "lLkqj184"
+   ],
+   "expect": [
+    "trusting judgement over calculation"
+   ]
+  },
+  {
+   "v": "lLkqjBOGgek",
+   "k": 183,
+   "tasks": [
+    "lLkqj183"
+   ],
+   "expect": [
+    "trade pieces"
+   ]
+  },
+  {
+   "v": "lLkqjBOGgek",
+   "k": 172,
+   "tasks": [
+    "lLkqjBOGgek:11"
+   ],
+   "expect": [
+    "weigh against the position"
+   ]
+  },
+  {
+   "v": "26ZXZEiudhA",
+   "k": 73,
+   "tasks": [
+    "26ZXZEiudhA:10"
+   ],
+   "expect": [
+    "h3 stops \u2026Bg4"
+   ]
+  },
+  {
+   "v": "26ZXZEiudhA",
+   "k": 74,
+   "tasks": [
+    "26ZXZEiudhA:45"
+   ],
+   "expect": [
+    "Nc3 is a blunder"
+   ]
+  },
+  {
+   "v": "1671V8LrEwk",
+   "k": 80,
+   "tasks": [
+    "1671V8LrEwk:3"
+   ],
+   "expect": [
+    "main road"
+   ]
+  },
+  {
+   "v": "Y-a6cV08zDM",
+   "k": 151,
+   "tasks": [
+    "Y-a6cV08zDM:1"
+   ],
+   "expect": [
+    "main road"
+   ]
+  },
+  {
+   "v": "475QvJRimkI",
+   "k": 92,
+   "tasks": [
+    "475QvJRimkI:2"
+   ],
+   "expect": [
+    "main road"
+   ]
+  },
+  {
+   "v": "lLkqjBOGgek",
+   "k": 170,
+   "tasks": [
+    "lLkqjBOGgek:3"
+   ],
+   "expect": [
+    "main road"
+   ]
+  },
+  {
+   "v": "1671V8LrEwk",
+   "k": 82,
+   "tasks": [
+    "1671V8LrEwk:13"
+   ],
+   "expect": [
+    "rare move"
+   ]
+  },
+  {
+   "v": "6si_sctYAS0",
+   "k": 141,
+   "tasks": [
+    "6si_sctYAS0:4"
+   ],
+   "expect": [
+    "respected master line|main road"
+   ]
+  },
+  {
+   "v": "6si_sctYAS0",
+   "k": 143,
+   "tasks": [
+    "6si_sctYAS0:34"
+   ],
+   "expect": [
+    "See the whole line in your head"
+   ]
+  },
+  {
+   "v": "475QvJRimkI",
+   "k": 97,
+   "tasks": [
+    "475QvJRimkI:18"
+   ],
+   "expect": [
+    "gxf3 was just as good"
+   ]
+  },
+  {
+   "v": "Y-a6cV08zDM",
+   "k": 155,
+   "tasks": [
+    "Y-a6cV08zDM:29"
+   ],
+   "expect": [
+    "hard to finish them off"
+   ]
+  },
+  {
+   "v": "475QvJRimkI",
+   "k": 104,
+   "tasks": [
+    "475QvJRimkI:28"
+   ],
+   "expect": [
+    "extra minute|knife-edge"
+   ]
+  },
+  {
+   "v": "lLkqjBOGgek",
+   "k": 190,
+   "tasks": [
+    "lLkqjBOGgek:7"
+   ],
+   "expect": [
+    "Carlsbad.*minority|minority.*Carlsbad"
+   ]
+  },
+  {
+   "v": "26ZXZEiudhA",
+   "k": 75,
+   "tasks": [
+    "26ZXwin"
+   ],
+   "expect": [
+    "wins the most"
+   ]
+  },
+  {
+   "v": "Y-a6cV08zDM",
+   "k": 160,
+   "exclude": "fair-play / cheating advice, not chess teaching"
+  },
+  {
+   "v": "Y-a6cV08zDM",
+   "k": 161,
+   "exclude": "fair-play / accuracy-score advice, not chess teaching"
+  },
+  {
+   "v": "Y-a6cV08zDM",
+   "k": 162,
+   "exclude": "fair-play / cheating advice, not chess teaching"
+  },
+  {
+   "v": "Y-a6cV08zDM",
+   "k": 163,
+   "exclude": "fair-play / cheating advice, not chess teaching"
+  },
+  {
+   "v": "1671V8LrEwk",
+   "k": 85,
+   "exclude": "a book recommendation, not chess teaching"
+  },
+  {
+   "v": "26ZXZEiudhA",
+   "k": 77,
+   "exclude": "the claim is about the clock (time left, speed, premoves); no board or read the app has carries a clock"
+  },
+  {
+   "v": "475QvJRimkI",
+   "k": 101,
+   "exclude": "the claim is about the clock (time left, speed, premoves); no board or read the app has carries a clock"
+  },
+  {
+   "v": "475QvJRimkI",
+   "k": 107,
+   "exclude": "the claim is about the clock (time left, speed, premoves); no board or read the app has carries a clock"
+  },
+  {
+   "v": "475QvJRimkI",
+   "k": 110,
+   "exclude": "the claim is about the clock (time left, speed, premoves); no board or read the app has carries a clock"
+  },
+  {
+   "v": "475QvJRimkI",
+   "k": 95,
+   "exclude": "the claim is about the clock (time left, speed, premoves); no board or read the app has carries a clock"
+  },
+  {
+   "v": "475QvJRimkI",
+   "k": 98,
+   "exclude": "the claim is about the clock (time left, speed, premoves); no board or read the app has carries a clock"
+  },
+  {
+   "v": "Y-a6cV08zDM",
+   "k": 154,
+   "exclude": "the claim is about the clock (time left, speed, premoves); no board or read the app has carries a clock"
+  },
+  {
+   "v": "Y-a6cV08zDM",
+   "k": 159,
+   "exclude": "the claim is about the clock (time left, speed, premoves); no board or read the app has carries a clock"
+  },
+  {
+   "v": "1671V8LrEwk",
+   "k": 60,
+   "exclude": "\"in slower play\" (a clock claim); and h6/Rfe8 are not in the engine top five here (b6 \u22122.50, Rfe8 outside)"
+  },
+  {
+   "v": "1671V8LrEwk",
+   "k": 81,
+   "exclude": "refers to a game or player outside this game that no data in the app holds (not the model-game index, not the opening identity)"
+  },
+  {
+   "v": "1671V8LrEwk",
+   "k": 86,
+   "exclude": "refers to a game or player outside this game that no data in the app holds (not the model-game index, not the opening identity)"
+  },
+  {
+   "v": "1671V8LrEwk",
+   "k": 87,
+   "exclude": "refers to a game or player outside this game that no data in the app holds (not the model-game index, not the opening identity)"
+  },
+  {
+   "v": "2Mys0GRUgM4",
+   "k": 107,
+   "exclude": "refers to a game or player outside this game that no data in the app holds (not the model-game index, not the opening identity)"
+  },
+  {
+   "v": "475QvJRimkI",
+   "k": 93,
+   "exclude": "refers to a game or player outside this game that no data in the app holds (not the model-game index, not the opening identity)"
+  },
+  {
+   "v": "Y-a6cV08zDM",
+   "k": 165,
+   "exclude": "refers to a game or player outside this game that no data in the app holds (not the model-game index, not the opening identity)"
+  },
+  {
+   "v": "lLkqjBOGgek",
+   "k": 171,
+   "exclude": "refers to a game or player outside this game that no data in the app holds (not the model-game index, not the opening identity)"
+  },
+  {
+   "v": "475QvJRimkI",
+   "k": 99,
+   "exclude": "refuted by the engine: gxf3 is not the better recapture (Rxf3 +0.57 vs best +0.69, inside noise; the lesson says \"gxf3 was just as good\")"
+  },
+  {
+   "v": "475QvJRimkI",
+   "k": 108,
+   "exclude": "refuted by the engine: the \u2026Ng8 he praises costs about 0.9 pawn at depth 14 (+1.42 \u2192 +2.36 for White)"
+  }
+ ]
+}

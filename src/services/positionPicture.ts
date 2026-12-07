@@ -278,6 +278,7 @@ export const PICTURE_ROLE: Record<ComputerName, PictureRole> = {
   planSteps: 'plan',
   evalReading: 'standing',
   purposeIdeas: 'plan',
+  habitMoments: 'standing',
   evalWords: 'standing',
   boardJudgements: 'standing',
   squareReads: 'weakness',

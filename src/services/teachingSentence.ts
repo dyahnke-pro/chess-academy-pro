@@ -29,6 +29,7 @@ import { andList, orList, countWord } from '../utils/andList';
 import { openSentence, continueSentence } from '../utils/openSentence';
 import { closeSentence } from '../utils/thinkPause';
 import { evalBandWords, type EvalBand } from './evalBand';
+import type { HabitMoment, Unit } from './habitMoments';
 import type { MistakeCauseKind } from './mistakeCause';
 import type { MisconceptionTagId } from '../data/misconceptionTags';
 import type { PlanIdea } from './planIdeas';
@@ -3429,4 +3430,59 @@ export function renderDecisiveThreat(d: { mine: boolean; threat: string; target:
 /** Several units hit the other side's pawns on one wing. */
 export function renderWingPressure(d: { mine: boolean; wing: string; attackers: readonly string[]; attackerTypes: readonly string[]; targets: readonly string[] }): string {
   return `${sqOwnerCap(!d.mine)} ${d.wing} is under fire: ${sqOwner(d.mine)} ${pieceAt(d.attackers, d.attackerTypes)} hit ${sqOwner(!d.mine)} pawns on ${andList([...d.targets])}.`;
+}
+
+// ───────────── HABIT MOMENTS (`habitMoments`): his rules of thumb, said on
+// the move they belong to (Danya gold, principle / habit / practical).
+const habitUnitWords = (u: Unit): string => `${PIECE_NAMES[u.piece as keyof typeof PIECE_NAMES] ?? 'piece'} on ${u.square}`;
+const habitPawnsLead = (n: number): string => (n === 1 ? 'a pawn' : `${countWord(n)} pawns`);
+/** One habit moment as a sentence. `san`: the move it is read on. */
+export function renderHabitMoment(m: HabitMoment, san: string, key: string): string {
+  const yours = (mine: boolean): string => (mine ? 'your' : 'their');
+  switch (m.kind) {
+    case 'ahead-check': {
+      const check = m.loose.length === 0
+        ? 'Nothing of yours is loose right now, so the simple, sound move is enough.'
+        : `Your ${andList(m.loose.map(habitUnitWords))} ${m.loose.length === 1 ? 'is' : 'are'} loose, so deal with that before anything sharp.`;
+      return `${rotateStem(['You are', 'You\'re now', 'You sit'], stemKeyOf(key))} ${habitPawnsLead(m.lead)} up. The moves right after winning material are where most players slip, so before you relax, ask what is loose and what they threaten. ${check} With a lead like this you need sound moves, not brilliant calculation.`;
+    }
+    case 'fork-scan': {
+      if (m.forks.length === 0) return `Before grabbing with ${m.grab}, scan for forks: after it, no knight of theirs can land on a square that hits two of your pieces, so the grab is safe.`;
+      const f = m.forks[0];
+      return `Before grabbing with ${m.grab}, scan for forks: their knight on ${f.knight} can come to ${f.square} and hit your ${andList(f.targets.map(habitUnitWords))}.`;
+    }
+    case 'threat-bias':
+      return `${m.threatSan} looks tempting because it hits their ${habitUnitWords(m.hit)}, but ${m.quietSan} is ${m.gapCp >= 50 ? 'better' : 'just as good'}. A move is not stronger just because it makes a threat — players over-value threats.`;
+    case 'centre-locked':
+      return `The pawns on ${m.white} and ${m.black} now block each other, so the centre is locked. In a closed centre nothing is decided by force: the game turns on small things, and the side that places its pieces better wins it.`;
+    case 'second-move':
+      return `${m.home === 1 ? 'A minor piece is' : `${countWord(m.home)} minor pieces are`} still at home, yet moving ${yours(m.mine)} ${PIECE_NAMES[m.piece as keyof typeof PIECE_NAMES]} again to ${m.to} is fine here: the centre is closed, so the lost time is not punished. "Don't move a piece twice" is a rule to weigh against the position, not to obey blindly.`;
+    case 'chain-defence':
+      return `${san} props up ${yours(m.mine)} pawn on ${m.pawn}. A pawn chain is worth what its defence is worth, not the space it takes: ${m.lever} is coming to hit ${m.target}.`;
+    case 'open-centre':
+      return `${san} opens the centre while ${m.mine ? 'their' : 'your'} king is still on ${m.king} and ${m.mine ? 'you are' : 'they are'} further developed. Open lines favour the side with more pieces out.`;
+    case 'king-walk':
+      return `${m.mine ? 'Your' : 'Their'} king walks out to ${m.king} with the queens still on. With a king this exposed every move needs calculating, so this is no time to play fast.`;
+    case 'assets': {
+      const extra = [m.material, ...(m.passers.length ? [`a passed pawn on ${andList(m.passers)}`] : []), ...(m.bishopPair ? ['the bishop pair'] : []), ...(m.kingHome ? [`their king stuck on ${m.kingHome}`] : [])];
+      return `You're winning now, so before you try to convert, list your assets: ${andList(extra)}. Knowing what you have tells you which way to win.`;
+    }
+    case 'won-ending': {
+      const plan = m.wing ? `the passed pawn will come from your ${m.wing} majority, so bring your king and rooks in first and push the majority after` : m.passers.length ? `your passed pawn on ${andList(m.passers)} is the way through, so bring the king and rooks up behind it first` : 'activate your king and rooks first, then go after their pawns';
+      return `This ending is won, so chart the order before you play: ${plan}. With the plan set in advance you can play quickly, trusting judgement over calculation.`;
+    }
+    case 'ahead-trade':
+      return `You are ${habitPawnsLead(m.lead)} up, and ${san} trades like for like. When you are ahead, trade pieces: every trade leaves your extra material counting for more.`;
+    case 'defender-back':
+      return `${san} looks passive, but a piece that defends is underrated: from ${m.to} the ${PIECE_NAMES[m.piece as keyof typeof PIECE_NAMES]} covers ${andList(m.covers)}.`;
+    case 'see-the-mate':
+      return `There is a forced mate in ${m.moves} here. See the whole line in your head, every check and every reply, before you play the first move.`;
+    case 'book-standing':
+      return m.band === 'main' ? `${san} is the main road: ${m.pct}% of master games here go this way, so it is the solid, well-trodden line to learn first.`
+        : m.band === 'respected' ? `${san} is a fully respected master line: ${m.pct}% of master games here choose it.`
+        : m.games === 0 ? `${san} is a rare move here: none of the ${m.total} master games in the database tried it, so many opponents will not know it.`
+        : `${san} is a rare move here: only ${m.games} of ${m.total} master games tried it, so many opponents will not know it.`;
+    case 'win-most':
+      return `More than one move keeps an edge here, so look for the one that wins the most: ${m.best} gains clearly more than ${m.next}.`;
+  }
 }
