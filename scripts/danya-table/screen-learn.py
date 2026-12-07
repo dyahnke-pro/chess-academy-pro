@@ -18,20 +18,41 @@ from PIL import Image
 import chess
 
 BOX = (560, 0, 1280, 720)
-N = 12
+N = 20
+W = 60  # repeats of the colour terms, so they weigh like the shape
 DT = 1.0  # the frame a second after the tracked time: the board is settled
 
 
 def feats(path):
+    """Per square: the piece's SHAPE (pixels unlike the square's own background, so any
+    board theme or last-move highlight reads the same) and its COLOUR (how much lighter
+    or darker the piece is than its square), weighted so colour counts as much as shape."""
     im = Image.open(path).convert('RGB')
     if im.size != (1280, 720):
         im = im.resize((1280, 720))
-    x0, y0, x1, y1 = BOX; s = (x1 - x0) // 8; m = s // 10
-    out = np.zeros((8, 8, N * N * 3), np.float32)
+    a = np.asarray(im).astype(np.float32)
+    x0, y0, x1, y1 = BOX; s = (x1 - x0) // 8
+    out = np.zeros((8, 8, 2 * N * N + 2 * W), np.float32)
     for r in range(8):
         for c in range(8):
-            sq = im.crop((x0 + c * s + m, y0 + r * s + m, x0 + (c + 1) * s - m, y0 + (r + 1) * s - m)).resize((N, N))
-            out[r, c] = np.asarray(sq, np.float32).reshape(-1) / 255
+            sq = a[y0 + r * s:y0 + (r + 1) * s, x0 + c * s:x0 + (c + 1) * s]
+            ring = np.concatenate([sq[3:6].reshape(-1, 3), sq[-6:-3].reshape(-1, 3),
+                                   sq[:, 3:6].reshape(-1, 3), sq[:, -6:-3].reshape(-1, 3)])
+            bg = np.median(ring, axis=0)
+            diff = np.abs(sq - bg).sum(axis=2)
+            mask = (diff > 60).astype(np.float32)
+            small = np.asarray(Image.fromarray((mask * 255).astype(np.uint8)).resize((N, N), Image.BILINEAR), np.float32) / 255
+            lum = sq @ np.array([0.3, 0.59, 0.11], np.float32)
+            bgl = float(bg @ np.array([0.3, 0.59, 0.11], np.float32))
+            # signed lightness against the square: inner detail (a queen's crown, a pawn's
+            # plain head) that a dark piece on a dark square shows only in shades
+            shade = np.asarray(Image.fromarray(np.clip(128 + (lum - bgl) / 2, 0, 255).astype(np.uint8)).resize((N, N), Image.BILINEAR), np.float32) / 255 - 0.5
+            fg = lum[mask > 0]
+            frac = float(mask.mean())
+            # a white piece is mostly light pixels with a dark outline, a black one mostly dark
+            light = float((fg > 160).mean()) if fg.size else 0.0
+            dark = float((fg < 90).mean()) if fg.size else 0.0
+            out[r, c] = np.concatenate([small.reshape(-1), shade.reshape(-1) * 2, np.full(W, light - dark), np.full(W, frac * 3)])
     return out
 
 
@@ -166,7 +187,12 @@ def check(out, frame_dir, bank_dir):
             if 'pool' not in model:
                 vids = sorted({x['video'] for x in rows} | set(os.environ.get('POOL', '').split()) - {''})
                 model['pool'] = pooled(bank_dir, frame_dir, vids)[:2]
-            model[v] = model['pool']
+            X, Y, F = examples(bank_dir, frame_dir, v)
+            if len(X):
+                X, Y, F, _ = clean(X, Y, F)
+                model[v] = (np.concatenate([model['pool'][0], X]), np.concatenate([model['pool'][1], Y]))
+            else:
+                model[v] = model['pool']
             mv = json.load(open(os.path.join(bank_dir, v + '.json')))['moves']
             fens[v] = list(dict.fromkeys([chess.STARTING_FEN] + [m['fen'] for m in mv if m.get('fen')]))
         X, Y = model[v]
@@ -233,10 +259,41 @@ def evalpool(bank_dir, frame_dir, videos):
     print('ALL: %.2f%% (%d/%d)' % (100 * tot[0] / max(tot[1], 1), tot[0], tot[1]))
 
 
+def evalown(bank_dir, frame_dir, videos):
+    """How the reader is USED: the pool of every other video plus this video's own boards,
+    each frame read with itself left out."""
+    tot = [0, 0]; boards = [0, 0]
+    rng = np.random.default_rng(1)
+    only = os.environ.get('EVAL_ONLY', '').split()
+    for v in (only or videos):
+        X, Y, F = examples(bank_dir, frame_dir, v)
+        if len(X) == 0:
+            continue
+        X, Y, F, _ = clean(X, Y, F)
+        PX, PY, _ = pooled(bank_dir, frame_dir, videos, skip=v)
+        right = n = 0
+        for f in sorted(set(F)):
+            tr = np.where(F != f)[0]
+            own = []
+            for lab in set(Y[tr]):  # this video's own examples, thinned like the pool
+                idx = tr[Y[tr] == lab]
+                own += list(rng.permutation(idx)[:PER])
+            QX = np.concatenate([PX, X[own]]); QY = np.concatenate([PY, Y[own]])
+            ok = 0
+            for i in np.where(F == f)[0]:
+                hit = knn(QX, QY, X[i]) == Y[i][0]; right += hit; ok += hit; n += 1
+            boards[0] += ok >= 63; boards[1] += 1
+        tot[0] += right; tot[1] += n
+        print('%s: own+pool squares %.2f%% (%d/%d)' % (v, 100 * right / n, right, n), flush=True)
+    print('ALL: %.2f%% (%d/%d); boards read 63+/64: %d/%d' % (100 * tot[0] / max(tot[1], 1), tot[0], tot[1], boards[0], boards[1]))
+
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     if cmd == 'times':
         times(sys.argv[2], sys.argv[3], sys.argv[4:])
+    elif cmd == 'evalown':
+        evalown(sys.argv[2], sys.argv[3], open(sys.argv[4]).read().split())
     elif cmd == 'evalpool':
         evalpool(sys.argv[2], sys.argv[3], open(sys.argv[4]).read().split())
     elif cmd == 'eval':
