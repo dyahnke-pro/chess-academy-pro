@@ -50,6 +50,15 @@ summary, THIS FILE wins.
 - Keep David posted on progress, with honest numbers (say the inflated number AND the
   real one when exclusions are large).
 
+## Never lose the work (David 2026-12-06: "I lost an entire branch once when the container got reset")
+- Every builder pushes its danya-build-* branch to origin after every commit.
+- The lead pushes `claude/danya-decision-test` after every merge.
+- `scripts/danya-gold/backup-loop.sh` runs in the background (restart it after a reset:
+  `setsid nohup scripts/danya-gold/backup-loop.sh &`): every 10 minutes it pushes every
+  danya-build-* branch and commits the build's /tmp data (bank engine reads, tagger
+  output, agent gold work — never raw transcripts) to the `danya-build-data` branch under
+  `data/danya-build-backup/`. After a reset, recover /tmp from there.
+
 ## Data
 - **Video bank** (his transcript tied to exact boards): 438 videos, 22,888 moments
   `{ply, t, fen, line, said}`. Gitignored. Recover:

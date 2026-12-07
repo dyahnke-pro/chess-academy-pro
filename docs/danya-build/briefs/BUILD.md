@@ -33,3 +33,6 @@ All checks run once, when the work goes to main. While building: NO `npm run typ
 
 ## THE BAR IS 95% (David 2026-12-06, overrides "≥ 90%" above)
 ≥ 95% of your kinds' ideas computed as the same claim. Exclusions are reviewed BY HAND by the lead: an idea may be excluded only if it is false on the board / refuted by the engine, its board truly does not exist, or it is not chess teaching at all. "Advice", "a judgement", "a try", "general", "recap", "not a board fact" are NOT exclusion reasons — those ideas are computable (tries via relation `try`, principles via triggers). List every exclusion with one line.
+
+## NEVER LOSE WORK (David 2026-12-06)
+After EVERY commit, push your branch: `git push -q origin <your-branch>` (your danya-build-* branch only — never main, never another branch). A container reset must lose nothing that was committed.
