@@ -27,6 +27,7 @@
 // Surfaces differ only in which steps they ask for and whose record they
 // read; the order and the choice are this file's.
 import { composerSelect, reviewSelect, danyaPick, lastMoveOf, rememberMove, type SelectSurface } from './danyaSelect';
+import { handOver, passRate } from './danyaPass';
 import { shortenLevel } from './recordShortening';
 import { fadeText, type FadeLevels } from './fadeText';
 import { stripThink } from '../utils/thinkPause';
@@ -541,9 +542,23 @@ export function selectedByDanya(
   // "AND ONLY THE IDEAS HE WOULD SAY ARE HANDED OVER"): the move's top-staked
   // fact, the opening's name and the danger step are said whatever they score.
   // The selector chooses among the rest.
-  const topStake = live.reduce((m, f) => Math.max(m, stakeValue(f.stakes) ?? 0), 0);
-  const exempt = new Set(live.filter((f) => BAR_EXEMPT_STEPS.has(f.step) || ((stakeValue(f.stakes) ?? 0) >= GATE.stakeClearsCp && (stakeValue(f.stakes) ?? 0) >= topStake)));
-  const { kept } = danyaPick(live.filter((f) => !exempt.has(f)), moveSquares, lastMoveOf(memory), surface);
+  // THE MOVE'S TOP FACT, ONE: stakes are per MOVE (on most moves every try
+  // carries the same cost), so "every fact at the top stake" waved ~5 facts a
+  // move past the selector; measured held out it took lesson precision from
+  // .13 to .08. The one exempt fact is the highest stake, a tie broken by
+  // how often he says its kind (`danyaPass.passRate`), then the given order.
+  const top = live.reduce<{ f: ThoughtFact; sv: number; r: number } | null>((best, f) => {
+    const sv = stakeValue(f.stakes) ?? 0;
+    if (sv < GATE.stakeClearsCp) return best;
+    const r = passRate(f, surface);
+    return !best || sv > best.sv || (sv === best.sv && r > best.r) ? { f, sv, r } : best;
+  }, null);
+  const exempt = new Set(live.filter((f) => BAR_EXEMPT_STEPS.has(f.step) || f === top?.f));
+  // WHAT IS HANDED OVER AT ALL (`danyaPass.handOver`): kinds his talk never
+  // matched, a try that drops material on its face, and the second statement
+  // of one claim are held before the selector picks.
+  const { passed, rates } = handOver(live, surface, exempt);
+  const { kept } = danyaPick(passed.filter((f) => !exempt.has(f)), moveSquares, lastMoveOf(memory), surface, rates);
   const chosen = new Set<ThoughtFact>([...exempt, ...kept]);
   rememberMove(memory, live);
   return { facts: live.filter((f) => chosen.has(f)), held: live.filter((f) => !chosen.has(f)).map((fact) => ({ fact, why: 'not-his-idea' as const })) };

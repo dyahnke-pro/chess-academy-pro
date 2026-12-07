@@ -104,6 +104,9 @@ export function selectorFeatures(
   moveSquares: ReadonlySet<string> | null,
   own: boolean,
   lastMove: ReadonlySet<string> | null,
+  /** How often he says a fact of this kind (`danyaPass.passRate`); null where
+   *  the caller has no handover (a table fitted before it). */
+  kindRate: number | null = null,
 ): string[] {
   const sq = new Set<string>([...f.squares, ...(f.text.match(SQUARE) ?? [])]);
   let about = 0;
@@ -114,6 +117,7 @@ export function selectorFeatures(
     `c:${f.computer}`, `i:${f.idea}`, `s:${f.step}`, `src:${f.source}`, `o:${o}`, `a:${about}`, `n:${novel}`,
     `co:${f.computer}|${o}`, `io:${f.idea}|${o}`, `ca:${f.computer}|${about}`, `ia:${f.idea}|${about}`,
     `cn:${f.computer}|${novel}`,
+    ...(kindRate === null ? [] : [`kr:${Math.min(Math.floor(kindRate * 20), 6)}`]),
   ];
 }
 
@@ -133,11 +137,12 @@ export function danyaPick<F extends SelectableFact>(
   moveSquares: ReadonlySet<string> | null,
   lastMove: ReadonlySet<string> | null,
   surface: SelectSurface = 'lesson',
+  kindRates: ReadonlyMap<F, number> | null = null,
 ): { kept: F[]; held: F[]; scores: Map<F, number> } {
   const own = ownMove(facts);
   const table = TABLES[surface];
   const scores = new Map<F, number>();
-  for (const f of facts) scores.set(f, danyaScore(selectorFeatures(f, moveSquares, own, lastMove), surface));
+  for (const f of facts) scores.set(f, danyaScore(selectorFeatures(f, moveSquares, own, lastMove, kindRates?.get(f) ?? null), surface));
   const k = own ? table.kOwn : table.kTheirs;
   const ranked = facts
     .map((f, i) => ({ f, i, p: scores.get(f) ?? 0 }))
