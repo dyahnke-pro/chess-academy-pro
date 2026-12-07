@@ -224,8 +224,15 @@ def side_at(t, spans, default):
     side = None
     for s in spans or []:
         if len(s) > 2 and s[2] in ('white', 'black') and (t is None or s[0] - 60 <= t):
-            side = s[2]
+            side = s[2] if (t is None or t <= s[1] + SIDE_AFTER_END_S) else None
     return side or default
+
+
+# Past this long after a game's end the colour is not known from the bank: a game the
+# tracker never saw can be running (-Y5bZoD6TM0: 30 minutes of a second game, as White,
+# sat after a Black game's span and every "we" was told Black).  The caller's default
+# then applies ('unknown' for the Haiku path: decide from what he says).
+SIDE_AFTER_END_S = 600
 
 
 def line_by_side(fen, line):
