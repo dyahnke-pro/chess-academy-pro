@@ -17,7 +17,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common  # noqa: E402
 
 WINDOW = int(os.environ.get('DANYA_TABLE_WINDOW', '6'))
-PROMPT_REV = 'v5'
+PROMPT_REV = 'v6'
 
 SYSTEM = """You tag a chess teacher's spoken commentary from a speedrun video, one moment (one move on screen) at a time.
 For each TARGET moment, list EVERY distinct idea he expresses in his words AT THAT MOMENT. Context moments are only for understanding; never tag them.
@@ -88,6 +88,37 @@ def streamer_side(moves, title):
         return 'unknown'
 
 
+VERIFY = """You check a list of ideas extracted from a chess streamer's spoken commentary, moment by moment.
+For each TARGET moment you get the board, his words, and the extracted ideas. Return the corrected list for each target moment:
+ - KEEP an idea only if he really says or clearly means it at that moment (or it is the lesson he draws there).
+ - FIX an idea whose side (White/Black), move, square, or piece is wrong, or which overstates/adds a purpose he never gives: rewrite it to say exactly what he means. Use the board to read garbled notation.
+ - DROP an idea he does not express, or that is pure filler.
+ - ADD any teaching idea he expresses at that moment that the list misses (a move's point, a rejected move, a tactic, an evaluation, a general lesson, a practical remark, a story about another game or player, history of a line).
+Keep ideas split: one claim each. Each idea: kind, about, text (our words, max 15 words, never 6+ of his words in a row), moves, squares, pieces (current squares only), same schema and kinds as given.
+Return strict JSON {"moments":[{"i":<index>,"ideas":[...]}]} with every target index."""
+
+
+def verify_window(moves, lo, hi, title, side, tagged):
+    blocks = []
+    for i in range(max(0, lo - 1), min(len(moves), hi + 1)):
+        b = moment_block(i, moves[i], lo <= i < hi)
+        if lo <= i < hi:
+            b += '\nExtracted ideas: ' + json.dumps(tagged.get(i, []), ensure_ascii=False)
+        blocks.append(b)
+    who = {'white': 'The streamer (we/I) plays White.', 'black': 'The streamer (we/I) plays Black.'}.get(side, 'Decide from context which side the streamer plays.')
+    kinds = 'Kinds: ' + ', '.join(common.KINDS) + '. about: board | try | general.'
+    out = common.chat(VERIFY, f"Video: {title}\n{who}\n{kinds}\n\n" + '\n\n'.join(blocks), max_tokens=6000)
+    res = dict(tagged)
+    for mo in out.get('moments', []):
+        try:
+            i = int(mo.get('i'))
+        except Exception:
+            continue
+        if lo <= i < hi and isinstance(mo.get('ideas'), list):
+            res[i] = mo['ideas']
+    return res
+
+
 def tag_window(moves, lo, hi, title, side='unknown'):
     blocks = []
     for i in range(max(0, lo - 1), min(len(moves), hi + 1)):
@@ -145,7 +176,8 @@ def tag_video(path, out_dir, progress, lock):
     for lo in range(0, len(moves), WINDOW):
         hi = min(len(moves), lo + WINDOW)
         try:
-            tagged.update(tag_window(moves, lo, hi, v.get('title', ''), side))
+            first = tag_window(moves, lo, hi, v.get('title', ''), side)
+            tagged.update(verify_window(moves, lo, hi, v.get('title', ''), side, first))
         except Exception as e:  # one failed window must not lose the video
             stats['windowsFailed'] += 1
             print(f'{vid} window {lo} failed: {e}', file=sys.stderr)

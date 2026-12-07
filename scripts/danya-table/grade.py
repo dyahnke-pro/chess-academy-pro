@@ -22,7 +22,7 @@ import common  # noqa: E402
 JUDGE_P = """You grade an automatic tagger of a chess teacher's commentary.
 You get his words around one moment, the board, nearby GOLD ideas (hand-made), and the TAGGER ideas for this moment.
 For each tagger idea decide:
- - "gold": it states (or contains) the same chess claim as one or more gold ideas (same move/square/plan/point; wording and kind may differ). List all gold ids it covers.
+ - "gold": it correctly states (or contains) the same chess claim as one or more gold ideas (same move/square/plan/point, same side; wording and kind may differ). List all gold ids it covers.
  - "real": no gold idea matches, but he genuinely expresses this idea in these words (not invented or distorted).
  - "false": he does not say it, or it distorts what he says (wrong side, wrong move, wrong claim).
 Return JSON {"verdicts":[{"c":"C1","v":"gold","g":["G2","G5"]} | {"c":"C2","v":"real"} | {"c":"C3","v":"false","why":"..."}]}. One verdict per tagger idea."""
@@ -30,7 +30,7 @@ Return JSON {"verdicts":[{"c":"C1","v":"gold","g":["G2","G5"]} | {"c":"C2","v":"
 JUDGE_R = """You check recall of an automatic tagger of a chess teacher's commentary against a hand-made GOLD list.
 You get his words around one moment, the board, the GOLD ideas filed at this moment, and the TAGGER ideas from this and nearby moments.
 For each gold idea decide:
- - "found": some tagger idea states the same chess claim (same move/square/plan/point; it may be worded differently, be part of a longer tagger idea, or use another kind). Give the tagger id.
+ - "found": some tagger idea states the core of the same chess claim, correctly (same move/square/plan/point, same side; it may be worded differently, be part of a longer tagger idea, or use another kind). A tagger idea with the wrong side, wrong move, or only a loosely related point does NOT count. Give the tagger id.
  - "missed": no tagger idea states it, and he does say it in these words.
  - "unsupported": his words here do not express this gold idea at all (the gold itself looks wrong or misplaced). Say why briefly.
 Return JSON {"verdicts":[{"g":"G1","v":"found","c":"C4"} | {"g":"G2","v":"missed"} | {"g":"G3","v":"unsupported","why":"..."}]}. One verdict per gold idea."""
