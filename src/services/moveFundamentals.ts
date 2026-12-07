@@ -33,7 +33,7 @@ import { SPACE_RULE } from './reviewConcepts';
 import { findPinPressure } from './pinPressure';
 import { findGuardRemovals } from './guardRemoval';
 import { isPassedPawnAt } from './boardStructure';
-import { pawnHit } from './trappedPiece';
+import { pawnHit, strandedAt } from './trappedPiece';
 import { findPins } from './pinGeometry';
 import { openSentence } from '../utils/openSentence';
 import { seatPieceWords } from './pieceRef';
@@ -81,6 +81,9 @@ export type MoveFundamentalId =
   /** TAKE WITH THE PIECE, NOT THE PAWN (his "recapture on b5 with the knight,
    *  not the pawn"): the pawn could take too, and would double its pawns. */
   | 'recapture-structure'
+  /** SHUTS IN THEIR PIECE (his "f4 shuts in Black's e3 bishop"): a knight or
+   *  bishop of theirs deep in the mover's camp is left with no safe square. */
+  | 'shuts-in-theirs'
   /** A pawn move that frees a home-square bishop's diagonal (d3 opens c1; g3
    *  prepares the fianchetto). Its own idea, so "develop" taught on move 3 does
    *  not silence it on move 9 (hand walk 2026-09-24). */
@@ -143,6 +146,7 @@ export const FUNDAMENTAL_CLAIM_FAMILY: Record<MoveFundamentalId, string | null> 
   'readies-development': null,
   'covers-fork': null,
   'recapture-structure': null,
+  'shuts-in-theirs': null,
   'open-diagonal': null,
   tempo: null,
   'attack-defender': null,
@@ -244,6 +248,7 @@ export const MOVE_FUNDAMENTAL_TAG: Record<MoveFundamentalId, MisconceptionTagId 
   'readies-development': null,
   'covers-fork': null,
   'recapture-structure': null,
+  'shuts-in-theirs': null,
   outpost: 'misplaced-piece',
   // No tag names "ceded the centre" — `space-conceded` is the space axis, not
   // the centre one, and mapping here would file centre evidence under space.
@@ -1409,6 +1414,27 @@ export function computeMoveFundamentals(
     } catch { /* no read */ }
   }
 
+  // ── SHUTS IN THEIR PIECE (his "f4 shuts in Black's e3 bishop"): a knight
+  //    or bishop of theirs deep in the mover's camp had a safe square before
+  //    the move and has none after it (`strandedAt`, the one stranding read).
+  try {
+    for (const c of after.board().flat()) {
+      if (!c || c.color !== enemy || (c.type !== 'n' && c.type !== 'b') || c.square === mv.to) continue;
+      if (!strandedAt(after.fen(), c.square) || strandedAt(fenBefore, c.square)) continue;
+      const nm = PIECE_NAME[c.type] ?? 'piece';
+      out.push({
+        id: 'shuts-in-theirs',
+        weight: 50,
+        led: `shuts in their ${nm} on ${c.square}: every square it can go to now loses it`,
+        selfContained: `leaves their ${nm} on ${c.square} with no safe square`,
+        imperative: `take the last safe squares from their ${nm} on ${c.square}`,
+        pointer: `find the move that leaves their ${nm} on ${c.square} with no safe square`,
+        squares: [mv.to, c.square],
+      });
+      break;
+    }
+  } catch { /* no read */ }
+
   // ── THE SQUARE, WHILE IT IS FREE (Danya gold: "…Bf5 now, before Bd3 takes
   //    the square away"). A minor developing to a square it lands on safely
   //    now, where one developing move of theirs (a knight or bishop off its
@@ -1954,6 +1980,7 @@ const PRINCIPLE_REASON: Record<MoveFundamental['id'], string | null> = {
   'readies-development': 'make the square safe first, then develop to it',
   'covers-fork': 'find the squares where their knight forks, and cover them before it gets there',
   'recapture-structure': 'before taking back with a pawn, look at what it does to your pawns',
+  'shuts-in-theirs': 'a piece deep in your camp with no safe square is half lost: take its squares and hunt it',
 };
 
 
@@ -2037,6 +2064,7 @@ const REASON_NAMES_SIDES: Record<MoveFundamental['id'], boolean> = {
   'readies-development': true,
   'covers-fork': true,
   'recapture-structure': true,
+  'shuts-in-theirs': true,
 };
 
 /** The reason a rule gives is TRUE on this board. The tempo reason talks about
@@ -2128,6 +2156,7 @@ const REPEAT_TEACHES: Record<MoveFundamental['id'], boolean> = {
   'readies-development': false,
   'covers-fork': false,
   'recapture-structure': false,
+  'shuts-in-theirs': false,
 };
 
 /** Which positive fundamentals are opening PRINCIPLES a beginner is taught.
@@ -2157,6 +2186,7 @@ const IS_OPENING_PRINCIPLE: Record<MoveFundamental['id'], boolean> = {
   'readies-development': false,
   'covers-fork': false,
   'recapture-structure': false,
+  'shuts-in-theirs': false,
   // Kicking a piece with a pawn to gain time is taught as a rule of the
   // opening — his 9.f4 "chasing the knight away".
   tempo: true,
