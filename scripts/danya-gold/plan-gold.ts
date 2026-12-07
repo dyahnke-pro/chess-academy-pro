@@ -5,6 +5,8 @@
 export type PlanGoldEntry = ({ match: RegExp } | { all: RegExp[] } | { exclude: string } | { miss: string }) & { board?: string; via?: 'tensionKept' };
 
 export const PLAN_GOLD: Record<string, PlanGoldEntry> = {
+  // A recap graded on the board it summarises: the structure change after …f6.
+  '6si_sctYAS0:151': { board: 'r3kbnr/p5pp/1qn1pp2/4P3/2pP4/5N2/2P2PPP/RNBQ1RK1 w kq - 0 13', match: /f6 changes the plan/ },
   'lLkqjBOGgek:54': { match: /Nf1 and then Ng3, the route/ },
   'lLkqjBOGgek:86': { match: /Ng3 brings (your|their) knight on f1 back into play/ },
   'lLkqjBOGgek:90': { match: /Ng3 brings (your|their) knight on f1 back into play/ },
