@@ -1,0 +1,266 @@
+{
+ "seats": {
+  "1671V8LrEwk": "b",
+  "26ZXZEiudhA": "w",
+  "2Mys0GRUgM4": "w",
+  "475QvJRimkI": "w",
+  "6si_sctYAS0": "w"
+ },
+ "ideas": [
+  {
+   "v": "1671V8LrEwk",
+   "k": 40,
+   "ply": 30,
+   "expect": "queen (into play|off its home square)"
+  },
+  {
+   "v": "1671V8LrEwk",
+   "k": 50,
+   "exclude": "a recap of the game after \u2026b6 on a placeholder board (the move-16 board): Na5 and the queen it hits are on a board not on screen"
+  },
+  {
+   "v": "1671V8LrEwk",
+   "k": 56,
+   "exclude": "a recap on the placeholder move-16 board: the \u2026c6 / \u2026a6 choice is on a later board not recorded"
+  },
+  {
+   "v": "1671V8LrEwk",
+   "k": 57,
+   "exclude": "a recap on the placeholder move-16 board: \u2026Bf5 and the secured d5 are on a later board not recorded"
+  },
+  {
+   "v": "1671V8LrEwk",
+   "k": 68,
+   "exclude": "a recap on the placeholder move-16 board: \u2026h5 against Ng4 is on a later board not recorded"
+  },
+  {
+   "v": "26ZXZEiudhA",
+   "k": 3,
+   "ply": 10,
+   "expect": "attacker on your pawn on d4"
+  },
+  {
+   "v": "26ZXZEiudhA",
+   "k": 7,
+   "ply": 12,
+   "expect": "a6 keeps your bishop off b5"
+  },
+  {
+   "v": "26ZXZEiudhA",
+   "k": 22,
+   "ply": 21,
+   "expect": "clears c3 for your c-pawn"
+  },
+  {
+   "v": "26ZXZEiudhA",
+   "k": 32,
+   "ply": 27,
+   "expect": "Re1 lines up with their queen on e7"
+  },
+  {
+   "v": "26ZXZEiudhA",
+   "k": 42,
+   "ply": 35,
+   "expect": "(heading|heads).*e5"
+  },
+  {
+   "v": "26ZXZEiudhA",
+   "k": 47,
+   "ply": 37,
+   "expect": "clears d3 for your bishop"
+  },
+  {
+   "v": "26ZXZEiudhA",
+   "k": 48,
+   "ply": 39,
+   "expect": "Bd3 brings your bishop into the attack on their king"
+  },
+  {
+   "v": "26ZXZEiudhA",
+   "k": 52,
+   "ply": 41,
+   "expect": "hits their queen.*safe squares are left"
+  },
+  {
+   "v": "2Mys0GRUgM4",
+   "k": 13,
+   "ply": 11,
+   "expect": "safe from Ng4: your pawn on f3 covers g4"
+  },
+  {
+   "v": "2Mys0GRUgM4",
+   "k": 33,
+   "ply": 21,
+   "exclude": "contradicted by the engine: at depth 22 cxb5 is +1.33 and Nxb5 +0.76 (\u2026a6 kicks the knight); our lesson says the quiet cxb5 is better, which is the truth on the board"
+  },
+  {
+   "v": "2Mys0GRUgM4",
+   "k": 57,
+   "ply": 31,
+   "exclude": "a try two moves off the board: the gold board is after Qc7 (a blunder to \u2026Bg5+ by the engine), and \u2026Qb6 is the reply in the line Qxd7 from the board before it, never reached"
+  },
+  {
+   "v": "475QvJRimkI",
+   "k": 16,
+   "ply": 17,
+   "expect": "steps your queen out of the pin"
+  },
+  {
+   "v": "475QvJRimkI",
+   "k": 29,
+   "ply": 19,
+   "expect": "gxf3 was just as good.*guarded your pawn on e4"
+  },
+  {
+   "v": "475QvJRimkI",
+   "k": 36,
+   "ply": 21,
+   "expect": "b6 and hit your pawns on d4 and b2|from b6 it hits your pawns on d4 and b2"
+  },
+  {
+   "v": "475QvJRimkI",
+   "k": 44,
+   "ply": 21,
+   "expect": "Kh1 first takes the king off that diagonal"
+  },
+  {
+   "v": "475QvJRimkI",
+   "k": 50,
+   "ply": 24,
+   "expect": "guard to their pawn on f7"
+  },
+  {
+   "v": "475QvJRimkI",
+   "k": 54,
+   "ply": 25,
+   "expect": "guard to your pawn on e4.*free to go to c4"
+  },
+  {
+   "v": "475QvJRimkI",
+   "k": 78,
+   "ply": 34,
+   "exclude": "a try for White after \u2026f6: Qh3 is not among White's five best moves at depth 14 (Bc2, b4, a4, Rf2, Nxd6), so no read carries it"
+  },
+  {
+   "v": "6si_sctYAS0",
+   "k": 5,
+   "ply": 6,
+   "expect": "strikes at your pawn on d4"
+  },
+  {
+   "v": "6si_sctYAS0",
+   "k": 7,
+   "ply": 7,
+   "expect": "Nf3, which (brings your knight out|develops into the game)"
+  },
+  {
+   "v": "6si_sctYAS0",
+   "k": 32,
+   "ply": 14,
+   "exclude": "the purpose of a move two deep inside a try line (a4, then \u2026Bb7 so that \u2026a6 holds the a8 rook): neither move is on the board, and no read follows a hypothetical three moves out"
+  },
+  {
+   "v": "6si_sctYAS0",
+   "k": 34,
+   "ply": 16,
+   "expect": "guard to their pawn on b5"
+  },
+  {
+   "v": "6si_sctYAS0",
+   "k": 54,
+   "ply": 25,
+   "expect": "exf6.*(trades pawns|simplest)"
+  },
+  {
+   "v": "6si_sctYAS0",
+   "k": 61,
+   "ply": 27,
+   "expect": "Re1 keeps your queen on d1, where it guards your pawn on d4"
+  },
+  {
+   "v": "6si_sctYAS0",
+   "k": 89,
+   "history": [
+    "e4",
+    "e6",
+    "d4",
+    "d5",
+    "e5",
+    "c5",
+    "Nf3",
+    "cxd4"
+   ],
+   "san": "Bd3",
+   "expect": "Bd3.*best move"
+  },
+  {
+   "v": "6si_sctYAS0",
+   "k": 101,
+   "fenBefore": "r1bqk2r/pp3pp1/1bn1p1p1/3pP3/3p4/1N3N2/PPP2PPP/R1BQR1K1 w kq - 0 13",
+   "san": "h3",
+   "exclude": "no board fact carries it: \u2026Qh4 is not among Black's five best moves at depth 14 either before or after h3, or after a pass, so no read sees a sting to remove"
+  },
+  {
+   "v": "6si_sctYAS0",
+   "k": 106,
+   "history": [
+    "e4",
+    "e6",
+    "d4",
+    "d5",
+    "e5",
+    "c5",
+    "Nf3",
+    "Nc6",
+    "Bd3",
+    "cxd4",
+    "O-O",
+    "f6"
+   ],
+   "san": "Bb5",
+   "expect": "stops their pawn taking your pawn on e5"
+  },
+  {
+   "v": "6si_sctYAS0",
+   "k": 108,
+   "history": [
+    "e4",
+    "e6",
+    "d4",
+    "d5",
+    "e5",
+    "c5",
+    "Nf3",
+    "Nc6",
+    "Bd3",
+    "cxd4",
+    "O-O",
+    "f6",
+    "Bb5",
+    "fxe5"
+   ],
+   "san": "Nxe5",
+   "expect": "Qh5\\+.*Nxc6|Nxc6.*Qh5\\+"
+  },
+  {
+   "v": "6si_sctYAS0",
+   "k": 109,
+   "history": [
+    "e4",
+    "e6",
+    "d4",
+    "d5",
+    "e5",
+    "c5",
+    "Nf3",
+    "Nc6",
+    "Bd3",
+    "cxd4",
+    "O-O",
+    "f6"
+   ],
+   "san": "Bb5",
+   "expect": "stops their pawn taking your pawn on e5"
+  }
+ ]
+}

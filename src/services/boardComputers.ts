@@ -122,7 +122,7 @@ import { urgentStrike } from './urgentStrike';
 import { discoveredAttacks } from './discoveredAttack';
 import { answeringMove } from './answeringMove';
 import { ownThreat } from './ownThreat';
-import { discoveredAttackWords, answeringMoveWords, ownThreatWords, renderManeuver, renderStop, renderIqpRule, renderLostSquare, renderBreakNotReady, renderQueenGrab, renderTradeRunHabit, renderLineCompare, renderMoveOrder, renderPlanIdea, renderLineTactic, renderHitPin, renderTakeBackDrop } from './teachingSentence';
+import { discoveredAttackWords, answeringMoveWords, ownThreatWords, renderManeuver, renderStop, renderIqpRule, renderLostSquare, renderBreakNotReady, renderQueenGrab, renderTradeRunHabit, renderLineCompare, renderMoveOrder, renderPlanIdea, renderLineTactic, renderHitPin, renderTakeBackDrop, renderPurposeIdea } from './teachingSentence';
 import { misplacedQueen } from './misplacedQueen';
 import { theirWorstPiece } from './theirWorstPiece';
 import { kingInOpen } from './kingInOpen';
@@ -170,6 +170,7 @@ import { habitsOf, opponentHabits } from './thinkAloud';
 import { knownAttack } from './attackLibrary';
 import { planIdeas, planIdeaSquares } from './planIdeas';
 import { lineTactics, standingHitPins, takeBackDrops } from './lineTactics';
+import { purposeIdeas, purposeSquares, type PurposeIdea } from './purposeIdeas';
 import { readTiming, timingClause } from './moveTiming';
 import { detectBluff, bluffClause } from './bluffDetector';
 import { contrastMoves, contrastClause } from './moveContrast';
@@ -1271,6 +1272,13 @@ export interface BoardContexts {
    *  a captured bishop's colour, and on the board after: a stranded queen,
    *  the luft move, a king left in the middle. `line`: the moves after it. */
   squareReads: { words: MoveWords; line: readonly string[] | null; student: Color };
+  /** WHAT THE MOVE IS FOR (`purposeIdeas`): the room it clears for the next
+   *  move in a line, where the piece heads, the x-ray it lines up, the pin it
+   *  steps out of, the queen brought out, the pressure it adds, two threats at
+   *  once, the kick it is safe from, the guard it takes over, the king step
+   *  that came first. `lines`: what follows the move (SAN, the reply first);
+   *  `reads`: the engine's reads around it, or null. Both seats. */
+  purposeIdeas: { words: MoveWords; student: Color; lines: ReadonlyArray<readonly string[]>; reads: IntentReads | null };
   movePurpose: { words: MoveWords; reads: IntentReads; line: readonly string[] | null; costCp: number | null; ruleBoard: { fen: string; taught: ReadonlySet<string> } | null };
   onlyMoveRead: { words: MoveWords; fan: readonly AnalysisLine[] };
   principle: { fenBefore: string; san: string; student: Color; taught: ReadonlySet<string>; stemKey: number; namesPlayedMove: boolean };
@@ -1899,6 +1907,15 @@ function teacherWithIdeas(
 
 /** A count of pieces as a number word ("three times"). */
 const timesWord = (n: number): string => (n === 1 ? 'once' : n === 2 ? 'twice' : `${countWord(n)} times`);
+
+/** The idea each purpose states, in the ONE vocabulary, and its weight. */
+const PURPOSE_IDEA: Record<PurposeIdea['kind'], IdeaKind> = {
+  room: 'prepare', heads: 'route', lineUp: 'diagonal', unpin: 'unpin', queenOut: 'develop', pressure: 'pressure',
+  twoThreats: 'threat', kickSafe: 'prevent', handover: 'guard', kingOffLine: 'prevent', otherRecapture: 'choice', keepsGuard: 'guard',
+};
+const PURPOSE_WEIGHT: Record<PurposeIdea['kind'], number> = {
+  room: 58, heads: 54, lineUp: 52, unpin: 60, queenOut: 46, pressure: 56, twoThreats: 68, kickSafe: 50, handover: 54, kingOffLine: 58, otherRecapture: 46, keepsGuard: 52,
+};
 
 export const BOARD_COMPUTERS = {
   pinBreakOwn: {
@@ -7071,6 +7088,28 @@ export const BOARD_COMPUTERS = {
     phase: NOT_ENDING,
     surfaces: FACT_SET_SURFACES,
   },
+  purposeIdeas: {
+    // WHAT A MOVE IS FOR (transcript gold, move-purpose and threat-made,
+    // 2026-12-06): the jobs read off the board and the line after it.
+    read: ({ words: w, student, lines, reads }, fact) => safe(() => {
+      const ps = purposeIdeas({ fenBefore: w.fenBefore, san: w.san, lines, before: reads?.before ?? [], after: reads?.after ?? [], passAfter: reads?.passAfter ?? [] });
+      if (ps.length === 0) return null;
+      const mover = sideToMove(w.fenBefore);
+      const mine = mover === student;
+      const subject = w.moverIsStudent === true && !w.namesPlayedMove ? 'Your move' : w.san.replace(/[!?]+$/, '');
+      const m = new Chess(w.fenBefore).move(w.san);
+      return ps.flatMap((p: PurposeIdea) => {
+        const squares = purposeSquares(p);
+        const text = renderPurposeIdea(p, subject, mine, `${w.fenBefore}|${w.san}|${p.kind}`);
+        const f = moveIdeaFact(fact, w, { kind: 'point', idea: PURPOSE_IDEA[p.kind], weight: PURPOSE_WEIGHT[p.kind], text, squares, extraClaims: [`purpose:${p.kind}:${m.from}${m.to}`] });
+        return f ? [f] : [];
+      });
+    }),
+    computer: 'purposeIdeas',
+    kind: 'point',
+    phase: ANY,
+    surfaces: FACT_SET_SURFACES,
+  },
   movePurpose: {
     // WHAT THE MOVE PREPARES, PROVEN, WITH THE RULE BEHIND IT
     // (WO-STORY-MATRIX-01 P1-9c): the follow-up the move made possible, read
@@ -7091,7 +7130,19 @@ export const BOARD_COMPUTERS = {
         try { const c = new Chess(w.fenBefore); c.move(w.san); for (const s of line) { const m = c.move(s); lineAfter.push(`${m.from}${m.to}${m.promotion ?? ''}`); } } catch { /* the playable prefix */ }
       }
       const intent = moveIntent(w.fenBefore, w.san, lineAfter.length ? { ...reads, lineAfter } : reads, seat);
-      if (!intent?.prepares) return null;
+      // WHAT IT STOPS is a purpose too (transcript gold 2026-12-06: Bb5 "is
+      // prophylaxis against …fxe5"): a stopped capture, check or mate, read
+      // off the pass reads, is said when nothing is prepared.
+      const stops = !intent?.prepares && !!intent?.prevents && /[x+#]/.test(intent.prevents.san);
+      if (!intent || (!intent.prepares && !stops)) return null;
+      if (stops && intent.prevents) {
+        const pv = intent.prevents;
+        const kind = w.moverIsStudent ? 'point' : 'opponent-intent';
+        const f = fact({ key: `stop:${pv.uci}`, claims: [`purpose:prevents:${pv.uci}`], text: closeSentence(intent.text), squares: intent.squares, stakes: costStakes(pv.threatCp),
+          proof: squaresProof(intent.text, intent.squares) ?? NO_PROOF.description, seat, namesStudentMove: false, thread: LOCAL_THREAD, fen: w.fenBefore });
+        return placedAs(f, kind, costStakes(pv.threatCp));
+      }
+      if (!intent.prepares) return null;
       const studentColor: 'white' | 'black' = (mover === 'w') === w.moverIsStudent ? 'white' : 'black';
       const rule = ruleBoard ? safe(() => intentRule(intent, ruleBoard.fen, studentColor, ruleBoard.taught)) : null;
       const text = rule ? `${intent.text.replace(/\.$/, '')} — ${rule.text}.` : intent.text;

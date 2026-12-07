@@ -33,6 +33,7 @@ import type { MistakeCauseKind } from './mistakeCause';
 import type { MisconceptionTagId } from '../data/misconceptionTags';
 import type { PlanIdea } from './planIdeas';
 import type { LineTactic, Strike, StrikeUnit, HitPin, DropRead } from './lineTactics';
+import type { PurposeIdea } from './purposeIdeas';
 
 /** The board a fact is about, relative to the board on screen. */
 export type FactRelation = 'now' | 'past' | 'line' | 'try';
@@ -944,6 +945,25 @@ export function renderPlanTarget(p: { mine: boolean; piece: string; thing: strin
   return `${head} In ${countOf(p.horizon)} moves ${atk}, and ${guard}.`;
 }
 
+/** Several targets named by piece, their squares lit on the board — but
+ *  when two would read the same ("your pawn and your pawn", 475Q 11.Bg5 …Qb6
+ *  against d4 and b2), one owner and kind is said once with every square:
+ *  "your pawns on d4 and b2". A name that is unique keeps its square off. */
+function hitList(hits: readonly string[]): string {
+  if (hits.length < 2) return andList([...hits]);
+  const bare = hits.map((h) => h.replace(/ on [a-h][1-8]$/, ''));
+  if (new Set(bare).size === bare.length) return andList(bare);
+  const same = bare.every((b) => b === bare[0]);
+  const sqOf = (h: string): string => (h.match(/ on ([a-h][1-8])$/) ?? ['', ''])[1];
+  if (same && hits.every((h) => sqOf(h))) {
+    const [owner, ...kind] = bare[0].split(' ');
+    const plural = kind.join(' ').replace(/^(.*?)$/, (k) => (/s$/.test(k) ? k : `${k}s`));
+    return `${owner} ${plural} on ${andList(hits.map(sqOf))}`;
+  }
+  // Mixed: a name said twice keeps its square, a unique one drops it.
+  return andList(hits.map((h, k) => (bare.filter((b) => b === bare[k]).length > 1 ? h : bare[k])));
+}
+
 /** The counterplay — said alive or dead, its stopper named as its side's move. */
 export function renderCounterplay(c: {
   mine: boolean; alive: boolean; piece: string; from: string; to: string; hits: readonly string[];
@@ -954,7 +974,7 @@ export function renderCounterplay(c: {
   // Two targets or more are named by piece: "from d8 it hits your queen on c8
   // and your rook on h1" read three squares in one sentence (humanSquares
   // gate, 2026-11-21). The board lights each target's square.
-  const hit = andList(c.hits.length > 1 ? c.hits.map((h) => h.replace(/ on [a-h][1-8]$/, '')) : [...c.hits]);
+  const hit = hitList(c.hits);
   let head: string;
   if (c.brk && !c.brk.takes) head = rotateStem([`${owner} one resource is the pawn break ${c.brk.named}, hitting ${hit}.`, `${owner} counterplay is the push ${c.brk.named}, against ${hit}.`], c.stem);
   else if (c.brk) {
@@ -3261,4 +3281,58 @@ export function renderOpeningRoads(d: { kind: 'families'; names: readonly [strin
 /** A pawn pushed onto a file the other side's heavy piece holds, where no pawn can ever guard it. */
 export function renderFileTarget(d: { mine: boolean; pawn: string; heavy: string; heavyPiece: string }, subject: string): string {
   return `${subject} makes a new weakness: no pawn can ever guard ${sqOwner(d.mine)} pawn on ${d.pawn}, and ${sqOwner(!d.mine)} ${SQ_PIECE[d.heavyPiece] ?? 'piece'} on ${d.heavy} already bears on it down the ${d.pawn[0]}-file.`;
+}
+
+/** WHAT A MOVE IS FOR (`purposeIdeas`, transcript gold move-purpose /
+ *  threat-made). `subject` is how the move is said ("Ne2", "Your move");
+ *  `mine` whether the mover is the student. One idea a sentence. */
+export function renderPurposeIdea(x: PurposeIdea, subject: string, mine: boolean, key: string): string {
+  const own = mine ? 'your' : 'their';
+  const other = mine ? 'their' : 'your';
+  const P = (t: string): string => PIECE_NAMES[t as keyof typeof PIECE_NAMES] ?? 'piece';
+  const Sub = openSentence(subject);
+  switch (x.kind) {
+    case 'room': {
+      const piece = x.follow.piece === 'p' ? `${x.follow.to[0]}-pawn` : P(x.follow.piece);
+      const when = x.next ? `${x.follow.san} comes next` : `${x.follow.san} can follow`;
+      const point = x.point.kind === 'guards'
+        ? `on ${x.follow.to} it guards ${own} ${P(x.point.piece)} on ${x.point.square}`
+        : `from ${x.follow.to} it bears down on ${x.point.square}, beside ${other} king`;
+      return rotateStem([
+        `${Sub} clears ${x.vacated} for ${own} ${piece}: ${when}, and ${point}.`,
+        `${Sub} clears ${x.vacated} for ${own} ${piece}. ${openSentence(when)}, and ${point}.`,
+      ], stemKeyOf(key));
+    }
+    case 'heads':
+      return rotateStem([
+        `${Sub} heads for ${x.to}: from there ${own} ${P(x.piece)} bears down on ${x.square}, beside ${other} king.`,
+        `${Sub} is on its way to ${x.to}, where ${own} ${P(x.piece)} eyes ${x.square} next to ${other} king.`,
+      ], stemKeyOf(key));
+    case 'lineUp': {
+      // The pieces between are lit on the board; the sentence names them by
+      // what they are, so it reads one square, not a list (human voice).
+      const mid = andList(x.between.map((b) => `${b.mine ? own : other} ${P(b.piece)}`));
+      return `${Sub} lines up with ${other} ${P(x.target.piece)} on ${x.target.square}: only ${mid} ${x.between.length === 1 ? 'stands' : 'stand'} between.`;
+    }
+    case 'unpin':
+      return `${Sub} steps ${own} ${P(x.piece)} out of the pin: ${other} ${P(x.pinner.piece)} on ${x.pinner.square} no longer pins ${own} ${P(x.pinned.piece)} on ${x.pinned.square} to it, so the ${P(x.pinned.piece)} is free to move.`;
+    case 'queenOut':
+      return `${Sub} brings ${own} queen off its home square and into play.`;
+    case 'pressure':
+      return `${Sub} adds ${x.attackers === 2 ? 'a second' : x.attackers === 3 ? 'a third' : 'another'} attacker on ${other} ${P(x.target.piece)} on ${x.target.square}. Now it is hit as often as it is guarded, so no guard can leave it.`;
+    case 'twoThreats':
+      return `${Sub} makes two threats at once: ${x.threats[0]} and ${x.threats[1]}. One move cannot meet both.`;
+    case 'kickSafe': {
+      const k = x.kicks[0];
+      return `On ${x.square} ${own} ${P(x.piece)} is safe from ${k.san}: ${own} pawn on ${k.cover} covers ${k.to}.`;
+    }
+    case 'handover':
+      return `${Sub} adds a guard to ${own} ${P(x.target.piece)} on ${x.target.square}, which ${other} ${P(x.by.piece)} attacks. So ${own} ${P(x.leaver.piece)} is free to go to ${x.leaver.to}.`;
+    case 'otherRecapture':
+      return `${x.alt} was just as good, and it would also have guarded ${own} ${P(x.guards.piece)} on ${x.guards.square}, which ${other} ${P(x.by.piece)} on ${x.by.square} attacks.`;
+    case 'keepsGuard':
+      return `${Sub} keeps ${own} ${P(x.guard.piece)} on ${x.guard.square}, where it guards ${own} ${P(x.target.piece)} on ${x.target.square} against ${other} ${andList(x.attackers.map((a) => P(a.piece)))}.`;
+    case 'kingOffLine':
+      return `After ${x.reply}, ${own} ${P(x.pinned.piece)} on ${x.pinned.square} is pinned to ${own} king on ${x.king}. ${x.kingMove} first takes the king off that ${x.line}.`;
+  }
 }

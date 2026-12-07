@@ -81,15 +81,20 @@ export function queenNet(fenBefore: string, san: string): QueenNet | null {
     if (mv.captured === 'q') continue;
     const beforeSafe = queenSafeSquares(fenBefore, cell.square);
     const afterSafe = queenSafeSquares(fenAfter, cell.square);
-    if (!beforeSafe || !afterSafe || afterSafe.length > 1) continue;
+    // One safe square left, or two when the move hits it (transcript gold
+    // 2026-12-06, 21.Ng4 against …Qh6: "the queen is nearly trapped").
+    if (!beforeSafe || !afterSafe || afterSafe.length > 2) continue;
     // The squares the moved piece now covers, which were safe before.
     const covered = new Set<Square>();
     for (const s of beforeSafe) if (!afterSafe.includes(s) && c.attackers(s, mv.color).includes(mv.to)) covered.add(s);
     const taken = [...covered];
-    if (taken.length === 0) continue;
     const hits = c.attackers(cell.square, mv.color).includes(mv.to);
+    // A move that hits the queen counts its squares whether or not it took
+    // one of them; a raid net needs a square taken.
+    if (taken.length === 0 && !hits) continue;
     const raid = inHalfOf(cell.square, mv.color);
-    if (!(raid || (hits && afterSafe.length === 0))) continue;
+    if (afterSafe.length === 2 && !hits) continue;
+    if (!((raid && afterSafe.length <= 1) || (hits && afterSafe.length <= 2))) continue;
     return { queen: cell.square, queenColor: them, taken, left: afterSafe, hits, piece: mv.piece, to: mv.to, key: `queen-net:${cell.square}:${afterSafe.join('')}` };
   }
   return null;
@@ -105,13 +110,14 @@ export function queenNetLine(n: QueenNet, moverIsStudent: boolean, fenAfter: str
   const taken = n.taken.length === 1 ? n.taken[0] : `${n.taken.slice(0, -1).join(', ')} and ${n.taken[n.taken.length - 1]}`;
   const left = n.left.length === 0
     ? 'It has no safe square left.'
-    : `Its only safe square left is ${n.left[0]}.`;
+    : n.left.length === 1 ? `Its only safe square left is ${n.left[0]}.`
+      : `Only two safe squares are left: ${n.left[0]} and ${n.left[1]}.`;
   // Each piece by what it is (`pieceRef`): the squares that matter are the
   // ones taken and the one left; the pieces' own squares are lit, not read.
   const mover = seatPieceWords(fenAfter, n.to, own, `${own} ${piece} on ${n.to}`);
   const queen = seatPieceWords(fenAfter, n.queen, queenOwn, `${queenOwn} queen on ${n.queen}`);
   const lead = n.hits
-    ? `${cap(mover)} hits ${queen} and covers ${taken}.`
+    ? (n.taken.length ? `${cap(mover)} hits ${queen} and covers ${taken}.` : `${cap(mover)} hits ${queen}.`)
     : `${cap(queen)} is running short of squares: ${mover} covers ${taken}.`;
   const habit = moverIsStudent
     ? ['List the queen\'s escapes.', 'Count the queen\'s squares.']

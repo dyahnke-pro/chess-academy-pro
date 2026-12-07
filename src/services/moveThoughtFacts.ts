@@ -559,6 +559,14 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
 
   // THE PIECE'S TRIP down the line that follows (not the deep fact's walk).
   push(readBoardAll('moveRoute', { words, line: i.line, skipFrom: deepAt?.from ?? null }), 'pieceRoute');
+  // WHAT THE MOVE IS FOR (`purposeIdeas`): the room it clears, where the
+  // piece heads, the x-ray, the pin it steps out of, the pressure it adds, two
+  // threats at once, the kick it is safe from, the guard it takes over, the
+  // king step that came first — read off the board and the lines after it.
+  {
+    const studentSeat: 'w' | 'b' = mine ? sideOf(i.fenBefore) : sideOf(fenAfter);
+    push(readBoardAll('purposeIdeas', { words, student: studentSeat, lines: follow, reads: i.reads }), 'moveGains');
+  }
 
   // NOT YET — FIRST THIS (his "I didn't take on h4 right away; Be5 first"):
   // the one in-between detector, said about the move just played. Both seats.
@@ -1588,7 +1596,7 @@ export function studentMoveFacts(i: Omit<MoveThoughtInput, 'phrases'>): ThoughtF
  *  worth it because …") — Learn's own line. A lesson only: Review says the
  *  move's purpose through its own intent read. Null without the pass reads,
  *  which are the proof. */
-function purposeFact(i: Omit<MoveThoughtInput, 'phrases'>, voice: LessonVoice): ThoughtFact | null {
+export function purposeFact(i: Omit<MoveThoughtInput, 'phrases'>, voice: LessonVoice): ThoughtFact | null {
   if (!i.reads || i.moverIsStudent === undefined) return null;
   // The rule is said on the board where the prepared move would be played:
   // after the reply in the line, with the rules the lesson has taught there.
