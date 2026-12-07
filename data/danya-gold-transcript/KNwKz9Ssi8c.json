@@ -770,7 +770,6 @@
         "tryLines"
       ],
       "ourLineSaid": false,
-      "screenFen": "r1b1kb1r/pp3ppp/2n1pn2/2pq4/3P4/N1P2N2/PP3PPP/R1BQKB1R w KQkq - 2 7",
       "tOld": 1550,
       "tSource": "ledger",
       "fenWas": "r1b1kb1r/pp3ppp/n3pn2/1N1q4/3p4/2P2N2/PP3PPP/R1BQKB1R w KQkq - 2 8",
@@ -788,7 +787,6 @@
       "register": "review",
       "computedBy": [],
       "ourLineSaid": false,
-      "screenFen": "r1b1kb1r/pp3ppp/2n1pn2/2pq4/3P4/N1P2N2/PP3PPP/R1BQKB1R w KQkq - 2 7",
       "checkerFlag": "Engine: only a slight edge, about +0.2 to +0.4",
       "engineTrueBy": [
         "tryLines"
@@ -809,7 +807,6 @@
       "register": "review",
       "computedBy": [],
       "ourLineSaid": false,
-      "screenFen": "r1b1kb1r/pp3ppp/2n1pn2/2pq4/3P4/N1P2N2/PP3PPP/R1BQKB1R w KQkq - 2 7",
       "tOld": 1555,
       "tSource": "ledger",
       "screenCheck": "match"
@@ -961,7 +958,6 @@
         "tryLines"
       ],
       "ourLineSaid": false,
-      "screenFen": "r1b1kb1r/pp3ppp/2n1pn2/2pq4/3P4/N1P2N2/PP3PPP/R1BQKB1R w KQkq - 2 7",
       "tOld": 1585,
       "tSource": "ledger",
       "screenCheck": "before named move"
@@ -1066,7 +1062,6 @@
       "computedBy": [],
       "ourLineSaid": false,
       "boardMissing": "Board after ...Bd6 Qxd4 Qxd4 Nfxd4 Be5 not in bank",
-      "screenFen": "r1b1kb1r/pp3ppp/2n1pn2/2pq4/3P4/N1P2N2/PP3PPP/R1BQKB1R w KQkq - 2 7",
       "derivedFen": "rnb1k2r/pp3ppp/4pn2/1N2b3/3N4/2P5/PP3PPP/R1B1KB1R w KQkq - 1 10",
       "tOld": 1610,
       "tSource": "ledger",
@@ -1275,7 +1270,6 @@
         "emptyCheckAt"
       ],
       "ourLineSaid": false,
-      "screenFen": "rnb1k1nr/pp2ppbp/6p1/1B6/4q3/N1P1pN2/PP3PPP/R2QK2R b KQkq - 1 9",
       "tOld": 1754.5,
       "tSource": "ledger",
       "screenCheck": "match"
@@ -1296,7 +1290,6 @@
         "evalWords"
       ],
       "ourLineSaid": false,
-      "screenFen": "rnbQ1knr/pp2ppbp/6p1/1B6/4q3/N1P1pN2/PP3PPP/R3K2R b KQ - 3 10",
       "tOld": 1756.5,
       "tSource": "ledger",
       "screenCheck": "match"
@@ -1369,7 +1362,6 @@
         "buildDeliberation"
       ],
       "ourLineSaid": true,
-      "screenFen": "rnb3nr/pp2pkbp/6p1/6N1/4q3/N1P1p3/PP3PPP/R2QK2R b KQ - 1 12",
       "tOld": 1767.5,
       "tSource": "ledger",
       "screenCheck": "match"
@@ -1516,7 +1508,6 @@
       "computedBy": [],
       "ourLineSaid": false,
       "boardMissing": "His game board after Be3 (Nf6 line) not in bank",
-      "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8",
       "derivedFen": "rnb1k2r/pp3ppp/3bpn2/1N6/2Bpq3/2P1BN2/PP3PPP/R2QK2R b KQkq - 5 9",
       "tOld": 1805,
       "tSource": "ledger",
@@ -1537,7 +1528,6 @@
       ],
       "ourLineSaid": false,
       "recap": true,
-      "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8",
       "tOld": 1808,
       "tSource": "ledger",
       "fenWas": "rnb1k2r/pp3ppp/3bpn2/1N1q4/3p4/2P2N2/PP3PPP/R1BQKB1R w KQkq - 2 8",
@@ -1556,7 +1546,6 @@
       "computedBy": [],
       "ourLineSaid": false,
       "boardMissing": "His game position after move ~10 not in bank",
-      "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8",
       "tOld": 1812,
       "tSource": "ledger",
       "fenSource": "screen",
@@ -1574,7 +1563,6 @@
       "computedBy": [],
       "ourLineSaid": false,
       "boardMissing": "His game position after move ~10 not in bank",
-      "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8",
       "tOld": 1818,
       "tSource": "ledger",
       "fenSource": "screen",
@@ -1632,7 +1620,6 @@
       "computedBy": [],
       "ourLineSaid": false,
       "boardMissing": "His game position after move ~10 not in bank",
-      "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8",
       "tOld": 1840,
       "tSource": "ledger",
       "screenCheck": "screen not in bank"
@@ -1649,7 +1636,6 @@
       "computedBy": [],
       "ourLineSaid": false,
       "boardMissing": "His game position after move ~10 not in bank",
-      "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8",
       "tOld": 1845,
       "tSource": "ledger",
       "screenCheck": "screen not in bank"
@@ -1703,7 +1689,6 @@
       "computedBy": [],
       "ourLineSaid": false,
       "boardMissing": "His game position after move ~10 not in bank",
-      "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8",
       "tOld": 1858,
       "tSource": "ledger",
       "screenCheck": "screen not in bank"
@@ -1720,7 +1705,6 @@
       "computedBy": [],
       "ourLineSaid": false,
       "boardMissing": "His game position after move ~10 not in bank",
-      "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8",
       "tOld": 1865,
       "tSource": "ledger",
       "screenCheck": "screen not in bank"
@@ -1737,7 +1721,6 @@
       "computedBy": [],
       "ourLineSaid": false,
       "boardMissing": "His game position after move ~10 not in bank",
-      "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8",
       "tOld": 1872,
       "tSource": "ledger",
       "screenCheck": "screen not in bank"
@@ -1818,7 +1801,6 @@
       "computedBy": [],
       "ourLineSaid": false,
       "boardMissing": "His game position after move ~10 not in bank",
-      "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8",
       "tOld": 1890,
       "tSource": "ledger",
       "screenCheck": "screen not in bank"
@@ -1861,7 +1843,6 @@
       "computedBy": [],
       "ourLineSaid": false,
       "boardMissing": "His game position after move ~10 not in bank",
-      "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8",
       "tOld": 1905,
       "tSource": "ledger",
       "screenCheck": "screen not in bank"
@@ -1878,7 +1859,6 @@
       "computedBy": [],
       "ourLineSaid": false,
       "boardMissing": "His game position after move ~10 not in bank",
-      "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8",
       "tOld": 1908,
       "tSource": "ledger",
       "screenCheck": "screen not in bank"
@@ -2034,7 +2014,6 @@
       "computedBy": [],
       "ourLineSaid": false,
       "boardMissing": "His game position after move ~10 not in bank",
-      "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8",
       "tOld": 1945,
       "tSource": "ledger",
       "screenCheck": "screen not in bank"
@@ -2111,7 +2090,6 @@
       "computedBy": [],
       "ourLineSaid": false,
       "boardMissing": "His game position after move ~10 not in bank",
-      "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8",
       "tOld": 1965,
       "tSource": "ledger",
       "screenCheck": "screen not in bank"
@@ -2128,7 +2106,6 @@
       "computedBy": [],
       "ourLineSaid": false,
       "boardMissing": "His game position after move ~10 not in bank",
-      "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8",
       "tOld": 1970,
       "tSource": "ledger",
       "screenCheck": "screen not in bank"
@@ -2145,7 +2122,6 @@
       "computedBy": [],
       "ourLineSaid": false,
       "boardMissing": "His game position after move ~10 not in bank",
-      "screenFen": "rnb1kbnr/pp2pppp/8/2pq4/3P4/2P5/PP3PPP/RNBQKBNR b KQkq - 0 4",
       "tOld": 2100.5,
       "tSource": "ledger",
       "fenSource": "screen",
@@ -2341,7 +2317,6 @@
       ],
       "pathFrom": "start",
       "boardMissing": "game board past tracking loss (recovered chess.com game)",
-      "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
       "tOld": 8.4,
       "tSource": "ledger",
       "fenSource": "screen",
@@ -2487,7 +2462,6 @@
       ],
       "pathFrom": "start",
       "boardMissing": "game board past tracking loss (recovered chess.com game)",
-      "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
       "tOld": 58.8,
       "tSource": "ledger",
       "fenSource": "screen",
@@ -3434,7 +3408,6 @@
       "recap": false,
       "checkerFlag": null,
       "boardMissing": "general / no single board",
-      "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
       "tOld": 444.0,
       "tSource": "ledger",
       "surface": "theory"
@@ -3896,7 +3869,6 @@
       "recap": false,
       "checkerFlag": null,
       "boardMissing": "general / no single board",
-      "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
       "tOld": 626.5,
       "tSource": "ledger",
       "surface": "theory"
@@ -4705,7 +4677,6 @@
       "recap": false,
       "checkerFlag": null,
       "boardMissing": "general / no single board",
-      "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
       "tOld": 899.6,
       "tSource": "ledger",
       "surface": "theory"
@@ -4905,7 +4876,6 @@
       ],
       "pathFrom": "start",
       "boardMissing": "game board past tracking loss (recovered chess.com game)",
-      "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
       "tOld": 975.8,
       "tSource": "ledger",
       "fenSource": "screen",
@@ -4957,7 +4927,6 @@
       ],
       "pathFrom": "start",
       "boardMissing": "game board past tracking loss (recovered chess.com game)",
-      "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
       "tOld": 983.3,
       "tSource": "ledger",
       "fenSource": "screen",
@@ -4980,7 +4949,6 @@
       "recap": false,
       "checkerFlag": null,
       "boardMissing": "general / no single board",
-      "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
       "tOld": 997.2,
       "tSource": "ledger",
       "surface": "theory"
@@ -5054,7 +5022,6 @@
       "recap": false,
       "checkerFlag": null,
       "boardMissing": "general / no single board",
-      "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
       "tOld": 1016.9,
       "tSource": "ledger",
       "surface": "theory"
@@ -5075,7 +5042,6 @@
       "recap": false,
       "checkerFlag": null,
       "boardMissing": "general / no single board",
-      "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
       "tOld": 1060.1,
       "tSource": "ledger",
       "surface": "theory"
@@ -5457,7 +5423,6 @@
       ],
       "pathFrom": "start",
       "boardMissing": "game board past tracking loss (recovered chess.com game)",
-      "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
       "tOld": 1168.9,
       "tSource": "ledger",
       "fenSource": "screen",
@@ -5517,7 +5482,6 @@
       ],
       "pathFrom": "start",
       "boardMissing": "game board past tracking loss (recovered chess.com game)",
-      "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
       "tOld": 1193.8,
       "tSource": "ledger",
       "fenSource": "screen",
@@ -5581,7 +5545,6 @@
       ],
       "pathFrom": "start",
       "boardMissing": "game board past tracking loss (recovered chess.com game)",
-      "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
       "tOld": 1199.6,
       "tSource": "ledger",
       "fenSource": "screen",

@@ -1856,7 +1856,6 @@
       "recap": false,
       "checkerFlag": null,
       "boardMissing": "general / no single board",
-      "screenFen": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
       "tOld": 1108,
       "tSource": "ledger",
       "surface": "theory"
@@ -1877,7 +1876,6 @@
       "recap": false,
       "checkerFlag": null,
       "boardMissing": "general / no single board",
-      "screenFen": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
       "tOld": 1108,
       "tSource": "ledger",
       "surface": "theory"
@@ -1993,7 +1991,6 @@
       "tEstimated": true,
       "boardMissing": "he discusses an earlier game position after tracking moved on; rebuilt from the game moves",
       "derivedFen": "r2q1rk1/p2b1pbp/2np1np1/1N2p3/2P1P3/4BP2/PP1Q2PP/2KR1BNR b - - 0 11",
-      "screenFen": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
       "tOld": 1155.8,
       "tSource": "ledger",
       "fenSource": "screen",
@@ -2015,7 +2012,6 @@
       "tEstimated": true,
       "boardMissing": "he discusses an earlier game position after tracking moved on; rebuilt from the game moves",
       "derivedFen": "r2q1rk1/3b1pbp/2nQ1np1/pN2p1B1/2P1P3/P4P2/1P4PP/2KR1BNR b - - 2 14",
-      "screenFen": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
       "checkerFlag": "Engine at the Bg5 position: ...Be6 loses (about +4.5); ...Nxe4 holds (about +0.3)",
       "tOld": 1163.1,
       "tSource": "ledger",

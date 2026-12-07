@@ -1596,7 +1596,6 @@
       "recap": false,
       "checkerFlag": null,
       "boardMissing": "general / no single board",
-      "screenFen": "r1bq1rk1/pppp1ppp/2n5/8/2B5/P1P5/3N1PPP/R2Q1RK1 w - - 1 13",
       "tOld": 288,
       "tSource": "ledger"
     },

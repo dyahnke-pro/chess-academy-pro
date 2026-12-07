@@ -2867,7 +2867,6 @@
       "recap": false,
       "checkerFlag": null,
       "boardMissing": "general / no single board",
-      "screenFen": "r1b2k1r/pp2q1p1/2p2bB1/3p2p1/2n5/2PQB3/PP3PPP/RN2K2R w KQ - 0 17",
       "tOld": 1900,
       "tSource": "ledger"
     },
@@ -2887,7 +2886,6 @@
       "recap": false,
       "checkerFlag": null,
       "boardMissing": "general / no single board",
-      "screenFen": "r1b2k1r/pp2q1p1/2p2bB1/3p2p1/2n5/2PQB3/PP3PPP/RN2K2R w KQ - 0 17",
       "tOld": 1900,
       "tSource": "ledger"
     },
@@ -2907,7 +2905,6 @@
       "recap": false,
       "checkerFlag": null,
       "boardMissing": "general / no single board",
-      "screenFen": "r1b2k1r/pp2q1p1/2p2bB1/3p2p1/2n5/2PQB3/PP3PPP/RN2K2R w KQ - 0 17",
       "tOld": 1900,
       "tSource": "ledger"
     },

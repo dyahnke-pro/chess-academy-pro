@@ -7,8 +7,9 @@ Writes analysis-boards.json: per idea the matched FEN, its score, the base FEN a
 line (SAN) from the base, the orientation."""
 import sys, os, json, glob, bisect, importlib.util, chess
 here = os.path.dirname(os.path.abspath(__file__))
-spec = importlib.util.spec_from_file_location('fb', os.path.join(here, 'frame-board.py'))
-fb = importlib.util.module_from_spec(spec); spec.loader.exec_module(fb)
+spec = importlib.util.spec_from_file_location('pr', os.path.join(here, 'piece-reader.py'))
+pr = importlib.util.module_from_spec(spec); spec.loader.exec_module(pr)
+T = pr.load(os.environ.get('TEMPLATES', 'piece-templates.npz'))
 gold_dir, bank_dir, frame_dir, screen_json, out = sys.argv[1:6]
 MAX_DEPTH, BEAM, BASES, WINDOW = int(os.environ.get('DEPTH', 8)), int(os.environ.get('BEAM', 60)), 12, 240
 ONLY = set(os.environ.get('ONLY', '').split(',')) - {''}
@@ -21,7 +22,7 @@ def grid_of(b, flip):
         for c in range(8):
             f, rk = (7 - c, r) if flip else (c, 7 - r)
             p = b.piece_at(chess.square(f, rk))
-            row.append('.' if p is None else 'W' if p.color else 'B')
+            row.append(p.symbol() if p else '.')
         g.append(row)
     return g
 
@@ -37,13 +38,13 @@ for f in sorted(glob.glob(os.path.join(gold_dir, '*.json'))):
     done = {}
     for n, i in enumerate(d['ideas']):
         r = S.get('%s#%d' % (v, n))
-        if not r or i.get('dropped') or r['pieces'] < 4 or r['top'] >= 62:
+        if not r or i.get('dropped') or r['pieces'] < 4 or (r['top'] >= 62 and not ONLY):
             continue
         if ONLY and '%s#%d' % (v, n) not in ONLY:
             continue
         key = (v, r['t'])
         if key not in done:
-            grid = fb.read_squares(os.path.join(frame_dir, '%s_%s.jpg' % (v, r['t'])))
+            grid = pr.read_pieces(os.path.join(frame_dir, '%s_%s.jpg' % (v, r['t'])), T)
             # the moves he says around this moment (his words and the idea): a line he
             # walks is made of moves he names, so they lead the beam
             said = ' '.join((m.get('said') or '') for m in mv if abs(m['t'] - r['t']) <= 40) + ' ' + i['idea']
