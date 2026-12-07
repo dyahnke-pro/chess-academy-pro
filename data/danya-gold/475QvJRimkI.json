@@ -1,0 +1,213 @@
+{
+ "_note": "Hand labels, Caro-Kann Fantasy speedrun 475QvJRimkI, against the bench dump's own facts (board + his note read together). Second pass done 2026-12-06.",
+ "notes": {
+  "vc-475QvJRimkI-2": {
+   "by": [],
+   "unsaid": [
+    "it's a Caro-Kann"
+   ]
+  },
+  "vc-475QvJRimkI-3": {
+   "by": [],
+   "unsaid": [
+    "this is the Fantasy Variation"
+   ]
+  },
+  "vc-475QvJRimkI-5": {
+   "by": [],
+   "unsaid": []
+  },
+  "vc-475QvJRimkI-6": {
+   "by": [],
+   "unsaid": []
+  },
+  "vc-475QvJRimkI-8": {
+   "by": [
+    "openingTheoryFacts"
+   ],
+   "unsaid": [
+    "dxe5 runs into the queen trade on d1"
+   ]
+  },
+  "vc-475QvJRimkI-9": {
+   "by": [
+    "openingTheoryFacts",
+    "depthClauses"
+   ],
+   "unsaid": []
+  },
+  "vc-475QvJRimkI-10": {
+   "by": [
+    "openingTheoryFacts"
+   ],
+   "unsaid": [
+    "the main reply is Bc4, threatening Bxf7"
+   ]
+  },
+  "vc-475QvJRimkI-11": {
+   "by": [
+    "buildReviewMoveTeachingFact"
+   ],
+   "unsaid": [
+    "Bxf3 Qxf3 exd4 and you hunt for compensation: stick to what you know"
+   ]
+  },
+  "vc-475QvJRimkI-12": {
+   "by": [],
+   "unsaid": []
+  },
+  "vc-475QvJRimkI-13": {
+   "by": [
+    "computeMoveFundamentals",
+    "buildReviewMoveTeachingFact"
+   ],
+   "unsaid": []
+  },
+  "vc-475QvJRimkI-14": {
+   "by": [],
+   "unsaid": [
+    "if d5, \u2026Bxf3 and they win back e5"
+   ]
+  },
+  "vc-475QvJRimkI-15": {
+   "by": [
+    "computeMoveFundamentals"
+   ],
+   "unsaid": [
+    "they keep threatening \u2026exd4"
+   ]
+  },
+  "vc-475QvJRimkI-16": {
+   "by": [],
+   "unsaid": [
+    "take them out of theory"
+   ]
+  },
+  "vc-475QvJRimkI-17": {
+   "by": [
+    "moveJob",
+    "alsoGood"
+   ],
+   "unsaid": [
+    "takes the sting out of \u2026exd4"
+   ]
+  },
+  "vc-475QvJRimkI-18": {
+   "by": [
+    "moveAspects"
+   ],
+   "unsaid": [
+    "they give up their key light-squared defender"
+   ]
+  },
+  "vc-475QvJRimkI-19": {
+   "by": [
+    "alsoGood",
+    "moveAspects"
+   ],
+   "unsaid": []
+  },
+  "vc-475QvJRimkI-20": {
+   "by": [],
+   "unsaid": []
+  },
+  "vc-475QvJRimkI-21": {
+   "by": [],
+   "unsaid": [
+    "Qf2 next; if \u2026Nxe4, Bxf7 and their king is in trouble"
+   ]
+  },
+  "vc-475QvJRimkI-22": {
+   "by": [
+    "moveJob"
+   ],
+   "unsaid": [
+    "why not Nd2 at once: \u2026exd4 first"
+   ]
+  },
+  "vc-475QvJRimkI-23": {
+   "by": [],
+   "unsaid": [
+    "give a corner pawn for full control of the centre"
+   ]
+  },
+  "vc-475QvJRimkI-24": {
+   "by": [],
+   "unsaid": [
+    "they telegraph long castling; \u2026Rf8 guards f7"
+   ]
+  },
+  "vc-475QvJRimkI-25": {
+   "by": [],
+   "unsaid": [
+    "protecting the centre matters more",
+    "the knight wants c4 more than the bishop"
+   ]
+  },
+  "vc-475QvJRimkI-26": {
+   "by": [],
+   "unsaid": [
+    "opposite castling is not only b4-a4-b5"
+   ]
+  },
+  "vc-475QvJRimkI-27": {
+   "by": [
+    "computeMoveFundamentals"
+   ],
+   "unsaid": [
+    "play with your pieces; h2 is still offered"
+   ]
+  },
+  "vc-475QvJRimkI-28": {
+   "by": [
+    "computeMoveFundamentals",
+    "buildReviewMoveTeachingFact"
+   ],
+   "unsaid": [
+    "the caveman attack is not for every position"
+   ]
+  },
+  "vc-475QvJRimkI-29": {
+   "by": [],
+   "unsaid": [
+    "Qg3 stops \u2026exd4; a dynamic position changes every move"
+   ]
+  },
+  "vc-475QvJRimkI-30": {
+   "by": [
+    "pictureLedger"
+   ],
+   "unsaid": [
+    "defensive pieces are underrated"
+   ]
+  },
+  "vc-475QvJRimkI-31": {
+   "by": [
+    "computeMoveFundamentals"
+   ],
+   "unsaid": [
+    "the bishop did its job on g5; time for a defensive post"
+   ]
+  },
+  "vc-475QvJRimkI-32": {
+   "by": [
+    "breakNotReady",
+    "pictureLedger"
+   ],
+   "unsaid": []
+  },
+  "vc-475QvJRimkI-33": {
+   "by": [
+    "computeMoveFundamentals",
+    "moveAspects"
+   ],
+   "unsaid": []
+  },
+  "vc-475QvJRimkI-34": {
+   "by": [],
+   "unsaid": [
+    "Qh3 hits h7 and strains the knight guarding e5 and f6"
+   ]
+  }
+ }
+}

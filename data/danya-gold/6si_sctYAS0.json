@@ -1,0 +1,165 @@
+{
+ "_note": "Hand labels, French (Nimzowitsch line) speedrun 6si_sctYAS0, against the bench dump's own facts (board + his note read together). Replaces g1.json (labelled against a different fact set). Second pass done 2026-12-06: candidate facts naming his squares re-read; misses added.",
+ "notes": {
+  "vc-6si_sctYAS0-2": {
+   "by": [],
+   "unsaid": [
+    "it's the French Defense"
+   ]
+  },
+  "vc-6si_sctYAS0-10": {
+   "by": [
+    "moveJob",
+    "computeMoveFundamentals",
+    "theirTarget"
+   ],
+   "unsaid": []
+  },
+  "vc-6si_sctYAS0-11": {
+   "by": [
+    "boardPlanFacts"
+   ],
+   "unsaid": [
+    "with the centre closed you can move a piece twice",
+    "provoking \u2026c4 took the pressure off d4"
+   ]
+  },
+  "vc-6si_sctYAS0-12": {
+   "by": [
+    "boardPlanFacts"
+   ],
+   "unsaid": [
+    "their pawns went forward without piece support"
+   ]
+  },
+  "vc-6si_sctYAS0-13": {
+   "by": [
+    "buildReviewMoveTeachingFact",
+    "newTiedDefender"
+   ],
+   "unsaid": []
+  },
+  "vc-6si_sctYAS0-14": {
+   "by": [],
+   "unsaid": []
+  },
+  "vc-6si_sctYAS0-15": {
+   "by": [
+    "buildReviewMoveTeachingFact",
+    "depthClauses",
+    "pawnBreak",
+    "planOfTheBoard"
+   ],
+   "unsaid": [
+    "a4 at once, before castling",
+    "\u2026a6 is futile here"
+   ]
+  },
+  "vc-6si_sctYAS0-16": {
+   "by": [
+    "pictureLedger",
+    "pictureTarget"
+   ],
+   "unsaid": [
+    "minor pieces are bad at holding a pawn chain"
+   ]
+  },
+  "vc-6si_sctYAS0-17": {
+   "by": [
+    "pawnBreak",
+    "depthClauses",
+    "picturePlan",
+    "pictureVerdict"
+   ],
+   "unsaid": []
+  },
+  "vc-6si_sctYAS0-18": {
+   "by": [],
+   "unsaid": [
+    "next take on c4, leaving a weakness there"
+   ]
+  },
+  "vc-6si_sctYAS0-19": {
+   "by": [
+    "pictureVerdict",
+    "pawnBreak"
+   ],
+   "unsaid": []
+  },
+  "vc-6si_sctYAS0-20": {
+   "by": [],
+   "unsaid": [
+    "the trades leave a massive weakness on c4"
+   ]
+  },
+  "vc-6si_sctYAS0-21": {
+   "by": [
+    "depthClauses"
+   ],
+   "unsaid": []
+  },
+  "vc-6si_sctYAS0-22": {
+   "by": [
+    "theirMoveCost",
+    "pictureLedger",
+    "pictureTarget",
+    "boardPlanFacts"
+   ],
+   "unsaid": [
+    "castle first, then c3, and the knight via d2 to harass c4"
+   ]
+  },
+  "vc-6si_sctYAS0-23": {
+   "by": [
+    "picturePlan",
+    "pictureTarget",
+    "planOfTheBoard"
+   ],
+   "unsaid": [
+    "castling first is safe: nothing hits d4"
+   ]
+  },
+  "vc-6si_sctYAS0-24": {
+   "by": [
+    "depthClauses",
+    "evalReading"
+   ],
+   "unsaid": [
+    "Nxe5 is impossible: the f3 knight guards it",
+    "f6 changes the plan"
+   ]
+  },
+  "vc-6si_sctYAS0-25": {
+   "by": [
+    "buildReviewMoveTeachingFact",
+    "evalReading"
+   ],
+   "unsaid": []
+  },
+  "vc-6si_sctYAS0-26": {
+   "by": [
+    "boardPlanFacts",
+    "pictureLedger",
+    "buildOpponentIntent",
+    "pictureTarget"
+   ],
+   "unsaid": [
+    "two weaknesses, e6 and c4: Qe2 hits both",
+    "after Qe2, the \u2026Nxd4 trick"
+   ]
+  },
+  "vc-6si_sctYAS0-27": {
+   "by": [
+    "moveJob",
+    "computeMoveFundamentals",
+    "buildReviewMoveTeachingFact",
+    "pressureOf",
+    "evalReading",
+    "deepFact"
+   ],
+   "unsaid": [
+    "the queen stays guarding d4"
+   ]
+  }
+ }
+}
