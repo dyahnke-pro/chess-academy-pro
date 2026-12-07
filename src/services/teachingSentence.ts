@@ -3147,6 +3147,8 @@ export function renderTakeBackDrop(d: DropRead, student: 'w' | 'b'): string {
 export interface WhyNotData {
   /** The try as a player names it ("…Bc5"). */
   name: string;
+  /** Other tries the same reason answers, most tempting first (may be empty). */
+  alsoNames: readonly string[];
   /** The side that would play it is the student's. */
   mine: boolean;
   played: boolean;
@@ -3209,7 +3211,11 @@ export function renderWhyNot(d: WhyNotData): string {
       first = `${d.name} runs into ${r.reply}, which hits ${andList(r.targets.map((t) => `${own} ${t.piece} on ${t.square}`))} at once`;
       break;
     case 'check-king':
-      first = `${d.name} runs into ${r.reply}, and ${own} king has to move, so it can no longer castle`;
+      {
+      const n = d.alsoNames.length;
+      const who = n === 0 ? d.name : n <= 2 ? andList([d.name, ...d.alsoNames]) : `${d.name}, ${d.alsoNames[0]} and ${countWord(n - 1)} other moves`;
+      first = `${who} ${n === 0 ? 'runs' : 'all run'} into ${r.reply}, and ${own} king has to move, so it can no longer castle`;
+    }
       break;
     case 'exposed':
       first = `${d.name} leaves ${own} ${r.piece} loose on ${r.square}: nothing guards it there, and ${r.hitter} hits it`;

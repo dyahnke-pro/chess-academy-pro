@@ -86,6 +86,10 @@ export interface WhyNot {
   squares: string[];
   key: string;
   claims: string[];
+  /** Other tries of the side to move that run into the SAME check that costs
+   *  the king its castling (named, most tempting first): one standing reason,
+   *  said once with every try it answers — never one line per try. */
+  alsoTries: string[];
 }
 
 function boardOf(fen: string): Chess | null {
@@ -640,6 +644,22 @@ export function whyNotMove(args: { fen: string; student: Color; rating: number; 
     }
     for (const reason of reasons) out.push(build(args.fen, m, reason, { best: isBest ? (against ? legal.get(against.moves[0])?.san ?? null : null) : bestSan, cost, engineBest: isBest, played: false, line }));
   }
+  // ONE CHECK, MANY TRIES: where the same check costs castling after two or
+  // more tries, it is the board's threat, said once with the tries it answers
+  // (most tempting first), not one "runs into" line per try.
+  const tempt = new Map(eye.map((e) => [e.uci, e.p]));
+  const groups = new Map<string, WhyNot[]>();
+  for (const w of out) if (w.reason.kind === 'check-king') groups.set(w.reason.reply, [...(groups.get(w.reason.reply) ?? []), w]);
+  for (const g of groups.values()) {
+    if (g.length < 2) continue;
+    g.sort((x, y) => (tempt.get(y.uci) ?? 0) - (tempt.get(x.uci) ?? 0) || (y.san.includes('x') ? 1 : 0) - (x.san.includes('x') ? 1 : 0));
+    const [lead, ...rest] = g;
+    lead.alsoTries = rest.map((w) => dotted(w.san, w.mover));
+    lead.claims = [...new Set([...lead.claims, ...rest.flatMap((w) => w.claims)])];
+    lead.squares = [...new Set([...lead.squares, ...rest.flatMap((w) => [w.uci.slice(0, 2), w.uci.slice(2, 4)])])];
+    const drop = new Set(rest);
+    for (let j = out.length - 1; j >= 0; j -= 1) if (drop.has(out[j])) out.splice(j, 1);
+  }
   if (playedMove) {
     const g = guardedReason(args.fen, playedMove);
     if (g) out.push(build(args.fen, playedMove, g, { best: bestSan, cost: null, engineBest: false, played: true, line: [] }));
@@ -668,7 +688,7 @@ function build(fen: string, m: Move, reason: WhyNotReason, o: { best: string | n
   // temptingRefuted and lineTactics) is still said once.
   const key = reason.kind === 'guarded' ? `no-threat:${m.from}${m.to}:${reason.targetSq}` : temptingKey(`${m.from}${m.to}${m.promotion ?? ''}`);
   const claims = reason.kind === 'guarded' ? [key] : [key, `try:${m.from}${m.to}${m.promotion ?? ''}`, `why-not:${reason.kind}:${[...sq].join(',')}`];
-  return { san: m.san, uci: `${m.from}${m.to}${m.promotion ?? ''}`, mover: m.color, played: o.played, reason, best: o.best, costCp: o.cost, engineBest: o.engineBest, squares: [...sq], key, claims };
+  return { san: m.san, uci: `${m.from}${m.to}${m.promotion ?? ''}`, mover: m.color, played: o.played, reason, best: o.best, costCp: o.cost, engineBest: o.engineBest, squares: [...sq], key, claims, alsoTries: [] };
 }
 
 /** The try as a player names it ("…Bc5"). */

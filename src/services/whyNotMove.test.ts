@@ -203,3 +203,24 @@ describe('the material rule-out has one owner (reviewer, 2026-12-06)', () => {
     expect(own.some((w) => w.reason.kind === 'loses')).toBe(true);
   });
 });
+
+describe('one check, many tries (reviewer, 2026-12-06)', () => {
+  // Caro Fantasy (475QvJRimkI) after O-O: …Nxe4, …exd4, …Bd6 and more all run
+  // into Bxf7+, which leaves Black only king moves. One line, not nine.
+  const FEN = 'r2qkbnr/pp1n1ppp/2p5/4p3/2BPP1b1/5N2/PPP3PP/RNBQ1RK1 b kq - 5 7';
+  const RR = JSON.parse(readFileSync('src/test/fixtures/whynot-review-reads.json', 'utf8')) as Record<string, WeighRead[]>;
+  it('says the check once, naming the tries it answers', () => {
+    const t = readBoardAll('whyNotMove', { fen: FEN, student: 'b', rating: 1500, reads: RR[FEN], played: null, priorMove: null }).map((f) => f.text);
+    const checks = t.filter((x) => /into Bxf7\+, and your king has to move/.test(x));
+    expect(checks).toHaveLength(1);
+    expect(checks[0]).toMatch(/all run into Bxf7\+/);
+  });
+  it('every try it names really runs into a check answered only by king moves', () => {
+    const w = whyNotMove({ fen: FEN, student: 'b', rating: 1500, reads: RR[FEN], played: null, priorMove: null }).find((x) => x.reason.kind === 'check-king');
+    expect(w).toBeDefined();
+    for (const name of [w!.san, ...w!.alsoTries.map((s) => s.replace(/^…/, ''))]) {
+      const b = new Chess(FEN); b.move(name); b.move('Bxf7+');
+      expect(b.moves({ verbose: true }).every((m) => m.piece === 'k')).toBe(true);
+    }
+  });
+});
