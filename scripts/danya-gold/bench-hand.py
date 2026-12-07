@@ -25,7 +25,13 @@ SYN = {'knights': 'knight', 'bishops': 'bishop', 'rooks': 'rook', 'queens': 'que
        'castles': 'castle', 'castling': 'castle', 'castled': 'castle', 'advantage': 'better', 'equal': 'level', 'equality': 'level', 'losing': 'lose',
        'loses': 'lose', 'lost': 'lose', 'checks': 'check', 'checkmate': 'mate', 'mates': 'mate', 'weakness': 'weak', 'weakens': 'weak', 'weakened': 'weak',
        'hits': 'attack', 'hitting': 'attack', 'defends': 'defend', 'defended': 'defend', 'guards': 'defend', 'guarded': 'defend', 'protects': 'defend',
-       'pushes': 'push', 'breaks': 'break', 'passed': 'passer', 'sacrifice': 'sac', 'sacrifices': 'sac', 'gambit': 'sac'}
+       'pushes': 'push', 'breaks': 'break', 'passed': 'passer', 'sacrifice': 'sac', 'sacrifices': 'sac', 'gambit': 'sac',
+       'standard': 'main', 'usual': 'main', 'common': 'main', 'popular': 'main', 'theory': 'main', 'book': 'main', 'normal': 'main', 'typical': 'main', 'mainline': 'main',
+       'takes': 'take', 'captures': 'take', 'capture': 'take', 'grab': 'take', 'grabs': 'take', 'grabbing': 'take', 'recapture': 'take', 'taking': 'take',
+       'equalize': 'level', 'equalized': 'level', 'equalizes': 'level', 'solid': 'level', 'comfortable': 'level', 'balanced': 'level',
+       'excellent': 'good', 'strong': 'good', 'fine': 'good', 'viable': 'good', 'playable': 'good', 'decisive': 'win', 'crushing': 'win',
+       'weakening': 'weak', 'weakens': 'weak', 'trap': 'trap', 'trapped': 'trap', 'traps': 'trap', 'centre': 'center', 'central': 'center', 'centralize': 'center',
+       'develop': 'develop', 'develops': 'develop', 'undeveloped': 'develop', 'mistakes': 'mistake', 'error': 'mistake', 'inaccuracy': 'mistake', 'blunders': 'blunder'}
 
 
 def toks(t):
@@ -107,7 +113,27 @@ def rank(it, row):
     return out
 
 
+def lead_rank(it, row):
+    # facts that lead with the idea's own move (what the move does / how good it is)
+    san = (it.get('san') or '').replace('…', '').replace('+', '').replace('#', '')
+    if not san:
+        return []
+    out, tmpl = [], set()
+    for t in rank(it, row):
+        head = t[:32].replace('…', '')
+        if san not in head:
+            continue
+        tp = STEM.sub('#', t)[:45]
+        if tp in tmpl:
+            continue
+        tmpl.add(tp)
+        out.append(t)
+    return out
+
+
 def top_unseen(it, row, seen, k):
+    if os.environ.get('HAND_LEAD') == '1':
+        return [t for t in lead_rank(it, row)[:k] if H(t) not in seen]
     # the k best facts for the idea (one per template), of those not judged yet (a judged top-k is done)
     return [t for t in rank(it, row)[:k] if H(t) not in seen]
 

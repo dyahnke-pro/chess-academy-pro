@@ -186,6 +186,18 @@ def main():
                     cand = None
             if cand:
                 it['moves'].append({'role': 'next', 'history': h, 'fenBefore': board, 'san': cand})
+            # recall: a review idea about a move played earlier in the game (Review
+            # walks every ply, so the fact computed at that move is the one it says)
+            if h and it['register'] == 'review':
+                norm = lambda x: x.replace('…', '').replace('...', '').replace('+', '').replace('#', '')
+                for s0 in ([i['san']] if i.get('san') else []) + SAN_RE.findall(i['idea']):
+                    idx = [j for j in range(len(h)) if norm(h[j]) == norm(s0)]
+                    if not idx or len(h) - idx[-1] <= PAST:
+                        continue
+                    j = idx[-1]
+                    b0, _ = play(h[:j])
+                    if all(m['san'] != h[j] or m['fenBefore'] != b0.fen() for m in it['moves']):
+                        it['moves'].append({'role': 'recall', 'history': h[:j], 'fenBefore': b0.fen(), 'san': h[j]})
             # named: any other move the idea names that is legal on the board —
             # the question surface ("what about Bf5?"), graded apart
             for s0 in SAN_RE.findall(i['idea']):
