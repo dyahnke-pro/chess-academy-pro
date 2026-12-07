@@ -78,6 +78,8 @@ import { MOTIF_OF_TACTIC, MOTIFS } from '../data/tacticMotifs';
 import { temptingRefuted, temptingOnBoard, standingRefutations, alsoGood, squareChoice, type WeighRead, type ConsideredTries, type TemptingRefuted, type StandingRefuted } from './weighedMoves';
 import { pictureVerdictOf, type PictureConclusions, type PictureLedgerIn } from './pictureVerdict';
 import { costStakes } from './factStakes';
+import { whyNotMove, whyNotName } from './whyNotMove';
+import { renderWhyNot } from './teachingSentence';
 import { pawnBreak } from './pawnBreak';
 import { oppositeBishops } from './oppositeBishops';
 import { planSteps, planStepsText, planStepsKey, planStepsHeld } from './planSteps';
@@ -798,6 +800,15 @@ export interface BoardContexts {
    *  (a fan, or a MultiPV whose lines each read their first move); null where
    *  the surface has none. */
   temptingNow: { fen: string; student: Color; rating: number; reads: readonly WeighRead[] | null; priorMove: { fenBefore: string; san: string } | null };
+  /** WHY NOT THAT MOVE (`whyNotMove`, the Danya gold): every candidate a
+   *  player weighs on `fen` (the engine's next best moves and the eye's picks,
+   *  each read in `reads`) with the board's own reason it falls short — the
+   *  reply that kicks it, the piece it shuts in, the file it opens before its
+   *  own king, the square it hands over, the threat that is no threat, or the
+   *  answer to a try that hits a piece. `played`: the move made on `fen`, read
+   *  only for the threat it lines up that turns out guarded; null on a board
+   *  read before anyone moves. */
+  whyNotMove: { fen: string; student: Color; rating: number; reads: readonly WeighRead[] | null; played: string | null };
   /** Two moves of the same worth and the board's difference between them. */
   alsoGood: { fenBefore: string; san: string; student: Color; rating: number; reads: readonly WeighRead[] | null };
   /** Which square for the piece: its other squares and what goes wrong there
@@ -3940,6 +3951,37 @@ export const BOARD_COMPUTERS = {
       tactics: TACTICS_NA,
       weaknesses: { not: 'a move not played poses nothing to record' },
       think: { not: 'owed — a step board reads its own step reads (STEP_BOARD_READS), not the lesson\'s board reads after a move' },
+    },
+  },
+  whyNotMove: {
+    // His rule-outs that win no material: "…Bc5 runs into Nde4, a tempo",
+    // "Nbd2 blocks the bishop on c1", "cxb5 opens the c-file", "Qb3 is no
+    // threat: the bishop on h5 guards f7", "if …h6, the bishop drops to h4".
+    // Each reason is read with chess.js on the boards of the engine's own line,
+    // and the engine's verdict on the try is said beside it.
+    read: ({ fen, student, rating, reads, played }, fact) => safe(() => {
+      const all = whyNotMove({ fen, student, rating, reads, played });
+      if (all.length === 0) return null;
+      return all.map((w) => {
+        const mine = w.mover === student;
+        const best = w.best ? `${fen.split(' ')[1] === 'b' ? '…' : ''}${w.best}` : null;
+        const text = renderWhyNot({ name: whyNotName(w), mine, played: w.played, reason: w.reason, best: w.best, bestName: best, costCp: w.costCp, engineBest: w.engineBest, stem: stemKeyOf(`${fen}|whynot|${w.uci}`) });
+        return fact({ key: w.key, claims: w.claims, text, proof: squaresProof(text, w.squares) ?? NO_PROOF.description, squares: w.squares,
+          stakes: costStakes(w.costCp ?? 0), seat: mine ? 'student' : 'opponent', namesStudentMove: mine && !w.played, thread: LOCAL_THREAD, fen });
+      });
+    }),
+    computer: 'whyNotMove',
+    kind: 'refuted',
+    phase: ANY,
+    surfaces: {
+      lesson: { wired: 'services/moveThoughtFacts.ts' },
+      learn: { not: 'before the move it names the student\'s own next move (held, Learn names no move unasked); the lesson and Review say it' },
+      review: { wired: 'services/moveThoughtFacts.ts' },
+      play: PLAY_ASK,
+      chat: CHAT_VIA_THOUGHT,
+      tactics: TACTICS_NA,
+      weaknesses: { not: 'a move not played poses nothing to record; the move played is graded by its own cost' },
+      think: { not: 'owed — a step board reads its own step reads (STEP_BOARD_READS), not the lesson\'s board reads around a move' },
     },
   },
   alsoGood: {

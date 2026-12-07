@@ -266,6 +266,7 @@ export const PICTURE_ROLE: Record<ComputerName, PictureRole> = {
   baitBranch: 'try',
   temptingRefuted: 'try',
   temptingOnBoard: 'try',
+  whyNotMove: 'try',
   alsoGood: 'try',
   squareChoice: 'try',
   oppositeBishops: 'standing',

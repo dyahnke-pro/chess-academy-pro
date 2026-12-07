@@ -1,0 +1,523 @@
+{
+ "_doc": "Per gold idea of kind why-not-move / threat-answered on a real board: the move the idea is about (subject, any of) and the claim's tokens (keys: every group must have one token in the SAME produced line). exclude: why no board fact can carry it. Ideas already carried by a computer in the gold (computedBy) count as covered.",
+ "1671V8LrEwk:2": {
+  "exclude": "an opening choice for beginners (avoid the Fried Liver unless you know theory): Nf6 is a sound move, and Nf6 is not legal on the board on screen (White to move)"
+ },
+ "1671V8LrEwk:9": {
+  "subject": [
+   "Bb6",
+   "Be7",
+   "Bd6"
+  ],
+  "keys": [
+   [
+    "e5",
+    "d5"
+   ]
+  ]
+ },
+ "1671V8LrEwk:27": {
+  "subject": [
+   "Bc5"
+  ],
+  "keys": [
+   [
+    "Nde4",
+    "Ne4"
+   ],
+   [
+    "tempo",
+    "again",
+    "hits",
+    "attacks"
+   ]
+  ]
+ },
+ "1671V8LrEwk:28": {
+  "exclude": "\u2026Bb6 is not legal on the board on screen (the bishop stands on b4); it is a move two plies deep in the \u2026Bc5 Nde4 line"
+ },
+ "1671V8LrEwk:38": {
+  "subject": [
+   "Bf5"
+  ],
+  "keys": [
+   [
+    "loose",
+    "Qf3",
+    "Qh5"
+   ]
+  ],
+  "board": "before"
+ },
+ "1671V8LrEwk:39": {
+  "subject": [
+   "Bf5"
+  ],
+  "keys": [
+   [
+    "loose"
+   ],
+   [
+    "Qf3",
+    "Qh5"
+   ]
+  ]
+ },
+ "1671V8LrEwk:48": {
+  "subject": [
+   "Rab8",
+   "Na5"
+  ],
+  "keys": [
+   [
+    "b7",
+    "also",
+    "just as",
+    "same"
+   ]
+  ]
+ },
+ "1671V8LrEwk:49": {
+  "subject": [
+   "d4"
+  ],
+  "keys": [
+   [
+    "cxd4"
+   ],
+   [
+    "pawn"
+   ]
+  ]
+ },
+ "1671V8LrEwk:53": {
+  "subject": [
+   "Qxc3"
+  ],
+  "keys": [
+   [
+    "Rec1",
+    "c7",
+    "Rxb7"
+   ]
+  ]
+ },
+ "1671V8LrEwk:54": {
+  "exclude": "\u2026c6 is not legal on the board on screen (the knight stands on c6); it belongs to a line two moves deep after Qb3"
+ },
+ "1671V8LrEwk:59": {
+  "exclude": "White has no Ng5 on the board on screen (no knight reaches g5 with a mating threat: the queen is on d1); it is a threat in a line further on"
+ },
+ "26ZXZEiudhA:5": {
+  "exclude": "White's d5 push is not legal on the board on screen (Black to move); 'principled but hard to hold later' is a long-term judgment no single line settles"
+ },
+ "26ZXZEiudhA:15": {
+  "subject": [
+   "Be3"
+  ],
+  "keys": [
+   [
+    "also",
+    "just as",
+    "same",
+    "playable",
+    "passive",
+    "prefers",
+    "fine"
+   ]
+  ],
+  "board": "before"
+ },
+ "26ZXZEiudhA:25": {
+  "subject": [
+   "Qxb2"
+  ],
+  "keys": [
+   [
+    "b2"
+   ]
+  ],
+  "board": "pass-after"
+ },
+ "26ZXZEiudhA:41": {
+  "subject": [
+   "Nxa6"
+  ],
+  "keys": [
+   [
+    "rim",
+    "a6",
+    "pawn"
+   ]
+  ]
+ },
+ "26ZXZEiudhA:61": {
+  "exclude": "the board does not settle which capture he means: the engine finds \u2026fxg4 gxf4 \u2026Nxd1 costs a third of a pawn and wins the queen back, and \u2026Qxg4 hxg4 simply gives the queen away (no player weighs it)"
+ },
+ "26ZXZEiudhA:71": {
+  "exclude": "the board on screen has their rook on e4 hitting the queen on f4; \u2026Bf7 is no defence to that, so the idea's board is not the one he describes"
+ },
+ "26ZXZEiudhA:72": {
+  "subject": [
+   "Bb3"
+  ],
+  "keys": [
+   [
+    "Na5"
+   ]
+  ]
+ },
+ "2Mys0GRUgM4:6": {
+  "exclude": "chess history (a famous Fischer game refuted \u2026e5 against early castling); \u2026e5 is not a move on the board on screen"
+ },
+ "2Mys0GRUgM4:95": {
+  "exclude": "chess history (the same Fischer game's plan \u2026d6 and \u2026c5); the push e5 it answers is not on the board on screen"
+ },
+ "2Mys0GRUgM4:34": {
+  "subject": [
+   "cxb5"
+  ],
+  "keys": [
+   [
+    "c-file",
+    "d4",
+    "Nd4"
+   ]
+  ]
+ },
+ "2Mys0GRUgM4:35": {
+  "subject": [
+   "cxb5"
+  ],
+  "keys": [
+   [
+    "c-file"
+   ]
+  ],
+  "board": "before"
+ },
+ "2Mys0GRUgM4:36": {
+  "subject": [
+   "cxb5"
+  ],
+  "keys": [
+   [
+    "d4"
+   ],
+   [
+    "no pawn",
+    "kick"
+   ]
+  ],
+  "board": "before"
+ },
+ "2Mys0GRUgM4:45": {
+  "subject": [
+   "a3"
+  ],
+  "keys": [
+   [
+    "a2",
+    "Nxa2"
+   ]
+  ]
+ },
+ "2Mys0GRUgM4:52": {
+  "exclude": "'the only defence allows a queen trade' depends on Black's choice after Bg5, a plan one move ahead with no single refuted move on the board on screen"
+ },
+ "475QvJRimkI:3": {
+  "subject": [
+   "dxe5"
+  ],
+  "keys": [
+   [
+    "Qh4"
+   ],
+   [
+    "e4",
+    "check",
+    "tempo"
+   ]
+  ]
+ },
+ "475QvJRimkI:9": {
+  "exclude": "the engine contradicts it: c3 is its best move here, and \u2026Bxf3 with \u2026exd4 is not in its line (\u2026Nd7 Nbd2 follows); no board fact makes c3 lose a pawn"
+ },
+ "475QvJRimkI:11": {
+  "subject": [
+   "d5"
+  ],
+  "keys": [
+   [
+    "Bxf3",
+    "cxd5"
+   ]
+  ],
+  "board": "before"
+ },
+ "475QvJRimkI:14": {
+  "subject": [
+   "Nbd2"
+  ],
+  "keys": [
+   [
+    "c1",
+    "bishop"
+   ],
+   [
+    "shut",
+    "block",
+    "in"
+   ]
+  ],
+  "board": "before"
+ },
+ "475QvJRimkI:18": {
+  "subject": [
+   "Qe1"
+  ],
+  "keys": [
+   [
+    "exd4",
+    "e4"
+   ]
+  ],
+  "board": "before"
+ },
+ "475QvJRimkI:21": {
+  "subject": [
+   "Qb3"
+  ],
+  "keys": [
+   [
+    "f7"
+   ]
+  ],
+  "board": "before"
+ },
+ "475QvJRimkI:22": {
+  "subject": [
+   "Qb3"
+  ],
+  "keys": [
+   [
+    "b5"
+   ]
+  ],
+  "board": "before"
+ },
+ "475QvJRimkI:24": {
+  "subject": [
+   "Nxe4"
+  ],
+  "keys": [
+   [
+    "Bxf7"
+   ]
+  ]
+ },
+ "475QvJRimkI:33": {
+  "subject": [
+   "Bg5"
+  ],
+  "keys": [
+   [
+    "f6"
+   ],
+   [
+    "defended",
+    "guard",
+    "protect"
+   ]
+  ]
+ },
+ "475QvJRimkI:35": {
+  "subject": [
+   "Nd2"
+  ],
+  "keys": [
+   [
+    "c1",
+    "bishop"
+   ],
+   [
+    "shut",
+    "block",
+    "in"
+   ]
+  ]
+ },
+ "475QvJRimkI:63": {
+  "subject": [
+   "Nh5"
+  ],
+  "keys": [
+   [
+    "Qh3",
+    "Qh4"
+   ]
+  ]
+ },
+ "475QvJRimkI:68": {
+  "exclude": "the engine contradicts it: Raf1 scores the same as its best (Be3), and \u2026f6 is not in its reply line (\u2026Ngf6 is)"
+ },
+ "475QvJRimkI:81": {
+  "exclude": "a decision weight between two near-equal moves (Qh3 at 2.29 against a4 at 2.40): 'possible, maybe better' states no refutation"
+ },
+ "475QvJRimkI:85": {
+  "subject": [
+   "Qh4"
+  ],
+  "keys": [
+   [
+    "Qb6"
+   ]
+  ]
+ },
+ "475QvJRimkI:86": {
+  "subject": [
+   "h6"
+  ],
+  "keys": [
+   [
+    "Bh4"
+   ]
+  ]
+ },
+ "475QvJRimkI:87": {
+  "subject": [
+   "Bd3"
+  ],
+  "keys": [
+   [
+    "e4"
+   ]
+  ],
+  "board": "before"
+ },
+ "475QvJRimkI:89": {
+  "exclude": "the board on screen has the queen on g3, not e1: the e-file exposure he describes is of an earlier board"
+ },
+ "6si_sctYAS0:6": {
+  "exclude": "a habit of most players (c3 by reflex, into heavy theory): c3 is the engine's best move here, and nothing on the board refutes it"
+ },
+ "6si_sctYAS0:10": {
+  "exclude": "how common a mistake is among beginners is no board fact; the move itself is weighed in 6si_sctYAS0:11 and :12"
+ },
+ "6si_sctYAS0:11": {
+  "subject": [
+   "Qa5+"
+  ],
+  "keys": [
+   [
+    "Nc3"
+   ]
+  ],
+  "board": "after-try:Bb5"
+ },
+ "6si_sctYAS0:12": {
+  "subject": [
+   "Bb5"
+  ],
+  "keys": [
+   [
+    "Bd7",
+    "no threat"
+   ]
+  ],
+  "board": "fen:r1bqkbnr/pp3ppp/2n1p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R w KQkq - 2 5"
+ },
+ "6si_sctYAS0:47": {
+  "subject": [
+   "Nxd4",
+   "Qxd4"
+  ],
+  "keys": [
+   [
+    "Nxd4"
+   ],
+   [
+    "knight",
+    "queen",
+    "win",
+    "pawn"
+   ]
+  ]
+ },
+ "6si_sctYAS0:50": {
+  "subject": [
+   "Nxe5"
+  ],
+  "keys": [
+   [
+    "Nxe5",
+    "dxe5",
+    "Nf3"
+   ]
+  ],
+  "board": "after-try:c3"
+ },
+ "6si_sctYAS0:60": {
+  "exclude": "'brings complications' is no claim a board fact settles: after Qe2 \u2026Nxd4 the engine finds White better either way"
+ },
+ "6si_sctYAS0:66": {
+  "subject": [
+   "Kf7"
+  ],
+  "keys": [
+   [
+    "e6"
+   ]
+  ],
+  "board": "before"
+ },
+ "6si_sctYAS0:71": {
+  "subject": [
+   "Nxe6"
+  ],
+  "keys": [
+   [
+    "Kf7",
+    "king"
+   ]
+  ],
+  "board": "before"
+ },
+ "6si_sctYAS0:77": {
+  "exclude": "the engine refutes the rule-out: dxc6+ mates (\u2026Kc7 Bf4+ \u2026Bd6 Qxd6#); his point is one follow-up (Qd7) that fails, not the move"
+ },
+ "6si_sctYAS0:84": {
+  "exclude": "the purpose of an opening line (recapturing on d4 with the knight defeats it): a plan judgment, no refutation on the board"
+ },
+ "6si_sctYAS0:86": {
+  "exclude": "an opening move-order judgment (recapturing on d4 means c3 was the move): no refutation on the board on screen"
+ },
+ "6si_sctYAS0:88": {
+  "subject": [
+   "Qxd4"
+  ],
+  "keys": [
+   [
+    "Nc6"
+   ]
+  ]
+ },
+ "6si_sctYAS0:98": {
+  "exclude": "the Greek gift is not on the board on screen (Black has not castled); delaying castling is a plan judgment"
+ },
+ "6si_sctYAS0:99": {
+  "exclude": "Bxh7 is not legal on the board on screen (the d3 bishop's way to h7 is open, but Black has not castled, so there is no Greek gift to stop)"
+ },
+ "6si_sctYAS0:115": {
+  "exclude": "a queenside plan (keep a8 guarded so \u2026a6 supports \u2026b5), not a refuted move"
+ },
+ "6si_sctYAS0:119": {
+  "exclude": "a pawn-chain plan two moves deep (a4 \u2026b4 \u2026b3), not a refuted move on the board on screen"
+ },
+ "6si_sctYAS0:130": {
+  "exclude": "the board on screen is not the Qe2 \u2026Nxd4 line he describes (no bishop on e7 to hit)"
+ },
+ "6si_sctYAS0:134": {
+  "exclude": "a queenside plan (keep a8 protected so \u2026a6 supports \u2026b5), not a refuted move"
+ }
+}

@@ -247,6 +247,7 @@ export const THINK_STEP: Record<ComputerName, ThinkAnswer> = {
   baitBranch: 'calculate',
   temptingRefuted: 'candidates',
   temptingOnBoard: 'candidates',
+  whyNotMove: 'candidates',
   alsoGood: 'candidates',
   squareChoice: 'candidates',
   oppositeBishops: 'assess',

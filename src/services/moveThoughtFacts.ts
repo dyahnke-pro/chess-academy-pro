@@ -651,6 +651,20 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
       const { heldForm: _held, ...fact } = f;
       facts.push({ ...fact, namesStudentMove: false, source: 'weighed', idea: 'choice', weight });
     }
+    // WHY NOT THAT MOVE (the Danya gold, 2026-12-06): the board's own reason
+    // each move a player weighs here falls short — before the move, the
+    // mover's other candidates (and the move played, when what it lines up on
+    // is guarded); after it, the other side's tries and the answer to the one
+    // that hits a piece — each with the engine's verdict on it.
+    if (i.moveReads) {
+      const afterReads: readonly WeighRead[] | null = i.reads && i.reads.after.length >= 2 ? i.reads.after.map((l) => ({ evaluation: l.evaluation, mate: l.mate, moves: l.moves, earlier: l.earlier?.moves ?? null })) : null;
+      for (const f of [
+        ...readBoardAll('whyNotMove', { fen: i.fenBefore, student, rating: DEFAULT_STUDENT_RATING, reads: weighReads, played: i.san }),
+        ...readBoardAll('whyNotMove', { fen: fenAfter, student, rating: DEFAULT_STUDENT_RATING, reads: afterReads, played: null }),
+      ]) {
+        facts.push({ ...f, namesStudentMove: false, source: 'weighed', idea: 'choice', weight: 52 });
+      }
+    }
     // THE TEACHING MOVES' NEW COMPUTERS (2026-11-05), through the one
     // registry: the pawn break and what it is for. Its idea is the file it
     // opens, so the briefing's own "opens the c-file" and the break are one
