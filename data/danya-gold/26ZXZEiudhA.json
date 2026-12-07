@@ -1,12 +1,231 @@
-{"_note": "Hand labels, Scandinavian speedrun 26ZXZEiudhA (2210), against the bench dump's own facts. by = computers whose fact makes his point; unsaid = his points no fact makes.",
+{
+ "_note": "Hand labels, Scandinavian speedrun 26ZXZEiudhA (2210), against the bench dump's own facts. by = computers whose fact makes his point; unsaid = his points no fact makes.",
  "notes": {
-  "vc-26ZXZEiudhA-2": {"by": ["moveJob", "computeMoveFundamentals", "buildReviewMoveTeachingFact", "theirTarget", "openingStoryAt"], "unsaid": []},
-  "vc-26ZXZEiudhA-10": {"by": [], "unsaid": ["they lean on d4", "…Bg4 is coming, pinning the knight"]},
-  "vc-26ZXZEiudhA-11": {"by": ["moveJob", "computeMoveFundamentals", "orderByThreat", "moveStops", "findProphylaxis"], "unsaid": []},
-  "vc-26ZXZEiudhA-13": {"by": ["computeMoveFundamentals", "buildReviewMoveTeachingFact"], "unsaid": ["the threat handled, now develop"]},
-  "vc-26ZXZEiudhA-17": {"by": [], "unsaid": ["g5 is the active square; e3 would be passive"]},
-  "vc-26ZXZEiudhA-19": {"by": ["moveJob", "computeMoveFundamentals", "orderByThreat", "moveStops"], "unsaid": ["it also stops the queenside fianchetto"]},
-  "vc-26ZXZEiudhA-21": {"by": ["alsoGood"], "unsaid": ["the knight reroutes Ne2-g3, then c3 cements d4", "a retreat can be the right move"]},
-  "vc-26ZXZEiudhA-22": {"by": [], "unsaid": ["…Qb4 looks scary but taking b2 is unthinkable: nothing behind it"]},
-  "vc-26ZXZEiudhA-23": {"by": ["moveJob", "buildReviewMoveTeachingFact", "alsoGood", "bindingFact"], "unsaid": ["if …Na5, the bishop drops to d3 and aims at the king"]}
- }}
+  "vc-26ZXZEiudhA-2": {
+   "by": [
+    "moveJob",
+    "computeMoveFundamentals",
+    "buildReviewMoveTeachingFact",
+    "theirTarget",
+    "openingStoryAt"
+   ],
+   "unsaid": []
+  },
+  "vc-26ZXZEiudhA-10": {
+   "by": [],
+   "unsaid": [
+    "they lean on d4",
+    "\u2026Bg4 is coming, pinning the knight"
+   ]
+  },
+  "vc-26ZXZEiudhA-11": {
+   "by": [
+    "moveJob",
+    "computeMoveFundamentals",
+    "orderByThreat",
+    "moveStops",
+    "findProphylaxis"
+   ],
+   "unsaid": []
+  },
+  "vc-26ZXZEiudhA-13": {
+   "by": [
+    "computeMoveFundamentals",
+    "buildReviewMoveTeachingFact"
+   ],
+   "unsaid": [
+    "the threat handled, now develop"
+   ]
+  },
+  "vc-26ZXZEiudhA-17": {
+   "by": [],
+   "unsaid": [
+    "g5 is the active square; e3 would be passive"
+   ]
+  },
+  "vc-26ZXZEiudhA-19": {
+   "by": [
+    "moveJob",
+    "computeMoveFundamentals",
+    "orderByThreat",
+    "moveStops"
+   ],
+   "unsaid": [
+    "it also stops the queenside fianchetto"
+   ]
+  },
+  "vc-26ZXZEiudhA-21": {
+   "by": [
+    "alsoGood"
+   ],
+   "unsaid": [
+    "the knight reroutes Ne2-g3, then c3 cements d4",
+    "a retreat can be the right move"
+   ]
+  },
+  "vc-26ZXZEiudhA-22": {
+   "by": [],
+   "unsaid": [
+    "\u2026Qb4 looks scary but taking b2 is unthinkable: nothing behind it"
+   ]
+  },
+  "vc-26ZXZEiudhA-23": {
+   "by": [
+    "moveJob",
+    "buildReviewMoveTeachingFact",
+    "alsoGood",
+    "bindingFact"
+   ],
+   "unsaid": [
+    "if \u2026Na5, the bishop drops to d3 and aims at the king"
+   ]
+  },
+  "vc-26ZXZEiudhA-5": {
+   "by": [
+    "moveJob",
+    "computeMoveFundamentals",
+    "buildReviewMoveTeachingFact",
+    "depthClauses",
+    "queenChased",
+    "attackerDefenderCount"
+   ],
+   "unsaid": []
+  },
+  "vc-26ZXZEiudhA-7": {
+   "by": [
+    "computeMoveFundamentals",
+    "buildReviewMoveTeachingFact"
+   ],
+   "unsaid": [
+    "\u2026Qd6 is a respectable modern line"
+   ]
+  },
+  "vc-26ZXZEiudhA-9": {
+   "by": [
+    "moveJob",
+    "computeMoveFundamentals",
+    "buildReviewMoveTeachingFact"
+   ],
+   "unsaid": [
+    "let them prove their setup"
+   ]
+  },
+  "vc-26ZXZEiudhA-24": {
+   "by": [],
+   "unsaid": [
+    "their queen on b4 is stranded in no man's land",
+    "trade on e7 or tuck the bishop to d2"
+   ]
+  },
+  "vc-26ZXZEiudhA-27": {
+   "by": [
+    "computeMoveFundamentals"
+   ],
+   "unsaid": [
+    "the rook x-rays their queen",
+    "it discourages the \u2026e5 break"
+   ]
+  },
+  "vc-26ZXZEiudhA-29": {
+   "by": [
+    "computeMoveFundamentals",
+    "breakStopped"
+   ],
+   "unsaid": []
+  },
+  "vc-26ZXZEiudhA-31": {
+   "by": [],
+   "unsaid": [
+    "e4 is a superb central post",
+    "White is now clearly more comfortable"
+   ]
+  },
+  "vc-26ZXZEiudhA-33": {
+   "by": [
+    "moveJob",
+    "buildReviewMoveTeachingFact",
+    "chainBase"
+   ],
+   "unsaid": []
+  },
+  "vc-26ZXZEiudhA-34": {
+   "by": [
+    "moveJob",
+    "computeMoveFundamentals",
+    "theirTarget",
+    "inaccessibleHole"
+   ],
+   "unsaid": [
+    "the holes are lasting: make them pay later"
+   ]
+  },
+  "vc-26ZXZEiudhA-35": {
+   "by": [
+    "buildReviewMoveTeachingFact"
+   ],
+   "unsaid": [
+    "reroute d3 to e5 instead of grabbing: find each piece's best square"
+   ]
+  },
+  "vc-26ZXZEiudhA-37": {
+   "by": [],
+   "unsaid": [
+    "e5 is the commanding outpost",
+    "the other knight stays free so the queen can go kingside"
+   ]
+  },
+  "vc-26ZXZEiudhA-39": {
+   "by": [],
+   "unsaid": [
+    "the bishop aims at their king again"
+   ]
+  },
+  "vc-26ZXZEiudhA-40": {
+   "by": [],
+   "unsaid": [
+    "\u2026f6 makes Black more passive",
+    "\u2026f6 weakens e6: the new target"
+   ]
+  },
+  "vc-26ZXZEiudhA-41": {
+   "by": [
+    "moveJob",
+    "buildReviewMoveTeachingFact",
+    "computeMoveFundamentals"
+   ],
+   "unsaid": [
+    "their queen is running out of squares"
+   ]
+  },
+  "vc-26ZXZEiudhA-43": {
+   "by": [
+    "moveJob",
+    "pictureVerdict"
+   ],
+   "unsaid": [
+    "once e6 goes the whole position caves"
+   ]
+  },
+  "vc-26ZXZEiudhA-45": {
+   "by": [
+    "queenNet",
+    "ownThreat"
+   ],
+   "unsaid": [
+    "the queen must be given up for two pieces"
+   ]
+  },
+  "vc-26ZXZEiudhA-47": {
+   "by": [
+    "queenHunt",
+    "attackerDefenderCount",
+    "moveJob",
+    "moveAspects",
+    "pictureLedger",
+    "pictureTarget",
+    "deepCombination"
+   ],
+   "unsaid": []
+  }
+ }
+}
