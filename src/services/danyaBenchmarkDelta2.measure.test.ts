@@ -1,7 +1,7 @@
 // THE DANYA BENCHMARK, DELTA 2 (WO-DANYA-COMPUTERS, 2026-12-07): the second
 // computer builder's changes (why-not-move, tactic-found, move-purpose, plan)
 // read on every benchmark move, without rerunning the whole pool. Rows go to
-// audit-reports/danya-benchmark-delta2.jsonl in the facts-row shape; merged
+// audit-reports/danya-benchmark-delta2<DELTA_TAG>.jsonl in the facts-row shape; merged
 // with a full run's rows they are graded by scripts/danya-gold/bench-hand.py.
 //   DANYA_BENCHMARK=1 npx vitest run src/services/danyaBenchmarkDelta2.measure.test.ts
 import { it } from 'vitest';
@@ -12,8 +12,11 @@ import { linesOf, type EngineRead } from '../test/replayGame';
 import { withPlayedRead } from './moveThoughtFacts';
 import type { WeighRead } from './weighedMoves';
 import { DEFAULT_STUDENT_RATING } from './ratingBands';
+import { pinnedCaptures } from './pinnedCaptures';
+import { renderPinnedCapture } from './teachingSentence';
 
 const DIR = 'data/danya-build-benchmark';
+const COMPUTERS = new Set((process.env.DELTA_COMPUTERS ?? 'whyNotMove,pinnedCaptures').split(','));
 const RUN = process.env.DANYA_BENCHMARK === '1' && existsSync(`${DIR}/items.json`);
 const key = (fen: string): string => fen.split(' ').slice(0, 4).join(' ');
 
@@ -47,15 +50,20 @@ it.runIf(RUN)('delta 2: the changed computers on every benchmark move', { timeou
         try { const c = new Chess(); for (let k = 0; k < m.history.length; k++) { const fb = c.fen(); const mv = c.move(m.history[k]); if (k === m.history.length - 1) theirLast = { fenBefore: fb, san: mv.san }; } } catch { theirLast = null; }
       }
       const wb = weigh(before);
-      for (const f of readBoardAll('whyNotMove', { fen: m.fenBefore, student: it2.student, rating: DEFAULT_STUDENT_RATING, reads: withPlayedRead(wb, m.fenBefore, m.san, after[0] ?? null), played: m.san, priorMove: theirLast })) {
+      if (COMPUTERS.has('pinnedCaptures')) {
+        let arrived: string | null = null;
+        try { arrived = new Chess(m.fenBefore).move(m.san).to; } catch { arrived = null; }
+        for (const c of pinnedCaptures(m.fenAfter, arrived)) facts.push({ computer: 'lineTactics', text: renderPinnedCapture(c.data, it2.student), kept: false, held: 'delta' });
+      }
+      if (COMPUTERS.has('whyNotMove')) for (const f of readBoardAll('whyNotMove', { fen: m.fenBefore, student: it2.student, rating: DEFAULT_STUDENT_RATING, reads: withPlayedRead(wb, m.fenBefore, m.san, after[0] ?? null), played: m.san, priorMove: theirLast })) {
         facts.push({ computer: 'whyNotMove', text: f.text, kept: false, held: 'delta' });
       }
       if (facts.length) moves.push({ role: m.role, san: m.san, fenBefore: m.fenBefore, live: { facts }, review: { facts: [] } });
     }
     if (moves.length) out.push(JSON.stringify({ id: it2.id, moves }));
-    if (++n % 25 === 0) writeFileSync('audit-reports/danya-benchmark-delta2.partial.jsonl', `${out.join('\n')}\n# ${n}/${items.length}\n`);
+    if (++n % 25 === 0) writeFileSync(`audit-reports/danya-benchmark-delta2${process.env.DELTA_TAG ?? ''}.partial.jsonl`, `${out.join('\n')}\n# ${n}/${items.length}\n`);
   }
   mkdirSync('audit-reports', { recursive: true });
-  writeFileSync('audit-reports/danya-benchmark-delta2.jsonl', out.join('\n') + '\n');
+  writeFileSync(`audit-reports/danya-benchmark-delta2${process.env.DELTA_TAG ?? ''}.jsonl`, out.join('\n') + '\n');
   console.log('delta2 rows', out.length);
 });

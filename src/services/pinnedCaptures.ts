@@ -16,7 +16,7 @@
 //
 // Data only: `teachingSentence.renderPinnedCapture` writes the sentence.
 import { Chess, type Color, type Move, type PieceSymbol, type Square } from 'chess.js';
-import { legalSeeGainFor } from './positionReadingService';
+import { legalSeeGainFor, bestCaptureGainFor } from './positionReadingService';
 
 const VALUE: Record<PieceSymbol, number> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 100 };
 const NAME: Record<PieceSymbol, string> = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
@@ -148,6 +148,12 @@ export function pinnedCaptures(fen: string, arrived: string | null = null): Pinn
         if (gain < 2) continue;
         const reply = c.moves({ verbose: true }).find((x: Move) => x.from === h && x.to === q.square);
         if (!reply) continue;
+        // …and it must stay won: a capture that leaves something of theirs
+        // en prise just as big (the knight that took also hits their queen)
+        // wins it back.
+        const r2 = new Chess(after);
+        r2.move(reply.san);
+        if (bestCaptureGainFor(r2.fen(), side) >= gain - 1) continue;
         const pin = pinOf(c, q.square, side);
         const pinnedToKing = pin && pin.pinner.sq === h && pin.behind.type === 'k';
         found = pinnedToKing
