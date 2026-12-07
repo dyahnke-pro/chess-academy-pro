@@ -21,7 +21,9 @@ for v in [a for a in sys.argv[1:] if a != '--']:
         for x in chk.get('false', []):
             m = by.get(int(x['i'])); k = x.get('k')
             if m is None or not isinstance(k, int) or k >= len(m['ideas']): continue
-            if x.get('fix'):
+            if x.get('fix') and re.search(r'transcript|cut off', x['fix'], re.I):
+                log.append(f"DROP-NOTEACH {c} i={x['i']}: {m['ideas'][k]['text']}"); drop.add((int(x['i']), k))
+            elif x.get('fix'):
                 log.append(f"FIX {c} i={x['i']}: {m['ideas'][k]['text']} -> {norm(x['fix'])}")
                 m['ideas'][k]['text'] = norm(x['fix']); m['ideas'][k]['checked'] = 'fixed'
             else:
