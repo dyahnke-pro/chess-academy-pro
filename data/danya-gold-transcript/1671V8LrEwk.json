@@ -1262,6 +1262,29 @@
    "ourLineSaid": false,
    "register": "live",
    "source": "extend-B"
+  },
+  {
+   "computedBy": [],
+   "noteId": null,
+   "ourLineSaid": false,
+   "source": "ledger",
+   "t": 829,
+   "fen": "4r1k1/p4p1p/1pp3p1/n2p4/P7/2q4P/5PPN/1Q3BK1 b - - 1 26",
+   "san": "Re1",
+   "side": "b",
+   "kind": "tactic-found",
+   "about": "board",
+   "register": "live",
+   "idea": "...Re1 pins the f1 bishop and finishes the game at once",
+   "engine": {
+    "depth": 18,
+    "evalWhiteCp": -616,
+    "note": "Re1 is the engine best (-6.2), forcing Qxe1 Qxe1; Black was already winning (-6.0 for ...Nc4)."
+   },
+   "pieces": [
+    76,
+    77
+   ]
   }
  ],
  "gameEndsAt": 432.5,

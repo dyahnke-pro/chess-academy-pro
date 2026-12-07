@@ -4227,6 +4227,66 @@
    "boardMissing": "he discusses an earlier game position after tracking moved on; rebuilt from the game moves",
    "derivedFen": "6k1/1p4p1/2p5/7p/p2np3/P6P/1P4P1/5N1K w - - 0 35",
    "screenFen": "rnbqk2r/pp2bppp/2p2n2/3p2B1/3P4/2N1P3/PP3PPP/R2QKBNR w KQkq - 1 7"
+  },
+  {
+   "computedBy": [],
+   "noteId": null,
+   "ourLineSaid": false,
+   "source": "ledger",
+   "t": 1540,
+   "fen": "rnbqk2r/pp2n1pp/2pb1p2/3p2B1/3P4/2N2N2/PPQ1PPPP/R3KB1R w KQkq - 0 13",
+   "san": "Bh4",
+   "movePath": [
+    "Bh4",
+    "Bf5",
+    "Qd2",
+    "Nd7",
+    "e3"
+   ],
+   "side": "w",
+   "kind": "opening-name",
+   "about": "board",
+   "register": "review",
+   "idea": "Main line after ...f6: Bh4 Bf5 Qd2 Nd7 e3, knights on e7 and d7",
+   "engine": {
+    "depth": 18,
+    "evalWhiteCp": 8,
+    "note": "Bh4 is the engine 2nd choice (Bd2 +0.25); after the line ~equal (+0.18). Structure claim only; no eval claim to flag."
+   },
+   "pieces": [
+    143
+   ]
+  },
+  {
+   "computedBy": [],
+   "noteId": null,
+   "ourLineSaid": false,
+   "source": "ledger",
+   "t": 2134,
+   "fen": "r3r1k1/pp1n1ppp/2pq4/5b2/3Pp3/4P2P/PP1QBPPN/R3R1K1 b - - 1 15",
+   "san": "Rxg3",
+   "movePath": [
+    "Re6",
+    "Nf1",
+    "Rg6",
+    "Ng3",
+    "Rxg3",
+    "fxg3",
+    "Qxg3"
+   ],
+   "side": "b",
+   "kind": "tactic-found",
+   "about": "try",
+   "register": "review",
+   "idea": "Without the d5 knight, ...Rxg3 only threatens ...Bxh3; White steps the king aside",
+   "engine": {
+    "depth": 18,
+    "evalWhiteCp": 0,
+    "note": "after ...Qxg3 best Bc4 +0.21; Kh1 Bxh3 gxh3 Qxh3+ is a perpetual (0.00): not winning, as he says."
+   },
+   "pieces": [
+    204
+   ]
   }
  ],
  "gameEndsAt": 1384.5,

@@ -7279,7 +7279,8 @@
    "register": "review",
    "source": "extend-B",
    "tEstimated": true,
-   "boardMissing": "bank has no board for this point; he names no reconstructible move path"
+   "boardMissing": "bank has no board for this point; he names no reconstructible move path",
+   "dropped": "ledger: same claim as #212 with the sides swapped (lead 2026-12-07)"
   },
   {
    "t": 2917.3,
@@ -7396,6 +7397,154 @@
    "boardMissing": "he discusses an earlier game position after tracking moved on; rebuilt from the game moves",
    "derivedFen": "r2qk2r/pp1n1ppp/2pb1n2/4p3/2BPP3/2P2R2/PP4PP/RNB1Q1K1 w kq - 1 11",
    "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18"
+  },
+  {
+   "t": 64.3,
+   "fen": "rn1qkbnr/pp3ppp/2p5/4p3/3PP1b1/5N2/PPP3PP/RNBQKB1R w KQkq - 2 6",
+   "san": "Bg4",
+   "idea": "White has many different ways to meet the ...Bg4 line",
+   "kind": "opening-name",
+   "about": "board",
+   "register": "live",
+   "source": "ledger",
+   "pieces": [
+    5
+   ],
+   "computedBy": [],
+   "ourLineSaid": false,
+   "engineCheck": "no engine-checkable chess claim (story/opening/practical)"
+  },
+  {
+   "t": 503.6,
+   "fen": "r2qk2r/pp1n1ppp/2pb1n2/4p1B1/2BPP3/2P2R2/PP4PP/RN2Q1K1 b kq - 2 11",
+   "san": "Bg5",
+   "idea": "White's setup is loose, the usual risk of the Fantasy, but rewarding",
+   "kind": "evaluation",
+   "about": "board",
+   "register": "live",
+   "source": "ledger",
+   "pieces": [
+    46,
+    47
+   ],
+   "computedBy": [],
+   "ourLineSaid": false,
+   "engineCheck": "no engine-checkable chess claim (story/opening/practical)"
+  },
+  {
+   "t": 1157.0,
+   "fen": "2k1rrn1/ppqn1p1p/2pb2p1/4p3/2NPP3/2PBBRQ1/PP4PP/R5K1 w - - 0 17",
+   "san": "Raf1",
+   "idea": "Raf1 cannot be a bad move: it brings the last rook into play",
+   "kind": "evaluation",
+   "about": "board",
+   "register": "live",
+   "source": "ledger",
+   "pieces": [
+    114,
+    115
+   ],
+   "computedBy": [],
+   "ourLineSaid": false,
+   "engineCheck": "before Raf1 best b4 +2.49; after Raf1 White +2.36: Raf1 is fine (loses ~0.1)"
+  },
+  {
+   "t": 1811.3,
+   "fen": null,
+   "san": null,
+   "idea": "He chose the Fantasy without reviewing it, hoping to avoid this line",
+   "kind": "practical",
+   "about": "general",
+   "register": "review",
+   "source": "ledger",
+   "pieces": [
+    173
+   ],
+   "computedBy": [],
+   "ourLineSaid": false
+  },
+  {
+   "t": 1901.2,
+   "fen": "rn1qkbnr/pp3ppp/2p5/4p3/3PP1b1/5N2/PPP3PP/RNBQKB1R w KQkq - 2 6",
+   "san": "Bg4",
+   "idea": "After ...Bg4 the first real decision was c3 or Bc4",
+   "kind": "decision-weight",
+   "about": "board",
+   "register": "review",
+   "source": "ledger",
+   "pieces": [
+    182,
+    183
+   ],
+   "computedBy": [],
+   "ourLineSaid": false,
+   "engineCheck": "depth 18: c3 +0.38, Nbd2 +0.37, Bc4 +0.34: both are fine"
+  },
+  {
+   "t": 2055.7,
+   "fen": "r2qkb1r/pp1n1ppp/2p2n2/4p2b/2BPP3/2P2N2/PP4PP/RNBQ1RK1 w kq - 1 9",
+   "san": "Bh5",
+   "idea": "...Bh5 was chosen so Qb3 meets ...b5, driving the bishop off its diagonal",
+   "kind": "move-purpose",
+   "about": "board",
+   "register": "review",
+   "source": "ledger",
+   "pieces": [
+    196,
+    197
+   ],
+   "computedBy": [],
+   "ourLineSaid": false,
+   "engineCheck": "Qb3 b5: best Be2 about 0.0; the bishop does leave the a2-g8 diagonal (Bd3 -0.48)"
+  },
+  {
+   "t": 2074.6,
+   "fen": "r2qkb1r/pp1n1ppp/2p2n2/4p2b/2BPP3/2P2N2/PP4PP/RNBQ1RK1 w kq - 1 9",
+   "san": "Bg5",
+   "idea": "After ...Bh5 he meant Bg5 but feared ...Qb6 hitting b2 and d4",
+   "kind": "why-not-move",
+   "about": "try",
+   "register": "review",
+   "source": "ledger",
+   "pieces": [
+    198,
+    199
+   ],
+   "computedBy": [],
+   "ourLineSaid": false,
+   "engineCheck": "Bg5 Qb6: White +0.65 (Kh1); Black does better with ...Be7 (-0.32)",
+   "checkerFlag": "Engine: ...Qb6 against Bg5 is no problem; Kh1 or Nbd2 leaves White better (+0.6)"
+  },
+  {
+   "t": 2203.1,
+   "fen": "r2qkb1r/pp1n1ppp/2p2n2/4p3/2BPP3/2P2b2/PP4PP/RNB1QRK1 w kq - 0 10",
+   "san": "Rxf3",
+   "idea": "He was seriously weighing gxf3 when ...Bd6 came as a premove",
+   "kind": "other",
+   "about": "board",
+   "register": "review",
+   "source": "ledger",
+   "pieces": [
+    210
+   ],
+   "computedBy": [],
+   "ourLineSaid": false,
+   "engineCheck": "no engine-checkable chess claim (story/opening/practical)"
+  },
+  {
+   "t": 3701.4,
+   "fen": null,
+   "san": null,
+   "idea": "Accuracy about 89 against 80: a high-level game, though not flawless",
+   "kind": "evaluation",
+   "about": "general",
+   "register": "review",
+   "source": "ledger",
+   "pieces": [
+    345
+   ],
+   "computedBy": [],
+   "ourLineSaid": false
   }
  ],
  "gameEndsAt": 1804,
