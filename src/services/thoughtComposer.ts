@@ -26,6 +26,7 @@
 //      interface talk).
 // Surfaces differ only in which steps they ask for and whose record they
 // read; the order and the choice are this file's.
+import { composerSelect, danyaPick, lastMoveOf, rememberMove } from './danyaSelect';
 import { shortenLevel } from './recordShortening';
 import { fadeText, type FadeLevels } from './fadeText';
 import { stripThink } from '../utils/thinkPause';
@@ -525,6 +526,21 @@ export function handedToVoice(
   return { facts: kept, held };
 }
 
+/** THE FITTED SELECTOR's handover (`danyaSelect.danyaPick`): the move's best
+ *  facts by what he says at a move like this one; the rest held as
+ *  `not-his-idea`, never deleted. It remembers what this move said, so the
+ *  next move can tell a new fact from a standing one. */
+export function selectedByDanya(
+  facts: readonly ThoughtFact[],
+  memory: ThoughtMemory | null,
+  moveSquares: ReadonlySet<string> | null,
+): { facts: ThoughtFact[]; held: ComposedThought['held'] } {
+  const live = facts.filter((f) => f.text.trim().length > 0);
+  const { kept, held } = danyaPick(live, moveSquares, lastMoveOf(memory));
+  rememberMove(memory, live);
+  return { facts: kept, held: held.map((fact) => ({ fact, why: 'not-his-idea' as const })) };
+}
+
 /** HIS VOICE (`hisVoice.ts`, one table for every door): a fact a computer of
  *  pure noise made is held as `not-his-idea` on every surface but chat. */
 export { inHisVoice } from './hisVoice';
@@ -646,7 +662,13 @@ export function composeThought(
   // HIS VOICE (`hisVoice.ts`): no surface but chat says a noise computer's
   // line. ONE REASON A MOVE is the lesson's alone: Review is the deep dive and
   // says every job (David 2026-12-04: "Review is suppose to be a deep dive").
-  const handed = handedToVoice(given2, GATE.bar, surface !== 'chat');
+  // WHAT HE WOULD SAY AT THIS MOVE (`danyaSelect`): on a lesson, the fitted
+  // selector picks the move's facts in place of the kind bar — held out on his
+  // own games it says his idea far more often than the order did. The old bar
+  // stays one flag away (`COMPOSER_SELECT`).
+  const handed = surface === 'lesson' && composerSelect() === 'danya'
+    ? selectedByDanya(given2, memory, moveSquares)
+    : handedToVoice(given2, GATE.bar, surface !== 'chat');
   const voiceOnly = surface === 'lesson';
   const facts = handed.facts;
   const held: ComposedThought['held'] = [...handed.held];

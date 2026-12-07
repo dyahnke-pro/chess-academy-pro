@@ -64,7 +64,8 @@ import type { StoredWeighReads } from '../types';
 const BENCH_STUDENT_RATING = 1500;
 import { composeThought, type ComposedThought, type ThoughtFact, type ThoughtSource, NOT_LED } from './thoughtComposer';
 import type { FactKind } from './reviewFacetRank';
-import { moveThoughtFacts, lessonThought } from './moveThoughtFacts';
+import { moveThoughtFacts, lessonThought, moveSquaresOf } from './moveThoughtFacts';
+import { rememberMove, setComposerSelectForTests, setDanyaSelectTableForTests, type SelectTable } from './danyaSelect';
 import { buildReviewSegmentsForTests, type ReviewMoveInput, type ReviewMoveSegment } from './coachFeatureService';
 import { classifyCpLoss } from './gameAnalysisService';
 
@@ -150,6 +151,11 @@ function continuations(notes: readonly Note[]): Map<string, string[]> {
 }
 
 function loadPositions(): Position[] {
+  const all = loadAllPositions();
+  for (const q of all.all) POSITION_BY_ID.set(q.note.id, q);
+  return all.sampled;
+}
+function loadAllPositions(): { all: Position[]; sampled: Position[] } {
   const notes: Note[] = JSON.parse(readFileSync(NOTES, 'utf8')).notes;
   const byId = new Map(notes.map((n) => [n.id, n]));
   const aheadOf = continuations(notes);
@@ -225,7 +231,7 @@ function loadPositions(): Position[] {
   const want = idsFile ? new Set(Object.keys(JSON.parse(readFileSync(idsFile, 'utf8')) as Record<string, unknown>)) : null;
   const sampled = out.filter((p, k) => (want ? want.has(p.note.id) : k % every === offset));
   const limit = Number(process.env.DANYA_BENCH_LIMIT ?? 0);
-  return limit > 0 ? sampled.slice(0, limit) : sampled;
+  return { all: out, sampled: limit > 0 ? sampled.slice(0, limit) : sampled };
 }
 
 // ── reads in the app's shapes ───────────────────────────────────────────────
@@ -462,8 +468,24 @@ const lessonPick = once((p: Position): { facts: ThoughtFact[]; composed: Compose
     fenBefore: p.fenBefore, san: p.san, moverIsStudent: p.own, prev: p.prev,
     line: lineAhead(p), history: p.history, theirLast: p.theirLast, phrases: null, reads: readsOf(p), costCp: costCp(p),
   });
-  return { facts, composed: composeThought(facts, 'lesson', { keys: new Set<string>() }, NOT_LED, null) };
+  // THE SELECTOR'S HELD-OUT READ (DANYA_SELECT_HELDOUT=<dir of select-<video>.json>):
+  // each game scored by a table fitted without it, its novelty read off the
+  // move before in the same game; DANYA_SELECT=order|danya pins the door.
+  const mem = { keys: new Set<string>() };
+  const sel = process.env.DANYA_SELECT as 'order' | 'danya' | undefined;
+  setComposerSelectForTests(sel ?? null);
+  const dir = process.env.DANYA_SELECT_HELDOUT;
+  if (dir) setDanyaSelectTableForTests(JSON.parse(readFileSync(`${dir}/select-${videoOf(p.note.id)}.json`, 'utf8')) as SelectTable);
+  const before = POSITION_BY_ID.get(p.note.id.replace(/-(\d+)$/, (_m, n: string) => `-${Number(n) - 1}`));
+  if (before) rememberMove(mem, lessonFactsOf(before));
+  return { facts, composed: composeThought(facts, 'lesson', mem, NOT_LED, null, moveSquaresOf(p.fenBefore, p.san)) };
 });
+/** The move before's facts (the novelty read), memoized like the pick. */
+const lessonFactsOf = once((p: Position): ThoughtFact[] => moveThoughtFacts({ soundPlies: new Set<number>(), unpricedCredit: 'refused', register: 'live', moveReads: writerFor('lesson').moveReads, namesPlayedMove: true, poolDepth: true, plainThreatsSeen: false, theory: true, story: true, namesOpening: true, tense: 'now',
+  fenBefore: p.fenBefore, san: p.san, moverIsStudent: p.own, prev: p.prev,
+  line: lineAhead(p), history: p.history, theirLast: p.theirLast, phrases: null, reads: readsOf(p), costCp: costCp(p),
+}));
+const POSITION_BY_ID = new Map<string, Position>();
 
 /** THE CANDIDATES REVIEW WEIGHS. The weigh shard's real reads — one engine
  *  line per candidate the human model names, which is what the record stores
