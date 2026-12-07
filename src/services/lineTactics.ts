@@ -133,7 +133,10 @@ export function pinsBy(b: Chess, from: Square): PinRead[] {
           if (u.color === pinner.color || u.piece === 'p' || u.piece === 'k') break;
           first = u;
         } else {
-          if (u.color !== pinner.color && (u.piece === 'k' || ((u.piece === 'q' || u.piece === 'r') && STRIKE_VALUE[u.piece] > STRIKE_VALUE[first.piece]))) {
+          // A pinned piece that moves along the pin line takes the pinner:
+          // the rook on f1 "pinned" to g1 by a queen on e1 just captures it.
+          const alongLine = raysOf(first.piece).some(([a, c]) => a === -df && c === -dr);
+          if (!alongLine && u.color !== pinner.color && (u.piece === 'k' || ((u.piece === 'q' || u.piece === 'r') && STRIKE_VALUE[u.piece] > STRIKE_VALUE[first.piece]))) {
             out.push({ pinner, pinned: first, behind: u });
           }
           break;

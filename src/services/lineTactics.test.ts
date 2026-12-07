@@ -68,3 +68,19 @@ describe('lineTactics roles', () => {
     expect(lineTactics({ fen: new Chess().fen(), prior: null, priorLines: null, lines: [{ moves: ['e2e4', 'e7e5', 'g1f3', 'b8c6'], cp: 30, mate: null }], tries: null })).toEqual([]);
   });
 });
+
+describe('no pin the pinned piece simply takes (reviewer, 2026-12-06)', () => {
+  // 26ZXZEiudhA: "If Qe1, …Qxe1 pins their rook on f1 to their king on g1" —
+  // the rook on f1 takes the queen on e1 along the same rank.
+  it('…Qxe1 with the rook on f1 and the king on g1 is no pin', () => {
+    const fen = 'r1br2k1/1pp1bppp/p1n1p3/3n2B1/PqBP4/1P3N1P/2P1NPP1/R2Q1RK1 w - - 1 13';
+    const b = new Chess(fen); b.move('Qe1'); b.move('Qxe1');
+    expect(pinsBy(b, 'e1')).toEqual([]);
+    const s = strikesInLine(fen, ['d1e1', 'b4e1']);
+    expect(s.some((x) => x.motif === 'pin')).toBe(false);
+  });
+  it('a knight between a rook and the king is still pinned', () => {
+    const b = new Chess('4k3/8/8/8/4r3/8/4N3/4K3 w - - 0 1');
+    expect(pinsBy(b, 'e4').map((p) => p.pinned.square)).toEqual(['e2']);
+  });
+});
