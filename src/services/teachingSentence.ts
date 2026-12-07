@@ -35,6 +35,7 @@ import type { MisconceptionTagId } from '../data/misconceptionTags';
 import type { PlanIdea } from './planIdeas';
 import type { LineTactic, Strike, StrikeUnit, HitPin, DropRead } from './lineTactics';
 import type { PurposeIdea } from './purposeIdeas';
+import type { TryLine, TryUnit } from './tryLines';
 
 /** The board a fact is about, relative to the board on screen. */
 export type FactRelation = 'now' | 'past' | 'line' | 'try';
@@ -3396,6 +3397,120 @@ export function renderPurposeIdea(x: PurposeIdea, subject: string, mine: boolean
     case 'kingOffLine':
       return `After ${x.reply}, ${own} ${P(x.pinned.piece)} on ${x.pinned.square} is pinned to ${own} king on ${x.king}. ${x.kingMove} first takes the king off that ${x.line}.`;
   }
+}
+
+// ───────────── WHAT A TRY LEADS TO (`tryLines`, Danya gold about = "try",
+// 2026-12-06). Relation `try`: always "if …" / "after …", the path from the
+// board on screen. ─────────────
+
+const TRY_PIECE: Record<string, string> = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
+function tryUnit(u: TryUnit, student: 'w' | 'b'): string {
+  return `${u.color === student ? 'your' : 'their'} ${TRY_PIECE[u.piece]} on ${u.square}`;
+}
+const tryWho = (c: 'w' | 'b', student: 'w' | 'b', cap = false): string => (c === student ? (cap ? 'You' : 'you') : (cap ? 'They' : 'they'));
+
+/** Who stands better after the try, in words (White's seat, cp). */
+function tryStanding(cp: number | null, mate: number | null, student: 'w' | 'b'): string {
+  if (mate !== null) return (mate > 0) === (student === 'w') ? 'and you have a forced mate' : 'and they have a forced mate';
+  if (cp === null) return '';
+  const mine = student === 'w' ? cp : -cp;
+  if (Math.abs(mine) < 40) return 'and the game stays about level';
+  const who = mine > 0 ? 'you' : 'they';
+  if (Math.abs(mine) < 120) return `and ${who} stay a little better`;
+  if (Math.abs(mine) < 300) return `and ${who} stay clearly better`;
+  return `and ${who} stay winning`;
+}
+
+/** The verdict clause ("…h6 is about as good as …Qc7, and the game stays level."). */
+function tryVerdictText(t: TryLine, student: 'w' | 'b'): string | null {
+  if (t.claim.kind !== 'verdict') return null;
+  const st = tryStanding(t.claim.cp, t.claim.mate, student);
+  const tail = st ? `, ${st}` : '';
+  switch (t.claim.band) {
+    case 'best': return `${t.name} is the engine's own choice here${tail}.`;
+    case 'close': return `${t.name} is about as good as ${t.bestName}${tail}.`;
+    case 'playable': return `${t.name} is playable, a little below ${t.bestName}${tail}.`;
+    case 'worse': return `${t.name} is a clear step down from ${t.bestName}${tail}.`;
+    case 'bad': return `${t.name} is a real mistake: the engine prefers ${t.bestName}.`;
+  }
+  return null;
+}
+
+/** One try fact as a sentence, from the student's seat. */
+export function renderTryLine(t: TryLine, student: 'w' | 'b', stem: number): string {
+  const c = t.claim;
+  const line = t.path.join(' ');
+  const lead = t.path.length > 1 ? `After ${line}` : `After ${t.name}`;
+  switch (c.kind) {
+    case 'verdict': return tryVerdictText(t, student) ?? '';
+    case 'wins': {
+      const who = tryWho(c.gainer, student);
+      const what = tryUnit(c.unit, student);
+      const worth = ({ p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 } as Record<string, number>)[c.unit.piece];
+      const verdict = c.gainer === t.mover && t.costCp >= 60 ? ` Even so, the engine prefers ${t.bestName}.`
+        : c.gainer !== t.mover && t.costCp < 60 && t.bestName ? ` The engine still rates ${t.name} fine: ${tryWho(t.mover, student)} get enough for it.` : '';
+      if (c.back) return `If ${line}, ${who} win back ${what}.${verdict}`;
+      const up = c.net === 1 ? 'a pawn' : `${c.net} pawns' worth`;
+      if (!c.named) return `If ${line}, ${who} come out ${up} up.${verdict}`;
+      if (c.net < worth) return `If ${line}, ${who} win ${what} and come out ${up} up.${verdict}`;
+      return `${rotateStem([`If ${line}, ${who} win ${what}.`, `${line} wins ${what} for ${c.gainer === student ? 'you' : 'them'}.`], stem)}${verdict}`;
+    }
+    case 'centre': return `${lead}, ${c.side === student ? 'you have' : 'they have'} two pawns side by side in the centre, on ${c.squares[0]} and ${c.squares[1]}: a strong centre.`;
+    case 'bishop-pair': return `${lead}, ${c.side === student ? 'you keep' : 'they keep'} the bishop pair: ${c.capture} takes the bishop with a knight.`;
+    case 'stuck': return `${lead}, ${tryUnit(c.unit, student)} is stuck there: it has ${c.safe === 0 ? 'no safe square' : 'only one safe square'} to go to.`;
+    case 'double-hit': {
+      const targets = c.targets.map((u) => `${u.square}`).join(' and ');
+      const owner = c.targets[0].color === student ? 'your' : 'their';
+      const first = t.path.length > 1 ? `If ${t.path.slice(0, -1).join(' ')}, ${c.by} hits ${owner} units on ${targets} at once` : `${c.by} would hit ${owner} units on ${targets} at once`;
+      return c.guard ? `${first}. ${c.guard} guards both.` : `${first}.`;
+    }
+    case 'unpin': return c.threat
+      ? `${t.name} takes the ${TRY_PIECE[t.piece]} off the line, so ${c.threat} would no longer pin ${tryUnit(c.pinned, student)}.`
+      : `${t.name} steps out of the pin, so ${tryUnit(c.pinned, student)} is free to move.`;
+    case 'pawn-guard': return `${t.name} puts a pawn where it guards ${tryUnit(c.guarded, student)}.`;
+    case 'readies-lever': return `${t.name} also gets the pawn ready for ${t.mover === 'b' ? '…' : ''}${c.push}, hitting ${tryUnit(c.target, student)}.`;
+    case 'lever': return `${t.name} hits ${tryUnit(c.target, student)}: a pawn break against the chain.`;
+    case 'guard-kills': return `${c.guardMove} guards ${c.square}, and then ${c.tryName} holds: the line no longer wins ${tryUnit(c.lost, student)}.`;
+    case 'clears-castle': return `${t.name} clears the way, so ${tryWho(t.mover, student)} can castle next.`;
+    case 'route': {
+      const what = [c.hits.length ? `hits ${andList(c.hits.map((h) => tryUnit(h, student)))}` : '', c.atKing ? `stands next to ${t.mover === student ? 'their' : 'your'} king's file` : '', c.eyes.length ? `eyes ${andList(c.eyes)}, ${c.eyes.length > 1 ? 'holes' : 'a hole'} no pawn can cover` : ''].filter(Boolean).join(' and ');
+      const free = c.frees ? ` Moving it also frees ${tryUnit(c.frees, student)}.` : '';
+      return `${lead}, the ${TRY_PIECE[c.piece]} is on ${c.to}, where it ${what}.${free}`;
+    }
+    case 'hits': {
+      const parts: string[] = [];
+      if (c.targets.length) parts.push(`${t.name} hits ${andList(c.targets.map((h) => tryUnit(h, student)))}`);
+      if (c.frees) parts.push(`${parts.length ? 'and it' : t.name} clears the way for ${tryUnit(c.frees, student)}`);
+      if (c.pins.length) parts.push(`${c.targets.length ? 'and it' : t.name} pins ${andList(c.pins.map((h) => tryUnit(h, student)))} to the king`);
+      if (c.discovered) parts.push(`${c.targets.length ? 'and it' : t.name} opens the line for ${tryUnit(c.discovered.by, student)} to hit ${tryUnit(c.discovered.target, student)}`);
+      return closeSentence(parts.join(', '));
+    }
+    case 'frees-queen': return `${t.name} clears the way for ${t.mover === student ? 'your' : 'their'} queen on ${c.queen} to swing over to ${c.to}, toward ${t.mover === student ? 'their' : 'your'} king.`;
+    case 'open-file': return `${t.name} puts the rook on the ${c.open ? 'open' : 'half-open'} ${c.file}-file.`;
+    case 'break-reply': return `If ${t.name}, ${c.reply} strikes in the centre and hits ${tryUnit(c.target, student)}.`;
+    case 'safe-grab': return `${t.name} is a safe grab: nothing in the line wins ${tryUnit(c.unit, student).replace(/^(your|their) /, 'the ')} back.`;
+    case 'level-ending': return `${lead}, the queens are off and the engine has the ending about level.`;
+    case 'reply-pins': return `If ${t.name}, ${c.reply} pins ${tryUnit(c.pinned, student)} to ${tryUnit(c.behind, student).replace(/ on [a-h][1-8]$/, '')}.`;
+    case 'reply-hits': return `If ${t.name}, ${c.reply} hits ${tryUnit(c.target, student)}.`;
+    case 'kicked': return `${t.name} hits ${tryUnit(c.target, student)}, but ${c.reply} steps it to ${c.to}.`;
+    case 'threats': return `${c.moves[0].startsWith('…') === (student === 'b') ? 'Your' : 'Their'} threats here are ${andList(c.moves)}: each wins material against a move that does not meet it.`;
+    case 'bad-bishop': return `${lead}, ${tryUnit(c.bishop, student)} is a bad bishop: ${c.bishop.color === student ? 'your' : 'their'} own pawns on ${andList(c.pawns)} stand on its colour and block it.`;
+    case 'plan': {
+      const said = renderPlanIdea(c.idea, student, `${t.key}|plan`);
+      return `${lead}: ${/^(Your|Their|The|A|An|You|They)\b/.test(said) ? said.charAt(0).toLowerCase() + said.slice(1) : said}`;
+    }
+    case 'frees-square': return `${lead}, the pawn has left ${c.square}, so ${andList(c.pieces.map((x) => tryUnit(x, student)))} can use that square.`;
+    case 'pair-now': return `${t.name} takes the bishop pair now. Given a move, ${tryUnit(c.bishop, student)} steps back to ${c.retreat}, out of the knight's reach.`;
+    case 'ending-level': return 'With the queens off, the engine has this ending about level.';
+    case 'opening': return `${t.name} would be the ${c.name}.`;
+    case 'recapture-loses': return `If ${t.name} ${c.reply}, taking back with ${c.recapture} drops ${tryUnit(c.lost, student)} to ${c.punish}.`;
+    case 'new-guard': return c.uncovered
+      ? `${t.name} clears the line, so ${tryUnit(c.guard, student)} now guards ${tryUnit(c.guarded, student)}.`
+      : `${t.name} guards ${tryUnit(c.guarded, student)}, which nothing guarded before.`;
+    case 'outpost-if-falls': return `If ${tryUnit(c.pawn, student)} falls (${t.name}), no pawn can ever kick a knight from ${c.square}: a perfect square for ${c.pawn.color === student ? 'their' : 'your'} knight.`;
+  }
+  void stem;
+  return '';
 }
 
 // ───────────── BOARD JUDGEMENTS (`boardJudgements`): development and time,

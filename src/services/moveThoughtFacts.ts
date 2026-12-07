@@ -680,6 +680,15 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
       ]) {
         facts.push({ ...f, namesStudentMove: false, source: 'weighed', idea: 'choice', weight: 52 });
       }
+      // WHAT A TRY LEADS TO (the Danya gold about = "try", 2026-12-06): the
+      // same moves walked along their own engine line — what the try does and
+      // what its line leads to, each said as "if …" on its own board.
+      for (const f of [
+        ...readBoardAll('tryLines', { fen: i.fenBefore, student, rating: DEFAULT_STUDENT_RATING, reads: weighReads, played: i.san }),
+        ...readBoardAll('tryLines', { fen: fenAfter, student, rating: DEFAULT_STUDENT_RATING, reads: afterReads, played: null }),
+      ]) {
+        facts.push({ ...f, namesStudentMove: false, source: 'weighed', idea: 'choice', weight: 48 });
+      }
     }
     // THE TEACHING MOVES' NEW COMPUTERS (2026-11-05), through the one
     // registry: the pawn break and what it is for. Its idea is the file it

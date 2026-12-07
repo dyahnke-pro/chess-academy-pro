@@ -574,25 +574,12 @@ export function whyNotMove(args: { fen: string; student: Color; rating: number; 
   const bestSan = legal.get(best.moves[0])?.san ?? null;
   const playedMove = args.played ? ((): Move | null => { try { return new Chess(args.fen).move(args.played as string); } catch { return null; } })() : null;
   const playedUci = playedMove ? uciOf(playedMove) : null;
-  const picks = new Set<string>();
-  for (const r of ranked.slice(1, 1 + WHY_NOT_ENGINE_RANKS)) picks.add(r.moves[0]);
-  // The engine's best is weighed too where it is not the move played: his
-  // practical choice can differ, and then the board's reason against it is
-  // said with the engine's verdict.
-  if (best.moves[0] !== playedUci) picks.add(best.moves[0]);
-  const eye = eyeRead(args.fen, args.rating);
-  for (const e of eye.filter((x) => x.p >= CANDIDATE_BAR).sort((x, y) => y.p - x.p).slice(0, WHY_NOT_EYE_PICKS)) picks.add(e.uci);
-  // …and the moves weighed for what they do: a quiet move that threatens or
-  // defends (`weighedMoves.candidateMoves`, the one candidate list).
-  for (const c of candidateMoves(args.fen, args.rating, { played: args.played, scored: null })) picks.add(c.uci);
+  const picks = weighedPicks(args.fen, args.rating, args.played, ranked, playedUci);
   // …and the quiet piece move that goes after a piece, a loose unit or the
-  // pawn beside their king (the battery on f7, the queen on b7): the eye rates it low as a
-  // KIND of move, but a player weighs every move that hits such a target.
+  // pawn beside their king: the eye rates it low as a KIND of move, but a
+  // player weighs every move that hits such a target.
   const byTarget = new Set<string>();
   for (const [u, m] of legal) if (!picks.has(u) && hitsTarget(args.fen, m)) { picks.add(u); byTarget.add(u); }
-  // Every capture and every check is weighed: a strong player looks at each
-  // (`tryCandidates.reasonTries` weighs them the same way).
-  for (const [u, m] of legal) if (m.captured || m.san.includes('+')) picks.add(u);
   const out: WhyNot[] = [];
   for (const uci of picks) {
     if (uci === playedUci) continue;
@@ -632,6 +619,33 @@ export function whyNotMove(args: { fen: string; student: Color; rating: number; 
     if (g) out.push(build(args.fen, playedMove, g, { best: bestSan, cost: null, engineBest: false, played: true, line: [] }));
   }
   return out;
+}
+
+
+/** THE MOVES A PLAYER WEIGHS on `fen` (one list, read by `whyNotMove` and
+ *  `tryLines`): the engine's next best moves (`ranked`: the board's reads,
+ *  best first for the side to move), its best unless it is the move played,
+ *  the eye's picks, the quiet moves that threaten or defend, and every
+ *  capture and check. */
+export function weighedPicks(fen: string, rating: number, played: string | null, ranked: readonly WeighRead[], playedUci: string | null = null): Set<string> {
+  const b = boardOf(fen);
+  const picks = new Set<string>();
+  if (!b || ranked.length === 0) return picks;
+  const legal = new Map(b.moves({ verbose: true }).map((m) => [uciOf(m), m]));
+  for (const r of ranked.slice(1, 1 + WHY_NOT_ENGINE_RANKS)) picks.add(r.moves[0]);
+  // The engine's best is weighed too where it is not the move played: his
+  // practical choice can differ, and then the board's reason against it is
+  // said with the engine's verdict.
+  if (ranked[0].moves[0] !== playedUci) picks.add(ranked[0].moves[0]);
+  const eye = eyeRead(fen, rating);
+  for (const e of eye.filter((x) => x.p >= CANDIDATE_BAR).sort((x, y) => y.p - x.p).slice(0, WHY_NOT_EYE_PICKS)) picks.add(e.uci);
+  // …and the moves weighed for what they do: a quiet move that threatens or
+  // defends (`weighedMoves.candidateMoves`, the one candidate list).
+  for (const c of candidateMoves(fen, rating, { played: played, scored: null })) picks.add(c.uci);
+  // Every capture and every check is weighed: a strong player looks at each
+  // (`tryCandidates.reasonTries` weighs them the same way).
+  for (const [u, m] of legal) if (m.captured || m.san.includes('+')) picks.add(u);
+  return picks;
 }
 
 function build(fen: string, m: Move, reason: WhyNotReason, o: { best: string | null; cost: number | null; engineBest: boolean; played: boolean; line: readonly string[] }): WhyNot {

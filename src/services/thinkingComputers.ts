@@ -248,6 +248,7 @@ export const THINK_STEP: Record<ComputerName, ThinkAnswer> = {
   temptingRefuted: 'candidates',
   temptingOnBoard: 'candidates',
   whyNotMove: 'candidates',
+  tryLines: 'candidates',
   alsoGood: 'candidates',
   squareChoice: 'candidates',
   oppositeBishops: 'assess',
