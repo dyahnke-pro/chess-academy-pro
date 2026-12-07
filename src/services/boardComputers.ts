@@ -79,7 +79,8 @@ import { temptingRefuted, temptingOnBoard, standingRefutations, alsoGood, square
 import { pictureVerdictOf, type PictureConclusions, type PictureLedgerIn } from './pictureVerdict';
 import { costStakes } from './factStakes';
 import { whyNotMove, whyNotName } from './whyNotMove';
-import { renderWhyNot } from './teachingSentence';
+import { tryLines } from './tryLines';
+import { renderWhyNot, renderTryLine } from './teachingSentence';
 import { pawnBreak } from './pawnBreak';
 import { oppositeBishops } from './oppositeBishops';
 import { planSteps, planStepsText, planStepsKey, planStepsHeld } from './planSteps';
@@ -818,6 +819,10 @@ export interface BoardContexts {
    *  only for the threat it lines up that turns out guarded; null on a board
    *  read before anyone moves. */
   whyNotMove: { fen: string; student: Color; rating: number; reads: readonly WeighRead[] | null; played: string | null };
+  /** WHAT A TRY LEADS TO (`tryLines`, the Danya gold about = "try"): each
+   *  move a player weighs here, walked along the engine's own line, with what
+   *  the try does and what its line leads to — relation `try`, "if …". */
+  tryLines: { fen: string; student: Color; rating: number; reads: readonly WeighRead[] | null; played: string | null };
   /** Two moves of the same worth and the board's difference between them. */
   alsoGood: { fenBefore: string; san: string; student: Color; rating: number; reads: readonly WeighRead[] | null };
   /** Which square for the piece: its other squares and what goes wrong there
@@ -4029,6 +4034,36 @@ export const BOARD_COMPUTERS = {
       });
     }),
     computer: 'whyNotMove',
+    kind: 'refuted',
+    phase: ANY,
+    surfaces: {
+      lesson: { wired: 'services/moveThoughtFacts.ts' },
+      learn: { not: 'before the move it names the student\'s own next move (held, Learn names no move unasked); the lesson and Review say it' },
+      review: { wired: 'services/moveThoughtFacts.ts' },
+      play: PLAY_ASK,
+      chat: CHAT_VIA_THOUGHT,
+      tactics: TACTICS_NA,
+      weaknesses: { not: 'a move not played poses nothing to record; the move played is graded by its own cost' },
+      think: { not: 'owed — a step board reads its own step reads (STEP_BOARD_READS), not the lesson\'s board reads around a move' },
+    },
+  },
+  tryLines: {
+    // His teaching through moves nobody played: "gxf3 gets f4 ready against
+    // e5", "…exd4 hands you a big centre", "if d4 falls a knight lands on
+    // e5", "after Bg5, …Qb6 hits d4 and b2 — Qf2 holds both". Each fact is
+    // read with chess.js on a board of the try's own engine line, its path
+    // carried, and the sentence says it as "if …" / "after …".
+    read: ({ fen, student, rating, reads, played }, fact) => safe(() => {
+      const all = tryLines({ fen, reads, rating, played });
+      if (all.length === 0) return null;
+      return all.map((t) => {
+        const mine = t.mover === student;
+        const text = renderTryLine(t, student, stemKeyOf(`${fen}|try|${t.key}`));
+        return fact({ key: t.key, claims: t.claims, text, proof: squaresProof(text, t.squares) ?? NO_PROOF.description, squares: t.squares,
+          stakes: costStakes(t.costCp), seat: mine ? 'student' : 'opponent', namesStudentMove: mine && t.uci !== played, thread: LOCAL_THREAD, fen });
+      }).filter((f) => f.text.length > 0);
+    }),
+    computer: 'tryLines',
     kind: 'refuted',
     phase: ANY,
     surfaces: {

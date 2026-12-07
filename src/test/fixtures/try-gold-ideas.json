@@ -471,5 +471,79 @@
    "2rq1rk1/3b1p1p/2nQ1bp1/pN2p3/2P1P3/P4P2/1P4PP/2KR1BNR w - - 0 16",
    "2rq1rk1/2Qb1p1p/2n2bp1/pN2p3/2P1P3/P4P2/1P4PP/2KR1BNR b - - 1 16"
   ]
+ },
+ "Y-a6cV08zDM:19": {
+  "idea": "Known defence: Na5, Bxf7+ Kf8, separating queen from bishop",
+  "fen": "r1bqk1nr/ppppbppp/2n5/8/2B1P3/1QPp1N2/PP3PPP/RNB1K2R b KQkq - 1 6",
+  "boards": [
+   "r1bqk1nr/ppppbppp/2n5/8/2B1P3/1QPp1N2/PP3PPP/RNB1K2R b KQkq - 1 6",
+   "r1bqk1nr/ppppbppp/8/n7/2B1P3/1QPp1N2/PP3PPP/RNB1K2R w KQkq - 2 7"
+  ]
+ },
+ "Y-a6cV08zDM:49": {
+  "idea": "If Be3, Nc4 brings the knight into play",
+  "fen": "r1b2k1r/pp1pq1p1/2p2bB1/n4Qp1/8/2Pp4/PP3PPP/RNB1K2R w KQ - 2 14",
+  "boards": [
+   "r1b2k1r/pp1pq1p1/2p2bB1/n4Qp1/8/2Pp4/PP3PPP/RNB1K2R w KQ - 2 14"
+  ]
+ },
+ "Y-a6cV08zDM:56": {
+  "idea": "d5 then Qxd3 leads to a complex line that works for Black",
+  "fen": "r1b2k1r/pp1pq1p1/2p2bB1/5Qp1/2n5/2PpB3/PP3PPP/RN3RK1 b - - 5 15",
+  "boards": [
+   "r1b2k1r/pp1pq1p1/2p2bB1/5Qp1/2n5/2PpB3/PP3PPP/RN3RK1 b - - 5 15",
+   "r1b2k1r/pp2q1p1/2p2bB1/3p1Qp1/2n5/2PpB3/PP3PPP/RN3RK1 w - - 0 16"
+  ]
+ },
+ "Y-a6cV08zDM:111": {
+  "idea": "If the knight is defended, the f7 bishop retreats safely",
+  "fen": "r1bq1knr/p1ppbBpp/1p6/n7/Q3P3/2Pp1N2/PP3PPP/RNB1K2R b KQ - 1 12",
+  "boards": [
+   "r1bq1knr/p1ppbBpp/1p6/n7/Q3P3/2Pp1N2/PP3PPP/RNB1K2R b KQ - 1 12"
+  ]
+ },
+ "lLkqjBOGgek:37": {
+  "idea": "After ...Ne4 Nxe4, recapture with the d-pawn to free d5",
+  "fen": "r4rk1/pp1n1ppp/2pq1n2/3p1b2/3P4/2N1PN1P/PP1QBPP1/R4RK1 b - - 2 12",
+  "boards": [
+   "r4rk1/pp1n1ppp/2pq1n2/3p1b2/3P4/2N1PN1P/PP1QBPP1/R4RK1 b - - 2 12",
+   "r4rk1/pp1n1ppp/2pq4/3p1b2/3Pn3/2N1PN1P/PP1QBPP1/R4RK1 w - - 3 13"
+  ]
+ },
+ "lLkqjBOGgek:99": {
+  "idea": "Nh2 aims to answer ...f4 with Ng4",
+  "fen": "5rk1/1p4pp/2pqr3/3n1p2/p2Pp3/P3P2P/1PRQ1PPN/2R3K1 b - - 3 24",
+  "boards": [
+   "5rk1/1p4pp/2pqr3/3n1p2/p2Pp3/P3P2P/1PRQ1PPN/2R3K1 b - - 3 24"
+  ]
+ },
+ "lLkqjBOGgek:163": {
+  "idea": "Middle way: ...Qg6, and after Kh1 bring a knight back via f6",
+  "fen": "r3r1k1/pp1n1ppp/2pq4/5b2/3Pp3/4P2P/PP1QBPPN/R3R1K1 b - - 1 15",
+  "boards": [
+   "r3r1k1/pp1n1ppp/2pq4/5b2/3Pp3/4P2P/PP1QBPPN/R3R1K1 b - - 1 15"
+  ]
+ },
+ "lLkqjBOGgek:164": {
+  "idea": "Alternative lift ...Re6; if Nf1, swing it to h6 instead",
+  "fen": "r3r1k1/pp3ppp/2pq1n2/5b2/3Pp3/4P2P/PP1QBPPN/R3R1K1 w - - 2 16",
+  "boards": [
+   "r3r1k1/pp3ppp/2pq1n2/5b2/3Pp3/4P2P/PP1QBPPN/R3R1K1 w - - 2 16"
+  ]
+ },
+ "6si_sctYAS0:107": {
+  "idea": "Bb5 is good now because ...f6 changed the position",
+  "fen": "r1bqkbnr/pp4pp/2n1p3/1B1pp3/3p4/5N2/PPP2PPP/RNBQ1RK1 w kq - 0 8",
+  "boards": [
+   "r1bqkbnr/pp4pp/2n1p3/1B1pp3/3p4/5N2/PPP2PPP/RNBQ1RK1 w kq - 0 8"
+  ]
+ },
+ "6si_sctYAS0:128": {
+  "idea": "After Kg8, Nxe6 then Qe2 wins c4 too",
+  "fen": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+  "boards": [
+   "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+   "rnbqkbnr/pp3ppp/4p3/3pP1N1/3p4/8/PPP2PPP/RNBQKB1R b KQkq - 1 5"
+  ]
  }
 }

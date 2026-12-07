@@ -1,0 +1,825 @@
+{
+ "_doc": "Per gold idea about a try (about = try, not carried by another builder's spec) on a real board: the move(s) the line must pass through (subject, any of) and the claim's tokens (keys: every group must have one token in the SAME produced line). fens: more boards of the same game the try is read on (the board before the move on screen, or a board of the line he walks). exclude: why the idea is false on its board or refuted by the engine.",
+ "475QvJRimkI:16": {
+  "subject": [
+   "Qe1"
+  ],
+  "keys": [
+   [
+    "steps out of the pin"
+   ],
+   [
+    "f3"
+   ]
+  ]
+ },
+ "475QvJRimkI:29": {
+  "subject": [
+   "gxf3"
+  ],
+  "keys": [
+   [
+    "guards"
+   ],
+   [
+    "e4"
+   ]
+  ]
+ },
+ "475QvJRimkI:31": {
+  "subject": [
+   "gxf3"
+  ],
+  "keys": [
+   [
+    "ready for f4"
+   ],
+   [
+    "e5"
+   ]
+  ]
+ },
+ "475QvJRimkI:32": {
+  "subject": [
+   "f4",
+   "e5"
+  ],
+  "keys": [
+   [
+    "hits"
+   ],
+   [
+    "d6"
+   ],
+   [
+    "f6"
+   ]
+  ],
+  "fens": [
+   "r2qk2r/pp1n1ppp/2pb1n2/4p3/2BPP3/2P2P2/PP5P/RNB1QRK1 w kq - 1 11"
+  ]
+ },
+ "475QvJRimkI:36": {
+  "subject": [
+   "Qb6"
+  ],
+  "keys": [
+   [
+    "d4"
+   ],
+   [
+    "b2"
+   ],
+   [
+    "at once"
+   ]
+  ]
+ },
+ "475QvJRimkI:37": {
+  "subject": [
+   "Qb6"
+  ],
+  "keys": [
+   [
+    "Qf2"
+   ],
+   [
+    "guards both"
+   ]
+  ]
+ },
+ "475QvJRimkI:40": {
+  "subject": [
+   "exd4"
+  ],
+  "keys": [
+   [
+    "kick a knight from e5"
+   ]
+  ]
+ },
+ "475QvJRimkI:44": {
+  "subject": [
+   "Kh1"
+  ],
+  "keys": [
+   [
+    "Qb6"
+   ],
+   [
+    "no longer pin"
+   ],
+   [
+    "d4"
+   ]
+  ]
+ },
+ "475QvJRimkI:47": {
+  "subject": [
+   "Bxh2"
+  ],
+  "keys": [
+   [
+    "h2"
+   ],
+   [
+    "win",
+    "come out"
+   ]
+  ],
+  "fens": [
+   "r3k2r/ppqn1ppp/2pb1n2/6B1/2BPP3/5R2/PP1N2PP/R3Q1K1 b kq - 0 13"
+  ],
+  "first": true
+ },
+ "475QvJRimkI:48": {
+  "subject": [
+   "exd4"
+  ],
+  "keys": [
+   [
+    "cxd4"
+   ],
+   [
+    "strong centre"
+   ]
+  ]
+ },
+ "475QvJRimkI:57": {
+  "subject": [
+   "Nxd6"
+  ],
+  "keys": [
+   [
+    "bishop pair"
+   ]
+  ]
+ },
+ "475QvJRimkI:60": {
+  "subject": [
+   "Bxh2"
+  ],
+  "keys": [
+   [
+    "h2"
+   ],
+   [
+    "stuck"
+   ]
+  ]
+ },
+ "475QvJRimkI:65": {
+  "subject": [
+   "Nxd6"
+  ],
+  "keys": [
+   [
+    "bishop pair"
+   ]
+  ]
+ },
+ "475QvJRimkI:78": {
+  "subject": [
+   "Qh3"
+  ],
+  "keys": [
+   [
+    "d7"
+   ],
+   [
+    "h7"
+   ]
+  ]
+ },
+ "6si_sctYAS0:2": {
+  "subject": [
+   "Nd2"
+  ],
+  "keys": [
+   [
+    "Tarrasch"
+   ]
+  ]
+ },
+ "6si_sctYAS0:30": {
+  "subject": [
+   "a6"
+  ],
+  "keys": [
+   [
+    "taking back with …axb5"
+   ],
+   [
+    "rook on a8"
+   ]
+  ],
+  "fens": [
+   "r1b1kbnr/p4ppp/1qn1p3/1p1pP3/P1pP4/1P3N2/2P1BPPP/RNBQK2R b KQkq - 0 8"
+  ]
+ },
+ "6si_sctYAS0:31": {
+  "subject": [
+   "Bb7"
+  ],
+  "keys": [
+   [
+    "a8"
+   ],
+   [
+    "guard"
+   ]
+  ],
+  "fens": [
+   "r1b1kbnr/p4ppp/1qn1p3/1p1pP3/P1pP4/1P3N2/2P1BPPP/RNBQK2R b KQkq - 0 8"
+  ]
+ },
+ "6si_sctYAS0:32": {
+  "subject": [
+   "Bb7"
+  ],
+  "keys": [
+   [
+    "a8"
+   ],
+   [
+    "guard"
+   ]
+  ],
+  "fens": [
+   "r1b1kbnr/p4ppp/1qn1p3/1p1pP3/P1pP4/1P3N2/2P1BPPP/RNBQK2R b KQkq - 0 8"
+  ]
+ },
+ "6si_sctYAS0:64": {
+  "subject": [
+   "Be7",
+   "Bd6",
+   "Bb4",
+   "Bc5"
+  ],
+  "keys": [
+   [
+    "castle"
+   ]
+  ]
+ },
+ "6si_sctYAS0:85": {
+  "subject": [
+   "Nxd4"
+  ],
+  "keys": [
+   [
+    "level"
+   ]
+  ],
+  "fens": [
+   "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5"
+  ]
+ },
+ "6si_sctYAS0:89": {
+  "subject": [
+   "Bd3"
+  ],
+  "keys": [
+   [
+    "about as good",
+    "engine's own choice"
+   ]
+  ],
+  "fens": [
+   "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5"
+  ]
+ },
+ "6si_sctYAS0:95": {
+  "subject": [
+   "Nb3"
+  ],
+  "keys": [
+   [
+    "knight is on b3"
+   ],
+   [
+    "d4"
+   ]
+  ]
+ },
+ "6si_sctYAS0:96": {
+  "subject": [
+   "Nb3"
+  ],
+  "keys": [
+   [
+    "frees"
+   ],
+   [
+    "c1"
+   ]
+  ],
+  "fens": [
+   "r1bqk1nr/pp3ppp/2n1p3/2bpP3/3p4/3B1N2/PPPN1PPP/R1BQ1RK1 b kq - 5 7"
+  ]
+ },
+ "6si_sctYAS0:97": {
+  "subject": [
+   "O-O"
+  ],
+  "keys": [
+   [
+    "Bxh7"
+   ]
+  ],
+  "fens": [
+   "r1bqk2r/pp2nppp/1bn1p3/3pP3/3p4/1N1B1N2/PPP2PPP/R1BQR1K1 b kq - 9 9"
+  ]
+ },
+ "6si_sctYAS0:102": {
+  "subject": [
+   "Bc5",
+   "Nbd2",
+   "Nb3"
+  ],
+  "keys": [
+   [
+    "c8 is a bad bishop"
+   ]
+  ]
+ },
+ "6si_sctYAS0:105": {
+  "subject": [
+   "f6"
+  ],
+  "keys": [
+   [
+    "e5"
+   ],
+   [
+    "pawn break"
+   ]
+  ],
+  "fens": [
+   "r1bqkbnr/pp3ppp/2n1p3/3pP3/3p4/3B1N2/PPP2PPP/RNBQ1RK1 b kq - 3 6"
+  ]
+ },
+ "6si_sctYAS0:106": {
+  "subject": [
+   "Bb5"
+  ],
+  "keys": [
+   [
+    "engine's own choice"
+   ]
+  ],
+  "fens": [
+   "r1bqkbnr/pp4pp/2n1pp2/3pP3/3p4/3B1N2/PPP2PPP/RNBQ1RK1 w kq - 0 7"
+  ]
+ },
+ "6si_sctYAS0:108": {
+  "subject": [
+   "Qh5",
+   "Nxc6"
+  ],
+  "keys": [
+   [
+    "threats"
+   ],
+   [
+    "Qh5"
+   ],
+   [
+    "Nxc6"
+   ]
+  ]
+ },
+ "6si_sctYAS0:109": {
+  "subject": [
+   "Bb5"
+  ],
+  "keys": [
+   [
+    "pins"
+   ],
+   [
+    "c6"
+   ]
+  ],
+  "fens": [
+   "r1bqkbnr/pp4pp/2n1pp2/3pP3/3p4/3B1N2/PPP2PPP/RNBQ1RK1 w kq - 0 7"
+  ]
+ },
+ "6si_sctYAS0:110": {
+  "subject": [
+   "f6"
+  ],
+  "keys": [
+   [
+    "playable"
+   ]
+  ]
+ },
+ "6si_sctYAS0:116": {
+  "subject": [
+   "Bd7"
+  ],
+  "keys": [
+   [
+    "queen on d8 now guards"
+   ],
+   [
+    "a8"
+   ]
+  ]
+ },
+ "6si_sctYAS0:118": {
+  "subject": [
+   "g4"
+  ],
+  "keys": [
+   [
+    "Nh4"
+   ]
+  ],
+  "fens": [
+   "r1b1kb1r/p4ppp/1qn1p3/1p1pPn2/2pP4/1PP2N2/P3BPPP/RNBQ1RK1 w kq - 3 10"
+  ]
+ },
+ "6si_sctYAS0:123": {
+  "subject": [
+   "Ne4"
+  ],
+  "keys": [
+   [
+    "eyes d6"
+   ]
+  ]
+ },
+ "1671V8LrEwk:12": {
+  "subject": [
+   "d5"
+  ],
+  "keys": [
+   [
+    "strikes"
+   ],
+   [
+    "c4"
+   ]
+  ]
+ },
+ "1671V8LrEwk:14": {
+  "subject": [
+   "Nxe4"
+  ],
+  "keys": [
+   [
+    "level"
+   ]
+  ]
+ },
+ "1671V8LrEwk:20": {
+  "subject": [
+   "Nxd4"
+  ],
+  "keys": [
+   [
+    "safe grab"
+   ]
+  ]
+ },
+ "1671V8LrEwk:26": {
+  "subject": [
+   "Nde4"
+  ],
+  "keys": [
+   [
+    "d4"
+   ],
+   [
+    "opens the line"
+   ]
+  ]
+ },
+ "1671V8LrEwk:47": {
+  "subject": [
+   "Na5"
+  ],
+  "keys": [
+   [
+    "knight is on c4"
+   ]
+  ]
+ },
+ "1671V8LrEwk:60": {
+  "exclude": "refuted by the engine on its board (depth 12): …h6 and …Rfe8 both drop b7 to Rxb7 and cost about 1.5 pawns against …Rab8, so 'h6 also fine' is false there"
+ },
+ "1671V8LrEwk:66": {
+  "exclude": "false on its board: no bishop of theirs covers h7 (their light bishop is on f1), and both …g6 and …h6 drop b7 to Rxb7 (about 1.6 pawns worse than …Rab8 at depth 12)"
+ },
+ "1671V8LrEwk:71": {
+  "subject": [
+   "Kxf7"
+  ],
+  "keys": [
+   [
+    "Qxb4"
+   ],
+   [
+    "back"
+   ]
+  ]
+ },
+ "26ZXZEiudhA:46": {
+  "subject": [
+   "Nfe5"
+  ],
+  "keys": [
+   [
+    "queen to the kingside",
+    "frees your queen"
+   ]
+  ]
+ },
+ "2Mys0GRUgM4:24": {
+  "subject": [
+   "h5"
+  ],
+  "keys": [
+   [
+    "engine's own choice"
+   ],
+   [
+    "stay a little better"
+   ]
+  ]
+ },
+ "2Mys0GRUgM4:43": {
+  "exclude": "refuted by the engine on its board (depth 12): Nxd6 is rated 0.7 pawns below Qxd6 (+1.15 against +1.87), so 'equally possible, the choice does not matter' is false there"
+ },
+ "2Mys0GRUgM4:47": {
+  "subject": [
+   "Kb1"
+  ],
+  "keys": [
+   [
+    "playable"
+   ]
+  ]
+ },
+ "475QvJRimkI:74": {
+  "subject": [
+   "Nxd6"
+  ],
+  "keys": [
+   [
+    "bishop pair now"
+   ],
+   [
+    "steps back"
+   ]
+  ]
+ },
+ "1671V8LrEwk:73": {
+  "subject": [
+   "O-O",
+   "Nfd2",
+   "h4",
+   "a4",
+   "h3"
+  ],
+  "keys": [
+   [
+    "queens off"
+   ],
+   [
+    "level"
+   ]
+  ],
+  "fens": [
+   "r1b4r/ppppk1pp/8/8/3Pn3/5N2/PP3PPP/RN2K2R w KQ - 0 13"
+  ]
+ },
+ "6si_sctYAS0:149": {
+  "subject": [
+   "c3"
+  ],
+  "keys": [
+   [
+    "c4"
+   ],
+   [
+    "target"
+   ],
+   [
+    "knight onto it"
+   ]
+  ],
+  "fens": [
+   "r3kbnr/p4ppp/1qn1p3/4P3/2pP4/5N2/2P2PPP/RNBQK2R w KQkq - 0 12"
+  ]
+ },
+ "6si_sctYAS0:93": {
+  "subject": [
+   "Bc5",
+   "Nge7",
+   "Qc7",
+   "Bd7",
+   "h6"
+  ],
+  "keys": [
+   [
+    "c8 is a bad bishop"
+   ]
+  ]
+ },
+ "26ZXZEiudhA:8": {
+  "subject": [
+   "Bb5"
+  ],
+  "first": true,
+  "keys": [
+   [
+    "axb5"
+   ],
+   [
+    "bishop on b5"
+   ]
+  ]
+ },
+ "2Mys0GRUgM4:57": {
+  "subject": [
+   "Qb6"
+  ],
+  "keys": [
+   [
+    "queen is on b6"
+   ]
+  ]
+ },
+ "Y-a6cV08zDM:19": {
+  "subject": [
+   "Na5"
+  ],
+  "keys": [
+   [
+    "c4"
+   ],
+   [
+    "b3"
+   ],
+   [
+    "at once"
+   ]
+  ]
+ },
+ "Y-a6cV08zDM:49": {
+  "subject": [
+   "Nc4"
+  ],
+  "keys": [
+   [
+    "knight is on c4"
+   ]
+  ]
+ },
+ "Y-a6cV08zDM:56": {
+  "subject": [
+   "d5"
+  ],
+  "first": true,
+  "keys": [
+   [
+    "playable",
+    "about as good",
+    "engine's own choice"
+   ]
+  ]
+ },
+ "lLkqjBOGgek:99": {
+  "subject": [
+   "Ng4"
+  ],
+  "keys": [
+   [
+    "knight is on g4"
+   ]
+  ]
+ },
+ "lLkqjBOGgek:163": {
+  "subject": [
+   "Qg6"
+  ],
+  "first": true,
+  "keys": [
+   [
+    "knight is on f6"
+   ]
+  ]
+ },
+ "lLkqjBOGgek:164": {
+  "subject": [
+   "Re6"
+  ],
+  "first": true,
+  "keys": [
+   [
+    "rook is on h6"
+   ]
+  ],
+  "fens": [
+   "r3r1k1/pp1n1ppp/2pq4/5b2/3Pp3/4P2P/PP1QBPPN/R3R1K1 b - - 1 15"
+  ]
+ },
+ "lLkqjBOGgek:37": {
+  "subject": [
+   "dxe4"
+  ],
+  "keys": [
+   [
+    "left d5"
+   ]
+  ]
+ },
+ "6si_sctYAS0:107": {
+  "subject": [
+   "Bb5"
+  ],
+  "keys": [
+   [
+    "pins"
+   ],
+   [
+    "c6"
+   ]
+  ],
+  "fens": [
+   "r1bqkbnr/pp4pp/2n1pp2/3pP3/3p4/3B1N2/PPP2PPP/RNBQ1RK1 w kq - 0 7"
+  ]
+ },
+ "Y-a6cV08zDM:111": {
+  "exclude": "false on its board: Black is to move and …Kxf7 simply takes the bishop (engine −2.4 at depth 12), so the f7 bishop does not retreat safely there"
+ },
+ "6si_sctYAS0:128": {
+  "subject": [
+   "Nxe6"
+  ],
+  "first": true,
+  "keys": [
+   [
+    "c4"
+   ]
+  ],
+  "fens": [
+   "r4bkr/p5pp/1qn1pn2/6N1/2pP4/8/2P2PPP/RNBQR1K1 w - - 4 16"
+  ]
+ },
+ "26ZXZEiudhA:62": {
+  "subject": [
+   "Ned5",
+   "Nd5"
+  ],
+  "first": true,
+  "keys": [
+   [
+    "Bc4 hits"
+   ],
+   [
+    "d5"
+   ]
+  ]
+ },
+ "26ZXZEiudhA:66": {
+  "subject": [
+   "Rd7"
+  ],
+  "first": true,
+  "keys": [
+   [
+    "mistake",
+    "win"
+   ]
+  ]
+ },
+ "6si_sctYAS0:101": {
+  "subject": [
+   "Qh4"
+  ],
+  "first": true,
+  "keys": [
+   [
+    "queen on h4"
+   ]
+  ]
+ },
+ "475QvJRimkI:106": {
+  "subject": [
+   "Qh3"
+  ],
+  "first": true,
+  "keys": [
+   [
+    "clears the way"
+   ]
+  ],
+  "fens": [
+   "2k1rrn1/ppqn1p1p/2pb2p1/4p3/2NPP3/2PBBRQ1/PP4PP/R5K1 w - - 0 17"
+  ]
+ }
+}

@@ -16,28 +16,35 @@ import { readFileSync } from 'node:fs';
 import { tryLines } from './tryLines';
 import { renderTryLine } from './teachingSentence';
 import type { WeighRead } from './weighedMoves';
+import { setOpeningPositions } from './openingPositions';
 
 const RUN = process.env.TRY_GOLD === '1';
 const key4 = (fen: string): string => fen.split(' ').slice(0, 4).join(' ');
 const RAW = RUN ? JSON.parse(readFileSync('src/test/fixtures/try-gold-reads.json', 'utf8')) as Record<string, WeighRead[]> : {};
 const BY4 = new Map(Object.entries(RAW).map(([f, r]) => [key4(f), r] as const));
 const IDEAS = RUN ? JSON.parse(readFileSync('src/test/fixtures/try-gold-ideas.json', 'utf8')) as Record<string, { idea: string; fen: string; boards: string[] }> : {};
-const SPEC = RUN ? JSON.parse(readFileSync('scripts/danya-gold/tries-spec.json', 'utf8')) as Record<string, { subject?: string[]; keys?: string[][]; fens?: string[]; exclude?: string }> : {};
+const SPEC = RUN ? JSON.parse(readFileSync('scripts/danya-gold/tries-spec.json', 'utf8')) as Record<string, { subject?: string[]; keys?: string[][]; fens?: string[]; exclude?: string; first?: boolean }> : {};
 const norm = (s: string): string => s.replace(/^…/, '').replace(/[+#]$/, '');
 
+const CACHE = new Map<string, string[]>();
 function linesOn(fen: string): string[] {
+  const hit = CACHE.get(fen);
+  if (hit) return hit;
   const reads = RAW[fen] ?? BY4.get(key4(fen));
   if (!reads) return [];
   // The board is read from both seats' view: the student is the side the
   // gold talks to on that board — either seat, both said.
   const out: string[] = [];
+  const all = tryLines({ fen, reads, rating: 1500, played: null });
   for (const student of ['w', 'b'] as const) {
-    for (const t of tryLines({ fen, reads, rating: 1500, played: null })) out.push(`${t.path.map(norm).join(' ')} || ${renderTryLine(t, student, 0)}`);
+    for (const t of all) out.push(`${t.path.map(norm).join(' ')} || ${renderTryLine(t, student, 0)}`);
   }
+  CACHE.set(fen, out);
   return out;
 }
 
 describe.skipIf(!RUN)('try gold', () => {
+  if (RUN) setOpeningPositions(JSON.parse(readFileSync('public/data/opening-positions.json', 'utf8')) as Record<string, [string, number]>);
   it('prints every idea with the produced line or MISS', () => {
     let total = 0; let covered = 0; let excluded = 0; const rows: string[] = [];
     for (const [id, idea] of Object.entries(IDEAS)) {
@@ -48,7 +55,7 @@ describe.skipIf(!RUN)('try gold', () => {
       const texts = [...new Set([...idea.boards, ...(spec.fens ?? [])].flatMap(linesOn))];
       const hit = texts.find((t) => {
         const [path, text] = t.split(' || ');
-        return spec.subject!.some((s) => path.split(' ').includes(norm(s))) && (spec.keys ?? []).every((g) => g.some((k) => text.includes(k)));
+        return spec.subject!.some((s) => (spec.first ? path.split(' ')[0] === norm(s) : path.split(' ').includes(norm(s)))) && (spec.keys ?? []).every((g) => g.some((k) => text.includes(k)));
       });
       if (hit) { covered += 1; rows.push(`HIT  ${id} ${idea.idea} — ${hit.split(' || ')[1]}`); }
       else {

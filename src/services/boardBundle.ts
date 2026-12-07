@@ -360,6 +360,7 @@ export const BUNDLE_ADAPTERS: { [K in ComputerId]: Adapter<K> } = {
   // `priorMove` is the move BEFORE the one weighed (a recapture is half a trade), not the move itself.
   temptingRefuted: (b) => { const MOVE = moveOf(b); return MOVE ? { fenBefore: MOVE.fenBefore, san: MOVE.san, student: b.student, rating: b.rating, reads: null, priorMove: asMove(earlierOf(b) ?? null) } : null; },
   temptingNow: (b) => ({ fen: b.fen, student: b.student, rating: b.rating, reads: null, priorMove: b.priorMove }),
+  tryLines: (b) => { const MOVE = moveOf(b); return MOVE ? { fen: MOVE.fenBefore, student: b.student, rating: b.rating, reads: null, played: MOVE.san } : null; },
   whyNotMove: (b) => { const MOVE = moveOf(b); return MOVE ? { fen: MOVE.fenBefore, student: b.student, rating: b.rating, reads: null, played: MOVE.san } : null; },
   alsoGood: (b) => { const MOVE = moveOf(b); return MOVE ? { fenBefore: MOVE.fenBefore, san: MOVE.san, student: b.student, rating: b.rating, reads: null } : null; },
   squareChoice: (b) => { const MOVE = moveOf(b); const s = earlierOf(b); const loss = cpLossOf(b); return MOVE && s !== undefined ? { fenBefore: MOVE.fenBefore, san: MOVE.san, student: b.student, rating: b.rating, reads: null, priorMove: asMove(s), beaten: loss !== null && loss >= INACCURACY_CP ? b.priorLines?.[0]?.moves[0] ?? null : null, namesStudentMoves: true } : null; },
