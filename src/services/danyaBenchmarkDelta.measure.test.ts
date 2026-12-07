@@ -56,6 +56,11 @@ it.runIf(RUN)('delta: the new computers on every benchmark move', () => {
           }
         }
       }
+      if (which.has('queenOut') && m.history && after.length) {
+        for (const f of readBoardAll('boardJudgements', { words: { fenBefore: m.fenBefore, san: m.san, moverIsStudent: m.fenBefore.split(' ')[1] === it2.student, tense: 'now', namesPlayedMove: true }, student: it2.student, history: m.history, after, passAfter: [] } as never)) {
+          if (f.claims.some((c) => c.endsWith(':queen-out'))) facts.push({ computer: 'boardJudgements', text: f.text, kept: false, held: 'delta' });
+        }
+      }
       if (before.length && which.has('turning')) {
         for (const reg of ['live', 'review'] as const) {
           for (const f of readBoardAll('evalWords', { words: { fenBefore: m.fenBefore, san: m.san, moverIsStudent: m.fenBefore.split(' ')[1] === it2.student, tense: reg === 'live' ? 'now' : 'past', namesPlayedMove: true }, student: it2.student, before, after, priorCostsCp: null } as never)) {

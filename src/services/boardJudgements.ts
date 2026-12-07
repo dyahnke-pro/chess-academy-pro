@@ -97,7 +97,7 @@ const canCastle = (board: Chess, side: Color): boolean => {
 
 // ─────────────────────────────── developmentLag ───────────────────────────────
 export interface DevelopmentLagRead {
-  kind: 'costing' | 'no-time';
+  kind: 'costing' | 'no-time' | 'queen-out';
   /** The side that is behind. */
   side: Color;
   king: Square;
@@ -106,7 +106,16 @@ export interface DevelopmentLagRead {
   heavy: { square: Square; piece: PieceSymbol; file: string; open: 'open' | 'half-open' } | null;
   /** The engine's score for the other side, in pawns rounded down. */
   edgePawns: number;
+  /** 'queen-out': the lagging side's queen, out early while its pieces wait. */
+  queen?: Square;
 }
+
+/** 'queen-out' speaks only where the engine already favours the developed
+ *  side by this much: the principle (develop before the queen goes hunting)
+ *  is said where the board agrees with it, never against the engine. */
+export const QUEEN_OUT_EDGE_CP = 30;
+/** …and the other side has this many more pieces out. */
+export const QUEEN_OUT_LEAD = 2;
 
 /** A king's file with no pawn of its own side is open toward it. */
 function fileState(board: Chess, file: number, side: Color): 'open' | 'half-open' | null {
@@ -143,6 +152,31 @@ export function developmentLag(fenBefore: string, san: string, after: AnalysisLi
   // The lagging side's own king walk that gives up castling.
   if (p.m.piece === 'k' && !p.m.flags.includes('k') && !p.m.flags.includes('q') && canCastle(p.before, mover) && !canCastle(p.after, mover)) {
     return make(mover, 'no-time', null);
+  }
+  // THE QUEEN OUT, THE PIECES AT HOME (his "a centralised queen plus an
+  // undeveloped side means tactics are coming", "you cannot survive as Black
+  // without developing"): after any move, a side whose queen has left its
+  // back rank while its king is still in the middle and two or more of its
+  // minor pieces have not moved, with the engine already a pawn up for the
+  // other side.
+  for (const side of [other(mover), mover]) {
+    const king = kingOf(p.after, side);
+    if (!king || !inMiddle(king, side)) continue;
+    const back = side === 'w' ? '1' : '8';
+    const queen = p.after.board().flat().find((x) => x?.type === 'q' && x.color === side);
+    if (!queen || queen.square[1] === back) continue;
+    const home = homePieces(p.after, side, false);
+    const homeMinors = home.filter((s) => p.after.get(s)?.type !== 'r').length;
+    if (homeMinors < 2) continue;
+    // THE LEAD IS REAL: the other side has two more pieces out (a castled
+    // king counts as one), so the board shows who developed, not an opening
+    // whose queen comes out early by design.
+    const theirKing = kingOf(p.after, other(side));
+    const theirOut = 4 - homePieces(p.after, other(side), true).length + (theirKing && !inMiddle(theirKing, other(side)) ? 1 : 0);
+    if (theirOut - (4 - homeMinors) < QUEEN_OUT_LEAD) continue;
+    const edge = scoreFor(after, other(side));
+    if (edge === null || edge < QUEEN_OUT_EDGE_CP) continue;
+    return { kind: 'queen-out', side, king, home, heavy: null, edgePawns: Math.floor(Math.min(edge, 9900) / 100), queen: queen.square };
   }
   return null;
 }

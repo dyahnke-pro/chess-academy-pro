@@ -26255,6 +26255,7 @@
 "b7c0d75584d5",
 "bcd410298116",
 "bdea078af1e0",
+"be1cf6b48c4d",
 "bf913f8b2596",
 "c194fa932851",
 "c243afdabbc2",
@@ -31560,7 +31561,7 @@
 "wrong": []
 },
 "26ZXZEiudhA#19": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "005a52ee6935",
@@ -31658,6 +31659,7 @@
 "b27d6771665a",
 "b2fa3ed48388",
 "ba9419557e52",
+"be1cf6b48c4d",
 "bf68842acc86",
 "c194fa932851",
 "c1e8142d7d39",
@@ -32240,7 +32242,7 @@
 "wrong": []
 },
 "26ZXZEiudhA#20": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "0355df3fe925",
@@ -32357,6 +32359,7 @@
 "b7c0d75584d5",
 "b8b64d200c95",
 "bdea078af1e0",
+"be1cf6b48c4d",
 "be6007ab28e0",
 "beff0b8738eb",
 "c194fa932851",
@@ -43366,7 +43369,7 @@
 "wrong": []
 },
 "26ZXZEiudhA#70": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "005a52ee6935",
@@ -43464,6 +43467,7 @@
 "b27d6771665a",
 "b2fa3ed48388",
 "ba9419557e52",
+"be1cf6b48c4d",
 "bf68842acc86",
 "c194fa932851",
 "c1e8142d7d39",
@@ -80838,6 +80842,7 @@
 "e886083f72f8",
 "e9fb7aad41c7",
 "ea091a33a9fe",
+"eb1452c51399",
 "ed9fc68b5251",
 "f076c2df4a76",
 "f0c58af89666",
@@ -118184,6 +118189,7 @@
 "b5868af01721",
 "b6f4e0dd5d11",
 "cfd89814c661",
+"dc06e4f7b1d2",
 "ef5b5dfda29f"
 ],
 "wrong": []
@@ -119306,6 +119312,8 @@
 "by": "hand",
 "same": [],
 "seen": [
+"1ff42c219b8d",
+"46315417c301",
 "53f575090109",
 "57f504497d28",
 "8540cda4f28b",
@@ -119321,6 +119329,8 @@
 "same": [],
 "seen": [
 "057e5ba29387",
+"1ff42c219b8d",
+"46315417c301",
 "51d1db64a1e2",
 "8d39a306a6a8",
 "8f2bffcd6f69",
@@ -120203,6 +120213,7 @@
 "seen": [
 "018bf8c2c218",
 "0954f880a17b",
+"48a4f19c4652",
 "4f871d12f0a2",
 "76bbbefa97e9",
 "900d3942051e",
@@ -120215,6 +120226,7 @@
 "same": [],
 "seen": [
 "19bbd759167c",
+"48a4f19c4652",
 "546154b11cd7",
 "9bd2eef341d0",
 "9bf32018c90c",
@@ -120242,6 +120254,7 @@
 "same": [],
 "seen": [
 "0204d13ef56e",
+"48a4f19c4652",
 "564584da0995",
 "71cd7dc1a221",
 "79de88eff954",
@@ -120258,7 +120271,8 @@
 "564584da0995",
 "79de88eff954",
 "90217882bd7d",
-"e8f48bc1ad6a"
+"e8f48bc1ad6a",
+"f914b5c45853"
 ],
 "wrong": []
 },
@@ -120284,7 +120298,8 @@
 "2485b56b0c93",
 "b492f1330f1e",
 "c20d3fb778be",
-"d9922cf49349"
+"d9922cf49349",
+"f914b5c45853"
 ],
 "wrong": []
 },
@@ -120308,6 +120323,7 @@
 "63000e186560",
 "98174dde014c",
 "f3f2d72a5373",
+"f914b5c45853",
 "fc295b9df934"
 ],
 "wrong": []
@@ -120320,7 +120336,8 @@
 "113fb98e788a",
 "429b582b2398",
 "669741f8f240",
-"7f59b0fec8e9"
+"7f59b0fec8e9",
+"f914b5c45853"
 ],
 "wrong": []
 },
@@ -120332,7 +120349,8 @@
 "669741f8f240",
 "7f59b0fec8e9",
 "bdada773d619",
-"c07027c619b1"
+"c07027c619b1",
+"f914b5c45853"
 ],
 "wrong": []
 },
@@ -120390,6 +120408,8 @@
 "same": [],
 "seen": [
 "0d288a7b3128",
+"134cb88085a6",
+"1ff42c219b8d",
 "890193e941ab",
 "9bbe3a249120",
 "a0b2479f8330",
@@ -120399,8 +120419,12 @@
 },
 "KNwKz9Ssi8c#177": {
 "by": "hand",
-"same": [],
+"same": [
+"Development before the queen goes hunting: their queen is on e4 while their knight on b8 and bishop on c8 wait at home and their king sits on e7. The engine already has you two pawns ahead."
+],
 "seen": [
+"134cb88085a6",
+"1ff42c219b8d",
 "4afd5270a7ba",
 "5ae85a44fdd4",
 "785b9ae3f398",
@@ -120413,7 +120437,9 @@
 "by": "hand",
 "same": [],
 "seen": [
+"134cb88085a6",
 "1375d779103f",
+"1ff42c219b8d",
 "36c0bc6310fc",
 "4a6dca0a66f4",
 "7ee40b82297a",
@@ -120426,7 +120452,9 @@
 "same": [],
 "seen": [
 "06671756cd57",
+"134cb88085a6",
 "1375d779103f",
+"1ff42c219b8d",
 "40c398c62361",
 "53f575090109",
 "7216f31a1089",
@@ -120450,8 +120478,10 @@
 "by": "hand",
 "same": [],
 "seen": [
+"1ff42c219b8d",
 "3029749ac6a6",
 "3a62520abc15",
+"41500ec75e91",
 "913423e8fdcc",
 "bdca47dcd414",
 "da4f76b882bc",
@@ -120463,6 +120493,8 @@
 "by": "hand",
 "same": [],
 "seen": [
+"1ff42c219b8d",
+"41500ec75e91",
 "4a6dca0a66f4",
 "5738fca36cdc",
 "7ee40b82297a",
@@ -120489,6 +120521,8 @@
 "by": "hand",
 "same": [],
 "seen": [
+"1eba0b50aa40",
+"1ff42c219b8d",
 "458bb5d6eeb5",
 "4e7a18d465e0",
 "7549946fd4a2",
@@ -120508,7 +120542,8 @@
 "19c719991cc7",
 "1b1560e83b26",
 "2ada419a94e6",
-"2b9922b212a8"
+"2b9922b212a8",
+"f914b5c45853"
 ],
 "wrong": []
 },
@@ -120545,6 +120580,8 @@
 "by": "hand",
 "same": [],
 "seen": [
+"1eba0b50aa40",
+"1ff42c219b8d",
 "6794a5578d7e",
 "a1823017444b",
 "c6ebbb6ed2b5",
@@ -120572,6 +120609,8 @@
 "by": "hand",
 "same": [],
 "seen": [
+"1eba0b50aa40",
+"1ff42c219b8d",
 "6ea3258b53ce",
 "8df2f4fdf6a7",
 "c0f5dbfb1f5a",
@@ -120615,6 +120654,7 @@
 "08197dbe0045",
 "382e9db2316c",
 "3d347d73374b",
+"ea3aacc401bb",
 "ee06d73a2aa1",
 "f33792e208d2"
 ],
@@ -120775,6 +120815,7 @@
 "by": "hand",
 "same": [],
 "seen": [
+"48a4f19c4652",
 "51df26ea7ee0",
 "75d4314df4f1",
 "b9378f203cf2",
@@ -120793,7 +120834,8 @@
 "a859647b8d07",
 "d70e3c8fe603",
 "d9922cf49349",
-"da572f6953f2"
+"da572f6953f2",
+"f914b5c45853"
 ],
 "wrong": []
 },
@@ -120845,7 +120887,9 @@
 "same": [],
 "seen": [
 "06671756cd57",
+"134cb88085a6",
 "1375d779103f",
+"1ff42c219b8d",
 "3ef0db944953",
 "53f575090109",
 "7b2d010906bb",
@@ -120914,6 +120958,7 @@
 "seen": [
 "1b1560e83b26",
 "2e730336e6a6",
+"48a4f19c4652",
 "a65ecc08114b",
 "b221074b535a",
 "d9922cf49349"
@@ -120922,9 +120967,14 @@
 },
 "KNwKz9Ssi8c#219": {
 "by": "hand",
-"same": [],
+"same": [
+"Development before the queen goes hunting: their queen is on e4 while their knight on b8 and bishop on c8 wait at home and their king sits on e7. The engine already has you two pawns ahead.",
+"Their queen is out on e4, but their king is still on e7 and their knight on b8 and bishop on c8 have not moved. A queen alone does not win games: the side whose pieces are out is the one whose tactics come, and the engine already has you six pawns ahead."
+],
 "seen": [
+"1ff42c219b8d",
 "24c2b945da9b",
+"41500ec75e91",
 "45dd30b17b6a",
 "4920ce19c788",
 "8faf25e21560",
@@ -120950,6 +121000,7 @@
 "by": "hand",
 "same": [],
 "seen": [
+"48a4f19c4652",
 "51df26ea7ee0",
 "75d4314df4f1",
 "b9378f203cf2",
@@ -121361,6 +121412,7 @@
 "same": [],
 "seen": [
 "0954f880a17b",
+"48a4f19c4652",
 "4b227daf1661",
 "57d1baa5a192",
 "5c1602a2cb20",
@@ -121767,7 +121819,8 @@
 "7b2d010906bb",
 "8ced40a4cb52",
 "b17cda6cf1fd",
-"d3681d20fa0c"
+"d3681d20fa0c",
+"f914b5c45853"
 ],
 "wrong": []
 },
@@ -121790,6 +121843,8 @@
 "by": "hand",
 "same": [],
 "seen": [
+"134cb88085a6",
+"1ff42c219b8d",
 "4afd5270a7ba",
 "7dee5d071aba",
 "8c38344b494b",
@@ -121829,11 +121884,13 @@
 "by": "hand",
 "same": [],
 "seen": [
+"1ff42c219b8d",
 "50ec8c802727",
 "72d34cf57ba1",
 "913423e8fdcc",
 "96113c94c147",
 "9872648b9eb0",
+"dcea7c4195d8",
 "ea153160ff0a",
 "f172d4b63c35",
 "fa7f74583538"
@@ -121848,9 +121905,11 @@
 "38d62558a969",
 "3c7f643a3089",
 "68e3632abe59",
+"86eac118f305",
 "9872648b9eb0",
 "9bbe3a249120",
-"a1b54049836c"
+"a1b54049836c",
+"dcea7c4195d8"
 ],
 "wrong": []
 },
@@ -121901,10 +121960,12 @@
 "same": [],
 "seen": [
 "009fab69a826",
+"1ff42c219b8d",
 "2c8ace6eb717",
 "4d93aa0a9ab8",
 "664800b1093b",
 "9587115612a1",
+"dcea7c4195d8",
 "ea153160ff0a"
 ],
 "wrong": []
@@ -121943,8 +122004,10 @@
 "by": "hand",
 "same": [],
 "seen": [
+"062ceffc1e3c",
 "3f135f94f643",
 "75945789413c",
+"949c7cd0e78a",
 "a2226a3b6944",
 "aa1fb3a33ac1",
 "c3aced5f6823",
@@ -122024,7 +122087,9 @@
 "by": "hand",
 "same": [],
 "seen": [
+"134cb88085a6",
 "1f598081ef3b",
+"1ff42c219b8d",
 "348216d6ae5e",
 "575429877d26",
 "7f217a61dcc2",
@@ -125861,6 +125926,7 @@
 "475db22274fb",
 "58535726ecf7",
 "5c29e4135fb9",
+"638d1422b8ce",
 "8a72f34142c1",
 "92ed131f0434",
 "9709b97a6dc5",
@@ -126384,6 +126450,7 @@
 "07db021067d5",
 "4cfa89e86f51",
 "5ef2693943e0",
+"638d1422b8ce",
 "6e51fce59e18",
 "b3c750a5fc8d",
 "bac24cc68e61"
@@ -126478,6 +126545,7 @@
 "seen": [
 "066228438e1c",
 "49e9fb8d5a10",
+"638d1422b8ce",
 "866eca88e961",
 "a1bb380156f7",
 "b252d67f2e0e",
@@ -126635,6 +126703,7 @@
 "by": "hand",
 "same": [],
 "seen": [
+"638d1422b8ce",
 "85ead740218c",
 "866eca88e961",
 "a1bb380156f7",
@@ -126731,6 +126800,7 @@
 "0e78259252f6",
 "0eb1d4216695",
 "265e27ee0576",
+"638d1422b8ce",
 "67c8be18a4de",
 "740b8229fa4a",
 "962fd7f5dabf",
@@ -127017,6 +127087,7 @@
 "207f7ed5eed8",
 "5c0a4a9aeffd",
 "60ff689c45fc",
+"638d1422b8ce",
 "7c6328f7369e",
 "883fda6add8a",
 "8f72ae3c1bcc",
@@ -127089,6 +127160,7 @@
 "432200aa561e",
 "448952ecea85",
 "600f3b5f5c0a",
+"638d1422b8ce",
 "6dc7aa73d2dc",
 "89d1dbac79f4",
 "a5b017cae424",
@@ -127248,6 +127320,7 @@
 "4a9252ecb4be",
 "5f5f77191d46",
 "600f3b5f5c0a",
+"638d1422b8ce",
 "a162a32ea0f4",
 "a252efd40ad4",
 "b3c750a5fc8d",
@@ -127303,6 +127376,7 @@
 "1a35207f34b2",
 "27884945160b",
 "305de7197ee8",
+"638d1422b8ce",
 "9898007ebf82",
 "c14dc23f610d",
 "d072f91239ff",
@@ -127593,6 +127667,7 @@
 "seen": [
 "344ef438bdbe",
 "4ad3d8e60bcc",
+"638d1422b8ce",
 "6417fedf8435",
 "6d549ff00bfe",
 "788b73edfb25",
@@ -127607,8 +127682,10 @@
 "by": "hand",
 "same": [],
 "seen": [
+"2c74e0b23315",
 "30edf3a661a1",
 "3fe1aac56cc9",
+"3feeb99859a4",
 "600f3b5f5c0a",
 "696b40f2ae36",
 "98ffc9c7605a",
@@ -127624,6 +127701,7 @@
 "0e78259252f6",
 "1bc096d8e237",
 "2daca8447bef",
+"638d1422b8ce",
 "72b939ab3714",
 "9bf0bbcaf846",
 "b620b8eb8ab2",
@@ -127957,6 +128035,7 @@
 "19514cdc18a9",
 "55bcd43837f0",
 "5fbcc55a799e",
+"638d1422b8ce",
 "6589e84ca803",
 "7d4710e83a2d",
 "7fb97d410d69",

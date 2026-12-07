@@ -3691,7 +3691,7 @@ const pawnsWord = (n: number): string => `${countWord(n)} pawn${n === 1 ? '' : '
 /** A side behind in development with its king in the middle: the move that
  *  puts a heavy piece on that king's file, or the king walk that gives up
  *  castling. `mine`: the lagging side is the student's. */
-export function renderDevelopmentLag(d: { mine: boolean; kind: 'costing' | 'no-time'; king: string; home: readonly string[]; homeTypes: readonly string[]; heavy: { square: string; piece: string; file: string; open: 'open' | 'half-open' } | null; edgePawns: number }, key: string): string {
+export function renderDevelopmentLag(d: { mine: boolean; kind: 'costing' | 'no-time' | 'queen-out'; king: string; home: readonly string[]; homeTypes: readonly string[]; heavy: { square: string; piece: string; file: string; open: 'open' | 'half-open' } | null; edgePawns: number; queen?: string }, key: string): string {
   const lag = sqOwner(d.mine); const Lag = sqOwnerCap(d.mine); const ahead = sqOwner(!d.mine);
   const at = pieceAt(d.home, d.homeTypes);
   const edge = `the engine has ${d.mine ? 'them' : 'you'} over ${pawnsWord(d.edgePawns)} ahead`;
@@ -3699,6 +3699,16 @@ export function renderDevelopmentLag(d: { mine: boolean; kind: 'costing' | 'no-t
     return rotateStem([
       `${Lag} king is still on ${d.king} and ${lag} ${at} have not moved, while ${ahead} ${SQ_PIECE[d.heavy.piece]} on ${d.heavy.square} is already on the ${d.heavy.open} ${d.heavy.file}-file. Falling behind in development is costing ${d.mine ? 'you' : 'them'}: ${edge}.`,
       `${Lag} slow development is costing ${d.mine ? 'you' : 'them'}. ${ahead === 'your' ? 'Your' : 'Their'} ${SQ_PIECE[d.heavy.piece]} on ${d.heavy.square} already stands on the ${d.heavy.open} ${d.heavy.file}-file, at ${lag} king on ${d.king}, with ${lag} ${at} still at home, and ${edge}.`,
+    ], stemKeyOf(key));
+  }
+  if (d.kind === 'queen-out' && d.queen) {
+    const minors = d.home.filter((_, i) => d.homeTypes[i] !== 'r');
+    const minorTypes = d.homeTypes.filter((t) => t !== 'r');
+    const atMinor = pieceAt(minors, minorTypes);
+    const edgeWords = d.edgePawns >= 1 ? `the engine already has ${d.mine ? 'them' : 'you'} ${pawnsWord(d.edgePawns)} ahead` : `the engine already favours ${d.mine ? 'them' : 'you'}`;
+    return rotateStem([
+      `${Lag} queen is out on ${d.queen}, but ${lag} king is still on ${d.king} and ${lag} ${atMinor} have not moved. A queen alone does not win games: the side whose pieces are out is the one whose tactics come, and ${edgeWords}.`,
+      `Development before the queen goes hunting: ${lag} queen is on ${d.queen} while ${lag} ${atMinor} wait at home and ${lag} king sits on ${d.king}. ${edgeWords[0].toUpperCase()}${edgeWords.slice(1)}.`,
     ], stemKeyOf(key));
   }
   return `${Lag} king has given up castling on ${d.king}, with ${lag} ${at} still at home. With the engine ${d.mine ? 'giving them' : 'giving you'} over ${pawnsWord(d.edgePawns)}, ${d.mine ? 'you have' : 'they have'} no time to finish developing.`;

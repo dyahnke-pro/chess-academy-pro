@@ -7224,8 +7224,8 @@ export const BOARD_COMPUTERS = {
       };
       if (j.lag) {
         const mine = j.lag.side === student;
-        boardFact('king', 'king-safety', 58, renderDevelopmentLag({ mine, kind: j.lag.kind, king: j.lag.king, home: j.lag.home, homeTypes: j.lag.home.map(typeAt), heavy: j.lag.heavy, edgePawns: j.lag.edgePawns }, key),
-          [j.lag.king, ...j.lag.home, ...(j.lag.heavy ? [j.lag.heavy.square] : [])], `development-lag:${j.lag.side}:${j.lag.kind}`, mine);
+        boardFact('king', 'king-safety', 58, renderDevelopmentLag({ mine, kind: j.lag.kind, king: j.lag.king, home: j.lag.home, homeTypes: j.lag.home.map(typeAt), heavy: j.lag.heavy, edgePawns: j.lag.edgePawns, queen: j.lag.queen }, key),
+          [j.lag.king, ...j.lag.home, ...(j.lag.heavy ? [j.lag.heavy.square] : []), ...(j.lag.queen ? [j.lag.queen] : [])], `development-lag:${j.lag.side}:${j.lag.kind}`, mine);
       }
       if (j.wingHome) {
         const mine = j.wingHome.side === student;

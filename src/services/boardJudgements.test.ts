@@ -92,3 +92,22 @@ describe('wingPressure', () => {
     expect(wingPressure(fen, 'O-O')).toBeNull();
   });
 });
+
+// Gold boards: the Alapin speedrun (KNwKz9Ssi8c), Black's queen on e4 with
+// three pieces at home; the engine's score after the move (White's view).
+describe('developmentLag — the queen out, the pieces at home', () => {
+  const at = (cp: number) => ({ rank: 1, evaluation: cp, mate: null, moves: [] as string[] } as never);
+  it('Black queen on e4, knight b8 / bishop c8 / knight g8 home, king e8, White better', () => {
+    const r = developmentLag('rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8', 'Be3', at(42));
+    expect(r?.kind).toBe('queen-out');
+    expect(r?.side).toBe('b');
+    expect(r?.queen).toBe('e4');
+    expect(r?.home).toEqual(expect.arrayContaining(['b8', 'c8', 'g8']));
+  });
+  it('silent when the engine does not favour the developed side', () => {
+    expect(developmentLag('rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8', 'Be3', at(-20))).toBeNull();
+  });
+  it('silent once the king has castled', () => {
+    expect(developmentLag('rnb2rk1/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQ - 2 8', 'Be3', at(150))).toBeNull();
+  });
+});
