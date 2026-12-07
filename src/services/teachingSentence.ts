@@ -25,6 +25,7 @@ import { PIECE_NAMES } from '../types/tacticTypes';
 import { Chess, type Square } from 'chess.js';
 import { rotateStem, stemKeyOf } from '../utils/rotateStem';
 import type { WhyNotReason } from './whyNotMove';
+import type { PinnedCapture } from './pinnedCaptures';
 import { andList, orList, countWord } from '../utils/andList';
 import { dotted } from '../utils/sanMark';
 import { openSentence, continueSentence } from '../utils/openSentence';
@@ -3302,6 +3303,27 @@ export function renderTakeBackDrop(d: DropRead, student: 'w' | 'b'): string {
   const other = d.mover === 'w' ? '…' : '';
   const own = d.mover === 'w' ? '' : '…';
   return closeSentence(`If ${other}${d.defence}, ${own}${d.capture}, and taking back with ${other}${d.takeBack} leaves ${unitWords(d.lost, student)} to ${own}${d.drop}`);
+}
+
+/** THE CAPTURE A LINE FORBIDS (`pinnedCaptures`, read by `lineTactics`): a
+ *  pinned piece that cannot take, a capture that pins its own piece, a capture
+ *  that opens a line onto a unit behind it. Said from the student's seat; the
+ *  capture is always an "if". */
+export function renderPinnedCapture(d: PinnedCapture, student: 'w' | 'b'): string {
+  const own = d.side === student ? 'your' : 'their';
+  const opp = d.side === student ? 'their' : 'your';
+  const dot = (san: string, by: 'w' | 'b'): string => `${by === 'b' ? '…' : ''}${san}`;
+  const them = d.side === 'w' ? 'b' : 'w';
+  switch (d.kind) {
+    case 'cannot-take':
+      return d.absolute
+        ? closeSentence(`${openSentence(`${own} ${d.taker.piece} on ${d.taker.square}`)} is pinned to ${own} king on ${d.behind.square} by the ${d.pinner.piece} on ${d.pinner.square}, so it cannot take ${opp} ${d.target.piece} on ${d.target.square}`)
+        : closeSentence(`${openSentence(`${own} ${d.taker.piece} on ${d.taker.square}`)} cannot take ${opp} ${d.target.piece} on ${d.target.square}: it is pinned to ${own} queen on ${d.behind.square} by the ${d.pinner.piece} on ${d.pinner.square}`);
+    case 'self-pin':
+      return closeSentence(`If ${dot(d.capture, d.side)}, ${own} ${d.pinned.piece} on ${d.pinned.square} is left pinned to ${own} king on ${d.behind.square}, and ${dot(d.wins, them)} wins it`);
+    case 'uncovers':
+      return closeSentence(`If ${dot(d.capture, d.side)}, the ${d.line} opens onto ${own} ${d.lost.piece} on ${d.lost.square}, and ${dot(d.wins, them)} wins it`);
+  }
 }
 
 /** WHY NOT THAT MOVE (`whyNotMove`): the board's own reason a candidate falls

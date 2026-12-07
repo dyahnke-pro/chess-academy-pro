@@ -206,6 +206,8 @@ import { lineCompare, playedEarly } from './choiceTurn';
 import { castlingWing } from './castlingWing';
 import { pieceMovedAgain } from './pieceMovedAgain';
 import { queenChased, queenChasedLine } from './queenChased';
+import { pinnedCaptures } from './pinnedCaptures';
+import { renderPinnedCapture } from './teachingSentence';
 import { renderQueenExposed } from './teachingSentence';
 import { blockade, blockadeLine } from './blockade';
 import { tradeOfferAt, tradeOfferLine } from './tradeOffer';
@@ -8859,6 +8861,15 @@ export const BOARD_COMPUTERS = {
         const text = renderHitPin(p, ctx.student);
         out.push(fact({ key, claims: [key], text, proof: squaresProof(text, squares) ?? NO_PROOF.description, squares, stakes: null,
           seat: p.pinner.color === ctx.student ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: ctx.fen }));
+      }
+      // The capture a line forbids (`pinnedCaptures`): the pinned piece that
+      // cannot take, the capture that pins its own piece, the capture that
+      // opens a line onto the unit behind it — the side to move's.
+      const arrived = ctx.prior ? ((): string | null => { try { return new Chess(ctx.prior!.fenBefore).move(ctx.prior!.san).to; } catch { return null; } })() : null;
+      for (const c of pinnedCaptures(ctx.fen, arrived)) {
+        const text = renderPinnedCapture(c.data, ctx.student);
+        out.push(fact({ key: c.key, claims: [c.key], text, proof: squaresProof(text, c.squares) ?? NO_PROOF.description, squares: c.squares, stakes: null,
+          seat: c.data.side === ctx.student ? 'opponent' : 'student', namesStudentMove: false, thread: LOCAL_THREAD, fen: ctx.fen }));
       }
       if (ctx.prior) {
         for (const d of takeBackDrops(ctx.prior.fenBefore, ctx.prior.san)) {
