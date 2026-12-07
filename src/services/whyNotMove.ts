@@ -24,7 +24,8 @@ import { PIECE_NAMES } from '../types/tacticTypes';
 import { temptingKey } from './conceptKey';
 import { isOutpost } from './outpost';
 import { trappedAt, lineTakesPiece, strandedAt } from './trappedPiece';
-import { findPins } from './pinGeometry';
+import { findPins, isRealSkewer } from './pinGeometry';
+import { detectTacticType } from './missedTacticService';
 
 /** A cost under this (cp, the mover's seat) is the engine calling the try
  *  about as good as its best: the reason is still the board's, and the
@@ -409,27 +410,12 @@ function metReason(fen: string, m: Move, line: readonly string[]): WhyNotReason 
   const before = boardOf(fen);
   if (before && attacks(before, m.from).includes(from)) return null;
   const hits = attacks(post, to).filter((t) => { const p = post.get(t); return !!p && p.color === m.color && p.type !== 'k' && value(p.type) >= 3; });
-  const pinned = hits.find((t) => { const behind = hitsXray(post, to, t); return !!behind && value(post.get(behind)!.type) > value(post.get(t)!.type); }) ?? null;
+  // the pin is the one pin finder's (pinGeometry.findPins), never a private ray walk
+  const pinnedSet = new Set(findPins(post, to).map((p) => p.involvedSquares[1]));
+  const pinned = hits.find((t) => pinnedSet.has(t)) ?? null;
   const hit = pinned ?? hits.sort((x, y) => value(post.get(y)!.type) - value(post.get(x)!.type))[0] ?? null;
   if (!hit) return null;
   return { kind: 'met', reply: sansOf(fen, line.slice(0, 2))[1] ?? '', piece: name(piece.type), from, to, hits: { piece: name(post.get(hit)!.type), square: hit }, pin: !!pinned };
-}
-
-/** The piece behind `t` on the line from `from` through `t`, of `t`'s colour. */
-function hitsXray(b: Chess, from: Square, t: Square): Square | null {
-  const df = Math.sign(t.charCodeAt(0) - from.charCodeAt(0)); const dr = Math.sign(Number(t[1]) - Number(from[1]));
-  const p = b.get(from);
-  if (!p || !['b', 'r', 'q'].includes(p.type)) return null;
-  const diag = df !== 0 && dr !== 0;
-  if ((diag && p.type === 'r') || (!diag && p.type === 'b')) return null;
-  let f = t.charCodeAt(0) - 97 + df; let r = Number(t[1]) + dr;
-  while (f >= 0 && f < 8 && r >= 1 && r <= 8) {
-    const s = `${String.fromCharCode(97 + f)}${r}` as Square;
-    const q = b.get(s);
-    if (q) return q.color === b.get(t)?.color ? s : null;
-    f += df; r += dr;
-  }
-  return null;
 }
 
 /** THE CHECK THAT FORKS, BLOCKED: the try checks and hits a piece; the reply
@@ -539,6 +525,10 @@ function skewerReason(fen: string, m: Move, line: readonly string[]): WhyNotReas
     const c = post.get(sq);
     if (!c) continue;
     if (c.color !== m.color || value(c.type) < 3) return null;
+    // the ONE skewer rule (pinGeometry.isRealSkewer) and the ONE classifier name it
+    if (!isRealSkewer(post, to, king.square, sq)) return null;
+    const tryFen = boardAfter(fen, line.slice(0, 1))?.fen();
+    if (!tryFen || detectTacticType(tryFen, line[1], line.slice(1)) !== 'skewer') return null;
     // the line goes on to take it
     if (!line.slice(2).some((u, i) => i % 2 === 1 && u.slice(2, 4) === sq)) return null;
     return { kind: 'skewer', reply: sansOf(fen, line.slice(0, 2))[1] ?? '', piece: name(c.type), square: sq };
@@ -647,6 +637,9 @@ function discoveredReason(fen: string, m: Move, line: readonly string[]): WhyNot
   const checkers = post.attackers(king.square, rm.color);
   if (checkers.includes(rm.to as Square) || checkers.length === 0) return null;
   const checkerSq = checkers[0];
+  // the ONE classifier names the motif (missedTacticService.detectTacticType)
+  const named = detectTacticType(tryBoard.fen(), line[1], line.slice(1));
+  if (named !== 'discovered_check' && named !== 'double_check' && named !== 'discovered_attack') return null;
   return { kind: 'discovered', reply: sansOf(fen, line.slice(0, 2))[1] ?? '', checker: name(post.get(checkerSq)!.type), checkerSq, took: rm.captured ? name(rm.captured) : null };
 }
 

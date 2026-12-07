@@ -22,7 +22,7 @@ import { rotateStem } from '../utils/rotateStem';
 import { CENTRAL_SQUARES, CORE_CENTER, keyTargetSquares, kingZoneAmong, kingZoneClause, standingHoles } from './keySquares';
 import { andList, withArticle } from '../utils/andList';
 import type { Square } from 'chess.js';
-import { landingIsSafe, legalSeeGainFor, seeReadsStanding, OPEN_FILE_REASON } from './positionReadingService';
+import { findXrays, landingIsSafe, legalSeeGainFor, seeReadsStanding, OPEN_FILE_REASON } from './positionReadingService';
 import { classifyPhase, isEndgameByMaterial } from './gamePhaseService';
 import type { MisconceptionTagId } from '../data/misconceptionTags';
 import { homeMinorCount, homeSquaresOf, isOnHomeSquare } from './development';
@@ -1180,22 +1180,20 @@ export function computeMoveFundamentals(
   //    bishop or queen lines up on their queen or king through one or two
   //    pieces standing between — when those move, the line is open.
   if (['r', 'b', 'q'].includes(mv.piece) && !after.inCheck()) {
-    const dirs: Array<[number, number]> = [];
-    if (mv.piece !== 'b') dirs.push([1, 0], [-1, 0], [0, 1], [0, -1]);
-    if (mv.piece !== 'r') dirs.push([1, 1], [1, -1], [-1, 1], [-1, -1]);
-    const f0 = mv.to.charCodeAt(0) - 97; const r0 = Number(mv.to[1]) - 1;
-    for (const [df, dr] of dirs) {
-      const between: string[] = [];
-      let hit: { sq: string; type: string } | null = null;
-      for (let f = f0 + df, r = r0 + dr; f >= 0 && f < 8 && r >= 0 && r < 8; f += df, r += dr) {
-        const sq = `${String.fromCharCode(97 + f)}${r + 1}`;
-        const c = after.get(sq as Square);
-        if (!c) continue;
-        if (c.color === enemy && (c.type === 'q' || c.type === 'k') && between.length > 0) { hit = { sq, type: c.type }; break; }
-        between.push(sq);
-        if (between.length > 2) break;
-      }
-      if (!hit || between.length === 0 || between.length > 2) continue;
+    // read by the board's own x-ray and pin finders (positionReadingService.findXrays:
+    // your piece in front, a discovery waiting; pinGeometry.findPins: theirs, pinned),
+    // never a private ray walk
+    const lines: Array<{ between: string[]; sq: string; type: string }> = [];
+    for (const x of findXrays(after.fen(), mover as 'w' | 'b')) {
+      if (x.slider === mv.to && (x.targetPiece === 'q' || x.targetPiece === 'k')) lines.push({ between: [x.blocker], sq: x.target, type: x.targetPiece });
+    }
+    for (const p of findPins(after, mv.to as Square)) {
+      const behind = p.involvedSquares[2]; const t = after.get(behind as Square);
+      if (t && (t.type === 'q' || t.type === 'k')) lines.push({ between: [p.involvedSquares[1]], sq: behind, type: t.type });
+    }
+    const hit = lines[0];
+    if (hit) {
+      const between = hit.between;
       const tn = hit.type === 'q' ? 'queen' : 'king';
       out.push({
         id: 'x-ray',
@@ -1206,7 +1204,6 @@ export function computeMoveFundamentals(
         pointer: `put a piece on the line of their ${tn} on ${hit.sq}`,
         squares: [mv.to, ...between, hit.sq],
       });
-      break;
     }
   }
 
