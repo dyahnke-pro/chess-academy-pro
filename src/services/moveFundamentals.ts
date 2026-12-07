@@ -52,6 +52,9 @@ export type MoveFundamentalId =
   /** A minor goes to its square now, while it can: a developing move of
    *  theirs would cover that square next (his "…Bf5 now, before Bd3 takes it"). */
   | 'square-race'
+  /** ONE MOVE, TWO GUARDS (his "Qe7 guards both f7 and c5"): the move
+   *  newly guards two units of the mover's that the opponent was winning. */
+  | 'guards-two'
   /** A pawn move that frees a home-square bishop's diagonal (d3 opens c1; g3
    *  prepares the fianchetto). Its own idea, so "develop" taught on move 3 does
    *  not silence it on move 9 (hand walk 2026-09-24). */
@@ -105,6 +108,7 @@ export const FUNDAMENTAL_CLAIM_FAMILY: Record<MoveFundamentalId, string | null> 
   space: null,
   prophylaxis: null,
   'square-race': null,
+  'guards-two': null,
   'open-diagonal': null,
   tempo: null,
   'attack-defender': null,
@@ -197,6 +201,7 @@ export const MOVE_FUNDAMENTAL_TAG: Record<MoveFundamentalId, MisconceptionTagId 
   'open-file': 'passive-rook',
   prophylaxis: 'missed-opponents-threat',
   'square-race': null,
+  'guards-two': null,
   outpost: 'misplaced-piece',
   // No tag names "ceded the centre" — `space-conceded` is the space axis, not
   // the centre one, and mapping here would file centre evidence under space.
@@ -1037,6 +1042,43 @@ export function computeMoveFundamentals(
     } catch { /* no read */ }
   }
 
+  // ── ONE MOVE, TWO GUARDS (his "Qe7 guards both f7 and c5: a defensive
+  //    fork"). Two units of the mover's that the opponent could win before
+  //    the move (read as if they were to move), guarded by the moved piece
+  //    now and no longer won.
+  if (mv.piece !== 'k') {
+    try {
+      const flip = (fen: string): string | null => { const p2 = fen.split(' '); if (p2.length < 4) return null; p2[1] = enemy; p2[3] = '-'; return p2.join(' '); };
+      const fb = flip(fenBefore);
+      const fa = flip(after.fen());
+      const pre = new Chess(fenBefore);
+      if (fb && fa && !pre.inCheck()) {
+        const saved: Array<{ sq: string; type: string }> = [];
+        for (const row of after.board()) for (const c of row) {
+          if (!c || c.color !== mover || c.type === 'k' || c.square === mv.to) continue;
+          if (!after.attackers(c.square, mover).includes(mv.to as Square)) continue;
+          if (pre.attackers(c.square, mover).includes(mv.from as Square)) continue;
+          if (legalSeeGainFor(fb, c.square, enemy) <= 0) continue;
+          if (legalSeeGainFor(fa, c.square, enemy) > 0) continue;
+          saved.push({ sq: c.square, type: c.type });
+        }
+        if (saved.length >= 2) {
+          const [a, b] = saved;
+          const nm = (t: string): string => PIECE_NAME[t] ?? 'piece';
+          out.push({
+            id: 'guards-two',
+            weight: 52,
+            led: `guards two pieces at once: your ${nm(a.type)} on ${a.sq} and your ${nm(b.type)} on ${b.sq}`,
+            selfContained: `guards both your ${nm(a.type)} on ${a.sq} and your ${nm(b.type)} on ${b.sq}, which they were winning`,
+            imperative: `guard both your ${nm(a.type)} on ${a.sq} and your ${nm(b.type)} on ${b.sq} with one move`,
+            pointer: `find the one move that guards your ${nm(a.type)} on ${a.sq} and your ${nm(b.type)} on ${b.sq}`,
+            squares: [mv.to, a.sq, b.sq],
+          });
+        }
+      }
+    } catch { /* no read */ }
+  }
+
   // ── THE SQUARE, WHILE IT IS FREE (Danya gold: "…Bf5 now, before Bd3 takes
   //    the square away"). A minor developing to a square it lands on safely
   //    now, where one developing move of theirs (a knight or bishop off its
@@ -1573,6 +1615,7 @@ const PRINCIPLE_REASON: Record<MoveFundamental['id'], string | null> = {
   // From the shipped concept:pos-prophylaxis ("prevents the opponent's plan before it starts").
   prophylaxis: 'stop what they want before you chase what you want, because a square their piece never reaches is a plan it never starts',
   'square-race': 'take the square while it is free, because one move later their piece covers it and the chance is gone',
+  'guards-two': 'when two of your pieces are in danger, look for the one move that guards both',
 };
 
 
@@ -1647,6 +1690,7 @@ const REASON_NAMES_SIDES: Record<MoveFundamental['id'], boolean> = {
   space: true,
   prophylaxis: true,
   'square-race': true,
+  'guards-two': true,
 };
 
 /** The reason a rule gives is TRUE on this board. The tempo reason talks about
@@ -1729,6 +1773,7 @@ const REPEAT_TEACHES: Record<MoveFundamental['id'], boolean> = {
   space: false,
   prophylaxis: false,
   'square-race': false,
+  'guards-two': false,
 };
 
 /** Which positive fundamentals are opening PRINCIPLES a beginner is taught.
@@ -1749,6 +1794,7 @@ const IS_OPENING_PRINCIPLE: Record<MoveFundamental['id'], boolean> = {
   space: false,
   prophylaxis: false,
   'square-race': false,
+  'guards-two': false,
   // Kicking a piece with a pawn to gain time is taught as a rule of the
   // opening — his 9.f4 "chasing the knight away".
   tempo: true,
