@@ -118,8 +118,53 @@ His ideas computed 28%, said 20%. Picking by fact type tops out ~1 line in 4 bei
 ## The table (scripts/danya-table/, runs on David's Mac)
 - Runs via Desktop Commander on David's Mac, `~/danya-speedrun/dtpack` (venv inside);
   key in `~/.deepseek.env`, loaded with `set -a; . ~/.deepseek.env; set +a` — never
-  printed, never on a command line. DeepSeek stays (David 2026-12-07: keep the weekly
-  Claude limit for coding; the Haiku test was stopped).
+  printed, never on a command line.
+- 🔴 COST CORRECTED (2026-12-07): the reasoner costs ~$1.70 a video, chat ~$0.40 a pass,
+  and the reasoner JUDGE was most of the spend. The balance is ~$1.65 and David's rule is
+  "if it hits zero, use Haiku": NO DeepSeek calls now. Tagging runs on Haiku agents under
+  the Claude plan limit (path below).
+
+### The Haiku path (`scripts/danya-table/haiku/`, working copy `/home/claude/haiku`)
+- `prep.py` cuts each video into the SAME windows as `tag.py` (env `SRC` = the bank dir);
+  `PROMPT.md` is `tag.SYSTEM` word for word; `AGENT.md` tells an agent to take up to 3
+  job lists (`next.py`, claims in `taken.txt`, jobs in `jobs100.json`) and re-read every
+  chunk sentence by sentence before writing.
+- `assemble.py` runs `tag.clean(keep_quotes=True)`, marks theory by book position, writes
+  `tags/<vid>.json`.
+- Quality: on 6si, hand-graded, recall ~97% and high precision. The extra ideas Haiku finds
+  that he says but gold missed are KEPT once the lead verifies them (6 added to 6si gold,
+  `source: haiku-extra`) — David: "I love that we found more ideas than he did … keep those".
+- The bar is not 95: "as close as we can get to 100%". Next on gold: re-run 6si with the
+  current prompt and grade a second gold video by hand.
+
+### Every chunk is checked three times (David: "you are the third and final check")
+1. Automatic: `common.validate` (moves legal on the moment's board; off-board moves KEPT as
+   `movesOffBoard` / `piecesOffBoard`, never dropped).
+2. A Haiku checker (`CHECK.md`, `next-check.py`, claims in `ctaken.txt`) re-reads the
+   chunk and writes `cNNN.check.json` with `missed` and `false`.
+3. The lead reads EVERY flag (`showflags.py`), then `merge-checks.py` applies them: fixes
+   "we"/"I" to "the streamer", drops a false it cannot fix, adds every miss except pure
+   filler (the FILLER pattern; every skip is logged in `merged/<vid>.log` so nothing is
+   cut silently). Anything questionable goes to David (`flags.txt`).
+
+### Tagging rules (all in `tag.py` v11 and `PROMPT.md`)
+- NO hard word cap: an AVERAGE of ~12 words an idea (David: "lose the hard word count").
+- An idea he says in a near-quote is KEPT with `needsRewrite` (it was ~9% silently lost);
+  a paraphrase pass rewrites them before anything ships. Never ship 6+ of his words.
+- Line consequences, comparisons ("X is better than Y because") and passing lessons are
+  ideas. The streamer is never "they"; no double negatives.
+- The side is per GAME (`common.side_at(t, bank.spans)`), never per video.
+- Theory: ALSO the Theory tab, and it STAYS in Learn and Review.
+- Cut only: false, engine-refuted, a board that doesn't exist, not chess teaching, example
+  games from other boards and anecdotes (17 cut from gold, each with `dropReason`).
+
+### Try lines the decider may say (David 2026-12-07)
+- The decider passes only what triggers his teaching: per fact inside each computer;
+  a computer with zero matches in his ideas is held, never deleted (it still feeds the
+  record).
+- A try line is said only if a real person would play it: scored by the human-move model
+  at the student's rating (so the lines also fit the user), skipping obvious blunders and
+  keeping lines that look like they work (a shallow-vs-deep gap).
 - v8 on 6 videos: recall 98.8%, precision 94.1% (live 95.6, review 91.6) by the chat
   judge. The lead's hand check of all 78 "false": ~35 are the judge's error, ~33 real,
   ~10 undecidable => real precision ~97%, review ~94-95%. Real error classes: moves
@@ -192,15 +237,22 @@ His ideas computed 28%, said 20%. Picking by fact type tops out ~1 line in 4 bei
 - The grader pins each gold idea to the moment on screen at its time (it used exact-time
   then first-occurrence of the board, which sent review ideas to the live moment).
 
-## In flight
-Tagger v10 on bank-full for the 8 gold videos (Mac, `gold-tags-full/`), then the
-reasoner-judge grade per register.
+## In flight (2026-12-07 evening)
+- The 100-video Haiku run: 100 bank files (`r100src`), 3,619 chunks, 174 jobs. Every
+  finished video goes through the checker and the lead's check before it counts.
+- One agent builds the missing computers (`danya-build-computers`); one fixes the
+  decider/composer noise and the try-line usefulness (`danya-build-composer3`).
+- Usage: all agents stop by ~9:15–9:30 PM CT (David's weekly limit, resets tomorrow).
 
 ## Next
-1. v10 + reasoner judge >= 95/95 per register → tag all 438 (12 workers, caffeinate).
-2. The lead checks the Alapin gold (third check), commits it; measure it held out.
-3. Merge habits3/plans3/composer2; fit the "when he says what" table per register.
-4. Train composer + Learn decider; held-out >= 95%. Then replay a game for David.
+1. When the 100 videos are tagged and checked: STOP Haiku (David: "I don't want to get
+   too far ahead of our skis"). Agents move to building the missing computers.
+2. The needsRewrite paraphrase pass.
+3. Frame check of recovered games (identity/colour flags: -Y5bZoD6TM0 after t~690,
+   0ipLPOAN_m8 c043, 3nyx KID section, KAH-POAsnyE 74-78) and of review boards (new
+   videos' review ideas sit on one frozen board).
+4. Train composer + Learn decider on the table; held out as close to 100% as we can get.
+   Then replay a game for David.
 5. Main only when David says.
 
 ## Composer re-measured on all 7 gold games (danya-build-composer2, 2026-12-07)
