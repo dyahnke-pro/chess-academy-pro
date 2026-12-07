@@ -215,7 +215,8 @@ import { rookBlocked, fileOpener } from './fileReads';
 import { breakWaits } from './breakWaits';
 import { goodForBad } from './goodForBad';
 import { simplifyAhead } from './simplifyAhead';
-import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad, renderSimplifyAhead } from './teachingSentence';
+import { noMateYet } from './noMateYet';
+import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad, renderSimplifyAhead, renderNoMateYet } from './teachingSentence';
 import { blockade, blockadeLine } from './blockade';
 import { tradeOfferAt, tradeOfferLine } from './tradeOffer';
 import { fileTradeAt, fileTradeLine } from './fileTrade';
@@ -3362,6 +3363,15 @@ export const BOARD_COMPUTERS = {
         const key = `king-target:${ut.king}`;
         out.push(fact({ key, claims: [key, `king-attack:${ut.king}`], text, proof: NO_PROOF.description, squares: [ut.king], stakes: null,
           seat: mine ? 'student' : 'opponent', namesStudentMove: mine, thread: LOCAL_THREAD, fen }));
+      }
+      // NO MATE YET (his "no immediate mate exists for White").
+      const nm = noMateYet(fen);
+      if (nm) {
+        const mine = nm.attacker === student;
+        const text = renderNoMateYet({ mine, king: nm.king, checks: nm.attacker === 'b' ? nm.checks.map((x) => `…${x}`) : nm.checks });
+        const key = `no-mate-yet:${nm.king}`;
+        out.push(fact({ key, claims: [key], text, proof: NO_PROOF.description, squares: [nm.king], stakes: null,
+          seat: mine ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen }));
       }
       // TRADE WHEN AHEAD (his "a piece and two pawns up, simplify").
       const sa = simplifyAhead(fen);

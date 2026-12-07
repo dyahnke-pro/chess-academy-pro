@@ -4138,3 +4138,14 @@ export function renderSimplifyAhead(v: { mine: boolean; lead: number; trades: re
     ], stemKeyOf(`${t}|${v.lead}`))
     : `They are ${up} up and can trade pieces with ${t}: every even trade brings their won ending closer.`;
 }
+
+/** NO MATE YET (`noMateYet`). `mine`: the attacker is the student. Moves come marked. */
+export function renderNoMateYet(v: { mine: boolean; king: string; checks: readonly string[] }): string {
+  const checks = andList(v.checks);
+  return v.mine
+    ? `There is no mate yet against their king on ${v.king}: ${checks} all have answers. Bring another piece before going for it.`
+    : rotateStem([
+      `It looks dangerous, but there is no immediate mate against your king on ${v.king}: their checks — ${checks} — all have answers.`,
+      `No mate in one for them: ${checks} each leave your king on ${v.king} a way out.`,
+    ], stemKeyOf(`${v.king}|${checks}`));
+}
