@@ -93,7 +93,7 @@ import { moveStops } from './moveStops';
 import { pieceOutFirst } from './pieceOutFirst';
 import { lineCut } from './lineCut';
 import { harmlessPin, harmlessPinLine } from './harmlessPin';
-import { queenNet, queenNetLine } from './queenNet';
+import { queenNet, queenNetLine , queenCornered } from './queenNet';
 import { bothSaved, bothSavedLine, type ReplyLine } from './bothSaved';
 import { perpetualCheck, perpetualStartedBy, perpetualLine, winningAnyway, windmill, windmillStartedBy, windmillLine } from './repeatingChecks';
 import { minorMatchup } from './minorMatchup';
@@ -216,7 +216,7 @@ import { breakWaits } from './breakWaits';
 import { goodForBad } from './goodForBad';
 import { simplifyAhead } from './simplifyAhead';
 import { noMateYet } from './noMateYet';
-import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad, renderSimplifyAhead, renderNoMateYet } from './teachingSentence';
+import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad, renderSimplifyAhead, renderNoMateYet, renderQueenCornered } from './teachingSentence';
 import { blockade, blockadeLine } from './blockade';
 import { tradeOfferAt, tradeOfferLine } from './tradeOffer';
 import { fileTradeAt, fileTradeLine } from './fileTrade';
@@ -3084,6 +3084,15 @@ export const BOARD_COMPUTERS = {
         const { text, proof } = provenThreatLine(line, fen, student, squares);
         const key = `trapped:${t.square}`;
         out.push(fact({ key, claims: [key], text, proof: proof ?? squaresProof(text, squares) ?? NO_PROOF.stated, squares: [...new Set([...squares, ...(proof?.squares ?? [])])], stakes: threatStakes(fen, student, squares), seat: 'student', namesStudentMove: false, thread: LOCAL_THREAD, fen }));
+      }
+      // THE QUEEN NEARLY TRAPPED (his "the h6 queen is nearly trapped"):
+      // hit by a lesser piece, two safe squares or fewer. Either queen.
+      for (const q of queenCornered(fen)) {
+        const mine = q.side === student;
+        const text = renderQueenCornered({ mine, queen: q.queen, hitter: q.hitter, hitterPiece: q.hitterPiece, safe: q.safe });
+        const key = `queen-cornered:${q.queen}`;
+        out.push(fact({ key, claims: [key, `queen-run:${q.queen}`], text, proof: NO_PROOF.description, squares: [q.queen, q.hitter, ...q.safe], stakes: null,
+          seat: mine ? 'opponent' : 'student', namesStudentMove: false, thread: LOCAL_THREAD, fen }));
       }
       // THE SIDE NEARLY STUCK: every piece but one (or none) loses material
       // wherever it goes. Both sides; the bind is the other side's asset.

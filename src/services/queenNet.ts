@@ -132,3 +132,25 @@ export function queenNetLine(n: QueenNet, moverIsStudent: boolean, fenAfter: str
 function cap(s: string): string {
   return openSentence(s);
 }
+
+/** THE QUEEN NEARLY TRAPPED (his "the h6 queen is nearly trapped"): a queen
+ *  hit by a lesser piece that has at most two squares it can go to without
+ *  being won. Read on the board as it stands, either queen. */
+export interface QueenCornered { side: Color; queen: Square; hitter: Square; hitterPiece: string; safe: Square[] }
+
+export function queenCornered(fen: string): QueenCornered[] {
+  let c: Chess;
+  try { c = new Chess(fen); } catch { return []; }
+  const out: QueenCornered[] = [];
+  for (const x of c.board().flat()) {
+    if (!x || x.type !== 'q') continue;
+    const them: Color = x.color === 'w' ? 'b' : 'w';
+    const hitters = c.attackers(x.square, them).filter((s) => { const p = c.get(s); return !!p && p.type !== 'q' && p.type !== 'k'; });
+    if (hitters.length === 0) continue;
+    const safe = queenSafeSquares(fen, x.square);
+    if (!safe || safe.length > 2) continue;
+    const hp = c.get(hitters[0]);
+    out.push({ side: x.color, queen: x.square, hitter: hitters[0], hitterPiece: hp?.type ?? 'n', safe });
+  }
+  return out;
+}

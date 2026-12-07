@@ -4149,3 +4149,14 @@ export function renderNoMateYet(v: { mine: boolean; king: string; checks: readon
       `No mate in one for them: ${checks} each leave your king on ${v.king} a way out.`,
     ], stemKeyOf(`${v.king}|${checks}`));
 }
+
+/** THE QUEEN NEARLY TRAPPED (`queenNet.queenCornered`). `mine`: the student's queen. */
+export function renderQueenCornered(v: { mine: boolean; queen: string; hitter: string; hitterPiece: string; safe: readonly string[] }): string {
+  const Q = v.mine ? 'Your' : 'Their';
+  const hit = `${SQ_PIECE[v.hitterPiece] ?? 'piece'} on ${v.hitter}`;
+  const left = v.safe.length === 0 ? 'and it has no safe square left' : `and it has only ${andList(v.safe)} to go to`;
+  return rotateStem([
+    `${Q} queen on ${v.queen} is nearly trapped: the ${hit} hits it, ${left}.`,
+    `${Q} queen on ${v.queen} is running out of room — attacked by the ${hit}, ${left}.`,
+  ], stemKeyOf(`${v.queen}|${v.safe.join('')}`));
+}
