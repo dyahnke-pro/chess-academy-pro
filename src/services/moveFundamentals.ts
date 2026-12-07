@@ -49,6 +49,9 @@ export type MoveFundamentalId =
   | 'luft'
   | 'space'
   | 'prophylaxis'
+  /** A minor goes to its square now, while it can: a developing move of
+   *  theirs would cover that square next (his "…Bf5 now, before Bd3 takes it"). */
+  | 'square-race'
   /** A pawn move that frees a home-square bishop's diagonal (d3 opens c1; g3
    *  prepares the fianchetto). Its own idea, so "develop" taught on move 3 does
    *  not silence it on move 9 (hand walk 2026-09-24). */
@@ -101,6 +104,7 @@ export const FUNDAMENTAL_CLAIM_FAMILY: Record<MoveFundamentalId, string | null> 
   luft: null,
   space: null,
   prophylaxis: null,
+  'square-race': null,
   'open-diagonal': null,
   tempo: null,
   'attack-defender': null,
@@ -192,6 +196,7 @@ export const MOVE_FUNDAMENTAL_TAG: Record<MoveFundamentalId, MisconceptionTagId 
   'king-activity': 'passive-king-endgame',
   'open-file': 'passive-rook',
   prophylaxis: 'missed-opponents-threat',
+  'square-race': null,
   outpost: 'misplaced-piece',
   // No tag names "ceded the centre" — `space-conceded` is the space axis, not
   // the centre one, and mapping here would file centre evidence under space.
@@ -990,6 +995,84 @@ export function computeMoveFundamentals(
     }
   }
 
+  // ── PROPHYLAXIS BY A PIECE (Danya gold, 2026-12-07: "Qc2, stopping …Bf5";
+  //    "…Qd6 stops Bf4"). The move's piece newly covers a square that a minor
+  //    of theirs could develop to safely a move ago, and landing there now
+  //    loses material — read on the board as if they were to move, before and
+  //    after (the same exchange read the pawn version needs no engine for).
+  if (mv.piece !== 'p' && mv.piece !== 'k' && !out.some((f) => f.id === 'prophylaxis')) {
+    const flip = (fen: string): string | null => { const p2 = fen.split(' '); if (p2.length < 4) return null; p2[1] = enemy; p2[3] = '-'; return p2.join(' '); };
+    const asThemBefore = flip(fenBefore);
+    const asThemAfter = flip(after.fen());
+    try {
+      if (asThemBefore && asThemAfter) {
+        const bB = new Chess(asThemBefore);
+        const bA = new Chess(asThemAfter);
+        const pre = new Chess(fenBefore);
+        const hit = (to: string): boolean => after.attackers(to as Square, mover).includes(mv.to as Square) && !pre.attackers(to as Square, mover).includes(mv.from as Square);
+        const landLoses = (b: Chess, m: { from: string; to: string }): boolean | null => {
+          const c = new Chess(b.fen());
+          try { c.move({ from: m.from, to: m.to }); } catch { return null; }
+          return legalSeeGainFor(c.fen(), m.to as Square, mover) > 0;
+        };
+        const homeRank = enemy === 'w' ? '1' : '8';
+        for (const em of bA.moves({ verbose: true })) {
+          if ((em.piece !== 'n' && em.piece !== 'b') || em.captured || em.from[1] !== homeRank) continue;
+          if (!hit(em.to)) continue;
+          if (!bB.moves({ verbose: true }).some((x) => x.from === em.from && x.to === em.to)) continue;
+          if (landLoses(bB, em) !== false || landLoses(bA, em) !== true) continue;
+          const pieceName = em.piece === 'n' ? 'knight' : 'bishop';
+          out.push({
+            id: 'prophylaxis',
+            weight: 50,
+            led: `takes the ${em.to} square away from their ${pieceName}`,
+            selfContained: `covers ${em.to}, denying their ${pieceName} the ${em.to} square`,
+            imperative: `deny their ${pieceName} the ${em.to} square`,
+            pointer: `take the ${em.to} square away from their ${pieceName}`,
+            squares: [mv.to, em.to],
+          });
+          break;
+        }
+      }
+    } catch { /* no read */ }
+  }
+
+  // ── THE SQUARE, WHILE IT IS FREE (Danya gold: "…Bf5 now, before Bd3 takes
+  //    the square away"). A minor developing to a square it lands on safely
+  //    now, where one developing move of theirs (a knight or bishop off its
+  //    home square) would cover it and make the same move lose material.
+  if ((mv.piece === 'n' || mv.piece === 'b') && mv.from[1] === (mover === 'w' ? '1' : '8') && !mv.captured) {
+    try {
+      const flipB = ((): string | null => { const p2 = fenBefore.split(' '); p2[1] = enemy; p2[3] = '-'; return p2.join(' '); })();
+      const bThem = flipB ? new Chess(flipB) : null;
+      const homeRank = enemy === 'w' ? '1' : '8';
+      if (bThem && legalSeeGainFor(after.fen(), mv.to as Square, enemy) <= 0) {
+        for (const x of bThem.moves({ verbose: true })) {
+          if ((x.piece !== 'n' && x.piece !== 'b') || x.captured || x.from[1] !== homeRank || x.to === mv.to) continue;
+          const c = new Chess(bThem.fen());
+          c.move({ from: x.from, to: x.to });
+          if (!c.attackers(mv.to as Square, enemy).includes(x.to as Square)) continue;
+          const p2 = c.fen().split(' '); p2[1] = mover; p2[3] = '-';
+          const d = new Chess(p2.join(' '));
+          try { d.move({ from: mv.from, to: mv.to }); } catch { continue; }
+          if (legalSeeGainFor(d.fen(), mv.to as Square, enemy) <= 0) continue;
+          const pn = mv.piece === 'n' ? 'knight' : 'bishop';
+          const xs = `${enemy === 'b' ? '…' : ''}${x.san}`;
+          out.push({
+            id: 'square-race',
+            weight: 46,
+            led: `takes ${mv.to} while it is free — after ${xs}, their ${x.piece === 'n' ? 'knight' : 'bishop'} would cover it`,
+            selfContained: `puts your ${pn} on ${mv.to} now, before ${xs} would cover the square`,
+            imperative: `put your ${pn} on ${mv.to} before ${xs} covers it`,
+            pointer: `get your ${pn} to ${mv.to} before ${xs} covers it`,
+            squares: [mv.to, x.to],
+          });
+          break;
+        }
+      }
+    } catch { /* no read */ }
+  }
+
   // ── LUFT — a pawn step in front of the CASTLED king that opens a flight
   //    square off the back rank (guards against the back-rank mate). Verified:
   //    the king sits on its castled square and this pawn shields it.
@@ -1489,6 +1572,7 @@ const PRINCIPLE_REASON: Record<MoveFundamental['id'], string | null> = {
   space: SPACE_RULE,
   // From the shipped concept:pos-prophylaxis ("prevents the opponent's plan before it starts").
   prophylaxis: 'stop what they want before you chase what you want, because a square their piece never reaches is a plan it never starts',
+  'square-race': 'take the square while it is free, because one move later their piece covers it and the chance is gone',
 };
 
 
@@ -1562,6 +1646,7 @@ const REASON_NAMES_SIDES: Record<MoveFundamental['id'], boolean> = {
   luft: false,
   space: true,
   prophylaxis: true,
+  'square-race': true,
 };
 
 /** The reason a rule gives is TRUE on this board. The tempo reason talks about
@@ -1643,6 +1728,7 @@ const REPEAT_TEACHES: Record<MoveFundamental['id'], boolean> = {
   luft: false,
   space: false,
   prophylaxis: false,
+  'square-race': false,
 };
 
 /** Which positive fundamentals are opening PRINCIPLES a beginner is taught.
@@ -1662,6 +1748,7 @@ const IS_OPENING_PRINCIPLE: Record<MoveFundamental['id'], boolean> = {
   luft: false,
   space: false,
   prophylaxis: false,
+  'square-race': false,
   // Kicking a piece with a pawn to gain time is taught as a rule of the
   // opening — his 9.f4 "chasing the knight away".
   tempo: true,

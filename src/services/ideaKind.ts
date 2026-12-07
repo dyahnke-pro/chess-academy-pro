@@ -49,6 +49,7 @@ export const FUNDAMENTAL_IDEA: Record<MoveFundamentalId, IdeaKind> = {
   luft: 'king-safety',
   space: 'space',
   prophylaxis: 'prevent',
+  'square-race': 'order',
   'open-diagonal': 'prepare',
   tempo: 'tempo',
   'attack-defender': 'pressure',
