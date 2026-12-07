@@ -1186,7 +1186,11 @@ export function stepDoes(beforeFen: string, m: Move, afterFen: string, side: Col
     const them2 = other(side);
     const before2 = (() => { const f = withMover(beforeFen, them2); if (!f) return [] as Move[]; try { return new Chess(f).moves({ verbose: true }); } catch { return [] as Move[]; } })();
     const newHit = pawnHits(m.to, side).filter((h) => !pawnHits(m.from, side).includes(h));
-    const lost = before2.find((x) => (x.piece === 'n' || x.piece === 'b') && !x.captured && newHit.includes(x.to as Square));
+    const lost = before2.find((x) => (x.piece === 'n' || x.piece === 'b') && !x.captured && newHit.includes(x.to as Square))
+      // …or a push of their pawn on to a square the pawn now hits (a4 stops …b5).
+      // (only a push that would kick a piece of ours: the point of stopping it).
+      ?? before2.find((x) => x.piece === 'p' && !x.captured && newHit.includes(x.to as Square)
+        && pawnHits(x.to, them2).some((h) => { const u = a.get(h); return !!u && u.color === side && u.type !== 'p' && u.type !== 'k'; }));
     if (lost) out.push({ k: 'denies', square: lost.to, piece: lost.piece });
   }
   // A rook (or queen) onto the file of their queen or king, with units still
@@ -1522,7 +1526,7 @@ function practicalMove(prior: { fenBefore: string; san: string }, fen: string, l
   const best = playLine(prior.fenBefore, pls[0].moves, 1).moves[0];
   if (!best || best.san === prior.san) return null;
   const cost = lineScore(pls[0], side) - lineScore(ls[0], side);
-  if (cost < 15 || cost > PRACTICAL_CP) return null;
+  if (cost > PRACTICAL_CP) return null;
   let m: Move;
   try { m = new Chess(prior.fenBefore).move(prior.san); } catch { return null; }
   // A capture is a trade's question, not a plan move's.

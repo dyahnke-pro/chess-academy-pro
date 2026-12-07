@@ -2,7 +2,7 @@
 // (video:index), the claim a produced line must carry, or why it is excluded
 // (no board fact can carry it, or the gold's board is not the board the idea
 // is about), or why it is still missed. Our words, never his.
-export type PlanGoldEntry = ({ match: RegExp } | { all: RegExp[] } | { exclude: string } | { miss: string }) & { board?: string; via?: string; try?: string };
+export type PlanGoldEntry = ({ match: RegExp } | { all: RegExp[] } | { exclude: string } | { miss: string } | { parts: Array<{ board: string; san: string; match: RegExp }>; miss?: string }) & { board?: string; via?: string; try?: string };
 
 export const PLAN_GOLD: Record<string, PlanGoldEntry> = {
   'KNwKz9Ssi8c:8': { match: /b5 hits (your|their) knight on c4/ },
@@ -103,8 +103,9 @@ export const PLAN_GOLD: Record<string, PlanGoldEntry> = {
   '6si_sctYAS0:131': { board: 'r4b1r/p4kpp/1qn1pn2/8/2pP4/5N2/2P2PPP/RNBQR1K1 w - - 2 15', all: [/pawn on d4 has no pawn guarding it.*c3 gives it one/, /pawn on c4 stands in your half.*Nbd2/] },
   '6si_sctYAS0:137': { exclude: 'a line spoken over the move-1 placeholder board; the video bank has no board for it (never shown on screen)' },
   '6si_sctYAS0:138': { exclude: 'a line spoken over the move-1 placeholder board; the video bank has no board for it (never shown on screen)' },
-  '26ZXZEiudhA:79': { miss: 'a recap over moves 4-15 (h3, a4, c3): each part is a move-purpose fact on its own game board, not on the move-4 board the gold carries' },
-  '26ZXZEiudhA:80': { miss: 'a recap (Re1, knights to central squares) over the whole game: each part needs its own game board' },
+  // GOLD FIX (2026-12-07): a recap spoken over the move-4 board; each part graded on its own game board, the move path rebuilt from the video bank (26ZXZEiudhA plies 4-34).
+  '26ZXZEiudhA:79': { parts: [{ board: 'rnb1kb1r/ppp1pppp/3q1n2/8/3P4/2N5/PPP2PPP/R1BQKBNR w KQkq - 1 5', san: 'Nf3', match: /development/ }, { board: 'r1b1kb1r/ppp1pppp/2nq1n2/8/3P4/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 3 6', san: 'h3', match: /h3 .*(takes g4 from|stops)/ }, { board: 'r1b2rk1/1pp1bppp/p1nqpn2/6B1/2BP4/2N2N1P/PPP2PP1/R2Q1RK1 w - - 4 10', san: 'a4', match: /a4 .*stops (your|their) pawn coming to b5/ }, { board: 'r1br2k1/1pp1qppp/p1n1p3/3n4/P1BP4/1P3N1P/2P1NPP1/R2Q1RK1 w - - 0 14', san: 'Re1', match: /c3 backs (your|their) pawn on d4/ }] },
+  '26ZXZEiudhA:80': { parts: [{ board: 'r1br2k1/1pp1qppp/p1n1p3/3n4/P1BP4/1P3N1P/2P1NPP1/R2Q1RK1 w - - 0 14', san: 'Re1', match: /Re1 lines up with (your|their) queen on e7/ }, { board: 'r2r2k1/2pb1ppp/ppn1p2q/2Nn4/P1BP4/1P3N1P/2P2PP1/R2QR1K1 w - - 0 18', san: 'Nd3', match: /Nd3 heads for e5/ }] },
   '2Mys0GRUgM4:105': { miss: 'the gold board has White\'s queen hanging on c7 (…Rxc7); \'consolidate, then convert\' is about the game after it — needs the bank\'s later board' },
   '475QvJRimkI:111': { match: /The best move is a retreat: Be3 drops (your|their) bishop back from g5\. Raf1, the next choice, is close behind/ },
   'Y-a6cV08zDM:19': { miss: 'the defence Na5, Bxf7+ Kf8 (queen and bishop both hit) is a tactic in a line; lineTactics says only …Kxf7 after Qa4' },

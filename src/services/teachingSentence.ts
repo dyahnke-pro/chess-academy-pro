@@ -2978,7 +2978,7 @@ function stepDoesWords(d: StepDoes, your: string, their: string): string {
     case 'shield': return `aims at ${their} pawn on ${d.square} in front of ${their} king`;
     case 'guards': return `backs ${your} pawn on ${d.square}`;
     case 'heads': return `heads for ${d.square}`;
-    case 'denies': return `takes ${d.square} from ${their} ${PIECE[d.piece]}`;
+    case 'denies': return d.piece === 'p' ? `stops ${their} pawn coming to ${d.square}` : `takes ${d.square} from ${their} ${PIECE[d.piece]}`;
     case 'retreats': return 'drops back';
     case 'activates': return 'gets more active';
     case 'faces': return `faces ${their} ${d.piece === 'k' ? 'king' : 'queen'} on ${d.square} down the file, ready for when it opens`;
@@ -3159,6 +3159,7 @@ export function renderPlanIdea(raw: PlanIdea, student: 'w' | 'b', key: string): 
     case 'practical-move': {
       const w = (ds: StepDoes[]): string[] => ds.map((d) => stepDoesWords(d, your, their)).filter((x): x is string => !!x);
       const what = [...(w(p.does).length ? [`${p.move} ${andList(w(p.does))}`] : [p.move]), ...(p.then && w(p.then.does).length ? [`then ${p.then.move} ${andList(w(p.then.does))}`] : [])].join(', ');
+      if (p.costCp < 15) return `${openSentence(what)}: as good as the engine's ${p.best}.`;
       const price = p.costCp < 30 ? 'a little better' : 'about half a pawn better';
       return `${openSentence(what)}: a fair plan. The engine prefers ${p.best}, ${price}.`;
     }
