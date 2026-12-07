@@ -248,7 +248,9 @@ export function decisiveReason(input: {
     if (!first) return '';
     const replier = mover === studentWB ? 'them' : 'you';
     const winner = mover === studentWB ? 'they' : 'you';
-    if (r.trust.name) {
+    // What the line WINS is said only off a confirmed line (a second read that
+    // agrees); an unconfirmed runner-up says its first reply alone.
+    if (r.trust.name && (r.mate || r.trust.agreed)) {
       // The first move is said; a promotion it makes is not named again.
       const won = r.mate ? null : reasonWinWords(r, [0]);
       return `: it runs into ${first}${r.mate ? (markSaysMate(first) ? '' : ", and it's mate") : won ? ` — ${winner} win ${won}` : ''}`;
