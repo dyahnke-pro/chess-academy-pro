@@ -17,10 +17,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common  # noqa: E402
 
 WINDOW = int(os.environ.get('DANYA_TABLE_WINDOW', '6'))
-WINDOW_WORDS = 320
+WINDOW_WORDS = 240
 VERIFY_MODEL = os.environ.get('DANYA_VERIFY_MODEL', 'deepseek-reasoner')
-SEG_WORDS = 160
-PROMPT_REV = 'v9'
+SEG_WORDS = 100
+PROMPT_REV = 'v10'
 
 SYSTEM = """You tag a chess teacher's spoken commentary from a speedrun video, one moment (one move on screen) at a time.
 For each TARGET moment, list EVERY distinct idea he expresses in his words AT THAT MOMENT. Context moments are only for understanding; never tag them.
@@ -103,6 +103,37 @@ For each TARGET moment you get the board, his words, and the extracted ideas. Re
  - ADD any teaching idea he expresses at that moment that the list misses (a move's point, a rejected move, a tactic, an evaluation, a general lesson, a practical remark, a story about another game or player, history of a line).
 Keep ideas split: one claim each. Each idea: kind, about, text (our words, max 15 words, never 6+ of his words in a row), moves, squares, pieces (current squares only), same schema and kinds as given.
 Return strict JSON {"moments":[{"i":<index>,"ideas":[...]}]} with every target index."""
+
+
+SWEEP = """You do a last sweep over a chess teacher's spoken commentary, moment by moment, for teaching ideas a first pass MISSED.
+For each TARGET moment you get the board, his words, and the ideas already extracted. Return ONLY ideas he really expresses at that moment that are NOT already in the list (not even reworded).
+Look hardest for the short ones that get skipped inside long talk: a general lesson or rule, a thinking habit, practical advice (clock, level, books, how to play this opponent), how much a choice matters, an evaluation, a trade judgement, a one-line rejected move or its refutation, a concrete short claim ("...f5 does not stop the threat").
+Faithfulness first: never invent, never add a reason he does not give, keep sides right ("we/our" = the streamer), write moves as he says them. If nothing is missing, return an empty list for that moment.
+Each idea: kind, about, text (our words, max 15 words, never 6+ of his words in a row), moves, squares, pieces (current squares only), same schema and kinds as given.
+Return strict JSON {"moments":[{"i":<index>,"ideas":[...]}]} with every target index."""
+
+
+def sweep_window(moves, lo, hi, title, side, tagged):
+    """A second look that only ADDS what the first pass skipped (David: nothing is cut
+    as small talk). Returns the extra ideas per moment."""
+    blocks = []
+    for i in range(max(0, lo - 1), min(len(moves), hi + 1)):
+        b = moment_block(i, moves[i], lo <= i < hi)
+        if lo <= i < hi:
+            b += '\nAlready extracted: ' + json.dumps([x.get('text') for x in tagged.get(i, []) if isinstance(x, dict)], ensure_ascii=False)
+        blocks.append(b)
+    who = {'white': 'The streamer (we/I) plays White.', 'black': 'The streamer (we/I) plays Black.'}.get(side, 'Decide from context which side the streamer plays.')
+    kinds = 'Kinds: ' + ', '.join(common.KINDS) + '. about: board | try | general.'
+    out = common.chat(SWEEP, f"Video: {title}\n{who}\n{kinds}\n\n" + '\n\n'.join(blocks), max_tokens=32000, model=VERIFY_MODEL)
+    res = {}
+    for mo in out.get('moments', []):
+        try:
+            i = int(mo.get('i'))
+        except Exception:
+            continue
+        if lo <= i < hi and isinstance(mo.get('ideas'), list):
+            res[i] = [x for x in mo['ideas'] if isinstance(x, dict)]
+    return res
 
 
 def verify_window(moves, lo, hi, title, side, tagged):
@@ -211,6 +242,13 @@ def tag_video(path, out_dir, progress, lock):
                     for k in range(lo, hi):
                         if k in first:
                             tagged_u.update(verify_window(units, k, k + 1, v.get('title', ''), side, {k: first[k]}))
+                try:
+                    extra = sweep_window(units, lo, hi, v.get('title', ''), side, tagged_u)
+                    for k, xs in extra.items():
+                        tagged_u[k] = list(tagged_u.get(k) or []) + xs
+                    stats['swept'] = stats.get('swept', 0) + sum(len(x) for x in extra.values())
+                except Exception as e:  # the sweep only adds; a failed sweep loses nothing tagged
+                    print(f'{vid} sweep {lo} failed: {e}', file=sys.stderr)
                 last = None
                 break
             except Exception as e:
