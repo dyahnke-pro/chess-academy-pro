@@ -3236,6 +3236,9 @@ function strikeRest(s: Strike, student: 'w' | 'b'): string {
       const behind = s.behind ? s.behind : null;
       return `hits ${t[0]}, pinned to ${behind ? unitWords(behind, student) : 'what stands behind it'}: it cannot move without losing the ${behind ? STRIKE_PIECE[behind.piece] : 'piece behind it'}`;
     }
+    case 'gets-trapped':
+      first = rotateStem([`${d.name} runs into ${r.reply}, which traps ${own} ${r.piece} on ${r.square}`, `After ${d.name}, ${r.reply} leaves ${own} ${r.piece} on ${r.square} with no way out`], d.stem);
+      break;
     case 'skewer':
       first = `${d.name} runs into ${r.reply}, a check that skewers ${own} king to ${own} ${r.piece} on ${r.square}`;
       break;
