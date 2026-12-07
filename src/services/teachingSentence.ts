@@ -3946,3 +3946,17 @@ export function renderBookLine(moves: readonly string[]): string {
     `Theory continues ${moves.join(', ')}.`,
   ], stemKeyOf(`bookline|${moves.join(' ')}`));
 }
+
+/** THE EARLY QUEEN, EXPOSED: the queen is out with few pieces behind it, and
+ *  the other side has developing moves that hit it with tempo (`queenChased`,
+ *  read one move ahead). `queenOwn` is whose queen it is. */
+export function renderQueenExposed(v: { queen: string; developed: number; chasers: readonly string[]; queenOwn: 'your' | 'their' }): string {
+  const Q = v.queenOwn === 'your' ? 'Your' : 'Their';
+  const hitters = v.queenOwn === 'your' ? 'they' : 'you';
+  const out = v.developed === 0 ? 'no pieces' : v.developed === 1 ? 'one piece' : 'two pieces';
+  const moves = v.chasers.length === 1 ? v.chasers[0] : `${v.chasers.slice(0, -1).join(', ')} and ${v.chasers[v.chasers.length - 1]}`;
+  return rotateStem([
+    `${Q} queen on ${v.queen} is out early, with ${out} developed: ${moves} would hit it while developing, so ${hitters} gain time.`,
+    `${Q} queen on ${v.queen} is exposed — ${out} out behind it, and ${moves} would chase it with tempo.`,
+  ], stemKeyOf(`${v.queen}|${moves}`));
+}

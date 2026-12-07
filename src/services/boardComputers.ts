@@ -206,6 +206,7 @@ import { lineCompare, playedEarly } from './choiceTurn';
 import { castlingWing } from './castlingWing';
 import { pieceMovedAgain } from './pieceMovedAgain';
 import { queenChased, queenChasedLine } from './queenChased';
+import { renderQueenExposed } from './teachingSentence';
 import { blockade, blockadeLine } from './blockade';
 import { tradeOfferAt, tradeOfferLine } from './tradeOffer';
 import { fileTradeAt, fileTradeLine } from './fileTrade';
@@ -7708,7 +7709,26 @@ export const BOARD_COMPUTERS = {
       for (const m of history) board.move(m);
       if (board.fen().split(' ')[0] !== fenBefore.split(' ')[0]) return null;
       const q = queenChased(history, san);
-      if (!q) return null;
+      if (!q) {
+        // THE EARLY QUEEN, EXPOSED (his "the d5 queen is exposed and White can
+        // harass it"): after the move, the side to move has developing moves
+        // that would chase the other side's early queen with tempo — the same
+        // kick test, read one move ahead.
+        const after = boardAfter(fenBefore, san);
+        if (!after) return null;
+        let mv: ReturnType<Chess['move']>;
+        try { mv = new Chess(fenBefore).move(san); } catch { return null; }
+        const line = [...history, mv.san];
+        const chasers = new Chess(after).moves().filter((m) => queenChased(line, m)?.develops);
+        if (!chasers.length) return null;
+        const first = queenChased(line, chasers[0]);
+        if (!first) return null;
+        const queenMine = first.queenSide === student;
+        const text = renderQueenExposed({ queen: first.queen, developed: first.developed, chasers: chasers.slice(0, 3), queenOwn: queenMine ? 'your' : 'their' });
+        const key = `queen-exposed:${first.queenSide}:${first.queen}`;
+        return fact({ key, claims: [key, `queen-run:${first.queen}`], text, proof: squaresProof(text, [first.queen]) ?? NO_PROOF.description, squares: [first.queen], stakes: null,
+          seat: queenMine ? 'opponent' : 'student', namesStudentMove: false, thread: LOCAL_THREAD, fen: after });
+      }
       const fenAfter = boardAfter(fenBefore, san) ?? fenBefore;
       const mine = q.queenSide !== student;
       const text = queenChasedLine(q, mine ? 'their' : 'your', fenAfter);
