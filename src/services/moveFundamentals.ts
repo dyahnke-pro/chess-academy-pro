@@ -1078,7 +1078,7 @@ export function computeMoveFundamentals(
   //    fork"). Two units of the mover's that the opponent could win before
   //    the move (read as if they were to move), guarded by the moved piece
   //    now and no longer won.
-  if (mv.piece !== 'k') {
+  if (mv.piece !== 'k' && !after.isCheckmate()) {
     try {
       const flip = (fen: string): string | null => { const p2 = fen.split(' '); if (p2.length < 4) return null; p2[1] = enemy; p2[3] = '-'; return p2.join(' '); };
       const fb = flip(fenBefore);
@@ -1166,7 +1166,7 @@ export function computeMoveFundamentals(
   // ── THE X-RAY (his "Re1 x-rays the black queen on e7"): the moved rook,
   //    bishop or queen lines up on their queen or king through one or two
   //    pieces standing between — when those move, the line is open.
-  if (['r', 'b', 'q'].includes(mv.piece)) {
+  if (['r', 'b', 'q'].includes(mv.piece) && !after.inCheck()) {
     const dirs: Array<[number, number]> = [];
     if (mv.piece !== 'b') dirs.push([1, 0], [-1, 0], [0, 1], [0, -1]);
     if (mv.piece !== 'r') dirs.push([1, 1], [1, -1], [-1, 1], [-1, -1]);
