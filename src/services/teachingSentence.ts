@@ -4209,3 +4209,12 @@ export function renderBishopsVsKnights(v: { mine: boolean; centrePawns: number }
     ? `Your two bishops against their two knights, with ${open}: on an open board the knights usually suffer — open it further and use the long diagonals.`
     : `Their two bishops against your two knights, with ${open}: on an open board the knights usually suffer — keep it closed and find your knights fixed squares.`;
 }
+
+/** ROOK AGAINST TWO MINORS (`principleTriggers.rookVsMinors`). `mine`: the rook is the student's. */
+export function renderRookVsMinors(v: { mine: boolean; phase: 'middlegame' | 'ending' }): string {
+  const rook = v.mine ? 'your rook' : 'their rook';
+  const minors = v.mine ? 'their two minor pieces' : 'your two minor pieces';
+  return v.phase === 'middlegame'
+    ? `Counting points, ${rook} against ${minors} looks close, but in the middlegame two pieces usually beat a rook: they work together and make threats the rook cannot meet alone.`
+    : `With little else left, ${rook} gets stronger against ${minors}: it goes after the pawns, and the minors struggle to guard them all.`;
+}

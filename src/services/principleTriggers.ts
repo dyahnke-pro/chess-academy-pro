@@ -116,3 +116,27 @@ export function bishopsVsKnights(fen: string): BishopsVsKnights | null {
   }
   return null;
 }
+
+/** ROOK AGAINST TWO MINORS (his "point counts, six against five, miss that two
+ *  pieces beat a rook in the middlegame" and "with nothing else left, a rook
+ *  often beats two minors: it vacuums pawns"): one side has a rook more, the
+ *  other two knights or bishops more. Middlegame while queens or two or more
+ *  other pieces each remain; ending otherwise. */
+export interface RookVsMinors { rookSide: Color; phase: 'middlegame' | 'ending' }
+
+export function rookVsMinors(fen: string): RookVsMinors | null {
+  let c: Chess;
+  try { c = new Chess(fen); } catch { return null; }
+  const cells = c.board().flat();
+  const count = (side: Color, t: string): number => cells.filter((x) => x && x.color === side && x.type === t).length;
+  const minors = (side: Color): number => count(side, 'n') + count(side, 'b');
+  for (const side of ['w', 'b'] as const) {
+    const them: Color = side === 'w' ? 'b' : 'w';
+    if (count(side, 'r') - count(them, 'r') !== 1 || minors(them) - minors(side) !== 2) continue;
+    if (count(side, 'q') !== count(them, 'q')) continue;
+    const others = cells.filter((x) => x && x.type !== 'k' && x.type !== 'p').length;
+    const phase = count(side, 'q') > 0 || others >= 7 ? 'middlegame' : 'ending';
+    return { rookSide: side, phase };
+  }
+  return null;
+}

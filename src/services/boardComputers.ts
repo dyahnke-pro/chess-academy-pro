@@ -217,8 +217,8 @@ import { goodForBad } from './goodForBad';
 import { simplifyAhead } from './simplifyAhead';
 import { noMateYet } from './noMateYet';
 import { uncontestedBishop } from './uncontestedBishop';
-import { kingQueenLine, developWhenAhead, queenGuardsMinor, bishopsVsKnights } from './principleTriggers';
-import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad, renderSimplifyAhead, renderNoMateYet, renderQueenCornered, renderUncontestedBishop, renderKingQueenLine, renderDevelopWhenAhead, renderQueenGuardsMinor, renderBishopsVsKnights } from './teachingSentence';
+import { kingQueenLine, developWhenAhead, queenGuardsMinor, bishopsVsKnights, rookVsMinors } from './principleTriggers';
+import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad, renderSimplifyAhead, renderNoMateYet, renderQueenCornered, renderUncontestedBishop, renderKingQueenLine, renderDevelopWhenAhead, renderQueenGuardsMinor, renderBishopsVsKnights, renderRookVsMinors } from './teachingSentence';
 import { blockade, blockadeLine } from './blockade';
 import { tradeOfferAt, tradeOfferLine } from './tradeOffer';
 import { fileTradeAt, fileTradeLine } from './fileTrade';
@@ -3404,6 +3404,13 @@ export const BOARD_COMPUTERS = {
         const key = `queen-guards-minor:${qm.minor}`;
         out.push(fact({ key, claims: [key], text: renderQueenGuardsMinor({ mine, minor: qm.minor, minorPiece: new Chess(fen).get(qm.minor)?.type ?? 'n', queen: qm.queen, attackers: qm.attackers }), proof: NO_PROOF.description, squares: [qm.minor, qm.queen, ...qm.attackers], stakes: null,
           seat: mine ? 'opponent' : 'student', namesStudentMove: false, thread: LOCAL_THREAD, fen }));
+      }
+      const rm = rookVsMinors(fen);
+      if (rm) {
+        const mine = rm.rookSide === student;
+        const key = `rook-vs-minors:${rm.rookSide}:${rm.phase}`;
+        out.push(fact({ key, claims: [key], text: renderRookVsMinors({ mine, phase: rm.phase }), proof: NO_PROOF.description, squares: [], stakes: null,
+          seat: mine ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen }));
       }
       const bk = bishopsVsKnights(fen);
       if (bk) {
