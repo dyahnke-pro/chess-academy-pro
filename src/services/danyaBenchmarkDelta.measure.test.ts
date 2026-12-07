@@ -53,4 +53,4 @@ it.runIf(RUN)('delta: the new computers on every benchmark move', () => {
   }
   writeFileSync('audit-reports/danya-benchmark-delta.jsonl', out.join('\n') + '\n');
   console.log('delta rows', out.length);
-});
+}, 3_600_000);

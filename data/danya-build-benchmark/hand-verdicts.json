@@ -1,7 +1,9 @@
 {
 "1671V8LrEwk#0": {
-"by": "model",
-"same": [],
+"by": "model+hand",
+"same": [
+"Bc4 would be the Italian Game."
+],
 "seen": [
 "0023b7e9f794",
 "01ced63792f2",
@@ -71,6 +73,7 @@
 "60d494fd5507",
 "617c82760726",
 "618e6ca621d8",
+"61fcb266ee1d",
 "627a07407304",
 "62e5f5b30775",
 "636f34b8ef0d",
@@ -81,6 +84,7 @@
 "6af5eb340839",
 "6b0b5ad6dccf",
 "6f30d5d6fed5",
+"70361ce79230",
 "707f1712f34e",
 "70a7deef5519",
 "70aa6a3fc780",
@@ -132,6 +136,7 @@
 "baf50ba93745",
 "bc8566a66805",
 "be2b7ad4c143",
+"bf229369edd3",
 "bf3bb8f2f510",
 "c21f374a2d55",
 "c495dbd6428d",
@@ -1966,7 +1971,7 @@
 ]
 },
 "1671V8LrEwk#17": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "03540158c444",
@@ -2096,11 +2101,13 @@
 "76538c0cc95f",
 "768b51f82b3f",
 "76d96019b969",
+"776c20fd102b",
 "78096337bf3c",
 "7884d453dbaa",
 "790c3f6995e3",
 "7cec4ab6a818",
 "7e7de49d8e84",
+"7fbd56ee0660",
 "7fd75bf9ef17",
 "81ed0496ac58",
 "8620fb265732",
@@ -3381,7 +3388,7 @@
 ]
 },
 "1671V8LrEwk#23": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "0123316a90c8",
@@ -3415,6 +3422,7 @@
 "38c2dd1f264f",
 "3b9ba3abb535",
 "3bdc5621b269",
+"3c20efc5f02e",
 "3d9715c1870e",
 "401f0abf9945",
 "42524d3e46ca",
@@ -3431,6 +3439,7 @@
 "552fa0b18dc4",
 "58066316a0ec",
 "5b7c070b8eab",
+"5cbd7491aba4",
 "5e9e99a032b5",
 "6312c7749cb5",
 "631ee652d132",
@@ -3702,7 +3711,7 @@
 "wrong": []
 },
 "1671V8LrEwk#25": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "02ed71859f08",
@@ -3743,6 +3752,7 @@
 "2babfcd78d8b",
 "2fde04e265f7",
 "30231ac27c66",
+"32995faaa6b0",
 "32fb33f17cf7",
 "350c7e506940",
 "364584dd4fd6",
@@ -4342,7 +4352,7 @@
 "wrong": []
 },
 "1671V8LrEwk#28": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "03145b798da4",
@@ -4407,6 +4417,7 @@
 "5129c2e8cdd7",
 "51fc70b463d6",
 "5206440c9758",
+"545866594f7e",
 "54b9563d8188",
 "56557330c100",
 "581d34ba86c5",
@@ -6484,7 +6495,7 @@
 "wrong": []
 },
 "1671V8LrEwk#38": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "0051dd328628",
@@ -6563,6 +6574,7 @@
 "62593c8ecf7f",
 "671ae84f18b7",
 "6b675b715970",
+"6be067eeb0b1",
 "6c0e17c14218",
 "6c1d80d978a2",
 "6c811fafc408",
@@ -6872,8 +6884,11 @@
 "wrong": []
 },
 "1671V8LrEwk#4": {
-"by": "model",
-"same": [],
+"by": "model+hand",
+"same": [
+"The main line goes on \u2026Bc5, c3, \u2026Nf6.",
+"They go c3, which is the main move here."
+],
 "seen": [
 "007a6a85e034",
 "02207804dca8",
@@ -6959,6 +6974,7 @@
 "67e348f58d17",
 "698b51658f21",
 "6af212f3f77b",
+"6b70d151c479",
 "6c8a42ce034a",
 "6f2ef764a499",
 "6f9d4bff0d95",
@@ -7012,10 +7028,12 @@
 "9fa422a67475",
 "9fc3af114eb9",
 "a0756419606f",
+"a214897ebdd0",
 "a2e923a4cffe",
 "a4a5c739e3c8",
 "a4c1e4a7819e",
 "a4de76c4e7fe",
+"a7c72d20cb8b",
 "a847c26ebf2e",
 "a8bd36f37769",
 "a8d6a06493e3",
@@ -7975,7 +7993,7 @@
 "wrong": []
 },
 "1671V8LrEwk#45": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "00aa72ca6841",
@@ -8008,6 +8026,7 @@
 "2342f710e51b",
 "24d34ee71cc3",
 "2763674acc4e",
+"278fc262297f",
 "281fbf6f4aed",
 "2847df6db6f4",
 "288a87d72566",
@@ -8176,7 +8195,7 @@
 "wrong": []
 },
 "1671V8LrEwk#46": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "00aa72ca6841",
@@ -8330,6 +8349,7 @@
 "c0529c305d4a",
 "c0c9ef9dfa11",
 "c6796effbf32",
+"c68bcdbc6923",
 "c7f78f101db8",
 "c97be3331481",
 "cbd5829a5387",
@@ -9742,8 +9762,10 @@
 "wrong": []
 },
 "1671V8LrEwk#53": {
-"by": "model",
-"same": [],
+"by": "model+hand",
+"same": [
+"After Rec1 \u2026Qxa3: your plan in the best line: after Rxc7, \u2026Qd6 hits their rook on c7, aims at their pawn on h2 in front of their king and drops back, then \u2026Rac8 puts a rook on the open c-file and offers the trade of rooks on c7."
+],
 "seen": [
 "035d61aeb700",
 "03ae55b58c25",
@@ -9807,6 +9829,7 @@
 "4ba88eca1b94",
 "4e446e92df46",
 "5118302fbdb4",
+"571c6b8e423c",
 "58151284daa6",
 "5847104d0d53",
 "5878ebd52142",
@@ -9833,6 +9856,7 @@
 "7c2f4bfc6003",
 "7f9138abd3df",
 "81d4676d7402",
+"894e79f9fff8",
 "8a4b880f75b6",
 "8c7e128a6471",
 "8d1752f1b37e",
@@ -9860,6 +9884,7 @@
 "a9b574d31d2c",
 "aa7532e5ebb4",
 "aa7a74485150",
+"adad06ef416b",
 "ade781487271",
 "ae90475ec29b",
 "b0c409fd4e7f",
@@ -12001,8 +12026,10 @@
 ]
 },
 "1671V8LrEwk#63": {
-"by": "model",
-"same": [],
+"by": "model+hand",
+"same": [
+"\u2026Rad8 puts your rook behind your pawn on d5, backing the push to d4."
+],
 "seen": [
 "006155d3d106",
 "01c3813f0894",
@@ -12053,6 +12080,7 @@
 "382455bd9209",
 "38d9b403a85b",
 "3a10d9bb2c48",
+"3b56e6d5c1cd",
 "3bdc5621b269",
 "3d6264fa5ebc",
 "3effca1ba5fb",
@@ -12074,6 +12102,7 @@
 "53eca57be205",
 "554f30dd8ccf",
 "563a77ef89ef",
+"5771748e2dec",
 "59adcf416e25",
 "5d8d6032fb45",
 "603b31a26529",
@@ -12772,7 +12801,7 @@
 "wrong": []
 },
 "1671V8LrEwk#67": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "013927b57dea",
@@ -12823,6 +12852,7 @@
 "4731416ed7b6",
 "4cf37735f3e1",
 "4d9c67a8c2bc",
+"4e446e92df46",
 "51541122ffa4",
 "52e66b7a4672",
 "549b7ddfccdb",
@@ -13844,7 +13874,7 @@
 "wrong": []
 },
 "1671V8LrEwk#72": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "027c23d26d2e",
@@ -13942,6 +13972,7 @@
 "939e91b9a5ed",
 "978b133b2d22",
 "9cf36ab77c1c",
+"9db4f30f75d8",
 "9efcdb139a18",
 "a1a7e76739e3",
 "a385a86ea0c6",
@@ -13959,6 +13990,7 @@
 "ba1b4b6bd73d",
 "bb45c1d22733",
 "bd2c2f2083c8",
+"bf3bb8f2f510",
 "bf8c7854cfb2",
 "c547a25df047",
 "c6a066827d8b",
@@ -13988,6 +14020,7 @@
 "f0c7cce77fac",
 "f579b0e2f75b",
 "f59c1b4f51f5",
+"f5e5f8e112c1",
 "f7201ee939e4",
 "f732385a94f5",
 "fad4051da4cc",
@@ -14145,8 +14178,11 @@
 "wrong": []
 },
 "1671V8LrEwk#74": {
-"by": "model",
-"same": [],
+"by": "model+hand",
+"same": [
+"You go Nxe4, which is one of the main moves here, beside \u2026Bxd2+.",
+"You went for Nxe4, which is one of the main moves here, beside \u2026Bxd2+."
+],
 "seen": [
 "07db021067d5",
 "0dfb08fa2320",
@@ -14160,6 +14196,7 @@
 "1e42a414b068",
 "1fe662885ccb",
 "214ddacae9ce",
+"21dcf253a450",
 "23afc1faa65e",
 "26853ede5307",
 "29f52179db58",
@@ -14171,6 +14208,7 @@
 "35a67f4d18d6",
 "38a4ae3e33c5",
 "39136f12f9fd",
+"3b6e9f7d9f2a",
 "4322d8d29742",
 "462e52b143dd",
 "468fe51daa34",
@@ -14227,6 +14265,7 @@
 "9a24951e54d0",
 "9b5fa720221a",
 "9e177989473e",
+"a070c4e0e696",
 "a3e1337a6bf3",
 "a5c79f41bb23",
 "a921d3ad4179",
@@ -15164,7 +15203,7 @@
 "wrong": []
 },
 "1671V8LrEwk#81": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "03c425390eec",
@@ -15180,6 +15219,7 @@
 "15ac922da22c",
 "160ac57d05c0",
 "162941b36053",
+"19c272e672ed",
 "1bfbec4349a5",
 "1c4be02254f6",
 "1ce324ac4bd8",
@@ -15359,6 +15399,7 @@
 "efae0fa325d4",
 "f0a3b8ff6e38",
 "f16d9ba1ec63",
+"f1e4417e8e60",
 "f2ca2cd32649",
 "f4baa0ba2b96",
 "f4d2da1f1631",
@@ -15375,7 +15416,7 @@
 "wrong": []
 },
 "1671V8LrEwk#82": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "0738c9e64bda",
@@ -15456,6 +15497,7 @@
 "5efa604098de",
 "604fa7464954",
 "6128a50e4da3",
+"617c82760726",
 "6343d8d45229",
 "644c79bd6796",
 "656df9cfcc19",
@@ -15545,6 +15587,7 @@
 "ef53c944a839",
 "f1c98d493905",
 "f252f09e45d0",
+"f2ca2cd32649",
 "f5884918587f",
 "f58ef8890f1b",
 "f5a4819d88c5",
@@ -18069,7 +18112,7 @@
 "wrong": []
 },
 "26ZXZEiudhA#101": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "01467b70b265",
@@ -18110,6 +18153,7 @@
 "2c8777796391",
 "2eecc0fffa2b",
 "315b466da182",
+"33716840a79f",
 "33cc76ad3797",
 "352ebf722210",
 "37691ec7ccc5",
@@ -18164,6 +18208,7 @@
 "6f169dcf85ba",
 "70bc8eff0080",
 "71867db21b5f",
+"737d7673c88a",
 "75dac553260b",
 "769db9eeb740",
 "76d8d5db8642",
@@ -18268,7 +18313,7 @@
 "wrong": []
 },
 "26ZXZEiudhA#102": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "0099e09b70ad",
@@ -18405,10 +18450,12 @@
 "83ec5d609db4",
 "856f0737f635",
 "88ce86cdd992",
+"896c70b00a5d",
 "89a62f2db1fa",
 "89ccf768104b",
 "8a44df8b76a5",
 "8b262338ca17",
+"8b3901c58235",
 "903f94d14587",
 "927b0007b0a5",
 "92821edc9768",
@@ -19058,6 +19105,16 @@
 ],
 "wrong": []
 },
+"26ZXZEiudhA#105": {
+"by": "hand",
+"same": [],
+"seen": [
+"47a5331bb893",
+"8e52ec3d9026",
+"ff03d9cfdff1"
+],
+"wrong": []
+},
 "26ZXZEiudhA#106": {
 "by": "model",
 "same": [
@@ -19543,7 +19600,7 @@
 "wrong": []
 },
 "26ZXZEiudhA#109": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "00e93c14a343",
@@ -19556,6 +19613,7 @@
 "07db021067d5",
 "0862d2b1acf9",
 "08f99a173ae2",
+"0b00fa53af73",
 "0d89e0be81b2",
 "0d8e6d08ef0a",
 "0dd56b47d437",
@@ -19588,6 +19646,7 @@
 "38150af04269",
 "39385dc4e4dd",
 "397405758afc",
+"3f8b211b36bf",
 "3f8f185771d8",
 "4089fb150f49",
 "447d4a9f9e06",
@@ -19631,6 +19690,7 @@
 "6f147056c3ec",
 "751ff07959a7",
 "77f7f1ff9039",
+"79cef5fae1a8",
 "7b08b609a9c0",
 "7f31c24b03d2",
 "80b8a61ecd6b",
@@ -19849,8 +19909,11 @@
 "wrong": []
 },
 "26ZXZEiudhA#110": {
-"by": "model",
-"same": [],
+"by": "model+hand",
+"same": [
+"After h4 \u2026g4 Nfg5, the knight is on g5, where it hits their rook on f7 and eyes e6, a hole no pawn can cover. Moving it also frees your queen on d1.",
+"After \u2026Kh8 Nxe4 \u2026Rxf7 O-O \u2026e6 Neg5, the knight is on g5, where it hits their rook on f7."
+],
 "seen": [
 "00e93c14a343",
 "010506afa8bb",
@@ -19921,6 +19984,7 @@
 "5b235f733b0f",
 "5ba4a5859765",
 "5e7f1d70a6b5",
+"6074a516d0b9",
 "610acbb382de",
 "6246fc02e0cf",
 "6262fd4082f6",
@@ -19971,6 +20035,7 @@
 "a5cd357804a6",
 "a623465e0f87",
 "a6630b85be9f",
+"a6880b059ced",
 "a75c0ad63c79",
 "ab0f374418ca",
 "b6489ca40f82",
@@ -20022,6 +20087,7 @@
 "f3066c9b286d",
 "f4112d652891",
 "f430a6327dc3",
+"f60b959b06f2",
 "f6b86ba0b026",
 "f8c398c58f84",
 "f96d887ddb1b",
@@ -20036,7 +20102,7 @@
 "wrong": []
 },
 "26ZXZEiudhA#111": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "01b78ae20360",
@@ -20045,9 +20111,11 @@
 "025b6e4cd4c3",
 "030e903c28fd",
 "05782933f539",
+"06151957946f",
 "0787f2a01f6f",
 "07db021067d5",
 "088c1dd1bca5",
+"08f99a173ae2",
 "0a9a22eca6a0",
 "0a9a5088b886",
 "0d89e0be81b2",
@@ -20118,6 +20186,7 @@
 "66151e132618",
 "66878e2344ad",
 "684ea1a05692",
+"6af823c6764c",
 "6d6049845596",
 "6ed2778d9f67",
 "6ee16b4dfce2",
@@ -21508,7 +21577,7 @@
 "wrong": []
 },
 "26ZXZEiudhA#12": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "046981d91a9c",
@@ -21635,6 +21704,7 @@
 "e0ffe01fe848",
 "e2ade8e021bf",
 "e2f7268c4149",
+"e5f723f42c1b",
 "e7577455b2aa",
 "e8ccfcbef73e",
 "e98c8f7d9168",
@@ -24477,7 +24547,7 @@
 "wrong": []
 },
 "26ZXZEiudhA#140": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "00b7e89011ce",
@@ -24522,6 +24592,7 @@
 "3116a5cb91d7",
 "31c892769516",
 "34ead0fa09b8",
+"35141c582d87",
 "363ad1eb3ad1",
 "365449694bc5",
 "391cea70f54f",
@@ -24582,6 +24653,7 @@
 "824a7c74230c",
 "852c41c0bdc4",
 "857ea759909b",
+"8589a2896c6e",
 "8e8c858e4b47",
 "91bf596f08dc",
 "93e2d21feda8",
@@ -24686,7 +24758,7 @@
 "wrong": []
 },
 "26ZXZEiudhA#141": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "00e732e69cfe",
@@ -24744,6 +24816,7 @@
 "56073e0d08c9",
 "562beb7a64d9",
 "57c69eaf0553",
+"5814dbb63922",
 "5826216c3006",
 "584c0d393207",
 "5abdf036959a",
@@ -24807,6 +24880,7 @@
 "b05aa86262bb",
 "b239f3c68f33",
 "b314232e6754",
+"b4de56817d17",
 "b5bc168f28d1",
 "b96f90f87adf",
 "ba140dbebea2",
@@ -24822,6 +24896,7 @@
 "cb09b5fbd318",
 "cb5ce83d9e2e",
 "cd13fef8ca2b",
+"cdd1d17e952b",
 "ce50794b8d33",
 "d03b5aee6855",
 "d2788e4206b8",
@@ -25172,6 +25247,19 @@
 ],
 "wrong": []
 },
+"26ZXZEiudhA#144": {
+"by": "hand",
+"same": [
+"They play Nf6 \u2014 it threatens to win a pawn: they play Nxe4.",
+"They played Nf6 \u2014 it threatens to win a pawn: they play Nxe4."
+],
+"seen": [
+"3ef5a5f1c59d",
+"47adf080a775",
+"b9a66dcd2480"
+],
+"wrong": []
+},
 "26ZXZEiudhA#145": {
 "by": "model",
 "same": [
@@ -25314,7 +25402,7 @@
 "wrong": []
 },
 "26ZXZEiudhA#146": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "00e93c14a343",
@@ -25339,6 +25427,7 @@
 "1530c9a30c4a",
 "159254eef6db",
 "174d95926ad5",
+"17beeee8bc73",
 "181ff8e94b19",
 "18e326f67137",
 "238119912b5a",
@@ -25353,6 +25442,7 @@
 "2ef5a27c3c48",
 "32c28fc46a4a",
 "3334729d7e1b",
+"34ca22fe8c99",
 "364cc3b1d419",
 "367b5d62a547",
 "374289dd5776",
@@ -25436,6 +25526,7 @@
 "a5cd357804a6",
 "a623465e0f87",
 "a6630b85be9f",
+"a6880b059ced",
 "a75c0ad63c79",
 "ab0f374418ca",
 "b6489ca40f82",
@@ -25674,7 +25765,7 @@
 "wrong": []
 },
 "26ZXZEiudhA#148": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "00e93c14a343",
@@ -25775,6 +25866,7 @@
 "8d3608102d53",
 "8d7f6d36e9ea",
 "8dc39c1038e2",
+"9046296111a3",
 "91b78f12cead",
 "94b26f7719c5",
 "958369dc69fb",
@@ -25842,6 +25934,7 @@
 "fa5e3cd76157",
 "fa851c498a60",
 "fb540785b86e",
+"fbfec6c1b274",
 "fc6dc007c864",
 "fe437a393fb7",
 "fe472cd6f2ca",
@@ -25850,7 +25943,7 @@
 "wrong": []
 },
 "26ZXZEiudhA#149": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "001fda9ba900",
@@ -25872,6 +25965,7 @@
 "1571d3c81aed",
 "159254eef6db",
 "1738444961e2",
+"181ff8e94b19",
 "18211eb2f3f4",
 "190341e56046",
 "1eb69c99d8c4",
@@ -26055,7 +26149,7 @@
 "wrong": []
 },
 "26ZXZEiudhA#15": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "0355df3fe925",
@@ -26138,6 +26232,7 @@
 "85c4d8d735a0",
 "86ba98555fec",
 "888dc2a7c0cf",
+"8d166d6b42ec",
 "8e58a23fc424",
 "8ea466ea7cf1",
 "8f950f674049",
@@ -26209,7 +26304,7 @@
 "wrong": []
 },
 "26ZXZEiudhA#150": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "001fda9ba900",
@@ -26217,6 +26312,7 @@
 "07db021067d5",
 "085737e3aacd",
 "088a52d3b578",
+"0b103d36e027",
 "0b18e7c4810f",
 "0c2618995a3b",
 "0d89e0be81b2",
@@ -26305,6 +26401,7 @@
 "7e0f4e6a1d4d",
 "7eed286019a5",
 "7f4c9796b008",
+"8226b45a71d6",
 "831235a6dab4",
 "840e9cdf72aa",
 "8616771cb56a",
@@ -26404,6 +26501,7 @@
 "f430a6327dc3",
 "f66b2da3ecd3",
 "f7544a2178ec",
+"f8c398c58f84",
 "f9a7dacfc1c9",
 "fc3db15586a3",
 "fe61f0def9f8",
@@ -26773,13 +26871,14 @@
 "wrong": []
 },
 "26ZXZEiudhA#154": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "05782933f539",
 "06e8b12a082d",
 "07417f866572",
 "0744b11563f4",
+"0787f2a01f6f",
 "07db021067d5",
 "085737e3aacd",
 "0b197dacbc2c",
@@ -26850,10 +26949,12 @@
 "8807d9b398cd",
 "8977fef2002a",
 "8a61f947b71e",
+"8a68c2936480",
 "8b0f68d2c733",
 "8e2c0b069b46",
 "901699bd9e44",
 "9083b97ff1a5",
+"951bf0e82e75",
 "9643e3357ff4",
 "9943004abed9",
 "9da791da7f57",
@@ -27440,7 +27541,7 @@
 "wrong": []
 },
 "26ZXZEiudhA#161": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "04a6dfe46f27",
@@ -27471,6 +27572,7 @@
 "2aae3c368530",
 "2b444b9ff67b",
 "2f3e93782144",
+"311ccc981aae",
 "32064c3c0482",
 "32f7ab3c1724",
 "33d5ae962fd7",
@@ -27500,6 +27602,7 @@
 "513f4db6a472",
 "5982843eb240",
 "5ba3a608893e",
+"616b7d278a37",
 "62aa3a8e2b9a",
 "6500c337d895",
 "664f152922fd",
@@ -27530,6 +27633,7 @@
 "988d1691e05b",
 "99182439c2fe",
 "9dc5fc840fd6",
+"a03e432441e2",
 "a1773c36b9ce",
 "a1823d89c0c6",
 "a1e6c7f7b73d",
@@ -27595,7 +27699,7 @@
 "wrong": []
 },
 "26ZXZEiudhA#162": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "0207ebe43f12",
@@ -27660,6 +27764,7 @@
 "9656a12ea98a",
 "96e24a6fdba3",
 "972cd7f53245",
+"98724cfa37b5",
 "9885de44d6d7",
 "98b86153afeb",
 "99a7e0e4d848",
@@ -27680,6 +27785,8 @@
 "b7659c421de9",
 "bad0d65d2e36",
 "bbd903c293ec",
+"be0ca7a9a82b",
+"c63278851bfc",
 "c74051a2ac30",
 "c77c3785a9fe",
 "c946177ef653",
@@ -27716,7 +27823,7 @@
 "wrong": []
 },
 "26ZXZEiudhA#165": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "012b7b2e6c71",
@@ -27852,6 +27959,7 @@
 "7a2a5abd92b1",
 "7d096f46d29a",
 "7e9e46deeb06",
+"816568233747",
 "8241a7749b4c",
 "8361d77a97ce",
 "83ec5d609db4",
@@ -27966,6 +28074,7 @@
 "e97811b68a65",
 "e9f7cd7d12bb",
 "ecbcc3d13806",
+"ed639e1315e1",
 "f0f534b3829b",
 "f248f022e166",
 "f24c3a4b4daa",
@@ -29325,8 +29434,11 @@
 "wrong": []
 },
 "26ZXZEiudhA#176": {
-"by": "model",
-"same": [],
+"by": "model+hand",
+"same": [
+"After \u2026a4 Nd4, the knight is on d4, where it hits their bishop on f5 and eyes e6 and c6, holes no pawn can cover.",
+"If \u2026a4, Nd4 answers it: your knight steps from b3 to d4, and from d4 it hits their bishop on f5. The engine prefers \u2026Bd6."
+],
 "seen": [
 "009f4dfcc2cc",
 "00cb27572092",
@@ -29398,6 +29510,7 @@
 "567014d37294",
 "570ea9263aba",
 "572bd445ea28",
+"57a5140836a1",
 "5826a5edad32",
 "5838511a382d",
 "59d1196e8e63",
@@ -29488,6 +29601,7 @@
 "d809c54b137f",
 "dce70a2e95c6",
 "dd99932ea925",
+"e15967083307",
 "e2ce157134eb",
 "e3ee21aaaea5",
 "eb47d33e071e",
@@ -29974,8 +30088,10 @@
 "wrong": []
 },
 "26ZXZEiudhA#180": {
-"by": "model",
-"same": [],
+"by": "model+hand",
+"same": [
+"They played h6 \u2014 it takes the g5 square away from your knight."
+],
 "seen": [
 "0011015ca7fa",
 "03f78050fb4b",
@@ -29999,6 +30115,7 @@
 "24d4c4574708",
 "25b4c9a0f05b",
 "26b2c022df79",
+"2815d09d3050",
 "2a1118f18ead",
 "2b8e44fdc8cb",
 "2f56a4bd00d4",
@@ -30101,6 +30218,7 @@
 "d49b7b8049d5",
 "da48d7139cd2",
 "da5c8aa8b727",
+"ddc3ec24e6c9",
 "dfa023eaae9e",
 "e9392264867c",
 "e98da1b76b6c",
@@ -30110,6 +30228,7 @@
 "ef3aee6698ce",
 "ef825a61ac0a",
 "f369ff174a8f",
+"f4576c4dc2e6",
 "f5c9146a2a28",
 "f6c0d6234795",
 "f6f5b34aa51e",
@@ -30120,9 +30239,10 @@
 "wrong": []
 },
 "26ZXZEiudhA#181": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
+"023b0cefe4eb",
 "05782933f539",
 "06e8b12a082d",
 "07417f866572",
@@ -30242,6 +30362,7 @@
 "edd7acdedfc6",
 "ede2aa19b29e",
 "eece296ce390",
+"f2583fa7a769",
 "f430a6327dc3",
 "f99e85061ef4",
 "fba71d4cc73d",
@@ -30339,13 +30460,14 @@
 "wrong": []
 },
 "26ZXZEiudhA#183": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "0207ebe43f12",
 "02178b15f465",
 "07db021067d5",
 "07e66b4750e3",
+"08acc5303f58",
 "0d42559068a0",
 "0d980ed76e91",
 "1408a7e0dd9f",
@@ -30418,6 +30540,7 @@
 "aa1d56a3010d",
 "ab52cf856708",
 "abbff0fabc69",
+"ac0fb21667d8",
 "adaf4cce1290",
 "ae8b96036355",
 "b6bf77a649fe",
@@ -30436,6 +30559,7 @@
 "d601e8a5a0f5",
 "d66523fc3f79",
 "d69db1d40a1f",
+"d6e405045d27",
 "d83423c91864",
 "d8c562fd7e4b",
 "da9bdc55fcab",
@@ -30460,7 +30584,7 @@
 "wrong": []
 },
 "26ZXZEiudhA#184": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "02cb2cf64823",
@@ -30505,6 +30629,7 @@
 "35585aaf7a45",
 "35d7ef2f5da7",
 "3646aba8604a",
+"3677b00ce6b0",
 "36afe958126e",
 "371872ad4cc1",
 "3a32fed0ab86",
@@ -30637,6 +30762,7 @@
 "ce5dd6452381",
 "cf3d94e57c7f",
 "d0bcdf5ec71c",
+"d2bb54b1a9c8",
 "d2d58bf40dca",
 "d37334bcc52b",
 "d47ed64c5f46",
@@ -31755,7 +31881,7 @@
 "wrong": []
 },
 "26ZXZEiudhA#191": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "00496cb5e37d",
@@ -31763,9 +31889,11 @@
 "0316a0bf0b5d",
 "05782933f539",
 "093233775faa",
+"0ba82cdccd95",
 "0bb56e133050",
 "0bc9715c7375",
 "0c98f6a6d003",
+"0ca81abfb8b7",
 "0cbb54608d4b",
 "0d79aaed2976",
 "0d8957c52dbe",
@@ -33632,7 +33760,7 @@
 "wrong": []
 },
 "26ZXZEiudhA#28": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "0236aebf8115",
@@ -33783,7 +33911,9 @@
 "bfc2c73823a9",
 "bfdc35371df3",
 "c0e20fd08a01",
+"c194fa932851",
 "c3a4a6c30f3a",
+"c4f9a470364e",
 "c7f81ec1cfeb",
 "ca51dd02b92f",
 "cb9f290d635a",
@@ -34788,7 +34918,7 @@
 "wrong": []
 },
 "26ZXZEiudhA#33": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "016d4459b7b5",
@@ -34800,6 +34930,7 @@
 "0aacea6a7343",
 "0b10989bcb6c",
 "0c2f2753126e",
+"0cbb54608d4b",
 "0ce1d2f3623c",
 "0ce41ff8c323",
 "10118ae20149",
@@ -34929,6 +35060,7 @@
 "e4cf42815810",
 "e7ab4eddfe9a",
 "e9b3d738b26e",
+"ebf8ab0fb08a",
 "ec21ff4d6dd2",
 "ecaf7411b352",
 "eda3235fca5a",
@@ -36241,7 +36373,7 @@
 "wrong": []
 },
 "26ZXZEiudhA#40": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "0207ebe43f12",
@@ -36343,6 +36475,7 @@
 "80d0d8d08353",
 "81243f4dfabe",
 "81b5ecf4a19a",
+"81cfe8c50a37",
 "825a4c684f42",
 "848d20756ec9",
 "8631af5cede1",
@@ -36369,6 +36502,7 @@
 "9a4bb6650a46",
 "9b45a92099d8",
 "9dea53cc2dcf",
+"9e8364120179",
 "9fcf13eb6072",
 "a03e432441e2",
 "a054833dcfeb",
@@ -37094,7 +37228,7 @@
 "wrong": []
 },
 "26ZXZEiudhA#44": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "02cb2cf64823",
@@ -37113,6 +37247,7 @@
 "116b0fc806b0",
 "17a49222ded8",
 "1a6b4b13f117",
+"1c1898c24866",
 "1ca71488e9c2",
 "1ce3caa364c9",
 "1e5e07aea9fb",
@@ -37236,6 +37371,7 @@
 "aa970a955d19",
 "ab1e4d3d2db9",
 "ab2d62f9b9b5",
+"ac0fb21667d8",
 "adbe324129be",
 "aed1f9e41bbb",
 "afe5bb393aac",
@@ -37277,6 +37413,7 @@
 "d6cc2794d01f",
 "d7121ceb2000",
 "d8b8f418c488",
+"da79cd2561fc",
 "db53ac128cb6",
 "dcf65ee3cf4b",
 "dd00dfc05681",
@@ -37978,7 +38115,7 @@
 "wrong": []
 },
 "26ZXZEiudhA#48": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "036d63378cef",
@@ -38112,6 +38249,7 @@
 "a982bb221502",
 "a99b2eda5960",
 "aa6bf1c7db0c",
+"aa970a955d19",
 "adbe324129be",
 "aed1f9e41bbb",
 "aff9b2000c41",
@@ -38345,7 +38483,7 @@
 "wrong": []
 },
 "26ZXZEiudhA#5": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "010ec7251784",
@@ -38518,12 +38656,14 @@
 "ee56d8762544",
 "eeedbd694445",
 "f06e4130eb5a",
+"f0d978634b51",
 "f2751348fbbc",
 "f5c30a4c2b1a",
 "f5ddb6abca53",
 "f789c8b79fda",
 "f7a3a600258f",
-"f9073321369e"
+"f9073321369e",
+"fb0d8065f357"
 ],
 "wrong": []
 },
@@ -38704,8 +38844,11 @@
 "wrong": []
 },
 "26ZXZEiudhA#51": {
-"by": "model",
-"same": [],
+"by": "model+hand",
+"same": [
+"Their \u2026f6 changes the plan: their pawn on e6 has no pawn left that can guard it, so it is a new target.",
+"f6 leaves their pawn on e6 with no pawn to guard it, a lasting weakness."
+],
 "seen": [
 "0160e4af82c1",
 "02c37ec29144",
@@ -38815,6 +38958,7 @@
 "74ca1a42e53c",
 "754d25a96b46",
 "7778d27029e0",
+"79a957f10f9b",
 "79ddc54ccf1e",
 "7ab56b8de3af",
 "7d6bc1437ef4",
@@ -38852,6 +38996,7 @@
 "9e91ffaab87f",
 "9ed151eb9d2b",
 "9f0ec184de32",
+"9fb3779bd8de",
 "a128ce3aff22",
 "a1e2e0e5711c",
 "a2224fe3cf71",
@@ -38868,6 +39013,7 @@
 "ad96cc5ad0b3",
 "af0775de371a",
 "af55b9150f20",
+"b03db67349ac",
 "b053ee648398",
 "b0604e545852",
 "b270e9e378d0",
@@ -39178,7 +39324,7 @@
 "wrong": []
 },
 "26ZXZEiudhA#53": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "0160e4af82c1",
@@ -39244,6 +39390,7 @@
 "3f03b227c850",
 "4012347e7a38",
 "423e69d651d9",
+"436e34bac199",
 "439df5bce08c",
 "457a75198c0c",
 "46020661903e",
@@ -39289,6 +39436,7 @@
 "74ca1a42e53c",
 "754d25a96b46",
 "7778d27029e0",
+"79a957f10f9b",
 "79ddc54ccf1e",
 "7ab56b8de3af",
 "7d6bc1437ef4",
@@ -39415,7 +39563,7 @@
 "wrong": []
 },
 "26ZXZEiudhA#54": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "002fc59d563b",
@@ -39562,6 +39710,7 @@
 "9c114d35469d",
 "9cbd977b2a4e",
 "9cda299337df",
+"9de4152f5d4e",
 "a0c8ff695c6d",
 "a30376c24369",
 "a4df408f0f16",
@@ -40095,7 +40244,7 @@
 "wrong": []
 },
 "26ZXZEiudhA#57": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "002fc59d563b",
@@ -40234,6 +40383,7 @@
 "936f52d97cdc",
 "95005cfaa929",
 "95336000ad48",
+"955dc0c7cd33",
 "9817e74cb11f",
 "983982d3eb3b",
 "996de320135b",
@@ -40246,6 +40396,7 @@
 "a30376c24369",
 "a4df408f0f16",
 "a71537afa49a",
+"a785f02d5c8d",
 "a81cec7f39bf",
 "a8a9b36e3bb2",
 "a958d1bc0415",
@@ -40510,7 +40661,7 @@
 "wrong": []
 },
 "26ZXZEiudhA#59": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "00558f83bc86",
@@ -40565,6 +40716,7 @@
 "41f2b8b5b819",
 "42de6120e56f",
 "432bf8c27f1b",
+"47156bd1abec",
 "482028454f87",
 "4910b5e00c05",
 "4a57b764f316",
@@ -42865,7 +43017,7 @@
 "wrong": []
 },
 "26ZXZEiudhA#69": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "00c5b2c2abee",
@@ -42900,6 +43052,7 @@
 "339625b4a831",
 "3406e15a2c3d",
 "341bbba473cf",
+"379f16bfcb03",
 "37b85bad75d8",
 "398463890f04",
 "3bdc5621b269",
@@ -42988,8 +43141,10 @@
 "ba45159a904b",
 "bad31ffe2762",
 "bc7130f37b36",
+"bdd9b94ae704",
 "be910dce3849",
 "c01a829d17fa",
+"c01ca7990ad6",
 "c450b62e6f94",
 "c6a9e90b05cb",
 "c7426e7e93a2",
@@ -43345,8 +43500,11 @@
 "wrong": []
 },
 "26ZXZEiudhA#71": {
-"by": "model",
-"same": [],
+"by": "model+hand",
+"same": [
+"They play Bf7 \u2014 it adds one guard to their pawn on e6, which your rook on e4 attacks.",
+"They played Bf7 \u2014 it adds one guard to their pawn on e6, which your rook on e4 attacks."
+],
 "seen": [
 "0099e09b70ad",
 "014e3f8b5be9",
@@ -43380,6 +43538,7 @@
 "2156fdee173d",
 "232a5c28c7f8",
 "25b576884636",
+"27065984b673",
 "271ca57340bf",
 "286b4bfc0f07",
 "29eff7ffdd0a",
@@ -43435,6 +43594,7 @@
 "581898610d6a",
 "583f0cfb1900",
 "58af2c827cb6",
+"59a91a736041",
 "59ed29fe3e09",
 "5afcf91e4670",
 "5cf44febe5f5",
@@ -43470,6 +43630,7 @@
 "783b0de864f0",
 "7922976fbe7b",
 "793bed37e585",
+"79a957f10f9b",
 "7d65d6fce5fe",
 "7e7182cb5358",
 "7e9e46deeb06",
@@ -44144,7 +44305,7 @@
 "wrong": []
 },
 "26ZXZEiudhA#75": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "00558f83bc86",
@@ -44220,6 +44381,7 @@
 "5c5cbf900b85",
 "5dcf40fba632",
 "5f25d4e79733",
+"6027d94fcb03",
 "627c0bb0ce81",
 "679f9db23bc7",
 "69b40a812f5e",
@@ -45582,7 +45744,7 @@
 "wrong": []
 },
 "26ZXZEiudhA#82": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "022eadb89d7f",
@@ -45683,6 +45845,7 @@
 "6f169dcf85ba",
 "73acf606938a",
 "762e498273e4",
+"7660e68c0959",
 "76e6ca8b0b85",
 "76f1bcf0cbcf",
 "76fd71e969cc",
@@ -46500,7 +46663,7 @@
 "wrong": []
 },
 "26ZXZEiudhA#89": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "0159092af47c",
@@ -46566,6 +46729,7 @@
 "4e0eed52493a",
 "516715c313cf",
 "52a88faa1c67",
+"56e1315b2daf",
 "582b7eb0ad4b",
 "5a4190939794",
 "5ae098aecede",
@@ -46867,7 +47031,7 @@
 ]
 },
 "26ZXZEiudhA#97": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "012b7b2e6c71",
@@ -46999,6 +47163,7 @@
 "769db9eeb740",
 "7778d27029e0",
 "78ff14587dfa",
+"79a957f10f9b",
 "7a1bb9bb4cd3",
 "7a2a5abd92b1",
 "7d096f46d29a",
@@ -47049,6 +47214,7 @@
 "ae76f1b7ca59",
 "aee219d87273",
 "afedc8c23889",
+"b03db67349ac",
 "b20785b0a18e",
 "b2207c6613c2",
 "b22e06185a55",
@@ -47080,6 +47246,7 @@
 "cafa018eac8e",
 "cb785ff1083a",
 "cc8fc6dd2799",
+"cdb5ca3cda3d",
 "ce1b40a858f3",
 "cf39b40b1d01",
 "cf45236d044a",
@@ -47134,7 +47301,7 @@
 "wrong": []
 },
 "26ZXZEiudhA#98": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "02cb2cf64823",
@@ -47223,10 +47390,12 @@
 "6de29ffef3e5",
 "6f169dcf85ba",
 "6fb485bde9d9",
+"6fea2f7be11f",
 "70595ee0fbb9",
 "762e498273e4",
 "76f1bcf0cbcf",
 "77036c68ec66",
+"77abef70b0fd",
 "78dd6976884b",
 "78ff14587dfa",
 "7a5770f51930",
@@ -48076,7 +48245,7 @@
 "wrong": []
 },
 "2Mys0GRUgM4#102": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "06c241cbb556",
@@ -48103,6 +48272,7 @@
 "336cd2f71700",
 "353288d48d65",
 "36901b60f8f0",
+"375287255125",
 "37cb46680982",
 "38e0f2724dbb",
 "3c472c3503bb",
@@ -48890,8 +49060,10 @@
 "wrong": []
 },
 "2Mys0GRUgM4#106": {
-"by": "model",
-"same": [],
+"by": "model+hand",
+"same": [
+"A known mistake here: \u2026e5, and after dxe5 you win a pawn."
+],
 "seen": [
 "003819bf641e",
 "0564838e76dc",
@@ -48933,6 +49105,7 @@
 "60d10f1fba6f",
 "6623e9d22955",
 "670b25d3c2f4",
+"75c66ce24bdc",
 "7d2f3b3ee37d",
 "7d961402289f",
 "82e5eba9fea2",
@@ -49621,8 +49794,11 @@
 "wrong": []
 },
 "2Mys0GRUgM4#113": {
-"by": "model",
-"same": [],
+"by": "model+hand",
+"same": [
+"Your e4 is usually met by their \u2026d6, and that walks into heavy theory: most of the book's named lines from there run through it. Masters keep its main line going for 16 more moves.",
+"Your e4 walks into heavy theory: most of the book's named lines from this position go through it. Masters keep its main line going for 17 more moves."
+],
 "seen": [
 "013f5441a90c",
 "0171e61f31d6",
@@ -49670,6 +49846,7 @@
 "39735063e468",
 "3e8d4a76fa91",
 "3eeebeefa199",
+"3f007e852889",
 "3f7b48d9a837",
 "3ff46f96b622",
 "408fe0d5d9da",
@@ -49751,8 +49928,10 @@
 "9c3cbd907b96",
 "9e1b23e2bdff",
 "9ec9e3592dc0",
+"a1614b2b6cde",
 "a43f6655ad3b",
 "a47aaec88bbe",
+"a5795560e30f",
 "a9c53af0f639",
 "ab7b59c21d7c",
 "ad6c17d90840",
@@ -50003,8 +50182,11 @@
 "wrong": []
 },
 "2Mys0GRUgM4#115": {
-"by": "model",
-"same": [],
+"by": "model+hand",
+"same": [
+"After Be3 \u2026d6: your plan in the best line: h3 takes g4 from their bishop, Nf3 develops, then after \u2026cxd4, Nxd4 takes their pawn on d4.",
+"After \u2026d6 h3: your plan in the best line: Be3 develops, g4 opens g2 for your bishop on f1, then after \u2026Nc6, d5 hits their knight on c6."
+],
 "seen": [
 "00ddfa980ead",
 "0225d53c4e0f",
@@ -50107,6 +50289,7 @@
 "775cc818d37b",
 "7838e063c430",
 "7839f35f2dea",
+"790bc7f1decb",
 "7b6302f16f92",
 "7c86c5ab723e",
 "7e541640b8a1",
@@ -50171,6 +50354,7 @@
 "cee0596c6a11",
 "d42e4686d778",
 "d5d47970787d",
+"d6cbc253cc30",
 "d8fb7a10a282",
 "daea0db3dffb",
 "dc5e5d19c2ed",
@@ -50566,7 +50750,7 @@
 "wrong": []
 },
 "2Mys0GRUgM4#118": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "00d026e91f0b",
@@ -50580,6 +50764,7 @@
 "0df9084708a9",
 "0efd0e913615",
 "12d0ca0c6df7",
+"12fa0e3e006e",
 "15478377ea4e",
 "160107a1b0e0",
 "1ab38a857214",
@@ -50628,6 +50813,7 @@
 "56b913b2cbc6",
 "5721f929d99a",
 "5a6e90ff7e8f",
+"5ae3e2968d21",
 "5b9affe91471",
 "5c945936f86b",
 "5f98b462f4ca",
@@ -50693,6 +50879,7 @@
 "b72d1845e584",
 "b903ede0c9e7",
 "baf50ba93745",
+"bd9da826d19d",
 "bf1bd5f8bd5d",
 "c4a29d72a1e1",
 "c5759111b69b",
@@ -51239,8 +51426,10 @@
 "wrong": []
 },
 "2Mys0GRUgM4#121": {
-"by": "model",
-"same": [],
+"by": "model+hand",
+"same": [
+"e5 is the move club players (1600\u20132000) play most here (25% of their games), and it scores 46% for them, about as well as the other moves (46%), though the engine has it about half a pawn behind c5: the practical result and the engine's verdict are not the same thing."
+],
 "seen": [
 "007cfce41b68",
 "011685a6d9f0",
@@ -51299,6 +51488,7 @@
 "40d367d1b174",
 "41adcbb2c90c",
 "4302eb8074ae",
+"46f828b23329",
 "49d1381a7e05",
 "4a6b1a760f79",
 "4b508695b1b4",
@@ -51375,6 +51565,7 @@
 "a2e4b93f116d",
 "a316b8e637a4",
 "a4fe99aa0f65",
+"a52492838b71",
 "a6993f86d7d5",
 "aa56a951bd96",
 "b0c8491bf1a8",
@@ -51417,6 +51608,7 @@
 "dd017e92d0d1",
 "ddd52802c8b0",
 "de9e0ff677a5",
+"df884a0be1b8",
 "dfc2afad1bb0",
 "e0af52d03369",
 "e33f6ded59db",
@@ -51987,8 +52179,11 @@
 "wrong": []
 },
 "2Mys0GRUgM4#16": {
-"by": "model",
-"same": [],
+"by": "model+hand",
+"same": [
+"After \u2026O-O h3: their king sits behind the fianchetto on g7, and your king is not on that wing, so the plan is a direct attack on it. Be3 and Qd2 line up on the dark squares and you castle long. Bh6 trades off their bishop on g7, the best defender of that king. The h-pawn goes from h3 to h5 to hit their pawn on g6 and open the h-file.",
+"Their king sits behind the fianchetto on g7, and your king is not on that wing, so the plan is a direct attack on it. d5 closes the centre, Qd2 lines up on the dark squares and you castle long. Bh6 trades off their bishop on g7, the best defender of that king. The h-pawn goes from h4 to h5 to hit their pawn on g6 and open the h-file. Your pawn on f3 backs a g-pawn push, and g5 would kick their knight off f6."
+],
 "seen": [
 "00f666ae2aa5",
 "07c7e88835a8",
@@ -52044,6 +52239,7 @@
 "61da247f8fe3",
 "6520a3b2fad6",
 "66f0a3046172",
+"6754d7b36abc",
 "68942f01a15e",
 "68ba18adef01",
 "6aedcd51a1cc",
@@ -52113,6 +52309,7 @@
 "c2b68558313c",
 "c3b844195d49",
 "c556b035a809",
+"c618dc28e2a3",
 "c6a62865011f",
 "c6fc98987cc4",
 "cd0bfe0d404c",
@@ -52124,6 +52321,7 @@
 "d8b6b91bca19",
 "daa04336c586",
 "daee2aea13ce",
+"db75f959f2b2",
 "dc30b81891d4",
 "ddd52802c8b0",
 "dde333953a6d",
@@ -53709,13 +53907,16 @@
 ]
 },
 "2Mys0GRUgM4#24": {
-"by": "model",
-"same": [],
+"by": "model+hand",
+"same": [
+"\u2026Bd7 is about as good as \u2026Na6, and you stay a little better."
+],
 "seen": [
 "01d7c2aac22e",
 "050077769308",
 "0507dea3bceb",
 "05782933f539",
+"0689ba75a41b",
 "073437b7d3c2",
 "07db021067d5",
 "0d3b58b53812",
@@ -57900,8 +58101,10 @@
 "wrong": []
 },
 "2Mys0GRUgM4#41": {
-"by": "model",
-"same": [],
+"by": "model+hand",
+"same": [
+"After \u2026Be6 cxb5 \u2026a6 Qxd6 \u2026Qc8: their knight on b8 has no square to go to: your pawn on b5 takes c6 and your pawn on c6 takes d7."
+],
 "seen": [
 "00c2ec40bd64",
 "01077359d58b",
@@ -57948,12 +58151,14 @@
 "3d71f087279d",
 "3e886ce3b56b",
 "3e8fcee11667",
+"3fec0668c189",
 "40a2b86553e5",
 "449019a5fa7c",
 "461acca79f6e",
 "49430cc688a0",
 "49eb57edf2bc",
 "4abd293b91b8",
+"4b94380aab81",
 "4ca4163f26b9",
 "4cc301b8e34b",
 "4d0665ca4e4a",
@@ -58076,7 +58281,7 @@
 "wrong": []
 },
 "2Mys0GRUgM4#42": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "00c2ec40bd64",
@@ -58174,6 +58379,7 @@
 "9ab713467345",
 "9ae49de674b4",
 "9c7587f10028",
+"9cb459bd3793",
 "9ce884c5b557",
 "9ddf96dd9060",
 "9df9d844bcfc",
@@ -59702,8 +59908,10 @@
 "wrong": []
 },
 "2Mys0GRUgM4#50": {
-"by": "model",
-"same": [],
+"by": "model+hand",
+"same": [
+"Their knight on f6 is tied down now: you hit the bishop on d7 once and it is guarded twice \u2014 the knight is the guard that holds it. That is what pressure buys \u2014 a piece that cannot leave."
+],
 "seen": [
 "01077359d58b",
 "0455bf24c5c7",
@@ -59813,9 +60021,11 @@
 "a8c9474bf1f7",
 "a8c9b4990a78",
 "a979f241fbcf",
+"abc503c1a325",
 "ad11a36085cf",
 "ad924bf7c7ce",
 "aecf92ab67c3",
+"b00daa68f36b",
 "b03b52d2cd6c",
 "b25efa3b75ec",
 "b4d252ff8245",
@@ -59856,6 +60066,7 @@
 "d7a308d3d333",
 "d9223ce0a944",
 "d95404343061",
+"d9b3e801be08",
 "da7116811127",
 "daa287df8a1c",
 "dbab7766a464",
@@ -59897,8 +60108,11 @@
 "wrong": []
 },
 "2Mys0GRUgM4#51": {
-"by": "model",
-"same": [],
+"by": "model+hand",
+"same": [
+"They play Nb4 \u2014 it stops Bg5, which would pin their knight on f6 against their queen.",
+"They played Nb4 \u2014 it stops Bg5, which would pin their knight on f6 against their queen."
+],
 "seen": [
 "01077359d58b",
 "0455bf24c5c7",
@@ -59941,6 +60155,7 @@
 "52b163537d7c",
 "53ee0caa0a9b",
 "54fd1151e321",
+"55b7b7a57dbd",
 "56186c3ad091",
 "57d7ba667943",
 "58debf79f8e8",
@@ -59995,6 +60210,7 @@
 "998f2cd93db5",
 "99df7db861e8",
 "9ab713467345",
+"9ae49de674b4",
 "9eed276d72dc",
 "a0c43ab70016",
 "a0f2c515a2b8",
@@ -60018,6 +60234,7 @@
 "b728b6fa6600",
 "b8cec11077ea",
 "b8f08a287b25",
+"b9d6f1fb6800",
 "ba8697103acf",
 "bc4c3a922e2a",
 "bd9354734e65",
@@ -60308,7 +60525,7 @@
 ]
 },
 "2Mys0GRUgM4#53": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "01077359d58b",
@@ -60406,6 +60623,7 @@
 "998f2cd93db5",
 "99df7db861e8",
 "9ab713467345",
+"9ae49de674b4",
 "9eed276d72dc",
 "a0c43ab70016",
 "a0f2c515a2b8",
@@ -60429,6 +60647,7 @@
 "b728b6fa6600",
 "b8cec11077ea",
 "b8f08a287b25",
+"b9d6f1fb6800",
 "ba8697103acf",
 "bc4c3a922e2a",
 "bd9354734e65",
@@ -60755,8 +60974,10 @@
 ]
 },
 "2Mys0GRUgM4#55": {
-"by": "model",
-"same": [],
+"by": "model+hand",
+"same": [
+"Your threats here are Nxd6, Kb1 and Qxd6: each wins material against a move that does not meet it."
+],
 "seen": [
 "00d026e91f0b",
 "04b5d3a77f5e",
@@ -60823,6 +61044,7 @@
 "6385c993eb7b",
 "65ba8d070d5e",
 "688252ecfd09",
+"68a307e2d1c9",
 "69f43475638e",
 "6bac28a15214",
 "6bf4d7384a52",
@@ -60908,6 +61130,7 @@
 "cb4993b9eb0c",
 "cc7f126cf963",
 "ccf2ed2114d7",
+"ce207afe46c5",
 "cf3b660f80a0",
 "cf84ad15a665",
 "d183f3202202",
@@ -62114,7 +62337,7 @@
 "wrong": []
 },
 "2Mys0GRUgM4#61": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "0243fb561c46",
@@ -62151,6 +62374,7 @@
 "2e92ae4439be",
 "2f2fe9f4ee45",
 "2ffe8fc2af0b",
+"301f6b90cb53",
 "3507d4fe59e1",
 "3544155989a5",
 "3731f74d0ba0",
@@ -62175,6 +62399,7 @@
 "56c2c56e9449",
 "57bb751f3722",
 "5a87125244ed",
+"5cdf52f94614",
 "5d51b3897d04",
 "65ba8d070d5e",
 "67a947781b92",
@@ -62275,8 +62500,10 @@
 "wrong": []
 },
 "2Mys0GRUgM4#62": {
-"by": "model",
-"same": [],
+"by": "model+hand",
+"same": [
+"Be2 is a slip: Rfd8 punishes it. A hallucination like this happens to strong players too \u2014 don't dwell on it, keep playing the position in front of you."
+],
 "seen": [
 "0243fb561c46",
 "025d9a153d48",
@@ -62387,6 +62614,7 @@
 "ae850e5d21e4",
 "b107a4feba8f",
 "b349546be1e3",
+"b8d4fdd45768",
 "bb0af3f73be1",
 "bbbc58e4a385",
 "c0791cf777da",
@@ -62419,6 +62647,7 @@
 "e6640ff34fcc",
 "e666fc79ad22",
 "e6e5b0895c38",
+"e8ceaa03ac16",
 "e91aa0b573a4",
 "eca360d898c8",
 "ee912a37a651",
@@ -62436,8 +62665,10 @@
 "wrong": []
 },
 "2Mys0GRUgM4#63": {
-"by": "model",
-"same": [],
+"by": "model+hand",
+"same": [
+"Qg4 is a real mistake. It gives up about a pawn and a half."
+],
 "seen": [
 "0243fb561c46",
 "025d9a153d48",
@@ -62458,6 +62689,7 @@
 "18b89c69124e",
 "1972fdcc41d1",
 "1a73a0cf9e53",
+"1ffa303ebf73",
 "208aa30cfb99",
 "2125eae325dd",
 "2178ae06e7e2",
@@ -62522,6 +62754,7 @@
 "885d1df6bf2c",
 "88ef8214e718",
 "8940e2c51673",
+"8a0a24f57b62",
 "8a316eb5ec94",
 "8a5c556c0727",
 "8ae87376b235",
@@ -63212,8 +63445,10 @@
 "wrong": []
 },
 "2Mys0GRUgM4#67": {
-"by": "model",
-"same": [],
+"by": "model+hand",
+"same": [
+"Nd6 walks into \u2026Nd4, which uncovers their queen on b6 onto your knight on d6."
+],
 "seen": [
 "009c8e43de11",
 "00ddfa980ead",
@@ -63271,6 +63506,7 @@
 "3f23bf4646f5",
 "3fad01ec30eb",
 "40953306475a",
+"410a5bbd469c",
 "416a9270d534",
 "420107d56037",
 "422cc382036f",
@@ -63408,6 +63644,7 @@
 "e2616b45de52",
 "e5440586c48a",
 "ea8aa47245c8",
+"eb2f767f2d1a",
 "eca360d898c8",
 "ecadc850f1b1",
 "ed43d8c1c903",
@@ -63426,7 +63663,7 @@
 "wrong": []
 },
 "2Mys0GRUgM4#68": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "009c8e43de11",
@@ -63481,6 +63718,7 @@
 "3f6a5a36b9c2",
 "3fad01ec30eb",
 "4070a455b840",
+"40b4ee9493c2",
 "416a9270d534",
 "420107d56037",
 "421a5dcd5245",
@@ -64678,7 +64916,7 @@
 "wrong": []
 },
 "2Mys0GRUgM4#74": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "0040afdd28f0",
@@ -64711,6 +64949,7 @@
 "342d7ccf2b41",
 "381f3747c121",
 "3863ed55fd93",
+"38c028134939",
 "3a1019222ef5",
 "3bf7f5d23751",
 "3ca5fe6edb02",
@@ -64744,6 +64983,7 @@
 "7bd2c4bd6263",
 "80ac8af4c722",
 "80bb149be82c",
+"8203e3b700ee",
 "87ce44e73862",
 "88fe4a7fd27d",
 "8bcd271fec48",
@@ -65023,7 +65263,7 @@
 "wrong": []
 },
 "2Mys0GRUgM4#77": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "022754a1b879",
@@ -65042,6 +65282,7 @@
 "20109a16168c",
 "20401a8be596",
 "317a9e4c8297",
+"323fd2ad6fff",
 "36075aeb9bda",
 "3622c57062a3",
 "3a51eee7e4cc",
@@ -65082,6 +65323,7 @@
 "afcff6eef0ec",
 "b0a355f3216b",
 "b544b21a9828",
+"b6407b7be706",
 "b92d078d3c92",
 "baca31c7accd",
 "bb1864013462",
@@ -65095,6 +65337,7 @@
 "d8cd9dc7e579",
 "dc6441860789",
 "e2170d7d69e2",
+"e34311f935d4",
 "eed50e3563a4",
 "ef88fdfae1de",
 "efd4332879bb",
@@ -65276,7 +65519,7 @@
 "wrong": []
 },
 "2Mys0GRUgM4#79": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "008807c68cd2",
@@ -65433,6 +65676,7 @@
 "e4638175e251",
 "e5412cab3f7f",
 "e8fac85c448b",
+"e91182a4cb18",
 "e97c465c9c33",
 "eadf29f77f34",
 "ed019041f411",
@@ -65640,8 +65884,10 @@
 "wrong": []
 },
 "2Mys0GRUgM4#80": {
-"by": "model",
-"same": [],
+"by": "model+hand",
+"same": [
+"Your plan in the best line: e5 pushes the passed pawn, f4 backs your pawn on e5 and takes g5 from their bishop, then Rhd1 puts a rook on the half-open d-file."
+],
 "seen": [
 "008807c68cd2",
 "0302a40a4e18",
@@ -65748,6 +65994,7 @@
 "93619af02678",
 "9464dc2982c3",
 "95a18de99393",
+"970e137b63a5",
 "9c9e35405c01",
 "9cbd977b2a4e",
 "9d445fefc467",
@@ -65769,6 +66016,7 @@
 "b3d1138ad5a4",
 "b5043c07d36d",
 "b5d953619a85",
+"b5e2418171a5",
 "b6104bdea8ab",
 "b702d3d7edc5",
 "b7eb0315b9a0",
@@ -65818,7 +66066,7 @@
 "wrong": []
 },
 "2Mys0GRUgM4#81": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "008807c68cd2",
@@ -65864,8 +66112,10 @@
 "30cf7c0dd2bf",
 "313423f87bb1",
 "32666c669f25",
+"3330e49ef6a9",
 "3370ab2cf4fc",
 "37baeaee6bc0",
+"3a75dac87612",
 "3b5fa16ce9c3",
 "3e4bf413a9dc",
 "3f97585ec90a",
@@ -66540,8 +66790,10 @@
 "wrong": []
 },
 "2Mys0GRUgM4#85": {
-"by": "model",
-"same": [],
+"by": "model+hand",
+"same": [
+"The plan: break with f5 to hit their pawn on g6. Then post a bishop on d5."
+],
 "seen": [
 "0048e2828d4d",
 "01952a863a09",
@@ -66585,6 +66837,7 @@
 "3e6e097927fc",
 "3f97585ec90a",
 "40739bed2613",
+"422c9538b9f7",
 "4379c359d6ea",
 "4415d7b4c749",
 "451aa9cf7ff4",
@@ -66605,6 +66858,7 @@
 "5a4092df209e",
 "5c4f56ed6451",
 "5cba46dfa14e",
+"5dd5ebb1d87a",
 "611574aea3b5",
 "621d16ddfd51",
 "65754b67bfb1",
@@ -66723,8 +66977,10 @@
 "wrong": []
 },
 "2Mys0GRUgM4#86": {
-"by": "model",
-"same": [],
+"by": "model+hand",
+"same": [
+"The plan: break with f5 to hit their pawn on g6. Then post a bishop on d5."
+],
 "seen": [
 "0048e2828d4d",
 "01952a863a09",
@@ -66759,6 +67015,7 @@
 "28da2f48298e",
 "2a1713f2c5c8",
 "2b9df34cd88b",
+"2e8acbcf0738",
 "30287e7d9d8a",
 "308ca2366966",
 "30cf7c0dd2bf",
@@ -66768,6 +67025,7 @@
 "3e6e097927fc",
 "3f97585ec90a",
 "40739bed2613",
+"422c9538b9f7",
 "4379c359d6ea",
 "4415d7b4c749",
 "451aa9cf7ff4",
@@ -66778,6 +67036,7 @@
 "4dba54b6b8ee",
 "4e80f08d87ce",
 "5112615ad92f",
+"52e94fe363be",
 "54773a90226b",
 "55576fc76cd5",
 "55ed05de66e9",
@@ -66906,7 +67165,7 @@
 "wrong": []
 },
 "2Mys0GRUgM4#87": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "0048e2828d4d",
@@ -66984,6 +67243,7 @@
 "69153be8b0e8",
 "696aeb9b3a43",
 "6a125cd39774",
+"6ac124e61b92",
 "6bde5797cc88",
 "6c1639c7b098",
 "6e8faa16b7e2",
@@ -67089,7 +67349,7 @@
 "wrong": []
 },
 "2Mys0GRUgM4#88": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "0048e2828d4d",
@@ -67125,6 +67385,7 @@
 "28da2f48298e",
 "2a1713f2c5c8",
 "2b9df34cd88b",
+"2e8acbcf0738",
 "30287e7d9d8a",
 "308ca2366966",
 "30cf7c0dd2bf",
@@ -67642,7 +67903,7 @@
 "wrong": []
 },
 "2Mys0GRUgM4#90": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "0035b32d99bd",
@@ -67700,6 +67961,7 @@
 "3c3eefc70c1b",
 "404bf3c11818",
 "407e28db1d1d",
+"418fa50ad23b",
 "41c78d00cac6",
 "41e8e9440f20",
 "42beb810ba94",
@@ -67752,6 +68014,7 @@
 "74dbeb08d229",
 "75e566db99aa",
 "78071648459e",
+"790bc7f1decb",
 "7a2d4015b751",
 "7a5b8cdea37a",
 "7aed76881e25",
@@ -67830,6 +68093,7 @@
 "d7718f9bcf4e",
 "d7ec96e92ff4",
 "d8feb73a2252",
+"d91b9e841844",
 "d99d2390dc29",
 "db3375907886",
 "dd61cd4026b7",
@@ -67998,7 +68262,7 @@
 "wrong": []
 },
 "2Mys0GRUgM4#92": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "06c241cbb556",
@@ -68052,6 +68316,7 @@
 "6cdef9d42aad",
 "702e60a04d5f",
 "7359cf2394db",
+"73fe1785fa29",
 "755911d8a24f",
 "75e566db99aa",
 "77544e4488ed",
@@ -68077,6 +68342,7 @@
 "931d511eca85",
 "93619af02678",
 "95a890683bab",
+"95d3e71dfc87",
 "96e8752d1741",
 "9729241f03e9",
 "99cd3ebbd376",
@@ -69140,7 +69406,7 @@
 "wrong": []
 },
 "475QvJRimkI#1": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "03443c7b8a20",
@@ -69227,6 +69493,7 @@
 "a826dbe3e1ce",
 "a9703cd2c15c",
 "a97f661a13fc",
+"abee107cdced",
 "ad71e06e2dd1",
 "aeb58323cf4c",
 "b22dcccad764",
@@ -69660,7 +69927,7 @@
 "wrong": []
 },
 "475QvJRimkI#101": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "00b7f199316d",
@@ -69736,6 +70003,7 @@
 "5f72e5136d9b",
 "6152b55280e8",
 "636ef3a6e320",
+"6720e797ef46",
 "6755a6d629df",
 "68b9cb4c2045",
 "693498c092c2",
@@ -70408,7 +70676,7 @@
 "wrong": []
 },
 "475QvJRimkI#106": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "067e728bb961",
@@ -70440,6 +70708,8 @@
 "2730330dd585",
 "276205ebd61c",
 "294b6f089aa5",
+"2b0a75681387",
+"2d90fe803337",
 "2f0b5f9aa071",
 "2f55468d9796",
 "30ec51d97763",
@@ -70503,6 +70773,7 @@
 "81fe5ef2c390",
 "82833f111e20",
 "83437459036f",
+"85528d38e92e",
 "85e35f3aaa4e",
 "8703f8fed37f",
 "873248b58977",
@@ -71072,8 +71343,10 @@
 "wrong": []
 },
 "475QvJRimkI#11": {
-"by": "model",
-"same": [],
+"by": "model+hand",
+"same": [
+"If \u2026Nb6 Bb3 \u2026cxd5 Qe1 \u2026Bxf3, they win your pawn on d5."
+],
 "seen": [
 "04ba8bf0dd11",
 "04e145132694",
@@ -71120,6 +71393,7 @@
 "4410a0379c69",
 "4464f5bc25ee",
 "4a7d667cb1f2",
+"4a85c228be7d",
 "4c53d9e2ca1d",
 "4d0bc4897aba",
 "5232a7727187",
@@ -71185,6 +71459,7 @@
 "c2db6ddc4cda",
 "c3b844195d49",
 "c6c6e3295734",
+"c8b242fc3bb2",
 "d75c83335a0c",
 "da824f42b176",
 "db049faec507",
@@ -71863,8 +72138,10 @@
 "wrong": []
 },
 "475QvJRimkI#114": {
-"by": "model",
-"same": [],
+"by": "model+hand",
+"same": [
+"exd4 threatens Bxg3, and winning the queen on g3 is not just material: the engine's line after it leaves them over five pawns up."
+],
 "seen": [
 "067e728bb961",
 "06eda4e50e60",
@@ -71890,6 +72167,7 @@
 "1ebb6ad6b51b",
 "218ac320bab1",
 "22cf6d7f3f18",
+"241122ed2565",
 "2483d0c13840",
 "25674149979e",
 "2730330dd585",
@@ -72036,6 +72314,7 @@
 "e41e4445eede",
 "e52156cfdd93",
 "e65ab1c0b892",
+"e760d972d4d2",
 "e93cbfb58e9b",
 "e9e79b6364fd",
 "eb8e8bf3b562",
@@ -72544,7 +72823,7 @@
 "wrong": []
 },
 "475QvJRimkI#118": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "018a7ad7831f",
@@ -72570,6 +72849,7 @@
 "1eb90a560660",
 "23b6fff053ea",
 "25b5d4c82eac",
+"267acdc2c94e",
 "29123eaf6d46",
 "2979c7db6c94",
 "299da41becf7",
@@ -72588,6 +72868,7 @@
 "403ea54977cf",
 "468711d4c96c",
 "4813906d2507",
+"49d2502c2cb5",
 "4a2d1ceed39b",
 "4a6f61318a96",
 "4ada0def920e",
@@ -72706,7 +72987,7 @@
 "wrong": []
 },
 "475QvJRimkI#119": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "018a7ad7831f",
@@ -72800,6 +73081,7 @@
 "ab8ab21c3cb3",
 "ad6bcf6be917",
 "af48fe904fb8",
+"b15f0673efae",
 "b3474203fc09",
 "b36d08f01ea0",
 "b41f35cd907c",
@@ -72829,6 +73111,7 @@
 "d98779dac593",
 "d9f434020b63",
 "da17f554b5ff",
+"da4759138106",
 "dc372517dbaa",
 "dd97996093f3",
 "ddb1b305a85d",
@@ -73044,8 +73327,10 @@
 "wrong": []
 },
 "475QvJRimkI#120": {
-"by": "model",
-"same": [],
+"by": "model+hand",
+"same": [
+"After Raf1 \u2026f6: dxe5 changes the structure: after \u2026fxe5 takes back, their pawn on e5 has no pawn left that can guard it, so it becomes a target."
+],
 "seen": [
 "018a7ad7831f",
 "01b5600b2900",
@@ -73129,6 +73414,7 @@
 "7f3888891e3e",
 "7f57ae39d5db",
 "8043a6f33832",
+"8193908ec7fa",
 "83125d742dea",
 "83d90dc68dbc",
 "8629e0405e1a",
@@ -73232,8 +73518,10 @@
 ]
 },
 "475QvJRimkI#121": {
-"by": "model",
-"same": [],
+"by": "model+hand",
+"same": [
+"Qh3 pins their knight on d7 to their king on c8."
+],
 "seen": [
 "07db021067d5",
 "09b6ebb1bbb4",
@@ -73322,6 +73610,7 @@
 "c8df6a052d01",
 "caa454606cf2",
 "cc395c85d0e4",
+"cc48222d679d",
 "d2bb2100f8bc",
 "d6bd29d3dac4",
 "ddb1b305a85d",
@@ -73353,7 +73642,7 @@
 "wrong": []
 },
 "475QvJRimkI#122": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "07db021067d5",
@@ -73402,6 +73691,7 @@
 "7c6ead50a13f",
 "7dcd85b7a459",
 "7f396be33825",
+"8193908ec7fa",
 "822ff2672022",
 "82fb010bfdfa",
 "83125d742dea",
@@ -73474,8 +73764,10 @@
 "wrong": []
 },
 "475QvJRimkI#123": {
-"by": "model",
-"same": [],
+"by": "model+hand",
+"same": [
+"After dxe5 \u2026Bxe5, Bc5 forks their rook on e7 and their pawn on a7, and the rook on e7 falls."
+],
 "seen": [
 "00c3dbfcd12c",
 "00f18897dfe1",
@@ -73579,6 +73871,7 @@
 "c129ed1cc5c3",
 "c2107cc0d9cb",
 "c43b3a3f7645",
+"c492060f9f9f",
 "c7514339bc35",
 "c864d84a5b82",
 "c8df6a052d01",
@@ -74983,8 +75276,10 @@
 "wrong": []
 },
 "475QvJRimkI#132": {
-"by": "model",
-"same": [],
+"by": "model+hand",
+"same": [
+"\u2026Re7 is playable, a little below \u2026Kb8, and you stay clearly better."
+],
 "seen": [
 "010959f9b546",
 "0700fe0ad15b",
@@ -75075,6 +75370,7 @@
 "8eb7c8b4bea7",
 "910b1fc7cf8b",
 "93f1190f42f7",
+"95b948df7d77",
 "96f388cb4ce8",
 "976ce0ca9ebe",
 "9820102b3881",
@@ -75135,6 +75431,7 @@
 "e4b84bf4141c",
 "e4bc2fdba93e",
 "e4f3b53b9081",
+"e856861ebee0",
 "ebb1705fe3f3",
 "ecbf3abd564b",
 "ecff2819819c",
@@ -75155,6 +75452,7 @@
 "fa311a1aff8e",
 "fa3523f541fe",
 "fad1c4278910",
+"fd8ce7505f3d",
 "fd9e4eb1e3f6",
 "ff069043c75c",
 "ff4a1efc34b3"
@@ -75696,7 +75994,7 @@
 "wrong": []
 },
 "475QvJRimkI#136": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "01236628a898",
@@ -75743,6 +76041,7 @@
 "42dd9e294fb6",
 "439fe6a763e5",
 "4729d6e81ed2",
+"47f48c78a8f0",
 "4894795c7353",
 "4ab191c730d4",
 "4e669fd97ae1",
@@ -76539,7 +76838,7 @@
 "wrong": []
 },
 "475QvJRimkI#140": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "003e7fde5973",
@@ -76637,6 +76936,7 @@
 "9fce0881ef4e",
 "a019645dafb5",
 "a3cf2cb30936",
+"a4010af44b02",
 "a543044f4924",
 "a74907452612",
 "a98c1ffadd99",
@@ -76699,8 +76999,10 @@
 "wrong": []
 },
 "475QvJRimkI#141": {
-"by": "model",
-"same": [],
+"by": "model+hand",
+"same": [
+"\u2026Rf8 steps their rook out of the pin: your queen on e6 no longer pins their knight on e7 to it, so the knight is free to move."
+],
 "seen": [
 "003e7fde5973",
 "01ba65f75b49",
@@ -76739,8 +77041,10 @@
 "2fdf81ac7989",
 "36f7f5df0490",
 "389628dfefed",
+"39a88853a629",
 "3aa06c69c6a6",
 "42a7817f6f70",
+"42dd9e294fb6",
 "43e21ed2998b",
 "4480af29db17",
 "45b7ae255224",
@@ -77179,7 +77483,7 @@
 "wrong": []
 },
 "475QvJRimkI#144": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "0185069eb718",
@@ -77261,6 +77565,7 @@
 "92d9dbdf91e1",
 "96e27d55c634",
 "976ce0ca9ebe",
+"98903f24b26f",
 "9da3d1bda903",
 "9ea71c1b435f",
 "9ff1797380dd",
@@ -77305,9 +77610,11 @@
 "eee5e2c1c3f5",
 "ef1ea376cc90",
 "efc80322145f",
+"f1ea1fac73f7",
 "f20dfa6d5b7e",
 "fa8c9584d768",
 "fbd3902e72a4",
+"fbf4de142454",
 "fc098c62721b",
 "fcc073bb243a",
 "fd44e06234ff",
@@ -78236,9 +78543,10 @@
 "wrong": []
 },
 "475QvJRimkI#150": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
+"00c1fdc9d3e8",
 "02e9f563813b",
 "040829825b48",
 "05559f6ca55f",
@@ -78262,6 +78570,7 @@
 "2c1644f0b3ef",
 "2e134ebca410",
 "2eef2ad49b5a",
+"327ca1b82cf3",
 "3445c4c18142",
 "3e6e097927fc",
 "3eafef846d26",
@@ -78632,7 +78941,7 @@
 "wrong": []
 },
 "475QvJRimkI#153": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "01e91d0cdb83",
@@ -78678,6 +78987,7 @@
 "3c13a509541d",
 "3f4e25fe96a5",
 "40560b76c17f",
+"408802385e43",
 "417906c2df32",
 "42c478d52d55",
 "4335618d9d11",
@@ -78687,6 +78997,7 @@
 "4f7f650ad9f2",
 "501b8da6e62a",
 "50daa233f75b",
+"513eff7831e2",
 "517fc122b03d",
 "579e8c1dc528",
 "5cd7b84c0513",
@@ -78746,6 +79057,7 @@
 "aa83c3d8429c",
 "aa845bc03d04",
 "aab6df3c25df",
+"af9450a032e7",
 "b097d0fd5921",
 "b27098b3d80d",
 "b291c4ff264c",
@@ -78811,7 +79123,7 @@
 "wrong": []
 },
 "475QvJRimkI#154": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "02c1bffb98c0",
@@ -78860,6 +79172,7 @@
 "52617db4b14d",
 "56b7a06337ba",
 "58477774afb3",
+"5ea6657035c8",
 "5f67becc7a81",
 "613475f2a902",
 "633b8f45c450",
@@ -78949,6 +79262,7 @@
 "e32bf787d7c5",
 "e56e09ad68b1",
 "e6f3a2a68763",
+"e717efbc09c6",
 "e86857e20f9c",
 "e8ceecc1fa6b",
 "f3aa9f580d6a",
@@ -79646,7 +79960,7 @@
 "wrong": []
 },
 "475QvJRimkI#159": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "031437b0db60",
@@ -79709,6 +80023,7 @@
 "7db4d55f7ade",
 "7e094df3b2f8",
 "7f46da9af198",
+"81eeb844db37",
 "822dae7c8da0",
 "84069865f2d4",
 "853c6ca153f2",
@@ -79765,9 +80080,11 @@
 "ed7f201622e4",
 "ef9d3d9e77f3",
 "f18ec5223e8d",
+"f48c47e73f7a",
 "f49eb1cfde66",
 "f6749b5dd4b5",
 "f7468744c22e",
+"fa1a9f4d66ee",
 "fb35acb915cb",
 "fe62ed05d904",
 "ff4222e72c58"
@@ -80079,7 +80396,7 @@
 "wrong": []
 },
 "475QvJRimkI#161": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "031437b0db60",
@@ -80097,6 +80414,7 @@
 "1593254cd1f5",
 "16b66a779369",
 "18a8c92f3247",
+"193fab04eb15",
 "1d8f7c408b39",
 "1f322530540d",
 "1f54e0b091c1",
@@ -80121,6 +80439,7 @@
 "52d4b9e99518",
 "5351d6bea590",
 "5499ac160279",
+"55049bb1225c",
 "56c76d6e8477",
 "56d77c2b8c9e",
 "578e0f322d40",
@@ -80201,6 +80520,7 @@
 "f49eb1cfde66",
 "f6749b5dd4b5",
 "f7468744c22e",
+"fad4018ff33c",
 "fb35acb915cb",
 "fe62ed05d904",
 "ff4222e72c58"
@@ -80208,7 +80528,7 @@
 "wrong": []
 },
 "475QvJRimkI#162": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "02646ab08288",
@@ -80247,6 +80567,7 @@
 "52da16244f6b",
 "5351d6bea590",
 "53a06d8086cc",
+"55049bb1225c",
 "56729c4f7688",
 "589c555c790b",
 "596f0309c8ce",
@@ -80294,6 +80615,7 @@
 "9e30ff5edce9",
 "a0e8f0a0f02a",
 "a2dc1bca08ad",
+"a4e348248f75",
 "a60c3e0d64f8",
 "a789ce03bb12",
 "a7cd53903cd9",
@@ -80328,6 +80650,7 @@
 "da0bd5891f91",
 "db2150b1ea1e",
 "dc8ab97836ba",
+"dd43d9d99c4c",
 "dd69c71a46f1",
 "dddb9f911ee6",
 "deba97724f00",
@@ -80353,7 +80676,7 @@
 "wrong": []
 },
 "475QvJRimkI#163": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "00a63c3900fe",
@@ -80400,6 +80723,7 @@
 "3ad834a6aa10",
 "3b78ccd061bf",
 "3c466955a41c",
+"3cf6f9810f89",
 "3e02744c0f0e",
 "3ec4d2a47ae4",
 "3f4cd180986b",
@@ -80415,6 +80739,7 @@
 "4ae228bd483e",
 "4c89a09a4d71",
 "4cfa89e86f51",
+"4d4e57af087c",
 "50c9ca0af21d",
 "51337f7db969",
 "521823d2409e",
@@ -80513,6 +80838,7 @@
 "f432767e3abc",
 "f4e5abfc748a",
 "f5624361facb",
+"f8d71e9b3764",
 "fc2551185f5f",
 "fe30611e7fd5",
 "fe62ed05d904"
@@ -81020,8 +81346,10 @@
 "wrong": []
 },
 "475QvJRimkI#166": {
-"by": "model",
-"same": [],
+"by": "model+hand",
+"same": [
+"After c3 \u2026Nd7 Be2 \u2026Ngf6, the knight is on f6, where it hits your pawn on e4."
+],
 "seen": [
 "01f33112c238",
 "022a72b13c86",
@@ -81113,6 +81441,7 @@
 "6b829e63378f",
 "6cac8f6be1ea",
 "6cb835e346f8",
+"6e80f23e3810",
 "6e833079868c",
 "70ce389b1307",
 "70f9246e52f9",
@@ -81142,9 +81471,11 @@
 "9e321d93ef01",
 "9e43c5294795",
 "9f26d0fcaf8a",
+"a33f71cf6121",
 "a4107580e432",
 "a6f42e21281b",
 "a916b4f9ffde",
+"aaaec474d961",
 "aab14eb7b807",
 "aadfbaa91bbd",
 "adb7c91ae197",
@@ -81396,7 +81727,7 @@
 "wrong": []
 },
 "475QvJRimkI#168": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "007250921a27",
@@ -81467,6 +81798,7 @@
 "6322d14bd00c",
 "6329c6901faf",
 "634173ae630e",
+"6417fcdfeedc",
 "6b675b715970",
 "6c7a6c549ea9",
 "6cdce0802bd3",
@@ -81477,6 +81809,7 @@
 "7533f0862f68",
 "77b210431a0e",
 "780b9bd9858e",
+"79d4bd732708",
 "7b1b3b9f2983",
 "7c5398a0a399",
 "82949e69ced5",
@@ -81540,6 +81873,7 @@
 "df76d643fbad",
 "e12645d04c0b",
 "e832d6e52ce4",
+"e887531119b5",
 "e9a8dfbb0dc1",
 "e9e79b6364fd",
 "ec1bc271d114",
@@ -81558,7 +81892,7 @@
 "wrong": []
 },
 "475QvJRimkI#169": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "04ba8bf0dd11",
@@ -81679,6 +82013,7 @@
 "c6c6e3295734",
 "c8b242fc3bb2",
 "cb5b236abd2b",
+"ceb46ecb57fa",
 "cf2a1c78cbdd",
 "d4bc07df5a72",
 "da824f42b176",
@@ -81886,8 +82221,11 @@
 "wrong": []
 },
 "475QvJRimkI#170": {
-"by": "model",
-"same": [],
+"by": "model+hand",
+"same": [
+"You played c3 \u2014 it threatens to win a pawn: you play Qb3 and, two moves later, you play Qxb7.",
+"Your c3 threatens to win a pawn: you play Qb3 and, two moves later, you play Qxb7."
+],
 "seen": [
 "008129f9b387",
 "02465acf223c",
@@ -81926,6 +82264,7 @@
 "2da9d3d724b8",
 "2ddb34dbcc86",
 "3032337f9f61",
+"3056984b73e6",
 "30d15844a631",
 "31b64f0c0150",
 "32a24c47408b",
@@ -81961,6 +82300,7 @@
 "50215b3a92da",
 "528bf47b0097",
 "53065a02e1fe",
+"536e0a233510",
 "53ec4afcb2af",
 "55c3a9f30cc8",
 "560f0da98e9b",
@@ -82012,6 +82352,7 @@
 "998c29585445",
 "9bab557129cd",
 "9e151adfb01a",
+"a073142739e9",
 "a37912f62086",
 "a3fe5dfbc680",
 "a4ac7ffb24ca",
@@ -82236,8 +82577,10 @@
 "wrong": []
 },
 "475QvJRimkI#172": {
-"by": "model",
-"same": [],
+"by": "model+hand",
+"same": [
+"If \u2026Bh5 dxe5, taking back with \u2026Nxe5 drops their knight on e5 to Nxe5."
+],
 "seen": [
 "017ebfcdb63e",
 "01ae55daddff",
@@ -82252,6 +82595,7 @@
 "0dff54803de8",
 "0f2f6653226a",
 "1063a4b84237",
+"161b1e284ef0",
 "16e8dac3fa13",
 "1978d1ab87b9",
 "20e49068b20e",
@@ -82264,6 +82608,7 @@
 "35bbb2d9bc4b",
 "377437259206",
 "3831bdfcbe92",
+"38c976dfc77a",
 "39facac4c974",
 "3e241361652e",
 "3e8715e38d28",
@@ -82315,6 +82660,7 @@
 "80609a0fbfc1",
 "80d22287df7d",
 "81a3dbd6fc25",
+"8369b0d99384",
 "840203d47701",
 "8ba7c98c8a38",
 "8cd1a0369212",
@@ -82387,7 +82733,7 @@
 "wrong": []
 },
 "475QvJRimkI#173": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "017ebfcdb63e",
@@ -82456,6 +82802,7 @@
 "737b9fa6faf4",
 "73dbd9d18544",
 "77642ecd9ebe",
+"77a0adf4fa0e",
 "77d178da9ac4",
 "78b5ba8698c2",
 "7a892b0f507b",
@@ -82669,8 +83016,10 @@
 "wrong": []
 },
 "475QvJRimkI#175": {
-"by": "model",
-"same": [],
+"by": "model+hand",
+"same": [
+"\u2026Bxf3 is playable, a little below \u2026Bd6, and you stay a little better."
+],
 "seen": [
 "00ec0dde26fe",
 "017ebfcdb63e",
@@ -82731,6 +83080,7 @@
 "6b675b715970",
 "6bc9937b849b",
 "6ca2180723ef",
+"6f743a734af4",
 "74c301e358a4",
 "75c329a5a466",
 "76b68c10ae0f",
@@ -82744,6 +83094,7 @@
 "88fc3fd44729",
 "8ba43be79d6a",
 "8e0c7736bc4b",
+"8e908121b5f4",
 "8f25f13dbfd6",
 "9077e3286506",
 "929d1fc1a74f",
@@ -82793,6 +83144,7 @@
 "d87a5056fd7a",
 "d8946bfe5e83",
 "dc0c05e442b0",
+"dda1f872e148",
 "de2747ac5572",
 "def13998dc16",
 "e18d9671673a",
@@ -82820,7 +83172,7 @@
 ]
 },
 "475QvJRimkI#176": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "017ebfcdb63e",
@@ -82858,6 +83210,7 @@
 "27ff6a71eccd",
 "289138d584e9",
 "2912577f9440",
+"2d48656fd2ff",
 "2e95fa9c3b50",
 "312ce32fcaad",
 "32b18879293d",
@@ -82898,6 +83251,7 @@
 "5173dae75c1f",
 "52926a7ebe31",
 "5377a1f112ee",
+"544a90458185",
 "55996de7bd44",
 "559e75513710",
 "55b36730e951",
@@ -83009,7 +83363,7 @@
 "wrong": []
 },
 "475QvJRimkI#177": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "00868bb8f24a",
@@ -83042,6 +83396,7 @@
 "1f3305c91bde",
 "1fdc16644b0d",
 "21877ce76efb",
+"21ccdd2b109f",
 "242489b08edb",
 "24842e99e656",
 "249b75d27ea6",
@@ -83084,6 +83439,7 @@
 "4cf529ebab7b",
 "4d53773cf9f4",
 "4e4995d5c418",
+"4e9b6eb49277",
 "4f442bb54548",
 "50350e77a44f",
 "511fc97508c9",
@@ -83149,6 +83505,7 @@
 "a25ba4f0cea7",
 "a2c55566088a",
 "a2d5b50d928e",
+"a6524bd4f85c",
 "a6704c9d68a4",
 "ac116e05b50a",
 "ad518edf9fef",
@@ -83920,8 +84277,10 @@
 "wrong": []
 },
 "475QvJRimkI#181": {
-"by": "model",
-"same": [],
+"by": "model+hand",
+"same": [
+"gxf3 also gets the pawn ready for f4, hitting their pawn on e5."
+],
 "seen": [
 "00fba45f5d5b",
 "017ebfcdb63e",
@@ -83939,6 +84298,7 @@
 "13990a757f48",
 "15ed18815979",
 "1618446ac7cc",
+"18175a936dbf",
 "1978d1ab87b9",
 "1d48372b0c8e",
 "1d9d6d809b06",
@@ -83972,6 +84332,7 @@
 "5320ef856c51",
 "53978ded6d5e",
 "55996de7bd44",
+"5a08aeef8300",
 "5db422f3e505",
 "5e050152dade",
 "60c3b8c146af",
@@ -83980,6 +84341,7 @@
 "645574cf1888",
 "64fe322815de",
 "6884921554d8",
+"6a40a2e59d11",
 "6b675b715970",
 "6e963988f06d",
 "70a7c1bd538f",
@@ -84247,7 +84609,7 @@
 "wrong": []
 },
 "475QvJRimkI#183": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "01897f8836e4",
@@ -84260,6 +84622,7 @@
 "0ef010a5d6bc",
 "0f14bdd44986",
 "139f46e16930",
+"151fa42edf5f",
 "1638e7110b64",
 "163ee67b10fe",
 "176ceb03388c",
@@ -84305,6 +84668,7 @@
 "4dd60c8a07b3",
 "4f9922a100c0",
 "50eef6396753",
+"5173dae75c1f",
 "52693ad7a3d6",
 "52f93d6792be",
 "53a01039abc2",
@@ -84389,6 +84753,7 @@
 "d6509a6043c5",
 "d8d5bfce8321",
 "db451b326999",
+"dddf4a4cc3a8",
 "de4e73af8391",
 "de57539f1a8d",
 "de7f94b3ff30",
@@ -84574,7 +84939,7 @@
 "wrong": []
 },
 "475QvJRimkI#185": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "07db021067d5",
@@ -84645,6 +85010,7 @@
 "bd0ff584eb0e",
 "c040e38de4ae",
 "c2886b9b9f8c",
+"c3776e91becf",
 "c48a5df03fad",
 "c55607f2c43e",
 "c6c71571686d",
@@ -84657,6 +85023,7 @@
 "d4fafedaf469",
 "d57c0282c046",
 "d5c50e2359d9",
+"d6c341934944",
 "d79b486baba5",
 "d95146c92ac5",
 "dcbc3effe67d",
@@ -85008,7 +85375,7 @@
 "wrong": []
 },
 "475QvJRimkI#188": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "067e728bb961",
@@ -85107,6 +85474,7 @@
 "8703f8fed37f",
 "873248b58977",
 "87bca3a9dc01",
+"87f0c1c6ac78",
 "8b51c86e231c",
 "8cd6e412585d",
 "8e66869092f3",
@@ -85132,6 +85500,7 @@
 "ab3cb2ecc1ba",
 "ab5d998718bb",
 "ab8ab21c3cb3",
+"ad0613641b01",
 "aea13526e2f4",
 "b130722dabb3",
 "b15d5e575335",
@@ -85933,7 +86302,7 @@
 "wrong": []
 },
 "475QvJRimkI#192": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "018a7ad7831f",
@@ -86027,6 +86396,7 @@
 "ab8ab21c3cb3",
 "ad6bcf6be917",
 "af48fe904fb8",
+"b15f0673efae",
 "b3474203fc09",
 "b36d08f01ea0",
 "b41f35cd907c",
@@ -86056,6 +86426,7 @@
 "d98779dac593",
 "d9f434020b63",
 "da17f554b5ff",
+"da4759138106",
 "dc372517dbaa",
 "dd97996093f3",
 "ddb1b305a85d",
@@ -86563,7 +86934,7 @@
 "wrong": []
 },
 "475QvJRimkI#197": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "010959f9b546",
@@ -86670,6 +87041,7 @@
 "9763d72e2004",
 "9820102b3881",
 "988e4719a8e9",
+"98f9df3b5284",
 "9aceb785e627",
 "9ba27a2e0b59",
 "9c8ac03e5291",
@@ -86725,9 +87097,11 @@
 "daafd8d5e406",
 "dc0fe8a89f8b",
 "de00a0a37a8a",
+"dee7a37598e9",
 "e01bd7fa84c2",
 "e0e10bb0dc5b",
 "e1b2a22db8ad",
+"e3aa9ae30fa9",
 "e3dd1d3c2922",
 "e4bc2fdba93e",
 "e4f3b53b9081",
@@ -86893,8 +87267,10 @@
 "wrong": []
 },
 "475QvJRimkI#199": {
-"by": "model",
-"same": [],
+"by": "model+hand",
+"same": [
+"They play Be5 \u2014 it plants an outpost on e5 that no pawn can challenge."
+],
 "seen": [
 "018a7ad7831f",
 "01b5600b2900",
@@ -86981,6 +87357,7 @@
 "a81729a1560b",
 "a9ba2dcd7d0d",
 "a9f4b26b136a",
+"aa2e0feb012c",
 "aa657688a736",
 "aeb1ef1d7d57",
 "aefc841c3075",
@@ -87011,6 +87388,7 @@
 "db1c0f52b8b7",
 "decd848d4a8d",
 "e04543304b22",
+"e56efa318550",
 "e61207ff7976",
 "e75f7f0b7249",
 "e7fd30c79b95",
@@ -87018,6 +87396,7 @@
 "eb302f6ffc09",
 "eb479ec8a5b6",
 "ec3aa6b55fbc",
+"ed5ac5ddb70f",
 "ee61dade941c",
 "ee8142bd791b",
 "ef408bdf76cf",
@@ -87240,7 +87619,7 @@
 "wrong": []
 },
 "475QvJRimkI#20": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "017ebfcdb63e",
@@ -87417,6 +87796,7 @@
 "eda341161f8f",
 "f314ea7f433e",
 "f63deed9b4c6",
+"f6825ad28eff",
 "f68626994a3e",
 "f9e378670293",
 "fd2594e56569",
@@ -87427,7 +87807,7 @@
 "wrong": []
 },
 "475QvJRimkI#200": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "010959f9b546",
@@ -87499,6 +87879,7 @@
 "5a8c327f576d",
 "5afee493d7fc",
 "5eed0eedb3af",
+"62a48673a949",
 "651cb04205b1",
 "66079265fe99",
 "662e6b477f17",
@@ -87562,6 +87943,7 @@
 "b7f84a206f69",
 "b8f7b10a498e",
 "bbd09f4f1f80",
+"bcacba05d4a5",
 "bdedcb2325f6",
 "bf04858f1144",
 "bf9070e0c9b9",
@@ -87803,7 +88185,7 @@
 ]
 },
 "475QvJRimkI#202": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "018a7ad7831f",
@@ -87841,6 +88223,7 @@
 "50e41bee7802",
 "5139b9574253",
 "514f4561ce9a",
+"519fb2832c51",
 "51f0348efca7",
 "526a8e7c1a63",
 "5320ef856c51",
@@ -87888,9 +88271,11 @@
 "b54f01103b35",
 "b58b8f75de9d",
 "b79627dff69d",
+"b8f7b10a498e",
 "b9c87f11a026",
 "bb5b4a79aa03",
 "bd6cb15fdc16",
+"be506a336644",
 "bfa2026eebcd",
 "c3f15a9981e8",
 "c6cbf7a75cc9",
@@ -87926,7 +88311,7 @@
 "wrong": []
 },
 "475QvJRimkI#203": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "036ac4fdb1c3",
@@ -87937,6 +88322,7 @@
 "0af154750f8a",
 "0b11bab72013",
 "0ba6fd549f84",
+"0bd4ddd5e53e",
 "0d0ed82e92d1",
 "1067ab2f5f4d",
 "13a50b7856d7",
@@ -87969,6 +88355,7 @@
 "3b57bd30b154",
 "3d2f921c0dd6",
 "400504f7274e",
+"4039d5f94936",
 "44fef89684ba",
 "476f8d4b436b",
 "477ebd5c7cd5",
@@ -88065,6 +88452,7 @@
 "cd2e31d5fca9",
 "cd58b297757f",
 "ce6d62f2e14e",
+"d1143b92ccb1",
 "d3d3e8650a37",
 "d43772a20a5a",
 "d5b721c3cca5",
@@ -88099,7 +88487,7 @@
 "wrong": []
 },
 "475QvJRimkI#204": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "015191fef145",
@@ -88109,6 +88497,7 @@
 "0a6eece3c294",
 "0d0ed82e92d1",
 "1094ca696719",
+"10aa789b5ef2",
 "10ad3b9d3c58",
 "12688ffed0eb",
 "12761bfed6de",
@@ -88142,6 +88531,7 @@
 "4ef55b221c09",
 "5090df50779e",
 "510d57d0935f",
+"519fb2832c51",
 "51c7acedb225",
 "51f0348efca7",
 "524c4a5cf881",
@@ -88194,6 +88584,7 @@
 "a728e4eac95c",
 "a72a39f575d9",
 "aa5dc15b69cb",
+"ad3e2b6339dc",
 "b03751a7d78a",
 "b04e1424e59b",
 "b25efa3b75ec",
@@ -88224,6 +88615,7 @@
 "d869202efa1d",
 "d8fa8c235192",
 "db73d3c87a91",
+"dbc884c972a0",
 "dcf88c2e7685",
 "dd8cc4c59351",
 "ddf1e289cb94",
@@ -88243,7 +88635,7 @@
 "wrong": []
 },
 "475QvJRimkI#205": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "010959f9b546",
@@ -88312,6 +88704,7 @@
 "700bd8c4a43d",
 "705c0e1f87b0",
 "7255a59b96f0",
+"7345a4e74b52",
 "762476c15f22",
 "771f94dc4d7d",
 "795667d92590",
@@ -89101,8 +89494,11 @@
 "wrong": []
 },
 "475QvJRimkI#212": {
-"by": "model",
-"same": [],
+"by": "model+hand",
+"same": [
+"A good plan for you: Nf7+ heads for d6, then after \u2026Kc8, Nd6+ hits their rook on e8.",
+"After Nf7+ \u2026Kc8 Nd6+, the knight is on d6, where it hits their rook on e8 and eyes f7, a hole no pawn can cover."
+],
 "seen": [
 "015126886571",
 "0185069eb718",
@@ -89160,8 +89556,10 @@
 "610fa5b6be00",
 "616f3cbe0d52",
 "62fb427048b2",
+"6412d953738c",
 "65be8d7c3d71",
 "67136742f75f",
+"68fff45845f2",
 "6a79e05e15a1",
 "762e142c5d6a",
 "773d42ad1854",
@@ -89198,6 +89596,7 @@
 "b9b6c0f0a60f",
 "bce6e3d0621d",
 "bd233634fde5",
+"c03c93b59a5d",
 "c14be34179f6",
 "c32372ab4edc",
 "c565eeff4a25",
@@ -90357,8 +90756,12 @@
 "wrong": []
 },
 "475QvJRimkI#221": {
-"by": "model",
-"same": [],
+"by": "model+hand",
+"same": [
+"After \u2026Kd8, Nxb7+ forks their king on d8 and their queen on a5, and the queen on a5 falls.",
+"Nxb7+ forks their king on d8 and their queen on a5, and the queen on a5 falls.",
+"Nxb7+ was there: it forks their king on d8 and their queen on a5, and the queen on a5 falls."
+],
 "seen": [
 "0102b08459eb",
 "03e161c3da58",
@@ -90449,12 +90852,15 @@
 "8cd67f5d2442",
 "8dd8dfa76254",
 "8e5c3b4c5faf",
+"8f504f4cf5dc",
 "91620580b6e9",
 "93e593bd5d7e",
 "9549a46568a6",
+"96c302f42a65",
 "9755192e31d4",
 "99c18625bb6b",
 "9d428cf025ba",
+"9eb990f2642e",
 "a0323ec094f0",
 "a35bfee6bc99",
 "a3897593917a",
@@ -90526,7 +90932,7 @@
 "wrong": []
 },
 "475QvJRimkI#222": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "0102b08459eb",
@@ -90537,6 +90943,7 @@
 "079b2a4446f1",
 "0c5dd3086750",
 "1085dd243bf4",
+"10d57c9b3ae8",
 "1179fe7356b5",
 "129a2cd4dbc3",
 "136629b73093",
@@ -90545,6 +90952,7 @@
 "1603ee37a33a",
 "167714d7365e",
 "190427896237",
+"1966f89cf69c",
 "1afbffd81886",
 "1b054866b494",
 "1c83bc5b8c2f",
@@ -90597,6 +91005,7 @@
 "693351c42182",
 "6a39f36bd68b",
 "6ab959b08f6b",
+"6dacd7cf48f4",
 "6f583dbb8619",
 "6f73b75866b0",
 "6f8104cdbfa2",
@@ -90695,7 +91104,7 @@
 "wrong": []
 },
 "475QvJRimkI#223": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "03efe5d0373e",
@@ -90712,6 +91121,7 @@
 "190b48ebc790",
 "1dce4601e972",
 "1f8e2cac9115",
+"2120c1c0ed0f",
 "2159bf64d433",
 "218af2429e83",
 "245003425744",
@@ -90726,6 +91136,7 @@
 "36168cace795",
 "3c05d3447046",
 "400a2b346379",
+"449f83a6d6da",
 "464e6a772f02",
 "4a0f04e76b56",
 "4a94195cf5a6",
@@ -90806,6 +91217,7 @@
 "c970623b3321",
 "ca479aa1e900",
 "cad77b1adc1f",
+"ce99c8907137",
 "cecdbe3f880c",
 "d169fa2663f3",
 "d1cc05cb494c",
@@ -90837,7 +91249,7 @@
 "wrong": []
 },
 "475QvJRimkI#224": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "0081f17f8d32",
@@ -90860,6 +91272,7 @@
 "16a3a255d981",
 "194ab8ada31f",
 "19885873a675",
+"1a91ecd493a3",
 "1c6a01f70549",
 "1ee5679cf457",
 "1f9cc68a9fea",
@@ -90943,10 +91356,12 @@
 "b291c4ff264c",
 "b400273e1a3d",
 "b88322a4dd22",
+"b978aa5d58ec",
 "bb15d5e27645",
 "bb63393294f8",
 "bb80e4fe8e34",
 "bd308ac2b647",
+"bf56714333f9",
 "c147e46d015a",
 "c549a394315c",
 "c5817e0976af",
@@ -90991,8 +91406,10 @@
 "wrong": []
 },
 "475QvJRimkI#225": {
-"by": "model",
-"same": [],
+"by": "model+hand",
+"same": [
+"\u2026O-O-O is about as good as \u2026h6, and you stay clearly better."
+],
 "seen": [
 "012b3a5b4aa7",
 "030ac3ccc5f3",
@@ -91009,6 +91426,7 @@
 "1ba2a2a62e3e",
 "1d56f0f4da6f",
 "1fe08a747e4a",
+"2359d9fd3339",
 "2517995451ce",
 "251fc85369f6",
 "25521a04b0b8",
@@ -91018,6 +91436,7 @@
 "2add635c60de",
 "2c19b77da1a6",
 "2c5affa2008b",
+"2d089670105d",
 "2f753f43d013",
 "335de01d7f12",
 "34fcd43653c9",
@@ -91037,6 +91456,7 @@
 "4ff83c7f2269",
 "51e18c9c93cb",
 "535e3f391e2e",
+"55c1a94871a6",
 "5691669dc7fc",
 "5747a65a8b59",
 "57d5ff92b799",
@@ -91143,7 +91563,7 @@
 "wrong": []
 },
 "475QvJRimkI#226": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "00868bb8f24a",
@@ -91270,6 +91690,7 @@
 "8d626d826665",
 "8ddd198e98c1",
 "8e1c6b2c6c1f",
+"8e908121b5f4",
 "8eacd9031852",
 "9010b2c4fbb7",
 "90f0bb6349d2",
@@ -91282,6 +91703,7 @@
 "9e3741924090",
 "a1a18d6004a3",
 "a25ba4f0cea7",
+"a27e11a4ba08",
 "a2c55566088a",
 "a2d5b50d928e",
 "a6704c9d68a4",
@@ -91316,6 +91738,7 @@
 "ca9bef3722ef",
 "ccf313ca078a",
 "cd8dd07af064",
+"d3ecfa20a21e",
 "d4c8f3c836d8",
 "d4d029cae3bb",
 "d567d418cf1b",
@@ -91505,7 +91928,7 @@
 "wrong": []
 },
 "475QvJRimkI#228": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "0339e12d6464",
@@ -91562,6 +91985,7 @@
 "559e75513710",
 "5afcf91e4670",
 "5d5a104760c0",
+"5e1c29290c87",
 "6abf126a0a31",
 "6af609080f93",
 "6b5bfab51f3c",
@@ -91635,9 +92059,11 @@
 "e6c18ce8621b",
 "e8cd5c8632c6",
 "e9e79b6364fd",
+"edd0b935bde9",
 "f0cb677804da",
 "f478029163c1",
 "f4db0c9b3b73",
+"f68626994a3e",
 "f9c15e191cf6",
 "f9e378670293",
 "fa2705bb4539",
@@ -91790,7 +92216,7 @@
 "wrong": []
 },
 "475QvJRimkI#23": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "04ba8bf0dd11",
@@ -91840,6 +92266,7 @@
 "4a7d667cb1f2",
 "4c53d9e2ca1d",
 "4d0bc4897aba",
+"4ef2c48034f7",
 "5232a7727187",
 "536e0a233510",
 "55996de7bd44",
@@ -91877,6 +92304,7 @@
 "8efc160fae2b",
 "8efe1174f749",
 "90f2bdc2c186",
+"931860e613f0",
 "958d1baa6773",
 "960ae2d48941",
 "961e3bcd7fc4",
@@ -91903,6 +92331,7 @@
 "c2db6ddc4cda",
 "c3b844195d49",
 "c6c6e3295734",
+"d0a1ee409740",
 "d75c83335a0c",
 "da824f42b176",
 "db049faec507",
@@ -91936,7 +92365,7 @@
 "wrong": []
 },
 "475QvJRimkI#230": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "00a25f8ac22c",
@@ -91973,6 +92402,7 @@
 "31c7567b9463",
 "31f1a7e3e2fe",
 "3313adee402a",
+"332a73d4a0bc",
 "333d3b5014af",
 "35383db4bbaa",
 "36b2b77971d6",
@@ -92141,7 +92571,7 @@
 "wrong": []
 },
 "475QvJRimkI#231": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "00236abb7859",
@@ -92197,6 +92627,7 @@
 "598cdd68867f",
 "599d7064bffa",
 "5afcf91e4670",
+"5e1c29290c87",
 "5e4b18cd12dc",
 "60e554bda7a2",
 "61aeb98bb148",
@@ -92250,6 +92681,7 @@
 "d0c750306713",
 "d20137c87351",
 "d2cbc37714fc",
+"d672a9e6bdd0",
 "de72a4b848a6",
 "df8b28d61cd9",
 "e12430e5ef64",
@@ -92267,6 +92699,7 @@
 "f27356fe20c0",
 "f2e011b3a477",
 "f566d3c9413b",
+"f68626994a3e",
 "f88df09a1bb0",
 "f9fe6a42db57",
 "fb66212e1c3f",
@@ -92278,7 +92711,7 @@
 "wrong": []
 },
 "475QvJRimkI#232": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "01489721c106",
@@ -92357,6 +92790,7 @@
 "84476baba4ea",
 "854e923c2251",
 "884cfabb9669",
+"8d97787882ee",
 "958d1baa6773",
 "9cb6f71e982d",
 "a0320204b439",
@@ -92368,6 +92802,7 @@
 "ac4dab05f539",
 "b0d2209c5b67",
 "b226de07d4ef",
+"b4f31b0624db",
 "b547c979aa15",
 "bb9b91bec618",
 "bbb13b5b9b02",
@@ -92421,8 +92856,11 @@
 "wrong": []
 },
 "475QvJRimkI#234": {
-"by": "model",
-"same": [],
+"by": "model+hand",
+"same": [
+"After Nd2 \u2026h6 Bxf6 \u2026Nxf6 Qg3: your minor pieces are out and your king is safe, so the rooks go to the centre. Re1 backs your pawn on e4.",
+"After \u2026Bg4 Nd2 \u2026Qc7 Qg3, the queen is on g3, where it hits their bishop on g4. Moving it also frees your rook on f1."
+],
 "seen": [
 "017ebfcdb63e",
 "0270b5ff3330",
@@ -92450,6 +92888,7 @@
 "32f7ab3c1724",
 "33846939067d",
 "33c2eb9bee49",
+"342efcf3b550",
 "39e34d362fbf",
 "3a923e1dcfec",
 "3bdc5621b269",
@@ -92516,6 +92955,7 @@
 "c425bc935f00",
 "c807ecab58d5",
 "c8e37f30e337",
+"ca9bef3722ef",
 "cca236f54e19",
 "cef02c51e73e",
 "d2759b25d6fa",
@@ -93179,7 +93619,7 @@
 "wrong": []
 },
 "475QvJRimkI#24": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "017ebfcdb63e",
@@ -93221,6 +93661,7 @@
 "42ae486adf71",
 "42f3604472a1",
 "433213debb4d",
+"4464f5bc25ee",
 "46beaa7da389",
 "46cf9a53de6c",
 "4a7d667cb1f2",
@@ -93539,7 +93980,7 @@
 "wrong": []
 },
 "475QvJRimkI#241": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "00868bb8f24a",
@@ -93572,6 +94013,7 @@
 "1f3305c91bde",
 "1fdc16644b0d",
 "21877ce76efb",
+"21ccdd2b109f",
 "242489b08edb",
 "24842e99e656",
 "249b75d27ea6",
@@ -93680,6 +94122,7 @@
 "a25ba4f0cea7",
 "a2c55566088a",
 "a2d5b50d928e",
+"a6524bd4f85c",
 "a6704c9d68a4",
 "ac116e05b50a",
 "ad518edf9fef",
@@ -93761,7 +94204,7 @@
 "wrong": []
 },
 "475QvJRimkI#242": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "00868bb8f24a",
@@ -93878,6 +94321,7 @@
 "e75599d1b6cd",
 "e9a2c0d92821",
 "e9e79b6364fd",
+"ec449cccfa2a",
 "ee60d1cd2170",
 "eecffaa9d8a6",
 "efc88079bc79",
@@ -94468,7 +94912,7 @@
 ]
 },
 "475QvJRimkI#248": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "067e728bb961",
@@ -94485,6 +94929,7 @@
 "0f54d707228a",
 "10271a30cbd3",
 "1091116ea0dc",
+"12a82b982f86",
 "139d4ba94ce7",
 "149846f612c8",
 "1876ed7ec249",
@@ -94505,6 +94950,7 @@
 "30ec51d97763",
 "3311c2a47f09",
 "33c8993dc42d",
+"346c3ed3122b",
 "34ffed8e8016",
 "35062f203170",
 "350843f7cec9",
@@ -94588,6 +95034,7 @@
 "a7e6f217ef07",
 "a897288b0088",
 "a8efac62c62b",
+"a9a400b6850a",
 "aa1e6d51d57d",
 "ab3cb2ecc1ba",
 "ab5d998718bb",
@@ -95152,7 +95599,7 @@
 ]
 },
 "475QvJRimkI#252": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "015126886571",
@@ -95217,10 +95664,12 @@
 "4bb687ec1a02",
 "4d0fbab9ad4c",
 "4e3ab4f02f25",
+"4e669fd97ae1",
 "50b6679150f3",
 "5300f56c351d",
 "53112ccc5103",
 "564455561513",
+"579acee844f1",
 "593119d16fdf",
 "5acf6e209016",
 "5c00f7033b06",
@@ -96689,7 +97138,7 @@
 "wrong": []
 },
 "475QvJRimkI#264": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "02e9f563813b",
@@ -96749,6 +97198,7 @@
 "8a29c216a133",
 "8bc089a906f4",
 "8d4dcd047dba",
+"8e4034837665",
 "8f35b03663f6",
 "93c91cd19435",
 "96069f8d8075",
@@ -97133,7 +97583,7 @@
 "wrong": []
 },
 "475QvJRimkI#268": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "00ec0dde26fe",
@@ -97219,6 +97669,7 @@
 "b7a6c2d718ac",
 "be84d2a39206",
 "c0410182991b",
+"c097bc9c0f5b",
 "c19c76dc2de4",
 "c2393b1f83c4",
 "c3660a7bc749",
@@ -97226,6 +97677,7 @@
 "c5d1ece5d538",
 "c66a11a22371",
 "c7a51e53b754",
+"c88d2ec8f9cc",
 "cb68c1da01df",
 "cfd1dd5862b2",
 "d036aae431f5",
@@ -97233,6 +97685,7 @@
 "d299dac52ced",
 "d42d48b33256",
 "d62cf644e2d0",
+"d679269c0fc8",
 "d6bcd23238e0",
 "d87a5056fd7a",
 "d8946bfe5e83",
@@ -97256,7 +97709,7 @@
 "wrong": []
 },
 "475QvJRimkI#269": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "009e4b9262fa",
@@ -97370,6 +97823,7 @@
 "b5008cc7406e",
 "b627aab56d89",
 "b89fa2a7f8b6",
+"bc116ddeb61e",
 "c09f442bc7a9",
 "c0d940592435",
 "c370a3af582c",
@@ -97616,7 +98070,7 @@
 "wrong": []
 },
 "475QvJRimkI#270": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "002305204c0a",
@@ -97665,6 +98119,7 @@
 "35bb404c9901",
 "35f99686660b",
 "36910f388065",
+"3a32ba4dc398",
 "3cb9a15be033",
 "3d16148b9899",
 "3e6e097927fc",
@@ -97761,6 +98216,7 @@
 "c86a1f24c642",
 "c9017d577b87",
 "caaea9a94d3a",
+"cb41f0636f40",
 "cb4328550caf",
 "cc2b29b5711b",
 "cc8ef92b9fcf",
@@ -97935,8 +98391,11 @@
 "wrong": []
 },
 "475QvJRimkI#273": {
-"by": "model",
-"same": [],
+"by": "model+hand",
+"same": [
+"Qg7 is a sound practical choice, though the engine prefers Rh3 by about half a pawn.",
+"Qg7 is playable, a little below Rh3, and you stay clearly better."
+],
 "seen": [
 "015191fef145",
 "08ce03c0a23c",
@@ -97950,6 +98409,7 @@
 "12761bfed6de",
 "1629e3044349",
 "18de8388f364",
+"1ca7807a9123",
 "1d48372b0c8e",
 "1e6aff09437e",
 "25926f0222fb",
@@ -98029,6 +98489,7 @@
 "a5b80f75394f",
 "a728e4eac95c",
 "a72a39f575d9",
+"a8fb6ff8c782",
 "aa5dc15b69cb",
 "b03751a7d78a",
 "b04e1424e59b",
@@ -98044,6 +98505,7 @@
 "bd6cb15fdc16",
 "be7f252fa991",
 "bf04643df9b1",
+"bf72b5ebe07b",
 "c7514339bc35",
 "c773068dd6c4",
 "c83c81c0c374",
@@ -98079,7 +98541,7 @@
 "wrong": []
 },
 "475QvJRimkI#277": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "0081f17f8d32",
@@ -98093,6 +98555,7 @@
 "06e69807edab",
 "0b3a27f47b6a",
 "0e0166132815",
+"0e477ae4c5a3",
 "1104e956fba7",
 "11e71dc0e038",
 "13ed12772353",
@@ -98233,10 +98696,11 @@
 "wrong": []
 },
 "475QvJRimkI#278": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "001028359cfe",
+"05bebfd15b98",
 "07db021067d5",
 "090e4399558f",
 "0b1dd525c8ab",
@@ -98246,6 +98710,7 @@
 "10fcb55e682a",
 "145f8a8b1c6c",
 "176941aaf598",
+"188d31d33e6d",
 "1b5cbd4b8ce3",
 "1b9c7c1ebc88",
 "20f3317b3ff5",
@@ -98355,8 +98820,10 @@
 "wrong": []
 },
 "475QvJRimkI#279": {
-"by": "model",
-"same": [],
+"by": "model+hand",
+"same": [
+"Kh1 \u2026Bg6 Nd2 \u2026exd4 Nf5 \u2026Bxf5 wins your pawn on d4 for them."
+],
 "seen": [
 "02ba742a8b94",
 "057417d7a52d",
@@ -98364,6 +98831,7 @@
 "06f4aa5e5aed",
 "07db021067d5",
 "08aa6be16cc5",
+"09fdf2e247d5",
 "0afafff62c1f",
 "0e89400ca8bc",
 "0edceedbe8d3",
@@ -98413,6 +98881,7 @@
 "5ebf015793b1",
 "5f2126595c3c",
 "5f4b44ef077b",
+"60f6f5b8d3fe",
 "61df66296314",
 "67066d8c7211",
 "6732757cbd0a",
@@ -98961,7 +99430,7 @@
 "wrong": []
 },
 "475QvJRimkI#281": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "0146c3dba411",
@@ -99039,6 +99508,7 @@
 "6e80f23e3810",
 "7099e05067fb",
 "7348a902d2a0",
+"7acb20ae1978",
 "7e1922020592",
 "82022620f219",
 "82e3404bc9df",
@@ -99082,6 +99552,7 @@
 "b458abe34c66",
 "b838865f5125",
 "b935b657f111",
+"bb069a039872",
 "be694cd79148",
 "bee5fa106f55",
 "c05ae03058a9",
@@ -99144,7 +99615,7 @@
 "wrong": []
 },
 "475QvJRimkI#284": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "05782933f539",
@@ -99242,6 +99713,7 @@
 "539a1d5ff788",
 "54dccb31a761",
 "554dc4c7c106",
+"55f556c2d219",
 "5628b3f1c55b",
 "58c2afb6561e",
 "5a370259bd37",
@@ -99421,8 +99893,10 @@
 "wrong": []
 },
 "475QvJRimkI#285": {
-"by": "model",
-"same": [],
+"by": "model+hand",
+"same": [
+"Bg5 is where the game turned: you were better, and now you are losing. gxf3 kept it."
+],
 "seen": [
 "00868bb8f24a",
 "0093c5f8ccf9",
@@ -99524,6 +99998,7 @@
 "6847952acdb7",
 "689458ce3414",
 "6d8729c198f9",
+"721706b10c6b",
 "757d52955643",
 "75a48a8e3bd2",
 "75f86db94082",
@@ -99557,6 +100032,7 @@
 "94c9e750de88",
 "958d1baa6773",
 "95e23d62bd22",
+"9c0951b1304b",
 "9e3741924090",
 "a1a18d6004a3",
 "a25ba4f0cea7",
@@ -99575,6 +100051,7 @@
 "b5a3365b32ff",
 "b7466b211be6",
 "b8af0b073781",
+"b8cf3ee92978",
 "bc0f44a6a144",
 "bc1267f2e087",
 "bcd7d2c33a76",
@@ -99620,6 +100097,7 @@
 "e9e79b6364fd",
 "ec449cccfa2a",
 "ecc91ad7fd35",
+"ed0273e722ce",
 "ee60d1cd2170",
 "eecffaa9d8a6",
 "efc88079bc79",
@@ -100560,7 +101038,7 @@
 "wrong": []
 },
 "475QvJRimkI#291": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "00868bb8f24a",
@@ -100638,6 +101116,7 @@
 "7fb7a933fdda",
 "8244c35b7ae6",
 "841a0940d0f3",
+"88d831c9dab0",
 "8a625ae1fb0c",
 "8eacd9031852",
 "9010b2c4fbb7",
@@ -100648,11 +101127,13 @@
 "a2b1f754aff8",
 "ac116e05b50a",
 "ac7d1dad0ab6",
+"aefeec2b6e9c",
 "b1a644e4a2b7",
 "b3474203fc09",
 "b4c251d4040d",
 "b4f1ba913dbb",
 "b551f5007610",
+"b5a3365b32ff",
 "b60a61493415",
 "b7466b211be6",
 "be0b3216c37e",
@@ -102442,7 +102923,7 @@
 "wrong": []
 },
 "475QvJRimkI#38": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "00868bb8f24a",
@@ -102596,6 +103077,7 @@
 "b5a3365b32ff",
 "b7466b211be6",
 "b8af0b073781",
+"b8cf3ee92978",
 "bc0f44a6a144",
 "bc1267f2e087",
 "bcd7d2c33a76",
@@ -102641,6 +103123,7 @@
 "e9e79b6364fd",
 "ec449cccfa2a",
 "ecc91ad7fd35",
+"ed0273e722ce",
 "ee60d1cd2170",
 "eecffaa9d8a6",
 "efc88079bc79",
@@ -110167,8 +110650,10 @@
 "wrong": []
 },
 "475QvJRimkI#76": {
-"by": "model",
-"same": [],
+"by": "model+hand",
+"same": [
+"After Be3 \u2026Re7: your plan in the best line: a4 stops their pawn coming to b5, a5 takes b6 from their knight, then b4 backs your pawn on a5 and takes c5 from their knight."
+],
 "seen": [
 "0089ebe69681",
 "0253c8ec5f35",
@@ -110230,6 +110715,7 @@
 "615e60d558eb",
 "61beb502481c",
 "67c2d6c81306",
+"67c856b1eb3f",
 "68b2fe7fc9e6",
 "6a4e994a6e40",
 "6c359c85d6f1",
@@ -110605,10 +111091,11 @@
 ]
 },
 "475QvJRimkI#79": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "018a7ad7831f",
+"04397f55c0e4",
 "074c53faadca",
 "0775e5c6af1c",
 "07db021067d5",
@@ -110619,6 +111106,7 @@
 "16873b502e2a",
 "192cbce962b8",
 "1ace1b30d375",
+"1af0a75ffb86",
 "1be450abc736",
 "1dca887449a5",
 "1eb90a560660",
@@ -110678,6 +111166,7 @@
 "8e982d8e7817",
 "9010e1802036",
 "904d718c85ff",
+"9260e7eadd5c",
 "929ce335a12c",
 "937259916ce3",
 "955e8df692f3",
@@ -111042,8 +111531,10 @@
 "wrong": []
 },
 "475QvJRimkI#80": {
-"by": "model",
-"same": [],
+"by": "model+hand",
+"same": [
+"f6 takes f6 from their own knight on g8, which is left with only e7 and h6."
+],
 "seen": [
 "0002d7ebf4eb",
 "020493d28234",
@@ -111109,6 +111600,7 @@
 "675cfa612b35",
 "68010bae87cd",
 "6dbd5d5384f8",
+"6e540482aacf",
 "7179a02c6ab8",
 "77caf622b62b",
 "781760e21111",
@@ -111128,6 +111620,7 @@
 "88030039cbf9",
 "88b758575717",
 "8984cce43512",
+"89ad41762ebd",
 "8b5ce38e5f64",
 "8d1a895da3a7",
 "8d97c9fc0ee1",
@@ -111158,6 +111651,7 @@
 "b57e97af0bb7",
 "b6934f224de8",
 "b73e8584d071",
+"b96c1c62bf39",
 "b971b13be8f0",
 "ba1784ada921",
 "bbb34a5c13bd",
@@ -111643,7 +112137,7 @@
 "wrong": []
 },
 "475QvJRimkI#83": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "017ebfcdb63e",
@@ -111661,6 +112155,7 @@
 "13c9c5bc627b",
 "1a0c2cb28d12",
 "1ade9a72bf8d",
+"1af0a75ffb86",
 "1b98c3d701ac",
 "1bc844eb4c21",
 "1c0c8c917421",
@@ -111813,8 +112308,10 @@
 "wrong": []
 },
 "475QvJRimkI#84": {
-"by": "model",
-"same": [],
+"by": "model+hand",
+"same": [
+"Qe1 faces their king on e8 down the file, ready for when it opens: as good as the engine's Kh1."
+],
 "seen": [
 "009e4b9262fa",
 "017ebfcdb63e",
@@ -111892,6 +112389,7 @@
 "58b8ba66c93f",
 "5a08aeef8300",
 "5c623f82f9b4",
+"5e1c29290c87",
 "5f1f8f0c8ad8",
 "6094471343e5",
 "614c6dd0867f",
@@ -111981,6 +112479,7 @@
 "ca1cc7e8733e",
 "ca3f6774769e",
 "cae9abaa8602",
+"ccd34cb65089",
 "cd07d7ddcd55",
 "cf065e7de557",
 "d15d517bd165",
@@ -112006,6 +112505,7 @@
 "ed494117fe75",
 "eda341161f8f",
 "f63deed9b4c6",
+"f68626994a3e",
 "f68d1a7903d5",
 "fa6c3c886952",
 "fa74631f2501",
@@ -112429,7 +112929,7 @@
 "wrong": []
 },
 "475QvJRimkI#87": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "00b7f199316d",
@@ -112569,6 +113069,7 @@
 "e290ad16758d",
 "e6bca7e78ccd",
 "e760d972d4d2",
+"e7f28011cace",
 "e9e79b6364fd",
 "ee0fe0fbfd9c",
 "f0aaab37cb0f",
@@ -112739,8 +113240,11 @@
 "wrong": []
 },
 "475QvJRimkI#89": {
-"by": "model",
-"same": [],
+"by": "model+hand",
+"same": [
+"A good plan for them: \u2026Rde8 faces your queen on e1 down the file, ready for when it opens, \u2026Nb6 offers the trade of knights on c4, then after Ne3, \u2026exd4 takes your pawn on d4 and hits your knight on e3.",
+"A good plan for them: \u2026Rh8 heads for e8, \u2026Rhe8 faces your queen on e1 down the file, ready for when it opens, then \u2026Nf8 heads for e6."
+],
 "seen": [
 "067e728bb961",
 "06eda4e50e60",
@@ -112767,6 +113271,7 @@
 "218ac320bab1",
 "22cf6d7f3f18",
 "2483d0c13840",
+"248aec3e8396",
 "25674149979e",
 "2730330dd585",
 "276205ebd61c",
@@ -112822,6 +113327,7 @@
 "74e4f3450279",
 "759b8fa808d7",
 "76c07aec5dd3",
+"78a7972af257",
 "78b5ba8698c2",
 "7a6ec36a5f4a",
 "7c470512811b",
@@ -113359,10 +113865,11 @@
 "wrong": []
 },
 "475QvJRimkI#91": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "0002d7ebf4eb",
+"0089ebe69681",
 "020493d28234",
 "02225966e234",
 "0569cd99ba61",
@@ -113416,6 +113923,7 @@
 "5ae2f519222c",
 "60766cbb490c",
 "60e3f8375185",
+"61beb502481c",
 "62e22b596ad0",
 "63ca3671c6bc",
 "63dd3e0e6dc1",
@@ -113440,6 +113948,7 @@
 "8022fd171aba",
 "8129a49af199",
 "815958fbda4b",
+"8193908ec7fa",
 "84f6484ae8c6",
 "85fe6c71d76a",
 "88030039cbf9",
@@ -113512,7 +114021,7 @@
 "wrong": []
 },
 "475QvJRimkI#92": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "03443c7b8a20",
@@ -113642,6 +114151,7 @@
 "f0f42a302fa6",
 "f43f3b77f861",
 "f8093b9b3f2f",
+"fb6f7f5ef0ba",
 "fd55d9c845b6",
 "ff03d9cfdff1",
 "ff11f4cfa051",
@@ -113833,7 +114343,7 @@
 "wrong": []
 },
 "475QvJRimkI#95": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "017ebfcdb63e",
@@ -113950,6 +114460,7 @@
 "a27e11a4ba08",
 "a37d0a01e116",
 "a6524bd4f85c",
+"a949625567a0",
 "abb3eca9f045",
 "adaf2ec8dfcf",
 "adccf29e8c11",
@@ -114020,7 +114531,7 @@
 "wrong": []
 },
 "475QvJRimkI#96": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "017ebfcdb63e",
@@ -114052,6 +114563,7 @@
 "2d48656fd2ff",
 "2e1076f3ff26",
 "2f2f2b7dc1de",
+"2fc634317843",
 "31dcc6bc1693",
 "332a73d4a0bc",
 "38d309d0e4f2",
@@ -114136,6 +114648,7 @@
 "9f7930c64680",
 "a27e11a4ba08",
 "a37d0a01e116",
+"a5977ac65104",
 "a6524bd4f85c",
 "abb3eca9f045",
 "adaf2ec8dfcf",
@@ -115030,7 +115543,7 @@
 "wrong": []
 },
 "6si_sctYAS0#10": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "00ddfa980ead",
@@ -115156,6 +115669,7 @@
 "84d56eb4eb3d",
 "84eac75780e6",
 "85043f3d9fcf",
+"85a495bff81a",
 "86d21773854f",
 "894736df3bed",
 "8b5bb26c0e3c",
@@ -115319,12 +115833,15 @@
 },
 "6si_sctYAS0#104": {
 "by": "hand",
-"same": [],
+"same": [
+"Their plan from here: Nge7, Ng6 and then the f6 break. The break goes at your pawn on e5."
+],
 "seen": [
 "103b698baffd",
 "365bca0778a4",
 "45c683e3f0b8",
 "4ac77080ceb9",
+"7b891ee39014",
 "9848204f6a5e",
 "9ed391dc0a9d",
 "cf410934dc4c"
@@ -115366,10 +115883,13 @@
 "same": [],
 "seen": [
 "2ba3e05a275d",
+"30195de63981",
 "41966334d22e",
 "65eb96b2d513",
 "bf2f229d8558",
+"cc9553f13322",
 "cf410934dc4c",
+"f9d04e6acced",
 "fcc177177426"
 ],
 "wrong": []
@@ -115403,8 +115923,10 @@
 "wrong": []
 },
 "6si_sctYAS0#11": {
-"by": "model",
-"same": [],
+"by": "model+hand",
+"same": [
+"\u2026Qa5+ also hits your bishop on b5, but Nc3 blocks the check and guards it."
+],
 "seen": [
 "00ddfa980ead",
 "01889e1decc4",
@@ -115589,6 +116111,7 @@
 "ce9b8353724f",
 "d18ad5d208c5",
 "d1a0bc469a35",
+"d1d2d468226a",
 "d297b3f371eb",
 "d2f81441166c",
 "d3b32a12a6b4",
@@ -115621,6 +116144,7 @@
 "efc3693bb088",
 "f0209ae6bbf5",
 "f71734d501c6",
+"f890bfbb649c",
 "f8f58c61dded",
 "f95eb01a900a",
 "fbc20547a5d9",
@@ -115651,8 +116175,11 @@
 },
 "6si_sctYAS0#111": {
 "by": "hand",
-"same": [],
+"same": [
+"A known mistake here: \u2026c4, and after b3 you have the better game."
+],
 "seen": [
+"129220fa8aae",
 "2b41eb05bfb5",
 "573c9f3777f3",
 "adcca86e2375",
@@ -115724,6 +116251,7 @@
 "78acadd3e63a",
 "79e7bdab5cc5",
 "81db485ccb69",
+"86ffb5f7b1b4",
 "ae4981267bc6",
 "c627cb5c99a1"
 ],
@@ -115736,6 +116264,7 @@
 "00322abfe78b",
 "27b7232477f8",
 "2dd3dc2e2409",
+"4671e83fada8",
 "4a9e1a32561e",
 "6053495b931f",
 "64ae928c0052",
@@ -115750,9 +116279,12 @@
 "same": [],
 "seen": [
 "1664599360fd",
+"2657333db947",
 "34ce833d2359",
 "3eb935a41cf1",
+"4d150a166aad",
 "5aacd38cce1e",
+"603e6cab8c9a",
 "609540d6157b",
 "6d179d42277f",
 "8abe830afa84",
@@ -115767,11 +116299,13 @@
 "same": [],
 "seen": [
 "08dd1791a395",
+"37fdb2c83d4a",
 "45b7ace78440",
 "4671e83fada8",
 "603e6cab8c9a",
 "6b8a17a249aa",
 "89b30527d12e",
+"ad581bb3376a",
 "be8ab8a6b99a",
 "d5fccf88ab02",
 "fded709cdecd"
@@ -115786,10 +116320,12 @@
 "1d872549d38b",
 "45b7ace78440",
 "4cdeb5aaf5c6",
+"5230467f8082",
 "9fc9a7f6b0f6",
 "a7ba861da707",
 "cd14e8357696",
-"d4b0d583a15a"
+"d4b0d583a15a",
+"e5002dc17ffb"
 ],
 "wrong": []
 },
@@ -116032,15 +116568,20 @@
 },
 "6si_sctYAS0#120": {
 "by": "hand",
-"same": [],
+"same": [
+"Take their pawn chain apart with your own pawns. b3 hits their pawn on c4. Then a4 hits their pawn on b5. b3 comes first: after a4, their pawn on b5 steps on to b4 and a4 hits nothing."
+],
 "seen": [
 "11c8fe333bc1",
 "1a8619690ad6",
 "1cdbe9319a45",
 "67c9c20d84e3",
 "800f4a0e5da8",
+"9c7db8c6f10f",
 "a2fb430436b5",
 "c391ded6b84a",
+"d4b0d583a15a",
+"dac7337dca32",
 "df5ceb1a7c53"
 ],
 "wrong": []
@@ -116051,10 +116592,12 @@
 "seen": [
 "0aa2ea7871dd",
 "17c14e219e53",
+"1d872549d38b",
 "409cd8e33f4a",
 "4671e83fada8",
 "486ad3b99536",
 "4e1c464c7e4f",
+"7f56c105424d",
 "832f064c7aea",
 "9159a49ffdf1",
 "ae05faaa5171",
@@ -116169,6 +116712,7 @@
 "by": "hand",
 "same": [],
 "seen": [
+"052af46a631d",
 "0f0a3f7aedd8",
 "2a64d5f1e0d4",
 "331bc84b0337",
@@ -116176,6 +116720,7 @@
 "5d5016e8f80a",
 "62427d492b48",
 "7023bd3e2d46",
+"7281ab3ce153",
 "a9950981dba0",
 "d30f6543c577",
 "f12ef59bf7a2"
@@ -116184,7 +116729,10 @@
 },
 "6si_sctYAS0#129": {
 "by": "hand",
-"same": [],
+"same": [
+"Re1 is about as good as Qe2, and you stay clearly better.",
+"The choice hardly mattered here: Re1, Qe2, Na3 and Nbd2 are about equally good."
+],
 "seen": [
 "0f0a3f7aedd8",
 "2a64d5f1e0d4",
@@ -116193,6 +116741,9 @@
 "5d5016e8f80a",
 "62427d492b48",
 "7023bd3e2d46",
+"7c4229e1b7a8",
+"a0f7df532dd9",
+"a55ad038ada9",
 "d30f6543c577",
 "f12ef59bf7a2"
 ],
@@ -116455,6 +117006,7 @@
 "seen": [
 "0ed90673ba5f",
 "2bf65a18d720",
+"501be52755fa",
 "58478b857f8e",
 "5923e001202e",
 "69aa6ec7cbce",
@@ -116462,6 +117014,8 @@
 "8634fac65793",
 "96e2715e2577",
 "a0c030fed8b0",
+"a4482234126b",
+"bbad8dc5262b",
 "c942c37b1370",
 "eee435d45e3b"
 ],
@@ -116486,6 +117040,7 @@
 "seen": [
 "2e3a66e4154f",
 "3442b36f2c76",
+"7e00802d7e7b",
 "8c0ed1601a0e",
 "93b0fc88100b",
 "a15a5aa63afe",
@@ -116546,9 +117101,13 @@
 },
 "6si_sctYAS0#137": {
 "by": "hand",
-"same": [],
+"same": [
+"After \u2026Qb5 Qe2: your plan in the best line: Rb1 hits their queen on b5 and puts a rook on the open b-file, Nxc4 takes their pawn on c4, then c3 pushes the passed pawn, backs your pawn on d4 and takes b4 from their bishop."
+],
 "seen": [
+"1ca8e83a7c1c",
 "3cb9b0962eeb",
+"4220cca99cd0",
 "539f534c13d3",
 "5febbd910506",
 "888ba85b81a7",
@@ -116556,7 +117115,8 @@
 "b7fa255915d7",
 "bc31f4750f2c",
 "f3da2f299bb6",
-"f751122ed071"
+"f751122ed071",
+"fe175da7338f"
 ],
 "wrong": []
 },
@@ -116721,23 +117281,31 @@
 "3dcd07dd7e6f",
 "485985018983",
 "512947a4d15c",
+"73100489e670",
 "863eb7869bbb",
+"bd8ce0e4d582",
 "fb99fe7c3079"
 ],
 "wrong": []
 },
 "6si_sctYAS0#148": {
 "by": "hand",
-"same": [],
+"same": [
+"You go g4, which grabs space on the kingside, taking f5 and h5 away from their pieces.",
+"You went for g4, which grabs space on the kingside, taking f5 and h5 away from their pieces."
+],
 "seen": [
+"1a6753e55d74",
 "1c91e16f11a2",
+"2e6e9624a4f5",
 "3d42d5a620e8",
 "4445fce65f35",
 "4459aaf2acd5",
 "4b31a2d520e3",
 "6b260e6ee073",
 "beb7ca783933",
-"c88168637925"
+"c88168637925",
+"f36443792238"
 ],
 "wrong": []
 },
@@ -116813,6 +117381,7 @@
 "5c97a87651a3",
 "68cafc89c7d2",
 "a8cb1d5de4b1",
+"add7ecbbced5",
 "ceecf800067d",
 "d1ed597c9f82",
 "feccaf8ea4a0"
@@ -116821,12 +117390,17 @@
 },
 "6si_sctYAS0#153": {
 "by": "hand",
-"same": [],
+"same": [
+"After \u2026c5 c3: they aim to take your pawn chain apart with their own pawns. \u2026f6 hits your pawn on e5.",
+"\u2026c5 hits your pawn on d4: a pawn break against the chain."
+],
 "seen": [
 "04546b3b72d6",
 "30318221f2d6",
 "40174ff54741",
+"5d5a104760c0",
 "7eea34da06e5",
+"abe597dc7f39",
 "e0c14dc9df24",
 "f39b6b033409"
 ],
@@ -116959,6 +117533,7 @@
 "abe9271d96b0",
 "c41fdfebfc38",
 "ca3e867cb91d",
+"d50269827f87",
 "e5002dc17ffb",
 "f5f786d54a9c",
 "f7a4ed1e6c85"
@@ -116967,14 +117542,19 @@
 },
 "6si_sctYAS0#19": {
 "by": "hand",
-"same": [],
+"same": [
+"c4 takes the pressure off your pawn on d4: no pawn hits the base of your d4\u2013e5 chain any more, so the chain is safe."
+],
 "seen": [
 "0aa2ea7871dd",
 "0d3f7742ff3a",
 "1d872549d38b",
+"8ceff500ecca",
 "a7ba861da707",
 "d4b0d583a15a",
-"d5d454040e12"
+"d5d454040e12",
+"de79f113f05a",
+"e5002dc17ffb"
 ],
 "wrong": []
 },
@@ -117180,6 +117760,7 @@
 "by": "hand",
 "same": [],
 "seen": [
+"2e2ce85ae132",
 "2f4f24a7381a",
 "353d64666772",
 "3b9bf0c30cf3",
@@ -117191,7 +117772,9 @@
 "aac8ed821dcb",
 "cd14e8357696",
 "cebdcf349e90",
+"d4b0d583a15a",
 "dcf68f1e9c58",
+"e5002dc17ffb",
 "e909682c5af8"
 ],
 "wrong": []
@@ -117218,6 +117801,7 @@
 "same": [],
 "seen": [
 "08dd1791a395",
+"2e2ce85ae132",
 "2f4f24a7381a",
 "353d64666772",
 "3b9bf0c30cf3",
@@ -117225,6 +117809,7 @@
 "45b7ace78440",
 "4671e83fada8",
 "603e6cab8c9a",
+"716fd2893600",
 "b0257dbc6104",
 "be8ab8a6b99a",
 "cd14e8357696",
@@ -117234,26 +117819,34 @@
 },
 "6si_sctYAS0#34": {
 "by": "hand",
-"same": [],
+"same": [
+"Their \u2026b5 frees their bishop on c8 to come out with \u2026Ba6 \u2014 a piece left at home cannot join the fight, and whoever has more pieces out wins the fights when the center opens."
+],
 "seen": [
 "0aa2ea7871dd",
 "176c904ad3cd",
+"555e7569bcc7",
 "5c294fec4c8a",
 "b0793193fbc9",
 "b529b0ed29ac",
-"c54ffe1683c3"
+"c54ffe1683c3",
+"d50269827f87"
 ],
 "wrong": []
 },
 "6si_sctYAS0#35": {
 "by": "hand",
-"same": [],
+"same": [
+"Their pawn on b5 is tied down now: you hit the pawn on c4 twice and it is guarded twice \u2014 the pawn is the guard that holds it. That is what pressure buys \u2014 a piece that cannot leave."
+],
 "seen": [
+"0aa2ea7871dd",
 "0b242af0186a",
 "176c904ad3cd",
 "32975d99c868",
 "39e3c1ed28e8",
 "4d54b02c301b",
+"555e7569bcc7",
 "b529b0ed29ac"
 ],
 "wrong": []
@@ -117377,6 +117970,8 @@
 "same": [],
 "seen": [
 "23efe14dea74",
+"44b61fbd2f0b",
+"7f56c105424d",
 "aa276e3ca528",
 "b3678eda1cfc",
 "e91daee94f22",
@@ -117387,9 +117982,12 @@
 },
 "6si_sctYAS0#43": {
 "by": "hand",
-"same": [],
+"same": [
+"After Bxc4 \u2026dxc4: your plan in the best line: c3 backs your pawn on d4 and takes b4 from their bishop, then after \u2026Qb3, Nfd2 hits their queen on b3."
+],
 "seen": [
 "4dc4e671030f",
+"9e1f62f86266",
 "a97e559c2a39",
 "d52030f225a9",
 "dd96ab184ccc",
@@ -117439,6 +118037,7 @@
 "321c3d61e19e",
 "483d8a825bb9",
 "48d9b609b817",
+"62d070520d43",
 "7b710af7bb39",
 "7dcfcf7f6aae",
 "82327cbdbbac",
@@ -117520,7 +118119,9 @@
 },
 "6si_sctYAS0#50": {
 "by": "hand",
-"same": [],
+"same": [
+"If Bd3, \u2026Nc6 hits your units on e5 and d4 at once. Nf3 guards both."
+],
 "seen": [
 "01b84e2f3857",
 "0d93503c75ed",
@@ -117528,6 +118129,7 @@
 "4ac77080ceb9",
 "53d96cb36fa2",
 "87d3b3ec3334",
+"9cbb9b83861c",
 "a245bf343fae",
 "fc81ffaead12"
 ],
@@ -117557,6 +118159,7 @@
 "53d96cb36fa2",
 "5c72496f7ffb",
 "67fb021838fe",
+"81a3e9c61da5",
 "92af42cf61b8",
 "a9bc135bfb3b",
 "b27ac3860bb7",
@@ -117703,8 +118306,10 @@
 "by": "hand",
 "same": [],
 "seen": [
+"0185ccc9e0bc",
 "16efe9675745",
 "7c4229e1b7a8",
+"83941b609c5c",
 "90dc57c6f08c",
 "95a491ae79fd",
 "a06604b5f660",
@@ -117895,6 +118500,9 @@
 "588f5b131e52",
 "6553d6831d91",
 "70baad7e1429",
+"7702e421fd30",
+"b33532a88ef1",
+"c27f8e6c1c8b",
 "c736d09a6c8a",
 "e3bedd604425"
 ],
@@ -117995,7 +118603,8 @@
 "6479e7d99819",
 "6486f9ff51c6",
 "7c398cb190f1",
-"c8088c828aa4"
+"c8088c828aa4",
+"d5b4e1dd9e5b"
 ],
 "wrong": []
 },
@@ -118021,9 +118630,12 @@
 "seen": [
 "025272245555",
 "1f1465aff5c0",
+"4d15381e68fc",
+"684b9374d270",
 "89440a186a2a",
 "896a433d8a52",
 "9111d3234ffd",
+"92c44dbdd9eb",
 "9b4a4667c928",
 "a23c3856cf93",
 "b5d3ad29d6b2",
@@ -118081,6 +118693,7 @@
 "by": "hand",
 "same": [],
 "seen": [
+"09b15045faaa",
 "18a9a62c065a",
 "32d981a85c7b",
 "3b2939177887",
@@ -118147,14 +118760,19 @@
 },
 "6si_sctYAS0#86": {
 "by": "hand",
-"same": [],
+"same": [
+"You played c3 \u2014 it adds a second guard to your knight on d4, which their knight on c6 attacks."
+],
 "seen": [
 "0edc0f8160e0",
 "12d91c0a8dd8",
+"29569761f318",
 "34d67656a299",
 "35d62d6347a0",
 "55e454f0e121",
+"8efe1174f749",
 "b4a0f011451d",
+"c868287cb1ec",
 "d38aeb9402c3",
 "e00fc7913f39",
 "ee830f47f8cd"
@@ -118205,7 +118823,7 @@
 "wrong": []
 },
 "6si_sctYAS0#9": {
-"by": "model",
+"by": "model+hand",
 "same": [],
 "seen": [
 "00ddfa980ead",
@@ -118328,6 +118946,7 @@
 "841f99ef755d",
 "84377f9c2e75",
 "846e6509e30c",
+"846fce55f851",
 "84d56eb4eb3d",
 "84eac75780e6",
 "85043f3d9fcf",
@@ -118378,6 +118997,7 @@
 "c09001d8c087",
 "c0d178df0d4a",
 "c43c88a8f738",
+"c4f5afde7a3d",
 "c60b08eb96c3",
 "c82202044701",
 "c88168637925",
@@ -118439,6 +119059,7 @@
 "569332c42ee3",
 "6400b93fa199",
 "67e8af49cace",
+"6fa9ee1695d4",
 "751279608bfc",
 "7ac24aa4af34",
 "81820124b834",
@@ -118450,9 +119071,14 @@
 },
 "6si_sctYAS0#91": {
 "by": "hand",
-"same": [],
+"same": [
+"After Nc3 \u2026Nf6: your plan in the best line: e5 hits their knight on f6 and takes d6 from their bishop, Be3 develops, then f4 backs your pawn on e5.",
+"You chose the Advance Variation: e5 takes d6 and f6 away from their queen on d8, their bishop on f8 and their knight on g8."
+],
 "seen": [
 "10742327ab91",
+"128bbb906000",
+"266f84c53c8f",
 "53bbbdf3f4c6",
 "5863a738e9bf",
 "6400b93fa199",
@@ -118583,6 +119209,7 @@
 "6bc1934c3557",
 "75866598d3f7",
 "88f8b2e660b9",
+"9f9e2349eda8",
 "a454463bb7d4",
 "ab30a2930ee0",
 "ae815dff73bf",
@@ -118661,7 +119288,9 @@
 "by": "hand",
 "same": [],
 "seen": [
+"53f575090109",
 "57f504497d28",
+"8540cda4f28b",
 "8d39a306a6a8",
 "8f2bffcd6f69",
 "99b696a17835",
@@ -118673,9 +119302,11 @@
 "by": "hand",
 "same": [],
 "seen": [
+"057e5ba29387",
 "51d1db64a1e2",
 "8d39a306a6a8",
 "8f2bffcd6f69",
+"9416030292e6",
 "e481a607dcf3",
 "eb7f85e8f6e2"
 ],
@@ -118695,8 +119326,14 @@
 },
 "KNwKz9Ssi8c#105": {
 "by": "hand",
-"same": [],
+"same": [
+"After Bh6 \u2026Qg6: their development plan: \u2026Be6 first, then \u2026Nc6.",
+"After Bh6 \u2026Qg6: their plan in the best line: \u2026Be6 develops and offers the trade of bishops on c4, \u2026Rxd4 takes your knight on d4, then after Rxe5+, \u2026Nc6 develops and hits your rook on e5."
+],
 "seen": [
+"082bcd7b4300",
+"10d59dcbf5a5",
+"1dc782e3356f",
 "46ae4be30dd9",
 "5464f53e1fb5",
 "6dfefd48e5e0",
@@ -118707,24 +119344,34 @@
 },
 "KNwKz9Ssi8c#106": {
 "by": "hand",
-"same": [],
+"same": [
+"Bg5 threatens Rxe4, and winning the queen on e4 is not just material: the engine's line after it leaves you over seven pawns up.",
+"You played Bg5 \u2014 it goes after their knight on f6, the only guard of their queen on e4."
+],
 "seen": [
 "1375d779103f",
+"2ca368245b1c",
 "53f575090109",
 "8540cda4f28b",
 "93a5517d0ac1",
-"b919b6cef531"
+"b919b6cef531",
+"cd6c18b957d3"
 ],
 "wrong": []
 },
 "KNwKz9Ssi8c#107": {
 "by": "hand",
-"same": [],
+"same": [
+"You go f4, which fights for e5 from the side.",
+"You went for f4, which fights for e5 from the side."
+],
 "seen": [
 "5296ed4ba338",
 "5ae85a44fdd4",
 "785b9ae3f398",
 "8540cda4f28b",
+"c00f389aeafb",
+"cabb2bc1c56e",
 "d40c4e8395c1"
 ],
 "wrong": []
@@ -118747,7 +119394,10 @@
 "seen": [
 "20834897c7fa",
 "2f2b8d6fb75b",
+"795c5c328e69",
 "89c7ebbcac91",
+"8b1e4bca54e6",
+"bf80daf8de97",
 "c77c5dd82bba",
 "fa46f496943d"
 ],
@@ -118770,6 +119420,7 @@
 "same": [],
 "seen": [
 "5552898239f2",
+"766cfc69c334",
 "824feb5546ae",
 "99539ca9511c",
 "a973a63662bc",
@@ -118783,6 +119434,7 @@
 "seen": [
 "015953a0c06d",
 "5552898239f2",
+"766cfc69c334",
 "824feb5546ae",
 "84f3b6b19d5b",
 "ef5cbd56ec9c"
@@ -118904,10 +119556,12 @@
 "by": "hand",
 "same": [],
 "seen": [
+"14248fd45c57",
 "16f7b7bc2fd2",
 "241afdc56c0d",
 "67bc89a967d7",
 "6e602eae8ce9",
+"91ce1c244202",
 "ed64bf691437"
 ],
 "wrong": []
@@ -118920,18 +119574,25 @@
 "340731f121f0",
 "442bdfda6e6d",
 "795c5c328e69",
+"91e463f9ec94",
 "a3fd00cc7527"
 ],
 "wrong": []
 },
 "KNwKz9Ssi8c#123": {
 "by": "hand",
-"same": [],
+"same": [
+"You played c3: it prepares d4 \u2014 when the d-pawn goes forward, it will be supported.",
+"Your c3 prepares d4 \u2014 when the d-pawn goes forward, it will be supported."
+],
 "seen": [
 "05d57b67044f",
 "31caf199cf7b",
 "8b79d19f1c3b",
+"8f7ba1d22afb",
 "b1d8640ec258",
+"b6968566918e",
+"c41c915476ba",
 "fdae298b40a9"
 ],
 "wrong": []
@@ -118943,6 +119604,7 @@
 "015953a0c06d",
 "bed58d020517",
 "e40f5d7777cd",
+"ef0cd2bbb88a",
 "ef5cbd56ec9c",
 "f4d1a4753390"
 ],
@@ -118953,6 +119615,7 @@
 "same": [],
 "seen": [
 "26f5b38e2471",
+"340731f121f0",
 "4ed8de46d999",
 "8b1e4bca54e6",
 "c07136bb61ba",
@@ -118962,13 +119625,19 @@
 },
 "KNwKz9Ssi8c#126": {
 "by": "hand",
-"same": [],
+"same": [
+"After g3 \u2026d5 d4 \u2026cxd4 cxd4, the pawn has left c3, so your knight on b1 can use that square.",
+"After \u2026e6 e4 \u2026d5 e5 \u2026d4 cxd4, the pawn has left c3, so your knight on b1 can use that square."
+],
 "seen": [
 "05faf5c53ff1",
 "23a49524395d",
+"241afdc56c0d",
 "2c6acd4e26bc",
 "4ed8de46d999",
-"62f933dcab70"
+"62f933dcab70",
+"91e463f9ec94",
+"c39295502179"
 ],
 "wrong": []
 },
@@ -118977,8 +119646,10 @@
 "same": [],
 "seen": [
 "1cbbe5361893",
+"442bdfda6e6d",
 "4ed8de46d999",
 "8b1e4bca54e6",
+"a3fd00cc7527",
 "cfd6bd6e6175",
 "f2f1524ee669"
 ],
@@ -119032,6 +119703,7 @@
 "seen": [
 "3eb56291edb0",
 "474880973b3e",
+"9b9aa6d64372",
 "af7eac337466",
 "cb4cdc8f91d4",
 "e5e43f4d7583"
@@ -119092,10 +119764,15 @@
 },
 "KNwKz9Ssi8c#135": {
 "by": "hand",
-"same": [],
+"same": [
+"You play Be3 \u2014 it is one of the main moves here, beside Na3.",
+"You played Be3 \u2014 it is one of the main moves here, beside Na3."
+],
 "seen": [
 "01e535e81280",
 "0f8d008021b3",
+"2a66454a3f20",
+"9e06a2883f75",
 "c6eba2dc65a8",
 "df0c9ba7615b",
 "e9c4be4837e1"
@@ -119118,13 +119795,19 @@
 },
 "KNwKz9Ssi8c#137": {
 "by": "hand",
-"same": [],
+"same": [
+"A good plan: Na3 and then Nb5, the route for your knight.",
+"After \u2026Nf6 Nf3 \u2026e6 Bd3 \u2026Be7 Na3 \u2026cxd4 Nb5, the knight is on b5, where it hits their pawn on d4 and eyes c7 and d6, holes no pawn can cover."
+],
 "seen": [
 "0beddf95a31f",
 "435d545f0bf9",
 "524c5e69cd56",
+"62f933dcab70",
 "bbf3648b1111",
-"f15856a7bd9c"
+"c8a1769441c8",
+"f15856a7bd9c",
+"fccf7e431496"
 ],
 "wrong": []
 },
@@ -119205,9 +119888,12 @@
 "seen": [
 "1fd3d90d7d18",
 "2804159ba14b",
+"3cb850038cb4",
 "610e7115faca",
+"6dfc056776b4",
 "72116b861e20",
-"7b2f9bbf857d"
+"7b2f9bbf857d",
+"99e99fad4c04"
 ],
 "wrong": []
 },
@@ -119216,10 +119902,13 @@
 "same": [],
 "seen": [
 "2ae45e9e6e64",
+"340debee9c5e",
 "3e55a696ec62",
 "7b7bef538e88",
 "84f39b53d914",
-"929119499527"
+"8effc019ad14",
+"929119499527",
+"d7853803da7f"
 ],
 "wrong": []
 },
@@ -119284,6 +119973,7 @@
 "same": [],
 "seen": [
 "48fd8f2a73e1",
+"82e30803ee05",
 "857435e26dd1",
 "86e3a619152f",
 "9f3f491edc5b",
@@ -119363,11 +120053,14 @@
 "by": "hand",
 "same": [],
 "seen": [
+"1a7c4a404f2a",
 "384504c0ea6a",
 "77c01e4692db",
+"848d46b2133f",
 "a502433327fc",
 "b0133b13082e",
-"cc6766232c06"
+"cc6766232c06",
+"e3ea44a91188"
 ],
 "wrong": []
 },
@@ -119444,11 +120137,14 @@
 "by": "hand",
 "same": [],
 "seen": [
+"33afd514550f",
 "50c547276521",
+"6275efe0e765",
 "642a601a0a77",
 "83d61e183dc0",
 "b01382e257b6",
-"f049ba53a015"
+"f049ba53a015",
+"fc295b9df934"
 ],
 "wrong": []
 },
@@ -119487,6 +120183,7 @@
 "seen": [
 "018bf8c2c218",
 "0954f880a17b",
+"4f871d12f0a2",
 "76bbbefa97e9",
 "900d3942051e",
 "e2b1f9f21785"
@@ -119528,7 +120225,8 @@
 "564584da0995",
 "71cd7dc1a221",
 "79de88eff954",
-"a859647b8d07"
+"a859647b8d07",
+"af311f4e27e3"
 ],
 "wrong": []
 },
@@ -119620,11 +120318,14 @@
 },
 "KNwKz9Ssi8c#173": {
 "by": "hand",
-"same": [],
+"same": [
+"Your bishop on e3 is pinned to your king on e1 by the queen on e4: it cannot move without losing the king, and the pawn on d4 hits it."
+],
 "seen": [
 "663c077979f2",
 "75a33db91af2",
 "802d9daaf939",
+"8ced40a4cb52",
 "a2f517bab764",
 "a9c9505e3d65"
 ],
@@ -119632,11 +120333,16 @@
 },
 "KNwKz9Ssi8c#174": {
 "by": "hand",
-"same": [],
+"same": [
+"After \u2026Kd7 O-O: your plan in the best line: Re1 puts a rook on the half-open e-file and faces their queen on e4 down the file, ready for when it opens, Ng5 hits their queen on e4, then Nxd6 takes their bishop on d6."
+],
 "seen": [
 "06a1fc31089b",
 "13de04b4e198",
+"5ecfed7d4a32",
 "a2f517bab764",
+"a65ecc08114b",
+"a6a1d065dc2e",
 "d00fbb760ac2",
 "e75de77c4fd8"
 ],
@@ -119644,9 +120350,14 @@
 },
 "KNwKz9Ssi8c#175": {
 "by": "hand",
-"same": [],
+"same": [
+"A good plan for you: O-O puts your king in safety, Nxd4 takes their pawn on d4, then Re1 puts a rook on the half-open e-file and faces their queen on e4 down the file, ready for when it opens.",
+"After O-O \u2026Ke7 Nxd4 \u2026Rd8: Improve your pieces, one by one: Re1 puts a rook on the half-open e-file and faces their queen on e4 down the file, ready for when it opens."
+],
 "seen": [
 "002b4cb47331",
+"12ac5826eaff",
+"27a2ea3021ae",
 "3b1ad48d6241",
 "8801d7f49c35",
 "a357603e6392",
@@ -119698,7 +120409,8 @@
 "1375d779103f",
 "40c398c62361",
 "53f575090109",
-"7216f31a1089"
+"7216f31a1089",
+"7b2d010906bb"
 ],
 "wrong": []
 },
@@ -119720,6 +120432,7 @@
 "seen": [
 "3029749ac6a6",
 "3a62520abc15",
+"913423e8fdcc",
 "bdca47dcd414",
 "da4f76b882bc",
 "f5ea7ae68ae4"
@@ -119757,10 +120470,13 @@
 "same": [],
 "seen": [
 "458bb5d6eeb5",
+"4e7a18d465e0",
 "7549946fd4a2",
 "82a8cd8c43fb",
+"8ef9460de921",
 "946a3a8c3518",
-"a571e67119c2"
+"a571e67119c2",
+"f6f1ad233f5a"
 ],
 "wrong": []
 },
@@ -119819,11 +120535,14 @@
 },
 "KNwKz9Ssi8c#191": {
 "by": "hand",
-"same": [],
+"same": [
+"\u2026e5 hits your knight on d4, pinned to your queen on d1: it cannot move without losing the queen."
+],
 "seen": [
 "082bcd7b4300",
 "10d59dcbf5a5",
 "301cebfa6238",
+"4a6dca0a66f4",
 "7defda0fafaf",
 "7ee40b82297a"
 ],
@@ -119925,6 +120644,7 @@
 "by": "hand",
 "same": [],
 "seen": [
+"442bdfda6e6d",
 "4ed8de46d999",
 "795c5c328e69",
 "8b3b886356b1",
@@ -120019,11 +120739,14 @@
 "by": "hand",
 "same": [],
 "seen": [
+"0f8d008021b3",
 "3aeedb899123",
 "60f7a3a414df",
+"76dc43508a96",
 "9f32b62dc821",
 "aa4bf98e7477",
-"c9b06175e0d4"
+"c9b06175e0d4",
+"deaf0e3dd46b"
 ],
 "wrong": []
 },
@@ -120044,6 +120767,8 @@
 "same": [],
 "seen": [
 "01cd344518f5",
+"1bf781f55695",
+"46270940d163",
 "a859647b8d07",
 "d70e3c8fe603",
 "d9922cf49349",
@@ -120069,7 +120794,10 @@
 "by": "hand",
 "same": [],
 "seen": [
+"181ca744f1df",
 "22d44a1bdfd2",
+"3ee719f2ba3c",
+"5a33f2c08600",
 "6c54bc5dd330",
 "8cd4433a72ca",
 "b6ab242304bd",
@@ -120099,6 +120827,7 @@
 "1375d779103f",
 "3ef0db944953",
 "53f575090109",
+"7b2d010906bb",
 "8540cda4f28b"
 ],
 "wrong": []
@@ -120121,8 +120850,10 @@
 "by": "hand",
 "same": [],
 "seen": [
+"04b5f5150049",
 "04b7cc679e88",
 "15a50d5607ba",
+"766cfc69c334",
 "854a514b47c9",
 "9b9aa6d64372",
 "ea516f7a2495"
@@ -120211,6 +120942,7 @@
 "same": [],
 "seen": [
 "24199bb81f73",
+"3d7f388802c2",
 "7b3cde9ed4c1",
 "7d4e6fdefe58",
 "86e1d7cfad8b",
@@ -120397,6 +121129,7 @@
 "19f064c952cb",
 "36b416ba88c9",
 "44fc6b2f2ed5",
+"6c54b6a86d43",
 "c633c8c81463"
 ],
 "wrong": []
@@ -120463,12 +121196,18 @@
 },
 "KNwKz9Ssi8c#42": {
 "by": "hand",
-"same": [],
+"same": [
+"After \u2026cxd4 Nb5: After \u2026Na6, Nbxd4 wins the pawn back.",
+"If \u2026cxd4 Nb5 \u2026Na6 Nbxd4 \u2026Bc5 Bb5+ \u2026Bd7 Qe2 \u2026Bxb5 Qxb5+, you win back their bishop on b5. The engine still rates \u2026cxd4 fine: they get enough for it."
+],
 "seen": [
+"1a7c4a404f2a",
 "4efc42fd2fee",
 "7fc1c417ff6c",
 "8eda9a154abd",
+"aa5e2f6e2dd1",
 "cdaf7e38114f",
+"d223798734dc",
 "fe43acbaae63"
 ],
 "wrong": []
@@ -120525,13 +121264,19 @@
 },
 "KNwKz9Ssi8c#47": {
 "by": "hand",
-"same": [],
+"same": [
+"After \u2026Rfd8, Bc4 hits their queen on d5, and you gain a tempo. The engine prefers \u2026Bxb5.",
+"\u2026Nc5 runs into Bc4, which hits their queen on d5, so you gain a tempo. The engine prefers \u2026Bxb5."
+],
 "seen": [
 "042e0a0067de",
 "2fcb5365ed92",
 "4490707ff43f",
+"69680c17a021",
+"ba28deb77527",
 "d05b7f1df8b4",
-"e6d68d1d30a2"
+"e6d68d1d30a2",
+"f752f278add1"
 ],
 "wrong": []
 },
@@ -120551,11 +121296,14 @@
 "by": "hand",
 "same": [],
 "seen": [
+"23eff8a21231",
 "2ae912fdff1a",
 "54d3e472182f",
 "684ea1a05692",
+"7b7bef538e88",
 "886c92f5c1e9",
-"df45b1a1e21a"
+"df45b1a1e21a",
+"e85b5fbf84dc"
 ],
 "wrong": []
 },
@@ -120592,10 +121340,13 @@
 "same": [],
 "seen": [
 "0954f880a17b",
+"4b227daf1661",
 "57d1baa5a192",
+"5c1602a2cb20",
 "9040e1e2409e",
 "b08dc5417623",
-"be4e3c1de6c5"
+"be4e3c1de6c5",
+"f77b386ce074"
 ],
 "wrong": []
 },
@@ -120631,10 +121382,12 @@
 "same": [],
 "seen": [
 "0026483a3744",
+"652d55071d7a",
 "7840e4cb4d89",
 "a3dd146b92c6",
 "a6cf83009680",
-"d48b52cf0e47"
+"d48b52cf0e47",
+"f4d93f0860a4"
 ],
 "wrong": []
 },
@@ -120642,11 +121395,13 @@
 "by": "hand",
 "same": [],
 "seen": [
+"15a009551e93",
 "26b72e4cea14",
 "939a2fd7d1be",
 "bd092666635c",
 "d8ab404d5ab8",
-"e1f6fb4a5983"
+"e1f6fb4a5983",
+"ecdf28646941"
 ],
 "wrong": []
 },
@@ -120666,9 +121421,12 @@
 "by": "hand",
 "same": [],
 "seen": [
+"41f95d978a5a",
+"6163231f7b49",
 "7a7ec4b5aa19",
 "98bc511acec4",
 "b943021557c9",
+"c3732347224d",
 "e8ccfcbef73e",
 "efbe326f2b79"
 ],
@@ -120678,6 +121436,8 @@
 "by": "hand",
 "same": [],
 "seen": [
+"05faf5c53ff1",
+"0fd1fedee402",
 "45f26344077e",
 "7750879fa3f5",
 "776e0758d770",
@@ -120694,7 +121454,8 @@
 "67bc89a967d7",
 "6b2ddcd5676d",
 "ed64bf691437",
-"f04a71116065"
+"f04a71116065",
+"f342d2ff5a96"
 ],
 "wrong": []
 },
@@ -120742,9 +121503,12 @@
 "same": [],
 "seen": [
 "2ae912fdff1a",
+"4d3846215fb9",
 "54d3e472182f",
 "684ea1a05692",
+"7b7bef538e88",
 "886c92f5c1e9",
+"d88849a3f816",
 "df45b1a1e21a"
 ],
 "wrong": []
@@ -120908,7 +121672,9 @@
 "seen": [
 "225ce954979b",
 "3d76354712dd",
+"3f8b211b36bf",
 "43e25c0f3b75",
+"d032db4cf108",
 "d26aa0c7ce1f",
 "fca56385e588"
 ],
@@ -120955,13 +121721,17 @@
 },
 "KNwKz9Ssi8c#78": {
 "by": "hand",
-"same": [],
+"same": [
+"\u2026Bd6 is a mistake: it costs about a pawn and a half."
+],
 "seen": [
 "24a6ae7dcea5",
 "46270940d163",
 "6f3ef2720bed",
 "76bbbefa97e9",
-"e2b1f9f21785"
+"92748934bed7",
+"e2b1f9f21785",
+"f77b386ce074"
 ],
 "wrong": []
 },
@@ -120969,9 +121739,11 @@
 "by": "hand",
 "same": [],
 "seen": [
+"059dbbd767b3",
 "2bcf5e42881c",
 "7766465aaa2e",
 "7b2d010906bb",
+"8ced40a4cb52",
 "b17cda6cf1fd",
 "d3681d20fa0c"
 ],
@@ -121035,7 +121807,9 @@
 "by": "hand",
 "same": [],
 "seen": [
+"50ec8c802727",
 "72d34cf57ba1",
+"913423e8fdcc",
 "96113c94c147",
 "9872648b9eb0",
 "f172d4b63c35",
@@ -121048,9 +121822,11 @@
 "same": [],
 "seen": [
 "1351e544a507",
+"38d62558a969",
 "3c7f643a3089",
 "68e3632abe59",
 "9872648b9eb0",
+"9bbe3a249120",
 "a1b54049836c"
 ],
 "wrong": []
@@ -121083,9 +121859,13 @@
 },
 "KNwKz9Ssi8c#87": {
 "by": "hand",
-"same": [],
+"same": [
+"After Nf5+ Qxf5, you lose a knight. Bd3 keeps it."
+],
 "seen": [
 "009fab69a826",
+"0edb86dce116",
+"564c8295b929",
 "96113c94c147",
 "b4151ec0f808",
 "e46319de9b7a",
@@ -121140,6 +121920,9 @@
 "same": [],
 "seen": [
 "3f135f94f643",
+"a2226a3b6944",
+"aa1fb3a33ac1",
+"c3aced5f6823",
 "cf5ebc24eb95",
 "d56c238c0bf5",
 "deda627d5694",
@@ -121149,13 +121932,18 @@
 },
 "KNwKz9Ssi8c#94": {
 "by": "hand",
-"same": [],
+"same": [
+"Bc5+ mates in 3: Bc5+ \u2026Rd6 Qxd6+ \u2026Kg8 Qf8#. \u2026Rd6 only blocks for one move.",
+"You go Bc5+, which checks the king, forcing a reply."
+],
 "seen": [
 "46a4581f1658",
 "901cbb5f221d",
 "94b8747df8b8",
 "c033a58a5cfe",
-"d6c12fed5284"
+"d6c12fed5284",
+"ef7d7b1e7823",
+"f9065c0efcff"
 ],
 "wrong": []
 },
@@ -121177,10 +121965,15 @@
 },
 "KNwKz9Ssi8c#96": {
 "by": "hand",
-"same": [],
+"same": [
+"\u2026Rxd1 makes two threats at once: Rxa1 and exf5. One move cannot meet both."
+],
 "seen": [
 "05b4979c60e6",
+"0ef0ff79f134",
 "145f8a8b1c6c",
+"1dad3b1a35de",
+"6aa698257dfa",
 "a61bcbc39b08",
 "cdd421837561",
 "e7a57940982d"
@@ -121191,11 +121984,13 @@
 "by": "hand",
 "same": [],
 "seen": [
+"07b49f31c6b2",
 "1a539ec8e9a0",
 "262b05df8175",
 "590e2b33cb2d",
 "8af2697943ef",
-"a04a50bc6965"
+"a04a50bc6965",
+"d96f257f10b5"
 ],
 "wrong": []
 },
@@ -121205,9 +122000,11 @@
 "seen": [
 "1f598081ef3b",
 "348216d6ae5e",
+"575429877d26",
 "90bb9b2da9ae",
 "d7032f7cfd6b",
-"e6f754f0d99d"
+"e6f754f0d99d",
+"e92e53b2bd23"
 ],
 "wrong": []
 },
@@ -121245,8 +122042,10 @@
 "13bc8890d058",
 "cb4c74b56703",
 "cbde86d2e262",
+"d1d59f041d97",
 "d7267ba207e6",
 "e341d8a1a288",
+"f3b736bcee30",
 "ff64edead610"
 ],
 "wrong": []
@@ -121257,13 +122056,16 @@
 "seen": [
 "1c2e5df05ca6",
 "2e06a1ad8e17",
+"4ac284df01c3",
 "7ba28c09325b",
+"805c2a6830e5",
 "83118ddf599a",
 "9b9e844df5ff",
 "a203897143b0",
 "b3ee3920296c",
 "d1b8ef769443",
-"ee83e28699fd"
+"ee83e28699fd",
+"f3756bfccdc1"
 ],
 "wrong": []
 },
@@ -121272,6 +122074,7 @@
 "same": [],
 "seen": [
 "2134436ba0de",
+"21cd175a83c1",
 "3474ac85920f",
 "396767898eed",
 "5d6208c2531f",
@@ -121330,7 +122133,8 @@
 "488e1784c5e9",
 "80ca985e7688",
 "dfdb87969f19",
-"ea1402f8d846"
+"ea1402f8d846",
+"fa7c62575f70"
 ],
 "wrong": []
 },
@@ -121375,32 +122179,45 @@
 "5778938d4e80",
 "5b06213900de",
 "946947a8524f",
+"bc8d0e90070d",
 "db9dadbd2856"
 ],
 "wrong": []
 },
 "Y-a6cV08zDM#107": {
 "by": "hand",
-"same": [],
+"same": [
+"A good plan for them: Qb3 heads for a4, Bxf7+ takes your pawn on f7, then after \u2026Na5, Qa4 hits your knight on a5.",
+"If Qb3 \u2026Na5 Bxf7+ \u2026Kf8 Qa4 \u2026Kxf7 Qxa5, they win back your pawn on f7."
+],
 "seen": [
 "15d08c26ef02",
 "21f6bd763ec4",
 "3e1856c7cdc0",
+"4d061b3d7562",
 "547644e23f3d",
+"59379ca5f817",
 "666e0381f614",
 "ad12840dd78e",
 "b07ee599632f",
 "de3faab05211",
-"eeb4e58099f1"
+"eeb4e58099f1",
+"f8a2f54226ff"
 ],
 "wrong": []
 },
 "Y-a6cV08zDM#108": {
 "by": "hand",
-"same": [],
+"same": [
+"After \u2026Bf6 Qb3 \u2026Qe7 O-O \u2026Na5, the knight is on a5, where it hits their bishop on c4 and their queen on b3.",
+"If \u2026Bf6 Qb3 \u2026Qe7 O-O, \u2026Na5 hits their units on c4 and b3 at once."
+],
 "seen": [
 "031bab667a85",
+"036d0254cc65",
 "30e2e1b877dd",
+"71b0db458b9c",
+"7e72598b32f1",
 "969858829633",
 "da6820a84d98",
 "de3faab05211",
@@ -121431,6 +122248,7 @@
 "seen": [
 "02cb2296e38e",
 "238eec2d6dd3",
+"4ac284df01c3",
 "70dc2747ebc3",
 "7b42c1518c6c",
 "cf98c38092a8",
@@ -121456,10 +122274,12 @@
 "by": "hand",
 "same": [],
 "seen": [
+"15d08c26ef02",
 "1c7ab5855cd5",
 "1c8b6ab830ee",
 "3e1856c7cdc0",
 "5420367375ea",
+"547644e23f3d",
 "c71c0ab873ef",
 "d069340ad729",
 "eaad0bc30fa2"
@@ -121474,11 +122294,14 @@
 "09ef92124d88",
 "0ebb2d3e9431",
 "16e73478a21c",
+"2632e19ac825",
 "31901e7c1e89",
 "445929144e0b",
 "5420367375ea",
+"8999e9707c69",
 "b106adfc115c",
-"cdcfd068dc03"
+"cdcfd068dc03",
+"e1a0ae78af9d"
 ],
 "wrong": []
 },
@@ -121569,6 +122392,7 @@
 "68fd817a23fc",
 "6a5878cca0ff",
 "7da4c0a72985",
+"b615a7ba052b",
 "c71c0ab873ef",
 "f8b84dfd80bf"
 ],
@@ -121662,6 +122486,8 @@
 "seen": [
 "1d4f700c3511",
 "47be02b79d75",
+"4ce6d6e220b8",
+"4d22165a5e37",
 "53025553703a",
 "570f14eb3135",
 "61a620176c30",
@@ -121672,7 +122498,8 @@
 "d535202326f4",
 "ea6bbf935290",
 "eb452e3b19b8",
-"fd3b5989c848"
+"fd3b5989c848",
+"fdd5d0c92379"
 ],
 "wrong": []
 },
@@ -121689,6 +122516,7 @@
 "9c5304cd1584",
 "c0e002a6e2d3",
 "c6af7dfb5009",
+"db8b7df7bd93",
 "eda2a5990274",
 "f4ad46db0e44"
 ],
@@ -121701,6 +122529,7 @@
 "0413af4adc8f",
 "102f672d131e",
 "4c5d4bcbbc1e",
+"566d098baac2",
 "6da484b20150",
 "7f1fed5f6938",
 "840a7ca47800",
@@ -121713,6 +122542,7 @@
 "same": [],
 "seen": [
 "17743cc0e94d",
+"26c56debcdf1",
 "506f33cb5708",
 "56e6a4871805",
 "7174d3097c2f",
@@ -121800,8 +122630,10 @@
 "8e0ea272f6c7",
 "8eb4995ea373",
 "932edab9d401",
+"ae2ae2a33503",
 "b8a4b72b4ea2",
 "cd26bfdeecd4",
+"d7d7b64f89db",
 "e1b5496a6d97",
 "f8571222d424",
 "f9ed34306f2f"
@@ -121838,9 +122670,12 @@
 "48de98087bad",
 "6bf4d5da2f8c",
 "78a223c6af19",
+"88ba8cdfe688",
 "8bd22683c080",
 "b7c28d4bdfea",
+"c04ead5f4df2",
 "e2a08ef43622",
+"e4e16c2ed74c",
 "ebbc25400a10",
 "f71184aa8545"
 ],
@@ -121996,6 +122831,8 @@
 "6719c428aa1e",
 "89f1e88ca442",
 "8a9c855c3aea",
+"c59acb8fd13e",
+"da0cc4df1d80",
 "e6f0f6272abe"
 ],
 "wrong": []
@@ -122051,8 +122888,10 @@
 "238879e015aa",
 "6ded4cb3c9d0",
 "771c9bc34d02",
+"900aa582e1a3",
 "a553c21e83f1",
 "ad2a3899aeb9",
+"c18ccc1b5503",
 "d2ae52629bc0",
 "d6fea45be8e2",
 "e4694ce252fa",
@@ -122067,13 +122906,15 @@
 "1629143b4771",
 "6cd40420888a",
 "72849c50de20",
+"c04ead5f4df2",
 "c4935a6d3e78",
 "d38a55b8a7e2",
 "d39d7054bc2f",
 "e19c36def92d",
 "e8b6a4668080",
 "f0475618b9fe",
-"f1b5e5813a7c"
+"f1b5e5813a7c",
+"f6de20caf722"
 ],
 "wrong": []
 },
@@ -122101,6 +122942,7 @@
 "3474ac85920f",
 "3959c8e87afa",
 "396767898eed",
+"87b46ef5c0e3",
 "dfdb87969f19"
 ],
 "wrong": []
@@ -122156,7 +122998,10 @@
 "17db5cb83f8d",
 "8b72ec3fb23b",
 "8e30ab059c65",
+"ad2a730ad880",
 "af30e97b8f1e",
+"b33ddc463acc",
+"ce8cb884a39a",
 "dafc67d4487d"
 ],
 "wrong": []
@@ -122211,6 +123056,8 @@
 "1291fe627e3c",
 "1f9419cd4d4c",
 "2ead671d7213",
+"315a1f62b66e",
+"34ec3d6c96fe",
 "3b2006217669",
 "3f8fa0ef59db",
 "c8220ea0eb0e"
@@ -122253,6 +123100,7 @@
 "seen": [
 "37af305b2f1d",
 "3ccea8dff89d",
+"79d5da2b1e62",
 "915633af472b",
 "988325d431f5",
 "a3324539d8a5",
@@ -122284,6 +123132,7 @@
 "c6974dccebae",
 "c875fecaf4b1",
 "ca8ddd943a05",
+"d7267ba207e6",
 "f385fcb15c8e"
 ],
 "wrong": []
@@ -122308,6 +123157,7 @@
 "08874bf8621d",
 "0a695122e308",
 "27e9ffe2250a",
+"690bbdb8e907",
 "796b2a2924eb",
 "806fb115383b",
 "9f102bd2e5d6",
@@ -122391,8 +123241,11 @@
 },
 "Y-a6cV08zDM#168": {
 "by": "hand",
-"same": [],
+"same": [
+"Notice the bishop on e3 is NOT free \u2014 it's guarded by the pawn on f2, so Qxe3 just trades your queen for a bishop. That's why the line leaves it alone."
+],
 "seen": [
+"0de9dca180b4",
 "1629143b4771",
 "27abda21aeb1",
 "7a6684a342ba",
@@ -122451,6 +123304,8 @@
 "by": "hand",
 "same": [],
 "seen": [
+"21cd175a83c1",
+"597185a27a47",
 "6e3853eb9131",
 "9cbd977b2a4e",
 "a13579b3b0c5",
@@ -122511,22 +123366,31 @@
 "same": [],
 "seen": [
 "11d3cfeab148",
-"af5d27ccfe26"
+"518d1d86e599",
+"a137d75fc510",
+"af5d27ccfe26",
+"c006b673c3cb"
 ],
 "wrong": []
 },
 "Y-a6cV08zDM#18": {
 "by": "hand",
-"same": [],
+"same": [
+"A good plan for them: Qb3 heads for a4, Bxf7+ takes your pawn on f7, then after \u2026Na5, Qa4 hits your knight on a5.",
+"Their plan in the best line: Qb3 heads for a4, Bxf7+ takes your pawn on f7, then after \u2026Na5, Qa4 hits your knight on a5."
+],
 "seen": [
+"1997f2cb8816",
 "31332af4eb6c",
 "666e0381f614",
 "75c61b560119",
+"8b712dc04659",
 "a0e835f2fc0e",
 "a4fc19b00bb2",
 "e4751b46e736",
 "e94ddf13379e",
-"eef5c0b4d291"
+"eef5c0b4d291",
+"f8a2f54226ff"
 ],
 "wrong": []
 },
@@ -122594,10 +123458,15 @@
 },
 "Y-a6cV08zDM#20": {
 "by": "hand",
-"same": [],
+"same": [
+"After \u2026d3 Qb3 \u2026Na5, the knight is on a5, where it hits their bishop on c4 and their queen on b3."
+],
 "seen": [
 "031bab667a85",
 "2616acc55e41",
+"71b0db458b9c",
+"97395388f172",
+"a1b9ee111896",
 "a280ca045609",
 "a6b74057df09",
 "c73ee17f55cb",
@@ -122609,7 +123478,9 @@
 },
 "Y-a6cV08zDM#21": {
 "by": "hand",
-"same": [],
+"same": [
+"If \u2026Na5 Bd3 \u2026Nc6 Nxd4, they win back your pawn on d4. The engine still rates \u2026Na5 fine: you get enough for it."
+],
 "seen": [
 "031bab667a85",
 "2134436ba0de",
@@ -122620,7 +123491,10 @@
 "ad12840dd78e",
 "b07ee599632f",
 "bdb6cf810f72",
+"cafb84d0e5ac",
 "d70f35fe4d3d",
+"e04adba77fb8",
+"ed79188d991d",
 "fd1e1fb2846e"
 ],
 "wrong": []
@@ -122895,6 +123769,7 @@
 "16b59fd784cd",
 "47af6040c48f",
 "51e3e5c209c6",
+"6586ec12b275",
 "6fc915d02896",
 "91a594d0f7e0",
 "b45a8bb68a47",
@@ -123001,7 +123876,9 @@
 "by": "hand",
 "same": [],
 "seen": [
+"00276d9866cf",
 "4f19e92da163",
+"6ccdc1855960",
 "8c833239e5e3",
 "91adf8e2389d",
 "9f867dd712c9",
@@ -123015,7 +123892,9 @@
 "same": [],
 "seen": [
 "01570976725b",
+"0c247bb277fb",
 "1d4f700c3511",
+"508d9840fead",
 "53025553703a",
 "91f7a4e1b771",
 "9ea85682625f",
@@ -123035,6 +123914,7 @@
 "9909204fc842",
 "a05c48e90456",
 "a15bf247d852",
+"af5bbc4169a0",
 "b7b0ada77d7b",
 "dbe9590b854d",
 "fd05ca3d4a2b"
@@ -123062,10 +123942,12 @@
 "seen": [
 "4734de2cc73b",
 "4853067c9e14",
+"4c5d4bcbbc1e",
 "70016095d307",
 "912e42e4ef18",
 "9e25f0b9ef2d",
-"c0476ddfc0b6"
+"c0476ddfc0b6",
+"d90024f6e6be"
 ],
 "wrong": []
 },
@@ -123074,12 +123956,14 @@
 "same": [],
 "seen": [
 "4734de2cc73b",
+"4c5d4bcbbc1e",
 "5125a486a351",
 "5e1d324a08d4",
 "8e8fd4b6a48f",
 "912e42e4ef18",
 "9e25f0b9ef2d",
-"a51ce247c9ed"
+"a51ce247c9ed",
+"d90024f6e6be"
 ],
 "wrong": []
 },
@@ -123192,6 +124076,8 @@
 "c04ead5f4df2",
 "c325a7912a2a",
 "c35072830f28",
+"d8cfd4d8f752",
+"e3b4b987200f",
 "f46809bac4a7"
 ],
 "wrong": []
@@ -123226,6 +124112,7 @@
 "8bd22683c080",
 "926c43731851",
 "b7ad2078c8a2",
+"bbc61c4625e0",
 "e2a08ef43622",
 "f5b750b35f02"
 ],
@@ -123257,6 +124144,7 @@
 "8bd22683c080",
 "926c43731851",
 "ca0c6505dedb",
+"ea4f15a1c040",
 "f5b750b35f02"
 ],
 "wrong": []
@@ -123369,7 +124257,10 @@
 "same": [],
 "seen": [
 "0c17f72f97fb",
+"3c6aca130504",
+"4704857b68f5",
 "8c5c9e0ebd55",
+"932c1e7a00e5",
 "949e434cb0cb",
 "b04863a7582a",
 "b755311ba2e2",
@@ -123388,6 +124279,7 @@
 "49cafc4ade3d",
 "72f97e98879b",
 "7e1e81faa4f5",
+"932c1e7a00e5",
 "f49cafc17569",
 "fff118d63643"
 ],
@@ -123511,9 +124403,15 @@
 },
 "Y-a6cV08zDM#72": {
 "by": "hand",
-"same": [],
+"same": [
+"Notice the bishop on e3 is NOT free \u2014 it's guarded by the queen on d3, so Qxe3+ just trades your queen for a bishop. That's why the line leaves it alone.",
+"Your Qe5 looks aimed at their bishop on e3, but its real point is trading queens into an ending you win."
+],
 "seen": [
 "17098e6dd501",
+"27c3df688407",
+"286ea2c0cc04",
+"5a2b1e7b577b",
 "707ed69ee5db",
 "73dd2692d14f",
 "8606bd7f4840",
@@ -123586,7 +124484,9 @@
 "6b784c2e7822",
 "96b46e0c1c46",
 "98e8fc4f8cc5",
-"ac23d16c2ed1"
+"a553c21e83f1",
+"ac23d16c2ed1",
+"ad1f4c206828"
 ],
 "wrong": []
 },
@@ -123640,14 +124540,19 @@
 },
 "Y-a6cV08zDM#8": {
 "by": "hand",
-"same": [],
+"same": [
+"They play Ng5 \u2014 it bears down on f7, attacking your pawn there, which only your king guards."
+],
 "seen": [
 "238eec2d6dd3",
 "32a38a866f8d",
+"649561b2ff66",
 "805c2a6830e5",
 "8b712dc04659",
+"9a973450c4b7",
 "9df8c34c88e2",
 "bb6008b95228",
+"c4aa2aa12033",
 "e8b77642aa9f",
 "f8a2f54226ff"
 ],
@@ -123720,6 +124625,7 @@
 "same": [],
 "seen": [
 "04f12690a3a0",
+"4b11a5ba8a05",
 "5787148e59cd",
 "741bc4f32cab",
 "799e25f42ccd",
@@ -123735,8 +124641,13 @@
 },
 "Y-a6cV08zDM#85": {
 "by": "hand",
-"same": [],
+"same": [
+"After \u2026Bd8 g3: their plan in the best line: Kg2 brings their king toward the centre, c4 strikes at your pawn on d5, then b4 takes c5 from your bishop.",
+"Their plan in the best line: g3 takes h4 from your bishop, Kg2 brings their king toward the centre, then c4 strikes at your pawn on d5."
+],
 "seen": [
+"1a4f4d69cb42",
+"2cf70607291d",
 "4c2cab33b3c5",
 "55ebe2a6490c",
 "610a2e3c235b",
@@ -123748,14 +124659,18 @@
 },
 "Y-a6cV08zDM#86": {
 "by": "hand",
-"same": [],
+"same": [
+"Alongside that, aim to convert your extra material. Here's how: trade pieces, keep the pawns, and keep it simple \u2014 every trade makes the extra rook count for more."
+],
 "seen": [
 "178c39a79e60",
 "540576d8b486",
 "75219d5773fb",
 "b9f344768146",
+"c8a53857221d",
 "cb0d19c51805",
-"d87acb834fe6"
+"d87acb834fe6",
+"f60930226527"
 ],
 "wrong": []
 },
@@ -123794,9 +124709,15 @@
 },
 "Y-a6cV08zDM#89": {
 "by": "hand",
-"same": [],
+"same": [
+"From here it is forced. Every move is a check, the king has no safe square, and it ends in mate.",
+"There is a forced mate in 2 here. See the whole line in your head, every check and every reply, before you play the first move."
+],
 "seen": [
 "11d3cfeab148",
+"2d47e01cb1cc",
+"518d1d86e599",
+"5c1aff898a2d",
 "af5d27ccfe26"
 ],
 "wrong": []
@@ -123836,14 +124757,18 @@
 },
 "Y-a6cV08zDM#91": {
 "by": "hand",
-"same": [],
+"same": [
+"Theory continues \u2026Nf6, e5, \u2026d5."
+],
 "seen": [
 "03ba8ba68c08",
 "082c7df36cf2",
 "38d398f85db1",
 "43a01df05961",
+"551bcd16747a",
 "b4c1ba839527",
 "c19a5f842139",
+"f684bef88c62",
 "f8edf65bb912",
 "f973899eee44"
 ],
@@ -124052,6 +124977,7 @@
 "seen": [
 "1ae7d6810801",
 "36fa1a184484",
+"583e86d534cf",
 "96b195940b66",
 "9ba0deb50861",
 "bafbbfb4f449",
@@ -124083,6 +125009,7 @@
 "seen": [
 "04d5a8183164",
 "096052b90864",
+"1cca39e64b37",
 "6baeac967fd5",
 "77dfd38335f1",
 "c4b22e7edf88",
@@ -124102,8 +125029,10 @@
 "625ad8e31382",
 "779fa5b0cfa2",
 "c123f617635b",
+"c190e2197fa8",
 "c52a844884d1",
 "e9a335669aba",
+"f693405fe6c3",
 "fc96ed16ac13"
 ],
 "wrong": []
@@ -124137,7 +125066,8 @@
 "72c51a0ecc15",
 "9d51e342d6ca",
 "b471393fda44",
-"c4b22e7edf88"
+"c4b22e7edf88",
+"dfd42f0bcd1d"
 ],
 "wrong": []
 },
@@ -124152,6 +125082,7 @@
 "6435bd6a47eb",
 "6a173937167b",
 "a4c08dbc6b08",
+"a89bb0c8b073",
 "af901ac1a794",
 "c292277cdf45",
 "cbffdf431357"
@@ -124164,6 +125095,8 @@
 "seen": [
 "1ec0728fe046",
 "286277e25f0d",
+"29f84cf4bdd9",
+"36c0fc4b1c65",
 "65692946ceb8",
 "6b5a5172d48b",
 "6ff04ff606e0",
@@ -124172,6 +125105,7 @@
 "bf7a99bf7c91",
 "c35c47674ebc",
 "c86be8ba771c",
+"cbffdf431357",
 "fa21869f3080"
 ],
 "wrong": []
@@ -124185,6 +125119,7 @@
 "4862f6b1128c",
 "5b822daf3289",
 "6161296f07d7",
+"6c9c74538418",
 "916737301469",
 "95d86d061c89",
 "9981da681473",
@@ -124346,6 +125281,7 @@
 "same": [],
 "seen": [
 "092ae5d6337e",
+"2678a5acb5aa",
 "59453f01036f",
 "a37304ef6dc1",
 "d213c961ce6a",
@@ -124472,7 +125408,9 @@
 "same": [],
 "seen": [
 "0dcb57ad3ca2",
+"2adadf3ee35e",
 "7e3ae5fcc6d1",
+"924b03f24f31",
 "93be1fc36bb3",
 "adafed095f1c",
 "b1105a18496e",
@@ -124501,6 +125439,7 @@
 "same": [],
 "seen": [
 "04398c2ed4ba",
+"16f722026ffd",
 "6554d39d1263",
 "683b898663fb",
 "69e3af261ee7",
@@ -124517,6 +125456,7 @@
 "same": [],
 "seen": [
 "11b62b8713ef",
+"184b9994dcc8",
 "550d2bdd9758",
 "5ce7f1dd819a",
 "7724116bca0e",
@@ -124548,6 +125488,7 @@
 "by": "hand",
 "same": [],
 "seen": [
+"038d1a17ad3d",
 "11b62b8713ef",
 "1e4475c395de",
 "550d2bdd9758",
@@ -124580,25 +125521,32 @@
 "by": "hand",
 "same": [],
 "seen": [
+"0b526ea2161e",
 "32a38a866f8d",
 "53e556ebe600",
 "a2c3e4f418ca",
+"c23ae1a7b274",
 "e6204097413e",
 "e8b77642aa9f",
-"ee3175a0833f"
+"ee3175a0833f",
+"f6dd4823018e"
 ],
 "wrong": []
 },
 "lLkqjBOGgek#133": {
 "by": "hand",
-"same": [],
+"same": [
+"You play Be7 \u2014 it unpins your knight on f6, freeing it to join the game."
+],
 "seen": [
 "0ccf922b647f",
 "23563e9b8bc0",
 "58e93d98ea04",
+"66f731ba373d",
 "a620786523a8",
 "af09d111b140",
-"e9f755e9ee38"
+"e9f755e9ee38",
+"f03df54a6b8f"
 ],
 "wrong": []
 },
@@ -124643,6 +125591,7 @@
 "1d444818eaef",
 "33358638d21c",
 "4862f6b1128c",
+"61e6495b98e8",
 "78c802a50e61",
 "b18da74d0ea8",
 "c505e3f918fe",
@@ -124715,6 +125664,7 @@
 "seen": [
 "0e0458d00078",
 "12a2b3b2963b",
+"35ce21baa4a1",
 "38c92114496b",
 "3a8862833565",
 "7a271a645582",
@@ -124775,9 +125725,12 @@
 "by": "hand",
 "same": [],
 "seen": [
+"2e0b51377145",
 "5097b163402f",
 "9149270cfed1",
 "bc039b4fe7fd",
+"e631e0d1e677",
+"ead166b86ad2",
 "ecb881ed644e",
 "eeb1ff72e4d2",
 "fdaedf110d22"
@@ -124845,6 +125798,7 @@
 "5c29e4135fb9",
 "8a72f34142c1",
 "92ed131f0434",
+"9709b97a6dc5",
 "beac7d2d8020",
 "c3da46dd3742",
 "e9dbe8e8a485",
@@ -124925,8 +125879,10 @@
 "a3b642b12a0c",
 "b224c990dc3a",
 "d1e12eb4f88c",
+"e48db8919af2",
 "e69838af08f0",
 "e84adb8ab071",
+"fbefb9b03532",
 "fe95853ccb20"
 ],
 "wrong": []
@@ -124949,13 +125905,18 @@
 },
 "lLkqjBOGgek#153": {
 "by": "hand",
-"same": [],
+"same": [
+"Your weak spot they can reach is the pawn on c6.",
+"b6 leaves your pawn on c6 with no pawn to guard it, a lasting weakness."
+],
 "seen": [
 "3dff34beb279",
 "44b2482937a7",
 "4988fc828d61",
 "4ee789a496d5",
 "658a14df8add",
+"921bf1248e75",
+"c8209c27f831",
 "e381bf4d3914",
 "e60546674598",
 "e8f8875aafb9"
@@ -124971,7 +125932,9 @@
 "3dff34beb279",
 "4988fc828d61",
 "4ee789a496d5",
+"b7f7874081ee",
 "cbe430f0efdf",
+"e0d7555f4c0f",
 "e60546674598",
 "e8f8875aafb9",
 "eb1dd997825a"
@@ -124982,6 +125945,8 @@
 "by": "hand",
 "same": [],
 "seen": [
+"0787d96bd913",
+"0d27c22d096a",
 "12bcae071f33",
 "5a7f6cdc53b2",
 "6aff4641f8a5",
@@ -124997,21 +125962,28 @@
 },
 "lLkqjBOGgek#156": {
 "by": "hand",
-"same": [],
+"same": [
+"Nh4 leaves their knight loose on h4: nothing guards it there, and \u2026g5 hits it."
+],
 "seen": [
 "1fc2d3ec439f",
 "5c5abd3d4c73",
 "8bd6ccf630e7",
+"8cd8d173e63e",
 "8ef0af81b048",
+"9cd07949a9b8",
 "d70a3d71b937",
 "d824043179c3",
-"e0e357e1f440"
+"e0e357e1f440",
+"f21195078dbc"
 ],
 "wrong": []
 },
 "lLkqjBOGgek#157": {
 "by": "hand",
-"same": [],
+"same": [
+"After \u2026c6 h3: This is the minority attack: their two queenside pawns go at your three. b4 and b5 push at your pawn on c6 to leave you a weak pawn, and Rb1 puts a rook behind the b-pawn."
+],
 "seen": [
 "170682755fc2",
 "22090ff836a7",
@@ -125019,9 +125991,11 @@
 "44b2482937a7",
 "57d9769323b8",
 "a1b9674b8815",
+"abcc0c31d528",
 "b27e70507481",
 "b61de4ecc76b",
-"cbb50f9a8f48"
+"cbb50f9a8f48",
+"efe681acc936"
 ],
 "wrong": []
 },
@@ -125045,10 +126019,13 @@
 "same": [],
 "seen": [
 "1971c8afbdb6",
+"54a1f0b1b08d",
 "5dcd84f58190",
+"6281d1ec771a",
 "6b675b715970",
 "9dcac976725e",
 "ac2e7e5ce03f",
+"c4f4c6600d65",
 "d01f75532630",
 "de07007c61c4",
 "dfd42f0bcd1d",
@@ -125065,8 +126042,11 @@
 "3985323f8f0c",
 "45399bf71566",
 "48dba83155e0",
+"4b170ca4ecac",
+"794d4ebf46a3",
 "8e0f8134176c",
 "9c87ae6f5f5a",
+"af0414ad2d9e",
 "e34937420ea6",
 "fcbb2f1615af"
 ],
@@ -125154,9 +126134,12 @@
 },
 "lLkqjBOGgek#165": {
 "by": "hand",
-"same": [],
+"same": [
+"Put yourself in their shoes after dxe4: only Nh2 keeps their score, and the next best, Nh4, gives up about a pawn. Patient play like this is not lame \u2014 it leaves them almost no good moves."
+],
 "seen": [
 "050483bc25a2",
+"33ff8bab9d1b",
 "5dcd84f58190",
 "6192dcfb7e71",
 "69dba76a6917",
@@ -125189,7 +126172,9 @@
 },
 "lLkqjBOGgek#167": {
 "by": "hand",
-"same": [],
+"same": [
+"After Re1 \u2026Rae8 Rc5 \u2026f4 exf4 \u2026Nxf4 Ng3 \u2026Nd3, the knight is on d3, where it hits their rook on c5 and their rook on e1. Moving it also frees your queen on d6."
+],
 "seen": [
 "30bf57081ace",
 "3382562dcf8b",
@@ -125198,7 +126183,8 @@
 "626674043f21",
 "7ddbff2b89cc",
 "83345f898242",
-"a1efa516e5e3"
+"a1efa516e5e3",
+"cc17b90a6edf"
 ],
 "wrong": []
 },
@@ -125207,6 +126193,7 @@
 "same": [],
 "seen": [
 "0c051150121e",
+"1707133bb530",
 "2ebc9bf13932",
 "3bdc5621b269",
 "5bbba5ae84ed",
@@ -125214,7 +126201,9 @@
 "6f96c1013ff6",
 "7380db4ec0dc",
 "8d3b15529d53",
+"b0d7088f09e0",
 "ccad59734818",
+"f693405fe6c3",
 "f9fd82abe2d9",
 "fc96ed16ac13"
 ],
@@ -125239,12 +126228,16 @@
 },
 "lLkqjBOGgek#17": {
 "by": "hand",
-"same": [],
+"same": [
+"A good plan for them: h3 takes g4 from your bishop, Bf4 develops, then after \u2026Bf5, g4 hits your bishop on f5, opens g2 for their bishop on f1 and takes h5 from your knight."
+],
 "seen": [
 "0eaa20c0a2d0",
 "12c521d99506",
 "2b03156d0d19",
+"556124c837c3",
 "602b02572e10",
+"79d291c80695",
 "93921e25df7a",
 "a0197a2962fd",
 "b6faa19a2840",
@@ -125262,6 +126255,7 @@
 "824feb5546ae",
 "93394879b69b",
 "93faa524b5de",
+"9add3241f275",
 "bf116dcd5517",
 "e1a0eee16478",
 "e4cf42815810",
@@ -125273,8 +126267,11 @@
 "by": "hand",
 "same": [],
 "seen": [
+"16f4e745e72d",
+"2d6779509575",
 "32a38a866f8d",
 "53e556ebe600",
+"758240ff183a",
 "e6204097413e",
 "e770ffd8f54c",
 "e8b77642aa9f",
@@ -125288,6 +126285,7 @@
 "seen": [
 "07db021067d5",
 "3985323f8f0c",
+"4cfa89e86f51",
 "9c87ae6f5f5a",
 "e7fa7c19b631",
 "ec3c3474896d",
@@ -125325,11 +126323,15 @@
 },
 "lLkqjBOGgek#175": {
 "by": "hand",
-"same": [],
+"same": [
+"They have several equal moves, and Nh4 is the one that asks you questions: it hits your loose bishop on f5. Expect it, and work out your answer."
+],
 "seen": [
+"1dc3c0822ea8",
 "448235428500",
 "531e17de1c39",
 "8cd8d173e63e",
+"b649523b7983",
 "bfa4e71da2e7",
 "fa7e13b7282c",
 "ffd77d5c2b8f"
@@ -125338,8 +126340,11 @@
 },
 "lLkqjBOGgek#176": {
 "by": "hand",
-"same": [],
+"same": [
+"Put yourself in their shoes after dxe4: only Nh2 keeps their score, and the next best, Nh4, gives up about a pawn. Patient play like this is not lame \u2014 it leaves them almost no good moves."
+],
 "seen": [
+"33ff8bab9d1b",
 "36ec9b79ecce",
 "4ac2dd77e170",
 "4cfa89e86f51",
@@ -125373,13 +126378,17 @@
 "5dcd84f58190",
 "ac2e7e5ce03f",
 "adc90d8435cd",
-"e83c23bd9248"
+"e83c23bd9248",
+"e9dbe8e8a485",
+"ff1f1691e0ee"
 ],
 "wrong": []
 },
 "lLkqjBOGgek#179": {
 "by": "hand",
-"same": [],
+"same": [
+"Nd5 plants your knight in the centre, where no pawn of theirs can ever chase it. Ask what each piece does \u2014 from d5 it eyes f4, e3, c3 and b4 \u2014 but a centralised piece is worth something even before it has a target."
+],
 "seen": [
 "071da70f5bce",
 "1a486e3fb123",
@@ -125387,7 +126396,10 @@
 "32f7ab3c1724",
 "34877cb07f4f",
 "3bdc5621b269",
-"4cfa89e86f51"
+"4cfa89e86f51",
+"4faad1a7c1bf",
+"581f1527f72d",
+"69dba76a6917"
 ],
 "wrong": []
 },
@@ -125400,8 +126412,10 @@
 "866eca88e961",
 "a1bb380156f7",
 "b252d67f2e0e",
+"cac6268768be",
 "da80afeaa27a",
-"df30b82d05a3"
+"df30b82d05a3",
+"ea0226640591"
 ],
 "wrong": []
 },
@@ -125409,9 +126423,11 @@
 "by": "hand",
 "same": [],
 "seen": [
+"52c332ecda60",
 "55a18c029c8c",
 "72dfc6fdd777",
 "9b647787b883",
+"b123ff60fd9a",
 "c0de87bd759d",
 "c71001f73d29",
 "ed474a0e162a"
@@ -125477,11 +126493,14 @@
 },
 "lLkqjBOGgek#185": {
 "by": "hand",
-"same": [],
+"same": [
+"This is your Queen's Gambit Declined, a positional and solid opening: its games are won slowly, by structure and piece placement, which makes it a sound base to learn before sharper openings."
+],
 "seen": [
 "6a12dc2a080c",
 "6ada0309971d",
 "84d3c7c0a617",
+"9add3241f275",
 "a9fdfffa0543",
 "b048db2a4d59",
 "e633c7a2f54b"
@@ -125556,12 +126575,17 @@
 },
 "lLkqjBOGgek#190": {
 "by": "hand",
-"same": [],
+"same": [
+"After \u2026c6 e3: This is the minority attack: their two queenside pawns go at your three. b4 and b5 push at your pawn on c6 to leave you a weak pawn, and Rb1 puts a rook behind the b-pawn.",
+"That makes it the Carlsbad structure. Your plan is to play in the centre and on the kingside, with a knight to e4 and sometimes \u2026f5. Theirs is to push b4 and b5, the minority attack, to leave a weak pawn on c6."
+],
 "seen": [
 "0cc61e96e933",
+"35ce21baa4a1",
 "44b2482937a7",
 "66f731ba373d",
 "9f1aa473b3cf",
+"abe195420d17",
 "e8b77642aa9f",
 "ee879f224cc9"
 ],
@@ -125569,13 +126593,17 @@
 },
 "lLkqjBOGgek#191": {
 "by": "hand",
-"same": [],
+"same": [
+"After \u2026c6 e3: This is the minority attack: their two queenside pawns go at your three. b4 and b5 push at your pawn on c6 to leave you a weak pawn, and Rb1 puts a rook behind the b-pawn."
+],
 "seen": [
+"35ce21baa4a1",
 "3fe43aadcd1a",
 "4175cacbd1eb",
 "44b2482937a7",
 "745162e10d98",
 "9f1aa473b3cf",
+"abe195420d17",
 "e1fc169656a8"
 ],
 "wrong": []
@@ -125601,6 +126629,8 @@
 "13581eb7e16d",
 "313b47e01803",
 "4550af968a6e",
+"98495810137e",
+"9f43ae5845d5",
 "9f9bf56ff776",
 "a9f3d4a72e9c",
 "daf35b7e57d9",
@@ -125614,6 +126644,8 @@
 "seen": [
 "1275aeb82362",
 "151556da13ea",
+"43ab5edbb699",
+"4cbaaee20088",
 "4d6017671638",
 "b56f3c14cb35",
 "b63ac6b79209",
@@ -125665,6 +126697,7 @@
 "by": "hand",
 "same": [],
 "seen": [
+"40bb5536790d",
 "475832428c76",
 "4faad1a7c1bf",
 "6bae8bfa5388",
@@ -125677,28 +126710,37 @@
 },
 "lLkqjBOGgek#2": {
 "by": "hand",
-"same": [],
+"same": [
+"After Nf3 \u2026Nf6, Bg5 pins your knight on f6 to your queen on d8."
+],
 "seen": [
+"0b526ea2161e",
+"1412f8a57576",
 "32a38a866f8d",
 "53e556ebe600",
 "84b28dad02d8",
 "e6204097413e",
 "e8b77642aa9f",
-"ee3175a0833f"
+"ee3175a0833f",
+"f6dd4823018e"
 ],
 "wrong": []
 },
 "lLkqjBOGgek#20": {
 "by": "hand",
-"same": [],
+"same": [
+"\u2026Bg4 runs into Bg3 and then Ne5, which hits your bishop on g4, so they gain a tempo. The engine prefers \u2026Qxd6."
+],
 "seen": [
 "23733756d272",
 "3a64beaff07b",
 "43bbc26f69ad",
 "6b784c2e7822",
 "6fec1e43cd46",
+"714bb0491e22",
 "98e8fc4f8cc5",
-"b89acc64c664"
+"b89acc64c664",
+"e9a9b2742886"
 ],
 "wrong": []
 },
@@ -125707,6 +126749,7 @@
 "same": [],
 "seen": [
 "07db021067d5",
+"4faad1a7c1bf",
 "626e0ed6454b",
 "d6a97341e3e1",
 "de07007c61c4",
@@ -125725,6 +126768,7 @@
 "86f9a97e0d4a",
 "8d90c5f8e842",
 "ac85b39a042f",
+"cdb492aa29a6",
 "e30fa733f19f"
 ],
 "wrong": []
@@ -125781,6 +126825,8 @@
 "3451a71a4532",
 "3b42532fb778",
 "4a2c3da42131",
+"7194833b06c3",
+"77e3c7f4e946",
 "955611ad924e",
 "ae1f4dc1eb7d",
 "e4d3a114a919"
@@ -125841,13 +126887,18 @@
 },
 "lLkqjBOGgek#209": {
 "by": "hand",
-"same": [],
+"same": [
+"Here's the plan: break with c5 to hit their pawn on d4. Then plant a knight on b4. And bring your rook on a5 to d8, on the d-file, with no pawn of its own in the way."
+],
 "seen": [
 "0237388e55f7",
 "15068d7d9539",
 "4636229d78c4",
+"60b469b0ba15",
 "7a8db48ee2e7",
 "8270b7bb01f5",
+"d8f33a762e07",
+"dbc9ac933729",
 "ec9ee30142cf"
 ],
 "wrong": []
@@ -125878,6 +126929,7 @@
 "0ce6296b9c25",
 "2b72998ab72a",
 "36731b2428c3",
+"475832428c76",
 "52291c8f89a8",
 "5cd7b1552f5b",
 "6f7000f0006b",
@@ -125907,6 +126959,7 @@
 "same": [],
 "seen": [
 "207f7ed5eed8",
+"244ce05c79d5",
 "45b3297e28cd",
 "49f97e471762",
 "60ff689c45fc",
@@ -125923,10 +126976,13 @@
 "by": "hand",
 "same": [],
 "seen": [
+"07d90319647a",
+"8ee9b1753ebb",
 "9bcf14922039",
 "9f1c567682cd",
 "a17cd30d9f20",
 "d7a4714ffb05",
+"dbc261326941",
 "e4972a23e415",
 "ec027ab249ab",
 "f1e2465c514f",
@@ -125959,12 +127015,15 @@
 "same": [],
 "seen": [
 "3f7b9c6a4abf",
+"432200aa561e",
 "448952ecea85",
 "600f3b5f5c0a",
 "6dc7aa73d2dc",
+"89d1dbac79f4",
 "a5b017cae424",
 "b3c750a5fc8d",
 "bec0a3b059b2",
+"d47e683655e8",
 "eac18eb15ec7",
 "f2a31c0db452"
 ],
@@ -125975,6 +127034,7 @@
 "same": [],
 "seen": [
 "0a21920dd6bf",
+"4ac2dd77e170",
 "4d6017671638",
 "557649ab60b4",
 "86f9a97e0d4a",
@@ -125983,7 +127043,9 @@
 "ac85b39a042f",
 "b63ac6b79209",
 "b73cf5cf9c69",
+"ba5cbf7ceafa",
 "cdb492aa29a6",
+"ec7958a0653f",
 "ef38425b82be"
 ],
 "wrong": [
@@ -126008,6 +127070,7 @@
 "same": [],
 "seen": [
 "53583da4b20f",
+"5384f785b599",
 "6fcd018aa959",
 "81ca18a28007",
 "bfa7552c79e1",
@@ -126024,11 +127087,14 @@
 "0259eb17b642",
 "2248b5d2ffdc",
 "2e6f873b67ef",
+"433d14f5837a",
 "47b965f041b4",
+"4e1a27ece208",
 "55a18c029c8c",
 "72dfc6fdd777",
 "7d2df24bb81a",
 "ab1187a17b98",
+"cf90e5f141e5",
 "e1dcc9177d13"
 ],
 "wrong": []
@@ -126068,6 +127134,7 @@
 "same": [],
 "seen": [
 "0b19ec471079",
+"1fb63a6191ba",
 "2098db1cb907",
 "44ae58cb7c2e",
 "4940c082af86",
@@ -126100,6 +127167,7 @@
 "by": "hand",
 "same": [],
 "seen": [
+"099294e6ffc3",
 "351823fd86e4",
 "3d4e89a740fe",
 "3da9f1a46679",
@@ -126107,25 +127175,32 @@
 "4a9252ecb4be",
 "5f5f77191d46",
 "600f3b5f5c0a",
+"a162a32ea0f4",
 "a252efd40ad4",
 "b3c750a5fc8d",
 "bd0aa2231078",
 "c9c91c5d5d87",
-"d9f8b4c60557"
+"d9f8b4c60557",
+"da80afeaa27a"
 ],
 "wrong": []
 },
 "lLkqjBOGgek#231": {
 "by": "hand",
-"same": [],
+"same": [
+"Qxd4 \u2026Ne2+ Kh1 \u2026Nxd4 Rxg6 wins your rook on g6 for them."
+],
 "seen": [
+"0b80fd67a5f7",
 "16bb38c68f3c",
 "18c555ede521",
 "369a899c7b59",
 "4917af72e82b",
+"5654aeb2acd7",
 "5c7a7ea709b5",
 "6bca86dac655",
 "6ff04ff606e0",
+"8e212765549a",
 "93557daa58ce",
 "b519b56de934",
 "b5cae4d8c4fa",
@@ -126166,12 +127241,15 @@
 "by": "hand",
 "same": [],
 "seen": [
+"294242b630fc",
 "4451758f3007",
 "73e805c5b6bb",
 "9594774964d8",
 "a3c28315d3f4",
 "b1d87aaa30ef",
-"e3ae0b4a24ec"
+"e3ae0b4a24ec",
+"e7570838b157",
+"e95d5d1656fc"
 ],
 "wrong": []
 },
@@ -126182,6 +127260,7 @@
 "49e6ce8d5072",
 "5f3b81f3c8f5",
 "708f2b6d5524",
+"8ac5783aaec3",
 "c37c43078e10",
 "c7bb9fb3b307",
 "df0d46c2d95c"
@@ -126194,6 +127273,8 @@
 "seen": [
 "06cfe62d2422",
 "07508f51990b",
+"373e0e4ed1d9",
+"3c1509fad04b",
 "45b2490a066d",
 "849d6be83a88",
 "96e9087f15b5",
@@ -126232,14 +127313,19 @@
 },
 "lLkqjBOGgek#24": {
 "by": "hand",
-"same": [],
+"same": [
+"Once they take on c5, your pawn on d5 will stand alone \u2014 an isolated pawn that they can play against."
+],
 "seen": [
 "265e27ee0576",
 "351823fd86e4",
+"5a57ff1b7177",
 "5f5f77191d46",
+"a162a32ea0f4",
 "a252efd40ad4",
 "b3c750a5fc8d",
 "bd0aa2231078",
+"c93d3791384e",
 "d9f8b4c60557"
 ],
 "wrong": []
@@ -126279,6 +127365,9 @@
 "same": [],
 "seen": [
 "1f4c7dc1bcf4",
+"22c7fb134ba6",
+"423d00d32186",
+"49ce7ea75535",
 "4fb46089d263",
 "64fb0c9cb18e",
 "80d84b63b256",
@@ -126372,30 +127461,38 @@
 "by": "hand",
 "same": [],
 "seen": [
+"38a3e38d2534",
 "58e3162ac918",
 "8377f675aa0f",
 "8f164d07e368",
+"a8eb82fd413c",
 "a9706e171c48",
 "b6173f6f5f10",
 "b849a4c3960d",
 "b93cc7ccd4cc",
 "c751d109069f",
-"d33bba978779"
+"d33bba978779",
+"db906a232a84"
 ],
 "wrong": []
 },
 "lLkqjBOGgek#249": {
 "by": "hand",
-"same": [],
+"same": [
+"After \u2026c5 Ng3 \u2026Rxg3 fxg3 \u2026Qxg3 Kh1: their pawn on d5 stands in your half, and no pawn of theirs is left that can guard it. That makes it a target to surround and win: \u2026Nf6 or \u2026Nb6 brings a knight onto it, and \u2026Qe5 or \u2026Qd6 adds another attacker."
+],
 "seen": [
 "003a8976c439",
 "1518558447be",
 "5e2daac90443",
+"5f087f7feac3",
 "6af016ce332a",
+"78f6657e7fb9",
 "8eeed5f1c802",
 "98a5eb53460a",
 "c01c1b79666f",
 "cedc071b1a5c",
+"e047f54620bb",
 "e1c786e7b42d"
 ],
 "wrong": []
@@ -126421,10 +127518,13 @@
 "by": "hand",
 "same": [],
 "seen": [
+"344ef438bdbe",
 "4ad3d8e60bcc",
+"6417fedf8435",
 "6d549ff00bfe",
 "788b73edfb25",
 "80ca47b4bed9",
+"82120a50e17f",
 "c1fbefe013e2",
 "e4201230f97f"
 ],
@@ -126508,7 +127608,9 @@
 },
 "lLkqjBOGgek#31": {
 "by": "hand",
-"same": [],
+"same": [
+"b6 leaves your pawn on c6 with no pawn to guard it, a lasting weakness."
+],
 "seen": [
 "1204339fbe64",
 "3676f7bc95bb",
@@ -126516,6 +127618,9 @@
 "518e081a8a97",
 "8ae4b99d6953",
 "9f1f7a2fc6ab",
+"c8209c27f831",
+"d1e19f467c90",
+"e7399044bf19",
 "e84adb8ab071"
 ],
 "wrong": []
@@ -126594,16 +127699,21 @@
 },
 "lLkqjBOGgek#36": {
 "by": "hand",
-"same": [],
+"same": [
+"Castling short is right here: your queenside pawns are a fine structure, but with c7 empty they would make a poor shelter for the king."
+],
 "seen": [
 "07db021067d5",
 "0dab1d98380b",
 "1cfeaed55e45",
 "22090ff836a7",
 "3bdc5621b269",
+"42b723fa9f26",
 "8cd8d173e63e",
 "a1b9674b8815",
+"b224c990dc3a",
 "b61de4ecc76b",
+"daed99550e94",
 "e84adb8ab071",
 "ef263d1d821d"
 ],
@@ -126657,14 +127767,20 @@
 },
 "lLkqjBOGgek#4": {
 "by": "hand",
-"same": [],
+"same": [
+"After cxd5 \u2026exd5: their plan in the best line: Bf4 develops, after \u2026c5, dxc5 takes your pawn on c5, then e3 stops your pawn coming to d4.",
+"Theory continues \u2026exd5, Bf4, \u2026c6."
+],
 "seen": [
 "006e53053687",
+"62683768b58c",
 "6c9c74538418",
 "8b036e733e43",
+"95a3230bee13",
 "9a73f918b41d",
 "b9b798edfd94",
-"bcb1643500e7"
+"bcb1643500e7",
+"c4f4c6600d65"
 ],
 "wrong": []
 },
@@ -126674,8 +127790,11 @@
 "seen": [
 "1161d1a65bd4",
 "17fecff7beaf",
+"2e42d334f83d",
 "531e17de1c39",
 "b27e70507481",
+"b6b193141fd3",
+"d97ddb173f90",
 "e9dbe8e8a485",
 "facabb4761c0"
 ],
@@ -126687,10 +127806,12 @@
 "seen": [
 "1161d1a65bd4",
 "15f881bf7e32",
+"1fc38c43ab25",
 "845721f1b3a3",
 "8cd8d173e63e",
 "bc9bc3df3983",
 "ce1b41909e3f",
+"d97ddb173f90",
 "facabb4761c0"
 ],
 "wrong": []
@@ -126699,6 +127820,7 @@
 "by": "hand",
 "same": [],
 "seen": [
+"2daca8447bef",
 "8f6d0f4e8e80",
 "945d4ad54d7c",
 "a7b5817f7018",
@@ -126726,13 +127848,17 @@
 },
 "lLkqjBOGgek#44": {
 "by": "hand",
-"same": [],
+"same": [
+"After a4 \u2026a5: their plan in the best line: Nh4 hits your bishop on f5 and brings more force toward your king, then after \u2026Be4, f3 hits your bishop on e4 and takes g4 from your knight."
+],
 "seen": [
+"0dab1d98380b",
 "3a7f4b5e0fe9",
 "531e17de1c39",
 "68b9be1afcef",
 "92be007e1373",
 "a1b9674b8815",
+"bfa4e71da2e7",
 "eb7beed2b122"
 ],
 "wrong": []
@@ -126755,6 +127881,8 @@
 "same": [],
 "seen": [
 "088171cf6401",
+"19514cdc18a9",
+"55bcd43837f0",
 "5fbcc55a799e",
 "6589e84ca803",
 "7d4710e83a2d",
@@ -126762,7 +127890,8 @@
 "91e8615a4052",
 "a7414f17bf42",
 "c1ac2d8d7b94",
-"c76a7662dd8d"
+"c76a7662dd8d",
+"cbb50f9a8f48"
 ],
 "wrong": []
 },
@@ -126793,6 +127922,7 @@
 "41440a3af4b9",
 "7864f7c213b2",
 "9034e26e159e",
+"a7ca5b98fb44",
 "c69e6482bd4b"
 ],
 "wrong": []
@@ -126884,6 +128014,7 @@
 "31d4d111e96c",
 "428ce9cbf6a9",
 "4bcf6ceac055",
+"abc7f4d93473",
 "b7f7874081ee",
 "baaf50eb1419",
 "d2fe98963e47",
@@ -126944,8 +128075,10 @@
 "same": [],
 "seen": [
 "0f7dc2ff2205",
+"1948d1cae094",
 "1e39843eebb7",
 "491bc808fb45",
+"65d09c16d9e8",
 "69dba76a6917",
 "9dcac976725e",
 "ec16f965b4c1"
@@ -127010,6 +128143,8 @@
 "40bb5536790d",
 "47d31583c4d0",
 "4c71e1d1b917",
+"506ea1136ff3",
+"e0e357e1f440",
 "ee6f0cbd2756",
 "fabaa374b0da"
 ],
@@ -127020,7 +128155,10 @@
 "same": [],
 "seen": [
 "2268ba7c08a7",
+"344cc518bc8c",
+"3ceb02c20dbf",
 "772b07aaeeed",
+"ac31ff39aa37",
 "cc7ea4a3de8b",
 "d01f75532630",
 "d0abce50f664",
@@ -127081,13 +128219,15 @@
 "by": "hand",
 "same": [],
 "seen": [
+"268b76038b98",
 "475832428c76",
 "4faad1a7c1bf",
 "6bae8bfa5388",
 "a424d44ac266",
 "adc90d8435cd",
 "c185f8c297fe",
-"ccc9e3811090"
+"ccc9e3811090",
+"fdc5dae54377"
 ],
 "wrong": []
 },
@@ -127150,8 +128290,11 @@
 },
 "lLkqjBOGgek#7": {
 "by": "hand",
-"same": [],
+"same": [
+"Why e7 for your bishop? On d6 it would be kicked by their c-pawn."
+],
 "seen": [
+"07a2a1a884e8",
 "0dcca8d3b662",
 "306d7be4bd51",
 "4862f6b1128c",
@@ -127183,7 +128326,10 @@
 "by": "hand",
 "same": [],
 "seen": [
+"0421ff5b4f5f",
 "0e5fabf7faf8",
+"4d2b43132cfa",
+"648fc26c8889",
 "792ecb8c2884",
 "84bbc20bea49",
 "897000d4be9b",
@@ -127216,10 +128362,12 @@
 "seen": [
 "0e5fabf7faf8",
 "36731b2428c3",
+"401fb19a3215",
 "6f7000f0006b",
 "752628dd8ce2",
 "84bbc20bea49",
-"c15da190f4ec"
+"c15da190f4ec",
+"ccc9e3811090"
 ],
 "wrong": []
 },
@@ -127263,7 +128411,9 @@
 "6c5692a69a0a",
 "7cfa50562941",
 "82404e4b2004",
-"917be4892f56"
+"8b13e708a4f1",
+"917be4892f56",
+"c447316d9771"
 ],
 "wrong": []
 },
@@ -127540,6 +128690,7 @@
 "b689c1c89062",
 "baefb86daa5c",
 "c0c9d88f47b3",
+"cf90e5f141e5",
 "e2f2daf4bd83"
 ],
 "wrong": []
@@ -127564,6 +128715,7 @@
 "by": "hand",
 "same": [],
 "seen": [
+"394aedeb47b1",
 "41d353bbd1cd",
 "5e4a96ab189c",
 "aaf877c0f69e",
@@ -127624,6 +128776,8 @@
 "3382562dcf8b",
 "626674043f21",
 "72e775529842",
+"7a9c7187e85d",
+"ae451868d16f",
 "e08d10cc13a2"
 ],
 "wrong": []

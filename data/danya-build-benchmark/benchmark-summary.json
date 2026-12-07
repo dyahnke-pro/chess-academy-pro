@@ -1,0 +1,563 @@
+{
+ "note": "Hand-judged (no model calls). before = facts on main-line computers incl. past/named/recall/alt roles; after = + evalWords turning point + queenChased queen-exposed (delta run). Exclusion candidates (not chess teaching): Y-a6cV08zDM#160-163,#180,#181; KNwKz9Ssi8c#11,#12,#29,#30,#215; 1671V8LrEwk#85.",
+ "before": {
+  "total": {
+   "n": 1499,
+   "calc": 774,
+   "said": 277,
+   "ask": 796,
+   "decider-drops": 427,
+   "no-computer": 615,
+   "wrong-answer": 10,
+   "only-on-ask": 22,
+   "no-board": 78,
+   "nothing-reads": 65,
+   "gate-holds": 5
+  },
+  "byRegister": {
+   "live": {
+    "n": 956,
+    "calc": 580,
+    "said": 179,
+    "ask": 590,
+    "decider-drops": 401,
+    "no-computer": 338,
+    "wrong-answer": 4,
+    "only-on-ask": 10,
+    "no-board": 24
+   },
+   "review": {
+    "n": 543,
+    "calc": 194,
+    "said": 98,
+    "ask": 206,
+    "no-computer": 277,
+    "nothing-reads": 65,
+    "decider-drops": 26,
+    "no-board": 54,
+    "only-on-ask": 12,
+    "wrong-answer": 6,
+    "gate-holds": 5
+   }
+  },
+  "byKind": {
+   "evaluation": {
+    "n": 195,
+    "calc": 95,
+    "said": 36,
+    "ask": 97,
+    "decider-drops": 42,
+    "wrong-answer": 6,
+    "no-computer": 86,
+    "no-board": 6,
+    "nothing-reads": 16,
+    "only-on-ask": 2,
+    "gate-holds": 1
+   },
+   "move-purpose": {
+    "n": 188,
+    "calc": 117,
+    "said": 44,
+    "ask": 121,
+    "decider-drops": 65,
+    "no-computer": 67,
+    "only-on-ask": 4,
+    "nothing-reads": 8
+   },
+   "plan": {
+    "n": 174,
+    "calc": 107,
+    "said": 20,
+    "ask": 108,
+    "decider-drops": 79,
+    "no-computer": 66,
+    "nothing-reads": 6,
+    "gate-holds": 2,
+    "only-on-ask": 1
+   },
+   "why-not-move": {
+    "n": 142,
+    "calc": 68,
+    "said": 24,
+    "ask": 73,
+    "no-computer": 68,
+    "decider-drops": 36,
+    "only-on-ask": 5,
+    "nothing-reads": 8,
+    "no-board": 1
+   },
+   "tactic-found": {
+    "n": 119,
+    "calc": 66,
+    "said": 25,
+    "ask": 70,
+    "no-computer": 46,
+    "decider-drops": 37,
+    "only-on-ask": 4,
+    "no-board": 3,
+    "nothing-reads": 4
+   },
+   "practical": {
+    "n": 78,
+    "calc": 14,
+    "said": 7,
+    "ask": 14,
+    "no-computer": 44,
+    "no-board": 20,
+    "decider-drops": 6,
+    "nothing-reads": 1
+   },
+   "principle": {
+    "n": 70,
+    "calc": 9,
+    "said": 4,
+    "ask": 10,
+    "decider-drops": 4,
+    "no-board": 32,
+    "no-computer": 28,
+    "only-on-ask": 1,
+    "nothing-reads": 1
+   },
+   "decision-weight": {
+    "n": 66,
+    "calc": 38,
+    "said": 15,
+    "ask": 38,
+    "decider-drops": 21,
+    "no-computer": 26,
+    "nothing-reads": 2,
+    "wrong-answer": 2
+   },
+   "piece-square": {
+    "n": 61,
+    "calc": 36,
+    "said": 14,
+    "ask": 36,
+    "decider-drops": 18,
+    "no-computer": 24,
+    "no-board": 1,
+    "nothing-reads": 4
+   },
+   "opening-name": {
+    "n": 55,
+    "calc": 37,
+    "said": 16,
+    "ask": 37,
+    "decider-drops": 16,
+    "no-computer": 16,
+    "gate-holds": 1,
+    "nothing-reads": 4,
+    "wrong-answer": 2
+   },
+   "threat-answered": {
+    "n": 52,
+    "calc": 28,
+    "said": 10,
+    "ask": 31,
+    "decider-drops": 17,
+    "only-on-ask": 3,
+    "no-computer": 21,
+    "nothing-reads": 1
+   },
+   "habit": {
+    "n": 41,
+    "calc": 19,
+    "said": 12,
+    "ask": 20,
+    "decider-drops": 7,
+    "no-computer": 11,
+    "no-board": 10,
+    "only-on-ask": 1
+   },
+   "threat-made": {
+    "n": 36,
+    "calc": 28,
+    "said": 9,
+    "ask": 29,
+    "no-computer": 6,
+    "decider-drops": 16,
+    "only-on-ask": 1,
+    "nothing-reads": 3,
+    "no-board": 1
+   },
+   "weakness": {
+    "n": 35,
+    "calc": 21,
+    "said": 6,
+    "ask": 21,
+    "no-computer": 13,
+    "decider-drops": 15,
+    "no-board": 1
+   },
+   "other": {
+    "n": 34,
+    "calc": 8,
+    "said": 3,
+    "ask": 8,
+    "decider-drops": 4,
+    "no-computer": 24,
+    "no-board": 2,
+    "nothing-reads": 1
+   },
+   "trade": {
+    "n": 33,
+    "calc": 20,
+    "said": 6,
+    "ask": 20,
+    "no-computer": 13,
+    "decider-drops": 12,
+    "nothing-reads": 2
+   },
+   "king-safety": {
+    "n": 30,
+    "calc": 18,
+    "said": 9,
+    "ask": 18,
+    "decider-drops": 7,
+    "no-computer": 12,
+    "nothing-reads": 2
+   },
+   "endgame-technique": {
+    "n": 27,
+    "calc": 18,
+    "said": 7,
+    "ask": 18,
+    "decider-drops": 11,
+    "no-computer": 9
+   },
+   "history": {
+    "n": 23,
+    "calc": 9,
+    "said": 5,
+    "ask": 9,
+    "no-computer": 13,
+    "no-board": 1,
+    "gate-holds": 1,
+    "decider-drops": 2,
+    "nothing-reads": 1
+   },
+   "pawn-break": {
+    "n": 19,
+    "calc": 10,
+    "said": 3,
+    "ask": 10,
+    "no-computer": 9,
+    "decider-drops": 6,
+    "nothing-reads": 1
+   },
+   "tactic-missed": {
+    "n": 8,
+    "calc": 4,
+    "said": 1,
+    "ask": 4,
+    "decider-drops": 3,
+    "no-computer": 4
+   },
+   "plan-change": {
+    "n": 8,
+    "calc": 3,
+    "said": 1,
+    "ask": 3,
+    "no-computer": 5,
+    "decider-drops": 2
+   },
+   "other-game": {
+    "n": 5,
+    "calc": 1,
+    "said": 0,
+    "ask": 1,
+    "no-computer": 4,
+    "decider-drops": 1
+   }
+  },
+  "reasons": {
+   "decider-drops": 427,
+   "no-computer": 615,
+   "wrong-answer": 10,
+   "only-on-ask": 22,
+   "no-board": 78,
+   "nothing-reads": 65,
+   "gate-holds": 5
+  }
+ },
+ "after": {
+  "total": {
+   "n": 1499,
+   "calc": 775,
+   "said": 277,
+   "ask": 797,
+   "decider-drops": 428,
+   "no-computer": 614,
+   "wrong-answer": 10,
+   "only-on-ask": 22,
+   "no-board": 78,
+   "nothing-reads": 65,
+   "gate-holds": 5
+  },
+  "byRegister": {
+   "live": {
+    "n": 956,
+    "calc": 581,
+    "said": 179,
+    "ask": 591,
+    "decider-drops": 402,
+    "no-computer": 337,
+    "wrong-answer": 4,
+    "only-on-ask": 10,
+    "no-board": 24
+   },
+   "review": {
+    "n": 543,
+    "calc": 194,
+    "said": 98,
+    "ask": 206,
+    "no-computer": 277,
+    "nothing-reads": 65,
+    "decider-drops": 26,
+    "no-board": 54,
+    "only-on-ask": 12,
+    "wrong-answer": 6,
+    "gate-holds": 5
+   }
+  },
+  "byKind": {
+   "evaluation": {
+    "n": 195,
+    "calc": 96,
+    "said": 36,
+    "ask": 98,
+    "decider-drops": 43,
+    "wrong-answer": 6,
+    "no-computer": 85,
+    "no-board": 6,
+    "nothing-reads": 16,
+    "only-on-ask": 2,
+    "gate-holds": 1
+   },
+   "move-purpose": {
+    "n": 188,
+    "calc": 117,
+    "said": 44,
+    "ask": 121,
+    "decider-drops": 65,
+    "no-computer": 67,
+    "only-on-ask": 4,
+    "nothing-reads": 8
+   },
+   "plan": {
+    "n": 174,
+    "calc": 107,
+    "said": 20,
+    "ask": 108,
+    "decider-drops": 79,
+    "no-computer": 66,
+    "nothing-reads": 6,
+    "gate-holds": 2,
+    "only-on-ask": 1
+   },
+   "why-not-move": {
+    "n": 142,
+    "calc": 68,
+    "said": 24,
+    "ask": 73,
+    "no-computer": 68,
+    "decider-drops": 36,
+    "only-on-ask": 5,
+    "nothing-reads": 8,
+    "no-board": 1
+   },
+   "tactic-found": {
+    "n": 119,
+    "calc": 66,
+    "said": 25,
+    "ask": 70,
+    "no-computer": 46,
+    "decider-drops": 37,
+    "only-on-ask": 4,
+    "no-board": 3,
+    "nothing-reads": 4
+   },
+   "practical": {
+    "n": 78,
+    "calc": 14,
+    "said": 7,
+    "ask": 14,
+    "no-computer": 44,
+    "no-board": 20,
+    "decider-drops": 6,
+    "nothing-reads": 1
+   },
+   "principle": {
+    "n": 70,
+    "calc": 9,
+    "said": 4,
+    "ask": 10,
+    "decider-drops": 4,
+    "no-board": 32,
+    "no-computer": 28,
+    "only-on-ask": 1,
+    "nothing-reads": 1
+   },
+   "decision-weight": {
+    "n": 66,
+    "calc": 38,
+    "said": 15,
+    "ask": 38,
+    "decider-drops": 21,
+    "no-computer": 26,
+    "nothing-reads": 2,
+    "wrong-answer": 2
+   },
+   "piece-square": {
+    "n": 61,
+    "calc": 36,
+    "said": 14,
+    "ask": 36,
+    "decider-drops": 18,
+    "no-computer": 24,
+    "no-board": 1,
+    "nothing-reads": 4
+   },
+   "opening-name": {
+    "n": 55,
+    "calc": 37,
+    "said": 16,
+    "ask": 37,
+    "decider-drops": 16,
+    "no-computer": 16,
+    "gate-holds": 1,
+    "nothing-reads": 4,
+    "wrong-answer": 2
+   },
+   "threat-answered": {
+    "n": 52,
+    "calc": 28,
+    "said": 10,
+    "ask": 31,
+    "decider-drops": 17,
+    "only-on-ask": 3,
+    "no-computer": 21,
+    "nothing-reads": 1
+   },
+   "habit": {
+    "n": 41,
+    "calc": 19,
+    "said": 12,
+    "ask": 20,
+    "decider-drops": 7,
+    "no-computer": 11,
+    "no-board": 10,
+    "only-on-ask": 1
+   },
+   "threat-made": {
+    "n": 36,
+    "calc": 28,
+    "said": 9,
+    "ask": 29,
+    "no-computer": 6,
+    "decider-drops": 16,
+    "only-on-ask": 1,
+    "nothing-reads": 3,
+    "no-board": 1
+   },
+   "weakness": {
+    "n": 35,
+    "calc": 21,
+    "said": 6,
+    "ask": 21,
+    "no-computer": 13,
+    "decider-drops": 15,
+    "no-board": 1
+   },
+   "other": {
+    "n": 34,
+    "calc": 8,
+    "said": 3,
+    "ask": 8,
+    "decider-drops": 4,
+    "no-computer": 24,
+    "no-board": 2,
+    "nothing-reads": 1
+   },
+   "trade": {
+    "n": 33,
+    "calc": 20,
+    "said": 6,
+    "ask": 20,
+    "no-computer": 13,
+    "decider-drops": 12,
+    "nothing-reads": 2
+   },
+   "king-safety": {
+    "n": 30,
+    "calc": 18,
+    "said": 9,
+    "ask": 18,
+    "decider-drops": 7,
+    "no-computer": 12,
+    "nothing-reads": 2
+   },
+   "endgame-technique": {
+    "n": 27,
+    "calc": 18,
+    "said": 7,
+    "ask": 18,
+    "decider-drops": 11,
+    "no-computer": 9
+   },
+   "history": {
+    "n": 23,
+    "calc": 9,
+    "said": 5,
+    "ask": 9,
+    "no-computer": 13,
+    "no-board": 1,
+    "gate-holds": 1,
+    "decider-drops": 2,
+    "nothing-reads": 1
+   },
+   "pawn-break": {
+    "n": 19,
+    "calc": 10,
+    "said": 3,
+    "ask": 10,
+    "no-computer": 9,
+    "decider-drops": 6,
+    "nothing-reads": 1
+   },
+   "tactic-missed": {
+    "n": 8,
+    "calc": 4,
+    "said": 1,
+    "ask": 4,
+    "decider-drops": 3,
+    "no-computer": 4
+   },
+   "plan-change": {
+    "n": 8,
+    "calc": 3,
+    "said": 1,
+    "ask": 3,
+    "no-computer": 5,
+    "decider-drops": 2
+   },
+   "other-game": {
+    "n": 5,
+    "calc": 1,
+    "said": 0,
+    "ask": 1,
+    "no-computer": 4,
+    "decider-drops": 1
+   }
+  },
+  "reasons": {
+   "decider-drops": 428,
+   "no-computer": 614,
+   "wrong-answer": 10,
+   "only-on-ask": 22,
+   "no-board": 78,
+   "nothing-reads": 65,
+   "gate-holds": 5
+  }
+ }
+}
