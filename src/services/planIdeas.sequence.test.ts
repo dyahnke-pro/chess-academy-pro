@@ -144,6 +144,23 @@ describe('practical-move', () => {
   });
 });
 
+describe('step purposes: faces and offers-trade', () => {
+  it('a rook onto the file of their king with a pawn between faces it', async () => {
+    const { stepDoes } = await import('./planIdeas');
+    const before = '6k1/5ppp/8/8/8/8/5PP1/R6K w - - 0 1';
+    const c = new Chess(before); const m = c.move('Rg1');
+    expect(stepDoes(before, m, c.fen(), 'w')).toContainEqual({ k: 'faces', piece: 'k', square: 'g8' });
+  });
+  it('a guarded bishop hitting theirs offers the trade (and is not also called a hit)', async () => {
+    const { stepDoes } = await import('./planIdeas');
+    const before = 'rnbqk1nr/pp2bppp/2p5/3p4/3P1B2/2N2N2/PP2PPPP/R2QKB1R b KQkq - 1 6';
+    const c = new Chess(before); const m = c.move('Bd6');
+    const d = stepDoes(before, m, c.fen(), 'b');
+    expect(d).toContainEqual({ k: 'offers-trade', piece: 'b', square: 'f4' });
+    expect(d.some((x) => x.k === 'hits')).toBe(false);
+  });
+});
+
 describe('best-retreat', () => {
   it('Be3 pulls the bishop off g5, Raf1 close behind', () => {
     const p = of(read('2k1rrn1/ppqn1ppp/2pb4/4p1B1/2NPP3/2PB1RQ1/PP4PP/R5K1 w - - 9 16'), 'best-retreat')[0];

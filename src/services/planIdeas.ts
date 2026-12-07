@@ -107,6 +107,8 @@ export type StepDoes =
   | { k: 'heads'; square: string }
   | { k: 'denies'; square: string; piece: string }
   | { k: 'retreats' }
+  | { k: 'faces'; piece: string; square: string; between: number }
+  | { k: 'offers-trade'; piece: string; square: string }
   | { k: 'activates' };
 /** One move of a sequence plan: the move, the opponent move it needs first
  *  (when it is only legal after their reply), what it does. */
@@ -1186,6 +1188,28 @@ export function stepDoes(beforeFen: string, m: Move, afterFen: string, side: Col
     const newHit = pawnHits(m.to, side).filter((h) => !pawnHits(m.from, side).includes(h));
     const lost = before2.find((x) => (x.piece === 'n' || x.piece === 'b') && !x.captured && newHit.includes(x.to as Square));
     if (lost) out.push({ k: 'denies', square: lost.to, piece: lost.piece });
+  }
+  // A rook (or queen) onto the file of their queen or king, with units still
+  // between: it faces it, ready for when the file opens (an x-ray).
+  if ((m.piece === 'r' || m.piece === 'q') && !m.captured && m.to[0] !== m.from[0]) {
+    for (const t of ['q', 'k'] as const) {
+      const at = a.findPiece({ type: t, color: them }).find((x) => x[0] === m.to[0]);
+      if (!at || (t === 'q' && m.piece === 'q')) continue;
+      const lo = Math.min(rankOf(at), rankOf(m.to)); const hi = Math.max(rankOf(at), rankOf(m.to));
+      let between = 0;
+      for (let r = lo + 1; r < hi; r += 1) if (a.get(sq(fileOf(at), r) as Square)) between += 1;
+      if (between >= 1 && between <= 2 && !(t === 'k' && out.some((d) => d.k === 'shield'))) { out.push({ k: 'faces', piece: t, square: at }); break; }
+    }
+  }
+  // A piece that hits their piece of the same kind while guarded itself:
+  // it offers the trade (or chases it off).
+  if ('nbrq'.includes(m.piece) && !m.captured) {
+    const same = a.board().flat().find((u) => !!u && u.color === them && u.type === m.piece && a.attackers(u.square, side).includes(m.to as Square) && !b.attackers(u.square, side).includes(m.from as Square));
+    if (same && a.attackers(m.to as Square, side).length > 0) {
+      const k = out.findIndex((d) => d.k === 'hits' && d.square === same.square);
+      if (k >= 0) out.splice(k, 1);
+      out.push({ k: 'offers-trade', piece: same.type, square: same.square });
+    }
   }
   // A piece that drops back out of their half into its own.
   if ('nbq'.includes(m.piece) && !m.captured && !m.san.includes('+')) {

@@ -113,7 +113,7 @@ export const PLAN_GOLD: Record<string, PlanGoldEntry> = {
   'Y-a6cV08zDM:111': { miss: 'the condition (knight defended, so the bishop retreats) is a try line the plan group does not read' },
   'Y-a6cV08zDM:143': { miss: 'a mate threat used to trap the queen is a tactic in a line; no computer reads it' },
   'lLkqjBOGgek:3': { miss: 'opening theory (…Nf6 sidestepping QGD lines) needs the opening book past ply 8' },
-  'lLkqjBOGgek:7': { try: 'Bf4 Bd6', match: /Bd6 hits (your|their) bishop on f4: a fair plan\. The engine prefers Nf6/ },
+  'lLkqjBOGgek:7': { try: 'Bf4 Bd6', match: /Bd6 offers the trade of bishops on f4: a fair plan\. The engine prefers Nf6/ },
   'lLkqjBOGgek:23': { miss: 'a structure choice against the tries …b6 and …c5 is not read (the tries are not in the reads)' },
   'lLkqjBOGgek:37': { miss: 'a recapture choice (…dxe4 freeing d5) needs reads of the board after …Ne4 Nxe4' },
   'lLkqjBOGgek:53': { miss: 'no read says which side gains from a closed centre' },

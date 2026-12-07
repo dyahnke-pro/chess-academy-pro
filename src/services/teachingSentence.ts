@@ -2981,6 +2981,8 @@ function stepDoesWords(d: StepDoes, your: string, their: string): string {
     case 'denies': return `takes ${d.square} from ${their} ${PIECE[d.piece]}`;
     case 'retreats': return 'drops back';
     case 'activates': return 'gets more active';
+    case 'faces': return `faces ${their} ${d.piece === 'k' ? 'king' : 'queen'} on ${d.square} down the file, ready for when it opens`;
+    case 'offers-trade': return `offers the trade of ${PIECE[d.piece]}s on ${d.square}`;
   }
 }
 
