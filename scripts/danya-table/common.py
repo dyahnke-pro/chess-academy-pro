@@ -43,6 +43,10 @@ def chat(system, user, max_tokens=4000, retries=5, model=None):
     }).encode()
     last = None
     for attempt in range(retries):
+        if attempt and isinstance(last, json.JSONDecodeError):
+            # temperature 0 returns the same broken JSON every time: a retry
+            # after a malformed reply asks again with a little variation
+            b = json.loads(body); b['temperature'] = min(0.2 * attempt, 0.8); body = json.dumps(b).encode()
         req = urllib.request.Request(API, data=body, headers={
             'Content-Type': 'application/json', 'Authorization': 'Bearer ' + api_key()})
         try:
