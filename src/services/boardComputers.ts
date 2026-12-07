@@ -292,7 +292,8 @@ import { mateLine, lineWins } from './lineCalc';
 import type { LineSeconds } from './lineTrust';
 import { lineShape } from '../utils/andList';
 import { whatItAsks, THEIRS } from './bookMoveWhy';
-import { theirOpeningVerdict, openingAnnouncementForGame } from './openingAnnouncement';
+import { theirOpeningVerdict, openingAnnouncementForGame, openingRoadsAhead, openingInWords } from './openingAnnouncement';
+import { isWaypointOpening } from './openingIdentity';
 import { type PlanBeat, type PlanArrow } from './reviewStrategicOrientation';
 import { buildCausalChain, findAllowedChain, findMissedChain, causalChainArrows, causalChainKey } from './causalChain';
 import { renderCausalChain } from './causalChainVoice';
@@ -339,7 +340,8 @@ import type { IntentReads } from './moveIntent';
 import { moveIntent, intentRule } from './moveIntent';
 import { moveAspects, evalReadingEvidence, signedBand } from './reviewMoveBriefing';
 import { evalWords, pawnsWords } from './evalWords';
-import { renderMoveVerdict, renderStandingWords, renderDecisionWeight } from './teachingSentence';
+import { squareReads } from './squareReads';
+import { renderMoveVerdict, renderStandingWords, renderDecisionWeight, renderSquareGuards, renderOwnSquareTaken, renderVacatedFor, renderRimSquare, renderKnightReroute, renderQueenAdrift, renderBishopLeft, renderGuardLost, renderOverextended, renderChainRelief, renderLuft, renderKingStuck, renderOpeningRoads, renderFileTarget } from './teachingSentence';
 import { moveJob, isBareJob, MINE } from './bookMoveWhy';
 import { BOOK_JOB_IDEA, FUNDAMENTAL_IDEA } from './ideaKind';
 import { computeMoveFundamentals } from './moveFundamentals';
@@ -1029,7 +1031,10 @@ export interface BoardContexts {
   lineWinsAt: { fenBefore: string; lineUci: readonly string[]; student: Color; san: string; prior: { fenBefore: string; san: string } | null; seconds: LineSeconds };
   attackAsks: { fenAfter: string; target: string; mover: Color };
   theirOpeningChoice: { history: readonly string[]; student: Color; cpLoss: number; coachChose: boolean; fen: string };
-  openingNamed: { det: { name: string } | null; history: readonly string[]; spokenName: string | null; student: Color; transposed: boolean; fen: string };
+  /** `roads` REQUIRED: when the name is not news, may the read say where the
+   *  book goes from here (`openingRoadsAhead`)? A lesson does; Review's walk
+   *  names the opening only. A waypoint name is never announced when it does. */
+  openingNamed: { det: { name: string } | null; history: readonly string[]; spokenName: string | null; student: Color; transposed: boolean; fen: string; roads: boolean };
   /** `student` REQUIRED: "what you get for it" is the student's payoff only; the opponent's sac is "what they get". */
   sacPayoff: { fenAfter: string; mover: Color; student: Color; moverPovEvalCp: number | null; moverPovBeforeCp: number | null; kingCentreTaught: boolean };
   sacShield: { fenBefore: string; san: string; student: Color };
@@ -1259,6 +1264,13 @@ export interface BoardContexts {
    *  it leaves, and whether the choice mattered at all — off the board's own
    *  MultiPV read (`before`, best first) and the read after the move. */
   evalWords: { words: MoveWords; student: Color; before: readonly AnalysisLine[]; after: readonly AnalysisLine[] };
+  /** SQUARE READS (`squareReads`): what the move's square does for its piece
+   *  (guards, a square taken from an own knight, a square cleared for the next
+   *  piece, a rim square, the knight's next hop), what a pawn move leaves (a
+   *  pawn with no pawn guard, an overextended pawn, a chain's base relieved),
+   *  a captured bishop's colour, and on the board after: a stranded queen,
+   *  the luft move, a king left in the middle. `line`: the moves after it. */
+  squareReads: { words: MoveWords; line: readonly string[] | null; student: Color };
   movePurpose: { words: MoveWords; reads: IntentReads; line: readonly string[] | null; costCp: number | null; ruleBoard: { fen: string; taught: ReadonlySet<string> } | null };
   onlyMoveRead: { words: MoveWords; fan: readonly AnalysisLine[] };
   principle: { fenBefore: string; san: string; student: Color; taught: ReadonlySet<string>; stemKey: number; namesPlayedMove: boolean };
@@ -5091,8 +5103,11 @@ export const BOARD_COMPUTERS = {
     surfaces: { ...walkSurfaces(), weaknesses: WEAK_OPENING_TOLD },
   },
   openingNamed: {
-    read: ({ det, history, spokenName, student, transposed, fen }, fact) => safe(() => {
-      const text = openingAnnouncementForGame(det, history, spokenName, student, transposed);
+    read: ({ det, history, spokenName, student, transposed, fen, roads }, fact) => safe(() => {
+      const waypoint = !!det && isWaypointOpening(det.name);
+      const named = roads && waypoint ? null : openingAnnouncementForGame(det, history, spokenName, student, transposed);
+      const road = !named && roads ? openingRoadsAhead(history, fen, det && !waypoint ? det.name : null) : null;
+      const text = named ?? (road ? renderOpeningRoads(road.kind === 'families' ? { kind: 'families', names: road.names } : { kind: 'sets-up', name: openingInWords(road.name) }, history[history.length - 1] ?? '', fen) : null);
       if (!text) return null;
       return fact({ key: `opening-name:${det?.name ?? ''}`, claims: [`opening-name:${det?.name ?? ''}`], text, proof: NO_PROOF.description, squares: [], stakes: null,
         seat: 'student', namesStudentMove: false, thread: LOCAL_THREAD, fen });
@@ -6995,6 +7010,65 @@ export const BOARD_COMPUTERS = {
     computer: 'evalWords',
     kind: 'quality',
     phase: ANY,
+    surfaces: FACT_SET_SURFACES,
+  },
+  squareReads: {
+    // PIECE SQUARES, PAWN WEAKNESSES AND THE KING (Danya gold 2026-12-06):
+    // chess.js reads of the move and the board it leaves, worded by the renderer.
+    read: ({ words: w, line, student }, fact) => safe(() => {
+      const out: CoachFact[] = [];
+      const fenAfter = boardAfter(w.fenBefore, w.san);
+      if (!fenAfter) return out;
+      const mover = sideToMove(w.fenBefore);
+      const mine = mover === student;
+      const subject = w.moverIsStudent === true && !w.namesPlayedMove ? 'Your move' : w.san.replace(/[!?+#]+$/, '');
+      const key = `${w.fenBefore}|${w.san}`;
+      const after = new Chess(fenAfter);
+      const typeAt = (s: string): string => after.get(s as Square)?.type ?? 'p';
+      const moveFact = (kind: CoachFactKind, idea: IdeaKind, weight: number, text: string, squares: readonly string[], tag: string): void => {
+        const f = moveIdeaFact(fact, w, { kind, idea, weight, text, squares: [...squares], extraClaims: [`square:${tag}`] });
+        if (f) out.push(f);
+      };
+      const sr = squareReads(w.fenBefore, w.san, line);
+      const g = sr.guards;
+      if (g) {
+        const hitSq = g.guards.find((s) => g.hitBy[s]);
+        const hit = hitSq ? { by: g.hitBy[hitSq] as string, byPiece: typeAt(g.hitBy[hitSq] as string) } : null;
+        moveFact('does', 'guard', 46, renderSquareGuards({ mine, piece: g.piece, to: g.to, guards: g.guards, units: g.guards.map(typeAt), hit, quieter: g.quieter, retreat: g.retreat }, subject, key), [...g.guards, ...(g.quieter ? [g.quieter.square] : [])], `guards:${g.to}`);
+      }
+      const t = sr.taken;
+      if (t) moveFact('does', 'develop', 50, renderOwnSquareTaken({ mine, to: t.to, knight: t.knight, left: t.left }, subject), [t.knight, ...t.left], `taken:${t.to}`);
+      const v = sr.vacated;
+      if (v) moveFact('does', 'route', 48, renderVacatedFor({ mine, square: v.square, piece: v.piece, from: v.from }, subject), [v.square, v.from], `cleared:${v.square}`);
+      const r = sr.rim;
+      if (r) moveFact('does', 'outpost', 48, renderRimSquare({ mine, pawn: r.pawn, knight: r.knight, square: r.square, eyes: r.eyes }, subject), [r.knight, r.square, ...r.eyes], `rim:${r.square}`);
+      const k = sr.reroute;
+      if (k) moveFact('does', 'route', 44, renderKnightReroute({ mine, at: k.at, next: k.next, eyes: k.eyes }), [k.next, ...k.eyes], `reroute:${k.next}`);
+      const b = sr.bishop;
+      if (b) moveFact('does', b.kind === 'bad' ? 'weakness' : 'diagonal', 54, renderBishopLeft({ kind: b.kind, loserIsStudent: b.loser === student, light: b.light, bishop: b.bishop, squares: b.squares }), [b.bishop, ...b.squares], `bishop:${b.kind}:${b.bishop}`);
+      const gl = sr.guardLost;
+      if (gl) moveFact('does', 'weakness', 52, renderGuardLost({ mine, pawn: gl.pawn, left: gl.left }, subject), [gl.left], `guard-lost:${gl.left}`);
+      const ox = sr.overextended;
+      if (ox) moveFact('does', 'weakness', 52, renderOverextended({ mine, pawn: ox.pawn, hitFrom: ox.hitFrom }, subject), [ox.pawn], `overextended:${ox.pawn}`);
+      const ft = sr.fileTarget;
+      if (ft) moveFact('does', 'weakness', 54, renderFileTarget({ mine, pawn: ft.pawn, heavy: ft.heavy, heavyPiece: typeAt(ft.heavy) }, subject), [ft.pawn, ft.heavy], `file-target:${ft.pawn}`);
+      const cr = sr.relief;
+      if (cr) moveFact('does', 'weakness', 48, renderChainRelief({ mine, pawn: cr.pawn, base: cr.base, head: cr.head }, subject), [cr.base, cr.head], `relief:${cr.base}`);
+      // THE BOARD THE MOVE LEAVES: each side's stranded queen, the luft move of
+      // the side to move, a king left in the middle.
+      const boardFact = (kind: CoachFactKind, idea: IdeaKind, weight: number, text: string, squares: readonly string[], claim: string, seatStudent: boolean): void => {
+        out.push(placedAs(fact({ key: `${kind}~${idea}~${weight}~0~${squares.join(',')}~${claim}`, claims: [claim], text, proof: squaresProof(text, [...squares]) ?? NO_PROOF.description, squares: [...squares], stakes: null,
+          seat: seatStudent ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: fenAfter }), kind, null));
+      };
+      for (const q of sr.board?.adrift ?? []) boardFact('judgement', 'pressure', 50, renderQueenAdrift({ mine: q.side === student, queen: q.queen, safe: q.safe }), [q.queen, ...q.safe], `queen-adrift:${q.queen}`, q.side === student);
+      for (const ks of sr.board?.stuck ?? []) boardFact('king', 'king-safety', 52, renderKingStuck({ mine: ks.side === student, king: ks.king, home: ks.home, pieces: ks.home.map(typeAt), blocksCastle: ks.blocksCastle }), [ks.king, ...ks.home], `king-stuck:${ks.king}:${ks.home.join(',')}`, ks.side === student);
+      const l = sr.board?.luft ?? null;
+      if (l) boardFact('king', 'king-safety', 48, renderLuft({ mine: l.side === student, push: l.push, flight: l.flight, instead: l.instead, weakened: l.weakened }), [l.flight, ...(l.instead ? [l.instead.flight, l.instead.bishop] : [])], `luft:${l.king}:${l.push}`, l.side === student);
+      return out;
+    }),
+    computer: 'squareReads',
+    kind: 'does',
+    phase: NOT_ENDING,
     surfaces: FACT_SET_SURFACES,
   },
   movePurpose: {

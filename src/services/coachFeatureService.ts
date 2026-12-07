@@ -2578,7 +2578,7 @@ function* reviewSegmentSteps(
           // from the first identity that carries an idea or a masters plan.
           const teaches = !!det && !isWaypointOpening(det.name) && (!!identityFor(det.name) || !!planFor(det.name));
           const namedOpening = openingAt(story.current(), 'named');
-          const announce = det && teaches ? readBoard('openingNamed', { det, history, spokenName: namedOpening, student: studentColorWB, transposed, fen: fenPair.fenAfter })?.text ?? null : null;
+          const announce = det && teaches ? readBoard('openingNamed', { det, history, spokenName: namedOpening, student: studentColorWB, transposed, fen: fenPair.fenAfter, roads: false })?.text ?? null : null;
           // A story beat on this move that already names it ("They've gone for
           // the Italian Game", "You chose the Two Knights Defense") says the
           // name with its reason; the bare announcement would say it twice.
