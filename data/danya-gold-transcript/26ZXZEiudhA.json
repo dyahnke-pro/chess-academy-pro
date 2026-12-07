@@ -1,6 +1,6 @@
 {
  "video": "26ZXZEiudhA",
- "about": "Hand-made gold from his transcript at exact boards, our words; first pass + independent check merged 2026-12-06.",
+ "about": "Gold from his transcript at exact boards, our words: first pass + independent check + a sweep for dropped ideas (2026-12-06). checkerFlag = his claim the board/engine refutes: his view, never taught as fact.",
  "ideas": [
   {
    "t": 34,
@@ -723,7 +723,8 @@
     "deepCombination",
     "buildDeliberation"
    ],
-   "ourLineSaid": true
+   "ourLineSaid": true,
+   "checkerFlag": "The specific detail '...Qxg4' is not on the board: before g3, g4 is guarded by h3 (and f3 by g2). He only says moving the queen lets Black take a knight / keep his queen; the app's own buildDeliberation says Qd2 loses a pawn after ...Qxd2 and ...Nxd4. Keep the idea (ignore ...Nc3, take the queen with g3) but drop the invented capture."
   },
   {
    "t": 426,
@@ -860,11 +861,10 @@
   {
    "t": 373,
    "fen": "r2rb1k1/2p1n1pp/pp2pp2/3n4/P2PRqN1/1P1B1N1P/2P2PP1/R2Q2K1 b - - 3 22",
-   "noteId": null,
-   "san": null,
    "idea": "He expected ...Bf7 to guard e6 as Black's defence to Re4",
    "kind": "threat-answered",
-   "about": "board",
+   "noteId": null,
+   "about": "try",
    "computedBy": [],
    "ourLineSaid": false,
    "source": "checker"
@@ -872,14 +872,109 @@
   {
    "t": 544,
    "fen": "r1br2k1/1pp1bppp/p1n1pn2/6B1/PqBP4/5N1P/1PP1NPP1/R2Q1RK1 w - - 4 12",
-   "noteId": null,
-   "san": null,
    "idea": "After Bb3 ...Na5 the bishop must move and then ...Qxb2 becomes a problem; b3 avoids both",
    "kind": "why-not-move",
-   "about": "board",
+   "noteId": null,
+   "about": "try",
    "computedBy": [],
    "ourLineSaid": false,
    "source": "checker"
+  },
+  {
+   "t": 84,
+   "fen": "r1b1kb1r/ppp1pppp/2nq1n2/8/3P4/2N2N1P/PPP2PP1/R1BQKB1R b KQkq - 0 6",
+   "idea": "h3 is unglamorous but irritating to face: it kills the opponent's main idea",
+   "kind": "practical",
+   "about": "board",
+   "recap": false,
+   "noteId": null,
+   "computedBy": [],
+   "ourLineSaid": false,
+   "source": "sweep"
+  },
+  {
+   "t": 426,
+   "fen": "r2rb1k1/2p1n1pp/pp2R3/5p2/P2P1qN1/1PnB1NPP/2P2P2/R2Q2K1 b - - 0 24",
+   "idea": "Don't panic at a surprising defence; ask what it costs the opponent",
+   "kind": "habit",
+   "about": "general",
+   "recap": false,
+   "noteId": null,
+   "computedBy": [],
+   "ourLineSaid": false,
+   "source": "sweep"
+  },
+  {
+   "t": 426,
+   "fen": "r2rb1k1/2p1n1pp/pp2R3/5p2/P2P1qN1/1PnB1NPP/2P2P2/R2Q2K1 b - - 0 24",
+   "idea": "Once winning, look for the line that wins the most material",
+   "kind": "habit",
+   "about": "general",
+   "recap": false,
+   "noteId": null,
+   "computedBy": [],
+   "ourLineSaid": false,
+   "source": "sweep"
+  },
+  {
+   "t": 426,
+   "fen": "r2rb1k1/2p1n1pp/pp2R3/5p2/P2P1qN1/1PnB1NPP/2P2P2/R2Q2K1 b - - 0 24",
+   "idea": "Good moves follow consistent logic; none should look mysterious",
+   "kind": "principle",
+   "about": "general",
+   "recap": false,
+   "noteId": null,
+   "computedBy": [],
+   "ourLineSaid": false,
+   "source": "sweep"
+  },
+  {
+   "t": 540.5,
+   "fen": "rnbqkbnr/ppp1pppp/8/3P4/8/8/PPPP1PPP/RNBQKBNR b KQkq - 0 2",
+   "idea": "Low on the clock: simplify choices and play fast",
+   "kind": "practical",
+   "about": "general",
+   "recap": false,
+   "noteId": null,
+   "computedBy": [],
+   "ourLineSaid": false,
+   "source": "sweep"
+  },
+  {
+   "t": 544,
+   "fen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
+   "idea": "The ...Qd6 Scandinavian now even has a dedicated book",
+   "kind": "history",
+   "about": "general",
+   "recap": false,
+   "noteId": null,
+   "computedBy": [],
+   "ourLineSaid": false,
+   "source": "sweep"
+  },
+  {
+   "t": 544,
+   "fen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
+   "idea": "Recap: develop, stop Black's ideas with h3 and a4, secure d4 with c3",
+   "kind": "plan",
+   "about": "board",
+   "recap": true,
+   "noteId": null,
+   "computedBy": [],
+   "ourLineSaid": false,
+   "source": "sweep"
+  },
+  {
+   "t": 544,
+   "fen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
+   "idea": "Recap: then just improve the pieces, Re1 x-ray, knights to central squares",
+   "kind": "plan",
+   "about": "board",
+   "recap": true,
+   "noteId": null,
+   "computedBy": [],
+   "ourLineSaid": false,
+   "source": "sweep"
   }
  ]
 }

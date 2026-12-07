@@ -1,6 +1,6 @@
 {
  "video": "2Mys0GRUgM4",
- "about": "Hand-made gold from his transcript at exact boards, our words; first pass + independent check merged 2026-12-06.",
+ "about": "Gold from his transcript at exact boards, our words: first pass + independent check + a sweep for dropped ideas (2026-12-06). checkerFlag = his claim the board/engine refutes: his view, never taught as fact.",
  "ideas": [
   {
    "t": 9.5,
@@ -628,7 +628,8 @@
    "computedBy": [
     "deflectionOn"
    ],
-   "ourLineSaid": true
+   "ourLineSaid": true,
+   "checkerFlag": "copies a 7-word run of his sentence ('pins the knight and threatens to win'); reword"
   },
   {
    "t": 391.5,
@@ -1142,10 +1143,9 @@
   {
    "t": 329.5,
    "fen": "r2q1rk1/3b1pbp/2nQ1np1/pN2p3/2P1P3/4BP2/PP4PP/2KR1BNR b",
-   "noteId": null,
-   "san": null,
    "idea": "After Qxd6 Black's position is already dreadful (two pawns down, tied up)",
    "kind": "evaluation",
+   "noteId": null,
    "about": "board",
    "computedBy": [
     "evalReading"
@@ -1156,10 +1156,9 @@
   {
    "t": 441.5,
    "fen": null,
-   "noteId": null,
-   "san": null,
    "idea": "Black's ...Be3 is a good, active move",
    "kind": "evaluation",
+   "noteId": null,
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
@@ -1168,10 +1167,9 @@
   {
    "t": 441.5,
    "fen": null,
-   "noteId": null,
-   "san": null,
    "idea": "Rb1 to guard b2 against the b-file pressure before going h5",
    "kind": "move-purpose",
+   "noteId": null,
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
@@ -1180,10 +1178,9 @@
   {
    "t": 441.5,
    "fen": null,
-   "noteId": null,
-   "san": null,
    "idea": "...a4 carries no threat, so just take the pawn",
    "kind": "threat-answered",
+   "noteId": null,
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
@@ -1192,10 +1189,9 @@
   {
    "t": 441.5,
    "fen": null,
-   "noteId": null,
-   "san": null,
    "idea": "Qd7+ begins the king hunt",
    "kind": "tactic-found",
+   "noteId": null,
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
@@ -1204,14 +1200,73 @@
   {
    "t": 441.5,
    "fen": null,
-   "noteId": null,
-   "san": null,
    "idea": "Rf1+ is the tempting first check but lets the king run; avoid it",
    "kind": "why-not-move",
+   "noteId": null,
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
    "source": "checker"
+  },
+  {
+   "t": 238.5,
+   "fen": "r2q1rk1/p2b1pbp/2np1np1/1p2p3/2P1P3/2N1BP2/PP1Q2PP/2KR1BNR w - - 0 11",
+   "idea": "General bias: players over-value moves that create threats; resist it",
+   "kind": "habit",
+   "about": "general",
+   "recap": false,
+   "noteId": null,
+   "computedBy": [],
+   "ourLineSaid": false,
+   "source": "sweep"
+  },
+  {
+   "t": 441.5,
+   "fen": "2rq1rk1/2Qb1p1p/2n2bp1/pN2p3/2P1P3/P4P2/1P4PP/2KR1BNR b - - 1 16",
+   "idea": "Right after winning material is when most players go wrong",
+   "kind": "practical",
+   "about": "general",
+   "recap": false,
+   "noteId": null,
+   "computedBy": [],
+   "ourLineSaid": false,
+   "source": "sweep"
+  },
+  {
+   "t": 441.5,
+   "fen": "2rq1rk1/2Qb1p1p/2n2bp1/pN2p3/2P1P3/P4P2/1P4PP/2KR1BNR b - - 1 16",
+   "idea": "Consolidation took about four precise moves; then convert the extra piece",
+   "kind": "plan",
+   "about": "board",
+   "recap": true,
+   "noteId": null,
+   "computedBy": [],
+   "ourLineSaid": false,
+   "source": "sweep"
+  },
+  {
+   "t": 1108,
+   "fen": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+   "idea": "Early e5 is objectively bad but scores well if Black misses the refutation",
+   "kind": "practical",
+   "about": "general",
+   "recap": false,
+   "noteId": null,
+   "computedBy": [],
+   "ourLineSaid": false,
+   "source": "sweep"
+  },
+  {
+   "t": 1108,
+   "fen": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+   "idea": "He used to play this King's Indian line himself as Black",
+   "kind": "other-game",
+   "about": "general",
+   "recap": false,
+   "noteId": null,
+   "computedBy": [],
+   "ourLineSaid": false,
+   "source": "sweep"
   }
  ]
 }
