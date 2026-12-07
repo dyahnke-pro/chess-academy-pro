@@ -208,7 +208,8 @@ import { pieceMovedAgain } from './pieceMovedAgain';
 import { queenChased, queenChasedLine } from './queenChased';
 import { practicalRead } from './practicalRead';
 import { sideStuck } from './sideStuck';
-import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack } from './teachingSentence';
+import { castleFirst } from './castleFirst';
+import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst } from './teachingSentence';
 import { blockade, blockadeLine } from './blockade';
 import { tradeOfferAt, tradeOfferLine } from './tradeOffer';
 import { fileTradeAt, fileTradeLine } from './fileTrade';
@@ -3317,11 +3318,26 @@ export const BOARD_COMPUTERS = {
   },
   centralKingDanger: {
     read: ({ fen, student, namesMoves: names }, fact) => safe(() => {
+      const out: CoachFact[] = [];
       const d = detectCentralKingDanger(fen, student);
-      if (!d) return null;
-      const text = centralKingDangerClause(d, names);
-      return fact({ key: text, claims: [], text, proof: NO_PROOF.description, squares: [d.kingSquare, d.aimedFrom, d.tensionSquare], stakes: null,
-        seat: 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen, skill: 'king-stuck-center' });
+      if (d) {
+        const text = centralKingDangerClause(d, names);
+        out.push(fact({ key: text, claims: [], text, proof: NO_PROOF.description, squares: [d.kingSquare, d.aimedFrom, d.tensionSquare], stakes: null,
+          seat: 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen, skill: 'king-stuck-center' }));
+      }
+      // CASTLE FIRST (his "castle first to avoid annoying checks on b4"): the
+      // side to move can castle, and castling takes away the other side's
+      // safe checks. It names castling, so for the student only where moves
+      // may be named.
+      const cf = castleFirst(fen);
+      if (cf && (cf.side !== student || names)) {
+        const mine = cf.side === student;
+        const text = renderCastleFirst({ mine, castle: cf.castle, checks: cf.checks });
+        const key = `castle-first:${cf.side}`;
+        out.push(fact({ key, claims: [key], text, proof: NO_PROOF.description, squares: [], stakes: null,
+          seat: mine ? 'student' : 'opponent', namesStudentMove: mine, thread: LOCAL_THREAD, fen }));
+      }
+      return out.length ? out : null;
     }),
     computer: 'detectCentralKingDanger',
     kind: 'latent-danger',

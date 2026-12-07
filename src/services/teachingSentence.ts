@@ -4027,3 +4027,15 @@ export function renderThinAttack(v: { mine: boolean; queen: string; king: string
     `That is an attack with one piece: ${v.mine ? 'your' : 'their'} queen on ${v.queen} against ${kingOwner} king, with the ${defs} defending. Not enough attackers yet.${join}`,
   ], stemKeyOf(`${v.queen}|${v.king}`));
 }
+
+/** CASTLE FIRST (`castleFirst`). `mine`: the side that can castle is the student's. */
+export function renderCastleFirst(v: { mine: boolean; castle: string; checks: readonly string[] }): string {
+  const checks = andList(v.checks.map((s) => (v.mine ? `…${s}` : s)));
+  const wing = v.castle === 'O-O' ? 'short' : 'long';
+  return v.mine
+    ? rotateStem([
+      `Castle first: as long as your king stands in the middle, ${checks} ${v.checks.length === 1 ? 'is a check' : 'are checks'} they can give you, and castling ${wing} takes ${v.checks.length === 1 ? 'it' : 'them'} away.`,
+      `Castling ${wing} now is the clean move: it takes away ${checks}, ${v.checks.length === 1 ? 'a check' : 'checks'} that would otherwise cost you time.`,
+    ], stemKeyOf(`${v.castle}|${checks}`))
+    : `They can castle ${wing} now, and that takes away ${checks}, ${v.checks.length === 1 ? 'a check' : 'checks'} you could give their king in the middle.`;
+}
