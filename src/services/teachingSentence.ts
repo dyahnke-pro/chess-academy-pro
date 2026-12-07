@@ -3384,6 +3384,9 @@ export function renderWhyNot(d: WhyNotData): string {
     case 'exposed':
       first = `${d.name} leaves ${own} ${r.piece} loose on ${r.square}: nothing guards it there, and ${r.hitter} hits it`;
       break;
+    case 'hangs':
+      first = rotateStem([`${d.name} leaves ${own} ${r.piece} on ${r.square} to be taken: ${r.taker} wins it`, `${d.name} drops ${own} ${r.piece}: ${r.taker} takes it`], d.stem);
+      break;
     case 'loses':
       first = rotateStem([`${d.name} fails: ${r.because}`, `${d.name} doesn't work: ${r.because}`], d.stem);
       break;

@@ -115265,10 +115265,13 @@
 "2a6fbfc32425",
 "505c7cb8a8f0",
 "54744060d061",
+"642dd4aba611",
 "7bab552abb7d",
 "a8a514340301",
+"cd705674fc64",
 "d25393c8f905",
-"edacc2e048ab"
+"edacc2e048ab",
+"ee56b75cc1e3"
 ],
 "wrong": []
 },
@@ -115277,11 +115280,17 @@
 "same": [],
 "seen": [
 "022a93166a30",
+"0e635997b21f",
+"13ed0669364d",
 "44b3be22d465",
+"46a870231b4e",
 "6bedf3f3db86",
 "7ed7e38dfa47",
 "b9b02ff75dd8",
-"c80862fcf7ad"
+"c80862fcf7ad",
+"d030ddeccaae",
+"d98dc3ef7233",
+"fb017129bd43"
 ],
 "wrong": []
 },
@@ -115323,11 +115332,16 @@
 "seen": [
 "103b698baffd",
 "365bca0778a4",
+"42ba393b27c7",
 "45c683e3f0b8",
 "4ac77080ceb9",
+"7611296af733",
 "9848204f6a5e",
 "9ed391dc0a9d",
-"cf410934dc4c"
+"b05bf2427840",
+"cf410934dc4c",
+"d4609d81148d",
+"fabb12425f17"
 ],
 "wrong": []
 },
@@ -115350,10 +115364,15 @@
 "by": "hand",
 "same": [],
 "seen": [
+"2ba3e05a275d",
 "30195de63981",
+"41966334d22e",
 "55bcdb9ca1b4",
 "5d9aaddbfe8e",
+"65eb96b2d513",
 "6b5a3ffaf652",
+"9848204f6a5e",
+"bf2f229d8558",
 "e3c9e11d4dea",
 "eb50169d9369",
 "eec9a94da9cd",
@@ -115393,11 +115412,17 @@
 "by": "hand",
 "same": [],
 "seen": [
+"2b953239c593",
 "30195de63981",
+"47fe39049c8c",
 "494e98eb83e2",
 "59b0590c0b8d",
 "5d9aaddbfe8e",
+"7e4f72e42ed6",
+"80f507a33615",
 "a4d788fd9f43",
+"bf2f229d8558",
+"c54912b52888",
 "f9d04e6acced"
 ],
 "wrong": []
@@ -115712,20 +115737,28 @@
 },
 "6si_sctYAS0#115": {
 "by": "hand",
-"same": [],
+"same": [
+"A good plan for them: \u2026Nge7 develops, \u2026Bd7 develops, then \u2026a6 backs their pawn on b5."
+],
 "seen": [
 "01382a0edcd3",
 "1e495b84dd3d",
 "26d3ab35a25c",
 "2ea156d9ede1",
 "2f4f24a7381a",
+"3606f54f834d",
 "717d2096cff9",
 "7201addbd557",
 "78acadd3e63a",
 "79e7bdab5cc5",
 "81db485ccb69",
+"9b47984205d6",
+"9e95a1630220",
 "ae4981267bc6",
-"c627cb5c99a1"
+"b0463dca1b64",
+"be8ab8a6b99a",
+"c627cb5c99a1",
+"dcf68f1e9c58"
 ],
 "wrong": []
 },
@@ -115736,11 +115769,16 @@
 "00322abfe78b",
 "27b7232477f8",
 "2dd3dc2e2409",
+"2efd8829be4e",
 "4a9e1a32561e",
+"5a461d770e6e",
 "6053495b931f",
 "64ae928c0052",
 "64f51e3ce671",
+"a036a77befda",
+"b17925157a17",
 "c24330820cba",
+"d0b860868d30",
 "d1d43a7e8ebb"
 ],
 "wrong": []
@@ -115749,6 +115787,8 @@
 "by": "hand",
 "same": [],
 "seen": [
+"0439956af394",
+"071feafaef53",
 "1664599360fd",
 "34ce833d2359",
 "3eb935a41cf1",
@@ -115756,8 +115796,10 @@
 "609540d6157b",
 "6d179d42277f",
 "8abe830afa84",
+"8b7b87982d42",
 "b56770988eb6",
 "d9e0ce97628a",
+"f78cc4d53971",
 "f9e4be698b7e"
 ],
 "wrong": []
@@ -115772,8 +115814,10 @@
 "603e6cab8c9a",
 "6b8a17a249aa",
 "89b30527d12e",
+"9159a49ffdf1",
 "be8ab8a6b99a",
 "d5fccf88ab02",
+"e909682c5af8",
 "fded709cdecd"
 ],
 "wrong": []
@@ -115786,10 +115830,12 @@
 "1d872549d38b",
 "45b7ace78440",
 "4cdeb5aaf5c6",
+"54ab7f7c9f64",
 "9fc9a7f6b0f6",
 "a7ba861da707",
 "cd14e8357696",
-"d4b0d583a15a"
+"d4b0d583a15a",
+"ea9f0eb81e4c"
 ],
 "wrong": []
 },
@@ -116932,14 +116978,18 @@
 "same": [],
 "seen": [
 "1d872549d38b",
+"22d3670acf75",
 "2b41eb05bfb5",
 "35bba3a43c38",
 "3c3bc451e912",
 "573c9f3777f3",
+"641e9afebc33",
 "7f56c105424d",
+"97b8918a61a4",
 "b698b553860f",
 "c1dff5ad455f",
 "c41fdfebfc38",
+"de79f113f05a",
 "e5002dc17ffb",
 "ea9f0eb81e4c",
 "f7a4ed1e6c85"
@@ -116999,13 +117049,19 @@
 "seen": [
 "022cf7537f21",
 "1e495b84dd3d",
+"216d3c15e2de",
 "2ab376bce83d",
+"2ea156d9ede1",
 "2fd355d8c45c",
+"32158d955e65",
 "36936078f404",
 "3c3bc451e912",
 "54ab7f7c9f64",
+"7f950c4f50ce",
 "81db485ccb69",
 "ae4981267bc6",
+"b0257dbc6104",
+"cd14e8357696",
 "ea9f0eb81e4c"
 ],
 "wrong": []
@@ -117163,6 +117219,8 @@
 "same": [],
 "seen": [
 "2f4f24a7381a",
+"353d64666772",
+"38c485669ea2",
 "4671e83fada8",
 "4e1c464c7e4f",
 "717d2096cff9",
@@ -117170,6 +117228,8 @@
 "79e7bdab5cc5",
 "9159a49ffdf1",
 "921365fc0612",
+"ae4981267bc6",
+"b0257dbc6104",
 "d1d43a7e8ebb",
 "e909682c5af8",
 "fded709cdecd"
@@ -117200,16 +117260,22 @@
 "by": "hand",
 "same": [],
 "seen": [
+"01382a0edcd3",
 "100048b2a24f",
 "2f4f24a7381a",
+"4e1c464c7e4f",
+"606250a17419",
 "717d2096cff9",
 "7201addbd557",
 "79e7bdab5cc5",
+"9159a49ffdf1",
 "9e95a1630220",
 "ae4981267bc6",
 "be8ab8a6b99a",
 "dcf68f1e9c58",
-"ec2a8da34d58"
+"e909682c5af8",
+"ec2a8da34d58",
+"fded709cdecd"
 ],
 "wrong": []
 },
@@ -117225,10 +117291,14 @@
 "45b7ace78440",
 "4671e83fada8",
 "603e6cab8c9a",
+"766e2d04bab0",
+"aac8ed821dcb",
 "b0257dbc6104",
 "be8ab8a6b99a",
 "cd14e8357696",
-"ef6cbb10e7f7"
+"e909682c5af8",
+"ef6cbb10e7f7",
+"fded709cdecd"
 ],
 "wrong": []
 },
@@ -117238,10 +117308,16 @@
 "seen": [
 "0aa2ea7871dd",
 "176c904ad3cd",
+"45b7ace78440",
+"530dcb914425",
 "5c294fec4c8a",
+"72398cee37ad",
+"a7ba861da707",
 "b0793193fbc9",
 "b529b0ed29ac",
-"c54ffe1683c3"
+"beabab4c58cd",
+"c54ffe1683c3",
+"d5d454040e12"
 ],
 "wrong": []
 },
@@ -117377,8 +117453,14 @@
 "same": [],
 "seen": [
 "23efe14dea74",
+"321b07d8d983",
+"3761d27eb496",
+"5be2f0d19b5b",
+"6d8c991d5d61",
+"8a6965bdbfac",
 "aa276e3ca528",
 "b3678eda1cfc",
+"d3940fec99de",
 "e91daee94f22",
 "f44f6e78caee",
 "fbb4326c3039"
@@ -117389,8 +117471,14 @@
 "by": "hand",
 "same": [],
 "seen": [
+"03525ae209ad",
+"23efe14dea74",
 "4dc4e671030f",
+"6d8c991d5d61",
+"8a6965bdbfac",
 "a97e559c2a39",
+"b3678eda1cfc",
+"cdf49817a982",
 "d52030f225a9",
 "dd96ab184ccc",
 "e91daee94f22",
@@ -117704,13 +117792,18 @@
 "same": [],
 "seen": [
 "16efe9675745",
+"3059a20a0484",
+"5fee32afd432",
 "7c4229e1b7a8",
+"8c6dd39b93bd",
 "90dc57c6f08c",
 "95a491ae79fd",
 "a06604b5f660",
+"a0f7df532dd9",
 "a55ad038ada9",
 "a98b605f30ef",
-"cecba2ddd390"
+"cecba2ddd390",
+"e6801bcad454"
 ],
 "wrong": []
 },
@@ -117890,11 +117983,15 @@
 "same": [],
 "seen": [
 "131a438e754b",
+"145f71e22bca",
 "25460803bc2e",
+"3c7fa5d3c68c",
+"3d76f23126ee",
 "4dca2fd975fc",
 "588f5b131e52",
 "6553d6831d91",
 "70baad7e1429",
+"7f7e5eea1dde",
 "c736d09a6c8a",
 "e3bedd604425"
 ],
@@ -117987,15 +118084,21 @@
 "by": "hand",
 "same": [],
 "seen": [
+"0527dae22cb1",
 "10997a19a6fb",
 "21805f9ae2c3",
 "2c92342892de",
 "2e688a713ca6",
 "3ef302869d1c",
+"4b6409593af9",
 "6479e7d99819",
 "6486f9ff51c6",
+"7773e8e39f81",
 "7c398cb190f1",
-"c8088c828aa4"
+"92c44dbdd9eb",
+"c3c07ab82ceb",
+"c8088c828aa4",
+"ddb9995620c6"
 ],
 "wrong": []
 },
@@ -118020,13 +118123,17 @@
 "same": [],
 "seen": [
 "025272245555",
+"17c140c33813",
 "1f1465aff5c0",
 "89440a186a2a",
 "896a433d8a52",
 "9111d3234ffd",
 "9b4a4667c928",
+"9b8e95bd5820",
 "a23c3856cf93",
 "b5d3ad29d6b2",
+"d7a2d5d7a464",
+"eadb77041698",
 "f7fb5d0360eb"
 ],
 "wrong": []
@@ -118114,8 +118221,10 @@
 "same": [],
 "seen": [
 "07db021067d5",
+"1c067bd7ab13",
 "34d67656a299",
 "53fe31003af2",
+"67540426c9e3",
 "806470ab212f",
 "8ad1f40f140f",
 "9745405fbde7",
@@ -118149,29 +118258,44 @@
 "by": "hand",
 "same": [],
 "seen": [
+"082a3f3a2874",
 "0edc0f8160e0",
 "12d91c0a8dd8",
+"2b2a34072f00",
 "34d67656a299",
 "35d62d6347a0",
 "55e454f0e121",
+"6d707e261c36",
 "b4a0f011451d",
+"cc3e7fc54b66",
 "d38aeb9402c3",
+"daf119319aa3",
 "e00fc7913f39",
-"ee830f47f8cd"
+"ee830f47f8cd",
+"f50f31b2c899"
 ],
 "wrong": []
 },
 "6si_sctYAS0#87": {
 "by": "hand",
-"same": [],
+"same": [
+"The development plan: Bd3 first, then Nf3 and O-O."
+],
 "seen": [
+"1076ef8e681c",
+"13be25a512f7",
+"1d8d9f2bd6bd",
 "3025828ee0b1",
+"3698d7b7378b",
 "58dac22b9dd3",
 "625ae821ff86",
+"6ce40ccf6ad3",
 "6d7bd84f3ef0",
+"7483528d92d1",
 "9b6b6abcca2c",
 "9dfcc05a2838",
 "ba000a3c9f54",
+"df5d53a5d2a5",
 "fd2b4723676a"
 ],
 "wrong": []
@@ -118182,8 +118306,14 @@
 "seen": [
 "07dd09dae491",
 "22aa1abfc2ed",
+"295eb6493288",
 "4b31a2d520e3",
+"66282a2f626c",
+"6fa9ee1695d4",
 "7978e006ec80",
+"92da99c7abd5",
+"a90f88ebf2a5",
+"c88168637925",
 "d2f81441166c",
 "f369ff174a8f"
 ],
@@ -118470,13 +118600,20 @@
 "by": "hand",
 "same": [],
 "seen": [
+"0e249548202d",
 "2204da7afb07",
 "41bd449188ad",
 "4628c048e52b",
+"55545af090cd",
 "57de787a41fd",
+"5b7dccd71813",
+"640488214883",
+"88baba854506",
 "8f2248d8c4ec",
+"b325a7e74af4",
 "c4ce87acf5c6",
-"ddec2f5ee039"
+"ddec2f5ee039",
+"de0de3093e22"
 ],
 "wrong": []
 },
@@ -118964,11 +119101,16 @@
 "by": "hand",
 "same": [],
 "seen": [
+"015953a0c06d",
 "05faf5c53ff1",
 "23a49524395d",
+"26f5b38e2471",
 "2c6acd4e26bc",
 "4ed8de46d999",
-"62f933dcab70"
+"56d742a5a073",
+"62f933dcab70",
+"82e30803ee05",
+"fded59da0def"
 ],
 "wrong": []
 },
@@ -119622,9 +119764,12 @@
 "by": "hand",
 "same": [],
 "seen": [
+"06a1fc31089b",
+"39f158045c26",
 "663c077979f2",
 "75a33db91af2",
 "802d9daaf939",
+"90217882bd7d",
 "a2f517bab764",
 "a9c9505e3d65"
 ],
@@ -119696,9 +119841,14 @@
 "seen": [
 "06671756cd57",
 "1375d779103f",
+"3ef0db944953",
 "40c398c62361",
+"4a6dca0a66f4",
 "53f575090109",
-"7216f31a1089"
+"5738fca36cdc",
+"7216f31a1089",
+"8540cda4f28b",
+"fbe59acec667"
 ],
 "wrong": []
 },
@@ -119716,12 +119866,21 @@
 },
 "KNwKz9Ssi8c#181": {
 "by": "hand",
-"same": [],
+"same": [
+"Bf4 is a blunder: it gives away more than a piece, where Bg5 held.",
+"Bf4 is a slip: Qxf4 punishes it. A hallucination like this happens to strong players too \u2014 don't dwell on it, keep playing the position in front of you."
+],
 "seen": [
+"0a9d7d91fb5b",
 "3029749ac6a6",
 "3a62520abc15",
+"4abdca849c13",
+"72f085e9eec4",
+"8459d27acf35",
+"bad49ac714f9",
 "bdca47dcd414",
 "da4f76b882bc",
+"e7c49382d548",
 "f5ea7ae68ae4"
 ],
 "wrong": []
@@ -119824,8 +119983,13 @@
 "082bcd7b4300",
 "10d59dcbf5a5",
 "301cebfa6238",
+"454189c40d9b",
+"458bb5d6eeb5",
+"6ea3258b53ce",
+"7549946fd4a2",
 "7defda0fafaf",
-"7ee40b82297a"
+"7ee40b82297a",
+"ce8cc801f676"
 ],
 "wrong": []
 },
@@ -119901,6 +120065,7 @@
 "seen": [
 "2a26431c2343",
 "3f9464b0e019",
+"6dced8399a62",
 "7198215dd126",
 "92195261709c",
 "f32b47550595"
@@ -120365,11 +120530,15 @@
 "by": "hand",
 "same": [],
 "seen": [
+"03047f919beb",
+"1bbd39c47d37",
 "1bf7f3d1cd5b",
 "82bc5cc1f520",
 "8a2122c591ea",
 "9e2916ade07b",
-"d015655a07aa"
+"c377a66ebde5",
+"d015655a07aa",
+"d1fff7ad7968"
 ],
 "wrong": []
 },
@@ -121276,13 +121445,15 @@
 "396767898eed",
 "5d6208c2531f",
 "6e3853eb9131",
+"a13579b3b0c5",
 "a8547e360371",
 "ab93ff4e2091",
 "d58cff5122a5",
 "dfdb87969f19",
 "e341347d6607",
 "e6aa01a34b13",
-"eac3765969a3"
+"eac3765969a3",
+"fbe85ec78f54"
 ],
 "wrong": []
 },
@@ -121605,7 +121776,9 @@
 "6cde9a686b7e",
 "87695c203688",
 "9b4c41176ff7",
-"f261f9527b5b"
+"ddd531b3e179",
+"f261f9527b5b",
+"f68ce21d3827"
 ],
 "wrong": []
 },
@@ -122049,6 +122222,8 @@
 "same": [],
 "seen": [
 "238879e015aa",
+"392c94f2f476",
+"5f47e1ead195",
 "6ded4cb3c9d0",
 "771c9bc34d02",
 "a553c21e83f1",
@@ -123430,12 +123605,14 @@
 "by": "hand",
 "same": [],
 "seen": [
+"10fae3810a3f",
 "4daa98df4b6e",
 "5079e97d41ac",
 "5d21be0775e2",
 "6bcc9e08d9ab",
 "6d5e10012685",
 "8d3a416407d8",
+"aea4735c8a0d",
 "c35262317518",
 "e0218dcad5b8",
 "f7df0d3d7169"
@@ -123722,6 +123899,7 @@
 "04f12690a3a0",
 "5787148e59cd",
 "741bc4f32cab",
+"779375a45fd2",
 "799e25f42ccd",
 "9fb9daff0b39",
 "bc4757b950fb",
@@ -124110,14 +124288,18 @@
 },
 "lLkqjBOGgek#106": {
 "by": "hand",
-"same": [],
+"same": [
+"If Rg3 \u2026e3 fxe3 \u2026Rxg3 Rxf4 \u2026Rxf4, you come out a pawn up."
+],
 "seen": [
+"0492a01103d6",
 "0b19ec471079",
 "0bde00be5199",
 "18c541cd1c7f",
 "1b1e401c93ae",
 "4fe214ce092d",
 "6435bd6a47eb",
+"a4c08dbc6b08",
 "af901ac1a794",
 "c292277cdf45",
 "cb23b3217a66",
@@ -124216,11 +124398,13 @@
 "by": "hand",
 "same": [],
 "seen": [
+"0e5bf5a05ed3",
 "0fabc3dbec03",
 "17810bcd675a",
 "2ebc9bf13932",
 "34877cb07f4f",
 "3720d0c1e662",
+"4b1d308d7b28",
 "59a3d628b0e0",
 "9d51e342d6ca",
 "9ff290213391",
@@ -125878,11 +126062,13 @@
 "0ce6296b9c25",
 "2b72998ab72a",
 "36731b2428c3",
+"4509b05e9f88",
 "52291c8f89a8",
 "5cd7b1552f5b",
 "6f7000f0006b",
 "9d132d0b13ec",
-"c15da190f4ec"
+"c15da190f4ec",
+"e46a63d551ac"
 ],
 "wrong": []
 },
@@ -126127,9 +126313,11 @@
 "6bca86dac655",
 "6ff04ff606e0",
 "93557daa58ce",
+"aa20aeacd6bb",
 "b519b56de934",
 "b5cae4d8c4fa",
-"ba7622b6754d"
+"ba7622b6754d",
+"bf7a99bf7c91"
 ],
 "wrong": []
 },
@@ -126873,7 +127061,8 @@
 "4bcf6ceac055",
 "b7f7874081ee",
 "baaf50eb1419",
-"d2fe98963e47"
+"d2fe98963e47",
+"edf4bbcc9c88"
 ],
 "wrong": []
 },
@@ -127144,6 +127333,7 @@
 "28538d4a777c",
 "32b4df676594",
 "648fc26c8889",
+"f17c432f8bc3",
 "ff4d7e5398c3"
 ],
 "wrong": []

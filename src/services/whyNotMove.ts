@@ -31,6 +31,9 @@ export const WHY_NOT_CLOSE_CP = 30;
 export const WHY_NOT_ENGINE_RANKS = 3;
 /** How many of the eye's picks a player weighs. */
 export const WHY_NOT_EYE_PICKS = 4;
+/** The move played gets its board reason only when the engine rates it at
+ *  least this far (cp, the mover's seat) below its best: an error. */
+export const WHY_NOT_PLAYED_COST = 50;
 
 export type WhyNotReason =
   /** The line's reply (or the next one) hits the piece the try moved, or a
@@ -66,6 +69,9 @@ export type WhyNotReason =
   /** The reply hits two units of the mover's at once, and the mover has to
    *  spend its next move answering it. */
   | { kind: 'double'; reply: string; targets: Array<{ piece: string; square: string }> }
+  /** The move played puts its piece where their first reply in the line
+   *  simply takes it and wins material (the move played only). */
+  | { kind: 'hangs'; piece: string; square: string; taker: string }
   /** The line wins material or mates: the one cost walker's refutation
    *  (`weighedMoves.refutationOf`), said in its own words after the try. */
   | { kind: 'loses'; because: string };
@@ -429,12 +435,13 @@ function kingStepsReason(fen: string, m: Move, line: readonly string[]): WhyNotR
 /** THE LINE WINS SOMETHING: the one cost walker's refutation of the try
  *  against the engine's best (a pawn or more, the line named per
  *  `lineTrust`), in its own words — null when the line proves no loss. */
-function lossReason(fen: string, uci: string, student: Color, reads: readonly WeighRead[]): WhyNotReason | null {
+function lossReason(fen: string, uci: string, student: Color, reads: readonly WeighRead[], played = false): WhyNotReason | null {
   const r = refutationOf({ fen, uci, student, reads, priorMove: null, rating: null });
   if (!r?.because) return null;
   // A PIECE SIMPLY GIVEN AWAY IS NO TRY (the material refuter's own rule):
-  // the first reply takes the piece that moved, a rook's worth or more.
-  if (!r.reason.mate && r.reason.plies[0]?.uci.slice(2, 4) === uci.slice(2, 4) && r.reason.netForWinner >= 4) return null;
+  // the first reply takes the piece that moved, a rook's worth or more. The
+  // move PLAYED is said all the same: it was made, and it drops the piece.
+  if (!played && !r.reason.mate && r.reason.plies[0]?.uci.slice(2, 4) === uci.slice(2, 4) && r.reason.netForWinner >= 4) return null;
   return { kind: 'loses', because: r.because };
 }
 
@@ -500,6 +507,21 @@ function checkKingReason(fen: string, m: Move, line: readonly string[]): WhyNotR
 /** LEFT LOOSE WHERE IT LANDS: nothing of the mover's guards the piece the
  *  try moved on its new square, and the other side has a quiet move that hits
  *  it there from a square the mover cannot take on for free. */
+/** THE PIECE LEFT TO BE TAKEN (the move played only): the line's first
+ *  reply captures the piece that moved, and that capture wins material on its
+ *  own (the exchange on that square nets them something). */
+function hangsReason(fen: string, m: Move, line: readonly string[]): WhyNotReason | null {
+  if (m.piece === 'k' || line[0] !== uciOf(m) || !line[1] || line[1].slice(2, 4) !== m.to) return null;
+  const after = boardOf(fen);
+  if (!after || !play(after, line[0])) return null;
+  const them = other(m.color);
+  if (legalSeeGainFor(after.fen(), m.to, them) <= 0) return null;
+  const reply = boardOf(after.fen());
+  const r = reply ? play(reply, line[1]) : null;
+  if (!r) return null;
+  return { kind: 'hangs', piece: name(m.piece), square: m.to, taker: dotted(r.san, them) };
+}
+
 function exposedReason(fen: string, m: Move): WhyNotReason | null {
   if (m.piece === 'p' || m.piece === 'k' || m.captured) return null;
   const after = boardOf(fen);
@@ -648,7 +670,24 @@ export function whyNotMove(args: { fen: string; student: Color; rating: number; 
     for (let j = out.length - 1; j >= 0; j -= 1) if (drop.has(out[j])) out.splice(j, 1);
   }
   if (playedMove) {
-    const g = guardedReason(args.fen, playedMove);
+    // THE MOVE PLAYED, WHEN IT IS AN ERROR (2026-12-07): the board's own
+    // reason it falls short, read on its own line exactly as a try's is —
+    // "Qxd4 runs into …Nc6, which hits your queen", "Bf4 drops the bishop".
+    // Its read is the line from the board after it (the caller's), and it is
+    // said only where the engine rates it at least `WHY_NOT_PLAYED_COST`
+    // below its best: a sound move has no reason to fall short.
+    const read = uniq.find((r) => r.moves[0] === playedUci);
+    const cost = read && read !== best ? Math.round(seatCp(best, mover) - seatCp(read, mover)) : null;
+    let said = false;
+    if (read && cost !== null && cost >= WHY_NOT_PLAYED_COST) {
+      const line = read.moves;
+      const r = (owned === temptingKey(playedUci as string) ? null : lossReason(args.fen, playedUci as string, args.student, uniq, true)) ?? hangsReason(args.fen, playedMove, line) ?? checkHitReason(args.fen, playedMove, line) ?? kingStepsReason(args.fen, playedMove, line)
+        ?? blockGuardReason(args.fen, playedMove, line) ?? metReason(args.fen, playedMove, line) ?? checkKingReason(args.fen, playedMove, line) ?? kickReason(args.fen, playedMove, line)
+        ?? doubleReason(args.fen, playedMove, line) ?? leverReason(args.fen, playedMove, line) ?? shutsInReason(args.fen, playedMove) ?? opensKingFileReason(args.fen, playedMove)
+        ?? outpostReason(args.fen, playedMove, line, best.moves) ?? guardedReason(args.fen, playedMove) ?? exposedReason(args.fen, playedMove);
+      if (r) { out.push(build(args.fen, playedMove, r, { best: bestSan, cost, engineBest: false, played: true, line })); said = r.kind === 'guarded'; }
+    }
+    const g = said ? null : guardedReason(args.fen, playedMove);
     if (g) out.push(build(args.fen, playedMove, g, { best: bestSan, cost: null, engineBest: false, played: true, line: [] }));
   }
   return out;
@@ -695,7 +734,7 @@ function build(fen: string, m: Move, reason: WhyNotReason, o: { best: string | n
     case 'check-king': sq.add(reason.king); break;
     case 'lever': sq.add(reason.square); break;
     case 'double': for (const t of reason.targets) sq.add(t.square); break;
-    case 'exposed': sq.add(reason.square); break;
+    case 'exposed': case 'hangs': sq.add(reason.square); break;
   }
   // A threat that is no threat is an observation, not the try's rule-out:
   // its own claim, so the rule-out (`tempting:`/`try:`, shared with
