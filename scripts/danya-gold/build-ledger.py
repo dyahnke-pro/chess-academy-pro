@@ -50,7 +50,9 @@ def check(ledger_path, gold_path):
         if n and n not in NONE_REASONS:
             bad.append((p['n'], n))
         for gi in g or []:
-            if not (0 <= gi < len(gold)):
+            if isinstance(gi, str) and gi.startswith('add:'):
+                continue  # a new idea the ledger adds (its <id>.adds.json)
+            if not isinstance(gi, int) or not (0 <= gi < len(gold)):
                 bad.append((p['n'], f'gold index {gi} out of range'))
             used.add(gi)
     orphan = [gi for gi in range(len(gold)) if gi not in used and gold[gi].get('t') is not None]
