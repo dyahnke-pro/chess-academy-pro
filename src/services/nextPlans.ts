@@ -767,6 +767,52 @@ export function deriveNextPlanFacts(
       }
     }
   }
+
+  // BREAK THE PAWN IN FRONT OF THE BATTERY (his "remove g6 so the
+  // bishop-queen battery bites", "take on g6, opening the king"): the
+  // student's queen and bishop stand together on one diagonal aimed at their
+  // castled king, and the first unit of theirs down it is a pawn of the king's
+  // cover, with the square behind it next to their king. An own pawn on the
+  // way that can take that pawn is the lever.
+  if (queensOn && enemyKing) {
+    const dirs: Array<[number, number]> = [[1, 1], [1, -1], [-1, 1], [-1, -1]];
+    const at = (f: number, r: number): string => `${String.fromCharCode(97 + f)}${r + 1}`;
+    const kd = (sq: string): number => Math.max(Math.abs(sq.charCodeAt(0) - enemyKing.square.charCodeAt(0)), Math.abs(Number(sq[1]) - Number(enemyKing.square[1])));
+    let done = false;
+    for (const bsh of all.filter((c) => c.type === 'b' && c.color === studentColorWB)) {
+      if (done) break;
+      for (const [df, dr] of dirs) {
+        let f = bsh.square.charCodeAt(0) - 97 + df; let r = Number(bsh.square[1]) - 1 + dr;
+        // the queen right behind the bishop on the same diagonal (the battery)
+        const bf = bsh.square.charCodeAt(0) - 97 - df; const br = Number(bsh.square[1]) - 1 - dr;
+        let qb: string | null = null;
+        for (let x = bf, y = br; x >= 0 && x < 8 && y >= 0 && y < 8; x -= df, y -= dr) { const c = chess.get(at(x, y) as Square); if (!c) continue; if (c.type === 'q' && c.color === studentColorWB) qb = at(x, y); break; }
+        if (!qb) continue;
+        let lever: string | null = null;
+        while (f >= 0 && f < 8 && r >= 0 && r < 8) {
+          const sq = at(f, r); const c = chess.get(sq as Square);
+          if (c) {
+            if (c.color === studentColorWB && c.type === 'p' && !lever) { lever = sq; f += df; r += dr; continue; }
+            if (c.color === enemy && c.type === 'p' && kd(sq) <= 2) {
+              const nf = f + df; const nr = r + dr;
+              const behind = nf >= 0 && nf < 8 && nr >= 0 && nr < 8 ? at(nf, nr) : null;
+              const leverTakes = !lever || (Math.abs(lever.charCodeAt(0) - sq.charCodeAt(0)) === 1 && Number(sq[1]) - Number(lever[1]) === (studentColorWB === 'w' ? 1 : -1));
+              if (behind && kd(behind) <= 1 && leverTakes) {
+                const how = lever ? `your pawn on ${lever} can take it and tear open the cover in front of their king` : `once it is gone, the line runs on to ${behind}, next to their king`;
+                add('king-attack', `break open their pawn on ${sq} in front of their king on ${enemyKing.square}`, `breaking open their pawn on ${sq}`,
+                  `your queen on ${qb} and bishop on ${bsh.square} stand in one line aimed at it: ${how}`,
+                  [sq, behind, enemyKing.square], null);
+                done = true;
+              }
+            }
+            break;
+          }
+          f += df; r += dr;
+        }
+        if (done) break;
+      }
+    }
+  }
   return plans;
 }
 
