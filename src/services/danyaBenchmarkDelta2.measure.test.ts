@@ -55,6 +55,13 @@ it.runIf(RUN)('delta 2: the changed computers on every benchmark move', { timeou
         try { arrived = new Chess(m.fenBefore).move(m.san).to; } catch { arrived = null; }
         for (const c of pinnedCaptures(m.fenAfter, arrived)) facts.push({ computer: 'lineTactics', text: renderPinnedCapture(c.data, it2.student), kept: false, held: 'delta' });
       }
+      if (COMPUTERS.has('moveFundamentals')) {
+        for (const tense of ['now', 'past'] as const) {
+          for (const f of readBoardAll('moveFundamentals', { words: { fenBefore: m.fenBefore, san: m.san, moverIsStudent: m.fenBefore.split(' ')[1] === it2.student, tense, namesPlayedMove: true }, follow: [] } as never)) {
+            if (/square away from|while it is free/.test(f.text)) facts.push({ computer: 'computeMoveFundamentals', text: f.text, kept: false, held: 'delta' });
+          }
+        }
+      }
       if (COMPUTERS.has('boardPlans')) {
         for (const fen of [m.fenBefore, m.fenAfter]) for (const f of readBoardAll('boardPlans', { fen, student: it2.student, withTrump: true, planOwnsBreaks: true })) if (/rook belongs behind/.test(f.text)) facts.push({ computer: 'boardPlanFacts', text: f.text, kept: false, held: 'delta' });
       }

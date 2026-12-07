@@ -80,6 +80,10 @@ export type WhyNotReason =
   /** A pawn move leaves another pawn of the mover's with no pawn to guard it
    *  (`open`: on a file with no pawn of theirs, open to their rooks). */
   | { kind: 'pawn-loose'; square: string; open: boolean }
+  /** A check met by a block that develops a piece off its home square. */
+  | { kind: 'block-develops'; reply: string; piece: string }
+  /** A check the king simply steps out of (not a discovery). */
+  | { kind: 'king-runs'; reply: string; to: string }
   /** The line wins material or mates: the one cost walker's refutation
    *  (`weighedMoves.refutationOf`), said in its own words after the try. */
   | { kind: 'loses'; because: string };
@@ -425,6 +429,37 @@ function blockGuardReason(fen: string, m: Move, line: readonly string[]): WhyNot
   return { kind: 'block-guard', reply: sansOf(fen, line.slice(0, 2))[1] ?? '', piece: name(tryBoard.get(hit)!.type), square: hit };
 }
 
+/** THE CHECK EASILY BLOCKED (his "Bb5+ is easily blocked by …Nc6"): the
+ *  reply interposes a minor piece straight off its home square — the block
+ *  develops it. */
+function blockDevelopsReason(fen: string, m: Move, line: readonly string[]): WhyNotReason | null {
+  if (!m.san.includes('+') || m.san.includes('#')) return null;
+  const tryBoard = boardAfter(fen, line.slice(0, 1));
+  if (!tryBoard || !line[1]) return null;
+  const rm = ((): Move | null => { const c = new Chess(tryBoard.fen()); return play(c, line[1]); })();
+  if (!rm || rm.captured || (rm.piece !== 'n' && rm.piece !== 'b')) return null;
+  if (rm.from[1] !== (rm.color === 'w' ? '1' : '8')) return null;
+  // it blocks: the checker no longer gives check after it
+  const post = boardAfter(fen, line.slice(0, 2));
+  if (!post || post.inCheck()) return null;
+  const king = tryBoard.board().flat().find((p) => p && p.type === 'k' && p.color === rm.color);
+  if (!king || !tryBoard.attackers(king.square, m.color).includes(m.to)) return null;
+  return { kind: 'block-develops', reply: sansOf(fen, line.slice(0, 2))[1] ?? '', piece: name(rm.piece) };
+}
+
+/** THE CHECK THAT ONLY CHASES (his "Rf1+ lets the king run"): a direct check
+ *  the king answers by stepping away (said for a try the engine rates lower). */
+function kingRunsReason(fen: string, m: Move, line: readonly string[]): WhyNotReason | null {
+  if (!m.san.includes('+') || m.san.includes('#')) return null;
+  const tryBoard = boardAfter(fen, line.slice(0, 1));
+  if (!tryBoard || !line[1]) return null;
+  const king = tryBoard.board().flat().find((p) => p && p.type === 'k' && p.color !== m.color);
+  if (!king || !tryBoard.attackers(king.square, m.color).includes(m.to) || line[1].slice(0, 2) !== king.square) return null;
+  const rm = ((): Move | null => { const c = new Chess(tryBoard.fen()); return play(c, line[1]); })();
+  if (!rm || rm.captured) return null;
+  return { kind: 'king-runs', reply: sansOf(fen, line.slice(0, 2))[1] ?? '', to: rm.to };
+}
+
 /** THE DISCOVERED CHECK THAT FIZZLES: the try uncovers a check (another piece
  *  gives it), the reply steps the king out, and nothing is won. */
 function kingStepsReason(fen: string, m: Move, line: readonly string[]): WhyNotReason | null {
@@ -707,10 +742,11 @@ export function whyNotMove(args: { fen: string; student: Color; rating: number; 
     // every one of them: what it gives up for the line the engine still
     // prefers. A try the engine rates lower is said with its first reason, the
     // line's material first (the one cost walker), then the board's.
+    const cost0 = isBest ? 0 : Math.max(0, Math.round(seatCp(best, mover) - seatCp(read, mover)));
     const reasons: WhyNotReason[] = isBest
       ? [opensKingFileReason(args.fen, m), shutsInReason(args.fen, m), outpostReason(args.fen, m, line, against?.moves ?? null), holeReason(args.fen, m), pawnLooseReason(args.fen, m)].filter((x): x is WhyNotReason => !!x)
-      : [(owned === temptingKey(uci) ? null : lossReason(args.fen, uci, args.student, uniq)) ?? checkHitReason(args.fen, m, line) ?? kingStepsReason(args.fen, m, line) ?? blockGuardReason(args.fen, m, line) ?? metReason(args.fen, m, line)
-        ?? checkKingReason(args.fen, m, line) ?? kickReason(args.fen, m, line) ?? replyLines(args.reads ?? [], uci, mover).slice(1).map((l) => kickReason(args.fen, m, l)).find((x) => !!x)
+      : [(owned === temptingKey(uci) ? null : lossReason(args.fen, uci, args.student, uniq)) ?? checkHitReason(args.fen, m, line) ?? kingStepsReason(args.fen, m, line) ?? blockGuardReason(args.fen, m, line) ?? blockDevelopsReason(args.fen, m, line) ?? metReason(args.fen, m, line)
+        ?? checkKingReason(args.fen, m, line) ?? (cost0 >= WHY_NOT_PLAYED_COST ? kingRunsReason(args.fen, m, line) : null) ?? kickReason(args.fen, m, line) ?? replyLines(args.reads ?? [], uci, mover).slice(1).map((l) => kickReason(args.fen, m, l)).find((x) => !!x)
         ?? replyLines(args.reads ?? [], uci, mover).map((l) => doubleReason(args.fen, m, l)).find((x) => !!x) ?? leverReason(args.fen, m, line) ?? shutsInReason(args.fen, m) ?? opensKingFileReason(args.fen, m)
         ?? outpostReason(args.fen, m, line, best.moves) ?? holeReason(args.fen, m) ?? pawnLooseReason(args.fen, m) ?? guardedReason(args.fen, m) ?? exposedReason(args.fen, m)].filter((x): x is WhyNotReason => !!x);
     // The threat a try only seems to make is its own claim beside the reason
@@ -755,7 +791,7 @@ export function whyNotMove(args: { fen: string; student: Color; rating: number; 
     if (read && cost !== null && cost >= WHY_NOT_PLAYED_COST) {
       const line = read.moves;
       const r = (owned === temptingKey(playedUci as string) ? null : lossReason(args.fen, playedUci as string, args.student, uniq, true)) ?? hangsReason(args.fen, playedMove, line) ?? checkHitReason(args.fen, playedMove, line) ?? kingStepsReason(args.fen, playedMove, line)
-        ?? blockGuardReason(args.fen, playedMove, line) ?? metReason(args.fen, playedMove, line) ?? checkKingReason(args.fen, playedMove, line) ?? kickReason(args.fen, playedMove, line)
+        ?? blockGuardReason(args.fen, playedMove, line) ?? blockDevelopsReason(args.fen, playedMove, line) ?? metReason(args.fen, playedMove, line) ?? checkKingReason(args.fen, playedMove, line) ?? kingRunsReason(args.fen, playedMove, line) ?? kickReason(args.fen, playedMove, line)
         ?? doubleReason(args.fen, playedMove, line) ?? leverReason(args.fen, playedMove, line) ?? shutsInReason(args.fen, playedMove) ?? opensKingFileReason(args.fen, playedMove)
         ?? outpostReason(args.fen, playedMove, line, best.moves) ?? guardedReason(args.fen, playedMove) ?? exposedReason(args.fen, playedMove);
       if (r) { out.push(build(args.fen, playedMove, r, { best: bestSan, cost, engineBest: false, played: true, line })); said = r.kind === 'guarded'; }
@@ -817,6 +853,8 @@ function build(fen: string, m: Move, reason: WhyNotReason, o: { best: string | n
     case 'lever': sq.add(reason.square); break;
     case 'double': for (const t of reason.targets) sq.add(t.square); break;
     case 'exposed': case 'hangs': case 'hole': case 'pawn-loose': sq.add(reason.square); break;
+    case 'king-runs': sq.add(reason.to); break;
+    case 'block-develops': break;
   }
   // A threat that is no threat is an observation, not the try's rule-out:
   // its own claim, so the rule-out (`tempting:`/`try:`, shared with

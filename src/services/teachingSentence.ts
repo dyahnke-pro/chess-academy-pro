@@ -3406,6 +3406,12 @@ export function renderWhyNot(d: WhyNotData): string {
     case 'exposed':
       first = `${d.name} leaves ${own} ${r.piece} loose on ${r.square}: nothing guards it there, and ${r.hitter} hits it`;
       break;
+    case 'block-develops':
+      first = rotateStem([`${d.name} is easily met: ${r.reply} blocks the check and develops the ${r.piece}`, `After ${d.name}, ${r.reply} blocks it, and the ${r.piece} comes out at the same time`], d.stem);
+      break;
+    case 'king-runs':
+      first = `${d.name} only chases the king: ${r.reply} steps it to ${r.to}`;
+      break;
     case 'hole':
       first = rotateStem([
         `${d.name} gives up the ${r.square} square for good: no pawn of ${d.mine ? 'yours' : 'theirs'} can cover it again, and ${opp} ${r.by.piece} on ${r.by.square} can get there`,

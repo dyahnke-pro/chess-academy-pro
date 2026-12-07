@@ -50,4 +50,13 @@ describe.runIf(reads.size > 0)('whyNotMove: the move played, when it is an error
     const t = texts('r3k1nr/pp1n1ppp/2pq4/3p1b2/3P4/2N1PN2/PP2BPPP/R2Q1RK1 b kq - 4 10', 'b6', 'b');
     expect(t).toContain('…b6 leaves your pawn on c6 with no pawn to guard it, on a file open to their rooks.');
   });
+  it('a check easily blocked by a developing piece (Bb5+ …Nc6)', () => {
+    const fen = 'rnb1kbnr/ppp1pppp/8/q7/3P4/2N5/PPP2PPP/R1BQKBNR w KQkq - 1 5';
+    const reads = [
+      { evaluation: 50, mate: null, moves: ['g1f3', 'g8f6', 'f1d3'] },
+      { evaluation: -20, mate: null, moves: ['f1b5', 'b8c6', 'g1f3'] },
+    ];
+    const t = readBoardAll('whyNotMove', { fen, student: 'w', rating: 400, reads, played: null, priorMove: null }).map((f) => f.text);
+    expect(t.some((x) => /Bb5\+ is easily met: …Nc6 blocks the check and develops the knight|After Bb5\+, …Nc6 blocks it, and the knight comes out/.test(x))).toBe(true);
+  });
 });
