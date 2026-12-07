@@ -65,6 +65,9 @@ export type MoveFundamentalId =
   /** THE X-RAY (his "Re1 x-rays the queen on e7"): the moved slider lines
    *  up on their queen or king through one or two pieces. */
   | 'x-ray'
+  /** MATE IF IT MOVES (his "Rd1: if the knight moves, mate on d8"): one
+   *  piece of theirs now holds the mate the moved piece threatens behind it. */
+  | 'mate-if-moves'
   /** A pawn move that frees a home-square bishop's diagonal (d3 opens c1; g3
    *  prepares the fianchetto). Its own idea, so "develop" taught on move 3 does
    *  not silence it on move 9 (hand walk 2026-09-24). */
@@ -122,6 +125,7 @@ export const FUNDAMENTAL_CLAIM_FAMILY: Record<MoveFundamentalId, string | null> 
   'recapture-pinned': null,
   'unpins': null,
   'x-ray': null,
+  'mate-if-moves': null,
   'open-diagonal': null,
   tempo: null,
   'attack-defender': null,
@@ -218,6 +222,7 @@ export const MOVE_FUNDAMENTAL_TAG: Record<MoveFundamentalId, MisconceptionTagId 
   'recapture-pinned': null,
   'unpins': null,
   'x-ray': null,
+  'mate-if-moves': null,
   outpost: 'misplaced-piece',
   // No tag names "ceded the centre" — `space-conceded` is the space axis, not
   // the centre one, and mapping here would file centre evidence under space.
@@ -1181,6 +1186,51 @@ export function computeMoveFundamentals(
     }
   }
 
+  // ── MATE IF IT MOVES (his "Rd1 switches to the d-file: if the knight
+  //    moves, mate on d8"): a piece of theirs that, were it gone from its
+  //    square, would let the moved piece mate in one — a mate that is not
+  //    there with it in place, and was not there before the move.
+  if (mv.piece !== 'k' && mv.piece !== 'p' && !after.inCheck()) {
+    try {
+      const asMover = (fen: string): string => { const p2 = fen.split(' '); p2[1] = mover; p2[3] = '-'; return p2.join(' '); };
+      const mates = (fen: string): string | null => {
+        const b = new Chess(fen);
+        for (const x of b.moves({ verbose: true })) { if (x.from !== mv.to) continue; b.move(x); const m8 = b.isCheckmate(); b.undo(); if (m8) return x.san; }
+        return null;
+      };
+      if (!mates(asMover(after.fen()))) {
+        for (const row of after.board()) {
+          let done = false;
+          for (const c of row) {
+            if (!c || c.color !== enemy || c.type === 'k' || c.type === 'p') continue;
+            const b = new Chess(asMover(after.fen()));
+            b.remove(c.square);
+            let san: string | null = null;
+            try { san = mates(b.fen()); } catch { san = null; }
+            if (!san) continue;
+            // every move it has lets a mate in: none of them still covers it
+            const em = new Chess(after.fen());
+            const its = em.turn() === enemy ? em.moves({ verbose: true }).filter((x) => x.from === c.square) : [];
+            if (its.length === 0 || its.some((x) => { em.move(x); let ok = false; try { ok = !!mates(asMover(em.fen())); } catch { ok = false; } em.undo(); return !ok; })) continue;
+            const nm = PIECE_NAME[c.type] ?? 'piece';
+            out.push({
+              id: 'mate-if-moves',
+              weight: 56,
+              led: `ties their ${nm} on ${c.square} down: if it moves, ${san.replace('#', '')} is mate`,
+              selfContained: `pins their ${nm} on ${c.square} to the mate behind it: if it moves, ${san} mates`,
+              imperative: `tie their ${nm} on ${c.square} to a mate behind it`,
+              pointer: `find the line where their ${nm} on ${c.square} is all that stops a mate`,
+              squares: [mv.to, c.square],
+            });
+            done = true;
+            break;
+          }
+          if (done) break;
+        }
+      }
+    } catch { /* no read */ }
+  }
+
   // ── THE SQUARE, WHILE IT IS FREE (Danya gold: "…Bf5 now, before Bd3 takes
   //    the square away"). A minor developing to a square it lands on safely
   //    now, where one developing move of theirs (a knight or bishop off its
@@ -1721,6 +1771,7 @@ const PRINCIPLE_REASON: Record<MoveFundamental['id'], string | null> = {
   'recapture-pinned': 'before taking back, check which of your pieces is pinned — a pinned piece cannot take',
   'unpins': 'a pinned piece is half a piece: free it before you need it',
   'x-ray': 'a line through pieces is still a line: when they move, it opens',
+  'mate-if-moves': 'a piece that blocks a mate is tied to its square: it cannot move',
 };
 
 
@@ -1799,6 +1850,7 @@ const REASON_NAMES_SIDES: Record<MoveFundamental['id'], boolean> = {
   'recapture-pinned': true,
   'unpins': true,
   'x-ray': true,
+  'mate-if-moves': true,
 };
 
 /** The reason a rule gives is TRUE on this board. The tempo reason talks about
@@ -1885,6 +1937,7 @@ const REPEAT_TEACHES: Record<MoveFundamental['id'], boolean> = {
   'recapture-pinned': false,
   'unpins': false,
   'x-ray': false,
+  'mate-if-moves': false,
 };
 
 /** Which positive fundamentals are opening PRINCIPLES a beginner is taught.
@@ -1909,6 +1962,7 @@ const IS_OPENING_PRINCIPLE: Record<MoveFundamental['id'], boolean> = {
   'recapture-pinned': false,
   'unpins': false,
   'x-ray': false,
+  'mate-if-moves': false,
   // Kicking a piece with a pawn to gain time is taught as a rule of the
   // opening — his 9.f4 "chasing the knight away".
   tempo: true,

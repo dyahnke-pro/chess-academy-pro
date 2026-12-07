@@ -54,6 +54,7 @@ export const FUNDAMENTAL_IDEA: Record<MoveFundamentalId, IdeaKind> = {
   'recapture-pinned': 'recapture',
   unpins: 'unpin',
   'x-ray': 'pressure',
+  'mate-if-moves': 'mate',
   'open-diagonal': 'prepare',
   tempo: 'tempo',
   'attack-defender': 'pressure',
