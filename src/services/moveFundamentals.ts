@@ -72,6 +72,9 @@ export type MoveFundamentalId =
    *  move stands between their piece and the unit it guarded, which is now
    *  there to be won. */
   | 'cuts-guard'
+  /** MAKES A SQUARE SAFE TO DEVELOP TO (his "with g4 covered, the dark
+   *  bishop can develop to e3"). */
+  | 'readies-development'
   /** A pawn move that frees a home-square bishop's diagonal (d3 opens c1; g3
    *  prepares the fianchetto). Its own idea, so "develop" taught on move 3 does
    *  not silence it on move 9 (hand walk 2026-09-24). */
@@ -131,6 +134,7 @@ export const FUNDAMENTAL_CLAIM_FAMILY: Record<MoveFundamentalId, string | null> 
   'x-ray': null,
   'mate-if-moves': null,
   'cuts-guard': null,
+  'readies-development': null,
   'open-diagonal': null,
   tempo: null,
   'attack-defender': null,
@@ -229,6 +233,7 @@ export const MOVE_FUNDAMENTAL_TAG: Record<MoveFundamentalId, MisconceptionTagId 
   'x-ray': null,
   'mate-if-moves': null,
   'cuts-guard': null,
+  'readies-development': null,
   outpost: 'misplaced-piece',
   // No tag names "ceded the centre" — `space-conceded` is the space axis, not
   // the centre one, and mapping here would file centre evidence under space.
@@ -1276,6 +1281,38 @@ export function computeMoveFundamentals(
     }
   } catch { /* no read */ }
 
+  // ── READIES A DEVELOPING MOVE (his "with g4 covered, the dark bishop can
+  //    develop to e3"): a knight or bishop of the mover's still at home could
+  //    not land on a square before the move without losing material, and can
+  //    after it. An opening idea: development, not a late-game regroup.
+  if (!after.inCheck() && Number(fenBefore.split(' ')[5] ?? '99') <= 20) {
+    try {
+      const flipM = (fen: string): string => { const p2 = fen.split(' '); p2[1] = mover; p2[3] = '-'; return p2.join(' '); };
+      const bA = new Chess(flipM(after.fen()));
+      const homeRank = mover === 'w' ? '1' : '8';
+      for (const x of bA.moves({ verbose: true })) {
+        if ((x.piece !== 'n' && x.piece !== 'b') || x.captured || x.from[1] !== homeRank || x.from === mv.from || x.to === mv.to) continue;
+        const pre = new Chess(fenBefore);
+        let pm;
+        try { pm = pre.move({ from: x.from, to: x.to }); } catch { continue; }
+        if (!pm || legalSeeGainFor(pre.fen(), x.to as Square, enemy) <= 0) continue;
+        const post = new Chess(bA.fen()); post.move({ from: x.from, to: x.to });
+        if (legalSeeGainFor(post.fen(), x.to as Square, enemy) > 0) continue;
+        const pn = x.piece === 'n' ? 'knight' : 'bishop';
+        out.push({
+          id: 'readies-development',
+          weight: 42,
+          led: `makes ${x.to} safe for your ${pn} on ${x.from}: it can develop there next`,
+          selfContained: `prepares to develop your ${pn} to ${x.to}, a square it would have lost material on before`,
+          imperative: `make ${x.to} safe, then develop your ${pn} there`,
+          pointer: `make a square safe for your ${pn} before you develop it`,
+          squares: [mv.to, x.from, x.to],
+        });
+        break;
+      }
+    } catch { /* no read */ }
+  }
+
   // ── THE SQUARE, WHILE IT IS FREE (Danya gold: "…Bf5 now, before Bd3 takes
   //    the square away"). A minor developing to a square it lands on safely
   //    now, where one developing move of theirs (a knight or bishop off its
@@ -1818,6 +1855,7 @@ const PRINCIPLE_REASON: Record<MoveFundamental['id'], string | null> = {
   'x-ray': 'a line through pieces is still a line: when they move, it opens',
   'mate-if-moves': 'a piece that blocks a mate is tied to its square: it cannot move',
   'cuts-guard': 'a guard along a line can be cut: step in between, and what it held is loose',
+  'readies-development': 'make the square safe first, then develop to it',
 };
 
 
@@ -1898,6 +1936,7 @@ const REASON_NAMES_SIDES: Record<MoveFundamental['id'], boolean> = {
   'x-ray': true,
   'mate-if-moves': true,
   'cuts-guard': true,
+  'readies-development': true,
 };
 
 /** The reason a rule gives is TRUE on this board. The tempo reason talks about
@@ -1986,6 +2025,7 @@ const REPEAT_TEACHES: Record<MoveFundamental['id'], boolean> = {
   'x-ray': false,
   'mate-if-moves': false,
   'cuts-guard': false,
+  'readies-development': false,
 };
 
 /** Which positive fundamentals are opening PRINCIPLES a beginner is taught.
@@ -2012,6 +2052,7 @@ const IS_OPENING_PRINCIPLE: Record<MoveFundamental['id'], boolean> = {
   'x-ray': false,
   'mate-if-moves': false,
   'cuts-guard': false,
+  'readies-development': false,
   // Kicking a piece with a pawn to gain time is taught as a rule of the
   // opening — his 9.f4 "chasing the knight away".
   tempo: true,
