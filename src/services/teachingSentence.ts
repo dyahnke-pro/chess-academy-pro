@@ -4074,3 +4074,22 @@ export function renderComplexMoot(v: { mine: boolean; san: string; colour: 'ligh
     `The ${v.colour} squares ${sq} are weaker after ${v.san}, and it does not matter yet: ${v.mine ? 'they have' : 'you have'} no ${v.colour}-squared bishop.`,
   ], stemKeyOf(`${v.san}|${sq}`));
 }
+
+/** A ROOK BEHIND ITS OWN PAWN (`fileReads.rookBlocked`). `mine`: the student's rook. */
+export function renderRookBlocked(v: { mine: boolean; rook: string; pawn: string }): string {
+  const owner = v.mine ? 'your' : 'their';
+  return rotateStem([
+    `The rook on ${v.rook} does little for now: ${owner} own pawn on ${v.pawn} shuts the ${v.rook[0]}-file in front of it.`,
+    `On ${v.rook} the rook looks at ${owner} own pawn on ${v.pawn}: the ${v.rook[0]}-file stays shut until that pawn moves.`,
+  ], stemKeyOf(`${v.rook}|${v.pawn}`));
+}
+
+/** THE PAWN THAT OPENS A FILE (`fileReads.fileOpener`). `mine`: the student's pawn. */
+export function renderFileOpener(v: { mine: boolean; pawn: string; file: string; rook: string; target: string; king: string }): string {
+  const owner = v.mine ? 'your' : 'their';
+  const kingOwner = v.mine ? 'their' : 'your';
+  return rotateStem([
+    `The pawn on ${v.pawn} heads for the pawn on ${v.target}, to pry open the ${v.file}-file toward ${kingOwner} king on ${v.king} — with ${owner} rook on ${v.rook} already behind it.`,
+    `With ${owner} rook on ${v.rook} behind it, the pawn on ${v.pawn} aims at ${v.target}: the point is to rip open the ${v.file}-file in front of ${kingOwner} king.`,
+  ], stemKeyOf(`${v.pawn}|${v.target}`));
+}

@@ -211,7 +211,8 @@ import { sideStuck } from './sideStuck';
 import { castleFirst, kingTuck } from './castleFirst';
 import { harmlessCheck } from './harmlessCheck';
 import { complexMoot } from './complexMoot';
-import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderKingTuck, renderComplexMoot } from './teachingSentence';
+import { rookBlocked, fileOpener } from './fileReads';
+import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileOpener } from './teachingSentence';
 import { blockade, blockadeLine } from './blockade';
 import { tradeOfferAt, tradeOfferLine } from './tradeOffer';
 import { fileTradeAt, fileTradeLine } from './fileTrade';
@@ -4629,6 +4630,23 @@ export const BOARD_COMPUTERS = {
       const top = replies[0];
       const whiteCp = !top || (top.cp === null && top.mate === null) ? null : seatCp({ evaluation: top.cp ?? 0, mate: top.mate }, 'w');
       const out: CoachFact[] = [];
+      // THE FILE READS: a rook behind its own pawn (his "Re1 does nothing since
+      // the e3 pawn blocks the file"), and the pawn that pries a file open
+      // toward the king with a rook behind it (his "h5 to rip open the h-file").
+      const rb = rookBlocked(fenBefore, san);
+      if (rb) {
+        const mine = rb.mover === student;
+        const key = `rook-blocked:${rb.rook}`;
+        out.push(fact({ key, claims: [key], text: renderRookBlocked({ mine, rook: rb.rook, pawn: rb.pawn }), proof: NO_PROOF.description, squares: [rb.rook, rb.pawn], stakes: null,
+          seat: mine ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: fenAfter }));
+      }
+      const fo = fileOpener(fenBefore, san);
+      if (fo) {
+        const mine = fo.mover === student;
+        const key = `file-opener:${fo.file}:${fo.king}`;
+        out.push(fact({ key, claims: [key, `king-attack:${fo.king}`], text: renderFileOpener({ mine, pawn: fo.pawn, file: fo.file, rook: fo.rook, target: fo.target, king: fo.king }), proof: NO_PROOF.description, squares: [fo.pawn, fo.rook, fo.target], stakes: null,
+          seat: mine ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: fenAfter }));
+      }
       // THE WEAKENED COLOUR THAT DOES NOT MATTER (his "g6 weakens the dark
       // squares, irrelevant without an enemy dark bishop").
       const cm = complexMoot(fenBefore, san);
