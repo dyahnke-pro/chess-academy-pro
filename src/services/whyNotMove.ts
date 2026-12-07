@@ -89,6 +89,11 @@ export type WhyNotReason =
   | { kind: 'grab-trapped'; reply: string; piece: string; square: string; took: string; stranded?: boolean }
   /** The reply pins a piece of the mover's (to its king, or to a bigger piece). */
   | { kind: 'walks-into-pin'; reply: string; pinner: string; pinnerSq: string; piece: string; square: string; behind: string; behindSq: string }
+  /** A pawn capture that stacks two of the mover's pawns on one file. */
+  | { kind: 'doubles'; file: string }
+  /** In the opening, a minor steps back toward home while another minor has
+   *  not moved yet: a lost tempo. */
+  | { kind: 'retreat-tempo'; piece: string; home: { piece: string; square: string } }
   /** Their reply leaves a piece of the mover's with no way out. */
   | { kind: 'gets-trapped'; reply: string; piece: string; square: string }
   /** The reply checks along a line, with a bigger piece behind the king. */
@@ -460,6 +465,39 @@ function blockDevelopsReason(fen: string, m: Move, line: readonly string[]): Why
   const king = tryBoard.board().flat().find((p) => p && p.type === 'k' && p.color === rm.color);
   if (!king || !tryBoard.attackers(king.square, m.color).includes(m.to)) return null;
   return { kind: 'block-develops', reply: sansOf(fen, line.slice(0, 2))[1] ?? '', piece: name(rm.piece) };
+}
+
+/** THE PAWN CAPTURE THAT DOUBLES (his "recapturing with the pawn looks more
+ *  natural" — and costs the structure): a pawn takes onto a file where
+ *  another pawn of the mover's already stands. */
+function doublesReason(fen: string, m: Move): WhyNotReason | null {
+  if (m.piece !== 'p' || !m.captured) return null;
+  const b = boardOf(fen);
+  if (!b) return null;
+  const file = m.to[0];
+  const stacked = b.board().flat().some((c) => c && c.type === 'p' && c.color === m.color && c.square[0] === file);
+  return stacked ? { kind: 'doubles', file } : null;
+}
+
+/** THE RETREAT THAT LOSES TIME (his "retreating the bishop to e7 just
+ *  wastes time", "Bd3 despite losing a tempo"): in the opening a knight or
+ *  bishop steps back toward its own side, nothing hits it where it stood, and
+ *  another minor of the mover's is still on its home square. */
+function retreatTempoReason(fen: string, m: Move): WhyNotReason | null {
+  if ((m.piece !== 'n' && m.piece !== 'b') || m.captured) return null;
+  if (Number(fen.split(' ')[5] ?? '99') > 14) return null;
+  const back = m.color === 'w' ? Number(m.to[1]) < Number(m.from[1]) : Number(m.to[1]) > Number(m.from[1]);
+  if (!back) return null;
+  const b = boardOf(fen);
+  if (!b || b.inCheck() || b.attackers(m.from as Square, other(m.color)).length > 0) return null;
+  const homeRank = m.color === 'w' ? '1' : '8';
+  const homes: Record<string, string[]> = { n: ['b', 'g'], b: ['c', 'f'] };
+  for (const t of ['n', 'b']) for (const f of homes[t]) {
+    const sq = `${f}${homeRank}` as Square;
+    const c = b.get(sq);
+    if (c && c.color === m.color && c.type === t && sq !== m.from) return { kind: 'retreat-tempo', piece: name(m.piece), home: { piece: name(t), square: sq } };
+  }
+  return null;
 }
 
 /** THE PIECE THE REPLY TRAPS (his "…exd4 is met by Bf4, trapping the c7
@@ -941,7 +979,7 @@ export function whyNotMove(args: { fen: string; student: Color; rating: number; 
       ? [m.piece === 'q' && Number(args.fen.split(' ')[5] ?? '99') <= 12 ? kickReason(args.fen, m, line) : null, opensKingFileReason(args.fen, m), shutsInReason(args.fen, m), outpostReason(args.fen, m, line, against?.moves ?? null), holeReason(args.fen, m), pawnLooseReason(args.fen, m)].filter((x): x is WhyNotReason => !!x)
       : [grabTrappedReason(args.fen, m, line) ?? (cost0 >= WHY_NOT_PLAYED_COST ? discoveredReason(args.fen, m, line) ?? skewerReason(args.fen, m, line) ?? trappedByReplyReason(args.fen, m, line) ?? pinReason(args.fen, m, line) ?? opensLineReason(args.fen, m, line) ?? leavesKingReason(args.fen, m, line) : null) ?? (owned === temptingKey(uci) ? null : lossReason(args.fen, uci, args.student, uniq)) ?? checkHitReason(args.fen, m, line) ?? kingStepsReason(args.fen, m, line) ?? blockGuardReason(args.fen, m, line) ?? blockDevelopsReason(args.fen, m, line) ?? metReason(args.fen, m, line)
         ?? checkKingReason(args.fen, m, line) ?? (cost0 >= WHY_NOT_PLAYED_COST ? kingRunsReason(args.fen, m, line) : null) ?? kickReason(args.fen, m, line) ?? replyLines(args.reads ?? [], uci, mover).slice(1).map((l) => kickReason(args.fen, m, l)).find((x) => !!x)
-        ?? replyLines(args.reads ?? [], uci, mover).map((l) => doubleReason(args.fen, m, l)).find((x) => !!x) ?? leverReason(args.fen, m, line) ?? shutsInReason(args.fen, m) ?? opensKingFileReason(args.fen, m)
+        ?? replyLines(args.reads ?? [], uci, mover).map((l) => doubleReason(args.fen, m, l)).find((x) => !!x) ?? leverReason(args.fen, m, line) ?? shutsInReason(args.fen, m) ?? opensKingFileReason(args.fen, m) ?? doublesReason(args.fen, m) ?? retreatTempoReason(args.fen, m)
         ?? outpostReason(args.fen, m, line, best.moves) ?? holeReason(args.fen, m) ?? pawnLooseReason(args.fen, m) ?? guardedReason(args.fen, m) ?? exposedReason(args.fen, m)].filter((x): x is WhyNotReason => !!x);
     // The threat a try only seems to make is its own claim beside the reason
     // it falls short ("Qb3 hits nothing on f7 — and …b5 kicks the bishop").
@@ -986,7 +1024,7 @@ export function whyNotMove(args: { fen: string; student: Color; rating: number; 
       const line = read.moves;
       const r = grabTrappedReason(args.fen, playedMove, line) ?? discoveredReason(args.fen, playedMove, line) ?? skewerReason(args.fen, playedMove, line) ?? trappedByReplyReason(args.fen, playedMove, line) ?? pinReason(args.fen, playedMove, line) ?? opensLineReason(args.fen, playedMove, line) ?? leavesKingReason(args.fen, playedMove, line) ?? (owned === temptingKey(playedUci as string) ? null : lossReason(args.fen, playedUci as string, args.student, uniq, true)) ?? hangsReason(args.fen, playedMove, line) ?? checkHitReason(args.fen, playedMove, line) ?? kingStepsReason(args.fen, playedMove, line)
         ?? blockGuardReason(args.fen, playedMove, line) ?? blockDevelopsReason(args.fen, playedMove, line) ?? metReason(args.fen, playedMove, line) ?? checkKingReason(args.fen, playedMove, line) ?? kingRunsReason(args.fen, playedMove, line) ?? kickReason(args.fen, playedMove, line)
-        ?? doubleReason(args.fen, playedMove, line) ?? leverReason(args.fen, playedMove, line) ?? shutsInReason(args.fen, playedMove) ?? opensKingFileReason(args.fen, playedMove)
+        ?? doubleReason(args.fen, playedMove, line) ?? leverReason(args.fen, playedMove, line) ?? shutsInReason(args.fen, playedMove) ?? opensKingFileReason(args.fen, playedMove) ?? doublesReason(args.fen, playedMove) ?? retreatTempoReason(args.fen, playedMove)
         ?? outpostReason(args.fen, playedMove, line, best.moves) ?? guardedReason(args.fen, playedMove) ?? exposedReason(args.fen, playedMove);
       if (r) { out.push(build(args.fen, playedMove, r, { best: bestSan, cost, engineBest: false, played: true, line })); said = r.kind === 'guarded'; }
     }
@@ -1055,6 +1093,8 @@ function build(fen: string, m: Move, reason: WhyNotReason, o: { best: string | n
     case 'leaves-king': break;
     case 'skewer': sq.add(reason.square); break;
     case 'gets-trapped': sq.add(reason.square); break;
+    case 'doubles': break;
+    case 'retreat-tempo': sq.add(reason.home.square); break;
     case 'block-develops': break;
   }
   // A threat that is no threat is an observation, not the try's rule-out:
