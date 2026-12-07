@@ -24,10 +24,13 @@ How a game is matched to a video:
   * a video none of whose moments leave the opening and no hint names: `noGame`
     (theory explanation / OTB / another site); otherwise `unmatched`.
 
-Timing (per game): first sighting of each game ply in the video, monotone in time;
-video t = offset + elapsed game time (both clocks, increments included). The offset is
-the median over the LAST 5 tracked plies (edits cut the video, so the newest offset
-extrapolates best). Hint-only games use the hint's start time as the offset.
+Timing (per game): first sighting of each game ply in the video, monotone in time. Live
+play never runs ahead of the clock (edits only cut), so a jump of more than a minute past
+the clock ends the live part (later sightings are his review). From the last live
+sighting, video t advances at the Theil-Sen slope of video time on elapsed game time
+(both clocks, increments included), clamped to [0.3, 1]; fewer than 3 live points: slope
+1. Hint-only games: t = hint start + elapsed. Every fit carries a simulated-loss check
+(`horizon`: tracking cut at half, later tracked plies predicted).
 
 Data never enters the repo. Raw captions are only read for the spot check.
 """
@@ -45,6 +48,7 @@ ACCOUNTS = ['senseidanya', 'senseidanya2', 'senseidanya3', 'danyaspeedrun', 'ohm
             'frankfurtairport', 'hebeccararis', 'danielnaroditsky']
 MIN_INTERVAL = 1.1
 UNIQUE = 3          # a position in <= this many games of the corpus is evidence
+MAIN = 'danielnaroditsky'   # his own account; every other in ACCOUNTS is a speedrun account
 _last = [0.0]
 
 
@@ -222,14 +226,53 @@ def match_video(v, games, index, hinted):
             if ngames <= UNIQUE:
                 strong[gid] = strong.get(gid, 0) + 1
     accepted = {g for g, n in strong.items() if n >= 2} | {g for g in hinted if anyhit.get(g, 0) >= 1}
-    order = sorted(accepted, key=lambda g: (-strong.get(g, 0), -anyhit.get(g, 0)))
-    chosen = {}
-    for i, h in enumerate(hits):
-        for g in order:
-            if g in h:
-                chosen.setdefault(g, []).append(i)
+    # His main account has ~140k blitz games, so a theory position the bank shows in a
+    # speedrun video is often also in one or two of them: on the 2026-12-07 run 101
+    # main-account "matches" landed in speedrun videos beside the real speedrun game.
+    # A video played on a speedrun account (a hint, or a speedrun-account game the bank
+    # proves) takes no main-account game; a main-account-only video needs 3 strong hits.
+    speedrun = bool(hinted) or any(games[g]['account'] != MAIN for g in accepted)
+    accepted = {g for g in accepted
+                if games[g]['account'] != MAIN or (not speedrun and strong.get(g, 0) >= 3)}
+    def assign(acc):
+        order = sorted(acc, key=lambda g: (-strong.get(g, 0), -anyhit.get(g, 0)))
+        chosen = {}
+        for i, h in enumerate(hits):
+            for g in order:
+                if g in h:
+                    chosen.setdefault(g, []).append(i)
+                    break
+        return chosen
+
+    chosen = assign(accepted)
+    rejected = {}
+    for g, mine in chosen.items():
+        first, pts = first_sightings(v, mine, hits, g)
+        fit = fit_quality([(games[g]['elapsed'][p], t) for p, t in pts]) if games[g]['elapsed'] else None
+        err = fit['slope1MedianErr'] if fit else None
+        # A main-account game in a main-account video (blitz matches, Titled Tuesday,
+        # lessons) is real when the bank tracks it far (>=8 near-unique positions past
+        # ply 20) or when the video keeps pace with its clock (<=10 s); his blitz games
+        # that merely share a theory line with an analysis do neither.
+        if games[g]['account'] == MAIN and not (
+                (strong.get(g, 0) >= 8 and max(first) >= 20) or (fit and fit['n'] >= 4 and err <= 10)):
+            rejected[g] = 'main-account-weak'
+    accepted -= set(rejected)
+    chosen = assign(accepted)
+    # a weakly proven, unhinted game whose moments sit inside a better-proven game's time
+    # span is that game's analysis passing through a shared position, not a game played
+    spans = {g: (min(v['moves'][i]['t'] for i in m), max(v['moves'][i]['t'] for i in m))
+             for g, m in chosen.items()}
+    for g, (a, b) in spans.items():
+        if g in hinted or strong.get(g, 0) >= 4:
+            continue
+        for o, (c, d) in spans.items():
+            if o != g and strong.get(o, 0) > strong.get(g, 0) and min(b, d) - max(a, c) >= 0.5 * (b - a):
+                rejected[g] = 'inside-' + o
                 break
-    return chosen, hits, strong, anyhit
+    accepted -= set(rejected)
+    chosen = assign(accepted)
+    return chosen, hits, strong, anyhit, rejected
 
 
 def first_sightings(v, mine, hits, gid):
@@ -248,24 +291,38 @@ def med(xs):
     return statistics.median(xs) if xs else None
 
 
+def slope_of(points):
+    """Theil-Sen slope of video time on game time, clamped to [0.3, 1]: edits cut the
+    video (slope < 1); live play never runs faster than the clock."""
+    sl = [(t2 - t1) / (e2 - e1) for i, (e1, t1) in enumerate(points) for e2, t2 in points[i + 1:]
+          if e2 - e1 > 5]
+    return min(1.0, max(0.3, med(sl))) if sl else 1.0
+
+
+def predict(points, e):
+    """Video time at game time e, past the tracked points: anchored on the last tracked
+    ply, advancing at the fitted slope. Measured on the bank (tracking cut at half, every
+    later tracked ply predicted, 374 games): median error 1.0 s within 60 s of game time,
+    2.5 s at 1-3 min, 5.4 s at 3-7 min, 24 s beyond, against 1.3 / 3.0 / 7.4 / 48 s for a
+    slope-1 offset."""
+    e0, t0 = points[-1]
+    return t0 + slope_of(points) * (e - e0)
+
+
 def fit_quality(points):
-    """points: [(elapsed, t)] in ply order -> offsets and errors (seconds)."""
+    """points: [(elapsed, t)] in ply order -> slope, in-sample and simulated-loss errors (s)."""
     if len(points) < 3:
         return None
-    r = {'n': len(points)}
+    r = {'n': len(points), 'slope': round(slope_of(points), 3), 'anchor': list(points[-1])}
     og = med([t - e for e, t in points])
-    r['global'] = {'offset': round(og, 2), 'medianErr': round(med([abs(og + e - t) for e, t in points]), 2)}
-    r['last5'] = {'offset': round(med([t - e for e, t in points[-5:]]), 2)}
+    r['slope1MedianErr'] = round(med([abs(og + e - t) for e, t in points]), 2)
     if len(points) >= 8:
-        cut = int(len(points) * 0.75)
-        a, b = points[:cut], points[cut:]
-        o_g = med([t - e for e, t in a])
-        o_l = med([t - e for e, t in a[-5:]])
-        r['forwardGlobal'] = round(med([abs(o_g + e - t) for e, t in b]), 2)
-        r['forwardLast5'] = round(med([abs(o_l + e - t) for e, t in b]), 2)
-        loo = [abs(med([t - e for e, t in points[k - 5:k]]) + points[k][0] - points[k][1])
-               for k in range(5, len(points))]
+        loo = [abs(predict(points[:k], points[k][0]) - points[k][1]) for k in range(5, len(points))]
         r['nextPlyErr'] = round(med(loo), 2)
+        # simulated tracking loss halfway: [game seconds past the cut, error]
+        h = len(points) // 2
+        r['horizon'] = [[round(e - points[h - 1][0]), round(abs(predict(points[:h], e) - t), 1)]
+                        for e, t in points[h:]]
     return r
 
 
@@ -359,7 +416,7 @@ def game_out(g, first, times, kind, extra):
 
 
 REPORT_KEYS = ('gameId', 'account', 'match', 'moments', 'strongMoments', 'bankMomentsAgreeing',
-               'lastTrackedPly', 'plies', 'recoveredPlies', 'hinted', 'hintStartT', 'fit', 'spotCheck')
+               'lastTrackedPly', 'liveTrackedPly', 'estimatedPlies', 'plies', 'recoveredPlies', 'hinted', 'hintStartT', 'fit', 'spotCheck')
 
 
 def match(hint_dir):
@@ -382,26 +439,38 @@ def match(hint_dir):
         if not moves:
             report['videos'][vid] = {'status': 'empty'}
             continue
-        chosen, hits, strong, anyhit = match_video(v, games, index, set(hinted))
+        chosen, hits, strong, anyhit, rejected = match_video(v, games, index, set(hinted))
         out_games = []
         for gid, mine in chosen.items():
             g = games[gid]
             first, pts = first_sightings(v, mine, hits, gid)
             last_tracked = max(first)
-            fit = fit_quality([(g['elapsed'][p], t) for p, t in pts]) if g['elapsed'] else None
-            times = {}
-            if fit:
-                off, floor = fit['last5']['offset'], first[last_tracked]
-                times = {ply: round(max(off + g['elapsed'][ply], floor), 1)
-                         for ply in range(last_tracked + 1, len(g['sans']) + 1)}
+            epts = [(g['elapsed'][p], t) for p, t in pts] if g['elapsed'] else []
+            live_ply = last_tracked
+            # Live play never runs ahead of the clock (edits only cut). A jump of more
+            # than a minute beyond the clock means the later sightings are his review:
+            # the live part ends there, and times are estimated from there on.
+            for k in range(1, len(epts)):
+                if epts[k][1] - epts[k - 1][1] > epts[k][0] - epts[k - 1][0] + 60:
+                    live_ply = pts[k - 1][0]
+                    epts = epts[:k]
+                    break
+            fit = fit_quality(epts) if epts else None
+            times, basis = {}, None
+            if g['elapsed'] and epts:
+                # with fewer than 3 live points the slope is 1 from the last live point
+                basis = 'slope' if fit else 'anchor'
+                floor = epts[-1][1]
+                times = {ply: round(max(predict(epts, g['elapsed'][ply]), floor), 1)
+                         for ply in range(live_ply + 1, len(g['sans']) + 1)}
                 if hinted.get(gid) is not None:
-                    fit['hintStartMinusFitted'] = round(hinted[gid] - fit['global']['offset'], 1)
+                    fit['hintStartMinusFitted'] = round(hinted[gid] - med([t - e for e, t in epts]), 1)
             out_games.append(game_out(g, first, times, 'bank', {
                 'moments': len(mine), 'strongMoments': strong.get(gid, 0),
-                'firstTrackedT': min(first.values()), 'lastTrackedPly': last_tracked,
-                'recoveredPlies': len(g['sans']) - last_tracked, 'hinted': gid in hinted,
-                'hintStartT': hinted.get(gid), 'fit': fit, 'fitBasis': 'last5' if fit else None,
-                'spotCheck': spot_check(caption_cues(vid), g['sans'], times, last_tracked)}))
+                'firstTrackedT': min(first.values()), 'lastTrackedPly': last_tracked, 'liveTrackedPly': live_ply,
+                'recoveredPlies': len(g['sans']) - last_tracked, 'estimatedPlies': len(times), 'hinted': gid in hinted,
+                'hintStartT': hinted.get(gid), 'fit': fit, 'fitBasis': basis,
+                'spotCheck': spot_check(caption_cues(vid), g['sans'], times, live_ply)}))
         for gid, hint_t in hinted.items():
             if gid in chosen:
                 continue
@@ -432,7 +501,7 @@ def match(hint_dir):
             os.remove(path)
         report['videos'][vid] = {
             'status': status, 'title': v.get('title'), 'moments': len(moves), 'maxPly': maxply,
-            'unassignedMoments': len(moves) - assigned,
+            'unassignedMoments': len(moves) - assigned, 'rejected': rejected,
             'games': [{k: d.get(k) for k in REPORT_KEYS} for d in out_games],
         }
     st = [r['status'] for r in report['videos'].values()]
