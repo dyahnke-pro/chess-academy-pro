@@ -608,7 +608,10 @@
    "kind": "why-not-move",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "fenFixed": "r4rk1/p1p2ppp/1pn1bq2/3p4/8/PQP2N2/5PPP/1R2RBK1 b - - 1 17",
+   "fenFixedSource": "chess.com live game 33116376041 (SenseiDanya, Dec 2021): moves 17-28 after ...b6",
+   "fenFixedMove": "Na5"
   },
   {
    "t": 475,
@@ -619,7 +622,10 @@
    "kind": "move-purpose",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "fenFixed": "r4rk1/p1p2ppp/1pn1bq2/3p4/8/PQP2N2/5PPP/1R2RBK1 b - - 1 17",
+   "fenFixedSource": "chess.com live game 33116376041 (SenseiDanya, Dec 2021): moves 17-28 after ...b6",
+   "fenFixedMove": "Na5"
   },
   {
    "t": 475,
@@ -630,7 +636,10 @@
    "kind": "plan",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "fenFixed": "r4rk1/p1p2ppp/1p2bq2/n2p4/8/PQP2N2/5PPP/1R2RBK1 w - - 2 18",
+   "fenFixedSource": "chess.com live game 33116376041 (SenseiDanya, Dec 2021): moves 17-28 after ...b6",
+   "fenFixedMove": "Qb5"
   },
   {
    "t": 475,
@@ -641,7 +650,10 @@
    "kind": "piece-square",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "fenFixed": "r4rk1/p1p2ppp/1p2bq2/n2p4/8/PQP2N2/5PPP/1R2RBK1 w - - 2 18",
+   "fenFixedSource": "chess.com live game 33116376041 (SenseiDanya, Dec 2021): moves 17-28 after ...b6",
+   "fenFixedMove": "Qb5"
   },
   {
    "t": 475,
@@ -652,7 +664,10 @@
    "kind": "why-not-move",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "fenFixed": "r4rk1/p1p2ppp/1p2bq2/nQ1p4/8/P1P2N2/5PPP/1R2RBK1 b - - 3 18",
+   "fenFixedSource": "chess.com live game 33116376041 (SenseiDanya, Dec 2021): moves 17-28 after ...b6",
+   "fenFixedMove": "c6"
   },
   {
    "t": 475,
@@ -663,7 +678,10 @@
    "kind": "threat-answered",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "fenFixed": "r4rk1/p1p2ppp/1p2bq2/nQ1p4/8/P1P2N2/5PPP/1R2RBK1 b - - 3 18",
+   "fenFixedSource": "chess.com live game 33116376041 (SenseiDanya, Dec 2021): moves 17-28 after ...b6",
+   "fenFixedMove": "c6"
   },
   {
    "t": 475,
@@ -674,7 +692,10 @@
    "kind": "decision-weight",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "fenFixed": "r4rk1/p1p2ppp/1p2bq2/nQ1p4/8/P1P2N2/5PPP/1R2RBK1 b - - 3 18",
+   "fenFixedSource": "chess.com live game 33116376041 (SenseiDanya, Dec 2021): moves 17-28 after ...b6",
+   "fenFixedMove": "c6"
   },
   {
    "t": 475,
@@ -685,7 +706,10 @@
    "kind": "move-purpose",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "fenFixed": "r4rk1/p1p2ppp/1p2bq2/nQ1p4/8/P1P2N2/5PPP/1R2RBK1 b - - 3 18",
+   "fenFixedSource": "chess.com live game 33116376041 (SenseiDanya, Dec 2021): moves 17-28 after ...b6",
+   "fenFixedMove": "c6"
   },
   {
    "t": 475,
@@ -696,7 +720,10 @@
    "kind": "move-purpose",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "fenFixed": "r4rk1/p4ppp/1pp1bq2/n2p4/8/P1PQ1N2/5PPP/1R2RBK1 b - - 1 19",
+   "fenFixedSource": "chess.com live game 33116376041 (SenseiDanya, Dec 2021): moves 17-28 after ...b6",
+   "fenFixedMove": "Bf5"
   },
   {
    "t": 475,
@@ -707,7 +734,10 @@
    "kind": "other",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "fenFixed": "r4rk1/p4ppp/1pp2q2/n2p1b2/8/P1P2N2/5PPP/1R1QRBK1 b - - 3 20",
+   "fenFixedSource": "chess.com live game 33116376041 (SenseiDanya, Dec 2021): moves 17-28 after ...b6",
+   "fenFixedMove": "Bxb1"
   },
   {
    "t": 475,
@@ -718,7 +748,10 @@
    "kind": "threat-answered",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "fenFixed": "r4rk1/p4ppp/1pp2q2/n2p4/8/P1P2N2/5PPP/1Q2RBK1 b - - 0 21",
+   "fenFixedSource": "chess.com live game 33116376041 (SenseiDanya, Dec 2021): moves 17-28 after ...b6",
+   "fenFixedMove": "Qxc3"
   },
   {
    "t": 475,
@@ -729,7 +762,10 @@
    "kind": "decision-weight",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "fenFixed": "r4rk1/p4ppp/1pp5/n2p4/P7/2q2N2/5PPP/1Q2RBK1 b - - 0 22",
+   "fenFixedSource": "chess.com live game 33116376041 (SenseiDanya, Dec 2021): moves 17-28 after ...b6",
+   "fenFixedMove": "Rfe8"
   },
   {
    "t": 475,
@@ -740,7 +776,10 @@
    "kind": "plan",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "fenFixed": "r4rk1/p4ppp/1pp5/n2p4/P7/2q2N2/5PPP/1Q2RBK1 b - - 0 22",
+   "fenFixedSource": "chess.com live game 33116376041 (SenseiDanya, Dec 2021): moves 17-28 after ...b6",
+   "fenFixedMove": "Rfe8"
   },
   {
    "t": 475,
@@ -751,7 +790,10 @@
    "kind": "piece-square",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "fenFixed": "r4rk1/p4ppp/1pp5/n2p4/P7/2q2N2/5PPP/1Q2RBK1 b - - 0 22",
+   "fenFixedSource": "chess.com live game 33116376041 (SenseiDanya, Dec 2021): moves 17-28 after ...b6",
+   "fenFixedMove": "Rfe8"
   },
   {
    "t": 475,
@@ -762,7 +804,10 @@
    "kind": "plan",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "fenFixed": "r3r1k1/p4ppp/1pp5/n2p4/P7/2q2N1P/5PP1/1Q2RBK1 b - - 0 23",
+   "fenFixedSource": "chess.com live game 33116376041 (SenseiDanya, Dec 2021): moves 17-28 after ...b6",
+   "fenFixedMove": "Rxe1"
   },
   {
    "t": 475,
@@ -773,7 +818,10 @@
    "kind": "trade",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "fenFixed": "r3r1k1/p4ppp/1pp5/n2p4/P7/2q2N1P/5PP1/1Q2RBK1 b - - 0 23",
+   "fenFixedSource": "chess.com live game 33116376041 (SenseiDanya, Dec 2021): moves 17-28 after ...b6",
+   "fenFixedMove": "Rxe1"
   },
   {
    "t": 475,
@@ -784,7 +832,10 @@
    "kind": "king-safety",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "fenFixed": "4r1k1/p4ppp/1pp5/n2p4/P7/2q2N1P/5PP1/1Q3BK1 b - - 2 25",
+   "fenFixedSource": "chess.com live game 33116376041 (SenseiDanya, Dec 2021): moves 17-28 after ...b6",
+   "fenFixedMove": "g6"
   },
   {
    "t": 475,
@@ -795,7 +846,10 @@
    "kind": "king-safety",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "fenFixed": "4r1k1/p4ppp/1pp5/n2p4/P7/2q2N1P/5PP1/1Q3BK1 b - - 2 25",
+   "fenFixedSource": "chess.com live game 33116376041 (SenseiDanya, Dec 2021): moves 17-28 after ...b6",
+   "fenFixedMove": "g6"
   },
   {
    "t": 475,
@@ -806,7 +860,10 @@
    "kind": "weakness",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "fenFixed": "4r1k1/p4ppp/1pp5/n2p4/P7/2q2N1P/5PP1/1Q3BK1 b - - 2 25",
+   "fenFixedSource": "chess.com live game 33116376041 (SenseiDanya, Dec 2021): moves 17-28 after ...b6",
+   "fenFixedMove": "g6"
   },
   {
    "t": 475,
@@ -817,7 +874,10 @@
    "kind": "move-purpose",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "fenFixed": "6k1/p4p1p/1pp3p1/n2p4/P7/2q4P/Q4PPN/4rBK1 b - - 3 27",
+   "fenFixedSource": "chess.com live game 33116376041 (SenseiDanya, Dec 2021): moves 17-28 after ...b6",
+   "fenFixedMove": "h5"
   },
   {
    "t": 475,
@@ -828,7 +888,10 @@
    "kind": "endgame-technique",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "fenFixed": "6k1/p4p2/1pp3p1/n2p3p/P7/2q3PP/Q4P1N/4rBK1 b - - 0 28",
+   "fenFixedSource": "chess.com live game 33116376041 (SenseiDanya, Dec 2021): moves 17-28 after ...b6",
+   "fenFixedMove": "d4"
   },
   {
    "t": 1109.5,
@@ -1066,5 +1129,66 @@
    "ourLineSaid": false,
    "source": "sweep"
   }
- ]
+ ],
+ "game": {
+  "source": "chess.com live game 33116376041 (SenseiDanya, Dec 2021), matched to the video bank on its first 32 plies",
+  "moves": [
+   "e4",
+   "e5",
+   "Nf3",
+   "Nc6",
+   "Bc4",
+   "Bc5",
+   "c3",
+   "Nf6",
+   "d4",
+   "exd4",
+   "cxd4",
+   "Bb4+",
+   "Bd2",
+   "Nxe4",
+   "Nc3",
+   "Nxd2",
+   "Nxd2",
+   "O-O",
+   "O-O",
+   "Nxd4",
+   "a3",
+   "Bxc3",
+   "bxc3",
+   "Nc6",
+   "Re1",
+   "d5",
+   "Bf1",
+   "Be6",
+   "Nf3",
+   "Qf6",
+   "Rb1",
+   "b6",
+   "Qb3",
+   "Na5",
+   "Qb5",
+   "c6",
+   "Qd3",
+   "Bf5",
+   "Qd1",
+   "Bxb1",
+   "Qxb1",
+   "Qxc3",
+   "a4",
+   "Rfe8",
+   "h3",
+   "Rxe1",
+   "Nxe1",
+   "Re8",
+   "Nf3",
+   "g6",
+   "Nh2",
+   "Re1",
+   "Qa2",
+   "h5",
+   "g3",
+   "d4"
+  ]
+ }
 }
