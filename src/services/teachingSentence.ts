@@ -3123,6 +3123,11 @@ export function renderWhyNot(d: WhyNotData): string {
     case 'block-guard':
       first = `${d.name} also hits ${opp} ${r.piece} on ${r.square}, but ${r.reply} blocks the check and guards it`;
       break;
+    case 'lever': {
+      const seq = r.replies.length > 1 ? `${r.replies[0]} and then ${r.replies[r.replies.length - 1]}` : r.replies[0];
+      first = `${d.name} runs into ${seq}, which strikes at ${own} pawn on ${r.square}`;
+      break;
+    }
     case 'double':
       first = `${d.name} runs into ${r.reply}, which hits ${andList(r.targets.map((t) => `${own} ${t.piece} on ${t.square}`))} at once`;
       break;

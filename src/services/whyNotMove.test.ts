@@ -153,3 +153,16 @@ describe('the try the eye passes over, and the replies the engine also plays', (
     expect(w?.claims).toContain('try:b4c5');
   });
 });
+
+describe('the lever against a pawn that just advanced', () => {
+  it('e5 is met by …Ne8 and then …d6, which strikes at the pawn on e5', () => {
+    const FEN = 'rnbq1rk1/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR w KQ - 1 5';
+    const w = find(of(FEN, 'f3'), 'e5', 'lever');
+    expect(w?.reason).toMatchObject({ square: 'e5', replies: ['…Ne8', '…d6'] });
+    const b = new Chess(FEN); b.move('e5'); b.move('Ne8'); b.move('f4'); b.move('d6');
+    expect(b.attackers('e5' as Square, 'b')).toContain('d6');
+  });
+  it('a quiet queen move onto the king\'s pawn guarded once more than it is hit says no "no threat"', () => {
+    expect(of('r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16', 'b6').some((w) => w.reason.kind === 'guarded' && w.san === 'Qg5')).toBe(false);
+  });
+});

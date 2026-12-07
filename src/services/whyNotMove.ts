@@ -60,6 +60,9 @@ export type WhyNotReason =
   /** The piece the try moved stands loose on its new square, and a quiet
    *  move of theirs hits it there. */
   | { kind: 'exposed'; piece: string; square: string; hitter: string }
+  /** A pawn push whose line has their pawn strike at it (a lever against the
+   *  pawn that just advanced). */
+  | { kind: 'lever'; replies: string[]; square: string }
   /** The reply hits two units of the mover's at once, and the mover has to
    *  spend its next move answering it. */
   | { kind: 'double'; reply: string; targets: Array<{ piece: string; square: string }> }
@@ -328,9 +331,10 @@ function guardedReason(fen: string, m: Move): WhyNotReason | null {
   const hits = [...attacks(again, m.to), ...hitsThroughBattery(again, m.to)].filter((t) => {
     const p = again.get(t);
     if (!p || p.color !== them || p.type === 'k' || hitBefore.has(t)) return false;
-    // A piece worth hitting, or the pawn beside the king.
+    // A piece worth hitting, or the pawn beside the king hit twice (a
+    // battery: what looks like a threat).
     const besideKing = !!kingAt && p.type === 'p' && Math.abs(t.charCodeAt(0) - kingAt.charCodeAt(0)) <= 1 && Math.abs(Number(t[1]) - Number(kingAt[1])) <= 1;
-    return value(p.type) >= 3 || besideKing;
+    return value(p.type) >= 3 || (besideKing && again.attackers(t, m.color).length + hitsThroughBattery(again, m.to).filter((x) => x === t).length >= 2);
   });
   for (const t of hits) {
     // Only a unit the move really does not win: taking on it (the battery
@@ -430,6 +434,25 @@ function lossReason(fen: string, uci: string, student: Color, reads: readonly We
   return { kind: 'loses', because: r.because };
 }
 
+/** THE LEVER: the try pushes a pawn, and their first or second move in the
+ *  line is a pawn move that attacks it where it stands. */
+function leverReason(fen: string, m: Move, line: readonly string[]): WhyNotReason | null {
+  if (m.piece !== 'p' || m.captured) return null;
+  for (const k of [1, 3]) {
+    const u = line[k];
+    const pre = boardAfter(fen, line.slice(0, k));
+    const post = boardAfter(fen, line.slice(0, k + 1));
+    if (!u || !pre || !post) break;
+    if (pre.get(u.slice(2, 4) as Square)) break;
+    const p = post.get(u.slice(2, 4) as Square);
+    if (!p || p.type !== 'p') continue;
+    if (post.get(m.to)?.color !== m.color || post.get(m.to)?.type !== 'p') break;
+    if (!attacks(post, u.slice(2, 4) as Square).includes(m.to)) continue;
+    return { kind: 'lever', replies: sansOf(fen, line.slice(0, k + 1)).filter((_, j) => j % 2 === 1), square: m.to };
+  }
+  return null;
+}
+
 /** THE DOUBLE ATTACK: the reply (not a capture, not a check) newly hits two
  *  units of the mover's, and the mover's next move in the line answers one of
  *  them (moves it, or cuts the line, or adds a guard). */
@@ -498,7 +521,7 @@ function exposedReason(fen: string, m: Move): WhyNotReason | null {
  *  or through a battery) a piece of theirs, a unit nothing guards, or the
  *  pawn beside their king. */
 function hitsTarget(fen: string, m: Move): boolean {
-  if (m.captured || m.piece === 'p' || m.piece === 'k' || m.san.includes('+')) return false;
+  if (m.captured || m.piece === 'k' || m.san.includes('+')) return false;
   const before = boardOf(fen);
   const after = boardOf(fen);
   if (!before || !after || !play(after, uciOf(m))) return false;
@@ -509,6 +532,8 @@ function hitsTarget(fen: string, m: Move): boolean {
     const p = after.get(t);
     if (!p || p.color !== them || p.type === 'k' || was.has(t)) return false;
     const besideKing = !!kingAt && p.type === 'p' && Math.abs(t.charCodeAt(0) - kingAt.charCodeAt(0)) <= 1 && Math.abs(Number(t[1]) - Number(kingAt[1])) <= 1;
+    // A pawn push counts only when it kicks a piece.
+    if (m.piece === 'p') return value(p.type) >= 3;
     return besideKing || after.attackers(t, them).length === 0 || value(p.type) >= 3;
   });
 }
@@ -516,7 +541,7 @@ function hitsTarget(fen: string, m: Move): boolean {
 /** THE TRY'S OTHER REFUTATIONS: the engine's other good replies to the try
  *  (reads of the same try whose reply scores within `ALT_REPLY_CP` of the
  *  try's main read for the side answering it), each a line of its own. */
-export const ALT_REPLY_CP = 50;
+export const ALT_REPLY_CP = 100;
 function replyLines(reads: readonly WeighRead[], uci: string, mover: Color): Array<readonly string[]> {
   const mine = reads.filter((r) => r.moves[0] === uci && r.moves.length >= 2);
   if (mine.length === 0) return [];
@@ -584,11 +609,11 @@ export function whyNotMove(args: { fen: string; student: Color; rating: number; 
       ? [opensKingFileReason(args.fen, m), shutsInReason(args.fen, m), outpostReason(args.fen, m, line, against?.moves ?? null)].filter((x): x is WhyNotReason => !!x)
       : [lossReason(args.fen, uci, args.student, uniq) ?? checkHitReason(args.fen, m, line) ?? kingStepsReason(args.fen, m, line) ?? blockGuardReason(args.fen, m, line) ?? metReason(args.fen, m, line)
         ?? checkKingReason(args.fen, m, line) ?? kickReason(args.fen, m, line) ?? replyLines(args.reads ?? [], uci, mover).slice(1).map((l) => kickReason(args.fen, m, l)).find((x) => !!x)
-        ?? replyLines(args.reads ?? [], uci, mover).map((l) => doubleReason(args.fen, m, l)).find((x) => !!x) ?? shutsInReason(args.fen, m) ?? opensKingFileReason(args.fen, m)
+        ?? replyLines(args.reads ?? [], uci, mover).map((l) => doubleReason(args.fen, m, l)).find((x) => !!x) ?? leverReason(args.fen, m, line) ?? shutsInReason(args.fen, m) ?? opensKingFileReason(args.fen, m)
         ?? outpostReason(args.fen, m, line, best.moves) ?? guardedReason(args.fen, m) ?? exposedReason(args.fen, m)].filter((x): x is WhyNotReason => !!x);
     // The threat a try only seems to make is its own claim beside the reason
     // it falls short ("Qb3 hits nothing on f7 — and …b5 kicks the bishop").
-    if (!isBest && reasons.length > 0 && reasons[0].kind !== 'guarded') { const g = guardedReason(args.fen, m); if (g) reasons.push(g); }
+    if (!isBest && byTarget.has(uci) && reasons.length > 0 && reasons[0].kind !== 'guarded') { const g = guardedReason(args.fen, m); if (g) reasons.push(g); }
     const cost = isBest ? 0 : Math.max(0, Math.round(seatCp(best, mover) - seatCp(read, mover)));
     // A move weighed only for what it hits says "no threat" only of the pawn
     // beside their king (the f7 battery): a guarded piece it merely eyes is
@@ -618,6 +643,7 @@ function build(fen: string, m: Move, reason: WhyNotReason, o: { best: string | n
     case 'opens-king-file': sq.add(reason.king); break;
     case 'loses': break;
     case 'check-king': sq.add(reason.king); break;
+    case 'lever': sq.add(reason.square); break;
     case 'double': for (const t of reason.targets) sq.add(t.square); break;
     case 'exposed': sq.add(reason.square); break;
   }

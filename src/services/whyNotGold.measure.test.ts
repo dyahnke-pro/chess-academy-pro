@@ -26,7 +26,7 @@ const BY4 = new Map<string, WeighRead[]>();
 for (const [f, r] of Object.entries(RAW)) if (!BY4.has(key4(f))) BY4.set(key4(f), r);
 // The board's own read first; the same board reached with other move counters next.
 const READS = new Proxy({} as Record<string, WeighRead[]>, { get: (_t, f: string) => RAW[f] ?? BY4.get(key4(f)) });
-const SPEC = JSON.parse(readFileSync('scripts/danya-gold/whynot-spec.json', 'utf8')) as Record<string, { subject?: string[]; keys?: string[][]; board?: string; exclude?: string }>;
+const SPEC = JSON.parse(readFileSync('scripts/danya-gold/whynot-spec.json', 'utf8')) as Record<string, { subject?: string[]; keys?: string[][]; board?: string; exclude?: string; handoff?: string; why?: string }>;
 const KINDS = new Set(['why-not-move', 'threat-answered']);
 /** A SAN token without its "…", check or mate mark. */
 const norm = (s: string): string => s.replace(/^…/, '').replace(/[+#]$/, '');
@@ -83,7 +83,7 @@ function boardLines(fen: string): string[] {
 
 describe.skipIf(!RUN)('why-not gold', () => {
   it('prints every idea with the produced line or MISS', () => {
-    let total = 0; let covered = 0; let excluded = 0; const rows: string[] = [];
+    let total = 0; let covered = 0; let excluded = 0; let handed = 0; const rows: string[] = [];
     for (const file of readdirSync(GOLD).filter((f) => f.endsWith('.json'))) {
       const video = file.slice(0, -5);
       const gold = JSON.parse(readFileSync(`${GOLD}/${file}`, 'utf8')) as { ideas: Array<{ fen: string | null; noteId: string | null; san: string | null; idea: string; kind: string; computedBy: string[] }> };
@@ -93,6 +93,7 @@ describe.skipIf(!RUN)('why-not gold', () => {
         const id = `${video}:${k}`;
         const spec = SPEC[id];
         if (spec?.exclude) { excluded += 1; rows.push(`EXCL ${id} ${idea.idea} — ${spec.exclude}`); return; }
+        if (spec?.handoff) { handed += 1; rows.push(`HAND ${id} ${idea.idea} — to ${spec.handoff}: ${spec.why}`); return; }
         total += 1;
         if (idea.computedBy.length > 0) { covered += 1; rows.push(`HIT  ${id} ${idea.idea} — already: ${idea.computedBy.join(',')}`); return; }
         if (!spec?.subject) { rows.push(`MISS ${id} ${idea.idea} — no spec`); return; }
@@ -102,6 +103,8 @@ describe.skipIf(!RUN)('why-not gold', () => {
         if (spec.board === 'pass-after' && note) board = passFen(note.fenAfter) ?? board;
         // A game board the gold's notes skip (the move before the note): named by its FEN.
         if (spec.board?.startsWith('fen:')) board = spec.board.slice(4);
+        // A board a few moves down the line he plays out on screen.
+        if (spec.board?.startsWith('line:')) { try { const c = new Chess(idea.fen); for (const mv of spec.board.slice(5).split(' ')) c.move(mv); board = c.fen(); } catch { /* keep */ } }
         if (spec.board?.startsWith('after-try:')) { try { const c = new Chess(idea.fen); c.move(spec.board.slice(10)); board = c.fen(); } catch { /* keep */ } }
         const texts: string[] = [];
         for (const n of notes.filter((x) => place(x.fenBefore) === place(board) || place(x.fenAfter) === place(board))) {
@@ -117,7 +120,7 @@ describe.skipIf(!RUN)('why-not gold', () => {
       });
     }
     console.log(rows.join('\n'));
-    console.log(`TOTAL on boards ${total} (+${excluded} excluded), covered ${covered} = ${Math.round((covered / Math.max(1, total)) * 100)}%`);
+    console.log(`TOTAL on boards ${total} (+${excluded} excluded, ${handed} handed to another kind's computer), covered ${covered} = ${Math.round((covered / Math.max(1, total)) * 100)}%`);
     expect(total).toBeGreaterThan(0);
   }, 900_000);
 });
