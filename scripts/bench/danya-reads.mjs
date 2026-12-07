@@ -101,7 +101,7 @@ for (const note of notes) {
   if (doneIds.has(note.id)) continue;
   const sans = note.lineSan ?? [];
   if (sans.length === 0) { appendFileSync(outFile, `${JSON.stringify({ id: note.id, skip: 'no-line' })}\n`); continue; }
-  const c = new Chess();
+  const c = note.startFen ? new Chess(note.startFen) : new Chess();
   let fenBefore = null;
   let ok = true;
   for (let k = 0; k < sans.length; k++) {

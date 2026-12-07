@@ -31,6 +31,45 @@ import { setKnownSlipIndexForTests } from './knownSlips';
 import { plyOfFen } from '../utils/plyOfFen';
 import type { IntentReads } from './moveIntent';
 import { stakeValue } from './factStakes';
+import { eyeRead } from './weighedMoves';
+import { bestCaptureGainFor } from './positionReadingService';
+import { DEFAULT_STUDENT_RATING } from './ratingBands';
+
+/** THE TRY's first move and how a player at the rating eyes it (the measure's
+ *  usefulness features): which board it is on (before / after the move), the
+ *  human model's P, its rank among the legal moves, and whether it is the move
+ *  played. */
+function tryMeta(id: string, fenBefore: string, fenAfter: string | null, played: string): Record<string, unknown> | null {
+  const m = /(?:^|[:|])([a-h][1-8][a-h][1-8][qrbn]?)(?=[:|,]|$)/.exec(id);
+  if (!m) return null;
+  const uci = m[1];
+  for (const [board, fen] of [['before', fenBefore], ['after', fenAfter]] as const) {
+    if (!fen) continue;
+    const out: Record<string, unknown> = { uci, board, played: board === 'before' && uci === played };
+    // ON ITS FACE: what one capture of theirs wins right after the try,
+    // against what it won before it (a hung piece anyone sees).
+    try {
+      const c = new Chess(fen);
+      const me = c.turn();
+      const them = me === 'w' ? 'b' : 'w';
+      const mv = c.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] });
+      out.faceLoss = bestCaptureGainFor(c.fen(), them) - bestCaptureGainFor(fen, them);
+      out.capture = !!mv.captured;
+      out.check = /[+#]/.test(mv.san);
+    } catch { /* not legal on this board */ }
+    for (const r of [DEFAULT_STUDENT_RATING, 1200, 2000]) {
+      const eye = eyeRead(fen, r);
+      const k = eye.findIndex((e) => e.uci === uci);
+      if (k < 0) return null;
+      const sorted = [...eye].sort((a, b) => b.p - a.p);
+      out[`p${r}`] = eye[k].p;
+      out[`rank${r}`] = sorted.findIndex((e) => e.uci === uci);
+      out.legal = eye.length;
+    }
+    return out;
+  }
+  return null;
+}
 
 const DIR = process.env.COMPOSER_GOLD ?? '';
 const RUN = DIR !== '' && existsSync(`${DIR}/moves.json`);
@@ -38,7 +77,7 @@ type Read = EngineRead;
 type Register = 'live' | 'review';
 type Door = 'order' | 'danya';
 
-interface Move { key: string; goldKey: string | null; video: string; student: 'w' | 'b'; history: string[]; san: string; ahead: string[]; main: boolean }
+interface Move { key: string; goldKey: string | null; video: string; student: 'w' | 'b'; history: string[]; san: string; ahead: string[]; main: boolean; startFen?: string }
 
 function loadReads(): Map<string, { before: Read[]; after: Read[] }> {
   const out = new Map<string, { before: Read[]; after: Read[] }>();
@@ -54,7 +93,7 @@ function loadReads(): Map<string, { before: Read[]; after: Read[] }> {
 /** Every move to walk: each game's main line in order (one memory a game),
  *  then the gold's off-line moves (a try, a review variation), each alone. */
 function loadMoves(): Move[] {
-  const notes = (JSON.parse(readFileSync(`${DIR}/read-notes.json`, 'utf8')) as { notes: Array<{ id: string; lineSan: string[]; main: boolean }> }).notes;
+  const notes = (JSON.parse(readFileSync(`${DIR}/read-notes.json`, 'utf8')) as { notes: Array<{ id: string; lineSan: string[]; main: boolean; startFen?: string; goldKey?: string }> }).notes;
   const gold = JSON.parse(readFileSync(`${DIR}/moves.json`, 'utf8')) as Array<{ key: string; video: string; student: 'w' | 'b'; history: string[]; san: string }>;
   const goldKey = new Map(gold.map((g) => [`${g.video}|${JSON.stringify([...g.history, g.san])}`, g.key]));
   const seat = new Map(gold.map((g) => [g.video, g.student]));
@@ -66,6 +105,8 @@ function loadMoves(): Move[] {
   return notes.map((n) => {
     const video = n.id.split(':')[0];
     const main = mainOf.get(video) ?? [];
+    // an analysis board off the game's path starts from its own board
+    if (n.startFen) return { key: n.id, goldKey: n.goldKey ?? null, video, student: seat.get(video) ?? 'w', history: [], san: n.lineSan[0], main: false, ahead: [], startFen: n.startFen };
     return { key: n.id, goldKey: goldKey.get(`${video}|${JSON.stringify(n.lineSan)}`) ?? null, video, student: seat.get(video) ?? 'w',
       history: n.lineSan.slice(0, -1), san: n.lineSan[n.lineSan.length - 1], main: n.main,
       ahead: n.lineSan.every((s, k) => main[k] === s) ? main.slice(n.lineSan.length) : [] };
@@ -100,7 +141,7 @@ it.runIf(RUN)('the composer on his gold games, both registers', { timeout: 6 * 3
   for (const m of moves) {
     n++;
     const r = reads.get(m.key);
-    const c = new Chess();
+    const c = m.startFen ? new Chess(m.startFen) : new Chess();
     let prev: PrevCaptureContext = NO_PREV_CAPTURE;
     let theirLast: { fenBefore: string; san: string } | null = null;
     for (let k = 0; k < m.history.length; k++) {
@@ -111,6 +152,9 @@ it.runIf(RUN)('the composer on his gold games, both registers', { timeout: 6 * 3
     }
     const fenBefore = c.fen();
     const mover = c.turn();
+    let fenAfterMove: string | null = null;
+    let playedUci = '';
+    try { const cc = new Chess(fenBefore); const mv = cc.move(m.san); fenAfterMove = cc.fen(); playedUci = `${mv.from}${mv.to}${mv.promotion ?? ''}`; } catch { /* the gold's move */ }
     const own = mover === m.student;
     const ir: IntentReads | null = r && (r.before.length || r.after.length) ? { before: linesOf(r.before), after: linesOf(r.after), passBefore: [], passAfter: [] } : null;
     const costCp = r ? moverCost(mover, r.before.at(0), r.after.at(0)) : null;
@@ -148,7 +192,7 @@ it.runIf(RUN)('the composer on his gold games, both registers', { timeout: 6 * 3
         const heldWhy = new Map(composed.held.map((h) => [h.fact.id, h.why]));
         kept[`${door}Held`] = all.map((f) => heldWhy.get(f.id) ?? '') as unknown as number[];
       }
-      row[reg] = { facts: (facts ?? []).map((f) => ({ id: f.id, computer: f.computer, idea: f.idea, step: f.step, source: f.source, group: f.group, squares: f.squares, text: f.text, alsoText: f.alsoText ?? '', kind: f.kind, seat: f.seat, weight: f.weight, stake: stakeValue(f.stakes) ?? null })), kept };
+      row[reg] = { facts: (facts ?? []).map((f) => ({ id: f.id, computer: f.computer, idea: f.idea, step: f.step, source: f.source, group: f.group, squares: f.squares, text: f.text, alsoText: f.alsoText ?? '', kind: f.kind, seat: f.seat, weight: f.weight, stake: stakeValue(f.stakes) ?? null, try: tryMeta(f.id, fenBefore, fenAfterMove, playedUci) })), kept };
     }
     rows.push(JSON.stringify(row));
     if (n % 25 === 0) writeFileSync(`${DIR}/out/progress-${process.env.COMPOSER_GOLD_TAG ?? 'run'}.log`, `${n}/${moves.length} ${Math.round((Date.now() - started) / 1000)}s\n`);

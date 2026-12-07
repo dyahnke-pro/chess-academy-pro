@@ -15,8 +15,9 @@ and <out>/ideas.json — every idea with the key of its move (or null + why).
 import json, sys, collections
 import chess
 
-VIDEOS = ['1671V8LrEwk', '26ZXZEiudhA', '2Mys0GRUgM4', '475QvJRimkI', '6si_sctYAS0', 'lLkqjBOGgek', 'Y-a6cV08zDM']
+VIDEOS = ['1671V8LrEwk', '26ZXZEiudhA', '2Mys0GRUgM4', '475QvJRimkI', '6si_sctYAS0', 'lLkqjBOGgek', 'Y-a6cV08zDM', 'KNwKz9Ssi8c']
 SEATS = json.load(open('scripts/danya-gold/book-spec.json'))['seats']
+SEATS.setdefault('KNwKz9Ssi8c', 'w')  # the Alapin player (his side in the theory tree)
 OUT = sys.argv[1]
 
 
@@ -45,7 +46,9 @@ def to_read(lines):
 
 
 def paths(video):
-    ms = json.load(open(f'/tmp/tgold/input/{video}.json'))['moments']
+    import os
+    f = f'/tmp/tgold/input/{video}.json'
+    ms = json.load(open(f))['moments'] if os.path.exists(f) else json.load(open(f'/tmp/bank/{video}.json'))['moves']
     start = chess.Board()
     path = [(key(start.fen()), None)]  # path[i] = board after i plies
     hist = {key(start.fen()): []}
@@ -86,21 +89,26 @@ def main():
     moves = {}
     ideas = []
     why = collections.Counter()
+    mains = {}
     for v in VIDEOS:
         main_line, hist = paths(v)
+        mains[v] = main_line
         seat = SEATS[v]
         g = json.load(open(f'data/danya-gold-transcript/{v}.json'))['ideas']
         for k, i in enumerate(g):
-            row = {'video': v, 'k': k, 'idea': i['idea'], 'kind': i['kind'], 'about': i['about'], 'register': i.get('register'), 'san': i.get('san'), 'checkerFlag': i.get('checkerFlag'), 'move': None}
+            row = {'video': v, 'k': k, 'idea': i['idea'], 'kind': i['kind'], 'about': i['about'], 'register': i.get('register'), 'surface': i.get('surface'), 'san': i.get('san'), 'checkerFlag': i.get('checkerFlag'), 'move': None}
             ideas.append(row)
-            if not i.get('fen'):
+            if i.get('dropped'):
+                row['why'] = 'dropped'; why['dropped'] += 1; continue
+            board = i.get('screenFen') or i.get('fen')
+            if not board:
                 row['why'] = 'no-board'; why['no-board'] += 1; continue
-            fk = key(i['fen'])
+            fk = key(board)
             h = None; san = i.get('san')
             if fk in hist and hist[fk] and san and hist[fk][-1] == san:
                 h = hist[fk][:-1]
             elif fk in hist and san:
-                b = chess.Board(i['fen'])
+                b = chess.Board(board)
                 try:
                     mv = b.parse_san(san); s2 = b.san(mv); b.push(mv)
                     h = hist[fk]; san = s2
@@ -109,7 +117,21 @@ def main():
             if h is None and fk in hist and hist[fk]:
                 h = hist[fk][:-1]; san = hist[fk][-1]; row['sanFix'] = 'move-into-board'
             if h is None:
-                row['why'] = 'board-off-game'; why['board-off-game'] += 1; continue
+                # an analysis board off the game's path: the move is composed
+                # from that board alone (no history), when it is legal there
+                try:
+                    b = chess.Board(board); mv = b.parse_san(san or ''); san2 = b.san(mv)
+                except Exception:
+                    row['why'] = 'board-off-game'; why['board-off-game'] += 1; continue
+                fb = b.fen(); mover = 'w' if b.turn else 'b'; b.push(mv)
+                mk = f'{v}:x{fk.replace(" ", "_").replace("/", ".")}:{san2}'
+                if mk not in moves:
+                    rb, ra = reads.get(key(fb)), reads.get(key(b.fen()))
+                    moves[mk] = {'key': mk, 'video': v, 'fenBefore': fb, 'fenAfter': b.fen(), 'san': san2, 'history': [], 'startFen': fb, 'ahead': [],
+                                 'own': mover == seat, 'student': seat, 'before': to_read(rb), 'after': to_read(ra),
+                                 'readsMissing': [x for x, r in (('before', rb), ('after', ra)) if r is None]}
+                row['move'] = mk; why['off-game-board'] += 1
+                continue
             b = chess.Board()
             for s in h:
                 b.push_san(s)
@@ -125,6 +147,18 @@ def main():
                              'own': mover == seat, 'student': seat, 'before': to_read(rb), 'after': to_read(ra),
                              'readsMissing': [x for x, r in (('before', rb), ('after', ra)) if r is None]}
             row['move'] = mk
+    notes = []
+    for v in VIDEOS:
+        ml = mains[v]
+        for n in range(len(ml)):
+            notes.append({'id': f'{v}:{n}:{ml[n]}', 'lineSan': ml[:n + 1], 'main': True})
+    for m in moves.values():
+        if m.get('startFen'):
+            notes.append({'id': m['key'], 'lineSan': [m['san']], 'startFen': m['startFen'], 'goldKey': m['key'], 'main': False})
+        elif mains[m['video']][:len(m['history']) + 1] != m['history'] + [m['san']]:
+            notes.append({'id': m['key'] + ':o', 'lineSan': m['history'] + [m['san']], 'main': False})
+    json.dump({'notes': notes}, open(f'{OUT}/read-notes.json', 'w'))
+    print(len(notes), 'read notes')
     json.dump(sorted(moves.values(), key=lambda m: (m['video'], len(m['history']), m['san'])), open(f'{OUT}/moves.json', 'w'))
     json.dump(ideas, open(f'{OUT}/ideas.json', 'w'))
     print(len(ideas), 'ideas;', sum(1 for i in ideas if i['move']), 'tied to', len(moves), 'moves;', dict(why))
