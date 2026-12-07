@@ -5,6 +5,9 @@
 export type PlanGoldEntry = ({ match: RegExp } | { all: RegExp[] } | { exclude: string } | { miss: string }) & { board?: string; via?: 'tensionKept' };
 
 export const PLAN_GOLD: Record<string, PlanGoldEntry> = {
+  'lLkqjBOGgek:54': { match: /Nf1 heads for g3/ },
+  'Y-a6cV08zDM:9': { match: /(Their|The) development plan: Nf6 first, then O-O/ },
+  'Y-a6cV08zDM:49': { match: /Nc4 and then Ne5, the route for (your|their) knight/ },
   '475QvJRimkI:52': { match: /O-O-O comes in every good line for them: you cannot stop it/ },
   '475QvJRimkI:53': { match: /king on e8 can only castle long now, so (your|their) pawn on f7 stops mattering as a target/ },
   'Y-a6cV08zDM:81': { match: /queens off, the plan is activity: Kd6 brings (your|their) king toward the centre and Rae8 puts a rook on the open e-file/ },
@@ -19,7 +22,6 @@ export const PLAN_GOLD: Record<string, PlanGoldEntry> = {
   'Y-a6cV08zDM:35': { exclude: 'refuted by the engine: developing with Nbd2 is -2.15 against e5 (0.00), which hits the knight first; the engine-true plan (e5, exf6, O-O) is said by line-plan' },
   // A recap graded on the board it summarises: the structure change after …f6.
   '6si_sctYAS0:151': { board: 'r3kbnr/p5pp/1qn1pp2/4P3/2pP4/5N2/2P2PPP/RNBQ1RK1 w kq - 0 13', match: /f6 changes the plan/ },
-  'lLkqjBOGgek:54': { match: /Nf1 and then Ng3, the route/ },
   'lLkqjBOGgek:86': { match: /Ng3 brings (your|their) knight on f1 back into play/ },
   'lLkqjBOGgek:90': { match: /Ng3 brings (your|their) knight on f1 back into play/ },
   'Y-a6cV08zDM:13': { match: /pawn on c3 is offered\. Three answers: Na5 ignores it .*taking with dxc3 is .*d3 gives the pawn back/ },

@@ -539,7 +539,7 @@ function developNext(fen: string, side: Color, lines: readonly EngineLine[]): Pl
   const backRank = side === 'w' ? '1' : '8';
   // The best line first; then a good line (within GOOD_CP) whose first move
   // develops a minor from home — the developing plan as good as the best.
-  for (const l of start === 0 ? ls.filter((x) => top - lineScore(x, side) <= GOOD_CP) : ls.slice(0, 1)) {
+  for (const l of ls.filter((x) => top - lineScore(x, c.turn()) <= GOOD_CP)) {
     const { moves, boards } = playLine(fen, l.moves, 6 + start);
     const out: string[] = [];
     for (let i = start; i < moves.length; i += 2) {
@@ -1189,8 +1189,18 @@ function linePlans(fen: string, lines: readonly EngineLine[], side: Color): Plan
       let does = stepDoes(boards[i], m, boards[i + 1], side);
       // A quiet move with no aim of its own on the way somewhere: the same
       // piece moves again on the side's next move.
-      const nx = moves[i + 2];
-      if (does.length === 0 && !m.captured && m.piece !== 'p' && m.piece !== 'k' && nx && nx.from === m.to && !nx.captured && stepDoes(boards[i + 2], nx, boards[i + 3], side).length) does = [{ k: 'heads', square: nx.to }];
+      // (within its next two moves, ending where it reaches more than where it started).
+      if (does.length === 0 && !m.captured && m.piece !== 'p' && m.piece !== 'k') {
+        for (const j of [i + 2, i + 4]) {
+          const nx = moves[j];
+          if (!nx || nx.captured) continue;
+          if (nx.from !== m.to) continue;
+          const purpose = j === i + 2 && stepDoes(boards[j], nx, boards[j + 1], side).length > 0;
+          const gain = movesFrom(boards[j + 1], side, nx.to).length > movesFrom(boards[i], side, m.from).length;
+          if (purpose || gain) does = [{ k: 'heads', square: nx.to }];
+          break;
+        }
+      }
       if (does.length === 0) break;
       // A plan starts with a quiet move, and an exchange ends it: one capture at most.
       if (m.captured && (steps.length === 0 || steps.some((st) => st.does.some((d) => d.k === 'takes')))) break;
