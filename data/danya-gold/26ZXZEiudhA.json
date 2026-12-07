@@ -1,0 +1,12 @@
+{"_note": "Hand labels, Scandinavian speedrun 26ZXZEiudhA (2210), against the bench dump's own facts. by = computers whose fact makes his point; unsaid = his points no fact makes.",
+ "notes": {
+  "vc-26ZXZEiudhA-2": {"by": ["moveJob", "computeMoveFundamentals", "buildReviewMoveTeachingFact", "theirTarget", "openingStoryAt"], "unsaid": []},
+  "vc-26ZXZEiudhA-10": {"by": [], "unsaid": ["they lean on d4", "…Bg4 is coming, pinning the knight"]},
+  "vc-26ZXZEiudhA-11": {"by": ["moveJob", "computeMoveFundamentals", "orderByThreat", "moveStops", "findProphylaxis"], "unsaid": []},
+  "vc-26ZXZEiudhA-13": {"by": ["computeMoveFundamentals", "buildReviewMoveTeachingFact"], "unsaid": ["the threat handled, now develop"]},
+  "vc-26ZXZEiudhA-17": {"by": [], "unsaid": ["g5 is the active square; e3 would be passive"]},
+  "vc-26ZXZEiudhA-19": {"by": ["moveJob", "computeMoveFundamentals", "orderByThreat", "moveStops"], "unsaid": ["it also stops the queenside fianchetto"]},
+  "vc-26ZXZEiudhA-21": {"by": ["alsoGood"], "unsaid": ["the knight reroutes Ne2-g3, then c3 cements d4", "a retreat can be the right move"]},
+  "vc-26ZXZEiudhA-22": {"by": [], "unsaid": ["…Qb4 looks scary but taking b2 is unthinkable: nothing behind it"]},
+  "vc-26ZXZEiudhA-23": {"by": ["moveJob", "buildReviewMoveTeachingFact", "alsoGood", "bindingFact"], "unsaid": ["if …Na5, the bishop drops to d3 and aims at the king"]}
+ }}
