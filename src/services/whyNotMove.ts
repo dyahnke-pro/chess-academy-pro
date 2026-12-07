@@ -23,7 +23,7 @@ import { MATERIAL_VALUE } from './pieceValues';
 import { PIECE_NAMES } from '../types/tacticTypes';
 import { temptingKey } from './conceptKey';
 import { isOutpost } from './outpost';
-import { trappedAt, lineTakesPiece } from './trappedPiece';
+import { trappedAt, lineTakesPiece, strandedAt } from './trappedPiece';
 import { findPins } from './pinGeometry';
 
 /** A cost under this (cp, the mover's seat) is the engine calling the try
@@ -86,7 +86,7 @@ export type WhyNotReason =
   | { kind: 'block-develops'; reply: string; piece: string }
   /** A check the king simply steps out of (not a discovery). */
   | { kind: 'king-runs'; reply: string; to: string }
-  | { kind: 'grab-trapped'; reply: string; piece: string; square: string; took: string }
+  | { kind: 'grab-trapped'; reply: string; piece: string; square: string; took: string; stranded?: boolean }
   /** The reply pins a piece of the mover's (to its king, or to a bigger piece). */
   | { kind: 'walks-into-pin'; reply: string; pinner: string; pinnerSq: string; piece: string; square: string; behind: string; behindSq: string }
   /** Their reply leaves a piece of the mover's with no way out. */
@@ -613,6 +613,8 @@ function grabTrappedReason(fen: string, m: Move, line: readonly string[]): WhyNo
   if (!tryBoard) return null;
   const took = name(m.captured);
   if (trappedAt(tryBoard.fen(), m.to) && lineTakesPiece(fen, m.from, line)) return { kind: 'grab-trapped', reply: '', piece: name(m.piece), square: m.to, took };
+  // stranded deep in their camp: every square it can go to loses it, and the line takes it
+  if ((m.piece === 'n' || m.piece === 'b') && strandedAt(tryBoard.fen(), m.to) && lineTakesPiece(fen, m.from, line)) return { kind: 'grab-trapped', reply: '', piece: name(m.piece), square: m.to, took, stranded: true };
   if (!line[1] || line[1].slice(2, 4) === m.to) return null;
   const post = boardAfter(fen, line.slice(0, 2));
   if (!post || post.get(m.to as Square)?.type !== m.piece) return null;

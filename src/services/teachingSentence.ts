@@ -3431,7 +3431,8 @@ export function renderWhyNot(d: WhyNotData): string {
       first = `${d.name} runs into ${r.reply}${r.took ? `, which takes ${own} ${r.took}` : ''}: a discovered check from ${opp} ${r.checker} on ${r.checkerSq}`;
       break;
     case 'grab-trapped':
-      first = r.reply
+      first = r.stranded ? `${d.name} grabs the ${r.took}, but ${own} ${r.piece} on ${r.square} is stranded there: every square it can go to loses it`
+        : r.reply
         ? rotateStem([`${d.name} grabs the ${r.took}, but after ${r.reply} ${own} ${r.piece} on ${r.square} is trapped`, `${d.name} wins a ${r.took}, then ${r.reply} leaves ${own} ${r.piece} on ${r.square} with no way out`], d.stem)
         : `${d.name} grabs the ${r.took}, but ${own} ${r.piece} on ${r.square} has no way out`;
       break;
