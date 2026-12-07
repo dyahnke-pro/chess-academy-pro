@@ -52,9 +52,10 @@ export const NOT_HIS_VOICE: Readonly<Record<string, string>> = {
   // game" on every move. A CONCRETE plan with its moves and target ("your plan
   // is to kick their knight off e3: d5, then d4") is his, and speaks.
   boardPlanFacts: 'a generic plan said on every move',
-  // The picture's ledger and its stock plan line ("So their move is the quiet
-  // Ne3"): a standing read said whatever the move.
-  picturePlan: 'a standing read of the board',
+  // NOT the picture's plan line ("So the quiet …O-O instead", "So first …d5"):
+  // on the hand-labelled gold set (data/danya-gold, 2026-12-06) it carried his
+  // idea in 3 of the 9 notes it was read on — above every computer's average
+  // — so it speaks. The ledger it rides with is held by Learn's shape table.
   // Where a piece came from: history, not why.
   itineraryAt: 'where a piece came from',
 };
