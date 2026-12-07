@@ -1886,7 +1886,7 @@ function buildClauses(a: {
     // student who isn't choosing anything right now. Prefer the CONCRETE named
     // intent from the fan (guide-don't-tell: their idea, your reply withheld);
     // fall back to the count, or the sharpness line, when there's no concrete move.
-    const intentFact = opponentIntent ? readBoard('opponentIntent', { fen: a.fen, topLines: a.topLines }) : null;
+    const intentFact = opponentIntent ? readBoard('opponentIntent', { fen: a.fen, topLines: a.topLines, student }) : null;
     const fallback = intentFact ? null : readBoard('criticalMoment', { ...criticalCtx, studentToMove: false });
     if (intentFact) ranked.push(readClause(intentFact, 'opponent-intent', a.fen));
     else if (fallback) ranked.push(readClause(fallback, 'opponent-intent', a.fen));

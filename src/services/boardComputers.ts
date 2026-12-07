@@ -687,7 +687,7 @@ export interface BoardContexts {
   conversion: { fen: string; student: Color };
   /** Who's better and why, at the turn of the game. `heard`: the say-once
    *  keys already spoken; `lastMove`: the move that produced `fen`. */
-  opponentIntent: { fen: string; topLines: StockfishAnalysis['topLines'] };
+  opponentIntent: { fen: string; topLines: StockfishAnalysis['topLines']; student: 'w' | 'b' };
   /** The critical moment counted off the fan: on the student's move, how many
    *  moves hold and what they hold (`anchor`: the reply that made the board);
    *  on the opponent's, that they have one move — or, on a critical tier with
@@ -3210,7 +3210,11 @@ export const BOARD_COMPUTERS = {
   },
 
   opponentIntent: {
-    read: ({ fen, topLines }, fact) => safe(() => {
+    read: ({ fen, topLines, student }, fact) => safe(() => {
+      // THEIR idea only on THEIR move: with the student to move, the fan's
+      // first move is the student's, and naming it "the opponent's" was the
+      // bench's mislabel (2026-12-06).
+      if (fen.split(' ')[1] === student) return null;
       const oi = buildOpponentIntent({ analysis: { topLines }, fen });
       if (!oi) return null;
       const text = opponentIntentFacts(oi);

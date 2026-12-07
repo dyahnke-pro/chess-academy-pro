@@ -387,7 +387,7 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
     // WO-STORY-MATRIX-01; Review and the lessons never did.
     const afterLines = i.reads?.after ?? [];
     if (afterLines.length > 0) {
-      for (const f of readBoardAll('opponentIntent', { fen: fenAfter, topLines: afterLines as never })) {
+      for (const f of readBoardAll('opponentIntent', { fen: fenAfter, topLines: afterLines as never, student: mine ? sideOf(i.fenBefore) : sideOf(fenAfter) })) {
         facts.push({ ...f, source: 'boardDepth', idea: 'threat', weight: 64,
           claims: f.claims.length > 0 ? f.claims : [depthClaim(f.kind, f.squares, fenAfter)] });
       }
