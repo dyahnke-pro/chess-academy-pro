@@ -75,7 +75,27 @@ def features(f, ms, own, prevkeys, san=''):
         lead = 'if' if f['text'].startswith('If ') else 'after' if f['text'].startswith('After ') else 'x'
         out += [f"k:{f['kind']}", f"ko:{f['kind']}|{o}", f"ka:{f['kind']}|{about}", f"g:{f['group']}",
                 f"l:{ln}", f"cl:{f['computer']}|{ln}", f"ld:{lead}", f"cld:{f['computer']}|{lead}", f"pl:{played}", f"cpl:{f['computer']}|{played}"]
+    if FEATS == 'v3':
+        out += [f"sr:{f['_sr']}", f"csr:{f['computer']}|{f['_sr']}", f"wr:{f['_wr']}", f"cwr:{f['computer']}|{f['_wr']}", f"sro:{f['_sr']}|{o}"]
     return out
+
+
+def ranks(facts):
+    """MUST mirror danyaSelect.moveRanks: each fact's stake rank and weight
+    rank among the move's spoken facts."""
+    live = [f for f in facts if f['text'].strip()]
+    staked = sorted({f.get('stake') for f in live if f.get('stake') is not None}, reverse=True)
+    weights = sorted([f.get('weight', 0) for f in live], reverse=True)
+    for f in facts:
+        st = f.get('stake')
+        if st is None:
+            f['_sr'] = 'n'
+        else:
+            r = staked.index(st)
+            f['_sr'] = '0' if r == 0 else '1' if r <= 2 else '2'
+        w = f.get('weight', 0)
+        higher = sum(1 for x in weights if x > w)
+        f['_wr'] = '0' if higher < 3 else '1' if higher < 10 else '2'
 
 
 def build(reg):
@@ -90,6 +110,7 @@ def build(reg):
         own = own_move(facts)
         p = prev[r['key']]
         pk = None if p is None or not p.get(reg) else {g['computer'] + '|' + g['idea'] for g in p[reg]['facts'] if g['text'].strip()}
+        ranks(facts)
         for f in facts:
             f['_sel'] = features(f, ms, own, pk, r['san'])
             f['his'] = 0
