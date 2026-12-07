@@ -3191,6 +3191,8 @@ function strikeRest(s: Strike, student: 'w' | 'b'): string {
       return 'is the Greek gift: the bishop takes on h7 with check and the knight follows with check';
     case 'loose':
       return `takes ${t[0]}, which had no guard`;
+    case 'outweighs':
+      return `takes ${t[0]} for ${s.striker.color === student ? 'your' : 'their'} ${STRIKE_PIECE[s.striker.piece]}`;
     case 'mate':
       return 'mates';
   }

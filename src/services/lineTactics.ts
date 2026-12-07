@@ -16,7 +16,10 @@
  *  - a pinned piece hit: the move attacks a pinned piece with a cheaper unit;
  *  - the sacrifice on h7 / h2 with a knight check behind it (the Greek gift);
  *  - mate, when the line ends in it (with the checks blocked on the way);
- *  - a loose piece taken, later in a line, that had no guard.
+ *  - a loose piece taken, later in a line, that had no guard;
+ *  - a piece taken by a cheaper one, even guarded (Bxd5 on a queen guarded by
+ *    a pawn), where the line nets the difference — at any move of the line,
+ *    the first included: a queen left en prise is the board's shot.
  * And two reads with no engine line: a pin standing on the board whose piece a
  * cheaper unit already hits, and the pawn defence of a hit unit whose
  * take-back opens a line onto a loose piece of theirs (…a6, axb5: taking back
@@ -29,7 +32,7 @@ export const STRIKE_VALUE: Readonly<Record<PieceSymbol, number>> = { p: 1, n: 3,
 
 export interface StrikeUnit { piece: PieceSymbol; square: Square; color: Color }
 
-export type StrikeMotif = 'mate' | 'fork' | 'pin' | 'discovered' | 'pinned-hit' | 'greek-gift' | 'loose';
+export type StrikeMotif = 'mate' | 'fork' | 'pin' | 'discovered' | 'pinned-hit' | 'greek-gift' | 'loose' | 'outweighs';
 
 export interface Strike {
   motif: StrikeMotif;
@@ -333,6 +336,13 @@ export function strikesInLine(fen: string, uci: readonly string[], mate: number 
     // line nets the piece from its start.
     const recapture = i >= 1 && w.moves[i - 1].to === m.to;
     const net = balance(w.boards[Math.min(w.boards.length - 1, i + 1 + GAIN_WINDOW)], seat) - balance(w.boards[0], seat);
+    // A piece worth more taken by a cheaper one: guarded or not, the
+    // capturer is the cheaper side of the trade and the line nets it.
+    if (!recapture && m.captured && m.captured !== 'k' && STRIKE_VALUE[m.captured] >= STRIKE_VALUE[m.piece] + 2 && guarded(before, m.to, other(seat)) && gain >= 3 && net >= 3) {
+      out.push({ ...base, motif: 'outweighs', sans: sansOf(w, i), path: pathOf(w, i), striker: { piece: m.piece, square: m.to, color: seat }, targets: [{ piece: m.captured, square: m.to, color: other(seat) }], behind: null, uncovered: null,
+        wins: { piece: m.captured, square: m.to, color: other(seat) } });
+      continue;
+    }
     if (i >= 1 && !recapture && m.captured && STRIKE_VALUE[m.captured] >= 3 && !guarded(before, m.to, other(seat)) && gain >= 3 && net >= 3) {
       out.push({ ...base, motif: 'loose', sans: sansOf(w, i), path: pathOf(w, i), striker: { piece: m.piece, square: m.to, color: seat }, targets: [{ piece: m.captured, square: m.to, color: other(seat) }], behind: null, uncovered: null,
         wins: { piece: m.captured, square: m.to, color: other(seat) } });
@@ -439,7 +449,7 @@ const seatScore = (l: EngineLine, c: Color): number => {
 /** Worth naming: a mate, a pin to the king or queen, a fork that wins, a
  *  discovery on their king or a piece, a pinned piece hit, the Greek gift, a
  *  loose piece taken. */
-const MOTIFS_FIRST: readonly StrikeMotif[] = ['mate', 'greek-gift', 'fork', 'pinned-hit', 'pin', 'discovered', 'loose'];
+const MOTIFS_FIRST: readonly StrikeMotif[] = ['mate', 'greek-gift', 'fork', 'pinned-hit', 'pin', 'discovered', 'outweighs', 'loose'];
 
 /** How deep into a line a shot is still said: the move, the reply and the
  *  shot after it (his tries are two or three moves long). */
