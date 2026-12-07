@@ -4093,3 +4093,12 @@ export function renderFileOpener(v: { mine: boolean; pawn: string; file: string;
     `With ${owner} rook on ${v.rook} behind it, the pawn on ${v.pawn} aims at ${v.target}: the point is to rip open the ${v.file}-file in front of ${kingOwner} king.`,
   ], stemKeyOf(`${v.pawn}|${v.target}`));
 }
+
+/** THE BREAK THAT WAITS FOR CASTLING (`breakWaits`). `mine`: the student's
+ *  break. Moves come marked (Black's with the ellipsis). */
+export function renderBreakWaits(v: { mine: boolean; breaks: readonly string[]; king: string }): string {
+  const b = orList(v.breaks);
+  return v.mine
+    ? `${b} would open the centre, but ${v.breaks.length === 1 ? 'it opens' : 'they open'} it on your own king on ${v.king}: castle first, then break.`
+    : `They are unlikely to play ${b} soon: it would open the centre with their own king still on ${v.king}.`;
+}

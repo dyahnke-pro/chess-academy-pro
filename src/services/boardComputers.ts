@@ -212,7 +212,8 @@ import { castleFirst, kingTuck } from './castleFirst';
 import { harmlessCheck } from './harmlessCheck';
 import { complexMoot } from './complexMoot';
 import { rookBlocked, fileOpener } from './fileReads';
-import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileOpener } from './teachingSentence';
+import { breakWaits } from './breakWaits';
+import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileOpener, renderBreakWaits } from './teachingSentence';
 import { blockade, blockadeLine } from './blockade';
 import { tradeOfferAt, tradeOfferLine } from './tradeOffer';
 import { fileTradeAt, fileTradeLine } from './fileTrade';
@@ -3338,6 +3339,17 @@ export const BOARD_COMPUTERS = {
         const text = renderCastleFirst({ mine, castle: cf.castle, checks: cf.checks });
         const key = `castle-first:${cf.side}`;
         out.push(fact({ key, claims: [key], text, proof: NO_PROOF.description, squares: [], stakes: null,
+          seat: mine ? 'student' : 'opponent', namesStudentMove: mine, thread: LOCAL_THREAD, fen }));
+      }
+      // THE BREAK THAT WAITS FOR CASTLING (his "White will not push e4 soon
+      // with the king still central"): named moves, so the student's own only
+      // where moves may be named.
+      const bw = breakWaits(fen);
+      if (bw && (bw.side !== student || names)) {
+        const mine = bw.side === student;
+        const text = renderBreakWaits({ mine, breaks: bw.side === 'b' ? bw.breaks.map((x) => `…${x}`) : bw.breaks, king: bw.king });
+        const key = `break-waits:${bw.side}`;
+        out.push(fact({ key, claims: [key], text, proof: NO_PROOF.description, squares: [bw.king], stakes: null,
           seat: mine ? 'student' : 'opponent', namesStudentMove: mine, thread: LOCAL_THREAD, fen }));
       }
       // THE KING TUCKED AWAY after castling long (his "…Kb8 was needed").
