@@ -156,15 +156,38 @@ His ideas computed 28%, said 20%. Picking by fact type tops out ~1 line in 4 bei
   game end (from the transcript: "gg", "resigns", mate): Italian 898, Scandinavian 535
   (second game to 1565, `game: second game`), KID 1090, Caro 1804, French 900, Scotch 1052,
   QGD 1395, Alapin 1209.6. The old ends were the bank's last tracked board.
-- Open: ideas past tracking loss still sit on the last tracked board or `boardMissing` —
-  re-board them from the recovered games (/tmp/bank-boards) when that agent lands.
+- Done (2026-12-07): every board and try idea checked against the VIDEO FRAME at its time
+  (David: "pull up the actual video … take a screen shot"). `dtpack/grab.sh` pulls one
+  frame per idea time (yt-dlp stream URL + `ffmpeg -nostdin -ss`, one process per video);
+  `scripts/danya-gold/frame-board.py` reads white/black/empty on all 64 squares (white
+  pieces are graded to the light squares' cream, so a white piece on a light square shows
+  only its outline; his orange analysis arrows are excluded by saturation) and
+  `screen-boards.py` + `apply-screen.py` match it to the bank (64/64 on hand-checked
+  frames). Result: 731 matched; 367 set from the screen (289 carried a stale board — the
+  old gold piled ideas on one board, e.g. "h5 stops Ng4" on a board 11 moves earlier — 78
+  had none); 43 kept as the board before the move they name; 183 show a board outside the
+  game (review analysis), flagged `screenCheck: screen not in bank`.
+- Scandinavian game 2 is LIVE (11 ideas re-registered).
+
+## Boards and registers in the full bank (2026-12-07)
+- Recovered games are added only when their timing is real: a map hint, or a clock fit with
+  slope within 0.15 of 1 and under 3 s error. 46 of 622 games fail — games he only REVIEWS
+  (the Two Knights video shows a 2022 game of his at 23:26–34:36 with no clocks running; its
+  fit had slope 0.39). Their plies were being called live play.
+- Each live game is a span (`bank.spans`); `common.register_of(t, game_spans(bank))`:
+  intro and in-game talk live, after a game's end review until the next game starts.
+  Agrees with 1,477 of 1,516 gold labels (97.4%); the misses sit within a minute or two of
+  a game's end, where recovered timing is fuzzy (475Q and KN run 30–60 s late on the
+  frames). A frame clock check (running clocks = live) would close it if needed.
+- The grader pins each gold idea to the moment on screen at its time (it used exact-time
+  then first-occurrence of the board, which sent review ideas to the live moment).
 
 ## In flight
-habits3, plans3 (to 95%), blind Alapin tagger, composer2 (re-fit + held-out per
-register). Bank engine reads: 4 shards (`bank-reads.py i/4`).
+Tagger v10 on bank-full for the 8 gold videos (Mac, `gold-tags-full/`), then the
+reasoner-judge grade per register.
 
 ## Next
-1. v9 + reasoner judge >= 95/95 per register → tag all 438 (12 workers, caffeinate).
+1. v10 + reasoner judge >= 95/95 per register → tag all 438 (12 workers, caffeinate).
 2. The lead checks the Alapin gold (third check), commits it; measure it held out.
 3. Merge habits3/plans3/composer2; fit the "when he says what" table per register.
 4. Train composer + Learn decider; held-out >= 95%. Then replay a game for David.
