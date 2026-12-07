@@ -3,7 +3,7 @@
  "about": "Gold from his transcript at exact boards, our words: first pass + independent check + a sweep for dropped ideas (2026-12-06). checkerFlag = his claim the board/engine refutes: his view, never taught as fact.",
  "ideas": [
   {
-   "t": 34,
+   "t": 29.9,
    "fen": "rnb1kbnr/ppp1pppp/8/3q4/8/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 3",
    "noteId": "vc-26ZXZEiudhA-5",
    "san": "Nc3",
@@ -14,10 +14,12 @@
     "openingStoryAt"
    ],
    "ourLineSaid": true,
-   "register": "live"
+   "register": "live",
+   "tOld": 34,
+   "tSource": "ledger"
   },
   {
-   "t": 40,
+   "t": 41.6,
    "fen": "rnb1kb1r/ppp1pppp/3q1n2/8/3P4/2N5/PPP2PPP/R1BQKBNR w KQkq - 1 5",
    "noteId": "vc-26ZXZEiudhA-9",
    "san": "Nf3",
@@ -26,10 +28,12 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 40,
+   "tSource": "ledger"
   },
   {
-   "t": 49,
+   "t": 50.9,
    "fen": "rnb1kb1r/ppp1pppp/3q1n2/8/3P4/2N2N2/PPP2PPP/R1BQKB1R b KQkq - 2 5",
    "noteId": "vc-26ZXZEiudhA-9",
    "san": "Nf3",
@@ -40,10 +44,12 @@
     "boardPlanFacts"
    ],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 49,
+   "tSource": "ledger"
   },
   {
-   "t": 55,
+   "t": 50.9,
    "fen": "r1b1kb1r/ppp1pppp/2nq1n2/8/3P4/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 3 6",
    "noteId": "vc-26ZXZEiudhA-10",
    "san": "Nc6",
@@ -52,10 +58,12 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 55,
+   "tSource": "ledger"
   },
   {
-   "t": 84,
+   "t": 69.5,
    "fen": "r1b1kb1r/ppp1pppp/2nq1n2/8/3P4/2N2N1P/PPP2PP1/R1BQKB1R b KQkq - 0 6",
    "noteId": "vc-26ZXZEiudhA-11",
    "san": "h3",
@@ -68,10 +76,12 @@
     "findProphylaxis"
    ],
    "ourLineSaid": true,
-   "register": "live"
+   "register": "live",
+   "tOld": 84,
+   "tSource": "ledger"
   },
   {
-   "t": 84,
+   "t": 78.0,
    "fen": "r1b1kb1r/ppp1pppp/2nq1n2/8/3P4/2N2N1P/PPP2PP1/R1BQKB1R b KQkq - 0 6",
    "noteId": "vc-26ZXZEiudhA-11",
    "san": "h3",
@@ -80,10 +90,12 @@
    "about": "try",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 84,
+   "tSource": "ledger"
   },
   {
-   "t": 84,
+   "t": 78.0,
    "fen": "r1b1kb1r/ppp1pppp/2nq1n2/8/3P4/2N2N1P/PPP2PP1/R1BQKB1R b KQkq - 0 6",
    "noteId": "vc-26ZXZEiudhA-11",
    "san": "h3",
@@ -97,10 +109,12 @@
     "findProphylaxis"
    ],
    "ourLineSaid": true,
-   "register": "live"
+   "register": "live",
+   "tOld": 84,
+   "tSource": "ledger"
   },
   {
-   "t": 92.5,
+   "t": 92.6,
    "fen": "r1b1kb1r/1pp1pppp/p1nq1n2/8/3P4/2N2N1P/PPP2PP1/R1BQKB1R w KQkq - 0 7",
    "noteId": "vc-26ZXZEiudhA-13",
    "san": "Bc4",
@@ -109,10 +123,12 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 92.5,
+   "tSource": "ledger"
   },
   {
-   "t": 92.5,
+   "t": 92.6,
    "fen": "r1b1kb1r/1pp1pppp/p1nq1n2/8/3P4/2N2N1P/PPP2PP1/R1BQKB1R w KQkq - 0 7",
    "noteId": "vc-26ZXZEiudhA-13",
    "san": "Bc4",
@@ -121,10 +137,12 @@
    "about": "try",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 92.5,
+   "tSource": "ledger"
   },
   {
-   "t": 104,
+   "t": 99.7,
    "fen": "r1b1kb1r/1pp1pppp/p1nq1n2/8/2BP4/2N2N1P/PPP2PP1/R1BQK2R b KQkq - 1 7",
    "noteId": "vc-26ZXZEiudhA-13",
    "san": "Bc4",
@@ -136,10 +154,12 @@
     "computeMoveFundamentals"
    ],
    "ourLineSaid": true,
-   "register": "live"
+   "register": "live",
+   "tOld": 104,
+   "tSource": "ledger"
   },
   {
-   "t": 104,
+   "t": 99.7,
    "fen": "r1b1kb1r/1pp1pppp/p1nq1n2/8/2BP4/2N2N1P/PPP2PP1/R1BQK2R b KQkq - 1 7",
    "noteId": "vc-26ZXZEiudhA-13",
    "san": "Bc4",
@@ -151,10 +171,12 @@
     "buildReviewMoveTeachingFact"
    ],
    "ourLineSaid": true,
-   "register": "live"
+   "register": "live",
+   "tOld": 104,
+   "tSource": "ledger"
   },
   {
-   "t": 110,
+   "t": 109.0,
    "fen": "r1b1kb1r/1pp2ppp/p1nqpn2/8/2BP4/2N2N1P/PPP2PP1/R1BQ1RK1 b kq - 1 8",
    "noteId": "vc-26ZXZEiudhA-13",
    "san": "Bc4",
@@ -165,10 +187,12 @@
     "moveJob"
    ],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 110,
+   "tSource": "ledger"
   },
   {
-   "t": 113,
+   "t": 109.0,
    "fen": "r1b1k2r/1pp1bppp/p1nqpn2/8/2BP4/2N2N1P/PPP2PP1/R1BQ1RK1 w kq - 2 9",
    "noteId": "vc-26ZXZEiudhA-17",
    "san": "Bg5",
@@ -177,10 +201,12 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 113,
+   "tSource": "ledger"
   },
   {
-   "t": 122,
+   "t": 117.0,
    "fen": "r1b1k2r/1pp1bppp/p1nqpn2/6B1/2BP4/2N2N1P/PPP2PP1/R2Q1RK1 b kq - 3 9",
    "noteId": "vc-26ZXZEiudhA-17",
    "san": "Bg5",
@@ -192,10 +218,12 @@
     "computeMoveFundamentals"
    ],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 122,
+   "tSource": "ledger"
   },
   {
-   "t": 122,
+   "t": 117.0,
    "fen": "r1b1k2r/1pp1bppp/p1nqpn2/6B1/2BP4/2N2N1P/PPP2PP1/R2Q1RK1 b kq - 3 9",
    "noteId": "vc-26ZXZEiudhA-17",
    "san": "Bg5",
@@ -206,10 +234,12 @@
     "pictureCounterplay"
    ],
    "ourLineSaid": true,
-   "register": "live"
+   "register": "live",
+   "tOld": 122,
+   "tSource": "ledger"
   },
   {
-   "t": 122,
+   "t": 117.0,
    "fen": "r1b1k2r/1pp1bppp/p1nqpn2/6B1/2BP4/2N2N1P/PPP2PP1/R2Q1RK1 b kq - 3 9",
    "noteId": "vc-26ZXZEiudhA-17",
    "san": "Bg5",
@@ -218,10 +248,12 @@
    "about": "try",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 122,
+   "tSource": "ledger"
   },
   {
-   "t": 126,
+   "t": 126.3,
    "fen": "r1b2rk1/1pp1bppp/p1nqpn2/6B1/2BP4/2N2N1P/PPP2PP1/R2Q1RK1 w - - 4 10",
    "noteId": "vc-26ZXZEiudhA-19",
    "san": "a4",
@@ -233,10 +265,12 @@
     "buildOpponentIntent"
    ],
    "ourLineSaid": true,
-   "register": "live"
+   "register": "live",
+   "tOld": 126,
+   "tSource": "ledger"
   },
   {
-   "t": 150.5,
+   "t": 135.4,
    "fen": "r1b2rk1/1pp1bppp/p1nqpn2/6B1/P1BP4/2N2N1P/1PP2PP1/R2Q1RK1 b - - 0 10",
    "noteId": "vc-26ZXZEiudhA-19",
    "san": "a4",
@@ -249,10 +283,12 @@
     "orderByThreat"
    ],
    "ourLineSaid": true,
-   "register": "live"
+   "register": "live",
+   "tOld": 150.5,
+   "tSource": "ledger"
   },
   {
-   "t": 150.5,
+   "t": 142.7,
    "fen": "r1b2rk1/1pp1bppp/p1nqpn2/6B1/P1BP4/2N2N1P/1PP2PP1/R2Q1RK1 b - - 0 10",
    "noteId": "vc-26ZXZEiudhA-19",
    "san": "a4",
@@ -265,10 +301,12 @@
     "moveStops"
    ],
    "ourLineSaid": true,
-   "register": "live"
+   "register": "live",
+   "tOld": 150.5,
+   "tSource": "ledger"
   },
   {
-   "t": 150.5,
+   "t": 150.7,
    "fen": "r1b2rk1/1pp1bppp/p1nqpn2/6B1/P1BP4/2N2N1P/1PP2PP1/R2Q1RK1 b - - 0 10",
    "noteId": "vc-26ZXZEiudhA-19",
    "san": "a4",
@@ -277,10 +315,12 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 150.5,
+   "tSource": "ledger"
   },
   {
-   "t": 157.5,
+   "t": 135.4,
    "fen": "r1br2k1/1pp1bppp/p1nqpn2/6B1/P1BP4/2N2N1P/1PP2PP1/R2Q1RK1 w - - 1 11",
    "noteId": "vc-26ZXZEiudhA-21",
    "san": "Ne2",
@@ -289,10 +329,12 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 157.5,
+   "tSource": "ledger"
   },
   {
-   "t": 157.5,
+   "t": 157.3,
    "fen": "r1br2k1/1pp1bppp/p1nqpn2/6B1/P1BP4/2N2N1P/1PP2PP1/R2Q1RK1 w - - 1 11",
    "noteId": "vc-26ZXZEiudhA-21",
    "san": "Ne2",
@@ -301,10 +343,12 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 157.5,
+   "tSource": "ledger"
   },
   {
-   "t": 176,
+   "t": 172.7,
    "fen": "r1br2k1/1pp1bppp/p1nqpn2/6B1/P1BP4/5N1P/1PP1NPP1/R2Q1RK1 b - - 2 11",
    "noteId": "vc-26ZXZEiudhA-21",
    "san": "Ne2",
@@ -313,10 +357,12 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 176,
+   "tSource": "ledger"
   },
   {
-   "t": 176,
+   "t": 172.7,
    "fen": "r1br2k1/1pp1bppp/p1nqpn2/6B1/P1BP4/5N1P/1PP1NPP1/R2Q1RK1 b - - 2 11",
    "noteId": "vc-26ZXZEiudhA-21",
    "san": "Ne2",
@@ -325,10 +371,12 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 176,
+   "tSource": "ledger"
   },
   {
-   "t": 184,
+   "t": 182.5,
    "fen": "r1br2k1/1pp1bppp/p1n1pn2/6B1/PqBP4/5N1P/1PP1NPP1/R2Q1RK1 w - - 3 12",
    "noteId": "vc-26ZXZEiudhA-22",
    "san": "Qb4",
@@ -339,10 +387,12 @@
     "evalReading"
    ],
    "ourLineSaid": true,
-   "register": "live"
+   "register": "live",
+   "tOld": 184,
+   "tSource": "ledger"
   },
   {
-   "t": 184,
+   "t": 182.5,
    "fen": "r1br2k1/1pp1bppp/p1n1pn2/6B1/PqBP4/5N1P/1PP1NPP1/R2Q1RK1 w - - 3 12",
    "noteId": "vc-26ZXZEiudhA-22",
    "san": "Qb4",
@@ -351,10 +401,12 @@
    "about": "try",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 184,
+   "tSource": "ledger"
   },
   {
-   "t": 208.5,
+   "t": 191.1,
    "fen": "r1br2k1/1pp1bppp/p1n1pn2/6B1/PqBP4/1P3N1P/2P1NPP1/R2Q1RK1 b - - 0 12",
    "noteId": "vc-26ZXZEiudhA-23",
    "san": "b3",
@@ -365,10 +417,12 @@
     "pictureCounterplay"
    ],
    "ourLineSaid": true,
-   "register": "live"
+   "register": "live",
+   "tOld": 208.5,
+   "tSource": "ledger"
   },
   {
-   "t": 208.5,
+   "t": 200.2,
    "fen": "r1br2k1/1pp1bppp/p1n1pn2/6B1/PqBP4/1P3N1P/2P1NPP1/R2Q1RK1 b - - 0 12",
    "noteId": "vc-26ZXZEiudhA-23",
    "san": "b3",
@@ -383,10 +437,12 @@
     "computeMustDefend"
    ],
    "ourLineSaid": true,
-   "register": "live"
+   "register": "live",
+   "tOld": 208.5,
+   "tSource": "ledger"
   },
   {
-   "t": 208.5,
+   "t": 210.6,
    "fen": "r1br2k1/1pp1bppp/p1n1pn2/6B1/PqBP4/1P3N1P/2P1NPP1/R2Q1RK1 b - - 0 12",
    "noteId": "vc-26ZXZEiudhA-23",
    "san": "b3",
@@ -395,10 +451,12 @@
    "about": "try",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 208.5,
+   "tSource": "ledger"
   },
   {
-   "t": 219.5,
+   "t": 210.6,
    "fen": "r1br2k1/1pp1bppp/p1n1p3/3n2B1/PqBP4/1P3N1P/2P1NPP1/R2Q1RK1 w - - 1 13",
    "noteId": "vc-26ZXZEiudhA-24",
    "san": "Nd5",
@@ -407,10 +465,12 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 219.5,
+   "tSource": "ledger"
   },
   {
-   "t": 219.5,
+   "t": 219.4,
    "fen": "r1br2k1/1pp1bppp/p1n1p3/3n2B1/PqBP4/1P3N1P/2P1NPP1/R2Q1RK1 w - - 1 13",
    "noteId": "vc-26ZXZEiudhA-24",
    "san": "Nd5",
@@ -419,10 +479,12 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 219.5,
+   "tSource": "ledger"
   },
   {
-   "t": 227,
+   "t": 219.4,
    "fen": "r1br2k1/1pp1Bppp/p1n1p3/3n4/PqBP4/1P3N1P/2P1NPP1/R2Q1RK1 b - - 0 13",
    "noteId": "vc-26ZXZEiudhA-24",
    "san": "Nd5",
@@ -431,10 +493,12 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 227,
+   "tSource": "ledger"
   },
   {
-   "t": 231,
+   "t": 227.4,
    "fen": "r1br2k1/1pp1qppp/p1n1p3/3n4/P1BP4/1P3N1P/2P1NPP1/R2QR1K1 b - - 1 14",
    "noteId": "vc-26ZXZEiudhA-27",
    "san": "Re1",
@@ -443,10 +507,12 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 231,
+   "tSource": "ledger"
   },
   {
-   "t": 231,
+   "t": 227.4,
    "fen": "r1br2k1/1pp1qppp/p1n1p3/3n4/P1BP4/1P3N1P/2P1NPP1/R2QR1K1 b - - 1 14",
    "noteId": "vc-26ZXZEiudhA-27",
    "san": "Re1",
@@ -455,10 +521,12 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 231,
+   "tSource": "ledger"
   },
   {
-   "t": 239.5,
+   "t": 227.4,
    "fen": "r2r2k1/1ppbqppp/p1n1p3/3n4/P1BP4/1P3NNP/2P2PP1/R2QR1K1 b - - 3 15",
    "noteId": "vc-26ZXZEiudhA-29",
    "san": "Ng3",
@@ -469,10 +537,12 @@
     "computeMoveFundamentals"
    ],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 239.5,
+   "tSource": "ledger"
   },
   {
-   "t": 243.5,
+   "t": 238.1,
    "fen": "r2r2k1/1ppb1ppp/p1n1pq2/3n4/P1BP4/1P3NNP/2P2PP1/R2QR1K1 w - - 4 16",
    "noteId": "vc-26ZXZEiudhA-31",
    "san": "Ne4",
@@ -481,10 +551,12 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 243.5,
+   "tSource": "ledger"
   },
   {
-   "t": 243.5,
+   "t": 247.7,
    "fen": "r2r2k1/1ppb1ppp/p1n1pq2/3n4/P1BP4/1P3NNP/2P2PP1/R2QR1K1 w - - 4 16",
    "noteId": "vc-26ZXZEiudhA-31",
    "san": "Ne4",
@@ -496,10 +568,12 @@
     "deepFact"
    ],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 243.5,
+   "tSource": "ledger"
   },
   {
-   "t": 270,
+   "t": 262.1,
    "fen": "r2r2k1/1ppb1ppp/p1n1p2q/2Nn4/P1BP4/1P3N1P/2P2PP1/R2QR1K1 b - - 7 17",
    "noteId": "vc-26ZXZEiudhA-33",
    "san": "Nc5",
@@ -508,10 +582,12 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 270,
+   "tSource": "ledger"
   },
   {
-   "t": 270,
+   "t": 271.9,
    "fen": "r2r2k1/1ppb1ppp/p1n1p2q/2Nn4/P1BP4/1P3N1P/2P2PP1/R2QR1K1 b - - 7 17",
    "noteId": "vc-26ZXZEiudhA-33",
    "san": "Nc5",
@@ -522,10 +598,12 @@
     "buildOpponentIntent"
    ],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 270,
+   "tSource": "ledger"
   },
   {
-   "t": 270,
+   "t": 271.9,
    "fen": "r2r2k1/1ppb1ppp/p1n1p2q/2Nn4/P1BP4/1P3N1P/2P2PP1/R2QR1K1 b - - 7 17",
    "noteId": "vc-26ZXZEiudhA-33",
    "san": "Nc5",
@@ -534,10 +612,12 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 270,
+   "tSource": "ledger"
   },
   {
-   "t": 289,
+   "t": 280.6,
    "fen": "r2r2k1/2pb1ppp/ppn1p2q/2Nn4/P1BP4/1P3N1P/2P2PP1/R2QR1K1 w - - 0 18",
    "noteId": "vc-26ZXZEiudhA-35",
    "san": "Nd3",
@@ -546,10 +626,12 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 289,
+   "tSource": "ledger"
   },
   {
-   "t": 289,
+   "t": 288.4,
    "fen": "r2r2k1/2pb1ppp/ppn1p2q/2Nn4/P1BP4/1P3N1P/2P2PP1/R2QR1K1 w - - 0 18",
    "noteId": "vc-26ZXZEiudhA-34",
    "san": "b6",
@@ -560,10 +642,12 @@
     "gambitIdea"
    ],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 289,
+   "tSource": "ledger"
   },
   {
-   "t": 305,
+   "t": 299.9,
    "fen": "r2r2k1/2pb1ppp/ppn1p2q/3n4/P1BP4/1P1N1N1P/2P2PP1/R2QR1K1 b - - 1 18",
    "noteId": "vc-26ZXZEiudhA-35",
    "san": "Nd3",
@@ -572,10 +656,12 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 305,
+   "tSource": "ledger"
   },
   {
-   "t": 305,
+   "t": 299.9,
    "fen": "r2r2k1/2pb1ppp/ppn1p2q/3n4/P1BP4/1P1N1N1P/2P2PP1/R2QR1K1 b - - 1 18",
    "noteId": "vc-26ZXZEiudhA-35",
    "san": "Nd3",
@@ -584,10 +670,12 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 305,
+   "tSource": "ledger"
   },
   {
-   "t": 305,
+   "t": 310.0,
    "fen": "r2r2k1/2pb1ppp/ppn1p2q/3n4/P1BP4/1P1N1N1P/2P2PP1/R2QR1K1 b - - 1 18",
    "noteId": "vc-26ZXZEiudhA-34",
    "san": "b6",
@@ -596,10 +684,12 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 305,
+   "tSource": "ledger"
   },
   {
-   "t": 305,
+   "t": 327.4,
    "fen": "r2r2k1/2pb1ppp/ppn1p2q/3n4/P1BP4/1P1N1N1P/2P2PP1/R2QR1K1 b - - 1 18",
    "noteId": "vc-26ZXZEiudhA-37",
    "san": "Nde5",
@@ -610,10 +700,12 @@
     "depthClauses"
    ],
    "ourLineSaid": true,
-   "register": "live"
+   "register": "live",
+   "tOld": 305,
+   "tSource": "ledger"
   },
   {
-   "t": 344.5,
+   "t": 327.4,
    "fen": "r2r2k1/2pbnppp/pp2p2q/3nN3/P1BP4/1P3N1P/2P2PP1/R2QR1K1 b - - 3 19",
    "noteId": "vc-26ZXZEiudhA-37",
    "san": "Nde5",
@@ -622,10 +714,12 @@
    "about": "try",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 344.5,
+   "tSource": "ledger"
   },
   {
-   "t": 344.5,
+   "t": 336.3,
    "fen": "r2r2k1/2pbnppp/pp2p2q/3nN3/P1BP4/1P3N1P/2P2PP1/R2QR1K1 b - - 3 19",
    "noteId": "vc-26ZXZEiudhA-37",
    "san": "Nde5",
@@ -634,10 +728,12 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 344.5,
+   "tSource": "ledger"
   },
   {
-   "t": 348,
+   "t": 344.5,
    "fen": "r2rb1k1/2p1nppp/pp2p2q/3nN3/P2P4/1P1B1N1P/2P2PP1/R2QR1K1 b - - 5 20",
    "noteId": "vc-26ZXZEiudhA-39",
    "san": "Bd3",
@@ -646,10 +742,12 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 348,
+   "tSource": "ledger"
   },
   {
-   "t": 355.5,
+   "t": 354.2,
    "fen": "r2rb1k1/2p1n1pp/pp2pp1q/3nN3/P2P4/1P1B1N1P/2P2PP1/R2QR1K1 w - - 0 21",
    "noteId": "vc-26ZXZEiudhA-40",
    "san": "f6",
@@ -658,10 +756,12 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 355.5,
+   "tSource": "ledger"
   },
   {
-   "t": 355.5,
+   "t": 354.2,
    "fen": "r2rb1k1/2p1n1pp/pp2pp1q/3nN3/P2P4/1P1B1N1P/2P2PP1/R2QR1K1 w - - 0 21",
    "noteId": "vc-26ZXZEiudhA-41",
    "san": "Ng4",
@@ -675,10 +775,12 @@
     "depthClauses"
    ],
    "ourLineSaid": true,
-   "register": "live"
+   "register": "live",
+   "tOld": 355.5,
+   "tSource": "ledger"
   },
   {
-   "t": 369,
+   "t": 363.5,
    "fen": "r2rb1k1/2p1n1pp/pp2pp1q/3n4/P2P2N1/1P1B1N1P/2P2PP1/R2QR1K1 b - - 1 21",
    "noteId": "vc-26ZXZEiudhA-41",
    "san": "Ng4",
@@ -687,10 +789,12 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 369,
+   "tSource": "ledger"
   },
   {
-   "t": 369,
+   "t": 371.0,
    "fen": "r2rb1k1/2p1n1pp/pp2pp1q/3n4/P2P2N1/1P1B1N1P/2P2PP1/R2QR1K1 b - - 1 21",
    "noteId": "vc-26ZXZEiudhA-41",
    "san": "Ng4",
@@ -699,10 +803,12 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 369,
+   "tSource": "ledger"
   },
   {
-   "t": 373,
+   "t": 371.0,
    "fen": "r2rb1k1/2p1n1pp/pp2pp2/3n4/P2PRqN1/1P1B1N1P/2P2PP1/R2Q2K1 b - - 3 22",
    "noteId": "vc-26ZXZEiudhA-43",
    "san": "Re4",
@@ -714,10 +820,12 @@
     "pictureVerdict"
    ],
    "ourLineSaid": true,
-   "register": "live"
+   "register": "live",
+   "tOld": 373,
+   "tSource": "ledger"
   },
   {
-   "t": 388,
+   "t": 380.2,
    "fen": "r2rb1k1/2p1n1pp/pp2R3/3n1p2/P2P1qN1/1P1B1N1P/2P2PP1/R2Q2K1 b - - 0 23",
    "noteId": "vc-26ZXZEiudhA-45",
    "san": "Rxe6",
@@ -726,10 +834,12 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 388,
+   "tSource": "ledger"
   },
   {
-   "t": 388,
+   "t": 393.7,
    "fen": "r2rb1k1/2p1n1pp/pp2R3/3n1p2/P2P1qN1/1P1B1N1P/2P2PP1/R2Q2K1 b - - 0 23",
    "noteId": "vc-26ZXZEiudhA-45",
    "san": "Rxe6",
@@ -741,10 +851,12 @@
     "queenNet"
    ],
    "ourLineSaid": true,
-   "register": "live"
+   "register": "live",
+   "tOld": 388,
+   "tSource": "ledger"
   },
   {
-   "t": 388,
+   "t": 393.7,
    "fen": "r2rb1k1/2p1n1pp/pp2R3/3n1p2/P2P1qN1/1P1B1N1P/2P2PP1/R2Q2K1 b - - 0 23",
    "noteId": "vc-26ZXZEiudhA-45",
    "san": "Rxe6",
@@ -755,10 +867,12 @@
     "queenNet"
    ],
    "ourLineSaid": true,
-   "register": "live"
+   "register": "live",
+   "tOld": 388,
+   "tSource": "ledger"
   },
   {
-   "t": 388,
+   "t": 404.9,
    "fen": "r2rb1k1/2p1n1pp/pp2R3/3n1p2/P2P1qN1/1P1B1N1P/2P2PP1/R2Q2K1 b - - 0 23",
    "noteId": "vc-26ZXZEiudhA-45",
    "san": "Rxe6",
@@ -767,10 +881,12 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 388,
+   "tSource": "ledger"
   },
   {
-   "t": 426,
+   "t": 436.1,
    "fen": "r2rb1k1/2p1n1pp/pp2R3/5p2/P2P1qN1/1PnB1NPP/2P2P2/R2Q2K1 b - - 0 24",
    "noteId": "vc-26ZXZEiudhA-47",
    "san": "g3",
@@ -783,10 +899,12 @@
    ],
    "ourLineSaid": true,
    "checkerFlag": "The specific detail '...Qxg4' is not on the board: before g3, g4 is guarded by h3 (and f3 by g2). He only says moving the queen lets Black take a knight / keep his queen; the app's own buildDeliberation says Qd2 loses a pawn after ...Qxd2 and ...Nxd4. Keep the idea (ignore ...Nc3, take the queen with g3) but drop the invented capture.",
-   "register": "live"
+   "register": "live",
+   "tOld": 426,
+   "tSource": "ledger"
   },
   {
-   "t": 426,
+   "t": 427.7,
    "fen": "r2rb1k1/2p1n1pp/pp2R3/5p2/P2P1qN1/1PnB1NPP/2P2P2/R2Q2K1 b - - 0 24",
    "noteId": "vc-26ZXZEiudhA-47",
    "san": "g3",
@@ -795,10 +913,12 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 426,
+   "tSource": "ledger"
   },
   {
-   "t": 426,
+   "t": 443.3,
    "fen": "r2rb1k1/2p1n1pp/pp2R3/5p2/P2P1qN1/1PnB1NPP/2P2P2/R2Q2K1 b - - 0 24",
    "noteId": null,
    "san": null,
@@ -807,10 +927,12 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 426,
+   "tSource": "ledger"
   },
   {
-   "t": 426,
+   "t": 457.0,
    "fen": "r2rb1k1/2p1n1pp/pp2R3/5p2/P2P1qN1/1PnB1NPP/2P2P2/R2Q2K1 b - - 0 24",
    "noteId": null,
    "san": null,
@@ -819,10 +941,12 @@
    "about": "try",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 426,
+   "tSource": "ledger"
   },
   {
-   "t": 426,
+   "t": 463.2,
    "fen": "r2rb1k1/2p1n1pp/pp2R3/5p2/P2P1qN1/1PnB1NPP/2P2P2/R2Q2K1 b - - 0 24",
    "noteId": null,
    "san": null,
@@ -831,10 +955,12 @@
    "about": "try",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 426,
+   "tSource": "ledger"
   },
   {
-   "t": 426,
+   "t": 470.9,
    "fen": "r2rb1k1/2p1n1pp/pp2R3/5p2/P2P1qN1/1PnB1NPP/2P2P2/R2Q2K1 b - - 0 24",
    "noteId": null,
    "san": null,
@@ -843,10 +969,12 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 426,
+   "tSource": "ledger"
   },
   {
-   "t": 426,
+   "t": 478.1,
    "fen": "r2rb1k1/2p1n1pp/pp2R3/5p2/P2P1qN1/1PnB1NPP/2P2P2/R2Q2K1 b - - 0 24",
    "noteId": null,
    "san": null,
@@ -855,10 +983,12 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 426,
+   "tSource": "ledger"
   },
   {
-   "t": 426,
+   "t": 487.2,
    "fen": "r2rb1k1/2p1n1pp/pp2R3/5p2/P2P1qN1/1PnB1NPP/2P2P2/R2Q2K1 b - - 0 24",
    "noteId": null,
    "san": null,
@@ -867,10 +997,12 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 426,
+   "tSource": "ledger"
   },
   {
-   "t": 426,
+   "t": 495.3,
    "fen": "r2rb1k1/2p1n1pp/pp2R3/5p2/P2P1qN1/1PnB1NPP/2P2P2/R2Q2K1 b - - 0 24",
    "noteId": null,
    "san": null,
@@ -879,10 +1011,12 @@
    "about": "try",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 426,
+   "tSource": "ledger"
   },
   {
-   "t": 426,
+   "t": 513.4,
    "fen": "r2rb1k1/2p1n1pp/pp2R3/5p2/P2P1qN1/1PnB1NPP/2P2P2/R2Q2K1 b - - 0 24",
    "noteId": null,
    "san": null,
@@ -891,10 +1025,12 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 426,
+   "tSource": "ledger"
   },
   {
-   "t": 540.5,
+   "t": 522.6,
    "fen": "rnbqkbnr/ppp1pppp/8/3P4/8/8/PPPP1PPP/RNBQKBNR b KQkq - 0 2",
    "noteId": null,
    "san": null,
@@ -903,10 +1039,12 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "review"
+   "register": "live",
+   "tOld": 540.5,
+   "tSource": "ledger"
   },
   {
-   "t": 544,
+   "t": 531.9,
    "fen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
    "noteId": "vc-26ZXZEiudhA-7",
    "san": "d4",
@@ -915,10 +1053,12 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "review"
+   "register": "live",
+   "tOld": 544,
+   "tSource": "ledger"
   },
   {
-   "t": 544,
+   "t": 551.8,
    "fen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
    "noteId": "vc-26ZXZEiudhA-21",
    "san": "Ne2",
@@ -927,10 +1067,12 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "review"
+   "register": "review",
+   "tOld": 544,
+   "tSource": "ledger"
   },
   {
-   "t": 373,
+   "t": 380.2,
    "fen": "r2rb1k1/2p1n1pp/pp2pp2/3n4/P2PRqN1/1P1B1N1P/2P2PP1/R2Q2K1 b - - 3 22",
    "idea": "He expected ...Bf7 to guard e6 as Black's defence to Re4",
    "kind": "threat-answered",
@@ -939,10 +1081,12 @@
    "computedBy": [],
    "ourLineSaid": false,
    "source": "checker",
-   "register": "live"
+   "register": "live",
+   "tOld": 373,
+   "tSource": "ledger"
   },
   {
-   "t": 544,
+   "t": 570.4,
    "fen": "r1br2k1/1pp1bppp/p1n1pn2/6B1/PqBP4/5N1P/1PP1NPP1/R2Q1RK1 w - - 4 12",
    "idea": "After Bb3 ...Na5 the bishop must move and then ...Qxb2 becomes a problem; b3 avoids both",
    "kind": "why-not-move",
@@ -951,10 +1095,12 @@
    "computedBy": [],
    "ourLineSaid": false,
    "source": "checker",
-   "register": "review"
+   "register": "review",
+   "tOld": 544,
+   "tSource": "ledger"
   },
   {
-   "t": 84,
+   "t": 86.6,
    "fen": "r1b1kb1r/ppp1pppp/2nq1n2/8/3P4/2N2N1P/PPP2PP1/R1BQKB1R b KQkq - 0 6",
    "idea": "h3 is unglamorous but irritating to face: it kills the opponent's main idea",
    "kind": "practical",
@@ -964,10 +1110,12 @@
    "computedBy": [],
    "ourLineSaid": false,
    "source": "sweep",
-   "register": "live"
+   "register": "live",
+   "tOld": 84,
+   "tSource": "ledger"
   },
   {
-   "t": 426,
+   "t": 415.4,
    "fen": "r2rb1k1/2p1n1pp/pp2R3/5p2/P2P1qN1/1PnB1NPP/2P2P2/R2Q2K1 b - - 0 24",
    "idea": "Don't panic at a surprising defence; ask what it costs the opponent",
    "kind": "habit",
@@ -977,10 +1125,12 @@
    "computedBy": [],
    "ourLineSaid": false,
    "source": "sweep",
-   "register": "live"
+   "register": "live",
+   "tOld": 426,
+   "tSource": "ledger"
   },
   {
-   "t": 426,
+   "t": 443.3,
    "fen": "r2rb1k1/2p1n1pp/pp2R3/5p2/P2P1qN1/1PnB1NPP/2P2P2/R2Q2K1 b - - 0 24",
    "idea": "Once winning, look for the line that wins the most material",
    "kind": "habit",
@@ -990,10 +1140,12 @@
    "computedBy": [],
    "ourLineSaid": false,
    "source": "sweep",
-   "register": "live"
+   "register": "live",
+   "tOld": 426,
+   "tSource": "ledger"
   },
   {
-   "t": 426,
+   "t": 487.2,
    "fen": "r2rb1k1/2p1n1pp/pp2R3/5p2/P2P1qN1/1PnB1NPP/2P2P2/R2Q2K1 b - - 0 24",
    "idea": "Good moves follow consistent logic; none should look mysterious",
    "kind": "principle",
@@ -1003,10 +1155,12 @@
    "computedBy": [],
    "ourLineSaid": false,
    "source": "sweep",
-   "register": "live"
+   "register": "live",
+   "tOld": 426,
+   "tSource": "ledger"
   },
   {
-   "t": 540.5,
+   "t": 531.9,
    "fen": "rnbqkbnr/ppp1pppp/8/3P4/8/8/PPPP1PPP/RNBQKBNR b KQkq - 0 2",
    "idea": "Low on the clock: simplify choices and play fast",
    "kind": "practical",
@@ -1016,10 +1170,12 @@
    "computedBy": [],
    "ourLineSaid": false,
    "source": "sweep",
-   "register": "review"
+   "register": "live",
+   "tOld": 540.5,
+   "tSource": "ledger"
   },
   {
-   "t": 544,
+   "t": 543.6,
    "fen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
    "idea": "The ...Qd6 Scandinavian now even has a dedicated book",
    "kind": "history",
@@ -1029,10 +1185,12 @@
    "computedBy": [],
    "ourLineSaid": false,
    "source": "sweep",
-   "register": "review"
+   "register": "review",
+   "tOld": 544,
+   "tSource": "ledger"
   },
   {
-   "t": 544,
+   "t": 543.6,
    "fen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
    "idea": "Recap: develop, stop Black's ideas with h3 and a4, secure d4 with c3",
    "kind": "plan",
@@ -1042,10 +1200,12 @@
    "computedBy": [],
    "ourLineSaid": false,
    "source": "sweep",
-   "register": "review"
+   "register": "review",
+   "tOld": 544,
+   "tSource": "ledger"
   },
   {
-   "t": 544,
+   "t": 589.5,
    "fen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
    "idea": "Recap: then just improve the pieces, Re1 x-ray, knights to central squares",
    "kind": "plan",
@@ -1055,10 +1215,12 @@
    "computedBy": [],
    "ourLineSaid": false,
    "source": "sweep",
-   "register": "review"
+   "register": "review",
+   "tOld": 544,
+   "tSource": "ledger"
   },
   {
-   "t": 55,
+   "t": 60.0,
    "fen": "r1b1kb1r/ppp1pppp/2nq1n2/8/3P4/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 3 6",
    "noteId": null,
    "san": null,
@@ -1068,10 +1230,12 @@
    "computedBy": [],
    "ourLineSaid": false,
    "register": "live",
-   "source": "adjudicated"
+   "source": "adjudicated",
+   "tOld": 55,
+   "tSource": "ledger"
   },
   {
-   "t": 603.4,
+   "t": 601.8,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -1124,10 +1288,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "post-game analysis board, not tracked",
-   "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4"
+   "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
+   "tOld": 603.4,
+   "tSource": "ledger"
   },
   {
-   "t": 612.4,
+   "t": 609.7,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -1181,10 +1347,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "post-game analysis board, not tracked",
-   "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4"
+   "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
+   "tOld": 612.4,
+   "tSource": "ledger"
   },
   {
-   "t": 616.8,
+   "t": 619.4,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -1238,10 +1406,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "post-game analysis board, not tracked",
-   "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4"
+   "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
+   "tOld": 616.8,
+   "tSource": "ledger"
   },
   {
-   "t": 635.6,
+   "t": 627.0,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -1297,10 +1467,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "post-game analysis board, not tracked",
-   "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4"
+   "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
+   "tOld": 635.6,
+   "tSource": "ledger"
   },
   {
-   "t": 654.9,
+   "t": 644.2,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -1354,10 +1526,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "post-game analysis board, not tracked",
-   "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4"
+   "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
+   "tOld": 654.9,
+   "tSource": "ledger"
   },
   {
-   "t": 675.9,
+   "t": 660.7,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -1372,10 +1546,12 @@
    "recap": false,
    "checkerFlag": null,
    "boardMissing": "general / no single board",
-   "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4"
+   "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
+   "tOld": 675.9,
+   "tSource": "ledger"
   },
   {
-   "t": 679.0,
+   "t": 665.9,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -1390,10 +1566,12 @@
    "recap": false,
    "checkerFlag": null,
    "boardMissing": "general / no single board",
-   "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4"
+   "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
+   "tOld": 679.0,
+   "tSource": "ledger"
   },
   {
-   "t": 703.4,
+   "t": 682.5,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -1452,10 +1630,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "post-game analysis board, not tracked",
-   "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4"
+   "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
+   "tOld": 703.4,
+   "tSource": "ledger"
   },
   {
-   "t": 709.9,
+   "t": 694.6,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -1470,10 +1650,12 @@
    "recap": false,
    "checkerFlag": null,
    "boardMissing": "general / no single board",
-   "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4"
+   "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
+   "tOld": 709.9,
+   "tSource": "ledger"
   },
   {
-   "t": 738.1,
+   "t": 713.5,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -1488,10 +1670,12 @@
    "recap": false,
    "checkerFlag": null,
    "boardMissing": "general / no single board",
-   "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4"
+   "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
+   "tOld": 738.1,
+   "tSource": "ledger"
   },
   {
-   "t": 756.8,
+   "t": 751.4,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -1506,10 +1690,12 @@
    "recap": false,
    "checkerFlag": null,
    "boardMissing": "general / no single board",
-   "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4"
+   "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
+   "tOld": 756.8,
+   "tSource": "ledger"
   },
   {
-   "t": 769.9,
+   "t": 761.4,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -1524,10 +1710,12 @@
    "recap": false,
    "checkerFlag": null,
    "boardMissing": "general / no single board",
-   "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4"
+   "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
+   "tOld": 769.9,
+   "tSource": "ledger"
   },
   {
-   "t": 790.2,
+   "t": 788.2,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -1542,10 +1730,12 @@
    "recap": false,
    "checkerFlag": null,
    "boardMissing": "general / no single board",
-   "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4"
+   "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
+   "tOld": 790.2,
+   "tSource": "ledger"
   },
   {
-   "t": 815.2,
+   "t": 713.5,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -1560,10 +1750,12 @@
    "recap": false,
    "checkerFlag": null,
    "boardMissing": "general / no single board",
-   "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4"
+   "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
+   "tOld": 815.2,
+   "tSource": "ledger"
   },
   {
-   "t": 838.4,
+   "t": 826.2,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -1578,10 +1770,12 @@
    "recap": false,
    "checkerFlag": null,
    "boardMissing": "general / no single board",
-   "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4"
+   "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
+   "tOld": 838.4,
+   "tSource": "ledger"
   },
   {
-   "t": 857.1,
+   "t": 859.3,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -1596,10 +1790,12 @@
    "recap": false,
    "checkerFlag": null,
    "boardMissing": "general / no single board",
-   "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4"
+   "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
+   "tOld": 857.1,
+   "tSource": "ledger"
   },
   {
-   "t": 876.5,
+   "t": 876.9,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -1614,10 +1810,12 @@
    "recap": false,
    "checkerFlag": null,
    "boardMissing": "general / no single board",
-   "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4"
+   "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
+   "tOld": 876.5,
+   "tSource": "ledger"
   },
   {
-   "t": 892.8,
+   "t": 885.0,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -1632,10 +1830,12 @@
    "recap": false,
    "checkerFlag": null,
    "boardMissing": "general / no single board",
-   "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4"
+   "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
+   "tOld": 892.8,
+   "tSource": "ledger"
   },
   {
-   "t": 903.7,
+   "t": 905.2,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -1696,10 +1896,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "post-game analysis board, not tracked",
-   "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4"
+   "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
+   "tOld": 903.7,
+   "tSource": "ledger"
   },
   {
-   "t": 922.4,
+   "t": 404.9,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -1709,7 +1911,7 @@
    "about": "try",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "review",
+   "register": "live",
    "source": "extend-both",
    "recap": false,
    "checkerFlag": null,
@@ -1761,10 +1963,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "post-game analysis board, not tracked",
-   "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4"
+   "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
+   "tOld": 922.4,
+   "tSource": "ledger"
   },
   {
-   "t": 943.1,
+   "t": 944.0,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -1831,10 +2035,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "post-game analysis board, not tracked",
-   "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4"
+   "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
+   "tOld": 943.1,
+   "tSource": "ledger"
   },
   {
-   "t": 954.3,
+   "t": 953.9,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -1897,10 +2103,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "post-game analysis board, not tracked",
-   "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4"
+   "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
+   "tOld": 954.3,
+   "tSource": "ledger"
   },
   {
-   "t": 968.4,
+   "t": 962.1,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -1963,10 +2171,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "post-game analysis board, not tracked",
-   "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4"
+   "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
+   "tOld": 968.4,
+   "tSource": "ledger"
   },
   {
-   "t": 990.6,
+   "t": 979.8,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -1982,10 +2192,12 @@
    "checkerFlag": null,
    "boardMissing": "second game of the video (Modern Defence vs a 2205); untracked, PGN not recovered",
    "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
-   "game": "second game: Modern Defence"
+   "game": "second game: Modern Defence",
+   "tOld": 990.6,
+   "tSource": "ledger"
   },
   {
-   "t": 1004.0,
+   "t": 1006.3,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2001,10 +2213,12 @@
    "checkerFlag": null,
    "boardMissing": "second game of the video (Modern Defence vs a 2205); untracked, PGN not recovered",
    "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
-   "game": "second game: Modern Defence"
+   "game": "second game: Modern Defence",
+   "tOld": 1004.0,
+   "tSource": "ledger"
   },
   {
-   "t": 1028.4,
+   "t": 1017.4,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2020,10 +2234,12 @@
    "checkerFlag": null,
    "boardMissing": "second game of the video (Modern Defence vs a 2205); untracked, PGN not recovered",
    "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
-   "game": "second game: Modern Defence"
+   "game": "second game: Modern Defence",
+   "tOld": 1028.4,
+   "tSource": "ledger"
   },
   {
-   "t": 1035.6,
+   "t": 1038.1,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2039,10 +2255,12 @@
    "checkerFlag": null,
    "boardMissing": "second game of the video (Modern Defence vs a 2205); untracked, PGN not recovered",
    "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
-   "game": "second game: Modern Defence"
+   "game": "second game: Modern Defence",
+   "tOld": 1035.6,
+   "tSource": "ledger"
   },
   {
-   "t": 1043.7,
+   "t": 1047.0,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2058,10 +2276,12 @@
    "checkerFlag": null,
    "boardMissing": "second game of the video (Modern Defence vs a 2205); untracked, PGN not recovered",
    "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
-   "game": "second game: Modern Defence"
+   "game": "second game: Modern Defence",
+   "tOld": 1043.7,
+   "tSource": "ledger"
   },
   {
-   "t": 1050.6,
+   "t": 1054.6,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2077,10 +2297,12 @@
    "checkerFlag": null,
    "boardMissing": "second game of the video (Modern Defence vs a 2205); untracked, PGN not recovered",
    "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
-   "game": "second game: Modern Defence"
+   "game": "second game: Modern Defence",
+   "tOld": 1050.6,
+   "tSource": "ledger"
   },
   {
-   "t": 1072.4,
+   "t": 1072.2,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2096,10 +2318,12 @@
    "checkerFlag": null,
    "boardMissing": "second game of the video (Modern Defence vs a 2205); untracked, PGN not recovered",
    "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
-   "game": "second game: Modern Defence"
+   "game": "second game: Modern Defence",
+   "tOld": 1072.4,
+   "tSource": "ledger"
   },
   {
-   "t": 1085.6,
+   "t": 1082.2,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2115,10 +2339,12 @@
    "checkerFlag": null,
    "boardMissing": "second game of the video (Modern Defence vs a 2205); untracked, PGN not recovered",
    "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
-   "game": "second game: Modern Defence"
+   "game": "second game: Modern Defence",
+   "tOld": 1085.6,
+   "tSource": "ledger"
   },
   {
-   "t": 1087.8,
+   "t": 1088.6,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2134,10 +2360,12 @@
    "checkerFlag": null,
    "boardMissing": "second game of the video (Modern Defence vs a 2205); untracked, PGN not recovered",
    "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
-   "game": "second game: Modern Defence"
+   "game": "second game: Modern Defence",
+   "tOld": 1087.8,
+   "tSource": "ledger"
   },
   {
-   "t": 1103.4,
+   "t": 1098.1,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2153,10 +2381,12 @@
    "checkerFlag": null,
    "boardMissing": "second game of the video (Modern Defence vs a 2205); untracked, PGN not recovered",
    "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
-   "game": "second game: Modern Defence"
+   "game": "second game: Modern Defence",
+   "tOld": 1103.4,
+   "tSource": "ledger"
   },
   {
-   "t": 1114.0,
+   "t": 1106.2,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2172,7 +2402,9 @@
    "checkerFlag": null,
    "boardMissing": "second game of the video (Modern Defence vs a 2205); untracked, PGN not recovered",
    "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
-   "game": "second game: Modern Defence"
+   "game": "second game: Modern Defence",
+   "tOld": 1114.0,
+   "tSource": "ledger"
   },
   {
    "t": 1123.7,
@@ -2191,10 +2423,12 @@
    "checkerFlag": null,
    "boardMissing": "second game of the video (Modern Defence vs a 2205); untracked, PGN not recovered",
    "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
-   "game": "second game: Modern Defence"
+   "game": "second game: Modern Defence",
+   "tOld": 1123.7,
+   "tSource": "ledger"
   },
   {
-   "t": 1137.8,
+   "t": 1132.8,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2210,10 +2444,12 @@
    "checkerFlag": null,
    "boardMissing": "second game of the video (Modern Defence vs a 2205); untracked, PGN not recovered",
    "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
-   "game": "second game: Modern Defence"
+   "game": "second game: Modern Defence",
+   "tOld": 1137.8,
+   "tSource": "ledger"
   },
   {
-   "t": 1155.6,
+   "t": 1141.4,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2229,10 +2465,12 @@
    "checkerFlag": null,
    "boardMissing": "second game of the video (Modern Defence vs a 2205); untracked, PGN not recovered",
    "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
-   "game": "second game: Modern Defence"
+   "game": "second game: Modern Defence",
+   "tOld": 1155.6,
+   "tSource": "ledger"
   },
   {
-   "t": 1166.2,
+   "t": 1160.2,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2248,10 +2486,12 @@
    "checkerFlag": null,
    "boardMissing": "second game of the video (Modern Defence vs a 2205); untracked, PGN not recovered",
    "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
-   "game": "second game: Modern Defence"
+   "game": "second game: Modern Defence",
+   "tOld": 1166.2,
+   "tSource": "ledger"
   },
   {
-   "t": 1186.5,
+   "t": 1167.1,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2267,10 +2507,12 @@
    "checkerFlag": null,
    "boardMissing": "second game of the video (Modern Defence vs a 2205); untracked, PGN not recovered",
    "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
-   "game": "second game: Modern Defence"
+   "game": "second game: Modern Defence",
+   "tOld": 1186.5,
+   "tSource": "ledger"
   },
   {
-   "t": 1192.8,
+   "t": 1183.4,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2286,10 +2528,12 @@
    "checkerFlag": null,
    "boardMissing": "second game of the video (Modern Defence vs a 2205); untracked, PGN not recovered",
    "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
-   "game": "second game: Modern Defence"
+   "game": "second game: Modern Defence",
+   "tOld": 1192.8,
+   "tSource": "ledger"
   },
   {
-   "t": 1203.7,
+   "t": 1167.1,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2305,10 +2549,12 @@
    "checkerFlag": null,
    "boardMissing": "second game of the video (Modern Defence vs a 2205); untracked, PGN not recovered",
    "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
-   "game": "second game: Modern Defence"
+   "game": "second game: Modern Defence",
+   "tOld": 1203.7,
+   "tSource": "ledger"
   },
   {
-   "t": 1224.3,
+   "t": 1213.7,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2324,10 +2570,12 @@
    "checkerFlag": null,
    "boardMissing": "second game of the video (Modern Defence vs a 2205); untracked, PGN not recovered",
    "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
-   "game": "second game: Modern Defence"
+   "game": "second game: Modern Defence",
+   "tOld": 1224.3,
+   "tSource": "ledger"
   },
   {
-   "t": 1249.3,
+   "t": 1220.5,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2343,10 +2591,12 @@
    "checkerFlag": null,
    "boardMissing": "second game of the video (Modern Defence vs a 2205); untracked, PGN not recovered",
    "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
-   "game": "second game: Modern Defence"
+   "game": "second game: Modern Defence",
+   "tOld": 1249.3,
+   "tSource": "ledger"
   },
   {
-   "t": 1256.5,
+   "t": 1228.6,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2362,10 +2612,12 @@
    "checkerFlag": null,
    "boardMissing": "second game of the video (Modern Defence vs a 2205); untracked, PGN not recovered",
    "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
-   "game": "second game: Modern Defence"
+   "game": "second game: Modern Defence",
+   "tOld": 1256.5,
+   "tSource": "ledger"
   },
   {
-   "t": 1265.6,
+   "t": 1238.8,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2381,10 +2633,12 @@
    "checkerFlag": null,
    "boardMissing": "second game of the video (Modern Defence vs a 2205); untracked, PGN not recovered",
    "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
-   "game": "second game: Modern Defence"
+   "game": "second game: Modern Defence",
+   "tOld": 1265.6,
+   "tSource": "ledger"
   },
   {
-   "t": 1285.2,
+   "t": 1256.6,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2400,10 +2654,12 @@
    "checkerFlag": null,
    "boardMissing": "second game of the video (Modern Defence vs a 2205); untracked, PGN not recovered",
    "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
-   "game": "second game: Modern Defence"
+   "game": "second game: Modern Defence",
+   "tOld": 1285.2,
+   "tSource": "ledger"
   },
   {
-   "t": 1298.1,
+   "t": 1264.6,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2419,10 +2675,12 @@
    "checkerFlag": null,
    "boardMissing": "second game of the video (Modern Defence vs a 2205); untracked, PGN not recovered",
    "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
-   "game": "second game: Modern Defence"
+   "game": "second game: Modern Defence",
+   "tOld": 1298.1,
+   "tSource": "ledger"
   },
   {
-   "t": 1308.1,
+   "t": 1283.3,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2438,10 +2696,12 @@
    "checkerFlag": null,
    "boardMissing": "second game of the video (Modern Defence vs a 2205); untracked, PGN not recovered",
    "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
-   "game": "second game: Modern Defence"
+   "game": "second game: Modern Defence",
+   "tOld": 1308.1,
+   "tSource": "ledger"
   },
   {
-   "t": 1324.9,
+   "t": 1307.9,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2457,10 +2717,12 @@
    "checkerFlag": null,
    "boardMissing": "second game of the video (Modern Defence vs a 2205); untracked, PGN not recovered",
    "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
-   "game": "second game: Modern Defence"
+   "game": "second game: Modern Defence",
+   "tOld": 1324.9,
+   "tSource": "ledger"
   },
   {
-   "t": 1334.9,
+   "t": 1317.0,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2476,10 +2738,12 @@
    "checkerFlag": null,
    "boardMissing": "second game of the video (Modern Defence vs a 2205); untracked, PGN not recovered",
    "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
-   "game": "second game: Modern Defence"
+   "game": "second game: Modern Defence",
+   "tOld": 1334.9,
+   "tSource": "ledger"
   },
   {
-   "t": 1339.9,
+   "t": 1330.0,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2495,10 +2759,12 @@
    "checkerFlag": null,
    "boardMissing": "second game of the video (Modern Defence vs a 2205); untracked, PGN not recovered",
    "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
-   "game": "second game: Modern Defence"
+   "game": "second game: Modern Defence",
+   "tOld": 1339.9,
+   "tSource": "ledger"
   },
   {
-   "t": 1351.8,
+   "t": 1338.0,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2514,10 +2780,12 @@
    "checkerFlag": null,
    "boardMissing": "second game of the video (Modern Defence vs a 2205); untracked, PGN not recovered",
    "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
-   "game": "second game: Modern Defence"
+   "game": "second game: Modern Defence",
+   "tOld": 1351.8,
+   "tSource": "ledger"
   },
   {
-   "t": 1379.9,
+   "t": 1349.0,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2533,10 +2801,12 @@
    "checkerFlag": null,
    "boardMissing": "second game of the video (Modern Defence vs a 2205); untracked, PGN not recovered",
    "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
-   "game": "second game: Modern Defence"
+   "game": "second game: Modern Defence",
+   "tOld": 1379.9,
+   "tSource": "ledger"
   },
   {
-   "t": 1389.6,
+   "t": 1377.5,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2552,10 +2822,12 @@
    "checkerFlag": null,
    "boardMissing": "second game of the video (Modern Defence vs a 2205); untracked, PGN not recovered",
    "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
-   "game": "second game: Modern Defence"
+   "game": "second game: Modern Defence",
+   "tOld": 1389.6,
+   "tSource": "ledger"
   },
   {
-   "t": 1409.3,
+   "t": 1394.2,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2571,10 +2843,12 @@
    "checkerFlag": null,
    "boardMissing": "second game of the video (Modern Defence vs a 2205); untracked, PGN not recovered",
    "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
-   "game": "second game: Modern Defence"
+   "game": "second game: Modern Defence",
+   "tOld": 1409.3,
+   "tSource": "ledger"
   },
   {
-   "t": 1439.3,
+   "t": 1402.2,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2590,10 +2864,12 @@
    "checkerFlag": null,
    "boardMissing": "second game of the video (Modern Defence vs a 2205); untracked, PGN not recovered",
    "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
-   "game": "second game: Modern Defence"
+   "game": "second game: Modern Defence",
+   "tOld": 1439.3,
+   "tSource": "ledger"
   },
   {
-   "t": 1452.1,
+   "t": 1430.5,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2609,10 +2885,12 @@
    "checkerFlag": null,
    "boardMissing": "second game of the video (Modern Defence vs a 2205); untracked, PGN not recovered",
    "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
-   "game": "second game: Modern Defence"
+   "game": "second game: Modern Defence",
+   "tOld": 1452.1,
+   "tSource": "ledger"
   },
   {
-   "t": 1461.2,
+   "t": 1440.5,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2628,10 +2906,12 @@
    "checkerFlag": null,
    "boardMissing": "second game of the video (Modern Defence vs a 2205); untracked, PGN not recovered",
    "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
-   "game": "second game: Modern Defence"
+   "game": "second game: Modern Defence",
+   "tOld": 1461.2,
+   "tSource": "ledger"
   },
   {
-   "t": 1472.8,
+   "t": 1447.6,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2647,10 +2927,12 @@
    "checkerFlag": null,
    "boardMissing": "second game of the video (Modern Defence vs a 2205); untracked, PGN not recovered",
    "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
-   "game": "second game: Modern Defence"
+   "game": "second game: Modern Defence",
+   "tOld": 1472.8,
+   "tSource": "ledger"
   },
   {
-   "t": 1499.0,
+   "t": 1478.6,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2666,10 +2948,12 @@
    "checkerFlag": null,
    "boardMissing": "second game of the video (Modern Defence vs a 2205); untracked, PGN not recovered",
    "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
-   "game": "second game: Modern Defence"
+   "game": "second game: Modern Defence",
+   "tOld": 1499.0,
+   "tSource": "ledger"
   },
   {
-   "t": 1544.3,
+   "t": 1520.5,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2685,10 +2969,12 @@
    "checkerFlag": null,
    "boardMissing": "second game of the video (Modern Defence vs a 2205); untracked, PGN not recovered",
    "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
-   "game": "second game: Modern Defence"
+   "game": "second game: Modern Defence",
+   "tOld": 1544.3,
+   "tSource": "ledger"
   },
   {
-   "t": 1555.9,
+   "t": 1552.1,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2704,10 +2990,12 @@
    "checkerFlag": null,
    "boardMissing": "second game of the video (Modern Defence vs a 2205); untracked, PGN not recovered",
    "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
-   "game": "second game: Modern Defence"
+   "game": "second game: Modern Defence",
+   "tOld": 1555.9,
+   "tSource": "ledger"
   },
   {
-   "t": 1577.8,
+   "t": 1578.4,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2723,10 +3011,12 @@
    "checkerFlag": null,
    "boardMissing": "second game of the video (Modern Defence vs a 2205); untracked, PGN not recovered",
    "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
-   "game": "second game: Modern Defence"
+   "game": "second game: Modern Defence",
+   "tOld": 1577.8,
+   "tSource": "ledger"
   },
   {
-   "t": 1613.4,
+   "t": 1599.4,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2742,10 +3032,12 @@
    "checkerFlag": null,
    "boardMissing": "second game of the video (Modern Defence vs a 2205); untracked, PGN not recovered",
    "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
-   "game": "second game: Modern Defence"
+   "game": "second game: Modern Defence",
+   "tOld": 1613.4,
+   "tSource": "ledger"
   },
   {
-   "t": 1653.1,
+   "t": 1646.9,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2761,10 +3053,12 @@
    "checkerFlag": null,
    "boardMissing": "second game of the video (Modern Defence vs a 2205); untracked, PGN not recovered",
    "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
-   "game": "second game: Modern Defence"
+   "game": "second game: Modern Defence",
+   "tOld": 1653.1,
+   "tSource": "ledger"
   },
   {
-   "t": 1636.5,
+   "t": 1639.8,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2780,10 +3074,12 @@
    "checkerFlag": null,
    "boardMissing": "second game of the video (Modern Defence vs a 2205); untracked, PGN not recovered",
    "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
-   "game": "second game: Modern Defence"
+   "game": "second game: Modern Defence",
+   "tOld": 1636.5,
+   "tSource": "ledger"
   },
   {
-   "t": 1664.6,
+   "t": 1663.9,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2799,10 +3095,12 @@
    "checkerFlag": null,
    "boardMissing": "second game of the video (Modern Defence vs a 2205); untracked, PGN not recovered",
    "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
-   "game": "second game: Modern Defence"
+   "game": "second game: Modern Defence",
+   "tOld": 1664.6,
+   "tSource": "ledger"
   },
   {
-   "t": 1689.9,
+   "t": 1690.5,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2818,10 +3116,12 @@
    "checkerFlag": null,
    "boardMissing": "second game of the video (Modern Defence vs a 2205); untracked, PGN not recovered",
    "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
-   "game": "second game: Modern Defence"
+   "game": "second game: Modern Defence",
+   "tOld": 1689.9,
+   "tSource": "ledger"
   },
   {
-   "t": 1701.5,
+   "t": 1710.1,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2837,10 +3137,12 @@
    "checkerFlag": null,
    "boardMissing": "second game of the video (Modern Defence vs a 2205); untracked, PGN not recovered",
    "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
-   "game": "second game: Modern Defence"
+   "game": "second game: Modern Defence",
+   "tOld": 1701.5,
+   "tSource": "ledger"
   },
   {
-   "t": 1709.3,
+   "t": 1132.8,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2850,16 +3152,18 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "review",
+   "register": "live",
    "source": "extend-both",
    "recap": false,
    "checkerFlag": null,
    "boardMissing": "second game of the video (Modern Defence vs a 2205); untracked, PGN not recovered",
    "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
-   "game": "second game: Modern Defence"
+   "game": "second game: Modern Defence",
+   "tOld": 1709.3,
+   "tSource": "ledger"
   },
   {
-   "t": 1732.4,
+   "t": 1739.5,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2875,10 +3179,12 @@
    "checkerFlag": null,
    "boardMissing": "second game of the video (Modern Defence vs a 2205); untracked, PGN not recovered",
    "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
-   "game": "second game: Modern Defence"
+   "game": "second game: Modern Defence",
+   "tOld": 1732.4,
+   "tSource": "ledger"
   },
   {
-   "t": 1739.9,
+   "t": 1749.2,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2894,10 +3200,12 @@
    "checkerFlag": null,
    "boardMissing": "second game of the video (Modern Defence vs a 2205); untracked, PGN not recovered",
    "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
-   "game": "second game: Modern Defence"
+   "game": "second game: Modern Defence",
+   "tOld": 1739.9,
+   "tSource": "ledger"
   },
   {
-   "t": 1757.4,
+   "t": 1758.6,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2913,10 +3221,12 @@
    "checkerFlag": null,
    "boardMissing": "second game of the video (Modern Defence vs a 2205); untracked, PGN not recovered",
    "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
-   "game": "second game: Modern Defence"
+   "game": "second game: Modern Defence",
+   "tOld": 1757.4,
+   "tSource": "ledger"
   },
   {
-   "t": 1764.6,
+   "t": 1777.5,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2932,10 +3242,12 @@
    "checkerFlag": null,
    "boardMissing": "second game of the video (Modern Defence vs a 2205); untracked, PGN not recovered",
    "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
-   "game": "second game: Modern Defence"
+   "game": "second game: Modern Defence",
+   "tOld": 1764.6,
+   "tSource": "ledger"
   },
   {
-   "t": 1786.8,
+   "t": 1786.3,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2951,10 +3263,12 @@
    "checkerFlag": null,
    "boardMissing": "second game of the video (Modern Defence vs a 2205); untracked, PGN not recovered",
    "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
-   "game": "second game: Modern Defence"
+   "game": "second game: Modern Defence",
+   "tOld": 1786.8,
+   "tSource": "ledger"
   },
   {
-   "t": 1826.8,
+   "t": 1822.1,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2970,10 +3284,12 @@
    "checkerFlag": null,
    "boardMissing": "second game of the video (Modern Defence vs a 2205); untracked, PGN not recovered",
    "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
-   "game": "second game: Modern Defence"
+   "game": "second game: Modern Defence",
+   "tOld": 1826.8,
+   "tSource": "ledger"
   },
   {
-   "t": 1856.2,
+   "t": 1851.8,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2989,10 +3305,12 @@
    "checkerFlag": null,
    "boardMissing": "second game of the video (Modern Defence vs a 2205); untracked, PGN not recovered",
    "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
-   "game": "second game: Modern Defence"
+   "game": "second game: Modern Defence",
+   "tOld": 1856.2,
+   "tSource": "ledger"
   },
   {
-   "t": 1870.2,
+   "t": 1868.1,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -3008,10 +3326,12 @@
    "checkerFlag": null,
    "boardMissing": "second game of the video (Modern Defence vs a 2205); untracked, PGN not recovered",
    "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
-   "game": "second game: Modern Defence"
+   "game": "second game: Modern Defence",
+   "tOld": 1870.2,
+   "tSource": "ledger"
   },
   {
-   "t": 1881.8,
+   "t": 1885.5,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -3027,10 +3347,12 @@
    "checkerFlag": null,
    "boardMissing": "second game of the video (Modern Defence vs a 2205); untracked, PGN not recovered",
    "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
-   "game": "second game: Modern Defence"
+   "game": "second game: Modern Defence",
+   "tOld": 1881.8,
+   "tSource": "ledger"
   },
   {
-   "t": 641.1,
+   "t": 635.8,
    "fen": null,
    "noteId": null,
    "san": null,
@@ -3044,10 +3366,12 @@
    "tEstimated": true,
    "boardMissing": "he discusses an earlier game position after tracking moved on; rebuilt from the game moves",
    "derivedFen": "r2r2k1/2pb1ppp/ppn1p2q/2Nn4/P1BP4/1P3N1P/2P2PP1/R2QR1K1 w - - 0 18",
-   "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4"
+   "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
+   "tOld": 641.1,
+   "tSource": "ledger"
   },
   {
-   "t": 652.8,
+   "t": 660.7,
    "fen": null,
    "noteId": null,
    "san": null,
@@ -3061,10 +3385,12 @@
    "tEstimated": true,
    "boardMissing": "he discusses an earlier game position after tracking moved on; rebuilt from the game moves",
    "derivedFen": "r2r2k1/2pb1ppp/ppn1p2q/2Nn4/P1BP4/1P3N1P/2P2PP1/R2QR1K1 w - - 0 18",
-   "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4"
+   "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
+   "tOld": 652.8,
+   "tSource": "ledger"
   },
   {
-   "t": 749.9,
+   "t": 761.4,
    "fen": null,
    "noteId": null,
    "san": null,
@@ -3076,10 +3402,12 @@
    "register": "review",
    "source": "extend-B",
    "tEstimated": true,
-   "boardMissing": "his own past game, not on screen"
+   "boardMissing": "his own past game, not on screen",
+   "tOld": 749.9,
+   "tSource": "ledger"
   },
   {
-   "t": 779.3,
+   "t": 798.6,
    "fen": null,
    "noteId": null,
    "san": null,
@@ -3091,10 +3419,12 @@
    "register": "review",
    "source": "extend-B",
    "tEstimated": true,
-   "boardMissing": "his own past game, not on screen"
+   "boardMissing": "his own past game, not on screen",
+   "tOld": 779.3,
+   "tSource": "ledger"
   },
   {
-   "t": 838.1,
+   "t": 859.3,
    "fen": null,
    "noteId": null,
    "san": null,
@@ -3108,10 +3438,12 @@
    "tEstimated": true,
    "boardMissing": "he discusses an earlier game position after tracking moved on; rebuilt from the game moves",
    "derivedFen": "r2rb1k1/2p1n1pp/pp2pp2/3n4/P2PRqN1/1P1B1N1P/2P2PP1/R2Q2K1 b - - 3 22",
-   "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4"
+   "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
+   "tOld": 838.1,
+   "tSource": "ledger"
   },
   {
-   "t": 876.4,
+   "t": 905.2,
    "fen": null,
    "noteId": null,
    "san": null,
@@ -3125,10 +3457,12 @@
    "tEstimated": true,
    "boardMissing": "he discusses an earlier game position after tracking moved on; rebuilt from the game moves",
    "derivedFen": "r2rb1k1/2p1n1pp/pp2R3/3n1p2/P2P1qN1/1P1B1N1P/2P2PP1/R2Q2K1 b - - 0 23",
-   "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4"
+   "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
+   "tOld": 876.4,
+   "tSource": "ledger"
   },
   {
-   "t": 967.5,
+   "t": 989.0,
    "fen": null,
    "noteId": null,
    "san": null,
@@ -3137,14 +3471,16 @@
    "about": "general",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live",
+   "register": "review",
    "source": "extend-B",
    "tEstimated": true,
    "boardMissing": "a different game (his next game, a Modern Defence) played after this one; boards not tracked",
-   "otherGame": "Modern Defence, next speedrun game"
+   "otherGame": "Modern Defence, next speedrun game",
+   "tOld": 967.5,
+   "tSource": "ledger"
   },
   {
-   "t": 994.0,
+   "t": 1017.4,
    "fen": null,
    "noteId": null,
    "san": null,
@@ -3153,14 +3489,16 @@
    "about": "general",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live",
+   "register": "review",
    "source": "extend-B",
    "tEstimated": true,
    "boardMissing": "a different game (his next game, a Modern Defence) played after this one; boards not tracked",
-   "otherGame": "Modern Defence, next speedrun game"
+   "otherGame": "Modern Defence, next speedrun game",
+   "tOld": 994.0,
+   "tSource": "ledger"
   },
   {
-   "t": 1007.2,
+   "t": 1038.1,
    "fen": null,
    "noteId": null,
    "san": null,
@@ -3169,14 +3507,16 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live",
+   "register": "review",
    "source": "extend-B",
    "tEstimated": true,
    "boardMissing": "a different game (his next game, a Modern Defence) played after this one; boards not tracked",
-   "otherGame": "Modern Defence, next speedrun game"
+   "otherGame": "Modern Defence, next speedrun game",
+   "tOld": 1007.2,
+   "tSource": "ledger"
   },
   {
-   "t": 1032.2,
+   "t": 1063.2,
    "fen": null,
    "noteId": null,
    "san": null,
@@ -3185,14 +3525,16 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live",
+   "register": "review",
    "source": "extend-B",
    "tEstimated": true,
    "boardMissing": "a different game (his next game, a Modern Defence) played after this one; boards not tracked",
-   "otherGame": "Modern Defence, next speedrun game"
+   "otherGame": "Modern Defence, next speedrun game",
+   "tOld": 1032.2,
+   "tSource": "ledger"
   },
   {
-   "t": 1061.6,
+   "t": 1098.1,
    "fen": null,
    "noteId": null,
    "san": null,
@@ -3201,14 +3543,16 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live",
+   "register": "review",
    "source": "extend-B",
    "tEstimated": true,
    "boardMissing": "a different game (his next game, a Modern Defence) played after this one; boards not tracked",
-   "otherGame": "Modern Defence, next speedrun game"
+   "otherGame": "Modern Defence, next speedrun game",
+   "tOld": 1061.6,
+   "tSource": "ledger"
   },
   {
-   "t": 1066.1,
+   "t": 1098.1,
    "fen": null,
    "noteId": null,
    "san": null,
@@ -3217,14 +3561,16 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live",
+   "register": "review",
    "source": "extend-B",
    "tEstimated": true,
    "boardMissing": "a different game (his next game, a Modern Defence) played after this one; boards not tracked",
-   "otherGame": "Modern Defence, next speedrun game"
+   "otherGame": "Modern Defence, next speedrun game",
+   "tOld": 1066.1,
+   "tSource": "ledger"
   },
   {
-   "t": 1111.6,
+   "t": 1149.9,
    "fen": null,
    "noteId": null,
    "san": null,
@@ -3233,14 +3579,16 @@
    "about": "general",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live",
+   "register": "review",
    "source": "extend-B",
    "tEstimated": true,
    "boardMissing": "a different game (his next game, a Modern Defence) played after this one; boards not tracked",
-   "otherGame": "Modern Defence, next speedrun game"
+   "otherGame": "Modern Defence, next speedrun game",
+   "tOld": 1111.6,
+   "tSource": "ledger"
   },
   {
-   "t": 1170.5,
+   "t": 1191.1,
    "fen": null,
    "noteId": null,
    "san": null,
@@ -3249,14 +3597,16 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live",
+   "register": "review",
    "source": "extend-B",
    "tEstimated": true,
    "boardMissing": "a different game (his next game, a Modern Defence) played after this one; boards not tracked",
-   "otherGame": "Modern Defence, next speedrun game"
+   "otherGame": "Modern Defence, next speedrun game",
+   "tOld": 1170.5,
+   "tSource": "ledger"
   },
   {
-   "t": 1186.4,
+   "t": 1206.6,
    "fen": null,
    "noteId": null,
    "san": null,
@@ -3265,14 +3615,16 @@
    "about": "general",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live",
+   "register": "review",
    "source": "extend-B",
    "tEstimated": true,
    "boardMissing": "a different game (his next game, a Modern Defence) played after this one; boards not tracked",
-   "otherGame": "Modern Defence, next speedrun game"
+   "otherGame": "Modern Defence, next speedrun game",
+   "tOld": 1186.4,
+   "tSource": "ledger"
   },
   {
-   "t": 1255.8,
+   "t": 1283.3,
    "fen": null,
    "noteId": null,
    "san": null,
@@ -3281,11 +3633,13 @@
    "about": "try",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live",
+   "register": "review",
    "source": "extend-B",
    "tEstimated": true,
    "boardMissing": "a different game (his next game, a Modern Defence) played after this one; boards not tracked",
-   "otherGame": "Modern Defence, next speedrun game"
+   "otherGame": "Modern Defence, next speedrun game",
+   "tOld": 1255.8,
+   "tSource": "ledger"
   },
   {
    "t": 1276.4,
@@ -3297,14 +3651,15 @@
    "about": "general",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live",
+   "register": "review",
    "source": "extend-B",
    "tEstimated": true,
    "boardMissing": "a different game (his next game, a Modern Defence) played after this one; boards not tracked",
-   "otherGame": "Modern Defence, next speedrun game"
+   "otherGame": "Modern Defence, next speedrun game",
+   "dropped": "ledger: repeats #130, said once (lead 2026-12-07)"
   },
   {
-   "t": 1488.4,
+   "t": 1552.1,
    "fen": null,
    "noteId": null,
    "san": null,
@@ -3313,14 +3668,16 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live",
+   "register": "review",
    "source": "extend-B",
    "tEstimated": true,
    "boardMissing": "a different game (his next game, a Modern Defence) played after this one; boards not tracked",
-   "otherGame": "Modern Defence, next speedrun game"
+   "otherGame": "Modern Defence, next speedrun game",
+   "tOld": 1488.4,
+   "tSource": "ledger"
   },
   {
-   "t": 1555.8,
+   "t": 1618.0,
    "fen": null,
    "noteId": null,
    "san": null,
@@ -3333,10 +3690,12 @@
    "source": "extend-B",
    "tEstimated": true,
    "boardMissing": "a different game (his next game, a Modern Defence) played after this one; boards not tracked",
-   "otherGame": "Modern Defence, next speedrun game"
+   "otherGame": "Modern Defence, next speedrun game",
+   "tOld": 1555.8,
+   "tSource": "ledger"
   },
   {
-   "t": 1567.5,
+   "t": 1628.6,
    "fen": null,
    "noteId": null,
    "san": null,
@@ -3349,10 +3708,12 @@
    "source": "extend-B",
    "tEstimated": true,
    "boardMissing": "a different game (his next game, a Modern Defence) played after this one; boards not tracked",
-   "otherGame": "Modern Defence, next speedrun game"
+   "otherGame": "Modern Defence, next speedrun game",
+   "tOld": 1567.5,
+   "tSource": "ledger"
   },
   {
-   "t": 1649.9,
+   "t": 1730.7,
    "fen": null,
    "noteId": null,
    "san": null,
@@ -3365,9 +3726,204 @@
    "source": "extend-B",
    "tEstimated": true,
    "boardMissing": "a different game (his next game, a Modern Defence) played after this one; boards not tracked",
-   "otherGame": "Modern Defence, next speedrun game"
+   "otherGame": "Modern Defence, next speedrun game",
+   "tOld": 1649.9,
+   "tSource": "ledger"
+  },
+  {
+   "t": 7.8,
+   "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "san": "e4",
+   "idea": "He opens 1.e4 for this game",
+   "kind": "opening-name",
+   "about": "board",
+   "register": "live",
+   "source": "ledger",
+   "pieces": [
+    0
+   ],
+   "tOld": 10.0,
+   "tSource": "ledger"
+  },
+  {
+   "t": 674.6,
+   "fen": "r2r2k1/2pb1ppp/ppn1p2q/2Nn4/P1BP4/1P3N1P/2P2PP1/R2QR1K1 w - - 0 18",
+   "san": "Nxa6",
+   "movePath": [
+    "Nxa6",
+    "Bc8"
+   ],
+   "idea": "If Nxa6 Bc8 hits the knight, Bxd5 then Nc7 frees it",
+   "kind": "threat-answered",
+   "about": "try",
+   "register": "review",
+   "source": "ledger",
+   "pieces": [
+    74,
+    75
+   ],
+   "engine": "Nxa6 Bc8: Bxd5 exd5 Nc7 +3.28 for White (depth 18)",
+   "tOld": 680.0,
+   "tSource": "ledger"
+  },
+  {
+   "t": 866.4,
+   "fen": null,
+   "boardMissing": true,
+   "movePath": [
+    "(hypothetical: ...f6 played one move earlier)",
+    "Re4"
+   ],
+   "san": "Re4",
+   "idea": "In the earlier-...f6 line, Re4 would allow a knight fork on c3",
+   "kind": "why-not-move",
+   "about": "try",
+   "register": "review",
+   "source": "ledger",
+   "pieces": [
+    93
+   ],
+   "engine": "not checked: hypothetical board not recoverable",
+   "tOld": 866.0,
+   "tSource": "ledger"
+  },
+  {
+   "t": 1115.8,
+   "fen": "r1bq2k1/ppp1prb1/2n3pp/2Np4/3P1B2/2P2N1P/PP3PP1/R2QK2R b KQ - 3 11",
+   "san": "Bf4",
+   "idea": "White's Bf4 simply hands the f7 rook a free bishop",
+   "kind": "tactic-found",
+   "about": "board",
+   "register": "live",
+   "game": "second game",
+   "source": "ledger",
+   "pieces": [
+    120,
+    179,
+    187
+   ],
+   "engine": "...Rxf4 -4.52 for White (depth 18)",
+   "tOld": 1116.0,
+   "tSource": "ledger"
+  },
+  {
+   "t": 1149.9,
+   "fen": "r1b3k1/p1p1p1b1/1pnq2pp/3p4/3P1r2/1NPQ1N1P/PP3PP1/2KR3R b - - 1 14",
+   "san": "Bf5",
+   "idea": "...Bf5 is a perfectly sound developing move here",
+   "kind": "move-purpose",
+   "about": "board",
+   "register": "live",
+   "game": "second game",
+   "source": "ledger",
+   "pieces": [
+    124
+   ],
+   "engine": "...Bf5 engine's first choice, -5.39 for White",
+   "tOld": 1153.0,
+   "tSource": "ledger"
+  },
+  {
+   "t": 1198.5,
+   "fen": "r5k1/2p1p1b1/1pnq2pp/p2p1b2/3P1r2/1NP2N1P/PP1Q1PP1/2KR3R w - - 0 16",
+   "san": "g4",
+   "idea": "Chasing the bishop with g4 or g3 just drops White's f3 knight",
+   "kind": "why-not-move",
+   "about": "try",
+   "register": "live",
+   "game": "second game",
+   "source": "ledger",
+   "pieces": [
+    130
+   ],
+   "engine": "g4 ...Rf3 -6.67; g3 ...Rf3 -7.75 for White (depth 18)",
+   "tOld": 1199.0,
+   "tSource": "ledger"
+  },
+  {
+   "t": 1256.6,
+   "fen": "r5k1/2p1p3/1p4pp/p2Rbb2/5r2/1NP4P/PP3PP1/2K4R b - - 0 19",
+   "san": "Bf6",
+   "idea": "Bishop to f6 or d6: both fine, the choice hardly matters",
+   "kind": "decision-weight",
+   "about": "board",
+   "register": "live",
+   "game": "second game",
+   "source": "ledger",
+   "pieces": [
+    137
+   ],
+   "engine": "...Bd6 -5.57, ...Bg7 -5.44, ...Bf6 -5.36 for White (depth 18)",
+   "tOld": 1258.0,
+   "tSource": "ledger"
+  },
+  {
+   "t": 1386.4,
+   "fen": null,
+   "boardMissing": true,
+   "movePath": [
+    "...c4"
+   ],
+   "san": "c4",
+   "idea": "...c4 may not be the most precise, but Black stays completely winning",
+   "kind": "evaluation",
+   "about": "board",
+   "register": "live",
+   "game": "second game",
+   "source": "ledger",
+   "pieces": [
+    150,
+    151
+   ],
+   "engine": "not re-checked; game score ~-5 for White throughout",
+   "tOld": 1394.0,
+   "tSource": "ledger"
+  },
+  {
+   "t": 1413.1,
+   "fen": "2r3k1/4p3/1p3bpp/3R1P2/1r6/1PP1RP1P/1K6/8 b - - 2 28",
+   "san": "g5",
+   "idea": "After White's Re3, ...g5 fixes the f5 pawn as a lone target",
+   "kind": "endgame-technique",
+   "about": "board",
+   "register": "live",
+   "game": "second game",
+   "source": "ledger",
+   "pieces": [
+    153
+   ],
+   "engine": "...g5 -4.76, within 0.2 of best ...Rh4 -4.93 (depth 18)",
+   "tOld": 1415.0,
+   "tSource": "ledger"
+  },
+  {
+   "t": 1608.2,
+   "fen": null,
+   "boardMissing": true,
+   "movePath": [
+    "e4",
+    "d6",
+    "d4",
+    "Nf6",
+    "Nc3",
+    "g6",
+    "Bd3"
+   ],
+   "san": "Bd3",
+   "idea": "The Pirc move order often transposes into this Bd3 setup",
+   "kind": "opening-name",
+   "about": "board",
+   "register": "review",
+   "game": "second game",
+   "source": "ledger",
+   "pieces": [
+    172
+   ],
+   "tOld": 1610.0,
+   "tSource": "ledger"
   }
  ],
  "gameEndsAt": 535,
- "extended": "2026-12-07: ideas from the talk the bank lost, from his original captions; two blind taggers (A/B), merged, the lead checked a sample of single-tagger ideas (26/40 confirmed, ~2 wrong, rest unplaceable)."
+ "extended": "2026-12-07: ideas from the talk the bank lost, from his original captions; two blind taggers (A/B), merged, the lead checked a sample of single-tagger ideas (26/40 confirmed, ~2 wrong, rest unplaceable).",
+ "secondGameEndsAt": 1565
 }

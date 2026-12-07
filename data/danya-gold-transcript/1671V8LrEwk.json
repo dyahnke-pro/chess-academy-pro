@@ -3,7 +3,7 @@
  "about": "Gold from his transcript at exact boards, our words: first pass + independent check + a sweep for dropped ideas (2026-12-06). checkerFlag = his claim the board/engine refutes: his view, never taught as fact.",
  "ideas": [
   {
-   "t": 30,
+   "t": 133.2,
    "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
    "noteId": "vc-1671V8LrEwk-5",
    "san": "Bc4",
@@ -12,10 +12,12 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 30,
+   "tSource": "ledger"
   },
   {
-   "t": 30,
+   "t": 34.1,
    "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
    "noteId": "vc-1671V8LrEwk-6",
    "san": "Bc5",
@@ -26,10 +28,12 @@
     "openingTheoryFacts"
    ],
    "ourLineSaid": true,
-   "register": "live"
+   "register": "live",
+   "tOld": 30,
+   "tSource": "ledger"
   },
   {
-   "t": 50,
+   "t": 22.0,
    "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
    "noteId": "vc-1671V8LrEwk-6",
    "san": "Bc5",
@@ -38,10 +42,12 @@
    "about": "try",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 50,
+   "tSource": "ledger"
   },
   {
-   "t": 50,
+   "t": 47.1,
    "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
    "noteId": "vc-1671V8LrEwk-6",
    "san": "Bc5",
@@ -50,10 +56,12 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 50,
+   "tSource": "ledger"
   },
   {
-   "t": 60,
+   "t": 56.6,
    "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 1 5",
    "noteId": "vc-1671V8LrEwk-7",
    "san": "c3",
@@ -64,10 +72,12 @@
     "openingTheoryFacts"
    ],
    "ourLineSaid": true,
-   "register": "live"
+   "register": "live",
+   "tOld": 60,
+   "tSource": "ledger"
   },
   {
-   "t": 60,
+   "t": 56.6,
    "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 1 5",
    "noteId": "vc-1671V8LrEwk-9",
    "san": "d4",
@@ -78,10 +88,12 @@
     "openingTheoryFacts"
    ],
    "ourLineSaid": true,
-   "register": "live"
+   "register": "live",
+   "tOld": 60,
+   "tSource": "ledger"
   },
   {
-   "t": 60,
+   "t": 56.6,
    "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 1 5",
    "noteId": "vc-1671V8LrEwk-8",
    "san": "Nf6",
@@ -92,10 +104,12 @@
     "openingTheoryFacts"
    ],
    "ourLineSaid": true,
-   "register": "live"
+   "register": "live",
+   "tOld": 60,
+   "tSource": "ledger"
   },
   {
-   "t": 66.5,
+   "t": 66.2,
    "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2BPP3/2P2N2/PP3PPP/RNBQK2R b KQkq - 0 5",
    "noteId": "vc-1671V8LrEwk-9",
    "san": "d4",
@@ -106,10 +120,12 @@
     "openingTheoryFacts"
    ],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 66.5,
+   "tSource": "ledger"
   },
   {
-   "t": 66.5,
+   "t": 66.2,
    "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2BPP3/2P2N2/PP3PPP/RNBQK2R b KQkq - 0 5",
    "noteId": "vc-1671V8LrEwk-9",
    "san": "d4",
@@ -118,10 +134,12 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 66.5,
+   "tSource": "ledger"
   },
   {
-   "t": 72.5,
+   "t": 74.0,
    "fen": "r1bqk2r/pppp1ppp/2n2n2/2b5/2BPP3/5N2/PP3PPP/RNBQK2R b KQkq - 0 6",
    "noteId": "vc-1671V8LrEwk-11",
    "san": "cxd4",
@@ -130,10 +148,12 @@
    "about": "try",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 72.5,
+   "tSource": "ledger"
   },
   {
-   "t": 81,
+   "t": 74.0,
    "fen": "r1bqk2r/pppp1ppp/2n2n2/8/1bBPP3/5N2/PP3PPP/RNBQK2R w KQkq - 1 7",
    "noteId": "vc-1671V8LrEwk-12",
    "san": "Bb4+",
@@ -145,10 +165,12 @@
     "buildReviewMoveTeachingFact"
    ],
    "ourLineSaid": true,
-   "register": "live"
+   "register": "live",
+   "tOld": 81,
+   "tSource": "ledger"
   },
   {
-   "t": 81,
+   "t": 82.3,
    "fen": "r1bqk2r/pppp1ppp/2n2n2/8/1bBPP3/5N2/PP3PPP/RNBQK2R w KQkq - 1 7",
    "noteId": "vc-1671V8LrEwk-12",
    "san": "Bb4+",
@@ -159,10 +181,12 @@
     "inBetweenMove"
    ],
    "ourLineSaid": true,
-   "register": "live"
+   "register": "live",
+   "tOld": 81,
+   "tSource": "ledger"
   },
   {
-   "t": 81,
+   "t": 82.3,
    "fen": "r1bqk2r/pppp1ppp/2n2n2/8/1bBPP3/5N2/PP3PPP/RNBQK2R w KQkq - 1 7",
    "noteId": "vc-1671V8LrEwk-12",
    "san": "Bb4+",
@@ -171,10 +195,12 @@
    "about": "try",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 81,
+   "tSource": "ledger"
   },
   {
-   "t": 88,
+   "t": 104.2,
    "fen": "r1bqk2r/pppp1ppp/2n2n2/8/1bBPP3/5N2/PP1B1PPP/RN1QK2R b KQkq - 2 7",
    "noteId": "vc-1671V8LrEwk-14",
    "san": "Nxe4",
@@ -185,10 +211,12 @@
     "openingTheoryFacts"
    ],
    "ourLineSaid": true,
-   "register": "live"
+   "register": "live",
+   "tOld": 88,
+   "tSource": "ledger"
   },
   {
-   "t": 88,
+   "t": 94.0,
    "fen": "r1bqk2r/pppp1ppp/2n2n2/8/1bBPP3/5N2/PP1B1PPP/RN1QK2R b KQkq - 2 7",
    "noteId": "vc-1671V8LrEwk-14",
    "san": "Nxe4",
@@ -197,10 +225,12 @@
    "about": "try",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 88,
+   "tSource": "ledger"
   },
   {
-   "t": 127,
+   "t": 121.6,
    "fen": "r1bqk2r/pppp1ppp/2n5/8/1bBPn3/5N2/PP1B1PPP/RN1QK2R w KQkq - 0 8",
    "noteId": "vc-1671V8LrEwk-14",
    "san": "Nxe4",
@@ -209,10 +239,12 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 127,
+   "tSource": "ledger"
   },
   {
-   "t": 145,
+   "t": 142.3,
    "fen": "r1bqk2r/pppp1ppp/2n5/8/1bBPn3/2N2N2/PP1B1PPP/R2QK2R b KQkq - 1 8",
    "noteId": "vc-1671V8LrEwk-15",
    "san": "Nc3",
@@ -223,10 +255,12 @@
     "evalReading"
    ],
    "ourLineSaid": true,
-   "register": "live"
+   "register": "live",
+   "tOld": 145,
+   "tSource": "ledger"
   },
   {
-   "t": 145,
+   "t": 152.9,
    "fen": "r1bqk2r/pppp1ppp/2n5/8/1bBPn3/2N2N2/PP1B1PPP/R2QK2R b KQkq - 1 8",
    "noteId": "vc-1671V8LrEwk-15",
    "san": "Nc3",
@@ -235,10 +269,12 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 145,
+   "tSource": "ledger"
   },
   {
-   "t": 145,
+   "t": 152.9,
    "fen": "r1bqk2r/pppp1ppp/2n5/8/1bBPn3/2N2N2/PP1B1PPP/R2QK2R b KQkq - 1 8",
    "noteId": "vc-1671V8LrEwk-15",
    "san": "Nc3",
@@ -249,10 +285,12 @@
     "buildOpponentIntent"
    ],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 145,
+   "tSource": "ledger"
   },
   {
-   "t": 164,
+   "t": 163.3,
    "fen": "r1bqk2r/pppp1ppp/2n5/8/1bBP4/2N5/PP1N1PPP/R2QK2R b KQkq - 0 9",
    "noteId": "vc-1671V8LrEwk-18",
    "san": "O-O",
@@ -263,10 +301,12 @@
     "depthClauses"
    ],
    "ourLineSaid": true,
-   "register": "live"
+   "register": "live",
+   "tOld": 164,
+   "tSource": "ledger"
   },
   {
-   "t": 164,
+   "t": 183.0,
    "fen": "r1bqk2r/pppp1ppp/2n5/8/1bBP4/2N5/PP1N1PPP/R2QK2R b KQkq - 0 9",
    "noteId": "vc-1671V8LrEwk-18",
    "san": "O-O",
@@ -275,10 +315,12 @@
    "about": "try",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 164,
+   "tSource": "ledger"
   },
   {
-   "t": 205,
+   "t": 196.2,
    "fen": "r1bq1rk1/pppp1ppp/2n5/8/1bBP4/2N5/PP1N1PPP/R2QK2R w KQ - 1 10",
    "noteId": "vc-1671V8LrEwk-18",
    "san": "O-O",
@@ -290,10 +332,12 @@
     "buildReviewMoveTeachingFact"
    ],
    "ourLineSaid": true,
-   "register": "live"
+   "register": "live",
+   "tOld": 205,
+   "tSource": "ledger"
   },
   {
-   "t": 205,
+   "t": 204.7,
    "fen": "r1bq1rk1/pppp1ppp/2n5/8/1bBP4/2N5/PP1N1PPP/R2QK2R w KQ - 1 10",
    "noteId": "vc-1671V8LrEwk-18",
    "san": "O-O",
@@ -304,10 +348,12 @@
     "buildDeliberation"
    ],
    "ourLineSaid": true,
-   "register": "live"
+   "register": "live",
+   "tOld": 205,
+   "tSource": "ledger"
   },
   {
-   "t": 219,
+   "t": 215.0,
    "fen": "r1bq1rk1/pppp1ppp/2n5/8/1bBP4/2N5/PP1N1PPP/R2QK2R w KQ - 1 10",
    "noteId": "vc-1671V8LrEwk-18",
    "san": "O-O",
@@ -318,10 +364,12 @@
     "noSafeChecks"
    ],
    "ourLineSaid": true,
-   "register": "live"
+   "register": "live",
+   "tOld": 219,
+   "tSource": "ledger"
   },
   {
-   "t": 224.5,
+   "t": 224.1,
    "fen": "r1bq1rk1/pppp1ppp/2n5/8/1bBP4/2N5/PP1N1PPP/R2Q1RK1 b - - 2 10",
    "noteId": "vc-1671V8LrEwk-20",
    "san": "Nxd4",
@@ -334,10 +382,12 @@
     "moveJob"
    ],
    "ourLineSaid": true,
-   "register": "live"
+   "register": "live",
+   "tOld": 224.5,
+   "tSource": "ledger"
   },
   {
-   "t": 225.5,
+   "t": 224.1,
    "fen": "r1bq1rk1/pppp1ppp/8/8/1bBn4/2N5/PP1N1PPP/R2Q1RK1 w - - 0 11",
    "noteId": "vc-1671V8LrEwk-21",
    "san": "a3",
@@ -348,10 +398,12 @@
     "pictureCounterplay"
    ],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 225.5,
+   "tSource": "ledger"
   },
   {
-   "t": 225.5,
+   "t": 232.2,
    "fen": "r1bq1rk1/pppp1ppp/8/8/1bBn4/2N5/PP1N1PPP/R2Q1RK1 w - - 0 11",
    "noteId": "vc-1671V8LrEwk-21",
    "san": "a3",
@@ -360,10 +412,12 @@
    "about": "try",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 225.5,
+   "tSource": "ledger"
   },
   {
-   "t": 244,
+   "t": 249.4,
    "fen": "r1bq1rk1/pppp1ppp/8/8/1bBn4/P1N5/1P1N1PPP/R2Q1RK1 b - - 0 11",
    "noteId": "vc-1671V8LrEwk-22",
    "san": "Bxc3",
@@ -372,10 +426,12 @@
    "about": "try",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 244,
+   "tSource": "ledger"
   },
   {
-   "t": 244,
+   "t": 258.8,
    "fen": "r1bq1rk1/pppp1ppp/8/8/1bBn4/P1N5/1P1N1PPP/R2Q1RK1 b - - 0 11",
    "noteId": "vc-1671V8LrEwk-22",
    "san": "Bxc3",
@@ -384,10 +440,12 @@
    "about": "try",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 244,
+   "tSource": "ledger"
   },
   {
-   "t": 244,
+   "t": 271.3,
    "fen": "r1bq1rk1/pppp1ppp/8/8/1bBn4/P1N5/1P1N1PPP/R2Q1RK1 b - - 0 11",
    "noteId": "vc-1671V8LrEwk-22",
    "san": "Bxc3",
@@ -399,10 +457,12 @@
     "picturePlan"
    ],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 244,
+   "tSource": "ledger"
   },
   {
-   "t": 275,
+   "t": 271.3,
    "fen": "r1bq1rk1/pppp1ppp/8/8/2Bn4/P1P5/3N1PPP/R2Q1RK1 b - - 0 12",
    "noteId": "vc-1671V8LrEwk-24",
    "san": "Nc6",
@@ -413,10 +473,12 @@
     "evalReading"
    ],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 275,
+   "tSource": "ledger"
   },
   {
-   "t": 275,
+   "t": 271.3,
    "fen": "r1bq1rk1/pppp1ppp/8/8/2Bn4/P1P5/3N1PPP/R2Q1RK1 b - - 0 12",
    "noteId": "vc-1671V8LrEwk-24",
    "san": "Nc6",
@@ -425,10 +487,12 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 275,
+   "tSource": "ledger"
   },
   {
-   "t": 288,
+   "t": 291.9,
    "fen": "r1bq1rk1/pppp1ppp/2n5/8/2B5/P1P5/3N1PPP/R2Q1RK1 w - - 1 13",
    "noteId": "vc-1671V8LrEwk-24",
    "san": "Nc6",
@@ -437,10 +501,12 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 288,
+   "tSource": "ledger"
   },
   {
-   "t": 320.5,
+   "t": 319.1,
    "fen": "r1bq1rk1/ppp2ppp/2n5/3p4/2B5/P1P5/3N1PPP/R2QR1K1 w - - 0 14",
    "noteId": "vc-1671V8LrEwk-26",
    "san": "d5",
@@ -451,10 +517,12 @@
     "computeMoveFundamentals"
    ],
    "ourLineSaid": true,
-   "register": "live"
+   "register": "live",
+   "tOld": 320.5,
+   "tSource": "ledger"
   },
   {
-   "t": 320.5,
+   "t": 319.1,
    "fen": "r1bq1rk1/ppp2ppp/2n5/3p4/2B5/P1P5/3N1PPP/R2QR1K1 w - - 0 14",
    "noteId": "vc-1671V8LrEwk-27",
    "san": "Bf1",
@@ -463,10 +531,12 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 320.5,
+   "tSource": "ledger"
   },
   {
-   "t": 320.5,
+   "t": 319.1,
    "fen": "r1bq1rk1/ppp2ppp/2n5/3p4/2B5/P1P5/3N1PPP/R2QR1K1 w - - 0 14",
    "noteId": "vc-1671V8LrEwk-27",
    "san": "Bf1",
@@ -477,10 +547,12 @@
     "boardPlanFacts"
    ],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 320.5,
+   "tSource": "ledger"
   },
   {
-   "t": 343,
+   "t": 329.0,
    "fen": "r1bq1rk1/ppp2ppp/2n5/3p4/8/P1P5/3N1PPP/R2QRBK1 b - - 1 14",
    "noteId": "vc-1671V8LrEwk-28",
    "san": "Be6",
@@ -489,10 +561,12 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 343,
+   "tSource": "ledger"
   },
   {
-   "t": 364,
+   "t": 346.9,
    "fen": "r2q1rk1/ppp2ppp/2n1b3/3p4/8/P1P5/3N1PPP/R2QRBK1 w - - 2 15",
    "noteId": "vc-1671V8LrEwk-28",
    "san": "Be6",
@@ -501,10 +575,12 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 364,
+   "tSource": "ledger"
   },
   {
-   "t": 364,
+   "t": 359.8,
    "fen": "r2q1rk1/ppp2ppp/2n1b3/3p4/8/P1P5/3N1PPP/R2QRBK1 w - - 2 15",
    "noteId": "vc-1671V8LrEwk-28",
    "san": "Be6",
@@ -515,10 +591,12 @@
     "squareChoice"
    ],
    "ourLineSaid": true,
-   "register": "live"
+   "register": "live",
+   "tOld": 364,
+   "tSource": "ledger"
   },
   {
-   "t": 383.5,
+   "t": 374.2,
    "fen": "r1bq1rk1/ppp2ppp/2n5/3p4/8/P1P5/3N1PPP/R2QRBK1 b - - 1 14",
    "noteId": "vc-1671V8LrEwk-28",
    "san": "Be6",
@@ -527,10 +605,12 @@
    "about": "try",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 383.5,
+   "tSource": "ledger"
   },
   {
-   "t": 389.5,
+   "t": 385.0,
    "fen": "r2q1rk1/ppp2ppp/2n1b3/3p4/8/P1P2N2/5PPP/R2QRBK1 b - - 3 15",
    "noteId": "vc-1671V8LrEwk-30",
    "san": "Qf6",
@@ -539,10 +619,12 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 389.5,
+   "tSource": "ledger"
   },
   {
-   "t": 397,
+   "t": 401.8,
    "fen": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/R2QRBK1 w - - 4 16",
    "noteId": "vc-1671V8LrEwk-30",
    "san": "Qf6",
@@ -551,10 +633,12 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 397,
+   "tSource": "ledger"
   },
   {
-   "t": 415.5,
+   "t": 401.8,
    "fen": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
    "noteId": "vc-1671V8LrEwk-31",
    "san": "Rb1",
@@ -568,7 +652,9 @@
     "theirTarget"
    ],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 415.5,
+   "tSource": "ledger"
   },
   {
    "t": 415.5,
@@ -582,10 +668,12 @@
     "threatStoppedBy"
    ],
    "ourLineSaid": true,
-   "register": "live"
+   "register": "live",
+   "tOld": 415.5,
+   "tSource": "ledger"
   },
   {
-   "t": 432.5,
+   "t": 427.0,
    "fen": "r4rk1/p1p2ppp/1pn1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 w - - 0 17",
    "noteId": "vc-1671V8LrEwk-32",
    "san": "b6",
@@ -596,10 +684,12 @@
     "moveJob"
    ],
    "ourLineSaid": true,
-   "register": "live"
+   "register": "live",
+   "tOld": 432.5,
+   "tSource": "ledger"
   },
   {
-   "t": 432.5,
+   "t": 440.1,
    "fen": "r4rk1/p1p2ppp/1pn1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 w - - 0 17",
    "noteId": "vc-1671V8LrEwk-32",
    "san": "b6",
@@ -610,10 +700,12 @@
     "pictureCounterplay"
    ],
    "ourLineSaid": true,
-   "register": "live"
+   "register": "live",
+   "tOld": 432.5,
+   "tSource": "ledger"
   },
   {
-   "t": 432.5,
+   "t": 461.0,
    "fen": "r4rk1/p1p2ppp/1pn1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 w - - 0 17",
    "noteId": "vc-1671V8LrEwk-32",
    "san": "b6",
@@ -622,10 +714,12 @@
    "about": "try",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "tOld": 432.5,
+   "tSource": "ledger"
   },
   {
-   "t": 475,
+   "t": 461.0,
    "fen": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
    "noteId": "vc-1671V8LrEwk-32",
    "san": "b6",
@@ -634,10 +728,12 @@
    "about": "try",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "review"
+   "register": "live",
+   "tOld": 475,
+   "tSource": "ledger"
   },
   {
-   "t": 475,
+   "t": 475.7,
    "fen": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
    "noteId": "vc-1671V8LrEwk-32",
    "san": "b6",
@@ -646,10 +742,12 @@
    "about": "try",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "review"
+   "register": "live",
+   "tOld": 475,
+   "tSource": "ledger"
   },
   {
-   "t": 475,
+   "t": 495.8,
    "fen": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
    "noteId": null,
    "san": null,
@@ -658,13 +756,15 @@
    "about": "try",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "review",
+   "register": "live",
    "fenFixed": "r4rk1/p1p2ppp/1pn1bq2/3p4/8/PQP2N2/5PPP/1R2RBK1 b - - 1 17",
    "fenFixedSource": "chess.com live game 33116376041 (SenseiDanya, Dec 2021): moves 17-28 after ...b6",
-   "fenFixedMove": "Na5"
+   "fenFixedMove": "Na5",
+   "tOld": 475,
+   "tSource": "ledger"
   },
   {
-   "t": 475,
+   "t": 505.6,
    "fen": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
    "noteId": null,
    "san": null,
@@ -673,13 +773,15 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "review",
+   "register": "live",
    "fenFixed": "r4rk1/p1p2ppp/1pn1bq2/3p4/8/PQP2N2/5PPP/1R2RBK1 b - - 1 17",
    "fenFixedSource": "chess.com live game 33116376041 (SenseiDanya, Dec 2021): moves 17-28 after ...b6",
-   "fenFixedMove": "Na5"
+   "fenFixedMove": "Na5",
+   "tOld": 475,
+   "tSource": "ledger"
   },
   {
-   "t": 475,
+   "t": 514.6,
    "fen": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
    "noteId": null,
    "san": null,
@@ -688,13 +790,15 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "review",
+   "register": "live",
    "fenFixed": "r4rk1/p1p2ppp/1p2bq2/n2p4/8/PQP2N2/5PPP/1R2RBK1 w - - 2 18",
    "fenFixedSource": "chess.com live game 33116376041 (SenseiDanya, Dec 2021): moves 17-28 after ...b6",
-   "fenFixedMove": "Qb5"
+   "fenFixedMove": "Qb5",
+   "tOld": 475,
+   "tSource": "ledger"
   },
   {
-   "t": 475,
+   "t": 523.8,
    "fen": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
    "noteId": null,
    "san": null,
@@ -703,13 +807,15 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "review",
+   "register": "live",
    "fenFixed": "r4rk1/p1p2ppp/1p2bq2/n2p4/8/PQP2N2/5PPP/1R2RBK1 w - - 2 18",
    "fenFixedSource": "chess.com live game 33116376041 (SenseiDanya, Dec 2021): moves 17-28 after ...b6",
-   "fenFixedMove": "Qb5"
+   "fenFixedMove": "Qb5",
+   "tOld": 475,
+   "tSource": "ledger"
   },
   {
-   "t": 475,
+   "t": 552.7,
    "fen": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
    "noteId": null,
    "san": null,
@@ -718,13 +824,15 @@
    "about": "try",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "review",
+   "register": "live",
    "fenFixed": "r4rk1/p1p2ppp/1p2bq2/nQ1p4/8/P1P2N2/5PPP/1R2RBK1 b - - 3 18",
    "fenFixedSource": "chess.com live game 33116376041 (SenseiDanya, Dec 2021): moves 17-28 after ...b6",
-   "fenFixedMove": "c6"
+   "fenFixedMove": "c6",
+   "tOld": 475,
+   "tSource": "ledger"
   },
   {
-   "t": 475,
+   "t": 560.2,
    "fen": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
    "noteId": null,
    "san": null,
@@ -733,13 +841,15 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "review",
+   "register": "live",
    "fenFixed": "r4rk1/p1p2ppp/1p2bq2/nQ1p4/8/P1P2N2/5PPP/1R2RBK1 b - - 3 18",
    "fenFixedSource": "chess.com live game 33116376041 (SenseiDanya, Dec 2021): moves 17-28 after ...b6",
-   "fenFixedMove": "c6"
+   "fenFixedMove": "c6",
+   "tOld": 475,
+   "tSource": "ledger"
   },
   {
-   "t": 475,
+   "t": 573.2,
    "fen": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
    "noteId": null,
    "san": null,
@@ -748,13 +858,15 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "review",
+   "register": "live",
    "fenFixed": "r4rk1/p1p2ppp/1p2bq2/nQ1p4/8/P1P2N2/5PPP/1R2RBK1 b - - 3 18",
    "fenFixedSource": "chess.com live game 33116376041 (SenseiDanya, Dec 2021): moves 17-28 after ...b6",
-   "fenFixedMove": "c6"
+   "fenFixedMove": "c6",
+   "tOld": 475,
+   "tSource": "ledger"
   },
   {
-   "t": 475,
+   "t": 585.9,
    "fen": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
    "noteId": null,
    "san": null,
@@ -763,13 +875,15 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "review",
+   "register": "live",
    "fenFixed": "r4rk1/p1p2ppp/1p2bq2/nQ1p4/8/P1P2N2/5PPP/1R2RBK1 b - - 3 18",
    "fenFixedSource": "chess.com live game 33116376041 (SenseiDanya, Dec 2021): moves 17-28 after ...b6",
-   "fenFixedMove": "c6"
+   "fenFixedMove": "c6",
+   "tOld": 475,
+   "tSource": "ledger"
   },
   {
-   "t": 475,
+   "t": 609.8,
    "fen": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
    "noteId": null,
    "san": null,
@@ -778,13 +892,15 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "review",
+   "register": "live",
    "fenFixed": "r4rk1/p4ppp/1pp1bq2/n2p4/8/P1PQ1N2/5PPP/1R2RBK1 b - - 1 19",
    "fenFixedSource": "chess.com live game 33116376041 (SenseiDanya, Dec 2021): moves 17-28 after ...b6",
-   "fenFixedMove": "Bf5"
+   "fenFixedMove": "Bf5",
+   "tOld": 475,
+   "tSource": "ledger"
   },
   {
-   "t": 475,
+   "t": 618.8,
    "fen": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
    "noteId": null,
    "san": null,
@@ -793,13 +909,15 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "review",
+   "register": "live",
    "fenFixed": "r4rk1/p4ppp/1pp2q2/n2p1b2/8/P1P2N2/5PPP/1R1QRBK1 b - - 3 20",
    "fenFixedSource": "chess.com live game 33116376041 (SenseiDanya, Dec 2021): moves 17-28 after ...b6",
-   "fenFixedMove": "Bxb1"
+   "fenFixedMove": "Bxb1",
+   "tOld": 475,
+   "tSource": "ledger"
   },
   {
-   "t": 475,
+   "t": 643.3,
    "fen": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
    "noteId": null,
    "san": null,
@@ -808,13 +926,15 @@
    "about": "try",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "review",
+   "register": "live",
    "fenFixed": "r4rk1/p4ppp/1pp2q2/n2p4/8/P1P2N2/5PPP/1Q2RBK1 b - - 0 21",
    "fenFixedSource": "chess.com live game 33116376041 (SenseiDanya, Dec 2021): moves 17-28 after ...b6",
-   "fenFixedMove": "Qxc3"
+   "fenFixedMove": "Qxc3",
+   "tOld": 475,
+   "tSource": "ledger"
   },
   {
-   "t": 475,
+   "t": 654.7,
    "fen": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
    "noteId": null,
    "san": null,
@@ -823,13 +943,15 @@
    "about": "try",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "review",
+   "register": "live",
    "fenFixed": "r4rk1/p4ppp/1pp5/n2p4/P7/2q2N2/5PPP/1Q2RBK1 b - - 0 22",
    "fenFixedSource": "chess.com live game 33116376041 (SenseiDanya, Dec 2021): moves 17-28 after ...b6",
-   "fenFixedMove": "Rfe8"
+   "fenFixedMove": "Rfe8",
+   "tOld": 475,
+   "tSource": "ledger"
   },
   {
-   "t": 475,
+   "t": 665.4,
    "fen": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
    "noteId": null,
    "san": null,
@@ -838,13 +960,15 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "review",
+   "register": "live",
    "fenFixed": "r4rk1/p4ppp/1pp5/n2p4/P7/2q2N2/5PPP/1Q2RBK1 b - - 0 22",
    "fenFixedSource": "chess.com live game 33116376041 (SenseiDanya, Dec 2021): moves 17-28 after ...b6",
-   "fenFixedMove": "Rfe8"
+   "fenFixedMove": "Rfe8",
+   "tOld": 475,
+   "tSource": "ledger"
   },
   {
-   "t": 475,
+   "t": 677.6,
    "fen": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
    "noteId": null,
    "san": null,
@@ -853,13 +977,15 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "review",
+   "register": "live",
    "fenFixed": "r4rk1/p4ppp/1pp5/n2p4/P7/2q2N2/5PPP/1Q2RBK1 b - - 0 22",
    "fenFixedSource": "chess.com live game 33116376041 (SenseiDanya, Dec 2021): moves 17-28 after ...b6",
-   "fenFixedMove": "Rfe8"
+   "fenFixedMove": "Rfe8",
+   "tOld": 475,
+   "tSource": "ledger"
   },
   {
-   "t": 475,
+   "t": 686.2,
    "fen": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
    "noteId": null,
    "san": null,
@@ -868,13 +994,15 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "review",
+   "register": "live",
    "fenFixed": "r3r1k1/p4ppp/1pp5/n2p4/P7/2q2N1P/5PP1/1Q2RBK1 b - - 0 23",
    "fenFixedSource": "chess.com live game 33116376041 (SenseiDanya, Dec 2021): moves 17-28 after ...b6",
-   "fenFixedMove": "Rxe1"
+   "fenFixedMove": "Rxe1",
+   "tOld": 475,
+   "tSource": "ledger"
   },
   {
-   "t": 475,
+   "t": 693.2,
    "fen": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
    "noteId": null,
    "san": null,
@@ -883,13 +1011,15 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "review",
+   "register": "live",
    "fenFixed": "r3r1k1/p4ppp/1pp5/n2p4/P7/2q2N1P/5PP1/1Q2RBK1 b - - 0 23",
    "fenFixedSource": "chess.com live game 33116376041 (SenseiDanya, Dec 2021): moves 17-28 after ...b6",
-   "fenFixedMove": "Rxe1"
+   "fenFixedMove": "Rxe1",
+   "tOld": 475,
+   "tSource": "ledger"
   },
   {
-   "t": 475,
+   "t": 718.2,
    "fen": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
    "noteId": null,
    "san": null,
@@ -898,13 +1028,15 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "review",
+   "register": "live",
    "fenFixed": "4r1k1/p4ppp/1pp5/n2p4/P7/2q2N1P/5PP1/1Q3BK1 b - - 2 25",
    "fenFixedSource": "chess.com live game 33116376041 (SenseiDanya, Dec 2021): moves 17-28 after ...b6",
-   "fenFixedMove": "g6"
+   "fenFixedMove": "g6",
+   "tOld": 475,
+   "tSource": "ledger"
   },
   {
-   "t": 475,
+   "t": 727.8,
    "fen": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
    "noteId": null,
    "san": null,
@@ -913,13 +1045,15 @@
    "about": "try",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "review",
+   "register": "live",
    "fenFixed": "4r1k1/p4ppp/1pp5/n2p4/P7/2q2N1P/5PP1/1Q3BK1 b - - 2 25",
    "fenFixedSource": "chess.com live game 33116376041 (SenseiDanya, Dec 2021): moves 17-28 after ...b6",
-   "fenFixedMove": "g6"
+   "fenFixedMove": "g6",
+   "tOld": 475,
+   "tSource": "ledger"
   },
   {
-   "t": 475,
+   "t": 746.1,
    "fen": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
    "noteId": null,
    "san": null,
@@ -928,13 +1062,15 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "review",
+   "register": "live",
    "fenFixed": "4r1k1/p4ppp/1pp5/n2p4/P7/2q2N1P/5PP1/1Q3BK1 b - - 2 25",
    "fenFixedSource": "chess.com live game 33116376041 (SenseiDanya, Dec 2021): moves 17-28 after ...b6",
-   "fenFixedMove": "g6"
+   "fenFixedMove": "g6",
+   "tOld": 475,
+   "tSource": "ledger"
   },
   {
-   "t": 475,
+   "t": 825.0,
    "fen": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
    "noteId": null,
    "san": null,
@@ -943,13 +1079,15 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "review",
+   "register": "live",
    "fenFixed": "6k1/p4p1p/1pp3p1/n2p4/P7/2q4P/Q4PPN/4rBK1 b - - 3 27",
    "fenFixedSource": "chess.com live game 33116376041 (SenseiDanya, Dec 2021): moves 17-28 after ...b6",
-   "fenFixedMove": "h5"
+   "fenFixedMove": "h5",
+   "tOld": 475,
+   "tSource": "ledger"
   },
   {
-   "t": 475,
+   "t": 861.8,
    "fen": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
    "noteId": null,
    "san": null,
@@ -958,13 +1096,15 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "review",
+   "register": "live",
    "fenFixed": "6k1/p4p2/1pp3p1/n2p3p/P7/2q3PP/Q4P1N/4rBK1 b - - 0 28",
    "fenFixedSource": "chess.com live game 33116376041 (SenseiDanya, Dec 2021): moves 17-28 after ...b6",
-   "fenFixedMove": "d4"
+   "fenFixedMove": "d4",
+   "tOld": 475,
+   "tSource": "ledger"
   },
   {
-   "t": 1109.5,
+   "t": 1095.8,
    "fen": "r1bqk2r/pppp1ppp/2n5/8/1BBPn3/5N2/PP3PPP/RN1QK2R b KQkq - 0 8",
    "noteId": "vc-1671V8LrEwk-14",
    "san": "Nxe4",
@@ -975,10 +1115,12 @@
     "openingTheoryFacts"
    ],
    "ourLineSaid": true,
-   "register": "review"
+   "register": "review",
+   "tOld": 1109.5,
+   "tSource": "ledger"
   },
   {
-   "t": 1113.5,
+   "t": 1106.8,
    "fen": "r1bqk2r/pppp1Bpp/8/8/1n1Pn3/5N2/PP3PPP/RN1QK2R b KQkq - 0 9",
    "noteId": "vc-1671V8LrEwk-14",
    "san": "Nxe4",
@@ -987,10 +1129,12 @@
    "about": "try",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "review"
+   "register": "review",
+   "tOld": 1113.5,
+   "tSource": "ledger"
   },
   {
-   "t": 1125.5,
+   "t": 1117.9,
    "fen": "r1b4r/ppppk1pp/8/8/3Pn3/5N2/PP3PPP/RN2K2R w KQ - 0 13",
    "noteId": "vc-1671V8LrEwk-14",
    "san": "Nxe4",
@@ -999,10 +1143,12 @@
    "about": "try",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "review"
+   "register": "review",
+   "tOld": 1125.5,
+   "tSource": "ledger"
   },
   {
-   "t": 1125.5,
+   "t": 1125.4,
    "fen": "r1b4r/ppppk1pp/8/8/3Pn3/5N2/PP3PPP/RN2K2R w KQ - 0 13",
    "noteId": "vc-1671V8LrEwk-14",
    "san": "Nxe4",
@@ -1011,10 +1157,12 @@
    "about": "try",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "review"
+   "register": "review",
+   "tOld": 1125.5,
+   "tSource": "ledger"
   },
   {
-   "t": 1133,
+   "t": 1125.4,
    "fen": "r1bqk2r/pppp1ppp/2n2n2/8/1bBPP3/5N2/PP1B1PPP/RN1QK2R b KQkq - 2 7",
    "noteId": "vc-1671V8LrEwk-14",
    "san": "Nxe4",
@@ -1025,10 +1173,12 @@
     "openingTheoryFacts"
    ],
    "ourLineSaid": true,
-   "register": "review"
+   "register": "review",
+   "tOld": 1133,
+   "tSource": "ledger"
   },
   {
-   "t": 88,
+   "t": 113.2,
    "fen": "r1bqk2r/pppp1ppp/2n2n2/8/1bBPP3/5N2/PP1B1PPP/RN1QK2R b KQkq - 2 7",
    "idea": "The main Bxd2+ Nbxd2 d5 line leads to a dry, colourless position",
    "kind": "evaluation",
@@ -1037,10 +1187,12 @@
    "computedBy": [],
    "ourLineSaid": false,
    "source": "checker",
-   "register": "live"
+   "register": "live",
+   "tOld": 88,
+   "tSource": "ledger"
   },
   {
-   "t": 432.5,
+   "t": 450.1,
    "fen": "r4rk1/p1p2ppp/1pn1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 w - - 0 17",
    "idea": "b6 weakens Black's light squares (c6 in particular)",
    "kind": "weakness",
@@ -1051,10 +1203,12 @@
    ],
    "ourLineSaid": true,
    "source": "checker",
-   "register": "live"
+   "register": "live",
+   "tOld": 432.5,
+   "tSource": "ledger"
   },
   {
-   "t": 475,
+   "t": 922.2,
    "fen": null,
    "idea": "Side example (Rosentalis endgame): b7 grab with b6 runs into endless rook checks",
    "kind": "why-not-move",
@@ -1063,10 +1217,12 @@
    "computedBy": [],
    "ourLineSaid": false,
    "source": "checker",
-   "register": "review"
+   "register": "review",
+   "tOld": 475,
+   "tSource": "ledger"
   },
   {
-   "t": 475,
+   "t": 964.9,
    "fen": null,
    "idea": "Side example: White's weak e4/e5 pawns and the a3 rook cutting off the king are Black's real edge",
    "kind": "weakness",
@@ -1075,10 +1231,12 @@
    "computedBy": [],
    "ourLineSaid": false,
    "source": "checker",
-   "register": "review"
+   "register": "review",
+   "tOld": 475,
+   "tSource": "ledger"
   },
   {
-   "t": 475,
+   "t": 984.1,
    "fen": null,
    "idea": "Side example: g5 makes luft on g7 and fixes White's kingside pawns so the king can walk via g6; g6 lets h4 cage the king",
    "kind": "endgame-technique",
@@ -1087,10 +1245,12 @@
    "computedBy": [],
    "ourLineSaid": false,
    "source": "checker",
-   "register": "review"
+   "register": "review",
+   "tOld": 475,
+   "tSource": "ledger"
   },
   {
-   "t": 28,
+   "t": 22.0,
    "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
    "idea": "At this level, stick to traditional, solid openings",
    "kind": "practical",
@@ -1100,10 +1260,12 @@
    "computedBy": [],
    "ourLineSaid": false,
    "source": "sweep",
-   "register": "live"
+   "register": "live",
+   "tOld": 28,
+   "tSource": "ledger"
   },
   {
-   "t": 88,
+   "t": 113.2,
    "fen": "r1bqk2r/pppp1ppp/2n2n2/8/1bBPP3/5N2/PP1B1PPP/RN1QK2R b KQkq - 2 7",
    "idea": "The Bxd2+ main line arose in his US Championship game vs Sevian",
    "kind": "other-game",
@@ -1113,10 +1275,12 @@
    "computedBy": [],
    "ourLineSaid": false,
    "source": "sweep",
-   "register": "live"
+   "register": "live",
+   "tOld": 88,
+   "tSource": "ledger"
   },
   {
-   "t": 145,
+   "t": 133.2,
    "fen": "r1bqk2r/pppp1ppp/2n5/8/1bBPn3/2N2N2/PP1B1PPP/R2QK2R b KQkq - 1 8",
    "idea": "Nxe4 here is little known even among Italian players",
    "kind": "history",
@@ -1126,10 +1290,12 @@
    "computedBy": [],
    "ourLineSaid": false,
    "source": "sweep",
-   "register": "live"
+   "register": "live",
+   "tOld": 145,
+   "tSource": "ledger"
   },
   {
-   "t": 475,
+   "t": 705.7,
    "fen": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
    "idea": "Before relaxing, check: what can go wrong, is everything protected?",
    "kind": "habit",
@@ -1139,10 +1305,12 @@
    "computedBy": [],
    "ourLineSaid": false,
    "source": "sweep",
-   "register": "review"
+   "register": "live",
+   "tOld": 475,
+   "tSource": "ledger"
   },
   {
-   "t": 475,
+   "t": 790.9,
    "fen": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
    "idea": "In endgames, choose the luft pawn deliberately rather than automatic h6",
    "kind": "endgame-technique",
@@ -1152,10 +1320,12 @@
    "computedBy": [],
    "ourLineSaid": false,
    "source": "sweep",
-   "register": "review"
+   "register": "live",
+   "tOld": 475,
+   "tSource": "ledger"
   },
   {
-   "t": 475,
+   "t": 813.0,
    "fen": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
    "idea": "Recommends Hellsten's Mastering Endgame Strategy as an advanced study book",
    "kind": "practical",
@@ -1165,10 +1335,12 @@
    "computedBy": [],
    "ourLineSaid": false,
    "source": "sweep",
-   "register": "review"
+   "register": "live",
+   "tOld": 475,
+   "tSource": "ledger"
   },
   {
-   "t": 475,
+   "t": 900.6,
    "fen": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
    "idea": "Rosentalis gave back the b7 pawn to keep his positional trumps",
    "kind": "other-game",
@@ -1178,10 +1350,12 @@
    "computedBy": [],
    "ourLineSaid": false,
    "source": "sweep",
-   "register": "review"
+   "register": "review",
+   "tOld": 475,
+   "tSource": "ledger"
   },
   {
-   "t": 475,
+   "t": 1038.2,
    "fen": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
    "idea": "Rosentalis example: g5 gives winning chances, not a forced win; should be a draw",
    "kind": "other-game",
@@ -1191,10 +1365,12 @@
    "computedBy": [],
    "ourLineSaid": false,
    "source": "sweep",
-   "register": "review"
+   "register": "review",
+   "tOld": 475,
+   "tSource": "ledger"
   },
   {
-   "t": 1101,
+   "t": 1088.0,
    "fen": "r1bqk2r/pppp1ppp/2n2n2/8/1bBPP3/5N2/PP1B1PPP/RN1QK2R b KQkq - 2 7",
    "idea": "Endgame lesson: find moves that do two jobs at once",
    "kind": "principle",
@@ -1204,10 +1380,12 @@
    "computedBy": [],
    "ourLineSaid": false,
    "source": "sweep",
-   "register": "review"
+   "register": "review",
+   "tOld": 1101,
+   "tSource": "ledger"
   },
   {
-   "t": 1133,
+   "t": 1136.3,
    "fen": "r1bqk2r/pppp1ppp/2n2n2/8/1bBPP3/5N2/PP1B1PPP/RN1QK2R b KQkq - 2 7",
    "idea": "Giving up a second pawn ended the game quickly",
    "kind": "evaluation",
@@ -1217,10 +1395,12 @@
    "computedBy": [],
    "ourLineSaid": false,
    "source": "sweep",
-   "register": "review"
+   "register": "review",
+   "tOld": 1133,
+   "tSource": "ledger"
   },
   {
-   "t": 475,
+   "t": 523.8,
    "fen": null,
    "noteId": null,
    "san": null,
@@ -1229,11 +1409,13 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "review",
-   "source": "adjudicated"
+   "register": "live",
+   "source": "adjudicated",
+   "tOld": 475,
+   "tSource": "ledger"
   },
   {
-   "t": 288,
+   "t": 300.2,
    "tEstimated": false,
    "fen": null,
    "noteId": null,
@@ -1248,10 +1430,12 @@
    "recap": false,
    "checkerFlag": null,
    "boardMissing": "general / no single board",
-   "screenFen": "r1bq1rk1/pppp1ppp/2n5/8/2B5/P1P5/3N1PPP/R2Q1RK1 w - - 1 13"
+   "screenFen": "r1bq1rk1/pppp1ppp/2n5/8/2B5/P1P5/3N1PPP/R2Q1RK1 w - - 1 13",
+   "tOld": 288,
+   "tSource": "ledger"
   },
   {
-   "t": 24.5,
+   "t": 22.0,
    "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
    "noteId": null,
    "san": null,
@@ -1261,14 +1445,16 @@
    "computedBy": [],
    "ourLineSaid": false,
    "register": "live",
-   "source": "extend-B"
+   "source": "extend-B",
+   "tOld": 24.5,
+   "tSource": "ledger"
   },
   {
    "computedBy": [],
    "noteId": null,
    "ourLineSaid": false,
    "source": "ledger",
-   "t": 829,
+   "t": 813.0,
    "fen": "4r1k1/p4p1p/1pp3p1/n2p4/P7/2q4P/5PPN/1Q3BK1 b - - 1 26",
    "san": "Re1",
    "side": "b",
@@ -1284,10 +1470,12 @@
    "pieces": [
     76,
     77
-   ]
+   ],
+   "tOld": 829,
+   "tSource": "ledger"
   }
  ],
- "gameEndsAt": 432.5,
+ "gameEndsAt": 898,
  "game": {
   "source": "chess.com live game 33116376041 (SenseiDanya, Dec 2021), matched to the video bank on its first 32 plies",
   "moves": [

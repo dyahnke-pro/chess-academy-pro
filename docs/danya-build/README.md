@@ -148,6 +148,17 @@ His ideas computed 28%, said 20%. Picking by fact type tops out ~1 line in 4 bei
 - No table run on the old bank. Order: en-orig captions → boards recovered → bank-full →
   gold extended → tagger graded per register → tag all videos.
 
+## Gold after the word-by-word pass (2026-12-07)
+- 8 videos (KNwKz9Ssi8c held out), every caption piece accounted for (1,635 pieces); the
+  lead read every no-teaching piece, every add, a sample of mappings. ~1,600 ideas.
+- Every idea is re-timed from the ledger (the caption clock: the first piece that says it,
+  `tSource: ledger`, old time kept as `tOld`) and its register recomputed from the REAL
+  game end (from the transcript: "gg", "resigns", mate): Italian 898, Scandinavian 535
+  (second game to 1565, `game: second game`), KID 1090, Caro 1804, French 900, Scotch 1052,
+  QGD 1395, Alapin 1209.6. The old ends were the bank's last tracked board.
+- Open: ideas past tracking loss still sit on the last tracked board or `boardMissing` —
+  re-board them from the recovered games (/tmp/bank-boards) when that agent lands.
+
 ## In flight
 habits3, plans3 (to 95%), blind Alapin tagger, composer2 (re-fit + held-out per
 register). Bank engine reads: 4 shards (`bank-reads.py i/4`).

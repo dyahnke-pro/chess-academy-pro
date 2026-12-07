@@ -3,7 +3,7 @@
  "tagger": "blind-second",
  "ideas": [
   {
-   "t": 1219,
+   "t": 1200.1,
    "fen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
    "noteId": "vc-KNwKz9Ssi8c-4",
    "san": "d5",
@@ -12,25 +12,29 @@
    "about": "general",
    "register": "live",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "tOld": 1219,
+   "tSource": "ledger"
   },
   {
-   "t": 1219,
+   "t": 1209.4,
    "fen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
    "noteId": "vc-KNwKz9Ssi8c-4",
    "san": "d5",
    "idea": "Answering the Alapin with ...d5 shows good opening knowledge at club level",
    "kind": "evaluation",
    "about": "board",
-   "register": "review",
+   "register": "live",
    "computedBy": [
     "openingTheoryFacts",
     "habitMoments"
    ],
-   "ourLineSaid": true
+   "ourLineSaid": true,
+   "tOld": 1219,
+   "tSource": "ledger"
   },
   {
-   "t": 1225.5,
+   "t": 1219.4,
    "fen": "rnb1kb1r/pp2pppp/5n2/2pq4/3P4/2P2N2/PP3PPP/RNBQKB1R b KQkq - 2 5",
    "noteId": "vc-KNwKz9Ssi8c-10",
    "san": "Nf3",
@@ -41,10 +45,12 @@
    "computedBy": [
     "habitMoments"
    ],
-   "ourLineSaid": true
+   "ourLineSaid": true,
+   "tOld": 1225.5,
+   "tSource": "ledger"
   },
   {
-   "t": 1232.5,
+   "t": 1231.6,
    "fen": "rnb1kb1r/pp3ppp/4pn2/2pq4/3P4/2P2N2/PP3PPP/RNBQKB1R w KQkq - 0 6",
    "noteId": "vc-KNwKz9Ssi8c-12",
    "san": "e6",
@@ -56,10 +62,12 @@
     "openingTheoryFacts",
     "habitMoments"
    ],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "tOld": 1232.5,
+   "tSource": "ledger"
   },
   {
-   "t": 1235,
+   "t": 1231.6,
    "fen": "rnb1kb1r/pp3ppp/4pn2/2pq4/3P4/N1P2N2/PP3PPP/R1BQKB1R b KQkq - 1 6",
    "noteId": "vc-KNwKz9Ssi8c-14",
    "san": "Na3",
@@ -68,10 +76,12 @@
    "about": "board",
    "register": "review",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "tOld": 1235,
+   "tSource": "ledger"
   },
   {
-   "t": 1251.5,
+   "t": 1240.0,
    "fen": "rnb1kb1r/1p3ppp/p3pn2/2pq4/3P4/N1P2N2/PP3PPP/R1BQKB1R w KQkq - 0 7",
    "noteId": "vc-KNwKz9Ssi8c-17",
    "san": "a6",
@@ -83,10 +93,12 @@
     "openingTheoryFacts",
     "tryLines"
    ],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "tOld": 1251.5,
+   "tSource": "ledger"
   },
   {
-   "t": 1257,
+   "t": 1250.9,
    "fen": "rnb1kb1r/1p3ppp/p3pn2/2pq4/2NP4/2P2N2/PP3PPP/R1BQKB1R b KQkq - 1 7",
    "noteId": "vc-KNwKz9Ssi8c-21",
    "san": "Nc4",
@@ -98,10 +110,12 @@
     "moveAspects",
     "computeMoveFundamentals"
    ],
-   "ourLineSaid": true
+   "ourLineSaid": true,
+   "tOld": 1257,
+   "tSource": "ledger"
   },
   {
-   "t": 1272,
+   "t": 1262.1,
    "fen": "r1b1kb1r/1p1n1ppp/p3pn2/2pq4/2NP4/2P2N2/PP3PPP/R1BQKB1R w KQkq - 2 8",
    "noteId": "vc-KNwKz9Ssi8c-25",
    "san": "Nbd7",
@@ -113,10 +127,12 @@
     "moveStops",
     "moveJob"
    ],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "tOld": 1272,
+   "tSource": "ledger"
   },
   {
-   "t": 1272,
+   "t": 1274.2,
    "fen": "r1b1kb1r/1p1n1ppp/p3pn2/2pq4/2NP4/2P2N2/PP3PPP/R1BQKB1R w KQkq - 2 8",
    "noteId": "vc-KNwKz9Ssi8c-25",
    "san": "Nbd7",
@@ -125,10 +141,12 @@
    "about": "board",
    "register": "review",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "tOld": 1272,
+   "tSource": "ledger"
   },
   {
-   "t": 1272,
+   "t": 1274.2,
    "fen": "r1b1kb1r/1p1n1ppp/p3pn2/2pq4/2NP4/2P2N2/PP3PPP/R1BQKB1R w KQkq - 2 8",
    "noteId": "vc-KNwKz9Ssi8c-25",
    "san": "Nbd7",
@@ -137,10 +155,12 @@
    "about": "board",
    "register": "review",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "tOld": 1272,
+   "tSource": "ledger"
   },
   {
-   "t": 1300,
+   "t": 1284.2,
    "fen": "r1b1kb1r/1p1n1ppp/p3pn2/2pq4/2NP4/2P2N2/PP3PPP/R1BQKB1R w KQkq - 2 8",
    "noteId": null,
    "san": null,
@@ -149,10 +169,12 @@
    "about": "general",
    "register": "review",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "tOld": 1300,
+   "tSource": "ledger"
   },
   {
-   "t": 1320,
+   "t": 1300.6,
    "fen": "r1b1kb1r/1p1n1ppp/p3pn2/2pq4/2NP4/2P2N2/PP3PPP/R1BQKB1R w KQkq - 2 8",
    "noteId": null,
    "san": null,
@@ -161,10 +183,12 @@
    "about": "general",
    "register": "review",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "tOld": 1320,
+   "tSource": "ledger"
   },
   {
-   "t": 1344,
+   "t": 1325.7,
    "fen": "r1b1kb1r/1p1n1ppp/p3pn2/2pq4/2NP4/2P2N2/PP2BPPP/R1BQK2R b KQkq - 3 8",
    "noteId": "vc-KNwKz9Ssi8c-29",
    "san": "Be2",
@@ -173,10 +197,12 @@
    "about": "board",
    "register": "review",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "tOld": 1344,
+   "tSource": "ledger"
   },
   {
-   "t": 1348.5,
+   "t": 1340.8,
    "fen": "r1b1kb1r/1p1n1ppp/p3pn2/2pq4/2NP4/2P2N2/PP3PPP/R1BQKB1R w KQkq - 2 8",
    "noteId": "vc-KNwKz9Ssi8c-25",
    "san": "a4",
@@ -185,10 +211,12 @@
    "about": "try",
    "register": "review",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "tOld": 1348.5,
+   "tSource": "ledger"
   },
   {
-   "t": 1354.5,
+   "t": 1340.8,
    "fen": "r1b1kb1r/1p1n1ppp/p3pn2/2pq4/2NP4/2P2N2/PP2BPPP/R1BQK2R b KQkq - 3 8",
    "noteId": "vc-KNwKz9Ssi8c-29",
    "san": "Be2",
@@ -200,10 +228,12 @@
     "depthClauses",
     "evalWords"
    ],
-   "ourLineSaid": true
+   "ourLineSaid": true,
+   "tOld": 1354.5,
+   "tSource": "ledger"
   },
   {
-   "t": 1359.5,
+   "t": 1354.1,
    "fen": "r1b1kb1r/1p1n1ppp/p3pn2/3q4/2Np4/2P2N2/PP2BPPP/R1BQK2R w KQkq - 0 9",
    "noteId": "vc-KNwKz9Ssi8c-32",
    "san": "cxd4",
@@ -214,10 +244,12 @@
    "computedBy": [
     "tryLines"
    ],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "tOld": 1359.5,
+   "tSource": "ledger"
   },
   {
-   "t": 1361,
+   "t": 1354.1,
    "fen": "r1b1kb1r/1p1n1ppp/p3pn2/3q4/2NN4/2P5/PP2BPPP/R1BQK2R b KQkq - 0 9",
    "noteId": "vc-KNwKz9Ssi8c-40",
    "san": "Nxd4",
@@ -229,10 +261,12 @@
     "readTheirMove",
     "evalReading"
    ],
-   "ourLineSaid": true
+   "ourLineSaid": true,
+   "tOld": 1361,
+   "tSource": "ledger"
   },
   {
-   "t": 1364.5,
+   "t": 1364.0,
    "fen": "r1b1kb1r/1p1n1ppp/p3pn2/8/2NN4/2P2B2/PP3PqP/R1BQK2R b KQkq - 1 10",
    "noteId": "vc-KNwKz9Ssi8c-46",
    "san": "Bf3",
@@ -244,10 +278,12 @@
     "queenChased",
     "depthClauses"
    ],
-   "ourLineSaid": true
+   "ourLineSaid": true,
+   "tOld": 1364.5,
+   "tSource": "ledger"
   },
   {
-   "t": 1376,
+   "t": 1364.0,
    "fen": "r1b1kb1r/1p1n1ppp/p3pn2/3q4/2NN4/2P5/PP2BPPP/R1BQK2R b KQkq - 0 9",
    "noteId": "vc-KNwKz9Ssi8c-40",
    "san": "Nxd4",
@@ -259,10 +295,12 @@
     "evalReading"
    ],
    "ourLineSaid": true,
-   "recap": true
+   "recap": true,
+   "tOld": 1376,
+   "tSource": "ledger"
   },
   {
-   "t": 1376,
+   "t": 1376.8,
    "fen": "r1b1kb1r/1p1n1ppp/p3pn2/3q4/2NN4/2P5/PP2BPPP/R1BQK2R b KQkq - 0 9",
    "noteId": "vc-KNwKz9Ssi8c-41",
    "san": "Nxd4",
@@ -276,10 +314,12 @@
     "purposeIdeas",
     "lineTactics"
    ],
-   "ourLineSaid": true
+   "ourLineSaid": true,
+   "tOld": 1376,
+   "tSource": "ledger"
   },
   {
-   "t": 1380.5,
+   "t": 1376.8,
    "fen": "r1b1kb1r/1p1n1ppp/p4n2/3qpN2/2N5/2P5/PP2BPPP/R1BQK2R b KQkq - 1 10",
    "noteId": "vc-KNwKz9Ssi8c-47",
    "san": "Nf5",
@@ -291,10 +331,12 @@
     "tradeRelievesCramp",
     "moveJob"
    ],
-   "ourLineSaid": true
+   "ourLineSaid": true,
+   "tOld": 1380.5,
+   "tSource": "ledger"
   },
   {
-   "t": 1385,
+   "t": 1385.5,
    "fen": "r1b1kb1r/1p1n1ppp/p4n2/4pN2/2N5/2P5/PP3PPP/R1BBK2R b KQkq - 0 11",
    "noteId": "vc-KNwKz9Ssi8c-54",
    "san": "Bxd1",
@@ -306,10 +348,12 @@
     "evalWords",
     "pictureVerdict"
    ],
-   "ourLineSaid": true
+   "ourLineSaid": true,
+   "tOld": 1385,
+   "tSource": "ledger"
   },
   {
-   "t": 1391.5,
+   "t": 1396.7,
    "fen": "r1b1kb1r/1p1n1p1p/p2N1np1/4p3/2N5/2P5/PP3PPP/R1BBK2R b KQkq - 1 12",
    "noteId": "vc-KNwKz9Ssi8c-57",
    "san": "Nfd6+",
@@ -321,10 +365,12 @@
     "evalWords",
     "tryLines"
    ],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "tOld": 1391.5,
+   "tSource": "ledger"
   },
   {
-   "t": 1395,
+   "t": 1396.7,
    "fen": "r1b1kb1r/1p1n1ppp/p3pn2/3q4/2NN4/2P5/PP2BPPP/R1BQK2R b KQkq - 0 9",
    "noteId": "vc-KNwKz9Ssi8c-36",
    "san": "Nxd4",
@@ -334,10 +380,12 @@
    "register": "review",
    "computedBy": [],
    "ourLineSaid": false,
-   "checkerFlag": "engine d20 (lead): after ...Nc5, Nb6! hits a8 and the queen, +2.8; ...Nc5 is a mistake."
+   "checkerFlag": "engine d20 (lead): after ...Nc5, Nb6! hits a8 and the queen, +2.8; ...Nc5 is a mistake.",
+   "tOld": 1395,
+   "tSource": "ledger"
   },
   {
-   "t": 1400,
+   "t": 1407.0,
    "fen": "r1b1kb1r/1p1n1ppp/p3pn2/3q4/2NN4/2P5/PP2BPPP/R1BQK2R b KQkq - 0 9",
    "noteId": "vc-KNwKz9Ssi8c-36",
    "san": "Nxd4",
@@ -346,10 +394,12 @@
    "about": "try",
    "register": "review",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "tOld": 1400,
+   "tSource": "ledger"
   },
   {
-   "t": 1410,
+   "t": 1284.2,
    "fen": "r1b1kb1r/1p1n1p1p/p2N1np1/4p3/2N5/2P5/PP3PPP/R1BBK2R b KQkq - 1 12",
    "noteId": null,
    "san": null,
@@ -358,10 +408,12 @@
    "about": "general",
    "register": "review",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "tOld": 1410,
+   "tSource": "ledger"
   },
   {
-   "t": 1431,
+   "t": 1417.9,
    "fen": "rnb1kb1r/1p3ppp/p3pn2/2pq4/3P4/N1P2N2/PP3PPP/R1BQKB1R w KQkq - 0 7",
    "noteId": null,
    "san": null,
@@ -370,10 +422,12 @@
    "about": "general",
    "register": "review",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "tOld": 1431,
+   "tSource": "ledger"
   },
   {
-   "t": 1433.5,
+   "t": 1428.8,
    "fen": "rnb1kb1r/pp3ppp/4pn2/2pq4/3P4/N1P2N2/PP3PPP/R1BQKB1R b KQkq - 1 6",
    "noteId": "vc-KNwKz9Ssi8c-14",
    "san": "a6",
@@ -384,10 +438,12 @@
    "computedBy": [
     "tryLines"
    ],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "tOld": 1433.5,
+   "tSource": "ledger"
   },
   {
-   "t": 1436.5,
+   "t": 1428.8,
    "fen": "rnb1kb1r/pp3ppp/4pn2/3q4/3p4/N1P2N2/PP3PPP/R1BQKB1R w KQkq - 0 7",
    "noteId": "vc-KNwKz9Ssi8c-18",
    "san": "cxd4",
@@ -399,10 +455,12 @@
     "evalWords",
     "tryLines"
    ],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "tOld": 1436.5,
+   "tSource": "ledger"
   },
   {
-   "t": 1445,
+   "t": 1439.6,
    "fen": "rnb1kb1r/pp3ppp/4pn2/3q4/3p4/N1P2N2/PP3PPP/R1BQKB1R w KQkq - 0 7",
    "noteId": null,
    "san": null,
@@ -411,10 +469,12 @@
    "about": "general",
    "register": "review",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "tOld": 1445,
+   "tSource": "ledger"
   },
   {
-   "t": 1460,
+   "t": 1448.2,
    "fen": "rnb1kb1r/pp3ppp/4pn2/1N1q4/3p4/2P2N2/PP3PPP/R1BQKB1R b KQkq - 1 7",
    "noteId": null,
    "san": null,
@@ -423,10 +483,12 @@
    "about": "general",
    "register": "review",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "tOld": 1460,
+   "tSource": "ledger"
   },
   {
-   "t": 1469.5,
+   "t": 1460.0,
    "fen": "rnb1kb1r/pp3ppp/4pn2/1N1q4/3p4/2P2N2/PP3PPP/R1BQKB1R b KQkq - 1 7",
    "noteId": "vc-KNwKz9Ssi8c-22",
    "san": "Nb5",
@@ -437,10 +499,12 @@
    "computedBy": [
     "moveAspects"
    ],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "tOld": 1469.5,
+   "tSource": "ledger"
   },
   {
-   "t": 1475.5,
+   "t": 1472.6,
    "fen": "rnb1k2r/pp3ppp/3bpn2/1N1q4/3p4/2P2N2/PP3PPP/R1BQKB1R w KQkq - 2 8",
    "noteId": "vc-KNwKz9Ssi8c-26",
    "san": "Bd6",
@@ -451,10 +515,12 @@
    "computedBy": [
     "evalWords"
    ],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "tOld": 1475.5,
+   "tSource": "ledger"
   },
   {
-   "t": 1475.5,
+   "t": 1472.6,
    "fen": "rnb1k2r/pp3ppp/3bpn2/1N1q4/3p4/2P2N2/PP3PPP/R1BQKB1R w KQkq - 2 8",
    "noteId": "vc-KNwKz9Ssi8c-26",
    "san": "Bd6",
@@ -465,10 +531,12 @@
    "computedBy": [
     "trickSidestepped"
    ],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "tOld": 1475.5,
+   "tSource": "ledger"
   },
   {
-   "t": 1488.5,
+   "t": 1483.0,
    "fen": "rnb1k2r/pp3ppp/3bpn2/1N1q4/2Bp4/2P2N2/PP3PPP/R1BQK2R b KQkq - 3 8",
    "noteId": "vc-KNwKz9Ssi8c-30",
    "san": "Bc4",
@@ -481,10 +549,12 @@
     "guardRemovalConcept",
     "royalDefenderTarget"
    ],
-   "ourLineSaid": true
+   "ourLineSaid": true,
+   "tOld": 1488.5,
+   "tSource": "ledger"
   },
   {
-   "t": 1488.5,
+   "t": 1483.0,
    "fen": "rnb1k2r/pp3ppp/3bpn2/1N1q4/2Bp4/2P2N2/PP3PPP/R1BQK2R b KQkq - 3 8",
    "noteId": "vc-KNwKz9Ssi8c-30",
    "san": "Bc4",
@@ -497,10 +567,12 @@
     "ownThreat",
     "buildReviewMoveTeachingFact"
    ],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "tOld": 1488.5,
+   "tSource": "ledger"
   },
   {
-   "t": 1494.5,
+   "t": 1493.1,
    "fen": "r1b1kb1r/pp3ppp/n3pn2/1N1q4/3p4/2P2N2/PP3PPP/R1BQKB1R w KQkq - 6 10",
    "noteId": "vc-KNwKz9Ssi8c-27",
    "san": "Na6",
@@ -514,10 +586,12 @@
     "tryLines"
    ],
    "ourLineSaid": false,
-   "checkerFlag": "engine d22: ...Qd8 (+0.48) is as good as ...Na6 (+0.42); both cover c7. Say: ...Na6 or ...Qd8."
+   "checkerFlag": "engine d22: ...Qd8 (+0.48) is as good as ...Na6 (+0.42); both cover c7. Say: ...Na6 or ...Qd8.",
+   "tOld": 1494.5,
+   "tSource": "ledger"
   },
   {
-   "t": 1500,
+   "t": 1493.1,
    "fen": "r1b1kb1r/pp3ppp/n3pn2/1N1q4/3p4/2P2N2/PP3PPP/R1BQKB1R w KQkq - 6 10",
    "noteId": null,
    "san": null,
@@ -526,10 +600,12 @@
    "about": "general",
    "register": "review",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "tOld": 1500,
+   "tSource": "ledger"
   },
   {
-   "t": 1510,
+   "t": 1505.8,
    "fen": "r1b1kb1r/pp3ppp/n3pn2/1N1q4/3p4/2P2N2/PP3PPP/R1BQKB1R w KQkq - 6 10",
    "noteId": null,
    "san": null,
@@ -538,10 +614,12 @@
    "about": "general",
    "register": "review",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "tOld": 1510,
+   "tSource": "ledger"
   },
   {
-   "t": 1527.5,
+   "t": 1514.5,
    "fen": "rnb1kb1r/pp3ppp/4pn2/1N1q4/3p4/2P2N2/PP3PPP/R1BQKB1R b KQkq - 5 9",
    "noteId": "vc-KNwKz9Ssi8c-27",
    "san": "Nb5",
@@ -552,10 +630,12 @@
    "computedBy": [
     "trickSidestepped"
    ],
-   "ourLineSaid": true
+   "ourLineSaid": true,
+   "tOld": 1527.5,
+   "tSource": "ledger"
   },
   {
-   "t": 1543,
+   "t": 1526.0,
    "fen": "r1b1kb1r/pp1q1ppp/2n1pn2/1Np5/3P4/2P2N2/PP3PPP/R1BQKB1R w KQkq - 4 8",
    "noteId": "vc-KNwKz9Ssi8c-24",
    "san": "Qd7",
@@ -571,10 +651,12 @@
     "evalReading",
     "whyNotMove"
    ],
-   "engineTrueNote": "note vc-24 evalWords/evalReading (Qd7 half a pawn worse) and vc-20 whyNotMove (Qd7 runs into Ne5)"
+   "engineTrueNote": "note vc-24 evalWords/evalReading (Qd7 half a pawn worse) and vc-20 whyNotMove (Qd7 runs into Ne5)",
+   "tOld": 1543,
+   "tSource": "ledger"
   },
   {
-   "t": 1541,
+   "t": 1526.0,
    "fen": "r1b1kb1r/pp3ppp/2n1pn2/1Npq4/3P4/2P2N2/PP3PPP/R1BQKB1R b KQkq - 3 7",
    "noteId": "vc-KNwKz9Ssi8c-20",
    "san": "Nb5",
@@ -586,10 +668,12 @@
     "openingTheoryFacts",
     "habitMoments"
    ],
-   "ourLineSaid": true
+   "ourLineSaid": true,
+   "tOld": 1541,
+   "tSource": "ledger"
   },
   {
-   "t": 1550,
+   "t": 1547.5,
    "fen": "r1b1kb1r/pp3ppp/n3pn2/1N1q4/3p4/2P2N2/PP3PPP/R1BQKB1R w KQkq - 2 8",
    "noteId": "vc-KNwKz9Ssi8c-27",
    "san": "Na6",
@@ -601,10 +685,12 @@
     "tryLines"
    ],
    "ourLineSaid": false,
-   "screenFen": "r1b1kb1r/pp3ppp/2n1pn2/2pq4/3P4/N1P2N2/PP3PPP/R1BQKB1R w KQkq - 2 7"
+   "screenFen": "r1b1kb1r/pp3ppp/2n1pn2/2pq4/3P4/N1P2N2/PP3PPP/R1BQKB1R w KQkq - 2 7",
+   "tOld": 1550,
+   "tSource": "ledger"
   },
   {
-   "t": 1552,
+   "t": 1559.9,
    "fen": "r1b1kb1r/pp3ppp/n3pn2/1N1q4/3p4/2P2N2/PP3PPP/R1BQKB1R w KQkq - 2 8",
    "noteId": "vc-KNwKz9Ssi8c-27",
    "san": "Na6",
@@ -619,10 +705,12 @@
    "engineTrueBy": [
     "tryLines"
    ],
-   "engineTrueNote": "vc-27 tryLines: White stays a little better"
+   "engineTrueNote": "vc-27 tryLines: White stays a little better",
+   "tOld": 1552,
+   "tSource": "ledger"
   },
   {
-   "t": 1555,
+   "t": 1567.6,
    "fen": "r1b1kb1r/pp3ppp/n3pn2/1N1q4/3p4/2P2N2/PP3PPP/R1BQKB1R w KQkq - 2 8",
    "noteId": "vc-KNwKz9Ssi8c-27",
    "san": "Na6",
@@ -632,10 +720,12 @@
    "register": "review",
    "computedBy": [],
    "ourLineSaid": false,
-   "screenFen": "r1b1kb1r/pp3ppp/2n1pn2/2pq4/3P4/N1P2N2/PP3PPP/R1BQKB1R w KQkq - 2 7"
+   "screenFen": "r1b1kb1r/pp3ppp/2n1pn2/2pq4/3P4/N1P2N2/PP3PPP/R1BQKB1R w KQkq - 2 7",
+   "tOld": 1555,
+   "tSource": "ledger"
   },
   {
-   "t": 1558,
+   "t": 1578.3,
    "fen": "r1b1kb1r/pp3ppp/n3pn2/1N1q4/3p4/2P2N2/PP3PPP/R1BQKB1R w KQkq - 2 8",
    "noteId": "vc-KNwKz9Ssi8c-27",
    "san": "Na6",
@@ -645,10 +735,12 @@
    "register": "review",
    "computedBy": [],
    "ourLineSaid": false,
-   "screenFen": "r1b1kb1r/pp3ppp/2n1pn2/2pq4/3P4/N1P2N2/PP3PPP/R1BQKB1R w KQkq - 2 7"
+   "screenFen": "r1b1kb1r/pp3ppp/2n1pn2/2pq4/3P4/N1P2N2/PP3PPP/R1BQKB1R w KQkq - 2 7",
+   "tOld": 1558,
+   "tSource": "ledger"
   },
   {
-   "t": 1562,
+   "t": 1578.3,
    "fen": "r1b1kb1r/pp3ppp/n3pn2/1N1q4/3p4/2P2N2/PP3PPP/R1BQKB1R w KQkq - 2 8",
    "noteId": "vc-KNwKz9Ssi8c-27",
    "san": "Na6",
@@ -658,10 +750,12 @@
    "register": "review",
    "computedBy": [],
    "ourLineSaid": false,
-   "screenFen": "r1b1kb1r/pp3ppp/2n1pn2/2pq4/3P4/N1P2N2/PP3PPP/R1BQKB1R w KQkq - 2 7"
+   "screenFen": "r1b1kb1r/pp3ppp/2n1pn2/2pq4/3P4/N1P2N2/PP3PPP/R1BQKB1R w KQkq - 2 7",
+   "tOld": 1562,
+   "tSource": "ledger"
   },
   {
-   "t": 1570,
+   "t": 1596.5,
    "fen": "rnb1k2r/pp3ppp/3bpn2/1N1q4/2Bp4/2P2N2/PP3PPP/R1BQK2R b KQkq - 3 8",
    "noteId": "vc-KNwKz9Ssi8c-30",
    "san": "Bc4",
@@ -675,10 +769,12 @@
    ],
    "ourLineSaid": false,
    "screenFen": "r1b1kb1r/pp3ppp/2n1pn2/2pq4/3P4/N1P2N2/PP3PPP/R1BQKB1R w KQkq - 2 7",
-   "recap": true
+   "recap": true,
+   "tOld": 1570,
+   "tSource": "ledger"
   },
   {
-   "t": 1575,
+   "t": 1596.5,
    "fen": "rnb1k2r/pp3ppp/3bpn2/1N1q4/2Bp4/2P2N2/PP3PPP/R1BQK2R b KQkq - 3 8",
    "noteId": "vc-KNwKz9Ssi8c-30",
    "san": "Bc4",
@@ -688,10 +784,12 @@
    "register": "review",
    "computedBy": [],
    "ourLineSaid": false,
-   "screenFen": "r1b1kb1r/pp3ppp/2n1pn2/2pq4/3P4/N1P2N2/PP3PPP/R1BQKB1R w KQkq - 2 7"
+   "screenFen": "r1b1kb1r/pp3ppp/2n1pn2/2pq4/3P4/N1P2N2/PP3PPP/R1BQKB1R w KQkq - 2 7",
+   "tOld": 1575,
+   "tSource": "ledger"
   },
   {
-   "t": 1580,
+   "t": 1616.0,
    "fen": null,
    "noteId": null,
    "san": "Be3",
@@ -703,10 +801,12 @@
    "ourLineSaid": false,
    "boardMissing": "Board after ...Bd6 Bc4 Qe4+ (Nf6 line) not in bank",
    "screenFen": "r1b1kb1r/pp3ppp/2n1pn2/2pq4/3P4/N1P2N2/PP3PPP/R1BQKB1R w KQkq - 2 7",
-   "derivedFen": "rnb1k2r/pp3ppp/3bpn2/1N6/2Bpq3/2P2N2/PP3PPP/R1BQK2R w KQkq - 4 9"
+   "derivedFen": "rnb1k2r/pp3ppp/3bpn2/1N6/2Bpq3/2P2N2/PP3PPP/R1BQK2R w KQkq - 4 9",
+   "tOld": 1580,
+   "tSource": "ledger"
   },
   {
-   "t": 1585,
+   "t": 1626.6,
    "fen": "rnb1k2r/pp3ppp/3bpn2/1N1q4/3p4/2P2N2/PP3PPP/R1BQKB1R w KQkq - 2 8",
    "noteId": "vc-KNwKz9Ssi8c-26",
    "san": "Qxd4",
@@ -719,10 +819,12 @@
     "tryLines"
    ],
    "ourLineSaid": false,
-   "screenFen": "r1b1kb1r/pp3ppp/2n1pn2/2pq4/3P4/N1P2N2/PP3PPP/R1BQKB1R w KQkq - 2 7"
+   "screenFen": "r1b1kb1r/pp3ppp/2n1pn2/2pq4/3P4/N1P2N2/PP3PPP/R1BQKB1R w KQkq - 2 7",
+   "tOld": 1585,
+   "tSource": "ledger"
   },
   {
-   "t": 1590,
+   "t": 1626.6,
    "fen": null,
    "noteId": null,
    "san": "Nf3",
@@ -734,10 +836,12 @@
    "ourLineSaid": false,
    "boardMissing": "Board after ...Bd6 Qxd4 Qxd4 Nfxd4 Be5 not in bank",
    "screenFen": "r1b1kb1r/pp3ppp/2n1pn2/2pq4/3P4/N1P2N2/PP3PPP/R1BQKB1R w KQkq - 2 7",
-   "derivedFen": "rnb1k2r/pp3ppp/4pn2/1N2b3/3N4/2P5/PP3PPP/R1B1KB1R w KQkq - 1 10"
+   "derivedFen": "rnb1k2r/pp3ppp/4pn2/1N2b3/3N4/2P5/PP3PPP/R1B1KB1R w KQkq - 1 10",
+   "tOld": 1590,
+   "tSource": "ledger"
   },
   {
-   "t": 1595,
+   "t": 1645.0,
    "fen": null,
    "noteId": null,
    "san": "f4",
@@ -749,10 +853,12 @@
    "ourLineSaid": false,
    "boardMissing": "Board after ...Bd6 Qxd4 Qxd4 Nfxd4 Be5 not in bank",
    "screenFen": "r1b1kb1r/pp3ppp/2n1pn2/2pq4/3P4/N1P2N2/PP3PPP/R1BQKB1R w KQkq - 2 7",
-   "derivedFen": "rnb1k2r/pp3ppp/4pn2/1N2b3/3N4/2P5/PP3PPP/R1B1KB1R w KQkq - 1 10"
+   "derivedFen": "rnb1k2r/pp3ppp/4pn2/1N2b3/3N4/2P5/PP3PPP/R1B1KB1R w KQkq - 1 10",
+   "tOld": 1595,
+   "tSource": "ledger"
   },
   {
-   "t": 1600,
+   "t": 1654.7,
    "fen": "r1b1kb1r/pp3ppp/2n1pn2/2pq4/3P4/N1P2N2/PP3PPP/R1BQKB1R w KQkq - 2 7",
    "noteId": null,
    "san": null,
@@ -761,10 +867,12 @@
    "about": "general",
    "register": "review",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "tOld": 1600,
+   "tSource": "ledger"
   },
   {
-   "t": 1605,
+   "t": 1663.3,
    "fen": null,
    "noteId": null,
    "san": "f4",
@@ -776,10 +884,12 @@
    "ourLineSaid": false,
    "boardMissing": "Line after ...Be5 f4 not in bank",
    "screenFen": "r1b1kb1r/pp3ppp/2n1pn2/2pq4/3P4/N1P2N2/PP3PPP/R1BQKB1R w KQkq - 2 7",
-   "derivedFen": "rnb1k2r/pp3ppp/4pn2/1N6/3b1P2/2P5/PP4PP/R1B1KB1R w KQkq - 0 11"
+   "derivedFen": "rnb1k2r/pp3ppp/4pn2/1N6/3b1P2/2P5/PP4PP/R1B1KB1R w KQkq - 0 11",
+   "tOld": 1605,
+   "tSource": "ledger"
   },
   {
-   "t": 1610,
+   "t": 1673.3,
    "fen": null,
    "noteId": null,
    "san": "Nf3",
@@ -791,10 +901,12 @@
    "ourLineSaid": false,
    "boardMissing": "Board after ...Bd6 Qxd4 Qxd4 Nfxd4 Be5 not in bank",
    "screenFen": "r1b1kb1r/pp3ppp/2n1pn2/2pq4/3P4/N1P2N2/PP3PPP/R1BQKB1R w KQkq - 2 7",
-   "derivedFen": "rnb1k2r/pp3ppp/4pn2/1N2b3/3N4/2P5/PP3PPP/R1B1KB1R w KQkq - 1 10"
+   "derivedFen": "rnb1k2r/pp3ppp/4pn2/1N2b3/3N4/2P5/PP3PPP/R1B1KB1R w KQkq - 1 10",
+   "tOld": 1610,
+   "tSource": "ledger"
   },
   {
-   "t": 1615,
+   "t": 1683.8,
    "fen": null,
    "noteId": null,
    "san": "Nf3",
@@ -806,10 +918,12 @@
    "ourLineSaid": false,
    "boardMissing": "Board after Nf3 a6 not in bank",
    "screenFen": "r1b1kb1r/pp3ppp/2n1pn2/2pq4/3P4/N1P2N2/PP3PPP/R1BQKB1R w KQkq - 2 7",
-   "derivedFen": "rnb1k2r/1p3ppp/p3pn2/1N2b3/8/2P2N2/PP3PPP/R1B1KB1R w KQkq - 0 11"
+   "derivedFen": "rnb1k2r/1p3ppp/p3pn2/1N2b3/8/2P2N2/PP3PPP/R1B1KB1R w KQkq - 0 11",
+   "tOld": 1615,
+   "tSource": "ledger"
   },
   {
-   "t": 1708,
+   "t": 1694.2,
    "fen": "rnb1k2r/pp3ppp/3bpn2/1N1q4/2Bp4/2P2N2/PP3PPP/R1BQK2R b KQkq - 3 8",
    "noteId": "vc-KNwKz9Ssi8c-30",
    "san": "Bc4",
@@ -819,10 +933,12 @@
    "register": "review",
    "computedBy": [],
    "ourLineSaid": false,
-   "screenFen": "rnb1kbnr/pp2pppp/8/2pq4/3P4/2P5/PP3PPP/RNBQKBNR b KQkq - 0 4"
+   "screenFen": "rnb1kbnr/pp2pppp/8/2pq4/3P4/2P5/PP3PPP/RNBQKBNR b KQkq - 0 4",
+   "tOld": 1708,
+   "tSource": "ledger"
   },
   {
-   "t": 1709,
+   "t": 1694.2,
    "fen": "rnb1kbnr/pp2pppp/8/2pq4/3P4/2P5/PP3PPP/RNBQKBNR b KQkq - 0 4",
    "noteId": "vc-KNwKz9Ssi8c-7",
    "san": "d4",
@@ -831,10 +947,12 @@
    "about": "board",
    "register": "review",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "tOld": 1709,
+   "tSource": "ledger"
   },
   {
-   "t": 1711,
+   "t": 1703.7,
    "fen": "rnb1kbnr/pp2pp1p/6p1/2pq4/3P4/2P5/PP3PPP/RNBQKBNR w KQkq - 0 5",
    "noteId": "vc-KNwKz9Ssi8c-9",
    "san": "g6",
@@ -847,10 +965,12 @@
     "habitMoments",
     "tryLines"
    ],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "tOld": 1711,
+   "tSource": "ledger"
   },
   {
-   "t": 1718,
+   "t": 1716.0,
    "fen": "rnb1k1nr/pp2ppbp/6p1/2pq4/3P4/N1P2N2/PP3PPP/R1BQKB1R b KQkq - 3 6",
    "noteId": "vc-KNwKz9Ssi8c-15",
    "san": "Na3",
@@ -862,10 +982,12 @@
     "tryLines",
     "evalWords"
    ],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "tOld": 1718,
+   "tSource": "ledger"
   },
   {
-   "t": 1723.5,
+   "t": 1716.0,
    "fen": "rnb1k1nr/pp2ppbp/6p1/3q4/2Bp4/N1P2N2/PP3PPP/R1BQK2R b KQkq - 1 7",
    "noteId": "vc-KNwKz9Ssi8c-23",
    "san": "Bc4",
@@ -876,10 +998,12 @@
    "computedBy": [
     "depthClauses"
    ],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "tOld": 1723.5,
+   "tSource": "ledger"
   },
   {
-   "t": 1738,
+   "t": 1616.0,
    "fen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8",
    "noteId": "vc-KNwKz9Ssi8c-31",
    "san": "Be3",
@@ -892,10 +1016,12 @@
     "tryLines"
    ],
    "ourLineSaid": false,
-   "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P1BN2/PP3PPP/R2QK2R b KQkq - 3 8"
+   "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P1BN2/PP3PPP/R2QK2R b KQkq - 3 8",
+   "tOld": 1738,
+   "tSource": "ledger"
   },
   {
-   "t": 1748,
+   "t": 1745.6,
    "fen": "rnb1k1nr/pp2ppbp/6p1/8/2B1q3/N1P1pN2/PP3PPP/R2QK2R w KQkq - 0 9",
    "noteId": null,
    "san": null,
@@ -904,10 +1030,12 @@
    "about": "general",
    "register": "review",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "tOld": 1748,
+   "tSource": "ledger"
   },
   {
-   "t": 1754.5,
+   "t": 1745.6,
    "fen": "rnb1k1nr/pp2ppbp/6p1/8/2B1q3/N1P1pN2/PP3PPP/R2QK2R w KQkq - 0 9",
    "noteId": "vc-KNwKz9Ssi8c-38",
    "san": "Bb5+",
@@ -920,10 +1048,12 @@
     "emptyCheckAt"
    ],
    "ourLineSaid": false,
-   "screenFen": "rnb1k1nr/pp2ppbp/6p1/1B6/4q3/N1P1pN2/PP3PPP/R2QK2R b KQkq - 1 9"
+   "screenFen": "rnb1k1nr/pp2ppbp/6p1/1B6/4q3/N1P1pN2/PP3PPP/R2QK2R b KQkq - 1 9",
+   "tOld": 1754.5,
+   "tSource": "ledger"
   },
   {
-   "t": 1756.5,
+   "t": 1754.8,
    "fen": "rnb2knr/pp2ppbp/6p1/1B6/4q3/N1P1pN2/PP3PPP/R2QK2R w KQ - 2 10",
    "noteId": "vc-KNwKz9Ssi8c-42",
    "san": "Kf8",
@@ -938,10 +1068,12 @@
     "evalWords"
    ],
    "ourLineSaid": false,
-   "screenFen": "rnbQ1knr/pp2ppbp/6p1/1B6/4q3/N1P1pN2/PP3PPP/R3K2R b KQ - 3 10"
+   "screenFen": "rnbQ1knr/pp2ppbp/6p1/1B6/4q3/N1P1pN2/PP3PPP/R3K2R b KQ - 3 10",
+   "tOld": 1756.5,
+   "tSource": "ledger"
   },
   {
-   "t": 1759.5,
+   "t": 1754.8,
    "fen": "r1b1k1nr/pp2ppbp/2n3p1/1B6/4q3/N1P1pN2/PP3PPP/R2QK2R w KQkq - 2 10",
    "noteId": "vc-KNwKz9Ssi8c-43",
    "san": "Nc6",
@@ -952,10 +1084,12 @@
    "computedBy": [
     "tryLines"
    ],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "tOld": 1759.5,
+   "tSource": "ledger"
   },
   {
-   "t": 1762.5,
+   "t": 1763.8,
    "fen": "rnb1k1nr/pp2ppbp/6p1/8/2B1q3/N1P1pN2/PP3PPP/R2QK2R w KQkq - 4 11",
    "noteId": "vc-KNwKz9Ssi8c-35",
    "san": "dxe3",
@@ -969,10 +1103,12 @@
     "whyNotMove",
     "lineTactics"
    ],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "tOld": 1762.5,
+   "tSource": "ledger"
   },
   {
-   "t": 1764,
+   "t": 1763.8,
    "fen": "rnb1k1nr/pp2pBbp/6p1/8/4q3/N1P1pN2/PP3PPP/R2QK2R b KQkq - 0 11",
    "noteId": "vc-KNwKz9Ssi8c-39",
    "san": "Bxf7+",
@@ -981,10 +1117,12 @@
    "about": "board",
    "register": "review",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "tOld": 1764,
+   "tSource": "ledger"
   },
   {
-   "t": 1767.5,
+   "t": 1763.8,
    "fen": "rnb3nr/pp2pkbp/6p1/8/4q3/N1P1pN2/PP3PPP/R2QK2R w KQ - 0 10",
    "noteId": "vc-KNwKz9Ssi8c-51",
    "san": "Ng5+",
@@ -999,10 +1137,12 @@
     "buildDeliberation"
    ],
    "ourLineSaid": true,
-   "screenFen": "rnb3nr/pp2pkbp/6p1/6N1/4q3/N1P1p3/PP3PPP/R2QK2R b KQ - 1 12"
+   "screenFen": "rnb3nr/pp2pkbp/6p1/6N1/4q3/N1P1p3/PP3PPP/R2QK2R b KQ - 1 12",
+   "tOld": 1767.5,
+   "tSource": "ledger"
   },
   {
-   "t": 1771,
+   "t": 1763.8,
    "fen": "rnb2knr/pp2pBbp/6p1/8/4q3/N1P1pN2/PP3PPP/R2QK2R w KQ - 1 12",
    "noteId": "vc-KNwKz9Ssi8c-44",
    "san": "Kf8",
@@ -1015,10 +1155,12 @@
     "tryLines",
     "lineTactics"
    ],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "tOld": 1771,
+   "tSource": "ledger"
   },
   {
-   "t": 1773,
+   "t": 1763.8,
    "fen": "rnbQ1knr/pp2pBbp/6p1/8/4q3/N1P1pN2/PP3PPP/R3K2R b KQ - 2 12",
    "noteId": "vc-KNwKz9Ssi8c-50",
    "san": "Qd8+",
@@ -1030,10 +1172,12 @@
     "deepCombination",
     "tryLines"
    ],
-   "ourLineSaid": true
+   "ourLineSaid": true,
+   "tOld": 1773,
+   "tSource": "ledger"
   },
   {
-   "t": 1776.5,
+   "t": 1774.9,
    "fen": "rnbQ2nr/pp2pkbp/6p1/8/4q3/N1P1pN2/PP3PPP/R3K2R w KQ - 0 13",
    "noteId": "vc-KNwKz9Ssi8c-53",
    "san": "Kxf7",
@@ -1045,10 +1189,12 @@
     "lineTactics",
     "readTheirMove"
    ],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "tOld": 1776.5,
+   "tSource": "ledger"
   },
   {
-   "t": 1783.5,
+   "t": 1736.1,
    "fen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P1BN2/PP3PPP/R2QK2R b KQkq - 3 8",
    "noteId": "vc-KNwKz9Ssi8c-31",
    "san": "Be3",
@@ -1060,10 +1206,12 @@
     "tryLines",
     "whyNotMove"
    ],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "tOld": 1783.5,
+   "tSource": "ledger"
   },
   {
-   "t": 1789.5,
+   "t": 1786.2,
    "fen": "rnb1k2r/pp2ppbp/6pn/8/2Bpq3/N1P1BN2/PP3PPP/R2QK2R w KQkq - 4 9",
    "noteId": "vc-KNwKz9Ssi8c-34",
    "san": "Nh6",
@@ -1075,10 +1223,12 @@
     "moveJob",
     "whyNotMove"
    ],
-   "ourLineSaid": true
+   "ourLineSaid": true,
+   "tOld": 1789.5,
+   "tSource": "ledger"
   },
   {
-   "t": 1793,
+   "t": 1786.2,
    "fen": "rnb1k2r/pp2ppbp/6pn/8/2BPq3/N3BN2/PP3PPP/R2QK2R b KQkq - 0 9",
    "noteId": "vc-KNwKz9Ssi8c-37",
    "san": "cxd4",
@@ -1092,10 +1242,12 @@
    "engineTrueBy": [
     "evalWords"
    ],
-   "engineTrueNote": "vc-37 evalWords: it is level"
+   "engineTrueNote": "vc-37 evalWords: it is level",
+   "tOld": 1793,
+   "tSource": "ledger"
   },
   {
-   "t": 1803,
+   "t": 1795.1,
    "fen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8",
    "noteId": null,
    "san": null,
@@ -1105,10 +1257,12 @@
    "register": "review",
    "computedBy": [],
    "ourLineSaid": false,
-   "recap": true
+   "recap": true,
+   "tOld": 1803,
+   "tSource": "ledger"
   },
   {
-   "t": 1805,
+   "t": 1804.6,
    "fen": null,
    "noteId": null,
    "san": null,
@@ -1120,10 +1274,12 @@
    "ourLineSaid": false,
    "boardMissing": "His game board after Be3 (Nf6 line) not in bank",
    "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8",
-   "derivedFen": "rnb1k2r/pp3ppp/3bpn2/1N6/2Bpq3/2P1BN2/PP3PPP/R2QK2R b KQkq - 5 9"
+   "derivedFen": "rnb1k2r/pp3ppp/3bpn2/1N6/2Bpq3/2P1BN2/PP3PPP/R2QK2R b KQkq - 5 9",
+   "tOld": 1805,
+   "tSource": "ledger"
   },
   {
-   "t": 1808,
+   "t": 1814.0,
    "fen": "rnb1k2r/pp3ppp/3bpn2/1N1q4/3p4/2P2N2/PP3PPP/R1BQKB1R w KQkq - 2 8",
    "noteId": "vc-KNwKz9Ssi8c-26",
    "san": "Bd6",
@@ -1136,10 +1292,12 @@
    ],
    "ourLineSaid": false,
    "recap": true,
-   "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8"
+   "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8",
+   "tOld": 1808,
+   "tSource": "ledger"
   },
   {
-   "t": 1812,
+   "t": 1824.6,
    "fen": null,
    "noteId": null,
    "san": null,
@@ -1150,10 +1308,12 @@
    "computedBy": [],
    "ourLineSaid": false,
    "boardMissing": "His game position after move ~10 not in bank",
-   "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8"
+   "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8",
+   "tOld": 1812,
+   "tSource": "ledger"
   },
   {
-   "t": 1818,
+   "t": 1836.3,
    "fen": null,
    "noteId": null,
    "san": null,
@@ -1164,10 +1324,12 @@
    "computedBy": [],
    "ourLineSaid": false,
    "boardMissing": "His game position after move ~10 not in bank",
-   "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8"
+   "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8",
+   "tOld": 1818,
+   "tSource": "ledger"
   },
   {
-   "t": 1825,
+   "t": 1845.1,
    "fen": null,
    "noteId": null,
    "san": null,
@@ -1178,10 +1340,12 @@
    "computedBy": [],
    "ourLineSaid": false,
    "boardMissing": "His game position after move ~10 not in bank",
-   "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8"
+   "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8",
+   "tOld": 1825,
+   "tSource": "ledger"
   },
   {
-   "t": 1830,
+   "t": 1853.8,
    "fen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8",
    "noteId": null,
    "san": null,
@@ -1190,10 +1354,12 @@
    "about": "general",
    "register": "review",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "tOld": 1830,
+   "tSource": "ledger"
   },
   {
-   "t": 1840,
+   "t": 1863.7,
    "fen": null,
    "noteId": null,
    "san": null,
@@ -1204,10 +1370,12 @@
    "computedBy": [],
    "ourLineSaid": false,
    "boardMissing": "His game position after move ~10 not in bank",
-   "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8"
+   "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8",
+   "tOld": 1840,
+   "tSource": "ledger"
   },
   {
-   "t": 1845,
+   "t": 1871.7,
    "fen": null,
    "noteId": null,
    "san": null,
@@ -1218,10 +1386,12 @@
    "computedBy": [],
    "ourLineSaid": false,
    "boardMissing": "His game position after move ~10 not in bank",
-   "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8"
+   "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8",
+   "tOld": 1845,
+   "tSource": "ledger"
   },
   {
-   "t": 1850,
+   "t": 1879.6,
    "fen": null,
    "noteId": null,
    "san": null,
@@ -1232,10 +1402,12 @@
    "computedBy": [],
    "ourLineSaid": false,
    "boardMissing": "His game position after move ~10 not in bank",
-   "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8"
+   "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8",
+   "tOld": 1850,
+   "tSource": "ledger"
   },
   {
-   "t": 1852,
+   "t": 1879.6,
    "fen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8",
    "noteId": null,
    "san": null,
@@ -1244,10 +1416,12 @@
    "about": "general",
    "register": "review",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "tOld": 1852,
+   "tSource": "ledger"
   },
   {
-   "t": 1858,
+   "t": 1890.5,
    "fen": null,
    "noteId": null,
    "san": null,
@@ -1258,10 +1432,12 @@
    "computedBy": [],
    "ourLineSaid": false,
    "boardMissing": "His game position after move ~10 not in bank",
-   "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8"
+   "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8",
+   "tOld": 1858,
+   "tSource": "ledger"
   },
   {
-   "t": 1865,
+   "t": 1902.1,
    "fen": null,
    "noteId": null,
    "san": null,
@@ -1272,10 +1448,12 @@
    "computedBy": [],
    "ourLineSaid": false,
    "boardMissing": "His game position after move ~10 not in bank",
-   "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8"
+   "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8",
+   "tOld": 1865,
+   "tSource": "ledger"
   },
   {
-   "t": 1872,
+   "t": 1912.4,
    "fen": null,
    "noteId": null,
    "san": null,
@@ -1286,10 +1464,12 @@
    "computedBy": [],
    "ourLineSaid": false,
    "boardMissing": "His game position after move ~10 not in bank",
-   "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8"
+   "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8",
+   "tOld": 1872,
+   "tSource": "ledger"
   },
   {
-   "t": 1878,
+   "t": 1926.6,
    "fen": null,
    "noteId": null,
    "san": null,
@@ -1300,10 +1480,12 @@
    "computedBy": [],
    "ourLineSaid": false,
    "boardMissing": "His game position after move ~10 not in bank",
-   "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8"
+   "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8",
+   "tOld": 1878,
+   "tSource": "ledger"
   },
   {
-   "t": 1885,
+   "t": 1926.6,
    "fen": null,
    "noteId": null,
    "san": null,
@@ -1314,10 +1496,12 @@
    "computedBy": [],
    "ourLineSaid": false,
    "boardMissing": "His game position after move ~10 not in bank",
-   "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8"
+   "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8",
+   "tOld": 1885,
+   "tSource": "ledger"
   },
   {
-   "t": 1890,
+   "t": 1948.2,
    "fen": null,
    "noteId": null,
    "san": null,
@@ -1328,10 +1512,12 @@
    "computedBy": [],
    "ourLineSaid": false,
    "boardMissing": "His game position after move ~10 not in bank",
-   "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8"
+   "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8",
+   "tOld": 1890,
+   "tSource": "ledger"
   },
   {
-   "t": 1898,
+   "t": 1960.1,
    "fen": null,
    "noteId": null,
    "san": null,
@@ -1342,10 +1528,12 @@
    "computedBy": [],
    "ourLineSaid": false,
    "boardMissing": "His game position after move ~10 not in bank",
-   "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8"
+   "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8",
+   "tOld": 1898,
+   "tSource": "ledger"
   },
   {
-   "t": 1905,
+   "t": 1971.7,
    "fen": null,
    "noteId": null,
    "san": null,
@@ -1356,10 +1544,12 @@
    "computedBy": [],
    "ourLineSaid": false,
    "boardMissing": "His game position after move ~10 not in bank",
-   "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8"
+   "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8",
+   "tOld": 1905,
+   "tSource": "ledger"
   },
   {
-   "t": 1908,
+   "t": 1983.5,
    "fen": null,
    "noteId": null,
    "san": null,
@@ -1370,10 +1560,12 @@
    "computedBy": [],
    "ourLineSaid": false,
    "boardMissing": "His game position after move ~10 not in bank",
-   "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8"
+   "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8",
+   "tOld": 1908,
+   "tSource": "ledger"
   },
   {
-   "t": 1912,
+   "t": 1993.1,
    "fen": null,
    "noteId": null,
    "san": null,
@@ -1384,10 +1576,12 @@
    "computedBy": [],
    "ourLineSaid": false,
    "boardMissing": "His game position after move ~10 not in bank",
-   "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8"
+   "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8",
+   "tOld": 1912,
+   "tSource": "ledger"
   },
   {
-   "t": 1916,
+   "t": 2001.8,
    "fen": null,
    "noteId": null,
    "san": null,
@@ -1398,10 +1592,12 @@
    "computedBy": [],
    "ourLineSaid": false,
    "boardMissing": "His game position after move ~10 not in bank",
-   "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8"
+   "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8",
+   "tOld": 1916,
+   "tSource": "ledger"
   },
   {
-   "t": 1920,
+   "t": 2001.8,
    "fen": null,
    "noteId": null,
    "san": null,
@@ -1412,10 +1608,12 @@
    "computedBy": [],
    "ourLineSaid": false,
    "boardMissing": "His game position after move ~10 not in bank",
-   "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8"
+   "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8",
+   "tOld": 1920,
+   "tSource": "ledger"
   },
   {
-   "t": 1925,
+   "t": 2021.1,
    "fen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8",
    "noteId": null,
    "san": null,
@@ -1424,10 +1622,12 @@
    "about": "general",
    "register": "review",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "tOld": 1925,
+   "tSource": "ledger"
   },
   {
-   "t": 1930,
+   "t": 2031.7,
    "fen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8",
    "noteId": null,
    "san": null,
@@ -1436,10 +1636,12 @@
    "about": "general",
    "register": "review",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "tOld": 1930,
+   "tSource": "ledger"
   },
   {
-   "t": 1935,
+   "t": 2040.2,
    "fen": null,
    "noteId": null,
    "san": null,
@@ -1450,10 +1652,12 @@
    "computedBy": [],
    "ourLineSaid": false,
    "boardMissing": "His game position after move ~10 not in bank",
-   "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8"
+   "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8",
+   "tOld": 1935,
+   "tSource": "ledger"
   },
   {
-   "t": 1945,
+   "t": 2048.9,
    "fen": null,
    "noteId": null,
    "san": null,
@@ -1464,10 +1668,12 @@
    "computedBy": [],
    "ourLineSaid": false,
    "boardMissing": "His game position after move ~10 not in bank",
-   "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8"
+   "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8",
+   "tOld": 1945,
+   "tSource": "ledger"
   },
   {
-   "t": 1950,
+   "t": 2048.9,
    "fen": null,
    "noteId": null,
    "san": null,
@@ -1478,10 +1684,12 @@
    "computedBy": [],
    "ourLineSaid": false,
    "boardMissing": "His game position after move ~10 not in bank",
-   "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8"
+   "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8",
+   "tOld": 1950,
+   "tSource": "ledger"
   },
   {
-   "t": 1955,
+   "t": 2058.8,
    "fen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8",
    "noteId": null,
    "san": null,
@@ -1490,10 +1698,12 @@
    "about": "general",
    "register": "review",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "tOld": 1955,
+   "tSource": "ledger"
   },
   {
-   "t": 1960,
+   "t": 2068.0,
    "fen": null,
    "noteId": null,
    "san": null,
@@ -1504,10 +1714,12 @@
    "computedBy": [],
    "ourLineSaid": false,
    "boardMissing": "His game position after move ~10 not in bank",
-   "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8"
+   "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8",
+   "tOld": 1960,
+   "tSource": "ledger"
   },
   {
-   "t": 1965,
+   "t": 2076.7,
    "fen": null,
    "noteId": null,
    "san": null,
@@ -1518,10 +1730,12 @@
    "computedBy": [],
    "ourLineSaid": false,
    "boardMissing": "His game position after move ~10 not in bank",
-   "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8"
+   "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8",
+   "tOld": 1965,
+   "tSource": "ledger"
   },
   {
-   "t": 1970,
+   "t": 2076.7,
    "fen": null,
    "noteId": null,
    "san": null,
@@ -1532,10 +1746,12 @@
    "computedBy": [],
    "ourLineSaid": false,
    "boardMissing": "His game position after move ~10 not in bank",
-   "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8"
+   "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8",
+   "tOld": 1970,
+   "tSource": "ledger"
   },
   {
-   "t": 2100.5,
+   "t": 2087.9,
    "fen": null,
    "noteId": null,
    "san": null,
@@ -1546,10 +1762,12 @@
    "computedBy": [],
    "ourLineSaid": false,
    "boardMissing": "His game position after move ~10 not in bank",
-   "screenFen": "rnb1kbnr/pp2pppp/8/2pq4/3P4/2P5/PP3PPP/RNBQKBNR b KQkq - 0 4"
+   "screenFen": "rnb1kbnr/pp2pppp/8/2pq4/3P4/2P5/PP3PPP/RNBQKBNR b KQkq - 0 4",
+   "tOld": 2100.5,
+   "tSource": "ledger"
   },
   {
-   "t": 2100.5,
+   "t": 2087.9,
    "fen": "rnb1kbnr/pp2pppp/8/2pq4/3P4/2P5/PP3PPP/RNBQKBNR b KQkq - 0 4",
    "noteId": "vc-KNwKz9Ssi8c-7",
    "san": "d4",
@@ -1559,10 +1777,12 @@
    "register": "review",
    "computedBy": [],
    "ourLineSaid": false,
-   "computedElsewhere": "openingEquivalence names the Alapin at vc-3 and vc-6 (said)"
+   "computedElsewhere": "openingEquivalence names the Alapin at vc-3 and vc-6 (said)",
+   "tOld": 2100.5,
+   "tSource": "ledger"
   },
   {
-   "t": 2102,
+   "t": 2131.3,
    "fen": "rnb1kbnr/pp2pppp/8/2pq4/3P4/2P5/PP3PPP/RNBQKBNR b KQkq - 0 4",
    "noteId": null,
    "san": null,
@@ -1571,10 +1791,12 @@
    "about": "general",
    "register": "review",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "tOld": 2102,
+   "tSource": "ledger"
   },
   {
-   "t": 2104,
+   "t": 2141.5,
    "fen": "rnb1kbnr/pp2pppp/8/2pq4/3P4/2P5/PP3PPP/RNBQKBNR b KQkq - 0 4",
    "noteId": null,
    "san": null,
@@ -1583,10 +1805,12 @@
    "about": "general",
    "register": "review",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "tOld": 2104,
+   "tSource": "ledger"
   },
   {
-   "t": 1272,
+   "t": 1262.1,
    "fen": "r1b1kb1r/1p1n1ppp/p3pn2/2pq4/2NP4/2P2N2/PP3PPP/R1BQKB1R w KQkq - 2 8",
    "noteId": "vc-KNwKz9Ssi8c-25",
    "san": "Nbd7",
@@ -1598,10 +1822,12 @@
    "ourLineSaid": false,
    "source": "first-tagger",
    "checkerFlag": null,
-   "register": "review"
+   "register": "review",
+   "tOld": 1272,
+   "tSource": "ledger"
   },
   {
-   "t": 1385,
+   "t": 1385.5,
    "fen": "r1b1kb1r/1p1n1ppp/p4n2/4pN2/2N5/2P5/PP3PPP/R1BBK2R b KQkq - 0 11",
    "noteId": "vc-KNwKz9Ssi8c-54",
    "san": null,
@@ -1614,10 +1840,12 @@
    "source": "first-tagger",
    "checkerFlag": null,
    "register": "review",
-   "recap": false
+   "recap": false,
+   "tOld": 1385,
+   "tSource": "ledger"
   },
   {
-   "t": 1543,
+   "t": 1539.1,
    "fen": "r1b1kb1r/pp1q1ppp/2n1pn2/1Np5/3P4/2P2N2/PP3PPP/R1BQKB1R w KQkq - 4 8",
    "noteId": "vc-KNwKz9Ssi8c-24",
    "san": null,
@@ -1630,10 +1858,12 @@
    "source": "first-tagger",
    "checkerFlag": null,
    "register": "review",
-   "recap": false
+   "recap": false,
+   "tOld": 1543,
+   "tSource": "ledger"
   },
   {
-   "t": 1549.5,
+   "t": 1578.3,
    "fen": "r1b1kb1r/pp3ppp/n3pn2/1N1q4/3p4/2P2N2/PP3PPP/R1BQKB1R w KQkq - 2 8",
    "noteId": "vc-KNwKz9Ssi8c-27",
    "san": null,
@@ -1646,10 +1876,12 @@
    "source": "first-tagger",
    "checkerFlag": null,
    "register": "review",
-   "screenFen": "r1b1kb1r/pp3ppp/2n1pn2/2pq4/3P4/N1P2N2/PP3PPP/R1BQKB1R w KQkq - 2 7"
+   "screenFen": "r1b1kb1r/pp3ppp/2n1pn2/2pq4/3P4/N1P2N2/PP3PPP/R1BQKB1R w KQkq - 2 7",
+   "tOld": 1549.5,
+   "tSource": "ledger"
   },
   {
-   "t": 1723.5,
+   "t": 1726.6,
    "fen": "rnb1k1nr/pp2ppbp/6p1/3q4/2Bp4/N1P2N2/PP3PPP/R1BQK2R b KQkq - 1 7",
    "noteId": "vc-KNwKz9Ssi8c-23",
    "san": "Bc4",
@@ -1661,10 +1893,12 @@
    "ourLineSaid": false,
    "source": "first-tagger",
    "checkerFlag": null,
-   "register": "review"
+   "register": "review",
+   "tOld": 1723.5,
+   "tSource": "ledger"
   },
   {
-   "t": 2100.5,
+   "t": 2141.5,
    "fen": null,
    "noteId": null,
    "san": null,
@@ -1677,10 +1911,12 @@
    "source": "first-tagger",
    "checkerFlag": null,
    "register": "review",
-   "boardMissing": "game board after the bank ends; game PGN not found on his chess.com speedrun accounts"
+   "boardMissing": "game board after the bank ends; game PGN not found on his chess.com speedrun accounts",
+   "tOld": 2100.5,
+   "tSource": "ledger"
   },
   {
-   "t": 8.4,
+   "t": 10.3,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -1703,10 +1939,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 8.4,
+   "tSource": "ledger"
   },
   {
-   "t": 20.0,
+   "t": 23.6,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -1729,10 +1967,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 20.0,
+   "tSource": "ledger"
   },
   {
-   "t": 23.2,
+   "t": 33.2,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -1755,10 +1995,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 23.2,
+   "tSource": "ledger"
   },
   {
-   "t": 28.4,
+   "t": 33.2,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -1781,10 +2023,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 28.4,
+   "tSource": "ledger"
   },
   {
-   "t": 34.2,
+   "t": 45.2,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -1807,10 +2051,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 34.2,
+   "tSource": "ledger"
   },
   {
-   "t": 58.8,
+   "t": 63.7,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -1832,10 +2078,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 58.8,
+   "tSource": "ledger"
   },
   {
-   "t": 73.3,
+   "t": 71.0,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -1861,10 +2109,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 73.3,
+   "tSource": "ledger"
   },
   {
-   "t": 86.2,
+   "t": 89.6,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -1890,10 +2140,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 86.2,
+   "tSource": "ledger"
   },
   {
-   "t": 97.5,
+   "t": 100.6,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -1919,10 +2171,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 97.5,
+   "tSource": "ledger"
   },
   {
-   "t": 118.2,
+   "t": 119.5,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -1948,10 +2202,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 118.2,
+   "tSource": "ledger"
   },
   {
-   "t": 129.5,
+   "t": 139.1,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -1978,10 +2234,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 129.5,
+   "tSource": "ledger"
   },
   {
-   "t": 138.2,
+   "t": 139.1,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2009,10 +2267,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 138.2,
+   "tSource": "ledger"
   },
   {
-   "t": 143.4,
+   "t": 149.0,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2040,10 +2300,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 143.4,
+   "tSource": "ledger"
   },
   {
-   "t": 155.0,
+   "t": 161.2,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2072,10 +2334,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 155.0,
+   "tSource": "ledger"
   },
   {
-   "t": 161.1,
+   "t": 172.6,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2104,10 +2368,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 161.1,
+   "tSource": "ledger"
   },
   {
-   "t": 182.4,
+   "t": 181.2,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2136,10 +2402,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 182.4,
+   "tSource": "ledger"
   },
   {
-   "t": 195.0,
+   "t": 202.9,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2168,10 +2436,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 195.0,
+   "tSource": "ledger"
   },
   {
-   "t": 222.2,
+   "t": 220.3,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2201,10 +2471,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 222.2,
+   "tSource": "ledger"
   },
   {
-   "t": 255.4,
+   "t": 255.2,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2234,10 +2506,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 255.4,
+   "tSource": "ledger"
   },
   {
-   "t": 257.7,
+   "t": 268.5,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2267,10 +2541,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 257.7,
+   "tSource": "ledger"
   },
   {
-   "t": 265.8,
+   "t": 280.7,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2300,10 +2576,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 265.8,
+   "tSource": "ledger"
   },
   {
-   "t": 281.3,
+   "t": 289.9,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2334,10 +2612,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 281.3,
+   "tSource": "ledger"
   },
   {
-   "t": 293.9,
+   "t": 299.1,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2368,10 +2648,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 293.9,
+   "tSource": "ledger"
   },
   {
-   "t": 301.9,
+   "t": 321.1,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2403,10 +2685,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 301.9,
+   "tSource": "ledger"
   },
   {
-   "t": 314.2,
+   "t": 330.8,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2436,10 +2720,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 314.2,
+   "tSource": "ledger"
   },
   {
-   "t": 334.2,
+   "t": 340.3,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2471,10 +2757,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 334.2,
+   "tSource": "ledger"
   },
   {
-   "t": 341.0,
+   "t": 359.9,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2506,10 +2794,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 341.0,
+   "tSource": "ledger"
   },
   {
-   "t": 363.0,
+   "t": 370.9,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2543,10 +2833,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 363.0,
+   "tSource": "ledger"
   },
   {
-   "t": 373.3,
+   "t": 387.0,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2578,10 +2870,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 373.3,
+   "tSource": "ledger"
   },
   {
-   "t": 384.6,
+   "t": 395.5,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2614,10 +2908,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 384.6,
+   "tSource": "ledger"
   },
   {
-   "t": 399.8,
+   "t": 417.7,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2651,10 +2947,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 399.8,
+   "tSource": "ledger"
   },
   {
-   "t": 429.8,
+   "t": 427.4,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2687,10 +2985,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 429.8,
+   "tSource": "ledger"
   },
   {
-   "t": 444.0,
+   "t": 452.5,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2705,10 +3005,12 @@
    "recap": false,
    "checkerFlag": null,
    "boardMissing": "general / no single board",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 444.0,
+   "tSource": "ledger"
   },
   {
-   "t": 463.1,
+   "t": 471.5,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2742,10 +3044,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 463.1,
+   "tSource": "ledger"
   },
   {
-   "t": 477.9,
+   "t": 479.2,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2780,10 +3084,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 477.9,
+   "tSource": "ledger"
   },
   {
-   "t": 506.0,
+   "t": 497.3,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2817,7 +3123,9 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 506.0,
+   "tSource": "ledger"
   },
   {
    "t": 518.3,
@@ -2855,10 +3163,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 518.3,
+   "tSource": "ledger"
   },
   {
-   "t": 524.4,
+   "t": 526.9,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2893,10 +3203,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 524.4,
+   "tSource": "ledger"
   },
   {
-   "t": 538.3,
+   "t": 538.1,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2931,10 +3243,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 538.3,
+   "tSource": "ledger"
   },
   {
-   "t": 549.6,
+   "t": 554.3,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -2969,10 +3283,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 549.6,
+   "tSource": "ledger"
   },
   {
-   "t": 561.2,
+   "t": 564.7,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -3007,10 +3323,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 561.2,
+   "tSource": "ledger"
   },
   {
-   "t": 578.7,
+   "t": 585.5,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -3046,10 +3364,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 578.7,
+   "tSource": "ledger"
   },
   {
-   "t": 601.9,
+   "t": 605.6,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -3085,10 +3405,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 601.9,
+   "tSource": "ledger"
   },
   {
-   "t": 615.5,
+   "t": 624.7,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -3124,10 +3446,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 615.5,
+   "tSource": "ledger"
   },
   {
-   "t": 626.5,
+   "t": 634.7,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -3142,10 +3466,12 @@
    "recap": false,
    "checkerFlag": null,
    "boardMissing": "general / no single board",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 626.5,
+   "tSource": "ledger"
   },
   {
-   "t": 635.8,
+   "t": 642.0,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -3182,10 +3508,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 635.8,
+   "tSource": "ledger"
   },
   {
-   "t": 648.7,
+   "t": 655.1,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -3222,10 +3550,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 648.7,
+   "tSource": "ledger"
   },
   {
-   "t": 669.7,
+   "t": 675.0,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -3263,10 +3593,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 669.7,
+   "tSource": "ledger"
   },
   {
-   "t": 685.9,
+   "t": 693.5,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -3305,10 +3637,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 685.9,
+   "tSource": "ledger"
   },
   {
-   "t": 701.4,
+   "t": 709.5,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -3347,10 +3681,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 701.4,
+   "tSource": "ledger"
   },
   {
-   "t": 704.9,
+   "t": 709.5,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -3390,10 +3726,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 704.9,
+   "tSource": "ledger"
   },
   {
-   "t": 721.4,
+   "t": 727.9,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -3434,10 +3772,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 721.4,
+   "tSource": "ledger"
   },
   {
-   "t": 763.4,
+   "t": 764.6,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -3479,10 +3819,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 763.4,
+   "tSource": "ledger"
   },
   {
-   "t": 776.9,
+   "t": 774.9,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -3523,10 +3865,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 776.9,
+   "tSource": "ledger"
   },
   {
-   "t": 793.4,
+   "t": 792.1,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -3567,10 +3911,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 793.4,
+   "tSource": "ledger"
   },
   {
-   "t": 804.7,
+   "t": 800.6,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -3611,10 +3957,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 804.7,
+   "tSource": "ledger"
   },
   {
-   "t": 815.4,
+   "t": 816.2,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -3656,10 +4004,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 815.4,
+   "tSource": "ledger"
   },
   {
-   "t": 826.7,
+   "t": 825.2,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -3703,10 +4053,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 826.7,
+   "tSource": "ledger"
   },
   {
-   "t": 839.9,
+   "t": 833.2,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -3749,10 +4101,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 839.9,
+   "tSource": "ledger"
   },
   {
-   "t": 846.0,
+   "t": 844.1,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -3797,10 +4151,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 846.0,
+   "tSource": "ledger"
   },
   {
-   "t": 885.8,
+   "t": 880.1,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -3845,10 +4201,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 885.8,
+   "tSource": "ledger"
   },
   {
-   "t": 897.7,
+   "t": 889.4,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -3893,10 +4251,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 897.7,
+   "tSource": "ledger"
   },
   {
-   "t": 899.6,
+   "t": 889.4,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -3911,10 +4271,12 @@
    "recap": false,
    "checkerFlag": null,
    "boardMissing": "general / no single board",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 899.6,
+   "tSource": "ledger"
   },
   {
-   "t": 919.0,
+   "t": 907.3,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -3960,10 +4322,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 919.0,
+   "tSource": "ledger"
   },
   {
-   "t": 923.5,
+   "t": 898.4,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -4009,10 +4373,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 923.5,
+   "tSource": "ledger"
   },
   {
-   "t": 964.5,
+   "t": 934.9,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -4061,10 +4427,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 964.5,
+   "tSource": "ledger"
   },
   {
-   "t": 975.8,
+   "t": 964.7,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -4102,10 +4470,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 975.8,
+   "tSource": "ledger"
   },
   {
-   "t": 983.3,
+   "t": 976.3,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -4149,10 +4519,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 983.3,
+   "tSource": "ledger"
   },
   {
-   "t": 997.2,
+   "t": 983.5,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -4167,10 +4539,12 @@
    "recap": false,
    "checkerFlag": null,
    "boardMissing": "general / no single board",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 997.2,
+   "tSource": "ledger"
   },
   {
-   "t": 1007.5,
+   "t": 994.1,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -4217,10 +4591,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 1007.5,
+   "tSource": "ledger"
   },
   {
-   "t": 1016.9,
+   "t": 1005.1,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -4235,10 +4611,12 @@
    "recap": false,
    "checkerFlag": null,
    "boardMissing": "general / no single board",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 1016.9,
+   "tSource": "ledger"
   },
   {
-   "t": 1060.1,
+   "t": 1031.8,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -4253,10 +4631,12 @@
    "recap": false,
    "checkerFlag": null,
    "boardMissing": "general / no single board",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 1060.1,
+   "tSource": "ledger"
   },
   {
-   "t": 1074.0,
+   "t": 1056.7,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -4303,10 +4683,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 1074.0,
+   "tSource": "ledger"
   },
   {
-   "t": 1083.1,
+   "t": 1065.3,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -4354,10 +4736,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 1083.1,
+   "tSource": "ledger"
   },
   {
-   "t": 1087.3,
+   "t": 1075.6,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -4405,10 +4789,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 1087.3,
+   "tSource": "ledger"
   },
   {
-   "t": 1123.1,
+   "t": 1093.7,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -4458,10 +4844,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 1123.1,
+   "tSource": "ledger"
   },
   {
-   "t": 1131.2,
+   "t": 1114.4,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -4511,10 +4899,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 1131.2,
+   "tSource": "ledger"
   },
   {
-   "t": 1156.4,
+   "t": 1135.5,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -4565,10 +4955,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 1156.4,
+   "tSource": "ledger"
   },
   {
-   "t": 1168.9,
+   "t": 1151.7,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -4620,10 +5012,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 1168.9,
+   "tSource": "ledger"
   },
   {
-   "t": 1193.8,
+   "t": 1162.1,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -4675,10 +5069,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 1193.8,
+   "tSource": "ledger"
   },
   {
-   "t": 1199.6,
+   "t": 1179.8,
    "tEstimated": true,
    "fen": null,
    "noteId": null,
@@ -4734,10 +5130,12 @@
    ],
    "pathFrom": "start",
    "boardMissing": "game board past tracking loss (recovered chess.com game)",
-   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3"
+   "screenFen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "tOld": 1199.6,
+   "tSource": "ledger"
   },
   {
-   "t": 203.9,
+   "t": 211.3,
    "fen": null,
    "noteId": null,
    "san": null,
@@ -4762,10 +5160,12 @@
     "Nf6",
     "Nf3",
     "e6"
-   ]
+   ],
+   "tOld": 203.9,
+   "tSource": "ledger"
   },
   {
-   "t": 242.1,
+   "t": 248.3,
    "fen": null,
    "noteId": null,
    "san": null,
@@ -4791,10 +5191,12 @@
     "Nf3",
     "e6",
     "Na3"
-   ]
+   ],
+   "tOld": 242.1,
+   "tSource": "ledger"
   },
   {
-   "t": 296.3,
+   "t": 309.2,
    "fen": null,
    "noteId": null,
    "san": null,
@@ -4821,10 +5223,12 @@
     "e6",
     "Na3"
    ],
-   "sameClaimAsGoldReview": "Nc4 eyes b6; Black must find a way to cover that square"
+   "sameClaimAsGoldReview": "Nc4 eyes b6; Black must find a way to cover that square",
+   "tOld": 296.3,
+   "tSource": "ledger"
   },
   {
-   "t": 366.4,
+   "t": 379.0,
    "fen": null,
    "noteId": null,
    "san": null,
@@ -4852,10 +5256,12 @@
     "Na3",
     "cxd4",
     "Nb5"
-   ]
+   ],
+   "tOld": 366.4,
+   "tSource": "ledger"
   },
   {
-   "t": 411.0,
+   "t": 444.0,
    "fen": null,
    "noteId": null,
    "san": null,
@@ -4884,10 +5290,12 @@
     "cxd4",
     "Nb5",
     "Bd6"
-   ]
+   ],
+   "tOld": 411.0,
+   "tSource": "ledger"
   },
   {
-   "t": 557.6,
+   "t": 564.7,
    "fen": null,
    "noteId": null,
    "san": null,
@@ -4919,10 +5327,12 @@
     "Bc4",
     "Qe4+"
    ],
-   "checkerFlag": "Engine: Kf1 is about +1.1 vs Be3 +2.7"
+   "checkerFlag": "Engine: Kf1 is about +1.1 vs Be3 +2.7",
+   "tOld": 557.6,
+   "tSource": "ledger"
   },
   {
-   "t": 565.5,
+   "t": 575.9,
    "fen": null,
    "noteId": null,
    "san": null,
@@ -4954,10 +5364,12 @@
     "Bc4",
     "Qe4+"
    ],
-   "sameClaimAsGoldReview": "After ...Qe4+, the block Be3 is a strong, stylish move"
+   "sameClaimAsGoldReview": "After ...Qe4+, the block Be3 is a strong, stylish move",
+   "tOld": 565.5,
+   "tSource": "ledger"
   },
   {
-   "t": 629.3,
+   "t": 655.1,
    "fen": null,
    "noteId": null,
    "san": null,
@@ -4990,10 +5402,12 @@
     "Qe4+",
     "Be3",
     "Ke7"
-   ]
+   ],
+   "tOld": 629.3,
+   "tSource": "ledger"
   },
   {
-   "t": 712.4,
+   "t": 727.9,
    "fen": null,
    "noteId": null,
    "san": null,
@@ -5030,10 +5444,12 @@
     "Kxd6",
     "Nxd4"
    ],
-   "checkerFlag": "Engine: mate after ...Qxg2 comes fastest with Nb5+; Nf5+ also wins (+8.6)"
+   "checkerFlag": "Engine: mate after ...Qxg2 comes fastest with Nb5+; Nf5+ also wins (+8.6)",
+   "tOld": 712.4,
+   "tSource": "ledger"
   },
   {
-   "t": 836.3,
+   "t": 852.6,
    "fen": null,
    "noteId": null,
    "san": null,
@@ -5073,10 +5489,12 @@
     "O-O",
     "Rd8",
     "Re1"
-   ]
+   ],
+   "tOld": 836.3,
+   "tSource": "ledger"
   },
   {
-   "t": 860.2,
+   "t": 871.4,
    "fen": null,
    "noteId": null,
    "san": null,
@@ -5117,10 +5535,12 @@
     "Rd8",
     "Re1",
     "e5"
-   ]
+   ],
+   "tOld": 860.2,
+   "tSource": "ledger"
   },
   {
-   "t": 927.8,
+   "t": 863.6,
    "fen": null,
    "noteId": null,
    "san": null,
@@ -5162,10 +5582,12 @@
     "Re1",
     "e5",
     "Bg5"
-   ]
+   ],
+   "tOld": 927.8,
+   "tSource": "ledger"
   },
   {
-   "t": 1073.7,
+   "t": 1075.6,
    "fen": null,
    "noteId": null,
    "san": null,
@@ -5209,10 +5631,12 @@
     "Bg5",
     "Qxe1+",
     "Qxe1"
-   ]
+   ],
+   "tOld": 1073.7,
+   "tSource": "ledger"
   },
   {
-   "t": 1083.3,
+   "t": 1075.6,
    "fen": null,
    "noteId": null,
    "san": null,
@@ -5256,10 +5680,12 @@
     "Bg5",
     "Qxe1+",
     "Qxe1"
-   ]
+   ],
+   "tOld": 1083.3,
+   "tSource": "ledger"
   },
   {
-   "t": 1134.2,
+   "t": 1144.0,
    "fen": null,
    "noteId": null,
    "san": null,
@@ -5305,10 +5731,12 @@
     "Qxe1",
     "Nbd7",
     "f4"
-   ]
+   ],
+   "tOld": 1134.2,
+   "tSource": "ledger"
   },
   {
-   "t": 1201.2,
+   "t": 1200.1,
    "fen": null,
    "noteId": null,
    "san": null,
@@ -5354,7 +5782,9 @@
     "Qxe1",
     "Nbd7",
     "f4"
-   ]
+   ],
+   "tOld": 1201.2,
+   "tSource": "ledger"
   },
   {
    "t": 23.6,
@@ -5371,7 +5801,9 @@
    "computedBy": [],
    "ourLineSaid": false,
    "engine": null,
-   "checkerFlag": null
+   "checkerFlag": null,
+   "tOld": 23.6,
+   "tSource": "ledger"
   },
   {
    "t": 181.2,
@@ -5389,7 +5821,9 @@
    "computedBy": [],
    "ourLineSaid": false,
    "engine": null,
-   "checkerFlag": null
+   "checkerFlag": null,
+   "tOld": 181.2,
+   "tSource": "ledger"
   },
   {
    "t": 452.5,
@@ -5406,7 +5840,9 @@
    "computedBy": [],
    "ourLineSaid": false,
    "engine": "d18: Bc4 +1.26 vs Nxd6+ +0.66 (best Qxd4 +1.65); claim holds",
-   "checkerFlag": null
+   "checkerFlag": null,
+   "tOld": 452.5,
+   "tSource": "ledger"
   },
   {
    "t": 739.1,
@@ -5424,7 +5860,9 @@
    "computedBy": [],
    "ourLineSaid": false,
    "engine": null,
-   "checkerFlag": null
+   "checkerFlag": null,
+   "tOld": 739.1,
+   "tSource": "ledger"
   },
   {
    "t": 944.0,
@@ -5441,10 +5879,12 @@
    "computedBy": [],
    "ourLineSaid": false,
    "engine": "d18: Bg5 +6.37, best; White winning, claim holds",
-   "checkerFlag": null
+   "checkerFlag": null,
+   "tOld": 944.0,
+   "tSource": "ledger"
   },
   {
-   "t": 575.9,
+   "t": 585.5,
    "fen": "rnb1k2r/pp3ppp/3bpn2/1N6/2Bpq3/2P2N2/PP3PPP/R1BQK2R w KQkq - 4 9",
    "san": "Be3",
    "idea": "Be2 was the other natural block, but Be3 is the stronger choice",
@@ -5458,7 +5898,9 @@
    "computedBy": [],
    "ourLineSaid": false,
    "engine": "d18: Be3 +2.84, Be2 +2.49, Kf1 +1.08; claim holds",
-   "checkerFlag": null
+   "checkerFlag": null,
+   "tOld": 575.9,
+   "tSource": "ledger"
   }
  ],
  "summary": {
