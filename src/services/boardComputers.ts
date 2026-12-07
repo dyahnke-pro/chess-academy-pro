@@ -209,7 +209,8 @@ import { queenChased, queenChasedLine } from './queenChased';
 import { practicalRead } from './practicalRead';
 import { sideStuck } from './sideStuck';
 import { castleFirst } from './castleFirst';
-import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst } from './teachingSentence';
+import { harmlessCheck } from './harmlessCheck';
+import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck } from './teachingSentence';
 import { blockade, blockadeLine } from './blockade';
 import { tradeOfferAt, tradeOfferLine } from './tradeOffer';
 import { fileTradeAt, fileTradeLine } from './fileTrade';
@@ -4616,6 +4617,21 @@ export const BOARD_COMPUTERS = {
       const top = replies[0];
       const whiteCp = !top || (top.cp === null && top.mate === null) ? null : seatCp({ evaluation: top.cp ?? 0, mate: top.mate }, 'w');
       const out: CoachFact[] = [];
+      // THE HARMLESS CHECK: the move checks, and a knight or bishop blocks it
+      // safely with nothing left loose (his "…Qe4+ is a paper tiger").
+      const hc = harmlessCheck(fenAfter);
+      if (hc) {
+        const mine = hc.defender === student;
+        let checkSan = san;
+        try { checkSan = new Chess(fenBefore).move(san).san; } catch { /* keep */ }
+        // Black's moves read with the ellipsis: the checker's, or the blocks.
+        const blackMark = (x: string): string => `…${x}`;
+        const text = renderHarmlessCheck({ mine, checkSan: hc.defender === 'w' ? blackMark(checkSan) : checkSan,
+          blocks: hc.defender === 'b' ? hc.blocks.map(blackMark) : hc.blocks, developing: hc.defender === 'b' ? hc.developing.map(blackMark) : hc.developing });
+        const key = `harmless-check:${hc.checker}`;
+        out.push(fact({ key, claims: [key], text, proof: NO_PROOF.description, squares: [hc.checker], stakes: null,
+          seat: mine ? 'student' : 'opponent', namesStudentMove: !mine, thread: LOCAL_THREAD, fen: fenAfter }));
+      }
       for (const defender of ['w', 'b'] as const) {
         const atkCp = whiteCp === null ? null : defender === 'b' ? whiteCp : -whiteCp;
         const now = kingSiege(fenAfter, defender);

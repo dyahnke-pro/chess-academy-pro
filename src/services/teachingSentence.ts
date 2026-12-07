@@ -4039,3 +4039,16 @@ export function renderCastleFirst(v: { mine: boolean; castle: string; checks: re
     ], stemKeyOf(`${v.castle}|${checks}`))
     : `They can castle ${wing} now, and that takes away ${checks}, ${v.checks.length === 1 ? 'a check' : 'checks'} you could give their king in the middle.`;
 }
+
+/** THE HARMLESS CHECK (`harmlessCheck`). `mine`: the side in check is the
+ *  student's. Moves come marked (Black's with the ellipsis). */
+export function renderHarmlessCheck(v: { mine: boolean; checkSan: string; blocks: readonly string[]; developing: readonly string[] }): string {
+  const blocks = orList(v.blocks);
+  const dev = v.developing.length > 0 ? `, and ${orList(v.developing)} even develops a piece` : '';
+  return v.mine
+    ? rotateStem([
+      `Their ${v.checkSan} looks scary but is a paper tiger: ${blocks} blocks it safely${dev}.`,
+      `No need to fear ${v.checkSan}: a block with ${blocks} answers it and nothing is left loose${dev}.`,
+    ], stemKeyOf(`${v.checkSan}|${blocks}`))
+    : `Your ${v.checkSan} gains little: they block it safely with ${blocks}${dev}.`;
+}
