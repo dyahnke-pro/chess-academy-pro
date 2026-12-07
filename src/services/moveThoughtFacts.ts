@@ -1227,6 +1227,11 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
   // what the move's square does for its piece, what a pawn move leaves, and on
   // the board after it a stranded queen, the luft move, a king left in the
   // middle. Board geometry only, so every surface reads it.
+  // JUDGEMENTS READ OFF THE BOARD (`boardJudgements`, Danya gold): a lag in
+  // development that costs, a side turning passive, a healthy structure, a
+  // safe king, a decisive threat, pressure on a wing — each on the move that
+  // makes it news, off the engine's reads around the move where there are any.
+  push(readBoardAll('boardJudgements', { words, student: mine === (sideOf(i.fenBefore) === 'w') ? 'w' : 'b', history: i.history, after: i.reads?.after ?? [], passAfter: i.reads?.passAfter ?? [] }), 'teachingMove');
   push(readBoardAll('squareReads', { words, line: i.line, student: mine === (sideOf(i.fenBefore) === 'w') ? 'w' : 'b' }), 'teachingMove');
   // THE REPLY TREE (his "if Black plays Qe7, you play d4, cementing the
   // knight"), through the one registry: the replies likely at this level and

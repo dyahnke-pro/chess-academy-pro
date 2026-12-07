@@ -3356,3 +3356,60 @@ export function renderPurposeIdea(x: PurposeIdea, subject: string, mine: boolean
       return `After ${x.reply}, ${own} ${P(x.pinned.piece)} on ${x.pinned.square} is pinned to ${own} king on ${x.king}. ${x.kingMove} first takes the king off that ${x.line}.`;
   }
 }
+
+// ───────────── BOARD JUDGEMENTS (`boardJudgements`): development and time,
+// passivity, a healthy structure, a safe king, a threat the engine proves
+// decisive, pressure on a wing. Each computer read is data; these write it.
+const pieceAt = (squares: readonly string[], types: readonly string[]): string => andList(squares.map((s, i) => `${SQ_PIECE[types[i]] ?? 'piece'} on ${s}`));
+const pawnsWord = (n: number): string => `${countWord(n)} pawn${n === 1 ? '' : 's'}`;
+
+/** A side behind in development with its king in the middle: the move that
+ *  puts a heavy piece on that king's file, or the king walk that gives up
+ *  castling. `mine`: the lagging side is the student's. */
+export function renderDevelopmentLag(d: { mine: boolean; kind: 'costing' | 'no-time'; king: string; home: readonly string[]; homeTypes: readonly string[]; heavy: { square: string; piece: string; file: string; open: 'open' | 'half-open' } | null; edgePawns: number }, key: string): string {
+  const lag = sqOwner(d.mine); const Lag = sqOwnerCap(d.mine); const ahead = sqOwner(!d.mine);
+  const at = pieceAt(d.home, d.homeTypes);
+  const edge = `the engine has ${d.mine ? 'them' : 'you'} over ${pawnsWord(d.edgePawns)} ahead`;
+  if (d.kind === 'costing' && d.heavy) {
+    return rotateStem([
+      `${Lag} king is still on ${d.king} and ${lag} ${at} have not moved, while ${ahead} ${SQ_PIECE[d.heavy.piece]} on ${d.heavy.square} is already on the ${d.heavy.open} ${d.heavy.file}-file. Falling behind in development is costing ${d.mine ? 'you' : 'them'}: ${edge}.`,
+      `${Lag} slow development is costing ${d.mine ? 'you' : 'them'}. ${ahead === 'your' ? 'Your' : 'Their'} ${SQ_PIECE[d.heavy.piece]} on ${d.heavy.square} already stands on the ${d.heavy.open} ${d.heavy.file}-file, at ${lag} king on ${d.king}, with ${lag} ${at} still at home, and ${edge}.`,
+    ], stemKeyOf(key));
+  }
+  return `${Lag} king has given up castling on ${d.king}, with ${lag} ${at} still at home. With the engine ${d.mine ? 'giving them' : 'giving you'} over ${pawnsWord(d.edgePawns)}, ${d.mine ? 'you have' : 'they have'} no time to finish developing.`;
+}
+
+/** The side well ahead checks while one wing's pieces have not moved yet. */
+export function renderWingAtHome(d: { mine: boolean; wing: string; home: readonly string[]; homeTypes: readonly string[]; edgePawns: number }): string {
+  const who = d.mine ? 'You are' : 'They are';
+  return `${who} over ${pawnsWord(d.edgePawns)} ahead, but ${sqOwner(d.mine)} ${pieceAt(d.home, d.homeTypes)} have not moved: the ${d.wing} is still undeveloped, so there is work left to win it.`;
+}
+
+/** Minor pieces stepping back to the back ranks, move after move. */
+export function renderPassiveTurn(d: { mine: boolean; retreats: readonly string[]; back: readonly string[]; backTypes: readonly string[] }): string {
+  return `${sqOwnerCap(d.mine)} pieces keep stepping back: ${andList([...d.retreats])}. Now ${sqOwner(d.mine)} ${pieceAt(d.back, d.backTypes)} stand on the back two ranks, so ${sqOwner(d.mine)} position is getting more passive.`;
+}
+
+/** A capture of the pawn that offered tension, with no weak pawn left behind. */
+export function renderSoundStructure(d: { mine: boolean; pawn: string; captured: string }, subject: string): string {
+  return `${subject} takes the pawn on ${d.captured} that hit ${sqOwner(d.mine)} pawn on ${d.pawn}. ${sqOwnerCap(d.mine)} pawns stay healthy, with nothing isolated, doubled or backward, so opening the position leaves no weak pawn of ${d.mine ? 'yours' : 'theirs'} to aim at.`;
+}
+
+/** The king is safe after the move kicks the piece at its door. */
+export function renderKingSafe(d: { mine: boolean; king: string; door: string; doorPiece: string; near: readonly string[] }): string {
+  const own = sqOwner(d.mine); const foe = sqOwner(!d.mine);
+  const reach = d.near.length > 0 ? `only ${foe} ${SQ_PIECE[d.doorPiece]} on ${d.door} reaches a square next to it, and it is being kicked` : `${foe} ${SQ_PIECE[d.doorPiece]} on ${d.door} is kicked and no longer reaches it`;
+  return `${sqOwnerCap(d.mine)} king on ${d.king} is safe: ${reach}. No rook or queen of ${d.mine ? 'theirs' : 'yours'} looks down a file at it, and the engine's best line has no check for ${d.mine ? 'them' : 'you'}. ${d.mine ? 'They' : 'You'} can't use ${own} king as a target.`;
+}
+
+/** The capture the move threatens, and what the engine says it leads to. */
+export function renderDecisiveThreat(d: { mine: boolean; threat: string; target: string; captured: string; mateIn: number | null; edgePawns: number }, subject: string): string {
+  const what = `winning the ${SQ_PIECE[d.captured]} on ${d.target}`;
+  const result = d.mateIn !== null ? `ends in mate in ${countWord(d.mateIn)}` : `leaves ${d.mine ? 'you' : 'them'} over ${pawnsWord(d.edgePawns)} up`;
+  return `${subject} threatens ${d.threat}, and ${what} is not just material: the engine's line after it ${result}.`;
+}
+
+/** Several units hit the other side's pawns on one wing. */
+export function renderWingPressure(d: { mine: boolean; wing: string; attackers: readonly string[]; attackerTypes: readonly string[]; targets: readonly string[] }): string {
+  return `${sqOwnerCap(!d.mine)} ${d.wing} is under fire: ${sqOwner(d.mine)} ${pieceAt(d.attackers, d.attackerTypes)} hit ${sqOwner(!d.mine)} pawns on ${andList([...d.targets])}.`;
+}
