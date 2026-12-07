@@ -65,6 +65,12 @@ export type PlanIdea =
   | { kind: 'base-choice'; side: Color; base: string; hold: string; develop: string; capture: string; costCp: number; played: boolean }
   | { kind: 'material-open'; side: Color; move: string; ahead: number; file: string }
   | { kind: 'line-regain'; side: Color; after: string; regain: string; pawns: number }
+  | { kind: 'route'; side: Color; piece: string; moves: string[]; first: boolean }
+  | { kind: 'minority-attack'; side: Color; pawns: string[]; target: string; rook: string | null }
+  | { kind: 'king-in'; side: Color; moves: string[] }
+  | { kind: 'rook-behind'; side: Color; move: string; pawn: string; push: string }
+  | { kind: 'open-file-king'; side: Color; file: string; rook: string; king: string; half: boolean }
+  | { kind: 'grab-or-develop'; side: Color; grab: string; develop: string; frees: string | null; costCp: number; played: string }
   | { kind: 'greek-gift-setup'; side: Color; bishop: string; knight: string; king: string }
   | { kind: 'outpost-trade'; side: Color; move: string; bishop: string; hole: string; knight: string }
   | { kind: 'if-kicked'; side: Color; their: string; piece: string; from: string; to: string; king: string }
@@ -77,6 +83,9 @@ export interface PlanIdeasInput {
   prior: { fenBefore: string; san: string } | null;
   /** The engine's lines on `fen`, White's seat (moves UCI). Empty: none. */
   lines: readonly EngineLine[];
+  /** The engine's lines on the board before `prior` (White's seat), where the
+   *  surface has them: what the mover could have played instead. */
+  priorLines?: readonly EngineLine[];
 }
 
 function load(fen: string): Chess | null { try { return new Chess(fen); } catch { return null; } }
@@ -810,6 +819,163 @@ function lineRegain(fen: string, lines: readonly EngineLine[]): PlanIdea | null 
   return null;
 }
 
+// ── route ──────────────────────────────────────────────────────────────────
+/** A good line of the mover (within GOOD_CP) in which one piece of a side
+ *  makes two of that side's moves in a row, quietly: the route it takes. */
+function route(fen: string, lines: readonly EngineLine[], side: Color): PlanIdea | null {
+  const c = load(fen);
+  if (!c) return null;
+  const mover = c.turn();
+  const ls = sortedLines(lines, mover);
+  if (ls.length === 0) return null;
+  const top = lineScore(ls[0], mover);
+  const start = mover === side ? 0 : 1;
+  for (const l of ls.filter((x) => top - lineScore(x, mover) <= GOOD_CP)) {
+    const { moves } = playLine(fen, l.moves, 8);
+    for (let i = start; i + 2 < moves.length; i += 2) {
+      const a = moves[i]; const b = moves[i + 2];
+      // A knight's manoeuvre: two quiet jumps, ending out of its own two back
+      // ranks on a square where it reaches more than where it started.
+      if (a.captured || b.captured || a.piece !== 'n' || b.from !== a.to || b.to === a.from) continue;
+      const rel = side === 'w' ? rankOf(b.to) : 9 - rankOf(b.to);
+      if (rel < 3) continue;
+      const reach = (x: string): number => [[1, 2], [2, 1], [-1, 2], [-2, 1], [1, -2], [2, -1], [-1, -2], [-2, -1]].filter(([df, dr]) => !!sq(fileOf(x) + df, rankOf(x) + dr)).length;
+      if (reach(b.to) <= reach(a.from)) continue;
+      return { kind: 'route', side, piece: a.piece, moves: [a.san, b.san], first: l === ls[0] && i === start };
+    }
+  }
+  return null;
+}
+
+// ── minority-attack ────────────────────────────────────────────────────────
+/** The Carlsbad shape: on the queenside your a- and b-pawns face three of
+ *  theirs (a, b, c), their c-pawn on its sixth/third rank behind a d-pawn, and
+ *  your c-file has no pawn: b4 and b5 at their c-pawn, a rook to the b-file. */
+function minorityAttack(c: Chess, fen: string, side: Color): PlanIdea | null {
+  const them = other(side);
+  const mine = pawns(c, side).filter((p) => 'abc'.includes(p[0]));
+  const theirs = pawns(c, them).filter((p) => 'abc'.includes(p[0]));
+  if (mine.length !== 2 || theirs.length !== 3) return null;
+  if (!mine.some((p) => p[0] === 'a') || !mine.some((p) => p[0] === 'b')) return null;
+  const c6 = them === 'b' ? 'c6' : 'c3'; const d5 = them === 'b' ? 'd5' : 'd4'; const d4 = side === 'w' ? 'd4' : 'd5';
+  const cp = c.get(c6 as Square); const dp = c.get(d5 as Square); const my = c.get(d4 as Square);
+  if (cp?.type !== 'p' || cp.color !== them || dp?.type !== 'p' || dp.color !== them || my?.type !== 'p' || my.color !== side) return null;
+  const b5 = side === 'w' ? 'b5' : 'b4';
+  const bPawn = mine.find((p) => p[0] === 'b') as string;
+  for (let r = rankOf(bPawn) + dirOf(side); r !== rankOf(b5) + dirOf(side); r += dirOf(side)) if (c.get(sq(1, r) as Square)?.type === 'p') return null;
+  const steps = side === 'w' ? ['b4', 'b5'] : ['b5', 'b4'];
+  const rookMove = movesOf(fen, side).find((m) => m.piece === 'r' && m.to[0] === 'b' && rankOf(m.to) === (side === 'w' ? 1 : 8));
+  return { kind: 'minority-attack', side, pawns: steps.filter((s2) => s2 !== bPawn), target: c6, rook: rookMove?.san ?? null };
+}
+
+// ── king-in ────────────────────────────────────────────────────────────────
+/** An ending (no queens, at most two pieces a side besides pawns): the side's
+ *  king walks toward the centre in the mover's best line. */
+function kingIn(fen: string, lines: readonly EngineLine[], side: Color): PlanIdea | null {
+  const c = load(fen);
+  if (!c || c.findPiece({ type: 'q', color: 'w' }).length + c.findPiece({ type: 'q', color: 'b' }).length > 0) return null;
+  const pieces = (col: Color): number => c.board().flat().filter((p) => p && p.color === col && p.type !== 'p' && p.type !== 'k').length;
+  if (pieces('w') > 3 || pieces('b') > 3) return null;
+  const best = sortedLines(lines, c.turn())[0];
+  if (!best) return null;
+  const start = c.turn() === side ? 0 : 1;
+  const { moves } = playLine(fen, best.moves, 6);
+  const dist = (s2: string): number => Math.max(Math.abs(fileOf(s2) - 3.5), Math.abs(rankOf(s2) - 4.5));
+  const out: string[] = [];
+  for (let i = start; i < moves.length; i += 2) {
+    const m = moves[i];
+    if (m.piece === 'k' && dist(m.to) < dist(m.from)) out.push(m.san);
+  }
+  return out.length ? { kind: 'king-in', side, moves: out } : null;
+}
+
+// ── rook-behind ────────────────────────────────────────────────────────────
+/** A good line's rook move to the file of a pawn of its own side, behind it,
+ *  where that pawn has a push that hits an enemy pawn: the rook backs the break. */
+function rookBehind(fen: string, lines: readonly EngineLine[], side: Color): PlanIdea | null {
+  const c = load(fen);
+  if (!c) return null;
+  const mover = c.turn();
+  const ls = sortedLines(lines, mover);
+  if (ls.length === 0) return null;
+  const top = lineScore(ls[0], mover);
+  const start = mover === side ? 0 : 1;
+  for (const l of ls.filter((x) => top - lineScore(x, mover) <= GOOD_CP)) {
+    const { moves, boards } = playLine(fen, l.moves, 4);
+    for (let i = start; i < moves.length; i += 2) {
+      const m = moves[i];
+      if (m.piece !== 'r' || m.captured) continue;
+      const b = load(boards[i + 1]);
+      if (!b) continue;
+      const pawn = pawns(b, side).filter((p) => p[0] === m.to[0] && (rankOf(p) - rankOf(m.to)) * dirOf(side) > 0)
+        .sort((x, y) => (rankOf(x) - rankOf(y)) * dirOf(side))[0];
+      if (!pawn) continue;
+      let clear = true;
+      for (let r = rankOf(m.to) + dirOf(side); r !== rankOf(pawn); r += dirOf(side)) if (b.get(sq(fileOf(pawn), r) as Square)) clear = false;
+      const next = sq(fileOf(pawn), rankOf(pawn) + dirOf(side));
+      if (!clear || !next || b.get(next)) continue;
+      const hits = pawnHits(next, side).some((h) => { const q = b.get(h); return !!q && q.type === 'p' && q.color !== side; });
+      if (hits) return { kind: 'rook-behind', side, move: m.san, pawn, push: next };
+      break;
+    }
+  }
+  return null;
+}
+
+// ── open-file-king ─────────────────────────────────────────────────────────
+/** A file on the enemy king's wing with no pawn of the side (and none of the
+ *  enemy's either, or only one), with a rook of the side on it: the file is
+ *  already open, so no pawn storm is needed to get at the king. */
+function openFileKing(c: Chess, side: Color): PlanIdea | null {
+  const them = other(side);
+  const king = kingOf(c, them);
+  if (!king || !'fgh'.includes(king[0])) return null;
+  for (const f of ['h', 'g', 'f']) {
+    if (Math.abs(fileOf(f + '1') - fileOf(king)) > 1) continue;
+    if (pawns(c, side).some((p) => p[0] === f)) continue;
+    const rook = c.findPiece({ type: 'r', color: side }).find((r) => r[0] === f);
+    if (!rook) continue;
+    return { kind: 'open-file-king', side, file: f, rook, king, half: pawns(c, them).some((p) => p[0] === f) };
+  }
+  return null;
+}
+
+// ── grab-or-develop ────────────────────────────────────────────────────────
+/** On the board before a move: a capture of a pawn was there, and the best
+ *  move instead develops (a minor from home, castling, or a pawn move that
+ *  opens a home bishop's diagonal) by GOOD_CP or more is not needed: by
+ *  at least 20 cp. Said after either move: the choice and its price. */
+function grabOrDevelop(prior: { fenBefore: string; san: string }, priorLines: readonly EngineLine[]): PlanIdea | null {
+  const b = load(prior.fenBefore);
+  if (!b) return null;
+  const mover = b.turn();
+  const ls = sortedLines(priorLines, mover);
+  if (ls.length < 2) return null;
+  const firstOf = (l: EngineLine): Move | undefined => playLine(prior.fenBefore, l.moves, 1).moves[0];
+  const best = firstOf(ls[0]);
+  if (!best) return null;
+  const back = mover === 'w' ? '1' : '8';
+  const frees = (() => {
+    if (best.piece !== 'p') return null;
+    const a = load(playLine(prior.fenBefore, ls[0].moves, 1).boards[1]);
+    if (!a) return null;
+    for (const bsq of b.findPiece({ type: 'b', color: mover })) {
+      if (bsq[1] !== back) continue;
+      const before = b.moves({ square: bsq, verbose: true }).length;
+      const after = new Chess(withMover(a.fen(), mover) as string).moves({ square: bsq, verbose: true }).length;
+      if (after > before) return bsq;
+    }
+    return null;
+  })();
+  const develops = best.flags.includes('k') || best.flags.includes('q') || ((best.piece === 'n' || best.piece === 'b') && best.from[1] === back) || !!frees;
+  if (!develops || best.captured) return null;
+  const grabLine = ls.find((l) => { const m = firstOf(l); return !!m && m.captured === 'p' && m.piece !== 'p'; });
+  if (!grabLine) return null;
+  const cost = lineScore(ls[0], mover) - lineScore(grabLine, mover);
+  if (cost < 20) return null;
+  return { kind: 'grab-or-develop', side: mover, grab: firstOf(grabLine)!.san, develop: best.san, frees, costCp: cost, played: prior.san };
+}
+
 /** Every plan idea on the board, both seats. */
 export function planIdeas(input: PlanIdeasInput): PlanIdea[] {
   const c = load(input.fen);
@@ -830,6 +996,13 @@ export function planIdeas(input: PlanIdeasInput): PlanIdea[] {
     push(fianchettoAttack(c, input.fen, side, cpFor(side)));
     push(rooksCentre(c, input.fen, side));
     push(greekGiftSetup(c, side));
+    push(minorityAttack(c, input.fen, side));
+    push(openFileKing(c, side));
+    if (input.lines.length) {
+      push(route(input.fen, input.lines, side));
+      push(kingIn(input.fen, input.lines, side));
+      push(rookBehind(input.fen, input.lines, side));
+    }
     push(outpostTrade(c, input.fen, side));
     if (input.lines.length) {
       if (side === toMove) push(stormSlow(c, input.fen, side, input.lines));
@@ -841,6 +1014,7 @@ export function planIdeas(input: PlanIdeasInput): PlanIdea[] {
     for (const p of [ifKicked(input.fen, input.lines), baseChoice(c, input.fen, input.lines, input.prior), lineRegain(input.fen, input.lines)]) if (p) out.push(p);
   }
   if (input.prior) { const mo = materialOpen(input.fen, input.lines, input.prior); if (mo) out.push(mo); }
+  if (input.prior && input.priorLines?.length) { const g = grabOrDevelop(input.prior, input.priorLines); if (g) out.push(g); }
   if (input.prior) {
     for (const p of [castleSignal(input.prior, input.fen), pawnFreed(input.prior, input.fen), targetShift(input.prior, input.fen)]) if (p) out.push(p);
   }
@@ -868,6 +1042,12 @@ export function planIdeaSquares(p: PlanIdea): string[] {
     case 'pawn-freed': return [p.pawn, p.hits];
     case 'target-shift': return [p.pawn];
     case 'greek-gift-setup': return [p.bishop, p.knight, p.king];
+    case 'route': return p.moves.flatMap(sqOf);
+    case 'minority-attack': return [...p.pawns, p.target];
+    case 'king-in': return p.moves.flatMap(sqOf);
+    case 'rook-behind': return [...sqOf(p.move), p.pawn, p.push];
+    case 'open-file-king': return [p.rook, p.king];
+    case 'grab-or-develop': return [...sqOf(p.grab), ...sqOf(p.develop)];
     case 'base-choice': return [p.base, ...sqOf(p.hold), ...sqOf(p.develop)];
     case 'material-open': return [...sqOf(p.move)];
     case 'line-regain': return [...sqOf(p.regain)];
@@ -883,6 +1063,7 @@ const PLAN_IDEA_KIND: Record<PlanIdea['kind'], IdeaKind> = {
   'fianchetto-attack': 'attack-king', 'storm-slow': 'attack-king', 'majority-push': 'passed-pawn', 'rooks-centre': 'file',
   'develop-next': 'develop', swing: 'attack-king', 'castle-signal': 'king-safety', 'pawn-freed': 'prepare', 'target-shift': 'weakness',
   'base-choice': 'choice', 'material-open': 'plan', 'line-regain': 'win-material',
+  route: 'route', 'minority-attack': 'structure', 'king-in': 'king-activity', 'rook-behind': 'file', 'open-file-king': 'attack-king', 'grab-or-develop': 'choice',
   'greek-gift-setup': 'attack-king', 'outpost-trade': 'outpost', 'if-kicked': 'attack-king',
 };
 export function planIdeaKind(key: string): IdeaKind {

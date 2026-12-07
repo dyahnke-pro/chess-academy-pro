@@ -38,7 +38,7 @@ describe.runIf(process.env.PLAN_GOLD === '1')('plan ideas against the transcript
         try { const c = new Chess(fen); if (x.san) { c.move(x.san); boards.push({ fen: c.fen(), prior: { fenBefore: fen, san: x.san } }); } } catch { /* a move of another board */ }
         const texts: string[] = [];
         for (const b of boards) for (const student of ['w', 'b'] as const) {
-          for (const fct of readBoardAll('planIdeas', { fen: b.fen, prior: b.prior, lines: READS[b.fen] ?? [], student })) texts.push(fct.text);
+          for (const fct of readBoardAll('planIdeas', { fen: b.fen, prior: b.prior, lines: READS[b.fen] ?? [], priorLines: b.prior ? READS[b.prior.fenBefore] ?? [] : [], student })) texts.push(fct.text);
           // An idea another computer already carries on the same board (named in the entry).
           if (entry && 'via' in entry && entry.via === 'tensionKept') for (const fct of readBoardAll('tensionKept', { fen: b.fen, lines: READS[b.fen] ?? [], student })) texts.push(fct.text);
         }

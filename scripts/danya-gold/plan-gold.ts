@@ -5,6 +5,21 @@
 export type PlanGoldEntry = ({ match: RegExp } | { all: RegExp[] } | { exclude: string } | { miss: string }) & { board?: string; via?: 'tensionKept' };
 
 export const PLAN_GOLD: Record<string, PlanGoldEntry> = {
+  'Y-a6cV08zDM:134': { match: /Development before grabbing pawns: d5, which frees (your|their) bishop on c8, is worth .* more than Nxb2/ },
+  'Y-a6cV08zDM:137': { match: /Development before grabbing pawns: d5, which frees (your|their) bishop on c8, is worth .* more than Nxb2/ },
+  'Y-a6cV08zDM:83': { match: /queenside majority.*c5 and then d4/ },
+  'Y-a6cV08zDM:64': { match: /h-file is already (half-)?open toward/ },
+  'Y-a6cV08zDM:67': { match: /h-file is already (half-)?open toward .* no pawn storm is needed/ },
+  'lLkqjBOGgek:17': { match: /development plan: Bf5 first/ },
+  'lLkqjBOGgek:25': { match: /development plan: Nd7 first, then Ngf6/ },
+  'lLkqjBOGgek:33': { match: /This is the minority attack.*b4 and b5/ },
+  'lLkqjBOGgek:35': { match: /Nh4 swings (your|their) knight/ },
+  'lLkqjBOGgek:44': { all: [/Nh4/, /minority attack.*Rab1 puts a rook behind the b-pawn/] },
+  'lLkqjBOGgek:51': { match: /Nf6 and then Nd5, the route/ },
+  'lLkqjBOGgek:72': { match: /Rg6 swings/ },
+  'lLkqjBOGgek:88': { match: /Rf8 puts (your|their) rook behind (your|their) pawn on f5/ },
+  'lLkqjBOGgek:160': { board: 'r3k2r/pp1n1ppp/2pq1n2/3p1b2/3P4/2N1PN1P/PP2BPP1/R2Q1RK1 b kq - 0 11', match: /This is the minority attack.*b4 and b5/ },
+  'lLkqjBOGgek:162': { match: /This is the minority attack.*b4 and b5.*Rb1 puts a rook behind the b-pawn/ },
   '1671V8LrEwk:34': { match: /development: Be6/ },
   '1671V8LrEwk:41': { match: /rooks go to the centre/ },
   '1671V8LrEwk:51': { match: /majority.*c5 and then d4 push for a passed pawn/ },

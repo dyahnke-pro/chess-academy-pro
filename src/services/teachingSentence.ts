@@ -2933,6 +2933,8 @@ export function renderDecisionWeightIdea(played: boolean, key: string): string {
     ? rotateStem(['That was not a big decision — several moves were about equally good.', 'Nothing hinged on that move — several did the same job.'], stemKeyOf(key))
     : rotateStem(['Your next move is not a big decision — several are about equally good.', 'A few moves do the same job here. It is not a critical moment.', 'Nothing hinges on your next move — several do the same job.'], stemKeyOf(key));
 }
+function them(mine: boolean): string { return mine ? 'them' : 'you'; }
+
 function castleWords(san: string): string {
   return san.startsWith('O-O') ? ', the king to safety and a rook toward the centre' : '';
 }
@@ -3009,6 +3011,21 @@ export function renderPlanIdea(p: PlanIdea, student: 'w' | 'b', key: string): st
       return `${mine ? 'You are' : 'They are'} ${p.ahead >= 2 ? `${NUM[Math.floor(p.ahead)] ?? Math.floor(p.ahead)} pawns` : 'a pawn'} up, so opening lines with ${p.move} suits ${mine ? 'you' : 'them'}: the ${p.file}-file has no pawn of ${mine ? 'yours' : 'theirs'} on it now.`;
     case 'line-regain':
       return `After ${p.after}, ${p.regain} wins the ${p.pawns >= 3 ? 'material' : p.pawns >= 2 ? 'two pawns' : 'pawn'} back.`;
+    case 'route':
+      return `${p.first ? '' : 'A good plan: '}${p.moves[0]} and then ${p.moves[1]}, the route for ${your} ${PIECE[p.piece] ?? 'piece'}.`;
+    case 'minority-attack':
+      return `This is the minority attack: ${your} two queenside pawns go at ${their} three. ${andList(p.pawns)} ${p.pawns.length > 1 ? 'push' : 'pushes'} at ${their} pawn on ${p.target} to leave ${them(mine)} a weak pawn${p.rook ? `, and ${p.rook} puts a rook behind the b-pawn` : ''}.`;
+    case 'king-in':
+      return `In the ending the king is a fighting piece: ${andList(p.moves)} ${p.moves.length > 1 ? 'bring' : 'brings'} ${your} king toward the centre.`;
+    case 'rook-behind':
+      return `${p.move} puts ${your} rook behind ${your} pawn on ${p.pawn}, backing the push to ${p.push}.`;
+    case 'open-file-king':
+      return `The ${p.file}-file is already ${p.half ? 'half-open' : 'open'} toward ${their} king on ${p.king}, with ${your} rook on ${p.rook}: no pawn storm is needed to get at it.`;
+    case 'grab-or-develop': {
+      const price = p.costCp < 60 ? 'about half a pawn' : p.costCp < 120 ? 'about a pawn' : 'more than a pawn';
+      const dev = p.frees ? `${p.develop}, which frees ${your} bishop on ${p.frees},` : p.develop;
+      return `Development before grabbing pawns: ${dev} is worth ${price} more than ${p.grab} by the engine.${p.played === p.grab ? ` ${Your} ${p.grab} took the pawn instead.` : ''}`;
+    }
     case 'greek-gift-setup':
       return `If ${mine ? 'they' : 'you'} castle short, ${your} bishop on ${p.bishop} is already aimed at h${p.king[1] === '8' ? '7' : '2'}. With ${your} knight on ${p.knight} one jump from g${p.king[1] === '8' ? '5' : '4'} and the queen behind it, that is the Greek gift setup.`;
     case 'outpost-trade':
