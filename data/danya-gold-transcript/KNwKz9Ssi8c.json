@@ -929,7 +929,23 @@
       "tOld": 1580,
       "tSource": "ledger",
       "fenSource": "bank-full-san",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenFen": "rnkN1b1r/pb3ppp/4pn2/3q4/3P4/2P2N2/PP3PPP/R1BQKB1R b KQ - 6 12",
+      "screenBase": "rnb1kb1r/pp3ppp/4pn2/2pq4/3P4/N1P2N2/PP3PPP/R1BQKB1R b KQkq - 1 6",
+      "screenLine": [
+        "c4",
+        "Nxc4",
+        "Kd8",
+        "Nd6",
+        "Kc7",
+        "Nxb7",
+        "Kd7",
+        "Nd8",
+        "Bb7",
+        "Be3",
+        "Kc8",
+        "Bc1"
+      ]
     },
     {
       "t": 1626.6,
@@ -1093,11 +1109,21 @@
       "register": "review",
       "computedBy": [],
       "ourLineSaid": false,
-      "screenFen": "rnb1kbnr/pp2pppp/8/2pq4/3P4/2P5/PP3PPP/RNBQKBNR b KQkq - 0 4",
+      "screenFen": "rnb1k2r/1p3ppp/4pn2/1Q2N3/8/2P5/PP3PPP/R1B1K2R b KQkq - 0 12",
       "tOld": 1708,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank",
-      "surface": "theory"
+      "screenCheck": "analysis line",
+      "screenBase": "rnb1k2r/pp3ppp/3bpn2/1N1q4/2Bp4/2P2N2/PP3PPP/R1BQK2R b KQkq - 3 8",
+      "screenLine": [
+        "Be5",
+        "Nxe5",
+        "Qxc4",
+        "Qxd4",
+        "a6",
+        "Qxc4",
+        "axb5",
+        "Qxb5+"
+      ]
     },
     {
       "t": 1694.2,
@@ -1112,8 +1138,19 @@
       "ourLineSaid": false,
       "tOld": 1709,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank",
-      "surface": "theory"
+      "screenCheck": "analysis line",
+      "screenFen": "rnb1k2r/1p3ppp/4pn2/1Q2N3/8/2P5/PP3PPP/R1B1K2R b KQkq - 0 12",
+      "screenBase": "rnb1k2r/pp3ppp/3bpn2/1N1q4/2Bp4/2P2N2/PP3PPP/R1BQK2R b KQkq - 3 8",
+      "screenLine": [
+        "Be5",
+        "Nxe5",
+        "Qxc4",
+        "Qxd4",
+        "a6",
+        "Qxc4",
+        "axb5",
+        "Qxb5+"
+      ]
     },
     {
       "t": 1703.7,
@@ -1190,10 +1227,25 @@
         "tryLines"
       ],
       "ourLineSaid": false,
-      "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P1BN2/PP3PPP/R2QK2R b KQkq - 3 8",
+      "screenFen": "rnkN1b1r/pb3ppp/4pn2/3q4/3P4/2P2N2/PP3PPP/R1BQKB1R b KQ - 6 12",
       "tOld": 1738,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenBase": "rnb1kb1r/pp3ppp/4pn2/2pq4/3P4/N1P2N2/PP3PPP/R1BQKB1R b KQkq - 1 6",
+      "screenLine": [
+        "c4",
+        "Nxc4",
+        "Kd8",
+        "Nd6",
+        "Kc7",
+        "Nxb7",
+        "Kd7",
+        "Nd8",
+        "Bb7",
+        "Be3",
+        "Kc8",
+        "Bc1"
+      ]
     },
     {
       "t": 1745.6,
@@ -1530,7 +1582,7 @@
     },
     {
       "t": 1845.1,
-      "fen": null,
+      "fen": "rnbr4/pp2kppp/4pn2/8/2BNq3/2P1B3/PP3PPP/R2QR1K1 b - - 4 13",
       "noteId": null,
       "san": null,
       "idea": "Nf5+ fails yet: ...Qxf5, and Bc5+ is met by ...Ke8",
@@ -1540,10 +1592,19 @@
       "computedBy": [],
       "ourLineSaid": false,
       "boardMissing": "His game position after move ~10 not in bank",
-      "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8",
+      "screenFen": "rnbr4/pp2kppp/4pnq1/4N3/2B5/2P1B3/PP3PPP/R2QR1K1 w - - 9 16",
       "tOld": 1825,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenBase": "rnbr4/pp2kppp/4pn2/8/2BNq3/2P1B3/PP3PPP/R2QR1K1 b - - 4 13",
+      "screenLine": [
+        "Qg6",
+        "Nc6+",
+        "Ke8",
+        "Ne5",
+        "Ke7"
+      ],
+      "fenSource": "screen-base"
     },
     {
       "t": 1853.8,
@@ -1683,7 +1744,7 @@
     },
     {
       "t": 1926.6,
-      "fen": null,
+      "fen": "rnbr4/pp2kppp/4pn2/8/2BNq3/2P1B3/PP3PPP/R2Q1RK1 w - - 3 13",
       "noteId": null,
       "san": null,
       "idea": "Black's pieces are in a sorry, undeveloped state",
@@ -1693,14 +1754,29 @@
       "computedBy": [],
       "ourLineSaid": false,
       "boardMissing": "His game position after move ~10 not in bank",
-      "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8",
+      "screenFen": "rnbr4/ppB1Rkpp/5p2/3p1q1n/2B5/2P5/PP3PPP/R5K1 b - - 3 18",
       "tOld": 1878,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenBase": "rnbr4/pp2kppp/4pn2/8/2BNq3/2P1B3/PP3PPP/R2Q1RK1 w - - 3 13",
+      "screenLine": [
+        "Nf5+",
+        "Qxf5",
+        "Qd5",
+        "exd5",
+        "Bb6",
+        "Nh5",
+        "Bc7",
+        "f6",
+        "Rfe1+",
+        "Kf7",
+        "Re7+"
+      ],
+      "fenSource": "screen-base"
     },
     {
       "t": 1926.6,
-      "fen": null,
+      "fen": "rnbr4/pp2kppp/4pn2/8/2BNq3/2P1B3/PP3PPP/R2Q1RK1 w - - 3 13",
       "noteId": null,
       "san": null,
       "idea": "Defence ...Qxf5 Bxf5 Rxd1 fails to Bc5, a double-check mate",
@@ -1710,10 +1786,25 @@
       "computedBy": [],
       "ourLineSaid": false,
       "boardMissing": "His game position after move ~10 not in bank",
-      "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8",
+      "screenFen": "rnbr4/ppB1Rkpp/5p2/3p1q1n/2B5/2P5/PP3PPP/R5K1 b - - 3 18",
       "tOld": 1885,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenBase": "rnbr4/pp2kppp/4pn2/8/2BNq3/2P1B3/PP3PPP/R2Q1RK1 w - - 3 13",
+      "screenLine": [
+        "Nf5+",
+        "Qxf5",
+        "Qd5",
+        "exd5",
+        "Bb6",
+        "Nh5",
+        "Bc7",
+        "f6",
+        "Rfe1+",
+        "Kf7",
+        "Re7+"
+      ],
+      "fenSource": "screen-base"
     },
     {
       "t": 1948.2,
@@ -1822,7 +1913,7 @@
     },
     {
       "t": 2001.8,
-      "fen": null,
+      "fen": "rnbr4/pp2kppp/4pn2/8/2BNq3/2P1B3/PP3PPP/R2QR1K1 b - - 4 13",
       "noteId": null,
       "san": null,
       "idea": "Black ends up down the exchange in that line",
@@ -1832,10 +1923,24 @@
       "computedBy": [],
       "ourLineSaid": false,
       "boardMissing": "His game position after move ~10 not in bank",
-      "screenFen": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8",
+      "screenFen": "rnb3r1/pp3ppp/4pk2/2B2N1n/8/2R5/PP2BPPP/3QR1K1 b - - 0 18",
       "tOld": 1916,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenBase": "rnbr4/pp2kppp/4pn2/8/2BNq3/2P1B3/PP3PPP/R2QR1K1 b - - 4 13",
+      "screenLine": [
+        "Rg8",
+        "Be2",
+        "Nh5",
+        "Nf5+",
+        "Kf6",
+        "Bc5",
+        "Qe5",
+        "Rc1",
+        "Qxc3",
+        "Rxc3"
+      ],
+      "fenSource": "screen-base"
     },
     {
       "t": 2001.8,

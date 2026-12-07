@@ -4010,7 +4010,7 @@
     {
       "t": 1998.4,
       "tEstimated": true,
-      "fen": null,
+      "fen": "r2qkb1r/pp1n1ppp/2p2n2/4p3/2BPP1b1/2P2N2/PP4PP/RNBQ1RK1 b kq - 0 8",
       "noteId": null,
       "san": "Bd6",
       "idea": "After ...Bd6, Qb3 O-O Qxb7 wins a pawn but Black gets big compensation",
@@ -4046,10 +4046,23 @@
       ],
       "pathFrom": "start",
       "boardMissing": "post-game analysis board, not tracked",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
+      "screenFen": "r2q1b1r/pp1n2pp/2p5/4N3/3Pk1b1/2P5/PP4PP/RNBQ1RK1 w - - 0 13",
       "tOld": 2259.6,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenBase": "r2qkb1r/pp1n1ppp/2p2n2/4p3/2BPP1b1/2P2N2/PP4PP/RNBQ1RK1 b kq - 0 8",
+      "screenLine": [
+        "Nxe4",
+        "Nxe5",
+        "Ke7",
+        "Bxf7",
+        "Kd6",
+        "Bg6",
+        "Kd5",
+        "Bxe4+",
+        "Kxe4"
+      ],
+      "fenSource": "screen-base"
     },
     {
       "t": 2089.0,
@@ -4279,7 +4292,17 @@
       "tOld": 2434.6,
       "tSource": "ledger",
       "fenSource": "bank-full-san",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenFen": "r2k1br1/ppqn1ppp/2p2n2/4pNBb/2BPP3/2P5/PP4PP/RN2QRK1 b - - 8 12",
+      "screenBase": "r2qkb1r/pp1n1ppp/2p2n2/4p2b/2BPP3/2P2N2/PP4PP/RNB1QRK1 b kq - 2 9",
+      "screenLine": [
+        "Rg8",
+        "Bg5",
+        "Qc7",
+        "Nh4",
+        "Kd8",
+        "Nf5"
+      ]
     },
     {
       "t": 2181.4,
@@ -4740,7 +4763,7 @@
     {
       "t": 2445.6,
       "tEstimated": true,
-      "fen": null,
+      "fen": "2k1rr2/ppqn1ppp/2pb1n2/4p1B1/2NPP3/2PB1R2/PP4PP/R3Q1K1 w - - 7 15",
       "noteId": null,
       "san": "Nc4",
       "idea": "In some lines ...exd4 is met by Bf4, trapping the c7 queen",
@@ -4784,10 +4807,21 @@
       ],
       "pathFrom": "start",
       "boardMissing": "post-game analysis board, not tracked",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
+      "screenFen": "2kq1r2/pp1nrppp/2p2n2/6B1/2NPP3/2PB1R2/PP4PP/R3Q1K1 b - - 2 18",
       "tOld": 2715.0,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenBase": "2k1rr2/ppqn1ppp/2pb1n2/4p1B1/2NPP3/2PB1R2/PP4PP/R3Q1K1 w - - 7 15",
+      "screenLine": [
+        "Nxe5",
+        "Re7",
+        "Nc4",
+        "Bf4",
+        "Bxf4",
+        "Qd8",
+        "Bg5"
+      ],
+      "fenSource": "screen-base"
     },
     {
       "t": 2456.5,
@@ -5308,7 +5342,7 @@
     {
       "t": 2630.4,
       "tEstimated": true,
-      "fen": null,
+      "fen": "2k2rn1/ppqnB2p/2p2pp1/4b3/2N1P3/2PB1R1Q/PP4P1/5R1K b - - 0 22",
       "noteId": null,
       "san": "Be5",
       "idea": "Black wants pawns on dark squares for a blockade vs the light bishop",
@@ -5333,10 +5367,19 @@
       ],
       "pathFrom": "screen board (ply 34)",
       "boardMissing": "post-game analysis board, not tracked",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
+      "screenFen": "5r2/pk1nn2p/2p2pp1/4b3/4P3/2PB1R1Q/PP4P1/5R1K w - - 0 25",
       "tOld": 2925.4,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenBase": "2k2rn1/ppqnB2p/2p2pp1/4b3/2N1P3/2PB1R1Q/PP4P1/5R1K b - - 0 22",
+      "screenLine": [
+        "Qa5",
+        "Nxa5",
+        "Nxe7",
+        "Nxb7",
+        "Kxb7"
+      ],
+      "fenSource": "screen-base"
     },
     {
       "t": 2641.3,
@@ -5501,7 +5544,7 @@
     {
       "t": 2696.5,
       "tEstimated": true,
-      "fen": null,
+      "fen": "2k2r2/ppqnn2p/2p2pp1/4b3/2N1P3/2PB1R1Q/PP4P1/5R1K w - - 0 23",
       "noteId": null,
       "san": "Nxe7",
       "idea": "Qxh7 was a viable alternative to Qe6",
@@ -5528,10 +5571,23 @@
       ],
       "pathFrom": "screen board (ply 34)",
       "boardMissing": "post-game analysis board, not tracked",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
+      "screenFen": "2kq1r2/p3n1Q1/2p2p2/1p2n1p1/4P3/2P4R/PP2B1P1/5R1K b - - 1 27",
       "tOld": 2991.2,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenBase": "2k2r2/ppqnn2p/2p2pp1/4b3/2N1P3/2PB1R1Q/PP4P1/5R1K w - - 0 23",
+      "screenLine": [
+        "Be2",
+        "Qd8",
+        "Qxh7",
+        "g5",
+        "Qg7",
+        "b5",
+        "Nxe5",
+        "Nxe5",
+        "Rh3"
+      ],
+      "fenSource": "screen-base"
     },
     {
       "t": 2704.2,
@@ -6725,7 +6781,7 @@
     {
       "t": 3272.3,
       "tEstimated": true,
-      "fen": null,
+      "fen": "r2qkb1r/pp1n1ppp/2p2n2/4p2b/2BPP3/2P2N2/PP4PP/RNB1QRK1 b kq - 2 9",
       "noteId": null,
       "san": "Qe1",
       "idea": "White is slightly better in all those lines",
@@ -6759,10 +6815,19 @@
       ],
       "pathFrom": "start",
       "boardMissing": "post-game analysis board, not tracked",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
+      "screenFen": "r2q1rk1/pp1n1ppp/2pb1nb1/4p3/2BPP2N/2P5/PP1N2PP/R1B1QRK1 w - - 7 12",
       "tOld": 3556.9,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenBase": "r2qkb1r/pp1n1ppp/2p2n2/4p2b/2BPP3/2P2N2/PP4PP/RNB1QRK1 b kq - 2 9",
+      "screenLine": [
+        "Bg6",
+        "Nh4",
+        "Bd6",
+        "Nd2",
+        "O-O"
+      ],
+      "fenSource": "screen-base"
     },
     {
       "t": 3284.0,
@@ -8097,7 +8162,7 @@
     },
     {
       "t": 2169.3,
-      "fen": null,
+      "fen": "r2qkb1r/pp1n1ppp/2p2n2/4p2b/2BPP3/2P2N2/PP4PP/RNB1QRK1 b kq - 2 9",
       "noteId": null,
       "san": null,
       "idea": "...Bxf3 was a wise decision by Black",
@@ -8110,10 +8175,20 @@
       "tEstimated": true,
       "boardMissing": "he discusses an earlier game position after tracking moved on; rebuilt from the game moves",
       "derivedFen": "r2qkb1r/pp1n1ppp/2p2n2/4p3/2BPP3/2P2b2/PP4PP/RNB1QRK1 w kq - 0 10",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
+      "screenFen": "r2k1br1/ppqn1ppp/2p2n2/4pNBb/2BPP3/2P5/PP4PP/RN2QRK1 b - - 8 12",
       "tOld": 2090.7,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenBase": "r2qkb1r/pp1n1ppp/2p2n2/4p2b/2BPP3/2P2N2/PP4PP/RNB1QRK1 b kq - 2 9",
+      "screenLine": [
+        "Rg8",
+        "Bg5",
+        "Qc7",
+        "Nh4",
+        "Kd8",
+        "Nf5"
+      ],
+      "fenSource": "screen-base"
     },
     {
       "t": 2258.9,
@@ -8229,7 +8304,7 @@
     },
     {
       "t": 2696.5,
-      "fen": null,
+      "fen": "2k2r2/ppqnn2p/2p2pp1/4b3/2N1P3/2PB1R1Q/PP4P1/5R1K w - - 0 23",
       "noteId": null,
       "san": null,
       "idea": "Qh7 or Qg7 were viable too, but Qe6 caught the eye",
@@ -8257,7 +8332,21 @@
       "pathFromFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
       "tOld": 2564.0,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenFen": "2kq1r2/p3n1Q1/2p2p2/1p2n1p1/4P3/2P4R/PP2B1P1/5R1K b - - 1 27",
+      "screenBase": "2k2r2/ppqnn2p/2p2pp1/4b3/2N1P3/2PB1R1Q/PP4P1/5R1K w - - 0 23",
+      "screenLine": [
+        "Be2",
+        "Qd8",
+        "Qxh7",
+        "g5",
+        "Qg7",
+        "b5",
+        "Nxe5",
+        "Nxe5",
+        "Rh3"
+      ],
+      "fenSource": "screen-base"
     },
     {
       "t": 2742.0,
@@ -8590,7 +8679,22 @@
       "engineCheck": "Qb3 b5: best Be2 about 0.0; the bishop does leave the a2-g8 diagonal (Bd3 -0.48)",
       "tOld": 2055.7,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenFen": "r2k1br1/pQ3ppp/2p5/1nn1P3/2B3b1/5N2/PP4PP/RNB3K1 w - - 0 14",
+      "screenBase": "r2qkb1r/pp1n1ppp/2p2n2/4p3/2BPP1b1/2P2N2/PP4PP/RNBQ1RK1 b kq - 0 8",
+      "screenLine": [
+        "Rg8",
+        "dxe5",
+        "Nc5",
+        "Qb3",
+        "Nfxe4",
+        "Qxb7",
+        "Nxc3",
+        "Rd1",
+        "Nb5",
+        "Rxd8+",
+        "Kxd8"
+      ]
     },
     {
       "t": 2074.6,

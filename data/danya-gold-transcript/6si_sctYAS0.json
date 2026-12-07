@@ -2041,7 +2041,21 @@
       "register": "review",
       "tOld": 1303.5,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenFen": "3rk2r/p3bppp/2n1p3/1q1nP3/2pPN3/2P5/3NQPPP/R1B2RK1 b k - 0 17",
+      "screenBase": "r3kbnr/p4ppp/1qn1p3/4P3/2pP4/5N2/2P2PPP/RNBQ1RK1 b kq - 1 12",
+      "screenLine": [
+        "Nge7",
+        "Nfd2",
+        "Rd8",
+        "Qe2",
+        "Qb5",
+        "Nc3",
+        "Nd5",
+        "Nce4",
+        "Be7",
+        "c3"
+      ]
     },
     {
       "t": 1706.0,
@@ -2316,8 +2330,22 @@
       "register": "review",
       "tOld": 1303.5,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank",
-      "surface": "theory"
+      "screenCheck": "analysis line",
+      "screenFen": "3rkb1r/p3nppp/4p3/nq1pP3/2bPN3/B1P5/3QBPPP/R4RK1 b k - 3 16",
+      "screenBase": "r3kbnr/p4ppp/1qn1p3/3pP3/2bP4/5N2/2P1BPPP/RNBQK2R w KQkq - 0 11",
+      "screenLine": [
+        "O-O",
+        "Na5",
+        "Ba3",
+        "Ne7",
+        "Nfd2",
+        "Rd8",
+        "c3",
+        "Qxb1",
+        "Ne4",
+        "Qb5",
+        "Qd2"
+      ]
     },
     {
       "t": 1205.6,

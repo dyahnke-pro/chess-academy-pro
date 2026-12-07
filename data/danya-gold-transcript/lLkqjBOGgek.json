@@ -3490,7 +3490,7 @@
     {
       "t": 1935.8,
       "tEstimated": true,
-      "fen": null,
+      "fen": "r3r1k1/pp1n1ppp/2pq4/5b2/3Pp3/4P2P/PP1QBPPN/R3R1K1 b - - 1 15",
       "noteId": null,
       "san": "Bxe4",
       "idea": "Capturing with the bishop keeps the structure and is fine",
@@ -3535,10 +3535,18 @@
       ],
       "pathFrom": "start",
       "boardMissing": "post-game analysis board, not tracked",
-      "screenFen": "rnbqk2r/pp2bppp/2p2n2/3p2B1/3P4/2N1P3/PP3PPP/R2QKBNR w KQkq - 1 7",
+      "screenFen": "r5k1/pp1n1ppp/2pq2r1/5b2/3Pp3/4P1NP/PP1QBPP1/R3R1K1 b - - 5 17",
       "tOld": 1945.1,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenBase": "r3r1k1/pp1n1ppp/2pq4/5b2/3Pp3/4P2P/PP1QBPPN/R3R1K1 b - - 1 15",
+      "screenLine": [
+        "Re6",
+        "Nf1",
+        "Rg6",
+        "Ng3"
+      ],
+      "fenSource": "screen-base"
     },
     {
       "t": 1947.4,
@@ -3655,7 +3663,7 @@
     {
       "t": 1983.6,
       "tEstimated": true,
-      "fen": null,
+      "fen": "r3r1k1/1p3ppp/2pq4/p2n1b2/3Pp3/P3P2P/1P1QBPPN/R1R3K1 w - - 0 18",
       "noteId": null,
       "san": "b4",
       "idea": "Against b4, ...Nxb4 at once, or ...c5 using the pin; Black stays better",
@@ -3705,10 +3713,23 @@
       ],
       "pathFrom": "start",
       "boardMissing": "post-game analysis board, not tracked",
-      "screenFen": "rnbqk2r/pp2bppp/2p2n2/3p2B1/3P4/2N1P3/PP3PPP/R2QKBNR w KQkq - 1 7",
+      "screenFen": "4r1k1/1p3ppp/2p5/5b2/3Pp3/4R2P/4BPPN/1R4K1 b - - 0 22",
       "tOld": 2003.7,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenBase": "r3r1k1/1p3ppp/2pq4/p2n1b2/3Pp3/P3P2P/1P1QBPPN/R1R3K1 w - - 0 18",
+      "screenLine": [
+        "Rcb1",
+        "Qxa3",
+        "Qxa5",
+        "Rxa5",
+        "bxa3",
+        "Rxa3",
+        "Rxa3",
+        "Nxe3",
+        "Rxe3"
+      ],
+      "fenSource": "screen-base"
     },
     {
       "t": 2023.4,
@@ -4899,7 +4920,7 @@
     {
       "t": 2445.9,
       "tEstimated": true,
-      "fen": null,
+      "fen": "5rk1/1p4p1/2p5/7p/p2Qp3/P6P/1P2n1PN/5R1K b - - 3 33",
       "noteId": null,
       "san": null,
       "idea": "Careful: White's king reaches c4 fast; ...b5 still wins but calculate",
@@ -4912,10 +4933,24 @@
       "recap": false,
       "checkerFlag": null,
       "boardMissing": "general / no single board",
-      "screenFen": "rnbqk2r/pp2bppp/2p2n2/3p2B1/3P4/2N1P3/PP3PPP/R2QKBNR w KQkq - 1 7",
+      "screenFen": "6k1/1p6/2p3p1/7p/p7/P6P/1P2nRK1/8 b - - 0 38",
       "tOld": 2500.9,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenBase": "5rk1/1p4p1/2p5/7p/p2Qp3/P6P/1P2n1PN/5R1K b - - 3 33",
+      "screenLine": [
+        "g6",
+        "Rf2",
+        "Re8",
+        "Qxe4",
+        "Rxe4",
+        "Ng4",
+        "Rxg4",
+        "Kh2",
+        "Rxg2+",
+        "Kxg2"
+      ],
+      "fenSource": "screen-base"
     },
     {
       "t": 1468.9,

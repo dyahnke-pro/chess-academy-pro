@@ -1349,8 +1349,17 @@
       "register": "review",
       "tOld": 544,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank",
-      "surface": "theory"
+      "screenCheck": "analysis line",
+      "screenFen": "r1br2k1/1pp1bppp/p3pn2/q5B1/Pn1P4/5N1P/1PP1NPP1/R2Q1RK1 b - - 3 14",
+      "screenBase": "r1br2k1/1pp1bppp/p1nqpn2/6B1/P1BP4/5N1P/1PP1NPP1/R2Q1RK1 b - - 2 11",
+      "screenLine": [
+        "Nb4",
+        "Bd5",
+        "Qxd5",
+        "Re1",
+        "Qa5",
+        "Rf1"
+      ]
     },
     {
       "t": 60.0,
@@ -3970,7 +3979,7 @@
     },
     {
       "t": 1628.6,
-      "fen": null,
+      "fen": "rnbq1rk1/ppp1ppbp/3p2p1/8/2BPn3/2N2N1P/PPP2PP1/R1BQK2R w KQ - 0 7",
       "noteId": null,
       "san": null,
       "idea": "...h6 was played to deny the knight g5",
@@ -3985,7 +3994,21 @@
       "otherGame": "Modern Defence, next speedrun game",
       "tOld": 1567.5,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenFen": "r1bq1rk1/pp1nppbp/6p1/2p5/3PB3/5N1P/PPP2PP1/R1BQ1RK1 b - - 0 11",
+      "screenBase": "rnbq1rk1/ppp1ppbp/3p2p1/8/2BPn3/2N2N1P/PPP2PP1/R1BQK2R w KQ - 0 7",
+      "screenLine": [
+        "O-O",
+        "Nd7",
+        "Nxe4",
+        "c5",
+        "Be6",
+        "d5",
+        "Bf5",
+        "dxe4",
+        "Bxe4"
+      ],
+      "fenSource": "screen-base"
     },
     {
       "t": 1730.7,
