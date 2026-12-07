@@ -120812,5 +120812,3328 @@
 "e13cd51fb9e6"
 ],
 "wrong": []
+},
+"lLkqjBOGgek#0": {
+"by": "hand",
+"same": [
+"It's the Queen's Gambit Declined.",
+"You had two roads here: c6 leads into the Slav Defense. Your e6 keeps it the Queen's Gambit Declined.",
+"\u2026e6 would be the Queen's Gambit Declined."
+],
+"seen": [
+"1fe088723469",
+"307a19444475",
+"6c0f217902ba",
+"92844324880d",
+"ddfad9efd068",
+"eeb2bafff90c"
+],
+"wrong": []
+},
+"lLkqjBOGgek#1": {
+"by": "hand",
+"same": [
+"The key decision: \u2026Be7. \u2026Nf6 is the other road. It adds a third guard to your pawn on d5, which their c-pawn attacks."
+],
+"seen": [
+"3dfa06e3954b",
+"4520d35cd347",
+"53e556ebe600",
+"6a5bda1c1058",
+"706ea55df84a",
+"e6204097413e"
+],
+"wrong": []
+},
+"lLkqjBOGgek#10": {
+"by": "hand",
+"same": [],
+"seen": [
+"2b31ae727054",
+"916737301469",
+"c505e3f918fe",
+"ec3c3474896d",
+"f27ef6ca62ae",
+"f72bcb5d9dce"
+],
+"wrong": []
+},
+"lLkqjBOGgek#100": {
+"by": "hand",
+"same": [
+"After Rf1 \u2026f4: their knight on h2 has no square to go to: your pawn on h5 takes g4 and your pawn on e4 takes f3.",
+"You go h5, which takes g4 away from their knight on h2.",
+"\u2026h5 takes g4 from their knight, then \u2026h4 takes g3 from their knight: as good as the engine's \u2026f4."
+],
+"seen": [
+"2abddb940bcd",
+"33eb2a3e8f9b",
+"40e00dd3ef1f",
+"626674043f21",
+"68bea49c221e",
+"cec64935567d"
+],
+"wrong": []
+},
+"lLkqjBOGgek#101": {
+"by": "hand",
+"same": [],
+"seen": [
+"43c4ff7ff7b4",
+"47b965f041b4",
+"7ddbff2b89cc",
+"7ec0f9ed4f5a",
+"9c1ececcb210",
+"a1f784287434"
+],
+"wrong": []
+},
+"lLkqjBOGgek#102": {
+"by": "hand",
+"same": [],
+"seen": [
+"36fa1a184484",
+"96b195940b66",
+"bafbbfb4f449",
+"bfd45562fabb",
+"d24e91f2d93c",
+"d2f36c3e74a8"
+],
+"wrong": []
+},
+"lLkqjBOGgek#103": {
+"by": "hand",
+"same": [
+"After \u2026Nxf4 Qe3: your plan in the best line: \u2026Rg6 aims at their pawn on g2 in front of their king and brings more force toward their king, then after f3, \u2026exf3 takes their pawn on f3.",
+"After \u2026Nxf4 Qe3: \u2026Rg6 swings your rook to the kingside, toward their king."
+],
+"seen": [
+"63e719707a54",
+"8a00d646525f",
+"96b195940b66",
+"98974c8d0c71",
+"9ba4a9726a9a",
+"e8fe4a282e9b"
+],
+"wrong": []
+},
+"lLkqjBOGgek#104": {
+"by": "hand",
+"same": [],
+"seen": [
+"04d5a8183164",
+"096052b90864",
+"6baeac967fd5",
+"77dfd38335f1",
+"c4b22e7edf88",
+"f53dd76c7c81"
+],
+"wrong": []
+},
+"lLkqjBOGgek#105": {
+"by": "hand",
+"same": [],
+"seen": [
+"00012d4c304f",
+"1159dd1f0bad",
+"4a117ce74815",
+"779fa5b0cfa2",
+"c123f617635b",
+"e9a335669aba"
+],
+"wrong": []
+},
+"lLkqjBOGgek#106": {
+"by": "hand",
+"same": [],
+"seen": [
+"0b19ec471079",
+"18c541cd1c7f",
+"1b1e401c93ae",
+"4fe214ce092d",
+"af901ac1a794",
+"cb23b3217a66"
+],
+"wrong": []
+},
+"lLkqjBOGgek#107": {
+"by": "hand",
+"same": [],
+"seen": [
+"096052b90864",
+"2067ccd2fb54",
+"42fed8f759fa",
+"72c51a0ecc15",
+"9d51e342d6ca",
+"b471393fda44"
+],
+"wrong": []
+},
+"lLkqjBOGgek#108": {
+"by": "hand",
+"same": [],
+"seen": [
+"0fe60e1fa515",
+"5c7a7ea709b5",
+"6435bd6a47eb",
+"6a173937167b",
+"a4c08dbc6b08",
+"cbffdf431357"
+],
+"wrong": []
+},
+"lLkqjBOGgek#109": {
+"by": "hand",
+"same": [],
+"seen": [
+"1ec0728fe046",
+"286277e25f0d",
+"6b5a5172d48b",
+"6ff04ff606e0",
+"92de410f2691",
+"fa21869f3080"
+],
+"wrong": []
+},
+"lLkqjBOGgek#11": {
+"by": "hand",
+"same": [],
+"seen": [
+"099294e6ffc3",
+"4862f6b1128c",
+"6161296f07d7",
+"916737301469",
+"95d86d061c89",
+"af2513818fdb"
+],
+"wrong": []
+},
+"lLkqjBOGgek#110": {
+"by": "hand",
+"same": [
+"After \u2026Qxd4+ Qxd4 \u2026Ne2+, the knight is on e2, where it hits their queen on d4 and their pawn on g3.",
+"After \u2026Qxd4+ Qxd4: your plan in the best line: \u2026Ne2+ hits their queen on d4, then after Kh1, \u2026Nxg3+ takes their pawn on g3 and hits their rook on f1.",
+"If \u2026Qxd4+ Qxd4, \u2026Ne2+ hits their units on d4 and g3 at once."
+],
+"seen": [
+"5d546db1d861",
+"79389282bc8e",
+"81dee215775f",
+"9b6565c4eb81",
+"c142a6c844e7",
+"eab139e239d9"
+],
+"wrong": []
+},
+"lLkqjBOGgek#111": {
+"by": "hand",
+"same": [],
+"seen": [
+"17810bcd675a",
+"2ebc9bf13932",
+"9ff290213391",
+"a3ce7b024f74",
+"ebc9a4121096",
+"ec95a09e2d37"
+],
+"wrong": []
+},
+"lLkqjBOGgek#112": {
+"by": "hand",
+"same": [
+"After \u2026Nxg3+ Kg1 \u2026Ne2+, the knight is on e2, where it hits their queen on d4 and eyes g3, a hole no pawn can cover.",
+"Your Nxg3+ looks aimed at their pawn on g3, but its real point is their queen on d4."
+],
+"seen": [
+"335a66ccfba2",
+"8ee67ca83b8c",
+"8efabad03514",
+"9c0c4e5cbea7",
+"bb4c102094e9",
+"fc5fcd9948d1"
+],
+"wrong": []
+},
+"lLkqjBOGgek#113": {
+"by": "hand",
+"same": [
+"Once this line wins its material you are two pawns up, and Rxf1+ trades like for like. When you are ahead, trade pieces: every trade leaves your extra material counting for more."
+],
+"seen": [
+"3353fb344f59",
+"58c7a04dc320",
+"708dec40f6f2",
+"8a730735cac6",
+"a931d4b3b1dc",
+"b529bf692381"
+],
+"wrong": []
+},
+"lLkqjBOGgek#114": {
+"by": "hand",
+"same": [
+"Nxd4 cashes in: by the end of the line you are two pawns up. Turning pressure into material is worth it when it wins this much \u2014 not for a single pawn."
+],
+"seen": [
+"28b29ba32478",
+"3e3f6494e4ff",
+"6c57b3478a73",
+"b0fe617bc6a0",
+"b7f0eb3d82b8",
+"d4caa3feef94"
+],
+"wrong": []
+},
+"lLkqjBOGgek#115": {
+"by": "hand",
+"same": [
+"After Kh2 \u2026h4: your plan in the best line: \u2026Kf7 brings your king toward the centre, \u2026Nf5 brings more force toward their king and drops back, then after Nd2, \u2026e3 hits their knight on d2 and pushes the passed pawn.",
+"After h4 \u2026Nf5: your plan in the best line: \u2026Kf7 brings your king toward the centre, \u2026e3 pushes the passed pawn and takes d2 from their knight, then after Ng3, \u2026Nxg3 takes their knight on g3.",
+"After \u2026Nb3 Nf5: your plan in the best line: \u2026Kf7 brings your king toward the centre, \u2026e3 pushes the passed pawn, then \u2026g6 backs your pawn on h5 and takes f5 from their knight.",
+"Your plan in the best line: \u2026Kf7 brings your king toward the centre, then after Nc4, \u2026b5 hits their knight on c4 and backs your pawn on a4."
+],
+"seen": [
+"1a35207f34b2",
+"9333976a30b6",
+"974c9f249804",
+"b99e7fbb7ebb",
+"c6c75f0475bb",
+"f05163f2e451"
+],
+"wrong": []
+},
+"lLkqjBOGgek#116": {
+"by": "hand",
+"same": [
+"\u2026Ke6 or \u2026Kf6 \u2014 both keep the win, so take your pick."
+],
+"seen": [
+"556dabe473ca",
+"710112697503",
+"7f8cff3beb02",
+"80f41749de68",
+"a47464eb5b14",
+"e9c5073f5444"
+],
+"wrong": []
+},
+"lLkqjBOGgek#117": {
+"by": "hand",
+"same": [
+"After \u2026g6 Nc4: your plan in the best line: \u2026b5 hits their knight on c4 and backs your pawn on a4, then \u2026Nf5 drops back and centralises on f5."
+],
+"seen": [
+"476fec3e1442",
+"6babe879fb7f",
+"8bdc857151d4",
+"df278f744cb4",
+"e83fde89b67a",
+"eb72f745fa29"
+],
+"wrong": []
+},
+"lLkqjBOGgek#118": {
+"by": "hand",
+"same": [
+"\u2026h4 and \u2026hxg4 both hold here, and what separates them is that \u2026h4 keeps your pawns whole, and \u2026hxg4 leaves you an isolated pawn on g7.",
+"\u2026h4 is about as good as \u2026hxg4, and you stay winning.",
+"\u2026hxg4 and \u2026h4 both hold here, and what separates them is that \u2026h4 keeps your pawns whole, and \u2026hxg4 leaves you an isolated pawn on g7."
+],
+"seen": [
+"0961d7b87090",
+"6314ae8bd8e3",
+"6731b8c3c801",
+"6923736e6f29",
+"fdbf91f21301",
+"fefb3ff360ec"
+],
+"wrong": []
+},
+"lLkqjBOGgek#119": {
+"by": "hand",
+"same": [],
+"seen": [
+"092ae5d6337e",
+"59453f01036f",
+"a37304ef6dc1",
+"d213c961ce6a",
+"e8f8cec7ddbb",
+"fb28a79471f6"
+],
+"wrong": []
+},
+"lLkqjBOGgek#12": {
+"by": "hand",
+"same": [],
+"seen": [
+"6012a81c3623",
+"8d8d4992c2a6",
+"df4661f4c145",
+"e7fa7c19b631",
+"ec3c3474896d",
+"ffb9e08e074c"
+],
+"wrong": []
+},
+"lLkqjBOGgek#120": {
+"by": "hand",
+"same": [],
+"seen": [
+"06926373d77b",
+"080aa3a5b52f",
+"33d0d90814af",
+"4da940b97b08",
+"7b988d0a9f24",
+"f5ddd9a64eb6"
+],
+"wrong": []
+},
+"lLkqjBOGgek#121": {
+"by": "hand",
+"same": [
+"A good plan for you: \u2026Ke5 brings your king toward the centre, \u2026b4 strikes at their pawn on a3 and takes c3 from their knight, then \u2026Ne6 drops back.",
+"Your \u2026c5 prepares \u2026b4, to hit their pawn on a3 \u2014 space is a slow, real edge: keep it and your pieces breathe while theirs stumble over each other."
+],
+"seen": [
+"295f15b2027f",
+"2be3e0d2848f",
+"5f61877fc081",
+"652ed680e791",
+"9e5b968f7ea5",
+"a48dc6a65f3b"
+],
+"wrong": []
+},
+"lLkqjBOGgek#122": {
+"by": "hand",
+"same": [
+"After Ke1 \u2026Ke5: With the queens off, the plan is activity: Kd2 brings their king toward the centre.",
+"After Nf1 \u2026g5: With the queens off, the plan is activity: Kd2 brings their king toward the centre.",
+"In the ending the king is a fighting piece: Kd2 brings their king toward the centre."
+],
+"seen": [
+"0f0521bfca79",
+"3146113a3c67",
+"48b2d3a92751",
+"737cfb0c1456",
+"75f0d5176b54",
+"9e5b968f7ea5"
+],
+"wrong": []
+},
+"lLkqjBOGgek#123": {
+"by": "hand",
+"same": [
+"After b4 \u2026Nf3+ Ke2 \u2026Ng1+, the knight is on g1, where it hits their pawn on h3 and eyes f3, a hole no pawn can cover."
+],
+"seen": [
+"004d533fc009",
+"5da4856242c5",
+"7921e8c9e2aa",
+"dfb07423b113",
+"e9a5ae9e7f2a",
+"ecc05132d9e7"
+],
+"wrong": []
+},
+"lLkqjBOGgek#124": {
+"by": "hand",
+"same": [],
+"seen": [
+"0dd55c0596cd",
+"8574e31911da",
+"873b37a3f07f",
+"a7051b3ba6c8",
+"c4619122fc79",
+"e1890f6723bb"
+],
+"wrong": []
+},
+"lLkqjBOGgek#125": {
+"by": "hand",
+"same": [],
+"seen": [
+"0438525e3d15",
+"6946d497b474",
+"8c2a6b19a719",
+"90d493fed03f",
+"ba4a24c067a3",
+"cd8400b4dd53"
+],
+"wrong": []
+},
+"lLkqjBOGgek#126": {
+"by": "hand",
+"same": [],
+"seen": [
+"0dcb57ad3ca2",
+"7e3ae5fcc6d1",
+"93be1fc36bb3",
+"adafed095f1c",
+"b1105a18496e",
+"f7cd1a9cef75"
+],
+"wrong": []
+},
+"lLkqjBOGgek#127": {
+"by": "hand",
+"same": [
+"After Ne3, \u2026Kf4 hits their knight on e3, and you gain a tempo."
+],
+"seen": [
+"34b635925405",
+"7c7441a0c02c",
+"7c80d2465dfb",
+"becb97c353b5",
+"c63577c294c2",
+"dcf9c68ac7d7"
+],
+"wrong": []
+},
+"lLkqjBOGgek#128": {
+"by": "hand",
+"same": [],
+"seen": [
+"683b898663fb",
+"69e3af261ee7",
+"74b466cd9bfc",
+"9b719eb9dd65",
+"a1263328304e",
+"e02b0fec2394"
+],
+"wrong": []
+},
+"lLkqjBOGgek#129": {
+"by": "hand",
+"same": [],
+"seen": [
+"11b62b8713ef",
+"550d2bdd9758",
+"5ce7f1dd819a",
+"7724116bca0e",
+"d5adee3e610e",
+"fcdf7a5ebe1d"
+],
+"wrong": []
+},
+"lLkqjBOGgek#13": {
+"by": "hand",
+"same": [],
+"seen": [
+"22c373aa57ae",
+"6012a81c3623",
+"8d8d4992c2a6",
+"e7fa7c19b631",
+"ec3c3474896d",
+"ffb9e08e074c"
+],
+"wrong": []
+},
+"lLkqjBOGgek#130": {
+"by": "hand",
+"same": [],
+"seen": [
+"11b62b8713ef",
+"550d2bdd9758",
+"5ce7f1dd819a",
+"7724116bca0e",
+"d5adee3e610e",
+"fcdf7a5ebe1d"
+],
+"wrong": []
+},
+"lLkqjBOGgek#131": {
+"by": "hand",
+"same": [],
+"seen": [
+"0b526ea2161e",
+"1021c5017f73",
+"ad4a8f3b65de",
+"c23ae1a7b274",
+"f5a50cce910d",
+"f6dd4823018e"
+],
+"wrong": []
+},
+"lLkqjBOGgek#132": {
+"by": "hand",
+"same": [],
+"seen": [
+"32a38a866f8d",
+"53e556ebe600",
+"a2c3e4f418ca",
+"e6204097413e",
+"e8b77642aa9f",
+"ee3175a0833f"
+],
+"wrong": []
+},
+"lLkqjBOGgek#133": {
+"by": "hand",
+"same": [],
+"seen": [
+"0ccf922b647f",
+"23563e9b8bc0",
+"58e93d98ea04",
+"a620786523a8",
+"af09d111b140",
+"e9f755e9ee38"
+],
+"wrong": []
+},
+"lLkqjBOGgek#134": {
+"by": "hand",
+"same": [],
+"seen": [
+"16df91a75bfd",
+"25581585b661",
+"3c8aa68ceaa5",
+"77671bf8af54",
+"7a71bfef6aec",
+"cde5fbaacfcc"
+],
+"wrong": []
+},
+"lLkqjBOGgek#135": {
+"by": "hand",
+"same": [
+"They go Nf3, which is a sideline \u2014 masters rarely play it, and Bf4 is the main move."
+],
+"seen": [
+"4862f6b1128c",
+"8afa481b8062",
+"978d5e7eb077",
+"af2513818fdb",
+"f2f28cb7628e",
+"f7f9c19f8b60"
+],
+"wrong": []
+},
+"lLkqjBOGgek#136": {
+"by": "hand",
+"same": [],
+"seen": [
+"08a6fe84ea7f",
+"1d444818eaef",
+"78c802a50e61",
+"b18da74d0ea8",
+"ec4c8269145e",
+"f7f9c19f8b60"
+],
+"wrong": []
+},
+"lLkqjBOGgek#137": {
+"by": "hand",
+"same": [],
+"seen": [
+"41763a0288f7",
+"7bd5b8896e36",
+"871281427f31",
+"af2513818fdb",
+"d64684498b9a",
+"fabfa54f1517"
+],
+"wrong": []
+},
+"lLkqjBOGgek#138": {
+"by": "hand",
+"same": [],
+"seen": [
+"04ceb8e87cad",
+"07508f51990b",
+"185bcc07e3cd",
+"226cc100ae42",
+"373e0e4ed1d9",
+"6d28eaae3843"
+],
+"wrong": []
+},
+"lLkqjBOGgek#139": {
+"by": "hand",
+"same": [],
+"seen": [
+"15804b51e577",
+"65b7c5ab2eff",
+"7962ffdc0f8f",
+"90115e976612",
+"952cfcb3f8aa",
+"ccd9408aa93f"
+],
+"wrong": []
+},
+"lLkqjBOGgek#14": {
+"by": "hand",
+"same": [],
+"seen": [
+"0e0458d00078",
+"12a2b3b2963b",
+"3a8862833565",
+"7a271a645582",
+"dbe3f6931751",
+"ebf469565c5e"
+],
+"wrong": []
+},
+"lLkqjBOGgek#140": {
+"by": "hand",
+"same": [
+"The main line goes on Bxd6, \u2026Qxd6, Bd3.",
+"You play Bd6 \u2014 it is one of the main moves here, beside \u2026Bf5."
+],
+"seen": [
+"21926b9a523a",
+"5c4e1e5218a3",
+"9580b98cf9ba",
+"d4aea99f9af3",
+"d759b690ecc2",
+"ee510eca2811"
+],
+"wrong": []
+},
+"lLkqjBOGgek#141": {
+"by": "hand",
+"same": [],
+"seen": [
+"014fb3a1b1d7",
+"03e7ec7c1582",
+"32e59b79825a",
+"71562683e843",
+"7be99e3a07ea",
+"86be46661974"
+],
+"wrong": []
+},
+"lLkqjBOGgek#142": {
+"by": "hand",
+"same": [],
+"seen": [
+"36e03e1c27a4",
+"7e55dcd048fa",
+"9286623b0810",
+"d33f153848f4",
+"ddea6f070a4b",
+"f9987e91608f"
+],
+"wrong": []
+},
+"lLkqjBOGgek#143": {
+"by": "hand",
+"same": [],
+"seen": [
+"5097b163402f",
+"9149270cfed1",
+"bc039b4fe7fd",
+"ecb881ed644e",
+"eeb1ff72e4d2",
+"fdaedf110d22"
+],
+"wrong": []
+},
+"lLkqjBOGgek#144": {
+"by": "hand",
+"same": [],
+"seen": [
+"2267545efef2",
+"2f341085c8b6",
+"58e9a592a535",
+"b54ac608aa97",
+"d824043179c3",
+"ea528938f7b6"
+],
+"wrong": []
+},
+"lLkqjBOGgek#145": {
+"by": "hand",
+"same": [],
+"seen": [
+"4fe6152b8944",
+"773ca64400a2",
+"80562d308359",
+"a1f48e1be8c7",
+"e8f8875aafb9",
+"fa41bdf74edb"
+],
+"wrong": []
+},
+"lLkqjBOGgek#146": {
+"by": "hand",
+"same": [
+"\u2026Bxd3 is the engine's own choice here, and the game stays about level.",
+"\u2026Ne7 is about as good as \u2026Bxd3, and the game stays about level."
+],
+"seen": [
+"504da74094bc",
+"7de1a4509d85",
+"b578ef6f0caa",
+"e53a66d6d18a",
+"eadd31f4d796",
+"f97e37a61b2f"
+],
+"wrong": []
+},
+"lLkqjBOGgek#147": {
+"by": "hand",
+"same": [],
+"seen": [
+"475db22274fb",
+"5c29e4135fb9",
+"8a72f34142c1",
+"92ed131f0434",
+"e9dbe8e8a485",
+"ffe114b1150d"
+],
+"wrong": []
+},
+"lLkqjBOGgek#148": {
+"by": "hand",
+"same": [],
+"seen": [
+"1290f838c568",
+"371ce07a31cf",
+"45399bf71566",
+"53e1159311c2",
+"6651cb69296a",
+"9727b811bf39"
+],
+"wrong": []
+},
+"lLkqjBOGgek#149": {
+"by": "hand",
+"same": [
+"You go Ne4, which attacks their queen on d2.",
+"You go Ne4, which threatens to win a queen for a knight: you play Nxd2+ and they answer Nxd2.",
+"You go Ne4, which trains on their queen on d2, worth more than the knight, so it has to move or be guarded."
+],
+"seen": [
+"51183e8ba371",
+"5c5abd3d4c73",
+"913248323a88",
+"aa37c3a20d75",
+"b6490b57e282",
+"b9765c7b245f"
+],
+"wrong": []
+},
+"lLkqjBOGgek#15": {
+"by": "hand",
+"same": [
+"A good plan for you: \u2026Ne7 develops, after Bg5, \u2026h6 hits their bishop on g5, then \u2026O-O puts your king in safety.",
+"After Bg5 \u2026Ne7: your plan in the best line: \u2026h6 hits their bishop on g5, \u2026O-O puts your king in safety, then after e4, \u2026dxe4 takes their pawn on e4 and hits their bishop on d3.",
+"Bg5 runs into \u2026Ne7 and then \u2026h6, which hits their bishop on g5, so you gain a tempo."
+],
+"seen": [
+"12a2b3b2963b",
+"2962decfc281",
+"48dba83155e0",
+"5158093340e5",
+"9b14ed8bf01d",
+"a0197a2962fd"
+],
+"wrong": []
+},
+"lLkqjBOGgek#150": {
+"by": "hand",
+"same": [],
+"seen": [
+"07db021067d5",
+"4c177028d1d8",
+"8cd8d173e63e",
+"e84adb8ab071",
+"fa6c3c886952",
+"fe95a4f99eb7"
+],
+"wrong": []
+},
+"lLkqjBOGgek#151": {
+"by": "hand",
+"same": [],
+"seen": [
+"56e19846d2d4",
+"a3b642b12a0c",
+"b224c990dc3a",
+"d1e12eb4f88c",
+"e69838af08f0",
+"fe95853ccb20"
+],
+"wrong": []
+},
+"lLkqjBOGgek#152": {
+"by": "hand",
+"same": [],
+"seen": [
+"356bb66079b8",
+"696b40f2ae36",
+"721092f0c526",
+"7ecf68785f02",
+"d537f8584369",
+"e4578e9e8f5d"
+],
+"wrong": []
+},
+"lLkqjBOGgek#153": {
+"by": "hand",
+"same": [],
+"seen": [
+"44b2482937a7",
+"4988fc828d61",
+"4ee789a496d5",
+"658a14df8add",
+"e381bf4d3914",
+"e8f8875aafb9"
+],
+"wrong": []
+},
+"lLkqjBOGgek#154": {
+"by": "hand",
+"same": [],
+"seen": [
+"07db021067d5",
+"27b9cdbd939b",
+"4988fc828d61",
+"4ee789a496d5",
+"cbe430f0efdf",
+"e8f8875aafb9"
+],
+"wrong": []
+},
+"lLkqjBOGgek#155": {
+"by": "hand",
+"same": [],
+"seen": [
+"5a7f6cdc53b2",
+"7fd0ce504451",
+"a3a75a543acf",
+"bc67c3e15a80",
+"bdf47995c444",
+"f821905774f3"
+],
+"wrong": []
+},
+"lLkqjBOGgek#156": {
+"by": "hand",
+"same": [],
+"seen": [
+"1fc2d3ec439f",
+"5c5abd3d4c73",
+"8bd6ccf630e7",
+"d70a3d71b937",
+"d824043179c3",
+"e0e357e1f440"
+],
+"wrong": []
+},
+"lLkqjBOGgek#157": {
+"by": "hand",
+"same": [],
+"seen": [
+"170682755fc2",
+"3b87c6d333fc",
+"44b2482937a7",
+"57d9769323b8",
+"a1b9674b8815",
+"cbb50f9a8f48"
+],
+"wrong": []
+},
+"lLkqjBOGgek#158": {
+"by": "hand",
+"same": [
+"The kings are on opposite wings, so it is a race: your pawns go after their king on the kingside, theirs come at yours on the queenside, and a tempo matters more than a pawn."
+],
+"seen": [
+"32ad4d956f7d",
+"3ecea53740be",
+"4ba97b270803",
+"a1b9674b8815",
+"ae403bdefead",
+"f0ae13b642db"
+],
+"wrong": []
+},
+"lLkqjBOGgek#159": {
+"by": "hand",
+"same": [],
+"seen": [
+"5dcd84f58190",
+"6b675b715970",
+"9dcac976725e",
+"ac2e7e5ce03f",
+"de07007c61c4",
+"dfd42f0bcd1d"
+],
+"wrong": []
+},
+"lLkqjBOGgek#16": {
+"by": "hand",
+"same": [],
+"seen": [
+"1ff0370d3b95",
+"2234b311b7f4",
+"45399bf71566",
+"48dba83155e0",
+"9c87ae6f5f5a",
+"fcbb2f1615af"
+],
+"wrong": []
+},
+"lLkqjBOGgek#160": {
+"by": "hand",
+"same": [
+"After \u2026Nb6 b5: This is the minority attack: their two queenside pawns go at your three. b4 pushes at your pawn on c6 to leave you a weak pawn, and Rab1 puts a rook behind the b-pawn.",
+"This is the minority attack: their two queenside pawns go at your three. b4 and b5 push at your pawn on c6 to leave you a weak pawn, and Rab1 puts a rook behind the b-pawn.",
+"This is the minority attack: their two queenside pawns go at your three. b4 and b5 push at your pawn on c6 to leave you a weak pawn, and Rb1 puts a rook behind the b-pawn.",
+"b4 takes c5 from your knight, then b5 strikes at your pawn on c6: a fair plan. The engine prefers Qd1, a little better."
+],
+"seen": [
+"246fb1f73a39",
+"44b2482937a7",
+"6cd585d80b28",
+"80bc1bc458fd",
+"a1b9674b8815",
+"e80d76b9cad8"
+],
+"wrong": []
+},
+"lLkqjBOGgek#161": {
+"by": "hand",
+"same": [
+"e7 is a quieter square for your bishop than d6, and it does real work: it guards your queen on d8 and your knight on f6.",
+"\u2026Be7 and \u2026Bd6 both hold here, and what separates them is that your bishop does more on d6, with 10 squares from there against 5 on e7."
+],
+"seen": [
+"30c9af328ade",
+"3440844ca689",
+"7360e581e5e3",
+"7fe3ccc3f984",
+"b09d14e79fa2",
+"d4b028ca7ce1"
+],
+"wrong": []
+},
+"lLkqjBOGgek#162": {
+"by": "hand",
+"same": [
+"This is the minority attack: their two queenside pawns go at your three. b4 and b5 push at your pawn on c6 to leave you a weak pawn, and Rb1 puts a rook behind the b-pawn.",
+"This is the minority attack: their two queenside pawns go at your three. b4 and b5 push at your pawn on c6 to leave you a weak pawn."
+],
+"seen": [
+"28fc57781f29",
+"44b2482937a7",
+"6b42e5ceaca4",
+"bea954330a40",
+"c324ab1345ab",
+"d9d0c2b8c206"
+],
+"wrong": []
+},
+"lLkqjBOGgek#163": {
+"by": "hand",
+"same": [
+"After Qc2 \u2026exf3 Qxf5 \u2026fxe2 Qc2: your plan in the best line: \u2026Qg6 aims at their pawn on g2 in front of their king and offers the trade of queens on c2."
+],
+"seen": [
+"47d31583c4d0",
+"82d77591f50f",
+"88ae720f2c71",
+"8fbbcec9c59b",
+"922a9e21366a",
+"b5c36bbfd71e"
+],
+"wrong": []
+},
+"lLkqjBOGgek#164": {
+"by": "hand",
+"same": [
+"After b4 \u2026Nd5: Improve your pieces, one by one: \u2026Re6 lifts the rook, then \u2026Rg6 aims at their pawn on g2 in front of their king and brings more force toward their king."
+],
+"seen": [
+"2268ba7c08a7",
+"258f042108b5",
+"6d5f4d35f7cd",
+"b2216247aaca",
+"de07007c61c4",
+"fe95a4f99eb7"
+],
+"wrong": []
+},
+"lLkqjBOGgek#165": {
+"by": "hand",
+"same": [],
+"seen": [
+"5dcd84f58190",
+"69dba76a6917",
+"9dcac976725e",
+"de07007c61c4",
+"dfd42f0bcd1d",
+"fe95a4f99eb7"
+],
+"wrong": []
+},
+"lLkqjBOGgek#166": {
+"by": "hand",
+"same": [],
+"seen": [
+"071f1f85dc20",
+"43c4ff7ff7b4",
+"666cbed9bc7a",
+"6b675b715970",
+"bc7b1a1d89bd",
+"d9c7577748df"
+],
+"wrong": []
+},
+"lLkqjBOGgek#167": {
+"by": "hand",
+"same": [],
+"seen": [
+"30bf57081ace",
+"3382562dcf8b",
+"541d9795ad3a",
+"626674043f21",
+"83345f898242",
+"a1efa516e5e3"
+],
+"wrong": []
+},
+"lLkqjBOGgek#168": {
+"by": "hand",
+"same": [],
+"seen": [
+"2ebc9bf13932",
+"3bdc5621b269",
+"6f96c1013ff6",
+"7380db4ec0dc",
+"8d3b15529d53",
+"fc96ed16ac13"
+],
+"wrong": []
+},
+"lLkqjBOGgek#169": {
+"by": "hand",
+"same": [
+"A good plan for you: \u2026g5 backs your pawn on h4 and takes f4 from their knight, \u2026Kd5 brings your king toward the centre, then after Nf4+, \u2026Ke5 hits their knight on f4.",
+"After Ke1 \u2026Ke5: your plan in the best line: \u2026g5 backs your pawn on h4 and takes f4 from their knight, \u2026Ne6 drops back, then \u2026Nf4 brings more force toward their king, offers the trade of knights on g2 and centralises on f4.",
+"After Nf1 \u2026Ke5: your plan in the best line: \u2026g5 backs your pawn on h4, \u2026Ne6 drops back, then \u2026Nf4+ offers the trade of knights on g2."
+],
+"seen": [
+"3bc5d095726d",
+"96366f91e519",
+"b4f38504ca55",
+"ccf9c6b3e221",
+"e7180a09c394",
+"ef78cb8ab2ac"
+],
+"wrong": []
+},
+"lLkqjBOGgek#17": {
+"by": "hand",
+"same": [],
+"seen": [
+"0eaa20c0a2d0",
+"12c521d99506",
+"2b03156d0d19",
+"602b02572e10",
+"a0197a2962fd",
+"ebf469565c5e"
+],
+"wrong": []
+},
+"lLkqjBOGgek#170": {
+"by": "hand",
+"same": [],
+"seen": [
+"34480d866231",
+"93394879b69b",
+"93faa524b5de",
+"bf116dcd5517",
+"e1a0eee16478",
+"eac6ef09c0cc"
+],
+"wrong": []
+},
+"lLkqjBOGgek#171": {
+"by": "hand",
+"same": [],
+"seen": [
+"32a38a866f8d",
+"53e556ebe600",
+"e6204097413e",
+"e770ffd8f54c",
+"e8b77642aa9f",
+"ee3175a0833f"
+],
+"wrong": []
+},
+"lLkqjBOGgek#172": {
+"by": "hand",
+"same": [],
+"seen": [
+"07db021067d5",
+"3985323f8f0c",
+"9c87ae6f5f5a",
+"e7fa7c19b631",
+"ec3c3474896d",
+"ffb9e08e074c"
+],
+"wrong": []
+},
+"lLkqjBOGgek#173": {
+"by": "hand",
+"same": [
+"Qb3 is no mistake \u2014 it is the engine's own choice. A level game does not mean someone went wrong: the position is simply balanced."
+],
+"seen": [
+"3f7b9c6a4abf",
+"4447ef014dcf",
+"a5b017cae424",
+"bec0a3b059b2",
+"f1544168a62a",
+"f2a31c0db452"
+],
+"wrong": []
+},
+"lLkqjBOGgek#174": {
+"by": "hand",
+"same": [],
+"seen": [
+"07db021067d5",
+"4cfa89e86f51",
+"5ef2693943e0",
+"6e51fce59e18",
+"b3c750a5fc8d",
+"bac24cc68e61"
+],
+"wrong": []
+},
+"lLkqjBOGgek#175": {
+"by": "hand",
+"same": [],
+"seen": [
+"448235428500",
+"531e17de1c39",
+"8cd8d173e63e",
+"bfa4e71da2e7",
+"fa7e13b7282c",
+"ffd77d5c2b8f"
+],
+"wrong": []
+},
+"lLkqjBOGgek#176": {
+"by": "hand",
+"same": [],
+"seen": [
+"36ec9b79ecce",
+"4ac2dd77e170",
+"4cfa89e86f51",
+"6e0caedd1adb",
+"9dcac976725e",
+"de07007c61c4"
+],
+"wrong": []
+},
+"lLkqjBOGgek#177": {
+"by": "hand",
+"same": [
+"A good plan for them: Nf1 heads for g3, then Ng3 gets more active."
+],
+"seen": [
+"0b48d6a4e4a2",
+"2fe4355fb8cd",
+"6a1a0efd8480",
+"9714d1279327",
+"d3f66829d66d",
+"ecdf99787393"
+],
+"wrong": []
+},
+"lLkqjBOGgek#178": {
+"by": "hand",
+"same": [],
+"seen": [
+"19cf0f15f7d6",
+"390c7355d366",
+"5dcd84f58190",
+"ac2e7e5ce03f",
+"adc90d8435cd",
+"e83c23bd9248"
+],
+"wrong": []
+},
+"lLkqjBOGgek#179": {
+"by": "hand",
+"same": [],
+"seen": [
+"071da70f5bce",
+"1a486e3fb123",
+"2c194f698322",
+"32f7ab3c1724",
+"34877cb07f4f",
+"4cfa89e86f51"
+],
+"wrong": []
+},
+"lLkqjBOGgek#18": {
+"by": "hand",
+"same": [],
+"seen": [
+"066228438e1c",
+"49e9fb8d5a10",
+"866eca88e961",
+"a1bb380156f7",
+"b252d67f2e0e",
+"da80afeaa27a"
+],
+"wrong": []
+},
+"lLkqjBOGgek#180": {
+"by": "hand",
+"same": [],
+"seen": [
+"55a18c029c8c",
+"72dfc6fdd777",
+"9b647787b883",
+"c0de87bd759d",
+"c71001f73d29",
+"ed474a0e162a"
+],
+"wrong": []
+},
+"lLkqjBOGgek#181": {
+"by": "hand",
+"same": [],
+"seen": [
+"43c4ff7ff7b4",
+"6b675b715970",
+"c0de87bd759d",
+"c185f8c297fe",
+"d9c7577748df",
+"dfd42f0bcd1d"
+],
+"wrong": []
+},
+"lLkqjBOGgek#182": {
+"by": "hand",
+"same": [],
+"seen": [
+"4f4f3511b488",
+"6b675b715970",
+"953b6e4f6446",
+"e441f058d62d",
+"e859eb635d08",
+"f7e737977553"
+],
+"wrong": []
+},
+"lLkqjBOGgek#183": {
+"by": "hand",
+"same": [
+"On top of that, work to convert your extra material. Here's how: trade pieces, keep the pawns, and keep it simple \u2014 every trade makes your extra pawns count for more.",
+"Once this line wins its material you are two pawns up, and Rxf1+ trades like for like. When you are ahead, trade pieces: every trade leaves your extra material counting for more."
+],
+"seen": [
+"0beeccae5fbc",
+"266f9997ba87",
+"3353fb344f59",
+"58c7a04dc320",
+"dd109163a9ae",
+"f7e737977553"
+],
+"wrong": []
+},
+"lLkqjBOGgek#184": {
+"by": "hand",
+"same": [
+"Kf4, Nf2, e3 and Nf4 all keep about the same score here, so this board does not need a long think: once the idea is clear, check it once and commit."
+],
+"seen": [
+"00789d1b6eca",
+"11654182237c",
+"a04e5d53b4d4",
+"a48dc6a65f3b",
+"cccc175bd15d",
+"ec59967cb74f"
+],
+"wrong": []
+},
+"lLkqjBOGgek#185": {
+"by": "hand",
+"same": [],
+"seen": [
+"6a12dc2a080c",
+"6ada0309971d",
+"84d3c7c0a617",
+"a9fdfffa0543",
+"b048db2a4d59",
+"e633c7a2f54b"
+],
+"wrong": []
+},
+"lLkqjBOGgek#186": {
+"by": "hand",
+"same": [],
+"seen": [
+"0d771696f8fc",
+"1abd74e78e6e",
+"3818c00086f0",
+"b91c1bd36c92",
+"e7640434d6ce",
+"f99ee5f4dd30"
+],
+"wrong": []
+},
+"lLkqjBOGgek#187": {
+"by": "hand",
+"same": [],
+"seen": [
+"07db021067d5",
+"3c1f53cb3e41",
+"4ee789a496d5",
+"5a49220973d3",
+"ab911adf16a6",
+"ba353ee00cd9"
+],
+"wrong": []
+},
+"lLkqjBOGgek#188": {
+"by": "hand",
+"same": [],
+"seen": [
+"5a391e80a7e4",
+"ad6197f89b88",
+"b5bb316d516f",
+"c571d5c5a39c",
+"e8f8875aafb9",
+"fa6c3c886952"
+],
+"wrong": []
+},
+"lLkqjBOGgek#189": {
+"by": "hand",
+"same": [],
+"seen": [
+"73c221554056",
+"76a8ac08f9a9",
+"9d30158c1ac7",
+"aec249430551",
+"bdb4f04539fc",
+"bfd3f9c7701d"
+],
+"wrong": []
+},
+"lLkqjBOGgek#19": {
+"by": "hand",
+"same": [],
+"seen": [
+"85ead740218c",
+"866eca88e961",
+"a1bb380156f7",
+"b7ebc62f92fd",
+"c122e98cde78",
+"e5a75582be5d"
+],
+"wrong": []
+},
+"lLkqjBOGgek#190": {
+"by": "hand",
+"same": [],
+"seen": [
+"0cc61e96e933",
+"44b2482937a7",
+"66f731ba373d",
+"9f1aa473b3cf",
+"e8b77642aa9f",
+"ee879f224cc9"
+],
+"wrong": []
+},
+"lLkqjBOGgek#191": {
+"by": "hand",
+"same": [],
+"seen": [
+"3fe43aadcd1a",
+"4175cacbd1eb",
+"44b2482937a7",
+"745162e10d98",
+"9f1aa473b3cf",
+"e1fc169656a8"
+],
+"wrong": []
+},
+"lLkqjBOGgek#192": {
+"by": "hand",
+"same": [],
+"seen": [
+"1807f766737a",
+"1b5576b5b494",
+"507532503b96",
+"8d1186f980ea",
+"914e6f68eb0f",
+"e546b42be9c5"
+],
+"wrong": []
+},
+"lLkqjBOGgek#194": {
+"by": "hand",
+"same": [],
+"seen": [
+"13581eb7e16d",
+"313b47e01803",
+"4550af968a6e",
+"9f9bf56ff776",
+"a9f3d4a72e9c",
+"daf35b7e57d9"
+],
+"wrong": []
+},
+"lLkqjBOGgek#195": {
+"by": "hand",
+"same": [],
+"seen": [
+"1275aeb82362",
+"151556da13ea",
+"4d6017671638",
+"b56f3c14cb35",
+"b63ac6b79209",
+"cdb492aa29a6"
+],
+"wrong": []
+},
+"lLkqjBOGgek#196": {
+"by": "hand",
+"same": [],
+"seen": [
+"0eb1d4216695",
+"265e27ee0576",
+"67c8be18a4de",
+"740b8229fa4a",
+"962fd7f5dabf",
+"f87df6cf115e"
+],
+"wrong": []
+},
+"lLkqjBOGgek#197": {
+"by": "hand",
+"same": [],
+"seen": [
+"19275a527a6f",
+"24ede7bff2e1",
+"380b8cd6269b",
+"6994d7df61a9",
+"72873c648d87",
+"fef390b2f33d"
+],
+"wrong": []
+},
+"lLkqjBOGgek#198": {
+"by": "hand",
+"same": [],
+"seen": [
+"390c7355d366",
+"5dcd84f58190",
+"8fbbcec9c59b",
+"ac2e7e5ce03f",
+"e83c23bd9248",
+"e9ffb07cc1af"
+],
+"wrong": []
+},
+"lLkqjBOGgek#199": {
+"by": "hand",
+"same": [],
+"seen": [
+"475832428c76",
+"4faad1a7c1bf",
+"6bae8bfa5388",
+"a424d44ac266",
+"c185f8c297fe",
+"ccc9e3811090"
+],
+"wrong": []
+},
+"lLkqjBOGgek#2": {
+"by": "hand",
+"same": [],
+"seen": [
+"32a38a866f8d",
+"53e556ebe600",
+"84b28dad02d8",
+"e6204097413e",
+"e8b77642aa9f",
+"ee3175a0833f"
+],
+"wrong": []
+},
+"lLkqjBOGgek#20": {
+"by": "hand",
+"same": [],
+"seen": [
+"23733756d272",
+"43bbc26f69ad",
+"6b784c2e7822",
+"6fec1e43cd46",
+"98e8fc4f8cc5",
+"b89acc64c664"
+],
+"wrong": []
+},
+"lLkqjBOGgek#200": {
+"by": "hand",
+"same": [],
+"seen": [
+"07db021067d5",
+"626e0ed6454b",
+"d6a97341e3e1",
+"de07007c61c4",
+"dfd42f0bcd1d",
+"f98c3a757f63"
+],
+"wrong": []
+},
+"lLkqjBOGgek#201": {
+"by": "hand",
+"same": [],
+"seen": [
+"48e50b8f6865",
+"557649ab60b4",
+"86f9a97e0d4a",
+"8d90c5f8e842",
+"ac85b39a042f",
+"e30fa733f19f"
+],
+"wrong": []
+},
+"lLkqjBOGgek#202": {
+"by": "hand",
+"same": [
+"You go h5, which takes g4 away from their knight on h2.",
+"You went for h5, which takes g4 away from their knight on h2."
+],
+"seen": [
+"4563e1e7d08e",
+"626674043f21",
+"68bea49c221e",
+"8de34ba8af8f",
+"b0155f784f84",
+"ee3f9de27f59"
+],
+"wrong": []
+},
+"lLkqjBOGgek#203": {
+"by": "hand",
+"same": [],
+"seen": [
+"05acdd4d7e88",
+"5c610222590e",
+"7044fc6902ef",
+"7bc903c99e7d",
+"8212baf650d3",
+"cfff2c2c4fa7"
+],
+"wrong": []
+},
+"lLkqjBOGgek#204": {
+"by": "hand",
+"same": [],
+"seen": [
+"1670bb3b7115",
+"873b37a3f07f",
+"a7051b3ba6c8",
+"af867e486c6c",
+"db841940086b",
+"ddd6e9e17017"
+],
+"wrong": []
+},
+"lLkqjBOGgek#205": {
+"by": "hand",
+"same": [],
+"seen": [
+"3451a71a4532",
+"3b42532fb778",
+"4a2c3da42131",
+"955611ad924e",
+"ae1f4dc1eb7d",
+"e4d3a114a919"
+],
+"wrong": []
+},
+"lLkqjBOGgek#206": {
+"by": "hand",
+"same": [],
+"seen": [
+"47faaec231e4",
+"49c83d04c755",
+"841abfe12bb9",
+"8aec523891f4",
+"991fe993edcf",
+"d03afcf1f6a8"
+],
+"wrong": []
+},
+"lLkqjBOGgek#207": {
+"by": "hand",
+"same": [
+"dxe4 looks tempting because it hits their knight on f3, but Bxe4 is just as good. A move is not stronger just because it makes a threat \u2014 players over-value threats."
+],
+"seen": [
+"7655a4e86683",
+"8fb21ea75156",
+"91075e5f4b1c",
+"cf8d06ac3b88",
+"e0e357e1f440",
+"ff4b91edf8de"
+],
+"wrong": []
+},
+"lLkqjBOGgek#208": {
+"by": "hand",
+"same": [],
+"seen": [
+"22e202e67125",
+"26743a995cea",
+"3bc5c1c78277",
+"401fb19a3215",
+"82c6eb02b7fc",
+"c6b69c5e8eec"
+],
+"wrong": []
+},
+"lLkqjBOGgek#209": {
+"by": "hand",
+"same": [],
+"seen": [
+"0237388e55f7",
+"15068d7d9539",
+"4636229d78c4",
+"7a8db48ee2e7",
+"8270b7bb01f5",
+"ec9ee30142cf"
+],
+"wrong": []
+},
+"lLkqjBOGgek#21": {
+"by": "hand",
+"same": [],
+"seen": [
+"3f7b9c6a4abf",
+"a5b017cae424",
+"b3c750a5fc8d",
+"bec0a3b059b2",
+"f1544168a62a",
+"f2a31c0db452"
+],
+"wrong": []
+},
+"lLkqjBOGgek#211": {
+"by": "hand",
+"same": [],
+"seen": [
+"00369b542a6b",
+"36731b2428c3",
+"52291c8f89a8",
+"5cd7b1552f5b",
+"6f7000f0006b",
+"c15da190f4ec"
+],
+"wrong": []
+},
+"lLkqjBOGgek#212": {
+"by": "hand",
+"same": [],
+"seen": [
+"5c0a4a9aeffd",
+"7c6328f7369e",
+"883fda6add8a",
+"8f72ae3c1bcc",
+"cd092c2080ce",
+"f4f9396dd45c"
+],
+"wrong": []
+},
+"lLkqjBOGgek#213": {
+"by": "hand",
+"same": [],
+"seen": [
+"49f97e471762",
+"60ff689c45fc",
+"66c8d8ff8339",
+"7c6328f7369e",
+"b042cd1e5d22",
+"f8e19976bf74"
+],
+"wrong": []
+},
+"lLkqjBOGgek#214": {
+"by": "hand",
+"same": [],
+"seen": [
+"9bcf14922039",
+"9f1c567682cd",
+"a17cd30d9f20",
+"e4972a23e415",
+"f1e2465c514f",
+"f6ed1945a288"
+],
+"wrong": []
+},
+"lLkqjBOGgek#219": {
+"by": "hand",
+"same": [],
+"seen": [
+"0fa38f869da5",
+"2bc579d5efa7",
+"4bd032aeb67c",
+"5b830b14ca6d",
+"82404e4b2004",
+"ff90c4db4d4c"
+],
+"wrong": []
+},
+"lLkqjBOGgek#22": {
+"by": "hand",
+"same": [],
+"seen": [
+"3f7b9c6a4abf",
+"600f3b5f5c0a",
+"a5b017cae424",
+"b3c750a5fc8d",
+"bec0a3b059b2",
+"f2a31c0db452"
+],
+"wrong": []
+},
+"lLkqjBOGgek#220": {
+"by": "hand",
+"same": [],
+"seen": [
+"0a21920dd6bf",
+"4d6017671638",
+"8aa9330f9d1f",
+"ac362728f547",
+"b63ac6b79209",
+"cdb492aa29a6"
+],
+"wrong": []
+},
+"lLkqjBOGgek#221": {
+"by": "hand",
+"same": [],
+"seen": [
+"00e763a1185c",
+"44061819cff6",
+"956d6813a0ac",
+"ac362728f547",
+"cdb492aa29a6",
+"d4e6b0bcde4f"
+],
+"wrong": []
+},
+"lLkqjBOGgek#222": {
+"by": "hand",
+"same": [],
+"seen": [
+"6fcd018aa959",
+"81ca18a28007",
+"bfa7552c79e1",
+"cf84d2dc2184",
+"d49094acf7c5",
+"d6a1f3e0e65f"
+],
+"wrong": []
+},
+"lLkqjBOGgek#223": {
+"by": "hand",
+"same": [],
+"seen": [
+"2248b5d2ffdc",
+"2e6f873b67ef",
+"55a18c029c8c",
+"72dfc6fdd777",
+"7d2df24bb81a",
+"e1dcc9177d13"
+],
+"wrong": []
+},
+"lLkqjBOGgek#224": {
+"by": "hand",
+"same": [
+"A good plan for you: \u2026h5 takes g4 from their knight, then \u2026f4 strikes at their pawn on e3."
+],
+"seen": [
+"20274e86a785",
+"2e615d2b90e2",
+"4563e1e7d08e",
+"626674043f21",
+"72e775529842",
+"b0155f784f84"
+],
+"wrong": []
+},
+"lLkqjBOGgek#225": {
+"by": "hand",
+"same": [],
+"seen": [
+"0b3ba5084d67",
+"18be8dd6ed10",
+"5708ad68ebf8",
+"725f6b547427",
+"72e775529842",
+"f5f3f265ecff"
+],
+"wrong": []
+},
+"lLkqjBOGgek#226": {
+"by": "hand",
+"same": [],
+"seen": [
+"44ae58cb7c2e",
+"8a59a9f1e231",
+"a1ebb7bcfe51",
+"cbffdf431357",
+"df3b87726b20",
+"fcf8aac05ca8"
+],
+"wrong": []
+},
+"lLkqjBOGgek#227": {
+"by": "hand",
+"same": [
+"After \u2026Qf4 Qc2 \u2026Qf5 f3 \u2026Nf4+ Kh1 \u2026Nd3, the knight is on d3, where it eyes f2, a hole no pawn can cover. Moving it also frees your queen on f5.",
+"Here's the plan: break with h4 to hit their pawn on g3. Then put a rook on the d file to hit their pawn on d4. Then plant a knight on d3. And bring your knight to f3, an outpost no pawn can chase it from, and the e-pawn backs it up."
+],
+"seen": [
+"04edf6ea3c56",
+"7094824dc797",
+"8468a52eb284",
+"b6b6a6096b76",
+"b799c00b02c1",
+"ed481048fc40"
+],
+"wrong": []
+},
+"lLkqjBOGgek#23": {
+"by": "hand",
+"same": [],
+"seen": [
+"44b2482937a7",
+"5f5f77191d46",
+"600f3b5f5c0a",
+"a252efd40ad4",
+"bd0aa2231078",
+"d9f8b4c60557"
+],
+"wrong": []
+},
+"lLkqjBOGgek#231": {
+"by": "hand",
+"same": [],
+"seen": [
+"16bb38c68f3c",
+"18c555ede521",
+"5c7a7ea709b5",
+"6bca86dac655",
+"93557daa58ce",
+"b519b56de934"
+],
+"wrong": []
+},
+"lLkqjBOGgek#232": {
+"by": "hand",
+"same": [
+"After Kg1, \u2026Ne2+ forks their king on g1 and their queen on d4, and the queen on d4 falls."
+],
+"seen": [
+"49a7ee07893b",
+"4e8bee444268",
+"8bf6bb187da8",
+"8ee67ca83b8c",
+"b3dd78690ac2",
+"e7f12ebec069"
+],
+"wrong": []
+},
+"lLkqjBOGgek#234": {
+"by": "hand",
+"same": [],
+"seen": [
+"1a35207f34b2",
+"27884945160b",
+"9898007ebf82",
+"c14dc23f610d",
+"d072f91239ff",
+"d38bd19e9536"
+],
+"wrong": []
+},
+"lLkqjBOGgek#235": {
+"by": "hand",
+"same": [],
+"seen": [
+"4451758f3007",
+"73e805c5b6bb",
+"9594774964d8",
+"a3c28315d3f4",
+"b1d87aaa30ef",
+"e3ae0b4a24ec"
+],
+"wrong": []
+},
+"lLkqjBOGgek#236": {
+"by": "hand",
+"same": [],
+"seen": [
+"49e6ce8d5072",
+"5f3b81f3c8f5",
+"708f2b6d5524",
+"c37c43078e10",
+"c7bb9fb3b307",
+"df0d46c2d95c"
+],
+"wrong": []
+},
+"lLkqjBOGgek#237": {
+"by": "hand",
+"same": [],
+"seen": [
+"06cfe62d2422",
+"07508f51990b",
+"45b2490a066d",
+"849d6be83a88",
+"96e9087f15b5",
+"b1003bbf6f12"
+],
+"wrong": []
+},
+"lLkqjBOGgek#238": {
+"by": "hand",
+"same": [],
+"seen": [
+"21926b9a523a",
+"35f9b04b2554",
+"4846b319850c",
+"9e55d8a2e985",
+"b0a598d3b42e",
+"d9d812965b28"
+],
+"wrong": []
+},
+"lLkqjBOGgek#239": {
+"by": "hand",
+"same": [],
+"seen": [
+"1807f766737a",
+"1b5576b5b494",
+"6a43f074b042",
+"914e6f68eb0f",
+"cf6213c68428",
+"d214ca85f985"
+],
+"wrong": []
+},
+"lLkqjBOGgek#24": {
+"by": "hand",
+"same": [],
+"seen": [
+"265e27ee0576",
+"5f5f77191d46",
+"a252efd40ad4",
+"b3c750a5fc8d",
+"bd0aa2231078",
+"d9f8b4c60557"
+],
+"wrong": []
+},
+"lLkqjBOGgek#240": {
+"by": "hand",
+"same": [
+"\u2026f5 is the engine's own choice here, and you stay a little better."
+],
+"seen": [
+"48e50b8f6865",
+"557649ab60b4",
+"86f9a97e0d4a",
+"8d90c5f8e842",
+"ac85b39a042f",
+"e30fa733f19f"
+],
+"wrong": []
+},
+"lLkqjBOGgek#241": {
+"by": "hand",
+"same": [
+"Their one resource is the pawn break b4, hitting your pawn on a5. It is coming: the best line plays it."
+],
+"seen": [
+"3bc5c1c78277",
+"401fb19a3215",
+"626e0ed6454b",
+"82c6eb02b7fc",
+"c6b69c5e8eec",
+"f98c3a757f63"
+],
+"wrong": []
+},
+"lLkqjBOGgek#242": {
+"by": "hand",
+"same": [],
+"seen": [
+"1f4c7dc1bcf4",
+"4fb46089d263",
+"64fb0c9cb18e",
+"80d84b63b256",
+"ddacc8b6186f",
+"e2e31467b6b3"
+],
+"wrong": []
+},
+"lLkqjBOGgek#243": {
+"by": "hand",
+"same": [
+"If \u2026Rxg3 fxg3 \u2026Qxg3 Bc4 \u2026Nxe3, you win back their pawn on e3."
+],
+"seen": [
+"3bc59078f254",
+"5c0a4a9aeffd",
+"7c6328f7369e",
+"8f72ae3c1bcc",
+"942dd00646e0",
+"f4f9396dd45c"
+],
+"wrong": []
+},
+"lLkqjBOGgek#244": {
+"by": "hand",
+"same": [],
+"seen": [
+"0fa38f869da5",
+"22495e63a2c9",
+"2bc579d5efa7",
+"5b830b14ca6d",
+"82404e4b2004",
+"ff90c4db4d4c"
+],
+"wrong": []
+},
+"lLkqjBOGgek#245": {
+"by": "hand",
+"same": [],
+"seen": [
+"0fa38f869da5",
+"4bd032aeb67c",
+"7a84d7ac391a",
+"88a10e4ec6fb",
+"cef550fe229d",
+"fdef71d003b6"
+],
+"wrong": []
+},
+"lLkqjBOGgek#246": {
+"by": "hand",
+"same": [
+"After \u2026Qf4 Qc2 \u2026Qf5 f3 \u2026Nf4+ Kh1 \u2026Nd3, the knight is on d3, where it eyes f2, a hole no pawn can cover. Moving it also frees your queen on f5.",
+"Here's the plan: break with h4 to hit their pawn on g3. Then put a rook on the d file to hit their pawn on d4. Then plant a knight on d3. And bring your knight to f3, an outpost no pawn can chase it from, and the e-pawn backs it up."
+],
+"seen": [
+"04edf6ea3c56",
+"4f57162e918d",
+"7c83b01d3555",
+"8468a52eb284",
+"b799c00b02c1",
+"ed481048fc40"
+],
+"wrong": []
+},
+"lLkqjBOGgek#247": {
+"by": "hand",
+"same": [
+"They are material down, but your pawn on e2 can wait: it is guarded once and hit once, so Nxe2 now loses material. Kf2 comes first and adds an attacker; win it back later.",
+"Your e2 pushes your passed pawn \u2014 passed pawns must be pushed.",
+"Your passed pawn on e2 is the trump here \u2014 push it and make them deal with the promotion."
+],
+"seen": [
+"4ffccaecb201",
+"54d2c1c702ca",
+"5fc58bbaf3a3",
+"6366079b70a6",
+"928823787827",
+"d9d004aaeb6b"
+],
+"wrong": []
+},
+"lLkqjBOGgek#248": {
+"by": "hand",
+"same": [],
+"seen": [
+"58e3162ac918",
+"b6173f6f5f10",
+"b849a4c3960d",
+"b93cc7ccd4cc",
+"c751d109069f",
+"d33bba978779"
+],
+"wrong": []
+},
+"lLkqjBOGgek#249": {
+"by": "hand",
+"same": [],
+"seen": [
+"003a8976c439",
+"1518558447be",
+"6af016ce332a",
+"98a5eb53460a",
+"c01c1b79666f",
+"cedc071b1a5c"
+],
+"wrong": []
+},
+"lLkqjBOGgek#25": {
+"by": "hand",
+"same": [],
+"seen": [
+"a8fea586086b",
+"b7b96173266e",
+"be553e3d4a9e",
+"cd1b83e02c94",
+"e4201230f97f",
+"e87f28c754af"
+],
+"wrong": []
+},
+"lLkqjBOGgek#26": {
+"by": "hand",
+"same": [],
+"seen": [
+"4ad3d8e60bcc",
+"6d549ff00bfe",
+"788b73edfb25",
+"80ca47b4bed9",
+"c1fbefe013e2",
+"e4201230f97f"
+],
+"wrong": []
+},
+"lLkqjBOGgek#27": {
+"by": "hand",
+"same": [],
+"seen": [
+"30edf3a661a1",
+"600f3b5f5c0a",
+"696b40f2ae36",
+"98ffc9c7605a",
+"d9f8b4c60557",
+"f87df6cf115e"
+],
+"wrong": []
+},
+"lLkqjBOGgek#28": {
+"by": "hand",
+"same": [],
+"seen": [
+"0e78259252f6",
+"1bc096d8e237",
+"72b939ab3714",
+"9bf0bbcaf846",
+"cd1b83e02c94",
+"fed2e2dff8ee"
+],
+"wrong": []
+},
+"lLkqjBOGgek#29": {
+"by": "hand",
+"same": [],
+"seen": [
+"2cac6ed95d73",
+"70ce5b72fdc2",
+"72b939ab3714",
+"740b8229fa4a",
+"981847be8569",
+"dd8142793c3c"
+],
+"wrong": []
+},
+"lLkqjBOGgek#3": {
+"by": "hand",
+"same": [],
+"seen": [
+"41018dcba3a3",
+"7bc33aa5aef7",
+"c44e9da3cce3",
+"d585d1f5c485",
+"e97f5e3803cc",
+"ff3dce5b93b5"
+],
+"wrong": []
+},
+"lLkqjBOGgek#30": {
+"by": "hand",
+"same": [],
+"seen": [
+"433da3be4452",
+"497226bb2249",
+"4ec21656c540",
+"518e081a8a97",
+"8ae4b99d6953",
+"b6b193141fd3"
+],
+"wrong": []
+},
+"lLkqjBOGgek#31": {
+"by": "hand",
+"same": [],
+"seen": [
+"1204339fbe64",
+"3676f7bc95bb",
+"44b2482937a7",
+"518e081a8a97",
+"8ae4b99d6953",
+"e84adb8ab071"
+],
+"wrong": []
+},
+"lLkqjBOGgek#32": {
+"by": "hand",
+"same": [],
+"seen": [
+"0676225f0b00",
+"4ec21656c540",
+"9523bd19cb5c",
+"a91c507ff7d5",
+"a9be65d5e965",
+"e0a5fa3b30ae"
+],
+"wrong": []
+},
+"lLkqjBOGgek#33": {
+"by": "hand",
+"same": [
+"This is the minority attack: their two queenside pawns go at your three. b4 and b5 push at your pawn on c6 to leave you a weak pawn, and Rb1 puts a rook behind the b-pawn."
+],
+"seen": [
+"1025f642a124",
+"27ec226f87c0",
+"44b2482937a7",
+"b423690ef6ef",
+"d9a30792232d",
+"e3f6fa6dff60"
+],
+"wrong": []
+},
+"lLkqjBOGgek#34": {
+"by": "hand",
+"same": [],
+"seen": [
+"48c3346231f1",
+"7ae949188e6e",
+"7f6906cfaf47",
+"9202d6bd5f1c",
+"afa28c2f4604",
+"d97ddb173f90"
+],
+"wrong": []
+},
+"lLkqjBOGgek#35": {
+"by": "hand",
+"same": [],
+"seen": [
+"2e42d334f83d",
+"7ae949188e6e",
+"7f6906cfaf47",
+"8cd8d173e63e",
+"8d1bac3d5c59",
+"d97ddb173f90"
+],
+"wrong": []
+},
+"lLkqjBOGgek#36": {
+"by": "hand",
+"same": [],
+"seen": [
+"07db021067d5",
+"3bdc5621b269",
+"8cd8d173e63e",
+"a1b9674b8815",
+"e84adb8ab071",
+"ef263d1d821d"
+],
+"wrong": []
+},
+"lLkqjBOGgek#37": {
+"by": "hand",
+"same": [
+"After Nxe4 \u2026dxe4, the pawn has left d5, so your queen on d6 can use that square."
+],
+"seen": [
+"0370010d1e40",
+"5b3ae39baa29",
+"6803302c8f4e",
+"a7ca5b98fb44",
+"f4d8138715ca",
+"f99878235a13"
+],
+"wrong": []
+},
+"lLkqjBOGgek#38": {
+"by": "hand",
+"same": [
+"\u2026Rfe8 is about as good as \u2026Ne4, and the game stays about level."
+],
+"seen": [
+"22090ff836a7",
+"3935f48ffc9c",
+"3b4c1361d01a",
+"8afa83c28795",
+"cbb50f9a8f48",
+"f99162965b1e"
+],
+"wrong": []
+},
+"lLkqjBOGgek#39": {
+"by": "hand",
+"same": [],
+"seen": [
+"1161d1a65bd4",
+"19514cdc18a9",
+"3b4c1361d01a",
+"68b9be1afcef",
+"cbb50f9a8f48",
+"ce1b41909e3f"
+],
+"wrong": []
+},
+"lLkqjBOGgek#4": {
+"by": "hand",
+"same": [],
+"seen": [
+"006e53053687",
+"6c9c74538418",
+"8b036e733e43",
+"9a73f918b41d",
+"b9b798edfd94",
+"bcb1643500e7"
+],
+"wrong": []
+},
+"lLkqjBOGgek#40": {
+"by": "hand",
+"same": [],
+"seen": [
+"1161d1a65bd4",
+"17fecff7beaf",
+"531e17de1c39",
+"b27e70507481",
+"e9dbe8e8a485",
+"facabb4761c0"
+],
+"wrong": []
+},
+"lLkqjBOGgek#41": {
+"by": "hand",
+"same": [],
+"seen": [
+"1161d1a65bd4",
+"15f881bf7e32",
+"845721f1b3a3",
+"8cd8d173e63e",
+"ce1b41909e3f",
+"facabb4761c0"
+],
+"wrong": []
+},
+"lLkqjBOGgek#42": {
+"by": "hand",
+"same": [],
+"seen": [
+"8f6d0f4e8e80",
+"945d4ad54d7c",
+"a7b5817f7018",
+"c7b2ab64afaf",
+"e7a1581e1dae",
+"f2b27a19f8c1"
+],
+"wrong": []
+},
+"lLkqjBOGgek#43": {
+"by": "hand",
+"same": [
+"Rab1 walks into \u2026Bxb1, which takes their rook on b1 for your bishop."
+],
+"seen": [
+"1161d1a65bd4",
+"4309cf2e41e3",
+"531e17de1c39",
+"561011f2808f",
+"facabb4761c0",
+"fb6a4fb74047"
+],
+"wrong": []
+},
+"lLkqjBOGgek#44": {
+"by": "hand",
+"same": [],
+"seen": [
+"3a7f4b5e0fe9",
+"531e17de1c39",
+"68b9be1afcef",
+"92be007e1373",
+"a1b9674b8815",
+"eb7beed2b122"
+],
+"wrong": []
+},
+"lLkqjBOGgek#45": {
+"by": "hand",
+"same": [],
+"seen": [
+"156f0ecb91f1",
+"22090ff836a7",
+"63a627ebea93",
+"66ec7bd72be6",
+"6994d7df61a9",
+"c25c6285c057"
+],
+"wrong": []
+},
+"lLkqjBOGgek#46": {
+"by": "hand",
+"same": [],
+"seen": [
+"5fbcc55a799e",
+"6589e84ca803",
+"7d4710e83a2d",
+"7fb97d410d69",
+"a7414f17bf42",
+"c1ac2d8d7b94"
+],
+"wrong": []
+},
+"lLkqjBOGgek#47": {
+"by": "hand",
+"same": [],
+"seen": [
+"08f22b54349e",
+"0db0c5832152",
+"41440a3af4b9",
+"7864f7c213b2",
+"c69e6482bd4b",
+"f2948f415c08"
+],
+"wrong": []
+},
+"lLkqjBOGgek#48": {
+"by": "hand",
+"same": [],
+"seen": [
+"0370010d1e40",
+"0642b53fa3e4",
+"08f22b54349e",
+"41440a3af4b9",
+"7864f7c213b2",
+"9034e26e159e"
+],
+"wrong": []
+},
+"lLkqjBOGgek#49": {
+"by": "hand",
+"same": [
+"Nh2 moves their knight again after the pawn kicked it, and it is clearly the best move here. The next best, Nh4, gives up about a pawn.",
+"Nh4 leaves their knight loose on h4: nothing guards it there, and \u2026Qh6 hits it.",
+"Nh4 leaves their knight loose on h4: nothing guards it there, and \u2026Qh6 hits it. The engine prefers Nh2.",
+"Put yourself in their shoes after dxe4: only Nh2 keeps their score, and the next best, Nh4, gives up about a pawn. Patient play like this is not lame \u2014 it leaves them almost no good moves."
+],
+"seen": [
+"0cebc1696e73",
+"132aba76b230",
+"33ff8bab9d1b",
+"827a6f1ab985",
+"ba5cbf7ceafa",
+"de3cf4b3ad8f"
+],
+"wrong": []
+},
+"lLkqjBOGgek#5": {
+"by": "hand",
+"same": [],
+"seen": [
+"3001b948967e",
+"5c4f61d5c727",
+"8afa481b8062",
+"8b3ed3a5403a",
+"8dc8db6139b8",
+"a7047007cd3e"
+],
+"wrong": []
+},
+"lLkqjBOGgek#50": {
+"by": "hand",
+"same": [
+"Nh4 is a clear step down from Nh2, and you stay a little better."
+],
+"seen": [
+"132aba76b230",
+"36ec9b79ecce",
+"4ac2dd77e170",
+"81d5b32dfd81",
+"ba5cbf7ceafa",
+"d87162c973ff"
+],
+"wrong": []
+},
+"lLkqjBOGgek#51": {
+"by": "hand",
+"same": [
+"A good plan for you: \u2026Nf6 heads for d5, \u2026g6 takes h5 from their bishop, then \u2026Nd5 gets more active and centralises on d5.",
+"After \u2026Nf6 Nf1: your plan in the best line: \u2026g6 takes h5 from their bishop, then \u2026Nd5 gets more active and centralises on d5.",
+"\u2026Nf6, then \u2026Nd5 gets more active and centralises on d5: as good as the engine's \u2026Be6."
+],
+"seen": [
+"0f7dc2ff2205",
+"1e39843eebb7",
+"613c30f8f177",
+"7eb6ca2e4bde",
+"9dcac976725e",
+"e83c23bd9248"
+],
+"wrong": []
+},
+"lLkqjBOGgek#52": {
+"by": "hand",
+"same": [],
+"seen": [
+"31d4d111e96c",
+"428ce9cbf6a9",
+"4bcf6ceac055",
+"b7f7874081ee",
+"baaf50eb1419",
+"d2fe98963e47"
+],
+"wrong": []
+},
+"lLkqjBOGgek#53": {
+"by": "hand",
+"same": [],
+"seen": [
+"31d4d111e96c",
+"428ce9cbf6a9",
+"b7f7874081ee",
+"baaf50eb1419",
+"d2fe98963e47",
+"de04bedc8eff"
+],
+"wrong": []
+},
+"lLkqjBOGgek#54": {
+"by": "hand",
+"same": [
+"After Nh2 \u2026Be6: their plan in the best line: Nf1 heads for g3, Rec1 puts a rook on the half-open c-file, then Ng3 gets more active.",
+"After Rec1 \u2026f5: their plan in the best line: Nf1 heads for g3, then Ng3 gets more active.",
+"Their plan in the best line: Nf1 heads for g3, Rec1 puts a rook on the half-open c-file, then Ng3 gets more active."
+],
+"seen": [
+"3e0d1642b1a6",
+"43a6d5eb3d1a",
+"4b9c448abf0d",
+"847155ffb34b",
+"b23a2d328490",
+"bd9d0ebc4b97"
+],
+"wrong": []
+},
+"lLkqjBOGgek#55": {
+"by": "hand",
+"same": [
+"A good plan for you: \u2026Qg6 aims at their pawn on g2 in front of their king, then \u2026Be6 gets more active.",
+"\u2026Qg6 aims at their pawn on g2 in front of their king: as good as the engine's \u2026Be6."
+],
+"seen": [
+"1f2db56a3e24",
+"32b4df676594",
+"3a3eb9daafc2",
+"76f67132bcbf",
+"88ae720f2c71",
+"b5c36bbfd71e"
+],
+"wrong": []
+},
+"lLkqjBOGgek#56": {
+"by": "hand",
+"same": [
+"If Nf1 \u2026Rg6, Ng3 hits your units on f5 and e4 at once."
+],
+"seen": [
+"288e67f0ff0c",
+"3e0d1642b1a6",
+"43a6d5eb3d1a",
+"847155ffb34b",
+"db3cae371f24",
+"ee6f0cbd2756"
+],
+"wrong": []
+},
+"lLkqjBOGgek#57": {
+"by": "hand",
+"same": [],
+"seen": [
+"0f7dc2ff2205",
+"1e39843eebb7",
+"491bc808fb45",
+"69dba76a6917",
+"9dcac976725e",
+"ec16f965b4c1"
+],
+"wrong": []
+},
+"lLkqjBOGgek#58": {
+"by": "hand",
+"same": [
+"\u2026Nf6, then \u2026Nd5 gets more active and centralises on d5: as good as the engine's \u2026Be6."
+],
+"seen": [
+"0f7dc2ff2205",
+"1e39843eebb7",
+"2268ba7c08a7",
+"613c30f8f177",
+"6d5f4d35f7cd",
+"9dcac976725e"
+],
+"wrong": []
+},
+"lLkqjBOGgek#59": {
+"by": "hand",
+"same": [],
+"seen": [
+"2268ba7c08a7",
+"6d5f4d35f7cd",
+"c6c3681ceb8d",
+"d86204037e07",
+"d8c00eabf547",
+"f6b599dead9a"
+],
+"wrong": []
+},
+"lLkqjBOGgek#6": {
+"by": "hand",
+"same": [
+"The usual reply is \u2026Nf6. It adds a second guard to your pawn on d5, which their knight on c3 attacks.",
+"Theory continues \u2026Nf6, Bg5, \u2026c6."
+],
+"seen": [
+"1cc59b30bc1b",
+"3001b948967e",
+"4b170ca4ecac",
+"a7047007cd3e",
+"d7a63474f910",
+"fbad431f5531"
+],
+"wrong": []
+},
+"lLkqjBOGgek#60": {
+"by": "hand",
+"same": [],
+"seen": [
+"04fdbef159bb",
+"3c2ee624e08d",
+"40bb5536790d",
+"47d31583c4d0",
+"ee6f0cbd2756",
+"fabaa374b0da"
+],
+"wrong": []
+},
+"lLkqjBOGgek#61": {
+"by": "hand",
+"same": [],
+"seen": [
+"2268ba7c08a7",
+"cc7ea4a3de8b",
+"d0abce50f664",
+"d8c00eabf547",
+"e9ffb07cc1af",
+"f070d967faec"
+],
+"wrong": []
+},
+"lLkqjBOGgek#62": {
+"by": "hand",
+"same": [
+"After \u2026Be6 Nf1 \u2026Nb6 Rec1 \u2026f5 b4 \u2026Nd5, the knight is on d5, where it eyes c3, a hole no pawn can cover.",
+"After \u2026Nb6 Nf1 \u2026Be6 Rec1 \u2026f5 b4 \u2026Nd5, the knight is on d5, where it eyes c3, a hole no pawn can cover."
+],
+"seen": [
+"0f7dc2ff2205",
+"2268ba7c08a7",
+"6d5f4d35f7cd",
+"ac2e7e5ce03f",
+"d86204037e07",
+"d8c00eabf547"
+],
+"wrong": []
+},
+"lLkqjBOGgek#63": {
+"by": "hand",
+"same": [
+"Rc5 hits your knight on d5, and it clears the way for their rook on a1.",
+"They play Rc5 \u2014 it presses down the half-open c-file at your pawn on c6."
+],
+"seen": [
+"13e4d24a986c",
+"894ea1f22b65",
+"adc90d8435cd",
+"bc10d13b3b8f",
+"c185f8c297fe",
+"d8678c0ecdeb"
+],
+"wrong": []
+},
+"lLkqjBOGgek#64": {
+"by": "hand",
+"same": [
+"Nd5 plants your knight in the centre, where no pawn of theirs can ever chase it. Ask what each piece does \u2014 from d5 it eyes f4, e3, c3 and b4 \u2014 but a centralised piece is worth something even before it has a target."
+],
+"seen": [
+"025b6af69cc4",
+"475832428c76",
+"4faad1a7c1bf",
+"8902dde0d4d5",
+"bcafd60f329c",
+"ccc9e3811090"
+],
+"wrong": []
+},
+"lLkqjBOGgek#65": {
+"by": "hand",
+"same": [],
+"seen": [
+"475832428c76",
+"4faad1a7c1bf",
+"6bae8bfa5388",
+"a424d44ac266",
+"c185f8c297fe",
+"ccc9e3811090"
+],
+"wrong": []
+},
+"lLkqjBOGgek#66": {
+"by": "hand",
+"same": [
+"Their a3 prepares b4."
+],
+"seen": [
+"431f1c0f3803",
+"809e7b03599b",
+"82c6eb02b7fc",
+"a169a4500e1f",
+"db23f64df8c0",
+"e7a1581e1dae"
+],
+"wrong": []
+},
+"lLkqjBOGgek#67": {
+"by": "hand",
+"same": [],
+"seen": [
+"82c6eb02b7fc",
+"a44101bf2917",
+"ac05195afc9b",
+"ccc9e3811090",
+"d48d00e174e3",
+"dce5f1e98032"
+],
+"wrong": []
+},
+"lLkqjBOGgek#68": {
+"by": "hand",
+"same": [],
+"seen": [
+"26743a995cea",
+"401fb19a3215",
+"626e0ed6454b",
+"82c6eb02b7fc",
+"c6b69c5e8eec",
+"f98c3a757f63"
+],
+"wrong": []
+},
+"lLkqjBOGgek#69": {
+"by": "hand",
+"same": [],
+"seen": [
+"12a23650707a",
+"1f2db56a3e24",
+"28538d4a777c",
+"32b4df676594",
+"648fc26c8889",
+"ff4d7e5398c3"
+],
+"wrong": []
+},
+"lLkqjBOGgek#7": {
+"by": "hand",
+"same": [],
+"seen": [
+"0dcca8d3b662",
+"4862f6b1128c",
+"c505e3f918fe",
+"d7758b245672",
+"ec3c3474896d",
+"f72bcb5d9dce"
+],
+"wrong": []
+},
+"lLkqjBOGgek#70": {
+"by": "hand",
+"same": [
+"Your pawn on a4 freezes their b-pawn: b3 walks into a capture, and b4 is taken en passant."
+],
+"seen": [
+"28538d4a777c",
+"36731b2428c3",
+"648fc26c8889",
+"6f7000f0006b",
+"772179d6b16e",
+"c15da190f4ec"
+],
+"wrong": []
+},
+"lLkqjBOGgek#71": {
+"by": "hand",
+"same": [],
+"seen": [
+"0e5fabf7faf8",
+"792ecb8c2884",
+"84bbc20bea49",
+"897000d4be9b",
+"d6bd097e59c6",
+"e46a63d551ac"
+],
+"wrong": []
+},
+"lLkqjBOGgek#72": {
+"by": "hand",
+"same": [
+"\u2026Re6 heads for g6: from there your rook bears down on g2, beside their king.",
+"\u2026Re6 heads for their king \u2014 one more rook move brings it to bear.",
+"\u2026Re6 lifts the rook, then \u2026Rg6 aims at their pawn on g2 in front of their king and brings more force toward their king: as good as the engine's \u2026Qg6."
+],
+"seen": [
+"20c9d8a68706",
+"8de27fa586ae",
+"ad55c27f709e",
+"d9831bcdfb0a",
+"ee08a5db6525",
+"fb6721b0ae36"
+],
+"wrong": []
+},
+"lLkqjBOGgek#73": {
+"by": "hand",
+"same": [],
+"seen": [
+"0e5fabf7faf8",
+"36731b2428c3",
+"6f7000f0006b",
+"752628dd8ce2",
+"84bbc20bea49",
+"c15da190f4ec"
+],
+"wrong": []
+},
+"lLkqjBOGgek#74": {
+"by": "hand",
+"same": [],
+"seen": [
+"4cbaaee20088",
+"542ba8bac62b",
+"564d0ac61dd3",
+"6c56871b3827",
+"de42730f43c9",
+"e2e99aabac78"
+],
+"wrong": []
+},
+"lLkqjBOGgek#75": {
+"by": "hand",
+"same": [
+"After Rac1 \u2026Rh6: their plan in the best line: Bg4 offers the trade of bishops on f5, after \u2026Be6, Bxe6 takes your bishop on e6, then Nf1 heads for g3.",
+"They go Bg4, which threatens to win a bishop: they play Bxf5."
+],
+"seen": [
+"0227f2423e87",
+"15ee4f85c5bb",
+"37d2c53a7324",
+"5b7162b8f697",
+"be6b56cdcd18",
+"c53befb04ee3"
+],
+"wrong": []
+},
+"lLkqjBOGgek#76": {
+"by": "hand",
+"same": [],
+"seen": [
+"1275aeb82362",
+"1c8b4c2365fe",
+"5eadbfaa18ec",
+"7cfa50562941",
+"82404e4b2004",
+"917be4892f56"
+],
+"wrong": []
+},
+"lLkqjBOGgek#77": {
+"by": "hand",
+"same": [],
+"seen": [
+"0246e10389d4",
+"61d518f5331c",
+"773ad2ca7542",
+"7cfa50562941",
+"8af1003384ec",
+"f80fc6b828ab"
+],
+"wrong": []
+},
+"lLkqjBOGgek#78": {
+"by": "hand",
+"same": [],
+"seen": [
+"01cb1df584d8",
+"1ad29380377b",
+"47c05007ce63",
+"4fd38d24d968",
+"87da7f80c7c4",
+"cdb492aa29a6"
+],
+"wrong": []
+},
+"lLkqjBOGgek#79": {
+"by": "hand",
+"same": [],
+"seen": [
+"01cb1df584d8",
+"03b9ffb31fe0",
+"1ad29380377b",
+"47c05007ce63",
+"4fd38d24d968",
+"87da7f80c7c4"
+],
+"wrong": []
+},
+"lLkqjBOGgek#8": {
+"by": "hand",
+"same": [],
+"seen": [
+"08a6fe84ea7f",
+"31d679611a37",
+"4705cdc918d1",
+"8d1752f1b37e",
+"aaee340028ac",
+"abcc0c31d528"
+],
+"wrong": []
+},
+"lLkqjBOGgek#80": {
+"by": "hand",
+"same": [
+"After \u2026Qe7 Ne5 \u2026a4 Rac1 \u2026f6 Nc4, the knight is on c4, where it eyes d6 and b6, holes no pawn can cover.",
+"After \u2026a4 Rac1 \u2026Qe7 Ne5 \u2026f6 Nc4, the knight is on c4, where it eyes d6 and b6, holes no pawn can cover."
+],
+"seen": [
+"22495e63a2c9",
+"4bd032aeb67c",
+"5b830b14ca6d",
+"82404e4b2004",
+"956d6813a0ac",
+"fdef71d003b6"
+],
+"wrong": []
+},
+"lLkqjBOGgek#81": {
+"by": "hand",
+"same": [
+"You play f6 \u2014 it takes e5 from their knight on g4, which has only h2 left.",
+"You played f6 \u2014 it takes e5 from their knight on g4, which has only h2 left.",
+"You played f6 \u2014 it takes the e5 square away from their knight.",
+"Your f6 takes the e5 square away from their knight."
+],
+"seen": [
+"4bd032aeb67c",
+"71ded227d4d1",
+"96f220f50e1a",
+"ccdb1e67e17e",
+"cef550fe229d",
+"fdef71d003b6"
+],
+"wrong": []
+},
+"lLkqjBOGgek#82": {
+"by": "hand",
+"same": [
+"After Rc5 \u2026Rf8: your plan in the best line: \u2026h5 hits their knight on g4, after b4, \u2026axb4 takes their pawn on b4, then \u2026b6 hits their rook on c5.",
+"You play f6 \u2014 it takes e5 from their knight on g4, which has only h2 left."
+],
+"seen": [
+"4bd032aeb67c",
+"4d6017671638",
+"71ded227d4d1",
+"956d6813a0ac",
+"b63ac6b79209",
+"cdb492aa29a6"
+],
+"wrong": []
+},
+"lLkqjBOGgek#83": {
+"by": "hand",
+"same": [],
+"seen": [
+"0fa38f869da5",
+"4bd032aeb67c",
+"7a84d7ac391a",
+"88a10e4ec6fb",
+"cef550fe229d",
+"fdef71d003b6"
+],
+"wrong": []
+},
+"lLkqjBOGgek#84": {
+"by": "hand",
+"same": [
+"Nh2 goes backwards, and it is still a good move. A retreat is not a bad move by itself."
+],
+"seen": [
+"4d0e978bd29b",
+"77ac646c6938",
+"956d6813a0ac",
+"97b0331e7f43",
+"b73cf5cf9c69",
+"cdb492aa29a6"
+],
+"wrong": []
+},
+"lLkqjBOGgek#85": {
+"by": "hand",
+"same": [],
+"seen": [
+"22495e63a2c9",
+"4d6017671638",
+"5b830b14ca6d",
+"88a10e4ec6fb",
+"8aa9330f9d1f",
+"ea7457e9452e"
+],
+"wrong": []
+},
+"lLkqjBOGgek#86": {
+"by": "hand",
+"same": [
+"After Re1 \u2026Qe7: their plan in the best line: Nf1 heads for g3, Ng3 gets more active, then Qxa5 takes your pawn on a5."
+],
+"seen": [
+"24b8877cbce8",
+"3075d157fd21",
+"4a9b32687842",
+"52c332ecda60",
+"d9c7577748df",
+"eb3201d5f12b"
+],
+"wrong": []
+},
+"lLkqjBOGgek#87": {
+"by": "hand",
+"same": [
+"\u2026Rf8 puts your rook behind your pawn on f5, backing the push to f4."
+],
+"seen": [
+"1364172622f7",
+"17ef5c99ce5e",
+"1af84a273de3",
+"3a66916817b8",
+"6d59e07ef4ef",
+"8aa9330f9d1f"
+],
+"wrong": []
+},
+"lLkqjBOGgek#88": {
+"by": "hand",
+"same": [
+"You play Rf8: it puts the rook behind your f5 pawn \u2014 it guards it now, and owns the f-file when it opens.",
+"You played Rf8: it puts the rook behind your f5 pawn \u2014 it guards it now, and owns the f-file when it opens.",
+"\u2026Rf8 puts your rook behind your pawn on f5, backing the push to f4."
+],
+"seen": [
+"02652eee4cfb",
+"58def74a6a1f",
+"699f496191f7",
+"804c2069c3e2",
+"8aa9330f9d1f",
+"caa04bc92839"
+],
+"wrong": []
+},
+"lLkqjBOGgek#89": {
+"by": "hand",
+"same": [],
+"seen": [
+"433d14f5837a",
+"55a18c029c8c",
+"72dfc6fdd777",
+"c0c9d88f47b3",
+"c71001f73d29",
+"e1dcc9177d13"
+],
+"wrong": []
+},
+"lLkqjBOGgek#9": {
+"by": "hand",
+"same": [
+"A good plan for you: \u2026Bd6 offers the trade of bishops on f4, after Bxd6, \u2026Qxd6 takes their bishop on d6, then \u2026Ne7 develops.",
+"A good plan for you: \u2026h6 takes g5 from their knight, \u2026Bd6 offers the trade of bishops on f4, then after Bf4, \u2026Bxf4 takes their bishop on f4.",
+"After \u2026h6 Bf4: your plan in the best line: \u2026Bd6 offers the trade of bishops on f4, \u2026Bxf4 takes their bishop on f4, then \u2026Ne7 develops."
+],
+"seen": [
+"2b31ae727054",
+"7b16243b7045",
+"916737301469",
+"af2513818fdb",
+"ec3c3474896d",
+"f27ef6ca62ae"
+],
+"wrong": []
+},
+"lLkqjBOGgek#90": {
+"by": "hand",
+"same": [
+"After \u2026a4 Ng3: your plan in the best line: \u2026f4 hits their knight on g3 and strikes at their pawn on e3."
+],
+"seen": [
+"43c4ff7ff7b4",
+"4b5122086191",
+"a619349792c3",
+"b689c1c89062",
+"baefb86daa5c",
+"cefbd8f55ac7"
+],
+"wrong": []
+},
+"lLkqjBOGgek#91": {
+"by": "hand",
+"same": [],
+"seen": [
+"4b5122086191",
+"65df02b11636",
+"78e35b6a4ced",
+"b689c1c89062",
+"baefb86daa5c",
+"e2f2daf4bd83"
+],
+"wrong": []
+},
+"lLkqjBOGgek#92": {
+"by": "hand",
+"same": [
+"After \u2026Rg6 Kh1 \u2026Rg5 Ng3, the knight is on g3, where it hits your pawn on e4. Moving it also frees their rook on a1.",
+"\u2026Rg6 runs into Ng3, which hits your pawn on e4 and your pawn on f5 at once."
+],
+"seen": [
+"02652eee4cfb",
+"3c39c52f1e90",
+"46068a045402",
+"699f496191f7",
+"b8b2de36b5a1",
+"d9c7577748df"
+],
+"wrong": []
+},
+"lLkqjBOGgek#93": {
+"by": "hand",
+"same": [],
+"seen": [
+"41d353bbd1cd",
+"5e4a96ab189c",
+"aaf877c0f69e",
+"c86cfcdcafce",
+"ca3a24dbc4dc",
+"edb68381fbbd"
+],
+"wrong": []
+},
+"lLkqjBOGgek#94": {
+"by": "hand",
+"same": [],
+"seen": [
+"238289cafb4e",
+"455d3db65b86",
+"75779be17279",
+"b1feb35f332a",
+"e922c3aa356e",
+"f6e4bbb380f1"
+],
+"wrong": []
+},
+"lLkqjBOGgek#95": {
+"by": "hand",
+"same": [],
+"seen": [
+"43c4ff7ff7b4",
+"5eb71eeb2a6c",
+"b1feb35f332a",
+"b588b0e39483",
+"e24beae3718d",
+"e922c3aa356e"
+],
+"wrong": []
+},
+"lLkqjBOGgek#96": {
+"by": "hand",
+"same": [],
+"seen": [
+"3382562dcf8b",
+"35c8b9373ec6",
+"36c2757babbb",
+"43c4ff7ff7b4",
+"8883f86bd91a",
+"e922c3aa356e"
+],
+"wrong": []
+},
+"lLkqjBOGgek#97": {
+"by": "hand",
+"same": [],
+"seen": [
+"13dfbff8468b",
+"18a95b36fdc4",
+"3382562dcf8b",
+"626674043f21",
+"72e775529842",
+"e08d10cc13a2"
+],
+"wrong": []
+},
+"lLkqjBOGgek#98": {
+"by": "hand",
+"same": [
+"b5 leaves your pawn on c6 with no pawn to guard it, a lasting weakness."
+],
+"seen": [
+"0c370915fa9f",
+"48038e0a3211",
+"5e4ba7540fa8",
+"70e6a0702c25",
+"a839493d7de7",
+"ca71f94f631f"
+],
+"wrong": []
+},
+"lLkqjBOGgek#99": {
+"by": "hand",
+"same": [],
+"seen": [
+"43c4ff7ff7b4",
+"626674043f21",
+"6d3ed15a9f0d",
+"7f17be6d69a2",
+"b0155f784f84",
+"c75a26817268"
+],
+"wrong": []
 }
 }
