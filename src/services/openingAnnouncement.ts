@@ -16,7 +16,8 @@ import type { BookSource } from './openingSlip';
 import { bookDeparture, warmBookPosition, type BookDeparture } from './bookDeparture';
 import { sayMoveNoun } from './spokenMove';
 import { costWords, MISTAKE_CP } from './engineConstants';
-import { transposedOpening } from './openingPositions';
+import { transposedOpening, openingAtPosition } from './openingPositions';
+import { bookFamiliesThrough, bookMovesOfName } from './openingDetectionService';
 import { isWaypointOpening, planFor } from './openingIdentity';
 import type { DetectedOpening } from '../types';
 import type { MastersPlanRead } from './mastersPlanRead';
@@ -78,6 +79,53 @@ export function openingInWords(name: string): string {
 const COMMON_PART: Record<string, string> = {
   'Caro-Kann Defense|Maróczy Variation': 'Fantasy Variation',
 };
+/** THE ROADS AHEAD when the name is not news yet (Danya gold 2026-12-06:
+ *  "…g6 — a King's Indian or a Grünfeld"; "f3, the Sämisch"). Two answers:
+ *  - `families`: the book splits after the move into two families that
+ *    between them hold most of its named lines, each at least a fifth;
+ *  - `sets-up`: one reply away the board is a named position whose line (or
+ *    an ancestor of its name) is defined BY the move just played — its book
+ *    order ends on that move — reached here by another order.
+ *  `history` includes the move; `fenAfter` is the board it leaves. G3: every
+ *  name is a DB entry. */
+export function openingRoadsAhead(history: readonly string[], fenAfter: string, current: string | null):
+  { kind: 'families'; names: [string, string] } | { kind: 'sets-up'; name: string } | null {
+  const curFamily = current ? current.split(':')[0].trim() : null;
+  const fams = bookFamiliesThrough(history);
+  const total = fams.reduce((n, f) => n + f.lines, 0);
+  if (fams.length >= 2 && total > 0) {
+    const [a, b] = fams;
+    if (a.lines / total >= 0.2 && b.lines / total >= 0.2 && (a.lines + b.lines) / total >= 0.7 && a.family !== curFamily && b.family !== curFamily) {
+      return { kind: 'families', names: [a.family, b.family] };
+    }
+  }
+  const san = history[history.length - 1];
+  if (!san) return null;
+  const clean = (s: string): string => s.replace(/[+#!?]+$/, '');
+  let board: Chess;
+  try { board = new Chess(fenAfter); } catch { return null; }
+  const found = new Set<string>();
+  for (const reply of board.moves()) {
+    const c = new Chess(fenAfter);
+    c.move(reply);
+    const at = openingAtPosition(c.fen());
+    if (!at) continue;
+    // The name and each ancestor up its comma hierarchy.
+    const [family, ...rest] = at.name.split(':');
+    const parts = rest.join(':').split(',').map((p) => p.trim()).filter(Boolean);
+    for (let n = parts.length; n >= 1; n--) {
+      const name = `${family.trim()}: ${parts.slice(0, n).join(', ')}`;
+      const pgn = bookMovesOfName(name);
+      if (!pgn || clean(pgn[pgn.length - 1]) !== clean(san) || pgn.length % 2 !== history.length % 2) continue;
+      if (current && (current === name || current.startsWith(name))) continue;
+      if (GENERIC_TAIL.test(parts[n - 1])) continue;
+      found.add(name);
+    }
+  }
+  if (found.size !== 1) return null;
+  return { kind: 'sets-up', name: [...found][0] };
+}
+
 function spoken(name: string): string {
   const [family, ...rest] = name.split(':');
   const tail = rest.join(':').trim();
@@ -249,7 +297,18 @@ export function openingAnnouncementForGame(
   // detector sharpened forty moves in — it announced "You left the book with
   // the pawn to h5" at move 39 (run C walk 2026-09-30). Stale: say nothing.
   if (spokenName !== null && dep && history.length - dep.ply > 1) return null;
-  return openingAnnouncement(det, dep, spokenName, studentColor, plan, transposed);
+  const said = openingAnnouncement(det, dep, spokenName, studentColor, plan, transposed);
+  if (said || !det || !spokenName || transposed || dep) return said;
+  // A SIBLING VARIATION BY THE MOVE ORDER ITSELF (Danya gold 2026-12-06: "the
+  // …Qd6 Scandinavian" was never named — "Mieses-Kotroc" → "Gubinsky-Melts"
+  // share only the family, which the general rule reads as a transposition).
+  // When the move just played is the last move of the new name's own book line,
+  // the new variation is the move's news.
+  const byOrder = (det as Partial<DetectedOpening>).plyCount;
+  const family = det.name.split(':')[0].trim();
+  if (byOrder !== history.length || spokenName.split(':')[0].trim() !== family || det.name.startsWith(spokenName)) return null;
+  const tail = spoken(det.name).split(':').slice(1).join(':').split(',').map((x) => x.trim()).filter(Boolean);
+  return tail.length ? `It's ${tailOfFamily(tail, family)}.` : null;
 }
 
 /** Warm the book read for the position now on the board — the surface calls

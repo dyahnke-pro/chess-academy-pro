@@ -370,6 +370,13 @@ export function depthClauses(args: {
     const toMove = new Chess(args.fen).turn();
     const topUci = args.topLines[0]?.moves?.[0];
     const engineBest = (() => { try { return topUci ? new Chess(args.fen).move({ from: topUci.slice(0, 2), to: topUci.slice(2, 4), promotion: topUci[4] }).san : null; } catch { return null; } })();
+    // READ FOR A MOVE ALREADY PLAYED THAT WAS NOT THE ENGINE'S (transcript gold
+    // 2026-12-06): every read below that names the engine's move as the move
+    // to play would advise, on the played move's turn, a move other than the
+    // one on the board. Those reads speak only when the move played is the
+    // engine's own (`speedRunReads` holds its own the same way).
+    const cleanSan = (x: string): string => x.replace(/[+#!?]/g, '');
+    const playedOther = !!args.played && !!engineBest && cleanSan(args.played) !== cleanSan(engineBest);
     if (toMove === args.studentColor) {
       // Never argue with the engine: the verdict on the stop is its own
       // (game 2, 10.Ng5 — the engine prefers h3, so h3 is the answer, not a flaw).
@@ -423,6 +430,7 @@ export function depthClauses(args: {
     if (toMove === args.studentColor) {
       const geo = readBoardAll('tacticGeometry', { fen: args.fen, me: args.studentColor, pv: args.topLines[0]?.moves ?? [], register: 'live', ...(args.lastOpponentMove ? { lastOpponentMove: args.lastOpponentMove } : {}) });
       for (const g of geo) {
+        if (g.namesStudentMove && playedOther) continue;
         if (g.namesStudentMove && !args.nameMove) {
           if (g.heldForm) out.push({ kind: 'speedrun-read', text: g.heldForm.text, proof: g.heldForm.proof, ...(g.heldForm.squares.length ? { squares: [...g.heldForm.squares] } : {}), claim: readKey(g) });
           continue;
@@ -437,6 +445,7 @@ export function depthClauses(args: {
     for (const o of order.filter((x) => !x.namesMove)) pushOrder(o);
     // A read that names the move speaks it only where the move is earned;
     // elsewhere it speaks its IDEA — the habit of thought without the answer.
+    if (playedOther) return out;
     if (!args.nameMove || toMove !== args.studentColor) {
       for (const r of reads.filter((x) => x.namesMove && x.idea)) push(r, r.idea as string);
       for (const r of kings.filter((x) => x.namesMove && x.idea)) pushKing(r, r.idea as string);

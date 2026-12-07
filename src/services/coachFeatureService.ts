@@ -2578,7 +2578,7 @@ function* reviewSegmentSteps(
           // from the first identity that carries an idea or a masters plan.
           const teaches = !!det && !isWaypointOpening(det.name) && (!!identityFor(det.name) || !!planFor(det.name));
           const namedOpening = openingAt(story.current(), 'named');
-          const announce = det && teaches ? readBoard('openingNamed', { det, history, spokenName: namedOpening, student: studentColorWB, transposed, fen: fenPair.fenAfter })?.text ?? null : null;
+          const announce = det && teaches ? readBoard('openingNamed', { det, history, spokenName: namedOpening, student: studentColorWB, transposed, fen: fenPair.fenAfter, roads: false })?.text ?? null : null;
           // A story beat on this move that already names it ("They've gone for
           // the Italian Game", "You chose the Two Knights Defense") says the
           // name with its reason; the bare announcement would say it twice.
@@ -2786,6 +2786,9 @@ function* reviewSegmentSteps(
           // and its cost from one search.
           reads: storedIntentReads(fenPair.fenBefore, m.san, m),
           costCp: recordedMoveCost(m, moverColor),
+          // The mover's earlier moves in this game, priced the same way: the
+          // main mistake so far is relative (`evalWords`).
+          moverPriorCostsCp: moves.slice(0, i).filter((_, j) => (i - j) % 2 === 0).map((x) => Math.max(0, recordedMoveCost(x, moverColor) ?? 0)),
         // REVIEW'S DEEP DIVE (David 2026-11-16: "wire in the missing review
         // builds"): the move's own steps, and two the thought builds that no
         // Review producer says — "not yet, first this" (the move order, the

@@ -123,6 +123,10 @@ export interface MoveThoughtInput {
   /** What the move cost its mover against the best move (cp, >= 0), from
    *  one search; null when the surface does not know. */
   costCp: number | null;
+  /** The mover's EARLIER moves in this game, what each cost (cp, ≥ 0): the
+   *  main mistake so far is relative. Null/absent where the surface does not
+   *  know the game's costs (a lesson's taught line). */
+  moverPriorCostsCp?: readonly number[] | null;
   /** REQUIRED: may this surface speak opening THEORY (the named opening this
    *  board equals, the book move)? Only where the student asked for it —
    *  Review's Theory button, chat, a lesson (David 2026-11-06: "Keep the
@@ -511,12 +515,12 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
     if (i.story && i.namesOpening) {
       const after = [...i.history, i.san];
       const { det, transposed } = openingNameForBoard(detectOpeningByOrder(after), fenAfter, after.length);
-      if (det && !isWaypointOpening(det.name)) {
+      if (det) {
         const back = i.history.slice(0, Math.max(0, i.history.length - 1));
         const prevFen = (() => { try { const c = new Chess(); for (const s of back) c.move(s); return c.fen(); } catch { return null; } })();
         const prev = prevFen && back.length > 0 ? openingNameForBoard(detectOpeningByOrder(back), prevFen, back.length).det?.name ?? null : null;
         const spokenName = prev && !isWaypointOpening(prev) ? prev : null;
-        for (const f of readBoardAll('openingNamed', { det, history: after, spokenName, student: studentColor, transposed, fen: fenAfter })) {
+        for (const f of readBoardAll('openingNamed', { det, history: after, spokenName, student: studentColor, transposed, fen: fenAfter, roads: true })) {
           facts.push({ ...f, namesStudentMove: false, source: 'openingStory', idea: 'plan', weight: 38 });
         }
       }
@@ -559,6 +563,14 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
 
   // THE PIECE'S TRIP down the line that follows (not the deep fact's walk).
   push(readBoardAll('moveRoute', { words, line: i.line, skipFrom: deepAt?.from ?? null }), 'pieceRoute');
+  // WHAT THE MOVE IS FOR (`purposeIdeas`): the room it clears, where the
+  // piece heads, the x-ray, the pin it steps out of, the pressure it adds, two
+  // threats at once, the kick it is safe from, the guard it takes over, the
+  // king step that came first — read off the board and the lines after it.
+  {
+    const studentSeat: 'w' | 'b' = mine ? sideOf(i.fenBefore) : sideOf(fenAfter);
+    push(readBoardAll('purposeIdeas', { words, student: studentSeat, lines: follow, reads: i.reads }), 'moveGains');
+  }
 
   // NOT YET — FIRST THIS (his "I didn't take on h4 right away; Be5 first"):
   // the one in-between detector, said about the move just played. Both seats.
@@ -1052,7 +1064,7 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
             // to the centre, development next, the swing to the king, and
             // what this move changed (a king going long, a pawn freed, a new
             // target). Both seats; the engine's lines veto and order.
-            ...readBoardAll('planIdeas', { fen: after, prior: { fenBefore: i.fenBefore, san: i.san }, lines, student }).map((f) => ({ f, idea: planIdeaKind(f.claims[0] ?? ''), weight: 50 })),
+            ...readBoardAll('planIdeas', { fen: after, prior: { fenBefore: i.fenBefore, san: i.san }, lines, priorLines: (i.reads?.before ?? []).map((l) => ({ moves: l.moves, cp: l.evaluation, mate: l.mate ?? null })), student }).map((f) => ({ f, idea: planIdeaKind(f.claims[0] ?? ''), weight: 50 })),
             // The tactic in the line (transcript gold, tactic-found/missed):
             // the shot the move lands, the one the board's best line holds or
             // the move walked into, the one the mover's best move had, the
@@ -1208,9 +1220,19 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
     // board's own MultiPV read, whether the choice mattered, and the standing
     // it leaves (one claim with the standing above: `standing:<band>`).
     if (i.reads && i.reads.before.length > 0) {
-      push(readBoardAll('evalWords', { words, student, before: i.reads.before, after: i.reads.after }), 'evalRead');
+      push(readBoardAll('evalWords', { words, student, before: i.reads.before, after: i.reads.after, priorCostsCp: i.moverPriorCostsCp ?? null }), 'evalRead');
     }
   }
+  // PIECE SQUARES, PAWN WEAKNESSES AND THE KING (`squareReads`, Danya gold):
+  // what the move's square does for its piece, what a pawn move leaves, and on
+  // the board after it a stranded queen, the luft move, a king left in the
+  // middle. Board geometry only, so every surface reads it.
+  // JUDGEMENTS READ OFF THE BOARD (`boardJudgements`, Danya gold): a lag in
+  // development that costs, a side turning passive, a healthy structure, a
+  // safe king, a decisive threat, pressure on a wing — each on the move that
+  // makes it news, off the engine's reads around the move where there are any.
+  push(readBoardAll('boardJudgements', { words, student: mine === (sideOf(i.fenBefore) === 'w') ? 'w' : 'b', history: i.history, after: i.reads?.after ?? [], passAfter: i.reads?.passAfter ?? [] }), 'teachingMove');
+  push(readBoardAll('squareReads', { words, line: i.line, student: mine === (sideOf(i.fenBefore) === 'w') ? 'w' : 'b' }), 'teachingMove');
   // THE REPLY TREE (his "if Black plays Qe7, you play d4, cementing the
   // knight"), through the one registry: the replies likely at this level and
   // the engine's best, each with the answer its own line proves, off the
@@ -1583,7 +1605,7 @@ export function studentMoveFacts(i: Omit<MoveThoughtInput, 'phrases'>): ThoughtF
  *  worth it because …") — Learn's own line. A lesson only: Review says the
  *  move's purpose through its own intent read. Null without the pass reads,
  *  which are the proof. */
-function purposeFact(i: Omit<MoveThoughtInput, 'phrases'>, voice: LessonVoice): ThoughtFact | null {
+export function purposeFact(i: Omit<MoveThoughtInput, 'phrases'>, voice: LessonVoice): ThoughtFact | null {
   if (!i.reads || i.moverIsStudent === undefined) return null;
   // The rule is said on the board where the prepared move would be played:
   // after the reply in the line, with the rules the lesson has taught there.

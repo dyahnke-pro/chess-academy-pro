@@ -36,6 +36,29 @@ describe('moveVerdictOf — the move\'s worth in a player\'s words', () => {
     expect(verdict('vc-26ZXZEiudhA-21')?.nature).toBe('retreat');
     expect(verdict('vc-6si_sctYAS0-11')?.nature).toBe('again');
   });
+  it('his practical move and the engine\'s preference: Nxb5 keeps the band, cxb5 is better (David\'s rule)', () => {
+    const v = verdict('vc-2Mys0GRUgM4-21');
+    expect(v?.grade).toBe('practical');
+    expect(v?.bestSan).toBe('cxb5');
+  });
+  it('a move that changes the band is still an inaccuracy, never "practical" (…Qb4)', () => {
+    expect(verdict('vc-26ZXZEiudhA-22')?.grade).toBe('inaccuracy');
+  });
+  it('the main mistake so far is relative: …Qb6 cost more than every earlier Black move', () => {
+    const f = at('vc-6si_sctYAS0-14') as Fx & { fenBefore: string; san: string; moverPriorCostsCp: number[] };
+    const v = moveVerdictOf(f.fenBefore, f.san, f.before, f.after ?? [], f.moverPriorCostsCp);
+    expect(v?.main).toBe(true);
+    expect(moveVerdictOf(f.fenBefore, f.san, f.before, f.after ?? [], [...f.moverPriorCostsCp, 200])?.main).toBe(false);
+    expect(moveVerdictOf(f.fenBefore, f.san, f.before, f.after ?? [], null)?.main).toBe(false);
+  });
+  it('a lost game lost faster: …Ke7 against …Kg8 (6si, after Ng5+)', () => {
+    const v = verdict('bank-6si-Ke7');
+    expect(v?.grade).toBe('hastens');
+    expect(v?.bestSan).toBe('Kg8');
+  });
+  it('…Nc3 dropping the knight is a blunder; fxg4 held', () => {
+    expect(verdict('bank-26ZX-Nc3')?.grade).toBe('blunder');
+  });
   it('a plain good move with nothing to say about it stays silent (Ne4, 26ZX move 16)', () => {
     expect(verdict('vc-26ZXZEiudhA-31')).toBeNull();
   });
@@ -44,6 +67,7 @@ describe('moveVerdictOf — the move\'s worth in a player\'s words', () => {
     expect(v).not.toBeNull();
     if (!v) return;
     const t = renderMoveVerdict({ ...v, piece: 'n', costWords: 'about a pawn and a half', gapWords: null }, 'Nc3', 'their', 'k');
+    expect(renderMoveVerdict({ ...v, main: true, piece: 'n', costWords: 'about a pawn', gapWords: null }, 'Nc3', 'their', 'k')).toMatch(/their main mistake of the game so far/);
     expect(t).toMatch(/^Nc3 is (a|a real) mistake/);
   });
 });
@@ -118,7 +142,7 @@ describe('"any move is fine" read for the move a lesson just played (root-cause 
 describe('the registry reads it for the lesson fact set', () => {
   it('evalWords returns the grade and the standing for …f6', () => {
     const f = at('vc-6si_sctYAS0-24');
-    const out = readBoardAll('evalWords', { words: { fenBefore: f.fenBefore, san: f.san, moverIsStudent: false, tense: 'past', namesPlayedMove: true }, student: 'w', before: ranked(f.before), after: ranked(f.after ?? []) });
+    const out = readBoardAll('evalWords', { words: { fenBefore: f.fenBefore, san: f.san, moverIsStudent: false, tense: 'past', namesPlayedMove: true }, student: 'w', before: ranked(f.before), after: ranked(f.after ?? []), priorCostsCp: null });
     expect(out.map((x) => x.text).join(' ')).toMatch(/f6 is (a|a real) mistake/);
     expect(out.some((x) => /You are winning/.test(x.text))).toBe(true);
   });

@@ -33,6 +33,7 @@ import type { MistakeCauseKind } from './mistakeCause';
 import type { MisconceptionTagId } from '../data/misconceptionTags';
 import type { PlanIdea } from './planIdeas';
 import type { LineTactic, Strike, StrikeUnit, HitPin, DropRead } from './lineTactics';
+import type { PurposeIdea } from './purposeIdeas';
 
 /** The board a fact is about, relative to the board on screen. */
 export type FactRelation = 'now' | 'past' | 'line' | 'try';
@@ -944,6 +945,25 @@ export function renderPlanTarget(p: { mine: boolean; piece: string; thing: strin
   return `${head} In ${countOf(p.horizon)} moves ${atk}, and ${guard}.`;
 }
 
+/** Several targets named by piece, their squares lit on the board — but
+ *  when two would read the same ("your pawn and your pawn", 475Q 11.Bg5 …Qb6
+ *  against d4 and b2), one owner and kind is said once with every square:
+ *  "your pawns on d4 and b2". A name that is unique keeps its square off. */
+function hitList(hits: readonly string[]): string {
+  if (hits.length < 2) return andList([...hits]);
+  const bare = hits.map((h) => h.replace(/ on [a-h][1-8]$/, ''));
+  if (new Set(bare).size === bare.length) return andList(bare);
+  const same = bare.every((b) => b === bare[0]);
+  const sqOf = (h: string): string => (h.match(/ on ([a-h][1-8])$/) ?? ['', ''])[1];
+  if (same && hits.every((h) => sqOf(h))) {
+    const [owner, ...kind] = bare[0].split(' ');
+    const plural = kind.join(' ').replace(/^(.*?)$/, (k) => (/s$/.test(k) ? k : `${k}s`));
+    return `${owner} ${plural} on ${andList(hits.map(sqOf))}`;
+  }
+  // Mixed: a name said twice keeps its square, a unique one drops it.
+  return andList(hits.map((h, k) => (bare.filter((b) => b === bare[k]).length > 1 ? h : bare[k])));
+}
+
 /** The counterplay — said alive or dead, its stopper named as its side's move. */
 export function renderCounterplay(c: {
   mine: boolean; alive: boolean; piece: string; from: string; to: string; hits: readonly string[];
@@ -954,7 +974,7 @@ export function renderCounterplay(c: {
   // Two targets or more are named by piece: "from d8 it hits your queen on c8
   // and your rook on h1" read three squares in one sentence (humanSquares
   // gate, 2026-11-21). The board lights each target's square.
-  const hit = andList(c.hits.length > 1 ? c.hits.map((h) => h.replace(/ on [a-h][1-8]$/, '')) : [...c.hits]);
+  const hit = hitList(c.hits);
   let head: string;
   if (c.brk && !c.brk.takes) head = rotateStem([`${owner} one resource is the pawn break ${c.brk.named}, hitting ${hit}.`, `${owner} counterplay is the push ${c.brk.named}, against ${hit}.`], c.stem);
   else if (c.brk) {
@@ -2855,10 +2875,20 @@ export function renderStandingWords(d: { band: EvalBand; favoursStudent: boolean
 
 /** The move's grade. `subject` names the move ("Nc6", "Your move"), `owner`
  *  says whose pieces ("your" / "their"). */
-export function renderMoveVerdict(v: { grade: 'clear-best' | 'good' | 'simplest' | 'better-recapture' | 'inaccuracy' | 'mistake' | 'blunder'; nature: 'retreat' | 'again' | 'develop' | 'grab' | null; piece: string; bestSan: string | null; runnerUp: { san: string; gapCp: number } | null; costWords: string; gapWords: string | null; square: string | null }, subject: string, owner: 'your' | 'their', key: string): string {
+export function renderMoveVerdict(v: { grade: 'clear-best' | 'good' | 'simplest' | 'better-recapture' | 'inaccuracy' | 'mistake' | 'blunder' | 'practical' | 'hastens'; nature: 'retreat' | 'again' | 'develop' | 'grab' | null; piece: string; bestSan: string | null; runnerUp: { san: string; gapCp: number } | null; costWords: string; gapWords: string | null; square: string | null; main: boolean }, subject: string, owner: 'your' | 'their', key: string): string {
   const k = stemKeyOf(key);
   const piece = PIECE_WORD[v.piece] ?? 'piece';
+  // THE MAIN MISTAKE SO FAR (relative: the biggest swing of that side's game
+  // up to here), said with what it cost.
+  if (v.main && (v.grade === 'inaccuracy' || v.grade === 'mistake' || v.grade === 'blunder')) {
+    return `${subject} is ${owner} main mistake of the game so far: it gives up ${v.costWords}${v.bestSan ? `, where ${v.bestSan} was the move` : ''}.`;
+  }
   switch (v.grade) {
+    case 'practical': return rotateStem([
+      `${subject} is a good practical move: the game stays where it was. The engine prefers ${v.bestSan}, ${v.costWords} better.`,
+      `${subject} is a sound practical choice, though the engine prefers ${v.bestSan} by ${v.costWords}.`,
+    ], k);
+    case 'hastens': return `${subject} makes it worse: ${v.bestSan} would have held out longer.`;
     case 'blunder': return `${subject} is a blunder: it gives away ${v.costWords}${v.bestSan ? `, where ${v.bestSan} held` : ''}.`;
     case 'mistake': return rotateStem([`${subject} is a mistake: it costs ${v.costWords}.`, `${subject} is a real mistake. It gives up ${v.costWords}.`], k);
     case 'inaccuracy': return rotateStem([`${subject} is a small inaccuracy: it gives up ${v.costWords}.`, `${subject} is a mild inaccuracy, ${v.costWords} worse than the best.`], k);
@@ -2903,6 +2933,8 @@ export function renderDecisionWeightIdea(played: boolean, key: string): string {
     ? rotateStem(['That was not a big decision — several moves were about equally good.', 'Nothing hinged on that move — several did the same job.'], stemKeyOf(key))
     : rotateStem(['Your next move is not a big decision — several are about equally good.', 'A few moves do the same job here. It is not a critical moment.', 'Nothing hinges on your next move — several do the same job.'], stemKeyOf(key));
 }
+function them(mine: boolean): string { return mine ? 'them' : 'you'; }
+
 function castleWords(san: string): string {
   return san.startsWith('O-O') ? ', the king to safety and a rook toward the centre' : '';
 }
@@ -2928,7 +2960,8 @@ export function renderPlanIdea(p: PlanIdea, student: 'w' | 'b', key: string): st
         const prep = l.prep && !p.levers.slice(0, i).some((x) => x.move === l.prep) ? `${l.prep} prepares ${l.move}, which ` : `${i === 0 ? '' : 'Then '}${l.move} `;
         return `${openSentence(prep)}hits ${their} pawn on ${l.hits}.`;
       });
-      return [lead, ...steps].join(' ');
+      const why = p.order ? `${p.order.first} comes first: after ${p.order.later}, ${their} pawn on ${p.order.link} steps on to ${p.order.step} and ${p.order.later} hits nothing.` : null;
+      return [lead, ...steps, ...(why ? [why] : [])].join(' ');
     }
     case 'pawn-guard':
       return `${Your} pawn on ${p.pawn} has no pawn guarding it, and ${their} pieces hit it ${p.attackers === 1 ? 'once' : p.attackers === 2 ? 'twice' : `${NUM[p.attackers] ?? p.attackers} times`}. A pawn is the steadiest guard: ${p.blocker ? `once ${your} ${PIECE[p.blocker.piece]} on ${p.blocker.square} moves, ` : ''}${p.move} gives it one.`;
@@ -2961,7 +2994,7 @@ export function renderPlanIdea(p: PlanIdea, student: 'w' | 'b', key: string): st
     }
     case 'develop-next':
       return p.moves.length === 1
-        ? (mine ? `Next comes development: ${p.moves[0]}${castleWords(p.moves[0])}.` : `Their next move is likely development: ${p.moves[0]}${castleWords(p.moves[0])}.`)
+        ? (mine ? `Next comes development: ${p.moves[0]}${castleWords(p.moves[0])}.` : `Their plan is development: ${p.moves[0]}${castleWords(p.moves[0])}.`)
         : `${openSentence(mine ? 'the development plan' : 'their development plan')}: ${p.moves[0]} first, then ${andList(p.moves.slice(1))}.`;
     case 'swing':
       return `${p.first ? '' : 'In the best line, '}${p.move} swings ${your} ${PIECE[p.piece] ?? 'piece'} to the kingside, toward ${their} king.`;
@@ -2969,6 +3002,30 @@ export function renderPlanIdea(p: PlanIdea, student: 'w' | 'b', key: string): st
       return `${Your} ${p.move} gives up castling short, so ${your} king on ${p.king} will go long.`;
     case 'pawn-freed':
       return `${Your} ${p.move} frees ${your} pawn on ${p.pawn}: ${orList(p.pushes)} can come now, and a push hits ${their} pawn on ${p.hits}.`;
+    case 'base-choice': {
+      if (p.played) return `${Your} ${p.develop} develops and lets ${p.capture} take ${your} pawn on ${p.base}, the base of ${your} chain. ${p.hold} would have kept a pawn behind it.`;
+      const price = p.costCp < 25 ? 'about the same' : p.costCp < 60 ? 'about half a pawn lower' : 'close to a pawn lower';
+      return `Two ways to meet the pressure on ${your} pawn on ${p.base}: ${p.hold} keeps a pawn behind it, while ${p.develop} develops and lets ${p.capture} take the base of ${your} chain. The engine rates the developing line ${price}: that is the price of the time.`;
+    }
+    case 'material-open':
+      return `${mine ? 'You are' : 'They are'} ${p.ahead >= 2 ? `${NUM[Math.floor(p.ahead)] ?? Math.floor(p.ahead)} pawns` : 'a pawn'} up, so opening lines with ${p.move} suits ${mine ? 'you' : 'them'}: the ${p.file}-file has no pawn of ${mine ? 'yours' : 'theirs'} on it now.`;
+    case 'line-regain':
+      return `After ${p.after}, ${p.regain} wins the ${p.pawns >= 3 ? 'material' : p.pawns >= 2 ? 'two pawns' : 'pawn'} back.`;
+    case 'route':
+      return `${p.first ? '' : 'A good plan: '}${p.moves[0]} and then ${p.moves[1]}, the route for ${your} ${PIECE[p.piece] ?? 'piece'}.`;
+    case 'minority-attack':
+      return `This is the minority attack: ${your} two queenside pawns go at ${their} three. ${andList(p.pawns)} ${p.pawns.length > 1 ? 'push' : 'pushes'} at ${their} pawn on ${p.target} to leave ${them(mine)} a weak pawn${p.rook ? `, and ${p.rook} puts a rook behind the b-pawn` : ''}.`;
+    case 'king-in':
+      return `In the ending the king is a fighting piece: ${andList(p.moves)} ${p.moves.length > 1 ? 'bring' : 'brings'} ${your} king toward the centre.`;
+    case 'rook-behind':
+      return `${p.move} puts ${your} rook behind ${your} pawn on ${p.pawn}, backing the push to ${p.push}.`;
+    case 'open-file-king':
+      return `The ${p.file}-file is already ${p.half ? 'half-open' : 'open'} toward ${their} king on ${p.king}, with ${your} rook on ${p.rook}: no pawn storm is needed to get at it.`;
+    case 'grab-or-develop': {
+      const price = p.costCp < 60 ? 'about half a pawn' : p.costCp < 120 ? 'about a pawn' : 'more than a pawn';
+      const dev = p.frees ? `${p.develop}, which frees ${your} bishop on ${p.frees},` : p.develop;
+      return `Development before grabbing pawns: ${dev} is worth ${price} more than ${p.grab} by the engine.${p.played === p.grab ? ` ${Your} ${p.grab} took the pawn instead.` : ''}`;
+    }
     case 'greek-gift-setup':
       return `If ${mine ? 'they' : 'you'} castle short, ${your} bishop on ${p.bishop} is already aimed at h${p.king[1] === '8' ? '7' : '2'}. With ${your} knight on ${p.knight} one jump from g${p.king[1] === '8' ? '5' : '4'} and the queen behind it, that is the Greek gift setup.`;
     case 'outpost-trade':
@@ -3146,4 +3203,230 @@ export function renderWhyNot(d: WhyNotData): string {
   if (d.engineBest) return `${first}. The engine still rates it best, a little ahead of ${d.bestName}.`;
   const close = d.costCp !== null && d.costCp < 30;
   return `${first}. ${close ? `The engine rates it close to ${d.bestName}.` : `The engine prefers ${d.bestName}.`}`;
+}
+
+// ───────────── SQUARE READS (`squareReads`): what a square does for a piece,
+// what a pawn move leaves, where the king stands (Danya gold 2026-12-06). ─────
+
+const SQ_PIECE: Record<string, string> = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
+const sqOwner = (mine: boolean): string => (mine ? 'your' : 'their');
+const sqOwnerCap = (mine: boolean): string => (mine ? 'Your' : 'Their');
+
+/** The move's piece guards own units from its new square. `subject` names the
+ *  move ("Be6", "Your move"). */
+export function renderSquareGuards(d: { mine: boolean; piece: string; to: string; guards: readonly string[]; units: readonly string[]; hit: { by: string; byPiece: string } | null; quieter: { square: string; room: number; altRoom: number } | null; retreat: boolean }, subject: string, key: string): string {
+  const own = sqOwner(d.mine);
+  const piece = SQ_PIECE[d.piece] ?? 'piece';
+  const things = andList(d.guards.map((s, i) => `${own} ${SQ_PIECE[d.units[i]] ?? 'piece'} on ${s}`));
+  const under = d.hit && d.guards.length === 1 ? `, which ${d.mine ? 'their' : 'your'} ${SQ_PIECE[d.hit.byPiece] ?? 'piece'} on ${d.hit.by} attacks` : '';
+  if (d.quieter) {
+    return rotateStem([
+      `${subject} puts ${own} ${piece} on a modest square, but it has a job there: on ${d.to} it guards ${things}${under}.`,
+      `${d.to} is a quieter square for ${own} ${piece} than ${d.quieter.square}, and it does real work: it guards ${things}${under}.`,
+    ], stemKeyOf(key));
+  }
+  if (d.retreat) return `${subject} drops ${own} ${piece} back to defend: on ${d.to} it guards ${things}${under}.`;
+  return `On ${d.to} ${own} ${piece} guards ${things}${under}.`;
+}
+
+/** The move takes the best square of an own knight still at home. */
+export function renderOwnSquareTaken(d: { mine: boolean; to: string; knight: string; left: readonly string[] }, subject: string): string {
+  const own = sqOwner(d.mine);
+  const left = d.left.length === 0 ? 'and it has no good square left' : `which is left with only ${andList([...d.left])}`;
+  return `${subject} takes ${d.to} from ${own} own knight on ${d.knight}, ${left}.`;
+}
+
+/** The move clears its square for the mover's next piece. */
+export function renderVacatedFor(d: { mine: boolean; square: string; piece: string; from: string }, subject: string): string {
+  return `${subject} clears ${d.square} for ${sqOwner(d.mine)} ${SQ_PIECE[d.piece] ?? 'piece'} on ${d.from}, which goes there next.`;
+}
+
+/** A pawn move hands a knight a guarded rim square that still eyes a hole. */
+export function renderRimSquare(d: { mine: boolean; pawn: string; knight: string; square: string; eyes: readonly string[] }, subject: string): string {
+  const foe = d.mine ? 'theirs' : 'yours';
+  return `${subject} gives ${sqOwner(d.mine)} knight on ${d.knight} a safe square on ${d.square}, guarded by the pawn on ${d.pawn}. The rim is fine there: from ${d.square} the knight eyes ${andList([...d.eyes])}, where no pawn of ${foe} can chase it.`;
+}
+
+/** A knight stepped back to a square that sees nothing ahead: the hop on that does. */
+export function renderKnightReroute(d: { mine: boolean; at: string; next: string; eyes: readonly string[] }): string {
+  return `From ${d.at} ${sqOwner(d.mine)} knight sees nothing in ${d.mine ? 'their' : 'your'} half yet, but it can go on to ${d.next}, where it eyes ${andList([...d.eyes])}.`;
+}
+
+/** A queen deep in the other half with nothing loose to hit and few safe squares. */
+export function renderQueenAdrift(d: { mine: boolean; queen: string; safe: readonly string[] }): string {
+  const back = d.safe.length === 0 ? 'and it has no safe square to go to' : `and only ${andList([...d.safe])} ${d.safe.length === 1 ? 'is' : 'are'} safe for it`;
+  return `${sqOwnerCap(d.mine)} queen on ${d.queen} is stranded in no man's land: it hits nothing loose there, ${back}.`;
+}
+
+/** A bishop captured: the colour left unopposed, or the bad bishop left over. */
+export function renderBishopLeft(d: { kind: 'unopposed' | 'bad'; loserIsStudent: boolean; light: boolean; bishop: string; squares: readonly string[] }): string {
+  const colour = d.light ? 'light' : 'dark';
+  if (d.kind === 'unopposed') {
+    const winner = sqOwner(!d.loserIsStudent);
+    const aim = d.squares.length > 0 ? ` It bears on ${andList(d.squares.map((s) => `${sqOwner(d.loserIsStudent)} pawn on ${s}`))}, beside ${sqOwner(d.loserIsStudent)} king.` : '';
+    return `${sqOwnerCap(d.loserIsStudent)} ${colour}-squared bishop is gone, so ${winner} bishop on ${d.bishop} has no rival on the ${colour} squares.${aim}`;
+  }
+  return `The trade leaves ${d.loserIsStudent ? 'you' : 'them'} the ${colour}-squared bishop on ${d.bishop}, a bad bishop shut in behind ${sqOwner(d.loserIsStudent)} own pawns on ${andList([...d.squares])}.`;
+}
+
+/** A pawn move leaves an own pawn with no pawn to guard it. */
+export function renderGuardLost(d: { mine: boolean; pawn: string; left: string }, subject: string): string {
+  return `${subject} leaves ${sqOwner(d.mine)} pawn on ${d.left} with no pawn to guard it, a lasting weakness.`;
+}
+
+/** A pawn pushed up the board with nothing guarding it. */
+export function renderOverextended(d: { mine: boolean; pawn: string; hitFrom: string }, subject: string): string {
+  return `${subject} runs ${sqOwner(d.mine)} pawn forward to ${d.pawn} with no piece or pawn guarding it, so it is overextended: ${d.hitFrom} hits it at once.`;
+}
+
+/** A pawn that pressed a chain's base steps past it. */
+export function renderChainRelief(d: { mine: boolean; pawn: string; base: string; head: string }, subject: string): string {
+  const chain = sqOwner(!d.mine);
+  return `${subject} takes the pressure off ${chain} pawn on ${d.base}: no pawn hits the base of ${chain} ${d.base}–${d.head} chain any more, so the chain is safe.`;
+}
+
+/** The castled king with no flight square: which pawn makes luft. */
+export function renderLuft(d: { mine: boolean; push: string; flight: string; instead: { push: string; flight: string; bishop: string } | null; weakened: 'light' | 'dark' | null }): string {
+  const own = sqOwner(d.mine);
+  const foe = d.mine ? 'their' : 'your';
+  const head = `${sqOwnerCap(d.mine)} king has no flight square off the back rank, so the last safety step is luft.`;
+  if (!d.instead) return `${head} ${d.push} gives it ${d.flight}.`;
+  return `${head} Make it with ${d.push}, not ${d.instead.push}: ${d.instead.push} would leave ${own} king ${d.instead.flight}, a square ${foe} bishop on ${d.instead.bishop} can cover. ${d.push} weakens the ${d.weakened} squares, and that does not matter: ${d.mine ? 'they have' : 'you have'} no ${d.weakened}-squared bishop.`;
+}
+
+/** A king left in the middle with its pieces at home. */
+export function renderKingStuck(d: { mine: boolean; king: string; home: readonly string[]; pieces: readonly string[]; blocksCastle: { square: string; piece: string } | null }): string {
+  const own = sqOwner(d.mine);
+  const at = andList(d.home.map((s, i) => `${SQ_PIECE[d.pieces[i]] ?? 'piece'} on ${s}`));
+  if (d.blocksCastle) return `${sqOwnerCap(d.mine)} king is still in the middle and cannot castle until the ${SQ_PIECE[d.blocksCastle.piece] ?? 'piece'} on ${d.blocksCastle.square} gets out of the way. ${sqOwnerCap(d.mine)} ${at} have not moved yet.`;
+  return `${sqOwnerCap(d.mine)} king is stuck in the middle on ${d.king}, with ${own} ${at} still at home.`;
+}
+
+/** Where the book goes when the name is not news yet: two families, or the
+ *  named line the move sets up. `san` is the move. */
+export function renderOpeningRoads(d: { kind: 'families'; names: readonly [string, string] } | { kind: 'sets-up'; name: string }, san: string, key: string): string {
+  const move = san.replace(/[+#!?]+$/, '');
+  if (d.kind === 'families') {
+    return rotateStem([
+      `${move} points to two openings: the ${d.names[0]} or the ${d.names[1]}.`,
+      `After ${move} the game heads for the ${d.names[0]} or the ${d.names[1]}.`,
+    ], stemKeyOf(key));
+  }
+  return `${move} sets up ${d.name}.`;
+}
+
+/** A pawn pushed onto a file the other side's heavy piece holds, where no pawn can ever guard it. */
+export function renderFileTarget(d: { mine: boolean; pawn: string; heavy: string; heavyPiece: string }, subject: string): string {
+  return `${subject} makes a new weakness: no pawn can ever guard ${sqOwner(d.mine)} pawn on ${d.pawn}, and ${sqOwner(!d.mine)} ${SQ_PIECE[d.heavyPiece] ?? 'piece'} on ${d.heavy} already bears on it down the ${d.pawn[0]}-file.`;
+}
+
+/** WHAT A MOVE IS FOR (`purposeIdeas`, transcript gold move-purpose /
+ *  threat-made). `subject` is how the move is said ("Ne2", "Your move");
+ *  `mine` whether the mover is the student. One idea a sentence. */
+export function renderPurposeIdea(x: PurposeIdea, subject: string, mine: boolean, key: string): string {
+  const own = mine ? 'your' : 'their';
+  const other = mine ? 'their' : 'your';
+  const P = (t: string): string => PIECE_NAMES[t as keyof typeof PIECE_NAMES] ?? 'piece';
+  const Sub = openSentence(subject);
+  switch (x.kind) {
+    case 'room': {
+      const piece = x.follow.piece === 'p' ? `${x.follow.to[0]}-pawn` : P(x.follow.piece);
+      const when = x.next ? `${x.follow.san} comes next` : `${x.follow.san} can follow`;
+      const point = x.point.kind === 'guards'
+        ? `on ${x.follow.to} it guards ${own} ${P(x.point.piece)} on ${x.point.square}`
+        : `from ${x.follow.to} it bears down on ${x.point.square}, beside ${other} king`;
+      return rotateStem([
+        `${Sub} clears ${x.vacated} for ${own} ${piece}: ${when}, and ${point}.`,
+        `${Sub} clears ${x.vacated} for ${own} ${piece}. ${openSentence(when)}, and ${point}.`,
+      ], stemKeyOf(key));
+    }
+    case 'heads':
+      return rotateStem([
+        `${Sub} heads for ${x.to}: from there ${own} ${P(x.piece)} bears down on ${x.square}, beside ${other} king.`,
+        `${Sub} is on its way to ${x.to}, where ${own} ${P(x.piece)} eyes ${x.square} next to ${other} king.`,
+      ], stemKeyOf(key));
+    case 'lineUp': {
+      // The pieces between are lit on the board; the sentence names them by
+      // what they are, so it reads one square, not a list (human voice).
+      const mid = andList(x.between.map((b) => `${b.mine ? own : other} ${P(b.piece)}`));
+      return `${Sub} lines up with ${other} ${P(x.target.piece)} on ${x.target.square}: only ${mid} ${x.between.length === 1 ? 'stands' : 'stand'} between.`;
+    }
+    case 'unpin':
+      return `${Sub} steps ${own} ${P(x.piece)} out of the pin: ${other} ${P(x.pinner.piece)} on ${x.pinner.square} no longer pins ${own} ${P(x.pinned.piece)} on ${x.pinned.square} to it, so the ${P(x.pinned.piece)} is free to move.`;
+    case 'queenOut':
+      return `${Sub} brings ${own} queen off its home square and into play.`;
+    case 'pressure':
+      return `${Sub} adds ${x.attackers === 2 ? 'a second' : x.attackers === 3 ? 'a third' : 'another'} attacker on ${other} ${P(x.target.piece)} on ${x.target.square}. Now it is hit as often as it is guarded, so no guard can leave it.`;
+    case 'twoThreats':
+      return `${Sub} makes two threats at once: ${x.threats[0]} and ${x.threats[1]}. One move cannot meet both.`;
+    case 'kickSafe': {
+      const k = x.kicks[0];
+      return `On ${x.square} ${own} ${P(x.piece)} is safe from ${k.san}: ${own} pawn on ${k.cover} covers ${k.to}.`;
+    }
+    case 'handover':
+      return `${Sub} adds a guard to ${own} ${P(x.target.piece)} on ${x.target.square}, which ${other} ${P(x.by.piece)} attacks. So ${own} ${P(x.leaver.piece)} is free to go to ${x.leaver.to}.`;
+    case 'otherRecapture':
+      return `${x.alt} was just as good, and it would also have guarded ${own} ${P(x.guards.piece)} on ${x.guards.square}, which ${other} ${P(x.by.piece)} on ${x.by.square} attacks.`;
+    case 'keepsGuard':
+      return `${Sub} keeps ${own} ${P(x.guard.piece)} on ${x.guard.square}, where it guards ${own} ${P(x.target.piece)} on ${x.target.square} against ${other} ${andList(x.attackers.map((a) => P(a.piece)))}.`;
+    case 'kingOffLine':
+      return `After ${x.reply}, ${own} ${P(x.pinned.piece)} on ${x.pinned.square} is pinned to ${own} king on ${x.king}. ${x.kingMove} first takes the king off that ${x.line}.`;
+  }
+}
+
+// ───────────── BOARD JUDGEMENTS (`boardJudgements`): development and time,
+// passivity, a healthy structure, a safe king, a threat the engine proves
+// decisive, pressure on a wing. Each computer read is data; these write it.
+const pieceAt = (squares: readonly string[], types: readonly string[]): string => andList(squares.map((s, i) => `${SQ_PIECE[types[i]] ?? 'piece'} on ${s}`));
+const pawnsWord = (n: number): string => `${countWord(n)} pawn${n === 1 ? '' : 's'}`;
+
+/** A side behind in development with its king in the middle: the move that
+ *  puts a heavy piece on that king's file, or the king walk that gives up
+ *  castling. `mine`: the lagging side is the student's. */
+export function renderDevelopmentLag(d: { mine: boolean; kind: 'costing' | 'no-time'; king: string; home: readonly string[]; homeTypes: readonly string[]; heavy: { square: string; piece: string; file: string; open: 'open' | 'half-open' } | null; edgePawns: number }, key: string): string {
+  const lag = sqOwner(d.mine); const Lag = sqOwnerCap(d.mine); const ahead = sqOwner(!d.mine);
+  const at = pieceAt(d.home, d.homeTypes);
+  const edge = `the engine has ${d.mine ? 'them' : 'you'} over ${pawnsWord(d.edgePawns)} ahead`;
+  if (d.kind === 'costing' && d.heavy) {
+    return rotateStem([
+      `${Lag} king is still on ${d.king} and ${lag} ${at} have not moved, while ${ahead} ${SQ_PIECE[d.heavy.piece]} on ${d.heavy.square} is already on the ${d.heavy.open} ${d.heavy.file}-file. Falling behind in development is costing ${d.mine ? 'you' : 'them'}: ${edge}.`,
+      `${Lag} slow development is costing ${d.mine ? 'you' : 'them'}. ${ahead === 'your' ? 'Your' : 'Their'} ${SQ_PIECE[d.heavy.piece]} on ${d.heavy.square} already stands on the ${d.heavy.open} ${d.heavy.file}-file, at ${lag} king on ${d.king}, with ${lag} ${at} still at home, and ${edge}.`,
+    ], stemKeyOf(key));
+  }
+  return `${Lag} king has given up castling on ${d.king}, with ${lag} ${at} still at home. With the engine ${d.mine ? 'giving them' : 'giving you'} over ${pawnsWord(d.edgePawns)}, ${d.mine ? 'you have' : 'they have'} no time to finish developing.`;
+}
+
+/** The side well ahead checks while one wing's pieces have not moved yet. */
+export function renderWingAtHome(d: { mine: boolean; wing: string; home: readonly string[]; homeTypes: readonly string[]; edgePawns: number }): string {
+  const who = d.mine ? 'You are' : 'They are';
+  return `${who} over ${pawnsWord(d.edgePawns)} ahead, but ${sqOwner(d.mine)} ${pieceAt(d.home, d.homeTypes)} have not moved: the ${d.wing} is still undeveloped, so there is work left to win it.`;
+}
+
+/** Minor pieces stepping back to the back ranks, move after move. */
+export function renderPassiveTurn(d: { mine: boolean; retreats: readonly string[]; back: readonly string[]; backTypes: readonly string[] }): string {
+  return `${sqOwnerCap(d.mine)} pieces keep stepping back: ${andList([...d.retreats])}. Now ${sqOwner(d.mine)} ${pieceAt(d.back, d.backTypes)} stand on the back two ranks, so ${sqOwner(d.mine)} position is getting more passive.`;
+}
+
+/** A capture of the pawn that offered tension, with no weak pawn left behind. */
+export function renderSoundStructure(d: { mine: boolean; pawn: string; captured: string }, subject: string): string {
+  return `${subject} takes the pawn on ${d.captured} that hit ${sqOwner(d.mine)} pawn on ${d.pawn}. ${sqOwnerCap(d.mine)} pawns stay healthy, with nothing isolated, doubled or backward, so opening the position leaves no weak pawn of ${d.mine ? 'yours' : 'theirs'} to aim at.`;
+}
+
+/** The king is safe after the move kicks the piece at its door. */
+export function renderKingSafe(d: { mine: boolean; king: string; door: string; doorPiece: string; near: readonly string[] }): string {
+  const own = sqOwner(d.mine); const foe = sqOwner(!d.mine);
+  const reach = d.near.length > 0 ? `only ${foe} ${SQ_PIECE[d.doorPiece]} on ${d.door} reaches a square next to it, and it is being kicked` : `${foe} ${SQ_PIECE[d.doorPiece]} on ${d.door} is kicked and no longer reaches it`;
+  return `${sqOwnerCap(d.mine)} king on ${d.king} is safe: ${reach}. No rook or queen of ${d.mine ? 'theirs' : 'yours'} looks down a file at it, and the engine's best line has no check for ${d.mine ? 'them' : 'you'}. ${d.mine ? 'They' : 'You'} can't use ${own} king as a target.`;
+}
+
+/** The capture the move threatens, and what the engine says it leads to. */
+export function renderDecisiveThreat(d: { mine: boolean; threat: string; target: string; captured: string; mateIn: number | null; edgePawns: number }, subject: string): string {
+  const what = `winning the ${SQ_PIECE[d.captured]} on ${d.target}`;
+  const result = d.mateIn !== null ? `ends in mate in ${countWord(d.mateIn)}` : `leaves ${d.mine ? 'you' : 'them'} over ${pawnsWord(d.edgePawns)} up`;
+  return `${subject} threatens ${d.threat}, and ${what} is not just material: the engine's line after it ${result}.`;
+}
+
+/** Several units hit the other side's pawns on one wing. */
+export function renderWingPressure(d: { mine: boolean; wing: string; attackers: readonly string[]; attackerTypes: readonly string[]; targets: readonly string[] }): string {
+  return `${sqOwnerCap(!d.mine)} ${d.wing} is under fire: ${sqOwner(d.mine)} ${pieceAt(d.attackers, d.attackerTypes)} hit ${sqOwner(!d.mine)} pawns on ${andList([...d.targets])}.`;
 }

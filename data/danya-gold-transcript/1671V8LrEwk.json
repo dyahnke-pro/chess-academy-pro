@@ -1,6 +1,6 @@
 {
  "video": "1671V8LrEwk",
- "about": "Hand-made gold from his transcript at exact boards, our words; first pass + independent check merged 2026-12-06.",
+ "about": "Gold from his transcript at exact boards, our words: first pass + independent check + a sweep for dropped ideas (2026-12-06). checkerFlag = his claim the board/engine refutes: his view, never taught as fact.",
  "ideas": [
   {
    "t": 30,
@@ -11,7 +11,8 @@
    "kind": "opening-name",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 30,
@@ -24,7 +25,8 @@
    "computedBy": [
     "openingTheoryFacts"
    ],
-   "ourLineSaid": true
+   "ourLineSaid": true,
+   "register": "live"
   },
   {
    "t": 50,
@@ -35,7 +37,8 @@
    "kind": "why-not-move",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 50,
@@ -46,7 +49,8 @@
    "kind": "decision-weight",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 60,
@@ -59,7 +63,8 @@
    "computedBy": [
     "openingTheoryFacts"
    ],
-   "ourLineSaid": true
+   "ourLineSaid": true,
+   "register": "live"
   },
   {
    "t": 60,
@@ -72,7 +77,8 @@
    "computedBy": [
     "openingTheoryFacts"
    ],
-   "ourLineSaid": true
+   "ourLineSaid": true,
+   "register": "live"
   },
   {
    "t": 60,
@@ -85,7 +91,8 @@
    "computedBy": [
     "openingTheoryFacts"
    ],
-   "ourLineSaid": true
+   "ourLineSaid": true,
+   "register": "live"
   },
   {
    "t": 66.5,
@@ -98,7 +105,8 @@
    "computedBy": [
     "openingTheoryFacts"
    ],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 66.5,
@@ -109,7 +117,8 @@
    "kind": "other",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 72.5,
@@ -120,7 +129,8 @@
    "kind": "why-not-move",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 81,
@@ -134,7 +144,8 @@
     "moveJob",
     "buildReviewMoveTeachingFact"
    ],
-   "ourLineSaid": true
+   "ourLineSaid": true,
+   "register": "live"
   },
   {
    "t": 81,
@@ -147,7 +158,8 @@
    "computedBy": [
     "inBetweenMove"
    ],
-   "ourLineSaid": true
+   "ourLineSaid": true,
+   "register": "live"
   },
   {
    "t": 81,
@@ -158,7 +170,8 @@
    "kind": "pawn-break",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 88,
@@ -171,7 +184,8 @@
    "computedBy": [
     "openingTheoryFacts"
    ],
-   "ourLineSaid": true
+   "ourLineSaid": true,
+   "register": "live"
   },
   {
    "t": 88,
@@ -182,7 +196,8 @@
    "kind": "evaluation",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 127,
@@ -193,7 +208,8 @@
    "kind": "evaluation",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 145,
@@ -206,7 +222,8 @@
    "computedBy": [
     "evalReading"
    ],
-   "ourLineSaid": true
+   "ourLineSaid": true,
+   "register": "live"
   },
   {
    "t": 145,
@@ -217,7 +234,8 @@
    "kind": "trade",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 145,
@@ -230,7 +248,8 @@
    "computedBy": [
     "buildOpponentIntent"
    ],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 164,
@@ -243,7 +262,8 @@
    "computedBy": [
     "depthClauses"
    ],
-   "ourLineSaid": true
+   "ourLineSaid": true,
+   "register": "live"
   },
   {
    "t": 164,
@@ -254,7 +274,8 @@
    "kind": "evaluation",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 205,
@@ -268,7 +289,8 @@
     "computeMoveFundamentals",
     "buildReviewMoveTeachingFact"
    ],
-   "ourLineSaid": true
+   "ourLineSaid": true,
+   "register": "live"
   },
   {
    "t": 205,
@@ -281,7 +303,8 @@
    "computedBy": [
     "buildDeliberation"
    ],
-   "ourLineSaid": true
+   "ourLineSaid": true,
+   "register": "live"
   },
   {
    "t": 219,
@@ -294,7 +317,8 @@
    "computedBy": [
     "noSafeChecks"
    ],
-   "ourLineSaid": true
+   "ourLineSaid": true,
+   "register": "live"
   },
   {
    "t": 224.5,
@@ -309,7 +333,8 @@
     "moveAspects",
     "moveJob"
    ],
-   "ourLineSaid": true
+   "ourLineSaid": true,
+   "register": "live"
   },
   {
    "t": 225.5,
@@ -322,7 +347,8 @@
    "computedBy": [
     "pictureCounterplay"
    ],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 225.5,
@@ -333,7 +359,8 @@
    "kind": "tactic-missed",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 244,
@@ -344,7 +371,8 @@
    "kind": "why-not-move",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 244,
@@ -355,7 +383,8 @@
    "kind": "why-not-move",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 244,
@@ -369,7 +398,8 @@
     "moveAspects",
     "picturePlan"
    ],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 275,
@@ -382,7 +412,8 @@
    "computedBy": [
     "evalReading"
    ],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 275,
@@ -393,7 +424,8 @@
    "kind": "decision-weight",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 288,
@@ -404,7 +436,8 @@
    "kind": "decision-weight",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 320.5,
@@ -417,7 +450,8 @@
    "computedBy": [
     "computeMoveFundamentals"
    ],
-   "ourLineSaid": true
+   "ourLineSaid": true,
+   "register": "live"
   },
   {
    "t": 320.5,
@@ -428,7 +462,8 @@
    "kind": "plan",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 320.5,
@@ -441,7 +476,8 @@
    "computedBy": [
     "boardPlanFacts"
    ],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 343,
@@ -452,7 +488,8 @@
    "kind": "piece-square",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 364,
@@ -463,7 +500,8 @@
    "kind": "piece-square",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 364,
@@ -476,7 +514,8 @@
    "computedBy": [
     "squareChoice"
    ],
-   "ourLineSaid": true
+   "ourLineSaid": true,
+   "register": "live"
   },
   {
    "t": 383.5,
@@ -487,7 +526,8 @@
    "kind": "why-not-move",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 389.5,
@@ -498,7 +538,8 @@
    "kind": "move-purpose",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 397,
@@ -509,7 +550,8 @@
    "kind": "plan",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 415.5,
@@ -525,7 +567,8 @@
     "buildReviewMoveTeachingFact",
     "theirTarget"
    ],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 415.5,
@@ -538,7 +581,8 @@
    "computedBy": [
     "threatStoppedBy"
    ],
-   "ourLineSaid": true
+   "ourLineSaid": true,
+   "register": "live"
   },
   {
    "t": 432.5,
@@ -551,7 +595,8 @@
    "computedBy": [
     "moveJob"
    ],
-   "ourLineSaid": true
+   "ourLineSaid": true,
+   "register": "live"
   },
   {
    "t": 432.5,
@@ -564,7 +609,8 @@
    "computedBy": [
     "pictureCounterplay"
    ],
-   "ourLineSaid": true
+   "ourLineSaid": true,
+   "register": "live"
   },
   {
    "t": 432.5,
@@ -575,7 +621,8 @@
    "kind": "weakness",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 475,
@@ -586,7 +633,8 @@
    "kind": "piece-square",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "review"
   },
   {
    "t": 475,
@@ -597,7 +645,8 @@
    "kind": "why-not-move",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "review"
   },
   {
    "t": 475,
@@ -608,7 +657,8 @@
    "kind": "why-not-move",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "review"
   },
   {
    "t": 475,
@@ -619,7 +669,8 @@
    "kind": "move-purpose",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "review"
   },
   {
    "t": 475,
@@ -630,7 +681,8 @@
    "kind": "plan",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "review"
   },
   {
    "t": 475,
@@ -641,7 +693,8 @@
    "kind": "piece-square",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "review"
   },
   {
    "t": 475,
@@ -652,7 +705,8 @@
    "kind": "why-not-move",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "review"
   },
   {
    "t": 475,
@@ -663,7 +717,8 @@
    "kind": "threat-answered",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "review"
   },
   {
    "t": 475,
@@ -674,7 +729,8 @@
    "kind": "decision-weight",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "review"
   },
   {
    "t": 475,
@@ -685,7 +741,8 @@
    "kind": "move-purpose",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "review"
   },
   {
    "t": 475,
@@ -696,7 +753,8 @@
    "kind": "move-purpose",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "review"
   },
   {
    "t": 475,
@@ -707,7 +765,8 @@
    "kind": "other",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "review"
   },
   {
    "t": 475,
@@ -718,7 +777,8 @@
    "kind": "threat-answered",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "review"
   },
   {
    "t": 475,
@@ -729,7 +789,8 @@
    "kind": "decision-weight",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "review"
   },
   {
    "t": 475,
@@ -740,7 +801,8 @@
    "kind": "plan",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "review"
   },
   {
    "t": 475,
@@ -751,7 +813,8 @@
    "kind": "piece-square",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "review"
   },
   {
    "t": 475,
@@ -762,7 +825,8 @@
    "kind": "plan",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "review"
   },
   {
    "t": 475,
@@ -773,7 +837,8 @@
    "kind": "trade",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "review"
   },
   {
    "t": 475,
@@ -784,7 +849,8 @@
    "kind": "king-safety",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "review"
   },
   {
    "t": 475,
@@ -795,7 +861,8 @@
    "kind": "king-safety",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "review"
   },
   {
    "t": 475,
@@ -806,7 +873,8 @@
    "kind": "weakness",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "review"
   },
   {
    "t": 475,
@@ -817,7 +885,8 @@
    "kind": "move-purpose",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "review"
   },
   {
    "t": 475,
@@ -828,7 +897,8 @@
    "kind": "endgame-technique",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "review"
   },
   {
    "t": 1109.5,
@@ -841,7 +911,8 @@
    "computedBy": [
     "openingTheoryFacts"
    ],
-   "ourLineSaid": true
+   "ourLineSaid": true,
+   "register": "review"
   },
   {
    "t": 1113.5,
@@ -852,7 +923,8 @@
    "kind": "tactic-found",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "review"
   },
   {
    "t": 1125.5,
@@ -863,7 +935,8 @@
    "kind": "tactic-found",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "review"
   },
   {
    "t": 1125.5,
@@ -874,7 +947,8 @@
    "kind": "evaluation",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "review"
   },
   {
    "t": 1133,
@@ -887,69 +961,201 @@
    "computedBy": [
     "openingTheoryFacts"
    ],
-   "ourLineSaid": true
+   "ourLineSaid": true,
+   "register": "review"
   },
   {
    "t": 88,
    "fen": "r1bqk2r/pppp1ppp/2n2n2/8/1bBPP3/5N2/PP1B1PPP/RN1QK2R b KQkq - 2 7",
-   "noteId": null,
-   "san": null,
    "idea": "The main Bxd2+ Nbxd2 d5 line leads to a dry, colourless position",
    "kind": "evaluation",
+   "noteId": null,
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "source": "checker"
+   "source": "checker",
+   "register": "live"
   },
   {
    "t": 432.5,
    "fen": "r4rk1/p1p2ppp/1pn1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 w - - 0 17",
-   "noteId": null,
-   "san": null,
    "idea": "b6 weakens Black's light squares (c6 in particular)",
    "kind": "weakness",
+   "noteId": null,
    "about": "board",
    "computedBy": [
     "inaccessibleHole"
    ],
    "ourLineSaid": true,
-   "source": "checker"
+   "source": "checker",
+   "register": "live"
   },
   {
    "t": 475,
    "fen": null,
-   "noteId": null,
-   "san": null,
    "idea": "Side example (Rosentalis endgame): b7 grab with b6 runs into endless rook checks",
    "kind": "why-not-move",
+   "noteId": null,
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "source": "checker"
+   "source": "checker",
+   "register": "review"
   },
   {
    "t": 475,
    "fen": null,
-   "noteId": null,
-   "san": null,
    "idea": "Side example: White's weak e4/e5 pawns and the a3 rook cutting off the king are Black's real edge",
    "kind": "weakness",
+   "noteId": null,
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "source": "checker"
+   "source": "checker",
+   "register": "review"
   },
   {
    "t": 475,
    "fen": null,
-   "noteId": null,
-   "san": null,
    "idea": "Side example: g5 makes luft on g7 and fixes White's kingside pawns so the king can walk via g6; g6 lets h4 cage the king",
    "kind": "endgame-technique",
+   "noteId": null,
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "source": "checker"
+   "source": "checker",
+   "register": "review"
+  },
+  {
+   "t": 28,
+   "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+   "idea": "At this level, stick to traditional, solid openings",
+   "kind": "practical",
+   "about": "general",
+   "recap": false,
+   "noteId": null,
+   "computedBy": [],
+   "ourLineSaid": false,
+   "source": "sweep",
+   "register": "live"
+  },
+  {
+   "t": 88,
+   "fen": "r1bqk2r/pppp1ppp/2n2n2/8/1bBPP3/5N2/PP1B1PPP/RN1QK2R b KQkq - 2 7",
+   "idea": "The Bxd2+ main line arose in his US Championship game vs Sevian",
+   "kind": "other-game",
+   "about": "general",
+   "recap": false,
+   "noteId": null,
+   "computedBy": [],
+   "ourLineSaid": false,
+   "source": "sweep",
+   "register": "live"
+  },
+  {
+   "t": 145,
+   "fen": "r1bqk2r/pppp1ppp/2n5/8/1bBPn3/2N2N2/PP1B1PPP/R2QK2R b KQkq - 1 8",
+   "idea": "Nxe4 here is little known even among Italian players",
+   "kind": "history",
+   "about": "general",
+   "recap": false,
+   "noteId": null,
+   "computedBy": [],
+   "ourLineSaid": false,
+   "source": "sweep",
+   "register": "live"
+  },
+  {
+   "t": 475,
+   "fen": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
+   "idea": "Before relaxing, check: what can go wrong, is everything protected?",
+   "kind": "habit",
+   "about": "general",
+   "recap": false,
+   "noteId": null,
+   "computedBy": [],
+   "ourLineSaid": false,
+   "source": "sweep",
+   "register": "review"
+  },
+  {
+   "t": 475,
+   "fen": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
+   "idea": "In endgames, choose the luft pawn deliberately rather than automatic h6",
+   "kind": "endgame-technique",
+   "about": "general",
+   "recap": false,
+   "noteId": null,
+   "computedBy": [],
+   "ourLineSaid": false,
+   "source": "sweep",
+   "register": "review"
+  },
+  {
+   "t": 475,
+   "fen": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
+   "idea": "Recommends Hellsten's Mastering Endgame Strategy as an advanced study book",
+   "kind": "practical",
+   "about": "general",
+   "recap": false,
+   "noteId": null,
+   "computedBy": [],
+   "ourLineSaid": false,
+   "source": "sweep",
+   "register": "review"
+  },
+  {
+   "t": 475,
+   "fen": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
+   "idea": "Rosentalis gave back the b7 pawn to keep his positional trumps",
+   "kind": "other-game",
+   "about": "general",
+   "recap": false,
+   "noteId": null,
+   "computedBy": [],
+   "ourLineSaid": false,
+   "source": "sweep",
+   "register": "review"
+  },
+  {
+   "t": 475,
+   "fen": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
+   "idea": "Rosentalis example: g5 gives winning chances, not a forced win; should be a draw",
+   "kind": "other-game",
+   "about": "general",
+   "recap": false,
+   "noteId": null,
+   "computedBy": [],
+   "ourLineSaid": false,
+   "source": "sweep",
+   "register": "review"
+  },
+  {
+   "t": 1101,
+   "fen": "r1bqk2r/pppp1ppp/2n2n2/8/1bBPP3/5N2/PP1B1PPP/RN1QK2R b KQkq - 2 7",
+   "idea": "Endgame lesson: find moves that do two jobs at once",
+   "kind": "principle",
+   "about": "general",
+   "recap": true,
+   "noteId": null,
+   "computedBy": [],
+   "ourLineSaid": false,
+   "source": "sweep",
+   "register": "review"
+  },
+  {
+   "t": 1133,
+   "fen": "r1bqk2r/pppp1ppp/2n2n2/8/1bBPP3/5N2/PP1B1PPP/RN1QK2R b KQkq - 2 7",
+   "idea": "Giving up a second pawn ended the game quickly",
+   "kind": "evaluation",
+   "about": "board",
+   "recap": true,
+   "noteId": null,
+   "computedBy": [],
+   "ourLineSaid": false,
+   "source": "sweep",
+   "register": "review"
   }
- ]
+ ],
+ "gameEndsAt": 432.5
 }

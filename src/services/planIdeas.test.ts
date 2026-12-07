@@ -145,6 +145,54 @@ describe('greek-gift-setup, outpost-trade, if-kicked', () => {
   });
 });
 
+describe('base-choice, line-regain, the lever order, both seats', () => {
+  it('c3 holds d4; Bd3 develops and lets …cxd4 take the base, priced by the engine', () => {
+    expect(kind(at('r1bqkbnr/pp3ppp/2n1p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R w KQkq - 2 5'), 'base-choice', 'w')).toMatchObject({ base: 'd4', hold: 'c3', develop: 'Bd3', capture: 'cxd4', played: false });
+  });
+  it('after Nf3 the base is left to …cxd4, where c3 would have held it', () => {
+    const before = 'rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/8/PPP2PPP/RNBQKBNR w KQkq - 0 4';
+    expect(kind(at(after(before, 'Nf3'), { fenBefore: before, san: 'Nf3' }), 'base-choice', 'w')).toMatchObject({ hold: 'c3', capture: 'cxd4', played: true });
+  });
+  it('no base-choice after c3 itself', () => {
+    const before = 'rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/8/PPP2PPP/RNBQKBNR w KQkq - 0 4';
+    expect(kind(at(after(before, 'c3'), { fenBefore: before, san: 'c3' }), 'base-choice')).toBeUndefined();
+  });
+  it('after …fxg6, Nbxd4 wins the pawn back', () => {
+    expect(kind(at('r1bqk2r/pp3ppp/1bn1p1B1/3pP3/3p4/1N3N2/PPP2PPP/R1BQR1K1 b kq - 0 12'), 'line-regain', 'w')).toMatchObject({ after: 'fxg6', regain: 'Nbxd4' });
+  });
+  it('b3 before a4: after a4 the b5 pawn steps on to b4 and the lever hits nothing', () => {
+    expect(kind(at(CHAIN), 'chain-lever', 'w')?.order).toEqual({ first: 'b3', later: 'a4', link: 'b5', step: 'b4' });
+  });
+  it('the side not to move gets its plan from the mover\'s best line (Black\'s Bd6 on White\'s turn)', () => {
+    const p = kind(at('r2qkb1r/pp1n1ppp/2p2n2/4p2b/2BPP3/2P2N2/PP4PP/RNBQ1RK1 w kq - 1 9'), 'develop-next', 'b');
+    expect(p?.moves[0]).toBe('Bd6');
+  });
+});
+
+describe('minority attack, rook behind, open file, route, grab or develop', () => {
+  const CARLSBAD = 'r3k2r/pp1n1ppp/2pq1n2/3p1b2/3P4/2N1PN1P/PP2BPP1/R2Q1RK1 b kq - 0 11';
+  it('the Carlsbad minority attack: b4 and b5 at c6', () => {
+    expect(kind(at(CARLSBAD), 'minority-attack', 'w')).toMatchObject({ pawns: ['b4', 'b5'], target: 'c6' });
+  });
+  it('no minority attack with a white c-pawn on the board (the start board)', () => {
+    expect(kind(at(new Chess().fen()), 'minority-attack')).toBeUndefined();
+  });
+  it('…Rf8 puts the rook behind f5, backing …f4 (the best line plays it)', () => {
+    expect(kind(at('r5k1/1p4pp/2pqr3/p2n1p2/3Pp3/P3P2P/1PRQ1PP1/R4NK1 b - - 1 22'), 'rook-behind', 'b')).toMatchObject({ move: 'Rf8', pawn: 'f5', push: 'f4' });
+  });
+  it('the h-file half-open toward the white king, a black rook on h8', () => {
+    expect(kind(at('r1b2k1r/pp2q1p1/2p2bn1/3p2p1/8/2PQB3/PP3PPP/RN3RK1 b - - 0 18'), 'open-file-king', 'b')).toMatchObject({ file: 'h', rook: 'h8', king: 'g1', half: true });
+  });
+  it('a knight route from a good line: …Nf6 and …Nd5', () => {
+    expect(kind(at('r3r1k1/pp1n1ppp/2pq4/5b2/3Pp3/4P2P/PP1QBPPN/R3R1K1 b - - 1 15'), 'route', 'b')?.moves).toEqual(['Nf6', 'Nd5']);
+  });
+  it('d5, freeing the c8 bishop, beats grabbing b2 (engine depth 16 on the board before)', () => {
+    const before = 'r1b2k1r/pp1pq1p1/2p2bB1/6p1/2n5/2PQB3/PP3PPP/RN2K2R b KQ - 0 16';
+    const p = planIdeas({ fen: after(before, 'Nxb2'), prior: { fenBefore: before, san: 'Nxb2' }, lines: R[after(before, 'Nxb2')] ?? [], priorLines: R[before] });
+    expect(kind(p, 'grab-or-develop', 'b')).toMatchObject({ grab: 'Nxb2', develop: 'd5', frees: 'c8', played: 'Nxb2' });
+  });
+});
+
 describe('the weak-pawn plan hits a pawn deep in your half (boardPlanFacts)', () => {
   it('names Nd2, never "plant your knight on c3"', () => {
     const text = boardPlanFacts(DEEP, 'white')?.plans.map((p) => p.text).join(' ') ?? '';
