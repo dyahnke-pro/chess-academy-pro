@@ -167,6 +167,16 @@ His ideas computed 28%, said 20%. Picking by fact type tops out ~1 line in 4 bei
   old gold piled ideas on one board, e.g. "h5 stops Ng4" on a board 11 moves earlier — 78
   had none); 43 kept as the board before the move they name; 183 show a board outside the
   game (review analysis), flagged `screenCheck: screen not in bank`.
+- Analysis boards (David: "The analysis positions are important … other lines … traps"):
+  `analysis-boards.py` searches legal lines from the game positions (his named moves lead
+  the beam) until the board matches the frame PIECE BY PIECE (`piece-reader.py`, nearest
+  examples learnt from the matched frames; 99.6% of squares on two held-out videos — a
+  colour-only read once swapped a queen and a pawn and scored 63/64). 161 ideas carry
+  `screenFen` (the analysis board), `screenBase` (the game position) and `screenLine` (a
+  legal ROUTE between them — the board is exact, the route is not always his move order);
+  22 left, most side examples from other games.
+- Opening theory: an idea whose board (analysis board first) is a position of the opening
+  database gets `surface: theory` — saved for the Theory tab (David: "another category").
 - Scandinavian game 2 is LIVE (11 ideas re-registered).
 
 ## Boards and registers in the full bank (2026-12-07)
