@@ -440,6 +440,9 @@ function checkKingReason(fen: string, m: Move, line: readonly string[]): WhyNotR
   const rights = fen.split(' ')[2] ?? '-';
   if (!(m.color === 'w' ? /[KQ]/ : /[kq]/).test(rights)) return null;
   if (Math.abs(kmove.charCodeAt(0) - kmove.charCodeAt(2)) > 1) return null;
+  // "Has to walk" only when the check leaves nothing but king moves: a check
+  // that can be blocked or taken (…Bb4+ met by c3) costs no castling.
+  if (post.moves({ verbose: true }).some((r) => r.piece !== 'k')) return null;
   return { kind: 'check-king', reply: sansOf(fen, line.slice(0, 2))[1] ?? '', king: kmove.slice(2, 4) };
 }
 

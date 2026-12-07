@@ -119,3 +119,24 @@ describe('every line is true on its board', () => {
     expect(whyNotMove({ fen: 'r1bq1rk1/pppp1ppp/8/8/1bBn4/P1N5/1P1N1PPP/R2Q1RK1 b - - 0 11', student: 'b', rating: 1500, reads: null, played: null })).toEqual([]);
   });
 });
+
+describe('the check that costs castling (reviewer, 2026-12-06)', () => {
+  it('a check that can be blocked costs nothing: Na3 …Bb4+ is met by c3, so no "king has to move"', () => {
+    const FEN = 'r3kbnr/p4ppp/1qn1p3/4P3/2pP4/5N2/2P2PPP/RNBQK2R w KQkq - 0 12';
+    expect(find(of(FEN), 'Na3', 'check-king')).toBeUndefined();
+    expect(texts(FEN, 'w').some((t) => /king has to/.test(t))).toBe(false);
+  });
+  it('a pawn check leaves only king moves: …Na5 Bxf7+ costs Black castling, and the square is not called forced', () => {
+    const FEN = 'r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R b KQkq - 0 4';
+    const rs: WeighRead[] = [
+      { evaluation: 41, mate: null, moves: ['g8f6', 'd2d4', 'e5d4', 'c3d4', 'c5b4', 'b1c3', 'b4c3', 'b2c3', 'f6e4'], earlier: null },
+      { evaluation: 124, mate: null, moves: ['c6a5', 'c4f7', 'e8f7', 'b2b4', 'c5e7', 'b4a5', 'f7e8', 'd2d4', 'd7d6'], earlier: null },
+    ];
+    const t = readBoardAll('whyNotMove', { fen: FEN, student: 'b', rating: 1500, reads: rs, played: null }).map((f) => f.text);
+    const line = t.find((x) => x.startsWith('…Na5 runs into Bxf7+'));
+    expect(line).toContain('your king has to move, so it can no longer castle');
+    expect(line).not.toMatch(/walk to/);
+    const b = new Chess(FEN); b.move('Na5'); b.move('Bxf7+');
+    expect(b.moves({ verbose: true }).every((m) => m.piece === 'k')).toBe(true);
+  });
+});

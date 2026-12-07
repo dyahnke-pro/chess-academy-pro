@@ -3124,7 +3124,7 @@ export function renderWhyNot(d: WhyNotData): string {
       first = `${d.name} also hits ${opp} ${r.piece} on ${r.square}, but ${r.reply} blocks the check and guards it`;
       break;
     case 'check-king':
-      first = `${d.name} runs into ${r.reply}, and ${own} king has to walk to ${r.king}`;
+      first = `${d.name} runs into ${r.reply}, and ${own} king has to move, so it can no longer castle`;
       break;
     case 'exposed':
       first = `${d.name} leaves ${own} ${r.piece} loose on ${r.square}: nothing guards it there, and ${r.hitter} hits it`;
