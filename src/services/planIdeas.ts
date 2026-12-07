@@ -81,6 +81,7 @@ export type PlanIdea =
   | { kind: 'target-gone'; side: Color; move: string; pawn: string; king: string }
   | { kind: 'develop-lag'; side: Color; home: string[]; rooksApart: boolean; kingHome: boolean; lead: number }
   | { kind: 'ending-plan'; side: Color; king: string | null; rooks: Array<{ move: string; file: string; open: boolean }> }
+  | { kind: 'regain-later'; side: Color; pawn: string; capture: string; hit: number; guarded: number; prep: string[] }
   | { kind: 'clear-queening'; side: Color; piece: string; square: string; pawn: string; move: string; promote: string };
 
 /** What one move of a plan does, read off the board before and after it. */
@@ -154,7 +155,14 @@ export function unguardablePawn(c: Chess, pawnSq: string, color: Color): boolean
       if (!p || p.type !== 'p' || p.color !== color) continue;
       // A pawn level with it or behind it (toward its own home) can still
       // reach the guarding square, rank+... in front of it never comes back.
-      if ((rankOf(pawnSq) - r) * d > 0) return false;
+      if ((rankOf(pawnSq) - r) * d > 0) {
+        // …unless an enemy pawn stands on its file before the guarding square:
+        // a pawn never passes a pawn in front of it.
+        const guardRank = rankOf(pawnSq) - d;
+        let blocked = false;
+        for (let k = r + d; (guardRank - k) * d >= 0; k += d) { const q = c.get(sq(f, k) as Square); if (q && q.type === 'p' && q.color !== color) blocked = true; }
+        if (!blocked) return false;
+      }
     }
   }
   return true;
@@ -1226,7 +1234,9 @@ function linePlans(fen: string, lines: readonly EngineLine[], side: Color): Plan
       if (after && steps.some((st) => st.after)) break;
       steps.push({ move: m.san, after, does });
     }
-    if (steps.length < 2) continue;
+    // One move is a plan only when it does two things at once (…b5 hits the
+    // knight and opens b7 for the bishop).
+    if (steps.length < 2 && !(steps.length === 1 && steps[0].does.length >= 2 && !steps[0].after && !steps[0].move.includes('x'))) continue;
     if (steps.every((st) => st.does.every((d) => d.k === 'develops' || d.k === 'castles' || d.k === 'takes'))) continue;
     const key = steps.map((st) => st.move).join(' ');
     if (seen.has(key)) continue;
@@ -1376,6 +1386,57 @@ function clearQueening(c: Chess, fen: string, side: Color, lines: readonly Engin
   return null;
 }
 
+/** What `san` (a capture) nets in material once both sides recapture on that
+ *  square with their least valuable legal piece, each stopping when it pays. */
+function swapOff(fen: string, san: string): number {
+  const c = load(fen);
+  if (!c) return 0;
+  let m: Move;
+  try { m = c.move(san); } catch { return 0; }
+  const target = m.to;
+  const gains: number[] = [VALUE[m.captured ?? 'p']];
+  let onSquare = VALUE[m.piece];
+  for (let k = 0; k < 12; k += 1) {
+    const rec = c.moves({ verbose: true }).filter((x) => x.to === target && x.captured).sort((x, y) => VALUE[x.piece] - VALUE[y.piece])[0];
+    if (!rec) break;
+    gains.push(onSquare - gains[gains.length - 1]);
+    onSquare = VALUE[rec.piece];
+    c.move(rec.san);
+  }
+  for (let k = gains.length - 1; k > 0; k -= 1) gains[k - 1] = -Math.max(-gains[k - 1], gains[k]);
+  return gains[0];
+}
+
+// ── regain-later ───────────────────────────────────────────────────────────
+/** The side to move is material down; their pawn in its half can be taken now,
+ *  but it is guarded at least as often as it is hit and no good line takes it:
+ *  the best line first adds attackers to it. Win it back later. */
+function regainLater(c: Chess, fen: string, lines: readonly EngineLine[]): PlanIdea | null {
+  const side = c.turn(); const them = other(side);
+  if ((side === 'w' ? 1 : -1) * materialBalance(fen) >= 0) return null;
+  const ls = sortedLines(lines, side);
+  if (ls.length === 0) return null;
+  const top = lineScore(ls[0], side);
+  const firsts = ls.filter((l) => top - lineScore(l, side) <= GOOD_CP).map((l) => playLine(fen, l.moves, 1).moves[0]?.san);
+  for (const p of pawns(c, them).filter((x) => (side === 'w' ? rankOf(x) <= 4 : rankOf(x) >= 5))) {
+    const cap = c.moves({ verbose: true }).find((m) => m.to === p && m.piece !== 'p' && m.piece !== 'k');
+    if (!cap || firsts.includes(cap.san)) continue;
+    const hit = c.attackers(p, side).length; const guarded = c.attackers(p, them).length;
+    if (guarded < hit || swapOff(fen, cap.san) >= 0) continue;
+    const { moves, boards } = playLine(fen, ls[0].moves, 8);
+    const prep: string[] = [];
+    for (let i = 0; i < moves.length; i += 2) {
+      const m = moves[i];
+      if (m.captured) break;
+      const b = load(boards[i]); const a = load(boards[i + 1]);
+      if (!b || !a || a.get(p)?.type !== 'p') break;
+      prep.push(m.san);
+      if (a.attackers(p, side).includes(m.to as Square) && !b.attackers(p, side).includes(m.from as Square)) return { kind: 'regain-later', side, pawn: p, capture: cap.san, hit, guarded, prep };
+    }
+  }
+  return null;
+}
+
 /** Every plan idea on the board, both seats. */
 export function planIdeas(input: PlanIdeasInput): PlanIdea[] {
   const c = load(input.fen);
@@ -1414,7 +1475,7 @@ export function planIdeas(input: PlanIdeasInput): PlanIdea[] {
     }
   }
   if (input.lines.length) {
-    for (const p of [ifKicked(input.fen, input.lines), baseChoice(c, input.fen, input.lines, input.prior), lineRegain(input.fen, input.lines), pawnOffer(input.fen, input.lines), guard(() => cannotStop(input.fen, input.lines), null)]) if (p) out.push(p);
+    for (const p of [ifKicked(input.fen, input.lines), baseChoice(c, input.fen, input.lines, input.prior), lineRegain(input.fen, input.lines), pawnOffer(input.fen, input.lines), guard(() => cannotStop(input.fen, input.lines), null), guard(() => regainLater(c, input.fen, input.lines), null)]) if (p) out.push(p);
   }
   if (input.prior) { const mo = materialOpen(input.fen, input.lines, input.prior); if (mo) out.push(mo); }
   if (input.prior && input.priorLines?.length) { const g = grabOrDevelop(input.prior, input.priorLines); if (g) out.push(g); }
@@ -1464,6 +1525,7 @@ export function planIdeaSquares(p: PlanIdea): string[] {
     case 'develop-lag': return p.home.map((h) => h.slice(1));
     case 'ending-plan': return [...(p.king ? sqOf(p.king) : []), ...p.rooks.flatMap((r) => sqOf(r.move))];
     case 'clear-queening': return [p.square, p.pawn];
+    case 'regain-later': return [p.pawn, ...p.prep.flatMap(sqOf)];
   }
 }
 
@@ -1476,7 +1538,7 @@ const PLAN_IDEA_KIND: Record<PlanIdea['kind'], IdeaKind> = {
   'base-choice': 'choice', 'material-open': 'plan', 'line-regain': 'win-material',
   route: 'route', 'pawn-offer': 'choice', 'minority-attack': 'structure', 'king-in': 'king-activity', 'rook-behind': 'file', 'open-file-king': 'attack-king', 'grab-or-develop': 'choice',
   'greek-gift-setup': 'attack-king', 'outpost-trade': 'outpost', 'if-kicked': 'attack-king',
-  'line-plan': 'plan', 'cannot-stop': 'prepare', 'target-gone': 'king-safety', 'develop-lag': 'develop', 'ending-plan': 'king-activity', 'clear-queening': 'passed-pawn',
+  'line-plan': 'plan', 'cannot-stop': 'prepare', 'target-gone': 'king-safety', 'develop-lag': 'develop', 'ending-plan': 'king-activity', 'clear-queening': 'passed-pawn', 'regain-later': 'win-material',
 };
 export function planIdeaKind(key: string): IdeaKind {
   return PLAN_IDEA_KIND[key.split(':')[1] as PlanIdea['kind']] ?? 'plan';

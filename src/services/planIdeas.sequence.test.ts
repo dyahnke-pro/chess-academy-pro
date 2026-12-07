@@ -90,6 +90,24 @@ describe('clear-queening', () => {
   });
 });
 
+describe('regain-later', () => {
+  it('the French gambit pawn on d4: Nxd4 now loses a piece; Nbd2 and Nb3 first', () => {
+    const p = of(read('r1bqk1nr/pp3ppp/2n1p3/2bpP3/3p4/3B1N2/PPP2PPP/RNBQ1RK1 w kq - 4 7'), 'regain-later')[0];
+    expect(p).toMatchObject({ side: 'w', pawn: 'd4', capture: 'Nxd4', prep: ['Nbd2', 'Nb3'] });
+  });
+  it('not when the side is not behind', () => {
+    expect(of(read('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1'), 'regain-later')).toEqual([]);
+  });
+});
+
+describe('unguardable pawn: a pawn blocked by an enemy pawn never comes to guard', () => {
+  it('d4 with their e-pawn stuck behind your e5', async () => {
+    const { unguardablePawn } = await import('./planIdeas');
+    expect(unguardablePawn(new Chess('r1bqk1nr/pp3ppp/2n1p3/2bpP3/3p4/3B1N2/PPP2PPP/RNBQ1RK1 w kq - 4 7'), 'd4', 'b')).toBe(true);
+    expect(unguardablePawn(new Chess('r1bqk1nr/pp3ppp/2n1p3/2bp4/3p4/3B1N2/PPP2PPP/RNBQ1RK1 w kq - 4 7'), 'd4', 'b')).toBe(false);
+  });
+});
+
 describe('swing on a good line', () => {
   it('…Rg6 as a good option, not the best line', () => {
     const t = said('5rk1/1p4p1/2pqr3/7p/p2Ppn2/P6P/1PRQ1PPN/5RK1 w - - 0 27', 'w');

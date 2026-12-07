@@ -2992,6 +2992,7 @@ function dotPlan(p: PlanIdea): PlanIdea {
     case 'cannot-stop': return { ...p, move: own(p.move) };
     case 'ending-plan': return { ...p, king: ownN(p.king), rooks: p.rooks.map((r) => ({ ...r, move: own(r.move) })) };
     case 'clear-queening': return { ...p, move: own(p.move), promote: own(p.promote) };
+    case 'regain-later': return { ...p, capture: own(p.capture), prep: p.prep.map(own) };
   }
 }
 
@@ -3143,6 +3144,10 @@ export function renderPlanIdea(raw: PlanIdea, student: 'w' | 'b', key: string): 
     }
     case 'clear-queening':
       return `${Your} ${PIECE[p.piece] ?? 'piece'} on ${p.square} stands on the queening square of ${your} pawn on ${p.pawn}: ${p.move} clears it, and the pawn comes through with ${p.promote}.`;
+    case 'regain-later': {
+      const times = (n: number): string => (n === 1 ? 'once' : n === 2 ? 'twice' : `${NUM[n] ?? n} times`);
+      return `${mine ? 'You are' : 'They are'} material down, but ${their} pawn on ${p.pawn} can wait: it is guarded ${times(p.guarded)} and hit ${times(p.hit)}, so ${p.capture} now loses material. ${andList(p.prep)} ${p.prep.length > 1 ? 'come' : 'comes'} first and ${p.prep.length > 1 ? 'add' : 'adds'} an attacker; win it back later.`;
+    }
     case 'target-shift':
       return `${openSentence(their)} ${p.move} changes the plan: ${their} pawn on ${p.pawn} has no pawn left that can guard it, so it is a new target${p.was.length ? `, next to ${andList(p.was)}` : ''}.${p.shieldsKing ? ` It is also the pawn in front of ${their} king on ${p.shieldsKing}.` : ''}`;
   }

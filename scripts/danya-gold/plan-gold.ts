@@ -5,6 +5,8 @@
 export type PlanGoldEntry = ({ match: RegExp } | { all: RegExp[] } | { exclude: string } | { miss: string }) & { board?: string; via?: 'tensionKept' };
 
 export const PLAN_GOLD: Record<string, PlanGoldEntry> = {
+  '6si_sctYAS0:94': { match: /pawn on d4 can wait: .*Nxd4 now loses material\. Nbd2 and Nb3 come first .*win it back later/ },
+  '475QvJRimkI:34': { exclude: 'refuted by the engine: Qh4 is -1.17 at depth 16 against Kh1 +0.45 (…Qb6 hits b2 and d4)' },
   'lLkqjBOGgek:54': { match: /Nf1 heads for g3/ },
   'Y-a6cV08zDM:9': { match: /(Their|The) development plan: Nf6 first, then O-O/ },
   'Y-a6cV08zDM:49': { match: /Nc4 and then Ne5, the route for (your|their) knight/ },
@@ -62,7 +64,6 @@ export const PLAN_GOLD: Record<string, PlanGoldEntry> = {
   '475QvJRimkI:15': { match: /Bg5 first, then Nbd2/ },
   '475QvJRimkI:19': { miss: 'White\'s plan (Nh4-f5, Qg3) on a board with Black to move: the swing read only follows the side to move\'s best line' },
   '475QvJRimkI:20': { miss: 'the opening\'s character (an attacking line) is not read as a plan' },
-  '475QvJRimkI:34': { miss: 'Qh4 is not among the engine\'s good first moves at depth 14 (Nd2, Kh1, Bb3), so no line carries it' },
   '475QvJRimkI:45': { miss: 'a development-versus-attack race; no computer counts tempi of development against an attack' },
   '475QvJRimkI:51': { match: /Rf8 gives up castling short, so their king on e8 will go long/ },
   '475QvJRimkI:58': { match: /pawn storm is slow here: the pawn on b2 needs two moves/ },
@@ -86,7 +87,6 @@ export const PLAN_GOLD: Record<string, PlanGoldEntry> = {
   '6si_sctYAS0:52': { match: /f6 changes the plan/ },
   '6si_sctYAS0:87': { match: /development plan: Nf3 first, then Bd3/ },
   '6si_sctYAS0:92': { match: /development plan: O-O first/ },
-  '6si_sctYAS0:94': { miss: 'regaining a pawn later rather than now is not read' },
   '6si_sctYAS0:100': { match: /After fxg6, Nbxd4 wins the pawn back/ },
   '6si_sctYAS0:104': { via: 'tensionKept', match: /Keep the tension\. If you take on f6 with the e-pawn/ },
   '6si_sctYAS0:107': { miss: 'why a move is good after a change (a try) is not read' },
