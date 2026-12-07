@@ -24,6 +24,7 @@ import { CAPTURE_VALUE } from './pieceValues';
 import { PIECE_NAMES } from '../types/tacticTypes';
 import { Chess, type Square } from 'chess.js';
 import { rotateStem, stemKeyOf } from '../utils/rotateStem';
+import type { WhyNotReason } from './whyNotMove';
 import { andList, orList, countWord } from '../utils/andList';
 import { openSentence, continueSentence } from '../utils/openSentence';
 import { closeSentence } from '../utils/thinkPause';
@@ -3060,4 +3061,83 @@ export function renderTakeBackDrop(d: DropRead, student: 'w' | 'b'): string {
   const other = d.mover === 'w' ? '…' : '';
   const own = d.mover === 'w' ? '' : '…';
   return closeSentence(`If ${other}${d.defence}, ${own}${d.capture}, and taking back with ${other}${d.takeBack} leaves ${unitWords(d.lost, student)} to ${own}${d.drop}`);
+}
+
+/** WHY NOT THAT MOVE (`whyNotMove`): the board's own reason a candidate falls
+ *  short, from the student's seat, with how the engine rates it beside its
+ *  best. A try is always an "if" (or "runs into"); the move played is said in
+ *  the present. One sentence for the reason, one for the engine. */
+export interface WhyNotData {
+  /** The try as a player names it ("…Bc5"). */
+  name: string;
+  /** The side that would play it is the student's. */
+  mine: boolean;
+  played: boolean;
+  reason: WhyNotReason;
+  best: string | null;
+  costCp: number | null;
+  engineBest: boolean;
+  /** The best move named with its "…" when it is a Black move. */
+  bestName: string | null;
+  stem: number;
+}
+
+export function renderWhyNot(d: WhyNotData): string {
+  const own = d.mine ? 'your' : 'their';
+  const opp = d.mine ? 'their' : 'your';
+  const oppWho = d.mine ? 'they' : 'you';
+  const r = d.reason;
+  let first: string;
+  switch (r.kind) {
+    case 'kick': {
+      const seq = r.replies.length > 1 ? `${r.replies[0]} and then ${r.replies[r.replies.length - 1]}` : r.replies[0];
+      const what = `${own} ${r.piece} on ${r.square}`;
+      first = rotateStem([
+        `${d.name} runs into ${seq}, which hits ${what}, so ${oppWho} gain a tempo`,
+        `After ${d.name}, ${seq} hits ${what}, and ${oppWho} gain a tempo`,
+      ], d.stem);
+      break;
+    }
+    case 'check-hit':
+      first = `${d.name} runs into ${r.reply}, a check that also hits ${own} ${r.piece} on ${r.square}, which nothing guards`;
+      break;
+    case 'shuts-in':
+      first = rotateStem([`${d.name} shuts in ${own} ${r.piece} on ${r.square}`, `${d.name} blocks ${own} ${r.piece} on ${r.square}, which then has no square to go to`], d.stem);
+      break;
+    case 'opens-king-file':
+      first = `${d.name} opens the ${r.file}-file in front of ${own} king on ${r.king}`;
+      break;
+    case 'outpost':
+      first = `${d.name} lets ${r.reply} in, and no pawn of ${d.mine ? 'yours' : 'theirs'} can ever kick the ${r.piece} from ${r.square}`;
+      break;
+    case 'guarded':
+      first = d.played
+        ? `${d.name} hits ${opp} ${r.target} on ${r.targetSq}, but it is guarded: the ${r.guard} on ${r.guardSq} covers it`
+        : `${d.name} lines up on ${opp} ${r.target} on ${r.targetSq}, but that is no threat: the ${r.guard} on ${r.guardSq} guards it`;
+      break;
+    case 'met': {
+      const tail = r.hits ? (r.pin ? `, and from ${r.to} it still pins ${own} ${r.hits.piece} on ${r.hits.square}` : `, and from ${r.to} it hits ${own} ${r.hits.piece} on ${r.hits.square}`) : '';
+      first = `If ${d.name}, ${r.reply} answers it: ${opp} ${r.piece} steps from ${r.from} to ${r.to}${tail}`;
+      break;
+    }
+    case 'block-guard':
+      first = `${d.name} also hits ${opp} ${r.piece} on ${r.square}, but ${r.reply} blocks the check and guards it`;
+      break;
+    case 'check-king':
+      first = `${d.name} runs into ${r.reply}, and ${own} king has to walk to ${r.king}`;
+      break;
+    case 'exposed':
+      first = `${d.name} leaves ${own} ${r.piece} loose on ${r.square}: nothing guards it there, and ${r.hitter} hits it`;
+      break;
+    case 'loses':
+      first = rotateStem([`${d.name} fails: ${r.because}`, `${d.name} doesn't work: ${r.because}`], d.stem);
+      break;
+    case 'king-steps':
+      first = `${d.name} uncovers a check, but ${r.reply} steps the king out${r.hits ? `, and the king hits ${own} ${r.hits.piece} on ${r.hits.square}` : ''}`;
+      break;
+  }
+  if (d.played || !d.bestName) return `${first}.`;
+  if (d.engineBest) return `${first}. The engine still rates it best, a little ahead of ${d.bestName}.`;
+  const close = d.costCp !== null && d.costCp < 30;
+  return `${first}. ${close ? `The engine rates it close to ${d.bestName}.` : `The engine prefers ${d.bestName}.`}`;
 }

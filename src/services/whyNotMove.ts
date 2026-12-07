@@ -1,0 +1,558 @@
+// WHY NOT THAT MOVE — THE BOARD'S OWN REASON (Danya transcript gold, kinds
+// why-not-move and threat-answered, 2026-12-06). His rule-outs are mostly not
+// material: "…Bc5 runs into Nde4, gaining a tempo", "Nbd2 blocks the bishop
+// on c1", "cxb5 opens the c-file", "Qb3 is no threat: the bishop on h5 guards
+// f7", "if …h6, the bishop drops to h4". The material refuters
+// (`weighedMoves.temptingOnBoard` / `standingRefutations`) say a try only when
+// its line wins something or the result changes; this computer says the
+// concrete board reason a candidate falls short, read with chess.js on the
+// boards of the engine's own line, and how the engine rates it beside its best.
+//
+// Candidates are the moves a player weighs here: the engine's next best moves
+// and the moves the human model's eye picks (`humanMove`), each with its read.
+// A candidate the side to move would play on this board is said as a try
+// ("…Bc5 runs into …"); on the board the other side is to move on, the same
+// shapes are their tries, and a try that attacks a piece is said with its
+// answer ("If …h6, Bh4: …"). Data only: `teachingSentence.renderWhyNot`
+// writes the sentence.
+import { Chess, type Color, type Move, type Square } from 'chess.js';
+import { eyeRead, CANDIDATE_BAR, refutationOf, candidateMoves, type WeighRead } from './weighedMoves';
+import { seatCp } from './winChance';
+import { legalSeeGainFor, asIfToMove } from './positionReadingService';
+import { MATERIAL_VALUE } from './pieceValues';
+import { PIECE_NAMES } from '../types/tacticTypes';
+import { temptingKey } from './conceptKey';
+
+/** A cost under this (cp, the mover's seat) is the engine calling the try
+ *  about as good as its best: the reason is still the board's, and the
+ *  sentence says the engine rates it close. */
+export const WHY_NOT_CLOSE_CP = 30;
+/** How many of the engine's next-best moves a player weighs beside its best. */
+export const WHY_NOT_ENGINE_RANKS = 3;
+/** How many of the eye's picks a player weighs. */
+export const WHY_NOT_EYE_PICKS = 4;
+
+export type WhyNotReason =
+  /** The line's reply (or the next one) hits the piece the try moved, or a
+   *  bigger piece of the mover's, with a smaller one: a tempo. */
+  | { kind: 'kick'; replies: string[]; piece: string; square: string; moved: boolean }
+  /** The reply checks and hits a unit nothing guards. */
+  | { kind: 'check-hit'; reply: string; piece: string; square: string }
+  /** The try takes the last square of the mover's own piece still at home. */
+  | { kind: 'shuts-in'; piece: string; square: string }
+  /** A pawn capture that empties the file the mover's own king stands on. */
+  | { kind: 'opens-king-file'; file: string; king: string }
+  /** The reply lands a minor piece on a square no pawn of the mover's can
+   *  ever kick it from, and the try left that square with fewer guards. */
+  | { kind: 'outpost'; reply: string; piece: string; square: string }
+  /** The try lines up on a unit that is guarded: nothing is won. */
+  | { kind: 'guarded'; target: string; targetSq: string; guard: string; guardSq: string }
+  /** A try that hits a piece, met by that piece stepping away and still
+   *  hitting a unit of the try's side. */
+  | { kind: 'met'; reply: string; piece: string; from: string; to: string; hits: { piece: string; square: string } | null; pin: boolean }
+  /** A check that also hits a piece, met by a block that guards it. */
+  | { kind: 'block-guard'; reply: string; piece: string; square: string }
+  /** A discovered check, met by the king stepping out (and hitting the piece
+   *  that moved). */
+  | { kind: 'king-steps'; reply: string; hits: { piece: string; square: string } | null }
+  /** The reply checks and the king has to walk (castling gone). */
+  | { kind: 'check-king'; reply: string; king: string }
+  /** The piece the try moved stands loose on its new square, and a quiet
+   *  move of theirs hits it there. */
+  | { kind: 'exposed'; piece: string; square: string; hitter: string }
+  /** The line wins material or mates: the one cost walker's refutation
+   *  (`weighedMoves.refutationOf`), said in its own words after the try. */
+  | { kind: 'loses'; because: string };
+
+export interface WhyNot {
+  san: string;
+  uci: string;
+  mover: Color;
+  /** The try is the move played on this board (said only with `guarded`). */
+  played: boolean;
+  reason: WhyNotReason;
+  /** The engine's best on this board (SAN), and the try's cost against it
+   *  from the mover's seat; null cost when the try has no read. */
+  best: string | null;
+  costCp: number | null;
+  /** The try is the engine's own best here (his practical choice differs). */
+  engineBest: boolean;
+  squares: string[];
+  key: string;
+  claims: string[];
+}
+
+function boardOf(fen: string): Chess | null {
+  try { return new Chess(fen); } catch { return null; }
+}
+function uciOf(m: Pick<Move, 'from' | 'to' | 'promotion'>): string {
+  return `${m.from}${m.to}${m.promotion ?? ''}`;
+}
+function play(b: Chess, uci: string): Move | null {
+  try { return b.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] }); } catch { return null; }
+}
+const other = (c: Color): Color => (c === 'w' ? 'b' : 'w');
+const value = (t: string): number => MATERIAL_VALUE[t] ?? 0;
+const name = (t: string): string => PIECE_NAMES[t] ?? t;
+/** A move named as a player says it: a Black move with its "…". */
+const dotted = (san: string, by: Color): string => `${by === 'b' ? '…' : ''}${san}`;
+
+/** The squares `sq`'s piece attacks on `b` (its own colour's attacks). */
+function attacks(b: Chess, sq: Square): Square[] {
+  const p = b.get(sq);
+  if (!p) return [];
+  const out: Square[] = [];
+  for (const f of 'abcdefgh') for (let r = 1; r <= 8; r += 1) {
+    const t = `${f}${r}` as Square;
+    if (t !== sq && b.attackers(t, p.color).includes(sq)) out.push(t);
+  }
+  return out;
+}
+
+/** Units of `side` the piece on `sq` hits on `b`, through one of its own
+ *  pieces on the same line (a battery: the queen behind the bishop). */
+function hitsThroughBattery(b: Chess, sq: Square): Square[] {
+  const p = b.get(sq);
+  if (!p || !['b', 'r', 'q'].includes(p.type)) return [];
+  const dirs: Array<[number, number]> = [];
+  if (p.type !== 'r') dirs.push([1, 1], [1, -1], [-1, 1], [-1, -1]);
+  if (p.type !== 'b') dirs.push([1, 0], [-1, 0], [0, 1], [0, -1]);
+  const out: Square[] = [];
+  const f0 = sq.charCodeAt(0) - 97; const r0 = Number(sq[1]);
+  for (const [df, dr] of dirs) {
+    let f = f0 + df; let r = r0 + dr; let through = false;
+    while (f >= 0 && f < 8 && r >= 1 && r <= 8) {
+      const t = `${String.fromCharCode(97 + f)}${r}` as Square;
+      const q = b.get(t);
+      if (q) {
+        const diag = df !== 0 && dr !== 0;
+        const slides = q.type === 'q' || (diag ? q.type === 'b' : q.type === 'r');
+        if (q.color === p.color && !through && slides) { through = true; }
+        else { if (q.color !== p.color && through) out.push(t); break; }
+      }
+      f += df; r += dr;
+    }
+  }
+  return out;
+}
+
+/** The line's moves as SAN from `fen` (stops at the first that does not play). */
+function sansOf(fen: string, ucis: readonly string[]): string[] {
+  const b = boardOf(fen);
+  if (!b) return [];
+  const out: string[] = [];
+  for (const u of ucis) { const m = play(b, u); if (!m) break; out.push(dotted(m.san, m.color)); }
+  return out;
+}
+
+/** The board after `ucis` from `fen`, or null. */
+function boardAfter(fen: string, ucis: readonly string[]): Chess | null {
+  const b = boardOf(fen);
+  if (!b) return null;
+  for (const u of ucis) if (!play(b, u)) return null;
+  return b;
+}
+
+/** The lowest-valued guard of `sq` for `side` on `b`, the king last. */
+function lowestGuard(b: Chess, sq: Square, side: Color): Square | null {
+  const g = b.attackers(sq, side).map((s) => ({ s, v: b.get(s)?.type === 'k' ? 99 : value(b.get(s)?.type ?? '') }));
+  g.sort((x, y) => x.v - y.v);
+  return g[0]?.s ?? null;
+}
+
+// ── the reasons ─────────────────────────────────────────────────────────────
+
+/** THE KICK: the opponent's first or second move in the try's line hits the
+ *  piece the try moved (or a bigger piece of the mover's) from a square it did
+ *  not hit it from before, with a piece worth less or the hit piece left
+ *  where it can be taken: the try loses time. */
+function kickReason(fen: string, m: Move, line: readonly string[]): WhyNotReason | null {
+  const mover = m.color;
+  for (const k of [1, 3]) {
+    const reply = line[k];
+    if (!reply) break;
+    const pre = boardAfter(fen, line.slice(0, k));
+    const post = boardAfter(fen, line.slice(0, k + 1));
+    if (!pre || !post) break;
+    const rm = (() => { const c = new Chess(pre.fen()); return play(c, reply); })();
+    // A line that takes material before the hit is the material refuter's.
+    if (!rm || rm.captured) break;
+    if (k === 3 && line.slice(1, 3).some((u, j) => { const c = boardAfter(fen, line.slice(0, j + 1)); return !!c && !!c.get(u.slice(2, 4) as Square); })) break;
+    if (post.inCheck()) continue;
+    const by = post.get(rm.to);
+    if (!by) continue;
+    // The piece the try moved, where it stands now (it may have moved on).
+    const movedAt = ((): Square | null => {
+      let at: Square = m.to;
+      for (let j = 2; j < k; j += 2) { const u = line[j]; if (u && u.slice(0, 2) === at) at = u.slice(2, 4) as Square; }
+      return post.get(at)?.color === mover ? at : null;
+    })();
+    const targets = attacks(post, rm.to).filter((t) => {
+      const p = post.get(t);
+      if (!p || p.color !== mover || p.type === 'k') return false;
+      // Newly hit: the replying piece did not hit it from where it stood.
+      if (pre.get(rm.from)?.color === by.color && attacks(pre, rm.from).includes(t)) return false;
+      const worth = value(p.type) > value(by.type) || (legalSeeGainFor(asIfToMove(post.fen(), by.color) ?? post.fen(), t, by.color) > 0)
+        // The piece the try moved, hit by one of equal worth, and the line has
+        // it step away: harassed, it spends a move.
+        || (t === movedAt && value(p.type) === value(by.type) && line[k + 1]?.slice(0, 2) === t);
+      // Past the first reply only the piece the try moved: a piece that went
+      // somewhere later in the line is the line's choice, not the try's fault.
+      return worth && (t === movedAt || (k === 1 && value(p.type) >= 3));
+    });
+    if (targets.length === 0) continue;
+    // The moved piece first; else the biggest piece hit.
+    const t = targets.includes(movedAt as Square) ? (movedAt as Square) : [...targets].sort((x, y) => value(post.get(y)!.type) - value(post.get(x)!.type))[0];
+    // The mover answers the hit in the line (moves it or covers it): the
+    // tempo is real — or the line wins it.
+    const answer = line[k + 1];
+    const answered = !answer || answer.slice(0, 2) === t || ((): boolean => {
+      const after = boardAfter(fen, line.slice(0, k + 2));
+      return !!after && after.attackers(t, mover).length > post.attackers(t, mover).length;
+    })();
+    if (!answered) continue;
+    const replies = sansOf(fen, line.slice(0, k + 1)).filter((_, j) => j % 2 === 1);
+    return { kind: 'kick', replies, piece: name(post.get(t)!.type), square: t, moved: t === movedAt };
+  }
+  return null;
+}
+
+/** THE CHECK THAT HITS: the reply checks and hits a unit nothing guards. */
+function checkHitReason(fen: string, m: Move, line: readonly string[]): WhyNotReason | null {
+  const reply = line[1];
+  if (!reply) return null;
+  const post = boardAfter(fen, line.slice(0, 2));
+  if (!post || !post.inCheck()) return null;
+  const to = reply.slice(2, 4) as Square;
+  const by = post.get(to);
+  if (!by) return null;
+  for (const t of attacks(post, to)) {
+    const p = post.get(t);
+    if (!p || p.color !== m.color || p.type === 'k') continue;
+    if (post.attackers(t, m.color).length > 0) continue;
+    return { kind: 'check-hit', reply: sansOf(fen, line.slice(0, 2))[1] ?? '', piece: name(p.type), square: t };
+  }
+  return null;
+}
+
+/** THE PIECE SHUT IN: a piece of the mover's still on its first rank had a
+ *  move before the try and has none after it, the try's landing square the
+ *  one it needed. */
+function shutsInReason(fen: string, m: Move): WhyNotReason | null {
+  if (m.captured) return null;
+  const before = boardOf(fen);
+  const after = boardOf(fen);
+  if (!before || !after || !play(after, uciOf(m))) return null;
+  const asMover = asIfToMove(after.fen(), m.color);
+  if (!asMover) return null;
+  const again = boardOf(asMover);
+  if (!again) return null;
+  const home = m.color === 'w' ? '1' : '8';
+  for (const row of before.board()) for (const p of row) {
+    if (!p || p.color !== m.color || p.type !== 'b' || p.square[1] !== home || p.square === m.from) continue;
+    const had = before.moves({ square: p.square, verbose: true }).length;
+    const has = again.moves({ square: p.square as Square, verbose: true }).length;
+    if (had > 0 && has === 0 && before.attackers(m.to, m.color).includes(p.square)) return { kind: 'shuts-in', piece: name(p.type), square: p.square };
+  }
+  return null;
+}
+
+/** THE KING'S FILE OPENED: a pawn capture that takes the mover's last pawn
+ *  off the file its own king stands on, the other side having a rook or a
+ *  queen to use it, and no pawn of theirs on it either. */
+function opensKingFileReason(fen: string, m: Move): WhyNotReason | null {
+  if (m.piece !== 'p' || !m.captured) return null;
+  const after = boardOf(fen);
+  if (!after || !play(after, uciOf(m))) return null;
+  const file = m.from[0];
+  const grid = after.board().flat();
+  const king = grid.find((p) => p && p.type === 'k' && p.color === m.color);
+  if (!king || king.square[0] !== file) return null;
+  if (grid.some((p) => p && p.type === 'p' && p.square[0] === file)) return null;
+  if (!grid.some((p) => p && p.color !== m.color && (p.type === 'r' || p.type === 'q'))) return null;
+  return { kind: 'opens-king-file', file, king: king.square };
+}
+
+/** No pawn of `side` can ever attack `sq` (none on a neighbouring file
+ *  behind it). */
+function noPawnCanKick(b: Chess, sq: Square, side: Color): boolean {
+  const f = sq.charCodeAt(0) - 97; const r = Number(sq[1]);
+  for (const p of b.board().flat()) {
+    if (!p || p.type !== 'p' || p.color !== side) continue;
+    const pf = p.square.charCodeAt(0) - 97; const pr = Number(p.square[1]);
+    if (Math.abs(pf - f) !== 1) continue;
+    if (side === 'w' ? pr < r : pr > r) return false;
+  }
+  return true;
+}
+
+/** THE SQUARE HANDED OVER: the reply puts a knight or bishop on a square in
+ *  the mover's half no pawn of the mover's can ever kick it from, a square the
+ *  best move kept better guarded. */
+function outpostReason(fen: string, m: Move, line: readonly string[], best: readonly string[] | null): WhyNotReason | null {
+  const reply = line[1];
+  if (!reply || !best?.length) return null;
+  const post = boardAfter(fen, line.slice(0, 2));
+  const tryBoard = boardAfter(fen, line.slice(0, 1));
+  const bestBoard = boardAfter(fen, best.slice(0, 1));
+  if (!post || !tryBoard || !bestBoard) return null;
+  const sq = reply.slice(2, 4) as Square;
+  if (tryBoard.get(sq) || post.inCheck()) return null;
+  const p = post.get(sq);
+  if (!p || (p.type !== 'n' && p.type !== 'b') || p.color === m.color) return null;
+  const rank = Number(sq[1]);
+  if (m.color === 'w' ? rank > 4 : rank < 5) return null;
+  if (!noPawnCanKick(post, sq, m.color)) return null;
+  if (tryBoard.attackers(sq, m.color).length >= bestBoard.attackers(sq, m.color).length) return null;
+  return { kind: 'outpost', reply: sansOf(fen, line.slice(0, 2))[1] ?? '', piece: name(p.type), square: sq };
+}
+
+/** NO THREAT AFTER ALL: the try is a quiet move whose piece now lines up on a
+ *  unit of theirs (directly or through a battery) it did not hit before, and
+ *  taking on that unit with the move back wins nothing — it is guarded. */
+function guardedReason(fen: string, m: Move): WhyNotReason | null {
+  if (m.captured || m.san.includes('+') || m.san.includes('#')) return null;
+  const before = boardOf(fen);
+  const after = boardOf(fen);
+  if (!before || !after || !play(after, uciOf(m))) return null;
+  const asMover = asIfToMove(after.fen(), m.color);
+  if (!asMover) return null;
+  const again = boardOf(asMover);
+  if (!again) return null;
+  const them = other(m.color);
+  const hitBefore = new Set<string>([...attacks(before, m.from), ...hitsThroughBattery(before, m.from)]);
+  const kingAt = again.board().flat().find((p) => p && p.type === 'k' && p.color === them)?.square ?? null;
+  const hits = [...attacks(again, m.to), ...hitsThroughBattery(again, m.to)].filter((t) => {
+    const p = again.get(t);
+    if (!p || p.color !== them || p.type === 'k' || hitBefore.has(t)) return false;
+    // A piece worth hitting, or the pawn beside the king.
+    const besideKing = !!kingAt && p.type === 'p' && Math.abs(t.charCodeAt(0) - kingAt.charCodeAt(0)) <= 1 && Math.abs(Number(t[1]) - Number(kingAt[1])) <= 1;
+    return value(p.type) >= 3 || besideKing;
+  });
+  for (const t of hits) {
+    // Only a unit the move really does not win: taking on it (the battery
+    // behind the piece counted) wins nothing.
+    if (legalSeeGainFor(asMover, t, m.color) > 0) continue;
+    const g = lowestGuard(again, t, them);
+    if (!g) continue;
+    const gp = again.get(g);
+    if (!gp || gp.type === 'k') continue;
+    return { kind: 'guarded', target: name(again.get(t)!.type), targetSq: t, guard: name(gp.type), guardSq: g };
+  }
+  return null;
+}
+
+/** THE TRY THAT HITS A PIECE, AND ITS ANSWER: the try attacks a piece of the
+ *  other side; the line's reply moves that piece (not a capture), and from its
+ *  new square it still hits a unit of the try's side — or still pins one. */
+function metReason(fen: string, m: Move, line: readonly string[]): WhyNotReason | null {
+  const reply = line[1];
+  if (!reply || m.san.includes('+')) return null;
+  const tryBoard = boardAfter(fen, line.slice(0, 1));
+  const post = boardAfter(fen, line.slice(0, 2));
+  if (!tryBoard || !post) return null;
+  const from = reply.slice(0, 2) as Square; const to = reply.slice(2, 4) as Square;
+  const piece = tryBoard.get(from);
+  if (!piece || piece.color === m.color || post.get(to)?.color !== piece.color) return null;
+  if (tryBoard.get(to)) return null;
+  // The try hit it (the moved piece, newly).
+  if (!attacks(tryBoard, m.to).includes(from)) return null;
+  const before = boardOf(fen);
+  if (before && attacks(before, m.from).includes(from)) return null;
+  const hits = attacks(post, to).filter((t) => { const p = post.get(t); return !!p && p.color === m.color && p.type !== 'k' && value(p.type) >= 3; });
+  const pinned = hits.find((t) => { const behind = hitsXray(post, to, t); return !!behind && value(post.get(behind)!.type) > value(post.get(t)!.type); }) ?? null;
+  const hit = pinned ?? hits.sort((x, y) => value(post.get(y)!.type) - value(post.get(x)!.type))[0] ?? null;
+  if (!hit) return null;
+  return { kind: 'met', reply: sansOf(fen, line.slice(0, 2))[1] ?? '', piece: name(piece.type), from, to, hits: { piece: name(post.get(hit)!.type), square: hit }, pin: !!pinned };
+}
+
+/** The piece behind `t` on the line from `from` through `t`, of `t`'s colour. */
+function hitsXray(b: Chess, from: Square, t: Square): Square | null {
+  const df = Math.sign(t.charCodeAt(0) - from.charCodeAt(0)); const dr = Math.sign(Number(t[1]) - Number(from[1]));
+  const p = b.get(from);
+  if (!p || !['b', 'r', 'q'].includes(p.type)) return null;
+  const diag = df !== 0 && dr !== 0;
+  if ((diag && p.type === 'r') || (!diag && p.type === 'b')) return null;
+  let f = t.charCodeAt(0) - 97 + df; let r = Number(t[1]) + dr;
+  while (f >= 0 && f < 8 && r >= 1 && r <= 8) {
+    const s = `${String.fromCharCode(97 + f)}${r}` as Square;
+    const q = b.get(s);
+    if (q) return q.color === b.get(t)?.color ? s : null;
+    f += df; r += dr;
+  }
+  return null;
+}
+
+/** THE CHECK THAT FORKS, BLOCKED: the try checks and hits a piece; the reply
+ *  blocks the check and the piece is safe after it. */
+function blockGuardReason(fen: string, m: Move, line: readonly string[]): WhyNotReason | null {
+  if (!m.san.includes('+')) return null;
+  const reply = line[1];
+  const tryBoard = boardAfter(fen, line.slice(0, 1));
+  const post = boardAfter(fen, line.slice(0, 2));
+  if (!reply || !tryBoard || !post) return null;
+  const rm = ((): Move | null => { const c = new Chess(tryBoard.fen()); return play(c, reply); })();
+  if (!rm || rm.piece === 'k' || rm.captured) return null;
+  const hit = attacks(tryBoard, m.to).find((t) => { const p = tryBoard.get(t); return !!p && p.color !== m.color && p.type !== 'k' && value(p.type) >= 3; });
+  if (!hit) return null;
+  if (legalSeeGainFor(asIfToMove(post.fen(), m.color) ?? post.fen(), hit, m.color) > 0) return null;
+  if (!post.attackers(hit, other(m.color)).includes(rm.to)) return null;
+  return { kind: 'block-guard', reply: sansOf(fen, line.slice(0, 2))[1] ?? '', piece: name(tryBoard.get(hit)!.type), square: hit };
+}
+
+/** THE DISCOVERED CHECK THAT FIZZLES: the try uncovers a check (another piece
+ *  gives it), the reply steps the king out, and nothing is won. */
+function kingStepsReason(fen: string, m: Move, line: readonly string[]): WhyNotReason | null {
+  const reply = line[1];
+  const tryBoard = boardAfter(fen, line.slice(0, 1));
+  const post = boardAfter(fen, line.slice(0, 2));
+  if (!reply || !tryBoard || !post || !tryBoard.inCheck()) return null;
+  const king = tryBoard.board().flat().find((p) => p && p.type === 'k' && p.color !== m.color);
+  if (!king || tryBoard.attackers(king.square, m.color).includes(m.to)) return null;
+  if (reply.slice(0, 2) !== king.square) return null;
+  const kt = reply.slice(2, 4) as Square;
+  const hit = attacks(post, kt).includes(m.to) && post.get(m.to)?.color === m.color ? { piece: name(post.get(m.to)!.type), square: m.to } : null;
+  return { kind: 'king-steps', reply: sansOf(fen, line.slice(0, 2))[1] ?? '', hits: hit };
+}
+
+/** THE LINE WINS SOMETHING: the one cost walker's refutation of the try
+ *  against the engine's best (a pawn or more, the line named per
+ *  `lineTrust`), in its own words — null when the line proves no loss. */
+function lossReason(fen: string, uci: string, student: Color, reads: readonly WeighRead[]): WhyNotReason | null {
+  const r = refutationOf({ fen, uci, student, reads, priorMove: null, rating: null });
+  if (!r?.because) return null;
+  // A PIECE SIMPLY GIVEN AWAY IS NO TRY (the material refuter's own rule):
+  // the first reply takes the piece that moved, a rook's worth or more.
+  if (!r.reason.mate && r.reason.plies[0]?.uci.slice(2, 4) === uci.slice(2, 4) && r.reason.netForWinner >= 4) return null;
+  return { kind: 'loses', because: r.because };
+}
+
+/** THE CHECK THAT MOVES THE KING: the reply gives check to a king that could
+ *  still castle and the mover's next move in the line is a king step — the
+ *  king walks, castling gone. */
+function checkKingReason(fen: string, m: Move, line: readonly string[]): WhyNotReason | null {
+  const post = boardAfter(fen, line.slice(0, 2));
+  const kmove = line[2];
+  if (!post || !post.inCheck() || !kmove) return null;
+  const k = post.get(kmove.slice(0, 2) as Square);
+  if (!k || k.type !== 'k' || k.color !== m.color) return null;
+  // A king that could still castle: the walk costs it that.
+  const rights = fen.split(' ')[2] ?? '-';
+  if (!(m.color === 'w' ? /[KQ]/ : /[kq]/).test(rights)) return null;
+  if (Math.abs(kmove.charCodeAt(0) - kmove.charCodeAt(2)) > 1) return null;
+  return { kind: 'check-king', reply: sansOf(fen, line.slice(0, 2))[1] ?? '', king: kmove.slice(2, 4) };
+}
+
+/** LEFT LOOSE WHERE IT LANDS: nothing of the mover's guards the piece the
+ *  try moved on its new square, and the other side has a quiet move that hits
+ *  it there from a square the mover cannot take on for free. */
+function exposedReason(fen: string, m: Move): WhyNotReason | null {
+  if (m.piece === 'p' || m.piece === 'k' || m.captured) return null;
+  const after = boardOf(fen);
+  if (!after || !play(after, uciOf(m)) || after.inCheck()) return null;
+  if (after.attackers(m.to, m.color).length > 0) return null;
+  const them = other(m.color);
+  let best: { san: string; v: number } | null = null;
+  for (const r of after.moves({ verbose: true })) {
+    if (r.captured || r.san.includes('+') || r.piece === 'k') continue;
+    const c = new Chess(after.fen());
+    try { c.move(r.san); } catch { continue; }
+    if (!c.attackers(m.to, them).includes(r.to)) continue;
+    if (after.attackers(m.to, them).includes(r.from)) continue;
+    // The hitter is not simply taken (it stands where the mover wins nothing).
+    if (legalSeeGainFor(c.fen(), r.to, m.color) > 0) continue;
+    // The hit that does most: one that hits more of the mover's units at
+    // once (a double attack) first, then the smallest hitter.
+    const hits = attacks(c, r.to).filter((t) => c.get(t)?.color === m.color && c.get(t)?.type !== 'k' && !attacks(after, r.from).includes(t)).length;
+    const v = value(r.piece) - hits * 100;
+    if (!best || v < best.v) best = { san: dotted(r.san, them), v };
+  }
+  return best ? { kind: 'exposed', piece: name(m.piece), square: m.to, hitter: best.san } : null;
+}
+
+// ── the candidates ──────────────────────────────────────────────────────────
+
+/** WHY NOT — every candidate a player weighs on `fen` (the engine's next
+ *  best moves and the eye's picks, each with its read in `reads`) with the
+ *  board's own reason it falls short; and `played`, the move made on this
+ *  board, when it lines up on a unit that turns out guarded. Ordered as the
+ *  reads rank them. Empty when nothing has a reason. */
+export function whyNotMove(args: { fen: string; student: Color; rating: number; reads: readonly WeighRead[] | null; played: string | null }): WhyNot[] {
+  const b = boardOf(args.fen);
+  if (!b || !args.reads || args.reads.length < 2) return [];
+  const mover = b.turn();
+  const legal = new Map(b.moves({ verbose: true }).map((m) => [uciOf(m), m]));
+  const uniq = args.reads.filter((r, i) => !!r.moves[0] && legal.has(r.moves[0]) && args.reads!.findIndex((x) => x.moves[0] === r.moves[0]) === i);
+  if (uniq.length === 0) return [];
+  const ranked = [...uniq].sort((x, y) => seatCp(y, mover) - seatCp(x, mover));
+  const best = ranked[0];
+  const second = ranked[1] ?? null;
+  const bestSan = legal.get(best.moves[0])?.san ?? null;
+  const playedMove = args.played ? ((): Move | null => { try { return new Chess(args.fen).move(args.played as string); } catch { return null; } })() : null;
+  const playedUci = playedMove ? uciOf(playedMove) : null;
+  const picks = new Set<string>();
+  for (const r of ranked.slice(1, 1 + WHY_NOT_ENGINE_RANKS)) picks.add(r.moves[0]);
+  // The engine's best is weighed too where it is not the move played: his
+  // practical choice can differ, and then the board's reason against it is
+  // said with the engine's verdict.
+  if (best.moves[0] !== playedUci) picks.add(best.moves[0]);
+  const eye = eyeRead(args.fen, args.rating);
+  for (const e of eye.filter((x) => x.p >= CANDIDATE_BAR).sort((x, y) => y.p - x.p).slice(0, WHY_NOT_EYE_PICKS)) picks.add(e.uci);
+  // …and the moves weighed for what they do: a quiet move that threatens or
+  // defends (`weighedMoves.candidateMoves`, the one candidate list).
+  for (const c of candidateMoves(args.fen, args.rating, { played: args.played, scored: null })) picks.add(c.uci);
+  // Every capture and every check is weighed: a strong player looks at each
+  // (`tryCandidates.reasonTries` weighs them the same way).
+  for (const [u, m] of legal) if (m.captured || m.san.includes('+')) picks.add(u);
+  const out: WhyNot[] = [];
+  for (const uci of picks) {
+    if (uci === playedUci) continue;
+    const m = legal.get(uci);
+    const read = uniq.find((r) => r.moves[0] === uci);
+    if (!m || !read) continue;
+    const isBest = read === best;
+    const line = read.moves;
+    const against = isBest ? second : best;
+    // On the engine's own best only the standing board reasons are read: what
+    // it gives up for the line the engine still prefers.
+    // On the engine's own best only the standing board reasons are read —
+    // every one of them: what it gives up for the line the engine still
+    // prefers. A try the engine rates lower is said with its first reason, the
+    // line's material first (the one cost walker), then the board's.
+    const reasons: WhyNotReason[] = isBest
+      ? [opensKingFileReason(args.fen, m), shutsInReason(args.fen, m), outpostReason(args.fen, m, line, against?.moves ?? null)].filter((x): x is WhyNotReason => !!x)
+      : [lossReason(args.fen, uci, args.student, uniq) ?? checkHitReason(args.fen, m, line) ?? kingStepsReason(args.fen, m, line) ?? blockGuardReason(args.fen, m, line) ?? metReason(args.fen, m, line)
+        ?? checkKingReason(args.fen, m, line) ?? kickReason(args.fen, m, line) ?? shutsInReason(args.fen, m) ?? opensKingFileReason(args.fen, m)
+        ?? outpostReason(args.fen, m, line, best.moves) ?? guardedReason(args.fen, m) ?? exposedReason(args.fen, m)].filter((x): x is WhyNotReason => !!x);
+    const cost = isBest ? 0 : Math.max(0, Math.round(seatCp(best, mover) - seatCp(read, mover)));
+    for (const reason of reasons) out.push(build(args.fen, m, reason, { best: isBest ? (against ? legal.get(against.moves[0])?.san ?? null : null) : bestSan, cost, engineBest: isBest, played: false, line }));
+  }
+  if (playedMove) {
+    const g = guardedReason(args.fen, playedMove);
+    if (g) out.push(build(args.fen, playedMove, g, { best: bestSan, cost: null, engineBest: false, played: true, line: [] }));
+  }
+  return out;
+}
+
+function build(fen: string, m: Move, reason: WhyNotReason, o: { best: string | null; cost: number | null; engineBest: boolean; played: boolean; line: readonly string[] }): WhyNot {
+  void fen;
+  const sq = new Set<string>([m.from, m.to]);
+  switch (reason.kind) {
+    case 'kick': case 'check-hit': case 'outpost': case 'block-guard': sq.add(reason.square); break;
+    case 'shuts-in': sq.add(reason.square); break;
+    case 'guarded': sq.add(reason.targetSq); sq.add(reason.guardSq); break;
+    case 'met': sq.add(reason.to); if (reason.hits) sq.add(reason.hits.square); break;
+    case 'king-steps': if (reason.hits) sq.add(reason.hits.square); break;
+    case 'opens-king-file': sq.add(reason.king); break;
+    case 'loses': break;
+    case 'check-king': sq.add(reason.king); break;
+    case 'exposed': sq.add(reason.square); break;
+  }
+  const key = temptingKey(`${m.from}${m.to}${m.promotion ?? ''}`);
+  return { san: m.san, uci: `${m.from}${m.to}${m.promotion ?? ''}`, mover: m.color, played: o.played, reason, best: o.best, costCp: o.cost, engineBest: o.engineBest, squares: [...sq], key, claims: [key, `why-not:${reason.kind}:${[...sq].join(',')}`] };
+}
+
+/** The try as a player names it ("…Bc5"). */
+export function whyNotName(w: WhyNot): string {
+  return dotted(w.san, w.mover);
+}
