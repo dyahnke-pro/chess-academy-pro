@@ -723,6 +723,8 @@ export const SPEED_RUN_KIND: Record<SpeedRunId, 'speedrun-read' | 'provoke' | 't
 /** A read with the name it was made by. */
 export type SpeedRunRead = Read & { id: SpeedRunId };
 const tag = (id: SpeedRunId, r: Read | null): SpeedRunRead | null => (r ? { ...r, id } : null);
+/** A SAN without its check, mate or comment marks. */
+const clean = (s: string): string => s.replace(/[+#!?]/g, '');
 
 /** Every read for the side to move, in his order of thought. */
 export function speedRunReads(args: {
@@ -780,6 +782,18 @@ export function speedRunReads(args: {
     tag('rightPieceForHole', rightPieceForHole(args.fen, args.me)),
     tag('usefulWaiting', usefulWaiting(args.fen, args.lines, args.played ?? null)) ?? tag('anyMoveFine', anyMoveFine(args.fen, args.lines, args.played ?? null)),
   ].filter((r): r is SpeedRunRead => !!r).filter((r) => {
+    // A READ OF THE BOARD BEFORE A MOVE ALREADY PLAYED SPEAKS OF THAT MOVE
+    // (transcript gold 2026-12-06): these reads name the engine's move to
+    // play ("The break is ready now — c5"), so on a lesson's or Review's move
+    // that was not the engine's, they advised a move other than the one on
+    // the board. Read for a played move, a read that names the move to play
+    // speaks only when the move played IS that move; the reads that judge
+    // the played move itself (any move fine, the waiting move) or name a
+    // rejected try (not yet, it comes later) answer for themselves.
+    if (!args.played || !r.namesMove || !bestSan) return true;
+    if (clean(args.played) === clean(bestSan)) return true;
+    return !!r.claim && /^srr:(any-move-fine|waiting|rejected:)/.test(r.claim);
+  }).filter((r) => {
     // RELEVANCE (prod tape 2026-10-06, 80 words a move): a read with no stake
     // of its own speaks only where the decision matters — the gap between the
     // engine's top two moves clears the bar the one criticality read uses. The

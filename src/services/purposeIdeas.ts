@@ -1,0 +1,511 @@
+// purposeIdeas — WHAT A MOVE IS FOR, read off the board and the line after it
+// (transcript gold, move-purpose and threat-made, 2026-12-06). The jobs a
+// strong player names for a quiet move that the move's other computers miss:
+//
+//   · room    — the move clears a square, and the mover's next move in the line
+//               lands on it or passes through it: a pawn that then guards an
+//               attacked unit ("Ne2 clears c3 for the c-pawn, which guards
+//               d4"), a piece that then bears on the enemy king's squares
+//               ("Nde5 clears d3 for the bishop, aimed at h7");
+//   · heads   — the moved piece's very next move in the line takes it to a
+//               square bearing on the enemy king's squares ("Nd3 heads for e5");
+//   · lineUp  — a rook, bishop or queen lands on a line to the enemy queen or
+//               king with one or two pieces between (an x-ray);
+//   · unpin   — the move takes the piece a pin was pinning to off the pin's
+//               line, so the pinned piece is free;
+//   · queenOut— the queen leaves its home square, past the opening, into play;
+//   · pressure— the move adds an attacker so a unit is hit as often as it is
+//               guarded, and losing any one guard would drop it (SEE);
+//   · twoThreats — after the move, two forcing moves of the mover's each win
+//               (the engine's read with the mover to move again, `passAfter`);
+//   · kickSafe— a developed minor on a square the enemy knight could hit only
+//               from squares the mover's pawns cover;
+//   · handover— the move adds a guard to an attacked unit, and the mover's next
+//               move in the line takes another guard of it away;
+//   · kingOffLine — the other side's best reply pins a unit to the mover's
+//               king, and a king move of the fan before, as good as the move
+//               played, takes the king off that line first.
+//
+// Every claim is checked on its own board with chess.js and the legal static
+// exchange; the engine's reads come in as data. Computers return data; the
+// sentences are `teachingSentence.renderPurposeIdea`.
+import { Chess, type Color, type Move, type PieceSymbol, type Square } from 'chess.js';
+import { legalSeeGainFor } from './positionReadingService';
+import { MATERIAL_VALUE } from './pieceValues';
+import type { AnalysisLine } from '../types';
+
+export type PurposeIdea =
+  | { kind: 'room'; vacated: Square; follow: { san: string; piece: PieceSymbol; to: Square }; next: boolean; point: { kind: 'guards'; square: Square; piece: PieceSymbol } | { kind: 'king'; square: Square } }
+  | { kind: 'heads'; piece: PieceSymbol; to: Square; square: Square }
+  | { kind: 'lineUp'; piece: PieceSymbol; target: { square: Square; piece: PieceSymbol }; between: ReadonlyArray<{ square: Square; piece: PieceSymbol; mine: boolean }> }
+  | { kind: 'unpin'; piece: PieceSymbol; pinner: { square: Square; piece: PieceSymbol }; pinned: { square: Square; piece: PieceSymbol } }
+  | { kind: 'queenOut'; from: Square }
+  | { kind: 'pressure'; target: { square: Square; piece: PieceSymbol }; attackers: number }
+  | { kind: 'twoThreats'; threats: readonly string[] }
+  | { kind: 'kickSafe'; piece: PieceSymbol; square: Square; kicks: ReadonlyArray<{ san: string; to: Square; cover: Square }> }
+  | { kind: 'handover'; target: { square: Square; piece: PieceSymbol }; by: { square: Square; piece: PieceSymbol }; leaver: { from: Square; to: Square; piece: PieceSymbol } }
+  | { kind: 'otherRecapture'; alt: string; guards: { square: Square; piece: PieceSymbol }; by: { square: Square; piece: PieceSymbol } }
+  | { kind: 'keepsGuard'; guard: { square: Square; piece: PieceSymbol }; target: { square: Square; piece: PieceSymbol }; attackers: ReadonlyArray<{ square: Square; piece: PieceSymbol }> }
+  | { kind: 'kingOffLine'; reply: string; pinned: { square: Square; piece: PieceSymbol }; king: Square; kingMove: string; line: 'diagonal' | 'file' | 'rank' };
+
+export interface PurposeInput {
+  fenBefore: string;
+  san: string;
+  /** The lines that follow the move (SAN, the reply first): the surface's own
+   *  line and the engine's line after the move. */
+  lines: ReadonlyArray<readonly string[]>;
+  /** The engine's reads (White's view, UCI): the fan before the move, the
+   *  read after it, and the read with the mover to move again. Empty: unread. */
+  before: readonly AnalysisLine[];
+  after: readonly AnalysisLine[];
+  passAfter: readonly AnalysisLine[];
+}
+
+const SLIDE: Partial<Record<PieceSymbol, ReadonlyArray<readonly [number, number]>>> = {
+  b: [[1, 1], [1, -1], [-1, 1], [-1, -1]],
+  r: [[1, 0], [-1, 0], [0, 1], [0, -1]],
+  q: [[1, 1], [1, -1], [-1, 1], [-1, -1], [1, 0], [-1, 0], [0, 1], [0, -1]],
+};
+const fileOf = (s: string): number => s.charCodeAt(0) - 97;
+const rankOf = (s: string): number => Number(s[1]) - 1;
+const sq = (f: number, r: number): Square => `${String.fromCharCode(97 + f)}${r + 1}` as Square;
+const onBoard = (f: number, r: number): boolean => f >= 0 && f < 8 && r >= 0 && r < 8;
+const other = (c: Color): Color => (c === 'w' ? 'b' : 'w');
+
+function play(fen: string, san: string): { board: Chess; move: Move } | null {
+  try { const b = new Chess(fen); const move = b.move(san); return { board: b, move }; } catch { return null; }
+}
+function playUci(fen: string, uci: string): { board: Chess; move: Move } | null {
+  try { const b = new Chess(fen); const move = b.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] }); return { board: b, move }; } catch { return null; }
+}
+/** Squares strictly between two squares on a line, or null when not on one. */
+function between(a: Square, b: Square): Square[] | null {
+  const df = Math.sign(fileOf(b) - fileOf(a)); const dr = Math.sign(rankOf(b) - rankOf(a));
+  const fd = Math.abs(fileOf(b) - fileOf(a)); const rd = Math.abs(rankOf(b) - rankOf(a));
+  if (!(fd === 0 || rd === 0 || fd === rd)) return null;
+  const out: Square[] = [];
+  for (let f = fileOf(a) + df, r = rankOf(a) + dr; f !== fileOf(b) || r !== rankOf(b); f += df, r += dr) out.push(sq(f, r));
+  return out;
+}
+function kingSquare(board: Chess, color: Color): Square | null {
+  for (const row of board.board()) for (const c of row) if (c && c.type === 'k' && c.color === color) return c.square;
+  return null;
+}
+/** The squares beside a king. */
+function kingZone(board: Chess, color: Color): Square[] {
+  const k = kingSquare(board, color);
+  if (!k) return [];
+  const out: Square[] = [];
+  for (let df = -1; df <= 1; df += 1) for (let dr = -1; dr <= 1; dr += 1) {
+    if (!df && !dr) continue;
+    const f = fileOf(k) + df; const r = rankOf(k) + dr;
+    if (onBoard(f, r)) out.push(sq(f, r));
+  }
+  return out;
+}
+/** The first square beside the enemy king the piece on `from` attacks. */
+function kingAim(board: Chess, from: Square, color: Color): Square | null {
+  for (const z of kingZone(board, other(color))) {
+    const occ = board.get(z);
+    if (occ && occ.color === color) continue;
+    if (board.attackers(z, color).includes(from)) return z;
+  }
+  return null;
+}
+/** The same board with `color` to move (no en passant). */
+function asMover(fen: string, color: Color): Chess | null {
+  const p = fen.split(' ');
+  p[1] = color; p[3] = '-';
+  try { return new Chess(p.join(' ')); } catch { return null; }
+}
+/** Value from `pov`'s side of a line (mate folded to a large number). */
+function valueFor(l: AnalysisLine, pov: Color): number {
+  const white = l.mate !== null && l.mate !== undefined ? (l.mate > 0 ? 100_000 - l.mate : -100_000 - l.mate) : l.evaluation;
+  return pov === 'w' ? white : -white;
+}
+
+// ── room / heads ──────────────────────────────────────────────────────────
+const ROOM_MOVES = 2;
+
+function roomOrHeads(fenBefore: string, m: Move, after: Chess, line: readonly string[]): PurposeIdea | null {
+  let board = after;
+  let pieceAt: Square | null = m.to;
+  for (let k = 1; k <= ROOM_MOVES; k += 1) {
+    const replySan = line[2 * k - 2]; const nextSan = line[2 * k - 1];
+    if (!replySan || !nextSan) return null;
+    const r = play(board.fen(), replySan);
+    if (!r) return null;
+    // A move answering a check, or a piece the reply hit moving away, is
+    // forced by the reply — never this move's purpose.
+    if (r.board.inCheck()) return null;
+    if (pieceAt && r.move.to === pieceAt) return null;
+    const chased = pieceAt !== null && r.board.attackers(pieceAt, r.move.color).length > 0 && board.attackers(pieceAt, r.move.color).length === 0;
+    const n = play(r.board.fen(), nextSan);
+    if (!n || n.move.color !== m.color) return null;
+    const nm = n.move;
+    if (nm.from === pieceAt) {
+      // THE PIECE GOES ON (his "Nd3 heads for e5"): its very next move, quiet,
+      // not chased, to a square bearing on the enemy king that its square did
+      // not bear on.
+      if (k !== 1 || chased || nm.captured || nm.piece === 'p' || nm.piece === 'k' || n.board.inCheck()) return null;
+      const aim = kingAim(n.board, nm.to, m.color);
+      if (!aim || kingAim(r.board, m.to, m.color)) return null;
+      return { kind: 'heads', piece: nm.piece, to: nm.to, square: aim };
+    }
+    // ROOM MADE: the follow-up lands on the square this move left, or passes
+    // through it, and it could not have been played there before the move.
+    const path = between(nm.from, nm.to) ?? [];
+    const opened = r.board.get(m.from) === undefined || r.board.get(m.from) === null;
+    if (opened && (nm.to === m.from || path.includes(m.from)) && !nm.captured) {
+      const legalBefore = (() => { const b = asMover(fenBefore, m.color); return !!b && b.moves({ verbose: true }).some((x) => x.from === nm.from && x.to === nm.to); })();
+      if (!legalBefore) {
+        if (nm.piece === 'p') {
+          // A pawn that then guards a unit of the mover's the other side attacks.
+          const guarded = guardsNow(r.board, n.board, nm.to, m.color);
+          if (guarded) return { kind: 'room', vacated: m.from, follow: { san: nm.san, piece: nm.piece, to: nm.to }, next: k === 1, point: { kind: 'guards', ...guarded } };
+        } else if (nm.piece !== 'k') {
+          const aim = kingAim(n.board, nm.to, m.color);
+          if (aim) return { kind: 'room', vacated: m.from, follow: { san: nm.san, piece: nm.piece, to: nm.to }, next: k === 1, point: { kind: 'king', square: aim } };
+        }
+      }
+    }
+    if (nm.from === pieceAt) pieceAt = nm.to;
+    board = n.board;
+  }
+  return null;
+}
+
+/** A unit of `color` the piece now on `at` newly guards, which the other side
+ *  attacks — the dearest. */
+function guardsNow(before: Chess, after: Chess, at: Square, color: Color): { square: Square; piece: PieceSymbol } | null {
+  let best: { square: Square; piece: PieceSymbol } | null = null;
+  for (const row of after.board()) for (const c of row) {
+    if (!c || c.color !== color || c.type === 'k' || c.square === at) continue;
+    if (!after.attackers(c.square, color).includes(at)) continue;
+    if (before.attackers(c.square, other(color)).length === 0) continue;
+    if (!best || MATERIAL_VALUE[c.type] > MATERIAL_VALUE[best.piece]) best = { square: c.square, piece: c.type };
+  }
+  return best;
+}
+
+// ── lineUp ────────────────────────────────────────────────────────────────
+function lineUp(after: Chess, m: Move): PurposeIdea | null {
+  const dirs = SLIDE[m.piece];
+  if (!dirs || m.captured) return null;
+  for (const [df, dr] of dirs) {
+    const mid: Array<{ square: Square; piece: PieceSymbol; mine: boolean }> = [];
+    for (let f = fileOf(m.to) + df, r = rankOf(m.to) + dr; onBoard(f, r); f += df, r += dr) {
+      const s = sq(f, r); const c = after.get(s);
+      if (!c) continue;
+      if (c.color !== m.color && (c.type === 'q' || c.type === 'k') && mid.length >= 1 && mid.length <= 2 && c.type !== m.piece) {
+        // A line the piece already stood on is no new x-ray.
+        if (between(m.from, s)?.includes(m.to) || between(m.to, s)?.includes(m.from)) break;
+        // A pawn of its own in front that cannot move off the line is no
+        // x-ray, it is a wall: at least one piece between must be able to go.
+        // One piece of theirs between is a pin, the pin computers' to say.
+        if (mid.length === 1 && !mid[0].mine) break;
+        // Pawns alone between is a wall, not an x-ray (Qe1 behind e4 and e5).
+        if (mid.every((x) => x.piece === 'p')) break;
+        return { kind: 'lineUp', piece: m.piece, target: { square: s, piece: c.type }, between: mid };
+      }
+      mid.push({ square: s, piece: c.type, mine: c.color === m.color });
+      if (mid.length > 2) break;
+    }
+  }
+  return null;
+}
+
+// ── unpin ─────────────────────────────────────────────────────────────────
+function unpin(before: Chess, after: Chess, m: Move): PurposeIdea | null {
+  if (m.piece === 'p' || m.piece === 'k') return null;
+  const them = other(m.color);
+  for (const row of before.board()) for (const c of row) {
+    if (!c || c.color !== them || !SLIDE[c.type]) continue;
+    const line = between(c.square, m.from);
+    if (!line || line.length === 0) continue;
+    const pieces = line.map((s) => ({ s, p: before.get(s) })).filter((x) => x.p);
+    if (pieces.length !== 1) continue;
+    const pinned = pieces[0];
+    if (!pinned.p || pinned.p.color !== m.color || pinned.p.type === 'p' || pinned.p.type === 'k') continue;
+    // The slider must move along this line.
+    const diag = Math.abs(fileOf(c.square) - fileOf(m.from)) === Math.abs(rankOf(c.square) - rankOf(m.from));
+    if (c.type === 'b' && !diag) continue;
+    if (c.type === 'r' && diag) continue;
+    // A real pin: the piece behind is worth more than the pinned one.
+    if (MATERIAL_VALUE[m.piece] <= MATERIAL_VALUE[pinned.p.type]) continue;
+    // After the move nothing of worth stands behind the pinned piece on that line.
+    const df = Math.sign(fileOf(m.from) - fileOf(c.square)); const dr = Math.sign(rankOf(m.from) - rankOf(c.square));
+    let behind: PieceSymbol | null = null;
+    for (let f = fileOf(pinned.s) + df, r = rankOf(pinned.s) + dr; onBoard(f, r); f += df, r += dr) {
+      const x = after.get(sq(f, r));
+      if (x) { if (x.color === m.color) behind = x.type; break; }
+    }
+    if (behind && MATERIAL_VALUE[behind] > MATERIAL_VALUE[pinned.p.type] || behind === 'k') continue;
+    return { kind: 'unpin', piece: m.piece, pinner: { square: c.square, piece: c.type }, pinned: { square: pinned.s, piece: pinned.p.type } };
+  }
+  return null;
+}
+
+// ── queenOut ──────────────────────────────────────────────────────────────
+function queenReach(board: Chess, at: Square, color: Color): number {
+  const b = asMover(board.fen(), color);
+  if (!b) return 0;
+  return b.moves({ verbose: true }).filter((x) => x.from === at).length;
+}
+function minorsHome(board: Chess, color: Color): number {
+  const home = color === 'w' ? ['b1', 'c1', 'f1', 'g1'] : ['b8', 'c8', 'f8', 'g8'];
+  return home.filter((s) => { const c = board.get(s as Square); return !!c && c.color === color && (c.type === 'n' || c.type === 'b'); }).length;
+}
+function queenOut(before: Chess, after: Chess, m: Move): PurposeIdea | null {
+  if (m.piece !== 'q' || m.captured) return null;
+  if (m.from !== (m.color === 'w' ? 'd1' : 'd8')) return null;
+  // Past the opening: the minor pieces are out, so the queen comes last.
+  if (minorsHome(before, m.color) > 0) return null;
+  // Forward, off the back rank, and seeing more of the board than from home.
+  if (m.to[1] === m.from[1] || queenReach(after, m.to, m.color) <= queenReach(before, m.from, m.color)) return null;
+  return { kind: 'queenOut', from: m.from };
+}
+
+// ── pressure ──────────────────────────────────────────────────────────────
+function pressure(before: Chess, after: Chess, m: Move): PurposeIdea | null {
+  if (m.captured || m.piece === 'k') return null;
+  const them = other(m.color);
+  let best: PurposeIdea | null = null;
+  for (const row of after.board()) for (const c of row) {
+    if (!c || c.color !== them || c.type === 'k') continue;
+    if (!after.attackers(c.square, m.color).includes(m.to)) continue;
+    const atk = after.attackers(c.square, m.color).length;
+    const guards = after.attackers(c.square, them);
+    if (atk < 2 || atk !== guards.length) continue;
+    if (before.attackers(c.square, m.color).length >= atk) continue;
+    // HELD ONLY WHILE EVERY GUARD STAYS: take any one guard away and the
+    // legal exchange wins it (`legalSeeGainFor`). A king guard is not counted
+    // as one that could leave.
+    const fen = after.fen();
+    const drops = guards.every((g) => {
+      if (after.get(g)?.type === 'k') return true;
+      const b = new Chess(fen);
+      b.remove(g);
+      try { return legalSeeGainFor(b.fen(), c.square, m.color) >= 1; } catch { return false; }
+    });
+    if (!drops) continue;
+    if (!best || (best.kind === 'pressure' && MATERIAL_VALUE[c.type] > MATERIAL_VALUE[best.target.piece])) best = { kind: 'pressure', target: { square: c.square, piece: c.type }, attackers: atk };
+  }
+  return best;
+}
+
+// ── twoThreats ────────────────────────────────────────────────────────────
+const THREAT_GAIN = 100;
+const SECOND_THREAT_GAIN = 50;
+function twoThreats(after: Chess, mover: Color, reads: { after: readonly AnalysisLine[]; passAfter: readonly AnalysisLine[] }): PurposeIdea | null {
+  const a0 = reads.after[0];
+  if (!a0 || reads.passAfter.length < 2) return null;
+  const base = valueFor(a0, mover);
+  const again = asMover(after.fen(), mover);
+  if (!again || again.inCheck()) return null;
+  const found: Array<{ san: string; gain: number; piece: Square }> = [];
+  for (const l of reads.passAfter) {
+    const u = l.moves[0];
+    if (!u) continue;
+    const p = playUci(again.fen(), u);
+    if (!p || !(p.move.captured || p.board.inCheck())) continue;
+    const gain = valueFor(l, mover) - base;
+    if (gain < SECOND_THREAT_GAIN || found.some((x) => x.piece === p.move.from)) continue;
+    found.push({ san: p.move.san, gain, piece: p.move.from });
+  }
+  if (found.length < 2 || Math.max(...found.map((x) => x.gain)) < THREAT_GAIN) return null;
+  found.sort((x, y) => y.gain - x.gain);
+  return { kind: 'twoThreats', threats: found.slice(0, 2).map((x) => x.san) };
+}
+
+// ── kickSafe ──────────────────────────────────────────────────────────────
+function kickSafe(after: Chess, m: Move): PurposeIdea | null {
+  if ((m.piece !== 'b' && m.piece !== 'n') || m.captured) return null;
+  if (m.from[1] !== (m.color === 'w' ? '1' : '8')) return null;
+  const them = other(m.color);
+  const their = asMover(after.fen(), them);
+  if (!their) return null;
+  const kicks: Array<{ san: string; to: Square; cover: Square }> = [];
+  for (const x of their.moves({ verbose: true })) {
+    // A kick is a cheaper piece, or a knight on a bishop; a knight on a
+    // knight is a trade offer, not a kick.
+    if (x.captured || (x.piece !== 'n' && x.piece !== 'p') || x.piece === m.piece) continue;
+    const t = new Chess(their.fen()); t.move(x.san);
+    if (!t.attackers(m.to, them).includes(x.to)) continue;
+    const cover = after.attackers(x.to, m.color).find((s) => after.get(s)?.type === 'p');
+    // One kick the pawns do not cover and the square is not safe at all.
+    if (!cover) return null;
+    kicks.push({ san: x.san, to: x.to, cover });
+  }
+  if (kicks.length === 0) return null;
+  return { kind: 'kickSafe', piece: m.piece, square: m.to, kicks };
+}
+
+// ── handover ──────────────────────────────────────────────────────────────
+function handover(before: Chess, after: Chess, m: Move, line: readonly string[]): PurposeIdea | null {
+  // A king step or castling is the king's own business, never a guard handed over.
+  if (m.captured || m.piece === 'k' || line.length < 2) return null;
+  const r = play(after.fen(), line[0]);
+  if (!r || r.board.inCheck()) return null;
+  const n = play(r.board.fen(), line[1]);
+  if (!n || n.move.captured || n.move.from === m.to) return null;
+  const leaver = n.move;
+  const them = other(m.color);
+  for (const row of r.board.board()) for (const c of row) {
+    if (!c || c.color !== m.color || c.type === 'k') continue;
+    const guards = r.board.attackers(c.square, m.color);
+    if (!guards.includes(m.to) || !guards.includes(leaver.from) || before.attackers(c.square, m.color).includes(m.from)) continue;
+    const atk = r.board.attackers(c.square, them).length;
+    if (atk === 0) continue;
+    // After the leaver goes, the unit is still held, and without the move's
+    // guard it would be hit as often as it is guarded.
+    const left = n.board.attackers(c.square, m.color).length;
+    if (left < atk || left - 1 > atk) continue;
+    return { kind: 'handover', target: { square: c.square, piece: c.type }, by: { square: r.board.attackers(c.square, them)[0], piece: r.board.get(r.board.attackers(c.square, them)[0])!.type }, leaver: { from: leaver.from, to: leaver.to, piece: leaver.piece } };
+  }
+  return null;
+}
+
+// ── kingOffLine ───────────────────────────────────────────────────────────
+const KING_STEP_GAP = 30;
+function kingOffLine(fenBefore: string, after: Chess, m: Move, reads: { before: readonly AnalysisLine[]; after: readonly AnalysisLine[] }): PurposeIdea | null {
+  if (m.piece === 'k') return null;
+  const u = reads.after[0]?.moves[0];
+  if (!u) return null;
+  const r = playUci(after.fen(), u);
+  if (!r || !SLIDE[r.move.piece] || r.move.captured || r.board.inCheck()) return null;
+  const king = kingSquare(r.board, m.color);
+  if (!king) return null;
+  const ray = between(r.move.to, king);
+  if (!ray) return null;
+  const diag = Math.abs(fileOf(king) - fileOf(r.move.to)) === Math.abs(rankOf(king) - rankOf(r.move.to));
+  if ((r.move.piece === 'b' && !diag) || (r.move.piece === 'r' && diag)) return null;
+  const occ = ray.map((s) => ({ s, p: r.board.get(s) })).filter((x) => x.p);
+  if (occ.length !== 1 || !occ[0].p || occ[0].p.color !== m.color) return null;
+  const pinned = { square: occ[0].s, piece: occ[0].p.type };
+  // A king move of the fan before, as good as the move played, off that line.
+  const mover = m.color;
+  // The move played is priced by its own line in the fan, or by the read
+  // after it (the other side's best reply, same score).
+  const played = reads.before.find((l) => l.moves[0]?.slice(0, 4) === `${m.from}${m.to}`) ?? reads.after[0];
+  if (!played) return null;
+  const pv = valueFor(played, mover);
+  for (const l of reads.before) {
+    const k = l.moves[0];
+    if (!k || k.slice(0, 2) !== king) continue;
+    if (valueFor(l, mover) < pv - KING_STEP_GAP) continue;
+    if (sameRay(r.move.to, k.slice(2, 4) as Square, king)) continue;
+    const km = playUci(fenBefore, k);
+    if (!km) continue;
+    const line: 'diagonal' | 'file' | 'rank' = diag ? 'diagonal' : fileOf(king) === fileOf(r.move.to) ? 'file' : 'rank';
+    return { kind: 'kingOffLine', reply: r.move.san, pinned, king, kingMove: km.move.san, line };
+  }
+  return null;
+}
+function sameRay(from: Square, to: Square, king: Square): boolean {
+  const b = between(from, to);
+  return b !== null && (b.includes(king) || between(from, king)?.includes(to) === true);
+}
+
+// ── the alternatives of the same worth ──────────────────────────────────────
+const SAME_WORTH_CP = 30;
+/** The fan's moves within a whisker of the move played (the move's own line,
+ *  or the read after it), each with the board it makes. */
+function sameWorth(fenBefore: string, m: Move, reads: { before: readonly AnalysisLine[]; after: readonly AnalysisLine[] }): Array<{ uci: string; board: Chess; move: Move }> {
+  const played = reads.before.find((l) => l.moves[0]?.slice(0, 4) === `${m.from}${m.to}`) ?? reads.after[0];
+  if (!played) return [];
+  const pv = valueFor(played, m.color);
+  const out: Array<{ uci: string; board: Chess; move: Move }> = [];
+  for (const l of reads.before) {
+    const u = l.moves[0];
+    if (!u || u.slice(0, 4) === `${m.from}${m.to}` || Math.abs(valueFor(l, m.color) - pv) > SAME_WORTH_CP) continue;
+    const p = playUci(fenBefore, u);
+    if (p) out.push({ uci: u, ...p });
+  }
+  return out;
+}
+
+/** THE OTHER RECAPTURE (his "gxf3 would reinforce e4"): a capture with a
+ *  pawn capture on the same square as good, and that pawn would then guard a
+ *  unit of the mover's the other side attacks, which the move played does not. */
+function otherRecapture(fenBefore: string, after: Chess, m: Move, reads: { before: readonly AnalysisLine[]; after: readonly AnalysisLine[] }): PurposeIdea | null {
+  if (!m.captured) return null;
+  for (const alt of sameWorth(fenBefore, m, reads)) {
+    if (alt.move.to !== m.to || !alt.move.captured || alt.move.piece !== 'p') continue;
+    const them = other(m.color);
+    for (const row of alt.board.board()) for (const c of row) {
+      if (!c || c.color !== m.color || c.type === 'k' || c.square === m.to) continue;
+      if (!alt.board.attackers(c.square, m.color).includes(m.to)) continue;
+      const by = alt.board.attackers(c.square, them)[0];
+      if (!by) continue;
+      // The move played does not guard it from that square.
+      if (after.attackers(c.square, m.color).includes(m.to)) continue;
+      return { kind: 'otherRecapture', alt: alt.move.san, guards: { square: c.square, piece: c.type }, by: { square: by, piece: alt.board.get(by)!.type } };
+    }
+  }
+  return null;
+}
+
+/** THE GUARD KEPT HOME (his "Re1 keeps the queen home guarding d4"): a move
+ *  of the same worth would have moved a guard of an attacked unit off it and
+ *  left that unit hit more often than guarded; the move played leaves it on
+ *  guard. */
+function keepsGuard(fenBefore: string, after: Chess, m: Move, reads: { before: readonly AnalysisLine[]; after: readonly AnalysisLine[] }): PurposeIdea | null {
+  const them = other(m.color);
+  for (const alt of sameWorth(fenBefore, m, reads)) {
+    const g = alt.move.from;
+    if (g === m.from || alt.move.captured) continue;
+    for (const row of after.board()) for (const c of row) {
+      if (!c || c.color !== m.color || c.type === 'k') continue;
+      if (!after.attackers(c.square, m.color).includes(g as Square)) continue;
+      const atk = after.attackers(c.square, them);
+      if (atk.length === 0 || atk.length > after.attackers(c.square, m.color).length) continue;
+      if (alt.board.attackers(c.square, them).length <= alt.board.attackers(c.square, m.color).length) continue;
+      const guard = after.get(g as Square);
+      if (!guard) continue;
+      return { kind: 'keepsGuard', guard: { square: g as Square, piece: guard.type }, target: { square: c.square, piece: c.type }, attackers: atk.map((a) => ({ square: a, piece: after.get(a)!.type })) };
+    }
+  }
+  return null;
+}
+
+/** Every purpose the board and the line prove for the move. */
+export function purposeIdeas(i: PurposeInput): PurposeIdea[] {
+  const p = play(i.fenBefore, i.san.replace(/[!?]+$/, ''));
+  if (!p) return [];
+  const before = new Chess(i.fenBefore);
+  const m = p.move; const after = p.board;
+  if (after.isGameOver()) return [];
+  const out: PurposeIdea[] = [];
+  const push = (x: PurposeIdea | null): void => { if (x && !out.some((o) => o.kind === x.kind)) out.push(x); };
+  for (const l of i.lines) { push(roomOrHeads(i.fenBefore, m, after, l)); }
+  push(lineUp(after, m));
+  push(unpin(before, after, m));
+  push(queenOut(before, after, m));
+  push(pressure(before, after, m));
+  push(twoThreats(after, m.color, i));
+  push(kickSafe(after, m));
+  for (const l of i.lines) push(handover(before, after, m, l));
+  push(kingOffLine(i.fenBefore, after, m, i));
+  push(otherRecapture(i.fenBefore, after, m, i));
+  push(keepsGuard(i.fenBefore, after, m, i));
+  return out;
+}
+
+/** The squares a purpose is about (lit on the board). */
+export function purposeSquares(x: PurposeIdea): string[] {
+  switch (x.kind) {
+    case 'room': return [x.vacated, x.follow.to, x.point.square];
+    case 'heads': return [x.to, x.square];
+    case 'lineUp': return [x.target.square, ...x.between.map((b) => b.square)];
+    case 'unpin': return [x.pinner.square, x.pinned.square];
+    case 'queenOut': return [x.from];
+    case 'pressure': return [x.target.square];
+    case 'twoThreats': return [];
+    case 'kickSafe': return [x.square, ...x.kicks.flatMap((k) => [k.to, k.cover])];
+    case 'handover': return [x.target.square, x.by.square, x.leaver.from, x.leaver.to];
+    case 'kingOffLine': return [x.pinned.square, x.king];
+    case 'otherRecapture': return [x.guards.square, x.by.square];
+    case 'keepsGuard': return [x.guard.square, x.target.square, ...x.attackers.map((a) => a.square)];
+  }
+}

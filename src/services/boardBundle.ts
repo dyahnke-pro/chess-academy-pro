@@ -503,6 +503,7 @@ export const BUNDLE_ADAPTERS: { [K in ComputerId]: Adapter<K> } = {
   takesAway: (b) => { const words = wordsOf(b); return words ? { words } : null; },
   gambitOffer: (b) => { const words = wordsOf(b); return words && b.lines.length > 0 ? { words, after: analysisOf(b), student: b.student, costCp: cpLossOf(b) } : null; },
   standingRead: (b) => { const words = wordsOf(b); const pre = priorAnalysis(b); return words && pre && b.lines.length > 0 ? { words, student: b.student, before: pre[0], after: analysisOf(b)[0], lines: analysisOf(b) } : null; },
+  purposeIdeas: (b) => { const words = wordsOf(b); return words ? { words, student: b.student, lines: followOf(b), reads: null } : null; },
   evalWords: (b) => { const words = wordsOf(b); const pre = priorAnalysis(b); return words && pre && pre.length > 0 ? { words, student: b.student, before: pre, after: analysisOf(b) } : null; },
   movePurpose: { needs: ["reads.passBefore/passAfter: null-move engine reads around the move — made where an engine is at hand, `engineComputers.readEngineComputers`"] },
   onlyMoveRead: (b) => { const words = wordsOf(b); const pre = priorAnalysis(b); return words && pre ? { words, fan: pre } : null; },

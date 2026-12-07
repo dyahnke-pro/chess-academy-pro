@@ -145,7 +145,7 @@ function pinBy(board: Chess, from: Square, student: Color): { pinned: Square; be
 }
 
 /** Student pieces the opponent attacks or pins on this board. */
-function underPressure(board: Chess, student: Color): Array<{ square: Square; piece: PieceSymbol; by: Square; pin: boolean }> {
+function underPressure(board: Chess, student: Color, newGuard: Square | null): Array<{ square: Square; piece: PieceSymbol; by: Square; pin: boolean }> {
   const them: Color = student === 'w' ? 'b' : 'w';
   const out: Array<{ square: Square; piece: PieceSymbol; by: Square; pin: boolean }> = [];
   for (const row of board.board()) for (const c of row) {
@@ -156,9 +156,13 @@ function underPressure(board: Chess, student: Color): Array<{ square: Square; pi
   for (const row of board.board()) for (const c of row) {
     if (!c || c.color !== student || c.type === 'k') continue;
     const by = board.attackers(c.square, them)[0];
-    // A PAWN counts only when it would fall: hit more often than guarded
-    // (sample 2026-10-14: "Nc6 defends e5" scored as no job at all).
-    if (c.type === 'p' && by && board.attackers(c.square, them).length <= board.attackers(c.square, student).length - 1) continue;
+    // A PAWN counts only when it would fall: hit at least as often as guarded
+    // (sample 2026-10-14: "Nc6 defends e5" scored as no job at all) — counted
+    // WITHOUT the guard the move just added. Counted with it, every guard
+    // made its own pawn safe and was never said (transcript gold 2026-12-06:
+    // …Rf8 guarding f7 against Bc4, …Ba6 holding b5 against a4).
+    const guards = board.attackers(c.square, student).filter((g) => g !== newGuard).length;
+    if (c.type === 'p' && by && board.attackers(c.square, them).length <= guards - 1) continue;
     if (by && !out.some((o) => o.square === c.square)) out.push({ square: c.square, piece: c.type, by, pin: false });
   }
   return out;
@@ -403,7 +407,7 @@ function rescueJob(before: Chess, mainMv: NonNullable<ReturnType<typeof after>>,
 /** 1. GUARD — the book move adds a defender to a piece under pressure and the
  *  student's move does not. */
 function guardJob(main: Chess, played: Chess, student: Color, mainTo: Square, w: SeatWords = MINE): (Omit<BookMoveWhy, 'text' | 'job'> & { clause: string; short: string } & JobContext) | null {
-  for (const p of underPressure(main, student)) {
+  for (const p of underPressure(main, student, mainTo)) {
     // THE BOOK MOVE ITSELF IS THE NEW GUARD — not a count that rose because
     // the student's move took a guard away (hand grade 2026-10-14: "c6 adds a
     // third guard to your knight on f6" after the knight left d7).
