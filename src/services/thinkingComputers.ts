@@ -258,6 +258,7 @@ export const THINK_STEP: Record<ComputerName, ThinkAnswer> = {
   evalReading: 'assess',
   purposeIdeas: 'candidates',
   evalWords: 'assess',
+  boardJudgements: 'assess',
   squareReads: 'assess',
   compensation: 'assess',
   pawnBreak: 'assess',

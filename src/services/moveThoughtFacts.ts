@@ -1064,7 +1064,7 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
             // to the centre, development next, the swing to the king, and
             // what this move changed (a king going long, a pawn freed, a new
             // target). Both seats; the engine's lines veto and order.
-            ...readBoardAll('planIdeas', { fen: after, prior: { fenBefore: i.fenBefore, san: i.san }, lines, student }).map((f) => ({ f, idea: planIdeaKind(f.claims[0] ?? ''), weight: 50 })),
+            ...readBoardAll('planIdeas', { fen: after, prior: { fenBefore: i.fenBefore, san: i.san }, lines, priorLines: (i.reads?.before ?? []).map((l) => ({ moves: l.moves, cp: l.evaluation, mate: l.mate ?? null })), student }).map((f) => ({ f, idea: planIdeaKind(f.claims[0] ?? ''), weight: 50 })),
             // The tactic in the line (transcript gold, tactic-found/missed):
             // the shot the move lands, the one the board's best line holds or
             // the move walked into, the one the mover's best move had, the
@@ -1227,6 +1227,11 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
   // what the move's square does for its piece, what a pawn move leaves, and on
   // the board after it a stranded queen, the luft move, a king left in the
   // middle. Board geometry only, so every surface reads it.
+  // JUDGEMENTS READ OFF THE BOARD (`boardJudgements`, Danya gold): a lag in
+  // development that costs, a side turning passive, a healthy structure, a
+  // safe king, a decisive threat, pressure on a wing — each on the move that
+  // makes it news, off the engine's reads around the move where there are any.
+  push(readBoardAll('boardJudgements', { words, student: mine === (sideOf(i.fenBefore) === 'w') ? 'w' : 'b', history: i.history, after: i.reads?.after ?? [], passAfter: i.reads?.passAfter ?? [] }), 'teachingMove');
   push(readBoardAll('squareReads', { words, line: i.line, student: mine === (sideOf(i.fenBefore) === 'w') ? 'w' : 'b' }), 'teachingMove');
   // THE REPLY TREE (his "if Black plays Qe7, you play d4, cementing the
   // knight"), through the one registry: the replies likely at this level and

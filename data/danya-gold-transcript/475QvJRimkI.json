@@ -11,7 +11,8 @@
    "kind": "opening-name",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 34.5,
@@ -22,7 +23,8 @@
    "kind": "opening-name",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 40.5,
@@ -35,7 +37,8 @@
    "computedBy": [
     "openingTheoryFacts"
    ],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 40.5,
@@ -46,7 +49,8 @@
    "kind": "why-not-move",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 52,
@@ -59,7 +63,8 @@
    "computedBy": [
     "openingTheoryFacts"
    ],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 55.5,
@@ -72,7 +77,8 @@
    "computedBy": [
     "openingTheoryFacts"
    ],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 55.5,
@@ -83,7 +89,8 @@
    "kind": "opening-name",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 55.5,
@@ -96,7 +103,8 @@
    "computedBy": [
     "knownSlip"
    ],
-   "ourLineSaid": true
+   "ourLineSaid": true,
+   "register": "live"
   },
   {
    "t": 55.5,
@@ -109,7 +117,8 @@
    "computedBy": [
     "moveJob"
    ],
-   "ourLineSaid": true
+   "ourLineSaid": true,
+   "register": "live"
   },
   {
    "t": 55.5,
@@ -120,7 +129,8 @@
    "kind": "why-not-move",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 140.5,
@@ -133,7 +143,8 @@
    "computedBy": [
     "buildReviewMoveTeachingFact"
    ],
-   "ourLineSaid": true
+   "ourLineSaid": true,
+   "register": "live"
   },
   {
    "t": 145.5,
@@ -144,7 +155,8 @@
    "kind": "why-not-move",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 167.5,
@@ -157,7 +169,8 @@
    "computedBy": [
     "computeMoveFundamentals"
    ],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 167.5,
@@ -168,7 +181,8 @@
    "kind": "opening-name",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 170,
@@ -179,7 +193,8 @@
    "kind": "why-not-move",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 170,
@@ -190,7 +205,8 @@
    "kind": "plan",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 170,
@@ -201,7 +217,8 @@
    "kind": "move-purpose",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 226,
@@ -215,7 +232,8 @@
     "moveJob",
     "alsoGood"
    ],
-   "ourLineSaid": true
+   "ourLineSaid": true,
+   "register": "live"
   },
   {
    "t": 226,
@@ -226,7 +244,8 @@
    "kind": "threat-answered",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 226,
@@ -237,7 +256,8 @@
    "kind": "plan",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 226,
@@ -248,7 +268,8 @@
    "kind": "plan",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 289,
@@ -259,7 +280,8 @@
    "kind": "why-not-move",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 289,
@@ -270,7 +292,8 @@
    "kind": "why-not-move",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 312.5,
@@ -281,7 +304,8 @@
    "kind": "piece-square",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 313.5,
@@ -292,7 +316,8 @@
    "kind": "why-not-move",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 327,
@@ -305,7 +330,8 @@
    "computedBy": [
     "buildOpponentIntent"
    ],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 341,
@@ -316,7 +342,8 @@
    "kind": "trade",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 341,
@@ -327,7 +354,8 @@
    "kind": "piece-square",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 341,
@@ -340,7 +368,8 @@
    "computedBy": [
     "readCriticalMoment"
    ],
-   "ourLineSaid": true
+   "ourLineSaid": true,
+   "register": "live"
   },
   {
    "t": 341,
@@ -351,7 +380,8 @@
    "kind": "move-purpose",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 341,
@@ -364,7 +394,8 @@
    "computedBy": [
     "buildReviewMoveTeachingFact"
    ],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 341,
@@ -375,7 +406,8 @@
    "kind": "pawn-break",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 407.5,
@@ -386,7 +418,8 @@
    "kind": "tactic-missed",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 415,
@@ -397,7 +430,8 @@
    "kind": "why-not-move",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 415,
@@ -408,7 +442,8 @@
    "kind": "plan",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 415,
@@ -419,7 +454,8 @@
    "kind": "why-not-move",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 415,
@@ -430,7 +466,8 @@
    "kind": "threat-made",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 415,
@@ -441,7 +478,8 @@
    "kind": "tactic-found",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 508,
@@ -452,7 +490,8 @@
    "kind": "evaluation",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 508,
@@ -465,7 +504,8 @@
    "computedBy": [
     "pictureCounterplay"
    ],
-   "ourLineSaid": true
+   "ourLineSaid": true,
+   "register": "live"
   },
   {
    "t": 541.5,
@@ -476,7 +516,8 @@
    "kind": "weakness",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 541.5,
@@ -487,7 +528,8 @@
    "kind": "evaluation",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 555.5,
@@ -500,7 +542,8 @@
    "computedBy": [
     "buildOpponentIntent"
    ],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 555.5,
@@ -513,7 +556,8 @@
    "computedBy": [
     "boardPlanFacts"
    ],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 555.5,
@@ -524,7 +568,8 @@
    "kind": "move-purpose",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 555.5,
@@ -535,7 +580,8 @@
    "kind": "plan",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 629,
@@ -548,7 +594,8 @@
    "computedBy": [
     "moveJob"
    ],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 629,
@@ -559,7 +606,8 @@
    "kind": "trade",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 629,
@@ -570,7 +618,8 @@
    "kind": "evaluation",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 665.5,
@@ -581,7 +630,8 @@
    "kind": "decision-weight",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 668.5,
@@ -592,7 +642,8 @@
    "kind": "move-purpose",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 668.5,
@@ -603,7 +654,8 @@
    "kind": "plan",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 668.5,
@@ -614,7 +666,8 @@
    "kind": "plan",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 719.5,
@@ -625,7 +678,8 @@
    "kind": "plan-change",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 719.5,
@@ -636,7 +690,8 @@
    "kind": "move-purpose",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 719.5,
@@ -647,7 +702,8 @@
    "kind": "piece-square",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 719.5,
@@ -660,7 +716,8 @@
    "computedBy": [
     "computeMoveFundamentals"
    ],
-   "ourLineSaid": true
+   "ourLineSaid": true,
+   "register": "live"
   },
   {
    "t": 719.5,
@@ -671,7 +728,8 @@
    "kind": "trade",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 719.5,
@@ -682,7 +740,8 @@
    "kind": "plan",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 799,
@@ -693,7 +752,8 @@
    "kind": "plan",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 804,
@@ -704,7 +764,8 @@
    "kind": "trade",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 855.5,
@@ -717,7 +778,8 @@
    "computedBy": [
     "detectLatentDanger"
    ],
-   "ourLineSaid": true
+   "ourLineSaid": true,
+   "register": "live"
   },
   {
    "t": 855.5,
@@ -728,7 +790,8 @@
    "kind": "plan-change",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 855.5,
@@ -739,7 +802,8 @@
    "kind": "threat-answered",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 855.5,
@@ -752,7 +816,8 @@
    "computedBy": [
     "evalReading"
    ],
-   "ourLineSaid": true
+   "ourLineSaid": true,
+   "register": "live"
   },
   {
    "t": 855.5,
@@ -763,7 +828,8 @@
    "kind": "trade",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 957.5,
@@ -776,7 +842,8 @@
    "computedBy": [
     "pictureLedger"
    ],
-   "ourLineSaid": true
+   "ourLineSaid": true,
+   "register": "live"
   },
   {
    "t": 957.5,
@@ -787,7 +854,8 @@
    "kind": "plan",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 957.5,
@@ -798,7 +866,8 @@
    "kind": "why-not-move",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 1002,
@@ -811,7 +880,8 @@
    "computedBy": [
     "pictureCounterplay"
    ],
-   "ourLineSaid": true
+   "ourLineSaid": true,
+   "register": "live"
   },
   {
    "t": 1002,
@@ -822,7 +892,8 @@
    "kind": "piece-square",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 1002,
@@ -835,7 +906,8 @@
    "computedBy": [
     "computeMoveFundamentals"
    ],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 1021,
@@ -846,7 +918,8 @@
    "kind": "weakness",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 1021,
@@ -859,7 +932,8 @@
    "computedBy": [
     "breakNotReady"
    ],
-   "ourLineSaid": true
+   "ourLineSaid": true,
+   "register": "live"
   },
   {
    "t": 1021,
@@ -870,7 +944,8 @@
    "kind": "trade",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 1021,
@@ -881,7 +956,8 @@
    "kind": "plan",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 1021,
@@ -894,7 +970,8 @@
    "computedBy": [
     "knownAttack"
    ],
-   "ourLineSaid": true
+   "ourLineSaid": true,
+   "register": "live"
   },
   {
    "t": 1071.5,
@@ -908,7 +985,8 @@
     "computeMoveFundamentals",
     "pressureOf"
    ],
-   "ourLineSaid": true
+   "ourLineSaid": true,
+   "register": "live"
   },
   {
    "t": 1074,
@@ -919,7 +997,8 @@
    "kind": "move-purpose",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 1074,
@@ -930,7 +1009,8 @@
    "kind": "plan",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 1074,
@@ -941,7 +1021,8 @@
    "kind": "piece-square",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 1074,
@@ -952,7 +1033,8 @@
    "kind": "why-not-move",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 55.5,
@@ -963,7 +1045,8 @@
    "about": "try",
    "computedBy": [],
    "ourLineSaid": false,
-   "source": "checker"
+   "source": "checker",
+   "register": "live"
   },
   {
    "t": 170,
@@ -974,7 +1057,8 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "source": "checker"
+   "source": "checker",
+   "register": "live"
   },
   {
    "t": 341,
@@ -985,7 +1069,8 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "source": "checker"
+   "source": "checker",
+   "register": "live"
   },
   {
    "t": 415,
@@ -996,7 +1081,8 @@
    "about": "try",
    "computedBy": [],
    "ourLineSaid": false,
-   "source": "checker"
+   "source": "checker",
+   "register": "live"
   },
   {
    "t": 555.5,
@@ -1007,7 +1093,8 @@
    "about": "try",
    "computedBy": [],
    "ourLineSaid": false,
-   "source": "checker"
+   "source": "checker",
+   "register": "live"
   },
   {
    "t": 719.5,
@@ -1018,7 +1105,8 @@
    "about": "try",
    "computedBy": [],
    "ourLineSaid": false,
-   "source": "checker"
+   "source": "checker",
+   "register": "live"
   },
   {
    "t": 831.5,
@@ -1029,7 +1117,8 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "source": "checker"
+   "source": "checker",
+   "register": "live"
   },
   {
    "t": 855.5,
@@ -1040,7 +1129,8 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "source": "checker"
+   "source": "checker",
+   "register": "live"
   },
   {
    "t": 1074,
@@ -1051,7 +1141,8 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "source": "checker"
+   "source": "checker",
+   "register": "live"
   },
   {
    "t": 1074,
@@ -1062,7 +1153,8 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "source": "checker"
+   "source": "checker",
+   "register": "live"
   },
   {
    "t": 34.5,
@@ -1074,7 +1166,8 @@
    "noteId": null,
    "computedBy": [],
    "ourLineSaid": false,
-   "source": "sweep"
+   "source": "sweep",
+   "register": "live"
   },
   {
    "t": 38,
@@ -1086,7 +1179,8 @@
    "noteId": null,
    "computedBy": [],
    "ourLineSaid": false,
-   "source": "sweep"
+   "source": "sweep",
+   "register": "live"
   },
   {
    "t": 129,
@@ -1098,7 +1192,8 @@
    "noteId": null,
    "computedBy": [],
    "ourLineSaid": false,
-   "source": "sweep"
+   "source": "sweep",
+   "register": "live"
   },
   {
    "t": 226,
@@ -1110,7 +1205,8 @@
    "noteId": null,
    "computedBy": [],
    "ourLineSaid": false,
-   "source": "sweep"
+   "source": "sweep",
+   "register": "live"
   },
   {
    "t": 226,
@@ -1122,7 +1218,8 @@
    "noteId": null,
    "computedBy": [],
    "ourLineSaid": false,
-   "source": "sweep"
+   "source": "sweep",
+   "register": "live"
   },
   {
    "t": 402.5,
@@ -1134,7 +1231,8 @@
    "noteId": null,
    "computedBy": [],
    "ourLineSaid": false,
-   "source": "sweep"
+   "source": "sweep",
+   "register": "live"
   },
   {
    "t": 415,
@@ -1146,7 +1244,8 @@
    "noteId": null,
    "computedBy": [],
    "ourLineSaid": false,
-   "source": "sweep"
+   "source": "sweep",
+   "register": "live"
   },
   {
    "t": 555.5,
@@ -1158,7 +1257,8 @@
    "noteId": null,
    "computedBy": [],
    "ourLineSaid": false,
-   "source": "sweep"
+   "source": "sweep",
+   "register": "live"
   },
   {
    "t": 629,
@@ -1170,7 +1270,8 @@
    "noteId": null,
    "computedBy": [],
    "ourLineSaid": false,
-   "source": "sweep"
+   "source": "sweep",
+   "register": "live"
   },
   {
    "t": 719.5,
@@ -1182,7 +1283,8 @@
    "noteId": null,
    "computedBy": [],
    "ourLineSaid": false,
-   "source": "sweep"
+   "source": "sweep",
+   "register": "live"
   },
   {
    "t": 799,
@@ -1194,7 +1296,8 @@
    "noteId": null,
    "computedBy": [],
    "ourLineSaid": false,
-   "source": "sweep"
+   "source": "sweep",
+   "register": "live"
   },
   {
    "t": 831.5,
@@ -1206,7 +1309,8 @@
    "noteId": null,
    "computedBy": [],
    "ourLineSaid": false,
-   "source": "sweep"
+   "source": "sweep",
+   "register": "live"
   },
   {
    "t": 831.5,
@@ -1218,7 +1322,8 @@
    "noteId": null,
    "computedBy": [],
    "ourLineSaid": false,
-   "source": "sweep"
+   "source": "sweep",
+   "register": "live"
   },
   {
    "t": 855.5,
@@ -1230,7 +1335,8 @@
    "noteId": null,
    "computedBy": [],
    "ourLineSaid": false,
-   "source": "sweep"
+   "source": "sweep",
+   "register": "live"
   },
   {
    "t": 855.5,
@@ -1242,7 +1348,8 @@
    "noteId": null,
    "computedBy": [],
    "ourLineSaid": false,
-   "source": "sweep"
+   "source": "sweep",
+   "register": "live"
   },
   {
    "t": 855.5,
@@ -1254,7 +1361,8 @@
    "noteId": null,
    "computedBy": [],
    "ourLineSaid": false,
-   "source": "sweep"
+   "source": "sweep",
+   "register": "live"
   },
   {
    "t": 957.5,
@@ -1266,7 +1374,8 @@
    "noteId": null,
    "computedBy": [],
    "ourLineSaid": false,
-   "source": "sweep"
+   "source": "sweep",
+   "register": "live"
   },
   {
    "t": 1021,
@@ -1278,7 +1387,8 @@
    "noteId": null,
    "computedBy": [],
    "ourLineSaid": false,
-   "source": "sweep"
+   "source": "sweep",
+   "register": "live"
   },
   {
    "t": 1071.5,
@@ -1290,7 +1400,9 @@
    "noteId": null,
    "computedBy": [],
    "ourLineSaid": false,
-   "source": "sweep"
+   "source": "sweep",
+   "register": "live"
   }
- ]
+ ],
+ "gameEndsAt": 1074
 }

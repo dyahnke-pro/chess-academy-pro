@@ -12,7 +12,8 @@
    "kind": "opening-name",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 34,
@@ -24,7 +25,8 @@
    "kind": "opening-name",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 34,
@@ -36,7 +38,8 @@
    "kind": "move-purpose",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 45.5,
@@ -48,7 +51,8 @@
    "kind": "plan",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 49,
@@ -60,7 +64,8 @@
    "kind": "opening-name",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 53,
@@ -72,7 +77,8 @@
    "kind": "evaluation",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 53,
@@ -84,7 +90,8 @@
    "kind": "move-purpose",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 82.5,
@@ -96,7 +103,8 @@
    "kind": "plan",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 82.5,
@@ -108,7 +116,8 @@
    "kind": "decision-weight",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 82.5,
@@ -120,7 +129,8 @@
    "kind": "trade",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 108.5,
@@ -132,7 +142,8 @@
    "kind": "trade",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 108.5,
@@ -144,7 +155,8 @@
    "kind": "opening-name",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 108.5,
@@ -156,7 +168,8 @@
    "kind": "decision-weight",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 108.5,
@@ -168,7 +181,8 @@
    "kind": "evaluation",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 108.5,
@@ -180,7 +194,8 @@
    "kind": "pawn-break",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 152.5,
@@ -193,7 +208,8 @@
    "about": "try",
    "computedBy": [],
    "ourLineSaid": false,
-   "checkerFlag": "Anchored at t=152.5 where White's dark bishop is already traded (Bxd6 Qxd6): Bg5 is impossible on that board. The question belongs at t=108.5 (Bg5 instead of Bxd6), where ...Ne7 is legal."
+   "checkerFlag": "Anchored at t=152.5 where White's dark bishop is already traded (Bxd6 Qxd6): Bg5 is impossible on that board. The question belongs at t=108.5 (Bg5 instead of Bxd6), where ...Ne7 is legal.",
+   "register": "live"
   },
   {
    "t": 152.5,
@@ -206,7 +222,8 @@
    "about": "try",
    "computedBy": [],
    "ourLineSaid": false,
-   "checkerFlag": "Same anchoring error as 15: no white bishop can go to g5 on the t=152.5 board."
+   "checkerFlag": "Same anchoring error as 15: no white bishop can go to g5 on the t=152.5 board.",
+   "register": "live"
   },
   {
    "t": 160,
@@ -218,7 +235,8 @@
    "kind": "plan",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 160,
@@ -230,7 +248,8 @@
    "kind": "trade",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 181,
@@ -242,7 +261,8 @@
    "kind": "move-purpose",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 181,
@@ -254,7 +274,8 @@
    "kind": "why-not-move",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 200,
@@ -266,7 +287,8 @@
    "kind": "evaluation",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 200,
@@ -278,7 +300,8 @@
    "kind": "evaluation",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 200,
@@ -290,7 +313,8 @@
    "kind": "plan",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 200,
@@ -302,7 +326,8 @@
    "kind": "why-not-move",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 241.5,
@@ -314,7 +339,8 @@
    "kind": "plan",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 259,
@@ -326,7 +352,8 @@
    "kind": "move-purpose",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 259,
@@ -338,7 +365,8 @@
    "kind": "threat-answered",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 291,
@@ -350,7 +378,8 @@
    "kind": "other",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 292,
@@ -362,7 +391,8 @@
    "kind": "evaluation",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 292,
@@ -374,7 +404,8 @@
    "kind": "evaluation",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 292,
@@ -386,7 +417,8 @@
    "kind": "why-not-move",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 292,
@@ -399,7 +431,8 @@
    "about": "try",
    "computedBy": [],
    "ourLineSaid": false,
-   "checkerFlag": "He only says ...h6 is aimed against Nh4 / London style; the 'retreat square for the f5 bishop' mechanism is the author's inference, and the bishop already has g6 and e6 on that board (python-chess)."
+   "checkerFlag": "He only says ...h6 is aimed against Nh4 / London style; the 'retreat square for the f5 bishop' mechanism is the author's inference, and the bishop already has g6 and e6 on that board (python-chess).",
+   "register": "live"
   },
   {
    "t": 360.5,
@@ -411,7 +444,8 @@
    "kind": "plan",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 363.5,
@@ -423,7 +457,8 @@
    "kind": "evaluation",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 363.5,
@@ -435,7 +470,8 @@
    "kind": "plan",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 378,
@@ -447,7 +483,8 @@
    "kind": "king-safety",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 378,
@@ -459,7 +496,8 @@
    "kind": "plan",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 426,
@@ -471,7 +509,8 @@
    "kind": "move-purpose",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 426,
@@ -483,7 +522,8 @@
    "kind": "evaluation",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 426,
@@ -495,7 +535,8 @@
    "kind": "trade",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 426,
@@ -507,7 +548,8 @@
    "kind": "piece-square",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 426,
@@ -519,7 +561,8 @@
    "kind": "threat-answered",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 426,
@@ -531,7 +574,8 @@
    "kind": "piece-square",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 426,
@@ -543,7 +587,8 @@
    "kind": "plan",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 426,
@@ -555,7 +600,8 @@
    "kind": "move-purpose",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 499,
@@ -567,7 +613,8 @@
    "kind": "piece-square",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 506.5,
@@ -579,7 +626,8 @@
    "kind": "move-purpose",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 511,
@@ -591,7 +639,8 @@
    "kind": "threat-made",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 511,
@@ -603,7 +652,8 @@
    "kind": "piece-square",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 529.5,
@@ -615,7 +665,8 @@
    "kind": "evaluation",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 529.5,
@@ -627,7 +678,8 @@
    "kind": "plan",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 529.5,
@@ -639,7 +691,8 @@
    "kind": "why-not-move",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 529.5,
@@ -651,7 +704,8 @@
    "kind": "plan",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 529.5,
@@ -663,7 +717,8 @@
    "kind": "plan",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 529.5,
@@ -675,7 +730,8 @@
    "kind": "plan",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 529.5,
@@ -687,7 +743,8 @@
    "kind": "why-not-move",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 616,
@@ -699,7 +756,8 @@
    "kind": "plan",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 616,
@@ -711,7 +769,8 @@
    "kind": "move-purpose",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 642.5,
@@ -723,7 +782,8 @@
    "kind": "why-not-move",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 642.5,
@@ -735,7 +795,8 @@
    "kind": "trade",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 658.5,
@@ -747,7 +808,8 @@
    "kind": "piece-square",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 691,
@@ -759,7 +821,8 @@
    "kind": "piece-square",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 691,
@@ -771,7 +834,8 @@
    "kind": "move-purpose",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 691,
@@ -783,7 +847,8 @@
    "kind": "piece-square",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 733.5,
@@ -795,7 +860,8 @@
    "kind": "plan",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 733.5,
@@ -807,7 +873,8 @@
    "kind": "move-purpose",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 745.5,
@@ -819,7 +886,8 @@
    "kind": "threat-answered",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 745.5,
@@ -831,7 +899,8 @@
    "kind": "move-purpose",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 779.5,
@@ -843,7 +912,8 @@
    "kind": "why-not-move",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 779.5,
@@ -855,7 +925,8 @@
    "kind": "pawn-break",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 819,
@@ -867,7 +938,8 @@
    "kind": "threat-answered",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 819,
@@ -879,7 +951,8 @@
    "kind": "plan",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 819,
@@ -891,7 +964,8 @@
    "kind": "pawn-break",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 838,
@@ -903,7 +977,8 @@
    "kind": "threat-answered",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 838,
@@ -915,7 +990,8 @@
    "kind": "trade",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 853,
@@ -927,7 +1003,8 @@
    "kind": "piece-square",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 853,
@@ -939,7 +1016,8 @@
    "kind": "why-not-move",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 853,
@@ -951,7 +1029,8 @@
    "kind": "plan",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 853,
@@ -963,7 +1042,8 @@
    "kind": "why-not-move",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 895.5,
@@ -975,7 +1055,8 @@
    "kind": "why-not-move",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 895.5,
@@ -987,7 +1068,8 @@
    "kind": "move-purpose",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 895.5,
@@ -999,7 +1081,8 @@
    "kind": "plan",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 895.5,
@@ -1011,7 +1094,8 @@
    "kind": "decision-weight",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 929,
@@ -1023,7 +1107,8 @@
    "kind": "evaluation",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 931,
@@ -1035,7 +1120,8 @@
    "kind": "move-purpose",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 936,
@@ -1047,7 +1133,8 @@
    "kind": "plan",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 936,
@@ -1059,7 +1146,8 @@
    "kind": "pawn-break",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 936,
@@ -1071,7 +1159,8 @@
    "kind": "plan",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 982,
@@ -1083,7 +1172,8 @@
    "kind": "move-purpose",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 982,
@@ -1095,7 +1185,8 @@
    "kind": "plan",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 982,
@@ -1107,7 +1198,8 @@
    "kind": "decision-weight",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 982,
@@ -1119,7 +1211,8 @@
    "kind": "why-not-move",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 1043.5,
@@ -1131,7 +1224,8 @@
    "kind": "evaluation",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 1048.5,
@@ -1143,7 +1237,8 @@
    "kind": "pawn-break",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 1048.5,
@@ -1155,7 +1250,8 @@
    "kind": "pawn-break",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 1048.5,
@@ -1167,7 +1263,8 @@
    "kind": "king-safety",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 1048.5,
@@ -1179,7 +1276,8 @@
    "kind": "pawn-break",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 1097,
@@ -1191,7 +1289,8 @@
    "kind": "why-not-move",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 1097,
@@ -1203,7 +1302,8 @@
    "kind": "plan",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 1111,
@@ -1215,7 +1315,8 @@
    "kind": "move-purpose",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 1116.5,
@@ -1227,7 +1328,8 @@
    "kind": "plan",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 1127,
@@ -1239,7 +1341,8 @@
    "kind": "piece-square",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 1127,
@@ -1251,7 +1354,8 @@
    "kind": "plan",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 1140,
@@ -1263,7 +1367,8 @@
    "kind": "move-purpose",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 1140,
@@ -1275,7 +1380,8 @@
    "kind": "decision-weight",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 1174.5,
@@ -1287,7 +1393,8 @@
    "kind": "tactic-found",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 1177.5,
@@ -1300,7 +1407,8 @@
    "about": "try",
    "computedBy": [],
    "ourLineSaid": false,
-   "checkerFlag": "Board-false: a knight on d3 attacks c1,e1,b2,f2,b4,f4,c5,e5, not d4 (python-chess). Only the rank-3 cut is a knight claim; d4 is already hit by the d6 queen."
+   "checkerFlag": "Board-false: a knight on d3 attacks c1,e1,b2,f2,b4,f4,c5,e5, not d4 (python-chess). Only the rank-3 cut is a knight claim; d4 is already hit by the d6 queen.",
+   "register": "live"
   },
   {
    "t": 1182,
@@ -1312,7 +1420,8 @@
    "kind": "tactic-found",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 1193.5,
@@ -1324,7 +1433,8 @@
    "kind": "plan",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 1197,
@@ -1336,7 +1446,8 @@
    "kind": "tactic-found",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 1204.5,
@@ -1348,7 +1459,8 @@
    "kind": "tactic-found",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 1208.5,
@@ -1360,7 +1472,8 @@
    "kind": "tactic-found",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 1226,
@@ -1372,7 +1485,8 @@
    "kind": "trade",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 1234.5,
@@ -1384,7 +1498,8 @@
    "kind": "evaluation",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 1238,
@@ -1396,7 +1511,8 @@
    "kind": "endgame-technique",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 1244.5,
@@ -1408,7 +1524,8 @@
    "kind": "decision-weight",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 1257,
@@ -1420,7 +1537,8 @@
    "kind": "endgame-technique",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 1261.5,
@@ -1432,7 +1550,8 @@
    "kind": "decision-weight",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 1275,
@@ -1444,7 +1563,8 @@
    "kind": "endgame-technique",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 1275,
@@ -1456,7 +1576,8 @@
    "kind": "weakness",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 1287.5,
@@ -1468,7 +1589,8 @@
    "kind": "plan",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 1297,
@@ -1480,7 +1602,8 @@
    "kind": "endgame-technique",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 1317.5,
@@ -1492,7 +1615,8 @@
    "kind": "weakness",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 1333,
@@ -1504,7 +1628,8 @@
    "kind": "move-purpose",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 1345.5,
@@ -1516,7 +1641,8 @@
    "kind": "endgame-technique",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 1352.5,
@@ -1528,7 +1654,8 @@
    "kind": "endgame-technique",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 1372,
@@ -1540,7 +1667,8 @@
    "kind": "endgame-technique",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 1377,
@@ -1552,7 +1680,8 @@
    "kind": "plan",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 1384.5,
@@ -1564,7 +1693,8 @@
    "kind": "endgame-technique",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 1384.5,
@@ -1576,7 +1706,8 @@
    "kind": "tactic-found",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "live"
   },
   {
    "t": 1426.5,
@@ -1588,7 +1719,8 @@
    "kind": "opening-name",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "review"
   },
   {
    "t": 1432,
@@ -1600,7 +1732,8 @@
    "kind": "move-purpose",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "review"
   },
   {
    "t": 1442.5,
@@ -1612,7 +1745,8 @@
    "kind": "move-purpose",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "review"
   },
   {
    "t": 1454.5,
@@ -1624,7 +1758,8 @@
    "kind": "evaluation",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "review"
   },
   {
    "t": 1457.5,
@@ -1636,7 +1771,8 @@
    "kind": "opening-name",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "review"
   },
   {
    "t": 1465.5,
@@ -1648,7 +1784,8 @@
    "kind": "opening-name",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "review"
   },
   {
    "t": 1469,
@@ -1660,7 +1797,8 @@
    "kind": "opening-name",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "review"
   },
   {
    "t": 1482,
@@ -1672,7 +1810,8 @@
    "kind": "threat-answered",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "review"
   },
   {
    "t": 1482,
@@ -1684,7 +1823,8 @@
    "kind": "opening-name",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "review"
   },
   {
    "t": 1508,
@@ -1696,7 +1836,8 @@
    "kind": "opening-name",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "review"
   },
   {
    "t": 1515,
@@ -1708,7 +1849,8 @@
    "kind": "opening-name",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "review"
   },
   {
    "t": 1530,
@@ -1720,7 +1862,8 @@
    "kind": "opening-name",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "review"
   },
   {
    "t": 1530,
@@ -1732,7 +1875,8 @@
    "kind": "move-purpose",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "review"
   },
   {
    "t": 1546.5,
@@ -1744,7 +1888,8 @@
    "kind": "evaluation",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "review"
   },
   {
    "t": 1568.5,
@@ -1756,7 +1901,8 @@
    "kind": "move-purpose",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "review"
   },
   {
    "t": 1568.5,
@@ -1768,7 +1914,8 @@
    "kind": "opening-name",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "review"
   },
   {
    "t": 1568.5,
@@ -1780,7 +1927,8 @@
    "kind": "piece-square",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "review"
   },
   {
    "t": 1627,
@@ -1792,7 +1940,8 @@
    "kind": "evaluation",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "review"
   },
   {
    "t": 1630,
@@ -1804,7 +1953,8 @@
    "kind": "why-not-move",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "review"
   },
   {
    "t": 1638.5,
@@ -1816,7 +1966,8 @@
    "kind": "other",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "review"
   },
   {
    "t": 1700.5,
@@ -1828,7 +1979,8 @@
    "kind": "plan",
    "about": "board",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "review"
   },
   {
    "t": 1706.5,
@@ -1840,7 +1992,8 @@
    "kind": "threat-answered",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "review"
   },
   {
    "t": 1706.5,
@@ -1852,7 +2005,8 @@
    "kind": "why-not-move",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "review"
   },
   {
    "t": 1706.5,
@@ -1864,7 +2018,8 @@
    "kind": "why-not-move",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "review"
   },
   {
    "t": 1706.5,
@@ -1876,7 +2031,8 @@
    "kind": "threat-answered",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "review"
   },
   {
    "t": 1761,
@@ -1888,7 +2044,8 @@
    "kind": "threat-made",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "review"
   },
   {
    "t": 1778,
@@ -1900,7 +2057,8 @@
    "kind": "king-safety",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "review"
   },
   {
    "t": 1778,
@@ -1912,7 +2070,8 @@
    "kind": "king-safety",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "review"
   },
   {
    "t": 1846,
@@ -1924,7 +2083,8 @@
    "kind": "opening-name",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "review"
   },
   {
    "t": 1846,
@@ -1936,7 +2096,8 @@
    "kind": "plan",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "review"
   },
   {
    "t": 1855.5,
@@ -1948,7 +2109,8 @@
    "kind": "piece-square",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "review"
   },
   {
    "t": 1858.5,
@@ -1960,7 +2122,8 @@
    "kind": "plan",
    "about": "try",
    "computedBy": [],
-   "ourLineSaid": false
+   "ourLineSaid": false,
+   "register": "review"
   },
   {
    "t": 529.5,
@@ -1971,7 +2134,8 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "source": "checker"
+   "source": "checker",
+   "register": "live"
   },
   {
    "t": 616,
@@ -1982,7 +2146,8 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "source": "checker"
+   "source": "checker",
+   "register": "live"
   },
   {
    "t": 642.5,
@@ -1993,7 +2158,8 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "source": "checker"
+   "source": "checker",
+   "register": "live"
   },
   {
    "t": 982,
@@ -2004,7 +2170,8 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "source": "checker"
+   "source": "checker",
+   "register": "live"
   },
   {
    "t": 1048.5,
@@ -2015,7 +2182,8 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "source": "checker"
+   "source": "checker",
+   "register": "live"
   },
   {
    "t": 1140,
@@ -2026,7 +2194,8 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "source": "checker"
+   "source": "checker",
+   "register": "live"
   },
   {
    "t": 1275,
@@ -2037,7 +2206,8 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "source": "checker"
+   "source": "checker",
+   "register": "live"
   },
   {
    "t": 18.5,
@@ -2049,7 +2219,8 @@
    "noteId": null,
    "computedBy": [],
    "ourLineSaid": false,
-   "source": "sweep"
+   "source": "sweep",
+   "register": "live"
   },
   {
    "t": 34,
@@ -2061,7 +2232,8 @@
    "noteId": null,
    "computedBy": [],
    "ourLineSaid": false,
-   "source": "sweep"
+   "source": "sweep",
+   "register": "live"
   },
   {
    "t": 108.5,
@@ -2073,7 +2245,8 @@
    "noteId": null,
    "computedBy": [],
    "ourLineSaid": false,
-   "source": "sweep"
+   "source": "sweep",
+   "register": "live"
   },
   {
    "t": 200,
@@ -2085,7 +2258,8 @@
    "noteId": null,
    "computedBy": [],
    "ourLineSaid": false,
-   "source": "sweep"
+   "source": "sweep",
+   "register": "live"
   },
   {
    "t": 241.5,
@@ -2097,7 +2271,8 @@
    "noteId": null,
    "computedBy": [],
    "ourLineSaid": false,
-   "source": "sweep"
+   "source": "sweep",
+   "register": "live"
   },
   {
    "t": 378,
@@ -2109,7 +2284,8 @@
    "noteId": null,
    "computedBy": [],
    "ourLineSaid": false,
-   "source": "sweep"
+   "source": "sweep",
+   "register": "live"
   },
   {
    "t": 642.5,
@@ -2121,7 +2297,8 @@
    "noteId": null,
    "computedBy": [],
    "ourLineSaid": false,
-   "source": "sweep"
+   "source": "sweep",
+   "register": "live"
   },
   {
    "t": 658.5,
@@ -2133,7 +2310,8 @@
    "noteId": null,
    "computedBy": [],
    "ourLineSaid": false,
-   "source": "sweep"
+   "source": "sweep",
+   "register": "live"
   },
   {
    "t": 685,
@@ -2145,7 +2323,8 @@
    "noteId": null,
    "computedBy": [],
    "ourLineSaid": false,
-   "source": "sweep"
+   "source": "sweep",
+   "register": "live"
   },
   {
    "t": 733.5,
@@ -2157,7 +2336,8 @@
    "noteId": null,
    "computedBy": [],
    "ourLineSaid": false,
-   "source": "sweep"
+   "source": "sweep",
+   "register": "live"
   },
   {
    "t": 982,
@@ -2169,7 +2349,8 @@
    "noteId": null,
    "computedBy": [],
    "ourLineSaid": false,
-   "source": "sweep"
+   "source": "sweep",
+   "register": "live"
   },
   {
    "t": 982,
@@ -2181,7 +2362,8 @@
    "noteId": null,
    "computedBy": [],
    "ourLineSaid": false,
-   "source": "sweep"
+   "source": "sweep",
+   "register": "live"
   },
   {
    "t": 1204.5,
@@ -2193,7 +2375,8 @@
    "noteId": null,
    "computedBy": [],
    "ourLineSaid": false,
-   "source": "sweep"
+   "source": "sweep",
+   "register": "live"
   },
   {
    "t": 1226,
@@ -2205,7 +2388,8 @@
    "noteId": null,
    "computedBy": [],
    "ourLineSaid": false,
-   "source": "sweep"
+   "source": "sweep",
+   "register": "live"
   },
   {
    "t": 1357.5,
@@ -2217,7 +2401,8 @@
    "noteId": null,
    "computedBy": [],
    "ourLineSaid": false,
-   "source": "sweep"
+   "source": "sweep",
+   "register": "live"
   },
   {
    "t": 1422.5,
@@ -2229,7 +2414,8 @@
    "noteId": null,
    "computedBy": [],
    "ourLineSaid": false,
-   "source": "sweep"
+   "source": "sweep",
+   "register": "review"
   },
   {
    "t": 1493,
@@ -2241,7 +2427,8 @@
    "noteId": null,
    "computedBy": [],
    "ourLineSaid": false,
-   "source": "sweep"
+   "source": "sweep",
+   "register": "review"
   },
   {
    "t": 1638.5,
@@ -2253,7 +2440,8 @@
    "noteId": null,
    "computedBy": [],
    "ourLineSaid": false,
-   "source": "sweep"
+   "source": "sweep",
+   "register": "review"
   },
   {
    "t": 1778,
@@ -2265,7 +2453,8 @@
    "noteId": null,
    "computedBy": [],
    "ourLineSaid": false,
-   "source": "sweep"
+   "source": "sweep",
+   "register": "review"
   },
   {
    "t": 1778,
@@ -2277,7 +2466,8 @@
    "noteId": null,
    "computedBy": [],
    "ourLineSaid": false,
-   "source": "sweep"
+   "source": "sweep",
+   "register": "review"
   },
   {
    "t": 1858.5,
@@ -2289,7 +2479,8 @@
    "noteId": null,
    "computedBy": [],
    "ourLineSaid": false,
-   "source": "sweep"
+   "source": "sweep",
+   "register": "review"
   },
   {
    "t": 1858.5,
@@ -2301,7 +2492,9 @@
    "noteId": null,
    "computedBy": [],
    "ourLineSaid": false,
-   "source": "sweep"
+   "source": "sweep",
+   "register": "review"
   }
- ]
+ ],
+ "gameEndsAt": 1384.5
 }

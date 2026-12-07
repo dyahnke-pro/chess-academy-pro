@@ -1,0 +1,362 @@
+// boardJudgements — THE JUDGEMENTS A STRONG PLAYER SAYS ABOUT A POSITION, READ
+// OFF THE BOARD (Danya gold, 2026-12-06: development and time, passivity, a
+// healthy structure, a safe king, a threat the engine proves decisive, pressure
+// on a wing — each one cut earlier as "a judgement, not a board fact").
+//
+// Pure chess.js reads plus the engine's reads handed in as data; no words —
+// `teachingSentence` writes the sentence. Every read is general (geometry and
+// counts, the engine's numbers), and every one is gated to the move that makes
+// it NEWS: the move that brings a piece to the lagging king's file, the king
+// walk that gives up castling, the capture that opens the position, the move
+// that answers a piece at the king, the third step back. A standing state that
+// did not change this move is never said.
+//
+//   developmentLag   a side whose king is still in the middle with pieces at
+//                    home, the engine a clear plus for the other side: the move
+//                    that brings a heavy piece onto that king's file ("it is
+//                    costing them") or the king walk that gives up castling
+//                    ("no time to finish developing")
+//   wingAtHome       the side well ahead checks while three pieces of one wing
+//                    have not moved: work is left
+//   passiveTurn      two of the mover's last three moves stepped a minor piece
+//                    back, and its minors now crowd its back two ranks
+//   soundStructure   a capture that accepts a pawn's offer of tension, with the
+//                    capturer's pawns free of any isolated, doubled or backward
+//                    pawn afterwards
+//   kingSafe         a move that kicks the one enemy minor piece reaching a
+//                    square next to the mover's king (their queen still on),
+//                    after which no other enemy piece reaches those squares, no rook or queen of theirs looks down
+//                    a file at the king, and the engine's best line gives the other
+//                    side no check
+//   decisiveThreat   the move's threat (the null-move line) starts with a
+//                    capture and the engine's line after it is decisive
+//   wingPressure     the move adds an attacker on the other side's pawns on one
+//                    wing: three or more units hit two or more of them
+import { Chess, type Color, type PieceSymbol, type Square } from 'chess.js';
+import { findWeakPawns } from './positionReadingService';
+import type { AnalysisLine } from '../types';
+
+const other = (c: Color): Color => (c === 'w' ? 'b' : 'w');
+const fileOf = (s: string): number => s.charCodeAt(0) - 97;
+const rankOf = (s: string): number => Number(s[1]);
+const relRank = (s: string, side: Color): number => (side === 'w' ? rankOf(s) : 9 - rankOf(s));
+const sq = (f: number, r: number): Square | null => (f >= 0 && f < 8 && r >= 1 && r <= 8 ? (`${String.fromCharCode(97 + f)}${r}` as Square) : null);
+
+/** A score at least this big for one side reads as clearly better. */
+export const CLEAR_EDGE_CP = 200;
+/** A score at least this big (four pawns) is decisive. */
+export const DECISIVE_CP = 400;
+
+function played(fenBefore: string, san: string): { before: Chess; after: Chess; m: ReturnType<Chess['move']> } | null {
+  try {
+    const before = new Chess(fenBefore);
+    const after = new Chess(fenBefore);
+    const m = after.move(san);
+    return m ? { before, after, m } : null;
+  } catch { return null; }
+}
+
+function cells(board: Chess): Array<{ square: Square; type: PieceSymbol; color: Color }> {
+  return board.board().flat().filter((c): c is NonNullable<typeof c> => !!c);
+}
+
+function kingOf(board: Chess, side: Color): Square | null {
+  return cells(board).find((c) => c.type === 'k' && c.color === side)?.square ?? null;
+}
+
+/** The engine's score in centipawns for `side`, mate as ±10000, or null. */
+export function scoreFor(line: AnalysisLine | undefined, side: Color): number | null {
+  if (!line) return null;
+  const white = line.mate !== null && line.mate !== undefined ? (line.mate > 0 ? 10000 : -10000) : line.evaluation;
+  if (typeof white !== 'number' || Number.isNaN(white)) return null;
+  return side === 'w' ? white : -white;
+}
+
+/** `side`'s pieces still on their starting squares: minors on b/c/f/g of the
+ *  back rank and, while the king has not castled, the rooks in the corners. */
+function homePieces(board: Chess, side: Color, castled: boolean): Square[] {
+  const r = side === 'w' ? 1 : 8;
+  const want: Array<[string, PieceSymbol]> = [['b', 'n'], ['g', 'n'], ['c', 'b'], ['f', 'b']];
+  if (!castled) want.push(['a', 'r'], ['h', 'r']);
+  const out: Square[] = [];
+  for (const [f, t] of want) {
+    const s = `${f}${r}` as Square;
+    const p = board.get(s);
+    if (p && p.type === t && p.color === side) out.push(s);
+  }
+  return out.sort();
+}
+
+/** A king that has not castled: on the d-, e- or f-file of its first two ranks. */
+const inMiddle = (king: Square, side: Color): boolean => fileOf(king) >= 3 && fileOf(king) <= 5 && relRank(king, side) <= 2;
+
+const canCastle = (board: Chess, side: Color): boolean => {
+  const rights = board.fen().split(' ')[2];
+  return side === 'w' ? /[KQ]/.test(rights) : /[kq]/.test(rights);
+};
+
+// ─────────────────────────────── developmentLag ───────────────────────────────
+export interface DevelopmentLagRead {
+  kind: 'costing' | 'no-time';
+  /** The side that is behind. */
+  side: Color;
+  king: Square;
+  home: Square[];
+  /** 'costing': the heavy piece the move brought onto the king's file. */
+  heavy: { square: Square; piece: PieceSymbol; file: string; open: 'open' | 'half-open' } | null;
+  /** The engine's score for the other side, in pawns rounded down. */
+  edgePawns: number;
+}
+
+/** A king's file with no pawn of its own side is open toward it. */
+function fileState(board: Chess, file: number, side: Color): 'open' | 'half-open' | null {
+  let own = false; let theirs = false;
+  for (let r = 1; r <= 8; r += 1) {
+    const p = board.get(sq(file, r) as Square);
+    if (p?.type === 'p') { if (p.color === side) own = true; else theirs = true; }
+  }
+  if (own) return null;
+  return theirs ? 'half-open' : 'open';
+}
+
+export function developmentLag(fenBefore: string, san: string, after: AnalysisLine | undefined): DevelopmentLagRead | null {
+  const p = played(fenBefore, san);
+  if (!p) return null;
+  const mover = p.m.color;
+  const make = (side: Color, kind: DevelopmentLagRead['kind'], heavy: DevelopmentLagRead['heavy']): DevelopmentLagRead | null => {
+    const king = kingOf(p.after, side);
+    if (!king || !inMiddle(king, side)) return null;
+    const home = homePieces(p.after, side, false);
+    if (home.length < 2 || !home.some((s) => p.after.get(s)?.type !== 'r')) return null;
+    const edge = scoreFor(after, other(side));
+    if (edge === null || edge < CLEAR_EDGE_CP) return null;
+    return { kind, side, king, home, heavy, edgePawns: Math.floor(Math.min(edge, 9900) / 100) };
+  };
+  // The move brings a rook or queen onto the file of the lagging king.
+  if ((p.m.piece === 'r' || p.m.piece === 'q') && !p.m.captured) {
+    const king = kingOf(p.after, other(mover));
+    if (king && fileOf(p.m.to) === fileOf(king) && fileOf(p.m.from) !== fileOf(king)) {
+      const open = fileState(p.after, fileOf(king), mover);
+      if (open) return make(other(mover), 'costing', { square: p.m.to as Square, piece: p.m.piece, file: p.m.to[0], open });
+    }
+  }
+  // The lagging side's own king walk that gives up castling.
+  if (p.m.piece === 'k' && !p.m.flags.includes('k') && !p.m.flags.includes('q') && canCastle(p.before, mover) && !canCastle(p.after, mover)) {
+    return make(mover, 'no-time', null);
+  }
+  return null;
+}
+
+// ──────────────────────────────── wingAtHome ─────────────────────────────────
+export interface WingAtHomeRead { side: Color; wing: 'queenside' | 'kingside'; home: Square[]; edgePawns: number }
+
+/** The checking side well ahead with three pieces of one wing never moved. */
+export function wingAtHome(fenBefore: string, san: string, after: AnalysisLine | undefined): WingAtHomeRead | null {
+  const p = played(fenBefore, san);
+  if (!p || !p.after.inCheck()) return null;
+  const mover = p.m.color;
+  if (Number(fenBefore.split(' ')[5]) < 12) return null;
+  const edge = scoreFor(after, mover);
+  if (edge === null || edge < 300) return null;
+  const r = mover === 'w' ? 1 : 8;
+  for (const [wing, files] of [['queenside', 'abc'], ['kingside', 'fgh']] as const) {
+    const home: Square[] = [];
+    for (const f of files) {
+      const s = `${f}${r}` as Square;
+      const piece = p.after.get(s);
+      const want: PieceSymbol = f === 'a' || f === 'h' ? 'r' : f === 'b' || f === 'g' ? 'n' : 'b';
+      if (piece && piece.color === mover && piece.type === want) home.push(s);
+    }
+    if (home.length === 3) return { side: mover, wing, home, edgePawns: Math.floor(Math.min(edge, 9900) / 100) };
+  }
+  return null;
+}
+
+// ──────────────────────────────── passiveTurn ────────────────────────────────
+export interface PassiveTurnRead { side: Color; retreats: string[]; back: Square[] }
+
+/** The board `history` reaches, or null when it does not replay to `fenBefore`. */
+function replay(history: readonly string[], fenBefore: string): Chess | null {
+  try {
+    const c = new Chess();
+    for (const s of history) c.move(s);
+    return c.fen().split(' ')[0] === fenBefore.split(' ')[0] ? c : null;
+  } catch { return null; }
+}
+
+export function passiveTurn(history: readonly string[], fenBefore: string, san: string): PassiveTurnRead | null {
+  const p = played(fenBefore, san);
+  if (!p || p.m.captured) return null;
+  // `history` ends on the board before the move, or on the move itself.
+  const game = replay(history, fenBefore) ?? (history.length > 0 ? replay(history.slice(0, -1), fenBefore) : null);
+  if (!game) return null;
+  const mover = p.m.color;
+  const moves = [...game.history({ verbose: true }).filter((m) => m.color === mover).slice(-2), p.m];
+  if (moves.length < 3) return null;
+  const retreats = moves.filter((m) => (m.piece === 'n' || m.piece === 'b') && !m.captured && relRank(m.to, mover) < relRank(m.from, mover));
+  if (retreats.length < 2) return null;
+  // Every one of the last three moves stays at home: nothing went forward.
+  if (moves.some((m) => m.piece !== 'p' && relRank(m.to, mover) > relRank(m.from, mover))) return null;
+  const back = cells(p.after).filter((c) => c.color === mover && (c.type === 'n' || c.type === 'b') && relRank(c.square, mover) <= 2).map((c) => c.square);
+  if (back.length < 2 || !retreats.every((m) => back.includes(m.to as Square))) return null;
+  return { side: mover, retreats: retreats.map((m) => m.san), back: back.sort() };
+}
+
+// ─────────────────────────────── soundStructure ──────────────────────────────
+export interface SoundStructureRead { side: Color; pawn: Square; captured: Square }
+
+/** A capture of a pawn that stood in tension with the capturer's own pawn,
+ *  leaving the capturer's pawns with no isolated, doubled or backward pawn. */
+export function soundStructure(fenBefore: string, san: string): SoundStructureRead | null {
+  const p = played(fenBefore, san);
+  if (!p || p.m.captured !== 'p') return null;
+  const mover = p.m.color;
+  // The pawn taken was hitting one of the capturer's pawns.
+  const hit = cells(p.before).filter((c) => c.color === mover && c.type === 'p' && p.before.attackers(c.square, other(mover)).includes(p.m.to as Square));
+  if (hit.length === 0) return null;
+  const pawns = cells(p.after).filter((c) => c.color === mover && c.type === 'p');
+  if (pawns.length < 5) return null;
+  const weak = findWeakPawns(p.after.fen(), mover);
+  if (weak.isolated.length + weak.doubled.length + weak.backward.length + weak.leftBehind.length > 0) return null;
+  return { side: mover, pawn: hit[0].square, captured: p.m.to as Square };
+}
+
+// ───────────────────────────────── kingSafe ──────────────────────────────────
+export interface KingSafeRead { side: Color; king: Square; door: Square; near: Square[] }
+
+const zoneOf = (king: Square): Square[] => {
+  const out: Square[] = [];
+  for (let df = -1; df <= 1; df += 1) for (let dr = -1; dr <= 1; dr += 1) {
+    if (!df && !dr) continue;
+    const s = sq(fileOf(king) + df, rankOf(king) + dr);
+    if (s) out.push(s);
+  }
+  return out;
+};
+
+function zoneAttackers(board: Chess, king: Square, by: Color): Square[] {
+  const out = new Set<Square>();
+  for (const s of zoneOf(king)) for (const a of board.attackers(s, by)) if (board.get(a)?.type !== 'k' && board.get(a)?.type !== 'p') out.add(a);
+  return [...out].sort();
+}
+
+/** Does any engine line give `by` a check in its first `plies` plies? */
+function lineChecks(fen: string, lines: readonly AnalysisLine[], by: Color, plies: number): boolean {
+  for (const l of lines) {
+    try {
+      const c = new Chess(fen);
+      for (const u of l.moves.slice(0, plies)) {
+        const m = c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] });
+        if (!m) break;
+        if (m.color === by && c.inCheck()) return true;
+      }
+    } catch { /* a line that does not replay says nothing */ }
+  }
+  return false;
+}
+
+export function kingSafe(fenBefore: string, san: string, after: readonly AnalysisLine[]): KingSafeRead | null {
+  const p = played(fenBefore, san);
+  if (!p || p.m.piece === 'k' || p.after.inCheck() || after.length === 0) return null;
+  const mover = p.m.color;
+  const king = kingOf(p.after, mover);
+  if (!king || relRank(king, mover) !== 1 || inMiddle(king, mover)) return null;
+  // The move answers an enemy minor piece at the king's door: it attacks it.
+  const door = zoneAttackers(p.before, king, other(mover));
+  if (door.length !== 1 || !['n', 'b'].includes(p.before.get(door[0])?.type ?? '') || p.m.captured) return null;
+  if (!p.after.attackers(door[0], mover).includes(p.m.to as Square)) return null;
+  // A middlegame king: their queen is still on the board.
+  if (!cells(p.after).some((c) => c.color !== mover && c.type === 'q')) return null;
+  const near = zoneAttackers(p.after, king, other(mover));
+  if (near.some((s) => s !== door[0])) return null;
+  // No rook or queen of theirs looks down the king's file or a file beside
+  // it: the first piece met walking up from the king's rank is not theirs.
+  const dir = mover === 'w' ? 1 : -1;
+  for (let df = -1; df <= 1; df += 1) {
+    const f = fileOf(king) + df;
+    if (f < 0 || f > 7) continue;
+    for (let r = rankOf(king) + (df === 0 ? dir : 0); r >= 1 && r <= 8; r += dir) {
+      const pc = p.after.get(sq(f, r) as Square);
+      if (!pc) continue;
+      if (pc.color !== mover && (pc.type === 'r' || pc.type === 'q')) return null;
+      break;
+    }
+  }
+  if (lineChecks(p.after.fen(), after.slice(0, 1), other(mover), 8)) return null;
+  const edge = scoreFor(after[0], mover);
+  if (edge === null || edge < 0) return null;
+  return { side: mover, king, door: door[0], near };
+}
+
+// ─────────────────────────────── decisiveThreat ──────────────────────────────
+export interface DecisiveThreatRead { side: Color; san: string; target: Square; captured: PieceSymbol; mateIn: number | null; edgePawns: number }
+
+export function decisiveThreat(fenBefore: string, san: string, after: AnalysisLine | undefined, passAfter: AnalysisLine | undefined): DecisiveThreatRead | null {
+  const p = played(fenBefore, san);
+  if (!p || p.after.inCheck() || !passAfter || passAfter.moves.length === 0) return null;
+  const mover = p.m.color;
+  let threat: ReturnType<Chess['move']>;
+  try {
+    const parts = p.after.fen().split(' ');
+    const pass = new Chess([parts[0], mover, parts[2], '-', '0', parts[5]].join(' '));
+    const u = passAfter.moves[0];
+    threat = pass.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] });
+  } catch { return null; }
+  if (!threat || !threat.captured) return null;
+  const passCp = scoreFor(passAfter, mover);
+  const nowCp = scoreFor(after, mover);
+  if (passCp === null || nowCp === null || passCp < DECISIVE_CP || passCp - nowCp < 150) return null;
+  const mateIn = passAfter.mate !== null && passAfter.mate !== undefined && (mover === 'w' ? passAfter.mate > 0 : passAfter.mate < 0) ? Math.abs(passAfter.mate) : null;
+  return { side: mover, san: threat.san, target: threat.to as Square, captured: threat.captured, mateIn, edgePawns: Math.floor(Math.min(passCp, 9900) / 100) };
+}
+
+// ──────────────────────────────── wingPressure ───────────────────────────────
+export interface WingPressureRead { side: Color; wing: 'queenside' | 'kingside'; attackers: Square[]; targets: Square[] }
+
+export function wingPressure(fenBefore: string, san: string): WingPressureRead | null {
+  const p = played(fenBefore, san);
+  if (!p || p.m.captured) return null;
+  const mover = p.m.color;
+  for (const [wing, lo, hi] of [['queenside', 0, 2], ['kingside', 5, 7]] as const) {
+    const read = (board: Chess): { attackers: Set<Square>; targets: Square[] } => {
+      const attackers = new Set<Square>(); const targets: Square[] = [];
+      for (const c of cells(board)) {
+        if (c.color === mover || c.type !== 'p' || fileOf(c.square) < lo || fileOf(c.square) > hi) continue;
+        const by = board.attackers(c.square, mover).filter((a) => board.get(a)?.type !== 'k');
+        if (by.length === 0) continue;
+        targets.push(c.square);
+        for (const a of by) attackers.add(a);
+      }
+      return { attackers, targets: targets.sort() };
+    };
+    const now = read(p.after);
+    if (now.attackers.size < 3 || now.targets.length < 2 || !now.attackers.has(p.m.to as Square)) continue;
+    const was = read(p.before);
+    if (was.attackers.size >= now.attackers.size) continue;
+    return { side: mover, wing, attackers: [...now.attackers].sort(), targets: now.targets };
+  }
+  return null;
+}
+
+export interface BoardJudgements {
+  lag: DevelopmentLagRead | null;
+  wingHome: WingAtHomeRead | null;
+  passive: PassiveTurnRead | null;
+  sound: SoundStructureRead | null;
+  safe: KingSafeRead | null;
+  threat: DecisiveThreatRead | null;
+  pressure: WingPressureRead | null;
+}
+
+export function boardJudgements(fenBefore: string, san: string, history: readonly string[], after: readonly AnalysisLine[] | null, passAfter: readonly AnalysisLine[] | null): BoardJudgements {
+  const a = after ?? [];
+  return {
+    lag: developmentLag(fenBefore, san, a[0]),
+    wingHome: wingAtHome(fenBefore, san, a[0]),
+    passive: passiveTurn(history, fenBefore, san),
+    sound: soundStructure(fenBefore, san),
+    safe: kingSafe(fenBefore, san, a),
+    threat: decisiveThreat(fenBefore, san, a[0], passAfter?.[0]),
+    pressure: wingPressure(fenBefore, san),
+  };
+}

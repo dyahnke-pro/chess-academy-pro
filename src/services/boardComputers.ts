@@ -342,6 +342,8 @@ import { moveIntent, intentRule } from './moveIntent';
 import { moveAspects, evalReadingEvidence, signedBand } from './reviewMoveBriefing';
 import { evalWords, pawnsWords } from './evalWords';
 import { squareReads } from './squareReads';
+import { boardJudgements } from './boardJudgements';
+import { renderDevelopmentLag, renderWingAtHome, renderPassiveTurn, renderSoundStructure, renderKingSafe, renderDecisiveThreat, renderWingPressure } from './teachingSentence';
 import { renderMoveVerdict, renderStandingWords, renderDecisionWeight, renderSquareGuards, renderOwnSquareTaken, renderVacatedFor, renderRimSquare, renderKnightReroute, renderQueenAdrift, renderBishopLeft, renderGuardLost, renderOverextended, renderChainRelief, renderLuft, renderKingStuck, renderOpeningRoads, renderFileTarget } from './teachingSentence';
 import { moveJob, isBareJob, MINE } from './bookMoveWhy';
 import { BOOK_JOB_IDEA, FUNDAMENTAL_IDEA } from './ideaKind';
@@ -1272,6 +1274,12 @@ export interface BoardContexts {
    *  a captured bishop's colour, and on the board after: a stranded queen,
    *  the luft move, a king left in the middle. `line`: the moves after it. */
   squareReads: { words: MoveWords; line: readonly string[] | null; student: Color };
+  /** BOARD JUDGEMENTS (`boardJudgements`): development and time, passivity, a
+   *  healthy structure, a safe king, a threat the engine proves decisive,
+   *  pressure on a wing — each said on the move that makes it news.
+   *  `history`: the game up to the move; `after` / `passAfter`: the engine's
+   *  reads after the move and of the null move after it (empty when absent). */
+  boardJudgements: { words: MoveWords; student: Color; history: readonly string[]; after: readonly AnalysisLine[]; passAfter: readonly AnalysisLine[] };
   /** WHAT THE MOVE IS FOR (`purposeIdeas`): the room it clears for the next
    *  move in a line, where the piece heads, the x-ray it lines up, the pin it
    *  steps out of, the queen brought out, the pressure it adds, two threats at
@@ -1493,7 +1501,7 @@ export interface BoardContexts {
    *  guard, the pawn deep in your half, the fianchetto attack, the slow storm,
    *  the majority, the rooks to the centre, development next, the swing to
    *  the king, and what the move that reached `fen` changed. Both seats. */
-  planIdeas: { fen: string; prior: { fenBefore: string; san: string } | null; lines: readonly EngineLine[]; student: Color };
+  planIdeas: { fen: string; prior: { fenBefore: string; san: string } | null; lines: readonly EngineLine[]; priorLines?: readonly EngineLine[]; student: Color };
   /** THE TACTIC IN A LINE (`lineTactics`): the shot the move played lands,
    *  the one the board's best line holds (or the move walked into), the one
    *  the mover's best move had, the tries of the side to move it punishes
@@ -7087,7 +7095,60 @@ export const BOARD_COMPUTERS = {
     kind: 'does',
     phase: NOT_ENDING,
     surfaces: FACT_SET_SURFACES,
+  },  boardJudgements: {
+    // JUDGEMENTS READ OFF THE BOARD (Danya gold 2026-12-06): a development lag
+    // that costs, no time to finish developing, a wing still at home, a side
+    // turning passive, a healthy structure, a safe king, a decisive threat,
+    // pressure on a wing. chess.js and the engine's reads; worded by the renderer.
+    read: ({ words: w, student, history, after, passAfter }, fact) => safe(() => {
+      const out: CoachFact[] = [];
+      const fenAfter = boardAfter(w.fenBefore, w.san);
+      if (!fenAfter) return out;
+      const board = new Chess(fenAfter);
+      const typeAt = (s: string): string => board.get(s as Square)?.type ?? 'p';
+      const subject = w.moverIsStudent === true && !w.namesPlayedMove ? 'Your move' : w.san.replace(/[!?+#]+$/, '');
+      const key = `${w.fenBefore}|${w.san}`;
+      const j = boardJudgements(w.fenBefore, w.san, history, after, passAfter);
+      const moveFact = (kind: CoachFactKind, idea: IdeaKind, weight: number, text: string, squares: readonly string[], tag: string): void => {
+        const f = moveIdeaFact(fact, w, { kind, idea, weight, text, squares: [...squares], extraClaims: [`judge:${tag}`] });
+        if (f) out.push(f);
+      };
+      const boardFact = (kind: CoachFactKind, idea: IdeaKind, weight: number, text: string, squares: readonly string[], claim: string, seatStudent: boolean): void => {
+        out.push(placedAs(fact({ key: `${kind}~${idea}~${weight}~0~${squares.join(',')}~${claim}`, claims: [claim], text, proof: squaresProof(text, [...squares]) ?? NO_PROOF.description, squares: [...squares], stakes: null,
+          seat: seatStudent ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: fenAfter }), kind, null));
+      };
+      if (j.lag) {
+        const mine = j.lag.side === student;
+        boardFact('king', 'king-safety', 58, renderDevelopmentLag({ mine, kind: j.lag.kind, king: j.lag.king, home: j.lag.home, homeTypes: j.lag.home.map(typeAt), heavy: j.lag.heavy, edgePawns: j.lag.edgePawns }, key),
+          [j.lag.king, ...j.lag.home, ...(j.lag.heavy ? [j.lag.heavy.square] : [])], `development-lag:${j.lag.side}:${j.lag.kind}`, mine);
+      }
+      if (j.wingHome) {
+        const mine = j.wingHome.side === student;
+        boardFact('judgement', 'develop', 50, renderWingAtHome({ mine, wing: j.wingHome.wing, home: j.wingHome.home, homeTypes: j.wingHome.home.map(typeAt), edgePawns: j.wingHome.edgePawns }), j.wingHome.home, `wing-home:${j.wingHome.side}:${j.wingHome.wing}`, mine);
+      }
+      if (j.passive) {
+        const mine = j.passive.side === student;
+        boardFact('judgement', 'pressure', 50, renderPassiveTurn({ mine, retreats: j.passive.retreats, back: j.passive.back, backTypes: j.passive.back.map(typeAt) }), j.passive.back, `passive:${j.passive.side}`, mine);
+      }
+      if (j.sound) moveFact('does', 'weakness', 48, renderSoundStructure({ mine: j.sound.side === student, pawn: j.sound.pawn, captured: j.sound.captured }, subject), [j.sound.pawn, j.sound.captured], `sound:${j.sound.captured}`);
+      if (j.safe) {
+        const mine = j.safe.side === student;
+        const door = j.safe.door;
+        boardFact('king', 'king-safety', 50, renderKingSafe({ mine, king: j.safe.king, door, doorPiece: typeAt(door), near: j.safe.near }), [j.safe.king, door], `king-safe:${j.safe.king}`, mine);
+      }
+      if (j.threat) moveFact('point', 'threat', 84, renderDecisiveThreat({ mine: j.threat.side === student, threat: j.threat.san, target: j.threat.target, captured: j.threat.captured, mateIn: j.threat.mateIn, edgePawns: j.threat.edgePawns }, subject), [j.threat.target], `threat:${j.threat.san}`);
+      if (j.pressure) {
+        const mine = j.pressure.side === student;
+        boardFact('judgement', 'pressure', 50, renderWingPressure({ mine, wing: j.pressure.wing, attackers: j.pressure.attackers, attackerTypes: j.pressure.attackers.map(typeAt), targets: j.pressure.targets }), [...j.pressure.attackers, ...j.pressure.targets], `wing-pressure:${j.pressure.side}:${j.pressure.wing}`, mine);
+      }
+      return out;
+    }),
+    computer: 'boardJudgements',
+    kind: 'does',
+    phase: NOT_ENDING,
+    surfaces: FACT_SET_SURFACES,
   },
+
   purposeIdeas: {
     // WHAT A MOVE IS FOR (transcript gold, move-purpose and threat-made,
     // 2026-12-06): the jobs read off the board and the line after it.
@@ -8622,7 +8683,7 @@ export const BOARD_COMPUTERS = {
   // and ordering where the plan names the next move.
   planIdeas: {
     read: (ctx, fact) => safe(() => {
-      const ps = planIdeas({ fen: ctx.fen, prior: ctx.prior, lines: ctx.lines });
+      const ps = planIdeas({ fen: ctx.fen, prior: ctx.prior, lines: ctx.lines, priorLines: ctx.priorLines ?? [] });
       if (ps.length === 0) return null;
       return ps.map((p) => {
         const squares = planIdeaSquares(p);
