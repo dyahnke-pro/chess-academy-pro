@@ -75,7 +75,7 @@ JUDGE_MODEL = os.environ.get('DANYA_JUDGE_MODEL')  # None = the tagger's model; 
 
 
 def head(moves, i):
-    side = SIDE['v']
+    side = common.side_at(moves[i].get('t'), SIDE.get('spans'), SIDE['v'])
     who = (f"The streamer plays {side.capitalize()}: in his words 'we/I/our/my' is {side.capitalize()} and 'he/she/his/her/my opponent' is the other side, also in his post-game review. "
            if side in ('white', 'black') else '')
     stm = 'White' if moves[i]['fen'].split()[1] == 'w' else 'Black'
@@ -172,6 +172,7 @@ def main():
         tdoc = json.load(open(tp))
         tags = tdoc['moments']
         SIDE['v'] = tdoc.get('streamer') or 'unknown'
+        SIDE['spans'] = common.game_spans(bank_doc)
         by, orphan = gold_index(gold, moves)
         orphans += len(orphan)
         with ThreadPoolExecutor(a.workers) as ex:

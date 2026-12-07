@@ -86,7 +86,9 @@ def add_recovered(bank, boards):
             moves.append({'ply': r['ply'], 't': t, 'fen': r['fen'], 'line': list(sans), 'said': '',
                           'boardSource': 'recovered', 'gameId': g.get('gameId')})
         if times:
-            spans.append([g.get('hintStartT') if g.get('hintStartT') is not None else min(times), max(times)])
+            acct = (g.get('account') or '').lower()
+            side = 'white' if (g.get('white') or '').lower() == acct else 'black' if (g.get('black') or '').lower() == acct else 'unknown'
+            spans.append([g.get('hintStartT') if g.get('hintStartT') is not None else min(times), max(times), side])
     moves.sort(key=lambda m: m['t'])
     if spans:
         bank['spans'] = sorted(spans)

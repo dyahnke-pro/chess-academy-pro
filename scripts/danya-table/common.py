@@ -36,7 +36,7 @@ def api_key():
 def chat(system, user, max_tokens=4000, retries=5, model=None):
     body = json.dumps({
         'model': model or MODEL,
-        'temperature': 0,
+        'temperature': float(os.environ.get('DANYA_TEMPERATURE', 0)),
         'max_tokens': max_tokens,
         'response_format': {'type': 'json_object'},
         'messages': [{'role': 'system', 'content': system}, {'role': 'user', 'content': user}],
@@ -205,10 +205,22 @@ def register_of(t, end_t):
         return 'live'
     if not isinstance(end_t, list):
         return 'live' if t <= end_t else 'review'
-    for k, (s0, s1) in enumerate(end_t):
+    for k, s in enumerate(end_t):
+        s0, s1 = s[0], s[1]
         if t <= s1:
             return 'live' if (k == 0 or t >= s0 - 30) else 'review'
     return 'review' if end_t else 'live'
+
+
+def side_at(t, spans, default):
+    """The streamer's colour at time t: the game being played or just reviewed (the last
+    span that started by then). A video can hold games with both colours (the Scandinavian
+    video: White in game 1, Black in game 2); one side per video flipped every 'we'."""
+    side = None
+    for s in spans or []:
+        if len(s) > 2 and s[2] in ('white', 'black') and (t is None or s[0] - 60 <= t):
+            side = s[2]
+    return side or default
 
 
 def line_by_side(fen, line):

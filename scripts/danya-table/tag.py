@@ -20,7 +20,7 @@ WINDOW = int(os.environ.get('DANYA_TABLE_WINDOW', '6'))
 WINDOW_WORDS = 240
 VERIFY_MODEL = os.environ.get('DANYA_VERIFY_MODEL', 'deepseek-reasoner')
 SEG_WORDS = 100
-PROMPT_REV = 'v10'
+PROMPT_REV = 'v11'
 
 SYSTEM = """You tag a chess teacher's spoken commentary from a speedrun video, one moment (one move on screen) at a time.
 For each TARGET moment, list EVERY distinct idea he expresses in his words AT THAT MOMENT. Context moments are only for understanding; never tag them.
@@ -209,7 +209,8 @@ def tag_video(path, out_dir, progress, lock):
     v = json.load(open(path))
     moves = [m for m in v.get('moves') or [] if m.get('fen')]
     moments, stats = [], {'claimsDropped': 0, 'quoteDropped': 0, 'malformed': 0, 'windowsFailed': 0}
-    side = streamer_side(moves, v.get('title', ''))
+    side0 = streamer_side(moves, v.get('title', ''))
+    spans = common.game_spans(v)
     # units: a long moment (post-game talk, a long think) is split into word chunks, each tagged
     # on the same board, so no part of what he says is skimmed.
     units = []
@@ -230,6 +231,7 @@ def tag_video(path, out_dir, progress, lock):
     windows.append((lo, len(units)))
     tagged_u = {}
     for lo, hi in windows:
+        side = common.side_at(units[lo].get('t'), spans, side0)
         last = None
         for _attempt in range(3):  # a malformed reply is retried before it costs the video
             try:
@@ -259,7 +261,8 @@ def tag_video(path, out_dir, progress, lock):
     tagged = {}
     for k, ideas in tagged_u.items():
         tagged.setdefault(units[k]['mi'], []).extend(ideas)
-    end_t = common.game_spans(v)
+    end_t = spans
+    side = side0
     for i, m in enumerate(moves):
         ideas, d, q, b = clean(tagged.get(i, []), m, moves[i - 1] if i else None)
         stats['claimsDropped'] += d
