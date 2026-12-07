@@ -5,7 +5,7 @@
 // on the square). Each trade brings the won ending closer and takes away the
 // other side's counterplay. Pure (chess.js and the legal exchange read). Data
 // only; `teachingSentence` words it.
-import { Chess, type Color, type Square } from 'chess.js';
+import { Chess, type Color } from 'chess.js';
 import { legalSeeGainFor } from './positionReadingService';
 import { sideMaterial, MATERIAL_VALUE } from './pieceValues';
 
