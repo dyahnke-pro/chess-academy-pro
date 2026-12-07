@@ -15,7 +15,8 @@
       "register": "live",
       "tOld": 24,
       "tSource": "ledger",
-      "screenCheck": "match"
+      "screenCheck": "match",
+      "surface": "theory"
     },
     {
       "t": 34.0,
@@ -30,7 +31,8 @@
       "register": "live",
       "tOld": 34.5,
       "tSource": "ledger",
-      "screenCheck": "match"
+      "screenCheck": "match",
+      "surface": "theory"
     },
     {
       "t": 42.5,
@@ -47,7 +49,8 @@
       "register": "live",
       "tOld": 40.5,
       "tSource": "ledger",
-      "screenCheck": "match"
+      "screenCheck": "match",
+      "surface": "theory"
     },
     {
       "t": 42.5,
@@ -62,7 +65,8 @@
       "register": "live",
       "tOld": 40.5,
       "tSource": "ledger",
-      "screenCheck": "match"
+      "screenCheck": "match",
+      "surface": "theory"
     },
     {
       "t": 52.3,
@@ -79,7 +83,8 @@
       "register": "live",
       "tOld": 52,
       "tSource": "ledger",
-      "screenCheck": "match"
+      "screenCheck": "match",
+      "surface": "theory"
     },
     {
       "t": 52.3,
@@ -1463,7 +1468,8 @@
       "source": "sweep",
       "register": "live",
       "tOld": 34.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "surface": "theory"
     },
     {
       "t": 34.0,
@@ -1478,7 +1484,8 @@
       "source": "sweep",
       "register": "live",
       "tOld": 38,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "surface": "theory"
     },
     {
       "t": 123.7,
@@ -3570,7 +3577,7 @@
     {
       "t": 1833.6,
       "tEstimated": true,
-      "fen": null,
+      "fen": "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/5P2/PPP3PP/RNBQKBNR b KQkq - 0 3",
       "noteId": null,
       "san": "e6",
       "idea": "...e6 leads to a French-like structure not everyone enjoys",
@@ -3593,15 +3600,21 @@
       ],
       "pathFrom": "start",
       "boardMissing": "post-game analysis board, not tracked",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
+      "screenFen": "rnbqkbnr/pp3ppp/2p1p3/3p4/3PP3/2N2P2/PPP3PP/R1BQKBNR b KQkq - 1 4",
       "tOld": 2064.2,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenBase": "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/5P2/PPP3PP/RNBQKBNR b KQkq - 0 3",
+      "screenLine": [
+        "e6",
+        "Nc3"
+      ],
+      "fenSource": "screen-base"
     },
     {
       "t": 1833.6,
       "tEstimated": true,
-      "fen": null,
+      "fen": "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/5P2/PPP3PP/RNBQKBNR b KQkq - 0 3",
       "noteId": null,
       "san": "e6",
       "idea": "After ...e6 the main line is Nc3 ...Bb4",
@@ -3624,15 +3637,21 @@
       ],
       "pathFrom": "start",
       "boardMissing": "post-game analysis board, not tracked",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
+      "screenFen": "rnbqkbnr/pp3ppp/2p1p3/3p4/3PP3/2N2P2/PPP3PP/R1BQKBNR b KQkq - 1 4",
       "tOld": 2067.3,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenBase": "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/5P2/PPP3PP/RNBQKBNR b KQkq - 0 3",
+      "screenLine": [
+        "e6",
+        "Nc3"
+      ],
+      "fenSource": "screen-base"
     },
     {
       "t": 1833.6,
       "tEstimated": true,
-      "fen": null,
+      "fen": "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/5P2/PPP3PP/RNBQKBNR b KQkq - 0 3",
       "noteId": null,
       "san": "e6",
       "idea": "Fashionable Bd3 gambits a pawn: Black grabs e4 and d4",
@@ -3656,15 +3675,21 @@
       ],
       "pathFrom": "start",
       "boardMissing": "post-game analysis board, not tracked",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
+      "screenFen": "rnbqkbnr/pp3ppp/2p1p3/3p4/3PP3/2N2P2/PPP3PP/R1BQKBNR b KQkq - 1 4",
       "tOld": 2070.8,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenBase": "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/5P2/PPP3PP/RNBQKBNR b KQkq - 0 3",
+      "screenLine": [
+        "e6",
+        "Nc3"
+      ],
+      "fenSource": "screen-base"
     },
     {
       "t": 1842.9,
       "tEstimated": true,
-      "fen": null,
+      "fen": "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/5P2/PPP3PP/RNBQKBNR b KQkq - 0 3",
       "noteId": null,
       "san": "e6",
       "idea": "For the pawn White gets big development and the f-file after short castling",
@@ -3688,10 +3713,18 @@
       ],
       "pathFrom": "start",
       "boardMissing": "post-game analysis board, not tracked",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
+      "screenFen": "rnbqk1nr/pp3ppp/2p1p3/3p4/1b1PP3/2NB1P2/PPP3PP/R1BQK1NR b KQkq - 3 5",
       "tOld": 2082.7,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenBase": "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/5P2/PPP3PP/RNBQKBNR b KQkq - 0 3",
+      "screenLine": [
+        "e6",
+        "Bd3",
+        "Bb4+",
+        "Nc3"
+      ],
+      "fenSource": "screen-base"
     },
     {
       "t": 1851.7,
@@ -3800,7 +3833,7 @@
     {
       "t": 1932.8,
       "tEstimated": true,
-      "fen": null,
+      "fen": "rn1qkbnr/pp3ppp/2p5/4p3/3PP1b1/5N2/PPP3PP/RNBQKB1R w KQkq - 2 6",
       "noteId": null,
       "san": "c3",
       "idea": "Black would answer c3 with ...Nd7 anyway",
@@ -3829,15 +3862,23 @@
       ],
       "pathFrom": "start",
       "boardMissing": "post-game analysis board, not tracked",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
+      "screenFen": "rn1qkbnr/pp3ppp/2p5/8/3pP3/2P2Q2/PP4PP/RNB1KB1R w KQkq - 0 8",
       "tOld": 2179.6,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenBase": "rn1qkbnr/pp3ppp/2p5/4p3/3PP1b1/5N2/PPP3PP/RNBQKB1R w KQkq - 2 6",
+      "screenLine": [
+        "c3",
+        "Bxf3",
+        "Qxf3",
+        "exd4"
+      ],
+      "fenSource": "screen-base"
     },
     {
       "t": 1942.6,
       "tEstimated": true,
-      "fen": null,
+      "fen": "rn1qkbnr/pp3ppp/2p5/4p3/3PP1b1/5N2/PPP3PP/RNBQKB1R w KQkq - 2 6",
       "noteId": null,
       "san": "c3",
       "idea": "After c3 Nd7 White can develop Be2, Nbd2, castle and Nc4",
@@ -3866,10 +3907,17 @@
       ],
       "pathFrom": "start",
       "boardMissing": "post-game analysis board, not tracked",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
+      "screenFen": "r2qkbnr/pp1n1ppp/2p5/4p3/3PP1b1/2P2N2/PP2B1PP/RNBQK2R b KQkq - 2 7",
       "tOld": 2187.3,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenBase": "rn1qkbnr/pp3ppp/2p5/4p3/3PP1b1/5N2/PPP3PP/RNBQKB1R w KQkq - 2 6",
+      "screenLine": [
+        "c3",
+        "Nd7",
+        "Be2"
+      ],
+      "fenSource": "screen-base"
     },
     {
       "t": 1958.2,
@@ -3904,7 +3952,18 @@
       "tOld": 2206.9,
       "tSource": "ledger",
       "fenSource": "bank-full-san",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenFen": "r2q1rk1/pp1n1ppp/2pb1n2/4p3/2NPP1b1/2P2N2/PP2B1PP/R1BQ1RK1 w - - 7 12",
+      "screenBase": "r2qkb1r/pp1n1ppp/2p2n2/4p3/2BPP1b1/2P2N2/PP4PP/RNBQ1RK1 b kq - 0 8",
+      "screenLine": [
+        "Bd6",
+        "Be2",
+        "O-O",
+        "Na3",
+        "Kh8",
+        "Nc4",
+        "Kg8"
+      ]
     },
     {
       "t": 1978.0,
@@ -3995,7 +4054,7 @@
     {
       "t": 2089.0,
       "tEstimated": true,
-      "fen": null,
+      "fen": "r2qkb1r/pp1n1ppp/2p2n2/4p2b/2BPP3/2P2N2/PP4PP/RNBQ1RK1 w kq - 1 9",
       "noteId": null,
       "san": "Bg5",
       "idea": "After Bg5, ...Be7 is also fine for Black",
@@ -4030,15 +4089,21 @@
       ],
       "pathFrom": "start",
       "boardMissing": "post-game analysis board, not tracked",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
+      "screenFen": "r3kb1r/pp1n1ppp/1qp2n2/4p1Bb/2BPP3/2P2N2/PP4PP/RN1Q1RK1 w kq - 3 10",
       "tOld": 2350.8,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenBase": "r2qkb1r/pp1n1ppp/2p2n2/4p2b/2BPP3/2P2N2/PP4PP/RNBQ1RK1 w kq - 1 9",
+      "screenLine": [
+        "Bg5",
+        "Qb6"
+      ],
+      "fenSource": "screen-base"
     },
     {
       "t": 2098.3,
       "tEstimated": true,
-      "fen": null,
+      "fen": "r2qkb1r/pp1n1ppp/2p2n2/4p2b/2BPP3/2P2N2/PP4PP/RNBQ1RK1 w kq - 1 9",
       "noteId": null,
       "san": "Bh5",
       "idea": "White usually can't take on e5 because of ...Bxf3 and ...Qc7",
@@ -4071,10 +4136,16 @@
       ],
       "pathFrom": "start",
       "boardMissing": "post-game analysis board, not tracked",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
+      "screenFen": "r2qk2r/pp1nbppp/2p2n2/4p1Bb/2BPP3/2P2N2/PP4PP/RN1Q1RK1 w kq - 3 10",
       "tOld": 2353.8,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenBase": "r2qkb1r/pp1n1ppp/2p2n2/4p2b/2BPP3/2P2N2/PP4PP/RNBQ1RK1 w kq - 1 9",
+      "screenLine": [
+        "Bg5",
+        "Be7"
+      ],
+      "fenSource": "screen-base"
     },
     {
       "t": 2110.7,
@@ -4116,7 +4187,13 @@
       "tOld": 2372.7,
       "tSource": "ledger",
       "fenSource": "bank-full-san",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenFen": "r2qk2r/pp1nbppp/2p2n2/4p1Bb/2BPP3/2P2N2/PP4PP/RN1Q1RK1 w kq - 3 10",
+      "screenBase": "r2qkb1r/pp1n1ppp/2p2n2/4p2b/2BPP3/2P2N2/PP4PP/RNBQ1RK1 w kq - 1 9",
+      "screenLine": [
+        "Bg5",
+        "Be7"
+      ]
     },
     {
       "t": 2146.1,
@@ -4343,7 +4420,7 @@
     {
       "t": 2227.0,
       "tEstimated": true,
-      "fen": null,
+      "fen": "r2qkb1r/pp1n1ppp/2p2n2/4p3/2BPP3/2P2b2/PP4PP/RNB1QRK1 w kq - 0 10",
       "noteId": null,
       "san": "gxf3",
       "idea": "After gxf3 ...Bd6 f4, whichever pawn Black takes, the other guards e5",
@@ -4381,15 +4458,22 @@
       ],
       "pathFrom": "start",
       "boardMissing": "post-game analysis board, not tracked",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
+      "screenFen": "r2qk2r/pp1nbppp/2p2n2/4p3/2BPPP2/2P5/PP5P/RNB1QRK1 b kq - 0 11",
       "tOld": 2503.1,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenBase": "r2qkb1r/pp1n1ppp/2p2n2/4p3/2BPP3/2P2b2/PP4PP/RNB1QRK1 w kq - 0 10",
+      "screenLine": [
+        "gxf3",
+        "Be7",
+        "f4"
+      ],
+      "fenSource": "screen-base"
     },
     {
       "t": 2248.1,
       "tEstimated": true,
-      "fen": null,
+      "fen": "r2qkb1r/pp1n1ppp/2p2n2/4p3/2BPP3/2P2b2/PP4PP/RNB1QRK1 w kq - 0 10",
       "noteId": null,
       "san": "Bxf3",
       "idea": "Recapturing with the bishop on f4 avoids giving Black d5",
@@ -4424,15 +4508,21 @@
       ],
       "pathFrom": "start",
       "boardMissing": "post-game analysis board, not tracked",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
+      "screenFen": "r2qk2r/pp1nbppp/2p2n2/4p3/2BPP3/2P2P2/PP5P/RNB1QRK1 w kq - 1 11",
       "tOld": 2521.5,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenBase": "r2qkb1r/pp1n1ppp/2p2n2/4p3/2BPP3/2P2b2/PP4PP/RNB1QRK1 w kq - 0 10",
+      "screenLine": [
+        "gxf3",
+        "Be7"
+      ],
+      "fenSource": "screen-base"
     },
     {
       "t": 2268.2,
       "tEstimated": true,
-      "fen": null,
+      "fen": "r2qkb1r/pp1n1ppp/2p2n2/4p3/2BPP3/2P2b2/PP4PP/RNB1QRK1 w kq - 0 10",
       "noteId": null,
       "san": "gxf3",
       "idea": "He skipped gxf3 because of ...Nh5, stopping the f4 break",
@@ -4469,15 +4559,24 @@
       ],
       "pathFrom": "start",
       "boardMissing": "post-game analysis board, not tracked",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
+      "screenFen": "r2qk2r/pp1nbppp/2p2n2/8/2BPPB2/2P5/PP5P/RN2QRK1 b kq - 0 12",
       "tOld": 2543.1,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenBase": "r2qkb1r/pp1n1ppp/2p2n2/4p3/2BPP3/2P2b2/PP4PP/RNB1QRK1 w kq - 0 10",
+      "screenLine": [
+        "gxf3",
+        "Be7",
+        "f4",
+        "exf4",
+        "Bxf4"
+      ],
+      "fenSource": "screen-base"
     },
     {
       "t": 2294.6,
       "tEstimated": true,
-      "fen": null,
+      "fen": "r2qkb1r/pp1n1ppp/2p2n2/4p3/2BPP3/2P2b2/PP4PP/RNB1QRK1 w kq - 0 10",
       "noteId": null,
       "san": "gxf3",
       "idea": "gxf3 ...Nb6 and ...exd4 may refute it; Black gets d5",
@@ -4514,15 +4613,22 @@
       ],
       "pathFrom": "start",
       "boardMissing": "post-game analysis board, not tracked",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
+      "screenFen": "r2qkb1r/pp1n1ppp/2p5/4p2n/2BPPP2/2P5/PP5P/RNB1QRK1 b kq - 0 11",
       "tOld": 2563.1,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenBase": "r2qkb1r/pp1n1ppp/2p2n2/4p3/2BPP3/2P2b2/PP4PP/RNB1QRK1 w kq - 0 10",
+      "screenLine": [
+        "gxf3",
+        "Nh5",
+        "f4"
+      ],
+      "fenSource": "screen-base"
     },
     {
       "t": 2346.4,
       "tEstimated": true,
-      "fen": null,
+      "fen": "r2qkb1r/pp1n1ppp/2p2n2/4p3/2BPP3/2P2R2/PP4PP/RNB1Q1K1 b kq - 0 10",
       "noteId": null,
       "san": "exd4",
       "idea": "Grabbing h2 is bad: e5 comes and the bishop is trapped",
@@ -4565,10 +4671,18 @@
       ],
       "pathFrom": "start",
       "boardMissing": "post-game analysis board, not tracked",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
+      "screenFen": "r2qkb1r/pp3ppp/1np2n2/4P3/3p4/1BP2R2/PP4PP/RNB1Q1K1 b kq - 0 12",
       "tOld": 2631.9,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenBase": "r2qkb1r/pp1n1ppp/2p2n2/4p3/2BPP3/2P2R2/PP4PP/RNB1Q1K1 b kq - 0 10",
+      "screenLine": [
+        "Nb6",
+        "Bb3",
+        "exd4",
+        "e5"
+      ],
+      "fenSource": "screen-base"
     },
     {
       "t": 2406.5,
@@ -4725,7 +4839,14 @@
       "tOld": 2721.5,
       "tSource": "ledger",
       "fenSource": "bank-full-san",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenFen": "2kr1r2/ppqnbppp/2p2n2/6B1/P1NpP3/2PB1R2/1P4PP/R3Q1K1 w - - 0 16",
+      "screenBase": "2kr1r2/ppqn1ppp/2pb1n2/4p1B1/2NPP3/2PB1R2/PP4PP/R3Q1K1 b - - 6 14",
+      "screenLine": [
+        "Be7",
+        "a4",
+        "exd4"
+      ]
     },
     {
       "t": 2464.9,
@@ -4978,7 +5099,7 @@
     {
       "t": 2542.9,
       "tEstimated": true,
-      "fen": null,
+      "fen": "2k2rn1/ppqnr2p/2p2pp1/4b3/2N1P3/2PBBR1Q/PP4PP/5RK1 w - - 0 20",
       "noteId": null,
       "san": "Re7",
       "idea": "Two bishops against two knights is very annoying to face",
@@ -4997,10 +5118,20 @@
       ],
       "pathFrom": "screen board (ply 34)",
       "boardMissing": "post-game analysis board, not tracked",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
+      "screenFen": "2k1rrn1/Bq1n4/2p2pp1/4b2p/4P3/2PB1R1Q/PP4PP/5RK1 w - - 0 23",
       "tOld": 2819.2,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenBase": "2k2rn1/ppqnr2p/2p2pp1/4b3/2N1P3/2PBBR1Q/PP4PP/5RK1 w - - 0 20",
+      "screenLine": [
+        "Bxa7",
+        "Ree8",
+        "Na5",
+        "h5",
+        "Nxb7",
+        "Qxb7"
+      ],
+      "fenSource": "screen-base"
     },
     {
       "t": 2553.5,
@@ -5311,12 +5442,19 @@
       "tOld": 2968.5,
       "tSource": "ledger",
       "fenSource": "bank-full-san",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenFen": "2kq1r2/pp1nn2Q/2p2pp1/4b3/2N1P3/2PB3R/PP4P1/5R1K b - - 2 24",
+      "screenBase": "2k2r2/ppqnn2p/2p2pp1/4b3/2N1P3/2PB1R1Q/PP4P1/5R1K w - - 0 23",
+      "screenLine": [
+        "Qxh7",
+        "Qd8",
+        "Rh3"
+      ]
     },
     {
       "t": 2687.0,
       "tEstimated": true,
-      "fen": null,
+      "fen": "2k2r2/ppqnn2p/2p2pp1/4b3/2N1P3/2PB1R1Q/PP4P1/5R1K w - - 0 23",
       "noteId": null,
       "san": "Nxe7",
       "idea": "If the h-file opens, the queen can go g7 hitting a pawn",
@@ -5343,10 +5481,22 @@
       ],
       "pathFrom": "screen board (ply 34)",
       "boardMissing": "post-game analysis board, not tracked",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
+      "screenFen": "2kq1r2/p3n2Q/2p2p2/1p2n1p1/4P3/2P4R/PP2B1P1/5R1K w - - 0 27",
       "tOld": 2979.6,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenBase": "2k2r2/ppqnn2p/2p2pp1/4b3/2N1P3/2PB1R1Q/PP4P1/5R1K w - - 0 23",
+      "screenLine": [
+        "Be2",
+        "Qd8",
+        "Qxh7",
+        "g5",
+        "Rh3",
+        "b5",
+        "Nxe5",
+        "Nxe5"
+      ],
+      "fenSource": "screen-base"
     },
     {
       "t": 2696.5,
@@ -6044,7 +6194,7 @@
     {
       "t": 3041.5,
       "tEstimated": true,
-      "fen": null,
+      "fen": "4k3/1p1nnNrp/1qp1Q1p1/p3P3/1PB5/2P2R2/P5P1/7K w - - 0 32",
       "noteId": null,
       "san": "a5",
       "idea": "If ...axb4, Nd6+ and Nxb7 is a fork",
@@ -6089,15 +6239,23 @@
       ],
       "pathFrom": "screen board (ply 34)",
       "boardMissing": "post-game analysis board, not tracked",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
+      "screenFen": "4k3/1p1nn1rp/2p1Q1p1/q3P3/2B5/2P2R2/P5P1/7K w - - 0 34",
       "tOld": 3332.3,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenBase": "4k3/1p1nnNrp/1qp1Q1p1/p3P3/1PB5/2P2R2/P5P1/7K w - - 0 32",
+      "screenLine": [
+        "Nd8",
+        "Qxd8",
+        "bxa5",
+        "Qxa5"
+      ],
+      "fenSource": "screen-base"
     },
     {
       "t": 3041.5,
       "tEstimated": true,
-      "fen": null,
+      "fen": "4k3/1p1nnNrp/1qp1Q1p1/p3P3/1PB5/2P2R2/P5P1/7K w - - 0 32",
       "noteId": null,
       "san": "Qb2",
       "idea": "Black's last chance: ...Qc2 to stop Rd1",
@@ -6146,10 +6304,18 @@
       ],
       "pathFrom": "screen board (ply 34)",
       "boardMissing": "post-game analysis board, not tracked",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
+      "screenFen": "4k3/1p1nn1rp/2p1Q1p1/q3P3/2B5/2P2R2/P5P1/7K w - - 0 34",
       "tOld": 3341.2,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenBase": "4k3/1p1nnNrp/1qp1Q1p1/p3P3/1PB5/2P2R2/P5P1/7K w - - 0 32",
+      "screenLine": [
+        "Nd8",
+        "Qxd8",
+        "bxa5",
+        "Qxa5"
+      ],
+      "fenSource": "screen-base"
     },
     {
       "t": 3078.8,
@@ -6209,7 +6375,7 @@
     {
       "t": 3087.5,
       "tEstimated": true,
-      "fen": null,
+      "fen": "4k3/1p1nnNrp/2p1Q1p1/P3P3/2B5/2P5/P5P1/1q3R1K b - - 2 33",
       "noteId": null,
       "san": "Qb1+",
       "idea": "After ...Qxf1+ Bxf1, ...Rf5 hits back; not trivial",
@@ -6256,10 +6422,17 @@
       ],
       "pathFrom": "screen board (ply 34)",
       "boardMissing": "post-game analysis board, not tracked",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
+      "screenFen": "4k3/1p1nnr1p/2p1Q1p1/P3P3/8/2P5/B5P1/5R1K w - - 0 35",
       "tOld": 3377.7,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenBase": "4k3/1p1nnNrp/2p1Q1p1/P3P3/2B5/2P5/P5P1/1q3R1K b - - 2 33",
+      "screenLine": [
+        "Qxa2",
+        "Bxa2",
+        "Rxf7"
+      ],
+      "fenSource": "screen-base"
     },
     {
       "t": 3146.1,
@@ -6404,7 +6577,7 @@
     {
       "t": 3204.5,
       "tEstimated": true,
-      "fen": null,
+      "fen": "r2qkb1r/pp1n1ppp/2p2n2/4p2b/2BPP3/2P2N2/PP4PP/RNB1QRK1 b kq - 2 9",
       "noteId": null,
       "san": "Qe1",
       "idea": "After ...Bg6, a trade gives Black play against h2; White worse",
@@ -6438,15 +6611,22 @@
       ],
       "pathFrom": "start",
       "boardMissing": "post-game analysis board, not tracked",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
+      "screenFen": "r2qk2r/pp1n1ppp/2pb1nb1/4p3/2BPP2N/2P5/PP4PP/RNB1QRK1 w kq - 5 11",
       "tOld": 3502.7,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenBase": "r2qkb1r/pp1n1ppp/2p2n2/4p2b/2BPP3/2P2N2/PP4PP/RNB1QRK1 b kq - 2 9",
+      "screenLine": [
+        "Bd6",
+        "Nh4",
+        "Bg6"
+      ],
+      "fenSource": "screen-base"
     },
     {
       "t": 3229.7,
       "tEstimated": true,
-      "fen": null,
+      "fen": "r2qk2r/pp1n1ppp/2pb1n2/4p1B1/2BPP3/2P2R2/PP4PP/RN2Q1K1 b kq - 2 11",
       "noteId": null,
       "san": "Qe1",
       "idea": "In that line ...exd4 cxd4 ...Qb6 hits White's pawns",
@@ -6480,15 +6660,21 @@
       ],
       "pathFrom": "start",
       "boardMissing": "post-game analysis board, not tracked",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
+      "screenFen": "r2q1rk1/pp1n1ppp/2pb1n2/4pRB1/2BPP3/2P5/PP4PP/RN2Q1K1 b - - 4 12",
       "tOld": 3523.5,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenBase": "r2qk2r/pp1n1ppp/2pb1n2/4p1B1/2BPP3/2P2R2/PP4PP/RN2Q1K1 b kq - 2 11",
+      "screenLine": [
+        "O-O",
+        "Rf5"
+      ],
+      "fenSource": "screen-base"
     },
     {
       "t": 3244.6,
       "tEstimated": true,
-      "fen": null,
+      "fen": "r2qk2r/pp1n1ppp/2pb1n2/4p1B1/2BPP3/2P2R2/PP4PP/RN2Q1K1 b kq - 2 11",
       "noteId": null,
       "san": "Qe1",
       "idea": "Better Nd2 before Nf5; after castling take on g6 and Nf3",
@@ -6522,10 +6708,19 @@
       ],
       "pathFrom": "start",
       "boardMissing": "post-game analysis board, not tracked",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
+      "screenFen": "r4rk1/pp1n1ppp/1qpb1n2/5RB1/2BPP3/8/PP4PP/RN2Q1K1 w - - 1 14",
       "tOld": 3536.5,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenBase": "r2qk2r/pp1n1ppp/2pb1n2/4p1B1/2BPP3/2P2R2/PP4PP/RN2Q1K1 b kq - 2 11",
+      "screenLine": [
+        "O-O",
+        "Rf5",
+        "exd4",
+        "cxd4",
+        "Qb6"
+      ],
+      "fenSource": "screen-base"
     },
     {
       "t": 3272.3,
@@ -6638,7 +6833,7 @@
     {
       "t": 3306.4,
       "tEstimated": true,
-      "fen": null,
+      "fen": "r2qk2r/pp1n1ppp/2pb1n2/4p1B1/2BPP3/2P2R2/PP4PP/RN2Q1K1 b kq - 2 11",
       "noteId": null,
       "san": "Qc7",
       "idea": "Black feared Nd2, Qg3, Raf1 piling on the kingside",
@@ -6677,15 +6872,20 @@
       ],
       "pathFrom": "start",
       "boardMissing": "post-game analysis board, not tracked",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
+      "screenFen": "r2q1rk1/pp1n1ppp/2pb1n2/4p1B1/2BPP3/2P2R2/PP4PP/RN2Q1K1 w - - 3 12",
       "tOld": 3600.0,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenBase": "r2qk2r/pp1n1ppp/2pb1n2/4p1B1/2BPP3/2P2R2/PP4PP/RN2Q1K1 b kq - 2 11",
+      "screenLine": [
+        "O-O"
+      ],
+      "fenSource": "screen-base"
     },
     {
       "t": 3331.3,
       "tEstimated": true,
-      "fen": null,
+      "fen": "r2qk2r/pp1n1ppp/2pb1n2/4p1B1/2BPP3/2P2R2/PP4PP/RN2Q1K1 b kq - 2 11",
       "noteId": null,
       "san": "Qc7",
       "idea": "Black survives via ...exd4 cxd4 Qb6, since e5 Qd4 fails",
@@ -6724,10 +6924,18 @@
       ],
       "pathFrom": "start",
       "boardMissing": "post-game analysis board, not tracked",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
+      "screenFen": "r2q1rk1/pp1n1ppp/2pb1n2/6B1/2BPP3/5R2/PP1N2PP/R3Q1K1 b - - 0 13",
       "tOld": 3627.3,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenBase": "r2qk2r/pp1n1ppp/2pb1n2/4p1B1/2BPP3/2P2R2/PP4PP/RN2Q1K1 b kq - 2 11",
+      "screenLine": [
+        "O-O",
+        "Nd2",
+        "exd4",
+        "cxd4"
+      ],
+      "fenSource": "screen-base"
     },
     {
       "t": 3349.4,
@@ -7095,7 +7303,7 @@
     {
       "t": 3562.4,
       "tEstimated": true,
-      "fen": null,
+      "fen": "r2qk2r/pp1n1ppp/2pb1n2/4p1B1/2BPP3/2P2R2/PP4PP/RN2Q1K1 b kq - 2 11",
       "noteId": null,
       "san": "Bg5",
       "idea": "Better: Rd3-type line with ...Re8 pinning; still White better",
@@ -7133,10 +7341,19 @@
       ],
       "pathFrom": "start",
       "boardMissing": "post-game analysis board, not tracked",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
+      "screenFen": "r4rk1/pp1n1ppp/1qpb1n2/6B1/2BPP3/5R2/PP1N2PP/R3Q1K1 w - - 1 14",
       "tOld": 3876.5,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenBase": "r2qk2r/pp1n1ppp/2pb1n2/4p1B1/2BPP3/2P2R2/PP4PP/RN2Q1K1 b kq - 2 11",
+      "screenLine": [
+        "O-O",
+        "Nd2",
+        "exd4",
+        "cxd4",
+        "Qb6"
+      ],
+      "fenSource": "screen-base"
     },
     {
       "t": 3593.6,
@@ -7941,7 +8158,7 @@
     },
     {
       "t": 2652.2,
-      "fen": null,
+      "fen": "2k2r2/ppqnn2p/2p2pp1/4b3/2N1P3/2PB1R1Q/PP4P1/5R1K w - - 0 23",
       "noteId": null,
       "san": null,
       "idea": "Qxh7 ...Rh8 is strong; White must answer Rh3",
@@ -7970,7 +8187,14 @@
       "checkerFlag": "Engine: Qxh7 Rh8 Qxh8+ just wins the rook (+7)",
       "tOld": 2534.0,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenFen": "2kq1r2/pp1nn2Q/2p2pp1/4b3/2N1P3/2PB1R2/PP4P1/5R1K w - - 1 24",
+      "screenBase": "2k2r2/ppqnn2p/2p2pp1/4b3/2N1P3/2PB1R1Q/PP4P1/5R1K w - - 0 23",
+      "screenLine": [
+        "Qxh7",
+        "Qd8"
+      ],
+      "fenSource": "screen-base"
     },
     {
       "t": 2607.7,
@@ -8087,7 +8311,7 @@
     },
     {
       "t": 3087.5,
-      "fen": null,
+      "fen": "4k3/1p1nnNrp/2p1Q1p1/P3P3/2B5/2P5/P5P1/1q3R1K b - - 2 33",
       "noteId": null,
       "san": null,
       "idea": "Bc4 there allows ...Rf5 and ...Rxc5, bringing Black back",
@@ -8101,11 +8325,19 @@
       "boardMissing": "bank has no board for this point; he names no reconstructible move path",
       "tOld": 2917.3,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenFen": "4k3/1p1nnr1p/2p1Q1p1/P3P3/8/2P5/B5P1/5R1K w - - 0 35",
+      "screenBase": "4k3/1p1nnNrp/2p1Q1p1/P3P3/2B5/2P5/P5P1/1q3R1K b - - 2 33",
+      "screenLine": [
+        "Qxa2",
+        "Bxa2",
+        "Rxf7"
+      ],
+      "fenSource": "screen-base"
     },
     {
       "t": 3110.3,
-      "fen": null,
+      "fen": "4k3/1p1nnNrp/2p1Q1p1/P3P3/2B5/2P5/Pq4P1/3R3K b - - 4 34",
       "noteId": null,
       "san": null,
       "idea": "Engine top move there was Rf4",
@@ -8119,11 +8351,23 @@
       "boardMissing": "bank has no board for this point; he names no reconstructible move path",
       "tOld": 2947.3,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenFen": "4k3/1q1nn2p/2pRQ1p1/P3r3/8/2P5/P5P1/7K w - - 0 38",
+      "screenBase": "4k3/1p1nnNrp/2p1Q1p1/P3P3/2B5/2P5/Pq4P1/3R3K b - - 4 34",
+      "screenLine": [
+        "Rxf7",
+        "Rd6",
+        "Rf5",
+        "Ba6",
+        "Rxe5",
+        "Bxb7",
+        "Qxb7"
+      ],
+      "fenSource": "screen-base"
     },
     {
       "t": 3216.1,
-      "fen": null,
+      "fen": "r2qkb1r/pp1n1ppp/2p2n2/4p2b/2BPP3/2P2N2/PP4PP/RNB1QRK1 b kq - 2 9",
       "noteId": null,
       "san": null,
       "idea": "After Nh4 Bg6 Nf5, ...exd4 and ...Qb6 leave White in trouble",
@@ -8136,11 +8380,17 @@
       "tEstimated": true,
       "boardMissing": "he discusses an earlier game position after tracking moved on; rebuilt from the game moves",
       "derivedFen": "r2qkb1r/pp1n1ppp/2p2n2/4p2b/2BPP3/2P2N2/PP4PP/RNB1QRK1 b kq - 2 9",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
+      "screenFen": "r2qk2r/pp1n1ppp/2pb1n2/4p2b/2BPP2N/2P5/PP4PP/RNB1QRK1 b kq - 4 10",
       "checkerFlag": "Engine: after Nf5 Bxf5 Rxf5 about -0.5, mildly better for Black",
       "tOld": 3030.7,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenBase": "r2qkb1r/pp1n1ppp/2p2n2/4p2b/2BPP3/2P2N2/PP4PP/RNB1QRK1 b kq - 2 9",
+      "screenLine": [
+        "Bd6",
+        "Nh4"
+      ],
+      "fenSource": "screen-base"
     },
     {
       "t": 3482.4,
@@ -8319,7 +8569,8 @@
       "tSource": "ledger",
       "fenWas": "rn1qkbnr/pp3ppp/2p5/4p3/3PP1b1/5N2/PPP3PP/RNBQKB1R w KQkq - 2 6",
       "fenSource": "screen",
-      "screenCheck": "set from screen"
+      "screenCheck": "set from screen",
+      "surface": "theory"
     },
     {
       "t": 2055.7,
@@ -8360,7 +8611,13 @@
       "checkerFlag": "Engine: ...Qb6 against Bg5 is no problem; Kh1 or Nbd2 leaves White better (+0.6)",
       "tOld": 2074.6,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenFen": "r2qkb1r/p2n1ppp/2p2n2/1p2p2b/2BPP3/1QP2N2/PP4PP/RNB2RK1 w kq - 0 10",
+      "screenBase": "r2qkb1r/pp1n1ppp/2p2n2/4p2b/2BPP3/2P2N2/PP4PP/RNBQ1RK1 w kq - 1 9",
+      "screenLine": [
+        "Qb3",
+        "b5"
+      ]
     },
     {
       "t": 2203.1,

@@ -36,7 +36,8 @@
       "tSource": "ledger",
       "fenWas": "rnbqkb1r/pppppp1p/5np1/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
       "fenSource": "screen",
-      "screenCheck": "set from screen"
+      "screenCheck": "set from screen",
+      "surface": "theory"
     },
     {
       "t": 24.9,
@@ -53,7 +54,8 @@
       "tSource": "ledger",
       "fenWas": "rnbqkb1r/pppppp1p/5np1/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
       "fenSource": "screen",
-      "screenCheck": "set from screen"
+      "screenCheck": "set from screen",
+      "surface": "theory"
     },
     {
       "t": 35.9,
@@ -70,7 +72,8 @@
       "register": "live",
       "tOld": 36,
       "tSource": "ledger",
-      "screenCheck": "match"
+      "screenCheck": "match",
+      "surface": "theory"
     },
     {
       "t": 35.9,
@@ -85,7 +88,8 @@
       "register": "live",
       "tOld": 37,
       "tSource": "ledger",
-      "screenCheck": "match"
+      "screenCheck": "match",
+      "surface": "theory"
     },
     {
       "t": 35.9,
@@ -104,7 +108,8 @@
       "tSource": "ledger",
       "fenWas": "rnbq1rk1/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR w KQ - 1 5",
       "fenSource": "screen",
-      "screenCheck": "set from screen"
+      "screenCheck": "set from screen",
+      "surface": "theory"
     },
     {
       "t": 45.7,
@@ -121,7 +126,8 @@
       "tSource": "ledger",
       "fenWas": "rnbq1rk1/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR w KQ - 1 5",
       "fenSource": "screen",
-      "screenCheck": "set from screen"
+      "screenCheck": "set from screen",
+      "surface": "theory"
     },
     {
       "t": 56.2,
@@ -202,7 +208,8 @@
       "register": "live",
       "tOld": 93.5,
       "tSource": "ledger",
-      "screenCheck": "match"
+      "screenCheck": "match",
+      "surface": "theory"
     },
     {
       "t": 102.5,
@@ -219,7 +226,8 @@
       "register": "live",
       "tOld": 113,
       "tSource": "ledger",
-      "screenCheck": "match"
+      "screenCheck": "match",
+      "surface": "theory"
     },
     {
       "t": 102.5,
@@ -234,7 +242,8 @@
       "register": "live",
       "tOld": 113,
       "tSource": "ledger",
-      "screenCheck": "match"
+      "screenCheck": "match",
+      "surface": "theory"
     },
     {
       "t": 137.0,
@@ -251,7 +260,8 @@
       "register": "live",
       "tOld": 115.5,
       "tSource": "ledger",
-      "screenCheck": "match"
+      "screenCheck": "match",
+      "surface": "theory"
     },
     {
       "t": 112.6,
@@ -266,7 +276,8 @@
       "register": "live",
       "tOld": 115.5,
       "tSource": "ledger",
-      "screenCheck": "match"
+      "screenCheck": "match",
+      "surface": "theory"
     },
     {
       "t": 125.8,
@@ -281,7 +292,8 @@
       "register": "live",
       "tOld": 115.5,
       "tSource": "ledger",
-      "screenCheck": "match"
+      "screenCheck": "match",
+      "surface": "theory"
     },
     {
       "t": 146.0,
@@ -298,7 +310,8 @@
       "register": "live",
       "tOld": 153.5,
       "tSource": "ledger",
-      "screenCheck": "match"
+      "screenCheck": "match",
+      "surface": "theory"
     },
     {
       "t": 146.0,
@@ -317,7 +330,8 @@
       "tSource": "ledger",
       "fenWas": "rnbq1rk1/pp3pbp/2pp1np1/3Pp3/2P1P3/2N1BP2/PP4PP/R2QKBNR w KQ - 0 8",
       "fenSource": "screen",
-      "screenCheck": "set from screen"
+      "screenCheck": "set from screen",
+      "surface": "theory"
     },
     {
       "t": 160.7,
@@ -413,7 +427,16 @@
       "register": "review",
       "tOld": 1108,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenFen": "r1bq1rk1/1p1n1pbp/p2p1np1/3Pp3/4P3/2N1BP2/PP1Q2PP/2KR1BNR w - - 0 11",
+      "screenBase": "rnbq1rk1/pp3pbp/2pp1np1/3Pp3/2P1P3/2N1BP2/PP1Q2PP/R3KBNR b KQ - 1 8",
+      "screenLine": [
+        "Nbd7",
+        "O-O-O",
+        "cxd5",
+        "cxd5",
+        "a6"
+      ]
     },
     {
       "t": 160.7,
@@ -1762,7 +1785,8 @@
       "source": "sweep",
       "register": "review",
       "tOld": 1108,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "surface": "theory"
     },
     {
       "t": 1150.7,
@@ -1777,7 +1801,8 @@
       "source": "sweep",
       "register": "review",
       "tOld": 1108,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "surface": "theory"
     },
     {
       "t": 756.7,
@@ -1833,7 +1858,8 @@
       "boardMissing": "general / no single board",
       "screenFen": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
       "tOld": 1108,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "surface": "theory"
     },
     {
       "t": 1161.0,
@@ -1853,7 +1879,8 @@
       "boardMissing": "general / no single board",
       "screenFen": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
       "tOld": 1108,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "surface": "theory"
     },
     {
       "t": 9.1,
@@ -1869,7 +1896,8 @@
       "source": "extend-B",
       "tOld": 9.5,
       "tSource": "ledger",
-      "screenCheck": "match"
+      "screenCheck": "match",
+      "surface": "theory"
     },
     {
       "t": 77.7,
@@ -1901,7 +1929,8 @@
       "source": "extend-B",
       "tOld": 93.5,
       "tSource": "ledger",
-      "screenCheck": "match"
+      "screenCheck": "match",
+      "surface": "theory"
     },
     {
       "t": 102.5,
@@ -1917,11 +1946,12 @@
       "source": "extend-B",
       "tOld": 93.5,
       "tSource": "ledger",
-      "screenCheck": "match"
+      "screenCheck": "match",
+      "surface": "theory"
     },
     {
       "t": 1167.1,
-      "fen": null,
+      "fen": "rnbq1rk1/pp3pbp/2pp1np1/3Pp3/2P1P3/2N1BP2/PP1Q2PP/R3KBNR b KQ - 1 8",
       "noteId": null,
       "san": null,
       "idea": "Played properly, White adds Kb1, then attacks with h4, g4 and Bh6",
@@ -1934,10 +1964,19 @@
       "tEstimated": true,
       "boardMissing": "review of the properly played Samisch line; board is the game position after long castling",
       "derivedFen": "rn1q1rk1/pp1b1pbp/2pp1np1/3Pp3/2P1P3/2N1BP2/PP1Q2PP/2KR1BNR b - - 3 9",
-      "screenFen": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+      "screenFen": "r1bq1rk1/1p1n1pbp/p2p1np1/3Pp3/4P3/2N1BP2/PP1Q2PP/2KR1BNR w - - 0 11",
       "tOld": 1108.0,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenBase": "rnbq1rk1/pp3pbp/2pp1np1/3Pp3/2P1P3/2N1BP2/PP1Q2PP/R3KBNR b KQ - 1 8",
+      "screenLine": [
+        "Nbd7",
+        "O-O-O",
+        "cxd5",
+        "cxd5",
+        "a6"
+      ],
+      "fenSource": "screen-base"
     },
     {
       "t": 1214.4,
@@ -1958,7 +1997,8 @@
       "tOld": 1155.8,
       "tSource": "ledger",
       "fenSource": "screen",
-      "screenCheck": "set from screen"
+      "screenCheck": "set from screen",
+      "surface": "theory"
     },
     {
       "t": 1223.4,
@@ -1980,7 +2020,8 @@
       "tOld": 1163.1,
       "tSource": "ledger",
       "fenSource": "screen",
-      "screenCheck": "set from screen"
+      "screenCheck": "set from screen",
+      "surface": "theory"
     },
     {
       "t": 724.6,

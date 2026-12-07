@@ -17,7 +17,8 @@
       "tSource": "ledger",
       "fenWas": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
       "fenSource": "screen",
-      "screenCheck": "set from screen"
+      "screenCheck": "set from screen",
+      "surface": "theory"
     },
     {
       "t": 34.1,
@@ -34,7 +35,8 @@
       "register": "live",
       "tOld": 30,
       "tSource": "ledger",
-      "screenCheck": "match"
+      "screenCheck": "match",
+      "surface": "theory"
     },
     {
       "t": 22.0,
@@ -68,7 +70,8 @@
       "tSource": "ledger",
       "fenWas": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
       "fenSource": "screen",
-      "screenCheck": "set from screen"
+      "screenCheck": "set from screen",
+      "surface": "theory"
     },
     {
       "t": 56.6,
@@ -85,7 +88,8 @@
       "register": "live",
       "tOld": 60,
       "tSource": "ledger",
-      "screenCheck": "match"
+      "screenCheck": "match",
+      "surface": "theory"
     },
     {
       "t": 56.6,
@@ -102,7 +106,8 @@
       "register": "live",
       "tOld": 60,
       "tSource": "ledger",
-      "screenCheck": "match"
+      "screenCheck": "match",
+      "surface": "theory"
     },
     {
       "t": 56.6,
@@ -119,7 +124,8 @@
       "register": "live",
       "tOld": 60,
       "tSource": "ledger",
-      "screenCheck": "match"
+      "screenCheck": "match",
+      "surface": "theory"
     },
     {
       "t": 66.2,
@@ -136,7 +142,8 @@
       "register": "live",
       "tOld": 66.5,
       "tSource": "ledger",
-      "screenCheck": "match"
+      "screenCheck": "match",
+      "surface": "theory"
     },
     {
       "t": 66.2,
@@ -151,7 +158,8 @@
       "register": "live",
       "tOld": 66.5,
       "tSource": "ledger",
-      "screenCheck": "match"
+      "screenCheck": "match",
+      "surface": "theory"
     },
     {
       "t": 74.0,
@@ -166,7 +174,8 @@
       "register": "live",
       "tOld": 72.5,
       "tSource": "ledger",
-      "screenCheck": "match"
+      "screenCheck": "match",
+      "surface": "theory"
     },
     {
       "t": 74.0,
@@ -184,7 +193,8 @@
       "register": "live",
       "tOld": 81,
       "tSource": "ledger",
-      "screenCheck": "match"
+      "screenCheck": "match",
+      "surface": "theory"
     },
     {
       "t": 82.3,
@@ -201,7 +211,8 @@
       "register": "live",
       "tOld": 81,
       "tSource": "ledger",
-      "screenCheck": "match"
+      "screenCheck": "match",
+      "surface": "theory"
     },
     {
       "t": 82.3,
@@ -216,7 +227,8 @@
       "register": "live",
       "tOld": 81,
       "tSource": "ledger",
-      "screenCheck": "match"
+      "screenCheck": "match",
+      "surface": "theory"
     },
     {
       "t": 104.2,
@@ -233,7 +245,8 @@
       "register": "live",
       "tOld": 88,
       "tSource": "ledger",
-      "screenCheck": "match"
+      "screenCheck": "match",
+      "surface": "theory"
     },
     {
       "t": 94.0,
@@ -248,7 +261,8 @@
       "register": "live",
       "tOld": 88,
       "tSource": "ledger",
-      "screenCheck": "match"
+      "screenCheck": "match",
+      "surface": "theory"
     },
     {
       "t": 121.6,
@@ -263,7 +277,8 @@
       "register": "live",
       "tOld": 127,
       "tSource": "ledger",
-      "screenCheck": "match"
+      "screenCheck": "match",
+      "surface": "theory"
     },
     {
       "t": 142.3,
@@ -1242,7 +1257,8 @@
       "register": "review",
       "tOld": 1109.5,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "screen not in bank",
+      "surface": "theory"
     },
     {
       "t": 1106.8,
@@ -1259,7 +1275,8 @@
       "tSource": "ledger",
       "fenWas": "r1bqk2r/pppp1Bpp/8/8/1n1Pn3/5N2/PP3PPP/RN1QK2R b KQkq - 0 9",
       "fenSource": "screen",
-      "screenCheck": "set from screen"
+      "screenCheck": "set from screen",
+      "surface": "theory"
     },
     {
       "t": 1117.9,
@@ -1276,7 +1293,8 @@
       "tSource": "ledger",
       "fenWas": "r1b4r/ppppk1pp/8/8/3Pn3/5N2/PP3PPP/RN2K2R w KQ - 0 13",
       "fenSource": "screen",
-      "screenCheck": "set from screen"
+      "screenCheck": "set from screen",
+      "surface": "theory"
     },
     {
       "t": 1125.4,
@@ -1325,7 +1343,8 @@
       "register": "live",
       "tOld": 88,
       "tSource": "ledger",
-      "screenCheck": "match"
+      "screenCheck": "match",
+      "surface": "theory"
     },
     {
       "t": 450.1,
@@ -1402,7 +1421,8 @@
       "source": "sweep",
       "register": "live",
       "tOld": 28,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "surface": "theory"
     },
     {
       "t": 113.2,
@@ -1417,7 +1437,8 @@
       "source": "sweep",
       "register": "live",
       "tOld": 88,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "surface": "theory"
     },
     {
       "t": 133.2,
@@ -1522,7 +1543,8 @@
       "source": "sweep",
       "register": "review",
       "tOld": 1101,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "surface": "theory"
     },
     {
       "t": 1136.3,
@@ -1538,7 +1560,8 @@
       "register": "review",
       "tOld": 1133,
       "tSource": "ledger",
-      "screenCheck": "match"
+      "screenCheck": "match",
+      "surface": "theory"
     },
     {
       "t": 523.8,
@@ -1590,7 +1613,8 @@
       "register": "live",
       "source": "extend-B",
       "tOld": 24.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "surface": "theory"
     },
     {
       "computedBy": [],

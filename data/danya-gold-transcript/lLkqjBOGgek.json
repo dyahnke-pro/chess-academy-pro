@@ -16,7 +16,8 @@
       "register": "live",
       "tOld": 15,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "screen not in bank",
+      "surface": "theory"
     },
     {
       "t": 22.6,
@@ -32,7 +33,8 @@
       "register": "live",
       "tOld": 34,
       "tSource": "ledger",
-      "screenCheck": "match"
+      "screenCheck": "match",
+      "surface": "theory"
     },
     {
       "t": 32.9,
@@ -48,7 +50,8 @@
       "register": "live",
       "tOld": 34,
       "tSource": "ledger",
-      "screenCheck": "match"
+      "screenCheck": "match",
+      "surface": "theory"
     },
     {
       "t": 41.0,
@@ -2171,7 +2174,8 @@
       "register": "review",
       "tOld": 1426.5,
       "tSource": "ledger",
-      "screenCheck": "match"
+      "screenCheck": "match",
+      "surface": "theory"
     },
     {
       "t": 1423.1,
@@ -2187,7 +2191,8 @@
       "register": "review",
       "tOld": 1432,
       "tSource": "ledger",
-      "screenCheck": "match"
+      "screenCheck": "match",
+      "surface": "theory"
     },
     {
       "t": 1430.2,
@@ -2205,7 +2210,8 @@
       "tSource": "ledger",
       "fenWas": "rnbqk2r/ppp1bppp/4pn2/3p2B1/2PP4/2N2N2/PP2PPPP/R2QKB1R b KQkq - 9 7",
       "fenSource": "screen",
-      "screenCheck": "set from screen"
+      "screenCheck": "set from screen",
+      "surface": "theory"
     },
     {
       "t": 1441.9,
@@ -2223,7 +2229,8 @@
       "tSource": "ledger",
       "fenWas": "rnbqk1nr/ppp1bppp/8/3p4/3P4/2N2N2/PP2PPPP/R1BQKB1R b KQkq - 1 9",
       "fenSource": "screen",
-      "screenCheck": "set from screen"
+      "screenCheck": "set from screen",
+      "surface": "theory"
     },
     {
       "t": 1454.5,
@@ -2397,7 +2404,14 @@
       "register": "review",
       "tOld": 1546.5,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenFen": "r2q1rk1/pp1nn1pp/2pb1p2/3p1b2/3P3B/2N1PN2/PP1Q1PPP/R3KB1R b KQ - 4 16",
+      "screenBase": "r2qk2r/pp1nn1pp/2pb1p2/3p1b2/3P3B/2N1PN2/PP1Q1PPP/R3KB1R w KQkq - 1 15",
+      "screenLine": [
+        "Bg5",
+        "O-O",
+        "Bh4"
+      ]
     },
     {
       "t": 1559.9,
@@ -2413,7 +2427,14 @@
       "register": "review",
       "tOld": 1568.5,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenFen": "r2q1rk1/pp1nn1pp/2pb1p2/3p1b2/3P3B/2N1PN2/PP1Q1PPP/R3KB1R b KQ - 4 16",
+      "screenBase": "r2qk2r/pp1nn1pp/2pb1p2/3p1b2/3P3B/2N1PN2/PP1Q1PPP/R3KB1R w KQkq - 1 15",
+      "screenLine": [
+        "Bg5",
+        "O-O",
+        "Bh4"
+      ]
     },
     {
       "t": 1574.9,
@@ -2447,7 +2468,13 @@
       "register": "review",
       "tOld": 1568.5,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenFen": "rn2k2r/pp2nppp/2pq4/3p1b2/3P4/2NBPN2/PP3PPP/R2QK2R b KQkq - 4 10",
+      "screenBase": "rn2k1nr/pp3ppp/2pq4/3p1b2/3P4/2N1PN2/PP2BPPP/R2QK2R b KQkq - 2 9",
+      "screenLine": [
+        "Ne7",
+        "Bd3"
+      ]
     },
     {
       "t": 1620.4,
@@ -2579,7 +2606,18 @@
       "register": "review",
       "tOld": 1706.5,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenFen": "r4rk1/p2n1ppp/3q1n2/2pp1b2/8/1QN1PN1P/PP2BPP1/2RR2K1 b - - 1 15",
+      "screenBase": "r4rk1/pp1n1ppp/2pq1n2/3p1b2/3P4/2N1PN1P/PP2BPP1/R2Q1RK1 w - - 1 12",
+      "screenLine": [
+        "Rc1",
+        "c5",
+        "Qb3",
+        "b6",
+        "dxc5",
+        "bxc5",
+        "Rfd1"
+      ]
     },
     {
       "t": 1758.4,
@@ -2631,7 +2669,13 @@
       "register": "review",
       "tOld": 1778,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenFen": "2kr3r/pp1n1ppp/2pq1n2/3p1b2/Q2P4/2N1PN1P/PP2BPP1/R4RK1 b - - 2 12",
+      "screenBase": "r3k2r/pp1n1ppp/2pq1n2/3p1b2/3P4/2N1PN1P/PP2BPP1/R2Q1RK1 b kq - 0 11",
+      "screenLine": [
+        "O-O-O",
+        "Qa4"
+      ]
     },
     {
       "t": 1835.6,
@@ -2821,7 +2865,8 @@
       "source": "sweep",
       "register": "live",
       "tOld": 18.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "surface": "theory"
     },
     {
       "t": 32.9,
@@ -2836,7 +2881,8 @@
       "source": "sweep",
       "register": "live",
       "tOld": 34,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "surface": "theory"
     },
     {
       "t": 130.4,
@@ -3049,7 +3095,8 @@
       "source": "sweep",
       "register": "review",
       "tOld": 1422.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "surface": "theory"
     },
     {
       "t": 1480.6,
@@ -3186,7 +3233,15 @@
       "source": "adjudicated",
       "tOld": 1755,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenFen": "1r3rk1/1p1n1ppp/p1pb1n2/3p1b2/QP1P4/2N1PN1P/P3BPP1/R4KR1 w - - 0 22",
+      "screenBase": "r4rk1/pp1n1ppp/2pb1n2/3p1b2/3P4/2N1PN1P/PP2BPP1/R2Q1KR1 w - - 9 20",
+      "screenLine": [
+        "Qa4",
+        "Rab8",
+        "b4",
+        "a6"
+      ]
     },
     {
       "t": 849.3,
@@ -3743,7 +3798,7 @@
     {
       "t": 2083.4,
       "tEstimated": true,
-      "fen": null,
+      "fen": "r5k1/1p3ppp/2pqr3/p2n1b2/3Pp3/P3P2P/1PRQBPPN/R5K1 w - - 2 19",
       "noteId": null,
       "san": "Nf1",
       "idea": "It's no real sacrifice: a pawn already, e3 falls, ...Bxh3 threatens",
@@ -3802,15 +3857,23 @@
       ],
       "pathFrom": "start",
       "boardMissing": "post-game analysis board, not tracked",
-      "screenFen": "rnbqk2r/pp2bppp/2p2n2/3p2B1/3P4/2N1P3/PP3PPP/R2QKBNR w KQkq - 1 7",
+      "screenFen": "r5k1/1p3ppp/2pq4/p2n1b2/3Pp3/P3P1rP/1PRQBPP1/R5K1 w - - 0 21",
       "tOld": 2095.7,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenBase": "r5k1/1p3ppp/2pqr3/p2n1b2/3Pp3/P3P2P/1PRQBPPN/R5K1 w - - 2 19",
+      "screenLine": [
+        "Nf1",
+        "Rg6",
+        "Ng3",
+        "Rxg3"
+      ],
+      "fenSource": "screen-base"
     },
     {
       "t": 2057.7,
       "tEstimated": true,
-      "fen": null,
+      "fen": "r5k1/1p3ppp/2pqr3/p2n1b2/3Pp3/P3P2P/1PRQBPPN/R5K1 w - - 2 19",
       "noteId": null,
       "san": null,
       "idea": "Starting with ...Bxh3 first gives only a perpetual after Kh1",
@@ -3823,15 +3886,22 @@
       "recap": false,
       "checkerFlag": null,
       "boardMissing": "general / no single board",
-      "screenFen": "rnbqk2r/pp2bppp/2p2n2/3p2B1/3P4/2N1P3/PP3PPP/R2QKBNR w KQkq - 1 7",
+      "screenFen": "r5k1/1p3ppp/2pq2r1/p2n1b2/3Pp3/P3P1NP/1PRQBPP1/R5K1 b - - 5 20",
       "tOld": 2116.1,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenBase": "r5k1/1p3ppp/2pqr3/p2n1b2/3Pp3/P3P2P/1PRQBPPN/R5K1 w - - 2 19",
+      "screenLine": [
+        "Nf1",
+        "Rg6",
+        "Ng3"
+      ],
+      "fenSource": "screen-base"
     },
     {
       "t": 2100.9,
       "tEstimated": true,
-      "fen": null,
+      "fen": "r5k1/1p3ppp/2pqr3/p2n1b2/3Pp3/P3P2P/1PRQBPPN/R5K1 w - - 2 19",
       "noteId": null,
       "san": null,
       "idea": "White wants Bf1 to bring defenders; ...Ne3 may still win",
@@ -3844,10 +3914,22 @@
       "recap": false,
       "checkerFlag": null,
       "boardMissing": "general / no single board",
-      "screenFen": "rnbqk2r/pp2bppp/2p2n2/3p2B1/3P4/2N1P3/PP3PPP/R2QKBNR w KQkq - 1 7",
+      "screenFen": "r5k1/1p3rpp/2pq4/p2n4/3Pp3/P3P1PP/1PRQBP2/R5K1 w - - 0 23",
       "tOld": 2126.8,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenBase": "r5k1/1p3ppp/2pqr3/p2n1b2/3Pp3/P3P2P/1PRQBPPN/R5K1 w - - 2 19",
+      "screenLine": [
+        "g3",
+        "Bg4",
+        "Nxg4",
+        "Ree8",
+        "Ne5",
+        "Rf8",
+        "Nxf7",
+        "Rxf7"
+      ],
+      "fenSource": "screen-base"
     },
     {
       "t": 2118.3,
@@ -4130,7 +4212,7 @@
     {
       "t": 2239.0,
       "tEstimated": true,
-      "fen": null,
+      "fen": "r5k1/1p4pp/2pqrp2/p2n4/3Pp3/P3P2P/1PRQ1PPN/R5K1 b - - 1 21",
       "noteId": null,
       "san": null,
       "idea": "Mindless ...g6 then takes g6 from the rook but is still okay",
@@ -4143,10 +4225,16 @@
       "recap": false,
       "checkerFlag": null,
       "boardMissing": "general / no single board",
-      "screenFen": "rnbqk2r/pp2bppp/2p2n2/3p2B1/3P4/2N1P3/PP3PPP/R2QKBNR w KQkq - 1 7",
+      "screenFen": "r5k1/1p4p1/2pqrp2/p2n3p/3Pp3/P3P2P/1PR1QPPN/R5K1 b - - 1 22",
       "tOld": 2261.6,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenBase": "r5k1/1p4pp/2pqrp2/p2n4/3Pp3/P3P2P/1PRQ1PPN/R5K1 b - - 1 21",
+      "screenLine": [
+        "h5",
+        "Qe2"
+      ],
+      "fenSource": "screen-base"
     },
     {
       "t": 2269.1,
@@ -4516,7 +4604,14 @@
       "tOld": 2357.5,
       "tSource": "ledger",
       "fenSource": "bank-full-san",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenFen": "5rk1/1p4p1/2pq2r1/7p/p2Pp3/P1R3Pn/1P1Q1PKN/5R2 b - - 1 29",
+      "screenBase": "5rk1/1p4p1/2pq2r1/7p/p2Ppn2/P1R4P/1P1Q1PPN/5RK1 w - - 2 28",
+      "screenLine": [
+        "g3",
+        "Nxh3+",
+        "Kg2"
+      ]
     },
     {
       "t": 2334.8,
@@ -4918,7 +5013,7 @@
     },
     {
       "t": 2004.4,
-      "fen": null,
+      "fen": "r3r1k1/1p3ppp/2pq4/p2n1b2/3Pp3/P3P2P/1P1QBPPN/R1R3K1 w - - 0 18",
       "noteId": null,
       "san": null,
       "idea": "After b4 Black likely keeps an extra pawn but it muddies the water",
@@ -4931,14 +5026,26 @@
       "tEstimated": true,
       "boardMissing": "he discusses an earlier game position after tracking moved on; rebuilt from the game moves",
       "derivedFen": "r3r1k1/1p3ppp/2pq4/p2n1b2/3Pp3/P3P2P/1P1QBPPN/R1R3K1 w - - 0 18",
-      "screenFen": "rnbqk2r/pp2bppp/2p2n2/3p2B1/3P4/2N1P3/PP3PPP/R2QKBNR w KQkq - 1 7",
+      "screenFen": "4r1k1/1p3ppp/2pq4/5r2/1p1Pp3/4P2P/3QBPPN/R5K1 w - - 0 22",
       "tOld": 2024.0,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenBase": "r3r1k1/1p3ppp/2pq4/p2n1b2/3Pp3/P3P2P/1P1QBPPN/R1R3K1 w - - 0 18",
+      "screenLine": [
+        "b4",
+        "Nxb4",
+        "axb4",
+        "axb4",
+        "Rc5",
+        "Ra5",
+        "Rxf5",
+        "Rxf5"
+      ],
+      "fenSource": "screen-base"
     },
     {
       "t": 2068.9,
-      "fen": null,
+      "fen": "r5k1/1p3ppp/2pqr3/p2n1b2/3Pp3/P3P2P/1PRQBPPN/R5K1 w - - 2 19",
       "noteId": null,
       "san": null,
       "idea": "...Rxg3 fxg3 Qxg3 is hardly a sacrifice: e3 falls and ...Bxh3 looms",
@@ -4951,10 +5058,17 @@
       "tEstimated": true,
       "boardMissing": "he discusses an earlier game position after tracking moved on; rebuilt from the game moves",
       "derivedFen": "r5k1/1p3ppp/2pqr3/p2n1b2/3Pp3/P3P2P/1PRQBPPN/R5K1 w - - 2 19",
-      "screenFen": "rnbqk2r/pp2bppp/2p2n2/3p2B1/3P4/2N1P3/PP3PPP/R2QKBNR w KQkq - 1 7",
+      "screenFen": "r5k1/1p3ppp/2pq2r1/p2n1b2/3Pp3/P3P1NP/1PRQBPP1/R5K1 b - - 5 20",
       "tOld": 2082.6,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenBase": "r5k1/1p3ppp/2pqr3/p2n1b2/3Pp3/P3P2P/1PRQBPPN/R5K1 w - - 2 19",
+      "screenLine": [
+        "Nf1",
+        "Rg6",
+        "Ng3"
+      ],
+      "fenSource": "screen-base"
     },
     {
       "t": 2177.0,
@@ -5000,7 +5114,7 @@
     },
     {
       "t": 2327.1,
-      "fen": null,
+      "fen": "5rk1/1p4p1/2pq2r1/7p/p2Ppn2/P1R4P/1P1Q1PPN/5RK1 w - - 2 28",
       "noteId": null,
       "san": null,
       "idea": "Knight via d3 targets f2, and ...h4 can tear open White's king",
@@ -5013,14 +5127,21 @@
       "tEstimated": true,
       "boardMissing": "he discusses an earlier game position after tracking moved on; rebuilt from the game moves",
       "derivedFen": "5rk1/1p4p1/2pqr3/7p/p2Ppn2/P6P/1PRQ1PPN/5RK1 w - - 0 27",
-      "screenFen": "rnbqk2r/pp2bppp/2p2n2/3p2B1/3P4/2N1P3/PP3PPP/R2QKBNR w KQkq - 1 7",
+      "screenFen": "5rk1/1p4p1/2pq2r1/7p/p2Pp3/P1R3Pn/1P1Q1PKN/5R2 b - - 1 29",
       "tOld": 2355.1,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenBase": "5rk1/1p4p1/2pq2r1/7p/p2Ppn2/P1R4P/1P1Q1PPN/5RK1 w - - 2 28",
+      "screenLine": [
+        "g3",
+        "Nxh3+",
+        "Kg2"
+      ],
+      "fenSource": "screen-base"
     },
     {
       "t": 2436.8,
-      "fen": null,
+      "fen": "6k1/1p4p1/2p5/7p/p2np3/P6P/1P4P1/5N1K w - - 0 35",
       "noteId": null,
       "san": null,
       "idea": "Technique: push the pawn to e2 and sit, tying White down completely",
@@ -5033,10 +5154,18 @@
       "tEstimated": true,
       "boardMissing": "he discusses an earlier game position after tracking moved on; rebuilt from the game moves",
       "derivedFen": "6k1/1p4p1/2p5/7p/p2np3/P6P/1P4P1/5N1K w - - 0 35",
-      "screenFen": "rnbqk2r/pp2bppp/2p2n2/3p2B1/3P4/2N1P3/PP3PPP/R2QKBNR w KQkq - 1 7",
+      "screenFen": "6k1/1p4p1/2p5/7p/p2n4/P5NP/1P2p1P1/6K1 w - - 0 37",
       "tOld": 2487.5,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenBase": "6k1/1p4p1/2p5/7p/p2np3/P6P/1P4P1/5N1K w - - 0 35",
+      "screenLine": [
+        "Kg1",
+        "e3",
+        "Ng3",
+        "e2"
+      ],
+      "fenSource": "screen-base"
     },
     {
       "computedBy": [],
@@ -5102,7 +5231,14 @@
       ],
       "tOld": 2134,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenFen": "r5k1/pp1n1ppp/2pq2r1/5b2/3Pp3/4P2P/PP1QBPP1/R3RNK1 w - - 4 17",
+      "screenBase": "r3r1k1/pp1n1ppp/2pq4/5b2/3Pp3/4P2P/PP1QBPPN/R3R1K1 b - - 1 15",
+      "screenLine": [
+        "Re6",
+        "Nf1",
+        "Rg6"
+      ]
     }
   ],
   "gameEndsAt": 1395,
