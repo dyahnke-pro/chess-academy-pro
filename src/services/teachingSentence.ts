@@ -3236,6 +3236,9 @@ function strikeRest(s: Strike, student: 'w' | 'b'): string {
       const behind = s.behind ? s.behind : null;
       return `hits ${t[0]}, pinned to ${behind ? unitWords(behind, student) : 'what stands behind it'}: it cannot move without losing the ${behind ? STRIKE_PIECE[behind.piece] : 'piece behind it'}`;
     }
+    case 'skewer':
+      first = `${d.name} runs into ${r.reply}, a check that skewers ${own} king to ${own} ${r.piece} on ${r.square}`;
+      break;
     case 'leaves-king':
       first = r.moves.length ? `${d.name} takes ${own} queen away from ${own} king: after ${r.moves.join(' ')}, ${r.check} comes with check` : `${d.name} takes ${own} queen away from ${own} king, and ${r.check} comes with check`;
       break;
