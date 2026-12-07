@@ -3012,7 +3012,14 @@ export function renderPlanIdea(p: PlanIdea, student: 'w' | 'b', key: string): st
       return `${mine ? 'You are' : 'They are'} ${p.ahead >= 2 ? `${NUM[Math.floor(p.ahead)] ?? Math.floor(p.ahead)} pawns` : 'a pawn'} up, so opening lines with ${p.move} suits ${mine ? 'you' : 'them'}: the ${p.file}-file has no pawn of ${mine ? 'yours' : 'theirs'} on it now.`;
     case 'line-regain':
       return `After ${p.after}, ${p.regain} wins the ${p.pawns >= 3 ? 'material' : p.pawns >= 2 ? 'two pawns' : 'pawn'} back.`;
+    case 'pawn-offer': {
+      const pawns = (cp: number): string => (cp < 25 ? 'about the same' : cp < 60 ? 'about half a pawn worse' : cp < 120 ? 'about a pawn worse' : 'more than a pawn worse');
+      const opts = [`${p.best} ignores it and is the engine's choice`, `taking with ${p.take} is ${pawns(p.takeCost)}`];
+      if (p.push && p.pushCost !== null) opts.push(`${p.push} gives the pawn back on ${your} own terms, ${pawns(p.pushCost)}`);
+      return `${openSentence(their)} pawn on ${p.offer} is offered. ${opts.length === 3 ? 'Three' : 'Two'} answers: ${andList(opts)}.`;
+    }
     case 'route':
+      if (p.moves.length === 1) return `${p.first ? '' : 'In the best line, '}${p.moves[0]} brings ${your} knight on ${p.from} back into play.`;
       return `${p.first ? '' : 'A good plan: '}${p.moves[0]} and then ${p.moves[1]}, the route for ${your} ${PIECE[p.piece] ?? 'piece'}.`;
     case 'minority-attack':
       return `This is the minority attack: ${your} two queenside pawns go at ${their} three. ${andList(p.pawns)} ${p.pawns.length > 1 ? 'push' : 'pushes'} at ${their} pawn on ${p.target} to leave ${them(mine)} a weak pawn${p.rook ? `, and ${p.rook} puts a rook behind the b-pawn` : ''}.`;

@@ -12,30 +12,37 @@ import { readBoardAll } from './boardComputers';
 import { PLAN_GOLD } from '../../scripts/danya-gold/plan-gold';
 import reads from './planIdeas.reads.json';
 import priors from './planIdeas.priors.json';
+import nexts from './planIdeas.nexts.json';
 
 type Line = { moves: string[]; cp: number | null; mate: number | null };
 const READS = reads as Record<string, Line[]>;
 const PRIORS = priors as Record<string, { fenBefore: string; san: string }>;
+/** The board after the game move played on a gold board (the lesson for that move reads it). */
+const NEXTS = nexts as Record<string, { fenAfter: string; san: string }>;
 const DIR = 'data/danya-gold-transcript';
 
 describe.runIf(process.env.PLAN_GOLD === '1')('plan ideas against the transcript gold', () => {
   it('prints every plan idea and the totals', () => {
     let onBoard = 0; let covered = 0; let excluded = 0;
+    const reg: Record<string, { n: number; ok: number }> = {};
+    const count = (r: string | undefined, ok: boolean): void => { const k = r ?? 'none'; reg[k] = reg[k] ?? { n: 0, ok: 0 }; reg[k].n += 1; if (ok) reg[k].ok += 1; };
     const rows: string[] = [];
     for (const f of readdirSync(DIR).sort()) {
       const video = f.replace(/\.json$/, '');
       const gold = JSON.parse(readFileSync(`${DIR}/${f}`, 'utf8')) as { ideas: Array<{ fen: string | null; san: string | null; idea: string; kind: string; computedBy: string[] }> };
-      gold.ideas.forEach((x, i) => {
+      gold.ideas.forEach((x: { fen: string | null; san: string | null; idea: string; kind: string; computedBy: string[]; register?: string }, i) => {
         if ((x.kind !== 'plan' && x.kind !== 'plan-change') || !x.fen) return;
         onBoard += 1;
         const entry = PLAN_GOLD[`${video}:${i}`];
         if (entry && 'exclude' in entry) { excluded += 1; rows.push(`EXCL ${video}:${i} ${x.idea}\n     board ${x.fen}\n     reason: ${entry.exclude}`); return; }
-        if (x.computedBy.length) { covered += 1; rows.push(`HAD  ${video}:${i} ${x.idea}\n     already: ${x.computedBy.join(', ')}`); return; }
+        if (x.computedBy.length) { covered += 1; count(x.register, true); rows.push(`HAD  ${video}:${i} ${x.idea}\n     already: ${x.computedBy.join(', ')}`); return; }
         // A gold board that is not the one the idea is about is replaced by the
         // video bank's board for that moment (the entry's `board`).
         const fen = entry && 'board' in entry && entry.board ? entry.board : x.fen;
         const boards: Array<{ fen: string; prior: { fenBefore: string; san: string } | null }> = [{ fen, prior: PRIORS[fen] ?? null }];
         try { const c = new Chess(fen); if (x.san) { c.move(x.san); boards.push({ fen: c.fen(), prior: { fenBefore: fen, san: x.san } }); } } catch { /* a move of another board */ }
+        const nx = NEXTS[fen];
+        if (nx && !boards.some((b) => b.fen === nx.fenAfter)) boards.push({ fen: nx.fenAfter, prior: { fenBefore: fen, san: nx.san } });
         const texts: string[] = [];
         for (const b of boards) for (const student of ['w', 'b'] as const) {
           for (const fct of readBoardAll('planIdeas', { fen: b.fen, prior: b.prior, lines: READS[b.fen] ?? [], priorLines: b.prior ? READS[b.prior.fenBefore] ?? [] : [], student })) texts.push(fct.text);
@@ -44,13 +51,14 @@ describe.runIf(process.env.PLAN_GOLD === '1')('plan ideas against the transcript
         }
         const hit = entry && 'match' in entry ? texts.find((t) => entry.match.test(t))
           : entry && 'all' in entry && entry.all.every((re) => texts.some((t) => re.test(t))) ? entry.all.map((re) => texts.find((t) => re.test(t))).join(' / ') : undefined;
+        count(x.register, !!hit);
         if (hit) { covered += 1; rows.push(`OK   ${video}:${i} ${x.idea}\n     board ${x.fen}\n     said: ${hit}`); }
         else rows.push(`MISS ${video}:${i} ${x.idea}\n     board ${x.fen}\n     why: ${entry && 'miss' in entry && entry.miss ? entry.miss : 'no computer says it'}`);
         if (!hit && process.env.PLAN_GOLD_DUMP) rows.push(texts.map((t) => `       > ${t}`).join("\n"));
       });
     }
     const counted = onBoard - excluded;
-    console.log(`${rows.join('\n')}\n\nplan ideas on a board: ${onBoard}; excluded ${excluded}; covered ${covered}/${counted} = ${Math.round((100 * covered) / Math.max(1, counted))}%`);
+    console.log(`${Object.entries(reg).map(([k, v]) => `${k}: ${v.ok}/${v.n}`).join('; ')}\n${rows.join('\n')}\n\nplan ideas on a board: ${onBoard}; excluded ${excluded}; covered ${covered}/${counted} = ${Math.round((100 * covered) / Math.max(1, counted))}%`);
     expect(onBoard).toBeGreaterThan(0);
   }, 300_000);
 });

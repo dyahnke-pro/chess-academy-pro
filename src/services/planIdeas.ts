@@ -65,12 +65,13 @@ export type PlanIdea =
   | { kind: 'base-choice'; side: Color; base: string; hold: string; develop: string; capture: string; costCp: number; played: boolean }
   | { kind: 'material-open'; side: Color; move: string; ahead: number; file: string }
   | { kind: 'line-regain'; side: Color; after: string; regain: string; pawns: number }
-  | { kind: 'route'; side: Color; piece: string; moves: string[]; first: boolean }
+  | { kind: 'route'; side: Color; piece: string; moves: string[]; first: boolean; from: string }
   | { kind: 'minority-attack'; side: Color; pawns: string[]; target: string; rook: string | null }
   | { kind: 'king-in'; side: Color; moves: string[] }
   | { kind: 'rook-behind'; side: Color; move: string; pawn: string; push: string }
   | { kind: 'open-file-king'; side: Color; file: string; rook: string; king: string; half: boolean }
   | { kind: 'grab-or-develop'; side: Color; grab: string; develop: string; frees: string | null; costCp: number; played: string }
+  | { kind: 'pawn-offer'; side: Color; offer: string; take: string; takeCost: number; push: string | null; pushCost: number | null; best: string }
   | { kind: 'greek-gift-setup'; side: Color; bishop: string; knight: string; king: string }
   | { kind: 'outpost-trade'; side: Color; move: string; bishop: string; hole: string; knight: string }
   | { kind: 'if-kicked'; side: Color; their: string; piece: string; from: string; to: string; king: string }
@@ -822,29 +823,38 @@ function lineRegain(fen: string, lines: readonly EngineLine[]): PlanIdea | null 
 // ── route ──────────────────────────────────────────────────────────────────
 /** A good line of the mover (within GOOD_CP) in which one piece of a side
  *  makes two of that side's moves in a row, quietly: the route it takes. */
-function route(fen: string, lines: readonly EngineLine[], side: Color): PlanIdea | null {
+function route(fen: string, lines: readonly EngineLine[], side: Color): PlanIdea[] {
   const c = load(fen);
-  if (!c) return null;
+  if (!c) return [];
   const mover = c.turn();
   const ls = sortedLines(lines, mover);
-  if (ls.length === 0) return null;
+  if (ls.length === 0) return [];
   const top = lineScore(ls[0], mover);
   const start = mover === side ? 0 : 1;
+  const reachOf = (x: string): number => [[1, 2], [2, 1], [-1, 2], [-2, 1], [1, -2], [2, -1], [-1, -2], [-2, -1]].filter(([df, dr]) => !!sq(fileOf(x) + df, rankOf(x) + dr)).length;
+  const rel = (x: string): number => (side === 'w' ? rankOf(x) : 9 - rankOf(x));
+  const out: PlanIdea[] = [];
+  const seen = new Set<string>();
+  const add = (p: Extract<PlanIdea, { kind: 'route' }>): void => { const k = p.moves.join(' '); if (!seen.has(k)) { seen.add(k); out.push(p); } };
   for (const l of ls.filter((x) => top - lineScore(x, mover) <= GOOD_CP)) {
     const { moves } = playLine(fen, l.moves, 8);
-    for (let i = start; i + 2 < moves.length; i += 2) {
+    for (let i = start; i < moves.length; i += 2) {
       const a = moves[i]; const b = moves[i + 2];
+      if (a.captured || a.piece !== 'n') continue;
       // A knight's manoeuvre: two quiet jumps, ending out of its own two back
       // ranks on a square where it reaches more than where it started.
-      if (a.captured || b.captured || a.piece !== 'n' || b.from !== a.to || b.to === a.from) continue;
-      const rel = side === 'w' ? rankOf(b.to) : 9 - rankOf(b.to);
-      if (rel < 3) continue;
-      const reach = (x: string): number => [[1, 2], [2, 1], [-1, 2], [-2, 1], [1, -2], [2, -1], [-1, -2], [-2, -1]].filter(([df, dr]) => !!sq(fileOf(x) + df, rankOf(x) + dr)).length;
-      if (reach(b.to) <= reach(a.from)) continue;
-      return { kind: 'route', side, piece: a.piece, moves: [a.san, b.san], first: l === ls[0] && i === start };
+      if (b && !b.captured && b.from === a.to && b.to !== a.from && rel(b.to) >= 3 && reachOf(b.to) > reachOf(a.from)) {
+        add({ kind: 'route', side, piece: 'n', moves: [a.san, b.san], first: l === ls[0] && i === start, from: a.from });
+        break;
+      }
+      // A single jump out of a passive post, in the best line: a knight on its
+      // own two back ranks reaching four squares or fewer, to one reaching more.
+      if (l === ls[0] && i <= start + 2 && rel(a.from) <= 2 && reachOf(a.from) <= 4 && rel(a.to) >= 3 && reachOf(a.to) > reachOf(a.from)) {
+        add({ kind: 'route', side, piece: 'n', moves: [a.san], first: i === start, from: a.from });
+      }
     }
   }
-  return null;
+  return out;
 }
 
 // ── minority-attack ────────────────────────────────────────────────────────
@@ -976,6 +986,34 @@ function grabOrDevelop(prior: { fenBefore: string; san: string }, priorLines: re
   return { kind: 'grab-or-develop', side: mover, grab: firstOf(grabLine)!.san, develop: best.san, frees, costCp: cost, played: prior.san };
 }
 
+// ── pawn-offer ─────────────────────────────────────────────────────────────
+/** Your pawn deep in their half hit by a pawn of theirs that it can take (a
+ *  gambit pawn offered): the engine's price of taking it, of pushing past it
+ *  (giving the pawn back on your terms), against its best move. */
+function pawnOffer(fen: string, lines: readonly EngineLine[]): PlanIdea | null {
+  const c = load(fen);
+  if (!c) return null;
+  const side = c.turn(); const them = other(side);
+  const ls = sortedLines(lines, side);
+  if (ls.length < 2) return null;
+  const firstOf = (l: EngineLine): Move | undefined => playLine(fen, l.moves, 1).moves[0];
+  for (const p of pawns(c, side)) {
+    const deep = side === 'w' ? rankOf(p) >= 5 : rankOf(p) <= 4;
+    if (!deep) continue;
+    const hitter = c.attackers(p, them).find((a) => c.get(a)?.type === 'p');
+    if (!hitter) continue;
+    const take = ls.find((l) => { const m = firstOf(l); return !!m && m.from === p && m.to === hitter; });
+    if (!take) continue;
+    const push = ls.find((l) => { const m = firstOf(l); return !!m && m.from === p && !m.captured; });
+    const best = ls[0];
+    if (take === best) continue;
+    const top = lineScore(best, side);
+    return { kind: 'pawn-offer', side, offer: hitter, take: firstOf(take)!.san, takeCost: top - lineScore(take, side),
+      push: push ? firstOf(push)!.san : null, pushCost: push ? top - lineScore(push, side) : null, best: firstOf(best)!.san };
+  }
+  return null;
+}
+
 /** Every plan idea on the board, both seats. */
 export function planIdeas(input: PlanIdeasInput): PlanIdea[] {
   const c = load(input.fen);
@@ -999,7 +1037,7 @@ export function planIdeas(input: PlanIdeasInput): PlanIdea[] {
     push(minorityAttack(c, input.fen, side));
     push(openFileKing(c, side));
     if (input.lines.length) {
-      push(route(input.fen, input.lines, side));
+      for (const r of route(input.fen, input.lines, side)) out.push(r);
       push(kingIn(input.fen, input.lines, side));
       push(rookBehind(input.fen, input.lines, side));
     }
@@ -1011,7 +1049,7 @@ export function planIdeas(input: PlanIdeasInput): PlanIdea[] {
     }
   }
   if (input.lines.length) {
-    for (const p of [ifKicked(input.fen, input.lines), baseChoice(c, input.fen, input.lines, input.prior), lineRegain(input.fen, input.lines)]) if (p) out.push(p);
+    for (const p of [ifKicked(input.fen, input.lines), baseChoice(c, input.fen, input.lines, input.prior), lineRegain(input.fen, input.lines), pawnOffer(input.fen, input.lines)]) if (p) out.push(p);
   }
   if (input.prior) { const mo = materialOpen(input.fen, input.lines, input.prior); if (mo) out.push(mo); }
   if (input.prior && input.priorLines?.length) { const g = grabOrDevelop(input.prior, input.priorLines); if (g) out.push(g); }
@@ -1043,6 +1081,7 @@ export function planIdeaSquares(p: PlanIdea): string[] {
     case 'target-shift': return [p.pawn];
     case 'greek-gift-setup': return [p.bishop, p.knight, p.king];
     case 'route': return p.moves.flatMap(sqOf);
+    case 'pawn-offer': return [p.offer, ...sqOf(p.take)];
     case 'minority-attack': return [...p.pawns, p.target];
     case 'king-in': return p.moves.flatMap(sqOf);
     case 'rook-behind': return [...sqOf(p.move), p.pawn, p.push];
@@ -1063,7 +1102,7 @@ const PLAN_IDEA_KIND: Record<PlanIdea['kind'], IdeaKind> = {
   'fianchetto-attack': 'attack-king', 'storm-slow': 'attack-king', 'majority-push': 'passed-pawn', 'rooks-centre': 'file',
   'develop-next': 'develop', swing: 'attack-king', 'castle-signal': 'king-safety', 'pawn-freed': 'prepare', 'target-shift': 'weakness',
   'base-choice': 'choice', 'material-open': 'plan', 'line-regain': 'win-material',
-  route: 'route', 'minority-attack': 'structure', 'king-in': 'king-activity', 'rook-behind': 'file', 'open-file-king': 'attack-king', 'grab-or-develop': 'choice',
+  route: 'route', 'pawn-offer': 'choice', 'minority-attack': 'structure', 'king-in': 'king-activity', 'rook-behind': 'file', 'open-file-king': 'attack-king', 'grab-or-develop': 'choice',
   'greek-gift-setup': 'attack-king', 'outpost-trade': 'outpost', 'if-kicked': 'attack-king',
 };
 export function planIdeaKind(key: string): IdeaKind {
