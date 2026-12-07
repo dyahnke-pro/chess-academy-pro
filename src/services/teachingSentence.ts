@@ -4002,3 +4002,16 @@ export function renderPracticalRead(v: { shape: 'hard-to-convert' | 'hard-to-hol
       ], stemKeyOf(key));
   }
 }
+
+/** THE SIDE NEARLY STUCK (`sideStuck`). `mine`: the stuck side is the student's. */
+export function renderSideStuck(v: { mine: boolean; pieces: number; free: ReadonlyArray<{ square: string; piece: string }>; pawnMoves: number }): string {
+  const owner = v.mine ? 'your' : 'their';
+  const who = v.mine ? 'You are' : 'They are';
+  const pawns = v.pawnMoves === 0 ? '' : v.pawnMoves === 1 ? ', beside one pawn move' : ', beside a few pawn moves';
+  if (v.free.length === 0) return `${who} nearly stuck: none of ${owner} ${countWord(v.pieces)} pieces has a move that does not lose material${pawns}.`;
+  const f = v.free[0];
+  return rotateStem([
+    `${who} nearly stuck: of ${owner} ${countWord(v.pieces)} pieces, only the ${SQ_PIECE[f.piece] ?? 'piece'} on ${f.square} has a move that does not lose material${pawns}.`,
+    `${v.mine ? 'Your' : 'Their'} pieces are tied up: only the ${SQ_PIECE[f.piece] ?? 'piece'} on ${f.square} can move without losing something${pawns}.`,
+  ], stemKeyOf(`${f.square}|${v.pieces}`));
+}

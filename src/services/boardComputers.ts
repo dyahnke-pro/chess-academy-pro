@@ -207,7 +207,8 @@ import { castlingWing } from './castlingWing';
 import { pieceMovedAgain } from './pieceMovedAgain';
 import { queenChased, queenChasedLine } from './queenChased';
 import { practicalRead } from './practicalRead';
-import { renderQueenExposed, renderPracticalRead } from './teachingSentence';
+import { sideStuck } from './sideStuck';
+import { renderQueenExposed, renderPracticalRead, renderSideStuck } from './teachingSentence';
 import { blockade, blockadeLine } from './blockade';
 import { tradeOfferAt, tradeOfferLine } from './tradeOffer';
 import { fileTradeAt, fileTradeLine } from './fileTrade';
@@ -3067,13 +3068,28 @@ export const BOARD_COMPUTERS = {
   },
   trapped: {
     read: ({ fen, student }, fact) => safe(() => {
+      const out: CoachFact[] = [];
       const t = trappedOnBoard(fen, student);
-      if (!t) return null;
-      const squares = [t.square, t.attackerSquare];
-      const line = `Careful — your ${PIECE_NAMES[t.piece] ?? 'piece'} on ${t.square} is attacked and has no safe square.`;
-      const { text, proof } = provenThreatLine(line, fen, student, squares);
-      const key = `trapped:${t.square}`;
-      return fact({ key, claims: [key], text, proof: proof ?? squaresProof(text, squares) ?? NO_PROOF.stated, squares: [...new Set([...squares, ...(proof?.squares ?? [])])], stakes: threatStakes(fen, student, squares), seat: 'student', namesStudentMove: false, thread: LOCAL_THREAD, fen });
+      if (t) {
+        const squares = [t.square, t.attackerSquare];
+        const line = `Careful — your ${PIECE_NAMES[t.piece] ?? 'piece'} on ${t.square} is attacked and has no safe square.`;
+        const { text, proof } = provenThreatLine(line, fen, student, squares);
+        const key = `trapped:${t.square}`;
+        out.push(fact({ key, claims: [key], text, proof: proof ?? squaresProof(text, squares) ?? NO_PROOF.stated, squares: [...new Set([...squares, ...(proof?.squares ?? [])])], stakes: threatStakes(fen, student, squares), seat: 'student', namesStudentMove: false, thread: LOCAL_THREAD, fen }));
+      }
+      // THE SIDE NEARLY STUCK: every piece but one (or none) loses material
+      // wherever it goes. Both sides; the bind is the other side's asset.
+      for (const side of [student, student === 'w' ? 'b' as const : 'w' as const]) {
+        const s = sideStuck(fen, side);
+        if (!s) continue;
+        const mine = side === student;
+        const text = renderSideStuck({ mine, pieces: s.pieces.length, free: s.free, pawnMoves: s.pawnMoves });
+        const squares = s.free.map((p) => p.square);
+        const key = `side-stuck:${side}`;
+        out.push(fact({ key, claims: [key], text, proof: NO_PROOF.description, squares, stakes: null,
+          seat: mine ? 'opponent' : 'student', namesStudentMove: false, thread: LOCAL_THREAD, fen }));
+      }
+      return out.length ? out : null;
     }),
     computer: 'trappedOnBoard',
     kind: 'tactic',
