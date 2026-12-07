@@ -1180,16 +1180,11 @@ export function computeMoveFundamentals(
   //    bishop or queen lines up on their queen or king through one or two
   //    pieces standing between — when those move, the line is open.
   if (['r', 'b', 'q'].includes(mv.piece) && !after.inCheck()) {
-    // read by the board's own x-ray and pin finders (positionReadingService.findXrays:
-    // your piece in front, a discovery waiting; pinGeometry.findPins: theirs, pinned),
-    // never a private ray walk
+    // read by the board's own x-ray finder (positionReadingService.findXrays, latent:
+    // the line through one or two pieces of either colour), never a private ray walk
     const lines: Array<{ between: string[]; sq: string; type: string }> = [];
-    for (const x of findXrays(after.fen(), mover as 'w' | 'b')) {
-      if (x.slider === mv.to && (x.targetPiece === 'q' || x.targetPiece === 'k')) lines.push({ between: [x.blocker], sq: x.target, type: x.targetPiece });
-    }
-    for (const p of findPins(after, mv.to as Square)) {
-      const behind = p.involvedSquares[2]; const t = after.get(behind as Square);
-      if (t && (t.type === 'q' || t.type === 'k')) lines.push({ between: [p.involvedSquares[1]], sq: behind, type: t.type });
+    for (const x of findXrays(after.fen(), mover as 'w' | 'b', { latent: true })) {
+      if (x.slider === mv.to) lines.push({ between: x.between ?? [x.blocker], sq: x.target, type: x.targetPiece });
     }
     const hit = lines[0];
     if (hit) {
