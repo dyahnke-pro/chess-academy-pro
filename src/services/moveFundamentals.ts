@@ -55,6 +55,9 @@ export type MoveFundamentalId =
   /** ONE MOVE, TWO GUARDS (his "Qe7 guards both f7 and c5"): the move
    *  newly guards two units of the mover's that the opponent was winning. */
   | 'guards-two'
+  /** WHICH PIECE TAKES BACK (his "recapture with the knight: the bishop is
+   *  pinned"): another piece of the mover's eyes the square but is pinned. */
+  | 'recapture-pinned'
   /** A pawn move that frees a home-square bishop's diagonal (d3 opens c1; g3
    *  prepares the fianchetto). Its own idea, so "develop" taught on move 3 does
    *  not silence it on move 9 (hand walk 2026-09-24). */
@@ -109,6 +112,7 @@ export const FUNDAMENTAL_CLAIM_FAMILY: Record<MoveFundamentalId, string | null> 
   prophylaxis: null,
   'square-race': null,
   'guards-two': null,
+  'recapture-pinned': null,
   'open-diagonal': null,
   tempo: null,
   'attack-defender': null,
@@ -202,6 +206,7 @@ export const MOVE_FUNDAMENTAL_TAG: Record<MoveFundamentalId, MisconceptionTagId 
   prophylaxis: 'missed-opponents-threat',
   'square-race': null,
   'guards-two': null,
+  'recapture-pinned': null,
   outpost: 'misplaced-piece',
   // No tag names "ceded the centre" — `space-conceded` is the space axis, not
   // the centre one, and mapping here would file centre evidence under space.
@@ -1079,6 +1084,32 @@ export function computeMoveFundamentals(
     } catch { /* no read */ }
   }
 
+  // ── WHICH PIECE TAKES (his "recapture d4 with the knight: the bishop is
+  //    pinned"): the move takes on a square another piece of the mover's also
+  //    eyes, but that piece is pinned to its king and cannot take there.
+  if (mv.captured) {
+    try {
+      const pre = new Chess(fenBefore);
+      if (pre.inCheck()) throw new Error('check');
+      const legalFrom = new Set(pre.moves({ verbose: true }).filter((x) => x.to === mv.to && x.captured).map((x) => x.from));
+      const stuck = pre.attackers(mv.to as Square, mover).find((f) => f !== mv.from && !legalFrom.has(f) && pre.get(f)?.type !== 'k');
+      if (stuck) {
+        const t = pre.get(stuck)!.type;
+        const nm = PIECE_NAME[t] ?? 'piece';
+        const mvn = PIECE_NAME[mv.piece] ?? 'piece';
+        out.push({
+          id: 'recapture-pinned',
+          weight: 44,
+          led: `takes with the ${mvn} — your ${nm} on ${stuck} is pinned and cannot take on ${mv.to}`,
+          selfContained: `takes on ${mv.to} with the ${mvn}: your ${nm} on ${stuck} is pinned to your king`,
+          imperative: `take on ${mv.to} with a piece that is free — your ${nm} on ${stuck} is pinned`,
+          pointer: `see which piece can really take on ${mv.to}: your ${nm} on ${stuck} is pinned`,
+          squares: [mv.to, stuck],
+        });
+      }
+    } catch { /* no read */ }
+  }
+
   // ── THE SQUARE, WHILE IT IS FREE (Danya gold: "…Bf5 now, before Bd3 takes
   //    the square away"). A minor developing to a square it lands on safely
   //    now, where one developing move of theirs (a knight or bishop off its
@@ -1616,6 +1647,7 @@ const PRINCIPLE_REASON: Record<MoveFundamental['id'], string | null> = {
   prophylaxis: 'stop what they want before you chase what you want, because a square their piece never reaches is a plan it never starts',
   'square-race': 'take the square while it is free, because one move later their piece covers it and the chance is gone',
   'guards-two': 'when two of your pieces are in danger, look for the one move that guards both',
+  'recapture-pinned': 'before taking back, check which of your pieces is pinned — a pinned piece cannot take',
 };
 
 
@@ -1691,6 +1723,7 @@ const REASON_NAMES_SIDES: Record<MoveFundamental['id'], boolean> = {
   prophylaxis: true,
   'square-race': true,
   'guards-two': true,
+  'recapture-pinned': true,
 };
 
 /** The reason a rule gives is TRUE on this board. The tempo reason talks about
@@ -1774,6 +1807,7 @@ const REPEAT_TEACHES: Record<MoveFundamental['id'], boolean> = {
   prophylaxis: false,
   'square-race': false,
   'guards-two': false,
+  'recapture-pinned': false,
 };
 
 /** Which positive fundamentals are opening PRINCIPLES a beginner is taught.
@@ -1795,6 +1829,7 @@ const IS_OPENING_PRINCIPLE: Record<MoveFundamental['id'], boolean> = {
   prophylaxis: false,
   'square-race': false,
   'guards-two': false,
+  'recapture-pinned': false,
   // Kicking a piece with a pawn to gain time is taught as a rule of the
   // opening — his 9.f4 "chasing the knight away".
   tempo: true,
