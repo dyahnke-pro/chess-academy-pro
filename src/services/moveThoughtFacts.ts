@@ -214,6 +214,23 @@ const BOARD_DEPTH: ReadonlyArray<{ key: 'latentDanger' | 'tradeDanger' | 'latent
 ];
 
 /** Every fact a move earns on its own board. */
+/** THE NAME THE GAME ALREADY SAID — the one say-once for the opening's name
+ *  in a lesson (once a game, on the move that makes it). A lesson narrates
+ *  every ply and each new name is said on the move that made it, so the name
+ *  already said is the latest name the game held before this move: the board
+ *  one ply back, or further back past a waypoint name that is never said. It
+ *  read the board TWO plies back, so a name made on one move was said again
+ *  on the next (the Center Attack on d4 and again on …exd4). */
+export function lastSaidOpening(history: readonly string[]): string | null {
+  const fens: string[] = [];
+  try { const c = new Chess(); for (const s of history) { c.move(s); fens.push(c.fen()); } } catch { return null; }
+  for (let k = history.length; k > 0; k -= 1) {
+    const name = openingNameForBoard(detectOpeningByOrder(history.slice(0, k)), fens[k - 1], k).det?.name ?? null;
+    if (name && !isWaypointOpening(name)) return name;
+  }
+  return null;
+}
+
 export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
   let fenAfter: string;
   let from: string;
@@ -510,16 +527,14 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
     // THE NAME FIRST, as news on the move that makes it (gold labels
     // 2026-12-06: his speed runs open on "it's a Caro-Kann", "this is the
     // Fantasy Variation"; no lesson said it). The same computer Review names
-    // it with (`openingNamed`); what the game already called it is the name
-    // two plies back, so the name is said once, on the move that made it.
+    // it with (`openingNamed`); what the game already called it is the latest
+    // name before this move (`lastSaidOpening`), so the name is said once, on
+    // the move that made it.
     if (i.story && i.namesOpening) {
       const after = [...i.history, i.san];
       const { det, transposed } = openingNameForBoard(detectOpeningByOrder(after), fenAfter, after.length);
       if (det) {
-        const back = i.history.slice(0, Math.max(0, i.history.length - 1));
-        const prevFen = (() => { try { const c = new Chess(); for (const s of back) c.move(s); return c.fen(); } catch { return null; } })();
-        const prev = prevFen && back.length > 0 ? openingNameForBoard(detectOpeningByOrder(back), prevFen, back.length).det?.name ?? null : null;
-        const spokenName = prev && !isWaypointOpening(prev) ? prev : null;
+        const spokenName = lastSaidOpening(i.history);
         for (const f of readBoardAll('openingNamed', { det, history: after, spokenName, student: studentColor, transposed, fen: fenAfter, roads: true })) {
           facts.push({ ...f, namesStudentMove: false, source: 'openingStory', idea: 'plan', weight: 38 });
         }
