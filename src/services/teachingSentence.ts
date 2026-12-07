@@ -4102,3 +4102,15 @@ export function renderBreakWaits(v: { mine: boolean; breaks: readonly string[]; 
     ? `${b} would open the centre, but ${v.breaks.length === 1 ? 'it opens' : 'they open'} it on your own king on ${v.king}: castle first, then break.`
     : `They are unlikely to play ${b} soon: it would open the centre with their own king still on ${v.king}.`;
 }
+
+/** THE KING STILL IN THE MIDDLE, A TARGET (`castleFirst.uncastledTarget`).
+ *  `mine`: the side with the checks is the student's. Moves come marked. */
+export function renderUncastledTarget(v: { mine: boolean; king: string; checks: readonly string[] }): string {
+  const checks = orList(v.checks);
+  return v.mine
+    ? rotateStem([
+      `Their king is still on ${v.king}, uncastled: look for something concrete — ${checks} ${v.checks.length === 1 ? 'is a safe check' : 'are safe checks'} to start with.`,
+      `An uncastled king on ${v.king} is a target: checks first — ${checks}.`,
+    ], stemKeyOf(`${v.king}|${checks}`))
+    : `Your king is still on ${v.king}, and they have safe checks against it — ${checks}.`;
+}

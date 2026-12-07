@@ -96,3 +96,24 @@ export function kingTuck(fen: string): KingTuck | null {
   if (checks.length === 0 && guards.length === 0) return null;
   return { side, step: step.san, checks, guards };
 }
+
+/** THE KING STILL IN THE MIDDLE, A TARGET (his "look for something concrete
+ *  since White's king is uncastled", "…Qe7+ targets the uncastled king"): the
+ *  side to move faces a king on its home square (e1 / e8) and has safe checks
+ *  against it. Past move eight: early on every king is at home. */
+export interface KingTarget { side: Color; king: string; checks: string[] }
+
+export function uncastledTarget(fen: string): KingTarget | null {
+  let c: Chess;
+  try { c = new Chess(fen); } catch { return null; }
+  if (c.inCheck() || c.isGameOver()) return null;
+  if (Number(fen.split(' ')[5] ?? '0') < 9) return null;
+  const side = c.turn();
+  const them: Color = side === 'w' ? 'b' : 'w';
+  const home = them === 'w' ? 'e1' : 'e8';
+  const k = c.get(home);
+  if (!k || k.type !== 'k' || k.color !== them) return null;
+  const checks = safeChecks(fen, side).map((x) => x.san);
+  if (checks.length === 0) return null;
+  return { side, king: home, checks };
+}

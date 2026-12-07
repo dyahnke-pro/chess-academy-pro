@@ -208,12 +208,12 @@ import { pieceMovedAgain } from './pieceMovedAgain';
 import { queenChased, queenChasedLine } from './queenChased';
 import { practicalRead } from './practicalRead';
 import { sideStuck } from './sideStuck';
-import { castleFirst, kingTuck } from './castleFirst';
+import { castleFirst, kingTuck, uncastledTarget } from './castleFirst';
 import { harmlessCheck } from './harmlessCheck';
 import { complexMoot } from './complexMoot';
 import { rookBlocked, fileOpener } from './fileReads';
 import { breakWaits } from './breakWaits';
-import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileOpener, renderBreakWaits } from './teachingSentence';
+import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileOpener, renderBreakWaits, renderUncastledTarget } from './teachingSentence';
 import { blockade, blockadeLine } from './blockade';
 import { tradeOfferAt, tradeOfferLine } from './tradeOffer';
 import { fileTradeAt, fileTradeLine } from './fileTrade';
@@ -3350,6 +3350,15 @@ export const BOARD_COMPUTERS = {
         const text = renderBreakWaits({ mine, breaks: bw.side === 'b' ? bw.breaks.map((x) => `…${x}`) : bw.breaks, king: bw.king });
         const key = `break-waits:${bw.side}`;
         out.push(fact({ key, claims: [key], text, proof: NO_PROOF.description, squares: [bw.king], stakes: null,
+          seat: mine ? 'student' : 'opponent', namesStudentMove: mine, thread: LOCAL_THREAD, fen }));
+      }
+      // THE UNCASTLED KING, A TARGET (his "…Qe7+ targets the uncastled king").
+      const ut = uncastledTarget(fen);
+      if (ut && (ut.side !== student || names)) {
+        const mine = ut.side === student;
+        const text = renderUncastledTarget({ mine, king: ut.king, checks: ut.side === 'b' ? ut.checks.map((x) => `…${x}`) : ut.checks });
+        const key = `king-target:${ut.king}`;
+        out.push(fact({ key, claims: [key, `king-attack:${ut.king}`], text, proof: NO_PROOF.description, squares: [ut.king], stakes: null,
           seat: mine ? 'student' : 'opponent', namesStudentMove: mine, thread: LOCAL_THREAD, fen }));
       }
       // THE KING TUCKED AWAY after castling long (his "…Kb8 was needed").
