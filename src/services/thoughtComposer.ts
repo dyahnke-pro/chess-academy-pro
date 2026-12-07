@@ -669,7 +669,10 @@ export function composeThought(
   const handed = surface === 'lesson' && composerSelect() === 'danya'
     ? selectedByDanya(given2, memory, moveSquares)
     : handedToVoice(given2, GATE.bar, surface !== 'chat');
-  const voiceOnly = surface === 'lesson';
+  // ONE REASON A MOVE was the old door's proxy for "what he would say": with
+  // the selector picking, the move's facts it kept are his, and only the
+  // same-claim, already-said and refused holds still apply.
+  const voiceOnly = surface === 'lesson' && composerSelect() !== 'danya';
   const facts = handed.facts;
   const held: ComposedThought['held'] = [...handed.held];
   // ONE CLAIM, THE WORDS THAT SAY MORE: a fact whose idea another fact on the
