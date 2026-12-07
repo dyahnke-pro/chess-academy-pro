@@ -709,8 +709,9 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
       if (hitRank < 1 || hitRank > 8) return false;
       for (let rr = hitRank; rr >= 1 && rr <= 8; rr += dir) {
         const p = after.get(`${file}${rr}` as Square);
-        if (!p) continue;
-        return p.type === 'p' && p.color !== mover;
+        // A piece in the way can move off; a pawn of the mover's blocks for good.
+        if (!p || p.type !== 'p') continue;
+        return p.color !== mover;
       }
       return false;
     });

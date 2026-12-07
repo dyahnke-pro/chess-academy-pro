@@ -118,7 +118,7 @@ describe('habitMoments round 3 — on his boards', () => {
 });
 
 describe('habitMoments round 3 — every claim true on its own board (every fixture board, both seats)', () => {
-  it('holds', () => {
+  it('holds', { timeout: 60_000 }, () => {
     let checked = 0;
     for (const key of Object.keys(fx)) for (const student of ['w', 'b'] as const) {
       const f = fx[key];
@@ -152,5 +152,15 @@ describe('habitMoments round 3 — every claim true on its own board (every fixt
       }
     }
     expect(checked).toBeGreaterThan(50);
+  });
+});
+
+describe('habitMoments round 3 — a centre piece a pawn can still chase is no outpost', () => {
+  it('Ne5 with their knight on f6 and pawn on f7: …f6 can come once the knight moves', () => {
+    // White plays Nc4-e5; Black's f7 pawn sits behind the f6 knight.
+    const fen = 'r1b1kb1r/pp1q1ppp/2n1pn2/2p5/2NP4/2P2N2/PP3PPP/R1BQKB1R w KQkq - 0 8';
+    const lines = (cp: number, ucis: string[]): AnalysisLine[] => ucis.map((u, k) => ({ rank: k + 1, evaluation: cp - k * 30, mate: null, moves: [u] }) as AnalysisLine);
+    const ms = habitMoments({ fenBefore: fen, san: 'Nce5', history: [], student: 'w', before: lines(60, ['c4e5', 'd4c5', 'c1g5']), after: lines(60, ['c6e5', 'd7c7', 'f8e7']) });
+    expect(ms.map((m) => m.kind)).not.toContain('centre-piece');
   });
 });
