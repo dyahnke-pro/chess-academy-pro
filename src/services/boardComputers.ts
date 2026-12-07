@@ -213,7 +213,8 @@ import { harmlessCheck } from './harmlessCheck';
 import { complexMoot } from './complexMoot';
 import { rookBlocked, fileOpener } from './fileReads';
 import { breakWaits } from './breakWaits';
-import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileOpener, renderBreakWaits, renderUncastledTarget } from './teachingSentence';
+import { goodForBad } from './goodForBad';
+import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad } from './teachingSentence';
 import { blockade, blockadeLine } from './blockade';
 import { tradeOfferAt, tradeOfferLine } from './tradeOffer';
 import { fileTradeAt, fileTradeLine } from './fileTrade';
@@ -3359,6 +3360,15 @@ export const BOARD_COMPUTERS = {
         const text = renderUncastledTarget({ mine, king: ut.king, checks: ut.side === 'b' ? ut.checks.map((x) => `…${x}`) : ut.checks });
         const key = `king-target:${ut.king}`;
         out.push(fact({ key, claims: [key, `king-attack:${ut.king}`], text, proof: NO_PROOF.description, squares: [ut.king], stakes: null,
+          seat: mine ? 'student' : 'opponent', namesStudentMove: mine, thread: LOCAL_THREAD, fen }));
+      }
+      // THE GOOD KNIGHT FOR THE BAD BISHOP (his "no need for Nxd7").
+      const gb = goodForBad(fen);
+      if (gb && (gb.side !== student || names)) {
+        const mine = gb.side === student;
+        const text = renderGoodForBad({ mine, capture: gb.side === 'b' ? `…${gb.capture}` : gb.capture, knight: gb.knight, bishop: gb.bishop, pawns: gb.pawns });
+        const key = `good-for-bad:${gb.knight}:${gb.bishop}`;
+        out.push(fact({ key, claims: [key], text, proof: NO_PROOF.description, squares: [gb.knight, gb.bishop], stakes: null,
           seat: mine ? 'student' : 'opponent', namesStudentMove: mine, thread: LOCAL_THREAD, fen }));
       }
       // THE KING TUCKED AWAY after castling long (his "…Kb8 was needed").

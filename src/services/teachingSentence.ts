@@ -4114,3 +4114,14 @@ export function renderUncastledTarget(v: { mine: boolean; king: string; checks: 
     ], stemKeyOf(`${v.king}|${checks}`))
     : `Your king is still on ${v.king}, and they have safe checks against it — ${checks}.`;
 }
+
+/** THE GOOD KNIGHT FOR THE BAD BISHOP (`goodForBad`). `mine`: the knight is
+ *  the student's. `capture`: the move, marked. */
+export function renderGoodForBad(v: { mine: boolean; capture: string; knight: string; bishop: string; pawns: readonly string[] }): string {
+  const own = v.mine ? 'your' : 'their';
+  const other = v.mine ? 'their' : 'your';
+  return rotateStem([
+    `${v.capture} is no bargain: it gives ${own} good knight on ${v.knight} for ${other} bad bishop on ${v.bishop}, hemmed in by its own pawns on ${andList(v.pawns)}.`,
+    `No need for ${v.capture}: ${own} knight on ${v.knight} is the better piece, and ${other} bishop on ${v.bishop} is blocked by its own pawns on ${andList(v.pawns)}.`,
+  ], stemKeyOf(`${v.capture}|${v.bishop}`));
+}
