@@ -110,14 +110,20 @@ export function scanLine(line: string, fenAfter: string, studentWB: Color, ctx: 
   const pieceRe = new RegExp(`\\b(your|their|the)?\\s*(?:(?:${ADJ})\\s+)?(${PIECE_WORDS})\\s+on\\s+([a-h][1-8])\\b`, 'gi');
   const landing = ctx.san.includes('x') ? (ctx.san.replace(/[+#!?]+$/, '').match(/([a-h][1-8])(?!.*[a-h][1-8])/)?.[1] ?? null) : null;
   let before: Chess | null = null;
-  if (fenBefore && landing) { try { before = new Chess(fenBefore); } catch { before = null; } }
+  if (fenBefore) { try { before = new Chess(fenBefore); } catch { before = null; } }
   for (const m of head.matchAll(pieceRe)) {
     const poss = (m[1] ?? '').toLowerCase();
     const type = WANT[m[2].toLowerCase()];
     const sq = m[3].toLowerCase();
-    const captureClause = before !== null && sq === landing
+    const captureClause = before !== null && landing !== null && sq === landing
       && /\b(won|wins|took|captured|grabbed|picked up|takes|captures)\s*$/i.test(head.slice(0, m.index));
-    const cell = (captureClause && before ? before : board).get(sq as Parameters<typeof board.get>[0]);
+    // A PASS sentence ("If you had passed, their knight would have taken your
+    // rook on a1" / "Pass there and their knight takes your rook on a1") is a
+    // what-if on the board BEFORE the move — the threat the move answered —
+    // so it is read on that board (the fact's own board, David 2026-11-20).
+    const sentenceStart = Math.max(head.lastIndexOf('. ', m.index ?? 0) + 1, 0);
+    const passClause = before !== null && /^\s*(if you had passed|pass there)\b/i.test(head.slice(sentenceStart));
+    const cell = ((captureClause || passClause) && before ? before : board).get(sq as Parameters<typeof board.get>[0]);
     if (!cell || cell.type !== type) { add('phantom-piece', `"${m[0].trim()}" — board has ${cell ? cell.type : 'empty'} on ${sq}`); continue; }
     if (poss === 'your' && cell.color !== studentWB) add('seat-error', `"${m[0].trim()}" — that ${m[2]} is the opponent's`);
     if (poss === 'their' && cell.color !== enemy) add('seat-error', `"${m[0].trim()}" — that ${m[2]} is yours`);

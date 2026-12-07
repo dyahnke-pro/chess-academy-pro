@@ -44,3 +44,20 @@ describe('narrationScanner — a future-tense plan is judged on the board after'
     expect(v).toEqual([]);
   });
 });
+
+describe('narrationScanner — a PASS sentence is read on the board before the move', () => {
+  // 1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4: the bishop left b5 because …a6 hit it.
+  const b4 = (() => { const c = new Chess(); for (const m of ['e4', 'e5', 'Nf3', 'Nc6', 'Bb5', 'a6']) c.move(m); return c.fen(); })();
+  const a4 = (() => { const c = new Chess(b4); c.move('Ba4'); return c.fen(); })();
+  const pctx = { game: 't', ply: 7, san: 'Ba4', line: '' };
+  it('passes the threat the move answered, said on the square it left', () => {
+    expect(scanLine('If you had passed, their pawn would have taken your bishop on b5. Your move stopped it.', a4, 'w', pctx, b4)).toEqual([]);
+    expect(scanLine('Pass there and their pawn takes your bishop on b5. Your move answered it.', a4, 'w', pctx, b4)).toEqual([]);
+  });
+  it('still fails a pass sentence that names a piece the board before did not have', () => {
+    expect(scanLine('Pass there and their pawn takes your knight on b5.', a4, 'w', pctx, b4).map((x) => x.rule)).toEqual(['phantom-piece']);
+  });
+  it('the sentence after a pass sentence is read on the board after', () => {
+    expect(scanLine('Pass there and their pawn takes your bishop on b5. Your bishop on b5 is safe.', a4, 'w', pctx, b4).map((x) => x.rule)).toEqual(['phantom-piece']);
+  });
+});
