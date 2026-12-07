@@ -2017,8 +2017,46 @@
    "ourLineSaid": false,
    "register": "review",
    "source": "extend-B"
+  },
+  {
+   "t": 1225,
+   "fen": null,
+   "noteId": null,
+   "san": null,
+   "side": null,
+   "idea": "Around 1200-1300 learn opening concepts; concrete lines and analysis matter as you climb",
+   "kind": "practical",
+   "about": "general",
+   "computedBy": [],
+   "ourLineSaid": false,
+   "register": "review",
+   "source": "ledger",
+   "pieces": [
+    124,
+    125
+   ]
+  },
+  {
+   "t": 1745,
+   "fen": "r4b1r/p4kpp/1qn1pn2/6N1/2pP4/8/2P2PPP/RNBQR1K1 b - - 3 15",
+   "noteId": null,
+   "san": "Kg8",
+   "side": "b",
+   "idea": "Even after the better Kg8, White is about four pawns up in effect",
+   "kind": "evaluation",
+   "about": "try",
+   "computedBy": [],
+   "ourLineSaid": false,
+   "register": "review",
+   "source": "ledger",
+   "pieces": [
+    178,
+    179
+   ],
+   "engine": "d18: Kg8 best, -3.98 for Black (Nxe6 Re8 d5); Ke8 -4.99, Kg6 -5.07"
   }
  ],
  "gameEndsAt": 915,
- "extended": "2026-12-07: ideas from the talk the bank lost, from his original captions; two blind taggers (A/B), merged, the lead checked a sample of single-tagger ideas (26/40 confirmed, ~2 wrong, rest unplaceable)."
+ "extended": "2026-12-07: ideas from the talk the bank lost, from his original captions; two blind taggers (A/B), merged, the lead checked a sample of single-tagger ideas (26/40 confirmed, ~2 wrong, rest unplaceable).",
+ "ledger": "2026-12-07: word-by-word ledger, every piece accounted for; lead read every no-teaching piece, the adds and a sample of mapped pieces."
 }
