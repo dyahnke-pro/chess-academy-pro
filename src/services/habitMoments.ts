@@ -323,7 +323,7 @@ function bookShare(fen: string, san: string): { pct: number; total: number; top:
 const CENTRE_SQUARES = ['d4', 'd5', 'e4', 'e5'];
 /** Club games (Lichess 1600–2000, blitz to classical) by board: the board's
  *  results and its most played moves with theirs (`build-club-practice.py`). */
-const CLUB = CLUB_PRACTICE as Record<string, { t: [number, number, number]; m: Array<[string, number, number, number]> }>;
+const CLUB = CLUB_PRACTICE as unknown as Record<string, { t: [number, number, number]; m: Array<[string, number, number, number]> }>;
 
 export function habitMoments(i: HabitInput): HabitMoment[] {
   const out: HabitMoment[] = [];
