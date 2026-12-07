@@ -79,6 +79,7 @@ import { temptingRefuted, temptingOnBoard, standingRefutations, alsoGood, square
 import { pictureVerdictOf, type PictureConclusions, type PictureLedgerIn } from './pictureVerdict';
 import { costStakes } from './factStakes';
 import { whyNotMove, whyNotName } from './whyNotMove';
+import { dotted } from '../utils/sanMark';
 import { renderWhyNot } from './teachingSentence';
 import { pawnBreak } from './pawnBreak';
 import { oppositeBishops } from './oppositeBishops';
@@ -7018,16 +7019,16 @@ export const BOARD_COMPUTERS = {
       if (!fenAfter || before.length === 0) return out;
       const mover = sideToMove(w.fenBefore);
       const mine = mover === student;
-      const subject = w.moverIsStudent === true && !w.namesPlayedMove ? 'Your move' : w.san.replace(/[!?]+$/, '');
+      const subject = w.moverIsStudent === true && !w.namesPlayedMove ? 'Your move' : dotted(w.san.replace(/[!?]+$/, ''), mover);
       const { verdict: v, weight, standing: st } = evalWords(w.fenBefore, w.san, fenAfter, before, after, after[0] ? seatCp(after[0], mover) : null, priorCostsCp);
       if (v) {
         const piece = (() => { try { return new Chess(w.fenBefore).move(w.san).piece; } catch { return 'p'; } })();
-        const text = renderMoveVerdict({ ...v, piece, costWords: pawnsWords(v.costCp), gapWords: v.runnerUp ? pawnsWords(v.runnerUp.gapCp) : null }, subject, mine ? 'your' : 'their', `${w.fenBefore}|${w.san}`);
+        const text = renderMoveVerdict({ ...v, bestSan: v.bestSan ? dotted(v.bestSan, mover) : null, runnerUp: v.runnerUp ? { ...v.runnerUp, san: dotted(v.runnerUp.san, mover) } : null, piece, costWords: pawnsWords(v.costCp), gapWords: v.runnerUp ? pawnsWords(v.runnerUp.gapCp) : null }, subject, mine ? 'your' : 'their', `${w.fenBefore}|${w.san}`);
         const f = moveIdeaFact(fact, w, { kind: 'quality', idea: 'eval', weight: v.grade === 'good' ? 40 : 66, text, squares: v.square ? [v.square] : [], extraClaims: [`grade:${w.fenBefore.split(' ')[0]}:${w.san}`] });
         if (f) out.push(f);
       }
       if (weight) {
-        const text = renderDecisionWeight({ moves: weight.moves, played: weight.played, mine }, w.fenBefore);
+        const text = renderDecisionWeight({ moves: weight.moves, played: weight.played, mine, mover }, w.fenBefore);
         const f = moveIdeaFact(fact, w, { kind: 'contrast', idea: 'choice', weight: 44, text, squares: [], extraClaims: ['srr:any-move-fine'] });
         if (f) out.push(f);
       }
@@ -7169,7 +7170,7 @@ export const BOARD_COMPUTERS = {
       if (ps.length === 0) return null;
       const mover = sideToMove(w.fenBefore);
       const mine = mover === student;
-      const subject = w.moverIsStudent === true && !w.namesPlayedMove ? 'Your move' : w.san.replace(/[!?]+$/, '');
+      const subject = w.moverIsStudent === true && !w.namesPlayedMove ? 'Your move' : dotted(w.san.replace(/[!?]+$/, ''), mover);
       const m = new Chess(w.fenBefore).move(w.san);
       return ps.flatMap((p: PurposeIdea) => {
         const squares = purposeSquares(p);

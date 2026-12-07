@@ -56,7 +56,7 @@ describe.skipIf(!RUN)('eval words against the transcript gold', () => {
           const st = standingOf(s.board, f.before);
           if (st) texts.push(renderStandingWords({ band: st.band, favoursStudent: st.favours === null ? null : st.favours === seat, materialEdge: st.materialEdge, endgame: st.endgame, mate: st.mate }, s.board));
           const dw = decisionWeightOf(s.board, f.before, null);
-          if (dw) texts.push(renderDecisionWeight({ moves: dw.moves, played: null, mine: dw.mover === seat }, s.board));
+          if (dw) texts.push(renderDecisionWeight({ moves: dw.moves, played: null, mine: dw.mover === seat, mover: dw.mover }, s.board));
         }
         const hit = texts.find((t) => new RegExp(s.expect as string, 'i').test(t));
         if (hit || idea.computedBy.length > 0) {

@@ -110,7 +110,7 @@ describe('decisionWeightOf — whether the choice mattered', () => {
     expect(decisionWeightOf(f.fenBefore, f.before, 'Qb4', -74)).toBeNull();
   });
   it('the played form names the move played and the others', () => {
-    const t = renderDecisionWeight({ moves: ['Nc6', 'Ne6', 'd5'], played: 'Nc6', mine: true }, 'x');
+    const t = renderDecisionWeight({ moves: ['Nc6', 'Ne6', 'd5'], played: 'Nc6', mine: true, mover: 'w' }, 'x');
     expect(t).toMatch(/Nc6/);
     expect(t).not.toMatch(/next move/);
   });
@@ -145,5 +145,26 @@ describe('the registry reads it for the lesson fact set', () => {
     const out = readBoardAll('evalWords', { words: { fenBefore: f.fenBefore, san: f.san, moverIsStudent: false, tense: 'past', namesPlayedMove: true }, student: 'w', before: ranked(f.before), after: ranked(f.after ?? []), priorCostsCp: null });
     expect(out.map((x) => x.text).join(' ')).toMatch(/f6 is (a|a real) mistake/);
     expect(out.some((x) => /You are winning/.test(x.text))).toBe(true);
+  });
+});
+
+describe('the choice that hardly mattered, in a player\'s words (reviewer, 2026-12-06)', () => {
+  const sixteen = ['Re3', 'Qa4', 'Rc1', 'Bb5', 'h3', 'h4', 'Nd4', 'Qd3', 'Qb1', 'Qc2', 'Qb3', 'Qd2', 'a4', 'Bd3', 'Qc1', 'Be2'];
+  it('a long list is its count and the three closest, never sixteen SANs', () => {
+    for (const k of ['a', 'b', 'c', 'd', 'e']) {
+      const t = renderDecisionWeight({ moves: ['Rb1', ...sixteen], played: 'Rb1', mine: true, mover: 'w' }, k);
+      expect(t).toMatch(/sixteen other moves/);
+      expect(t).toContain('Re3, Qa4 and Rc1 the closest');
+      expect(t).not.toContain('Be2');
+    }
+  });
+  it('a Black move carries its "…"', () => {
+    const t = renderDecisionWeight({ moves: ['b5', 'a6', 'Qa5+'], played: 'b5', mine: true, mover: 'b' }, 'x');
+    expect(t).toMatch(/…b5/);
+    expect(t).toMatch(/…a6/);
+    expect(t).not.toMatch(/(^|[^…])\bb5\b/);
+  });
+  it('a short list is said in full', () => {
+    expect(renderDecisionWeight({ moves: ['Nc6', 'Ne6', 'd5'], played: 'Nc6', mine: true, mover: 'w' }, 'x')).toMatch(/Ne6.*d5|d5.*Ne6/);
   });
 });

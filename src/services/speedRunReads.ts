@@ -90,13 +90,13 @@ export function anyMoveFine(fen: string, lines: Lines, played: string | null = n
   if (played !== null) {
     const clean = (s: string): string => s.replace(/[+#!?]/g, '');
     if (!sans.some((s) => clean(s) === clean(played))) return null;
-    return { idea: renderDecisionWeightIdea(true, fen), claim: 'srr:any-move-fine', namesMove: true, text: renderDecisionWeight({ moves: sans, played, mine: true }, fen) };
+    return { idea: renderDecisionWeightIdea(true, fen), claim: 'srr:any-move-fine', namesMove: true, text: renderDecisionWeight({ moves: sans, played, mine: true, mover: fen.split(' ')[1] === 'b' ? 'b' : 'w' }, fen) };
   }
   // It speaks of the move IN FRONT of the student, and often beside the
   // verdict on the one they just played (Learn tape 2026-10-15) — so every
   // stem says which move it means. The board fact alone: clock advice is
   // never said (David 2026-11-19).
-  return { idea: renderDecisionWeightIdea(false, fen), claim: 'srr:any-move-fine', namesMove: true, text: renderDecisionWeight({ moves: sans, played: null, mine: true }, fen) };
+  return { idea: renderDecisionWeightIdea(false, fen), claim: 'srr:any-move-fine', namesMove: true, text: renderDecisionWeight({ moves: sans, played: null, mine: true, mover: fen.split(' ')[1] === 'b' ? 'b' : 'w' }, fen) };
 }
 
 /** D2 THE UGLY MOVE THAT IS CORRECT ("the hardest move to make"): the engine's

@@ -244,3 +244,18 @@ describe('the opponent\'s plan is never an order to the student (reviewer, 2026-
     expect(t).toContain('among their best moves');
   });
 });
+
+describe('a Black move in a plan carries its "…" (reviewer, 2026-12-06)', () => {
+  it('Black\'s develop-next and chain levers are dotted; White\'s are not', () => {
+    const b: PlanIdea = { kind: 'develop-next', side: 'b', moves: ['Bd7', 'Nge7'] };
+    expect(renderPlanIdea(b, 'w', 'k')).toBe('Their development plan: …Bd7 first, then …Nge7.');
+    const w: PlanIdea = { kind: 'develop-next', side: 'w', moves: ['O-O'] };
+    expect(renderPlanIdea(w, 'w', 'k')).toBe('Next comes development: O-O, the king to safety and a rook toward the centre.');
+    const bc: PlanIdea = { kind: 'develop-next', side: 'b', moves: ['O-O'] };
+    expect(renderPlanIdea(bc, 'b', 'k')).toContain('…O-O, the king to safety');
+  });
+  it('a capture by one side and the take-back by the other are marked each by its own mover', () => {
+    const p: PlanIdea = { kind: 'capture-target', side: 'w', capture: 'bxc4', recapture: 'dxc4', pawn: 'c4' };
+    expect(renderPlanIdea(p, 'w', 'k')).toMatch(/^bxc4 changes the structure: after …dxc4 takes back/);
+  });
+});
