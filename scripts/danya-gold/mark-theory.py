@@ -2,7 +2,7 @@
 theory that is another category to be saved for the theory tab"): the board he says it
 over (the analysis board when there is one, else the idea's board) is a position of the
 opening database (src/data/openings-lichess.json, every position along every named line).
-Sets surface: 'theory' beside the register; nothing is removed."""
+Sets surface: 'theory' beside the register: the idea ALSO goes to the Theory tab and stays in Learn/Review (David: repeats between Theory and Learn are fine)."""
 import json, glob, chess, re, collections
 db = json.load(open('src/data/openings-lichess.json'))
 book = set()

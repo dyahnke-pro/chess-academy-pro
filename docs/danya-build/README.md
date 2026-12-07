@@ -176,7 +176,7 @@ His ideas computed 28%, said 20%. Picking by fact type tops out ~1 line in 4 bei
   legal ROUTE between them — the board is exact, the route is not always his move order);
   22 left, most side examples from other games.
 - Opening theory: an idea whose board (analysis board first) is a position of the opening
-  database gets `surface: theory` — saved for the Theory tab (David: "another category").
+  database gets `surface: theory` — ALSO saved for the Theory tab (David: "another category"); it is NOT removed from Learn (David 2026-12-07: "keep the theory for learn also … repeat ideas in theory and learn live play" are fine).
 - Scandinavian game 2 is LIVE (11 ideas re-registered).
 
 ## Boards and registers in the full bank (2026-12-07)
