@@ -691,6 +691,61 @@ export function deriveNextPlanFacts(
     add('bishop-pair', `make your bishop pair count`, `opening the board for your bishops`, `trade pawns to open the board and keep both bishops — on an open board two bishops outgun ${rival}`, all.filter((c) => c.type === 'b' && c.color === studentColorWB).map((c) => c.square));
   }
 
+
+  // TRADE OFF THE FIANCHETTO BISHOP (his attack recipe against the dragon
+  // shape: "Bh6 trade, h4-h5, hxg6"): their king castled behind a fianchettoed
+  // bishop, queens on, and the student's bishop of that colour can step next
+  // to it now on a square it is not lost on. With an h-pawn free to march to
+  // h5 and the student's king not on that wing, the storm joins the plan.
+  if (queensOn && enemyKing) {
+    const wing = enemyKing.square[0] === 'g' || enemyKing.square[0] === 'h' ? { b: 'g', side: 'h' } : enemyKing.square[0] === 'b' || enemyKing.square[0] === 'a' || enemyKing.square[0] === 'c' ? { b: 'b', side: 'a' } : null;
+    const home = enemy === 'w' ? 1 : 8;
+    const r2 = enemy === 'w' ? 2 : 7;
+    const r3 = enemy === 'w' ? 3 : 6;
+    if (wing && Number(enemyKing.square[1]) === home) {
+      const fianSq = `${wing.b}${r2}` as Square;
+      const fb = chess.get(fianSq);
+      const pawnSq = `${wing.b}${r3}` as Square;
+      const pw = chess.get(pawnSq);
+      const target = `${wing.side}${r3}` as Square;
+      const dark = (sq: string): boolean => (sq.charCodeAt(0) - 96 + Number(sq[1])) % 2 === 0;
+      if (fb && fb.type === 'b' && fb.color === enemy && pw && pw.type === 'p' && pw.color === enemy) {
+        const p2 = fen.split(' '); p2[1] = studentColorWB; p2[3] = '-';
+        let mover: Chess | null = null;
+        try { mover = new Chess(p2.join(' ')); } catch { mover = null; }
+        const step = mover && !mover.inCheck() ? mover.moves({ verbose: true }).find((m) => m.piece === 'b' && m.to === target && !m.captured && dark(m.from) === dark(fianSq)) : undefined;
+        if (mover && step) {
+          const base = mover.fen();
+          mover.move({ from: step.from, to: step.to });
+          // not safe yet: a queen move that backs the square first
+          let queenTo: string | null = null;
+          if (legalSeeGainFor(mover.fen(), target, enemy) > 0) {
+            const q0 = new Chess(base);
+            for (const qm of q0.moves({ verbose: true })) {
+              if (qm.piece !== 'q' || qm.captured) continue;
+              const q1 = new Chess(base); q1.move({ from: qm.from, to: qm.to });
+              if (legalSeeGainFor(q1.fen(), qm.to as Square, enemy) > 0) continue;
+              const p3 = q1.fen().split(' '); p3[1] = studentColorWB; p3[3] = '-';
+              try { const q2 = new Chess(p3.join(' ')); q2.move({ from: step.from, to: step.to }); if (legalSeeGainFor(q2.fen(), target, enemy) <= 0) { queenTo = qm.to; break; } } catch { /* illegal */ }
+            }
+          }
+          if (legalSeeGainFor(mover.fen(), target, enemy) <= 0 || queenTo) {
+            const myKing = all.find((c) => c.type === 'k' && c.color === studentColorWB);
+            const pawnHome = studentColorWB === 'w' ? 2 : 7;
+            const dir = studentColorWB === 'w' ? 1 : -1;
+            const myPawn = all.find((c) => c.type === 'p' && c.color === studentColorWB && c.square[0] === wing.side);
+            const toFive = studentColorWB === 'w' ? 5 : 4;
+            const clear = !!myPawn && (() => { for (let r = Number(myPawn.square[1]) + dir; r !== toFive + dir; r += dir) { if (chess.get(`${wing.side}${r}` as Square)) return false; } return true; })();
+            const storm = !!myPawn && Math.abs(Number(myPawn.square[1]) - pawnHome) <= 1 && clear && !!myKing && !['f', 'g', 'h', 'a', 'b', 'c'].filter((f) => (wing.b === 'g' ? 'fgh' : 'abc').includes(f)).includes(myKing.square[0]);
+            const fiveSq = `${wing.side}${toFive}`;
+            add('king-attack', `trade off their bishop on ${fianSq}, the guard of their king on ${enemyKing.square}`, `trading off their bishop on ${fianSq}`,
+              `${queenTo ? `bring your queen to ${queenTo} to back it up, then ` : ''}put your bishop on ${target} to offer the trade: once their bishop on ${fianSq} is gone, the ${dark(fianSq) ? 'dark' : 'light'} squares around their king lose their bishop${storm ? `, and your ${wing.side}-pawn can march to ${fiveSq} to hit their pawn on ${pawnSq}` : ''}`,
+              [target, fianSq, enemyKing.square], null);
+          }
+        }
+      }
+    }
+  }
   return plans;
 }
 
