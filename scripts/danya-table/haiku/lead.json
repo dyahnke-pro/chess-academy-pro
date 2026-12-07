@@ -1,5 +1,100 @@
 [
- {"v":"-Y5bZoD6TM0","c":"c037","i":111,"pat":"cut off","new":null},
- {"v":"1AMYr01rkHE","c":"c018","i":111,"pat":"because of the h2 pawn","new":null},
- {"v":"0ipLPOAN_m8","c":"c052","i":228,"pat":"reason is still to come","new":"Black is set to win an extra pawn."}
+ {
+  "v": "-Y5bZoD6TM0",
+  "c": "c037",
+  "i": 111,
+  "pat": "cut off",
+  "new": null
+ },
+ {
+  "v": "1AMYr01rkHE",
+  "c": "c018",
+  "i": 111,
+  "pat": "because of the h2 pawn",
+  "new": null
+ },
+ {
+  "v": "0ipLPOAN_m8",
+  "c": "c052",
+  "i": 228,
+  "pat": "reason is still to come",
+  "new": "Black is set to win an extra pawn."
+ },
+ {
+  "v": "1rcEbI44WqE",
+  "c": "c000",
+  "i": 5,
+  "pat": "after c4 and the knight reply",
+  "new": null
+ },
+ {
+  "v": "1tbpB-Qrqds",
+  "c": "c018",
+  "i": 57,
+  "pat": "under 1500",
+  "new": null
+ },
+ {
+  "v": "1tbpB-Qrqds",
+  "c": "c029",
+  "i": 95,
+  "pat": "rule of thumb",
+  "new": "White's king travels through the dark squares to join in."
+ },
+ {
+  "v": "1rcEbI44WqE",
+  "c": "c013",
+  "i": 73,
+  "pat": "if the bishop goes to f6",
+  "new": "Says if the bishop goes to f6, White can take on e5 and then probably on e6."
+ },
+ {
+  "v": "1tbpB-Qrqds",
+  "c": "c036",
+  "i": 122,
+  "pat": "simul",
+  "new": null
+ },
+ {
+  "v": "1tbpB-Qrqds",
+  "c": "c039",
+  "i": 129,
+  "pat": "he asks how White",
+  "new": "After Bb4 the only move is the rook move."
+ },
+ {
+  "v": "1tbpB-Qrqds",
+  "c": "c032",
+  "i": 107,
+  "pat": "paydirt",
+  "new": "He says the win has arrived."
+ },
+ {
+  "v": "25w0mYsx_Lk",
+  "c": "c015",
+  "i": 66,
+  "pat": "he already saw that",
+  "new": "Rg5 looks like a nice defensive move."
+ },
+ {
+  "v": "2cZZQyrF_HU",
+  "c": "c014",
+  "i": 59,
+  "pat": "point about an earlier move",
+  "new": null
+ },
+ {
+  "v": "2cZZQyrF_HU",
+  "c": "c022",
+  "i": 74,
+  "pat": "2012 game",
+  "new": null
+ },
+ {
+  "v": "2cZZQyrF_HU",
+  "c": "c023",
+  "i": 76,
+  "pat": "2012 game",
+  "new": null
+ }
 ]

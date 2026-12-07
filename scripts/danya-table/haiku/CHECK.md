@@ -8,3 +8,6 @@ Write out/<VIDEO>/cNNN.check.json as strict JSON {"missed":[{"i":<target>,"idea"
 Never copy 6+ of his words in a row. Do not edit the tagger's files. When done, reply with one line per video: chunks checked, missed, false.
 
 AFTER EACH LIST: if you have finished fewer than 3 lists, run `python3 /home/claude/haiku/next-check.py`; if it prints "<VIDEO> <first> <last>", check that list too (same rules); NONE = stop. After your 3rd list stop WITHOUT running it.
+
+## The board can be stale (added 2026-12-07 by the lead)
+The FEN in a block may be an OLD board: the tracker sometimes lost the game, and later talk sits on the last board it saw. If his move is illegal on the given board, or the pieces he names are not there, do NOT rewrite his move to fit the board (no "two-move route", no different square). Write it as false with why starting "board mismatch:" and NO fix. The lead keeps his words and the screen check places them on the right board.

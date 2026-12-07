@@ -7,9 +7,11 @@ Writes merged/<video>/cNNN.json and merged/<video>.log."""
 import json, os, re, sys
 FILLER = re.compile(r"\b(clock|rating|rated|freaking|nervous|messag|chat|viewers?|pause|stream|subscrib|donat|bits|armageddon|ludwig|spending a long time|thinking for)\b", re.I)
 def norm(t):
+    t = re.sub(r",? ?\bI think,? ?", " ", t); t = re.sub(r"\bI'm\b", "the streamer is", t)
     t = re.sub(r"\b[Ww]e\b|\bI\b", "the streamer", t)
     t = re.sub(r"\b(us|me)\b", "the streamer", t); t = re.sub(r"\b(our|my)\b", "the streamer's", t)
     return t
+BOARD_MISMATCH = r"not on (this|the) board|another (game|position)|not legal|cannot be played|cannot reach|in one move|no (white |black )?\w+ (is )?(on|left on|stands on)|there is no|board mismatch"
 LEAD = json.load(open('/home/claude/haiku/lead.json')) if os.path.exists('/home/claude/haiku/lead.json') else []
 for v in [a for a in sys.argv[1:] if a != '--']:
     os.makedirs(f'merged/{v}', exist_ok=True); log = []
@@ -22,7 +24,12 @@ for v in [a for a in sys.argv[1:] if a != '--']:
         for x in chk.get('false', []):
             m = by.get(int(x['i'])); k = x.get('k')
             if m is None or not isinstance(k, int) or k >= len(m['ideas']): continue
-            if x.get('fix') and re.search(r'transcript|cut off', x['fix'], re.I):
+            if re.search(BOARD_MISMATCH, x.get('why', ''), re.I):
+                # the board may be the stale one (talk pinned to the last tracked board): never
+                # bend his moves to fit it; keep his words for the screen rebuild to place
+                log.append(f"KEEP-BOARD {c} i={x['i']}: {m['ideas'][k]['text']} ({x.get('why','')[:80]})")
+                m['ideas'][k]['boardCheck'] = 'needs-screen'
+            elif x.get('fix') and re.search(r'transcript|cut off|breaks off|stops at', x['fix'], re.I):
                 log.append(f"DROP-NOTEACH {c} i={x['i']}: {m['ideas'][k]['text']}"); drop.add((int(x['i']), k))
             elif x.get('fix'):
                 log.append(f"FIX {c} i={x['i']}: {m['ideas'][k]['text']} -> {norm(x['fix'])}")
