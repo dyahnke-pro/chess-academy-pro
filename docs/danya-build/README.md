@@ -87,41 +87,60 @@ summary, THIS FILE wins.
 ## Baseline (before the build, on the 5 first games)
 His ideas computed 28%, said 20%. Picking by fact type tops out ~1 line in 4 being his.
 
-## Merged into the branch (2026-12-06)
+## Merged into the branch (2026-12-06/07)
 - Lesson composer: a fact on the move's own squares leads (`thoughtComposer.touchesMove`);
   Learn door: the fact on their reply's squares leads (`learnTurnDoor.squaresChanged`).
-- `opponentIntent` reads the seat (never names the student's move as theirs).
-- Lessons name the opening on the move that makes it (`openingNamed`,
-  `WriterSettings.namesOpening`), Maróczy said as the Fantasy Variation.
-- `hisVoice`: picturePlan speaks (his idea 3 of 9).
-- New computers: `evalWords` (grades, main mistake, practical move, decision weight),
-  `planIdeas` (+ knownAttack engine veto, nextPlans d2-knight fix), `lineTactics`,
-  `whyNotMove`, `squareReads` (+ `openingRoadsAhead`), `purposeIdeas` (+ speed-run reads
-  no longer name the engine move on a turn a different move was played).
-- Coverage by group (counted / with exclusions noted): evalWords 52/53 (23 excl.),
-  plans 53/68 (13 excl.), tactics 23/24 (7), why-not 33/44 (26), squares 82/82 (34),
-  purpose 69/69 (9). Exclusions are being re-reviewed under the stricter rule.
+- `opponentIntent` reads the seat. Lessons name the opening on the move that makes it,
+  once a game (`lastSaidOpening`). `hisVoice`: picturePlan speaks.
+- Computers: `evalWords`, `planIdeas` (owns the structure plan), `lineTactics` (no
+  self-capturing pins, grouped repeats/mates), `whyNotMove` (king-walk only when forced,
+  grouped check-king, drops a "loses" temptingRefuted owns), `squareReads`,
+  `purposeIdeas`, `boardJudgements`, `habitMoments`, `tryLines` (60/63 tries),
+  deeper opening book (`masters-explorer-book.json`, 42/43 theory ideas; QGD #11/#140/#141
+  excluded as refuted by master games: lead to hand-review), `danyaSelect` composer
+  (`COMPOSER_SELECT='danya'`, fitted on old facts — being re-fit).
+- Coverage: tries 95%, book 98%, purpose 100%, squares 100%, tactics 96%, why-not 88%,
+  plans 56%, habits 38%, evalWords 52/136 on the reviewer's count.
 
-## In flight (worktrees /home/claude/wt-<name>, branches danya-build-<name>)
-whynot (to 95%), plans (to 95%), habits (principle/habit/practical as triggers), tries
-(try-board reads), judge (development/passivity/healthy structure/king safe/prediction/
-wing pressure), composer (design + first fit vs held-out videos), review (false lines,
-duplicates, voice, generality), tagger (scripts/danya-table/, DeepSeek offline, must hit
-95% vs gold before running all videos). Background: bank engine reads.
+## Gold set (2026-12-07)
+- 7 games + 5 ideas the lead restored (the adjudicator called them noise); KID's 36
+  mid-game ideas are `live` with `boardMissing`. Every idea has a register.
+- The 16 ideas the adjudicator disputed: the lead checked all 16 by hand, all stand.
+- KNwKz9Ssi8c (Alapin theory speedrun, David's pick) — HELD OUT. First tagger:
+  `/tmp/tgold/out/KNwKz9Ssi8c.final.json` (119 ideas, 34 computed, 15 said); a blind
+  second tagger writes `.blind.json`; the LEAD is the third check, then commits it.
+
+## The table (scripts/danya-table/, runs on David's Mac)
+- Runs via Desktop Commander on David's Mac, `~/danya-speedrun/dtpack` (venv inside);
+  key in `~/.deepseek.env`, loaded with `set -a; . ~/.deepseek.env; set +a` — never
+  printed, never on a command line. DeepSeek stays (David 2026-12-07: keep the weekly
+  Claude limit for coding; the Haiku test was stopped).
+- v8 on 6 videos: recall 98.8%, precision 94.1% (live 95.6, review 91.6) by the chat
+  judge. The lead's hand check of all 78 "false": ~35 are the judge's error, ~33 real,
+  ~10 undecidable => real precision ~97%, review ~94-95%. Real error classes: moves
+  refitted to the board on screen when he talks about another board; sides in review;
+  added reasons. v9 tagger fixes all three; the judge now gets the streamer's side and a
+  board check, and `DANYA_JUDGE_MODEL=deepseek-reasoner` is being calibrated against the
+  lead's hand count. Tag all 438 only after v9 clears 95/95 per register.
+- tag.py retries a failed window 3 times and varies the temperature after bad JSON.
+
+## In flight
+habits3, plans3 (to 95%), blind Alapin tagger, composer2 (re-fit + held-out per
+register). Bank engine reads: 4 shards (`bank-reads.py i/4`).
 
 ## Next
-1. Merge each group; send the finished ones back for their gaps to 95%.
-2. Match the 2 new games' gold to our computers (held-out test of generality).
-3. Table: tagger passes 95% → tag all 438 videos → a separate agent hand-checks samples
-   on unseen videos → the lead reads a sample → fit the "when he says what" table.
-4. Train the composer and Learn's decider on the table; measure on held-out videos.
-5. Only then replay a game for David. Then main, when David says.
+1. v9 + reasoner judge >= 95/95 per register → tag all 438 (12 workers, caffeinate).
+2. The lead checks the Alapin gold (third check), commits it; measure it held out.
+3. Merge habits3/plans3/composer2; fit the "when he says what" table per register.
+4. Train composer + Learn decider; held-out >= 95%. Then replay a game for David.
+5. Main only when David says.
 
 ## Known open issues
 - `oneRenderer` gate counts templates in statusBand / wrongTryRefutation /
   CoachGameReview (pre-existing). Pre-existing failing tests: moveThoughtFacts ×2,
   planThread ×3, outcomeSentences, captureSaidOnce, chatAnswersEveryComputer, others —
   all fixed before main.
+- 7 moveThoughtFacts tests fail (habits3 owns the fix).
 - `setUpChance` says "their queen is lost" where the queen escapes (26ZX 21.Ng4).
 - Our opening book stops ~15 plies: "book move" / "heavy theory" ideas need deeper data.
 - Learn line "Take your pawn chain apart with their own pawns" reads wrong (seat).
