@@ -134,8 +134,8 @@ function cap(s: string): string {
 }
 
 /** THE QUEEN NEARLY TRAPPED (his "the h6 queen is nearly trapped"): a queen
- *  hit by a lesser piece that has at most two squares it can go to without
- *  being won. Read on the board as it stands, either queen. */
+ *  hit by a lesser piece that has one or two squares it can go to without
+ *  being won (none is `trappedPiece`'s). Built on this file's safe-square read. Read on the board as it stands, either queen. */
 export interface QueenCornered { side: Color; queen: Square; hitter: Square; hitterPiece: string; safe: Square[] }
 
 export function queenCornered(fen: string): QueenCornered[] {
@@ -148,7 +148,8 @@ export function queenCornered(fen: string): QueenCornered[] {
     const hitters = c.attackers(x.square, them).filter((s) => { const p = c.get(s); return !!p && p.type !== 'q' && p.type !== 'k'; });
     if (hitters.length === 0) continue;
     const safe = queenSafeSquares(fen, x.square);
-    if (!safe || safe.length > 2) continue;
+    // No safe square at all is the trapped-piece read's (`trappedPiece.trappedAt`).
+    if (!safe || safe.length === 0 || safe.length > 2) continue;
     const hp = c.get(hitters[0]);
     out.push({ side: x.color, queen: x.square, hitter: hitters[0], hitterPiece: hp?.type ?? 'n', safe });
   }

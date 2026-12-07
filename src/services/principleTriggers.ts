@@ -13,6 +13,7 @@
 import { Chess, type Color, type Square } from 'chess.js';
 import { sideMaterial } from './pieceValues';
 import { isOnHomeSquare } from './development';
+import { findPins } from './pinGeometry';
 
 export interface KingQueenLine { side: Color; king: Square; queen: Square; line: 'file' | 'rank' | 'diagonal'; between: Square[] }
 
@@ -53,7 +54,16 @@ export function kingQueenLine(fen: string): KingQueenLine[] {
         if (p) break;
       }
     }
-    if (!t.moves({ verbose: true }).some((m) => sliders.includes(m.piece) && landing.has(m.to))) continue;
+    // The geometry only nominates the move; the one pin computer says whether
+    // it is a real pin (`pinGeometry.findPins`, `isRealPin`) — a queen that can
+    // simply take the pinner is not pinned.
+    const pinned = t.moves({ verbose: true }).some((m) => {
+      if (!sliders.includes(m.piece) || !landing.has(m.to)) return false;
+      const after = new Chess(t.fen());
+      after.move(m.san);
+      return findPins(after, m.to).length > 0;
+    });
+    if (!pinned) continue;
     out.push({ side, king: k.square, queen: q.square, line, between });
   }
   return out;
