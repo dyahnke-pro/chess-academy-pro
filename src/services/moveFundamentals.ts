@@ -62,6 +62,9 @@ export type MoveFundamentalId =
   /** THE MOVE UNPINS (his "castling unpins the bishop"): a piece of the
    *  mover's pinned to its king or queen is free after the move. */
   | 'unpins'
+  /** THE X-RAY (his "Re1 x-rays the queen on e7"): the moved slider lines
+   *  up on their queen or king through one or two pieces. */
+  | 'x-ray'
   /** A pawn move that frees a home-square bishop's diagonal (d3 opens c1; g3
    *  prepares the fianchetto). Its own idea, so "develop" taught on move 3 does
    *  not silence it on move 9 (hand walk 2026-09-24). */
@@ -118,6 +121,7 @@ export const FUNDAMENTAL_CLAIM_FAMILY: Record<MoveFundamentalId, string | null> 
   'guards-two': null,
   'recapture-pinned': null,
   'unpins': null,
+  'x-ray': null,
   'open-diagonal': null,
   tempo: null,
   'attack-defender': null,
@@ -213,6 +217,7 @@ export const MOVE_FUNDAMENTAL_TAG: Record<MoveFundamentalId, MisconceptionTagId 
   'guards-two': null,
   'recapture-pinned': null,
   'unpins': null,
+  'x-ray': null,
   outpost: 'misplaced-piece',
   // No tag names "ceded the centre" — `space-conceded` is the space axis, not
   // the centre one, and mapping here would file centre evidence under space.
@@ -1142,6 +1147,40 @@ export function computeMoveFundamentals(
     }
   } catch { /* no read */ }
 
+  // ── THE X-RAY (his "Re1 x-rays the black queen on e7"): the moved rook,
+  //    bishop or queen lines up on their queen or king through one or two
+  //    pieces standing between — when those move, the line is open.
+  if (['r', 'b', 'q'].includes(mv.piece)) {
+    const dirs: Array<[number, number]> = [];
+    if (mv.piece !== 'b') dirs.push([1, 0], [-1, 0], [0, 1], [0, -1]);
+    if (mv.piece !== 'r') dirs.push([1, 1], [1, -1], [-1, 1], [-1, -1]);
+    const f0 = mv.to.charCodeAt(0) - 97; const r0 = Number(mv.to[1]) - 1;
+    for (const [df, dr] of dirs) {
+      const between: string[] = [];
+      let hit: { sq: string; type: string } | null = null;
+      for (let f = f0 + df, r = r0 + dr; f >= 0 && f < 8 && r >= 0 && r < 8; f += df, r += dr) {
+        const sq = `${String.fromCharCode(97 + f)}${r + 1}`;
+        const c = after.get(sq as Square);
+        if (!c) continue;
+        if (c.color === enemy && (c.type === 'q' || c.type === 'k') && between.length > 0) { hit = { sq, type: c.type }; break; }
+        between.push(sq);
+        if (between.length > 2) break;
+      }
+      if (!hit || between.length === 0 || between.length > 2) continue;
+      const tn = hit.type === 'q' ? 'queen' : 'king';
+      out.push({
+        id: 'x-ray',
+        weight: 40,
+        led: `lines up on their ${tn} on ${hit.sq} through ${andList(between)}: when ${between.length > 1 ? 'those pieces move' : 'that piece moves'}, the ${tn} is hit`,
+        selfContained: `x-rays their ${tn} on ${hit.sq} through ${andList(between)}`,
+        imperative: `line up on their ${tn} on ${hit.sq}, even through pieces`,
+        pointer: `put a piece on the line of their ${tn} on ${hit.sq}`,
+        squares: [mv.to, ...between, hit.sq],
+      });
+      break;
+    }
+  }
+
   // ── THE SQUARE, WHILE IT IS FREE (Danya gold: "…Bf5 now, before Bd3 takes
   //    the square away"). A minor developing to a square it lands on safely
   //    now, where one developing move of theirs (a knight or bishop off its
@@ -1681,6 +1720,7 @@ const PRINCIPLE_REASON: Record<MoveFundamental['id'], string | null> = {
   'guards-two': 'when two of your pieces are in danger, look for the one move that guards both',
   'recapture-pinned': 'before taking back, check which of your pieces is pinned — a pinned piece cannot take',
   'unpins': 'a pinned piece is half a piece: free it before you need it',
+  'x-ray': 'a line through pieces is still a line: when they move, it opens',
 };
 
 
@@ -1758,6 +1798,7 @@ const REASON_NAMES_SIDES: Record<MoveFundamental['id'], boolean> = {
   'guards-two': true,
   'recapture-pinned': true,
   'unpins': true,
+  'x-ray': true,
 };
 
 /** The reason a rule gives is TRUE on this board. The tempo reason talks about
@@ -1843,6 +1884,7 @@ const REPEAT_TEACHES: Record<MoveFundamental['id'], boolean> = {
   'guards-two': false,
   'recapture-pinned': false,
   'unpins': false,
+  'x-ray': false,
 };
 
 /** Which positive fundamentals are opening PRINCIPLES a beginner is taught.
@@ -1866,6 +1908,7 @@ const IS_OPENING_PRINCIPLE: Record<MoveFundamental['id'], boolean> = {
   'guards-two': false,
   'recapture-pinned': false,
   'unpins': false,
+  'x-ray': false,
   // Kicking a piece with a pawn to gain time is taught as a rule of the
   // opening — his 9.f4 "chasing the knight away".
   tempo: true,
