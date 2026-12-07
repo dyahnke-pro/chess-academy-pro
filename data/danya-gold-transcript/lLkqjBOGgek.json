@@ -2533,6 +2533,20 @@
    "ourLineSaid": false,
    "register": "review",
    "source": "adjudicated"
+  },
+  {
+   "t": 853,
+   "fen": "r5k1/1p3ppp/2pqr3/p2n4/3Pp1N1/P3P2P/1PRQ1PP1/R5K1 b - - 0 20",
+   "noteId": null,
+   "san": null,
+   "idea": "The trade on g4 brings Black's knight back into the game",
+   "kind": "trade",
+   "about": "board",
+   "computedBy": [],
+   "ourLineSaid": false,
+   "source": "lead-hand",
+   "checkerFlag": null,
+   "register": "live"
   }
  ],
  "gameEndsAt": 1384.5
