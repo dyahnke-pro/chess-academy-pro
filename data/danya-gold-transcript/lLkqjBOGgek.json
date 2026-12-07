@@ -3705,8 +3705,6 @@
         "f6"
       ],
       "pathFrom": "start",
-      "boardMissing": "post-game analysis board, not tracked",
-      "screenFen": "rnbqk2r/pp2bppp/2p2n2/3p2B1/3P4/2N1P3/PP3PPP/R2QKBNR w KQkq - 1 7",
       "tOld": 2198.5,
       "tSource": "ledger",
       "fenSource": "bank-full-san"
@@ -3771,8 +3769,6 @@
         "Nh2"
       ],
       "pathFrom": "start",
-      "boardMissing": "post-game analysis board, not tracked",
-      "screenFen": "rnbqk2r/pp2bppp/2p2n2/3p2B1/3P4/2N1P3/PP3PPP/R2QKBNR w KQkq - 1 7",
       "tOld": 2230.6,
       "tSource": "ledger",
       "fenSource": "bank-full-san"
@@ -3997,8 +3993,6 @@
         "h5"
       ],
       "pathFrom": "start",
-      "boardMissing": "post-game analysis board, not tracked",
-      "screenFen": "rnbqk2r/pp2bppp/2p2n2/3p2B1/3P4/2N1P3/PP3PPP/R2QKBNR w KQkq - 1 7",
       "tOld": 2322.3,
       "tSource": "ledger",
       "fenSource": "bank-full-san"
@@ -4221,8 +4215,6 @@
         "Nxf4"
       ],
       "pathFrom": "start",
-      "boardMissing": "post-game analysis board, not tracked",
-      "screenFen": "rnbqk2r/pp2bppp/2p2n2/3p2B1/3P4/2N1P3/PP3PPP/R2QKBNR w KQkq - 1 7",
       "tOld": 2357.5,
       "tSource": "ledger",
       "fenSource": "bank-full-san"
@@ -4440,8 +4432,6 @@
         "Rxg3"
       ],
       "pathFrom": "start",
-      "boardMissing": "post-game analysis board, not tracked",
-      "screenFen": "rnbqk2r/pp2bppp/2p2n2/3p2B1/3P4/2N1P3/PP3PPP/R2QKBNR w KQkq - 1 7",
       "tOld": 2436.8,
       "tSource": "ledger",
       "fenSource": "bank-full-san"

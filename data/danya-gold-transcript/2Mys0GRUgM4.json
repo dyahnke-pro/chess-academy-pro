@@ -910,7 +910,6 @@
       "computedBy": [],
       "ourLineSaid": false,
       "register": "live",
-      "boardMissing": "bank has no boards between t=441.5 and t=1108 (mid-game)",
       "tOld": null,
       "tSource": "ledger",
       "fenSource": "bank-full-time"
@@ -926,14 +925,13 @@
       "computedBy": [],
       "ourLineSaid": false,
       "register": "live",
-      "boardMissing": "bank has no boards between t=441.5 and t=1108 (mid-game)",
       "tOld": null,
       "tSource": "ledger",
       "fenSource": "bank-full-time"
     },
     {
       "t": 491.8,
-      "fen": null,
+      "fen": "2r2rk1/3Q1p1p/1qn2bp1/pN2p3/2P1P3/P4P2/1P4PP/2KR1BNR w - - 1 17",
       "noteId": null,
       "san": null,
       "idea": "…Bg5+ could cut the king off from the rook, making …Rd8 a pin",
@@ -942,13 +940,13 @@
       "computedBy": [],
       "ourLineSaid": false,
       "register": "live",
-      "boardMissing": "bank has no boards between t=441.5 and t=1108 (mid-game)",
       "tOld": null,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenSource": "bank-full-time"
     },
     {
       "t": 504.6,
-      "fen": null,
+      "fen": "2r2rk1/3Q1p1p/1qn2bp1/pN2p3/2P1P3/P4P2/1P4PP/2KR1BNR w - - 1 17",
       "noteId": null,
       "san": null,
       "idea": "Be2 guards the rook but …Rfd8 still worries",
@@ -957,13 +955,13 @@
       "computedBy": [],
       "ourLineSaid": false,
       "register": "live",
-      "boardMissing": "bank has no boards between t=441.5 and t=1108 (mid-game)",
       "tOld": null,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenSource": "bank-full-time"
     },
     {
       "t": 524.6,
-      "fen": null,
+      "fen": "2r2rk1/3Q1p1p/1qn2bp1/pN2p3/2P1P3/P4P2/1P4PP/2KR1BNR w - - 1 17",
       "noteId": null,
       "san": null,
       "idea": "Qg4 abandons the king; keep the queen close",
@@ -972,9 +970,9 @@
       "computedBy": [],
       "ourLineSaid": false,
       "register": "live",
-      "boardMissing": "bank has no boards between t=441.5 and t=1108 (mid-game)",
       "tOld": null,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenSource": "bank-full-time"
     },
     {
       "t": 533.5,
@@ -987,7 +985,6 @@
       "computedBy": [],
       "ourLineSaid": false,
       "register": "live",
-      "boardMissing": "bank has no boards between t=441.5 and t=1108 (mid-game)",
       "tOld": null,
       "tSource": "ledger",
       "fenSource": "bank-full-time"
@@ -1003,7 +1000,6 @@
       "computedBy": [],
       "ourLineSaid": false,
       "register": "live",
-      "boardMissing": "bank has no boards between t=441.5 and t=1108 (mid-game)",
       "tOld": null,
       "tSource": "ledger",
       "fenSource": "bank-full-time"
@@ -1019,14 +1015,13 @@
       "computedBy": [],
       "ourLineSaid": false,
       "register": "live",
-      "boardMissing": "bank has no boards between t=441.5 and t=1108 (mid-game)",
       "tOld": null,
       "tSource": "ledger",
       "fenSource": "bank-full-time"
     },
     {
       "t": 579.6,
-      "fen": null,
+      "fen": "2rr2k1/5p1p/1qn2bp1/pN2p3/2P1P3/P4P2/1P1Q2PP/2KR1BNR w - - 3 18",
       "noteId": null,
       "san": null,
       "idea": "…Nd6 would walk into a pin",
@@ -1035,13 +1030,13 @@
       "computedBy": [],
       "ourLineSaid": false,
       "register": "live",
-      "boardMissing": "bank has no boards between t=441.5 and t=1108 (mid-game)",
       "tOld": null,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenSource": "bank-full-time"
     },
     {
       "t": 590.6,
-      "fen": null,
+      "fen": "2rr2k1/5p1p/1qn2bp1/pN2p3/2P1P3/P4P2/1PQ3PP/2KR1BNR b - - 4 18",
       "noteId": null,
       "san": null,
       "idea": "If …Nd4, simply take the knight; c4 is well defended",
@@ -1050,9 +1045,9 @@
       "computedBy": [],
       "ourLineSaid": false,
       "register": "live",
-      "boardMissing": "bank has no boards between t=441.5 and t=1108 (mid-game)",
       "tOld": null,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenSource": "bank-full-time"
     },
     {
       "t": 611.5,
@@ -1065,7 +1060,6 @@
       "computedBy": [],
       "ourLineSaid": false,
       "register": "live",
-      "boardMissing": "bank has no boards between t=441.5 and t=1108 (mid-game)",
       "tOld": null,
       "tSource": "ledger",
       "fenSource": "bank-full-time"
@@ -1081,7 +1075,6 @@
       "computedBy": [],
       "ourLineSaid": false,
       "register": "live",
-      "boardMissing": "bank has no boards between t=441.5 and t=1108 (mid-game)",
       "tOld": null,
       "tSource": "ledger",
       "fenSource": "bank-full-time"
@@ -1097,7 +1090,6 @@
       "computedBy": [],
       "ourLineSaid": false,
       "register": "live",
-      "boardMissing": "bank has no boards between t=441.5 and t=1108 (mid-game)",
       "tOld": null,
       "tSource": "ledger",
       "fenSource": "bank-full-time"
@@ -1113,7 +1105,6 @@
       "computedBy": [],
       "ourLineSaid": false,
       "register": "live",
-      "boardMissing": "bank has no boards between t=441.5 and t=1108 (mid-game)",
       "tOld": null,
       "tSource": "ledger",
       "fenSource": "bank-full-time"
@@ -1129,14 +1120,13 @@
       "computedBy": [],
       "ourLineSaid": false,
       "register": "live",
-      "boardMissing": "bank has no boards between t=441.5 and t=1108 (mid-game)",
       "tOld": null,
       "tSource": "ledger",
       "fenSource": "bank-full-time"
     },
     {
       "t": 700.5,
-      "fen": null,
+      "fen": "1r1r2k1/5p1p/1q4p1/p7/2PpP3/P2BbP2/1PQ1N1PP/K2R3R b - - 7 23",
       "noteId": null,
       "san": null,
       "idea": "Ka2 is less precise because of a later …Qb3+",
@@ -1145,9 +1135,9 @@
       "computedBy": [],
       "ourLineSaid": false,
       "register": "live",
-      "boardMissing": "bank has no boards between t=441.5 and t=1108 (mid-game)",
       "tOld": null,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenSource": "bank-full-time"
     },
     {
       "t": 724.6,
@@ -1160,7 +1150,6 @@
       "computedBy": [],
       "ourLineSaid": false,
       "register": "live",
-      "boardMissing": "bank has no boards between t=441.5 and t=1108 (mid-game)",
       "tOld": null,
       "tSource": "ledger",
       "fenSource": "bank-full-time"
@@ -1176,14 +1165,13 @@
       "computedBy": [],
       "ourLineSaid": false,
       "register": "live",
-      "boardMissing": "bank has no boards between t=441.5 and t=1108 (mid-game)",
       "tOld": null,
       "tSource": "ledger",
       "fenSource": "bank-full-time"
     },
     {
       "t": 741.0,
-      "fen": null,
+      "fen": "1r4k1/5p1p/1r4p1/p1q4P/2PpP3/P2BbP2/1PQ1N1P1/KR5R b - - 2 26",
       "noteId": null,
       "san": null,
       "idea": "…Rxb2 Rxb2 …Qxa3+ is a paper tiger; Ra2 ends it",
@@ -1192,9 +1180,9 @@
       "computedBy": [],
       "ourLineSaid": false,
       "register": "live",
-      "boardMissing": "bank has no boards between t=441.5 and t=1108 (mid-game)",
       "tOld": null,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenSource": "bank-full-time"
     },
     {
       "t": 756.7,
@@ -1207,7 +1195,6 @@
       "computedBy": [],
       "ourLineSaid": false,
       "register": "live",
-      "boardMissing": "bank has no boards between t=441.5 and t=1108 (mid-game)",
       "tOld": null,
       "tSource": "ledger",
       "fenSource": "bank-full-time"
@@ -1223,7 +1210,6 @@
       "computedBy": [],
       "ourLineSaid": false,
       "register": "live",
-      "boardMissing": "bank has no boards between t=441.5 and t=1108 (mid-game)",
       "tOld": null,
       "tSource": "ledger",
       "fenSource": "bank-full-time"
@@ -1239,14 +1225,13 @@
       "computedBy": [],
       "ourLineSaid": false,
       "register": "live",
-      "boardMissing": "bank has no boards between t=441.5 and t=1108 (mid-game)",
       "tOld": null,
       "tSource": "ledger",
       "fenSource": "bank-full-time"
     },
     {
       "t": 793.5,
-      "fen": null,
+      "fen": "1r4k1/7p/6p1/2q5/p1PpPP2/Pr1Bb3/KPQ1N1P1/1R5R b - - 0 29",
       "noteId": null,
       "san": null,
       "idea": "Black's …Bxa3 mate idea needs another piece, which he lacks",
@@ -1255,9 +1240,9 @@
       "computedBy": [],
       "ourLineSaid": false,
       "register": "live",
-      "boardMissing": "bank has no boards between t=441.5 and t=1108 (mid-game)",
       "tOld": null,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenSource": "bank-full-time"
     },
     {
       "t": 810.6,
@@ -1270,7 +1255,6 @@
       "computedBy": [],
       "ourLineSaid": false,
       "register": "live",
-      "boardMissing": "bank has no boards between t=441.5 and t=1108 (mid-game)",
       "tOld": null,
       "tSource": "ledger",
       "fenSource": "bank-full-time"
@@ -1286,7 +1270,6 @@
       "computedBy": [],
       "ourLineSaid": false,
       "register": "live",
-      "boardMissing": "bank has no boards between t=441.5 and t=1108 (mid-game)",
       "tOld": null,
       "tSource": "ledger",
       "fenSource": "bank-full-time"
@@ -1302,7 +1285,6 @@
       "computedBy": [],
       "ourLineSaid": false,
       "register": "live",
-      "boardMissing": "bank has no boards between t=441.5 and t=1108 (mid-game)",
       "tOld": null,
       "tSource": "ledger",
       "fenSource": "bank-full-time"
@@ -1318,14 +1300,13 @@
       "computedBy": [],
       "ourLineSaid": false,
       "register": "live",
-      "boardMissing": "bank has no boards between t=441.5 and t=1108 (mid-game)",
       "tOld": null,
       "tSource": "ledger",
       "fenSource": "bank-full-time"
     },
     {
       "t": 890.0,
-      "fen": null,
+      "fen": "1r4k1/7p/2q3p1/4PP2/p1Pp4/Pr1Bb3/KPQ1N1P1/1R5R b - - 0 31",
       "noteId": null,
       "san": null,
       "idea": "Alternative: Be4-d5 then a sac on h7",
@@ -1334,9 +1315,9 @@
       "computedBy": [],
       "ourLineSaid": false,
       "register": "live",
-      "boardMissing": "bank has no boards between t=441.5 and t=1108 (mid-game)",
       "tOld": null,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenSource": "bank-full-time"
     },
     {
       "t": 918.8,
@@ -1349,7 +1330,6 @@
       "computedBy": [],
       "ourLineSaid": false,
       "register": "live",
-      "boardMissing": "bank has no boards between t=441.5 and t=1108 (mid-game)",
       "tOld": null,
       "tSource": "ledger",
       "fenSource": "bank-full-time"
@@ -1365,7 +1345,6 @@
       "computedBy": [],
       "ourLineSaid": false,
       "register": "live",
-      "boardMissing": "bank has no boards between t=441.5 and t=1108 (mid-game)",
       "tOld": null,
       "tSource": "ledger",
       "fenSource": "bank-full-time"
@@ -1381,7 +1360,6 @@
       "computedBy": [],
       "ourLineSaid": false,
       "register": "live",
-      "boardMissing": "bank has no boards between t=441.5 and t=1108 (mid-game)",
       "tOld": null,
       "tSource": "ledger",
       "fenSource": "bank-full-time"
@@ -1397,7 +1375,6 @@
       "computedBy": [],
       "ourLineSaid": false,
       "register": "live",
-      "boardMissing": "bank has no boards between t=441.5 and t=1108 (mid-game)",
       "tOld": null,
       "tSource": "ledger",
       "fenSource": "bank-full-time"
@@ -1413,7 +1390,6 @@
       "computedBy": [],
       "ourLineSaid": false,
       "register": "live",
-      "boardMissing": "bank has no boards between t=441.5 and t=1108 (mid-game)",
       "tOld": null,
       "tSource": "ledger",
       "fenSource": "bank-full-time"
@@ -1429,7 +1405,6 @@
       "computedBy": [],
       "ourLineSaid": false,
       "register": "live",
-      "boardMissing": "bank has no boards between t=441.5 and t=1108 (mid-game)",
       "tOld": null,
       "tSource": "ledger",
       "fenSource": "bank-full-time"
@@ -1445,7 +1420,6 @@
       "computedBy": [],
       "ourLineSaid": false,
       "register": "live",
-      "boardMissing": "bank has no boards between t=441.5 and t=1108 (mid-game)",
       "tOld": null,
       "tSource": "ledger",
       "fenSource": "bank-full-time"
@@ -1461,7 +1435,6 @@
       "computedBy": [],
       "ourLineSaid": false,
       "register": "live",
-      "boardMissing": "bank has no boards between t=441.5 and t=1108 (mid-game)",
       "tOld": null,
       "tSource": "ledger",
       "fenSource": "bank-full-time"

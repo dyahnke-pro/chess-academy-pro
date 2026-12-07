@@ -1708,8 +1708,6 @@
         "Qh3"
       ],
       "pathFrom": "screen board (ply 34)",
-      "boardMissing": "game board past tracking loss (recovered chess.com game)",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
       "tOld": 1167.5,
       "tSource": "ledger",
       "fenSource": "bank-full-time"
@@ -1734,8 +1732,6 @@
         "Qh3"
       ],
       "pathFrom": "screen board (ply 34)",
-      "boardMissing": "game board past tracking loss (recovered chess.com game)",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
       "tOld": 1211.4,
       "tSource": "ledger",
       "fenSource": "bank-full-time"
@@ -1760,8 +1756,6 @@
         "Qh3"
       ],
       "pathFrom": "screen board (ply 34)",
-      "boardMissing": "game board past tracking loss (recovered chess.com game)",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
       "tOld": 1225.2,
       "tSource": "ledger",
       "fenSource": "bank-full-time"
@@ -1786,8 +1780,6 @@
         "Qh3"
       ],
       "pathFrom": "screen board (ply 34)",
-      "boardMissing": "game board past tracking loss (recovered chess.com game)",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
       "tOld": 1185.6,
       "tSource": "ledger",
       "fenSource": "bank-full-time"
@@ -1813,8 +1805,6 @@
         "Re7"
       ],
       "pathFrom": "screen board (ply 34)",
-      "boardMissing": "game board past tracking loss (recovered chess.com game)",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
       "tOld": 1230.0,
       "tSource": "ledger",
       "fenSource": "bank-full-time"
@@ -1841,8 +1831,6 @@
         "dxe5"
       ],
       "pathFrom": "screen board (ply 34)",
-      "boardMissing": "game board past tracking loss (recovered chess.com game)",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
       "tOld": 1250.5,
       "tSource": "ledger",
       "fenSource": "bank-full-time"
@@ -1850,7 +1838,7 @@
     {
       "t": 1207.4,
       "tEstimated": true,
-      "fen": null,
+      "fen": "2k2rn1/ppqnr2p/2pb1pp1/4p3/2NPP3/2PBBR1Q/PP4PP/5RK1 w - - 2 19",
       "noteId": null,
       "san": "dxe5",
       "idea": "After dxe5, ...Nxe5 is illegal: the d7 knight is pinned to c8",
@@ -1869,15 +1857,14 @@
         "dxe5"
       ],
       "pathFrom": "screen board (ply 34)",
-      "boardMissing": "game board past tracking loss (recovered chess.com game)",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
       "tOld": 1259.0,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenSource": "bank-full-time"
     },
     {
       "t": 1207.4,
       "tEstimated": true,
-      "fen": null,
+      "fen": "2k2rn1/ppqnr2p/2pb1pp1/4p3/2NPP3/2PBBR1Q/PP4PP/5RK1 w - - 2 19",
       "noteId": null,
       "san": "dxe5",
       "idea": "...fxe5 drops the f8 rook, which is why the rooks were doubled on f",
@@ -1896,10 +1883,9 @@
         "dxe5"
       ],
       "pathFrom": "screen board (ply 34)",
-      "boardMissing": "game board past tracking loss (recovered chess.com game)",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
       "tOld": 1260.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenSource": "bank-full-time"
     },
     {
       "t": 1216.1,
@@ -1924,8 +1910,6 @@
         "Bxe5"
       ],
       "pathFrom": "screen board (ply 34)",
-      "boardMissing": "game board past tracking loss (recovered chess.com game)",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
       "tOld": 1270.6,
       "tSource": "ledger",
       "fenSource": "bank-full-time"
@@ -1954,8 +1938,6 @@
         "Bc5"
       ],
       "pathFrom": "screen board (ply 34)",
-      "boardMissing": "game board past tracking loss (recovered chess.com game)",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
       "tOld": 1280.7,
       "tSource": "ledger",
       "fenSource": "bank-full-time"
@@ -1985,8 +1967,6 @@
         "Bxh2+"
       ],
       "pathFrom": "screen board (ply 34)",
-      "boardMissing": "game board past tracking loss (recovered chess.com game)",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
       "tOld": 1296.8,
       "tSource": "ledger",
       "fenSource": "bank-full-time"
@@ -2017,8 +1997,6 @@
         "Kh1"
       ],
       "pathFrom": "screen board (ply 34)",
-      "boardMissing": "game board past tracking loss (recovered chess.com game)",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
       "tOld": 1310.8,
       "tSource": "ledger",
       "fenSource": "bank-full-time"
@@ -2050,8 +2028,6 @@
         "Be5"
       ],
       "pathFrom": "screen board (ply 34)",
-      "boardMissing": "game board past tracking loss (recovered chess.com game)",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
       "tOld": 1340.6,
       "tSource": "ledger",
       "fenSource": "bank-full-time"
@@ -2059,7 +2035,7 @@
     {
       "t": 1267.7,
       "tEstimated": true,
-      "fen": null,
+      "fen": "2k2rn1/ppqnr2p/2p2pp1/2B5/2N1P3/2PB1R1Q/PP4Pb/5R1K b - - 1 21",
       "noteId": null,
       "san": "Be5",
       "idea": "Taking the h7 pawn worried him: an h-file pin could follow",
@@ -2083,15 +2059,14 @@
         "Be5"
       ],
       "pathFrom": "screen board (ply 34)",
-      "boardMissing": "game board past tracking loss (recovered chess.com game)",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
       "tOld": 1344.3,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenSource": "bank-full-time"
     },
     {
       "t": 1276.7,
       "tEstimated": true,
-      "fen": null,
+      "fen": "2k2rn1/ppqnr2p/2p2pp1/2B5/2N1P3/2PB1R1Q/PP4Pb/5R1K b - - 1 21",
       "noteId": null,
       "san": "Be5",
       "idea": "Option: Nxe5 Qxe5 then Rd1 to pile on the pinned d7 knight",
@@ -2115,10 +2090,9 @@
         "Be5"
       ],
       "pathFrom": "screen board (ply 34)",
-      "boardMissing": "game board past tracking loss (recovered chess.com game)",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
       "tOld": 1356.4,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenSource": "bank-full-time"
     },
     {
       "t": 1285.6,
@@ -2149,8 +2123,6 @@
         "Nxe7"
       ],
       "pathFrom": "screen board (ply 34)",
-      "boardMissing": "game board past tracking loss (recovered chess.com game)",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
       "tOld": 1376.0,
       "tSource": "ledger",
       "fenSource": "bank-full-time"
@@ -2184,8 +2156,6 @@
         "Nxe7"
       ],
       "pathFrom": "screen board (ply 34)",
-      "boardMissing": "game board past tracking loss (recovered chess.com game)",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
       "tOld": 1389.9,
       "tSource": "ledger",
       "fenSource": "bank-full-time"
@@ -2219,7 +2189,7 @@
     {
       "t": 1335.8,
       "tEstimated": true,
-      "fen": null,
+      "fen": "2k2r2/ppqnn2p/2p1Qpp1/4b3/2N1P3/2PB1R2/PP4P1/5R1K b - - 1 23",
       "noteId": null,
       "san": "Re8",
       "idea": "One line ends in a draw by checks; against him, play to win",
@@ -2247,10 +2217,9 @@
         "Re8"
       ],
       "pathFrom": "screen board (ply 34)",
-      "boardMissing": "game board past tracking loss (recovered chess.com game)",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
       "tOld": 1456.6,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenSource": "bank-full-time"
     },
     {
       "t": 1359.4,
@@ -2284,8 +2253,6 @@
         "Rxf6"
       ],
       "pathFrom": "screen board (ply 34)",
-      "boardMissing": "game board past tracking loss (recovered chess.com game)",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
       "tOld": 1506.2,
       "tSource": "ledger",
       "fenSource": "bank-full-time"
@@ -2293,7 +2260,7 @@
     {
       "t": 1397.9,
       "tEstimated": true,
-      "fen": null,
+      "fen": "2k1r3/ppqnn2p/2p1Qpp1/4b3/2N1P3/2PB1R2/PP4P1/5R1K w - - 2 24",
       "noteId": null,
       "san": "Rxf6",
       "idea": "After Rxf6, Nd6+ and Rxf6, taking with ...Nxf6 allows mate",
@@ -2326,10 +2293,9 @@
         "Rxf6"
       ],
       "pathFrom": "screen board (ply 34)",
-      "boardMissing": "game board past tracking loss (recovered chess.com game)",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
       "tOld": 1554.2,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenSource": "bank-full-time"
     },
     {
       "t": 1387.9,
@@ -2368,8 +2334,6 @@
         "Rf8"
       ],
       "pathFrom": "screen board (ply 34)",
-      "boardMissing": "game board past tracking loss (recovered chess.com game)",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
       "tOld": 1571.5,
       "tSource": "ledger",
       "fenSource": "bank-full-time"
@@ -2420,7 +2384,7 @@
     {
       "t": 1458.3,
       "tEstimated": true,
-      "fen": null,
+      "fen": "3kr3/ppqnn2p/2pNQbp1/8/4P3/2PB4/PP4P1/5R1K w - - 2 26",
       "noteId": null,
       "san": "Nf7+",
       "idea": "If Black gives the rook on f7, White is an exchange up and attacking",
@@ -2455,10 +2419,9 @@
         "Nf7+"
       ],
       "pathFrom": "screen board (ply 34)",
-      "boardMissing": "game board past tracking loss (recovered chess.com game)",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
       "tOld": 1634.6,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenSource": "bank-full-time"
     },
     {
       "t": 1427.4,
@@ -2500,8 +2463,6 @@
         "Rf3"
       ],
       "pathFrom": "screen board (ply 34)",
-      "boardMissing": "game board past tracking loss (recovered chess.com game)",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
       "tOld": 1651.6,
       "tSource": "ledger",
       "fenSource": "bank-full-time"
@@ -2546,8 +2507,6 @@
         "Rf3"
       ],
       "pathFrom": "screen board (ply 34)",
-      "boardMissing": "game board past tracking loss (recovered chess.com game)",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
       "tOld": 1669.0,
       "tSource": "ledger",
       "fenSource": "bank-full-time"
@@ -2592,8 +2551,6 @@
         "Rf3"
       ],
       "pathFrom": "screen board (ply 34)",
-      "boardMissing": "game board past tracking loss (recovered chess.com game)",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
       "tOld": 1682.2,
       "tSource": "ledger",
       "fenSource": "bank-full-time"
@@ -2638,8 +2595,6 @@
         "Rf3"
       ],
       "pathFrom": "screen board (ply 34)",
-      "boardMissing": "game board past tracking loss (recovered chess.com game)",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
       "tOld": 1689.6,
       "tSource": "ledger",
       "fenSource": "bank-full-time"
@@ -2647,7 +2602,7 @@
     {
       "t": 1495.3,
       "tEstimated": true,
-      "fen": null,
+      "fen": "3kr3/ppqnn2p/2pNQbp1/8/4P3/2PB4/PP4P1/5R1K w - - 2 26",
       "noteId": null,
       "san": "Rf3",
       "idea": "After ...Qb6 there is time to activate the bishop or play b4",
@@ -2684,10 +2639,9 @@
         "Rf3"
       ],
       "pathFrom": "screen board (ply 34)",
-      "boardMissing": "game board past tracking loss (recovered chess.com game)",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
       "tOld": 1709.1,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenSource": "bank-full-time"
     },
     {
       "t": 1526.8,
@@ -2730,8 +2684,6 @@
         "Rg8"
       ],
       "pathFrom": "screen board (ply 34)",
-      "boardMissing": "game board past tracking loss (recovered chess.com game)",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
       "tOld": 1751.8,
       "tSource": "ledger",
       "fenSource": "bank-full-time"
@@ -2777,8 +2729,6 @@
         "Rg8"
       ],
       "pathFrom": "screen board (ply 34)",
-      "boardMissing": "game board past tracking loss (recovered chess.com game)",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
       "tOld": 1770.8,
       "tSource": "ledger",
       "fenSource": "bank-full-time"
@@ -2826,8 +2776,6 @@
         "Rg7"
       ],
       "pathFrom": "screen board (ply 34)",
-      "boardMissing": "game board past tracking loss (recovered chess.com game)",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
       "tOld": 1777.6,
       "tSource": "ledger",
       "fenSource": "bank-full-time"
@@ -2875,8 +2823,6 @@
         "Rg7"
       ],
       "pathFrom": "screen board (ply 34)",
-      "boardMissing": "game board past tracking loss (recovered chess.com game)",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
       "tOld": 1815.9,
       "tSource": "ledger",
       "fenSource": "bank-full-time"
@@ -2884,7 +2830,7 @@
     {
       "t": 1583.6,
       "tEstimated": true,
-      "fen": null,
+      "fen": "4k1r1/ppqnnN1p/2p1Q1p1/8/1P2P3/2PB1R2/P5P1/7K b - - 0 29",
       "noteId": null,
       "san": "Nf8",
       "idea": "...Nf8 loses to Nd6+",
@@ -2926,10 +2872,9 @@
         "Nf8"
       ],
       "pathFrom": "screen board (ply 34)",
-      "boardMissing": "game board past tracking loss (recovered chess.com game)",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
       "tOld": 1803.7,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenSource": "bank-full-time"
     },
     {
       "t": 1613.1,
@@ -2975,8 +2920,6 @@
         "e5"
       ],
       "pathFrom": "screen board (ply 34)",
-      "boardMissing": "game board past tracking loss (recovered chess.com game)",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
       "tOld": 1842.0,
       "tSource": "ledger",
       "fenSource": "bank-full-time"
@@ -2984,7 +2927,7 @@
     {
       "t": 1624.4,
       "tEstimated": true,
-      "fen": null,
+      "fen": "4kr2/ppqnnN1p/2p1Q1p1/8/4P3/2PB1R2/PP4P1/7K b - - 4 28",
       "noteId": null,
       "san": "Qb6",
       "idea": "In the Nd6+ Kd8 Rf7 line, ...Qe3 saves Black",
@@ -3026,10 +2969,9 @@
         "Qb6"
       ],
       "pathFrom": "screen board (ply 34)",
-      "boardMissing": "game board past tracking loss (recovered chess.com game)",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
       "tOld": 1901.1,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenSource": "bank-full-time"
     },
     {
       "t": 1671.1,
@@ -3086,7 +3028,7 @@
     {
       "t": 1692.8,
       "tEstimated": true,
-      "fen": null,
+      "fen": "4k1r1/ppqnnN1p/2p1Q1p1/8/1P2P3/2PB1R2/P5P1/7K b - - 0 29",
       "noteId": null,
       "san": "a5",
       "idea": "Rd3 or Qd6 instead was clearly winning; he missed it",
@@ -3130,10 +3072,9 @@
         "a5"
       ],
       "pathFrom": "screen board (ply 34)",
-      "boardMissing": "game board past tracking loss (recovered chess.com game)",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
       "tOld": 1954.6,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenSource": "bank-full-time"
     },
     {
       "t": 1719.8,
@@ -3356,8 +3297,6 @@
         "Kf8"
       ],
       "pathFrom": "screen board (ply 34)",
-      "boardMissing": "game board past tracking loss (recovered chess.com game)",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
       "tOld": 2011.9,
       "tSource": "ledger",
       "fenSource": "bank-full-time"
@@ -3416,8 +3355,6 @@
         "Qxd7"
       ],
       "pathFrom": "screen board (ply 34)",
-      "boardMissing": "game board past tracking loss (recovered chess.com game)",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
       "tOld": 2028.0,
       "tSource": "ledger",
       "fenSource": "bank-full-time"
@@ -3775,8 +3712,6 @@
         "Bc4"
       ],
       "pathFrom": "start",
-      "boardMissing": "post-game analysis board, not tracked",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
       "tOld": 2206.9,
       "tSource": "ledger",
       "fenSource": "bank-full-san"
@@ -3983,8 +3918,6 @@
         "Bxf3"
       ],
       "pathFrom": "start",
-      "boardMissing": "post-game analysis board, not tracked",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
       "tOld": 2372.7,
       "tSource": "ledger",
       "fenSource": "bank-full-san"
@@ -4069,8 +4002,6 @@
         "Bd6"
       ],
       "pathFrom": "start",
-      "boardMissing": "post-game analysis board, not tracked",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
       "tOld": 2434.6,
       "tSource": "ledger",
       "fenSource": "bank-full-san"
@@ -4114,8 +4045,6 @@
         "Bd6"
       ],
       "pathFrom": "start",
-      "boardMissing": "post-game analysis board, not tracked",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
       "tOld": 2442.7,
       "tSource": "ledger",
       "fenSource": "bank-full-san"
@@ -4161,8 +4090,6 @@
         "Qc7"
       ],
       "pathFrom": "start",
-      "boardMissing": "post-game analysis board, not tracked",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
       "tOld": 2451.9,
       "tSource": "ledger",
       "fenSource": "bank-full-time"
@@ -4483,8 +4410,6 @@
         "Rde8"
       ],
       "pathFrom": "start",
-      "boardMissing": "post-game analysis board, not tracked",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
       "tOld": 2686.2,
       "tSource": "ledger",
       "fenSource": "bank-full-san"
@@ -4587,8 +4512,6 @@
         "Rde8"
       ],
       "pathFrom": "start",
-      "boardMissing": "post-game analysis board, not tracked",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
       "tOld": 2721.5,
       "tSource": "ledger",
       "fenSource": "bank-full-san"
@@ -4641,8 +4564,6 @@
         "Qg3"
       ],
       "pathFrom": "start",
-      "boardMissing": "post-game analysis board, not tracked",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
       "tOld": 2730.8,
       "tSource": "ledger",
       "fenSource": "bank-full-san"
@@ -4696,8 +4617,6 @@
         "Ng8"
       ],
       "pathFrom": "start",
-      "boardMissing": "post-game analysis board, not tracked",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
       "tOld": 2738.1,
       "tSource": "ledger",
       "fenSource": "bank-full-san"
@@ -4908,8 +4827,6 @@
         "Ng8"
       ],
       "pathFrom": "start",
-      "boardMissing": "post-game analysis board, not tracked",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
       "tOld": 2829.6,
       "tSource": "ledger",
       "fenSource": "bank-full-san"
@@ -5023,8 +4940,6 @@
         "Be5"
       ],
       "pathFrom": "screen board (ply 34)",
-      "boardMissing": "post-game analysis board, not tracked",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
       "tOld": 2907.3,
       "tSource": "ledger",
       "fenSource": "bank-full-san"
@@ -5158,8 +5073,6 @@
         "Nxe7"
       ],
       "pathFrom": "screen board (ply 34)",
-      "boardMissing": "post-game analysis board, not tracked",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
       "tOld": 2968.5,
       "tSource": "ledger",
       "fenSource": "bank-full-san"
@@ -5304,8 +5217,6 @@
         "Rf8"
       ],
       "pathFrom": "screen board (ply 34)",
-      "boardMissing": "post-game analysis board, not tracked",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
       "tOld": 3024.2,
       "tSource": "ledger",
       "fenSource": "bank-full-san"
@@ -5517,8 +5428,6 @@
         "Nf7+"
       ],
       "pathFrom": "screen board (ply 34)",
-      "boardMissing": "post-game analysis board, not tracked",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
       "tOld": 3174.2,
       "tSource": "ledger",
       "fenSource": "bank-full-san"
@@ -5564,8 +5473,6 @@
         "Rg8"
       ],
       "pathFrom": "screen board (ply 34)",
-      "boardMissing": "post-game analysis board, not tracked",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
       "tOld": 3185.8,
       "tSource": "ledger",
       "fenSource": "bank-full-san"
@@ -5611,8 +5518,6 @@
         "Rg8"
       ],
       "pathFrom": "screen board (ply 34)",
-      "boardMissing": "post-game analysis board, not tracked",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
       "tOld": 3198.8,
       "tSource": "ledger",
       "fenSource": "bank-full-san"
@@ -5726,8 +5631,6 @@
         "Rg7"
       ],
       "pathFrom": "screen board (ply 34)",
-      "boardMissing": "post-game analysis board, not tracked",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
       "tOld": 3266.5,
       "tSource": "ledger",
       "fenSource": "bank-full-san"
@@ -5879,8 +5782,6 @@
         "a5"
       ],
       "pathFrom": "screen board (ply 34)",
-      "boardMissing": "post-game analysis board, not tracked",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
       "tOld": 3320.0,
       "tSource": "ledger",
       "fenSource": "bank-full-san"
@@ -6146,8 +6047,6 @@
         "O-O-O"
       ],
       "pathFrom": "start",
-      "boardMissing": "post-game analysis board, not tracked",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
       "tOld": 3444.6,
       "tSource": "ledger",
       "fenSource": "bank-full-san"
@@ -6189,8 +6088,6 @@
         "Bxf3"
       ],
       "pathFrom": "start",
-      "boardMissing": "post-game analysis board, not tracked",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
       "tOld": 3472.3,
       "tSource": "ledger",
       "fenSource": "bank-full-san"
@@ -6444,8 +6341,6 @@
         "Qc7"
       ],
       "pathFrom": "start",
-      "boardMissing": "post-game analysis board, not tracked",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
       "tOld": 3563.8,
       "tSource": "ledger",
       "fenSource": "bank-full-san"
@@ -6676,8 +6571,6 @@
         "Bh5"
       ],
       "pathFrom": "start",
-      "boardMissing": "post-game analysis board, not tracked",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
       "tOld": 3805.4,
       "tSource": "ledger",
       "fenSource": "bank-full-san"
@@ -6718,8 +6611,6 @@
         "Qe1"
       ],
       "pathFrom": "start",
-      "boardMissing": "post-game analysis board, not tracked",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
       "tOld": 3811.9,
       "tSource": "ledger",
       "fenSource": "bank-full-san"
@@ -6769,8 +6660,6 @@
         "O-O-O"
       ],
       "pathFrom": "start",
-      "boardMissing": "post-game analysis board, not tracked",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
       "tOld": 3826.9,
       "tSource": "ledger",
       "fenSource": "bank-full-san"
@@ -6820,8 +6709,6 @@
         "O-O-O"
       ],
       "pathFrom": "start",
-      "boardMissing": "post-game analysis board, not tracked",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
       "tOld": 3833.1,
       "tSource": "ledger",
       "fenSource": "bank-full-san"
@@ -6871,8 +6758,6 @@
         "O-O-O"
       ],
       "pathFrom": "start",
-      "boardMissing": "post-game analysis board, not tracked",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
       "tOld": 3845.4,
       "tSource": "ledger",
       "fenSource": "bank-full-san"
@@ -7032,8 +6917,6 @@
         "Bd3"
       ],
       "pathFrom": "start",
-      "boardMissing": "post-game analysis board, not tracked",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
       "tOld": 3885.8,
       "tSource": "ledger",
       "fenSource": "bank-full-san"
@@ -7088,8 +6971,6 @@
         "Be3"
       ],
       "pathFrom": "start",
-      "boardMissing": "post-game analysis board, not tracked",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
       "tOld": 3913.8,
       "tSource": "ledger",
       "fenSource": "bank-full-san"
@@ -7152,8 +7033,6 @@
         "Rxf6"
       ],
       "pathFrom": "screen board (ply 34)",
-      "boardMissing": "post-game analysis board, not tracked",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
       "tOld": 3950.8,
       "tSource": "ledger",
       "fenSource": "bank-full-san"
@@ -7210,8 +7089,6 @@
         "Rxf6"
       ],
       "pathFrom": "screen board (ply 34)",
-      "boardMissing": "post-game analysis board, not tracked",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
       "tOld": 3982.7,
       "tSource": "ledger",
       "fenSource": "bank-full-san"
@@ -7342,8 +7219,6 @@
         "Rf3"
       ],
       "pathFrom": "screen board (ply 34)",
-      "boardMissing": "post-game analysis board, not tracked",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
       "tOld": 4019.6,
       "tSource": "ledger",
       "fenSource": "bank-full-san"
@@ -7487,8 +7362,6 @@
         "Qg3"
       ],
       "pathFrom": "start",
-      "boardMissing": "post-game analysis board, not tracked",
-      "screenFen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
       "tOld": 4073.1,
       "tSource": "ledger",
       "fenSource": "bank-full-san"
@@ -7552,7 +7425,6 @@
       "register": "live",
       "source": "extend-B",
       "tEstimated": true,
-      "boardMissing": "bank stopped tracking; board rebuilt from the moves he names",
       "derivedFen": "2k2rn1/ppqnr2p/2p2pp1/2B1b3/2N1P3/2PB1R1Q/PP4P1/5R1K w - - 2 22",
       "movePath": [
         "Qh3",
@@ -7571,7 +7443,7 @@
     },
     {
       "t": 1324.9,
-      "fen": null,
+      "fen": "2k2r2/ppqnn2p/2p1Qpp1/4b3/2N1P3/2PB1R2/PP4P1/5R1K b - - 1 23",
       "noteId": null,
       "san": null,
       "idea": "Rxf6 line almost works but one line only reaches a draw",
@@ -7582,9 +7454,9 @@
       "register": "live",
       "source": "extend-B",
       "tEstimated": true,
-      "boardMissing": "bank has no board for this point; he names no reconstructible move path",
       "tOld": 1324.0,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenSource": "bank-full-time"
     },
     {
       "t": 1335.8,
@@ -7616,14 +7488,13 @@
       "register": "live",
       "source": "extend-B",
       "tEstimated": true,
-      "boardMissing": "bank has no board for this point; he names no reconstructible move path",
       "tOld": 1544.0,
       "tSource": "ledger",
       "fenSource": "bank-full-time"
     },
     {
       "t": 1624.4,
-      "fen": null,
+      "fen": "4kr2/ppqnnN1p/2p1Q1p1/8/4P3/2PB1R2/PP4P1/7K b - - 4 28",
       "noteId": null,
       "san": null,
       "idea": "Nd6+ Kd8 Rf7 looked winning but ...Qe3 holds for Black",
@@ -7634,9 +7505,9 @@
       "register": "live",
       "source": "extend-B",
       "tEstimated": true,
-      "boardMissing": "bank has no board for this point; he names no reconstructible move path",
       "tOld": 1620.7,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenSource": "bank-full-time"
     },
     {
       "t": 1512.3,
