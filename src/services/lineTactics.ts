@@ -32,7 +32,7 @@ export const STRIKE_VALUE: Readonly<Record<PieceSymbol, number>> = { p: 1, n: 3,
 
 export interface StrikeUnit { piece: PieceSymbol; square: Square; color: Color }
 
-export type StrikeMotif = 'mate' | 'fork' | 'pin' | 'discovered' | 'pinned-hit' | 'greek-gift' | 'loose' | 'outweighs';
+export type StrikeMotif = 'mate' | 'fork' | 'pin' | 'discovered' | 'pinned-hit' | 'greek-gift' | 'f7-shot' | 'loose' | 'outweighs';
 
 export interface Strike {
   motif: StrikeMotif;
@@ -256,6 +256,20 @@ export function strikesInLine(fen: string, uci: readonly string[], mate: number 
         continue;
       }
     }
+    // THE STOCK SHOT ON F7 (his "Bxf7+ is a stock tactic", "after …dxe3 the
+    // right move is Bxf7+"): the bishop takes the f-pawn with check against a
+    // king still on its home square, and the line wins material for it.
+    if (m.piece === 'b' && m.captured === 'p' && check && m.to === (seat === 'w' ? 'f7' : 'f2')) {
+      const kHome = seat === 'w' ? 'e8' : 'e1';
+      const k = before.get(kHome as Square);
+      if (k && k.type === 'k' && k.color !== seat && gainAfter(w, i, seat) >= 2) {
+        const upto = Math.min(w.moves.length - 1, i + 3);
+        out.push({ ...base, motif: 'f7-shot', sans: sansOf(w, upto), path: pathOf(w, upto),
+          striker: { piece: 'b', square: m.to, color: seat }, targets: [{ piece: 'k', square: kHome, color: other(seat) }], behind: null, uncovered: null,
+          wins: bestTaken(w, i + 1, seat, null) });
+        continue;
+      }
+    }
     const gain = gainAfter(w, i, seat);
     // A fork.
     {
@@ -449,7 +463,7 @@ const seatScore = (l: EngineLine, c: Color): number => {
 /** Worth naming: a mate, a pin to the king or queen, a fork that wins, a
  *  discovery on their king or a piece, a pinned piece hit, the Greek gift, a
  *  loose piece taken. */
-const MOTIFS_FIRST: readonly StrikeMotif[] = ['mate', 'greek-gift', 'fork', 'pinned-hit', 'pin', 'discovered', 'outweighs', 'loose'];
+const MOTIFS_FIRST: readonly StrikeMotif[] = ['mate', 'greek-gift', 'f7-shot', 'fork', 'pinned-hit', 'pin', 'discovered', 'outweighs', 'loose'];
 
 /** How deep into a line a shot is still said: the move, the reply and the
  *  shot after it (his tries are two or three moves long). */
