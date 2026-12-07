@@ -41,6 +41,15 @@ describe.runIf(process.env.PLAN_GOLD === '1')('plan ideas against the transcript
         const fen = entry && 'board' in entry && entry.board ? entry.board : x.fen;
         const boards: Array<{ fen: string; prior: { fenBefore: string; san: string } | null }> = [{ fen, prior: PRIORS[fen] ?? null }];
         try { const c = new Chess(fen); if (x.san) { c.move(x.san); boards.push({ fen: c.fen(), prior: { fenBefore: fen, san: x.san } }); } } catch { /* a move of another board */ }
+        // A try (his alternative, or a line he names): the board after its
+        // moves, read with the try's last move as the prior.
+        if (entry && 'try' in entry && entry.try) {
+          try {
+            const c = new Chess(fen); let before = fen; let last = '';
+            for (const mv of entry.try.split(' ')) { before = c.fen(); last = c.move(mv).san; }
+            boards.push({ fen: c.fen(), prior: { fenBefore: before, san: last } });
+          } catch { /* an illegal try is a table error, seen as a miss */ }
+        }
         const nx = NEXTS[fen];
         if (nx && !boards.some((b) => b.fen === nx.fenAfter)) boards.push({ fen: nx.fenAfter, prior: { fenBefore: fen, san: nx.san } });
         const texts: string[] = [];

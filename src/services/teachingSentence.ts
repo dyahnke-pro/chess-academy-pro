@@ -2957,6 +2957,33 @@ function castleWords(san: string): string {
   return san.replace(/^…/, '').startsWith('O-O') ? ', the king to safety and a rook toward the centre' : '';
 }
 
+/** What one step of a plan does, in a player's words (`planIdeas` StepDoes). */
+function stepDoesWords(d: StepDoes, your: string, their: string): string {
+  const PIECE: Record<string, string> = { n: 'knight', b: 'bishop', r: 'rook', q: 'queen' };
+  const unit = (piece: string, square: string): string => `${their} ${PIECE[piece] ?? 'pawn'} on ${square}`;
+  switch (d.k) {
+    case 'hits': return `hits ${unit(d.piece, d.square)}`;
+    case 'frees': return `opens ${d.square} for ${your} bishop on ${d.bishop}`;
+    case 'develops': return 'develops';
+    case 'castles': return `puts ${your} king in safety`;
+    case 'file': return `puts a rook on the ${d.open ? 'open' : 'half-open'} ${d.file}-file`;
+    case 'lift': return 'lifts the rook';
+    case 'toward-king': return `brings more force toward ${their} king`;
+    case 'king-in': return `brings ${your} king toward the centre`;
+    case 'centre': return `centralises on ${d.square}`;
+    case 'takes': return `takes ${unit(d.piece, d.square)}`;
+    case 'breaks': return `strikes at ${their} pawn on ${d.square}`;
+    case 'passer': return 'pushes the passed pawn';
+    case 'queens': return 'queens';
+    case 'shield': return `aims at ${their} pawn on ${d.square} in front of ${their} king`;
+    case 'guards': return `backs ${your} pawn on ${d.square}`;
+    case 'heads': return `heads for ${d.square}`;
+    case 'denies': return `takes ${d.square} from ${their} ${PIECE[d.piece]}`;
+    case 'retreats': return 'drops back';
+    case 'activates': return 'gets more active';
+  }
+}
+
 /** THE PLAN READ OFF THE STRUCTURE (`planIdeas`, transcript gold 2026-12-06):
  *  one sentence per step, from the student's seat. Moves are SAN; the pawns
  *  and squares come from the computer's data, never from prose. */
@@ -2992,6 +3019,9 @@ function dotPlan(p: PlanIdea): PlanIdea {
     case 'cannot-stop': return { ...p, move: own(p.move) };
     case 'ending-plan': return { ...p, king: ownN(p.king), rooks: p.rooks.map((r) => ({ ...r, move: own(r.move) })) };
     case 'clear-queening': return { ...p, move: own(p.move), promote: own(p.promote) };
+    case 'practical-move': return { ...p, move: own(p.move), best: own(p.best), then: p.then ? { ...p.then, move: own(p.then.move) } : null };
+    case 'best-retreat': return { ...p, move: own(p.move), next: ownN(p.next) };
+    case 'develop-race': return { ...p, strike: own(p.strike) };
     case 'regain-later': return { ...p, capture: own(p.capture), prep: p.prep.map(own) };
   }
 }
@@ -3095,27 +3125,7 @@ export function renderPlanIdea(raw: PlanIdea, student: 'w' | 'b', key: string): 
     case 'if-kicked':
       return `If ${mine ? 'they play' : 'you play'} ${p.their} to hit ${your} bishop, it drops back to ${p.to}, aimed at ${their} king on ${p.king}.`;
     case 'line-plan': {
-      const unit = (piece: string, square: string): string => `${their} ${PIECE[piece] ?? 'pawn'} on ${square}`;
-      const doesWords = (d: StepDoes): string | null => {
-        switch (d.k) {
-          case 'hits': return `hits ${unit(d.piece, d.square)}`;
-          case 'frees': return `opens ${d.square} for ${your} bishop on ${d.bishop}`;
-          case 'develops': return 'develops';
-          case 'castles': return `puts ${your} king in safety`;
-          case 'file': return `puts a rook on the ${d.open ? 'open' : 'half-open'} ${d.file}-file`;
-          case 'lift': return 'lifts the rook';
-          case 'toward-king': return `brings more force toward ${their} king`;
-          case 'king-in': return `brings ${your} king toward the centre`;
-          case 'centre': return `centralises on ${d.square}`;
-          case 'takes': return `takes ${unit(d.piece, d.square)}`;
-          case 'breaks': return `strikes at ${their} pawn on ${d.square}`;
-          case 'passer': return 'pushes the passed pawn';
-          case 'queens': return 'queens';
-          case 'shield': return `aims at ${their} pawn on ${d.square} in front of ${their} king`;
-          case 'guards': return `backs ${your} pawn on ${d.square}`;
-          case 'heads': return `heads for ${d.square}`;
-        }
-      };
+      const doesWords = (d: StepDoes): string | null => stepDoesWords(d, your, their);
       const parts = p.steps.map((st, i) => {
         const what = st.does.map(doesWords).filter((x): x is string => !!x);
         const lead = i === 0 ? '' : i === p.steps.length - 1 ? 'then ' : '';
@@ -3144,6 +3154,19 @@ export function renderPlanIdea(raw: PlanIdea, student: 'w' | 'b', key: string): 
     }
     case 'clear-queening':
       return `${Your} ${PIECE[p.piece] ?? 'piece'} on ${p.square} stands on the queening square of ${your} pawn on ${p.pawn}: ${p.move} clears it, and the pawn comes through with ${p.promote}.`;
+    case 'practical-move': {
+      const w = (ds: StepDoes[]): string[] => ds.map((d) => stepDoesWords(d, your, their)).filter((x): x is string => !!x);
+      const what = [...(w(p.does).length ? [`${p.move} ${andList(w(p.does))}`] : [p.move]), ...(p.then && w(p.then.does).length ? [`then ${p.then.move} ${andList(w(p.then.does))}`] : [])].join(', ');
+      const price = p.costCp < 30 ? 'a little better' : 'about half a pawn better';
+      return `${openSentence(what)}: a fair plan. The engine prefers ${p.best}, ${price}.`;
+    }
+    case 'best-retreat':
+      return `The best move is a retreat: ${p.move} drops ${your} ${PIECE[p.piece] ?? 'piece'} back from ${p.from}.${p.next && p.nextCost !== null ? ` ${p.next}, the next choice, is ${p.nextCost < 25 ? 'close behind' : p.nextCost < 60 ? 'about half a pawn worse' : 'clearly worse'}.` : ''}`;
+    case 'develop-race': {
+      const w = p.does.map((d) => stepDoesWords(d, your, their)).filter((x): x is string => !!x);
+      const n = (k: number): string => (k === 0 ? 'no moves' : k === 1 ? 'one move' : 'two moves');
+      return `A race: ${mine ? 'you need' : 'they need'} ${n(p.need)} to finish developing, ${mine ? 'they need' : 'you need'} ${n(p.theirNeed)}, and ${mine ? 'you are' : 'they are'} on move, so ${mine ? 'strike' : 'they strike'} first: ${p.strike}${w.length ? ` ${andList(w)}` : ''}.`;
+    }
     case 'knight-starved':
       return `${openSentence(their)} knight on ${p.knight} has no square to go to: ${andList(p.takes.map((t) => `${your} pawn on ${t.pawn} takes ${t.square}`))}.`;
     case 'regain-later': {

@@ -126,6 +126,41 @@ describe('material-open: ahead by the capture itself', () => {
   });
 });
 
+const pr = (fenBefore: string, san: string): { fen: string; prior: { fenBefore: string; san: string } } => { const c = new Chess(fenBefore); c.move(san); return { fen: c.fen(), prior: { fenBefore, san } }; };
+const withPrior = (fenBefore: string, san: string): PlanIdea[] => { const { fen, prior } = pr(fenBefore, san); return planIdeas({ fen, prior, lines: READS[fen] ?? [], priorLines: READS[fenBefore] ?? [] }); };
+
+describe('practical-move', () => {
+  it('h4 then h5 takes g6 from the knight; the engine prefers a4 (41cp)', () => {
+    const p = of(withPrior('r1b1kbnr/p4ppp/1qn1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R w KQkq - 1 8', 'h4'), 'practical-move')[0];
+    expect(p).toMatchObject({ side: 'w', move: 'h4', best: 'a4', then: { move: 'h5' } });
+    expect(p.costCp).toBeLessThanOrEqual(50);
+  });
+  it('…Re6 lifts the rook; the engine prefers …a5', () => {
+    const c = new Chess('r3r1k1/pp3ppp/2pq1n2/5b2/3Pp3/4P2P/PP1QBPPN/R3R1K1 w - - 2 16'); c.move('Nf1');
+    expect(of(withPrior(c.fen(), 'Re6'), 'practical-move')[0]).toMatchObject({ move: 'Re6', best: 'a5', does: [{ k: 'lift' }] });
+  });
+  it('not the engine\'s own move, and not a move outside half a pawn', () => {
+    expect(of(withPrior('r1b1kbnr/p4ppp/1qn1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R w KQkq - 1 8', 'a4'), 'practical-move')).toEqual([]);
+  });
+});
+
+describe('best-retreat', () => {
+  it('Be3 pulls the bishop off g5, Raf1 close behind', () => {
+    const p = of(read('2k1rrn1/ppqn1ppp/2pb4/4p1B1/2NPP3/2PB1RQ1/PP4PP/R5K1 w - - 9 16'), 'best-retreat')[0];
+    expect(p).toMatchObject({ side: 'w', move: 'Be3', from: 'g5', next: 'Raf1' });
+  });
+});
+
+describe('develop-race', () => {
+  it('one move each to finish; Black on move strikes first with …h6', () => {
+    const p = of(read('r2qk2r/pp1n1ppp/2pb1n2/4p1B1/2BPP3/2P2R2/PP4PP/RN2Q1K1 b kq - 0 11'), 'develop-race')[0];
+    expect(p).toMatchObject({ side: 'b', need: 1, theirNeed: 1, strike: 'h6' });
+  });
+  it('not on the start board (nobody can strike yet)', () => {
+    expect(of(read('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1'), 'develop-race')).toEqual([]);
+  });
+});
+
 describe('swing on a good line', () => {
   it('…Rg6 as a good option, not the best line', () => {
     const t = said('5rk1/1p4p1/2pqr3/7p/p2Ppn2/P6P/1PRQ1PPN/5RK1 w - - 0 27', 'w');

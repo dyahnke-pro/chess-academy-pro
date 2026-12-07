@@ -2,7 +2,7 @@
 // (video:index), the claim a produced line must carry, or why it is excluded
 // (no board fact can carry it, or the gold's board is not the board the idea
 // is about), or why it is still missed. Our words, never his.
-export type PlanGoldEntry = ({ match: RegExp } | { all: RegExp[] } | { exclude: string } | { miss: string }) & { board?: string; via?: string };
+export type PlanGoldEntry = ({ match: RegExp } | { all: RegExp[] } | { exclude: string } | { miss: string }) & { board?: string; via?: string; try?: string };
 
 export const PLAN_GOLD: Record<string, PlanGoldEntry> = {
   'KNwKz9Ssi8c:8': { match: /b5 hits (your|their) knight on c4/ },
@@ -68,8 +68,8 @@ export const PLAN_GOLD: Record<string, PlanGoldEntry> = {
   '2Mys0GRUgM4:23': { match: /a6 prepares b5, which hits/ },
   '2Mys0GRUgM4:96': { exclude: 'advice about a different setup (an early castle) on the board after 1.d4 Nf6, where no such castle exists' },
   '475QvJRimkI:15': { match: /Bg5 first, then Nbd2/ },
-  '475QvJRimkI:19': { miss: 'Nh4-f5 with Qg3 is in no good line at depth 14 (White\'s lines go Nbd2, Bd3, Nc4 or Kh1, Bg5, with Nh4 only as a first step)' },
-  '475QvJRimkI:45': { miss: 'no read weighs development tempi against an attack\'s speed; develop-lag sees no lag (one minor at home each)' },
+  '475QvJRimkI:19': { try: 'Qc7', miss: 'Nh4-f5 with Qg3 is in no good line at depth 14 (White\'s lines go Nbd2, Bd3, Nc4 or Kh1, Bg5, with Nh4 only as a first step)' },
+  '475QvJRimkI:45': { match: /A race: .*need one move to finish developing, .*need one move, and .*on move, so .*strike first: h6 hits (your|their) bishop on g5/ },
   '475QvJRimkI:51': { match: /Rf8 gives up castling short, so their king on e8 will go long/ },
   '475QvJRimkI:58': { match: /pawn storm is slow here: the pawn on b2 needs two moves/ },
   '475QvJRimkI:59': { match: /Attack with pieces instead: Nc4 is among the best/ },
@@ -95,7 +95,7 @@ export const PLAN_GOLD: Record<string, PlanGoldEntry> = {
   '6si_sctYAS0:100': { match: /After fxg6, Nbxd4 wins the pawn back/ },
   '6si_sctYAS0:104': { via: 'tensionKept', match: /Keep the tension\. If you take on f6 with the e-pawn/ },
   '6si_sctYAS0:107': { miss: 'why a move became good after the opponent\'s change is a why-move read, not built here' },
-  '6si_sctYAS0:117': { miss: 'his h4-h5 is +0.73 against a4 +1.08 (depth 16), outside the MultiPV-5 reads, so no runtime read can price it; needs per-move try reads' },
+  '6si_sctYAS0:117': { try: 'h4', match: /h4, then h5 takes g6 from (your|their) knight: a fair plan\. The engine prefers a4/ },
   '6si_sctYAS0:120': { match: /b3 comes first: after a4, their pawn on b5 steps on to b4 and a4 hits nothing/ },
   '6si_sctYAS0:124': { match: /Ba3 offers to trade their bishop on f8, the only piece guarding d6/ },
   '6si_sctYAS0:125': { match: /f6 changes the plan: (your|their) pawn on e6 .*target, next to c4\. It is also the pawn in front of (their|your) king/ },
@@ -106,14 +106,14 @@ export const PLAN_GOLD: Record<string, PlanGoldEntry> = {
   '26ZXZEiudhA:79': { miss: 'a recap over moves 4-15 (h3, a4, c3): each part is a move-purpose fact on its own game board, not on the move-4 board the gold carries' },
   '26ZXZEiudhA:80': { miss: 'a recap (Re1, knights to central squares) over the whole game: each part needs its own game board' },
   '2Mys0GRUgM4:105': { miss: 'the gold board has White\'s queen hanging on c7 (…Rxc7); \'consolidate, then convert\' is about the game after it — needs the bank\'s later board' },
-  '475QvJRimkI:111': { miss: 'the engine agrees (Be3 first, Raf1 11cp behind) but a retreat has no purpose in line-plan, so nothing is said; needs a \'retreat to regroup\' purpose' },
+  '475QvJRimkI:111': { match: /The best move is a retreat: Be3 drops (your|their) bishop back from g5\. Raf1, the next choice, is close behind/ },
   'Y-a6cV08zDM:19': { miss: 'the defence Na5, Bxf7+ Kf8 (queen and bishop both hit) is a tactic in a line; lineTactics says only …Kxf7 after Qa4' },
   'Y-a6cV08zDM:45': { miss: 'Black is -1.35 and White\'s good replies (Qxd3, Qe4) do not develop, so develop-lag\'s engine veto holds; no other trigger' },
-  'Y-a6cV08zDM:56': { miss: '…d5 Qxd3 is not among the five reads of this board, so its outcome is not computed' },
+  'Y-a6cV08zDM:56': { try: 'd5', miss: 'outside the practical margin at depth 14 (…d5 costs 1.37 against …Nxe3; at depth 16 only 0.20): the reads disagree with depth, so the coach cannot call it playable' },
   'Y-a6cV08zDM:111': { miss: 'the condition (knight defended, so the bishop retreats) is a try line the plan group does not read' },
   'Y-a6cV08zDM:143': { miss: 'a mate threat used to trap the queen is a tactic in a line; no computer reads it' },
   'lLkqjBOGgek:3': { miss: 'opening theory (…Nf6 sidestepping QGD lines) needs the opening book past ply 8' },
-  'lLkqjBOGgek:7': { miss: '…Be7-d6 is in no good line on this board (the lines develop …Nf6, …Bf5)' },
+  'lLkqjBOGgek:7': { try: 'Bf4 Bd6', match: /Bd6 hits (your|their) bishop on f4: a fair plan\. The engine prefers Nf6/ },
   'lLkqjBOGgek:23': { miss: 'a structure choice against the tries …b6 and …c5 is not read (the tries are not in the reads)' },
   'lLkqjBOGgek:37': { miss: 'a recapture choice (…dxe4 freeing d5) needs reads of the board after …Ne4 Nxe4' },
   'lLkqjBOGgek:53': { miss: 'no read says which side gains from a closed centre' },
@@ -122,6 +122,6 @@ export const PLAN_GOLD: Record<string, PlanGoldEntry> = {
   'lLkqjBOGgek:99': { miss: 'Ng4 never comes in White\'s good lines after …f4 at depth 14 (Kh1 or exf4 instead)' },
   'lLkqjBOGgek:109': { miss: 'the forcing line …Qxd4+ …Ne2+ …Nxg3+ wins material, but lineTactics names only the pin and no conversion read exists' },
   'lLkqjBOGgek:151': { miss: 'the engine takes back Nxe4 Bxe4 (no pawn-structure change); his claim follows the game\'s …dxe4' },
-  'lLkqjBOGgek:164': { miss: '…Re6 is +0.44 against …Be6 +0.05 (depth 16), outside the good lines; the swing to h6 after Nf1 needs per-move reads' },
+  'lLkqjBOGgek:164': { try: 'Nf1 Re6', match: /Re6 lifts the rook: a fair plan\. The engine prefers a5/ },
   'lLkqjBOGgek:167': { miss: '…f4, exf4, …Nxf4 is said (line-plan); …Nd3 comes only in a line 69cp behind the best, outside GOOD_CP' },
 };
