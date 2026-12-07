@@ -37,6 +37,14 @@ For each gold idea decide:
 Return JSON {"verdicts":[{"g":"G1","v":"found","c":"C4"} | {"g":"G2","v":"missed"} | {"g":"G3","v":"unsupported","why":"..."}]}. One verdict per gold idea."""
 
 W = 2  # gold timing is fuzzy: look two moments each side
+TW = float(os.environ.get('DANYA_GRADE_SECONDS', 30))  # ...and 30 s each side: in a fast
+# stretch two moments are a few seconds, and one sentence spans several boards (2026-12-07:
+# 'On b3 the knight stays out of the bishops' way' tagged 11 s after the gold time)
+
+
+def near(i, moves):
+    t = moves[i]['t']
+    return [j for j in range(len(moves)) if abs(j - i) <= W or abs(moves[j]['t'] - t) <= TW]
 
 
 def gold_index(gold, moves):
@@ -79,7 +87,7 @@ def judge_precision(i, moves, tags, gold, by):
     ideas = tags[i]['ideas']
     if not ideas:
         return []
-    gids = [gi for j in range(i - W, i + W + 1) for gi in by.get(j, [])]
+    gids = [gi for j in near(i, moves) for gi in by.get(j, [])]
     g_txt = '\n'.join(f"G{gi}: ({gold[gi]['kind']}) {gold[gi]['idea']}" for gi in gids) or '(none)'
     c_txt = '\n'.join(f"C{k}: ({x['kind']}) {x['text']}" for k, x in enumerate(ideas))
     out = common.chat(JUDGE_P, head(moves, i) + f"GOLD:\n{g_txt}\n\nTAGGER:\n{c_txt}", max_tokens=32000 if JUDGE_MODEL else 3000, model=JUDGE_MODEL)
@@ -100,7 +108,7 @@ def judge_recall(i, moves, tags, gold, by):
     gids = by.get(i, [])
     if not gids:
         return []
-    cands = [(j, k, x) for j in range(i - W, i + W + 1) if 0 <= j < len(tags) for k, x in enumerate(tags[j]['ideas'])]
+    cands = [(j, k, x) for j in near(i, moves) if j < len(tags) for k, x in enumerate(tags[j]['ideas'])]
     c_txt = '\n'.join(f"C{n}: ({x['kind']}) {x['text']}" for n, (j, k, x) in enumerate(cands)) or '(none)'
     g_txt = '\n'.join(f"G{gi}: ({gold[gi]['kind']}) {gold[gi]['idea']}" for gi in gids)
     out = common.chat(JUDGE_R, head(moves, i) + f"GOLD:\n{g_txt}\n\nTAGGER:\n{c_txt}", max_tokens=32000 if JUDGE_MODEL else 3000, model=JUDGE_MODEL)
@@ -113,14 +121,18 @@ def judge_recall(i, moves, tags, gold, by):
         if gi not in gids:
             continue
         verdict = v.get('v') if v.get('v') in ('found', 'missed', 'unsupported') else 'missed'
-        kind = ctext = None
+        kind = ctext = cj = None
         if verdict == 'found':
             try:
                 n = int(str(v.get('c', '')).lstrip('C'))
                 kind, ctext = cands[n][2]['kind'], cands[n][2]['text']
+                cj = cands[n][0]
             except (ValueError, IndexError):
                 verdict = 'missed'
-        res[gi] = {'v': verdict, 'why': v.get('why'), 'kind': kind, 'ctext': ctext}
+        res[gi] = {'v': verdict, 'why': v.get('why'), 'kind': kind, 'ctext': ctext,
+                   'dt': None if cj is None else round(moves[cj]['t'] - moves[i]['t'], 1),
+                   'dply': None if cj is None else abs((moves[cj].get('ply') or 0) - (moves[i].get('ply') or 0)),
+                   'sameBoard': None if cj is None else moves[cj]['fen'] == moves[i]['fen']}
     return [dict(g=gi, **r) for gi, r in res.items()]
 
 
@@ -189,7 +201,8 @@ def main():
             if r['v'] == 'found':
                 rec_k[g['kind']] += 1
                 kind_ok[g['kind']] += r.get('kind') == g['kind']
-                found.append({'video': vid, 'kind': g['kind'], 'idea': g['idea'], 'tagger': r.get('ctext')})
+                found.append({'video': vid, 'kind': g['kind'], 'idea': g['idea'], 'tagger': r.get('ctext'), 'register': gr,
+                              'dt': r.get('dt'), 'dply': r.get('dply'), 'sameBoard': r.get('sameBoard')})
             else:
                 misses.append({'video': vid, 't': g.get('t'), 'kind': g['kind'], 'idea': g['idea']})
     R, T = sum(rec_k.values()), sum(tot_k.values())
@@ -204,6 +217,13 @@ def main():
         print(f"  [{rg}] recall {c['r_found']}/{c['r_tot']} = {c['r_found'] / max(c['r_tot'], 1):.1%}   precision {c['p_gold'] + c['p_real']}/{pn} = {(c['p_gold'] + c['p_real']) / max(pn, 1):.1%}")
     for k in sorted(tot_k, key=lambda k: -tot_k[k]):
         print(f"  {k:18s} recall {rec_k[k]:3d}/{tot_k[k]:3d} = {rec_k[k] / tot_k[k]:.0%}   same-kind {kind_ok[k]}/{rec_k[k]}   unsupported {unsup_k[k]}")
+    # placement: the found idea's tagger moment against the gold moment (plies apart)
+    for rg in ('live', 'review'):
+        fs = [f for f in found if f.get('register') == rg and f.get('dply') is not None]
+        if fs:
+            same = sum(1 for f in fs if f['sameBoard'])
+            within2 = sum(1 for f in fs if f['dply'] <= 2)
+            print(f"  [{rg}] placement: same board {same}/{len(fs)} = {same / len(fs):.0%}, within 2 plies {within2}/{len(fs)} = {within2 / len(fs):.0%}")
     print('USAGE', json.dumps(common.USAGE))
     json.dump({'recall': [R, T], 'precision': [P, N], 'verdicts': verdicts, 'byKind': {k: [rec_k[k], tot_k[k]] for k in tot_k},
                'misses': misses, 'unsupported': unsupported, 'false': falses, 'extras': extras, 'found': found}, open(a.out, 'w'), indent=1)
