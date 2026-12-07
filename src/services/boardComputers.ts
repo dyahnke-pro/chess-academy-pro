@@ -214,7 +214,8 @@ import { complexMoot } from './complexMoot';
 import { rookBlocked, fileOpener } from './fileReads';
 import { breakWaits } from './breakWaits';
 import { goodForBad } from './goodForBad';
-import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad } from './teachingSentence';
+import { simplifyAhead } from './simplifyAhead';
+import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad, renderSimplifyAhead } from './teachingSentence';
 import { blockade, blockadeLine } from './blockade';
 import { tradeOfferAt, tradeOfferLine } from './tradeOffer';
 import { fileTradeAt, fileTradeLine } from './fileTrade';
@@ -3360,6 +3361,15 @@ export const BOARD_COMPUTERS = {
         const text = renderUncastledTarget({ mine, king: ut.king, checks: ut.side === 'b' ? ut.checks.map((x) => `…${x}`) : ut.checks });
         const key = `king-target:${ut.king}`;
         out.push(fact({ key, claims: [key, `king-attack:${ut.king}`], text, proof: NO_PROOF.description, squares: [ut.king], stakes: null,
+          seat: mine ? 'student' : 'opponent', namesStudentMove: mine, thread: LOCAL_THREAD, fen }));
+      }
+      // TRADE WHEN AHEAD (his "a piece and two pawns up, simplify").
+      const sa = simplifyAhead(fen);
+      if (sa && (sa.side !== student || names)) {
+        const mine = sa.side === student;
+        const text = renderSimplifyAhead({ mine, lead: sa.lead, trades: sa.side === 'b' ? sa.trades.map((x) => `…${x}`) : sa.trades, queenTrade: sa.queenTrade });
+        const key = `simplify:${sa.side}`;
+        out.push(fact({ key, claims: [key], text, proof: NO_PROOF.description, squares: [], stakes: null,
           seat: mine ? 'student' : 'opponent', namesStudentMove: mine, thread: LOCAL_THREAD, fen }));
       }
       // THE GOOD KNIGHT FOR THE BAD BISHOP (his "no need for Nxd7").

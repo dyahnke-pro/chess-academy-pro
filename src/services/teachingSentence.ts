@@ -4125,3 +4125,16 @@ export function renderGoodForBad(v: { mine: boolean; capture: string; knight: st
     `No need for ${v.capture}: ${own} knight on ${v.knight} is the better piece, and ${other} bishop on ${v.bishop} is blocked by its own pawns on ${andList(v.pawns)}.`,
   ], stemKeyOf(`${v.capture}|${v.bishop}`));
 }
+
+/** TRADE WHEN AHEAD (`simplifyAhead`). `mine`: the side ahead is the
+ *  student's. Moves come marked. */
+export function renderSimplifyAhead(v: { mine: boolean; lead: number; trades: readonly string[]; queenTrade: boolean }): string {
+  const up = v.lead >= 9 ? 'a queen' : v.lead >= 5 ? 'a rook' : v.lead >= 3 ? 'a piece' : `${countWord(v.lead)} pawns`;
+  const t = orList(v.trades);
+  return v.mine
+    ? rotateStem([
+      `You are ${up} up: trade pieces. ${t} swaps a pair evenly, and every trade brings the won ending closer and takes away their counterplay.`,
+      `${up[0].toUpperCase()}${up.slice(1)} ahead, simplify rather than risk it: ${t} is an even trade${v.queenTrade ? ', and with the queens off their chances are gone' : ''}.`,
+    ], stemKeyOf(`${t}|${v.lead}`))
+    : `They are ${up} up and can trade pieces with ${t}: every even trade brings their won ending closer.`;
+}
