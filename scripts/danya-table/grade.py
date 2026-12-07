@@ -10,6 +10,7 @@ usage: DEEPSEEK_KEY=... python3 -I scripts/danya-table/grade.py --tags /tmp/dany
         --gold data/danya-gold-transcript --bank /tmp/bank [--out /tmp/danya-table/grade.json]
 """
 import argparse
+import bisect
 import collections
 import json
 import os
@@ -39,13 +40,17 @@ W = 2  # gold timing is fuzzy: look two moments each side
 
 
 def gold_index(gold, moves):
-    t2i = {m['t']: i for i, m in enumerate(moves)}
+    # A gold idea sits on the moment on screen when he says it (the latest moment at or
+    # before its time); the board only places an idea with no time.
+    ts = [m['t'] for m in moves]
     f2i = {}
     for i, m in enumerate(moves):
         f2i.setdefault(m['fen'], i)
     by, orphan = collections.defaultdict(list), []
     for gi, g in enumerate(gold):
-        i = t2i.get(g.get('t'))
+        i = None
+        if g.get('t') is not None:
+            i = max(bisect.bisect_right(ts, g['t']) - 1, 0)
         if i is None:
             i = f2i.get(g.get('fen'))
         (by[i].append(gi) if i is not None else orphan.append(gi))
@@ -150,7 +155,8 @@ def main():
         if not os.path.exists(tp):
             continue
         gold = json.load(open(os.path.join(a.gold, f)))['ideas']
-        moves = [m for m in json.load(open(os.path.join(a.bank, f)))['moves'] if m.get('fen')]
+        bank_doc = json.load(open(os.path.join(a.bank, f)))
+        moves = [m for m in bank_doc['moves'] if m.get('fen')]
         tdoc = json.load(open(tp))
         tags = tdoc['moments']
         SIDE['v'] = tdoc.get('streamer') or 'unknown'
@@ -159,7 +165,7 @@ def main():
         with ThreadPoolExecutor(a.workers) as ex:
             prec = [r for rs in ex.map(lambda i: safe(judge_precision, i, moves, tags, gold, by), range(len(moves))) for r in rs]
             rec = [r for rs in ex.map(lambda i: safe(judge_recall, i, moves, tags, gold, by), range(len(moves))) for r in rs]
-        end_t = common.game_end_t(moves)
+        end_t = common.game_spans(bank_doc)
         for r in prec:
             verdicts[r['v']] += 1
             reg[common.register_of(moves[r['i']]['t'], end_t)]['p_' + r['v']] += 1

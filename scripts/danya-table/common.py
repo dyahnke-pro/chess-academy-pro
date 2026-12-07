@@ -182,8 +182,33 @@ def game_end_t(moves):
     return next(m['t'] for m in moves if (m.get('ply') or 0) == top)
 
 
+def game_spans(bank):
+    """[[start, end], ...] of the games he plays live in this video: from the recovered
+    games when the bank has them (fullbank.py), else one span ending at game_end_t."""
+    moves = [m for m in bank.get('moves') or [] if m.get('fen')]
+    spans = [list(s) for s in bank.get('spans') or []]
+    te = game_end_t([m for m in moves if m.get('boardSource') != 'recovered'])
+    if not spans:
+        return [[0, te]] if te is not None else []
+    for s in spans:  # the tracker may have seen the live game run past the recovered timing
+        if te is not None and s[0] <= te and 0 < te - s[1] < 300:
+            s[1] = te
+    return sorted(spans)
+
+
 def register_of(t, end_t):
-    return 'live' if end_t is None or t is None or t <= end_t else 'review'
+    """end_t: a time (the old single-game end) or game_spans().  Talk before the first
+    game is live (the intro); after a game ends it is review until the next game starts.
+    Measured on the gold: 1,477 of 1,516 ideas agree (97.4%, 2026-12-07); the misses sit
+    near a game's end, where recovered timing is a minute off."""
+    if end_t is None or t is None:
+        return 'live'
+    if not isinstance(end_t, list):
+        return 'live' if t <= end_t else 'review'
+    for k, (s0, s1) in enumerate(end_t):
+        if t <= s1:
+            return 'live' if (k == 0 or t >= s0 - 30) else 'review'
+    return 'review' if end_t else 'live'
 
 
 def line_by_side(fen, line):

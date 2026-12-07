@@ -259,7 +259,7 @@ def tag_video(path, out_dir, progress, lock):
     tagged = {}
     for k, ideas in tagged_u.items():
         tagged.setdefault(units[k]['mi'], []).extend(ideas)
-    end_t = common.game_end_t(moves)
+    end_t = common.game_spans(v)
     for i, m in enumerate(moves):
         ideas, d, q, b = clean(tagged.get(i, []), m, moves[i - 1] if i else None)
         stats['claimsDropped'] += d
@@ -269,7 +269,7 @@ def tag_video(path, out_dir, progress, lock):
                         'fen': m['fen'], 'ideas': ideas})
     if stats['windowsFailed']:
         return f'FAILED {stats["windowsFailed"]} windows (not saved, retry later)'
-    rec = {'video': vid, 'streamer': side, 'gameEndsAt': end_t, 'promptRev': PROMPT_REV, 'model': common.MODEL, 'verifyModel': VERIFY_MODEL, 'moments': moments, 'stats': stats}
+    rec = {'video': vid, 'streamer': side, 'gameSpans': end_t, 'gameEndsAt': end_t[-1][1] if end_t else None, 'promptRev': PROMPT_REV, 'model': common.MODEL, 'verifyModel': VERIFY_MODEL, 'moments': moments, 'stats': stats}
     tmp = dst + '.tmp'
     json.dump(rec, open(tmp, 'w'))
     os.replace(tmp, dst)

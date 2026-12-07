@@ -55,9 +55,18 @@ def add_recovered(bank, boards):
     each recovered ply with an estimated time becomes a board on screen from that time.
     Marked boardSource 'recovered' (the time is estimated, the board is the real game)."""
     moves = bank.get('moves') or []
+    spans = []
     for g in boards.get('games') or []:
         sans = []
         fit = g.get('fit') or {}
+        # A game with no map hint and a clock fit far from real time (slope off 1, or
+        # seconds of error) is a game he only REVIEWS in this video (e.g. an old game of
+        # his shown as an example): its ply times are invented, so it adds no boards and
+        # no live span (46 of 622 games, 2026-12-07).
+        if not (g.get('hinted') or (fit.get('slope') and abs(fit['slope'] - 1) < 0.15
+                                    and (fit.get('slope1MedianErr') or 99) < 3)):
+            continue
+        times = []
         # When the clock fit anchored on his REVIEW (he steps through the same moves after
         # the game) the map's start time disagrees by minutes: then the live game is timed
         # by its start plus the game's own clock, every ply (31 of 622 games, 2026-12-07).
@@ -73,9 +82,14 @@ def add_recovered(bank, boards):
                 t = r.get('tEstimated')
                 if t is None or r.get('tTracked') is not None:
                     continue
+            times.append(t)
             moves.append({'ply': r['ply'], 't': t, 'fen': r['fen'], 'line': list(sans), 'said': '',
                           'boardSource': 'recovered', 'gameId': g.get('gameId')})
+        if times:
+            spans.append([g.get('hintStartT') if g.get('hintStartT') is not None else min(times), max(times)])
     moves.sort(key=lambda m: m['t'])
+    if spans:
+        bank['spans'] = sorted(spans)
     bank['moves'] = moves
     return bank
 
