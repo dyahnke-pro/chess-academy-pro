@@ -124,6 +124,25 @@ His ideas computed 28%, said 20%. Picking by fact type tops out ~1 line in 4 bei
   lead's hand count. Tag all 438 only after v9 clears 95/95 per register.
 - tag.py retries a failed window 3 times and varies the temperature after bad JSON.
 
+
+## 🔴 THE BANK LOST MOST OF HIS WORDS — fixed before the table (2026-12-07, David: "These are the mistakes that NEED to be avoided")
+- Measured on 283 videos against the full YouTube transcript: the bank kept **43% of his
+  words** (164 videos under half). Cause: the bank (scripts/video-align/) reads the board
+  from the video's pixels and keeps the captions near tracked moves; where tracking is lost
+  the boards stop and the rest of the game AND most of the review were dropped. This is
+  why review looked thinner than play — it is not; it was lost.
+- Some YouTube "en" captions are machine translations from a dubbed audio track ("tower"
+  for rook, 153x in 475QvJRimkI). Use ONLY the **en-orig** track (his real speech).
+  `dtpack/scripts/get-orig.sh` on David's Mac downloads en-orig for all bank videos
+  (paced, resumable) into `dtpack/orig/`.
+- `scripts/danya-table/fullbank.py` rebuilds the bank's `said` from the full transcript:
+  every word goes to the board on screen when he said it. Boards past tracking loss come
+  from the real game (chess.com PGN + clock fit, agent `danya-build-boards`).
+- The gold set was built from the old bank: it must be EXTENDED over the recovered talk
+  (Scandinavian, Caro, Alapin, QGD lost the most), with the lead's check, before grading.
+- No table run on the old bank. Order: en-orig captions → boards recovered → bank-full →
+  gold extended → tagger graded per register → tag all videos.
+
 ## In flight
 habits3, plans3 (to 95%), blind Alapin tagger, composer2 (re-fit + held-out per
 register). Bank engine reads: 4 shards (`bank-reads.py i/4`).
