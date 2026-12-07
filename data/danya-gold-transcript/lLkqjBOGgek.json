@@ -156,7 +156,8 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "live"
+   "register": "live",
+   "checkerFlag": "masters (lead check 2026-12-07): this move order is rare; after ...Bd6 the 5 master games split Bg3 2, Bxd6 2, Bg5 1 — not \"the main line\". Say the data."
   },
   {
    "t": 108.5,
@@ -1837,7 +1838,8 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "review"
+   "register": "review",
+   "checkerFlag": "masters (lead check): at this move order ...Bd6 is rare; it does not transpose to a well-trodden main line. Say the data."
   },
   {
    "t": 1515,
@@ -1850,7 +1852,8 @@
    "about": "board",
    "computedBy": [],
    "ourLineSaid": false,
-   "register": "review"
+   "register": "review",
+   "checkerFlag": "masters (lead check): Bg5 is 1 of 5 master games here (Bg3 2, Bxd6 2); not the main move."
   },
   {
    "t": 1530,
