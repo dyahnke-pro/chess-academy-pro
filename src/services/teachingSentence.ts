@@ -3236,6 +3236,9 @@ function strikeRest(s: Strike, student: 'w' | 'b'): string {
       const behind = s.behind ? s.behind : null;
       return `hits ${t[0]}, pinned to ${behind ? unitWords(behind, student) : 'what stands behind it'}: it cannot move without losing the ${behind ? STRIKE_PIECE[behind.piece] : 'piece behind it'}`;
     }
+    case 'walks-into-pin':
+      first = !r.reply ? `${d.name} walks into a pin: ${opp} ${r.pinner} on ${r.pinnerSq} pins ${own} ${r.piece} on ${r.square} to ${own} ${r.behind} on ${r.behindSq}` : rotateStem([`${d.name} walks into a pin: ${r.reply} pins ${own} ${r.piece} on ${r.square} to ${own} ${r.behind} on ${r.behindSq}`, `After ${d.name}, ${r.reply} pins ${own} ${r.piece} on ${r.square} against ${own} ${r.behind}`], d.stem);
+      break;
     case 'discovered':
       return `uncovers ${s.uncovered ? unitWords(s.uncovered, student) : 'a piece'} onto ${t[0]}`;
     case 'greek-gift':
