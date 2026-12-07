@@ -26,7 +26,7 @@
 //      interface talk).
 // Surfaces differ only in which steps they ask for and whose record they
 // read; the order and the choice are this file's.
-import { composerSelect, danyaPick, lastMoveOf, rememberMove } from './danyaSelect';
+import { composerSelect, reviewSelect, danyaPick, lastMoveOf, rememberMove, type SelectSurface } from './danyaSelect';
 import { shortenLevel } from './recordShortening';
 import { fadeText, type FadeLevels } from './fadeText';
 import { stripThink } from '../utils/thinkPause';
@@ -534,6 +534,7 @@ export function selectedByDanya(
   facts: readonly ThoughtFact[],
   memory: ThoughtMemory | null,
   moveSquares: ReadonlySet<string> | null,
+  surface: SelectSurface = 'lesson',
 ): { facts: ThoughtFact[]; held: ComposedThought['held'] } {
   const live = facts.filter((f) => f.text.trim().length > 0);
   // THE LOCKED EXEMPTIONS hold here as they hold at the kind bar (CLAUDE.md
@@ -542,7 +543,7 @@ export function selectedByDanya(
   // The selector chooses among the rest.
   const topStake = live.reduce((m, f) => Math.max(m, stakeValue(f.stakes) ?? 0), 0);
   const exempt = new Set(live.filter((f) => BAR_EXEMPT_STEPS.has(f.step) || ((stakeValue(f.stakes) ?? 0) >= GATE.stakeClearsCp && (stakeValue(f.stakes) ?? 0) >= topStake)));
-  const { kept } = danyaPick(live.filter((f) => !exempt.has(f)), moveSquares, lastMoveOf(memory));
+  const { kept } = danyaPick(live.filter((f) => !exempt.has(f)), moveSquares, lastMoveOf(memory), surface);
   const chosen = new Set<ThoughtFact>([...exempt, ...kept]);
   rememberMove(memory, live);
   return { facts: live.filter((f) => chosen.has(f)), held: live.filter((f) => !chosen.has(f)).map((fact) => ({ fact, why: 'not-his-idea' as const })) };
@@ -673,8 +674,12 @@ export function composeThought(
   // selector picks the move's facts in place of the kind bar — held out on his
   // own games it says his idea far more often than the order did. The old bar
   // stays one flag away (`COMPOSER_SELECT`).
+  // Review has its own table and its own flag (`REVIEW_SELECT`), fitted on his
+  // review talk only.
   const handed = surface === 'lesson' && composerSelect() === 'danya'
-    ? selectedByDanya(given2, memory, moveSquares)
+    ? selectedByDanya(given2, memory, moveSquares, 'lesson')
+    : surface === 'review' && reviewSelect() === 'danya'
+    ? selectedByDanya(given2, memory, moveSquares, 'review')
     : handedToVoice(given2, GATE.bar, surface !== 'chat');
   // ONE REASON A MOVE was the old door's proxy for "what he would say": with
   // the selector picking, the move's facts it kept are his, and only the

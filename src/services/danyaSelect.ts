@@ -29,6 +29,7 @@
 // stays selectable until a refit on more of his games.
 
 import table from '../data/danya-select.json';
+import reviewTable from '../data/danya-select-review.json';
 
 /** Which door picks what speaks: the fitted selector, or the old bar. */
 export type ComposerSelect = 'danya' | 'order';
@@ -40,6 +41,18 @@ let selectOverride: ComposerSelect | null = null;
 export function composerSelect(): ComposerSelect { return selectOverride ?? COMPOSER_SELECT; }
 /** Measure tests only: run the old path, or the selector, on the same facts. */
 export function setComposerSelectForTests(v: ComposerSelect | null): void { selectOverride = v; }
+
+/** REVIEW'S DOOR (WO-DANYA-COMPOSER2, 2026-12-07): Review is fitted on his
+ *  post-game review talk only (`danya-select-review.json`), never on his live
+ *  commentary — play and review are separate registers. It stays on the old
+ *  door until David chooses: Review is the deep dive ("every job"), and the
+ *  fitted pick says far less (measured in docs/danya-build/README.md). */
+export const REVIEW_SELECT: ComposerSelect = 'order';
+let reviewOverride: ComposerSelect | null = null;
+export function reviewSelect(): ComposerSelect { return reviewOverride ?? REVIEW_SELECT; }
+export function setReviewSelectForTests(v: ComposerSelect | null): void { reviewOverride = v; }
+/** The surfaces the selector has a table for. */
+export type SelectSurface = 'lesson' | 'review';
 
 /** The fields of a fact the selector reads — a ThoughtFact has them all. */
 export interface SelectableFact {
@@ -59,11 +72,11 @@ interface SelectTable {
   kOwn: number;
   kTheirs: number;
 }
-let TABLE = table as unknown as SelectTable;
-const SHIPPED = TABLE;
+const SHIPPED: Record<SelectSurface, SelectTable> = { lesson: table as unknown as SelectTable, review: reviewTable as unknown as SelectTable };
+const TABLES: Record<SelectSurface, SelectTable> = { ...SHIPPED };
 /** Measure tests only: score with a table fitted without this game (held
  *  out by video); null restores the shipped table. */
-export function setDanyaSelectTableForTests(t: SelectTable | null): void { TABLE = t ?? SHIPPED; }
+export function setDanyaSelectTableForTests(t: SelectTable | null, surface: SelectSurface = 'lesson'): void { TABLES[surface] = t ?? SHIPPED[surface]; }
 export type { SelectTable };
 
 const SQUARE = /[a-h][1-8]/g;
@@ -105,9 +118,10 @@ export function selectorFeatures(
 }
 
 /** How likely he says this fact at this move, 0–1. */
-export function danyaScore(features: readonly string[]): number {
-  let z = TABLE.bias;
-  for (const k of features) z += TABLE.w[k] ?? 0;
+export function danyaScore(features: readonly string[], surface: SelectSurface = 'lesson'): number {
+  const t = TABLES[surface];
+  let z = t.bias;
+  for (const k of features) z += t.w[k] ?? 0;
   return 1 / (1 + Math.exp(-z));
 }
 
@@ -118,16 +132,18 @@ export function danyaPick<F extends SelectableFact>(
   facts: readonly F[],
   moveSquares: ReadonlySet<string> | null,
   lastMove: ReadonlySet<string> | null,
+  surface: SelectSurface = 'lesson',
 ): { kept: F[]; held: F[]; scores: Map<F, number> } {
   const own = ownMove(facts);
+  const table = TABLES[surface];
   const scores = new Map<F, number>();
-  for (const f of facts) scores.set(f, danyaScore(selectorFeatures(f, moveSquares, own, lastMove)));
-  const k = own ? TABLE.kOwn : TABLE.kTheirs;
+  for (const f of facts) scores.set(f, danyaScore(selectorFeatures(f, moveSquares, own, lastMove), surface));
+  const k = own ? table.kOwn : table.kTheirs;
   const ranked = facts
     .map((f, i) => ({ f, i, p: scores.get(f) ?? 0 }))
     .filter(({ f }) => f.text.trim().length > 0)
     .sort((a, b) => (b.p - a.p) || (a.i - b.i));
-  const chosen = new Set<F>(ranked.filter(({ p }) => p >= TABLE.bar).slice(0, k).map(({ f }) => f));
+  const chosen = new Set<F>(ranked.filter(({ p }) => p >= table.bar).slice(0, k).map(({ f }) => f));
   return { kept: facts.filter((f) => chosen.has(f)), held: facts.filter((f) => !chosen.has(f)), scores };
 }
 

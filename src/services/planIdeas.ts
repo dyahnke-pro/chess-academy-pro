@@ -109,7 +109,7 @@ export type StepDoes =
   | { k: 'heads'; square: string }
   | { k: 'denies'; square: string; piece: string }
   | { k: 'retreats' }
-  | { k: 'faces'; piece: string; square: string; between: number }
+  | { k: 'faces'; piece: string; square: string }
   | { k: 'offers-trade'; piece: string; square: string }
   | { k: 'activates' };
 /** One move of a sequence plan: the move, the opponent move it needs first
