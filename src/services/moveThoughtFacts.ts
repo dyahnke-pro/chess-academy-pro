@@ -1841,7 +1841,7 @@ function sideOf(fen: string): 'w' | 'b' {
  *  "d4 opens up the center, challenging their pawn on c5" names their pawn and
  *  is the move's answer; "e5 stakes out the center and grabs space" is not. */
 function routineMove(f: CoachFact, idea: IdeaKind, source: ThoughtSource): boolean {
-  if (!STOCK_PHRASE.has(idea) || (source !== 'fundamental' && source !== 'moveJob')) return false;
+  if (!STOCK_PHRASE.has(idea) || (source !== 'fundamental' && source !== 'moveJob' && source !== 'boardTeacher')) return false;
   let board: Chess;
   try { board = new Chess(f.fen); } catch { return false; }
   const theirs = board.turn();
