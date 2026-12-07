@@ -98,6 +98,11 @@ describe('majority, rooks, development, swing', () => {
   it('no rooks-centre while a minor is at home', () => {
     expect(kind(at(DEEP), 'rooks-centre', 'w')).toBeUndefined();
   });
+  it('stops at a move in between: Nc3 d4 Bg5 is "Nc3", never "Nc3 first, then Bg5" (Bg5 is not legal before d4)', () => {
+    const fen = 'rnbqkbnr/pppp1ppp/4p3/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2';
+    const lines = [{ moves: ['b1c3', 'd7d5', 'd2d4', 'g8f6', 'c1g5', 'd5e4'], cp: 32, mate: null }];
+    expect(kind(planIdeas({ fen, prior: null, lines }), 'develop-next', 'w')?.moves).toEqual(['Nc3']);
+  });
   it('a good line that develops: Bg5 first, then Nbd2', () => {
     expect(kind(at('r2qkb1r/pp1n1ppp/2p2n2/4p2b/2BPP3/2P2N2/PP4PP/RNBQ1RK1 w kq - 1 9'), 'develop-next', 'w')?.moves).toEqual(['Bg5', 'Nbd2']);
   });

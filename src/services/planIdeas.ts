@@ -447,6 +447,21 @@ function rooksCentre(c: Chess, fen: string, side: Color): PlanIdea | null {
 }
 
 // ── develop-next ───────────────────────────────────────────────────────────
+/** Is `san` legal for `side` once only its moves `own` are played from
+ *  `fen` (the other side passing between them)? */
+function legalAfterOwn(fen: string, side: Color, own: readonly string[], san: string): boolean {
+  let f = fen;
+  for (const o of own) {
+    const c = load(withMover(f, side) ?? '');
+    if (!c) return false;
+    try { c.move(o); } catch { return false; }
+    f = c.fen();
+  }
+  const c = load(withMover(f, side) ?? '');
+  if (!c) return false;
+  try { c.move(san); return true; } catch { return false; }
+}
+
 function developNext(fen: string, side: Color, lines: readonly EngineLine[]): PlanIdea | null {
   const c = load(fen);
   if (!c || c.turn() !== side) return null;
@@ -467,6 +482,11 @@ function developNext(fen: string, side: Color, lines: readonly EngineLine[]): Pl
       const castles = m.flags.includes('k') || m.flags.includes('q');
       const home = castles || ((m.piece === 'n' || m.piece === 'b') && m.from[1] === backRank && !m.captured && minorsHome(b, side));
       if (i === 0 && !home) break;
+      // "X first, then Y" must be a plan the side can play on its own: Y
+      // stands only when it is legal after the moves already named, whatever
+      // the line played in between ("Nc3 first, then Bg5" with d4 between
+      // them named a bishop move the board does not allow before d4).
+      if (home && i > 0 && !legalAfterOwn(fen, side, out, m.san)) break;
       if (home) out.push(m.san);
     }
     if (out.length) return { kind: 'develop-next', side, moves: out };
