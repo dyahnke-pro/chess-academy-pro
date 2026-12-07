@@ -104,7 +104,10 @@ def rank(it, row):
         w = toks(t)[2]
         return score(q, t) + 0.5 * min(2, len(kw & w))
     out, tmpl = [], set()
+    only = re.compile(os.environ['HAND_ONLY']) if os.environ.get('HAND_ONLY') else None  # one computer's lines (a filtered pass)
     for t in sorted(texts_of(row), key=lambda t: -sc(t)):
+        if only and not only.search(t):
+            continue
         tp = STEM.sub('#', t)[:45]
         if tp in tmpl:
             continue

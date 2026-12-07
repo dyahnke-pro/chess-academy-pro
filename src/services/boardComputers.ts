@@ -206,7 +206,8 @@ import { lineCompare, playedEarly } from './choiceTurn';
 import { castlingWing } from './castlingWing';
 import { pieceMovedAgain } from './pieceMovedAgain';
 import { queenChased, queenChasedLine } from './queenChased';
-import { renderQueenExposed } from './teachingSentence';
+import { practicalRead } from './practicalRead';
+import { renderQueenExposed, renderPracticalRead } from './teachingSentence';
 import { blockade, blockadeLine } from './blockade';
 import { tradeOfferAt, tradeOfferLine } from './tradeOffer';
 import { fileTradeAt, fileTradeLine } from './fileTrade';
@@ -708,7 +709,7 @@ export interface BoardContexts {
    *  moves hold and what they hold (`anchor`: the reply that made the board);
    *  on the opponent's, that they have one move — or, on a critical tier with
    *  no count, that the position is sharp for them. */
-  criticalMoment: { fen: string; topLines: StockfishAnalysis['topLines']; mover: Color; studentToMove: boolean; ply: number; anchor: { san: string; fenBefore: string } | null; critical: boolean };
+  criticalMoment: { fen: string; topLines: StockfishAnalysis['topLines']; mover: Color; studentToMove: boolean; ply: number; anchor: { san: string; fenBefore: string } | null; critical: boolean; rating: number };
   /** The piece a side leans on, as the perturbation probe found it — the
    *  probe is async and runs with the surface's eval, so the read is handed in. */
   leansOn: { fen: string; read: LeansOn; seat: FactSeat };
@@ -3346,8 +3347,20 @@ export const BOARD_COMPUTERS = {
     surfaces: LIVE_READ,
   },
   criticalMoment: {
-    read: ({ fen, topLines, mover, studentToMove, ply, anchor, critical }, fact) => safe(() => {
+    read: ({ fen, topLines, mover, studentToMove, ply, anchor, critical, rating }, fact) => safe(() => {
       const read = readCriticalMoment({ topLines, moverColor: mover });
+      // PRACTICAL DIFFICULTY (his "engine says lost, but practically it is far
+      // from simple"): the same count, weighed by how often a player at the
+      // rating plays the best move. Said beside the count, never instead.
+      const pr = practicalRead(fen, topLines, rating);
+      const practical = pr ? (() => {
+        const seat = studentToMove ? 'student' as const : 'opponent' as const;
+        const text = renderPracticalRead({ ...pr, seat });
+        const key = `practical:${pr.shape}:${pr.bestSan}`;
+        return fact({ key, claims: [key], text, proof: NO_PROOF.description, squares: [], stakes: pr.naturalCostCp !== null ? costStakes(pr.naturalCostCp) : null,
+          seat, namesStudentMove: false, thread: LOCAL_THREAD, fen });
+      })() : null;
+      const count = ((): CoachFact | null => {
       if (studentToMove) {
         const text = read ? criticalMomentStatement(read, ply, anchor) : null;
         if (!text || !read) return null;
@@ -3360,6 +3373,9 @@ export const BOARD_COMPUTERS = {
       if (!text) return null;
       return fact({ key: text, claims: [], text, proof: NO_PROOF.description, squares: [], stakes: null,
         seat: 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen });
+      })();
+      const out = [count, practical].filter((f): f is CoachFact => f !== null);
+      return out.length === 0 ? null : out;
     }),
     computer: 'readCriticalMoment',
     kind: 'key-moment',

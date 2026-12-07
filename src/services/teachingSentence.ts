@@ -3744,7 +3744,7 @@ export function renderWingPressure(d: { mine: boolean; wing: string; attackers: 
 const habitUnitWords = (u: Unit): string => `${PIECE_NAMES[u.piece as keyof typeof PIECE_NAMES] ?? 'piece'} on ${u.square}`;
 const habitPawnsLead = (n: number): string => (n === 1 ? 'a pawn' : `${countWord(n)} pawns`);
 /** Centipawns as a player says them ("about half a pawn"). */
-const habitCpWords = (cp: number): string => (cp < 40 ? 'a little' : cp < 75 ? 'about half a pawn' : cp < 130 ? 'about a pawn' : `about ${countWord(Math.round(cp / 100))} pawns`);
+const habitCpWords = (cp: number): string => (cp < 40 ? 'a little' : cp < 75 ? 'about half a pawn' : cp < 150 ? 'about a pawn' : `about ${countWord(Math.round(cp / 100))} pawns`);
 /** One habit moment as a sentence. `san`: the move it is read on. */
 export function renderHabitMoment(m: HabitMoment, san: string, key: string): string {
   const yours = (mine: boolean): string => (mine ? 'your' : 'their');
@@ -3959,4 +3959,36 @@ export function renderQueenExposed(v: { queen: string; developed: number; chaser
     `${Q} queen on ${v.queen} is out early, with ${out} developed: ${moves} would hit it while developing, so ${hitters} gain time.`,
     `${Q} queen on ${v.queen} is exposed — ${out} out behind it, and ${moves} would chase it with tempo.`,
   ], stemKeyOf(`${v.queen}|${moves}`));
+}
+
+/** PRACTICAL DIFFICULTY (`practicalRead`): only one or two moves keep the
+ *  score, and a player at the rating rarely plays the best of them. `seat` is
+ *  whose move it is, from the student's side. */
+export function renderPracticalRead(v: { shape: 'hard-to-convert' | 'hard-to-hold' | 'hard-to-find'; bestSan: string; findPct: number; naturalSan: string | null; naturalCostCp: number | null; atLeast: boolean; holding: number; rating: number; seat: 'student' | 'opponent' }): string {
+  const level = `a ${Math.round(v.rating / 100) * 100} player`;
+  const who = v.seat === 'student' ? 'you' : 'they';
+  const whom = v.seat === 'student' ? 'you' : 'them';
+  const only = v.holding === 1 ? `only ${v.bestSan}` : `only ${v.bestSan} and one other move`;
+  const holds = v.holding === 1 ? 'holds' : 'hold';
+  const misses = `${v.holding === 1 ? `misses ${v.bestSan}` : 'misses both'} about ${100 - v.findPct}% of the time`;
+  const cost = v.naturalCostCp === null ? '' : `${v.atLeast ? 'at least ' : ''}${habitCpWords(v.naturalCostCp)}`;
+  const natural = !v.naturalSan || !cost ? '' : v.naturalCostCp !== null && v.naturalCostCp >= 900 ? ` The natural ${v.naturalSan} throws the game away.` : ` The natural ${v.naturalSan} gives up ${cost}.`;
+  const key = `${v.bestSan}|${v.shape}`;
+  switch (v.shape) {
+    case 'hard-to-convert':
+      return rotateStem([
+        `On the engine's count ${who} are winning, but in practice it is far from simple: ${only} ${v.holding === 1 ? 'keeps' : 'keep'} the win, and ${level} ${misses}.${natural}`,
+        `The win is real but not easy: ${only} ${v.holding === 1 ? 'keeps' : 'keep'} it, and ${level} ${misses}.${natural}`,
+      ], stemKeyOf(key));
+    case 'hard-to-hold':
+      return rotateStem([
+        `In practice this is dangerous for ${whom}: ${only} ${holds}, and ${level} ${misses}.${natural}`,
+        `A hard position to play at the board: ${only} ${holds}, and ${level} ${misses}.${natural}`,
+      ], stemKeyOf(key));
+    case 'hard-to-find':
+      return rotateStem([
+        `${v.bestSan} is easy to miss: ${only} ${v.holding === 1 ? 'keeps' : 'keep'} the edge, and ${level} ${misses}.${natural}`,
+        `The right move here is hard to find: ${only} ${v.holding === 1 ? 'keeps' : 'keep'} the edge, and ${level} ${misses}.${natural}`,
+      ], stemKeyOf(key));
+  }
 }

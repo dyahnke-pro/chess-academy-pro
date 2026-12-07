@@ -1178,7 +1178,7 @@ export async function computePositionFacts(input: PositionFactsInput): Promise<P
     } catch { /* same */ }
   }
   const composedAll = orderByValue(
-    [...buildClauses({ walkOwnsBestLine: !!input.namesBestMove && studentToMove && walksBestLine(fen, analysis.topLines ?? [], studentColor), refuted: refutedHere, rule: ruleHere && lm ? { computer: ruleHere.computer, id: ruleHere.id, text: ruleHere.text, squares: ruleHere.squares, names: ruleHere.names && !input.namesBestMove ? namesMoves(studentColor, input.fen, ruleHere.names) : NAMES_NO_MOVE, gradeFen: ((): string | undefined => { try { const c = new Chess(lm.fenBefore); return c.move(lm.san) ? c.fen() : undefined; } catch { return undefined; } })() } : null, stopped: stoppedHere, stock: stockHere, fen: input.fen, slowDownOwed: habitIsOwed(habitNeedFrom(input.studentWeaknesses ?? []), 'slow-down') && !(bestSanHere && isForcedReply(input.fen, bestSanHere)), criticalRead, criticalAnchor: studentToMove && input.opponentLastMove ? input.opponentLastMove : null, plyNumber, importance, speaks, mustDefend, leansOn, opponentLeansOn, studentToMove, openingPhase, deliberation, latentDanger, latentChance, latentFork, setUp, trapChance, studentSeat, tradeDanger, opponentIntent, topLines: analysis.topLines, status: statusFact, structure: planRead, structureClaim: planKey?.ideaKey ?? undefined, fundamental, fundamentalNames: fundamental && bestSanHere && !input.namesBestMove ? namesMoves(studentColor, fen, namedSan(fen, bestSanHere)) : NAMES_NO_MOVE, studentEvalCp: evalCpWhitePov * sSign, kingExposure, centralKingDanger, namesMoves: !!input.namesBestMove, concept, method: methodFact, methodKind, bluff: studentToMove && input.opponentLastMove ? readBoard('bluff', { fenBefore: input.opponentLastMove.fenBefore, san: input.opponentLastMove.san, reply: bestSanHere, student: studentColor }) : null, alreadySaid: said, looseSpells: input.looseSpells ?? null }), ...tradeClauses],
+    [...buildClauses({ rating, walkOwnsBestLine: !!input.namesBestMove && studentToMove && walksBestLine(fen, analysis.topLines ?? [], studentColor), refuted: refutedHere, rule: ruleHere && lm ? { computer: ruleHere.computer, id: ruleHere.id, text: ruleHere.text, squares: ruleHere.squares, names: ruleHere.names && !input.namesBestMove ? namesMoves(studentColor, input.fen, ruleHere.names) : NAMES_NO_MOVE, gradeFen: ((): string | undefined => { try { const c = new Chess(lm.fenBefore); return c.move(lm.san) ? c.fen() : undefined; } catch { return undefined; } })() } : null, stopped: stoppedHere, stock: stockHere, fen: input.fen, slowDownOwed: habitIsOwed(habitNeedFrom(input.studentWeaknesses ?? []), 'slow-down') && !(bestSanHere && isForcedReply(input.fen, bestSanHere)), criticalRead, criticalAnchor: studentToMove && input.opponentLastMove ? input.opponentLastMove : null, plyNumber, importance, speaks, mustDefend, leansOn, opponentLeansOn, studentToMove, openingPhase, deliberation, latentDanger, latentChance, latentFork, setUp, trapChance, studentSeat, tradeDanger, opponentIntent, topLines: analysis.topLines, status: statusFact, structure: planRead, structureClaim: planKey?.ideaKey ?? undefined, fundamental, fundamentalNames: fundamental && bestSanHere && !input.namesBestMove ? namesMoves(studentColor, fen, namedSan(fen, bestSanHere)) : NAMES_NO_MOVE, studentEvalCp: evalCpWhitePov * sSign, kingExposure, centralKingDanger, namesMoves: !!input.namesBestMove, concept, method: methodFact, methodKind, bluff: studentToMove && input.opponentLastMove ? readBoard('bluff', { fenBefore: input.opponentLastMove.fenBefore, san: input.opponentLastMove.san, reply: bestSanHere, student: studentColor }) : null, alreadySaid: said, looseSpells: input.looseSpells ?? null }), ...tradeClauses],
     input.studentWeaknesses ?? [],
   );
 
@@ -1578,6 +1578,7 @@ function convertRemember(clauses: readonly { kind: string }[], fen: string, seat
 }
 
 function buildClauses(a: {
+  rating: number;
   /** The board the clauses describe — the stakes computer reads it. */
   fen: string;
   /** The walked line says the best line here (`walksBestLine`), so the
@@ -1874,7 +1875,7 @@ function buildClauses(a: {
   //
   // How much hinges is the door's to weigh (it sees cpLoss and threats too);
   // the TEXT comes from the count.
-  const criticalCtx = { fen: a.fen, topLines: a.topLines, mover: studentToMove ? student : student === 'w' ? 'b' as const : 'w' as const, ply: plyNumber, anchor: a.criticalAnchor, critical: importance.tier === 'critical' };
+  const criticalCtx = { fen: a.fen, topLines: a.topLines, mover: studentToMove ? student : student === 'w' ? 'b' as const : 'w' as const, ply: plyNumber, anchor: a.criticalAnchor, critical: importance.tier === 'critical', rating: a.rating };
   const criticalFact = studentToMove && a.slowDownOwed && criticalRead ? readBoard('criticalMoment', { ...criticalCtx, studentToMove: true }) : null;
   if (criticalFact) {
     ranked.push(readClause(criticalFact, 'key-moment', a.fen));
