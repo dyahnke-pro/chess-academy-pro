@@ -217,7 +217,8 @@ import { goodForBad } from './goodForBad';
 import { simplifyAhead } from './simplifyAhead';
 import { noMateYet } from './noMateYet';
 import { uncontestedBishop } from './uncontestedBishop';
-import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad, renderSimplifyAhead, renderNoMateYet, renderQueenCornered, renderUncontestedBishop } from './teachingSentence';
+import { kingQueenLine, developWhenAhead } from './principleTriggers';
+import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad, renderSimplifyAhead, renderNoMateYet, renderQueenCornered, renderUncontestedBishop, renderKingQueenLine, renderDevelopWhenAhead } from './teachingSentence';
 import { blockade, blockadeLine } from './blockade';
 import { tradeOfferAt, tradeOfferLine } from './tradeOffer';
 import { fileTradeAt, fileTradeLine } from './fileTrade';
@@ -3380,6 +3381,22 @@ export const BOARD_COMPUTERS = {
         const mine = ub.side === student;
         const key = `uncontested-bishop:${ub.bishop}`;
         out.push(fact({ key, claims: [key], text: renderUncontestedBishop({ mine, bishop: ub.bishop, colour: ub.colour, reach: ub.reach }), proof: NO_PROOF.description, squares: [ub.bishop], stakes: null,
+          seat: mine ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen }));
+      }
+      // PRINCIPLES ON THEIR CONDITION: king and queen on one line (his "is
+      // always a tactical danger"), and the side a piece up with its minors at
+      // home (his "even a piece up, finish developing").
+      for (const kq of kingQueenLine(fen)) {
+        const mine = kq.side === student;
+        const key = `king-queen-line:${kq.king}:${kq.queen}`;
+        out.push(fact({ key, claims: [key], text: renderKingQueenLine({ mine, king: kq.king, queen: kq.queen, line: kq.line, between: kq.between }), proof: NO_PROOF.description, squares: [kq.king, kq.queen], stakes: null,
+          seat: mine ? 'opponent' : 'student', namesStudentMove: false, thread: LOCAL_THREAD, fen }));
+      }
+      for (const dw of developWhenAhead(fen)) {
+        const mine = dw.side === student;
+        const board = new Chess(fen);
+        const key = `develop-when-ahead:${dw.side}`;
+        out.push(fact({ key, claims: [key], text: renderDevelopWhenAhead({ mine, lead: dw.lead, home: dw.home, homeTypes: dw.home.map((h) => board.get(h)?.type ?? 'n') }), proof: NO_PROOF.description, squares: dw.home, stakes: null,
           seat: mine ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen }));
       }
       // NO MATE YET (his "no immediate mate exists for White").

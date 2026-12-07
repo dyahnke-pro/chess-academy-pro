@@ -4170,3 +4170,22 @@ export function renderUncontestedBishop(v: { mine: boolean; bishop: string; colo
     `${own} bishop on ${v.bishop} has no rival — ${other} no ${v.colour}-squared bishop — and from there it reaches ${countWord(v.reach)} squares.`,
   ], stemKeyOf(`${v.bishop}|${v.reach}`));
 }
+
+/** KING AND QUEEN ON ONE LINE (`principleTriggers.kingQueenLine`). `mine`: the student's. */
+export function renderKingQueenLine(v: { mine: boolean; king: string; queen: string; line: 'file' | 'rank' | 'diagonal'; between: readonly string[] }): string {
+  const own = v.mine ? 'Your' : 'Their';
+  const gap = v.between.length === 0 ? 'with nothing between them' : `with only the piece on ${v.between[0]} between them`;
+  return rotateStem([
+    `${own} king on ${v.king} and queen on ${v.queen} stand on one ${v.line}, ${gap}. King and queen on one line is always a tactical danger: a pin or a skewer along it.`,
+    `Watch the ${v.line} from ${v.king} to ${v.queen}: ${v.mine ? 'your' : 'their'} king and queen share it, ${gap} — the shape pins and skewers are made of.`,
+  ], stemKeyOf(`${v.king}|${v.queen}`));
+}
+
+/** FINISH DEVELOPING WHEN AHEAD (`principleTriggers.developWhenAhead`). `mine`: the student's side. */
+export function renderDevelopWhenAhead(v: { mine: boolean; lead: number; home: readonly string[]; homeTypes: readonly string[] }): string {
+  const up = v.lead >= 9 ? 'a queen' : v.lead >= 5 ? 'a rook' : 'a piece';
+  const at = andList(v.home.map((s, i) => `${SQ_PIECE[v.homeTypes[i]] ?? 'piece'} on ${s}`));
+  return v.mine
+    ? `You are ${up} up, but your ${at} have not moved: finish developing before anything else — an extra piece only counts once it plays.`
+    : `They are ${up} up, but their ${at} are still at home: the extra material only counts once they develop, and that gives you time.`;
+}
