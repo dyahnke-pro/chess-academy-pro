@@ -34,6 +34,7 @@ import { findPinPressure } from './pinPressure';
 import { findGuardRemovals } from './guardRemoval';
 import { isPassedPawnAt } from './boardStructure';
 import { pawnHit } from './trappedPiece';
+import { findPins } from './pinGeometry';
 import { openSentence } from '../utils/openSentence';
 import { seatPieceWords } from './pieceRef';
 
@@ -58,6 +59,9 @@ export type MoveFundamentalId =
   /** WHICH PIECE TAKES BACK (his "recapture with the knight: the bishop is
    *  pinned"): another piece of the mover's eyes the square but is pinned. */
   | 'recapture-pinned'
+  /** THE MOVE UNPINS (his "castling unpins the bishop"): a piece of the
+   *  mover's pinned to its king or queen is free after the move. */
+  | 'unpins'
   /** A pawn move that frees a home-square bishop's diagonal (d3 opens c1; g3
    *  prepares the fianchetto). Its own idea, so "develop" taught on move 3 does
    *  not silence it on move 9 (hand walk 2026-09-24). */
@@ -113,6 +117,7 @@ export const FUNDAMENTAL_CLAIM_FAMILY: Record<MoveFundamentalId, string | null> 
   'square-race': null,
   'guards-two': null,
   'recapture-pinned': null,
+  'unpins': null,
   'open-diagonal': null,
   tempo: null,
   'attack-defender': null,
@@ -207,6 +212,7 @@ export const MOVE_FUNDAMENTAL_TAG: Record<MoveFundamentalId, MisconceptionTagId 
   'square-race': null,
   'guards-two': null,
   'recapture-pinned': null,
+  'unpins': null,
   outpost: 'misplaced-piece',
   // No tag names "ceded the centre" — `space-conceded` is the space axis, not
   // the centre one, and mapping here would file centre evidence under space.
@@ -1110,6 +1116,32 @@ export function computeMoveFundamentals(
     } catch { /* no read */ }
   }
 
+  // ── THE MOVE UNPINS (his "castling unpins the bishop and prepares Re1"):
+  //    a piece of the mover's pinned to its king or queen before the move,
+  //    still standing on its square after it, and no longer pinned.
+  try {
+    const pre = new Chess(fenBefore);
+    const ours = (b: Chess): Array<{ pinner: string; pinned: string; behind: string }> => findPins(b)
+      .map((p) => ({ pinner: p.involvedSquares[0], pinned: p.involvedSquares[1], behind: p.involvedSquares[2] }))
+      .filter((p) => b.get(p.pinned as Square)?.color === mover && ['k', 'q'].includes(b.get(p.behind as Square)?.type ?? '') && b.get(p.pinner as Square)?.color === enemy);
+    const nowPinned = new Set(ours(after).map((p) => p.pinned));
+    const freed = ours(pre).find((p) => p.pinned !== mv.from && !nowPinned.has(p.pinned) && after.get(p.pinned as Square)?.type === pre.get(p.pinned as Square)?.type);
+    if (freed) {
+      const t = pre.get(freed.pinned as Square)!.type;
+      const nm = PIECE_NAME[t] ?? 'piece';
+      const how = mv.from === freed.behind ? `: your ${PIECE_NAME[mv.piece] ?? 'piece'} steps off the line` : mv.to === freed.pinner ? `: it takes the piece that pinned it` : '';
+      out.push({
+        id: 'unpins',
+        weight: 48,
+        led: `unpins your ${nm} on ${freed.pinned}${how}`,
+        selfContained: `frees your ${nm} on ${freed.pinned} from the pin${how}`,
+        imperative: `free your ${nm} on ${freed.pinned} from the pin`,
+        pointer: `get your ${nm} on ${freed.pinned} out of the pin`,
+        squares: [mv.to, freed.pinned, freed.pinner],
+      });
+    }
+  } catch { /* no read */ }
+
   // ── THE SQUARE, WHILE IT IS FREE (Danya gold: "…Bf5 now, before Bd3 takes
   //    the square away"). A minor developing to a square it lands on safely
   //    now, where one developing move of theirs (a knight or bishop off its
@@ -1648,6 +1680,7 @@ const PRINCIPLE_REASON: Record<MoveFundamental['id'], string | null> = {
   'square-race': 'take the square while it is free, because one move later their piece covers it and the chance is gone',
   'guards-two': 'when two of your pieces are in danger, look for the one move that guards both',
   'recapture-pinned': 'before taking back, check which of your pieces is pinned — a pinned piece cannot take',
+  'unpins': 'a pinned piece is half a piece: free it before you need it',
 };
 
 
@@ -1724,6 +1757,7 @@ const REASON_NAMES_SIDES: Record<MoveFundamental['id'], boolean> = {
   'square-race': true,
   'guards-two': true,
   'recapture-pinned': true,
+  'unpins': true,
 };
 
 /** The reason a rule gives is TRUE on this board. The tempo reason talks about
@@ -1808,6 +1842,7 @@ const REPEAT_TEACHES: Record<MoveFundamental['id'], boolean> = {
   'square-race': false,
   'guards-two': false,
   'recapture-pinned': false,
+  'unpins': false,
 };
 
 /** Which positive fundamentals are opening PRINCIPLES a beginner is taught.
@@ -1830,6 +1865,7 @@ const IS_OPENING_PRINCIPLE: Record<MoveFundamental['id'], boolean> = {
   'square-race': false,
   'guards-two': false,
   'recapture-pinned': false,
+  'unpins': false,
   // Kicking a piece with a pawn to gain time is taught as a rule of the
   // opening — his 9.f4 "chasing the knight away".
   tempo: true,
