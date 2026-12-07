@@ -283,54 +283,54 @@
  "after": {
   "total": {
    "n": 1499,
-   "calc": 806,
-   "said": 284,
-   "ask": 828,
-   "decider-drops": 446,
-   "no-computer": 583,
+   "calc": 825,
+   "said": 290,
+   "ask": 850,
+   "decider-drops": 455,
+   "no-computer": 561,
    "wrong-answer": 10,
-   "only-on-ask": 22,
+   "only-on-ask": 25,
    "no-board": 78,
-   "nothing-reads": 71,
-   "gate-holds": 5
+   "nothing-reads": 74,
+   "gate-holds": 6
   },
   "byRegister": {
    "live": {
     "n": 956,
-    "calc": 600,
-    "said": 182,
-    "ask": 610,
-    "decider-drops": 418,
-    "no-computer": 318,
+    "calc": 612,
+    "said": 186,
+    "ask": 623,
+    "decider-drops": 426,
+    "no-computer": 305,
     "wrong-answer": 4,
-    "only-on-ask": 10,
+    "only-on-ask": 11,
     "no-board": 24
    },
    "review": {
     "n": 543,
-    "calc": 206,
-    "said": 102,
-    "ask": 218,
-    "no-computer": 265,
-    "nothing-reads": 71,
-    "decider-drops": 28,
+    "calc": 213,
+    "said": 104,
+    "ask": 227,
+    "no-computer": 256,
+    "nothing-reads": 74,
+    "decider-drops": 29,
     "no-board": 54,
-    "only-on-ask": 12,
+    "only-on-ask": 14,
     "wrong-answer": 6,
-    "gate-holds": 5
+    "gate-holds": 6
    }
   },
   "byKind": {
    "evaluation": {
     "n": 195,
-    "calc": 110,
+    "calc": 111,
     "said": 39,
-    "ask": 112,
+    "ask": 113,
     "decider-drops": 49,
     "wrong-answer": 6,
-    "no-computer": 71,
+    "no-computer": 70,
     "no-board": 6,
-    "nothing-reads": 21,
+    "nothing-reads": 22,
     "only-on-ask": 2,
     "gate-holds": 1
    },
@@ -400,43 +400,44 @@
    },
    "decision-weight": {
     "n": 66,
-    "calc": 42,
-    "said": 15,
-    "ask": 42,
-    "decider-drops": 25,
-    "no-computer": 22,
+    "calc": 45,
+    "said": 16,
+    "ask": 45,
+    "decider-drops": 27,
+    "no-computer": 19,
     "nothing-reads": 2,
     "wrong-answer": 2
    },
    "piece-square": {
     "n": 61,
-    "calc": 36,
-    "said": 14,
-    "ask": 36,
-    "decider-drops": 18,
-    "no-computer": 24,
-    "no-board": 1,
-    "nothing-reads": 4
+    "calc": 41,
+    "said": 15,
+    "ask": 41,
+    "decider-drops": 21,
+    "nothing-reads": 5,
+    "no-computer": 19,
+    "no-board": 1
    },
    "opening-name": {
     "n": 55,
     "calc": 39,
     "said": 16,
-    "ask": 39,
+    "ask": 40,
     "decider-drops": 18,
-    "no-computer": 14,
+    "no-computer": 13,
     "gate-holds": 1,
     "nothing-reads": 4,
-    "wrong-answer": 2
+    "wrong-answer": 2,
+    "only-on-ask": 1
    },
    "threat-answered": {
     "n": 52,
-    "calc": 29,
-    "said": 10,
-    "ask": 32,
+    "calc": 30,
+    "said": 11,
+    "ask": 33,
     "decider-drops": 18,
     "only-on-ask": 3,
-    "no-computer": 20,
+    "no-computer": 19,
     "nothing-reads": 1
    },
    "habit": {
@@ -453,29 +454,30 @@
     "n": 36,
     "calc": 28,
     "said": 9,
-    "ask": 29,
-    "no-computer": 6,
+    "ask": 30,
+    "no-computer": 5,
     "decider-drops": 16,
-    "only-on-ask": 1,
+    "only-on-ask": 2,
     "nothing-reads": 3,
     "no-board": 1
    },
    "weakness": {
     "n": 35,
-    "calc": 21,
-    "said": 6,
-    "ask": 21,
-    "no-computer": 13,
-    "decider-drops": 15,
-    "no-board": 1
+    "calc": 25,
+    "said": 8,
+    "ask": 25,
+    "decider-drops": 16,
+    "no-computer": 9,
+    "no-board": 1,
+    "nothing-reads": 1
    },
    "other": {
     "n": 34,
-    "calc": 8,
-    "said": 3,
-    "ask": 8,
+    "calc": 9,
+    "said": 4,
+    "ask": 9,
     "decider-drops": 4,
-    "no-computer": 24,
+    "no-computer": 23,
     "no-board": 2,
     "nothing-reads": 1
    },
@@ -490,20 +492,20 @@
    },
    "king-safety": {
     "n": 30,
-    "calc": 18,
+    "calc": 19,
     "said": 9,
-    "ask": 18,
-    "decider-drops": 7,
-    "no-computer": 12,
+    "ask": 19,
+    "decider-drops": 8,
+    "no-computer": 11,
     "nothing-reads": 2
    },
    "endgame-technique": {
     "n": 27,
-    "calc": 18,
+    "calc": 19,
     "said": 7,
-    "ask": 18,
-    "decider-drops": 11,
-    "no-computer": 9
+    "ask": 19,
+    "decider-drops": 12,
+    "no-computer": 8
    },
    "history": {
     "n": 23,
@@ -518,12 +520,13 @@
    },
    "pawn-break": {
     "n": 19,
-    "calc": 10,
+    "calc": 11,
     "said": 3,
-    "ask": 10,
-    "no-computer": 9,
-    "decider-drops": 6,
-    "nothing-reads": 1
+    "ask": 12,
+    "no-computer": 7,
+    "decider-drops": 7,
+    "nothing-reads": 1,
+    "only-on-ask": 1
    },
    "tactic-missed": {
     "n": 8,
@@ -535,11 +538,12 @@
    },
    "plan-change": {
     "n": 8,
-    "calc": 3,
+    "calc": 4,
     "said": 1,
-    "ask": 3,
-    "no-computer": 5,
-    "decider-drops": 2
+    "ask": 4,
+    "no-computer": 4,
+    "decider-drops": 2,
+    "gate-holds": 1
    },
    "other-game": {
     "n": 5,
@@ -551,13 +555,13 @@
    }
   },
   "reasons": {
-   "decider-drops": 446,
-   "no-computer": 583,
+   "decider-drops": 455,
+   "no-computer": 561,
    "wrong-answer": 10,
-   "only-on-ask": 22,
+   "only-on-ask": 25,
    "no-board": 78,
-   "nothing-reads": 71,
-   "gate-holds": 5
+   "nothing-reads": 74,
+   "gate-holds": 6
   }
  }
 }

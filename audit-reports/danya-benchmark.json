@@ -48267,54 +48267,54 @@
   "summary": {
    "total": {
     "n": 1499,
-    "calc": 806,
-    "said": 284,
-    "ask": 828,
-    "decider-drops": 446,
-    "no-computer": 583,
+    "calc": 825,
+    "said": 290,
+    "ask": 850,
+    "decider-drops": 455,
+    "no-computer": 561,
     "wrong-answer": 10,
-    "only-on-ask": 22,
+    "only-on-ask": 25,
     "no-board": 78,
-    "nothing-reads": 71,
-    "gate-holds": 5
+    "nothing-reads": 74,
+    "gate-holds": 6
    },
    "byRegister": {
     "live": {
      "n": 956,
-     "calc": 600,
-     "said": 182,
-     "ask": 610,
-     "decider-drops": 418,
-     "no-computer": 318,
+     "calc": 612,
+     "said": 186,
+     "ask": 623,
+     "decider-drops": 426,
+     "no-computer": 305,
      "wrong-answer": 4,
-     "only-on-ask": 10,
+     "only-on-ask": 11,
      "no-board": 24
     },
     "review": {
      "n": 543,
-     "calc": 206,
-     "said": 102,
-     "ask": 218,
-     "no-computer": 265,
-     "nothing-reads": 71,
-     "decider-drops": 28,
+     "calc": 213,
+     "said": 104,
+     "ask": 227,
+     "no-computer": 256,
+     "nothing-reads": 74,
+     "decider-drops": 29,
      "no-board": 54,
-     "only-on-ask": 12,
+     "only-on-ask": 14,
      "wrong-answer": 6,
-     "gate-holds": 5
+     "gate-holds": 6
     }
    },
    "byKind": {
     "evaluation": {
      "n": 195,
-     "calc": 110,
+     "calc": 111,
      "said": 39,
-     "ask": 112,
+     "ask": 113,
      "decider-drops": 49,
      "wrong-answer": 6,
-     "no-computer": 71,
+     "no-computer": 70,
      "no-board": 6,
-     "nothing-reads": 21,
+     "nothing-reads": 22,
      "only-on-ask": 2,
      "gate-holds": 1
     },
@@ -48384,43 +48384,44 @@
     },
     "decision-weight": {
      "n": 66,
-     "calc": 42,
-     "said": 15,
-     "ask": 42,
-     "decider-drops": 25,
-     "no-computer": 22,
+     "calc": 45,
+     "said": 16,
+     "ask": 45,
+     "decider-drops": 27,
+     "no-computer": 19,
      "nothing-reads": 2,
      "wrong-answer": 2
     },
     "piece-square": {
      "n": 61,
-     "calc": 36,
-     "said": 14,
-     "ask": 36,
-     "decider-drops": 18,
-     "no-computer": 24,
-     "no-board": 1,
-     "nothing-reads": 4
+     "calc": 41,
+     "said": 15,
+     "ask": 41,
+     "decider-drops": 21,
+     "nothing-reads": 5,
+     "no-computer": 19,
+     "no-board": 1
     },
     "opening-name": {
      "n": 55,
      "calc": 39,
      "said": 16,
-     "ask": 39,
+     "ask": 40,
      "decider-drops": 18,
-     "no-computer": 14,
+     "no-computer": 13,
      "gate-holds": 1,
      "nothing-reads": 4,
-     "wrong-answer": 2
+     "wrong-answer": 2,
+     "only-on-ask": 1
     },
     "threat-answered": {
      "n": 52,
-     "calc": 29,
-     "said": 10,
-     "ask": 32,
+     "calc": 30,
+     "said": 11,
+     "ask": 33,
      "decider-drops": 18,
      "only-on-ask": 3,
-     "no-computer": 20,
+     "no-computer": 19,
      "nothing-reads": 1
     },
     "habit": {
@@ -48437,29 +48438,30 @@
      "n": 36,
      "calc": 28,
      "said": 9,
-     "ask": 29,
-     "no-computer": 6,
+     "ask": 30,
+     "no-computer": 5,
      "decider-drops": 16,
-     "only-on-ask": 1,
+     "only-on-ask": 2,
      "nothing-reads": 3,
      "no-board": 1
     },
     "weakness": {
      "n": 35,
-     "calc": 21,
-     "said": 6,
-     "ask": 21,
-     "no-computer": 13,
-     "decider-drops": 15,
-     "no-board": 1
+     "calc": 25,
+     "said": 8,
+     "ask": 25,
+     "decider-drops": 16,
+     "no-computer": 9,
+     "no-board": 1,
+     "nothing-reads": 1
     },
     "other": {
      "n": 34,
-     "calc": 8,
-     "said": 3,
-     "ask": 8,
+     "calc": 9,
+     "said": 4,
+     "ask": 9,
      "decider-drops": 4,
-     "no-computer": 24,
+     "no-computer": 23,
      "no-board": 2,
      "nothing-reads": 1
     },
@@ -48474,20 +48476,20 @@
     },
     "king-safety": {
      "n": 30,
-     "calc": 18,
+     "calc": 19,
      "said": 9,
-     "ask": 18,
-     "decider-drops": 7,
-     "no-computer": 12,
+     "ask": 19,
+     "decider-drops": 8,
+     "no-computer": 11,
      "nothing-reads": 2
     },
     "endgame-technique": {
      "n": 27,
-     "calc": 18,
+     "calc": 19,
      "said": 7,
-     "ask": 18,
-     "decider-drops": 11,
-     "no-computer": 9
+     "ask": 19,
+     "decider-drops": 12,
+     "no-computer": 8
     },
     "history": {
      "n": 23,
@@ -48502,12 +48504,13 @@
     },
     "pawn-break": {
      "n": 19,
-     "calc": 10,
+     "calc": 11,
      "said": 3,
-     "ask": 10,
-     "no-computer": 9,
-     "decider-drops": 6,
-     "nothing-reads": 1
+     "ask": 12,
+     "no-computer": 7,
+     "decider-drops": 7,
+     "nothing-reads": 1,
+     "only-on-ask": 1
     },
     "tactic-missed": {
      "n": 8,
@@ -48519,11 +48522,12 @@
     },
     "plan-change": {
      "n": 8,
-     "calc": 3,
+     "calc": 4,
      "said": 1,
-     "ask": 3,
-     "no-computer": 5,
-     "decider-drops": 2
+     "ask": 4,
+     "no-computer": 4,
+     "decider-drops": 2,
+     "gate-holds": 1
     },
     "other-game": {
      "n": 5,
@@ -48535,13 +48539,13 @@
     }
    },
    "reasons": {
-    "decider-drops": 446,
-    "no-computer": 583,
+    "decider-drops": 455,
+    "no-computer": 561,
     "wrong-answer": 10,
-    "only-on-ask": 22,
+    "only-on-ask": 25,
     "no-board": 78,
-    "nothing-reads": 71,
-    "gate-holds": 5
+    "nothing-reads": 74,
+    "gate-holds": 6
    }
   },
   "ideas": [
@@ -50491,13 +50495,25 @@
     "about": "board",
     "checkerFlag": false,
     "judged": true,
-    "same": [],
+    "same": [
+     {
+      "text": "After Rb1 \u2026b6 Qa4, the queen is on a4, where it hits your knight on c6. Moving it also frees their rook on e1.",
+      "computer": "tryLines",
+      "kept": [],
+      "held": {
+       "live": "same-idea"
+      }
+     }
+    ],
     "wrong": [],
-    "calculatedOnAsk": false,
+    "calculatedOnAsk": true,
     "onlyOnAsk": false,
-    "calculated": false,
+    "calculated": true,
     "said": false,
-    "reason": "no-computer",
+    "heldWhy": [
+     "same-idea"
+    ],
+    "reason": "decider-drops",
     "judgedBy": "model+hand"
    },
    {
@@ -53216,13 +53232,26 @@
     "about": "board",
     "checkerFlag": false,
     "judged": true,
-    "same": [],
+    "same": [
+     {
+      "text": "With Bxf7+, one of the pawns in front of their king is gone \u2014 the cover is coming apart.",
+      "computer": "kingAttack",
+      "kept": [],
+      "held": {
+       "live": "not-his-idea",
+       "review": "same-idea"
+      }
+     }
+    ],
     "wrong": [],
-    "calculatedOnAsk": false,
+    "calculatedOnAsk": true,
     "onlyOnAsk": false,
-    "calculated": false,
+    "calculated": true,
     "said": false,
-    "reason": "no-computer",
+    "heldWhy": [
+     "not-his-idea"
+    ],
+    "reason": "decider-drops",
     "judgedBy": "model+hand"
    },
    {
@@ -53328,13 +53357,27 @@
     "about": "board",
     "checkerFlag": false,
     "judged": true,
-    "same": [],
+    "same": [
+     {
+      "text": "\u2026h6 takes g5 from your knight: a fair plan. The engine prefers \u2026d5, a little better.",
+      "computer": "planIdeas",
+      "kept": [
+       "review"
+      ],
+      "held": {
+       "live": "not-his-idea"
+      }
+     }
+    ],
     "wrong": [],
-    "calculatedOnAsk": false,
+    "calculatedOnAsk": true,
     "onlyOnAsk": false,
-    "calculated": false,
+    "calculated": true,
     "said": false,
-    "reason": "no-computer",
+    "heldWhy": [
+     "not-his-idea"
+    ],
+    "reason": "decider-drops",
     "judgedBy": "model+hand"
    },
    {
@@ -53713,13 +53756,24 @@
     "about": "board",
     "checkerFlag": false,
     "judged": true,
-    "same": [],
+    "same": [
+     {
+      "text": "e6 clears e7 for their bishop on f8, which goes there next.",
+      "computer": "squareReads",
+      "kept": [
+       "live"
+      ],
+      "held": {
+       "review": "same-idea"
+      }
+     }
+    ],
     "wrong": [],
-    "calculatedOnAsk": false,
+    "calculatedOnAsk": true,
     "onlyOnAsk": false,
-    "calculated": false,
-    "said": false,
-    "reason": "no-computer",
+    "calculated": true,
+    "said": true,
+    "reason": null,
     "judgedBy": "model+hand"
    },
    {
@@ -53810,7 +53864,7 @@
     "calculated": false,
     "said": false,
     "reason": "no-computer",
-    "judgedBy": "model"
+    "judgedBy": "model+hand"
    },
    {
     "id": "26ZXZEiudhA#122",
@@ -55025,13 +55079,20 @@
     "about": "try",
     "checkerFlag": false,
     "judged": true,
-    "same": [],
+    "same": [
+     {
+      "text": "You play Ng5 \u2014 it attacks their rook on f7.",
+      "computer": "moveJob",
+      "kept": [],
+      "held": {}
+     }
+    ],
     "wrong": [],
-    "calculatedOnAsk": false,
-    "onlyOnAsk": false,
+    "calculatedOnAsk": true,
+    "onlyOnAsk": true,
     "calculated": false,
     "said": false,
-    "reason": "no-computer",
+    "reason": "only-on-ask",
     "judgedBy": "model+hand"
    },
    {
@@ -55165,14 +55226,23 @@
     "about": "board",
     "checkerFlag": false,
     "judged": true,
-    "same": [],
+    "same": [
+     {
+      "text": "\u2026Bf6 and \u2026Bd6 both hold here, and what separates them is that their bishop does more on f6, with 7 squares from there against 4 on d6.",
+      "computer": "alsoGood",
+      "kept": [
+       "live"
+      ],
+      "held": {}
+     }
+    ],
     "wrong": [],
-    "calculatedOnAsk": false,
+    "calculatedOnAsk": true,
     "onlyOnAsk": false,
-    "calculated": false,
+    "calculated": true,
     "said": false,
-    "reason": "no-computer",
-    "judgedBy": "model"
+    "reason": "nothing-reads",
+    "judgedBy": "model+hand"
    },
    {
     "id": "26ZXZEiudhA#16",
@@ -55535,7 +55605,7 @@
     "calculated": false,
     "said": false,
     "reason": "no-computer",
-    "judgedBy": "model"
+    "judgedBy": "model+hand"
    },
    {
     "id": "26ZXZEiudhA#172",
@@ -56013,13 +56083,24 @@
     "about": "try",
     "checkerFlag": false,
     "judged": true,
-    "same": [],
+    "same": [
+     {
+      "text": "Bxd5 doesn't work yet \u2014 but it does after Nxa6: it comes back 4 moves later in the line. A rejected move is not a dead move. Prepare it.",
+      "computer": "depthClauses",
+      "kept": [
+       "review"
+      ],
+      "held": {
+       "live": "not-his-idea"
+      }
+     }
+    ],
     "wrong": [],
-    "calculatedOnAsk": false,
+    "calculatedOnAsk": true,
     "onlyOnAsk": false,
-    "calculated": false,
-    "said": false,
-    "reason": "no-computer",
+    "calculated": true,
+    "said": true,
+    "reason": null,
     "judgedBy": "model+hand"
    },
    {
@@ -57417,14 +57498,24 @@
     "about": "board",
     "checkerFlag": false,
     "judged": true,
-    "same": [],
+    "same": [
+     {
+      "text": "c3, Ng3, Qc1 and Qd2 all keep about the same score here, so this board does not need a long think: once the idea is clear, check it once and commit.",
+      "computer": "habitMoments",
+      "kept": [
+       "live",
+       "review"
+      ],
+      "held": {}
+     }
+    ],
     "wrong": [],
-    "calculatedOnAsk": false,
+    "calculatedOnAsk": true,
     "onlyOnAsk": false,
-    "calculated": false,
-    "said": false,
-    "reason": "no-computer",
-    "judgedBy": "model"
+    "calculated": true,
+    "said": true,
+    "reason": null,
+    "judgedBy": "model+hand"
    },
    {
     "id": "26ZXZEiudhA#38",
@@ -57657,13 +57748,23 @@
     "about": "board",
     "checkerFlag": false,
     "judged": true,
-    "same": [],
+    "same": [
+     {
+      "text": "b6 leaves their pawn on a6 with no pawn to guard it, a lasting weakness.",
+      "computer": "squareReads",
+      "kept": [
+       "live",
+       "review"
+      ],
+      "held": {}
+     }
+    ],
     "wrong": [],
-    "calculatedOnAsk": false,
+    "calculatedOnAsk": true,
     "onlyOnAsk": false,
-    "calculated": false,
-    "said": false,
-    "reason": "no-computer",
+    "calculated": true,
+    "said": true,
+    "reason": null,
     "judgedBy": "model+hand"
    },
    {
@@ -61472,7 +61573,7 @@
     "calculated": false,
     "said": false,
     "reason": "no-computer",
-    "judgedBy": "model"
+    "judgedBy": "model+hand"
    },
    {
     "id": "2Mys0GRUgM4#27",
@@ -61875,7 +61976,7 @@
     "calculated": false,
     "said": false,
     "reason": "no-computer",
-    "judgedBy": "model"
+    "judgedBy": "model+hand"
    },
    {
     "id": "2Mys0GRUgM4#39",
@@ -62299,7 +62400,7 @@
     "calculated": false,
     "said": false,
     "reason": "no-computer",
-    "judgedBy": "model"
+    "judgedBy": "model+hand"
    },
    {
     "id": "2Mys0GRUgM4#49",
@@ -62510,13 +62611,25 @@
     "about": "try",
     "checkerFlag": false,
     "judged": true,
-    "same": [],
+    "same": [
+     {
+      "text": "After \u2026a4 Ne2 \u2026Qa5 Nec3, the knight is on c3, where it hits their pawn on a4 and eyes d5, a hole no pawn can cover. Moving it also frees your bishop on f1.",
+      "computer": "tryLines",
+      "kept": [],
+      "held": {
+       "live": "not-his-idea"
+      }
+     }
+    ],
     "wrong": [],
-    "calculatedOnAsk": false,
+    "calculatedOnAsk": true,
     "onlyOnAsk": false,
-    "calculated": false,
+    "calculated": true,
     "said": false,
-    "reason": "no-computer",
+    "heldWhy": [
+     "not-his-idea"
+    ],
+    "reason": "decider-drops",
     "judgedBy": "model+hand"
    },
    {
@@ -63592,7 +63705,7 @@
     "calculated": false,
     "said": false,
     "reason": "no-computer",
-    "judgedBy": "model"
+    "judgedBy": "model+hand"
    },
    {
     "id": "2Mys0GRUgM4#77",
@@ -63805,7 +63918,7 @@
     "calculated": false,
     "said": false,
     "reason": "no-computer",
-    "judgedBy": "model"
+    "judgedBy": "model+hand"
    },
    {
     "id": "2Mys0GRUgM4#83",
@@ -64122,13 +64235,26 @@
     "about": "board",
     "checkerFlag": false,
     "judged": true,
-    "same": [],
+    "same": [
+     {
+      "text": "The plan: post a bishop on d5.",
+      "computer": "boardPlanFacts",
+      "kept": [],
+      "held": {
+       "live": "not-his-idea",
+       "review": "not-his-idea"
+      }
+     }
+    ],
     "wrong": [],
-    "calculatedOnAsk": false,
+    "calculatedOnAsk": true,
     "onlyOnAsk": false,
-    "calculated": false,
+    "calculated": true,
     "said": false,
-    "reason": "no-computer",
+    "heldWhy": [
+     "not-his-idea"
+    ],
+    "reason": "decider-drops",
     "judgedBy": "model+hand"
    },
    {
@@ -64149,7 +64275,7 @@
     "calculated": false,
     "said": false,
     "reason": "no-computer",
-    "judgedBy": "model"
+    "judgedBy": "model+hand"
    },
    {
     "id": "2Mys0GRUgM4#92",
@@ -67731,7 +67857,7 @@
     "calculated": false,
     "said": false,
     "reason": "no-computer",
-    "judgedBy": "model"
+    "judgedBy": "model+hand"
    },
    {
     "id": "475QvJRimkI#180",
@@ -69871,13 +69997,22 @@
     "about": "board",
     "checkerFlag": false,
     "judged": true,
-    "same": [],
+    "same": [
+     {
+      "text": "After Bxf7+ \u2026Kxf7: the f-file is already open toward their king on f7, with your rook on f1: no pawn storm is needed to get at it.",
+      "computer": "tryLines",
+      "kept": [],
+      "held": {
+       "live": "not-his-idea"
+      }
+     }
+    ],
     "wrong": [],
-    "calculatedOnAsk": false,
+    "calculatedOnAsk": true,
     "onlyOnAsk": false,
-    "calculated": false,
+    "calculated": true,
     "said": false,
-    "reason": "no-computer",
+    "reason": "nothing-reads",
     "judgedBy": "model+hand"
    },
    {
@@ -69898,7 +70033,7 @@
     "calculated": false,
     "said": false,
     "reason": "no-computer",
-    "judgedBy": "model"
+    "judgedBy": "model+hand"
    },
    {
     "id": "475QvJRimkI#244",
@@ -71502,13 +71637,24 @@
     "about": "board",
     "checkerFlag": false,
     "judged": true,
-    "same": [],
+    "same": [
+     {
+      "text": "The choice hardly mattered here: Rxf3 and gxf3 are about equally good.",
+      "computer": "evalWords",
+      "kept": [
+       "review"
+      ],
+      "held": {
+       "live": "not-his-idea"
+      }
+     }
+    ],
     "wrong": [],
-    "calculatedOnAsk": false,
+    "calculatedOnAsk": true,
     "onlyOnAsk": false,
-    "calculated": false,
-    "said": false,
-    "reason": "no-computer",
+    "calculated": true,
+    "said": true,
+    "reason": null,
     "judgedBy": "model+hand"
    },
    {
@@ -72260,7 +72406,7 @@
     "calculated": false,
     "said": false,
     "reason": "no-computer",
-    "judgedBy": "model"
+    "judgedBy": "model+hand"
    },
    {
     "id": "475QvJRimkI#48",
@@ -72598,14 +72744,26 @@
     "about": "board",
     "checkerFlag": false,
     "judged": true,
-    "same": [],
+    "same": [
+     {
+      "text": "After \u2026Qb6 Bxf6 \u2026Nxf6 Nd2 \u2026O-O Bd3 \u2026Rae8 Nc4, the knight is on c4, where it hits their queen on b6 and their bishop on d6.",
+      "computer": "tryLines",
+      "kept": [],
+      "held": {
+       "live": "not-his-idea"
+      }
+     }
+    ],
     "wrong": [],
-    "calculatedOnAsk": false,
+    "calculatedOnAsk": true,
     "onlyOnAsk": false,
-    "calculated": false,
+    "calculated": true,
     "said": false,
-    "reason": "no-computer",
-    "judgedBy": "model"
+    "heldWhy": [
+     "not-his-idea"
+    ],
+    "reason": "decider-drops",
+    "judgedBy": "model+hand"
    },
    {
     "id": "475QvJRimkI#56",
@@ -74124,13 +74282,23 @@
     "about": "board",
     "checkerFlag": false,
     "judged": true,
-    "same": [],
+    "same": [
+     {
+      "text": "f6 makes a new weakness: no pawn can ever guard their pawn on f6, and your rook on f3 already bears on it down the f-file.",
+      "computer": "squareReads",
+      "kept": [
+       "live",
+       "review"
+      ],
+      "held": {}
+     }
+    ],
     "wrong": [],
-    "calculatedOnAsk": false,
+    "calculatedOnAsk": true,
     "onlyOnAsk": false,
-    "calculated": false,
-    "said": false,
-    "reason": "no-computer",
+    "calculated": true,
+    "said": true,
+    "reason": null,
     "judgedBy": "model+hand"
    },
    {
@@ -74581,13 +74749,26 @@
     "about": "try",
     "checkerFlag": false,
     "judged": true,
-    "same": [],
+    "same": [
+     {
+      "text": "Their pawn on f6 is offered. Two answers: Bb5 ignores it and is the engine's choice and taking with exf6 is about half a pawn worse.",
+      "computer": "planIdeas",
+      "kept": [],
+      "held": {
+       "live": "not-his-idea",
+       "review": "already-said"
+      }
+     }
+    ],
     "wrong": [],
-    "calculatedOnAsk": false,
+    "calculatedOnAsk": true,
     "onlyOnAsk": false,
-    "calculated": false,
+    "calculated": true,
     "said": false,
-    "reason": "no-computer",
+    "heldWhy": [
+     "already-said"
+    ],
+    "reason": "gate-holds",
     "judgedBy": "hand"
    },
    {
@@ -74795,13 +74976,22 @@
     "about": "board",
     "checkerFlag": false,
     "judged": true,
-    "same": [],
+    "same": [
+     {
+      "text": "After Be2 \u2026b5: Take their pawn chain apart with your own pawns. b3 hits their pawn on c4. Then a4 hits their pawn on b5. b3 comes first: after a4, their pawn on b5 steps on to b4 and a4 hits nothing.",
+      "computer": "tryLines",
+      "kept": [],
+      "held": {
+       "live": "not-his-idea"
+      }
+     }
+    ],
     "wrong": [],
-    "calculatedOnAsk": false,
+    "calculatedOnAsk": true,
     "onlyOnAsk": false,
-    "calculated": false,
+    "calculated": true,
     "said": false,
-    "reason": "no-computer",
+    "reason": "nothing-reads",
     "judgedBy": "hand"
    },
    {
@@ -81039,13 +81229,25 @@
     "about": "board",
     "checkerFlag": false,
     "judged": true,
-    "same": [],
+    "same": [
+     {
+      "text": "After \u2026Qc5 Qxd4 \u2026Qxd4 Nfxd4 \u2026Be5: Bf4 offers to trade their bishop on e5, the only piece guarding d6. With that bishop gone, your knight on b5 has a square on d6 no pawn can ever chase it from.",
+      "computer": "tryLines",
+      "kept": [],
+      "held": {
+       "live": "not-his-idea"
+      }
+     }
+    ],
     "wrong": [],
-    "calculatedOnAsk": false,
+    "calculatedOnAsk": true,
     "onlyOnAsk": false,
-    "calculated": false,
+    "calculated": true,
     "said": false,
-    "reason": "no-computer",
+    "heldWhy": [
+     "not-his-idea"
+    ],
+    "reason": "decider-drops",
     "judgedBy": "hand"
    },
    {
@@ -94048,13 +94250,26 @@
     "about": "try",
     "checkerFlag": false,
     "judged": true,
-    "same": [],
+    "same": [
+     {
+      "text": "A good plan for you: \u2026e3 pushes the passed pawn, after Ng3, \u2026h4 hits their knight on g3, then \u2026Kf7 brings your king toward the centre.",
+      "computer": "planIdeas",
+      "kept": [],
+      "held": {
+       "live": "not-his-idea",
+       "review": "same-idea"
+      }
+     }
+    ],
     "wrong": [],
-    "calculatedOnAsk": false,
+    "calculatedOnAsk": true,
     "onlyOnAsk": false,
-    "calculated": false,
+    "calculated": true,
     "said": false,
-    "reason": "no-computer",
+    "heldWhy": [
+     "same-idea"
+    ],
+    "reason": "decider-drops",
     "judgedBy": "hand"
    },
    {
@@ -94465,13 +94680,20 @@
     "about": "board",
     "checkerFlag": false,
     "judged": true,
-    "same": [],
+    "same": [
+     {
+      "text": "After \u2026h5 Bh4: your plan in the best line: \u2026Bf5 develops and hits their queen on c2, after Bd3, \u2026Bxd3 takes their bishop on d3 and hits their queen on c2, then \u2026g5 hits their bishop on h4.",
+      "computer": "tryLines",
+      "kept": [],
+      "held": {}
+     }
+    ],
     "wrong": [],
-    "calculatedOnAsk": false,
-    "onlyOnAsk": false,
+    "calculatedOnAsk": true,
+    "onlyOnAsk": true,
     "calculated": false,
     "said": false,
-    "reason": "no-computer",
+    "reason": "only-on-ask",
     "judgedBy": "hand"
    },
    {
@@ -96818,13 +97040,25 @@
     "about": "board",
     "checkerFlag": false,
     "judged": true,
-    "same": [],
+    "same": [
+     {
+      "text": "After Rc5 \u2026Rg6: \u2026Rf8 puts your rook behind your pawn on f5, backing the push to f4.",
+      "computer": "tryLines",
+      "kept": [],
+      "held": {
+       "live": "not-his-idea"
+      }
+     }
+    ],
     "wrong": [],
-    "calculatedOnAsk": false,
+    "calculatedOnAsk": true,
     "onlyOnAsk": false,
-    "calculated": false,
+    "calculated": true,
     "said": false,
-    "reason": "no-computer",
+    "heldWhy": [
+     "not-his-idea"
+    ],
+    "reason": "decider-drops",
     "judgedBy": "hand"
    },
    {
@@ -96878,13 +97112,20 @@
     "about": "try",
     "checkerFlag": false,
     "judged": true,
-    "same": [],
+    "same": [
+     {
+      "text": "After \u2026h5 h4: your plan in the best line: \u2026g5 strikes at their pawn on h4, \u2026Rg6 puts a rook on the half-open g-file and faces their king on g1 down the file, ready for when it opens, then after hxg5, \u2026Rxg5 takes their pawn on g5.",
+      "computer": "tryLines",
+      "kept": [],
+      "held": {}
+     }
+    ],
     "wrong": [],
-    "calculatedOnAsk": false,
-    "onlyOnAsk": false,
+    "calculatedOnAsk": true,
+    "onlyOnAsk": true,
     "calculated": false,
     "said": false,
-    "reason": "no-computer",
+    "reason": "only-on-ask",
     "judgedBy": "hand"
    },
    {
