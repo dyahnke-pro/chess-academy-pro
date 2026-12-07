@@ -18,7 +18,7 @@ it.skipIf(!FILE)('every fact and the reason it carries', async () => {
   const rows: Array<{ ply: number; san: string; computer: string; source: string; idea: string; proof: string; text: string; proofText: string }> = [];
   for (const p of replayPlies(g)) {
     const facts = moveThoughtFacts({
-      register: 'review', soundPlies: null, unpricedCredit: 'refused', moveReads: false, poolDepth: false,
+      studentRating: 400, register: 'review', soundPlies: null, unpricedCredit: 'refused', moveReads: false, poolDepth: false,
       namesPlayedMove: true, plainThreatsSeen: false, story: true, theory: true, tense: 'now',
       fenBefore: p.fenBefore, san: p.san, moverIsStudent: p.own, prev: p.prev, line: p.line, history: p.history, theirLast: p.theirLast, phrases: null,
       reads: { before: linesOf(p.before), after: linesOf(p.after), passBefore: [], passAfter: [] }, costCp: p.costCp,

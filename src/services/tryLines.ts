@@ -1028,7 +1028,7 @@ export function tryLines(args: { fen: string; reads: readonly WeighRead[] | null
   }
   if (replies.size >= 2) {
     const moves = [...replies.keys()].slice(0, 3).map((x) => dotted(x, other(mover)));
-    out.push({ name: moves[0], uci: '', piece: 'p', mover, path: moves, pathUci: [], claim: { kind: 'threats', moves }, costCp: 0, bestName: null, squares: [], key: `try:threats:${moves.join(',')}`, claims: [`try:threats:${moves.join(',')}`] });
+    out.push({ name: moves[0], uci: '', piece: 'p', mover, path: moves, pathUci: [], claim: { kind: 'threats', moves }, costCp: 0, bestName: null, squares: [], key: `try:threats:${moves.join(',')}`, claims: [`try:threats:${moves.join(',')}`], eye: { p: 0, faceLoss: 0, played: false } });
   }
   // The best line's bad bishop.
   const bw = walk(args.fen, best.moves, TRY_PLIES);

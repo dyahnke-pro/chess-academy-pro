@@ -52,7 +52,7 @@ function lessonLines(n: Note, own: boolean): string[] {
   if (before.length === 0) return [];
   const pa = passFen(n.fenAfter);
   const pb = passFen(n.fenBefore);
-  const facts = moveThoughtFacts({ soundPlies: new Set<number>(), unpricedCredit: 'refused', register: 'live', moveReads: writerFor('lesson').moveReads, namesPlayedMove: true, poolDepth: true, plainThreatsSeen: false, theory: true, story: true, namesOpening: true, tense: 'now',
+  const facts = moveThoughtFacts({ studentRating: 400, soundPlies: new Set<number>(), unpricedCredit: 'refused', register: 'live', moveReads: writerFor('lesson').moveReads, namesPlayedMove: true, poolDepth: true, plainThreatsSeen: false, theory: true, story: true, namesOpening: true, tense: 'now',
     fenBefore: n.fenBefore, san: n.san, moverIsStudent: own, prev: NO_PREV_CAPTURE, line: (after[0]?.moves ?? []).slice(0, 6).map((u, k, a) => { void a; void k; return u; }).length ? sansOf(n.fenAfter, after[0].moves.slice(0, 6)) : [], history: [], theirLast: null, phrases: null,
     reads: { before, after, passBefore: pb ? lines(pb) : [], passAfter: pa ? lines(pa) : [] }, costCp: costOf(n) });
   return facts.map((f) => f.text);

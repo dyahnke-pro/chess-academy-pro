@@ -236,3 +236,12 @@ export async function getPlayerRating(): Promise<number> {
   const estimate = await getPlayerRatingEstimate();
   return estimate.rating;
 }
+
+/** THE STUDENT'S STRENGTH NOW, synchronously: the adaptive estimate
+ *  `calibrateStrength` writes into the profile on every boot (any measured
+ *  source), or the one default for an unmeasured student. Read where a
+ *  surface picks what is tempting AT THE STUDENT'S LEVEL (the moves weighed,
+ *  the tries walked) — never how much is said. */
+export function studentRatingNow(): number {
+  return useAppStore.getState().activeProfile?.currentRating ?? DEFAULT_STUDENT_RATING;
+}

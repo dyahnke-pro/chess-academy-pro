@@ -14,6 +14,7 @@
  * offline fitter (`scripts/board-facts-dump.ts`, native Stockfish) build the
  * SAME facts the decider was trained on.
  */
+import { studentRatingNow } from './playerRatingService';
 import { MATERIAL_VALUE } from './pieceValues';
 import { Chess } from 'chess.js';
 import { flipSideToMove } from './threatOut';
@@ -480,7 +481,7 @@ export async function boardReadFacts(i: BoardReadInput): Promise<BoardFactSet> {
       : null;
     if (after) {
       for (const f of moveThoughtFacts({
-        fenBefore: i.fen, san, moverIsStudent: mine, namesPlayedMove: ASKED_WRITER.namesPlayedMove, plainThreatsSeen: plainThreatsSeenFor(ASKED_WRITER, false), tense: i.tense, theory: false, poolDepth: ASKED_WRITER.poolDepth, story: !!i.story, namesOpening: ASKED_WRITER.namesOpening, moveReads: ASKED_WRITER.moveReads, register: ASKED_WRITER.register, unpricedCredit: ASKED_WRITER.unpricedCredit,
+        studentRating: studentRatingNow(), fenBefore: i.fen, san, moverIsStudent: mine, namesPlayedMove: ASKED_WRITER.namesPlayedMove, plainThreatsSeen: plainThreatsSeenFor(ASKED_WRITER, false), tense: i.tense, theory: false, poolDepth: ASKED_WRITER.poolDepth, story: !!i.story, namesOpening: ASKED_WRITER.namesOpening, moveReads: ASKED_WRITER.moveReads, register: ASKED_WRITER.register, unpricedCredit: ASKED_WRITER.unpricedCredit,
         prev: NO_PREV_CAPTURE, line: top.moves.slice(1), history: game.history, theirLast: game.theirLast, phrases: null,
         // An asked board's game carries no grades here.
         soundPlies: null, reads: { before: [...i.before], after: [...after], passBefore: [], passAfter: [], everyAfter, tries: triesRead }, costCp: 0,

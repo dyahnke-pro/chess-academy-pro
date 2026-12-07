@@ -32,7 +32,7 @@ export function lessonLines(s: Spec, seat: 'w' | 'b', reads?: { line: string[]; 
   const ply = history.length;
   const runs = ply > 0 ? captureContextsAlong(new Chess().fen(), [...history, s.san as string]) : [];
   const prevFen = (() => { if (ply === 0) return null; const c = new Chess(); for (const m of history.slice(0, -1)) c.move(m); return c.fen(); })();
-  return moveThoughtFacts({ register: 'live', namesPlayedMove: true, poolDepth: true, theory: true, story: true, moveReads: true, namesOpening: true,
+  return moveThoughtFacts({ studentRating: 400, register: 'live', namesPlayedMove: true, poolDepth: true, theory: true, story: true, moveReads: true, namesOpening: true,
     unpricedCredit: 'taught-line', soundPlies: null, plainThreatsSeen: false, tense: 'now', phrases: null,
     fenBefore: s.fenBefore as string, san: s.san as string, prev: runs[ply] ?? null, moverIsStudent: new Chess(s.fenBefore).turn() === seat,
     line: reads ? reads.line.slice(0, BRIEFING_LINE_PLIES) : [], history,

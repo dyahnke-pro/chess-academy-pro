@@ -133,7 +133,7 @@ const clause = (f: ThoughtFact): string => {
   /** Every computer's facts on the move played, with both reads — the tries,
    *  the verdict, the plan, the name — as the app's own walk reads them. */
   const fullFacts = (p: ReturnType<typeof replayPlies>[number]): ThoughtFact[] => moveThoughtFacts({
-    register: 'review', soundPlies: null, unpricedCredit: 'refused', moveReads: false, poolDepth: false,
+    studentRating: 400, register: 'review', soundPlies: null, unpricedCredit: 'refused', moveReads: false, poolDepth: false,
     namesPlayedMove: true, plainThreatsSeen: false, story: p.ply <= 20, theory: p.ply <= 20, tense: 'now',
     fenBefore: p.fenBefore, san: p.san, moverIsStudent: p.own, prev: p.prev, line: p.line, history: p.history, theirLast: p.theirLast, phrases: null,
     reads: { before: linesOf(p.before), after: linesOf(p.after), passBefore: [], passAfter: [] }, costCp: p.costCp,
@@ -226,7 +226,7 @@ const clause = (f: ThoughtFact): string => {
     if (!nextIsCapture && bal) lastBalance = bal;
     const who = p.own ? 'You' : 'They';
     const factsFor = (c: Candidate): ThoughtFact[] => moveThoughtFacts({
-      register: 'review', soundPlies: null, unpricedCredit: 'refused', moveReads: false, poolDepth: false,
+      studentRating: 400, register: 'review', soundPlies: null, unpricedCredit: 'refused', moveReads: false, poolDepth: false,
       namesPlayedMove: true, plainThreatsSeen: false, story: p.ply <= 20, theory: p.ply <= 20, tense: 'now',
       fenBefore: p.fenBefore, san: c.san, moverIsStudent: p.own, prev: p.prev, line: c.line.slice(1),
       history: p.history, theirLast: p.theirLast, phrases: null,
@@ -345,7 +345,7 @@ const clause = (f: ThoughtFact): string => {
     const replyFacts = (mv: string, reply: string, line: readonly string[]): ThoughtFact[] => {
       let fen: string; try { const ch = new Chess(p.fenBefore); ch.move(mv); fen = ch.fen(); } catch { return []; }
       return moveThoughtFacts({
-        register: 'review', soundPlies: null, unpricedCredit: 'refused', moveReads: false, poolDepth: false,
+        studentRating: 400, register: 'review', soundPlies: null, unpricedCredit: 'refused', moveReads: false, poolDepth: false,
         namesPlayedMove: true, plainThreatsSeen: false, story: false, theory: false, tense: 'now',
         fenBefore: fen, san: reply, moverIsStudent: !p.own, prev: { square: null, capturedValue: 0, net: 0 }, line: [...line],
         history: [...p.history, mv], theirLast: { fenBefore: p.fenBefore, san: mv }, phrases: null, reads: null, costCp: null,

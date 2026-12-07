@@ -1,3 +1,4 @@
+import { studentRatingNow } from './playerRatingService';
 import { oneMoveHead } from './teachingSentence';
 import { fadeLevelsFrom, fadeText } from './fadeText';
 import { withLayers } from './recordShortening';
@@ -2775,7 +2776,7 @@ function* reviewSegmentSteps(
           sources: new Set<string>(skipJob ? ['moveJob'] : []),
           sourceIdeas: [{ source: 'briefing', ideas: REVIEW_OWNS_IDEA }],
         } };
-        const thoughtFacts = moveThoughtFacts({ poolDepth: REVIEW_WRITER.poolDepth, namesPlayedMove: REVIEW_WRITER.namesPlayedMove, theory: REVIEW_WALK_TEACHES_THEORY, story: REVIEW_WRITER.story, namesOpening: REVIEW_WRITER.namesOpening, moveReads: REVIEW_WRITER.moveReads, register: REVIEW_WRITER.register, unpricedCredit: REVIEW_WRITER.unpricedCredit, tense: REVIEW_WRITER.tense,
+        const thoughtFacts = moveThoughtFacts({ studentRating: studentRatingNow(), poolDepth: REVIEW_WRITER.poolDepth, namesPlayedMove: REVIEW_WRITER.namesPlayedMove, theory: REVIEW_WALK_TEACHES_THEORY, story: REVIEW_WRITER.story, namesOpening: REVIEW_WRITER.namesOpening, moveReads: REVIEW_WRITER.moveReads, register: REVIEW_WRITER.register, unpricedCredit: REVIEW_WRITER.unpricedCredit, tense: REVIEW_WRITER.tense,
           plainThreatsSeen: plainThreatsSeenFor(REVIEW_WRITER, seesPlainThreats(reviewRecord.plainThreats)),
           fenBefore: fenPair.fenBefore, san: m.san, moverIsStudent: mine, prev: prevCap, soundPlies,
           line: moves.slice(i + 1, i + 1 + BRIEFING_LINE_PLIES).map((x) => x.san),

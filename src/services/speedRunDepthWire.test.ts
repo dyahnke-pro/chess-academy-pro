@@ -43,7 +43,7 @@ function plyInput(n: number) {
 const factsFromSource = (surface: CoachSurface, source: 'speedRun' | 'boardDepth'): string[] => {
   const out: string[] = [];
   for (let n = 4; n < SANS.length; n++) {
-    const facts = moveThoughtFacts({ ...plyInput(n), ...thoughtSettings(WRITER[surface]), tense: WRITER[surface].tense });
+    const facts = moveThoughtFacts({ studentRating: 400, ...plyInput(n), ...thoughtSettings(WRITER[surface]), tense: WRITER[surface].tense });
     for (const f of facts) if (f.source === source) out.push(`${f.kind}: ${f.text}`);
   }
   return out;
@@ -52,7 +52,7 @@ const factsFromSource = (surface: CoachSurface, source: 'speedRun' | 'boardDepth
 const speedRunFactsFor = (surface: CoachSurface): string[] => {
   const out: string[] = [];
   for (let n = 4; n < SANS.length; n++) {
-    const facts = moveThoughtFacts({ ...plyInput(n), ...thoughtSettings(WRITER[surface]), tense: WRITER[surface].tense });
+    const facts = moveThoughtFacts({ studentRating: 400, ...plyInput(n), ...thoughtSettings(WRITER[surface]), tense: WRITER[surface].tense });
     for (const f of facts) if (f.source === 'speedRun') out.push(`${f.kind}: ${f.text}`);
   }
   return out;
@@ -91,7 +91,7 @@ describe('the speed-run depth on the move\'s own fact pool', () => {
     expect(depthClaim('speedrun-read', ['d4'], fen)).not.toBe(depthClaim('speedrun-read', ['d4'], later.fen()));
     // Every clause from the pool carries one.
     for (let n = 4; n < SANS.length; n++) {
-      const facts = moveThoughtFacts({ ...plyInput(n), ...thoughtSettings(WRITER.review), tense: WRITER.review.tense });
+      const facts = moveThoughtFacts({ studentRating: 400, ...plyInput(n), ...thoughtSettings(WRITER.review), tense: WRITER.review.tense });
       for (const f of facts) if (f.source === 'speedRun') expect(f.claims.length, `${f.kind} carried no say-once key`).toBeGreaterThan(0);
     }
   }, 30_000);
@@ -113,7 +113,7 @@ describe('the speed-run depth on the move\'s own fact pool', () => {
     expect(review.length + learn.length, 'the board-depth wire never fired on a real game').toBeGreaterThan(0);
     // Every one carries a say-once key, so neither door can repeat it.
     for (let n = 4; n < SANS.length; n++) {
-      const facts = moveThoughtFacts({ ...plyInput(n), ...thoughtSettings(WRITER.review), tense: WRITER.review.tense });
+      const facts = moveThoughtFacts({ studentRating: 400, ...plyInput(n), ...thoughtSettings(WRITER.review), tense: WRITER.review.tense });
       for (const f of facts) if (f.source === 'boardDepth') expect(f.claims.length, `${f.kind} carried no say-once key`).toBeGreaterThan(0);
     }
     // And the surfaces whose own door reads them take none.

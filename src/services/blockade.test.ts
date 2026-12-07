@@ -101,7 +101,7 @@ describe('the registry read and its readers', () => {
   it('the lesson / chat composer reads it', () => {
     const b = split(NXD5);
     const facts = moveThoughtFacts({
-      plainThreatsSeen: false, story: false, theory: false, tense: 'past', fenBefore: b.fenBefore, san: b.san, moverIsStudent: true,
+      studentRating: 400, plainThreatsSeen: false, story: false, theory: false, tense: 'past', fenBefore: b.fenBefore, san: b.san, moverIsStudent: true,
       prev: NO_PREV_CAPTURE, line: null, history: [], theirLast: null, phrases: null, costCp: 0, reads: null,
     } as never);
     expect(facts.some((x) => x.computer === 'blockade' && x.squares.includes('d5'))).toBe(true);

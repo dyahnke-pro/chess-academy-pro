@@ -176,7 +176,7 @@ it.runIf(RUN)('the composer on his gold games, both registers', { timeout: 6 * 3
         voice.story.reach(plyOfFen(fenBefore));
         if (!facts) {
           // the facts are the move's, whatever door: computed once a register
-          const fs = moveThoughtFacts({ ...input, phrases: voice.phrases } as Parameters<typeof moveThoughtFacts>[0]);
+          const fs = moveThoughtFacts({ studentRating: 400, ...input, phrases: voice.phrases } as Parameters<typeof moveThoughtFacts>[0]);
           const purpose = purposeFact(input as Parameters<typeof purposeFact>[0], voice);
           facts = [...fs, ...(purpose ? [purpose] : []), ...studentMoveFacts(input as Parameters<typeof studentMoveFacts>[0]), ...lessonBoardFacts(input as Parameters<typeof lessonBoardFacts>[0])];
         }

@@ -22,6 +22,7 @@
  * voice and supplies a sample node so the LLM mimics the pattern.
  * Style drift is the main risk; that's why we anchor on a sample.
  */
+import { studentRatingNow } from './playerRatingService';
 import { Chess, type Move } from 'chess.js';
 import { openingKeyFromSans } from './openingKey';
 import { perspectiveRule } from './perspectiveRule';
@@ -1750,7 +1751,7 @@ function computedPlyBeat(
     // Through the DNA door, with the lesson's own memory: an idea is taught
     // in full once and referred to after (David 2026-10-07: "teach me x has a
     // lot of repeated phrases" — 2,167 repeats over 25 lessons).
-    return lessonThought({ ...thoughtSettings(writerFor('lesson')),
+    return lessonThought({ studentRating: studentRatingNow(), ...thoughtSettings(writerFor('lesson')),
       fenBefore,
       san: stripSanAnnotations(san),
       prev,
@@ -2628,7 +2629,7 @@ function buildFallbackTreeFromDb(
   // and say-once must run forward or the last ply is the one taught in full).
   const dbVoice = newLessonVoice();
   const dbRuns = captureContextsAlong(fensBefore[0], entry.moves.map(stripSanAnnotations));
-  const dbIdeas = entry.moves.map((san, i) => lessonThought({ ...thoughtSettings(writerFor('lesson')),
+  const dbIdeas = entry.moves.map((san, i) => lessonThought({ studentRating: studentRatingNow(), ...thoughtSettings(writerFor('lesson')),
     fenBefore: fensBefore[i],
     san: stripSanAnnotations(san),
     prev: dbRuns[i],

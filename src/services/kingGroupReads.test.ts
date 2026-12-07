@@ -9,7 +9,7 @@ import type { FactGroup } from './coachFact';
 import { newLessonVoice } from './reviewMoveBriefing';
 import { writerFor } from './writerRegister';
 
-const facts = (fenBefore: string, san: string, moverIsStudent: boolean) => moveThoughtFacts({ soundPlies: new Set<number>(), unpricedCredit: 'refused', register: 'live', moveReads: writerFor('lesson').moveReads, namesPlayedMove: true, poolDepth: false,
+const facts = (fenBefore: string, san: string, moverIsStudent: boolean) => moveThoughtFacts({ studentRating: 400, soundPlies: new Set<number>(), unpricedCredit: 'refused', register: 'live', moveReads: writerFor('lesson').moveReads, namesPlayedMove: true, poolDepth: false,
   plainThreatsSeen: false, story: false, theory: false, fenBefore, san, prev: NO_PREV_CAPTURE, moverIsStudent,
   line: null, history: [], theirLast: null, reads: null, costCp: null, tense: 'now', phrases: newLessonVoice().phrases,
 });

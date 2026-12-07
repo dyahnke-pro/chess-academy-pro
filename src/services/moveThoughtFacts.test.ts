@@ -16,7 +16,7 @@ function lessonLineFor(sans: string[], studentSide: 'white' | 'black'): string {
   const n = sans.length - 1;
   const runs = captureContextsAlong(fens[0], sans);
   const mover: 'white' | 'black' = n % 2 === 0 ? 'white' : 'black';
-  return lessonThought({ register: 'live', namesPlayedMove: true, poolDepth: false, story: false, theory: true,
+  return lessonThought({ studentRating: 400, register: 'live', namesPlayedMove: true, poolDepth: false, story: false, theory: true,
     fenBefore: fens[n], san: sans[n], prev: runs[n], moverIsStudent: mover === studentSide,
     line: null, history: sans.slice(0, n), theirLast: n > 0 ? { fenBefore: fens[n - 1], san: sans[n - 1] } : null, reads: null, costCp: null,
   }, newLessonVoice(), null);
@@ -61,7 +61,7 @@ describe('the lesson says the move\'s real idea (WO-ONE-COACH-01)', () => {
     for (const s of ITALIAN) { fens.push(c.fen()); c.move(s); }
     const runs = captureContextsAlong(fens[0], ITALIAN);
     const n = 16;
-    const text = lessonThought({ register: 'live', namesPlayedMove: true, poolDepth: false, story: false, theory: true,
+    const text = lessonThought({ studentRating: 400, register: 'live', namesPlayedMove: true, poolDepth: false, story: false, theory: true,
       fenBefore: fens[n], san: ITALIAN[n], prev: runs[n], moverIsStudent: true,
       line: ITALIAN.slice(n + 1, n + 1 + BRIEFING_LINE_PLIES), history: ITALIAN.slice(0, n), theirLast: { fenBefore: fens[n - 1], san: ITALIAN[n - 1] }, reads: null, costCp: null,
     }, newLessonVoice(), null);
@@ -78,23 +78,23 @@ describe('the lesson says "not yet — first this"', () => {
     const fen = '7k/ppp2pp1/4b3/8/8/1B6/PPP2PPP/3Q2K1 w - - 0 1';
     // "Can wait" is an engine claim: the reads put the check ahead of taking now.
     const reads = { before: [{ rank: 1, evaluation: 300, mate: null, moves: ['d1h5', 'h8g8', 'b3e6', 'f7e6'] }, { rank: 2, evaluation: 0, mate: null, moves: ['b3e6', 'f7e6'] }], passBefore: [], after: [], passAfter: [] };
-    const text = lessonThought({ register: 'live', namesPlayedMove: true, poolDepth: false, story: false, theory: true, fenBefore: fen, san: 'Qh5+', prev: NO_PREV_CAPTURE, moverIsStudent: true, line: ['Kg8', 'Bxe6', 'fxe6'], history: [], theirLast: null, reads, costCp: null }, newLessonVoice(), null);
+    const text = lessonThought({ studentRating: 400, register: 'live', namesPlayedMove: true, poolDepth: false, story: false, theory: true, fenBefore: fen, san: 'Qh5+', prev: NO_PREV_CAPTURE, moverIsStudent: true, line: ['Kg8', 'Bxe6', 'fxe6'], history: [], theirLast: null, reads, costCp: null }, newLessonVoice(), null);
     expect(text).toMatch(/Taking on e6 can wait — it isn't going anywhere\. The check comes first, and you take after\./);
   });
   it('their in-between move is said from your seat', () => {
     const fen = '3q2k1/ppp2ppp/1b6/8/8/4B3/PPP2PP1/7K b - - 0 1';
     const reads = { before: [{ rank: 1, evaluation: -300, mate: null, moves: ['d8h4', 'h1g1', 'b6e3', 'f2e3'] }, { rank: 2, evaluation: 0, mate: null, moves: ['b6e3', 'f2e3'] }], passBefore: [], after: [], passAfter: [] };
-    const text = lessonThought({ register: 'live', namesPlayedMove: true, poolDepth: false, story: false, theory: true, fenBefore: fen, san: 'Qh4+', prev: NO_PREV_CAPTURE, moverIsStudent: false, line: ['Kg1', 'Bxe3', 'fxe3'], history: [], theirLast: null, reads, costCp: null }, newLessonVoice(), null);
+    const text = lessonThought({ studentRating: 400, register: 'live', namesPlayedMove: true, poolDepth: false, story: false, theory: true, fenBefore: fen, san: 'Qh4+', prev: NO_PREV_CAPTURE, moverIsStudent: false, line: ['Kg1', 'Bxe3', 'fxe3'], history: [], theirLast: null, reads, costCp: null }, newLessonVoice(), null);
     expect(text).toMatch(/They don't take on e3 yet — it isn't going anywhere\. The check comes first, and they take after\./);
   });
   it('no reads, no "can wait": the engine was never asked whether taking now is better (KG main Nc3)', () => {
     const fen = '7k/ppp2pp1/4b3/8/8/1B6/PPP2PPP/3Q2K1 w - - 0 1';
-    const text = lessonThought({ register: 'live', namesPlayedMove: true, poolDepth: false, story: false, theory: true, fenBefore: fen, san: 'Qh5+', prev: NO_PREV_CAPTURE, moverIsStudent: true, line: ['Kg8', 'Bxe6', 'fxe6'], history: [], theirLast: null, reads: null, costCp: null }, newLessonVoice(), null);
+    const text = lessonThought({ studentRating: 400, register: 'live', namesPlayedMove: true, poolDepth: false, story: false, theory: true, fenBefore: fen, san: 'Qh5+', prev: NO_PREV_CAPTURE, moverIsStudent: true, line: ['Kg8', 'Bxe6', 'fxe6'], history: [], theirLast: null, reads: null, costCp: null }, newLessonVoice(), null);
     expect(text).not.toMatch(/can wait/);
   });
   it('a quiet move that captures nothing later says no "not yet"', () => {
     const fen = '7k/ppp2pp1/4b3/8/8/1B6/PPP2PPP/3Q2K1 w - - 0 1';
-    const text = lessonThought({ register: 'live', namesPlayedMove: true, poolDepth: false, story: false, theory: true, fenBefore: fen, san: 'h3', prev: NO_PREV_CAPTURE, moverIsStudent: true, line: ['Kg8', 'Kh1', 'Kh8'], history: [], theirLast: null, reads: null, costCp: null }, newLessonVoice(), null);
+    const text = lessonThought({ studentRating: 400, register: 'live', namesPlayedMove: true, poolDepth: false, story: false, theory: true, fenBefore: fen, san: 'h3', prev: NO_PREV_CAPTURE, moverIsStudent: true, line: ['Kg8', 'Kh1', 'Kh8'], history: [], theirLast: null, reads: null, costCp: null }, newLessonVoice(), null);
     expect(text).not.toMatch(/going anywhere|can wait/);
   });
 });
@@ -111,11 +111,11 @@ describe("the opponent's move gets its fundamentals, from the student's seat", (
   // "the king is tucked safely away" escaped the rule until 2026-12-07.
   it('their routine castling passes in silence, and never as yours', () => {
     const giuoco = ['e4', 'e5', 'Nf3', 'Nc6', 'Bc4', 'Bc5', 'c3', 'Nf6', 'd3', 'd6'];
-    const text = lessonThought({ register: 'live', namesPlayedMove: true, poolDepth: false, story: false, theory: true, fenBefore: fenAfter(giuoco), san: 'O-O', prev: NO_PREV_CAPTURE, moverIsStudent: false, line: ['O-O', 'Re1'], history: [], theirLast: null, reads: null, costCp: null }, newLessonVoice(), null);
+    const text = lessonThought({ studentRating: 400, register: 'live', namesPlayedMove: true, poolDepth: false, story: false, theory: true, fenBefore: fenAfter(giuoco), san: 'O-O', prev: NO_PREV_CAPTURE, moverIsStudent: false, line: ['O-O', 'Re1'], history: [], theirLast: null, reads: null, costCp: null }, newLessonVoice(), null);
     expect(text).toBe('');
   });
   it('their developing move says its reason, not the stock develop', () => {
-    const text = lessonThought({ register: 'live', namesPlayedMove: true, story: false, theory: true, fenBefore: fenAfter(['e4', 'e5', 'Nf3']), san: 'Nc6', prev: NO_PREV_CAPTURE, moverIsStudent: false, line: ['Bb5', 'a6'], history: [], theirLast: null, reads: null, costCp: null }, newLessonVoice(), null);
+    const text = lessonThought({ studentRating: 400, register: 'live', namesPlayedMove: true, story: false, theory: true, fenBefore: fenAfter(['e4', 'e5', 'Nf3']), san: 'Nc6', prev: NO_PREV_CAPTURE, moverIsStudent: false, line: ['Bb5', 'a6'], history: [], theirLast: null, reads: null, costCp: null }, newLessonVoice(), null);
     expect(text).toMatch(/They play Nc6 — it adds one guard to their pawn on e5, which your knight on f3 attacks\./);
     expect(text).not.toMatch(/develops into the game/);
   });
@@ -128,7 +128,7 @@ describe("their prophylactic move says what it stops", () => {
   it('their h3 takes away the g4 pin, said from your seat', () => {
     const c = new Chess();
     for (const s of ['e4', 'e5', 'Nf3', 'Nc6', 'Bc4', 'Nf6', 'd3', 'd6']) c.move(s);
-    const text = lessonThought({ register: 'live', namesPlayedMove: true, poolDepth: false, story: false, theory: true, fenBefore: c.fen(), san: 'h3', prev: NO_PREV_CAPTURE, moverIsStudent: false, line: ['Be7', 'O-O'], history: [], theirLast: null, reads: null, costCp: null }, newLessonVoice(), null);
+    const text = lessonThought({ studentRating: 400, register: 'live', namesPlayedMove: true, poolDepth: false, story: false, theory: true, fenBefore: c.fen(), san: 'h3', prev: NO_PREV_CAPTURE, moverIsStudent: false, line: ['Be7', 'O-O'], history: [], theirLast: null, reads: null, costCp: null }, newLessonVoice(), null);
     // Which of the two readers of the same stop leads is the fitted policy's
     // choice (`thought-policy.json`); the idea, from the student's seat, is the test.
     // ONE IDEA A SENTENCE (2026-12-03): the stop and what it stops are said
@@ -157,7 +157,7 @@ describe('the move\'s choices come from the engine read', () => {
   // `thought-policy.json`); that the read reaches the move's facts as a
   // choice with its line is what this tests.
   const factsOf = (moverIsStudent: boolean, r: typeof reads | null): string[] =>
-    moveThoughtFacts({ register: 'live', soundPlies: new Set<number>(), unpricedCredit: 'refused', moveReads: writerFor('lesson').moveReads, namesPlayedMove: true, poolDepth: false, plainThreatsSeen: false, story: false, theory: true, fenBefore: fen, san: 'Nf6', prev: NO_PREV_CAPTURE, moverIsStudent, line: null, history: [], theirLast: null, reads: r, costCp: r ? 0 : null, tense: 'now', phrases: newLessonVoice().phrases }).map((f) => f.text);
+    moveThoughtFacts({ studentRating: 400, register: 'live', soundPlies: new Set<number>(), unpricedCredit: 'refused', moveReads: writerFor('lesson').moveReads, namesPlayedMove: true, poolDepth: false, plainThreatsSeen: false, story: false, theory: true, fenBefore: fen, san: 'Nf6', prev: NO_PREV_CAPTURE, moverIsStudent, line: null, history: [], theirLast: null, reads: r, costCp: r ? 0 : null, tense: 'now', phrases: newLessonVoice().phrases }).map((f) => f.text);
   it('the tempting move is ruled out, with its line', () => {
     expect(factsOf(true, reads).some((t) => t.includes('Qh4? Then they answer Nxh4 — they win a queen.'))).toBe(true);
   });
@@ -188,7 +188,7 @@ describe('their move says what it aims at', () => {
     expect(moveThoughtFacts(input(['Qe2'])).some((f) => f.computer === 'theirTarget')).toBe(false);
   });
   it('the idea is said once on the move, whichever computer leads it', () => {
-    const text = lessonThought({ ...input(['O-O']) }, newLessonVoice(), null);
+    const text = lessonThought({ studentRating: 400, ...input(['O-O']) }, newLessonVoice(), null);
     expect(text.match(/bishop on c4/g)?.length).toBe(1);
   });
 });
@@ -199,7 +199,7 @@ describe('a threat answered with a bigger one', () => {
   it('their move leaves a piece and hits a bigger one: said from your seat, with the line', () => {
     // counterThreat.test.ts: …Rd8 leaves the knight on f6 and hits the queen on d1.
     const BEFORE_RD8 = 'r3k2r/ppq2ppp/2p2n2/4P3/4P3/2P2B2/P1P3PP/R2Q1RK1 b kq - 0 14';
-    const text = lessonThought({ register: 'live', namesPlayedMove: true, poolDepth: false, story: false, theory: true, fenBefore: BEFORE_RD8, san: 'Rd8', prev: NO_PREV_CAPTURE, moverIsStudent: false, line: null, history: [], theirLast: null, reads: null, costCp: null }, newLessonVoice(), null);
+    const text = lessonThought({ studentRating: 400, register: 'live', namesPlayedMove: true, poolDepth: false, story: false, theory: true, fenBefore: BEFORE_RD8, san: 'Rd8', prev: NO_PREV_CAPTURE, moverIsStudent: false, line: null, history: [], theirLast: null, reads: null, costCp: null }, newLessonVoice(), null);
     expect(text).toMatch(/the bigger threat comes first/);
   });
 });
@@ -217,11 +217,11 @@ describe('their move leaves two plans', () => {
   // A FACT OF THEIR MOVE: whether the lesson SAYS it is the fitted
   // selector's call (6b82666e, `danyaSelect`), not this producer's.
   it('both plans are a fact of their move', () => {
-    const facts = moveThoughtFacts({ register: 'live', namesPlayedMove: true, poolDepth: false, story: false, theory: true, fenBefore: before, san: 'Nf6', prev: NO_PREV_CAPTURE, moverIsStudent: false, line: null, history: [], theirLast: null, reads, costCp: null });
+    const facts = moveThoughtFacts({ studentRating: 400, register: 'live', namesPlayedMove: true, poolDepth: false, story: false, theory: true, fenBefore: before, san: 'Nf6', prev: NO_PREV_CAPTURE, moverIsStudent: false, line: null, history: [], theirLast: null, reads, costCp: null });
     expect(facts.map((f) => f.text).join(' ')).toMatch(/Two plans hold here — getting the knight to f1, or getting the bishop to h4\./);
   });
   it('never on the student\'s own move (the plans are theirs to choose next)', () => {
-    const text = lessonThought({ register: 'live', namesPlayedMove: true, story: false, theory: true, fenBefore: before, san: 'Nf6', prev: NO_PREV_CAPTURE, moverIsStudent: true, line: null, history: [], theirLast: null, reads, costCp: null }, newLessonVoice(), null);
+    const text = lessonThought({ studentRating: 400, register: 'live', namesPlayedMove: true, story: false, theory: true, fenBefore: before, san: 'Nf6', prev: NO_PREV_CAPTURE, moverIsStudent: true, line: null, history: [], theirLast: null, reads, costCp: null }, newLessonVoice(), null);
     expect(text).not.toMatch(/Two plans/);
   });
 });
@@ -239,7 +239,7 @@ describe('the move that had to come first', () => {
       after: [{ rank: 1, evaluation: p.xLine.cp, mate: null, moves: p.xLine.pv }],
       followFirst: { uci: `${y.from}${y.to}`, line: { rank: 1, evaluation: p.yFirst.cp, mate: null, moves: p.yFirst.pv } },
     };
-    const text = lessonThought({ register: 'live', namesPlayedMove: true, poolDepth: false, story: false, theory: true, fenBefore: p.fenBefore, san: p.x, prev: NO_PREV_CAPTURE, moverIsStudent: true, line: null, history: [], theirLast: null, reads, costCp: null }, newLessonVoice(), null);
+    const text = lessonThought({ studentRating: 400, register: 'live', namesPlayedMove: true, poolDepth: false, story: false, theory: true, fenBefore: p.fenBefore, san: p.x, prev: NO_PREV_CAPTURE, moverIsStudent: true, line: null, history: [], theirLast: null, reads, costCp: null }, newLessonVoice(), null);
     expect(text).toMatch(/Be3 first — Nc3 straight away would have run into …Qxd4|The order matters: Be3 before Nc3/);
   });
 });
@@ -258,12 +258,12 @@ describe('the structural choice on the board, after their move (linesStructure, 
   };
   const base = { fenBefore, san: 'e3', prev: NO_PREV_CAPTURE, line: null, history: [], theirLast: null, reads, costCp: null, phrases: null };
   it('a lesson names the fighting move and the quiet one, on their move', () => {
-    const f = moveThoughtFacts({ register: 'live', soundPlies: new Set<number>(), unpricedCredit: 'refused', moveReads: writerFor('lesson').moveReads, namesPlayedMove: true, poolDepth: false, plainThreatsSeen: false, story: false, theory: true, tense: 'now', ...base, moverIsStudent: false }).find((x) => x.source === 'structureLines');
+    const f = moveThoughtFacts({ studentRating: 400, register: 'live', soundPlies: new Set<number>(), unpricedCredit: 'refused', moveReads: writerFor('lesson').moveReads, namesPlayedMove: true, poolDepth: false, plainThreatsSeen: false, story: false, theory: true, tense: 'now', ...base, moverIsStudent: false }).find((x) => x.source === 'structureLines');
     expect(f?.text).toBe('It\'s level, so make chances: Bxc3 creates the imbalance, bishop for knight and doubled pawns for them. O-O keeps it quiet.');
     expect(f?.idea).toBe('plan');
   });
   it('never on the student\'s own move — the read is the choice after theirs', () => {
-    expect(moveThoughtFacts({ soundPlies: new Set<number>(), unpricedCredit: 'refused', register: 'live', moveReads: writerFor('lesson').moveReads, namesPlayedMove: true, poolDepth: false, plainThreatsSeen: false, story: false, theory: true, tense: 'now', ...base, moverIsStudent: true }).some((x) => x.source === 'structureLines')).toBe(false);
+    expect(moveThoughtFacts({ studentRating: 400, soundPlies: new Set<number>(), unpricedCredit: 'refused', register: 'live', moveReads: writerFor('lesson').moveReads, namesPlayedMove: true, poolDepth: false, plainThreatsSeen: false, story: false, theory: true, tense: 'now', ...base, moverIsStudent: true }).some((x) => x.source === 'structureLines')).toBe(false);
   });
 });
 
@@ -278,7 +278,7 @@ describe('what the move prepares reaches the lesson, proven against the pass rea
     const voice = newLessonVoice();
     expect(lessonThought(input, voice, null)).toMatch(/so that f4|prepares f4/);
     // Without the pass reads there is no proof, and no purpose line.
-    expect(lessonThought({ ...input, reads: { ...reads, passBefore: [], passAfter: [] } }, newLessonVoice(), null)).not.toMatch(/so that f4|prepares f4/);
+    expect(lessonThought({ studentRating: 400, ...input, reads: { ...reads, passBefore: [], passAfter: [] } }, newLessonVoice(), null)).not.toMatch(/so that f4|prepares f4/);
   });
 });
 
@@ -298,14 +298,14 @@ describe("Learn's student-move lanes reach the lesson (WO-STORY-MATRIX-01 P1-9c)
     const c = new Chess();
     const fens: string[] = [];
     for (const s of sans) { fens.push(c.fen()); c.move(s); }
-    const text = lessonThought({ register: 'live', namesPlayedMove: true, poolDepth: false, story: false, theory: true,
+    const text = lessonThought({ studentRating: 400, register: 'live', namesPlayedMove: true, poolDepth: false, story: false, theory: true,
       fenBefore: fens[7], san: 'exd5', prev: captureContextsAlong(fens[0], sans)[7], moverIsStudent: true,
       line: ['Bg5', 'Be7'], history: sans.slice(0, 7), theirLast: { fenBefore: fens[6], san: 'cxd5' }, reads: null, costCp: 0,
     }, newLessonVoice(), null);
     expect(text).toMatch(/Qxd5 would just lose the queen to Nxd5/);
     // A lesson's move is a taught book line: credited unpriced, as before
     // (the one praise rule's `taught-line`).
-    const unpriced = lessonThought({ register: 'live', namesPlayedMove: true, poolDepth: false, story: false, theory: true,
+    const unpriced = lessonThought({ studentRating: 400, register: 'live', namesPlayedMove: true, poolDepth: false, story: false, theory: true,
       fenBefore: fens[7], san: 'exd5', prev: captureContextsAlong(fens[0], sans)[7], moverIsStudent: true,
       line: ['Bg5', 'Be7'], history: sans.slice(0, 7), theirLast: { fenBefore: fens[6], san: 'cxd5' }, reads: null, costCp: null,
     }, newLessonVoice(), null);
@@ -319,7 +319,7 @@ describe('the long horizon is said twice a lesson, then the change alone', () =>
   it('the third file opened says only that it opens', () => {
     const fen = 'rnbqkbnr/ppp2ppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 3';
     const phrases = new Map<string, number>();
-    const said = [1, 2, 3].map(() => moveThoughtFacts({ register: 'live', soundPlies: new Set<number>(), unpricedCredit: 'refused', moveReads: writerFor('lesson').moveReads, namesPlayedMove: true, poolDepth: false, plainThreatsSeen: false, story: false, theory: true, tense: 'now', fenBefore: fen, san: 'exd5', moverIsStudent: true, prev: NO_PREV_CAPTURE, line: null, theirLast: null, history: [], phrases, reads: null, costCp: null })
+    const said = [1, 2, 3].map(() => moveThoughtFacts({ studentRating: 400, register: 'live', soundPlies: new Set<number>(), unpricedCredit: 'refused', moveReads: writerFor('lesson').moveReads, namesPlayedMove: true, poolDepth: false, plainThreatsSeen: false, story: false, theory: true, tense: 'now', fenBefore: fen, san: 'exd5', moverIsStudent: true, prev: NO_PREV_CAPTURE, line: null, theirLast: null, history: [], phrases, reads: null, costCp: null })
       .find((f) => f.kind === 'aspect-opens-file')?.text ?? '');
     expect(said[0]).toMatch(/opens the e-file, a road for the rooks from now on\.$/);
     expect(said[1]).toMatch(/a road for the rooks from now on/);
@@ -333,7 +333,7 @@ describe('the long horizon is said twice a lesson, then the change alone', () =>
 describe('a deep fact that takes the attacked piece is not said twice', () => {
   it('…Re2 attacking c2 does not also say it takes c2 next', () => {
     const fen = '4rr2/p6k/1p1N3p/2p5/8/3P4/PPP4P/6RK b - - 2 28';
-    const facts = moveThoughtFacts({ register: 'live', soundPlies: new Set<number>(), unpricedCredit: 'refused', moveReads: writerFor('lesson').moveReads, namesPlayedMove: true, poolDepth: false, plainThreatsSeen: false, story: false, theory: true, fenBefore: fen, san: 'Re2', prev: NO_PREV_CAPTURE, moverIsStudent: true, line: ['Ne4', 'Rxc2'], history: [], theirLast: null, reads: null, costCp: null, tense: 'now', phrases: newLessonVoice().phrases });
+    const facts = moveThoughtFacts({ studentRating: 400, register: 'live', soundPlies: new Set<number>(), unpricedCredit: 'refused', moveReads: writerFor('lesson').moveReads, namesPlayedMove: true, poolDepth: false, plainThreatsSeen: false, story: false, theory: true, fenBefore: fen, san: 'Re2', prev: NO_PREV_CAPTURE, moverIsStudent: true, line: ['Ne4', 'Rxc2'], history: [], theirLast: null, reads: null, costCp: null, tense: 'now', phrases: newLessonVoice().phrases });
     // The rook gets into their camp and "hits the pawns on c2 and h2": the
     // deep fact "takes their pawn on c2 next" would say it again, so it is
     // held (`campNamesDeep`) and c2 is said once, by the camp read.
@@ -362,7 +362,7 @@ describe('the played move is named only where the surface names it', () => {
   // UNASKED; Learn prod audit 2026-11-18: "You went for rook takes d3, which
   // is the only move that holds here").
   const fen = 'rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2';
-  const read = (namesPlayedMove: boolean): string[] => moveThoughtFacts({ soundPlies: new Set<number>(), unpricedCredit: 'refused', register: 'review', moveReads: writerFor('review').moveReads, namesPlayedMove, plainThreatsSeen: false, story: false, poolDepth: false, theory: true, tense: 'past', fenBefore: fen, san: 'Nf3', prev: NO_PREV_CAPTURE, moverIsStudent: true, line: null, history: ['e4', 'e5'], theirLast: null, reads: null, costCp: null, phrases: null }).map((f) => f.text);
+  const read = (namesPlayedMove: boolean): string[] => moveThoughtFacts({ studentRating: 400, soundPlies: new Set<number>(), unpricedCredit: 'refused', register: 'review', moveReads: writerFor('review').moveReads, namesPlayedMove, plainThreatsSeen: false, story: false, poolDepth: false, theory: true, tense: 'past', fenBefore: fen, san: 'Nf3', prev: NO_PREV_CAPTURE, moverIsStudent: true, line: null, history: ['e4', 'e5'], theirLast: null, reads: null, costCp: null, phrases: null }).map((f) => f.text);
   it('Review and the lessons name it', () => {
     expect(read(true).some((t) => /\bNf3\b/.test(t))).toBe(true);
   });
@@ -377,7 +377,7 @@ describe('the played move is named only where the surface names it', () => {
 describe('a plain stopped check never leads a move with a real job', () => {
   it('Nc3 against …Qd5 leads with the tempo on the queen, not …Qe4+', () => {
     const c = new Chess(); for (const m of ['e4', 'd5', 'exd5', 'Qxd5']) c.move(m);
-    const said = lessonThought({ register: 'live', namesPlayedMove: true, poolDepth: false, story: false, theory: false, fenBefore: c.fen(), san: 'Nc3', prev: NO_PREV_CAPTURE, moverIsStudent: true, line: null, history: ['e4', 'd5', 'exd5', 'Qxd5'], theirLast: null, reads: null, costCp: null }, newLessonVoice(), null);
+    const said = lessonThought({ studentRating: 400, register: 'live', namesPlayedMove: true, poolDepth: false, story: false, theory: false, fenBefore: c.fen(), san: 'Nc3', prev: NO_PREV_CAPTURE, moverIsStudent: true, line: null, history: ['e4', 'd5', 'exd5', 'Qxd5'], theirLast: null, reads: null, costCp: null }, newLessonVoice(), null);
     expect(said).not.toMatch(/^[^.]*Qe4/);
   });
 });
@@ -386,7 +386,7 @@ describe('a plain stopped check never leads a move with a real job', () => {
 describe('a costly move is said with what it allows (fix 1, 2026-11-13)', () => {
   const L = (rows: Array<{ cp: number | null; mate: number | null; pv: string[] }>) => rows.map((r, k) => ({ rank: k + 1, evaluation: r.cp ?? 0, mate: r.mate, moves: r.pv }));
   const thought = (fen: string, san: string, before: Parameters<typeof L>[0], after: Parameters<typeof L>[0], costCp: number): string => {
-    const facts = moveThoughtFacts({ register: 'live', soundPlies: new Set<number>(), unpricedCredit: 'refused', moveReads: writerFor('lesson').moveReads, namesPlayedMove: true, poolDepth: false, plainThreatsSeen: false, story: false, theory: false, tense: 'now', fenBefore: fen, san, prev: NO_PREV_CAPTURE, moverIsStudent: true, line: null, history: [], theirLast: null,
+    const facts = moveThoughtFacts({ studentRating: 400, register: 'live', soundPlies: new Set<number>(), unpricedCredit: 'refused', moveReads: writerFor('lesson').moveReads, namesPlayedMove: true, poolDepth: false, plainThreatsSeen: false, story: false, theory: false, tense: 'now', fenBefore: fen, san, prev: NO_PREV_CAPTURE, moverIsStudent: true, line: null, history: [], theirLast: null,
       reads: { before: L(before), after: L(after), passBefore: [], passAfter: [] }, costCp, phrases: newLessonVoice().phrases });
     return facts.map((f) => f.text).join(' ');
   };
@@ -406,7 +406,7 @@ describe('a costly move is said with what it allows (fix 1, 2026-11-13)', () => 
   // Bench 2026-11-13: the surface's cost is null for a mate read (no number),
   // and 3.Ke2?? in the Scandinavian was said to "prepare Qe1".
   it('a move that walks into mate is said so even when the cost is not a number', () => {
-    const facts = moveThoughtFacts({ register: 'live', soundPlies: new Set<number>(), unpricedCredit: 'refused', moveReads: writerFor('lesson').moveReads, namesPlayedMove: true, poolDepth: false, plainThreatsSeen: false, story: false, theory: false, tense: 'now', fenBefore: 'rnb1kbnr/ppp1pppp/8/3q4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 0 3', san: 'Ke2', prev: NO_PREV_CAPTURE, moverIsStudent: true, line: null, history: [], theirLast: null,
+    const facts = moveThoughtFacts({ studentRating: 400, register: 'live', soundPlies: new Set<number>(), unpricedCredit: 'refused', moveReads: writerFor('lesson').moveReads, namesPlayedMove: true, poolDepth: false, plainThreatsSeen: false, story: false, theory: false, tense: 'now', fenBefore: 'rnb1kbnr/ppp1pppp/8/3q4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 0 3', san: 'Ke2', prev: NO_PREV_CAPTURE, moverIsStudent: true, line: null, history: [], theirLast: null,
       reads: { before: L([{ cp: 0, mate: null, pv: ['b1c3', 'd5a5'] }]), after: L([{ cp: null, mate: -1, pv: ['d5e4'] }]), passBefore: [], passAfter: [] }, costCp: null, phrases: newLessonVoice().phrases });
     expect(facts.map((f) => f.text).join(' ')).toMatch(/walks into mate: they play …?Qe4#/);
     expect(facts.map((f) => f.text).join(' ')).not.toMatch(/prepares/);
@@ -421,7 +421,7 @@ describe('a gambit is one claim (bench 2026-11-13)', () => {
     setOpeningPositions(JSON.parse(readFileSync('public/data/opening-positions.json', 'utf8')) as Record<string, [string, number]>);
     const cases = JSON.parse(readFileSync('src/test/fixtures/gambit-cases.json', 'utf8')) as Array<{ id: string; san: string; fen: string; after: Array<{ moves: string[]; evaluation: number; mate: number | null }> }>;
     const c = cases.find((x) => x.id === 'vc-wb_e4_e5-215')!;
-    const facts = moveThoughtFacts({ register: 'live', soundPlies: new Set<number>(), unpricedCredit: 'refused', moveReads: writerFor('lesson').moveReads, namesPlayedMove: true, poolDepth: false, plainThreatsSeen: false, story: true, theory: true, tense: 'now', fenBefore: c.fen, san: c.san, prev: NO_PREV_CAPTURE, moverIsStudent: true, line: null, history: ['e4', 'e5', 'Nc3', 'Nc6'], theirLast: null,
+    const facts = moveThoughtFacts({ studentRating: 400, register: 'live', soundPlies: new Set<number>(), unpricedCredit: 'refused', moveReads: writerFor('lesson').moveReads, namesPlayedMove: true, poolDepth: false, plainThreatsSeen: false, story: true, theory: true, tense: 'now', fenBefore: c.fen, san: c.san, prev: NO_PREV_CAPTURE, moverIsStudent: true, line: null, history: ['e4', 'e5', 'Nc3', 'Nc6'], theirLast: null,
       reads: { before: [], after: c.after.map((l, k) => ({ rank: k + 1, ...l })), passBefore: [], passAfter: [] }, costCp: null, phrases: newLessonVoice().phrases });
     const said = facts.map((f) => f.text).join(' ');
     expect(said).toMatch(/offers a pawn: if they play exf4/);
@@ -436,7 +436,7 @@ describe('a move that loses big is not credited (bench 2026-11-13)', () => {
     const R = (ls: typeof c.after) => ls.map((l, k) => ({ rank: k + 1, ...l }));
     const cost = (c.before?.[0]?.evaluation ?? 0) - c.after[0].evaluation;
     expect(cost).toBeGreaterThanOrEqual(100);
-    const facts = moveThoughtFacts({ register: 'live', soundPlies: new Set<number>(), unpricedCredit: 'refused', moveReads: writerFor('lesson').moveReads, namesPlayedMove: true, poolDepth: false, plainThreatsSeen: false, story: false, theory: false, tense: 'now', fenBefore: c.fen, san: c.san, prev: NO_PREV_CAPTURE, moverIsStudent: true, line: null, history: [], theirLast: null,
+    const facts = moveThoughtFacts({ studentRating: 400, register: 'live', soundPlies: new Set<number>(), unpricedCredit: 'refused', moveReads: writerFor('lesson').moveReads, namesPlayedMove: true, poolDepth: false, plainThreatsSeen: false, story: false, theory: false, tense: 'now', fenBefore: c.fen, san: c.san, prev: NO_PREV_CAPTURE, moverIsStudent: true, line: null, history: [], theirLast: null,
       reads: { before: R(c.before ?? []), after: R(c.after), passBefore: [], passAfter: [] }, costCp: cost, phrases: newLessonVoice().phrases });
     const said = facts.map((f) => f.text).join(' ');
     expect(said).not.toMatch(/stops …h6/);
@@ -451,7 +451,7 @@ describe('a blunder is not praised (round-2 read 2026-11-13)', () => {
     const R = (ls: typeof c.after) => ls.map((l, k) => ({ rank: k + 1, ...l }));
     const cost = c.after[0].evaluation - (c.before?.[0]?.evaluation ?? 0);
     expect(cost).toBeGreaterThanOrEqual(300);
-    const facts = moveThoughtFacts({ soundPlies: new Set<number>(), unpricedCredit: 'refused', register: 'live', moveReads: writerFor('lesson').moveReads, namesPlayedMove: true, poolDepth: false, plainThreatsSeen: false, story: false, theory: false, tense: 'now', fenBefore: c.fen, san: c.san, prev: NO_PREV_CAPTURE, moverIsStudent: true, line: null, history: [], theirLast: null,
+    const facts = moveThoughtFacts({ studentRating: 400, soundPlies: new Set<number>(), unpricedCredit: 'refused', register: 'live', moveReads: writerFor('lesson').moveReads, namesPlayedMove: true, poolDepth: false, plainThreatsSeen: false, story: false, theory: false, tense: 'now', fenBefore: c.fen, san: c.san, prev: NO_PREV_CAPTURE, moverIsStudent: true, line: null, history: [], theirLast: null,
       reads: { before: R(c.before ?? []), after: R(c.after), passBefore: [], passAfter: [] }, costCp: cost, phrases: newLessonVoice().phrases });
     const said = facts.map((f) => f.text).join(' ');
     expect(said).not.toMatch(/opens the diagonal|supports the center/);
@@ -467,7 +467,7 @@ describe('castling made ready is said once', () => {
     const { linesOf } = await import('../test/replayGame');
     const c = JSON.parse(readFileSync('src/test/fixtures/castle-prep-bg2.json', 'utf8')) as { fen: string; san: string; before: never[]; after: never[]; passBefore: never[]; passAfter: never[] };
     const reads = { before: linesOf(c.before), after: linesOf(c.after), passBefore: linesOf(c.passBefore), passAfter: linesOf(c.passAfter) };
-    const text = lessonThought({ register: 'live', namesPlayedMove: true, poolDepth: false, story: false, theory: true, fenBefore: c.fen, san: c.san, prev: NO_PREV_CAPTURE, moverIsStudent: true, line: ['g6', 'O-O'], history: ['Nf3', 'c5', 'g3', 'Nc6'], theirLast: null, reads, costCp: 4 }, newLessonVoice(), null);
+    const text = lessonThought({ studentRating: 400, register: 'live', namesPlayedMove: true, poolDepth: false, story: false, theory: true, fenBefore: c.fen, san: c.san, prev: NO_PREV_CAPTURE, moverIsStudent: true, line: ['g6', 'O-O'], history: ['Nf3', 'c5', 'g3', 'Nc6'], theirLast: null, reads, costCp: 4 }, newLessonVoice(), null);
     expect(text).toMatch(/castle/);
     expect((text.match(/way to castle|so you can castle/g) ?? []).length).toBe(1);
   });
@@ -480,7 +480,7 @@ describe('a quiet move is stopped only with what it would have done', () => {
     const { linesOf } = await import('../test/replayGame');
     const c = JSON.parse(readFileSync('src/test/fixtures/stop-quiet-nxe5.json', 'utf8')) as { fen: string; san: string; before: never[]; after: never[]; passBefore: never[]; passAfter: never[] };
     const reads = { before: linesOf(c.before), after: linesOf(c.after), passBefore: linesOf(c.passBefore), passAfter: linesOf(c.passAfter) };
-    const text = lessonThought({ register: 'live', namesPlayedMove: true, poolDepth: false, story: false, theory: true, fenBefore: c.fen, san: c.san, prev: NO_PREV_CAPTURE, moverIsStudent: true, line: ['Bd6', 'd4'], history: ['e4', 'e5', 'Nf3', 'd5'], theirLast: null, reads, costCp: 26 }, newLessonVoice(), null);
+    const text = lessonThought({ studentRating: 400, register: 'live', namesPlayedMove: true, poolDepth: false, story: false, theory: true, fenBefore: c.fen, san: c.san, prev: NO_PREV_CAPTURE, moverIsStudent: true, line: ['Bd6', 'd4'], history: ['e4', 'e5', 'Nf3', 'd5'], theirLast: null, reads, costCp: 26 }, newLessonVoice(), null);
     expect(text).not.toMatch(/stops …Nf6/);
   });
 });

@@ -29,6 +29,7 @@
  * `walkthroughRunner.runStep` uses; inlined here because the tree
  * runner has different transition logic.
  */
+import { studentRatingNow } from '../services/playerRatingService';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Chess } from 'chess.js';
 import { stripSanAnnotations } from '../data/openingWalkthroughs/validate';
@@ -1441,7 +1442,7 @@ export function useTeachWalkthrough(): UseTeachWalkthroughReturn {
         const theirLast = pathSans.length >= 2
           ? { fenBefore: fenForPath(pathSans.slice(0, -2), treeRef.current?.startFen), san: pathSans[pathSans.length - 2] }
           : null;
-        idea = lessonThought({ ...thoughtSettings(writerFor('lesson')),
+        idea = lessonThought({ studentRating: studentRatingNow(), ...thoughtSettings(writerFor('lesson')),
           fenBefore, san: node.san, prev,
           moverIsStudent: mover === (treeRef.current?.studentSide ?? 'white'),
           line,

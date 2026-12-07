@@ -1,6 +1,7 @@
 // The engine-reading half of `movePurpose` — for a surface that holds no reads
 // (the chat's "why did they play that?"). Kept out of `movePurpose.ts` so the
 // pure computers that import it never pull in the engine.
+import { studentRatingNow } from './playerRatingService';
 import { Chess } from 'chess.js';
 import type { AnalysisLine } from '../types';
 import { nullMoveFen, type MoveIntent, type IntentReads } from './moveIntent';
@@ -224,7 +225,7 @@ export async function thinkingStepTeaching(step: ThinkingStep, pos: LessonPositi
       const top = reads?.after[0]?.moves ?? [];
       line = top.length ? uciToSans(after.fen(), top) : null;
     } catch { line = null; }
-    asked = { namesPlayedMove: true,
+    asked = { namesPlayedMove: true, studentRating: studentRatingNow(),
       fenBefore, san, moverIsStudent: mover === 'student', prev: NO_PREV_CAPTURE, line,
       theirLast: mover === 'student' && pos.beforeFen && pos.prevSan ? { fenBefore: pos.beforeFen, san: pos.prevSan } : null,
       history: [], story: false, namesOpening: false, reads, costCp: null, theory: false, plainThreatsSeen: false, register: 'live', poolDepth: false,

@@ -61,6 +61,12 @@ import type { UnpricedCredit } from './engineConstants';
 export interface MoveThoughtInput {
   fenBefore: string;
   san: string;
+  /** REQUIRED: the student's strength, the one adaptive estimate
+   *  (`studentRatingNow`). The moves a player weighs and the tries walked are
+   *  the ones tempting AT THIS LEVEL (David 2026-12-07: "a 1000 and a 2000
+   *  get different tempting moves") — the rating picks WHICH lines, never how
+   *  many are said. */
+  studentRating: number;
   /** REQUIRED: the student's record shows they see plain threats
    *  (`StudentRecord.plainThreats` green) — then a plain hit, plainly answered,
    *  is not said. A lesson has no record: false (taught). */
@@ -677,11 +683,10 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
     // same worth and what separates them, the piece's other squares and what
     // goes wrong there. Each candidate's read is the surface's (`reads.weigh`)
     // or, where it read none of its own, the fan before the move — every line
-    // of it is a read of its first move. A lesson has no student's rating in
-    // hand, so the eye is the cold-start one (`DEFAULT_STUDENT_RATING`).
+    // of it is a read of its first move. The eye is the student's own level.
     const weighReads: readonly WeighRead[] | null = i.reads?.weigh
       ?? (i.reads && i.reads.before.length >= 2 ? i.reads.before.map((l) => ({ evaluation: l.evaluation, mate: l.mate, moves: l.moves, earlier: l.earlier?.moves ?? null })) : null);
-    for (const { f, weight } of !i.moveReads ? [] : weighedReads({ fenBefore: i.fenBefore, san: i.san, student, rating: DEFAULT_STUDENT_RATING, reads: weighReads, priorMove: i.theirLast,
+    for (const { f, weight } of !i.moveReads ? [] : weighedReads({ fenBefore: i.fenBefore, san: i.san, student, rating: i.studentRating, reads: weighReads, priorMove: i.theirLast,
       bestUci: i.reads?.before[0]?.moves[0] ?? null, costCp: i.costCp, namesStudentMoves: true })) {
       // A lesson shows its line, so the move is named (the full text).
       const { heldForm: _held, ...fact } = f;
@@ -695,8 +700,8 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
     if (i.moveReads) {
       const afterReads: readonly WeighRead[] | null = i.reads && i.reads.after.length >= 2 ? i.reads.after.map((l) => ({ evaluation: l.evaluation, mate: l.mate, moves: l.moves, earlier: l.earlier?.moves ?? null })) : null;
       for (const f of [
-        ...readBoardAll('whyNotMove', { fen: i.fenBefore, student, rating: DEFAULT_STUDENT_RATING, reads: weighReads, played: i.san, priorMove: i.theirLast }),
-        ...readBoardAll('whyNotMove', { fen: fenAfter, student, rating: DEFAULT_STUDENT_RATING, reads: afterReads, played: null, priorMove: { fenBefore: i.fenBefore, san: i.san } }),
+        ...readBoardAll('whyNotMove', { fen: i.fenBefore, student, rating: i.studentRating, reads: weighReads, played: i.san, priorMove: i.theirLast }),
+        ...readBoardAll('whyNotMove', { fen: fenAfter, student, rating: i.studentRating, reads: afterReads, played: null, priorMove: { fenBefore: i.fenBefore, san: i.san } }),
       ]) {
         facts.push({ ...f, namesStudentMove: false, source: 'weighed', idea: 'choice', weight: 52 });
       }
@@ -704,8 +709,8 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
       // same moves walked along their own engine line — what the try does and
       // what its line leads to, each said as "if …" on its own board.
       for (const f of [
-        ...readBoardAll('tryLines', { fen: i.fenBefore, student, rating: DEFAULT_STUDENT_RATING, reads: weighReads, played: i.san }),
-        ...readBoardAll('tryLines', { fen: fenAfter, student, rating: DEFAULT_STUDENT_RATING, reads: afterReads, played: null }),
+        ...readBoardAll('tryLines', { fen: i.fenBefore, student, rating: i.studentRating, reads: weighReads, played: i.san }),
+        ...readBoardAll('tryLines', { fen: fenAfter, student, rating: i.studentRating, reads: afterReads, played: null }),
       ]) {
         facts.push({ ...f, namesStudentMove: false, source: 'weighed', idea: 'choice', weight: 48 });
       }
@@ -1517,7 +1522,7 @@ const LESSON_MOVE_READS: ReadonlyArray<{ idea: IdeaKind; seat: 'opponent' | 'stu
   // student's move makes (`temptingKey`), so it is said once.
   { idea: 'choice', seat: 'opponent', standing: false, read: (fen, i, student) => {
     const after = i.reads?.after ?? [];
-    return after.length >= 2 ? readBoardAll('temptingNow', { fen, student, rating: DEFAULT_STUDENT_RATING, priorMove: { fenBefore: i.fenBefore, san: i.san },
+    return after.length >= 2 ? readBoardAll('temptingNow', { fen, student, rating: i.studentRating, priorMove: { fenBefore: i.fenBefore, san: i.san },
       reads: after.map((l) => ({ evaluation: l.evaluation, mate: l.mate, moves: l.moves, earlier: l.earlier?.moves ?? null })) }) : [];
   } },
   { idea: 'order', seat: 'student', standing: false, read: (_f, i) => { const pv = i.reads?.before[0]?.moves ?? []; return pv.length >= 2 ? readBoardAll('enablingMove', { fen: i.fenBefore, pv }) : []; } },

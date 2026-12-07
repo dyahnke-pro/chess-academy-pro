@@ -464,7 +464,7 @@ function once<T>(fn: (p: Position) => T): (p: Position) => T {
 const lessonPick = once((p: Position): { facts: ThoughtFact[]; composed: ComposedThought } => {
   // The lesson's own inputs: the engine's reads around the move (its choices
   // are the move's own facts now — the weighing is no longer spliced here).
-  const facts = moveThoughtFacts({ soundPlies: new Set<number>(), unpricedCredit: 'refused', register: 'live', moveReads: writerFor('lesson').moveReads, namesPlayedMove: true, poolDepth: true, plainThreatsSeen: false, theory: true, story: true, namesOpening: true, tense: 'now',
+  const facts = moveThoughtFacts({ studentRating: 400, soundPlies: new Set<number>(), unpricedCredit: 'refused', register: 'live', moveReads: writerFor('lesson').moveReads, namesPlayedMove: true, poolDepth: true, plainThreatsSeen: false, theory: true, story: true, namesOpening: true, tense: 'now',
     fenBefore: p.fenBefore, san: p.san, moverIsStudent: p.own, prev: p.prev,
     line: lineAhead(p), history: p.history, theirLast: p.theirLast, phrases: null, reads: readsOf(p), costCp: costCp(p),
   });
@@ -481,7 +481,7 @@ const lessonPick = once((p: Position): { facts: ThoughtFact[]; composed: Compose
   return { facts, composed: composeThought(facts, 'lesson', mem, NOT_LED, null, moveSquaresOf(p.fenBefore, p.san)) };
 });
 /** The move before's facts (the novelty read), memoized like the pick. */
-const lessonFactsOf = once((p: Position): ThoughtFact[] => moveThoughtFacts({ soundPlies: new Set<number>(), unpricedCredit: 'refused', register: 'live', moveReads: writerFor('lesson').moveReads, namesPlayedMove: true, poolDepth: true, plainThreatsSeen: false, theory: true, story: true, namesOpening: true, tense: 'now',
+const lessonFactsOf = once((p: Position): ThoughtFact[] => moveThoughtFacts({ studentRating: 400, soundPlies: new Set<number>(), unpricedCredit: 'refused', register: 'live', moveReads: writerFor('lesson').moveReads, namesPlayedMove: true, poolDepth: true, plainThreatsSeen: false, theory: true, story: true, namesOpening: true, tense: 'now',
   fenBefore: p.fenBefore, san: p.san, moverIsStudent: p.own, prev: p.prev,
   line: lineAhead(p), history: p.history, theirLast: p.theirLast, phrases: null, reads: readsOf(p), costCp: costCp(p),
 }));
@@ -683,7 +683,7 @@ const TAG = /\[([a-z0-9-]+)\]/gi;
 const tagsOf = (text: string | null): string[] => [...(text ?? '').matchAll(TAG)].map((m) => m[1].toLowerCase());
 
 const SOURCES: Record<SourceId, (p: Position) => string | string[] | null | Promise<string | string[] | null>> = {
-  lesson: (p) => lessonThought({ register: 'live', namesPlayedMove: true, poolDepth: true, theory: true, story: true, namesOpening: true,
+  lesson: (p) => lessonThought({ studentRating: 400, register: 'live', namesPlayedMove: true, poolDepth: true, theory: true, story: true, namesOpening: true,
     fenBefore: p.fenBefore, san: p.san, prev: p.prev, moverIsStudent: p.own,
     line: lineAhead(p), history: p.history, theirLast: p.theirLast, reads: readsOf(p), costCp: costCp(p),
   }, newLessonVoice(), null),
@@ -1326,7 +1326,7 @@ it.runIf(RUN)('Danya bench: built vs said, per idea and per source', async () =>
     // EVERY COMPOSER FACT, SCORED BY ITS OWN IDEA: how often Danya says the
     // idea a source states, when that source states it (the learned order).
     {
-      const facts = moveThoughtFacts({ register: 'live', soundPlies: new Set<number>(), unpricedCredit: 'refused', moveReads: writerFor('lesson').moveReads, namesPlayedMove: true, poolDepth: true, plainThreatsSeen: false, theory: true, story: true, tense: 'now',
+      const facts = moveThoughtFacts({ studentRating: 400, register: 'live', soundPlies: new Set<number>(), unpricedCredit: 'refused', moveReads: writerFor('lesson').moveReads, namesPlayedMove: true, poolDepth: true, plainThreatsSeen: false, theory: true, story: true, tense: 'now',
         fenBefore: p.fenBefore, san: p.san, moverIsStudent: p.own, prev: p.prev,
         line: lineAhead(p), history: p.history, theirLast: p.theirLast, phrases: null, reads: readsOf(p), costCp: costCp(p),
       });

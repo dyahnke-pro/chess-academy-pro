@@ -12,6 +12,7 @@
 // The door decides what speaks, exactly as for every other Learn fact.
 // Learn reaches the shared set through this one door (`learnThoughtTurn`):
 // the page hands over the two moves and their reads, never the set itself.
+import { studentRatingNow } from './playerRatingService';
 import type { ThoughtFact } from './thoughtComposer';
 import { moveThoughtFacts, type MoveThoughtInput } from './moveThoughtFacts';
 import type { IntentReads } from './moveIntent';
@@ -111,7 +112,7 @@ export function learnThoughtTurn(args: {
   soundPlies: ReadonlySet<number> | null;
 }): Array<LearnFactParts & { gradeFen: string }> {
   const read = (m: LearnTurnMove, moverIsStudent: boolean): ThoughtFact[] => moveThoughtFacts({
-    fenBefore: m.fenBefore, san: m.san, moverIsStudent, namesPlayedMove: namesPlayedMoveFor(LEARN_WRITER, moverIsStudent), plainThreatsSeen: plainThreatsSeenFor(LEARN_WRITER, false), tense: LEARN_WRITER.tense, theory: LEARN_WRITER.theory, poolDepth: LEARN_WRITER.poolDepth, story: LEARN_WRITER.story, namesOpening: LEARN_WRITER.namesOpening, moveReads: LEARN_WRITER.moveReads, register: LEARN_WRITER.register, unpricedCredit: LEARN_WRITER.unpricedCredit,
+    studentRating: studentRatingNow(), fenBefore: m.fenBefore, san: m.san, moverIsStudent, namesPlayedMove: namesPlayedMoveFor(LEARN_WRITER, moverIsStudent), plainThreatsSeen: plainThreatsSeenFor(LEARN_WRITER, false), tense: LEARN_WRITER.tense, theory: LEARN_WRITER.theory, poolDepth: LEARN_WRITER.poolDepth, story: LEARN_WRITER.story, namesOpening: LEARN_WRITER.namesOpening, moveReads: LEARN_WRITER.moveReads, register: LEARN_WRITER.register, unpricedCredit: LEARN_WRITER.unpricedCredit,
     prev: m.prev, line: null, history: [...m.history], theirLast: m.theirLast, phrases: null, reads: m.reads, costCp: m.costCp,
     soundPlies: args.soundPlies,
   });

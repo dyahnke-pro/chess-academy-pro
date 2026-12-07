@@ -39,7 +39,7 @@ describe.skipIf(!RUN)('square reads against the transcript gold', () => {
       const ply = f.history.length;
       const prevFen = (() => { if (ply === 0) return null; const c = new Chess(); for (const m of f.history.slice(0, -1)) c.move(m); return c.fen(); })();
       const lines = (ls: Fx['before']): AnalysisLine[] => ls.map((l, i) => ({ ...l, rank: i + 1 }) as AnalysisLine);
-      const out = moveThoughtFacts({ register: 'live', namesPlayedMove: true, poolDepth: true, theory: true, story: true, moveReads: true, namesOpening: true,
+      const out = moveThoughtFacts({ studentRating: 400, register: 'live', namesPlayedMove: true, poolDepth: true, theory: true, story: true, moveReads: true, namesOpening: true,
         unpricedCredit: 'taught-line', soundPlies: null, plainThreatsSeen: false, tense: 'now', phrases: null,
         fenBefore: f.fenBefore, san: f.san, prev: runs[ply], moverIsStudent: new Chess(f.fenBefore).turn() === seat,
         line: f.line.slice(0, BRIEFING_LINE_PLIES), history: f.history,

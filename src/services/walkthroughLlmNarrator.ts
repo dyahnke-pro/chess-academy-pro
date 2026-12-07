@@ -23,6 +23,7 @@
  * The curator's real annotations always win: a move with a non-filler
  * curated entry is kept verbatim and never recomputed.
  */
+import { studentRatingNow } from './playerRatingService';
 import { Chess } from 'chess.js';
 import { isGenericAnnotationText } from './walkthroughNarration';
 import { BRIEFING_LINE_PLIES, newLessonVoice, type LessonVoice } from './reviewMoveBriefing';
@@ -150,7 +151,7 @@ function buildPerMoveContext(startFen: string, sanMoves: string[]): PerMoveConte
  *  nothing nameable: silence is allowed, filler is not. */
 function computeFill(ctx: PerMoveContext, studentSide: 'white' | 'black' | undefined, voice: LessonVoice): string {
   try {
-    return lessonThought({ ...thoughtSettings(writerFor('lesson')),
+    return lessonThought({ studentRating: studentRatingNow(), ...thoughtSettings(writerFor('lesson')),
       fenBefore: ctx.fenBefore,
       san: ctx.san,
       prev: ctx.prev,

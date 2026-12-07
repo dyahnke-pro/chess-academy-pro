@@ -136,7 +136,7 @@ describe('one registry, one composer', () => {
   });
   it('the lesson / Review move thought carries the infiltration', () => {
     const facts = moveThoughtFacts({
-      plainThreatsSeen: false, story: false, theory: false, tense: 'past', fenBefore: RD7, san: 'Rd7', moverIsStudent: true,
+      studentRating: 400, plainThreatsSeen: false, story: false, theory: false, tense: 'past', fenBefore: RD7, san: 'Rd7', moverIsStudent: true,
       prev: NO_PREV_CAPTURE, line: null, history: [], theirLast: null, phrases: null, costCp: 0, reads: null,
     } as never);
     expect(facts.some((f) => f.computer === 'intoTheirCamp' && f.squares.includes('d7'))).toBe(true);

@@ -10,6 +10,7 @@
  * 🔒 A `Record` over the questions it answers: a new one fails to compile
  * until it says which move the question is about and which steps answer it.
  */
+import { studentRatingNow } from '../services/playerRatingService';
 import { Chess } from 'chess.js';
 import { THOUGHT_ORDER, type ThoughtStep } from '../services/thoughtComposer';
 import type { FactGroup } from '../services/coachFact';
@@ -134,7 +135,7 @@ export function answerQuestionThought(q: ThoughtQuestion, ctx: QuestionContext):
     try { for (const s of history.slice(0, -1)) b.move(s); } catch { return null; }
     return { fenBefore: b.fen(), san: history[k - 1] };
   })() : null;
-  const composed = questionThought({ ...thoughtSettings(CHAT_WRITER),
+  const composed = questionThought({ ...thoughtSettings(CHAT_WRITER), studentRating: studentRatingNow(),
     fenBefore, san: mv.san, moverIsStudent, prev: runs[k] ?? NO_PREV_CAPTURE, line: line.length ? line : null, theirLast, history,
     reads: ctx.reads, costCp: null,
     // Asked: the answer says what their move aims at, however plain.

@@ -111,7 +111,7 @@ describe('both seats, through the one registry', () => {
 
 describe('the one composer says it', () => {
   it('a lesson or Review move that starts the checks carries the perpetual', () => {
-    const facts = moveThoughtFacts({ soundPlies: new Set<number>(), unpricedCredit: 'refused', register: 'review', moveReads: writerFor('review').moveReads, namesPlayedMove: true, poolDepth: false,
+    const facts = moveThoughtFacts({ studentRating: 400, soundPlies: new Set<number>(), unpricedCredit: 'refused', register: 'review', moveReads: writerFor('review').moveReads, namesPlayedMove: true, poolDepth: false,
       plainThreatsSeen: false, story: false, theory: false, tense: 'past', fenBefore: FEN, san: 'Qb8+', moverIsStudent: true,
       prev: NO_PREV_CAPTURE, line: null, history: [], theirLast: null, phrases: null, costCp: 0,
       reads: { before: [], after: [], passBefore: [], passAfter: [] } as never,

@@ -28,7 +28,7 @@ export function realThoughtFacts(): ThoughtFact[] {
   const fens: string[] = [];
   for (const s of SANS) { fens.push(c.fen()); c.move(s); }
   return moveThoughtFacts({
-    moveReads: writerFor('lesson').moveReads, plainThreatsSeen: false, phrases: null,
+    studentRating: 400, moveReads: writerFor('lesson').moveReads, plainThreatsSeen: false, phrases: null,
     story: false, namesOpening: false, poolDepth: false, theory: true, tense: 'now', namesPlayedMove: true,
     fenBefore: fens[4], san: 'Nc3', prev: captureContextsAlong(fens[0], SANS)[4], moverIsStudent: true,
     line: ['Qa5', 'd4', 'Nf6'], history: SANS.slice(0, 4),

@@ -31,7 +31,7 @@ describe('Learn names no move unasked — the newly wired computers', () => {
       const c = new Chess(); for (let i=0;i<n;i++) c.move(SANS[i]);
       const prev = new Chess(); for (let i=0;i<n-1;i++) prev.move(SANS[i]);
       const facts = moveThoughtFacts({
-        fenBefore: c.fen(), san: SANS[n], moverIsStudent: n % 2 === 0,
+        studentRating: 400, fenBefore: c.fen(), san: SANS[n], moverIsStudent: n % 2 === 0,
         prev: NO_PREV_CAPTURE, line: null, theirLast: { fenBefore: prev.fen(), san: SANS[n-1] },
         history: SANS.slice(0,n), phrases: null, reads: null, costCp: null, plainThreatsSeen: false,
         ...thoughtSettings(WRITER.learn), tense: WRITER.learn.tense,
@@ -55,7 +55,7 @@ describe('Learn names no move unasked — the newly wired computers', () => {
       const c = new Chess(); for (let i = 0; i < n; i++) c.move(SANS[i]);
       const prev = new Chess(); for (let i = 0; i < n - 1; i++) prev.move(SANS[i]);
       const facts = moveThoughtFacts({
-        fenBefore: c.fen(), san: SANS[n], moverIsStudent: n % 2 === 0,
+        studentRating: 400, fenBefore: c.fen(), san: SANS[n], moverIsStudent: n % 2 === 0,
         prev: NO_PREV_CAPTURE, line: null, theirLast: { fenBefore: prev.fen(), san: SANS[n - 1] },
         history: SANS.slice(0, n), phrases: null, reads: null, costCp: null, plainThreatsSeen: false,
         ...thoughtSettings(WRITER.review), tense: WRITER.review.tense,
@@ -83,7 +83,7 @@ describe('a plan that names a move carries its goal', () => {
       const c = new Chess(); for (let i = 0; i < n; i++) c.move(SANS[i]);
       const prev = new Chess(); for (let i = 0; i < n - 1; i++) prev.move(SANS[i]);
       const facts = moveThoughtFacts({
-        fenBefore: c.fen(), san: SANS[n], moverIsStudent: n % 2 === 0,
+        studentRating: 400, fenBefore: c.fen(), san: SANS[n], moverIsStudent: n % 2 === 0,
         prev: NO_PREV_CAPTURE, line: null, theirLast: { fenBefore: prev.fen(), san: SANS[n - 1] },
         history: SANS.slice(0, n), phrases: null, reads: null, costCp: null, plainThreatsSeen: false,
         ...thoughtSettings(WRITER.review), tense: WRITER.review.tense,
@@ -132,7 +132,7 @@ describe('the piece maneuvers the board offers', () => {
     const seen: Record<string, { said: string[]; held: string[] }> = {};
     for (const surface of ['review', 'learn'] as const) {
       const out = { said: [] as string[], held: [] as string[] };
-      for (const f of moveThoughtFacts({ fenBefore: fen, san: 'Bxg5', moverIsStudent: false,
+      for (const f of moveThoughtFacts({ studentRating: 400, fenBefore: fen, san: 'Bxg5', moverIsStudent: false,
         prev: NO_PREV_CAPTURE, line: null, theirLast: null, history: new Array(27).fill('e4'),
         phrases: null, reads: null, costCp: null, plainThreatsSeen: false,
         ...thoughtSettings(WRITER[surface]), tense: WRITER[surface].tense })) {
