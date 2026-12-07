@@ -1381,16 +1381,33 @@ export function computeMoveFundamentals(
       if (pawnTake) {
         const file = mv.to[0];
         const stacked = pre.board().flat().some((c) => c && c.type === 'p' && c.color === mover && c.square[0] === file);
-        if (stacked) {
+        // …or the pawn leaves a central square for good (his "recapturing
+        // with the bishop on f4 avoids giving Black d5")
+        let hole: string | null = null;
+        if (!stacked) {
+          const pb = new Chess(fenBefore); pb.move({ from: pawnTake.from, to: pawnTake.to });
+          const ahead = Number(pawnTake.from[1]) + (mover === 'w' ? 1 : -1);
+          for (const df of [-1, 1]) {
+            const f = pawnTake.from.charCodeAt(0) + df;
+            if (f < 99 || f > 102) continue;
+            for (let r = ahead; r >= 1 && r <= 8; r += mover === 'w' ? 1 : -1) {
+              const sq = `${String.fromCharCode(f)}${r}`;
+              if (Math.abs(r - Number(pawnTake.from[1])) > 2) break;
+              if (!isOutpost(pre, sq, enemy, false) && isOutpost(pb, sq, enemy, false) && !isOutpost(after, sq, enemy, false)) { hole = sq; break; }
+            }
+            if (hole) break;
+          }
+        }
+        if (stacked || hole) {
           const mn = PIECE_NAME[mv.piece] ?? 'piece';
           out.push({
             id: 'recapture-structure',
             weight: 38,
-            led: `takes with the ${mn}, not the pawn: taking with the pawn on ${pawnTake.from} would double your pawns on the ${file}-file`,
-            selfContained: `takes on ${mv.to} with the ${mn} and keeps your pawns healthy — the pawn capture would double them on the ${file}-file`,
+            led: hole ? `takes with the ${mn}, not the pawn: taking with the pawn on ${pawnTake.from} would give them ${hole} for good` : `takes with the ${mn}, not the pawn: taking with the pawn on ${pawnTake.from} would double your pawns on the ${file}-file`,
+            selfContained: hole ? `takes on ${mv.to} with the ${mn}, keeping ${hole} covered — the pawn capture would leave it to them` : `takes on ${mv.to} with the ${mn} and keeps your pawns healthy — the pawn capture would double them on the ${file}-file`,
             imperative: `take on ${mv.to} with a piece, not the pawn that would double your pawns`,
             pointer: `see what a pawn recapture on ${mv.to} does to your pawns`,
-            squares: [mv.to, pawnTake.from],
+            squares: hole ? [mv.to, pawnTake.from, hole] : [mv.to, pawnTake.from],
           });
         }
       }
