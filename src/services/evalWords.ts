@@ -40,6 +40,15 @@ const FIRST_FREE_MOVE = 6;
 export const INACCURACY_ES = 0.04;
 export const MISTAKE_ES = 0.09;
 export const BLUNDER_ES = 0.18;
+/** The main mistake so far is said only with this many earlier moves of the
+ *  side to compare against. */
+const MAIN_PRIOR_MOVES = 3;
+/** A lost game lost faster: what the best move would have held, in cp. */
+const HASTENS_CP = 200;
+/** A practical move is worth naming only when the engine's preference is
+ *  worth this much (smaller is the same move to a player). */
+const PRACTICAL_FLOOR_CP = 30;
+const signedBandOf = (cp: number): string => `${evalBand(cp)}:${cp > 0 ? '+' : cp < 0 ? '-' : '0'}`.replace(/^level:.*/, 'level');
 /** A win kept: past this the game stays clearly won. */
 const KEPT_WIN_CP = 250;
 
@@ -129,7 +138,13 @@ export type MoveGrade =
   | 'good'       // the best or within a hair, said only for what the move is
   | 'simplest'   // not the best, a capture that keeps a won game won
   | 'better-recapture' // a capture that holds, but the other capture on that square was a touch better
-  | 'inaccuracy' | 'mistake' | 'blunder';
+  | 'inaccuracy' | 'mistake' | 'blunder'
+  // A good practical move: it keeps the same band, but the engine prefers
+  // another by more than a hair (his practical idea AND the engine's
+  // preference, said together — David's rule).
+  | 'practical'
+  // A lost game made lost faster: the best move would have held out longer.
+  | 'hastens';
 
 export type MoveNature = 'retreat' | 'again' | 'develop' | 'grab' | null;
 
@@ -149,6 +164,9 @@ export interface MoveVerdict {
   square: string | null;
   /** The mover's standing after the move, by the band ladder. */
   after: Standing | null;
+  /** The biggest swing among this side's moves in the game so far (a
+   *  RELATIVE claim, read off `priorCostsCp`): the main mistake so far. */
+  main: boolean;
 }
 
 const MINOR_HOME: Record<Side, readonly string[]> = { w: ['b1', 'g1', 'c1', 'f1'], b: ['b8', 'g8', 'c8', 'f8'] };
@@ -185,7 +203,9 @@ function natureOf(fen: string, m: { from: string; to: string; piece: string; col
  * when there is nothing a player would say about the move's worth: a plain
  * good move, a lost game made no more lost, or reads too thin to price it.
  */
-export function moveVerdictOf(fenBefore: string, san: string, before: readonly EvalLine[], after: readonly EvalLine[]): MoveVerdict | null {
+/** The mover's earlier moves in this game cost so much (mover POV cp, each
+ *  ≥ 0) — null where the surface does not know the game's costs (a lesson). */
+export function moveVerdictOf(fenBefore: string, san: string, before: readonly EvalLine[], after: readonly EvalLine[], priorCostsCp: readonly number[] | null = null): MoveVerdict | null {
   const top = before[0];
   if (!top) return null;
   let move: ReturnType<Chess['move']>; let fenAfter: string;
@@ -200,13 +220,19 @@ export function moveVerdictOf(fenBefore: string, san: string, before: readonly E
   const cost = isBest ? 0 : Math.max(0, bestCp - playedCp);
   const bestSan = isBest ? null : sanAt(fenBefore, top.moves[0]);
   const standAfter = standingOf(fenAfter, after.length ? after : own ? [{ ...own, moves: own.moves.slice(1) }] : []);
-  const base = { san: move.san, mover, costCp: Math.round(cost), bestSan, after: standAfter, square: null as string | null, runnerUp: null as MoveVerdict['runnerUp'] };
+  // THE MAIN MISTAKE SO FAR is relative: this move cost more than every
+  // earlier move of the same side (at least three of them to compare with).
+  const main = !!priorCostsCp && priorCostsCp.length >= MAIN_PRIOR_MOVES && cost > Math.max(...priorCostsCp);
+  const base = { san: move.san, mover, costCp: Math.round(cost), bestSan, after: standAfter, square: null as string | null, runnerUp: null as MoveVerdict['runnerUp'], main };
 
   // PRICED IN WINNING CHANCES, NOT CENTIPAWNS: a pawn and a quarter thrown
   // away at +4 still leaves the game won, the same pawn at 0 decides it.
   const drop = expectedScore(bestCp) - expectedScore(playedCp);
-  // A lost game stays lost: no grade is news.
-  if (bestCp <= -DECIDED_CP && playedCp <= -DECIDED_CP) return null;
+  // A lost game stays lost: a grade is news only when the move lost it much
+  // faster (a mate on the board, or two pawns more) than the best would have.
+  if (bestCp <= -DECIDED_CP && playedCp <= -DECIDED_CP) {
+    return cost >= HASTENS_CP && bestSan ? { ...base, grade: 'hastens', nature: null } : null;
+  }
   // A won game kept clearly won: a capture that does it is the simplest way;
   // nothing else short of a real mistake is news.
   if (bestCp >= DECIDED_CP && playedCp >= KEPT_WIN_CP && drop < MISTAKE_ES) {
@@ -215,7 +241,13 @@ export function moveVerdictOf(fenBefore: string, san: string, before: readonly E
   }
   if (drop >= BLUNDER_ES) return { ...base, grade: 'blunder', nature: null };
   if (drop >= MISTAKE_ES) return { ...base, grade: 'mistake', nature: null };
-  if (drop >= INACCURACY_ES) return { ...base, grade: 'inaccuracy', nature: null };
+  // HIS PRACTICAL MOVE, THE ENGINE'S PREFERENCE (David's rule): a move that
+  // keeps the same band but is not one of the equal moves is a good practical
+  // choice — said together with the engine's move. Only a move that changes
+  // the band is an inaccuracy.
+  const sameBand = signedBandOf(bestCp) === signedBandOf(playedCp);
+  if (drop >= INACCURACY_ES && !sameBand) return { ...base, grade: 'inaccuracy', nature: null };
+  if (!isBest && bestSan && sameBand && drop >= SAME_CHOICE_ES && cost >= PRACTICAL_FLOOR_CP) return { ...base, grade: 'practical', nature: null };
 
   // A capture that holds, beside the other capture on the same square that
   // was a touch better (his "in hindsight the other recapture").
@@ -255,11 +287,11 @@ export function pawnsWords(cp: number): string {
  *  `evalWords` computer reads: the move's grade, whether the choice mattered
  *  (`playedCp`: the played move's own value, mover POV), and the standing it
  *  leaves on `fenAfter`. */
-export function evalWords(fenBefore: string, san: string, fenAfter: string, before: readonly EvalLine[], after: readonly EvalLine[], playedCp: number | null): {
+export function evalWords(fenBefore: string, san: string, fenAfter: string, before: readonly EvalLine[], after: readonly EvalLine[], playedCp: number | null, priorCostsCp: readonly number[] | null = null): {
   verdict: MoveVerdict | null; weight: DecisionWeight | null; standing: Standing | null;
 } {
   return {
-    verdict: moveVerdictOf(fenBefore, san, before, after),
+    verdict: moveVerdictOf(fenBefore, san, before, after, priorCostsCp),
     weight: decisionWeightOf(fenBefore, before, san, playedCp),
     standing: standingOf(fenAfter, after),
   };

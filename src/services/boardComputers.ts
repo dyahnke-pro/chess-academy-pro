@@ -1258,7 +1258,7 @@ export interface BoardContexts {
    *  best, a sound grab, the simplest, an inaccuracy, a mistake), the standing
    *  it leaves, and whether the choice mattered at all — off the board's own
    *  MultiPV read (`before`, best first) and the read after the move. */
-  evalWords: { words: MoveWords; student: Color; before: readonly AnalysisLine[]; after: readonly AnalysisLine[] };
+  evalWords: { words: MoveWords; student: Color; before: readonly AnalysisLine[]; after: readonly AnalysisLine[]; /** REQUIRED: the mover's earlier costs in this game (cp), null where unknown — the main mistake so far is relative. */ priorCostsCp: readonly number[] | null };
   movePurpose: { words: MoveWords; reads: IntentReads; line: readonly string[] | null; costCp: number | null; ruleBoard: { fen: string; taught: ReadonlySet<string> } | null };
   onlyMoveRead: { words: MoveWords; fan: readonly AnalysisLine[] };
   principle: { fenBefore: string; san: string; student: Color; taught: ReadonlySet<string>; stemKey: number; namesPlayedMove: boolean };
@@ -6960,14 +6960,14 @@ export const BOARD_COMPUTERS = {
   evalWords: {
     // HIS GRADES AND HIS "THIS ONE DOESN'T MATTER" (Danya gold, evaluation +
     // decision-weight): priced off the engine's reads, worded by the renderer.
-    read: ({ words: w, student, before, after }, fact) => safe(() => {
+    read: ({ words: w, student, before, after, priorCostsCp }, fact) => safe(() => {
       const out: CoachFact[] = [];
       const fenAfter = boardAfter(w.fenBefore, w.san);
       if (!fenAfter || before.length === 0) return out;
       const mover = sideToMove(w.fenBefore);
       const mine = mover === student;
       const subject = w.moverIsStudent === true && !w.namesPlayedMove ? 'Your move' : w.san.replace(/[!?]+$/, '');
-      const { verdict: v, weight, standing: st } = evalWords(w.fenBefore, w.san, fenAfter, before, after, after[0] ? seatCp(after[0], mover) : null);
+      const { verdict: v, weight, standing: st } = evalWords(w.fenBefore, w.san, fenAfter, before, after, after[0] ? seatCp(after[0], mover) : null, priorCostsCp);
       if (v) {
         const piece = (() => { try { return new Chess(w.fenBefore).move(w.san).piece; } catch { return 'p'; } })();
         const text = renderMoveVerdict({ ...v, piece, costWords: pawnsWords(v.costCp), gapWords: v.runnerUp ? pawnsWords(v.runnerUp.gapCp) : null }, subject, mine ? 'your' : 'their', `${w.fenBefore}|${w.san}`);
