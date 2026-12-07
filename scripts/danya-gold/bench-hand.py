@@ -188,6 +188,8 @@ def main():
                 break
             if vids and it['video'] not in vids:
                 continue
+            if os.environ.get('HAND_KINDS') and it['kind'] not in os.environ['HAND_KINDS'].split(','):
+                continue
             row = rows.get(iid)
             if not row or not it['board']:
                 continue

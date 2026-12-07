@@ -1,5 +1,5 @@
 {
- "note": "Hand-judged (no model calls). before = facts on main-line computers incl. past/named/recall/alt roles; after = + evalWords turning point + queenChased queen-exposed (delta run). Exclusion candidates (not chess teaching): Y-a6cV08zDM#160-163,#180,#181; KNwKz9Ssi8c#11,#12,#29,#30,#215; 1671V8LrEwk#85.",
+ "note": "Hand-judged (no model calls). before = main-line computers with past/named/recall/alt roles. after = + evalWords turning point, queenChased queen-exposed, practicalRead (practical difficulty at 1500), developmentLag queen-out, and a second judging pass per kind (HAND_ONLY filters) that found ideas the first k=3 pass had missed. Exclusion candidates (not chess teaching): Y-a6cV08zDM#160-163,#180,#181; KNwKz9Ssi8c#11,#12,#29,#30,#215; 1671V8LrEwk#85.",
  "before": {
   "total": {
    "n": 1499,
@@ -283,37 +283,37 @@
  "after": {
   "total": {
    "n": 1499,
-   "calc": 775,
-   "said": 277,
-   "ask": 797,
-   "decider-drops": 428,
-   "no-computer": 614,
+   "calc": 806,
+   "said": 284,
+   "ask": 828,
+   "decider-drops": 446,
+   "no-computer": 583,
    "wrong-answer": 10,
    "only-on-ask": 22,
    "no-board": 78,
-   "nothing-reads": 65,
+   "nothing-reads": 71,
    "gate-holds": 5
   },
   "byRegister": {
    "live": {
     "n": 956,
-    "calc": 581,
-    "said": 179,
-    "ask": 591,
-    "decider-drops": 402,
-    "no-computer": 337,
+    "calc": 600,
+    "said": 182,
+    "ask": 610,
+    "decider-drops": 418,
+    "no-computer": 318,
     "wrong-answer": 4,
     "only-on-ask": 10,
     "no-board": 24
    },
    "review": {
     "n": 543,
-    "calc": 194,
-    "said": 98,
-    "ask": 206,
-    "no-computer": 277,
-    "nothing-reads": 65,
-    "decider-drops": 26,
+    "calc": 206,
+    "said": 102,
+    "ask": 218,
+    "no-computer": 265,
+    "nothing-reads": 71,
+    "decider-drops": 28,
     "no-board": 54,
     "only-on-ask": 12,
     "wrong-answer": 6,
@@ -323,14 +323,14 @@
   "byKind": {
    "evaluation": {
     "n": 195,
-    "calc": 96,
-    "said": 36,
-    "ask": 98,
-    "decider-drops": 43,
+    "calc": 110,
+    "said": 39,
+    "ask": 112,
+    "decider-drops": 49,
     "wrong-answer": 6,
-    "no-computer": 85,
+    "no-computer": 71,
     "no-board": 6,
-    "nothing-reads": 16,
+    "nothing-reads": 21,
     "only-on-ask": 2,
     "gate-holds": 1
    },
@@ -379,32 +379,32 @@
    },
    "practical": {
     "n": 78,
-    "calc": 14,
-    "said": 7,
-    "ask": 14,
-    "no-computer": 44,
+    "calc": 16,
+    "said": 8,
+    "ask": 16,
+    "no-computer": 42,
     "no-board": 20,
-    "decider-drops": 6,
+    "decider-drops": 7,
     "nothing-reads": 1
    },
    "principle": {
     "n": 70,
-    "calc": 9,
-    "said": 4,
-    "ask": 10,
-    "decider-drops": 4,
+    "calc": 15,
+    "said": 5,
+    "ask": 16,
+    "decider-drops": 8,
     "no-board": 32,
-    "no-computer": 28,
+    "no-computer": 22,
     "only-on-ask": 1,
-    "nothing-reads": 1
+    "nothing-reads": 2
    },
    "decision-weight": {
     "n": 66,
-    "calc": 38,
+    "calc": 42,
     "said": 15,
-    "ask": 38,
-    "decider-drops": 21,
-    "no-computer": 26,
+    "ask": 42,
+    "decider-drops": 25,
+    "no-computer": 22,
     "nothing-reads": 2,
     "wrong-answer": 2
    },
@@ -420,23 +420,23 @@
    },
    "opening-name": {
     "n": 55,
-    "calc": 37,
+    "calc": 39,
     "said": 16,
-    "ask": 37,
-    "decider-drops": 16,
-    "no-computer": 16,
+    "ask": 39,
+    "decider-drops": 18,
+    "no-computer": 14,
     "gate-holds": 1,
     "nothing-reads": 4,
     "wrong-answer": 2
    },
    "threat-answered": {
     "n": 52,
-    "calc": 28,
+    "calc": 29,
     "said": 10,
-    "ask": 31,
-    "decider-drops": 17,
+    "ask": 32,
+    "decider-drops": 18,
     "only-on-ask": 3,
-    "no-computer": 21,
+    "no-computer": 20,
     "nothing-reads": 1
    },
    "habit": {
@@ -507,10 +507,10 @@
    },
    "history": {
     "n": 23,
-    "calc": 9,
-    "said": 5,
-    "ask": 9,
-    "no-computer": 13,
+    "calc": 11,
+    "said": 7,
+    "ask": 11,
+    "no-computer": 11,
     "no-board": 1,
     "gate-holds": 1,
     "decider-drops": 2,
@@ -551,12 +551,12 @@
    }
   },
   "reasons": {
-   "decider-drops": 428,
-   "no-computer": 614,
+   "decider-drops": 446,
+   "no-computer": 583,
    "wrong-answer": 10,
    "only-on-ask": 22,
    "no-board": 78,
-   "nothing-reads": 65,
+   "nothing-reads": 71,
    "gate-holds": 5
   }
  }
