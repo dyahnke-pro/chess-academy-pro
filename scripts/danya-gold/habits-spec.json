@@ -243,7 +243,12 @@
   {
    "v": "Y-a6cV08zDM",
    "k": 151,
-   "miss": "needs club-level move counts for 1.e4: the shipped club tree holds none of this game's boards (it ships only the All-section pages' boards); masters say …e5 24%, …c5 46%, so the master book cannot carry \"most club players\""
+   "tasks": [
+    "Y-a6cV08zDM:1"
+   ],
+   "expect": [
+    "most common move of club players.*more than any other"
+   ]
   },
   {
    "v": "475QvJRimkI",
@@ -363,7 +368,12 @@
   {
    "v": "1671V8LrEwk",
    "k": 85,
-   "exclude": "a book recommendation, not chess teaching"
+   "tasks": [
+    "1671V8LrEwk:31"
+   ],
+   "expect": [
+    "isolani as an end game weakness.*library"
+   ]
   },
   {
    "v": "26ZXZEiudhA",
@@ -748,17 +758,34 @@
   {
    "v": "6si_sctYAS0",
    "k": 146,
-   "miss": "the Greek-gift setup is computed (planIdeas greek-gift-setup), but \"wins many practical games\" needs club results for this line, which no shipped data holds"
+   "tasks": [
+    "clubGreek"
+   ],
+   "expect": [
+    "Greek gift, scores \\d+% for club players"
+   ]
   },
   {
    "v": "lLkqjBOGgek",
    "k": 175,
-   "miss": "our model of real players does not support it: scoring every legal reply (depth 12), humanMove gives Nh4 about 8% at 1400 and at 2000 alike — one of the two most likely moves — so \"beyond most 1400 players\" cannot be said"
+   "modelTrue": "our model of real players disagrees: scoring every legal reply, it gives Nh4 about 8% at 1400 and 9% at 2000, one of the likeliest moves; the app says that (reply-findable) on the move before",
+   "tasks": [
+    "lLkqjBOGgek:21"
+   ],
+   "expect": [
+    "Nh4, and it is a natural move to find"
+   ]
   },
   {
    "v": "lLkqjBOGgek",
    "k": 187,
-   "miss": "a claim about the rating at which players adapt to unfamiliar positions; no data the app holds measures adaptation by rating"
+   "modelTrue": "a claim about the rating at which players learn to adapt; nothing the app measures carries it, and the model of real players (reply-findable on …O-O) puts the engine's idea Nh4 about as likely at 1400 as at 2000, so nothing says strength 1900–2000 is where it comes",
+   "tasks": [
+    "lLkqjBOGgek:21"
+   ],
+   "expect": [
+    "at 1400 and .* at 2000"
+   ]
   },
   {
    "v": "lLkqjBOGgek",
@@ -783,7 +810,12 @@
   {
    "v": "2Mys0GRUgM4",
    "k": 106,
-   "miss": "needs how the move SCORES in practice: the master book here stores game counts only (…e5 213 of 15,229 games after f3), no results, and no club results are shipped"
+   "tasks": [
+    "clubSamisch"
+   ],
+   "expect": [
+    "club players.*play most here.*scores \\d+%.*engine has it"
+   ]
   }
  ]
 }

@@ -31,6 +31,7 @@ import { openSentence, continueSentence } from '../utils/openSentence';
 import { closeSentence } from '../utils/thinkPause';
 import { evalBandWords, type EvalBand } from './evalBand';
 import type { HabitMoment, HabitJob, OpeningClass, Unit } from './habitMoments';
+import { STUDY_SHELF } from './habitMoments';
 import { openingInWords } from './openingAnnouncement';
 import type { MistakeCauseKind } from './mistakeCause';
 import type { MisconceptionTagId } from '../data/misconceptionTags';
@@ -3815,6 +3816,26 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
     }
     case 'out-of-book':
       return `${san} takes the game out of the book: ${m.games === 0 ? `none of the ${m.total} master games here played it` : `the master database follows none of its ${m.games} games past this move`}, so from now on both sides are on their own. After the game, look this position up in an opening explorer.`;
+    case 'study-pointer': {
+      const shelf = STUDY_SHELF[m.theme];
+      const chapter = shelf.heading.split(' — ').pop()!.replace(/^\d+\.\s*/, '');
+      const what = m.theme === 'isolated-pawns' ? `Their pawns on ${andList(m.squares)} are isolated and none of yours are: an edge like that is won slowly, and mostly in the ending.`
+        : m.theme === 'rook-ending' ? 'This is a rook ending, the ending you will meet most often.'
+        : 'This is a pawn ending: every tempo counts, and it can be worked out exactly.';
+      return `${what} To study it, ${shelf.author}'s ${shelf.title} teaches it in "${chapter.charAt(0).toUpperCase()}${chapter.slice(1).toLowerCase()}" — the book is in the app's library.`;
+    }
+    case 'reply-findable': {
+      const pc = (p: number): string => `about ${Math.max(1, Math.round(p * 100))}%`;
+      return m.band === 'natural'
+        ? `Their best answer is ${m.best}, and it is a natural move to find: the model of real players gives it ${pc(m.p1400)} at 1400 and ${pc(m.p2000)} at 2000 — one of the ${m.rank === 1 ? 'most likely moves' : 'likeliest few'} at club level.`
+        : `Their best answer is ${m.best}, and few club players find it: the model of real players gives it ${pc(m.p1400)} at 1400 and ${pc(m.p2000)} at 2000.`;
+    }
+    case 'club-practice': {
+      const who = 'club players (1600–2000)';
+      if (m.band === 'scores-well') return `${m.motif === 'greek-gift' ? `${san}, the Greek gift, ` : `${san} `}scores ${m.score}% for ${who} here, over ${m.games} games: a pattern that wins a lot of games in practice.`;
+      if (m.band === 'dubious-scores') return `${san} is the move ${who} play most here (${m.pct}% of their games), and it scores ${m.score}% for them, ${m.score >= m.others + 2 ? 'better than' : 'about as well as'} the other moves (${m.others}%), though the engine has it ${habitCpWords(m.costCp ?? 0)} behind ${m.best}: the practical result and the engine's verdict are not the same thing.`;
+      return `${san} is the most common move of ${who} here: ${m.pct}% of their games go this way, more than any other move.`;
+    }
     case 'attack-stalled':
       return `Their last plan was on the ${m.wing}, where your king is (${m.went}), and now ${san} turns to the other wing: the attack found nothing, and the engine has the game level. There is no way to know in advance that an attack will fail — that is exactly why attacks fail.`;
   }

@@ -30,6 +30,8 @@ import type { AnalysisLine } from '../types';
 import { mastersMovesSync } from './masterPlayLookup';
 import { evalBand, type EvalBand } from './evalBand';
 import OPENING_CHARACTER from '../data/opening-character.json';
+import { humanMoveProbabilities } from './humanMove';
+import CLUB_PRACTICE from '../data/club-practice.json';
 
 export interface Unit { square: string; piece: PieceSymbol }
 export type HabitMoment =
@@ -72,10 +74,23 @@ export type HabitMoment =
   | { kind: 'cash-in'; seat: 'student'; lead: number; plies: number }
   | { kind: 'castle-side'; seat: 'student'; wing: 'kingside' | 'queenside'; gap: string; healthy: boolean }
   | { kind: 'opening-character'; name: string; classes: OpeningClass[]; mine: boolean | null; against: boolean }
-  | { kind: 'out-of-book'; mine: boolean; total: number; games: number };
+  | { kind: 'out-of-book'; mine: boolean; total: number; games: number }
+  | { kind: 'study-pointer'; theme: StudyTheme; squares: string[] }
+  | { kind: 'reply-findable'; best: string; band: 'natural' | 'hard'; p1400: number; p2000: number; rank: number }
+  | { kind: 'club-practice'; mine: boolean; band: 'most-played' | 'dubious-scores' | 'scores-well'; pct: number; score: number; others: number; games: number; best: string | null; costCp: number | null; motif: 'greek-gift' | null }
 
 export type HabitJob = { job: 'blocks-check' } | { job: 'develops'; piece: PieceSymbol } | { job: 'threatens'; unit: Unit } | { job: 'defends'; unit: Unit } | { job: 'wins'; unit: Unit };
 export type OpeningClass = 'solid' | 'positional' | 'attacking' | 'dynamic';
+/** A board theme a book in the app's library teaches (`STUDY_SHELF`). */
+export type StudyTheme = 'isolated-pawns' | 'rook-ending' | 'pawn-ending';
+/** WHERE TO STUDY IT: each theme's chapter in the app's own library
+ *  (src/data/library, public-domain books), by book id and the page heading as
+ *  it stands there (a test holds every heading to the library). */
+export const STUDY_SHELF: Record<StudyTheme, { book: string; title: string; author: string; heading: string }> = {
+  'isolated-pawns': { book: 'my-system', title: 'My System', author: 'Nimzowitsch', heading: 'Chapter III · Section 3 — The isolani as an end game weakness' },
+  'rook-ending': { book: 'chess-fundamentals', title: 'Chess Fundamentals', author: 'Capablanca', heading: '28. ENDINGS WITH ONE ROOK AND PAWNS' },
+  'pawn-ending': { book: 'chess-fundamentals', title: 'Chess Fundamentals', author: 'Capablanca', heading: '3. PAWN ENDINGS' },
+};
 
 const other = (c: Color): Color => (c === 'w' ? 'b' : 'w');
 const boardOf = (fen: string): Chess | null => { try { return new Chess(fen); } catch { return null; } };
@@ -210,6 +225,9 @@ export interface HabitInput {
   /** The engine's MultiPV before the move and after it (White's view). */
   before: readonly AnalysisLine[];
   after: readonly AnalysisLine[];
+  /** Every legal reply after the move, read (the replier's view), when the
+   *  surface has them (a lesson's `everyAfter`); else null. */
+  every?: ReadonlyArray<{ uci: string; cp: number }> | null;
 }
 
 /** ≥ this lead (pawns) is material won. */
@@ -303,6 +321,9 @@ function bookShare(fen: string, san: string): { pct: number; total: number; top:
   return { pct: Math.round((100 * (hit?.games ?? 0)) / total), total, top: !!hit && hit === top };
 }
 const CENTRE_SQUARES = ['d4', 'd5', 'e4', 'e5'];
+/** Club games (Lichess 1600–2000, blitz to classical) by board: the board's
+ *  results and its most played moves with theirs (`build-club-practice.py`). */
+const CLUB = CLUB_PRACTICE as Record<string, { t: [number, number, number]; m: Array<[string, number, number, number]> }>;
 
 export function habitMoments(i: HabitInput): HabitMoment[] {
   const out: HabitMoment[] = [];
@@ -770,6 +791,66 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
     const next = mastersMovesSync(fenAfter);
     const games = (mastersMovesSync(i.fenBefore) ?? []).find((m) => m.san.replace(/[+#!?]/g, '') === i.san.replace(/[+#!?]/g, ''))?.games ?? 0;
     if (share && share.total >= 20 && fullmoveNo <= 20 && (games === 0 || !next || next.length === 0)) out.push({ kind: 'out-of-book', mine, total: share.total, games });
+  }
+  // WHERE TO STUDY IT (his book tips, 1671#85): on the student's move, a board
+  // whose theme a chapter of the app's library teaches — their isolated pawns
+  // against none of yours with the material level or better, a rook ending, a
+  // pawn ending.
+  if (mine && fullmoveNo >= 12) {
+    const pawnsOf = (s: Color): string[] => after.board().flat().filter((p) => p && p.type === 'p' && p.color === s).map((p) => p!.square);
+    const isolated = (s: Color): string[] => { const ps = pawnsOf(s); return ps.filter((sq) => !ps.some((o) => Math.abs(o.charCodeAt(0) - sq.charCodeAt(0)) === 1)); };
+    const pieces = (s: Color): PieceSymbol[] => after.board().flat().filter((p) => p && p.color === s && p.type !== 'p' && p.type !== 'k').map((p) => p!.type);
+    const mineP = pieces(mover); const theirP = pieces(other(mover));
+    const theirIso = isolated(other(mover));
+    if (mineP.length === 0 && theirP.length === 0 && pawnsOf('w').length + pawnsOf('b').length > 0) out.push({ kind: 'study-pointer', theme: 'pawn-ending', squares: [] });
+    else if (mineP.length === 1 && theirP.length === 1 && mineP[0] === 'r' && theirP[0] === 'r') out.push({ kind: 'study-pointer', theme: 'rook-ending', squares: [] });
+    else if (theirIso.length >= 2 && isolated(mover).length === 0 && sign(mover) * materialBalance(fenAfter) >= 0 && !mv.captured && moverBefore != null && moverBefore >= 50 && moverBefore <= 600 && (playedCost == null || playedCost <= 50)) out.push({ kind: 'study-pointer', theme: 'isolated-pawns', squares: theirIso });
+  }
+  // HOW FINDABLE THEIR BEST REPLY IS, from the model of real players over
+  // every legal reply (his "that's not a move most 1400s find"; where the
+  // model disagrees, the model's number is what is said). The best reply is
+  // the engine's first line after the move; it must be quiet (no capture, no
+  // check) — the question is whether a player SEES the idea.
+  if (mine && i.every && i.every.length >= 10 && i.after[0]?.moves[0]) {
+    const bestUci = i.after[0].moves[0];
+    const bm = (() => { const b2 = boardOf(fenAfter); try { return b2?.move({ from: bestUci.slice(0, 2), to: bestUci.slice(2, 4), promotion: bestUci[4] }) ?? null; } catch { return null; } })();
+    if (bm && !bm.captured && !bm.san.includes('+')) {
+      const scored = i.every.map((r) => ({ uci: r.uci, cp: r.cp }));
+      const at = (r: number): Array<{ uci: string; p: number }> => humanMoveProbabilities(fenAfter, scored, r).sort((a, b) => b.p - a.p);
+      const lo = at(1400); const hi = at(2000);
+      const rank = lo.findIndex((x) => x.uci === bestUci) + 1;
+      const p1400 = lo.find((x) => x.uci === bestUci)?.p ?? 0; const p2000 = hi.find((x) => x.uci === bestUci)?.p ?? 0;
+      if (rank > 0 && rank <= 3 && p1400 >= 0.05) out.push({ kind: 'reply-findable', best: bm.san, band: 'natural', p1400, p2000, rank });
+      else if (rank > 10 && p1400 < 0.02) out.push({ kind: 'reply-findable', best: bm.san, band: 'hard', p1400, p2000, rank });
+    }
+  }
+  // WHAT CLUB PLAYERS DO HERE, AND HOW IT SCORES (his "most club players
+  // still play …e5", "objectively bad but it scores well", "this pattern wins
+  // many practical games"), read off the shipped club data for this board.
+  {
+    const club = CLUB[key4(i.fenBefore)];
+    const clean = (x: string): string => x.replace(/[+#!?]/g, '');
+    const row = club?.m.find((x) => clean(x[0]) === clean(i.san));
+    if (club && row) {
+      const total = club.t[0] + club.t[1] + club.t[2];
+      const games = row[1] + row[2] + row[3];
+      const scoreOf = (w: number, d: number, b: number): number => (mover === 'w' ? w + d / 2 : b + d / 2) / Math.max(1, w + d + b);
+      const score = scoreOf(row[1], row[2], row[3]);
+      // The other moves' games here: a move that is most of the games cannot
+      // lift the board's own average above itself.
+      const avg = scoreOf(club.t[0] - row[1], club.t[1] - row[2], club.t[2] - row[3]);
+      const top = [...club.m].sort((a, b) => (b[1] + b[2] + b[3]) - (a[1] + a[2] + a[3]))[0];
+      const isTop = !!top && clean(top[0]) === clean(i.san);
+      const pct = Math.round((100 * games) / Math.max(1, total));
+      const best = moverLines[0]?.san && playedLine !== i.before[0] ? moverLines[0].san : null;
+      const motif = mv.piece === 'b' && mv.captured === 'p' && after.inCheck() && (mv.to === 'h7' || mv.to === 'h2') ? 'greek-gift' as const : null;
+      const base = { kind: 'club-practice' as const, mine, pct, score: Math.round(score * 100), others: Math.round(avg * 100), games, best, costCp: playedCost, motif };
+      if (games >= 100 && score >= 0.7 && score >= avg + 0.1) out.push({ ...base, band: 'scores-well' });
+      else if (isTop && pct >= 20 && total >= 1000 && playedCost != null && playedCost >= 30 && best && score >= avg - 0.02) out.push({ ...base, band: 'dubious-scores' });
+      // A real choice: at least three moves each in a tenth of the games.
+      const choice = club.m.filter((x) => (x[1] + x[2] + x[3]) / Math.max(1, total) >= 0.1).length >= 3;
+      if (!out.some((x) => x.kind === 'club-practice') && isTop && pct >= 30 && total >= 1000 && fullmoveNo <= 10 && choice) out.push({ ...base, band: 'most-played' });
+    }
   }
   return out;
 }
