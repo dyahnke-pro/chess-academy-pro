@@ -819,7 +819,7 @@ export interface BoardContexts {
    *  answer to a try that hits a piece. `played`: the move made on `fen`, read
    *  only for the threat it lines up that turns out guarded; null on a board
    *  read before anyone moves. */
-  whyNotMove: { fen: string; student: Color; rating: number; reads: readonly WeighRead[] | null; played: string | null };
+  whyNotMove: { fen: string; student: Color; rating: number; reads: readonly WeighRead[] | null; played: string | null; priorMove: { fenBefore: string; san: string } | null };
   /** Two moves of the same worth and the board's difference between them. */
   alsoGood: { fenBefore: string; san: string; student: Color; rating: number; reads: readonly WeighRead[] | null };
   /** Which square for the piece: its other squares and what goes wrong there
@@ -4026,8 +4026,8 @@ export const BOARD_COMPUTERS = {
     // threat: the bishop on h5 guards f7", "if …h6, the bishop drops to h4".
     // Each reason is read with chess.js on the boards of the engine's own line,
     // and the engine's verdict on the try is said beside it.
-    read: ({ fen, student, rating, reads, played }, fact) => safe(() => {
-      const all = whyNotMove({ fen, student, rating, reads, played });
+    read: ({ fen, student, rating, reads, played, priorMove }, fact) => safe(() => {
+      const all = whyNotMove({ fen, student, rating, reads, played, priorMove });
       if (all.length === 0) return null;
       return all.map((w) => {
         const mine = w.mover === student;

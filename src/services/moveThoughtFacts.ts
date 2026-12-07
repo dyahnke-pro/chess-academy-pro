@@ -675,8 +675,8 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
     if (i.moveReads) {
       const afterReads: readonly WeighRead[] | null = i.reads && i.reads.after.length >= 2 ? i.reads.after.map((l) => ({ evaluation: l.evaluation, mate: l.mate, moves: l.moves, earlier: l.earlier?.moves ?? null })) : null;
       for (const f of [
-        ...readBoardAll('whyNotMove', { fen: i.fenBefore, student, rating: DEFAULT_STUDENT_RATING, reads: weighReads, played: i.san }),
-        ...readBoardAll('whyNotMove', { fen: fenAfter, student, rating: DEFAULT_STUDENT_RATING, reads: afterReads, played: null }),
+        ...readBoardAll('whyNotMove', { fen: i.fenBefore, student, rating: DEFAULT_STUDENT_RATING, reads: weighReads, played: i.san, priorMove: i.theirLast }),
+        ...readBoardAll('whyNotMove', { fen: fenAfter, student, rating: DEFAULT_STUDENT_RATING, reads: afterReads, played: null, priorMove: { fenBefore: i.fenBefore, san: i.san } }),
       ]) {
         facts.push({ ...f, namesStudentMove: false, source: 'weighed', idea: 'choice', weight: 52 });
       }

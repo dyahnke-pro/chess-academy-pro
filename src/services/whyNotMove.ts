@@ -16,7 +16,7 @@
 // answer ("If …h6, Bh4: …"). Data only: `teachingSentence.renderWhyNot`
 // writes the sentence.
 import { Chess, type Color, type Move, type Square } from 'chess.js';
-import { eyeRead, CANDIDATE_BAR, refutationOf, candidateMoves, type WeighRead } from './weighedMoves';
+import { eyeRead, CANDIDATE_BAR, refutationOf, candidateMoves, temptingRefuted, temptingOnBoard, type WeighRead } from './weighedMoves';
 import { seatCp } from './winChance';
 import { legalSeeGainFor, asIfToMove } from './positionReadingService';
 import { MATERIAL_VALUE } from './pieceValues';
@@ -561,7 +561,10 @@ function replyLines(reads: readonly WeighRead[], uci: string, mover: Color): Arr
  *  board's own reason it falls short; and `played`, the move made on this
  *  board, when it lines up on a unit that turns out guarded. Ordered as the
  *  reads rank them. Empty when nothing has a reason. */
-export function whyNotMove(args: { fen: string; student: Color; rating: number; reads: readonly WeighRead[] | null; played: string | null }): WhyNot[] {
+export function whyNotMove(args: { fen: string; student: Color; rating: number; reads: readonly WeighRead[] | null; played: string | null;
+  /** The move that led to `fen` — the same input `temptingRefuted` /
+   *  `temptingOnBoard` read, so the try they own is known here (REQUIRED). */
+  priorMove: { fenBefore: string; san: string } | null }): WhyNot[] {
   const b = boardOf(args.fen);
   if (!b || !args.reads || args.reads.length < 2) return [];
   const mover = b.turn();
@@ -593,6 +596,16 @@ export function whyNotMove(args: { fen: string; student: Color; rating: number; 
   // Every capture and every check is weighed: a strong player looks at each
   // (`tryCandidates.reasonTries` weighs them the same way).
   for (const [u, m] of legal) if (m.captured || m.san.includes('+')) picks.add(u);
+  // THE MATERIAL RULE-OUT HAS ONE OWNER: the try `temptingRefuted` (after the
+  // move played) or `temptingOnBoard` (the board before anyone moves) says is
+  // theirs — the same claim, the same refutation line. Its "loses" reason is
+  // not said again here; a board reason of its own still is.
+  const owned = ((): string | null => {
+    try {
+      if (playedMove) return temptingRefuted({ fenBefore: args.fen, san: playedMove.san, student: args.student, rating: args.rating, reads: args.reads!, priorMove: args.priorMove })?.key ?? null;
+      return temptingOnBoard({ fen: args.fen, student: args.student, rating: args.rating, reads: args.reads!, priorMove: args.priorMove })[0]?.key ?? null;
+    } catch { return null; }
+  })();
   const out: WhyNot[] = [];
   for (const uci of picks) {
     if (uci === playedUci) continue;
@@ -610,7 +623,7 @@ export function whyNotMove(args: { fen: string; student: Color; rating: number; 
     // line's material first (the one cost walker), then the board's.
     const reasons: WhyNotReason[] = isBest
       ? [opensKingFileReason(args.fen, m), shutsInReason(args.fen, m), outpostReason(args.fen, m, line, against?.moves ?? null)].filter((x): x is WhyNotReason => !!x)
-      : [lossReason(args.fen, uci, args.student, uniq) ?? checkHitReason(args.fen, m, line) ?? kingStepsReason(args.fen, m, line) ?? blockGuardReason(args.fen, m, line) ?? metReason(args.fen, m, line)
+      : [(owned === temptingKey(uci) ? null : lossReason(args.fen, uci, args.student, uniq)) ?? checkHitReason(args.fen, m, line) ?? kingStepsReason(args.fen, m, line) ?? blockGuardReason(args.fen, m, line) ?? metReason(args.fen, m, line)
         ?? checkKingReason(args.fen, m, line) ?? kickReason(args.fen, m, line) ?? replyLines(args.reads ?? [], uci, mover).slice(1).map((l) => kickReason(args.fen, m, l)).find((x) => !!x)
         ?? replyLines(args.reads ?? [], uci, mover).map((l) => doubleReason(args.fen, m, l)).find((x) => !!x) ?? leverReason(args.fen, m, line) ?? shutsInReason(args.fen, m) ?? opensKingFileReason(args.fen, m)
         ?? outpostReason(args.fen, m, line, best.moves) ?? guardedReason(args.fen, m) ?? exposedReason(args.fen, m)].filter((x): x is WhyNotReason => !!x);
