@@ -31,6 +31,7 @@ import { evalBandWords, type EvalBand } from './evalBand';
 import type { MistakeCauseKind } from './mistakeCause';
 import type { MisconceptionTagId } from '../data/misconceptionTags';
 import type { PlanIdea } from './planIdeas';
+import type { LineTactic, Strike, StrikeUnit, HitPin, DropRead } from './lineTactics';
 
 /** The board a fact is about, relative to the board on screen. */
 export type FactRelation = 'now' | 'past' | 'line' | 'try';
@@ -2970,4 +2971,93 @@ export function renderPlanIdea(p: PlanIdea, student: 'w' | 'b', key: string): st
     case 'target-shift':
       return `${openSentence(their)} ${p.move} changes the plan: ${their} pawn on ${p.pawn} has no pawn left that can guard it, so it is a new target${p.was.length ? `, next to ${andList(p.was)}` : ''}.${p.shieldsKing ? ` It is also the pawn in front of ${their} king on ${p.shieldsKing}.` : ''}`;
   }
+}
+
+// ── THE TACTIC IN A LINE (`lineTactics`, transcript gold 2026-12-06) ──────
+
+const STRIKE_PIECE: Record<string, string> = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
+const unitWords = (u: StrikeUnit, student: 'w' | 'b'): string => `${u.color === student ? 'your' : 'their'} ${STRIKE_PIECE[u.piece]} on ${u.square}`;
+
+/** SAN moves played from `fen`, a Black move marked "…". */
+function markedSans(fen: string, sans: readonly string[]): string[] {
+  const black0 = fen.split(' ')[1] === 'b';
+  return sans.map((s, k) => ((k % 2 === 0) === black0 ? `…${s}` : s));
+}
+
+/** What the motif move does, after its SAN. */
+function strikeRest(s: Strike, student: 'w' | 'b'): string {
+  const t = s.targets.map((u) => unitWords(u, student));
+  switch (s.motif) {
+    case 'fork': {
+      const taken = s.wins && !s.targets.some((u) => u.square === s.wins?.square && u.piece === 'k') ? `, and the ${STRIKE_PIECE[s.wins.piece]} on ${s.wins.square} falls` : '';
+      return `forks ${andList(t)}${taken}`;
+    }
+    case 'pin': {
+      const pinned = t[0];
+      const behind = s.behind ? unitWords(s.behind, student) : 'the piece behind it';
+      if (s.uncovered) return `uncovers a pin: ${unitWords(s.striker, student)} now pins ${pinned} to ${behind}`;
+      if (s.check && s.behind && s.behind.piece !== 'k') return `gives check, but the pin is the point: it pins ${pinned} to ${behind}`;
+      return `pins ${pinned} to ${behind}`;
+    }
+    case 'pinned-hit': {
+      const behind = s.behind ? s.behind : null;
+      return `hits ${t[0]}, pinned to ${behind ? unitWords(behind, student) : 'what stands behind it'}: it cannot move without losing the ${behind ? STRIKE_PIECE[behind.piece] : 'piece behind it'}`;
+    }
+    case 'discovered':
+      return `uncovers ${s.uncovered ? unitWords(s.uncovered, student) : 'a piece'} onto ${t[0]}`;
+    case 'greek-gift':
+      return 'is the Greek gift: the bishop takes on h7 with check and the knight follows with check';
+    case 'loose':
+      return `takes ${t[0]}, which had no guard`;
+    case 'mate':
+      return 'mates';
+  }
+}
+
+/** One read of `lineTactics`, in a player's words: the move played, the shot
+ *  the board holds, the move that walks into it, the shot that was there, a
+ *  try it punishes ("if …"). */
+export function renderLineTactic(r: LineTactic, student: 'w' | 'b'): string {
+  const s = r.strike;
+  const sans = markedSans(r.fen, s.sans);
+  const move = sans[s.at];
+  const pre = sans.slice(0, s.at);
+  if (s.motif === 'mate') {
+    const line = sans.slice(s.at).join(' ');
+    const n = s.mateIn ?? 1;
+    const blocks = s.blocks.length > 0 ? ` ${andList(markedSans(r.fen, s.sans).filter((x) => s.blocks.includes(x.replace(/^…/, ''))))} only blocks for one move.` : '';
+    const lead = r.role === 'try' ? `If ${pre.join(' ')}, ` : r.role === 'walks-into' ? '' : pre.length > 0 ? `After ${pre.join(' ')}, ` : '';
+    const body = r.role === 'played' ? `${move} mates in ${n}: ${line}.` : `${lead}${line} is mate in ${n}.`;
+    return closeSentence(`${body}${blocks}`);
+  }
+  if (s.motif === 'greek-gift') {
+    const line = sans.slice(s.at).join(' ');
+    if (r.role === 'walks-into') return closeSentence(`${r.played ?? 'That move'} walks into the Greek gift: ${line}`);
+    const lead = r.role === 'try' ? `If ${pre.join(' ')}, ` : pre.length > 0 ? `After ${pre.join(' ')}, ` : '';
+    return closeSentence(`${lead}${line} is the Greek gift: the bishop takes on h7 with check and the knight follows with check`);
+  }
+  const rest = strikeRest(s, student);
+  switch (r.role) {
+    case 'played': return closeSentence(`${move} ${rest}`);
+    case 'missed': return closeSentence(`${move} was there: it ${rest}`);
+    case 'walks-into': return closeSentence(`${r.played ?? 'That move'} walks into ${move}, which ${rest}`);
+    case 'line': return closeSentence(pre.length > 0 ? `After ${pre.join(' ')}, ${move} ${rest}` : `${move} ${rest}`);
+    case 'try': {
+      const [first, ...mid] = pre;
+      return closeSentence(`If ${first}, ${mid.length > 0 ? `${mid.join(' ')} and ` : ''}${move} ${rest}`);
+    }
+  }
+}
+
+/** A pin standing on the board that a cheaper unit already hits. */
+export function renderHitPin(p: HitPin, student: 'w' | 'b'): string {
+  const pinned = unitWords(p.pinned, student);
+  return closeSentence(`${openSentence(pinned)} is pinned to ${unitWords(p.behind, student)} by the ${STRIKE_PIECE[p.pinner.piece]} on ${p.pinner.square}: it cannot move without losing the ${STRIKE_PIECE[p.behind.piece]}, and the ${STRIKE_PIECE[p.hitBy.piece]} on ${p.hitBy.square} hits it`);
+}
+
+/** The pawn defence of a hit unit whose take-back opens a line onto a loose piece. */
+export function renderTakeBackDrop(d: DropRead, student: 'w' | 'b'): string {
+  const other = d.mover === 'w' ? '…' : '';
+  const own = d.mover === 'w' ? '' : '…';
+  return closeSentence(`If ${other}${d.defence}, ${own}${d.capture}, and taking back with ${other}${d.takeBack} leaves ${unitWords(d.lost, student)} to ${own}${d.drop}`);
 }

@@ -310,6 +310,7 @@ export const THINK_STEP: Record<ComputerName, ThinkAnswer> = {
   pieceTempo: 'candidates',
   secondFront: 'assess',
   planIdeas: 'assess',
+  lineTactics: 'calculate',
   lateralRookDefence: 'assess',
   squareForPiece: 'candidates',
   tradeRelievesCramp: 'candidates',

@@ -1,0 +1,30 @@
+{
+  "seats": { "1671V8LrEwk": "w", "26ZXZEiudhA": "w", "2Mys0GRUgM4": "w", "475QvJRimkI": "w", "6si_sctYAS0": "w" },
+  "ideas": [
+    { "v": "1671V8LrEwk", "k": 26, "prior": ["r1bq1rk1/pppp1ppp/8/8/1bBn4/2N5/PP1N1PPP/R2Q1RK1 w - - 0 11", "a3"], "expect": "Nde4.*uncovers.*queen on d1.*knight on d4" },
+    { "v": "1671V8LrEwk", "k": 71, "board": "r1bqk2r/pppp1Bpp/8/8/1n1Pn3/5N2/PP3PPP/RN1QK2R b KQkq - 0 9", "expect": "Qb3\\+ forks .*king on f7.*knight on b4" },
+    { "v": "1671V8LrEwk", "k": 72, "exclude": "the board shown has no queens left: the trade-queens-or-discovered-check claim is about a board the gold does not give (several moves after Nxe4)" },
+    { "v": "26ZXZEiudhA", "k": 54, "queenNet": ["r2rb1k1/2p1n1pp/pp2p3/3n1p2/P2PRqN1/1P1B1N1P/2P2PP1/R2Q2K1 w - - 0 23", "Rxe6"], "expect": "g3" },
+    { "v": "26ZXZEiudhA", "k": 60, "exclude": "the engine's line saves both knights (…N1c3 guards d5 after Ne3), so 'he cannot save both' is not proved on any read; a false claim if said" },
+    { "v": "26ZXZEiudhA", "k": 62, "board": "r2rb1k1/2p1n1pp/pp2R3/5p2/P2P1qN1/1PnB1NPP/2P2P2/R2Q2K1 b - - 0 24", "expect": "If …Ned5, Bc4 .*bishop on c4 now pins their knight on d5 to their king on g8" },
+    { "v": "26ZXZEiudhA", "k": 65, "board": "r2rb1k1/2p1n1pp/pp2R3/5p2/P2P1qN1/1PnB1NPP/2P2P2/R2Q2K1 b - - 0 24", "expect": "bishop on c4 now pins their knight on d5 to their king on g8" },
+    { "v": "26ZXZEiudhA", "k": 66, "exclude": "names a capture on d5 after …Rd7 with no piece on d5 on the shown board or in the engine's …Rd7 line (gxf4 Nxd1 Nge5); the line it describes is not recoverable" },
+    { "v": "26ZXZEiudhA", "k": 67, "board": "r2rb1k1/2p1n1pp/pp2R3/5p2/P2P1qN1/1PnB1NPP/2P2P2/R2Q2K1 b - - 0 24", "expect": "Bxd5\\+ forks .*king on g8.*rook on a8" },
+    { "v": "475QvJRimkI", "k": 32, "board": "r2qkb1r/pp1n1ppp/2p2n2/4p3/2BPP3/2P2P2/PP5P/RNB1QRK1 b kq - 0 10", "tries": ["Bd6"], "expect": "If …Bd6.*e5 forks .*bishop on d6.*knight on f6" },
+    { "v": "475QvJRimkI", "k": 37, "exclude": "the board is three hypothetical plies past the shown one (…Qb6 Qf2 …Nxe4, none played: the game went …Qc7); no read on the shown board plays them" },
+    { "v": "6si_sctYAS0", "k": 30, "prior": ["r1b1kbnr/p4ppp/1qn1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R w KQkq - 1 8", "a4"], "expect": "…a6.*axb5.*…axb5.*rook on a8.*Rxa8" },
+    { "v": "6si_sctYAS0", "k": 33, "prior": ["r1b1kbnr/p4ppp/1qn1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R w KQkq - 1 8", "a4"], "expect": "…a6.*axb5.*…axb5.*rook on a8.*Rxa8" },
+    { "v": "6si_sctYAS0", "k": 67, "prior": ["r4b1r/p4kpp/1qn1pn2/8/2pP4/5N2/2P2PPP/RNBQR1K1 w - - 2 15", "Ng5+"], "expect": "Ng5\\+ forks .*king on f7.*pawn on e6" },
+    { "v": "6si_sctYAS0", "k": 70, "prior": ["r4b1r/p4kpp/1qn1pn2/6N1/2pP4/8/2P2PPP/RNBQR1K1 b - - 3 15", "Ke7"], "expect": "Ke7 walks into .*Rxe6\\+.*pins .*knight on c6 to .*queen on b6" },
+    { "v": "6si_sctYAS0", "k": 72, "prior": ["r4b1r/p3k1pp/1qn1pn2/6N1/2pP4/8/2P2PPP/RNBQR1K1 w - - 4 16", "Rxe6+"], "expect": "Rxe6\\+.*check.*pin.*knight on c6 to .*queen on b6" },
+    { "v": "6si_sctYAS0", "k": 73, "prior": ["r4b1r/p3k1pp/1qn1Rn2/6N1/2pP4/8/2P2PPP/RNBQ2K1 b - - 0 16", "Kd7"], "expect": "d5 hits .*knight on c6.*pinned to .*queen on b6" },
+    { "v": "6si_sctYAS0", "k": 75, "board": "2r2b1r/p2k2pp/1qn1Rn2/3P2N1/2p5/8/2P2PPP/RNBQ2K1 w - - 1 18", "expect": "knight on c6 is pinned to .*queen on b6.*cannot move without losing" },
+    { "v": "6si_sctYAS0", "k": 76, "board": "2r2b1r/p2k2pp/1qn1Rn2/3P2N1/2p5/8/2P2PPP/RNBQ2K1 w - - 1 18", "expect": "mate in 3" },
+    { "v": "6si_sctYAS0", "k": 78, "prior": ["2r2b1r/p2k2pp/1qn1Rn2/3P2N1/2p5/8/2P2PPP/RNBQ2K1 w - - 1 18", "dxc6+"], "expect": "Kc7.*Bf4\\+.*…Bd6 only blocks" },
+    { "v": "6si_sctYAS0", "k": 79, "exclude": "which piece is 'key' to a mate needs a role read of the mating net; removing the g5 knight leaves Qxd6# mate (the e6 rook guards d6 alone), so the board does not prove the claim as stated" },
+    { "v": "6si_sctYAS0", "k": 80, "prior": ["2r2b1r/p1k3pp/1qP1Rn2/6N1/2p5/8/2P2PPP/RNBQ2K1 w - - 1 19", "Bf4+"], "expect": "Bf4\\+.*mate" },
+    { "v": "6si_sctYAS0", "k": 97, "prior": ["r1bqk2r/pp2nppp/1bn1p3/3pP3/3p4/1N1B1N2/PPP2PPP/R1BQR1K1 b kq - 9 9", "O-O"], "expect": "O-O walks into the Greek gift: Bxh7\\+ …Kxh7 Ng5\\+ …Kg6 Qg4" },
+    { "v": "6si_sctYAS0", "k": 116, "exclude": "a counterfactual about a tactic that no longer works after …Bd7 (the queen guards a8): it needs a move order (…Bd7 a4 …a6 axb5) that no board in the game or the reads reaches" },
+    { "v": "6si_sctYAS0", "k": 118, "exclude": "the shown board has no knight on f5 and no pawn on h4/h5; the claim needs three hypothetical moves (h4, …Nf5, g4) not on any read" }
+  ]
+}

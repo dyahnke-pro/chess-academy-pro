@@ -365,6 +365,7 @@ export const PICTURE_ROLE: Record<ComputerName, PictureRole> = {
   seventhRankMate: 'asset',
   secondFront: 'plan',
   planIdeas: 'plan',
+  lineTactics: 'try',
   lateralRookDefence: 'resource',
   squareForPiece: 'plan',
   tradeRelievesCramp: 'plan',

@@ -567,6 +567,7 @@ export const BUNDLE_ADAPTERS: { [K in ComputerId]: Adapter<K> } = {
   tensionKept: (b) => (b.lines.length > 0 ? { fen: b.fen, lines: b.lines, student: b.student } : null),
   secondFront: (b) => ({ fen: b.fen, lines: b.lines, student: b.student }),
   planIdeas: (b) => ({ fen: b.fen, prior: b.priorMove, lines: b.lines, student: b.student }),
+  lineTactics: (b) => (b.lines.length > 0 ? { fen: b.fen, prior: b.priorMove, priorLines: b.priorLines, lines: b.lines, tries: null, student: b.student } : null),
   lateralRookDefence: (b) => ({ fen: b.fen, lines: b.lines, student: b.student }),
   squareForPiece: (b) => ({ fen: b.fen, lines: b.lines, student: b.student }),
   tradeRelievesCramp: (b) => ({ fen: b.fen, lines: b.lines, student: b.student }),

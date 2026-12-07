@@ -120,7 +120,7 @@ import { urgentStrike } from './urgentStrike';
 import { discoveredAttacks } from './discoveredAttack';
 import { answeringMove } from './answeringMove';
 import { ownThreat } from './ownThreat';
-import { discoveredAttackWords, answeringMoveWords, ownThreatWords, renderManeuver, renderStop, renderIqpRule, renderLostSquare, renderBreakNotReady, renderQueenGrab, renderTradeRunHabit, renderLineCompare, renderMoveOrder, renderPlanIdea } from './teachingSentence';
+import { discoveredAttackWords, answeringMoveWords, ownThreatWords, renderManeuver, renderStop, renderIqpRule, renderLostSquare, renderBreakNotReady, renderQueenGrab, renderTradeRunHabit, renderLineCompare, renderMoveOrder, renderPlanIdea, renderLineTactic, renderHitPin, renderTakeBackDrop } from './teachingSentence';
 import { misplacedQueen } from './misplacedQueen';
 import { theirWorstPiece } from './theirWorstPiece';
 import { kingInOpen } from './kingInOpen';
@@ -167,6 +167,7 @@ import { trickSidestepped } from './forkTrick';
 import { habitsOf, opponentHabits } from './thinkAloud';
 import { knownAttack } from './attackLibrary';
 import { planIdeas, planIdeaSquares } from './planIdeas';
+import { lineTactics, standingHitPins, takeBackDrops } from './lineTactics';
 import { readTiming, timingClause } from './moveTiming';
 import { detectBluff, bluffClause } from './bluffDetector';
 import { contrastMoves, contrastClause } from './moveContrast';
@@ -1462,6 +1463,13 @@ export interface BoardContexts {
    *  the majority, the rooks to the centre, development next, the swing to
    *  the king, and what the move that reached `fen` changed. Both seats. */
   planIdeas: { fen: string; prior: { fenBefore: string; san: string } | null; lines: readonly EngineLine[]; student: Color };
+  /** THE TACTIC IN A LINE (`lineTactics`): the shot the move played lands,
+   *  the one the board's best line holds (or the move walked into), the one
+   *  the mover's best move had, the tries of the side to move it punishes
+   *  ("if …"), a standing pin a cheaper unit hits, and the pawn defence whose
+   *  take-back drops a piece. `priorLines`: the engine's fan before the move
+   *  (White's seat); `tries`: tapped tries on `fen`, where the surface has them. */
+  lineTactics: { fen: string; prior: { fenBefore: string; san: string } | null; priorLines: readonly EngineLine[] | null; lines: readonly EngineLine[]; tries: readonly EngineLine[] | null; student: Color };
   /** The raiding rook that slides along its rank to guard. */
   lateralRookDefence: { fen: string; lines: readonly EngineLine[]; student: Color };
   /** A pawn push that gives up a square for good and buries a minor. */
@@ -8467,6 +8475,48 @@ export const BOARD_COMPUTERS = {
       learn: LEARN_VIA_THOUGHT,
       tactics: { not: 'a plan is read over several moves; a puzzle asks for one forcing line' },
       weaknesses: { not: 'a plan the board offers, not a question the student answered or missed' },
+    },
+  },
+  // The tactic a strong player names and its targets (transcript gold,
+  // tactic-found / tactic-missed, 2026-12-06): the fork, the pin, the
+  // discovery, the pinned piece hit, the Greek gift, the mate, the loose
+  // piece, each on the line that proves it; a try's shot said with "if".
+  lineTactics: {
+    read: (ctx, fact) => safe(() => {
+      const out: CoachFact[] = [];
+      for (const r of lineTactics(ctx)) {
+        const s = r.strike;
+        const squares = [...new Set([s.striker.square, ...s.targets.map((u) => u.square), ...(s.behind ? [s.behind.square] : [])])];
+        const key = `line-tactic:${r.role}:${s.motif}:${(r.tryFirst ?? '')}${s.path[s.at] ?? ''}:${s.targets.map((u) => u.square).join('-')}`;
+        const text = renderLineTactic(r, ctx.student);
+        out.push(fact({ key, claims: [key], text, proof: squaresProof(text, squares) ?? NO_PROOF.description, squares, stakes: null,
+          seat: s.seat === ctx.student ? 'student' : 'opponent', namesStudentMove: s.seat === ctx.student && r.role !== 'played', thread: LOCAL_THREAD, fen: ctx.fen }));
+      }
+      for (const p of standingHitPins(ctx.fen)) {
+        const key = `hit-pin:${p.pinned.square}-${p.behind.square}`;
+        const squares = [p.pinner.square, p.pinned.square, p.behind.square, p.hitBy.square];
+        const text = renderHitPin(p, ctx.student);
+        out.push(fact({ key, claims: [key], text, proof: squaresProof(text, squares) ?? NO_PROOF.description, squares, stakes: null,
+          seat: p.pinner.color === ctx.student ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: ctx.fen }));
+      }
+      if (ctx.prior) {
+        for (const d of takeBackDrops(ctx.prior.fenBefore, ctx.prior.san)) {
+          const key = `take-back-drop:${d.defence}:${d.lost.square}`;
+          const text = renderTakeBackDrop(d, ctx.student);
+          out.push(fact({ key, claims: [key], text, proof: squaresProof(text, [d.lost.square]) ?? NO_PROOF.description, squares: [d.lost.square], stakes: null,
+            seat: d.mover === ctx.student ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: ctx.fen }));
+        }
+      }
+      return out.length > 0 ? out : null;
+    }),
+    computer: 'lineTactics',
+    kind: 'tactic',
+    phase: ANY,
+    surfaces: {
+      lesson: { wired: 'services/moveThoughtFacts.ts' }, review: { wired: 'services/moveThoughtFacts.ts' }, play: PLAY_READ, chat: CHAT_VIA_THOUGHT, think: THINK,
+      learn: LEARN_VIA_THOUGHT,
+      tactics: { not: 'a puzzle names its own motif through the one classifier (detectTacticType); this reads a game\'s lines' },
+      weaknesses: { not: 'the shot a line holds, for words: the student\'s miss is filed from the best move by the one classifier (namedShotTags)' },
     },
   },
   // "The rooks fulfil a defensive duty on the g-file": the raiding rook guards sideways. Both seats.

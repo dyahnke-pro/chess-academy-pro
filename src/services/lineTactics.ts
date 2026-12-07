@@ -1,0 +1,489 @@
+/**
+ * THE TACTIC IN A LINE (transcript gold, kinds tactic-found / tactic-missed,
+ * 2026-12-06). A strong player names the shot and its targets — "Ng5+ hits the
+ * king and e6", "Rxe6+ is for the pin on c6, not the check", "Kxf7 Qb3+ and
+ * the knight on b4 falls", "…Ned5 Bc4 pins it", "Nde4 uncovers the queen on
+ * d4", "castling walks into Bxh7+ Ng5+ Qg4" — and the line that proves it.
+ *
+ * Pure: chess.js over the moves the engine already read (no engine call). A
+ * line is walked move by move and each move is asked what it LANDS:
+ *  - a fork: the moved piece hits two units, each the king, worth more than
+ *    it, or unguarded, and the line collects one of them;
+ *  - a pin: a moved bishop, rook or queen with a piece of theirs in front of
+ *    their king or of a bigger piece of theirs;
+ *  - a discovered attack: the move uncovers a bishop, rook or queen of the
+ *    mover onto their king or onto a piece unguarded or worth more;
+ *  - a pinned piece hit: the move attacks a pinned piece with a cheaper unit;
+ *  - the sacrifice on h7 / h2 with a knight check behind it (the Greek gift);
+ *  - mate, when the line ends in it (with the checks blocked on the way);
+ *  - a loose piece taken, later in a line, that had no guard.
+ * And two reads with no engine line: a pin standing on the board whose piece a
+ * cheaper unit already hits, and the pawn defence of a hit unit whose
+ * take-back opens a line onto a loose piece of theirs (…a6, axb5: taking back
+ * with …axb5 leaves the rook on a8 to Rxa8).
+ */
+import { Chess, type Color, type Move, type PieceSymbol, type Square } from 'chess.js';
+import type { EngineLine } from './engineLineRead';
+
+export const STRIKE_VALUE: Readonly<Record<PieceSymbol, number>> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 100 };
+
+export interface StrikeUnit { piece: PieceSymbol; square: Square; color: Color }
+
+export type StrikeMotif = 'mate' | 'fork' | 'pin' | 'discovered' | 'pinned-hit' | 'greek-gift' | 'loose';
+
+export interface Strike {
+  motif: StrikeMotif;
+  /** Who strikes. */
+  seat: Color;
+  /** Index (in the line) of the move that lands the motif. */
+  at: number;
+  /** The line's moves in SAN from its first move through the payoff. */
+  sans: readonly string[];
+  /** The same moves in UCI. */
+  path: readonly string[];
+  /** The striking unit, on its square after the motif move. */
+  striker: StrikeUnit;
+  /** What it hits: the fork's targets, the pinned piece, the uncovered
+   *  target, the pinned piece hit. */
+  targets: readonly StrikeUnit[];
+  /** The piece behind a pinned piece (a pin, a pinned piece hit). */
+  behind: StrikeUnit | null;
+  /** For a discovered attack: the unit uncovered. */
+  uncovered: StrikeUnit | null;
+  /** The best piece the line collects for the striker, when it nets material. */
+  wins: StrikeUnit | null;
+  /** The motif move gives check. */
+  check: boolean;
+  /** Mate in this many of the mating side's moves. */
+  mateIn: number | null;
+  /** In a mate line: the defender's moves that only block a check. */
+  blocks: readonly string[];
+}
+
+const MAX_PLIES = 10;
+const GAIN_WINDOW = 6;
+
+interface Walked { boards: Chess[]; moves: Move[] }
+
+function walk(fen: string, uci: readonly string[]): Walked | null {
+  let b: Chess;
+  try { b = new Chess(fen); } catch { return null; }
+  const boards: Chess[] = [new Chess(b.fen())];
+  const moves: Move[] = [];
+  for (const u of uci.slice(0, MAX_PLIES)) {
+    try { moves.push(b.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] })); } catch { break; }
+    boards.push(new Chess(b.fen()));
+  }
+  return moves.length > 0 ? { boards, moves } : null;
+}
+
+const other = (c: Color): Color => (c === 'w' ? 'b' : 'w');
+
+/** Material of `c` minus the other side's, without kings. */
+function balance(b: Chess, c: Color): number {
+  let s = 0;
+  for (const row of b.board()) for (const p of row) if (p && p.type !== 'k') s += (p.color === c ? 1 : -1) * STRIKE_VALUE[p.type];
+  return s;
+}
+
+const unitAt = (b: Chess, sq: Square): StrikeUnit | null => {
+  const p = b.get(sq);
+  return p ? { piece: p.type, square: sq, color: p.color } : null;
+};
+
+const guarded = (b: Chess, sq: Square, c: Color): boolean => b.attackers(sq, c).length > 0;
+/** Guarded by a unit other than a king that is in check. */
+const guardedBesides = (b: Chess, sq: Square, c: Color, kingInCheck: boolean): boolean =>
+  b.attackers(sq, c).some((a) => !(kingInCheck && b.get(a)?.type === 'k'));
+
+const FILES = 'abcdefgh';
+function step(sq: Square, df: number, dr: number): Square | null {
+  const f = FILES.indexOf(sq[0]) + df;
+  const r = Number(sq[1]) + dr;
+  return f >= 0 && f < 8 && r >= 1 && r <= 8 ? (`${FILES[f]}${r}` as Square) : null;
+}
+
+const RAYS: Record<'b' | 'r', ReadonlyArray<[number, number]>> = {
+  b: [[1, 1], [1, -1], [-1, 1], [-1, -1]],
+  r: [[1, 0], [-1, 0], [0, 1], [0, -1]],
+};
+function raysOf(piece: PieceSymbol): ReadonlyArray<[number, number]> {
+  if (piece === 'b') return RAYS.b;
+  if (piece === 'r') return RAYS.r;
+  if (piece === 'q') return [...RAYS.b, ...RAYS.r];
+  return [];
+}
+
+export interface PinRead { pinner: StrikeUnit; pinned: StrikeUnit; behind: StrikeUnit }
+
+/** The pins a slider on `from` holds: the first unit of the other side on a
+ *  ray, a piece (not a pawn), with their king or a bigger piece of theirs
+ *  (queen or rook) next on the same ray. */
+export function pinsBy(b: Chess, from: Square): PinRead[] {
+  const pinner = unitAt(b, from);
+  if (!pinner) return [];
+  const out: PinRead[] = [];
+  for (const [df, dr] of raysOf(pinner.piece)) {
+    let sq: Square | null = step(from, df, dr);
+    let first: StrikeUnit | null = null;
+    while (sq) {
+      const u = unitAt(b, sq);
+      if (u) {
+        if (!first) {
+          if (u.color === pinner.color || u.piece === 'p' || u.piece === 'k') break;
+          first = u;
+        } else {
+          if (u.color !== pinner.color && (u.piece === 'k' || ((u.piece === 'q' || u.piece === 'r') && STRIKE_VALUE[u.piece] > STRIKE_VALUE[first.piece]))) {
+            out.push({ pinner, pinned: first, behind: u });
+          }
+          break;
+        }
+      }
+      sq = step(sq, df, dr);
+    }
+  }
+  return out;
+}
+
+/** Every pin on the board held by `by`. */
+export function pinsHeldBy(b: Chess, by: Color): PinRead[] {
+  const out: PinRead[] = [];
+  for (const row of b.board()) for (const p of row) if (p && p.color === by && 'brq'.includes(p.type)) out.push(...pinsBy(b, p.square));
+  return out;
+}
+
+/** Squares the unit on `sq` attacks (by pseudo-legal geometry). */
+function attackedBy(b: Chess, sq: Square): Square[] {
+  const p = b.get(sq);
+  if (!p) return [];
+  const out: Square[] = [];
+  for (const row of b.board()) for (const q of row) {
+    if (!q || q.color === p.color) continue;
+    if (b.attackers(q.square, p.color).includes(sq)) out.push(q.square);
+  }
+  return out;
+}
+
+/** The line from a to b is clear (exclusive), and a, b share a rank, file or diagonal. */
+function lineThrough(a: Square, c: Square, through: Square): boolean {
+  const fa = FILES.indexOf(a[0]); const ra = Number(a[1]);
+  const fc = FILES.indexOf(c[0]); const rc = Number(c[1]);
+  const df = Math.sign(fc - fa); const dr = Math.sign(rc - ra);
+  if (!(fa === fc || ra === rc || Math.abs(fc - fa) === Math.abs(rc - ra))) return false;
+  let sq = step(a, df, dr);
+  while (sq && sq !== c) { if (sq === through) return true; sq = step(sq, df, dr); }
+  return false;
+}
+
+/** What the striker nets over the window after move `i` (its balance after,
+ *  less its balance before the move). */
+function gainAfter(w: Walked, i: number, seat: Color): number {
+  const end = Math.min(w.boards.length - 1, i + 1 + GAIN_WINDOW);
+  return balance(w.boards[end], seat) - balance(w.boards[i], seat);
+}
+
+/** The best piece the striker takes from move i on, inside the window. */
+function bestTaken(w: Walked, i: number, seat: Color, among: readonly Square[] | null): StrikeUnit | null {
+  let best: StrikeUnit | null = null;
+  const end = Math.min(w.moves.length, i + 1 + GAIN_WINDOW);
+  for (let j = i; j < end; j += 1) {
+    const m = w.moves[j];
+    if (m.color !== seat || !m.captured) continue;
+    if (among && !among.includes(m.to)) continue;
+    const u: StrikeUnit = { piece: m.captured, square: m.to, color: other(seat) };
+    if (!best || STRIKE_VALUE[u.piece] > STRIKE_VALUE[best.piece]) best = u;
+  }
+  return best;
+}
+
+const sansOf = (w: Walked, upto: number): string[] => w.moves.slice(0, upto + 1).map((m) => m.san);
+const pathOf = (w: Walked, upto: number): string[] => w.moves.slice(0, upto + 1).map((m) => `${m.from}${m.to}${m.promotion ?? ''}`);
+
+function mateStrike(w: Walked, lineMate: number | null): Strike | null {
+  const last = w.boards[w.boards.length - 1];
+  if (!last.isCheckmate()) return null;
+  const n = w.moves.length;
+  const seat = w.moves[n - 1].color;
+  const first = w.moves.findIndex((m) => m.color === seat);
+  if (first < 0) return null;
+  const blocks: string[] = [];
+  for (let j = first; j < n; j += 1) {
+    const m = w.moves[j];
+    if (m.color === seat) continue;
+    const prior = w.boards[j];
+    if (prior.inCheck() && m.piece !== 'k' && !m.captured) blocks.push(m.san);
+  }
+  const mateIn = lineMate !== null ? Math.abs(lineMate) : w.moves.slice(first).filter((m) => m.color === seat).length;
+  const king = (() => { for (const row of last.board()) for (const p of row) if (p && p.type === 'k' && p.color !== seat) return p.square; return null; })();
+  const lastMove = w.moves[n - 1];
+  return {
+    motif: 'mate', seat, at: first, sans: sansOf(w, n - 1), path: pathOf(w, n - 1),
+    striker: { piece: lastMove.piece, square: lastMove.to, color: seat },
+    targets: king ? [{ piece: 'k', square: king, color: other(seat) }] : [], behind: null, uncovered: null,
+    wins: null, check: true, mateIn, blocks,
+  };
+}
+
+/** Every motif a line lands, in order, both seats. `mate`: the read's mate
+ *  score (White's view), or null. */
+export function strikesInLine(fen: string, uci: readonly string[], mate: number | null = null): Strike[] {
+  const w = walk(fen, uci);
+  if (!w) return [];
+  const out: Strike[] = [];
+  const mated = mateStrike(w, mate);
+  for (let i = 0; i < w.moves.length; i += 1) {
+    if (mated && i >= mated.at) break;
+    const m = w.moves[i];
+    const seat = m.color;
+    const before = w.boards[i];
+    const after = w.boards[i + 1];
+    const check = after.inCheck();
+    const base = { seat, at: i, check, mateIn: null, blocks: [] as string[] };
+    // The Greek gift: Bxh7+ (Bxh2+) on the castled king, a knight check next.
+    if (m.piece === 'b' && m.captured === 'p' && (m.to === 'h7' || m.to === 'h2') && check) {
+      const n = w.moves[i + 2];
+      if (n && n.color === seat && n.piece === 'n' && (n.to === 'g5' || n.to === 'g4') && /\+/.test(n.san)) {
+        const upto = Math.min(w.moves.length - 1, i + 4);
+        out.push({ ...base, motif: 'greek-gift', sans: sansOf(w, upto), path: pathOf(w, upto),
+          striker: { piece: 'b', square: m.to, color: seat }, targets: [], behind: null, uncovered: null,
+          wins: gainAfter(w, i, seat) >= 1 ? bestTaken(w, i + 1, seat, null) : null });
+        continue;
+      }
+    }
+    const gain = gainAfter(w, i, seat);
+    // A fork.
+    {
+      const hit = attackedBy(after, m.to).map((sq) => unitAt(after, sq) as StrikeUnit)
+        // A unit guarded only by a king in check counts as loose: the king
+        // has to answer the check first.
+        .filter((u) => u.piece === 'k' || STRIKE_VALUE[u.piece] > STRIKE_VALUE[m.piece] || !guardedBesides(after, u.square, u.color, check));
+      const pieces = hit.filter((u) => u.piece !== 'k');
+      // Two pieces each worth more than the forker: one of them is lost
+      // unless the line shows otherwise (the striker never comes out behind).
+      const bigTwo = pieces.filter((u) => STRIKE_VALUE[u.piece] > STRIKE_VALUE[m.piece]).length >= 2 && gain >= 0;
+      if (hit.length >= 2 && pieces.length >= 1 && (gain >= 1 || bigTwo)) {
+        // What the line takes on a target's square — or, where the targets
+        // run and are caught later, at least a minor's worth over the window.
+        const taken = bestTaken(w, i + 1, seat, pieces.map((u) => u.square));
+        if (taken || gain >= 2 || bigTwo) {
+          out.push({ ...base, motif: 'fork', sans: sansOf(w, Math.min(w.moves.length - 1, i + 2)), path: pathOf(w, Math.min(w.moves.length - 1, i + 2)),
+            striker: { piece: m.piece, square: m.to, color: seat }, targets: hit.sort((a, b) => STRIKE_VALUE[b.piece] - STRIKE_VALUE[a.piece]), behind: null, uncovered: null, wins: taken });
+          continue;
+        }
+      }
+    }
+    // A pin the moved slider makes (new: the pinned piece was not pinned the
+    // same way before the move).
+    if ('brq'.includes(m.piece)) {
+      const was = new Set(pinsHeldBy(before, seat).map((p) => `${p.pinned.square}${p.behind.square}`));
+      const pin = pinsBy(after, m.to).find((p) => !was.has(`${p.pinned.square}${p.behind.square}`));
+      if (pin) {
+        out.push({ ...base, motif: 'pin', sans: sansOf(w, i), path: pathOf(w, i), striker: pin.pinner, targets: [pin.pinned], behind: pin.behind, uncovered: null,
+          wins: gain >= 2 ? bestTaken(w, i + 1, seat, null) : null });
+        continue;
+      }
+    }
+    // A pin the move UNCOVERS: a slider of the mover's behind the moved
+    // piece now pins (the rook leaves e6 and the bishop on c4 pins d5 to g8).
+    {
+      const was = new Set(pinsHeldBy(before, seat).map((p) => `${p.pinned.square}${p.behind.square}`));
+      const pin = pinsHeldBy(after, seat).find((p) => p.pinner.square !== m.to && !was.has(`${p.pinned.square}${p.behind.square}`) && (lineThrough(p.pinner.square, p.pinned.square, m.from) || lineThrough(p.pinner.square, p.behind.square, m.from)));
+      if (pin) {
+        out.push({ ...base, motif: 'pin', sans: sansOf(w, i), path: pathOf(w, i), striker: pin.pinner, targets: [pin.pinned], behind: pin.behind, uncovered: { piece: m.piece, square: m.to, color: seat },
+          wins: gain >= 2 ? bestTaken(w, i + 1, seat, null) : null });
+        continue;
+      }
+    }
+    // A pinned piece hit by a cheaper unit.
+    {
+      const pins = pinsHeldBy(after, seat);
+      const hitSq = new Set(attackedBy(after, m.to));
+      const pin = pins.find((p) => hitSq.has(p.pinned.square) && STRIKE_VALUE[m.piece] < STRIKE_VALUE[p.pinned.piece] && p.pinner.square !== m.to);
+      if (pin) {
+        out.push({ ...base, motif: 'pinned-hit', sans: sansOf(w, i), path: pathOf(w, i), striker: { piece: m.piece, square: m.to, color: seat }, targets: [pin.pinned], behind: pin.behind, uncovered: pin.pinner,
+          wins: gain >= 1 ? bestTaken(w, i + 1, seat, null) : null });
+        continue;
+      }
+    }
+    // A discovered attack.
+    {
+      let found: { s: StrikeUnit; t: StrikeUnit } | null = null;
+      for (const row of after.board()) {
+        for (const p of row) {
+          if (!p || p.color !== seat || !'brq'.includes(p.type) || p.square === m.to) continue;
+          for (const tsq of attackedBy(after, p.square)) {
+            if (!lineThrough(p.square, tsq, m.from)) continue;
+            const t = unitAt(after, tsq) as StrikeUnit;
+            if (t.piece !== 'k' && (STRIKE_VALUE[t.piece] < 3 || (guarded(after, tsq, t.color) && STRIKE_VALUE[t.piece] <= STRIKE_VALUE[p.type]))) continue;
+            if (!found || STRIKE_VALUE[t.piece] > STRIKE_VALUE[found.t.piece]) found = { s: { piece: p.type, square: p.square, color: seat }, t };
+          }
+        }
+      }
+      if (found) {
+        out.push({ ...base, motif: 'discovered', sans: sansOf(w, i), path: pathOf(w, i), striker: { piece: m.piece, square: m.to, color: seat }, targets: [found.t], behind: null, uncovered: found.s,
+          wins: gain >= 2 ? bestTaken(w, i + 1, seat, null) : null });
+        continue;
+      }
+    }
+    // A loose piece taken later in a line.
+    // Not a take-back (the piece taken just moved there to capture), and the
+    // line nets the piece from its start.
+    const recapture = i >= 1 && w.moves[i - 1].to === m.to;
+    const net = balance(w.boards[Math.min(w.boards.length - 1, i + 1 + GAIN_WINDOW)], seat) - balance(w.boards[0], seat);
+    if (i >= 1 && !recapture && m.captured && STRIKE_VALUE[m.captured] >= 3 && !guarded(before, m.to, other(seat)) && gain >= 3 && net >= 3) {
+      out.push({ ...base, motif: 'loose', sans: sansOf(w, i), path: pathOf(w, i), striker: { piece: m.piece, square: m.to, color: seat }, targets: [{ piece: m.captured, square: m.to, color: other(seat) }], behind: null, uncovered: null,
+        wins: { piece: m.captured, square: m.to, color: other(seat) } });
+    }
+  }
+  if (mated) out.push(mated);
+  return out.sort((a, b) => a.at - b.at);
+}
+
+/** A STANDING PIN A CHEAPER UNIT HITS (on the board as it stands): the pinned
+ *  piece cannot move without losing what is behind it, and it is attacked. */
+export interface HitPin extends PinRead { hitBy: StrikeUnit }
+export function standingHitPins(fen: string): HitPin[] {
+  let b: Chess;
+  try { b = new Chess(fen); } catch { return []; }
+  const out: HitPin[] = [];
+  for (const by of ['w', 'b'] as const) {
+    for (const pin of pinsHeldBy(b, by)) {
+      const hitters = b.attackers(pin.pinned.square, by).map((sq) => unitAt(b, sq) as StrikeUnit)
+        .filter((u) => u.square !== pin.pinner.square && STRIKE_VALUE[u.piece] < STRIKE_VALUE[pin.pinned.piece]);
+      if (hitters.length > 0) out.push({ ...pin, hitBy: hitters.sort((a, c) => STRIKE_VALUE[a.piece] - STRIKE_VALUE[c.piece])[0] });
+    }
+  }
+  return out;
+}
+
+/** THE TAKE-BACK THAT DROPS A PIECE: the move `san` on `fenBefore` hits a unit
+ *  of theirs; their pawn move that guards it (`defence`) is met by the capture
+ *  of the unit, and taking back with that pawn opens a line onto a loose piece
+ *  of theirs worth three or more, which the mover then takes (`drop`). */
+export interface DropRead { defence: string; capture: string; takeBack: string; drop: string; lost: StrikeUnit; mover: Color }
+export function takeBackDrops(fenBefore: string, san: string): DropRead[] {
+  let b: Chess;
+  let m: Move;
+  try { b = new Chess(fenBefore); m = b.move(san); } catch { return []; }
+  const mover = m.color;
+  const out: DropRead[] = [];
+  const hit = attackedBy(b, m.to).filter((sq) => !guarded(b, sq, other(mover)) || STRIKE_VALUE[(b.get(sq) as { type: PieceSymbol }).type] >= STRIKE_VALUE[m.piece]);
+  for (const target of hit) {
+    for (const d of b.moves({ verbose: true })) {
+      if (d.piece !== 'p' || d.captured) continue;
+      const b1 = new Chess(b.fen());
+      b1.move(d);
+      if (!b1.attackers(target, other(mover)).includes(d.to)) continue;
+      const cap = b1.moves({ verbose: true }).find((x) => x.from === m.to && x.to === target);
+      if (!cap) continue;
+      const b2 = new Chess(b1.fen());
+      b2.move(cap);
+      const tb = b2.moves({ verbose: true }).find((x) => x.from === d.to && x.to === target);
+      if (!tb) continue;
+      const b3 = new Chess(b2.fen());
+      b3.move(tb);
+      const drops = b3.moves({ verbose: true }).filter((x) => x.captured && STRIKE_VALUE[x.captured] >= 3
+        && !guarded(b3, x.to, other(mover)) && lineThrough(x.from, x.to, d.from));
+      const drop = drops.sort((x, y) => STRIKE_VALUE[y.captured as PieceSymbol] - STRIKE_VALUE[x.captured as PieceSymbol])[0];
+      if (!drop) continue;
+      out.push({ defence: d.san, capture: cap.san, takeBack: tb.san, drop: drop.san, lost: { piece: drop.captured as PieceSymbol, square: drop.to, color: other(mover) }, mover });
+    }
+  }
+  return out;
+}
+
+/** The read of one board: the move that reached it (`prior`, with the fan
+ *  before it, `priorLines`), the engine's lines on it (`lines`, best first,
+ *  White's view) and any tapped tries (`tries`). */
+export interface LineTacticsInput {
+  fen: string;
+  prior: { fenBefore: string; san: string } | null;
+  priorLines: readonly EngineLine[] | null;
+  lines: readonly EngineLine[];
+  tries: readonly EngineLine[] | null;
+}
+
+export type StrikeRole =
+  /** The move played lands it. */
+  | 'played'
+  /** The board's best line for the side to move: the shot that is there. */
+  | 'line'
+  /** The move played let the other side's best line land it. */
+  | 'walks-into'
+  /** The mover's best move landed it and the move played did not. */
+  | 'missed'
+  /** A try of the side to move (a worse line in the fan, or a tapped try)
+   *  that the other side punishes with it. */
+  | 'try';
+
+/** `fen`: the board the strike's line starts on; `played`: the move played
+ *  (SAN, marked), for the move that walks into it. */
+export interface LineTactic { role: StrikeRole; strike: Strike; fen: string; tryFirst: string | null; played: string | null }
+
+const uciOf = (fen: string, san: string): string | null => {
+  try { const m = new Chess(fen).move(san); return `${m.from}${m.to}${m.promotion ?? ''}`; } catch { return null; }
+};
+
+const seatScore = (l: EngineLine, c: Color): number => {
+  if (l.mate !== null && l.mate !== undefined) return (l.mate > 0 ? 1 : -1) * (c === 'w' ? 1 : -1) * (100000 - Math.abs(l.mate));
+  return (l.cp ?? 0) * (c === 'w' ? 1 : -1);
+};
+
+/** Worth naming: a mate, a pin to the king or queen, a fork that wins, a
+ *  discovery on their king or a piece, a pinned piece hit, the Greek gift, a
+ *  loose piece taken. */
+const MOTIFS_FIRST: readonly StrikeMotif[] = ['mate', 'greek-gift', 'fork', 'pinned-hit', 'pin', 'discovered', 'loose'];
+
+/** How deep into a line a shot is still said: the move, the reply and the
+ *  shot after it (his tries are two or three moves long). */
+const MAX_AT = 3;
+
+export function lineTactics(i: LineTacticsInput): LineTactic[] {
+  const out: LineTactic[] = [];
+  let toMove: Color;
+  try { toMove = new Chess(i.fen).turn(); } catch { return out; }
+  const best = i.lines[0] ?? null;
+  // The move played, and the line it starts.
+  if (i.prior) {
+    const pu = uciOf(i.prior.fenBefore, i.prior.san);
+    const mover = other(toMove);
+    const own = i.priorLines?.find((l) => l.moves[0] === pu) ?? null;
+    const line = own ? own.moves : pu && best ? [pu, ...best.moves] : pu ? [pu] : [];
+    const s = strikesInLine(i.prior.fenBefore, line, own ? own.mate : best ? best.mate : null).find((x) => x.seat === mover && (x.at === 0 || (x.motif === 'mate' && x.at === 0)));
+    if (s) out.push({ role: 'played', strike: s, fen: i.prior.fenBefore, tryFirst: null, played: null });
+    // The mover's best move was a shot, and the move played was not it.
+    const top = i.priorLines?.[0];
+    if (!s && top && top.moves[0] !== pu) {
+      const t = strikesInLine(i.prior.fenBefore, top.moves, top.mate).find((x) => x.seat === mover && x.at === 0 && x.motif !== 'loose');
+      if (t) out.push({ role: 'missed', strike: t, fen: i.prior.fenBefore, tryFirst: null, played: null });
+    }
+  }
+  // The shot the board holds now.
+  if (best) {
+    const s = strikesInLine(i.fen, best.moves, best.mate).filter((x) => MOTIFS_FIRST.includes(x.motif) && x.at <= MAX_AT)[0] ?? null;
+    if (s) {
+      let role: StrikeRole = 'line';
+      if (i.prior && s.seat === toMove && s.at === 0 && i.priorLines?.[0]) {
+        const mover = other(toMove);
+        const cost = seatScore(i.priorLines[0], mover) - seatScore(best, mover);
+        if (cost >= 150) role = 'walks-into';
+      }
+      out.push({ role, strike: s, fen: i.fen, tryFirst: null, played: role === 'walks-into' && i.prior ? `${new Chess(i.prior.fenBefore).turn() === 'b' ? '…' : ''}${i.prior.san}` : null });
+    }
+  }
+  // The side to move's tries the other side punishes.
+  const tries = [...i.lines.slice(1), ...(i.tries ?? [])];
+  const seen = new Set<string>();
+  for (const t of tries) {
+    if (!t.moves[0] || seen.has(t.moves[0])) continue;
+    seen.add(t.moves[0]);
+    if (best && seatScore(t, toMove) > seatScore(best, toMove) - 30) continue;
+    // The first shot within the move, the reply and the shot after it; the
+    // next shot the same line lands is said beside it (…Ned5 Bc4, and later
+    // Bxd5+ forks the king and the a8 rook).
+    const strikes = strikesInLine(i.fen, t.moves, t.mate).filter((x) => x.seat !== toMove && x.at >= 1 && x.at <= MAX_AT + 2 && MOTIFS_FIRST.includes(x.motif));
+    if (strikes.length === 0 || strikes[0].at > MAX_AT) continue;
+    for (const s of strikes.slice(0, 2)) out.push({ role: 'try', strike: s, fen: i.fen, tryFirst: t.moves[0], played: null });
+  }
+  return out;
+}
