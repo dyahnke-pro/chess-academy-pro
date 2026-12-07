@@ -4,7 +4,7 @@
   "ideas": [
     {
       "t": 29.9,
-      "fen": "rnb1kbnr/ppp1pppp/8/3q4/8/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 3",
+      "fen": "rnbqkbnr/ppp1pppp/8/3P4/8/8/PPPP1PPP/RNBQKBNR b KQkq - 0 2",
       "noteId": "vc-26ZXZEiudhA-5",
       "san": "Nc3",
       "idea": "The opponent is playing the Scandinavian Defense",
@@ -16,7 +16,10 @@
       "ourLineSaid": true,
       "register": "live",
       "tOld": 34,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "rnb1kbnr/ppp1pppp/8/3q4/8/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 3",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 41.6,
@@ -30,7 +33,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 40,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 50.9,
@@ -46,7 +50,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 49,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 50.9,
@@ -60,7 +65,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 55,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 69.5,
@@ -78,7 +84,8 @@
       "ourLineSaid": true,
       "register": "live",
       "tOld": 84,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 78.0,
@@ -92,7 +99,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 84,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 78.0,
@@ -111,7 +119,8 @@
       "ourLineSaid": true,
       "register": "live",
       "tOld": 84,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 92.6,
@@ -125,7 +134,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 92.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 92.6,
@@ -139,7 +149,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 92.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 99.7,
@@ -156,7 +167,8 @@
       "ourLineSaid": true,
       "register": "live",
       "tOld": 104,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 99.7,
@@ -173,7 +185,8 @@
       "ourLineSaid": true,
       "register": "live",
       "tOld": 104,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 109.0,
@@ -189,7 +202,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 110,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 109.0,
@@ -203,7 +217,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 113,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "screen not in bank"
     },
     {
       "t": 117.0,
@@ -220,7 +235,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 122,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 117.0,
@@ -236,7 +252,8 @@
       "ourLineSaid": true,
       "register": "live",
       "tOld": 122,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 117.0,
@@ -250,7 +267,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 122,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 126.3,
@@ -267,7 +285,8 @@
       "ourLineSaid": true,
       "register": "live",
       "tOld": 126,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 135.4,
@@ -285,7 +304,8 @@
       "ourLineSaid": true,
       "register": "live",
       "tOld": 150.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 142.7,
@@ -303,7 +323,8 @@
       "ourLineSaid": true,
       "register": "live",
       "tOld": 150.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 150.7,
@@ -317,11 +338,12 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 150.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 135.4,
-      "fen": "r1br2k1/1pp1bppp/p1nqpn2/6B1/P1BP4/2N2N1P/1PP2PP1/R2Q1RK1 w - - 1 11",
+      "fen": "r1b2rk1/1pp1bppp/p1nqpn2/6B1/2BP4/2N2N1P/PPP2PP1/R2Q1RK1 w - - 4 10",
       "noteId": "vc-26ZXZEiudhA-21",
       "san": "Ne2",
       "idea": "...Rd8 was expected and is not a real problem",
@@ -331,7 +353,10 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 157.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r1br2k1/1pp1bppp/p1nqpn2/6B1/P1BP4/2N2N1P/1PP2PP1/R2Q1RK1 w - - 1 11",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 157.3,
@@ -345,7 +370,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 157.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 172.7,
@@ -359,7 +385,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 176,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 172.7,
@@ -373,11 +400,12 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 176,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 182.5,
-      "fen": "r1br2k1/1pp1bppp/p1n1pn2/6B1/PqBP4/5N1P/1PP1NPP1/R2Q1RK1 w - - 3 12",
+      "fen": "r1br2k1/1pp1bppp/p1nqpn2/6B1/P1BP4/5N1P/1PP1NPP1/R2Q1RK1 b - - 2 11",
       "noteId": "vc-26ZXZEiudhA-22",
       "san": "Qb4",
       "idea": "...Qb4 looks intimidating but is not dangerous",
@@ -389,11 +417,14 @@
       "ourLineSaid": true,
       "register": "live",
       "tOld": 184,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r1br2k1/1pp1bppp/p1n1pn2/6B1/PqBP4/5N1P/1PP1NPP1/R2Q1RK1 w - - 3 12",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 182.5,
-      "fen": "r1br2k1/1pp1bppp/p1n1pn2/6B1/PqBP4/5N1P/1PP1NPP1/R2Q1RK1 w - - 3 12",
+      "fen": "r1br2k1/1pp1bppp/p1nqpn2/6B1/P1BP4/5N1P/1PP1NPP1/R2Q1RK1 b - - 2 11",
       "noteId": "vc-26ZXZEiudhA-22",
       "san": "Qb4",
       "idea": "Grabbing ...Qxb2 would be out of the question for Black",
@@ -403,7 +434,10 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 184,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r1br2k1/1pp1bppp/p1n1pn2/6B1/PqBP4/5N1P/1PP1NPP1/R2Q1RK1 w - - 3 12",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 191.1,
@@ -419,11 +453,12 @@
       "ourLineSaid": true,
       "register": "live",
       "tOld": 208.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 200.2,
-      "fen": "r1br2k1/1pp1bppp/p1n1pn2/6B1/PqBP4/1P3N1P/2P1NPP1/R2Q1RK1 b - - 0 12",
+      "fen": "r1br2k1/1pp1bppp/p1n1pn2/6B1/PqBP4/5N1P/1PP1NPP1/R2Q1RK1 w - - 3 12",
       "noteId": "vc-26ZXZEiudhA-23",
       "san": "b3",
       "idea": "b3 guards the c4 bishop and removes the b2 target at once",
@@ -439,7 +474,10 @@
       "ourLineSaid": true,
       "register": "live",
       "tOld": 208.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r1br2k1/1pp1bppp/p1n1pn2/6B1/PqBP4/1P3N1P/2P1NPP1/R2Q1RK1 b - - 0 12",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 210.6,
@@ -453,7 +491,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 208.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 210.6,
@@ -467,7 +506,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 219.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 219.4,
@@ -481,7 +521,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 219.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 219.4,
@@ -495,11 +536,12 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 227,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 227.4,
-      "fen": "r1br2k1/1pp1qppp/p1n1p3/3n4/P1BP4/1P3N1P/2P1NPP1/R2QR1K1 b - - 1 14",
+      "fen": "r1br2k1/1pp1Bppp/p1n1p3/3n4/PqBP4/1P3N1P/2P1NPP1/R2Q1RK1 b - - 0 13",
       "noteId": "vc-26ZXZEiudhA-27",
       "san": "Re1",
       "idea": "Re1 x-rays the black queen on e7",
@@ -509,11 +551,14 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 231,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r1br2k1/1pp1qppp/p1n1p3/3n4/P1BP4/1P3N1P/2P1NPP1/R2QR1K1 b - - 1 14",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 227.4,
-      "fen": "r1br2k1/1pp1qppp/p1n1p3/3n4/P1BP4/1P3N1P/2P1NPP1/R2QR1K1 b - - 1 14",
+      "fen": "r1br2k1/1pp1Bppp/p1n1p3/3n4/PqBP4/1P3N1P/2P1NPP1/R2Q1RK1 b - - 0 13",
       "noteId": "vc-26ZXZEiudhA-27",
       "san": "Re1",
       "idea": "Re1 discourages the ...e5 break",
@@ -523,11 +568,14 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 231,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r1br2k1/1pp1qppp/p1n1p3/3n4/P1BP4/1P3N1P/2P1NPP1/R2QR1K1 b - - 1 14",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 227.4,
-      "fen": "r2r2k1/1ppbqppp/p1n1p3/3n4/P1BP4/1P3NNP/2P2PP1/R2QR1K1 b - - 3 15",
+      "fen": "r1br2k1/1pp1Bppp/p1n1p3/3n4/PqBP4/1P3N1P/2P1NPP1/R2Q1RK1 b - - 0 13",
       "noteId": "vc-26ZXZEiudhA-29",
       "san": "Ng3",
       "idea": "Ng3 develops and strengthens the e-file x-ray",
@@ -539,11 +587,14 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 239.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r2r2k1/1ppbqppp/p1n1p3/3n4/P1BP4/1P3NNP/2P2PP1/R2QR1K1 b - - 3 15",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 238.1,
-      "fen": "r2r2k1/1ppb1ppp/p1n1pq2/3n4/P1BP4/1P3NNP/2P2PP1/R2QR1K1 w - - 4 16",
+      "fen": "r1br2k1/1pp1qppp/p1n1p3/3n4/P1BP4/1P3N1P/2P1NPP1/R2QR1K1 b - - 1 14",
       "noteId": "vc-26ZXZEiudhA-31",
       "san": "Ne4",
       "idea": "White is slightly better",
@@ -553,7 +604,10 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 243.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r2r2k1/1ppb1ppp/p1n1pq2/3n4/P1BP4/1P3NNP/2P2PP1/R2QR1K1 w - - 4 16",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 247.7,
@@ -570,11 +624,12 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 243.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 262.1,
-      "fen": "r2r2k1/1ppb1ppp/p1n1p2q/2Nn4/P1BP4/1P3N1P/2P2PP1/R2QR1K1 b - - 7 17",
+      "fen": "r2r2k1/1ppb1ppp/p1n1pq2/3n4/P1BPN3/1P3N1P/2P2PP1/R2QR1K1 b - - 5 16",
       "noteId": "vc-26ZXZEiudhA-33",
       "san": "Nc5",
       "idea": "Nc5 is tempting but need not be rushed",
@@ -584,7 +639,10 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 270,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r2r2k1/1ppb1ppp/p1n1p2q/2Nn4/P1BP4/1P3N1P/2P2PP1/R2QR1K1 b - - 7 17",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 271.9,
@@ -600,7 +658,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 270,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 271.9,
@@ -614,7 +673,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 270,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 280.6,
@@ -628,7 +688,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 289,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 288.4,
@@ -644,7 +705,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 289,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 299.9,
@@ -658,7 +720,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 305,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 299.9,
@@ -672,7 +735,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 305,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 310.0,
@@ -686,7 +750,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 305,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 327.4,
@@ -702,11 +767,12 @@
       "ourLineSaid": true,
       "register": "live",
       "tOld": 305,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 327.4,
-      "fen": "r2r2k1/2pbnppp/pp2p2q/3nN3/P1BP4/1P3N1P/2P2PP1/R2QR1K1 b - - 3 19",
+      "fen": "r2r2k1/2pb1ppp/ppn1p2q/3n4/P1BP4/1P1N1N1P/2P2PP1/R2QR1K1 b - - 1 18",
       "noteId": "vc-26ZXZEiudhA-37",
       "san": "Nde5",
       "idea": "Nfe5 would free the queen to reach the kingside for an attack",
@@ -716,11 +782,14 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 344.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r2r2k1/2pbnppp/pp2p2q/3nN3/P1BP4/1P3N1P/2P2PP1/R2QR1K1 b - - 3 19",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 336.3,
-      "fen": "r2r2k1/2pbnppp/pp2p2q/3nN3/P1BP4/1P3N1P/2P2PP1/R2QR1K1 b - - 3 19",
+      "fen": "r2r2k1/2pb1ppp/ppn1p2q/3n4/P1BP4/1P1N1N1P/2P2PP1/R2QR1K1 b - - 1 18",
       "noteId": "vc-26ZXZEiudhA-37",
       "san": "Nde5",
       "idea": "Nde5 lets the bishop drop to d3 toward the king",
@@ -730,11 +799,14 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 344.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r2r2k1/2pbnppp/pp2p2q/3nN3/P1BP4/1P3N1P/2P2PP1/R2QR1K1 b - - 3 19",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 344.5,
-      "fen": "r2rb1k1/2p1nppp/pp2p2q/3nN3/P2P4/1P1B1N1P/2P2PP1/R2QR1K1 b - - 5 20",
+      "fen": "r2r2k1/2pbnppp/pp2p2q/3nN3/P1BP4/1P3N1P/2P2PP1/R2QR1K1 b - - 3 19",
       "noteId": "vc-26ZXZEiudhA-39",
       "san": "Bd3",
       "idea": "Bd3 aims the bishop at the black king",
@@ -744,7 +816,10 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 348,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r2rb1k1/2p1nppp/pp2p2q/3nN3/P2P4/1P1B1N1P/2P2PP1/R2QR1K1 b - - 5 20",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 354.2,
@@ -758,7 +833,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 355.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 354.2,
@@ -777,7 +853,8 @@
       "ourLineSaid": true,
       "register": "live",
       "tOld": 355.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 363.5,
@@ -791,7 +868,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 369,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 371.0,
@@ -805,11 +883,12 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 369,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 371.0,
-      "fen": "r2rb1k1/2p1n1pp/pp2pp2/3n4/P2PRqN1/1P1B1N1P/2P2PP1/R2Q2K1 b - - 3 22",
+      "fen": "r2rb1k1/2p1n1pp/pp2pp1q/3n4/P2P2N1/1P1B1N1P/2P2PP1/R2QR1K1 b - - 1 21",
       "noteId": "vc-26ZXZEiudhA-43",
       "san": "Re4",
       "idea": "Re4 wins the e6 pawn and then Black's position collapses",
@@ -822,7 +901,10 @@
       "ourLineSaid": true,
       "register": "live",
       "tOld": 373,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r2rb1k1/2p1n1pp/pp2pp2/3n4/P2PRqN1/1P1B1N1P/2P2PP1/R2Q2K1 b - - 3 22",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 380.2,
@@ -836,7 +918,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 388,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 393.7,
@@ -853,7 +936,8 @@
       "ourLineSaid": true,
       "register": "live",
       "tOld": 388,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 393.7,
@@ -869,7 +953,8 @@
       "ourLineSaid": true,
       "register": "live",
       "tOld": 388,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 404.9,
@@ -883,7 +968,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 388,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 436.1,
@@ -901,7 +987,8 @@
       "checkerFlag": "The specific detail '...Qxg4' is not on the board: before g3, g4 is guarded by h3 (and f3 by g2). He only says moving the queen lets Black take a knight / keep his queen; the app's own buildDeliberation says Qd2 loses a pawn after ...Qxd2 and ...Nxd4. Keep the idea (ignore ...Nc3, take the queen with g3) but drop the invented capture.",
       "register": "live",
       "tOld": 426,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 427.7,
@@ -915,11 +1002,12 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 426,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 443.3,
-      "fen": "r2rb1k1/2p1n1pp/pp2R3/5p2/P2P1qN1/1PnB1NPP/2P2P2/R2Q2K1 b - - 0 24",
+      "fen": "r2rb1k1/2p1n1pp/pp2R3/5p2/P2P1PN1/1P1B1N1P/2P2P2/R2n2K1 w - - 0 25",
       "noteId": null,
       "san": null,
       "idea": "Both black knights are loose; move our knight so he cannot save both",
@@ -929,11 +1017,14 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 426,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r2rb1k1/2p1n1pp/pp2R3/5p2/P2P1qN1/1PnB1NPP/2P2P2/R2Q2K1 b - - 0 24",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 457.0,
-      "fen": "r2rb1k1/2p1n1pp/pp2R3/5p2/P2P1qN1/1PnB1NPP/2P2P2/R2Q2K1 b - - 0 24",
+      "fen": "r2rb1k1/2p1n1pp/pp2R3/4Np2/P2P1P2/1P1B1N1P/2P2P2/R2n2K1 b - - 1 25",
       "noteId": null,
       "san": null,
       "idea": "Capturing a knight first lets him recapture and hit the other",
@@ -943,11 +1034,14 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 426,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r2rb1k1/2p1n1pp/pp2R3/5p2/P2P1qN1/1PnB1NPP/2P2P2/R2Q2K1 b - - 0 24",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 463.2,
-      "fen": "r2rb1k1/2p1n1pp/pp2R3/5p2/P2P1qN1/1PnB1NPP/2P2P2/R2Q2K1 b - - 0 24",
+      "fen": "r2rb1k1/2p1R1pp/pp6/4Np2/P2P1P2/1PnB1N1P/2P2P2/R5K1 b - - 0 26",
       "noteId": null,
       "san": null,
       "idea": "If ...Nd5, pin it with Bc4",
@@ -957,11 +1051,14 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 426,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r2rb1k1/2p1n1pp/pp2R3/5p2/P2P1qN1/1PnB1NPP/2P2P2/R2Q2K1 b - - 0 24",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 470.9,
-      "fen": "r2rb1k1/2p1n1pp/pp2R3/5p2/P2P1qN1/1PnB1NPP/2P2P2/R2Q2K1 b - - 0 24",
+      "fen": "r2r2k1/2p1R1pp/pp6/4Np1b/P2P1P2/1PnB1N1P/2P2P2/R5K1 w - - 1 27",
       "noteId": null,
       "san": null,
       "idea": "Ng5 heads for mate even in an endgame; many pieces near his king",
@@ -971,11 +1068,14 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 426,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r2rb1k1/2p1n1pp/pp2R3/5p2/P2P1qN1/1PnB1NPP/2P2P2/R2Q2K1 b - - 0 24",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 478.1,
-      "fen": "r2rb1k1/2p1n1pp/pp2R3/5p2/P2P1qN1/1PnB1NPP/2P2P2/R2Q2K1 b - - 0 24",
+      "fen": "r2r2k1/2p1R1pp/pp6/4NpNb/P2P1P2/1PnB3P/2P2P2/R5K1 b - - 2 27",
       "noteId": null,
       "san": null,
       "idea": "Knight to e6 then capture on g7",
@@ -985,11 +1085,14 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 426,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r2rb1k1/2p1n1pp/pp2R3/5p2/P2P1qN1/1PnB1NPP/2P2P2/R2Q2K1 b - - 0 24",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 487.2,
-      "fen": "r2rb1k1/2p1n1pp/pp2R3/5p2/P2P1qN1/1PnB1NPP/2P2P2/R2Q2K1 b - - 0 24",
+      "fen": "r2r2k1/2p1R1pp/pp6/4NpNb/P2P1P2/1PnB3P/2P2P2/R5K1 b - - 2 27",
       "noteId": null,
       "san": null,
       "idea": "Bc4 works because the d5 knight shares a diagonal with the king",
@@ -999,11 +1102,14 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 426,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r2rb1k1/2p1n1pp/pp2R3/5p2/P2P1qN1/1PnB1NPP/2P2P2/R2Q2K1 b - - 0 24",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 495.3,
-      "fen": "r2rb1k1/2p1n1pp/pp2R3/5p2/P2P1qN1/1PnB1NPP/2P2P2/R2Q2K1 b - - 0 24",
+      "fen": "r2r2k1/2p1R1pp/pp6/3nNpNb/P1BP1P2/1P5P/2P2P2/R5K1 b - - 4 28",
       "noteId": null,
       "san": null,
       "idea": "Rd7: if he takes, recapture and capture on d5 hitting the a8 rook",
@@ -1013,11 +1119,14 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 426,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r2rb1k1/2p1n1pp/pp2R3/5p2/P2P1qN1/1PnB1NPP/2P2P2/R2Q2K1 b - - 0 24",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 513.4,
-      "fen": "r2rb1k1/2p1n1pp/pp2R3/5p2/P2P1qN1/1PnB1NPP/2P2P2/R2Q2K1 b - - 0 24",
+      "fen": "r2r1k2/2pR2pp/pp6/3nNpNb/P1BP1P2/1P5P/2P2P2/R5K1 b - - 6 29",
       "noteId": null,
       "san": null,
       "idea": "Take d5 with the bishop; the a8 rook then hangs",
@@ -1027,11 +1136,14 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 426,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r2rb1k1/2p1n1pp/pp2R3/5p2/P2P1qN1/1PnB1NPP/2P2P2/R2Q2K1 b - - 0 24",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 522.6,
-      "fen": "rnbqkbnr/ppp1pppp/8/3P4/8/8/PPPP1PPP/RNBQKBNR b KQkq - 0 2",
+      "fen": "r2rk3/2pR2pp/pp6/3nNpNb/P1BP1P2/1P5P/2P2P2/R5K1 w - - 7 30",
       "noteId": null,
       "san": null,
       "idea": "Either rook capture is fine; it does not matter",
@@ -1041,11 +1153,14 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 540.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "rnbqkbnr/ppp1pppp/8/3P4/8/8/PPPP1PPP/RNBQKBNR b KQkq - 0 2",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 531.9,
-      "fen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
+      "fen": "r3k3/2pN2pp/pp6/3B1pNb/P2P1P2/1P5P/2P2P2/R5K1 b - - 0 31",
       "noteId": "vc-26ZXZEiudhA-7",
       "san": "d4",
       "idea": "...Qd6 Scandinavian has become popular lately",
@@ -1055,11 +1170,14 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 544,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 551.8,
-      "fen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
+      "fen": "r1b2rk1/1pp1bppp/p1nqpn2/6B1/P1BP4/2N2N1P/1PP2PP1/R2Q1RK1 b - - 0 10",
       "noteId": "vc-26ZXZEiudhA-21",
       "san": "Ne2",
       "idea": "Retreating moves like Ne2 can be perfectly good; avoid superficial judgement",
@@ -1069,7 +1187,10 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 544,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 380.2,
@@ -1083,7 +1204,8 @@
       "source": "checker",
       "register": "live",
       "tOld": 373,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 570.4,
@@ -1097,7 +1219,8 @@
       "source": "checker",
       "register": "review",
       "tOld": 544,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 86.6,
@@ -1112,7 +1235,8 @@
       "source": "sweep",
       "register": "live",
       "tOld": 84,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 415.4,
@@ -1202,7 +1326,8 @@
       "source": "sweep",
       "register": "review",
       "tOld": 544,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 589.5,
@@ -1217,7 +1342,8 @@
       "source": "sweep",
       "register": "review",
       "tOld": 544,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "screen not in bank"
     },
     {
       "t": 60.0,
@@ -1237,7 +1363,7 @@
     {
       "t": 601.8,
       "tEstimated": true,
-      "fen": "rnbqkbnr/ppp1pppp/8/3P4/8/8/PPPP1PPP/RNBQKBNR b KQkq - 0 2",
+      "fen": "r2r2k1/1ppb1ppp/p1n1p2q/2Nn4/P1BP4/1P3N1P/2P2PP1/R2QR1K1 b - - 7 17",
       "noteId": null,
       "san": "b6",
       "idea": "No need for Nxd7: White's knight is good, Black's bishop bad",
@@ -1289,7 +1415,9 @@
       "pathFrom": "start",
       "tOld": 603.4,
       "tSource": "ledger",
-      "fenSource": "bank-full-san"
+      "fenSource": "screen",
+      "fenWas": "rnbqkbnr/ppp1pppp/8/3P4/8/8/PPPP1PPP/RNBQKBNR b KQkq - 0 2",
+      "screenCheck": "set from screen"
     },
     {
       "t": 609.7,
@@ -1348,12 +1476,13 @@
       "boardMissing": "post-game analysis board, not tracked",
       "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
       "tOld": 612.4,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "screen not in bank"
     },
     {
       "t": 619.4,
       "tEstimated": true,
-      "fen": "rnbqkbnr/ppp1pppp/8/3P4/8/8/PPPP1PPP/RNBQKBNR b KQkq - 0 2",
+      "fen": "r2r2k1/2pb1ppp/ppn1p2q/2Nn4/P1BP4/1P3N1P/2P2PP1/R2QR1K1 w - - 0 18",
       "noteId": null,
       "san": "Nd3",
       "idea": "Nd3 is a retreat in form only: it reroutes to e5",
@@ -1406,12 +1535,14 @@
       "pathFrom": "start",
       "tOld": 616.8,
       "tSource": "ledger",
-      "fenSource": "bank-full-san"
+      "fenSource": "screen",
+      "fenWas": "rnbqkbnr/ppp1pppp/8/3P4/8/8/PPPP1PPP/RNBQKBNR b KQkq - 0 2",
+      "screenCheck": "set from screen"
     },
     {
       "t": 627.0,
       "tEstimated": true,
-      "fen": null,
+      "fen": "r2r2k1/2pbnppp/pp2p2q/3n4/P1BP4/1P1N1N1P/2P2PP1/R2QR1K1 w - - 2 19",
       "noteId": null,
       "san": "Nfe5",
       "idea": "Nfe5 would leave the c4 bishop stranded against ...b5",
@@ -1467,7 +1598,9 @@
       "boardMissing": "post-game analysis board, not tracked",
       "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
       "tOld": 635.6,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 644.2,
@@ -1526,7 +1659,8 @@
       "boardMissing": "post-game analysis board, not tracked",
       "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
       "tOld": 654.9,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "screen not in bank"
     },
     {
       "t": 660.7,
@@ -1629,7 +1763,8 @@
       "pathFrom": "start",
       "tOld": 703.4,
       "tSource": "ledger",
-      "fenSource": "bank-full-san"
+      "fenSource": "bank-full-san",
+      "screenCheck": "screen not in bank"
     },
     {
       "t": 694.6,
@@ -1774,7 +1909,7 @@
     {
       "t": 859.3,
       "tEstimated": true,
-      "fen": null,
+      "fen": "r2rb1k1/2p1n1pp/pp2Rp2/3n4/P2P1qN1/1P1B1N1P/2P2PP1/R2Q2K1 b - - 0 22",
       "noteId": null,
       "san": null,
       "idea": "Had ...f6 come earlier, e6 couldn't be won at once; centralise instead",
@@ -1789,12 +1924,14 @@
       "boardMissing": "general / no single board",
       "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
       "tOld": 857.1,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 876.9,
       "tEstimated": true,
-      "fen": null,
+      "fen": "r2r2k1/2pb1ppp/ppn1p2q/3n4/P1BP4/1P1N1N1P/2P2PP1/R2QR1K1 b - - 1 18",
       "noteId": null,
       "san": null,
       "idea": "A ...Nc3 queen trade there would not be bad for White",
@@ -1809,7 +1946,9 @@
       "boardMissing": "general / no single board",
       "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
       "tOld": 876.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 885.0,
@@ -1834,7 +1973,7 @@
     {
       "t": 905.2,
       "tEstimated": true,
-      "fen": null,
+      "fen": "r2rb1k1/2p1n1pp/pp2Rp2/3n4/P2P1qN1/1P1B1N1P/2P2PP1/R2Q2K1 b - - 0 22",
       "noteId": null,
       "san": "Qf4",
       "idea": "Lots of pieces around the queen signal it may run out of squares",
@@ -1895,12 +2034,14 @@
       "boardMissing": "post-game analysis board, not tracked",
       "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
       "tOld": 903.7,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 404.9,
       "tEstimated": true,
-      "fen": null,
+      "fen": "r2rb1k1/2p1n1pp/pp2R3/3n1p2/P2P1qN1/1P1B1NPP/2P2P2/R2Q2K1 b - - 0 23",
       "noteId": null,
       "san": "Re4",
       "idea": "Re4 would not trap the queen: it still has d6",
@@ -1962,12 +2103,14 @@
       "boardMissing": "post-game analysis board, not tracked",
       "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
       "tOld": 922.4,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 944.0,
       "tEstimated": true,
-      "fen": "r2rb1k1/2p1n1pp/pp2R3/5p2/P2P1PN1/1PnB1N1P/2P2P2/R2Q2K1 b - - 0 24",
+      "fen": "r2rb1k1/2p1n1pp/pp2pp2/3n4/P2P1qN1/1P1B1N1P/2P2PP1/R2QR1K1 w - - 2 22",
       "noteId": null,
       "san": "Nxd1",
       "idea": "After ...Nc3, White turned the edge into a whole extra knight",
@@ -2033,12 +2176,14 @@
       "pathFrom": "start",
       "tOld": 943.1,
       "tSource": "ledger",
-      "fenSource": "bank-full-san"
+      "fenSource": "screen",
+      "fenWas": "r2rb1k1/2p1n1pp/pp2R3/5p2/P2P1PN1/1PnB1N1P/2P2P2/R2Q2K1 b - - 0 24",
+      "screenCheck": "set from screen"
     },
     {
       "t": 953.9,
       "tEstimated": true,
-      "fen": null,
+      "fen": "r2rb1k1/2p1n1pp/pp2R3/4Np2/P2P1P2/1P1B1N1P/2P2P2/R2n2K1 b - - 1 25",
       "noteId": null,
       "san": "c5",
       "idea": "Instead of ...f5, ...c5 or ...c6 gives the queen escape squares",
@@ -2101,12 +2246,14 @@
       "boardMissing": "post-game analysis board, not tracked",
       "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
       "tOld": 954.3,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 962.1,
       "tEstimated": true,
-      "fen": null,
+      "fen": "r2rb1k1/2p1n1pp/pp2Rp2/3n4/P2P1qN1/1P1B1N1P/2P2PP1/R2Q2K1 b - - 0 22",
       "noteId": null,
       "san": "c5",
       "idea": "Then c4 dislodges a knight; Black is still miserable",
@@ -2169,7 +2316,9 @@
       "boardMissing": "post-game analysis board, not tracked",
       "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
       "tOld": 968.4,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 979.8,
@@ -2189,12 +2338,13 @@
       "game": "second game: Modern Defence",
       "tOld": 990.6,
       "tSource": "ledger",
-      "fenSource": "bank-full-time"
+      "fenSource": "bank-full-time",
+      "screenCheck": "match"
     },
     {
       "t": 1006.3,
       "tEstimated": true,
-      "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/3PP3/2N2N1P/PPP2PP1/R1BQKB1R w KQ - 3 6",
+      "fen": "rnbqk2r/ppp1ppbp/3p1np1/8/3PP3/5N1P/PPP2PP1/RNBQKB1R w KQkq - 1 5",
       "noteId": null,
       "san": null,
       "idea": "Hypermodern play still requires completing development",
@@ -2209,7 +2359,9 @@
       "game": "second game: Modern Defence",
       "tOld": 1004.0,
       "tSource": "ledger",
-      "fenSource": "bank-full-time"
+      "fenSource": "screen",
+      "fenWas": "rnbq1rk1/ppp1ppbp/3p1np1/8/3PP3/2N2N1P/PPP2PP1/R1BQKB1R w KQ - 3 6",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1017.4,
@@ -2229,7 +2381,8 @@
       "game": "second game: Modern Defence",
       "tOld": 1028.4,
       "tSource": "ledger",
-      "fenSource": "bank-full-time"
+      "fenSource": "bank-full-time",
+      "screenCheck": "match"
     },
     {
       "t": 1038.1,
@@ -2249,7 +2402,8 @@
       "game": "second game: Modern Defence",
       "tOld": 1035.6,
       "tSource": "ledger",
-      "fenSource": "bank-full-time"
+      "fenSource": "bank-full-time",
+      "screenCheck": "match"
     },
     {
       "t": 1047.0,
@@ -2269,7 +2423,8 @@
       "game": "second game: Modern Defence",
       "tOld": 1043.7,
       "tSource": "ledger",
-      "fenSource": "bank-full-time"
+      "fenSource": "bank-full-time",
+      "screenCheck": "match"
     },
     {
       "t": 1054.6,
@@ -2289,7 +2444,8 @@
       "game": "second game: Modern Defence",
       "tOld": 1050.6,
       "tSource": "ledger",
-      "fenSource": "bank-full-time"
+      "fenSource": "bank-full-time",
+      "screenCheck": "match"
     },
     {
       "t": 1072.2,
@@ -2309,7 +2465,8 @@
       "game": "second game: Modern Defence",
       "tOld": 1072.4,
       "tSource": "ledger",
-      "fenSource": "bank-full-time"
+      "fenSource": "bank-full-time",
+      "screenCheck": "match"
     },
     {
       "t": 1082.2,
@@ -2329,7 +2486,8 @@
       "game": "second game: Modern Defence",
       "tOld": 1085.6,
       "tSource": "ledger",
-      "fenSource": "bank-full-time"
+      "fenSource": "bank-full-time",
+      "screenCheck": "match"
     },
     {
       "t": 1088.6,
@@ -2349,12 +2507,13 @@
       "game": "second game: Modern Defence",
       "tOld": 1087.8,
       "tSource": "ledger",
-      "fenSource": "bank-full-time"
+      "fenSource": "bank-full-time",
+      "screenCheck": "match"
     },
     {
       "t": 1098.1,
       "tEstimated": true,
-      "fen": "rnbq2k1/ppp1prb1/6pp/2Np4/3P4/2P2N1P/PP3PP1/R1BQK2R b KQ - 1 10",
+      "fen": "rnbq2k1/ppp1prb1/6pp/3p4/3PN3/2P2N1P/PP3PP1/R1BQK2R w KQ - 0 10",
       "noteId": null,
       "san": null,
       "idea": "Don't kick the c5 knight with ...b6; it would help him",
@@ -2369,7 +2528,9 @@
       "game": "second game: Modern Defence",
       "tOld": 1103.4,
       "tSource": "ledger",
-      "fenSource": "bank-full-time"
+      "fenSource": "screen",
+      "fenWas": "rnbq2k1/ppp1prb1/6pp/2Np4/3P4/2P2N1P/PP3PP1/R1BQK2R b KQ - 1 10",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1106.2,
@@ -2389,7 +2550,8 @@
       "game": "second game: Modern Defence",
       "tOld": 1114.0,
       "tSource": "ledger",
-      "fenSource": "bank-full-time"
+      "fenSource": "bank-full-time",
+      "screenCheck": "match"
     },
     {
       "t": 1123.7,
@@ -2430,7 +2592,8 @@
       "game": "second game: Modern Defence",
       "tOld": 1137.8,
       "tSource": "ledger",
-      "fenSource": "bank-full-time"
+      "fenSource": "bank-full-time",
+      "screenCheck": "match"
     },
     {
       "t": 1141.4,
@@ -2471,7 +2634,8 @@
       "game": "second game: Modern Defence",
       "tOld": 1166.2,
       "tSource": "ledger",
-      "fenSource": "bank-full-time"
+      "fenSource": "bank-full-time",
+      "screenCheck": "match"
     },
     {
       "t": 1167.1,
@@ -2491,7 +2655,8 @@
       "game": "second game: Modern Defence",
       "tOld": 1186.5,
       "tSource": "ledger",
-      "fenSource": "bank-full-time"
+      "fenSource": "bank-full-time",
+      "screenCheck": "match"
     },
     {
       "t": 1183.4,
@@ -2511,7 +2676,8 @@
       "game": "second game: Modern Defence",
       "tOld": 1192.8,
       "tSource": "ledger",
-      "fenSource": "bank-full-time"
+      "fenSource": "bank-full-time",
+      "screenCheck": "match"
     },
     {
       "t": 1167.1,
@@ -2531,7 +2697,8 @@
       "game": "second game: Modern Defence",
       "tOld": 1203.7,
       "tSource": "ledger",
-      "fenSource": "bank-full-time"
+      "fenSource": "bank-full-time",
+      "screenCheck": "match"
     },
     {
       "t": 1213.7,
@@ -2551,7 +2718,8 @@
       "game": "second game: Modern Defence",
       "tOld": 1224.3,
       "tSource": "ledger",
-      "fenSource": "bank-full-time"
+      "fenSource": "bank-full-time",
+      "screenCheck": "match"
     },
     {
       "t": 1220.5,
@@ -2571,7 +2739,8 @@
       "game": "second game: Modern Defence",
       "tOld": 1249.3,
       "tSource": "ledger",
-      "fenSource": "bank-full-time"
+      "fenSource": "bank-full-time",
+      "screenCheck": "match"
     },
     {
       "t": 1228.6,
@@ -2597,7 +2766,7 @@
     {
       "t": 1238.8,
       "tEstimated": true,
-      "fen": "r5k1/2p1p3/1p1q2pp/p2pbb2/5r2/1NP4P/PP1Q1PP1/2KR3R w - - 0 18",
+      "fen": "r5k1/2p1p1b1/1pnq2pp/p2pNb2/3P1r2/1NP4P/PP1Q1PP1/2KR3R b - - 1 16",
       "noteId": null,
       "san": null,
       "idea": "A piece up, a queen trade suits Black; otherwise win another pawn",
@@ -2612,7 +2781,9 @@
       "game": "second game: Modern Defence",
       "tOld": 1265.6,
       "tSource": "ledger",
-      "fenSource": "bank-full-time"
+      "fenSource": "screen",
+      "fenWas": "r5k1/2p1p3/1p1q2pp/p2pbb2/5r2/1NP4P/PP1Q1PP1/2KR3R w - - 0 18",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1256.6,
@@ -2632,7 +2803,8 @@
       "game": "second game: Modern Defence",
       "tOld": 1285.2,
       "tSource": "ledger",
-      "fenSource": "bank-full-time"
+      "fenSource": "bank-full-time",
+      "screenCheck": "match"
     },
     {
       "t": 1264.6,
@@ -2673,7 +2845,8 @@
       "game": "second game: Modern Defence",
       "tOld": 1308.1,
       "tSource": "ledger",
-      "fenSource": "bank-full-time"
+      "fenSource": "bank-full-time",
+      "screenCheck": "match"
     },
     {
       "t": 1307.9,
@@ -2720,7 +2893,7 @@
     {
       "t": 1330.0,
       "tEstimated": true,
-      "fen": "r5k1/4p3/1p3bpp/2pR1b2/5rP1/2P2P1P/Pp1N4/2K1R3 w - - 0 24",
+      "fen": "r5k1/4p3/1p3bpp/2pR1b2/5r2/p1P2P1P/PP1N2P1/2K1R3 w - - 0 23",
       "noteId": null,
       "san": null,
       "idea": "If White plays b3 he concedes c3 and his position collapses",
@@ -2735,7 +2908,9 @@
       "game": "second game: Modern Defence",
       "tOld": 1339.9,
       "tSource": "ledger",
-      "fenSource": "bank-full-time"
+      "fenSource": "screen",
+      "fenWas": "r5k1/4p3/1p3bpp/2pR1b2/5rP1/2P2P1P/Pp1N4/2K1R3 w - - 0 24",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1338.0,
@@ -2755,7 +2930,8 @@
       "game": "second game: Modern Defence",
       "tOld": 1351.8,
       "tSource": "ledger",
-      "fenSource": "bank-full-time"
+      "fenSource": "bank-full-time",
+      "screenCheck": "match"
     },
     {
       "t": 1349.0,
@@ -2775,7 +2951,8 @@
       "game": "second game: Modern Defence",
       "tOld": 1379.9,
       "tSource": "ledger",
-      "fenSource": "bank-full-time"
+      "fenSource": "bank-full-time",
+      "screenCheck": "match"
     },
     {
       "t": 1377.5,
@@ -2795,12 +2972,13 @@
       "game": "second game: Modern Defence",
       "tOld": 1389.6,
       "tSource": "ledger",
-      "fenSource": "bank-full-time"
+      "fenSource": "bank-full-time",
+      "screenCheck": "match"
     },
     {
       "t": 1394.2,
       "tEstimated": true,
-      "fen": "2r3k1/4p3/1p3bpp/3R1P2/1r6/1PP2P1P/1K6/4R3 w - - 1 28",
+      "fen": "r5k1/4p3/1p3bpp/3R1P2/1r6/1pP2P1P/PK6/4R3 w - - 0 27",
       "noteId": null,
       "san": null,
       "idea": "...Rc8 forces his rook passive; then just collect pawns",
@@ -2815,7 +2993,9 @@
       "game": "second game: Modern Defence",
       "tOld": 1409.3,
       "tSource": "ledger",
-      "fenSource": "bank-full-time"
+      "fenSource": "screen",
+      "fenWas": "2r3k1/4p3/1p3bpp/3R1P2/1r6/1PP2P1P/1K6/4R3 w - - 1 28",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1402.2,
@@ -2835,7 +3015,8 @@
       "game": "second game: Modern Defence",
       "tOld": 1439.3,
       "tSource": "ledger",
-      "fenSource": "bank-full-time"
+      "fenSource": "bank-full-time",
+      "screenCheck": "match"
     },
     {
       "t": 1430.5,
@@ -2855,7 +3036,8 @@
       "game": "second game: Modern Defence",
       "tOld": 1452.1,
       "tSource": "ledger",
-      "fenSource": "bank-full-time"
+      "fenSource": "bank-full-time",
+      "screenCheck": "match"
     },
     {
       "t": 1440.5,
@@ -2881,7 +3063,7 @@
     {
       "t": 1447.6,
       "tEstimated": true,
-      "fen": "2r3k1/1R2p3/1p3b1p/5Pp1/8/1PP1RP1r/1K6/8 w - - 0 31",
+      "fen": "2r3k1/3Rp3/1p3b1p/5Pp1/7r/1PP1RP1P/1K6/8 w - - 2 30",
       "noteId": null,
       "san": null,
       "idea": "Ignore his threats; the h-pawn runs too fast to be stopped",
@@ -2896,12 +3078,14 @@
       "game": "second game: Modern Defence",
       "tOld": 1472.8,
       "tSource": "ledger",
-      "fenSource": "bank-full-time"
+      "fenSource": "screen",
+      "fenWas": "2r3k1/1R2p3/1p3b1p/5Pp1/8/1PP1RP1r/1K6/8 w - - 0 31",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1478.6,
       "tEstimated": true,
-      "fen": "2r3k1/4p3/R4b2/5Pp1/1P6/1KP1RP1p/8/7r w - - 0 35",
+      "fen": "2r3k1/4p3/1R3b2/5Pp1/1P5p/1KP1RP2/8/7r w - - 2 34",
       "noteId": null,
       "san": null,
       "idea": "Don't be cavalier: still check whether he threatens your rook",
@@ -2916,7 +3100,9 @@
       "game": "second game: Modern Defence",
       "tOld": 1499.0,
       "tSource": "ledger",
-      "fenSource": "bank-full-time"
+      "fenSource": "screen",
+      "fenWas": "2r3k1/4p3/R4b2/5Pp1/1P6/1KP1RP1p/8/7r w - - 0 35",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1520.5,
@@ -2936,12 +3122,13 @@
       "game": "second game: Modern Defence",
       "tOld": 1544.3,
       "tSource": "ledger",
-      "fenSource": "bank-full-time"
+      "fenSource": "bank-full-time",
+      "screenCheck": "match"
     },
     {
       "t": 1552.1,
       "tEstimated": true,
-      "fen": "6k1/4p3/8/1P3Pp1/8/5r2/1R4K1/5q2 w - - 2 44",
+      "fen": "6k1/4p3/8/5Pp1/1P6/5P2/1R1K3p/2r5 b - - 2 39",
       "noteId": null,
       "san": null,
       "idea": "Then promote with check and finish with a ladder mate",
@@ -2956,12 +3143,14 @@
       "game": "second game: Modern Defence",
       "tOld": 1555.9,
       "tSource": "ledger",
-      "fenSource": "bank-full-time"
+      "fenSource": "screen",
+      "fenWas": "6k1/4p3/8/1P3Pp1/8/5r2/1R4K1/5q2 w - - 2 44",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1578.4,
       "tEstimated": true,
-      "fen": null,
+      "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
       "noteId": null,
       "san": null,
       "idea": "Seeing Bc4 and Nf6, connect the dots: ...Nxe4 breaks his centre",
@@ -2977,7 +3166,9 @@
       "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
       "game": "second game: Modern Defence",
       "tOld": 1577.8,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1599.4,
@@ -2998,12 +3189,13 @@
       "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
       "game": "second game: Modern Defence",
       "tOld": 1613.4,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "screen not in bank"
     },
     {
       "t": 1646.9,
       "tEstimated": true,
-      "fen": null,
+      "fen": "rnbq2k1/ppp1prbp/3p2p1/8/3PN3/5N1P/PPP2PP1/R1BQK2R b KQ - 0 8",
       "noteId": null,
       "san": null,
       "idea": "Without ...h6, Ng5-e6 forces Black to give up the light bishop",
@@ -3019,12 +3211,14 @@
       "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
       "game": "second game: Modern Defence",
       "tOld": 1653.1,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1639.8,
       "tEstimated": true,
-      "fen": null,
+      "fen": "rnbq2k1/ppp1prb1/3p2pp/8/3PN3/5N1P/PPP2PP1/R1BQK2R w KQ - 0 9",
       "noteId": null,
       "san": null,
       "idea": "A GM might just develop; ...h6 was to show prophylaxis",
@@ -3040,7 +3234,9 @@
       "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
       "game": "second game: Modern Defence",
       "tOld": 1636.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1663.9,
@@ -3061,12 +3257,13 @@
       "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
       "game": "second game: Modern Defence",
       "tOld": 1664.6,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "screen not in bank"
     },
     {
       "t": 1690.5,
       "tEstimated": true,
-      "fen": null,
+      "fen": "r1bq2k1/ppp1prb1/2n3pp/2Np4/3P4/2P2N1P/PP3PP1/R1BQK2R w KQ - 2 11",
       "noteId": null,
       "san": null,
       "idea": "Not ...g5: too many kingside weaknesses",
@@ -3082,12 +3279,14 @@
       "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
       "game": "second game: Modern Defence",
       "tOld": 1689.9,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1710.1,
       "tEstimated": true,
-      "fen": null,
+      "fen": "r1bq2k1/ppp1prb1/2n3pp/2Np4/3P4/2P2N1P/PP3PP1/R1BQK2R w KQ - 2 11",
       "noteId": null,
       "san": null,
       "idea": "Ng5 with tempo on the rook would gain White time over e6",
@@ -3103,7 +3302,9 @@
       "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
       "game": "second game: Modern Defence",
       "tOld": 1701.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1132.8,
@@ -3123,12 +3324,13 @@
       "game": "second game: Modern Defence",
       "tOld": 1709.3,
       "tSource": "ledger",
-      "fenSource": "bank-full-time"
+      "fenSource": "bank-full-time",
+      "screenCheck": "match"
     },
     {
       "t": 1739.5,
       "tEstimated": true,
-      "fen": null,
+      "fen": "r1bq2k1/ppp1p1b1/2n3pp/2Np4/3P1r2/2P2N1P/PP3PP1/R2QK2R w KQ - 0 12",
       "noteId": null,
       "san": null,
       "idea": "...Qd6 also prepares ...e5, dissolving the weakness",
@@ -3144,7 +3346,9 @@
       "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
       "game": "second game: Modern Defence",
       "tOld": 1732.4,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1749.2,
@@ -3186,7 +3390,8 @@
       "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
       "game": "second game: Modern Defence",
       "tOld": 1757.4,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "screen not in bank"
     },
     {
       "t": 1777.5,
@@ -3275,7 +3480,7 @@
     {
       "t": 1868.1,
       "tEstimated": true,
-      "fen": null,
+      "fen": "r5k1/2p1p3/1p3bpp/p2R1b2/5r2/1NP2P1P/PP4P1/2K4R b - - 0 20",
       "noteId": null,
       "san": null,
       "idea": "Keeping the dark bishop on the long diagonal won the game",
@@ -3291,12 +3496,14 @@
       "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
       "game": "second game: Modern Defence",
       "tOld": 1870.2,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1885.5,
       "tEstimated": true,
-      "fen": null,
+      "fen": "2r3k1/4p3/5b2/5Pp1/1P6/1KP1RP2/1R5p/7r b - - 1 36",
       "noteId": null,
       "san": null,
       "idea": "...Rxc3 works because the bishop controls c3",
@@ -3312,7 +3519,9 @@
       "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
       "game": "second game: Modern Defence",
       "tOld": 1881.8,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 635.8,
@@ -3331,7 +3540,8 @@
       "derivedFen": "r2r2k1/2pb1ppp/ppn1p2q/2Nn4/P1BP4/1P3N1P/2P2PP1/R2QR1K1 w - - 0 18",
       "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
       "tOld": 641.1,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "screen not in bank"
     },
     {
       "t": 660.7,
@@ -3350,7 +3560,8 @@
       "derivedFen": "r2r2k1/2pb1ppp/ppn1p2q/2Nn4/P1BP4/1P3N1P/2P2PP1/R2QR1K1 w - - 0 18",
       "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
       "tOld": 652.8,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "screen not in bank"
     },
     {
       "t": 761.4,
@@ -3388,7 +3599,7 @@
     },
     {
       "t": 859.3,
-      "fen": null,
+      "fen": "r2rb1k1/2p1n1pp/pp2Rp2/3n4/P2P1qN1/1P1B1N1P/2P2PP1/R2Q2K1 b - - 0 22",
       "noteId": null,
       "san": null,
       "idea": "Had ...f6 come earlier, no direct pawn win; just centralize the queen",
@@ -3403,11 +3614,13 @@
       "derivedFen": "r2rb1k1/2p1n1pp/pp2pp2/3n4/P2PRqN1/1P1B1N1P/2P2PP1/R2Q2K1 b - - 3 22",
       "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
       "tOld": 838.1,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 905.2,
-      "fen": null,
+      "fen": "r2rb1k1/2p1n1pp/pp2Rp2/3n4/P2P1qN1/1P1B1N1P/2P2PP1/R2Q2K1 b - - 0 22",
       "noteId": null,
       "san": null,
       "idea": "A queen surrounded by heavy traffic may be running out of air",
@@ -3422,7 +3635,9 @@
       "derivedFen": "r2rb1k1/2p1n1pp/pp2R3/3n1p2/P2P1qN1/1P1B1N1P/2P2PP1/R2Q2K1 b - - 0 23",
       "screenFen": "rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
       "tOld": 876.4,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 989.0,
@@ -3476,7 +3691,8 @@
       "tOld": 1007.2,
       "tSource": "ledger",
       "registerFix": "said during game 2, live",
-      "fenSource": "bank-full-time"
+      "fenSource": "bank-full-time",
+      "screenCheck": "match"
     },
     {
       "t": 1063.2,
@@ -3494,11 +3710,12 @@
       "tOld": 1032.2,
       "tSource": "ledger",
       "registerFix": "said during game 2, live",
-      "fenSource": "bank-full-time"
+      "fenSource": "bank-full-time",
+      "screenCheck": "match"
     },
     {
       "t": 1098.1,
-      "fen": "rnbq2k1/ppp1prb1/6pp/2Np4/3P4/2P2N1P/PP3PP1/R1BQK2R b KQ - 1 10",
+      "fen": "rnbq2k1/ppp1prb1/6pp/3p4/3PN3/2P2N1P/PP3PP1/R1BQK2R w KQ - 0 10",
       "noteId": null,
       "san": null,
       "idea": "White Nc5 is good since it can swing back to d3",
@@ -3512,11 +3729,13 @@
       "tOld": 1061.6,
       "tSource": "ledger",
       "registerFix": "said during game 2, live",
-      "fenSource": "bank-full-time"
+      "fenSource": "screen",
+      "fenWas": "rnbq2k1/ppp1prb1/6pp/2Np4/3P4/2P2N1P/PP3PP1/R1BQK2R b KQ - 1 10",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1098.1,
-      "fen": "rnbq2k1/ppp1prb1/6pp/2Np4/3P4/2P2N1P/PP3PP1/R1BQK2R b KQ - 1 10",
+      "fen": "rnbq2k1/ppp1prb1/6pp/3p4/3PN3/2P2N1P/PP3PP1/R1BQK2R w KQ - 0 10",
       "noteId": null,
       "san": null,
       "idea": "...b6 now would only help White; just develop with ...Nc6",
@@ -3530,7 +3749,9 @@
       "tOld": 1066.1,
       "tSource": "ledger",
       "registerFix": "said during game 2, live",
-      "fenSource": "bank-full-time"
+      "fenSource": "screen",
+      "fenWas": "rnbq2k1/ppp1prb1/6pp/2Np4/3P4/2P2N1P/PP3PP1/R1BQK2R b KQ - 1 10",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1149.9,
@@ -3566,7 +3787,8 @@
       "tOld": 1170.5,
       "tSource": "ledger",
       "registerFix": "said during game 2, live",
-      "fenSource": "bank-full-time"
+      "fenSource": "bank-full-time",
+      "screenCheck": "match"
     },
     {
       "t": 1206.6,
@@ -3602,7 +3824,8 @@
       "tOld": 1255.8,
       "tSource": "ledger",
       "registerFix": "said during game 2, live",
-      "fenSource": "bank-full-time"
+      "fenSource": "bank-full-time",
+      "screenCheck": "match"
     },
     {
       "t": 1276.4,
@@ -3623,7 +3846,7 @@
     },
     {
       "t": 1552.1,
-      "fen": "6k1/4p3/8/1P3Pp1/8/5r2/1R4K1/5q2 w - - 2 44",
+      "fen": "6k1/4p3/8/5Pp1/1P6/5P2/1R1K3p/2r5 b - - 2 39",
       "noteId": null,
       "san": null,
       "idea": "King on a checkable square lets us promote with check",
@@ -3637,11 +3860,13 @@
       "tOld": 1488.4,
       "tSource": "ledger",
       "registerFix": "said during game 2, live",
-      "fenSource": "bank-full-time"
+      "fenSource": "screen",
+      "fenWas": "6k1/4p3/8/1P3Pp1/8/5r2/1R4K1/5q2 w - - 2 44",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1618.0,
-      "fen": null,
+      "fen": "rnbq2k1/ppp1prbp/3p2p1/8/3PN3/5N1P/PPP2PP1/R1BQK2R b KQ - 0 8",
       "noteId": null,
       "san": null,
       "idea": "Black liquidates White's centre and is fine; that is why ...Nxe4 is good",
@@ -3655,7 +3880,9 @@
       "boardMissing": "a different game (his next game, a Modern Defence) played after this one; boards not tracked",
       "otherGame": "Modern Defence, next speedrun game",
       "tOld": 1555.8,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1628.6,
@@ -3673,7 +3900,8 @@
       "boardMissing": "a different game (his next game, a Modern Defence) played after this one; boards not tracked",
       "otherGame": "Modern Defence, next speedrun game",
       "tOld": 1567.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "screen not in bank"
     },
     {
       "t": 1730.7,
@@ -3691,7 +3919,8 @@
       "boardMissing": "a different game (his next game, a Modern Defence) played after this one; boards not tracked",
       "otherGame": "Modern Defence, next speedrun game",
       "tOld": 1649.9,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "screen not in bank"
     },
     {
       "t": 7.8,
@@ -3706,7 +3935,8 @@
         0
       ],
       "tOld": 10.0,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 674.6,
@@ -3727,11 +3957,12 @@
       ],
       "engine": "Nxa6 Bc8: Bxd5 exd5 Nc7 +3.28 for White (depth 18)",
       "tOld": 680.0,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "screen not in bank"
     },
     {
       "t": 866.4,
-      "fen": null,
+      "fen": "r2r2k1/2pb1ppp/ppn1p2q/3n4/P1BP4/1P1N1N1P/2P2PP1/R2QR1K1 b - - 1 18",
       "boardMissing": true,
       "movePath": [
         "(hypothetical: ...f6 played one move earlier)",
@@ -3748,7 +3979,9 @@
       ],
       "engine": "not checked: hypothetical board not recoverable",
       "tOld": 866.0,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1115.8,
@@ -3767,7 +4000,8 @@
       ],
       "engine": "...Rxf4 -4.52 for White (depth 18)",
       "tOld": 1116.0,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 1149.9,
@@ -3784,7 +4018,8 @@
       ],
       "engine": "...Bf5 engine's first choice, -5.39 for White",
       "tOld": 1153.0,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 1198.5,
@@ -3801,7 +4036,8 @@
       ],
       "engine": "g4 ...Rf3 -6.67; g3 ...Rf3 -7.75 for White (depth 18)",
       "tOld": 1199.0,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 1256.6,
@@ -3818,11 +4054,12 @@
       ],
       "engine": "...Bd6 -5.57, ...Bg7 -5.44, ...Bf6 -5.36 for White (depth 18)",
       "tOld": 1258.0,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 1386.4,
-      "fen": null,
+      "fen": "r5k1/4p3/1p3bpp/3R1b2/1rp3P1/1NP2P1P/PK6/4R3 w - - 0 26",
       "boardMissing": true,
       "movePath": [
         "...c4"
@@ -3840,7 +4077,9 @@
       ],
       "engine": "not re-checked; game score ~-5 for White throughout",
       "tOld": 1394.0,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1413.1,
@@ -3857,7 +4096,8 @@
       ],
       "engine": "...g5 -4.76, within 0.2 of best ...Rh4 -4.93 (depth 18)",
       "tOld": 1415.0,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 1608.2,
@@ -3883,7 +4123,8 @@
         172
       ],
       "tOld": 1610.0,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "screen not in bank"
     }
   ],
   "gameEndsAt": 535,

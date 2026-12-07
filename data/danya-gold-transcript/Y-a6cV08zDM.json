@@ -15,7 +15,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 23.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 38.9,
@@ -30,7 +31,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 45,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 38.9,
@@ -45,7 +47,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 45,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 49.3,
@@ -60,7 +63,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 54.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 49.3,
@@ -75,7 +79,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 54.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 88.5,
@@ -90,7 +95,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 54.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 88.5,
@@ -105,11 +111,12 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 54.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 115.7,
-      "fen": "r1bqk1nr/ppppbppp/2n5/8/2BpP3/5N2/PPP2PPP/RNBQK2R w KQkq - 2 5",
+      "fen": "r1bqkbnr/pppp1ppp/2n5/8/2BpP3/5N2/PPP2PPP/RNBQK2R b KQkq - 1 4",
       "noteId": null,
       "san": "Be7",
       "side": "b",
@@ -120,7 +127,10 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 126,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r1bqk1nr/ppppbppp/2n5/8/2BpP3/5N2/PPP2PPP/RNBQK2R w KQkq - 2 5",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 125.4,
@@ -135,7 +145,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 126,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 125.4,
@@ -150,7 +161,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 126,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 125.4,
@@ -165,7 +177,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 129.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "screen not in bank"
     },
     {
       "t": 136.5,
@@ -180,7 +193,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 129.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 151.4,
@@ -195,7 +209,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 129.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 159.4,
@@ -210,11 +225,12 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 129.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 187.4,
-      "fen": "r1bqk1nr/ppppbppp/2n5/8/2B1P3/2Pp1N2/PP3PPP/RNBQK2R w KQkq - 0 6",
+      "fen": "r1bqk1nr/ppppbppp/2n5/8/2BpP3/2P2N2/PP3PPP/RNBQK2R b KQkq - 0 5",
       "noteId": null,
       "san": "Nf6",
       "side": "b",
@@ -225,11 +241,14 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 191,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r1bqk1nr/ppppbppp/2n5/8/2B1P3/2Pp1N2/PP3PPP/RNBQK2R w KQkq - 0 6",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 187.4,
-      "fen": "r1bqk1nr/ppppbppp/2n5/8/2B1P3/2Pp1N2/PP3PPP/RNBQK2R w KQkq - 0 6",
+      "fen": "r1bqk1nr/ppppbppp/2n5/8/2BpP3/2P2N2/PP3PPP/RNBQK2R b KQkq - 0 5",
       "noteId": null,
       "san": "d3",
       "side": "b",
@@ -240,11 +259,14 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 191,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r1bqk1nr/ppppbppp/2n5/8/2B1P3/2Pp1N2/PP3PPP/RNBQK2R w KQkq - 0 6",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 187.4,
-      "fen": "r1bqk1nr/ppppbppp/2n5/8/2B1P3/2Pp1N2/PP3PPP/RNBQK2R w KQkq - 0 6",
+      "fen": "r1bqk1nr/ppppbppp/2n5/8/2BpP3/2P2N2/PP3PPP/RNBQK2R b KQkq - 0 5",
       "noteId": null,
       "san": "d3",
       "side": "b",
@@ -255,7 +277,10 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 191,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r1bqk1nr/ppppbppp/2n5/8/2B1P3/2Pp1N2/PP3PPP/RNBQK2R w KQkq - 0 6",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 200.1,
@@ -270,7 +295,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 205.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 226.5,
@@ -285,7 +311,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 205.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 237.0,
@@ -300,7 +327,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 205.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 248.3,
@@ -315,7 +343,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 258,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 248.3,
@@ -330,7 +359,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 258,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 267.4,
@@ -345,7 +375,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 262.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 267.4,
@@ -361,7 +392,8 @@
       "checkerFlag": "False on the board per Stockfish d18: after Bxf7+ Kf8, Qd5 (+0.65) is about as good as Qa4 (+0.70) and Qb5 (+0.72). He stated it live but later moved the blame: he calls Ng5 the real mistake (1562-1568) and says Qd5 'would have been' OK apart from c6 fears. Keep it only as his in-game view, tagged as refuted.",
       "register": "live",
       "tOld": 276,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 275.7,
@@ -376,7 +408,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 276,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 284.5,
@@ -391,7 +424,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 292.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 295.4,
@@ -407,7 +441,8 @@
       "checkerFlag": "False on the board: Qf5 keeps the f7 bishop guarded and Black's knight on a5 is now guarded by Qd8 (c7 vacated). He breaks off this conclusion in the same sentence when he spots the queen move. The true point (c6 attacks the queen and opens d8-a5 to guard the knight) is already idea 25.",
       "register": "live",
       "tOld": 292.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 295.4,
@@ -422,7 +457,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 308.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 295.4,
@@ -437,7 +473,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 308.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 306.3,
@@ -452,7 +489,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 308.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 326.6,
@@ -467,7 +505,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 308.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 337.4,
@@ -482,7 +521,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 308.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 337.4,
@@ -497,7 +537,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 308.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 347.6,
@@ -513,7 +554,8 @@
       "checkerFlag": "He does mention d6, but per Stockfish d18 ...d6 is +2.12 for White after Qf5 (Nf6 -0.14 is best). As a board claim 'd6 also works' is false; at most keep it tagged as his unverified suggestion.",
       "register": "live",
       "tOld": 308.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 360.6,
@@ -528,7 +570,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 351.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 360.6,
@@ -543,7 +586,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 351.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 360.6,
@@ -558,11 +602,12 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 362,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 381.8,
-      "fen": "r1bq1k1r/pp1pbBp1/2p2n1p/n4QN1/4P3/2Pp4/PP3PPP/RNB1K2R w KQ - 0 11",
+      "fen": "r1bq1k1r/pp1pbBpp/2p2n2/n4QN1/4P3/2Pp4/PP3PPP/RNB1K2R b KQ - 3 10",
       "noteId": null,
       "san": "h6",
       "side": "b",
@@ -573,7 +618,10 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 384.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r1bq1k1r/pp1pbBp1/2p2n1p/n4QN1/4P3/2Pp4/PP3PPP/RNB1K2R w KQ - 0 11",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 388.2,
@@ -588,11 +636,12 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 384.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 381.8,
-      "fen": "r1bq1k1r/pp1pbBp1/2p2n1p/n4QN1/4P3/2Pp4/PP3PPP/RNB1K2R w KQ - 0 11",
+      "fen": "r1bq1k1r/pp1pbBpp/2p2n2/n4QN1/4P3/2Pp4/PP3PPP/RNB1K2R b KQ - 3 10",
       "noteId": null,
       "san": "h6",
       "side": "b",
@@ -603,7 +652,10 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 384.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r1bq1k1r/pp1pbBp1/2p2n1p/n4QN1/4P3/2Pp4/PP3PPP/RNB1K2R w KQ - 0 11",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 405.8,
@@ -618,7 +670,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 418.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 405.8,
@@ -633,7 +686,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 418.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 429.4,
@@ -648,7 +702,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 443,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 449.4,
@@ -663,7 +718,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 443,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 457.5,
@@ -678,7 +734,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 458,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 470.3,
@@ -693,7 +750,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 475,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 491.1,
@@ -708,7 +766,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 475,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 499.5,
@@ -723,7 +782,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 475,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 509.2,
@@ -738,7 +798,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 514.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 515.8,
@@ -753,7 +814,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 514.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 515.8,
@@ -768,7 +830,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 514.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 525.4,
@@ -783,11 +846,12 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 514.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 536.2,
-      "fen": "r1b2k1r/pp1pq1p1/2p2bB1/5Qp1/2n5/2PpB3/PP3PPP/RN2K2R w KQ - 4 15",
+      "fen": "r1b2k1r/pp1pq1p1/2p2bB1/n4Qp1/8/2Pp4/PP3PPP/RNB1K2R w KQ - 2 14",
       "noteId": null,
       "san": "Nc4",
       "side": "b",
@@ -798,7 +862,10 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 562.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r1b2k1r/pp1pq1p1/2p2bB1/5Qp1/2n5/2PpB3/PP3PPP/RN2K2R w KQ - 4 15",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 568.0,
@@ -813,7 +880,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 562.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 568.0,
@@ -828,7 +896,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 562.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 577.8,
@@ -843,7 +912,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 577.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 577.8,
@@ -858,7 +928,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 577.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 625.8,
@@ -873,7 +944,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 627.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 636.6,
@@ -888,7 +960,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 627.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 636.6,
@@ -903,7 +976,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 644,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 644.5,
@@ -918,7 +992,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 656.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 651.8,
@@ -933,11 +1008,12 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 656.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 661.7,
-      "fen": "r1b2k1r/pp2q1p1/2p2bn1/3p2p1/8/2PpB3/PP3PPP/RN1Q1RK1 w - - 0 18",
+      "fen": "r1b2k1r/pp2q1p1/2p2bB1/3pn1p1/8/2PpBQ2/PP3PPP/RN3RK1 w - - 2 17",
       "noteId": null,
       "san": "Nxg6",
       "side": "b",
@@ -948,7 +1024,10 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 686,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r1b2k1r/pp2q1p1/2p2bn1/3p2p1/8/2PpB3/PP3PPP/RN1Q1RK1 w - - 0 18",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 700.2,
@@ -963,7 +1042,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 690,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 700.2,
@@ -978,7 +1058,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 690,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 707.8,
@@ -993,7 +1074,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 715.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 714.4,
@@ -1008,7 +1090,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 715.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 714.4,
@@ -1023,7 +1106,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 715.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 724.6,
@@ -1038,7 +1122,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 715.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 736.5,
@@ -1053,7 +1138,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 748,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 736.5,
@@ -1068,11 +1154,12 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 748,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 746.2,
-      "fen": "r1b2k1r/pp4p1/2p2b2/3pq3/5p2/2PQ4/PP4PP/RN3RK1 w - - 0 21",
+      "fen": "r1b2k1r/pp4p1/2p2bn1/3pq1p1/5P2/2PQB3/PP4PP/RN3RK1 b - - 0 19",
       "noteId": null,
       "san": "gxf4",
       "side": "b",
@@ -1083,7 +1170,10 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 753.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r1b2k1r/pp4p1/2p2b2/3pq3/5p2/2PQ4/PP4PP/RN3RK1 w - - 0 21",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 755.4,
@@ -1098,11 +1188,12 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 753.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 755.4,
-      "fen": "r1b2k1r/pp4p1/2p2b2/3p4/5p2/2PQq3/PP1N2PP/R4RK1 w - - 2 22",
+      "fen": "r1b2k1r/pp4p1/2p2b2/3pq3/5p2/2PQ4/PP4PP/RN3RK1 w - - 0 21",
       "noteId": null,
       "san": "Qe3+",
       "side": "b",
@@ -1113,7 +1204,10 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 785.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r1b2k1r/pp4p1/2p2b2/3p4/5p2/2PQq3/PP1N2PP/R4RK1 w - - 2 22",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 786.6,
@@ -1128,7 +1222,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 794.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 801.6,
@@ -1143,7 +1238,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 805.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 824.5,
@@ -1158,7 +1254,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 834.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 835.3,
@@ -1173,11 +1270,12 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 839.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 835.3,
-      "fen": "r4k1r/pp4p1/2p2b2/3pN3/6b1/2P5/PP2p1PP/R4RK1 w - - 0 25",
+      "fen": "r4k1r/pp4p1/2p2b2/3p4/6b1/2P1pN2/PP4PP/R4RK1 w - - 2 24",
       "noteId": null,
       "san": "e2",
       "side": "b",
@@ -1188,11 +1286,14 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 841.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r4k1r/pp4p1/2p2b2/3pN3/6b1/2P5/PP2p1PP/R4RK1 w - - 0 25",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 844.5,
-      "fen": "r4k1r/pp4p1/2p2b2/3p4/6N1/2P5/PP4PP/R4nK1 w - - 0 26",
+      "fen": "r4k1r/pp4p1/2p2b2/3pN3/6b1/2P5/PP2p1PP/R4RK1 w - - 0 25",
       "noteId": null,
       "san": "exf1=N",
       "side": "b",
@@ -1203,11 +1304,14 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 847,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r4k1r/pp4p1/2p2b2/3p4/6N1/2P5/PP4PP/R4nK1 w - - 0 26",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 852.7,
-      "fen": "r6r/pp2k1p1/2p2b2/3p4/6N1/2P5/PP4PP/5RK1 w - - 1 27",
+      "fen": "r4k1r/pp4p1/2p2b2/3p4/6N1/2P5/PP4PP/5RK1 b - - 0 26",
       "noteId": null,
       "san": "Ke7",
       "side": "b",
@@ -1218,11 +1322,14 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 855.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r6r/pp2k1p1/2p2b2/3p4/6N1/2P5/PP4PP/5RK1 w - - 1 27",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 864.8,
-      "fen": "r6r/pp2k1p1/2p2b2/3p4/6N1/2P5/PP4PP/5RK1 w - - 1 27",
+      "fen": "r6r/pp1k2p1/2p2b2/3p4/8/2P1N3/PP4PP/5RK1 w - - 3 28",
       "noteId": null,
       "san": "Ke7",
       "side": "b",
@@ -1233,11 +1340,14 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 855.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r6r/pp2k1p1/2p2b2/3p4/6N1/2P5/PP4PP/5RK1 w - - 1 27",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 864.8,
-      "fen": "r6r/pp2k1p1/2p2b2/3p4/6N1/2P5/PP4PP/5RK1 w - - 1 27",
+      "fen": "r6r/pp1k2p1/2p2b2/3p4/8/2P1N3/PP4PP/5RK1 w - - 3 28",
       "noteId": null,
       "san": null,
       "side": "b",
@@ -1248,11 +1358,14 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 855.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r6r/pp2k1p1/2p2b2/3p4/6N1/2P5/PP4PP/5RK1 w - - 1 27",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 873.8,
-      "fen": "r6r/pp2k1p1/2p2b2/3p4/6N1/2P5/PP4PP/5RK1 w - - 1 27",
+      "fen": "r6r/pp1k2p1/2p2b2/3p4/8/2P1N3/PP4PP/5RK1 w - - 3 28",
       "noteId": null,
       "san": null,
       "side": "b",
@@ -1263,11 +1376,14 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 855.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r6r/pp2k1p1/2p2b2/3p4/6N1/2P5/PP4PP/5RK1 w - - 1 27",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 888.3,
-      "fen": "r6r/pp2k1p1/2p2b2/3p4/6N1/2P5/PP4PP/5RK1 w - - 1 27",
+      "fen": "4rr2/pp1k2p1/2p2b2/3p4/6N1/2P5/PP4PP/3R2K1 w - - 7 30",
       "noteId": null,
       "san": "d4",
       "side": "b",
@@ -1278,11 +1394,14 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 855.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r6r/pp2k1p1/2p2b2/3p4/6N1/2P5/PP4PP/5RK1 w - - 1 27",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 896.2,
-      "fen": "r6r/pp2k1p1/2p2b2/3p4/6N1/2P5/PP4PP/5RK1 w - - 1 27",
+      "fen": "4rr2/pp1k2p1/2p2b2/3p4/2P3N1/8/PP4PP/3R2K1 b - - 0 30",
       "noteId": null,
       "san": null,
       "side": "b",
@@ -1293,11 +1412,14 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 855.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r6r/pp2k1p1/2p2b2/3p4/6N1/2P5/PP4PP/5RK1 w - - 1 27",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 908.2,
-      "fen": "r6r/pp2k1p1/2p2b2/3p4/6N1/2P5/PP4PP/5RK1 w - - 1 27",
+      "fen": "4rr2/pp4p1/2pk1b2/3p4/1PP3N1/8/P5PP/3R2K1 b - - 0 31",
       "noteId": null,
       "san": null,
       "side": "b",
@@ -1308,11 +1430,14 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 855.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r6r/pp2k1p1/2p2b2/3p4/6N1/2P5/PP4PP/5RK1 w - - 1 27",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 935.5,
-      "fen": "r6r/pp2k1p1/2p2b2/3p4/6N1/2P5/PP4PP/5RK1 w - - 1 27",
+      "fen": "5r2/ppk3p1/2p5/2Pp4/1P4N1/P7/6PP/4b1K1 w - - 0 35",
       "noteId": null,
       "san": null,
       "side": "b",
@@ -1323,11 +1448,14 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 855.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r6r/pp2k1p1/2p2b2/3p4/6N1/2P5/PP4PP/5RK1 w - - 1 27",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 951.6,
-      "fen": "r6r/pp2k1p1/2p2b2/3p4/6N1/2P5/PP4PP/5RK1 w - - 1 27",
+      "fen": "5r2/ppk3p1/2p5/2P5/1P1p4/P2N2bP/6P1/6K1 b - - 3 37",
       "noteId": null,
       "san": null,
       "side": "b",
@@ -1338,11 +1466,14 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 855.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r6r/pp2k1p1/2p2b2/3p4/6N1/2P5/PP4PP/5RK1 w - - 1 27",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1025.8,
-      "fen": "r6r/pp2k1p1/2p2b2/3p4/6N1/2P5/PP4PP/5RK1 w - - 1 27",
+      "fen": "8/1p1k2p1/1Pp5/P7/5b2/7P/5KP1/r4q2 w - - 2 49",
       "noteId": null,
       "san": null,
       "side": "b",
@@ -1353,11 +1484,14 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 855.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r6r/pp2k1p1/2p2b2/3p4/6N1/2P5/PP4PP/5RK1 w - - 1 27",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1291.9,
-      "fen": "r1bqkb1r/pppp1ppp/2n2n2/8/2BpP3/5N2/PPP2PPP/RNBQK2R w KQkq - 2 5",
+      "fen": "r1bqk1nr/ppppbppp/2n5/8/2BpP3/5N2/PPP2PPP/RNBQK2R w KQkq - 2 5",
       "noteId": null,
       "san": "Nf6",
       "side": "b",
@@ -1368,11 +1502,14 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1296,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r1bqkb1r/pppp1ppp/2n2n2/8/2BpP3/5N2/PPP2PPP/RNBQK2R w KQkq - 2 5",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1291.9,
-      "fen": "r1bqkb1r/ppp2ppp/2n2n2/3pP3/2Bp4/5N2/PPP2PPP/RNBQK2R w KQkq d6 0 6",
+      "fen": "r1bqk1nr/ppppbppp/2n5/8/2BpP3/5N2/PPP2PPP/RNBQK2R w KQkq - 2 5",
       "noteId": null,
       "san": "d5",
       "side": "b",
@@ -1383,7 +1520,10 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1302.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r1bqkb1r/ppp2ppp/2n2n2/3pP3/2Bp4/5N2/PPP2PPP/RNBQK2R w KQkq d6 0 6",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1303.1,
@@ -1398,7 +1538,8 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1302.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 1312.6,
@@ -1413,7 +1554,8 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1318.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 1321.5,
@@ -1428,7 +1570,8 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1322,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 1321.5,
@@ -1443,11 +1586,12 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1322,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 1330.7,
-      "fen": "r1bqk1nr/pppp1ppp/2n5/2b5/2BpP3/5N2/PPP2PPP/RNBQK2R w KQkq - 2 5",
+      "fen": "r2qkb1r/pppb1ppp/2n5/1B1pP3/3Nn3/8/PPP2PPP/RNBQK2R w KQkq - 1 8",
       "noteId": null,
       "san": "Bc5",
       "side": "b",
@@ -1458,11 +1602,14 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1339.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r1bqk1nr/pppp1ppp/2n5/2b5/2BpP3/5N2/PPP2PPP/RNBQK2R w KQkq - 2 5",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1330.7,
-      "fen": "r1bqk1nr/pppp1ppp/2n5/2b5/2B1P3/2p2N2/PP3PPP/RNBQK2R w KQkq - 0 6",
+      "fen": "r2qkb1r/pppb1ppp/2n5/1B1pP3/3Nn3/8/PPP2PPP/RNBQK2R w KQkq - 1 8",
       "noteId": null,
       "san": "Qd5",
       "side": "w",
@@ -1473,7 +1620,10 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1344,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r1bqk1nr/pppp1ppp/2n5/2b5/2B1P3/2p2N2/PP3PPP/RNBQK2R w KQkq - 0 6",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1367.5,
@@ -1488,7 +1638,8 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1371.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 1358.6,
@@ -1503,11 +1654,12 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1371.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 1377.0,
-      "fen": "r1bq2nr/pppp1kpp/2n5/2bQ4/4P3/2p2N2/PP3PPP/RNB1K2R b KQ - 1 9",
+      "fen": "r1bqk1nr/pppp1ppp/2n5/2b5/2B1P3/2p2N2/PP3PPP/RNBQK2R w KQkq - 0 6",
       "noteId": null,
       "san": "Bxf7+",
       "side": "w",
@@ -1518,11 +1670,14 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1394,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r1bq2nr/pppp1kpp/2n5/2bQ4/4P3/2p2N2/PP3PPP/RNB1K2R b KQ - 1 9",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1384.0,
-      "fen": "r1bq2nr/pppp1kpp/2n5/2bQ4/4P3/2p2N2/PP3PPP/RNB1K2R b KQ - 1 9",
+      "fen": "r1bqk1nr/pppp1ppp/2n5/2b5/2B1P3/2p2N2/PP3PPP/RNBQK2R w KQkq - 0 6",
       "noteId": null,
       "san": "Bxf7+",
       "side": "w",
@@ -1533,7 +1688,10 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1394,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r1bq2nr/pppp1kpp/2n5/2bQ4/4P3/2p2N2/PP3PPP/RNB1K2R b KQ - 1 9",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1396.1,
@@ -1548,7 +1706,8 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1397,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 1406.1,
@@ -1563,11 +1722,12 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1407,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 1415.4,
-      "fen": "r1bqk2r/ppppbppp/2n4B/3Q4/2B1P3/2p2N2/PP3PPP/RN2K2R b KQkq - 0 8",
+      "fen": "r1bqk1nr/ppppbppp/2n5/3Q4/2B1P3/2p2N2/PP3PPP/RNB1K2R b KQkq - 1 7",
       "noteId": null,
       "san": "Nh6",
       "side": "b",
@@ -1578,11 +1738,14 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1419,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r1bqk2r/ppppbppp/2n4B/3Q4/2B1P3/2p2N2/PP3PPP/RN2K2R b KQkq - 0 8",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1415.4,
-      "fen": "r1bqk1nr/ppppbppp/2n5/8/2BpP3/2P2N2/PP3PPP/RNBQK2R w KQkq - 1 6",
+      "fen": "r1bqk1nr/ppppbppp/2n5/3Q4/2B1P3/2p2N2/PP3PPP/RNB1K2R b KQkq - 1 7",
       "noteId": null,
       "san": "d3",
       "side": "b",
@@ -1593,7 +1756,10 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1423.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r1bqk1nr/ppppbppp/2n5/8/2BpP3/2P2N2/PP3PPP/RNBQK2R w KQkq - 1 6",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1434.9,
@@ -1608,7 +1774,8 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1423.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "screen not in bank"
     },
     {
       "t": 1434.9,
@@ -1623,7 +1790,8 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1449.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "screen not in bank"
     },
     {
       "t": 1448.4,
@@ -1638,7 +1806,8 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1449.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 1460.0,
@@ -1653,7 +1822,8 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1481,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 1460.0,
@@ -1668,11 +1838,12 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1481,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 1470.8,
-      "fen": "r1bq1knr/p1ppbBpp/1p6/n7/Q3P3/2Pp1N2/PP3PPP/RNB1K2R b KQ - 1 12",
+      "fen": "r1bq1knr/ppppbBpp/8/n7/4P3/1QPp1N2/PP3PPP/RNB1K2R w KQ - 1 8",
       "noteId": null,
       "san": "Qa4",
       "side": "w",
@@ -1683,7 +1854,10 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1481,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r1bq1knr/p1ppbBpp/1p6/n7/Q3P3/2Pp1N2/PP3PPP/RNB1K2R b KQ - 1 12",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1480.6,
@@ -1698,11 +1872,12 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1481,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 1528.6,
-      "fen": "r1bq1knr/pp1pb2p/2p3B1/n4Q2/4P3/2Pp1N2/PP3PPP/RNB1K2R b KQ - 0 11",
+      "fen": "r1bq1knr/pp1pbBpp/2p5/n4Q2/4P3/2Pp1N2/PP3PPP/RNB1K2R b KQ - 1 9",
       "noteId": null,
       "san": "g6",
       "side": "b",
@@ -1713,11 +1888,14 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1535,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r1bq1knr/pp1pb2p/2p3B1/n4Q2/4P3/2Pp1N2/PP3PPP/RNB1K2R b KQ - 0 11",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1528.6,
-      "fen": "r1bq1knr/pp2b1pp/2p1B3/n2p1Q2/4P3/2Pp1N2/PP3PPP/RNB1K2R b KQ - 1 11",
+      "fen": "r1bq1knr/pp1pbBpp/2p5/n4Q2/4P3/2Pp1N2/PP3PPP/RNB1K2R b KQ - 1 9",
       "noteId": null,
       "san": "d5",
       "side": "b",
@@ -1728,7 +1906,10 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1542,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r1bq1knr/pp2b1pp/2p1B3/n2p1Q2/4P3/2Pp1N2/PP3PPP/RNB1K2R b KQ - 1 11",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1541.6,
@@ -1743,11 +1924,12 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1542,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 1541.6,
-      "fen": "r1bq1k1r/pp1pbBpp/2p2n2/n4Q2/4P3/2Pp1N2/PP3PPP/RNB1K2R w KQ - 2 11",
+      "fen": "r1bq1knr/pp2bBpp/2p5/n2p1Q2/4P3/2Pp1N2/PP3PPP/RNB1K2R w KQ - 0 11",
       "noteId": null,
       "san": "Nf6",
       "side": "b",
@@ -1758,7 +1940,10 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1548,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r1bq1k1r/pp1pbBpp/2p2n2/n4Q2/4P3/2Pp1N2/PP3PPP/RNB1K2R w KQ - 2 11",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1552.2,
@@ -1773,11 +1958,12 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1568,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 1561.4,
-      "fen": "r1bq1k1r/pp1pb1pp/2p2n2/n4Q2/4P3/1BPp1N2/PP3PPP/RNB1K2R b KQ - 3 11",
+      "fen": "r1bq1knr/ppppbBpp/8/n7/4P3/1QPp1N2/PP3PPP/RNB1K2R w KQ - 1 8",
       "noteId": null,
       "san": "Bb3",
       "side": "w",
@@ -1789,7 +1975,10 @@
       "checkerFlag": "He says it, but per Stockfish d18 Bb3 in the Nf6 position is -2.26, worse than the game's Ng5 (-1.41); the engine's best is e5 (-0.10), which is his own idea 123. As a board claim 'better was Bb3' is false.",
       "register": "review",
       "tOld": 1571,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r1bq1k1r/pp1pb1pp/2p2n2/n4Q2/4P3/1BPp1N2/PP3PPP/RNB1K2R b KQ - 3 11",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1574.2,
@@ -1804,11 +1993,12 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1576.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 1574.2,
-      "fen": "r1bq1k1r/pp1pb1pp/2p2n2/n4Q2/4P3/1BPp1N2/PP3PPP/RNB1K2R b KQ - 3 11",
+      "fen": "r1bq1k1r/pp2b1pp/2p2n2/n2p4/4PQ2/1BPp1N2/PP3PPP/RNB1K2R b KQ - 1 12",
       "noteId": null,
       "san": "Qa4",
       "side": "w",
@@ -1819,7 +2009,10 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1581.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r1bq1k1r/pp1pb1pp/2p2n2/n4Q2/4P3/1BPp1N2/PP3PPP/RNB1K2R b KQ - 3 11",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1583.2,
@@ -1834,11 +2027,12 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1581.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "screen not in bank"
     },
     {
       "t": 1591.8,
-      "fen": "r1bq1k1r/pp1pbBpp/2p2n2/n4Q2/4P3/2Pp1N2/PP3PPP/RNB1K2R w KQ - 2 11",
+      "fen": "r1bq1k1r/pp1pbBp1/2p2n1p/n4QN1/4P3/2Pp4/PP3PPP/RNB1K2R w KQ - 0 11",
       "noteId": null,
       "san": null,
       "side": "b",
@@ -1849,11 +2043,14 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1622.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r1bq1k1r/pp1pbBpp/2p2n2/n4Q2/4P3/2Pp1N2/PP3PPP/RNB1K2R w KQ - 2 11",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1612.7,
-      "fen": "r1bq1k1r/pp1pbBpp/2p2n2/n3PQ2/8/2Pp1N2/PP3PPP/RNB1K2R b KQ - 0 11",
+      "fen": "r1bq1k1r/pp1p1Bp1/2p2b2/n4Qp1/8/2Pp4/PP3PPP/RNB1K2R w KQ - 0 13",
       "noteId": null,
       "san": "e5",
       "side": "w",
@@ -1864,11 +2061,14 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1624,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r1bq1k1r/pp1pbBpp/2p2n2/n3PQ2/8/2Pp1N2/PP3PPP/RNB1K2R b KQ - 0 11",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1623.0,
-      "fen": "r1bq3r/pp1pPkp1/2p5/n4Qp1/8/2Pp4/PP3PPP/RNB1K2R b KQ - 0 14",
+      "fen": "r1bq1k1r/pp1pbBpp/2p2n2/n4Q2/4P3/2Pp1N2/PP3PPP/RNB1K2R w KQ - 2 10",
       "noteId": null,
       "san": "Kxf7",
       "side": "b",
@@ -1879,11 +2079,14 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1638.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r1bq3r/pp1pPkp1/2p5/n4Qp1/8/2Pp4/PP3PPP/RNB1K2R b KQ - 0 14",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1636.6,
-      "fen": "r1bq3r/pp1pk1p1/2p5/n4Qp1/8/2Pp4/PP3PPP/RNB1K2R w KQ - 0 15",
+      "fen": "r1bq1k1r/pp1pbBp1/2p2P2/n4Qp1/8/2Pp4/PP3PPP/RNB1K2R b KQ - 0 12",
       "noteId": null,
       "san": "Bxg5+",
       "side": "w",
@@ -1894,7 +2097,10 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1641.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r1bq3r/pp1pk1p1/2p5/n4Qp1/8/2Pp4/PP3PPP/RNB1K2R w KQ - 0 15",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1644.1,
@@ -1909,7 +2115,8 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1654.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "screen not in bank"
     },
     {
       "t": 1672.7,
@@ -1924,11 +2131,12 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1673,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 1672.7,
-      "fen": "r1b1Qk1r/pp1p2p1/2pq1bB1/n5p1/8/2Pp4/PP3PPP/RNB1K2R b KQ - 5 16",
+      "fen": "r1b2k1r/pp1pq1p1/2p2bB1/n5p1/4Q3/2Pp4/PP3PPP/RNB1K2R b KQ - 3 15",
       "noteId": null,
       "san": "Qd6",
       "side": "b",
@@ -1939,7 +2147,10 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1682.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r1b1Qk1r/pp1p2p1/2pq1bB1/n5p1/8/2Pp4/PP3PPP/RNB1K2R b KQ - 5 16",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1687.0,
@@ -1954,11 +2165,12 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1692.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "screen not in bank"
     },
     {
       "t": 1694.4,
-      "fen": "r1b2k1r/pp1pq1p1/2p2bB1/5Qp1/2n5/2PpB3/PP3PPP/RN3RK1 b - - 5 16",
+      "fen": "r1b2k1r/pp4p1/2p2b2/n2p2p1/8/2PB4/PP3PPP/RNB1K2R b KQ - 0 17",
       "noteId": null,
       "san": "Be3",
       "side": "w",
@@ -1969,11 +2181,14 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1709,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r1b2k1r/pp1pq1p1/2p2bB1/5Qp1/2n5/2PpB3/PP3PPP/RN3RK1 b - - 5 16",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1704.1,
-      "fen": "r1b2k1r/pp1pq1p1/2p2bB1/5Qp1/2n5/2PpB3/PP3PPP/RN3RK1 b - - 5 16",
+      "fen": "r1b2k1r/pp1pq1p1/2p2bB1/5Qp1/2n5/2PpB3/PP3PPP/RN2K2R w KQ - 4 15",
       "noteId": null,
       "san": "O-O",
       "side": "w",
@@ -1984,11 +2199,14 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1709,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r1b2k1r/pp1pq1p1/2p2bB1/5Qp1/2n5/2PpB3/PP3PPP/RN3RK1 b - - 5 16",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1712.3,
-      "fen": "r1b2k1r/pp1pq1p1/2p2bB1/6p1/2n5/2PQB3/PP3PPP/RN2K2R b KQ - 0 16",
+      "fen": "r1b2k1r/pp1pq1p1/2p2bB1/5Qp1/2n5/2PpB3/PP3PPP/RN3RK1 b - - 5 15",
       "noteId": null,
       "san": "Qxd3",
       "side": "w",
@@ -1999,7 +2217,10 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1715.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r1b2k1r/pp1pq1p1/2p2bB1/6p1/2n5/2PQB3/PP3PPP/RN2K2R b KQ - 0 16",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1721.4,
@@ -2014,7 +2235,8 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1739.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 1729.0,
@@ -2029,11 +2251,12 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1739.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 1742.2,
-      "fen": "r1b1Qk1r/pp4p1/2p2bB1/2qp2p1/8/2P5/Pn3PPP/RN2K2R b KQ - 1 19",
+      "fen": "r1b2k1r/pp1pq1p1/2p2bB1/6p1/8/2PQB3/Pn3PPP/RN2K2R w KQ - 0 17",
       "noteId": null,
       "san": "Bc5",
       "side": "w",
@@ -2044,11 +2267,14 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1755.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r1b1Qk1r/pp4p1/2p2bB1/2qp2p1/8/2P5/Pn3PPP/RN2K2R b KQ - 1 19",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1752.2,
-      "fen": "r1b2k1r/pp1pq1p1/2p2bB1/6p1/n7/2P1B3/P3QPPP/RN2K2R w KQ - 2 18",
+      "fen": "r1b2k1r/pp2q1p1/2p2bB1/2Bp2p1/8/2P5/Pn2QPPP/RN2K2R b KQ - 1 18",
       "noteId": null,
       "san": "Na4",
       "side": "b",
@@ -2059,11 +2285,14 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1759.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r1b2k1r/pp1pq1p1/2p2bB1/6p1/n7/2P1B3/P3QPPP/RN2K2R w KQ - 2 18",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1759.8,
-      "fen": "r1b2k1r/pp2q1p1/2p2bB1/3p2p1/2n5/2PQB3/PP3PPP/RN2K2R w KQ - 0 17",
+      "fen": "r1b2k1r/pp1pq1p1/2p2bB1/6p1/n7/2P1B3/P3QPPP/RN2K2R w KQ - 2 18",
       "noteId": null,
       "san": "d5",
       "side": "b",
@@ -2074,11 +2303,14 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1766.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r1b2k1r/pp2q1p1/2p2bB1/3p2p1/2n5/2PQB3/PP3PPP/RN2K2R w KQ - 0 17",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1770.2,
-      "fen": "r1b2k1r/pp2q1p1/2p2bB1/3p2p1/2n5/2PQB3/PP3PPP/RN3RK1 b - - 1 17",
+      "fen": "r1b2k1r/pp2q1p1/2p2bB1/3p2p1/2n5/2PQB3/PP3PPP/RN2K2R w KQ - 0 17",
       "noteId": null,
       "san": "O-O",
       "side": "w",
@@ -2089,11 +2321,14 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1775,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r1b2k1r/pp2q1p1/2p2bB1/3p2p1/2n5/2PQB3/PP3PPP/RN3RK1 b - - 1 17",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1780.7,
-      "fen": "r1b2k1r/pp2q1p1/2p2bB1/3pn1p1/8/2P1B3/PPQ2PPP/RN3RK1 b - - 3 18",
+      "fen": "r1b2k1r/pp2q1p1/2p2bB1/3p2p1/2n5/2PQB3/PP3PPP/RN3RK1 b - - 1 17",
       "noteId": null,
       "san": "Qc2",
       "side": "w",
@@ -2104,7 +2339,10 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1795,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r1b2k1r/pp2q1p1/2p2bB1/3pn1p1/8/2P1B3/PPQ2PPP/RN3RK1 b - - 3 18",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1798.8,
@@ -2119,7 +2357,8 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1809.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 1809.0,
@@ -2134,7 +2373,8 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1822,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "screen not in bank"
     },
     {
       "t": 1833.2,
@@ -2149,7 +2389,8 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1822,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "screen not in bank"
     },
     {
       "t": 1861.3,
@@ -2164,11 +2405,12 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1883,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "screen not in bank"
     },
     {
       "t": 1883.1,
-      "fen": "r1b2k1r/pp2q1p1/2p2bQ1/3p2p1/8/2P1B3/PP3PPP/RN3RK1 b - - 0 19",
+      "fen": "r4k1r/pp4p1/2p2bQ1/3pqbp1/8/2P1B1P1/PP3P1P/RN3RK1 w - - 1 21",
       "noteId": null,
       "san": null,
       "side": "b",
@@ -2179,11 +2421,14 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1888.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r1b2k1r/pp2q1p1/2p2bQ1/3p2p1/8/2P1B3/PP3PPP/RN3RK1 b - - 0 19",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1919.4,
-      "fen": "r1b2k1r/pp2q1p1/2p2bB1/3p2p1/2n5/2PQB3/PP3PPP/RN2K2R w KQ - 0 17",
+      "fen": "r1b2k1r/pp4p1/2p2b2/3p4/5p2/2PQq3/PP1N2PP/R4RK1 w - - 2 22",
       "noteId": null,
       "san": "Bf5",
       "side": "b",
@@ -2194,11 +2439,14 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1900,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r1b2k1r/pp2q1p1/2p2bB1/3p2p1/2n5/2PQB3/PP3PPP/RN2K2R w KQ - 0 17",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1900.2,
-      "fen": "r1b2k1r/pp2q1p1/2p2bB1/3p2p1/2n5/2PQB3/PP3PPP/RN2K2R w KQ - 0 17",
+      "fen": "r1b2k1r/pp2q1p1/2p2bB1/3pn1p1/8/2PpBQ2/PP3PPP/RN3RK1 w - - 2 17",
       "noteId": null,
       "san": "Qe3+",
       "side": "b",
@@ -2209,7 +2457,10 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1900,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r1b2k1r/pp2q1p1/2p2bB1/3p2p1/2n5/2PQB3/PP3PPP/RN2K2R w KQ - 0 17",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 559.0,
@@ -2223,7 +2474,8 @@
       "source": "checker",
       "register": "live",
       "tOld": 562.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 1406.1,
@@ -2237,7 +2489,8 @@
       "source": "checker",
       "register": "review",
       "tOld": 1407,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 1822.5,
@@ -2251,11 +2504,12 @@
       "source": "checker",
       "register": "review",
       "tOld": 1822,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 661.7,
-      "fen": "r1b2k1r/pp2q1p1/2p2bn1/3p2p1/8/2PpB3/PP3PPP/RN1Q1RK1 w - - 0 18",
+      "fen": "r1b2k1r/pp2q1p1/2p2bB1/3pn1p1/8/2PpBQ2/PP3PPP/RN3RK1 w - - 2 17",
       "idea": "Tactically sharp opponents often crack first; keep composure and outlast them in calculation",
       "kind": "other",
       "noteId": null,
@@ -2265,7 +2519,10 @@
       "source": "checker",
       "register": "live",
       "tOld": 686,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r1b2k1r/pp2q1p1/2p2bn1/3p2p1/8/2PpB3/PP3PPP/RN1Q1RK1 w - - 0 18",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 0.7,
@@ -2295,7 +2552,8 @@
       "source": "sweep",
       "register": "live",
       "tOld": 205.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 316.8,
@@ -2505,7 +2763,8 @@
       "source": "sweep",
       "register": "review",
       "tOld": 1688,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 801.6,
@@ -2525,7 +2784,7 @@
     {
       "t": 1900.2,
       "tEstimated": false,
-      "fen": "r1b2k1r/pp2q1p1/2p2bB1/3p2p1/2n5/2PQB3/PP3PPP/RN2K2R w KQ - 0 17",
+      "fen": "r1b2k1r/pp2q1p1/2p2bB1/3pn1p1/8/2PpBQ2/PP3PPP/RN3RK1 w - - 2 17",
       "noteId": null,
       "san": null,
       "idea": "With an extra piece and two pawns, trading queens is simplest",
@@ -2538,7 +2797,10 @@
       "recap": false,
       "checkerFlag": null,
       "tOld": 1900,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r1b2k1r/pp2q1p1/2p2bB1/3p2p1/2n5/2PQB3/PP3PPP/RN2K2R w KQ - 0 17",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1967.4,
@@ -2658,7 +2920,8 @@
       "register": "review",
       "source": "extend-B",
       "tOld": 1540.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 1993.8,
@@ -2695,7 +2958,8 @@
       ],
       "engine": "d18: Bxf7+ Kf8 Qa4 +0.67 best; Qa4 at once -0.80; Qb5 -2.45",
       "tOld": 263,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 370.2,
@@ -2715,11 +2979,12 @@
       ],
       "engine": "d18: h6 gives Black +1.46",
       "tOld": 375,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 1036.9,
-      "fen": null,
+      "fen": "8/1p1k2p1/1Pp5/P7/5b2/7P/5KP1/r4q2 w - - 2 49",
       "boardMissing": true,
       "movePath": "an earlier move of the final attack",
       "noteId": null,
@@ -2737,7 +3002,9 @@
       ],
       "engine": "not checked: board not on screen",
       "tOld": 1041,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1265.1,

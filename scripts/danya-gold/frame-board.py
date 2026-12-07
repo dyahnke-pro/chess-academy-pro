@@ -30,7 +30,8 @@ def read_squares(path, box=(560, 0, 1280, 720)):
             mid = [sq.getpixel((i, j)) for i in range(int(S * .35), int(S * .65), 2) for j in range(int(S * .45), int(S * .75), 2)]
             m = len(core)
             dark = sum(1 for p in core if lum(p) < 60) / m
-            light_far = sum(1 for p in core if far(p) and lum(p) > 170) / m
+            # grey/cream only: his orange analysis arrows are bright but saturated
+            light_far = sum(1 for p in core if far(p) and lum(p) > 170 and max(p) - min(p) < 60) / m
             middark = sum(1 for p in mid if lum(p) < 70) / len(mid)
             # Video colour grading makes the white pieces the same cream as the light
             # squares, so a white piece on a light square shows only its dark outline;

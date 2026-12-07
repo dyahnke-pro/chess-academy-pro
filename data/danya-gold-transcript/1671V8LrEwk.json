@@ -4,7 +4,7 @@
   "ideas": [
     {
       "t": 133.2,
-      "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+      "fen": "r1bqk2r/pppp1ppp/2n5/8/1bBPn3/5N2/PP1B1PPP/RN1QK2R w KQkq - 0 8",
       "noteId": "vc-1671V8LrEwk-5",
       "san": "Bc4",
       "idea": "This opening is the Italian Game",
@@ -14,7 +14,10 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 30,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 34.1,
@@ -30,11 +33,12 @@
       "ourLineSaid": true,
       "register": "live",
       "tOld": 30,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 22.0,
-      "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
       "noteId": "vc-1671V8LrEwk-6",
       "san": "Bc5",
       "idea": "For beginners Nf6 risks the Fried Liver unless theory is known",
@@ -44,11 +48,14 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 50,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 47.1,
-      "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+      "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
       "noteId": "vc-1671V8LrEwk-6",
       "san": "Bc5",
       "idea": "Bc5 recommended: fewer tricky lines, easier to learn",
@@ -58,7 +65,10 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 50,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 56.6,
@@ -74,7 +84,8 @@
       "ourLineSaid": true,
       "register": "live",
       "tOld": 60,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 56.6,
@@ -90,7 +101,8 @@
       "ourLineSaid": true,
       "register": "live",
       "tOld": 60,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 56.6,
@@ -106,7 +118,8 @@
       "ourLineSaid": true,
       "register": "live",
       "tOld": 60,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 66.2,
@@ -122,7 +135,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 66.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 66.2,
@@ -136,7 +150,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 66.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 74.0,
@@ -150,7 +165,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 72.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 74.0,
@@ -167,7 +183,8 @@
       "ourLineSaid": true,
       "register": "live",
       "tOld": 81,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 82.3,
@@ -183,7 +200,8 @@
       "ourLineSaid": true,
       "register": "live",
       "tOld": 81,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 82.3,
@@ -197,7 +215,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 81,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 104.2,
@@ -213,7 +232,8 @@
       "ourLineSaid": true,
       "register": "live",
       "tOld": 88,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 94.0,
@@ -227,7 +247,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 88,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 121.6,
@@ -241,7 +262,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 127,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 142.3,
@@ -257,7 +279,8 @@
       "ourLineSaid": true,
       "register": "live",
       "tOld": 145,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 152.9,
@@ -271,7 +294,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 145,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 152.9,
@@ -287,7 +311,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 145,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 163.3,
@@ -303,7 +328,8 @@
       "ourLineSaid": true,
       "register": "live",
       "tOld": 164,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 183.0,
@@ -317,11 +343,12 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 164,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 196.2,
-      "fen": "r1bq1rk1/pppp1ppp/2n5/8/1bBP4/2N5/PP1N1PPP/R2QK2R w KQ - 1 10",
+      "fen": "r1bqk2r/pppp1ppp/2n5/8/1bBP4/2N5/PP1N1PPP/R2QK2R b KQkq - 0 9",
       "noteId": "vc-1671V8LrEwk-18",
       "san": "O-O",
       "idea": "Castling tucks the king away and avoids needless calculation",
@@ -334,7 +361,10 @@
       "ourLineSaid": true,
       "register": "live",
       "tOld": 205,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r1bq1rk1/pppp1ppp/2n5/8/1bBP4/2N5/PP1N1PPP/R2QK2R w KQ - 1 10",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 204.7,
@@ -350,7 +380,8 @@
       "ourLineSaid": true,
       "register": "live",
       "tOld": 205,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 215.0,
@@ -366,7 +397,8 @@
       "ourLineSaid": true,
       "register": "live",
       "tOld": 219,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 224.1,
@@ -384,7 +416,8 @@
       "ourLineSaid": true,
       "register": "live",
       "tOld": 224.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 224.1,
@@ -400,7 +433,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 225.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 232.2,
@@ -414,7 +448,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 225.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 249.4,
@@ -428,7 +463,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 244,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 258.8,
@@ -442,7 +478,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 244,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 271.3,
@@ -459,7 +496,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 244,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 271.3,
@@ -475,7 +513,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 275,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 271.3,
@@ -489,7 +528,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 275,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 291.9,
@@ -503,7 +543,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 288,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 319.1,
@@ -519,7 +560,8 @@
       "ourLineSaid": true,
       "register": "live",
       "tOld": 320.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 319.1,
@@ -533,7 +575,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 320.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 319.1,
@@ -549,7 +592,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 320.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 329.0,
@@ -563,7 +607,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 343,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 346.9,
@@ -577,11 +622,12 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 364,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 359.8,
-      "fen": "r2q1rk1/ppp2ppp/2n1b3/3p4/8/P1P5/3N1PPP/R2QRBK1 w - - 2 15",
+      "fen": "r1bq1rk1/ppp2ppp/2n5/3p4/8/P1P5/3N1PPP/R2QRBK1 b - - 1 14",
       "noteId": "vc-1671V8LrEwk-28",
       "san": "Be6",
       "idea": "Bf5 looks more natural but is the worse square",
@@ -593,7 +639,10 @@
       "ourLineSaid": true,
       "register": "live",
       "tOld": 364,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r2q1rk1/ppp2ppp/2n1b3/3p4/8/P1P5/3N1PPP/R2QRBK1 w - - 2 15",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 374.2,
@@ -607,11 +656,12 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 383.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 385.0,
-      "fen": "r2q1rk1/ppp2ppp/2n1b3/3p4/8/P1P2N2/5PPP/R2QRBK1 b - - 3 15",
+      "fen": "r2q1rk1/ppp2ppp/2n1b3/3p4/8/P1P5/3N1PPP/R2QRBK1 w - - 2 15",
       "noteId": "vc-1671V8LrEwk-30",
       "san": "Qf6",
       "idea": "Activate the queen off its home square with Qf6",
@@ -621,7 +671,10 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 389.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r2q1rk1/ppp2ppp/2n1b3/3p4/8/P1P2N2/5PPP/R2QRBK1 b - - 3 15",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 401.8,
@@ -635,7 +688,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 397,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 401.8,
@@ -654,7 +708,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 415.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 415.5,
@@ -670,7 +725,8 @@
       "ourLineSaid": true,
       "register": "live",
       "tOld": 415.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 427.0,
@@ -686,7 +742,8 @@
       "ourLineSaid": true,
       "register": "live",
       "tOld": 432.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 440.1,
@@ -702,7 +759,8 @@
       "ourLineSaid": true,
       "register": "live",
       "tOld": 432.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 461.0,
@@ -716,7 +774,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 432.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 461.0,
@@ -730,7 +789,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 475,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 475.7,
@@ -744,11 +804,12 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 475,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 495.8,
-      "fen": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
+      "fen": "r4rk1/p1p2ppp/1pn1bq2/3p4/8/PQP2N2/5PPP/1R2RBK1 b - - 1 17",
       "noteId": null,
       "san": null,
       "idea": "After Qb3, d4 push lets Qa4/Qb5 hit the c6 knight and the d4 pawn falls",
@@ -761,11 +822,14 @@
       "fenFixedSource": "chess.com live game 33116376041 (SenseiDanya, Dec 2021): moves 17-28 after ...b6",
       "fenFixedMove": "Na5",
       "tOld": 475,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 505.6,
-      "fen": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
+      "fen": "r4rk1/p1p2ppp/1pn1bq2/3p4/8/PQP2N2/5PPP/1R2RBK1 b - - 1 17",
       "noteId": null,
       "san": null,
       "idea": "Na5 hits the queen and puts the knight on a defended square",
@@ -778,11 +842,14 @@
       "fenFixedSource": "chess.com live game 33116376041 (SenseiDanya, Dec 2021): moves 17-28 after ...b6",
       "fenFixedMove": "Na5",
       "tOld": 475,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 514.6,
-      "fen": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
+      "fen": "r4rk1/p1p2ppp/1p2bq2/n2p4/8/PQP2N2/5PPP/1R2RBK1 w - - 2 18",
       "noteId": null,
       "san": null,
       "idea": "Plan: queenside expansion with c5 then d4 for a passed pawn",
@@ -795,11 +862,14 @@
       "fenFixedSource": "chess.com live game 33116376041 (SenseiDanya, Dec 2021): moves 17-28 after ...b6",
       "fenFixedMove": "Qb5",
       "tOld": 475,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 523.8,
-      "fen": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
+      "fen": "r4rk1/p1p2ppp/1p2bq2/n2p4/8/PQP2N2/5PPP/1R2RBK1 w - - 2 18",
       "noteId": null,
       "san": null,
       "idea": "Rim knight is fine: anchored by the b6 pawn and eyeing c4",
@@ -812,11 +882,14 @@
       "fenFixedSource": "chess.com live game 33116376041 (SenseiDanya, Dec 2021): moves 17-28 after ...b6",
       "fenFixedMove": "Qb5",
       "tOld": 475,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 552.7,
-      "fen": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
+      "fen": "r4rk1/p1p2ppp/1p2bq2/nQ1p4/8/P1P2N2/5PPP/1R2RBK1 b - - 3 18",
       "noteId": null,
       "san": null,
       "idea": "Qxc3 would allow Rec1 hitting c7 and give White activity",
@@ -829,11 +902,14 @@
       "fenFixedSource": "chess.com live game 33116376041 (SenseiDanya, Dec 2021): moves 17-28 after ...b6",
       "fenFixedMove": "c6",
       "tOld": 475,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 560.2,
-      "fen": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
+      "fen": "r4rk1/p1p2ppp/1p2bq2/nQ1p4/8/P1P2N2/5PPP/1R2RBK1 b - - 3 18",
       "noteId": null,
       "san": null,
       "idea": "Kick the annoying queen away with c6",
@@ -846,11 +922,14 @@
       "fenFixedSource": "chess.com live game 33116376041 (SenseiDanya, Dec 2021): moves 17-28 after ...b6",
       "fenFixedMove": "c6",
       "tOld": 475,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 573.2,
-      "fen": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
+      "fen": "r4rk1/p4ppp/1pp1bq2/nQ1p4/8/P1P2N2/5PPP/1R2RBK1 w - - 0 19",
       "noteId": null,
       "san": null,
       "idea": "When well ahead, prefer sound moves over calculation",
@@ -863,11 +942,14 @@
       "fenFixedSource": "chess.com live game 33116376041 (SenseiDanya, Dec 2021): moves 17-28 after ...b6",
       "fenFixedMove": "c6",
       "tOld": 475,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 585.9,
-      "fen": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
+      "fen": "r4rk1/p4ppp/1pp1bq2/nQ1p4/8/P1P2N2/5PPP/1R2RBK1 w - - 0 19",
       "noteId": null,
       "san": null,
       "idea": "c6 over a6: builds a pawn chain and relieves the e6 bishop of d5",
@@ -880,11 +962,14 @@
       "fenFixedSource": "chess.com live game 33116376041 (SenseiDanya, Dec 2021): moves 17-28 after ...b6",
       "fenFixedMove": "c6",
       "tOld": 475,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 609.8,
-      "fen": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
+      "fen": "r4rk1/p4ppp/1pp1bq2/n2p4/8/P1PQ1N2/5PPP/1R2RBK1 b - - 1 19",
       "noteId": null,
       "san": null,
       "idea": "With d5 secured, Bf5 comes and White cannot take on d5",
@@ -897,11 +982,14 @@
       "fenFixedSource": "chess.com live game 33116376041 (SenseiDanya, Dec 2021): moves 17-28 after ...b6",
       "fenFixedMove": "Bf5",
       "tOld": 475,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 618.8,
-      "fen": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
+      "fen": "r4rk1/p4ppp/1pp2q2/n2p1b2/8/P1PQ1N2/5PPP/1R2RBK1 w - - 2 20",
       "noteId": null,
       "san": null,
       "idea": "Take the offered rook and pawn; no reason not to",
@@ -914,11 +1002,14 @@
       "fenFixedSource": "chess.com live game 33116376041 (SenseiDanya, Dec 2021): moves 17-28 after ...b6",
       "fenFixedMove": "Bxb1",
       "tOld": 475,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 643.3,
-      "fen": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
+      "fen": "r4rk1/p4ppp/1pp5/n2p4/8/P1q2N2/5PPP/1Q2RBK1 w - - 0 22",
       "noteId": null,
       "san": null,
       "idea": "Ng5 mate threat is easily parried by g6; do not fear it",
@@ -931,11 +1022,14 @@
       "fenFixedSource": "chess.com live game 33116376041 (SenseiDanya, Dec 2021): moves 17-28 after ...b6",
       "fenFixedMove": "Qxc3",
       "tOld": 475,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 654.7,
-      "fen": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
+      "fen": "r4rk1/p4ppp/1pp5/n2p4/8/P1q2N2/5PPP/1Q2RBK1 w - - 0 22",
       "noteId": null,
       "san": null,
       "idea": "h6 also fine; in slower play Rfe8 to grab the open file first",
@@ -948,11 +1042,14 @@
       "fenFixedSource": "chess.com live game 33116376041 (SenseiDanya, Dec 2021): moves 17-28 after ...b6",
       "fenFixedMove": "Rfe8",
       "tOld": 475,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 665.4,
-      "fen": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
+      "fen": "r4rk1/p4ppp/1pp2q2/n2p4/8/P1P2N2/5PPP/1Q2RBK1 b - - 0 21",
       "noteId": null,
       "san": null,
       "idea": "First priority: control the e-file",
@@ -965,11 +1062,14 @@
       "fenFixedSource": "chess.com live game 33116376041 (SenseiDanya, Dec 2021): moves 17-28 after ...b6",
       "fenFixedMove": "Rfe8",
       "tOld": 475,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 677.6,
-      "fen": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
+      "fen": "r4rk1/p4ppp/1pp5/n2p4/P7/2q2N2/5PPP/1Q2RBK1 b - - 0 22",
       "noteId": null,
       "san": null,
       "idea": "Use the f8 rook for the e-file so it is not stuck in the corner",
@@ -982,11 +1082,14 @@
       "fenFixedSource": "chess.com live game 33116376041 (SenseiDanya, Dec 2021): moves 17-28 after ...b6",
       "fenFixedMove": "Rfe8",
       "tOld": 475,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 686.2,
-      "fen": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
+      "fen": "r4rk1/p4ppp/1pp5/n2p4/P7/2q2N2/5PPP/1Q2RBK1 b - - 0 22",
       "noteId": null,
       "san": null,
       "idea": "Other rook to d8 to support the d5 pawn",
@@ -999,11 +1102,14 @@
       "fenFixedSource": "chess.com live game 33116376041 (SenseiDanya, Dec 2021): moves 17-28 after ...b6",
       "fenFixedMove": "Rxe1",
       "tOld": 475,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 693.2,
-      "fen": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
+      "fen": "r3r1k1/p4ppp/1pp5/n2p4/P7/2q2N2/5PPP/1Q2RBK1 w - - 1 23",
       "noteId": null,
       "san": null,
       "idea": "Trades favour the side that is materially ahead",
@@ -1016,11 +1122,14 @@
       "fenFixedSource": "chess.com live game 33116376041 (SenseiDanya, Dec 2021): moves 17-28 after ...b6",
       "fenFixedMove": "Rxe1",
       "tOld": 475,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 718.2,
-      "fen": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
+      "fen": "4r1k1/p4ppp/1pp5/n2p4/P7/2q2N1P/5PP1/1Q3BK1 b - - 2 25",
       "noteId": null,
       "san": null,
       "idea": "Last safety step: make luft for the king",
@@ -1033,11 +1142,14 @@
       "fenFixedSource": "chess.com live game 33116376041 (SenseiDanya, Dec 2021): moves 17-28 after ...b6",
       "fenFixedMove": "g6",
       "tOld": 475,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 727.8,
-      "fen": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
+      "fen": "4r1k1/p4ppp/1pp5/n2p4/P7/2q2N1P/5PP1/1Q3BK1 b - - 2 25",
       "noteId": null,
       "san": null,
       "idea": "Luft with g6 can beat h6 when their bishop covers the h-luft square",
@@ -1050,11 +1162,14 @@
       "fenFixedSource": "chess.com live game 33116376041 (SenseiDanya, Dec 2021): moves 17-28 after ...b6",
       "fenFixedMove": "g6",
       "tOld": 475,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 746.1,
-      "fen": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
+      "fen": "4r1k1/p4p1p/1pp3p1/n2p4/P7/2q2N1P/5PP1/1Q3BK1 w - - 0 26",
       "noteId": null,
       "san": null,
       "idea": "g6 weakens dark squares, irrelevant without an enemy dark bishop",
@@ -1067,11 +1182,14 @@
       "fenFixedSource": "chess.com live game 33116376041 (SenseiDanya, Dec 2021): moves 17-28 after ...b6",
       "fenFixedMove": "g6",
       "tOld": 475,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 825.0,
-      "fen": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
+      "fen": "6k1/p4p1p/1pp3p1/n2p4/P7/2q4P/5PPN/1Q2rBK1 w - - 2 27",
       "noteId": null,
       "san": null,
       "idea": "h5 stops Ng4 and kills all counterplay",
@@ -1084,11 +1202,14 @@
       "fenFixedSource": "chess.com live game 33116376041 (SenseiDanya, Dec 2021): moves 17-28 after ...b6",
       "fenFixedMove": "h5",
       "tOld": 475,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 861.8,
-      "fen": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
+      "fen": "6k1/p4p2/1pp3p1/n2p3p/P7/2q4P/Q4PPN/4rBK1 w - - 0 28",
       "noteId": null,
       "san": null,
       "idea": "Win by pushing the d-pawn or forcing a queen trade via Nb3",
@@ -1101,7 +1222,10 @@
       "fenFixedSource": "chess.com live game 33116376041 (SenseiDanya, Dec 2021): moves 17-28 after ...b6",
       "fenFixedMove": "d4",
       "tOld": 475,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1095.8,
@@ -1117,11 +1241,12 @@
       "ourLineSaid": true,
       "register": "review",
       "tOld": 1109.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "screen not in bank"
     },
     {
       "t": 1106.8,
-      "fen": "r1bqk2r/pppp1Bpp/8/8/1n1Pn3/5N2/PP3PPP/RN1QK2R b KQkq - 0 9",
+      "fen": "r1bqk2r/pppp1ppp/2n5/8/1bBPn3/5N2/PP1B1PPP/RN1QK2R w KQkq - 0 8",
       "noteId": "vc-1671V8LrEwk-14",
       "san": "Nxe4",
       "idea": "Bxb4 Nxb4 Bxf7+ Kxf7 Qb3+ regains the knight",
@@ -1131,11 +1256,14 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1113.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r1bqk2r/pppp1Bpp/8/8/1n1Pn3/5N2/PP3PPP/RN1QK2R b KQkq - 0 9",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1117.9,
-      "fen": "r1b4r/ppppk1pp/8/8/3Pn3/5N2/PP3PPP/RN2K2R w KQ - 0 13",
+      "fen": "r1bq3r/pppp1kpp/8/8/1n1Pn3/5N2/PP3PPP/RN1QK2R w KQ - 0 10",
       "noteId": "vc-1671V8LrEwk-14",
       "san": "Nxe4",
       "idea": "White must trade queens or face a discovered check",
@@ -1145,7 +1273,10 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1125.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r1b4r/ppppk1pp/8/8/3Pn3/5N2/PP3PPP/RN2K2R w KQ - 0 13",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1125.4,
@@ -1159,11 +1290,12 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1125.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 1125.4,
-      "fen": "r1bqk2r/pppp1ppp/2n2n2/8/1bBPP3/5N2/PP1B1PPP/RN1QK2R b KQkq - 2 7",
+      "fen": "r1b4r/ppppk1pp/8/8/3Pn3/5N2/PP3PPP/RN2K2R w KQ - 0 13",
       "noteId": "vc-1671V8LrEwk-14",
       "san": "Nxe4",
       "idea": "Nxe4 is a full alternative to Bxd2+",
@@ -1175,7 +1307,10 @@
       "ourLineSaid": true,
       "register": "review",
       "tOld": 1133,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r1bqk2r/pppp1ppp/2n2n2/8/1bBPP3/5N2/PP1B1PPP/RN1QK2R b KQkq - 2 7",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 113.2,
@@ -1189,7 +1324,8 @@
       "source": "checker",
       "register": "live",
       "tOld": 88,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 450.1,
@@ -1205,7 +1341,8 @@
       "source": "checker",
       "register": "live",
       "tOld": 432.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 922.2,
@@ -1219,7 +1356,8 @@
       "source": "checker",
       "register": "review",
       "tOld": 475,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "screen not in bank"
     },
     {
       "t": 964.9,
@@ -1233,7 +1371,8 @@
       "source": "checker",
       "register": "review",
       "tOld": 475,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "screen not in bank"
     },
     {
       "t": 984.1,
@@ -1247,7 +1386,8 @@
       "source": "checker",
       "register": "review",
       "tOld": 475,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "screen not in bank"
     },
     {
       "t": 22.0,
@@ -1397,7 +1537,8 @@
       "source": "sweep",
       "register": "review",
       "tOld": 1133,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 523.8,
@@ -1413,7 +1554,8 @@
       "source": "adjudicated",
       "tOld": 475,
       "tSource": "ledger",
-      "fenSource": "bank-full-time"
+      "fenSource": "bank-full-time",
+      "screenCheck": "match"
     },
     {
       "t": 300.2,
@@ -1473,7 +1615,8 @@
         77
       ],
       "tOld": 829,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     }
   ],
   "gameEndsAt": 898,

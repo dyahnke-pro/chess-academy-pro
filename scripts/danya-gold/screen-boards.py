@@ -2,7 +2,7 @@
 and find the bank position it matches (64 squares: white / black / empty, either
 orientation).  Writes screen-boards.json: per idea the best match, its score, the
 runner-up, and how the idea's own FEN scores against the screen."""
-import sys, os, json, glob, importlib.util
+import sys, os, json, glob, importlib.util, chess
 here = os.path.dirname(os.path.abspath(__file__))
 spec = importlib.util.spec_from_file_location('fb', os.path.join(here, 'frame-board.py'))
 fb = importlib.util.module_from_spec(spec); spec.loader.exec_module(fb)
@@ -11,8 +11,9 @@ res = {}
 for f in sorted(glob.glob(os.path.join(gold_dir, '*.json'))):
     d = json.load(open(f)); v = d['video']
     mv = json.load(open(os.path.join(bank_dir, v + '.json')))['moves']
-    fens = list(dict.fromkeys(m['fen'] for m in mv))
+    fens = list(dict.fromkeys([chess.STARTING_FEN] + [m['fen'] for m in mv]))
     first_t = {}
+    first_t[chess.STARTING_FEN] = [0]
     for m in mv: first_t.setdefault(m['fen'], []).append(round(m['t'], 1))
     cache = {}
     for n, i in enumerate(d['ideas']):

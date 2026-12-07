@@ -4,7 +4,7 @@
   "ideas": [
     {
       "t": 40.2,
-      "fen": "rnbqkbnr/pppp1ppp/4p3/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
       "noteId": "vc-6si_sctYAS0-2",
       "san": "e6",
       "idea": "Black chose the French Defense",
@@ -14,7 +14,10 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 48,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "rnbqkbnr/pppp1ppp/4p3/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 52.9,
@@ -28,7 +31,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 68,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 85.9,
@@ -42,7 +46,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 69.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 105.3,
@@ -56,7 +61,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 112.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 105.3,
@@ -70,7 +76,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 112.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 115.3,
@@ -84,7 +91,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 115,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 115.3,
@@ -98,7 +106,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 115,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 135.8,
@@ -112,7 +121,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 150.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 135.8,
@@ -126,7 +136,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 150.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 174.6,
@@ -140,7 +151,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 174.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 195.9,
@@ -154,7 +166,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 174.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 205.7,
@@ -168,7 +181,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 174.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 213.8,
@@ -182,7 +196,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 229.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 223.4,
@@ -196,7 +211,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 229.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 234.5,
@@ -210,7 +226,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 247,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 243.7,
@@ -228,7 +245,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 247,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 251.9,
@@ -245,7 +263,8 @@
       "ourLineSaid": true,
       "register": "live",
       "tOld": 259,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 251.9,
@@ -259,7 +278,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 259,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 251.9,
@@ -273,7 +293,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 259,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 272.5,
@@ -287,7 +308,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 263,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 272.5,
@@ -301,7 +323,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 263,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 280.5,
@@ -315,7 +338,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 263,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 291.2,
@@ -329,7 +353,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 263,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 300.1,
@@ -345,7 +370,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 263,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 310.2,
@@ -361,7 +387,8 @@
       "ourLineSaid": true,
       "register": "live",
       "tOld": 324.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 318.8,
@@ -378,7 +405,8 @@
       "ourLineSaid": true,
       "register": "live",
       "tOld": 324.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 318.8,
@@ -392,7 +420,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 324.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 327.7,
@@ -408,7 +437,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 333,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 337.4,
@@ -424,7 +454,8 @@
       "ourLineSaid": true,
       "register": "live",
       "tOld": 345,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 344.8,
@@ -438,7 +469,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 345,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 355.3,
@@ -452,7 +484,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 366.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "before named move"
     },
     {
       "t": 363.2,
@@ -466,7 +499,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 366.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "before named move"
     },
     {
       "t": 363.2,
@@ -480,11 +514,12 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 366.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "before named move"
     },
     {
       "t": 380.7,
-      "fen": "r1b1kbnr/p4ppp/1qn1p3/1p1pP3/P1pP4/1P3N2/2P1BPPP/RNBQK2R b KQkq - 0 8",
+      "fen": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
       "noteId": "vc-6si_sctYAS0-15",
       "san": "a4",
       "idea": "With Qb6 the a8 rook is unguarded, so a4 is strong",
@@ -494,11 +529,14 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 382.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r1b1kbnr/p4ppp/1qn1p3/1p1pP3/P1pP4/1P3N2/2P1BPPP/RNBQK2R b KQkq - 0 8",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 380.7,
-      "fen": "r3kbnr/p4ppp/bqn1p3/1p1pP3/P1pP4/1P3N2/2P1BPPP/RNBQK2R w KQkq - 1 9",
+      "fen": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
       "noteId": "vc-6si_sctYAS0-16",
       "san": "Ba6",
       "idea": "Black tries to hold the pawn chain with minor pieces",
@@ -508,7 +546,10 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 388,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r3kbnr/p4ppp/bqn1p3/1p1pP3/P1pP4/1P3N2/2P1BPPP/RNBQK2R w KQkq - 1 9",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 392.1,
@@ -524,7 +565,8 @@
       "ourLineSaid": true,
       "register": "live",
       "tOld": 388,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 412.5,
@@ -541,7 +583,8 @@
       "ourLineSaid": true,
       "register": "live",
       "tOld": 422.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 412.5,
@@ -557,7 +600,8 @@
       "ourLineSaid": true,
       "register": "live",
       "tOld": 422.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 422.9,
@@ -571,7 +615,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 425,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 434.0,
@@ -587,7 +632,8 @@
       "ourLineSaid": true,
       "register": "live",
       "tOld": 446,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 444.3,
@@ -601,7 +647,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 446,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 453.8,
@@ -619,7 +666,8 @@
       "ourLineSaid": true,
       "register": "live",
       "tOld": 457,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 474.1,
@@ -635,7 +683,8 @@
       "ourLineSaid": true,
       "register": "live",
       "tOld": 457,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 484.3,
@@ -649,7 +698,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 457,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 492.3,
@@ -665,7 +715,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 457,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 462.7,
@@ -682,7 +733,8 @@
       "ourLineSaid": true,
       "register": "live",
       "tOld": 457,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 518.9,
@@ -699,11 +751,12 @@
       "ourLineSaid": true,
       "register": "live",
       "tOld": 457,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 540.2,
-      "fen": "r3kbnr/p4ppp/1qn1p3/4P3/2pP4/5N2/2P2PPP/RNBQ1RK1 b kq - 1 12",
+      "fen": "r3kbnr/p4ppp/1qn1p3/4P3/2pP4/5N2/2P2PPP/RNBQK2R w KQkq - 0 12",
       "noteId": "vc-6si_sctYAS0-23",
       "san": "O-O",
       "idea": "Castling first is safe since Black cannot hit d4 effectively",
@@ -713,11 +766,14 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 543,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r3kbnr/p4ppp/1qn1p3/4P3/2pP4/5N2/2P2PPP/RNBQ1RK1 b kq - 1 12",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 528.1,
-      "fen": "r3kbnr/p4ppp/1qn1p3/4P3/2pP4/5N2/2P2PPP/RNBQ1RK1 b kq - 1 12",
+      "fen": "r3kbnr/p4ppp/1qn1p3/4P3/2pP4/5N2/2P2PPP/RNBQK2R w KQkq - 0 12",
       "noteId": "vc-6si_sctYAS0-23",
       "san": "O-O",
       "idea": "After castling and c3, surround and win the c4 pawn",
@@ -730,11 +786,14 @@
       "ourLineSaid": true,
       "register": "live",
       "tOld": 543,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r3kbnr/p4ppp/1qn1p3/4P3/2pP4/5N2/2P2PPP/RNBQ1RK1 b kq - 1 12",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 540.2,
-      "fen": "r3kbnr/p4ppp/1qn1p3/4P3/2pP4/5N2/2P2PPP/RNBQ1RK1 b kq - 1 12",
+      "fen": "r3kbnr/p4ppp/1qn1p3/4P3/2pP4/5N2/2P2PPP/RNBQK2R w KQkq - 0 12",
       "noteId": "vc-6si_sctYAS0-24",
       "san": "f6",
       "idea": "...Rd8 is likely, and c3 arrives in time to hold d4",
@@ -744,7 +803,10 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 543,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r3kbnr/p4ppp/1qn1p3/4P3/2pP4/5N2/2P2PPP/RNBQ1RK1 b kq - 1 12",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 550.5,
@@ -758,7 +820,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 557.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 559.8,
@@ -772,7 +835,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 557.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 570.8,
@@ -786,7 +850,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 557.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 593.3,
@@ -800,7 +865,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 557.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 593.3,
@@ -814,7 +880,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 612.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 617.8,
@@ -831,7 +898,8 @@
       "ourLineSaid": true,
       "register": "live",
       "tOld": 615.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 617.8,
@@ -847,7 +915,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 615.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 627.5,
@@ -864,7 +933,8 @@
       "ourLineSaid": true,
       "register": "live",
       "tOld": 615.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 637.2,
@@ -883,7 +953,8 @@
       "ourLineSaid": true,
       "register": "live",
       "tOld": 615.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 646.4,
@@ -897,7 +968,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 615.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 654.2,
@@ -911,7 +983,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 615.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 676.2,
@@ -925,7 +998,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 685,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 686.5,
@@ -943,7 +1017,8 @@
       "ourLineSaid": true,
       "register": "live",
       "tOld": 685,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 695.0,
@@ -957,7 +1032,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 685,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 695.0,
@@ -971,7 +1047,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 685,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 705.7,
@@ -985,7 +1062,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 715.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 714.1,
@@ -999,7 +1077,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 715.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 722.9,
@@ -1013,7 +1092,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 732,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 733.2,
@@ -1027,7 +1107,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 732,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 751.7,
@@ -1041,7 +1122,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 764,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 762.1,
@@ -1055,7 +1137,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 764,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 773.0,
@@ -1069,11 +1152,12 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 764,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 791.6,
-      "fen": "r4b1r/p3k1pp/1qn1Rn2/6N1/2pP4/8/2P2PPP/RNBQ2K1 b - - 0 16",
+      "fen": "r4b1r/p3k1pp/1qn1pn2/6N1/2pP4/8/2P2PPP/RNBQR1K1 w - - 4 16",
       "noteId": null,
       "san": "Rxe6+",
       "idea": "Rxe6+ is chosen for the pin on the c6 knight, not the check",
@@ -1083,7 +1167,10 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 794.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r4b1r/p3k1pp/1qn1Rn2/6N1/2pP4/8/2P2PPP/RNBQ2K1 b - - 0 16",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 799.2,
@@ -1097,11 +1184,12 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 813.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 808.3,
-      "fen": "r4b1r/p2k2pp/1qn1Rn2/3P2N1/2p5/8/2P2PPP/RNBQ2K1 b - - 0 17",
+      "fen": "r4b1r/p3k1pp/1qn1Rn2/6N1/2pP4/8/2P2PPP/RNBQ2K1 b - - 0 16",
       "noteId": null,
       "san": "d5",
       "idea": "d5 decides; White wins without the queenside pieces",
@@ -1111,7 +1199,10 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 815.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r4b1r/p2k2pp/1qn1Rn2/3P2N1/2p5/8/2P2PPP/RNBQ2K1 b - - 0 17",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 834.9,
@@ -1125,7 +1216,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 844.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 843.0,
@@ -1139,7 +1231,8 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 844.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 860.8,
@@ -1153,11 +1246,12 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 844.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 869.8,
-      "fen": "2r2b1r/p2k2pp/1qP1Rn2/6N1/2p5/8/2P2PPP/RNBQ2K1 b - - 0 18",
+      "fen": "2r2b1r/p2k2pp/1qn1Rn2/3P2N1/2p5/8/2P2PPP/RNBQ2K1 w - - 1 18",
       "noteId": null,
       "san": "dxc6+",
       "idea": "After dxc6+ Kc7, Bf4+ mates; ...Bd6 only delays",
@@ -1167,7 +1261,10 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 887.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "2r2b1r/p2k2pp/1qP1Rn2/6N1/2p5/8/2P2PPP/RNBQ2K1 b - - 0 18",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 881.4,
@@ -1181,11 +1278,12 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 887.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 881.4,
-      "fen": "2r2b1r/p1k3pp/1qP1Rn2/6N1/2p2B2/8/2P2PPP/RN1Q2K1 b - - 2 19",
+      "fen": "2r2b1r/p2k2pp/1qn1Rn2/3P2N1/2p5/8/2P2PPP/RNBQ2K1 w - - 1 18",
       "noteId": null,
       "san": "Bf4+",
       "idea": "Develop the bishop with a decisive check",
@@ -1195,11 +1293,14 @@
       "ourLineSaid": false,
       "register": "live",
       "tOld": 901,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "2r2b1r/p1k3pp/1qP1Rn2/6N1/2p2B2/8/2P2PPP/RN1Q2K1 b - - 2 19",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 900.6,
-      "fen": "2r4r/p1k3pp/1qPQRn2/6N1/2p2B2/8/2P2PPP/RN4K1 b - - 0 20",
+      "fen": "2r2b1r/p1k3pp/1qP1Rn2/6N1/2p2B2/8/2P2PPP/RN1Q2K1 b - - 2 19",
       "noteId": null,
       "san": "Qxd6#",
       "idea": "This line is very strong for players up to about 2300",
@@ -1209,7 +1310,10 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 915,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "2r4r/p1k3pp/1qPQRn2/6N1/2p2B2/8/2P2PPP/RN4K1 b - - 0 20",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 935.2,
@@ -1223,11 +1327,12 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 940.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 935.2,
-      "fen": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
+      "fen": "rnbqkbnr/ppp2ppp/4p3/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3",
       "noteId": null,
       "san": "Nf3",
       "idea": "Nf3 is old; Nimzowitsch made it his weapon, hence the name",
@@ -1237,7 +1342,10 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 944.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1012.5,
@@ -1251,7 +1359,8 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1023,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 1024.4,
@@ -1265,11 +1374,12 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1030,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 1024.4,
-      "fen": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/2P5/PP3PPP/RNBQKBNR b KQkq - 0 4",
+      "fen": "rnbqkbnr/pp3ppp/4p3/3pP3/3N4/8/PPP2PPP/RNBQKB1R b KQkq - 0 5",
       "noteId": null,
       "san": "c3",
       "idea": "If you recapture on d4, you should have played c3",
@@ -1279,7 +1389,10 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1035,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/2P5/PP3PPP/RNBQKBNR b KQkq - 0 4",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1033.2,
@@ -1293,7 +1406,8 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1037.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 1042.4,
@@ -1307,7 +1421,8 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1040.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 1042.4,
@@ -1321,7 +1436,8 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1051.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 1054.6,
@@ -1335,7 +1451,8 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1051.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 1063.8,
@@ -1349,11 +1466,12 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1051.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 1076.8,
-      "fen": "r1bqkbnr/pp3ppp/2n1p3/3pP3/3p4/3B1N2/PPP2PPP/RNBQK2R w KQkq - 2 6",
+      "fen": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/3B1N2/PPP2PPP/RNBQK2R b KQkq - 1 5",
       "noteId": null,
       "san": "Nc6",
       "idea": "Speed up kingside development",
@@ -1363,11 +1481,14 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1090,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r1bqkbnr/pp3ppp/2n1p3/3pP3/3p4/3B1N2/PPP2PPP/RNBQK2R w KQkq - 2 6",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1087.6,
-      "fen": "r1bqkbnr/pp3ppp/2n1p3/3pP3/3p4/3B1N2/PPP2PPP/RNBQ1RK1 b kq - 3 6",
+      "fen": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/3B1N2/PPP2PPP/RNBQK2R b KQkq - 1 5",
       "noteId": null,
       "san": "O-O",
       "idea": "After castling Black already struggles to develop",
@@ -1377,7 +1498,10 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1095,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r1bqkbnr/pp3ppp/2n1p3/3pP3/3p4/3B1N2/PPP2PPP/RNBQ1RK1 b kq - 3 6",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1097.2,
@@ -1391,7 +1515,8 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1103,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 1106.6,
@@ -1405,11 +1530,12 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1119.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 1115.0,
-      "fen": "r1bqk2r/pp2nppp/2n1p3/2bpP3/3p4/1N1B1N2/PPP2PPP/R1BQ1RK1 b kq - 7 8",
+      "fen": "r1bqk1nr/pp3ppp/2n1p3/2bpP3/3p4/3B1N2/PPP2PPP/RNBQ1RK1 w kq - 4 7",
       "noteId": null,
       "san": "Nb3",
       "idea": "On b3 the knight stays off the bishops' diagonals and hits d4",
@@ -1419,11 +1545,14 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1126,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r1bqk2r/pp2nppp/2n1p3/2bpP3/3p4/1N1B1N2/PPP2PPP/R1BQ1RK1 b kq - 7 8",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1134.6,
-      "fen": "r1bq1rk1/pp2nppp/1bn1p3/3pP3/3p4/1N1B1N2/PPP2PPP/R1BQR1K1 w - - 10 10",
+      "fen": "r1bqk2r/pp2nppp/2n1p3/2bpP3/3p4/1N1B1N2/PPP2PPP/R1BQ1RK1 b kq - 7 8",
       "noteId": null,
       "san": "O-O",
       "idea": "Castling here loses to the Greek gift Bxh7+, Ng5+, Qg4",
@@ -1433,11 +1562,14 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1144,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r1bq1rk1/pp2nppp/1bn1p3/3pP3/3p4/1N1B1N2/PPP2PPP/R1BQR1K1 w - - 10 10",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1161.8,
-      "fen": "r2qk2r/pp1bnppp/1bn1p3/3pP3/3p4/1N1B1N2/PPP2PPP/R1BQR1K1 w kq - 10 10",
+      "fen": "r1bqk1nr/pp3ppp/2n1p3/2bpP3/3p4/3B1N2/PPPN1PPP/R1BQ1RK1 b kq - 5 7",
       "noteId": null,
       "san": "Bd7",
       "idea": "Black dodges the Greek gift by delaying castling with Bd7",
@@ -1447,11 +1579,14 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1174,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r2qk2r/pp1bnppp/1bn1p3/3pP3/3p4/1N1B1N2/PPP2PPP/R1BQR1K1 w kq - 10 10",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1161.8,
-      "fen": "r1bqk2r/pp3ppp/1bn1p1n1/3pP3/3p4/1N1B1N2/PPP2PPP/R1BQR1K1 w kq - 14 12",
+      "fen": "r1bqk1nr/pp3ppp/2n1p3/2bpP3/3p4/3B1N2/PPPN1PPP/R1BQ1RK1 b kq - 5 7",
       "noteId": null,
       "san": "Ng6",
       "idea": "Or a knight on g6 stops Bxh7",
@@ -1461,7 +1596,10 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1177.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r1bqk2r/pp3ppp/1bn1p1n1/3pP3/3p4/1N1B1N2/PPP2PPP/R1BQR1K1 w kq - 14 12",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1180.3,
@@ -1475,11 +1613,12 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1184.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 1180.3,
-      "fen": "r1bqk2r/pp3pp1/1bn1p1p1/3pP3/3p4/1N3N1P/PPP2PP1/R1BQR1K1 b kq - 0 13",
+      "fen": "r1bqk2r/pp3ppp/1bn1p1n1/3pP3/3p4/1N1B1N2/PPP2PPP/R1BQR1K1 w kq - 14 12",
       "noteId": null,
       "san": "h3",
       "idea": "h3 removes the sting of ...Qh4; engine gives White a small edge",
@@ -1489,11 +1628,14 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1188,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r1bqk2r/pp3pp1/1bn1p1p1/3pP3/3p4/1N3N1P/PPP2PP1/R1BQR1K1 b kq - 0 13",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1197.5,
-      "fen": "r1bqkbnr/pp3ppp/2n1p3/3pP3/3p4/3B1N2/PPP2PPP/RNBQ1RK1 b kq - 3 6",
+      "fen": "r1bqk2r/pp3pp1/1bn1p1p1/3pP3/3p4/1N3N1P/PPP2PP1/R1BQR1K1 b kq - 0 13",
       "noteId": null,
       "san": "h3",
       "idea": "Retake d4, support the knight with c3, leaving Black a bad c8 bishop",
@@ -1503,7 +1645,10 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1208,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r1bqkbnr/pp3ppp/2n1p3/3pP3/3p4/3B1N2/PPP2PPP/RNBQ1RK1 b kq - 3 6",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1232.2,
@@ -1517,7 +1662,8 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1208,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 1232.2,
@@ -1531,7 +1677,8 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1253.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 1242.7,
@@ -1545,7 +1692,8 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1253.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 1252.9,
@@ -1559,7 +1707,8 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1262,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "screen not in bank"
     },
     {
       "t": 1261.8,
@@ -1573,7 +1722,8 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1278.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 1280.0,
@@ -1587,7 +1737,8 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1280.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 1271.1,
@@ -1601,7 +1752,8 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1288,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 1288.9,
@@ -1615,7 +1767,8 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1293,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 1308.7,
@@ -1629,7 +1782,8 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1303.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 1319.4,
@@ -1643,7 +1797,8 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1303.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 1329.2,
@@ -1657,11 +1812,12 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1303.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 1329.2,
-      "fen": "r1b1kbnr/p4ppp/1qn1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R w KQkq - 1 8",
+      "fen": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/5N2/PPP1BPPP/RNBQK2R w KQkq - 0 7",
       "noteId": "vc-6si_sctYAS0-15",
       "san": "a4",
       "idea": "After a4 Black's queenside collapses; nearly lost",
@@ -1671,7 +1827,10 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1303.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r1b1kbnr/p4ppp/1qn1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R w KQkq - 1 8",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1349.5,
@@ -1685,7 +1844,8 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1303.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "before named move"
     },
     {
       "t": 1499.5,
@@ -1699,7 +1859,8 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1303.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "screen not in bank"
     },
     {
       "t": 1391.0,
@@ -1713,11 +1874,12 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1303.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "screen not in bank"
     },
     {
       "t": 1431.4,
-      "fen": "r1b1kbnr/p4ppp/1qn1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R w KQkq - 1 8",
+      "fen": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
       "noteId": "vc-6si_sctYAS0-15",
       "san": "a4",
       "idea": "Without h5, g4 against Nf5 is met by ...Nh4",
@@ -1727,7 +1889,10 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1303.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r1b1kbnr/p4ppp/1qn1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R w KQkq - 1 8",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1530.8,
@@ -1741,7 +1906,8 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1303.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "before named move"
     },
     {
       "t": 1578.1,
@@ -1755,11 +1921,12 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1303.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "screen not in bank"
     },
     {
       "t": 1586.1,
-      "fen": "r3kbnr/p4ppp/bqn1p3/1p1pP3/P1pP4/1P3N2/2P1BPPP/RNBQK2R w KQkq - 1 9",
+      "fen": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
       "noteId": "vc-6si_sctYAS0-17",
       "san": "axb5",
       "idea": "Clearing the queenside leaves c4 weak and files open for Rb1",
@@ -1771,7 +1938,10 @@
       "ourLineSaid": true,
       "register": "review",
       "tOld": 1303.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r3kbnr/p4ppp/bqn1p3/1p1pP3/P1pP4/1P3N2/2P1BPPP/RNBQK2R w KQkq - 1 9",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1616.2,
@@ -1788,7 +1958,8 @@
       "ourLineSaid": true,
       "register": "review",
       "tOld": 1303.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "before named move"
     },
     {
       "t": 1636.6,
@@ -1802,7 +1973,8 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1303.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "screen not in bank"
     },
     {
       "t": 1672.7,
@@ -1816,7 +1988,8 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1303.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "screen not in bank"
     },
     {
       "t": 1706.0,
@@ -1832,7 +2005,8 @@
       "ourLineSaid": true,
       "register": "review",
       "tOld": 1303.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 1706.0,
@@ -1848,11 +2022,12 @@
       "ourLineSaid": true,
       "register": "review",
       "tOld": 1303.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 1714.5,
-      "fen": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+      "fen": "r3kb1r/p5pp/1qn1pn2/8/2pP4/5N2/2P2PPP/RNBQR1K1 b kq - 1 14",
       "noteId": null,
       "san": "Ke7",
       "idea": "Kf7 is decisive; Ke7 loses at once; Kg8 would last longer",
@@ -1862,7 +2037,10 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1303.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1734.7,
@@ -1876,7 +2054,8 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1303.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "screen not in bank"
     },
     {
       "t": 1754.7,
@@ -1892,7 +2071,8 @@
       "ourLineSaid": true,
       "register": "review",
       "tOld": 1303.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "screen not in bank"
     },
     {
       "t": 1780.1,
@@ -1906,7 +2086,8 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1303.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "screen not in bank"
     },
     {
       "t": 1820.2,
@@ -1920,11 +2101,12 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1303.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "screen not in bank"
     },
     {
       "t": 1875.8,
-      "fen": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/5N2/PPP1BPPP/RNBQK2R w KQkq - 0 7",
+      "fen": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
       "noteId": "vc-6si_sctYAS0-13",
       "san": "b3",
       "idea": "Attack an imposing queenside chain with b3 and a4",
@@ -1936,11 +2118,14 @@
       "ourLineSaid": true,
       "register": "review",
       "tOld": 1873.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/5N2/PPP1BPPP/RNBQK2R w KQkq - 0 7",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1875.8,
-      "fen": "r1bqkbnr/pp3ppp/2n1p3/3pP3/2pP4/5N2/PPP1BPPP/RNBQK2R b KQkq - 1 6",
+      "fen": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
       "noteId": "vc-6si_sctYAS0-12",
       "san": "b5",
       "idea": "What counts is how well a chain is defended, not the space it takes",
@@ -1950,7 +2135,10 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1873.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r1bqkbnr/pp3ppp/2n1p3/3pP3/2pP4/5N2/PPP1BPPP/RNBQK2R b KQkq - 1 6",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1911.4,
@@ -1964,7 +2152,8 @@
       "ourLineSaid": false,
       "register": "review",
       "tOld": 1873.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 1391.0,
@@ -1978,7 +2167,8 @@
       "source": "checker",
       "register": "review",
       "tOld": 1303.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "screen not in bank"
     },
     {
       "t": 1807.7,
@@ -1992,7 +2182,8 @@
       "source": "checker",
       "register": "review",
       "tOld": 1303.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "screen not in bank"
     },
     {
       "t": 1626.6,
@@ -2006,7 +2197,8 @@
       "source": "checker",
       "register": "review",
       "tOld": 1303.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "screen not in bank"
     },
     {
       "t": 1684.7,
@@ -2020,11 +2212,12 @@
       "source": "checker",
       "register": "review",
       "tOld": 1303.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "screen not in bank"
     },
     {
       "t": 1205.6,
-      "fen": "r1bqkbnr/pp3ppp/2n1p3/3pP3/3p4/3B1N2/PPP2PPP/RNBQ1RK1 b - - 0 1",
+      "fen": "r1bqk2r/pp3ppp/1bn1p1B1/3pP3/3p4/1N3N2/PPP2PPP/R1BQR1K1 b kq - 0 12",
       "idea": "Black has several ways to equalize, but the line has real content",
       "kind": "evaluation",
       "noteId": null,
@@ -2034,7 +2227,10 @@
       "source": "checker",
       "register": "review",
       "tOld": 1208,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenWas": "r1bqkbnr/pp3ppp/2n1p3/3pP3/3p4/3B1N2/PPP2PPP/RNBQ1RK1 b - - 0 1",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 76.1,
@@ -2184,7 +2380,8 @@
       "source": "sweep",
       "register": "review",
       "tOld": 1303.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "screen not in bank"
     },
     {
       "t": 1772.0,
@@ -2229,7 +2426,8 @@
       "source": "sweep",
       "register": "review",
       "tOld": 1303.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "screen not in bank"
     },
     {
       "t": 1885.9,
@@ -2278,7 +2476,7 @@
     },
     {
       "t": 1371.8,
-      "fen": null,
+      "fen": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
       "noteId": null,
       "san": null,
       "idea": "...Bd7 is slightly better than ...Bb7 there because it is more central",
@@ -2289,7 +2487,9 @@
       "register": "review",
       "source": "adjudicated",
       "tOld": 1303.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "fenSource": "screen",
+      "screenCheck": "set from screen"
     },
     {
       "t": 1520.3,
@@ -2304,7 +2504,8 @@
       "register": "review",
       "source": "adjudicated",
       "tOld": 1303.5,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "screen not in bank"
     },
     {
       "t": 925.8,
@@ -2336,7 +2537,8 @@
       "register": "review",
       "source": "extend-B",
       "tOld": 1016,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "match"
     },
     {
       "t": 1214.8,
@@ -2377,7 +2579,8 @@
       ],
       "engine": "d18: Kg8 best, -3.98 for Black (Nxe6 Re8 d5); Ke8 -4.99, Kg6 -5.07",
       "tOld": 1745,
-      "tSource": "ledger"
+      "tSource": "ledger",
+      "screenCheck": "screen not in bank"
     }
   ],
   "gameEndsAt": 900,
