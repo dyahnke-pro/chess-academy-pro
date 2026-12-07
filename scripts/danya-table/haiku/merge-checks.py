@@ -33,7 +33,11 @@ for v in [a for a in sys.argv[1:] if a != '--']:
         for x in chk.get('false', []):
             m = by.get(int(x['i'])); k = x.get('k')
             if m is None or not isinstance(k, int) or k >= len(m['ideas']): continue
-            if re.search(BOARD_MISMATCH, x.get('why', ''), re.I):
+            if not x.get('fix') and re.search(r'field error|pieces entry|moves entry|pieces field|moves field|squares field|(pieces|moves|squares) (field|list)', x.get('why', ''), re.I):
+                # only a data field is wrong, not his words: keep the idea, flag the field
+                log.append(f"KEEP-FIELD {c} i={x['i']}: {m['ideas'][k]['text']} ({x.get('why','')[:80]})")
+                m['ideas'][k]['fieldCheck'] = x.get('why', '')[:200]
+            elif re.search(BOARD_MISMATCH, x.get('why', ''), re.I):
                 # the board may be the stale one (talk pinned to the last tracked board): never
                 # bend his moves to fit it; keep his words for the screen rebuild to place
                 log.append(f"KEEP-BOARD {c} i={x['i']}: {m['ideas'][k]['text']} ({x.get('why','')[:80]})")
@@ -50,8 +54,10 @@ for v in [a for a in sys.argv[1:] if a != '--']:
                 log.append(f"DROP {c} i={x['i']}: {m['ideas'][k]['text']} ({x.get('why','')[:80]})"); drop.add((int(x['i']), k))
         for (i, k) in sorted(drop, reverse=True): del by[i]['ideas'][k]
         for x in chk.get('missed', []):
-            idea = x.get('idea') or {}; t = idea.get('text', '')
-            if FILLER.search(t): log.append(f"SKIP-FILLER {c} i={x['i']}: {t}"); continue
+            idea = x.get('idea') or {}
+            if isinstance(idea, str): idea = {'text': idea, 'kind': 'unknown', 'about': 'board', 'moves': [], 'squares': [], 'pieces': [], 'fieldCheck': 'missed idea given as text only'}
+            t = idea.get('text', '')
+            if FILLER.search(t) or re.search(r'transcri|cut off|unclear what', t, re.I): log.append(f"SKIP-FILLER {c} i={x['i']}: {t}"); continue
             idea['text'] = norm(t); idea['checked'] = 'added-by-checker'
             by.setdefault(int(x['i']), {'i': int(x['i']), 'ideas': []})['ideas'].append(idea)
             log.append(f"ADD {c} i={x['i']}: {idea['text']}")

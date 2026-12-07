@@ -187,5 +187,82 @@
   "i": 96,
   "pat": "Min's book",
   "new": null
+ },
+ {
+  "v": "Dj_hLEdDpAg",
+  "c": "c031",
+  "i": 154,
+  "pat": "Chinese grandmaster",
+  "new": null
+ },
+ {
+  "v": "Dj_hLEdDpAg",
+  "c": "c031",
+  "i": 154,
+  "pat": "Zhu",
+  "new": null
+ },
+ {
+  "v": "Dj_hLEdDpAg",
+  "c": "c039",
+  "i": 171,
+  "pat": "overly abstr",
+  "new": "Understanding the logic of pressure and positional concepts matters more than memorising abstract detail."
+ },
+ {
+  "v": "EfHnGTCO1s4",
+  "c": "c005",
+  "i": 32,
+  "pat": "sacrifice the pawn",
+  "new": "White sacrifices the pawn here because White's position is ideal."
+ },
+ {
+  "v": "EfHnGTCO1s4",
+  "c": "c008",
+  "i": 45,
+  "pat": "explain why after the game",
+  "new": "A very tempting move here would have been wrong."
+ },
+ {
+  "v": "EfHnGTCO1s4",
+  "c": "c008",
+  "i": 48,
+  "pat": "explain why after the game",
+  "new": null
+ },
+ {
+  "v": "EfHnGTCO1s4",
+  "c": "c008",
+  "i": 47,
+  "pat": "not very good, but says it is okay",
+  "new": null
+ },
+ {
+  "v": "HiCeU8tIh0U",
+  "c": "c007",
+  "i": 41,
+  "pat": "will sacrifice the rook",
+  "new": "Black sacrifices the rook."
+ },
+ {
+  "v": "INCkZzSMk98",
+  "c": "c006",
+  "i": 37,
+  "pat": "pull out a swindle",
+  "new": null
+ },
+ {
+  "v": "INCkZzSMk98",
+  "c": "c004",
+  "i": 28,
+  "pat": "clicked the wrong square",
+  "new": null
+ },
+ {
+  "v": "J4WzTSR3hmo",
+  "c": "c020",
+  "i": 77,
+  "pat": "type one",
+  "new": null
  }
 ]

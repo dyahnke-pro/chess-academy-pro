@@ -290,6 +290,32 @@ of 30 matches: ~25 right, so "computed" is inflated by ~15%), `fit-composer.py`.
   move-job family (moveJob / boardTeacher / fundamentals / moveAspects) saying one
   claim several ways. Review has too few labels (84) to fit.
 
+## Computer building rules (David 2026-12-07)
+- NO TESTS until every missing computer identified is built ("No more tests until all
+  missing computers identified have been built"): build, hand-check one real board with
+  chess.js, commit, push, next. The narration-table checks are not tests and continue.
+- NO DUPLICATES. Before a new computer, grep for one that already computes the claim and
+  extend it; a reason that names a motif asks the ONE classifier (detectTacticType) and
+  the shared finders (pinGeometry.findPins / isRealSkewer, positionReadingService.findXrays,
+  discoveredAttack, trappedPiece, findWeakSquares, findPieceQuality, castlingWatch, …),
+  never a private ray walk. Every commit message names the existing computer it extended,
+  or why none fits.
+- THE LEAD DOUBLE-CHECKS every computer build for duplicates (David: "you're also now
+  responsible for double checking the computer builds for duplicates") and merges any it
+  finds on its own branch (danya-build-dedupe*), so the builders keep building.
+  Done so far: why-not skewer and discovered (now named by the one classifier and the one
+  skewer rule), the met-with-a-pin flag and the x-ray fundamental (findPins / findXrays).
+
+## Narration-table merge rules added (2026-12-07)
+- A checker fix that only says a FIELD is wrong (pieces/moves/squares) keeps the idea and
+  flags the field; a fix that is a field instruction is ignored, the text stands.
+- A board mismatch keeps his words for the screen rebuild (never bends his move to fit).
+- A missed idea given as plain text is kept and flagged (`fieldCheck`).
+- Merge-written grammar: "we/I + verb" becomes "the streamer + verb-s"; "I think" is dropped.
+- Cut as not chess teaching: cheating/ratings drama, chat, biographies, TV shows, jokes,
+  the clock, mis-clicks, "I'll explain after the game", another player's game he only
+  mentions; the lead's own edits live in `lead.json` and survive every re-merge.
+
 ## Future work (David 2026-12-07: "add 1 and 2 for later work")
 Proof that the computers are general, not fitted to the boards they were built from:
 1. Score every computer and the decider on videos NOT used to build or train them
