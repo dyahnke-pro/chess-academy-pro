@@ -86,7 +86,7 @@ import { planSteps, planStepsText, planStepsKey, planStepsHeld } from './planSte
 import { planOf } from './planOf';
 import { masterMovesCachedSync } from './masterPlayLookup';
 import { compensation } from './compensation';
-import { openingTheoryFacts } from './openingTheory';
+import { openingTheoryFacts, lineTrendFact } from './openingTheory';
 import { moveStops } from './moveStops';
 import { pieceOutFirst } from './pieceOutFirst';
 import { lineCut } from './lineCut';
@@ -629,7 +629,7 @@ export interface BoardContexts {
     plain: boolean };
   /** Opening theory, calculated, on the last two moves of `history` (the
    *  student's move and the reply): main move, other tries, reply, score. */
-  openingTheory: { history: readonly string[]; student: Color } | { words: MoveWords };
+  openingTheory: { history: readonly string[]; student: Color } | { words: MoveWords; history: readonly string[]; student: Color };
   /** What each of the last two moves of `history` stops, the order it kept,
    *  the line it cut (gaps B1-B3). `follow`: the line after, when known. */
   moveGains: { history: readonly string[]; student: Color } | { words: MoveWords };
@@ -2728,10 +2728,19 @@ export const BOARD_COMPUTERS = {
     read: (ctx, fact) => ('words' in ctx ? safe(() => {
       const w = ctx.words;
       const mine = w.moverIsStudent !== false;
-      return openingTheoryFacts(w.fenBefore, w.san, mine).flatMap((t) => {
+      const out = openingTheoryFacts(w.fenBefore, w.san, mine).flatMap((t) => {
         const f = moveIdeaFact(fact, w, { kind: t.kind, idea: 'theory', weight: 40, text: t.kind === 'book-standing' ? moveLead(w, t.clause) : t.sentence, alsoText: t.sentence, squares: t.squares, extraClaims: [`theory:${t.kind}:${t.names.join(',')}`] });
         return f ? [t.kind === 'book-reply' && !mine ? { ...f, namesStudentMove: true } : f] : [];
       });
+      // THE LINE'S TREND: a move of this line (this one included) whose share
+      // of master games grew or shrank between the eras — said once a game
+      // (its claim is the move and its ply).
+      const trend = lineTrendFact([...ctx.history, w.san], ctx.student);
+      if (trend) {
+        const f = moveIdeaFact(fact, w, { kind: 'book-standing', idea: 'theory', weight: 38, text: trend.text, squares: [], extraClaims: [`theory:trend:${trend.ply}:${trend.names.join(',')}`] });
+        if (f) out.push(f);
+      }
+      return out;
     }) : safe(() => {
       const { history, student } = ctx;
       const out: ReturnType<MakeFact>[] = [];
@@ -2752,6 +2761,13 @@ export const BOARD_COMPUTERS = {
           const key = `theory:${k}:${t.kind}:${t.names.join(',')}`;
           out.push(fact({ key, claims: [key], text, proof: squaresProof(text, t.squares) ?? NO_PROOF.name, squares: [...t.squares], stakes: null, seat: mine ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: spokenOn, role: 'teach' }));
         }
+      }
+      const trend = lineTrendFact(history, student);
+      if (trend) {
+        const spokenOn = new Chess();
+        for (const san of history) spokenOn.move(san);
+        const key = `theory:trend:${trend.ply}:${trend.names.join(',')}`;
+        out.push(fact({ key, claims: [key], text: trend.text, proof: NO_PROOF.name, squares: [], stakes: null, seat: (trend.ply % 2 === 0 ? 'w' : 'b') === student ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: spokenOn.fen(), role: 'teach' }));
       }
       return out.length > 0 ? out : null;
     })),

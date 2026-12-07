@@ -89,11 +89,11 @@ async function ask(fen, window) {
   for (let attempt = 0; attempt < 4; attempt += 1) {
     try {
       const res = await fetch(u, { headers: { 'user-agent': 'chess-coach-book-builder' } });
-      if (res.status === 429) { await sleep(60_000); continue; }
-      if (!res.ok) { await sleep(5000); continue; }
+      if (res.status === 429) { console.log('[book] 429 — backing off 60 s'); await sleep(60_000); continue; }
+      if (!res.ok) { console.log(`[book] HTTP ${res.status}`); await sleep(5000); continue; }
       const j = await res.json();
       return (j.moves ?? []).map((m) => ({ san: m.san, white: m.white, draws: m.draws, black: m.black, rating: m.averageRating }));
-    } catch { await sleep(5000); }
+    } catch (e) { console.log(`[book] fetch error ${e}`); await sleep(5000); }
   }
   return null;
 }

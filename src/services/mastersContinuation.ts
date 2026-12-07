@@ -11,9 +11,19 @@ import { loadDataJson } from './dataFile';
 import type { LocalDbMove } from './masterPlayLookup';
 
 export const CONTINUATIONS_URL = '/data/masters-continuations.json';
+/** THE EXPLORER BOOK (`scripts/theory/fetch-explorer-book.mjs`): the live
+ *  masters explorer's own counts at positions the lines the app teaches reach
+ *  past the book and the TWIC table, plus each move's master games through
+ *  2005 and since 2016 (`trend`), the counts `openingTheory` reads to say a
+ *  line has grown or faded. Read after the TWIC table. */
+export const EXPLORER_BOOK_URL = '/data/masters-explorer-book.json';
 
 type Table = Record<string, LocalDbMove[]>;
+/** Per position: SAN → [master games through 2005, master games since 2016]. */
+export type TrendTable = Record<string, Record<string, [number, number]>>;
 let table: Table | null = null;
+let explorer: Table | null = null;
+let trend: TrendTable | null = null;
 let inflight: Promise<Table | null> | null = null;
 
 const keyOf = (fen: string): string => fen.split(' ').slice(0, 4).join(' ');
@@ -26,6 +36,11 @@ export function ensureContinuationsLoaded(): Promise<Table | null> {
       const raw = (await loadDataJson(CONTINUATIONS_URL)) as { positions?: Table } | null;
       table = raw && typeof raw === 'object' && raw.positions ? raw.positions : null;
     } catch { table = null; }
+    try {
+      const raw = (await loadDataJson(EXPLORER_BOOK_URL)) as { positions?: Table; trend?: TrendTable } | null;
+      explorer = raw && typeof raw === 'object' && raw.positions ? raw.positions : null;
+      trend = raw && typeof raw === 'object' && raw.trend ? raw.trend : null;
+    } catch { explorer = null; trend = null; }
     inflight = null;
     return table;
   })();
@@ -35,8 +50,21 @@ export function ensureContinuationsLoaded(): Promise<Table | null> {
 /** The masters' moves at a position the book lacks, or null. */
 export function continuationMovesSync(fen: string): LocalDbMove[] | null {
   const hit = table?.[keyOf(fen)];
-  return hit && hit.length > 0 ? hit : null;
+  if (hit && hit.length > 0) return hit;
+  const deeper = explorer?.[keyOf(fen)];
+  return deeper && deeper.length > 0 ? deeper : null;
+}
+
+/** Master games per move at a position in the two eras, or null when the
+ *  explorer book never asked here. */
+export function trendCountsSync(fen: string): Record<string, [number, number]> | null {
+  return trend?.[keyOf(fen)] ?? null;
 }
 
 /** Test seam — inject a table directly. */
 export function __setContinuationsForTests(t: Table | null): void { table = t; inflight = null; }
+/** Test seam — inject the explorer book (positions and trend counts). */
+export function __setExplorerBookForTests(b: { positions?: Table; trend?: TrendTable } | null): void {
+  explorer = b?.positions ?? null;
+  trend = b?.trend ?? null;
+}

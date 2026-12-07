@@ -17,6 +17,8 @@ import { shareAdverb } from '../utils/shareWords';
 import { scoreWords } from './explorerTranslate';
 import { rotateStem, stemKeyOf } from '../utils/rotateStem';
 import { andList } from '../utils/andList';
+import { trendCountsSync } from './mastersContinuation';
+import { renderBookDepth, renderLineTrend } from './teachingSentence';
 
 /** Fewer master games than this and the board has no theory to state. */
 export const THEORY_MIN_GAMES = 40;
@@ -33,7 +35,23 @@ export const RARE_SHARE = 5;
 export const SCORE_EDGE = 0.05;
 export const SCORE_MIN_GAMES = 100;
 
-export type TheoryFactKind = 'book-standing' | 'book-alternatives' | 'book-reply' | 'book-score';
+export type TheoryFactKind = 'book-standing' | 'book-alternatives' | 'book-reply' | 'book-score' | 'book-depth';
+
+/** THE BOOK'S DEPTH: the masters' main line is followed from the board after
+ *  a move while at least this many of their games reach each position. */
+export const DEPTH_MIN_GAMES = 50;
+/** A main line this many plies deep or more past the move is deep theory. */
+export const DEEP_THEORY_PLIES = 16;
+/** THE TREND: each era needs this many master games at the board, and the
+ *  move this many in the recent one, before its share is compared. */
+export const TREND_MIN_GAMES = 100;
+export const TREND_MIN_MOVE_GAMES = 30;
+/** A share that grew this many times over is a move that has grown popular;
+ *  one that shrank to this fraction or less has gone out of fashion. */
+export const TREND_RISE = 1.5;
+export const TREND_FALL = 0.5;
+/** The share the move must hold in the era it is popular in. */
+export const TREND_MIN_SHARE = 0.15;
 
 export interface TheoryFact {
   kind: TheoryFactKind;
@@ -163,6 +181,13 @@ export function openingTheoryFacts(fenBefore: string, san: string, mine: boolean
     out.push({ kind: 'book-score', clause: `${scoreWords(played.score)} for ${forWho} in master games`, sentence: `In master games it ${scoreWords(played.score)} for ${forWho}.`, squares: [to], names: [san] });
   }
 
+  // THE BOOK'S DEPTH — how far the masters' main line runs past the move.
+  const deep = bookDepth(fenAfter);
+  if (played && deep >= DEEP_THEORY_PLIES) {
+    const said = renderBookDepth(deep);
+    out.push({ kind: 'book-depth', clause: said.clause, sentence: said.sentence, squares: [to], names: [san] });
+  }
+
   // A3 — what the other side answers, when the masters agree.
   const them: Color = mover === 'w' ? 'b' : 'w';
   const next = readBoard(fenAfter, them);
@@ -177,4 +202,80 @@ export function openingTheoryFacts(fenBefore: string, san: string, mine: boolean
       : { kind: 'book-reply', clause: `is ${shareAdverb(reply.pct)} met by ${r} in master games`, sentence: `Masters ${shareAdverb(reply.pct)} answer with ${r}.`, squares: [reply.to], names: [reply.san] });
   }
   return out;
+}
+
+/** How many plies the masters' main line runs from `fen` while at least
+ *  DEPTH_MIN_GAMES of their games reach each board (book, TWIC continuations,
+ *  explorer book — whatever is in memory). */
+export function bookDepth(fen: string): number {
+  let plies = 0;
+  let board: Chess;
+  try { board = new Chess(fen); } catch { return 0; }
+  for (let guard = 0; guard < 80; guard += 1) {
+    const raw = masterMovesCachedSync(board.fen());
+    if (!raw || raw.length === 0) break;
+    const total = raw.reduce((t, m) => t + m.games, 0);
+    if (total < DEPTH_MIN_GAMES) break;
+    const top = [...raw].sort((a, b) => b.games - a.games)[0];
+    try { board.move(top.san); } catch { break; }
+    plies += 1;
+  }
+  return plies;
+}
+
+export interface LineTrend {
+  /** Index in the moves of the move whose share changed. */
+  ply: number;
+  san: string;
+  mover: Color;
+  /** Its share of master games at that board through 2005 and since 2016. */
+  oldShare: number;
+  recentShare: number;
+  dir: 'rise' | 'fall';
+}
+
+/** THE LINE'S TREND: of the moves played from the start, the LATEST whose
+ *  share of master games at its board grew or shrank past the bars between
+ *  the eras (through 2005, since 2016), where both eras hold enough games. Read off the
+ *  explorer book's counts; null where none moved past the bars. */
+export function lineTrend(moves: readonly string[]): LineTrend | null {
+  const board = new Chess();
+  let best: (LineTrend & { strength: number }) | null = null;
+  for (let k = 0; k < moves.length; k += 1) {
+    const fen = board.fen();
+    const mover = board.turn();
+    let played: string;
+    try { played = board.move(moves[k]).san; } catch { break; }
+    const counts = trendCountsSync(fen);
+    if (!counts) continue;
+    const rows = Object.entries(counts);
+    const oldTotal = rows.reduce((t, [, c]) => t + c[0], 0);
+    const recentTotal = rows.reduce((t, [, c]) => t + c[1], 0);
+    if (oldTotal < TREND_MIN_GAMES || recentTotal < TREND_MIN_GAMES) continue;
+    const mine = counts[played] ?? counts[clean(played)];
+    if (!mine) continue;
+    const oldShare = mine[0] / oldTotal;
+    const recentShare = mine[1] / recentTotal;
+    const ratio = oldShare > 0 ? recentShare / oldShare : Infinity;
+    let dir: 'rise' | 'fall' | null = null;
+    if (ratio >= TREND_RISE && recentShare >= TREND_MIN_SHARE && mine[1] >= TREND_MIN_MOVE_GAMES) dir = 'rise';
+    else if (ratio <= TREND_FALL && oldShare >= TREND_MIN_SHARE && mine[0] >= TREND_MIN_MOVE_GAMES) dir = 'fall';
+    if (!dir) continue;
+    // THE LINE'S OWN MOVE: the latest move that moved is the one that names
+    // the line the game is in (…Qd6 in the Scandinavian, not 1…d5 before it).
+    best = { ply: k, san: played, mover, oldShare, recentShare, dir, strength: 0 };
+  }
+  if (!best) return null;
+  const { strength: _s, ...t } = best;
+  void _s;
+  return t;
+}
+
+/** The trend said as a fact about the line ("…Qd6 has grown popular …"),
+ *  the move named as it was played (a past move: relation `past`). */
+export function lineTrendFact(moves: readonly string[], student: Color): { text: string; names: string[]; ply: number } | null {
+  const t = lineTrend(moves);
+  if (!t) return null;
+  const text = renderLineTrend({ san: dotted(t.san, t.mover), mine: t.mover === student, oldShare: t.oldShare, recentShare: t.recentShare, dir: t.dir });
+  return { text, names: [t.san], ply: t.ply };
 }

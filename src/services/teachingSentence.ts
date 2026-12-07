@@ -3413,3 +3413,37 @@ export function renderDecisiveThreat(d: { mine: boolean; threat: string; target:
 export function renderWingPressure(d: { mine: boolean; wing: string; attackers: readonly string[]; attackerTypes: readonly string[]; targets: readonly string[] }): string {
   return `${sqOwnerCap(!d.mine)} ${d.wing} is under fire: ${sqOwner(d.mine)} ${pieceAt(d.attackers, d.attackerTypes)} hit ${sqOwner(!d.mine)} pawns on ${andList([...d.targets])}.`;
 }
+
+// ─── OPENING BOOK: depth and trend (openingTheory) ────────────────────────
+
+/** A share of games as players say it ("about a fifth"). */
+export function shareFraction(share: number): string {
+  const marks: Array<[number, string]> = [[0.1, 'about one in ten'], [0.2, 'about a fifth'], [0.25, 'about a quarter'], [1 / 3, 'about a third'], [0.4, 'about two in five'], [0.5, 'about half'], [0.6, 'about three in five'], [2 / 3, 'about two thirds'], [0.75, 'about three quarters'], [0.9, 'nine in ten']];
+  if (share < 0.07) return 'only a handful';
+  let best = marks[0];
+  for (const m of marks) if (Math.abs(m[0] - share) < Math.abs(best[0] - share)) best = m;
+  return best[1];
+}
+
+/** "leads to deep theory": the masters' main line past the move, in moves. */
+export function renderBookDepth(plies: number): { clause: string; sentence: string } {
+  const moves = Math.floor(plies / 2);
+  const deepWords = moves >= 12 ? 'very heavy theory' : 'deep theory';
+  return {
+    clause: `leads into ${deepWords} — the masters' main line runs another ${moves} moves from here`,
+    sentence: rotateStem([
+      `It leads into ${deepWords}: the masters' main line runs another ${moves} moves from here.`,
+      `That is ${deepWords} — masters keep a main line going for ${moves} more moves.`,
+    ], stemKeyOf(`depth|${plies}`)),
+  };
+}
+
+/** "…Qd6 has grown popular": a move's share of master games, then and now. */
+export function renderLineTrend(t: { san: string; mine: boolean; oldShare: number; recentShare: number; dir: 'rise' | 'fall' }): string {
+  const whose = t.mine ? 'Your' : 'Their';
+  const then = shareFraction(t.oldShare);
+  const now = shareFraction(t.recentShare);
+  return t.dir === 'rise'
+    ? `${whose} ${t.san} line has grown popular with masters: ${then} of their games here chose it through 2005, ${now} since 2016.`
+    : `${whose} ${t.san} line has gone out of fashion with masters: ${then} of their games here chose it through 2005, ${now} since 2016.`;
+}
