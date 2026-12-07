@@ -31,15 +31,19 @@ describe.runIf(process.env.PLAN_GOLD === '1')('plan ideas against the transcript
         const entry = PLAN_GOLD[`${video}:${i}`];
         if (entry && 'exclude' in entry) { excluded += 1; rows.push(`EXCL ${video}:${i} ${x.idea}\n     board ${x.fen}\n     reason: ${entry.exclude}`); return; }
         if (x.computedBy.length) { covered += 1; rows.push(`HAD  ${video}:${i} ${x.idea}\n     already: ${x.computedBy.join(', ')}`); return; }
-        const boards: Array<{ fen: string; prior: { fenBefore: string; san: string } | null }> = [{ fen: x.fen, prior: PRIORS[x.fen] ?? null }];
-        try { const c = new Chess(x.fen); if (x.san) { c.move(x.san); boards.push({ fen: c.fen(), prior: { fenBefore: x.fen, san: x.san } }); } } catch { /* a move of another board */ }
+        // A gold board that is not the one the idea is about is replaced by the
+        // video bank's board for that moment (the entry's `board`).
+        const fen = entry && 'board' in entry && entry.board ? entry.board : x.fen;
+        const boards: Array<{ fen: string; prior: { fenBefore: string; san: string } | null }> = [{ fen, prior: PRIORS[fen] ?? null }];
+        try { const c = new Chess(fen); if (x.san) { c.move(x.san); boards.push({ fen: c.fen(), prior: { fenBefore: fen, san: x.san } }); } } catch { /* a move of another board */ }
         const texts: string[] = [];
         for (const b of boards) for (const student of ['w', 'b'] as const) {
           for (const fct of readBoardAll('planIdeas', { fen: b.fen, prior: b.prior, lines: READS[b.fen] ?? [], student })) texts.push(fct.text);
         }
-        const hit = entry && 'match' in entry ? texts.find((t) => entry.match.test(t)) : undefined;
+        const hit = entry && 'match' in entry ? texts.find((t) => entry.match.test(t))
+          : entry && 'all' in entry && entry.all.every((re) => texts.some((t) => re.test(t))) ? entry.all.map((re) => texts.find((t) => re.test(t))).join(' / ') : undefined;
         if (hit) { covered += 1; rows.push(`OK   ${video}:${i} ${x.idea}\n     board ${x.fen}\n     said: ${hit}`); }
-        else rows.push(`MISS ${video}:${i} ${x.idea}\n     board ${x.fen}\n     why: ${entry && 'miss' in entry ? entry.miss : 'no computer says it'}`);
+        else rows.push(`MISS ${video}:${i} ${x.idea}\n     board ${x.fen}\n     why: ${entry && 'miss' in entry && entry.miss ? entry.miss : 'no computer says it'}`);
         if (!hit && process.env.PLAN_GOLD_DUMP) rows.push(texts.map((t) => `       > ${t}`).join("\n"));
       });
     }

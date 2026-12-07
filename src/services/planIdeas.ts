@@ -61,6 +61,9 @@ export type PlanIdea =
   | { kind: 'swing'; side: Color; move: string; piece: string; king: string; gain: number; first: boolean }
   | { kind: 'castle-signal'; side: Color; move: string; king: string }
   | { kind: 'pawn-freed'; side: Color; move: string; pawn: string; pushes: string[]; hits: string }
+  | { kind: 'greek-gift-setup'; side: Color; bishop: string; knight: string; king: string }
+  | { kind: 'outpost-trade'; side: Color; move: string; bishop: string; hole: string; knight: string }
+  | { kind: 'if-kicked'; side: Color; their: string; piece: string; from: string; to: string; king: string }
   | { kind: 'target-shift'; side: Color; move: string; pawn: string; was: string[]; shieldsKing: string | null };
 
 export interface PlanIdeasInput {
@@ -563,6 +566,130 @@ function targetShift(prior: { fenBefore: string; san: string }, fen: string): Pl
   return { kind: 'target-shift', side: other(mover), move: m.san, pawn, was: [...was].filter((p) => now.has(p)), shieldsKing };
 }
 
+// ── greek-gift-setup ───────────────────────────────────────────────────────
+/** Their king still in the centre with short castling ahead; your bishop on
+ *  the diagonal to h7 (h2) with the path clear; h7 a pawn nothing but the king
+ *  would guard once castled (no knight on f6); a knight of yours one jump from
+ *  g5 (g4) and your queen on the board: the Greek-gift setup, if they castle. */
+function greekGiftSetup(c: Chess, side: Color): PlanIdea | null {
+  const them = other(side);
+  const king = kingOf(c, them);
+  const home = them === 'b' ? 'e8' : 'e1';
+  const rights = c.fen().split(' ')[2] ?? '-';
+  if (king !== home || !rights.includes(them === 'b' ? 'k' : 'K')) return null;
+  const h7 = them === 'b' ? 'h7' : 'h2'; const f6 = them === 'b' ? 'f6' : 'f3'; const g5 = them === 'b' ? 'g5' : 'g4';
+  const hp = c.get(h7 as Square);
+  if (!hp || hp.type !== 'p' || hp.color !== them) return null;
+  const fk = c.get(f6 as Square);
+  if (fk && fk.type === 'n' && fk.color === them) return null;
+  // Guards of h7 other than the king and the h8 rook (which castling moves).
+  const guards = c.attackers(h7 as Square, them).filter((a) => { const p = c.get(a); return !!p && p.type !== 'k' && !(p.type === 'r' && a === (them === 'b' ? 'h8' : 'h1')); });
+  if (guards.length > 0) return null;
+  if (c.findPiece({ type: 'q', color: side }).length === 0) return null;
+  const bishop = c.findPiece({ type: 'b', color: side }).find((b) => {
+    const df = Math.sign(fileOf(h7) - fileOf(b)); const dr = Math.sign(rankOf(h7) - rankOf(b));
+    if (Math.abs(fileOf(h7) - fileOf(b)) !== Math.abs(rankOf(h7) - rankOf(b)) || df === 0) return false;
+    for (let f = fileOf(b) + df, r = rankOf(b) + dr; f !== fileOf(h7); f += df, r += dr) if (c.get(sq(f, r) as Square)) return false;
+    return true;
+  });
+  if (!bishop) return null;
+  const jumps = (x: string): string[] => [[1, 2], [2, 1], [-1, 2], [-2, 1], [1, -2], [2, -1], [-1, -2], [-2, -1]].map(([a, b]) => sq(fileOf(x) + a, rankOf(x) + b)).filter((y): y is Square => !!y);
+  const knight = c.findPiece({ type: 'n', color: side }).find((n) => jumps(n).includes(g5 as Square) && !c.get(g5 as Square));
+  if (!knight) return null;
+  return { kind: 'greek-gift-setup', side, bishop, knight, king: home };
+}
+
+// ── outpost-trade ──────────────────────────────────────────────────────────
+/** A bishop move of yours that offers a trade of their same-coloured bishop
+ *  when that bishop is the only piece of theirs guarding a hole in their half
+ *  (no pawn of theirs can ever cover it) that a knight of yours can reach in
+ *  three jumps. */
+function outpostTrade(c: Chess, fen: string, side: Color): PlanIdea | null {
+  const them = other(side);
+  const moves = movesOf(fen, side).filter((m) => m.piece === 'b' && !m.captured);
+  const theirBishops = c.findPiece({ type: 'b', color: them });
+  const knights = c.findPiece({ type: 'n', color: side });
+  if (knights.length === 0) return null;
+  const reach = (from: string, to: string, n: number): boolean => {
+    let front = new Set<string>([from]);
+    for (let k = 0; k < n; k += 1) {
+      const next = new Set<string>();
+      for (const x of front) for (const [a, b] of [[1, 2], [2, 1], [-1, 2], [-2, 1], [1, -2], [2, -1], [-1, -2], [-2, -1]]) {
+        const y = sq(fileOf(x) + a, rankOf(x) + b);
+        if (!y) continue;
+        if (y === to) return true;
+        const o = c.get(y);
+        if (!o || o.color !== side) next.add(y);
+      }
+      front = next;
+    }
+    return false;
+  };
+  const pawnCanCover = (hole: string): boolean => {
+    for (const df of [-1, 1]) {
+      const f = fileOf(hole) + df;
+      if (f < 0 || f > 7) continue;
+      for (const p of pawns(c, them)) if (fileOf(p) === f && (rankOf(p) - rankOf(hole)) * dirOf(them) < 0) return true;
+    }
+    return false;
+  };
+  for (const tb of theirBishops) {
+    for (let f = 0; f < 8; f += 1) for (let r = 1; r <= 8; r += 1) {
+      const hole = sq(f, r) as Square;
+      if (them === 'b' ? r < 5 || r > 6 : r < 3 || r > 4) continue;
+      if (!'cdef'.includes(hole[0]) || c.get(hole)) continue;
+      const guards = c.attackers(hole, them);
+      if (guards.length !== 1 || guards[0] !== tb || pawnCanCover(hole)) continue;
+      const knight = knights.find((n) => reach(n, hole, 3));
+      if (!knight) continue;
+      const m = moves.find((x) => {
+        const a = new Chess(withMover(fen, side) as string); a.move(x.san);
+        return a.attackers(tb, side).includes(x.to) && a.attackers(x.to, them).includes(tb);
+      });
+      if (m) return { kind: 'outpost-trade', side, move: m.san, bishop: tb, hole, knight };
+    }
+  }
+  return null;
+}
+
+// ── if-kicked ──────────────────────────────────────────────────────────────
+/** In a good line of the side to move (within GOOD_CP), their move newly hits
+ *  a bishop of yours and your reply retreats it to a square whose diagonal
+ *  reaches a square next to their castled king: "if they kick it, it drops
+ *  back aimed at the king". */
+function ifKicked(fen: string, lines: readonly EngineLine[]): PlanIdea | null {
+  const c = load(fen);
+  if (!c) return null;
+  const mover = c.turn(); const side = other(mover);
+  const king = kingOf(c, mover);
+  if (!king || !'gh'.includes(king[0])) return null;
+  const ls = sortedLines(lines, mover);
+  if (ls.length === 0) return null;
+  const top = lineScore(ls[0], mover);
+  for (const l of ls.filter((x) => top - lineScore(x, mover) <= GOOD_CP)) {
+    const { moves, boards } = playLine(fen, l.moves, 12);
+    for (let i = 0; i + 1 < moves.length; i += 2) {
+      const m = moves[i]; const reply = moves[i + 1];
+      const before = load(boards[i]); const after = load(boards[i + 1]); const end = load(boards[i + 2]);
+      if (!before || !after || !end || reply.piece !== 'b' || reply.captured) continue;
+      if (!after.attackers(reply.from, mover).includes(m.to) || before.attackers(reply.from, mover).includes(m.from)) continue;
+      const k = kingOf(end, mover);
+      if (!k) continue;
+      const zone = [-1, 0, 1].flatMap((df) => [-1, 0, 1].map((dr) => sq(fileOf(k) + df, rankOf(k) + dr))).filter((y): y is Square => !!y && y !== k);
+      // The bishop's diagonal reaches the king's zone, through empty squares or its first piece.
+      const aims = zone.some((z) => {
+        if (Math.abs(fileOf(z) - fileOf(reply.to)) !== Math.abs(rankOf(z) - rankOf(reply.to)) || z === reply.to) return false;
+        const df = Math.sign(fileOf(z) - fileOf(reply.to)); const dr = Math.sign(rankOf(z) - rankOf(reply.to));
+        for (let f = fileOf(reply.to) + df, r = rankOf(reply.to) + dr; f !== fileOf(z); f += df, r += dr) { const o = end.get(sq(f, r) as Square); if (o && o.color === side) return false; }
+        return true;
+      });
+      if (!aims) continue;
+      return { kind: 'if-kicked', side, their: m.san, piece: 'b', from: reply.from, to: reply.to, king: k };
+    }
+  }
+  return null;
+}
+
 /** Every plan idea on the board, both seats. */
 export function planIdeas(input: PlanIdeasInput): PlanIdea[] {
   const c = load(input.fen);
@@ -582,12 +709,15 @@ export function planIdeas(input: PlanIdeasInput): PlanIdea[] {
     push(captureTarget(c, input.fen, side));
     push(fianchettoAttack(c, input.fen, side, cpFor(side)));
     push(rooksCentre(c, input.fen, side));
+    push(greekGiftSetup(c, side));
+    push(outpostTrade(c, input.fen, side));
     if (side === toMove && input.lines.length) {
       push(stormSlow(c, input.fen, side, input.lines));
       push(developNext(input.fen, side, input.lines));
       push(swing(input.fen, side, input.lines));
     }
   }
+  if (input.lines.length) { const k = ifKicked(input.fen, input.lines); if (k) out.push(k); }
   if (input.prior) {
     for (const p of [castleSignal(input.prior, input.fen), pawnFreed(input.prior, input.fen), targetShift(input.prior, input.fen)]) if (p) out.push(p);
   }
@@ -614,6 +744,9 @@ export function planIdeaSquares(p: PlanIdea): string[] {
     case 'castle-signal': return [p.king];
     case 'pawn-freed': return [p.pawn, p.hits];
     case 'target-shift': return [p.pawn];
+    case 'greek-gift-setup': return [p.bishop, p.knight, p.king];
+    case 'outpost-trade': return [...sqOf(p.move), p.bishop, p.hole];
+    case 'if-kicked': return [p.from, p.to, p.king];
   }
 }
 
@@ -623,6 +756,7 @@ const PLAN_IDEA_KIND: Record<PlanIdea['kind'], IdeaKind> = {
   'chain-lever': 'structure', 'pawn-guard': 'guard', 'pawn-target': 'weakness', 'capture-target': 'weakness',
   'fianchetto-attack': 'attack-king', 'storm-slow': 'attack-king', 'majority-push': 'passed-pawn', 'rooks-centre': 'file',
   'develop-next': 'develop', swing: 'attack-king', 'castle-signal': 'king-safety', 'pawn-freed': 'prepare', 'target-shift': 'weakness',
+  'greek-gift-setup': 'attack-king', 'outpost-trade': 'outpost', 'if-kicked': 'attack-king',
 };
 export function planIdeaKind(key: string): IdeaKind {
   return PLAN_IDEA_KIND[key.split(':')[1] as PlanIdea['kind']] ?? 'plan';

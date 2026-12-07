@@ -2,7 +2,7 @@
 // (video:index), the claim a produced line must carry, or why it is excluded
 // (no board fact can carry it, or the gold's board is not the board the idea
 // is about), or why it is still missed. Our words, never his.
-export type PlanGoldEntry = { match: RegExp } | { exclude: string } | { miss: string };
+export type PlanGoldEntry = ({ match: RegExp } | { all: RegExp[] } | { exclude: string } | { miss: string }) & { board?: string };
 
 export const PLAN_GOLD: Record<string, PlanGoldEntry> = {
   '1671V8LrEwk:34': { match: /development: Be6/ },
@@ -11,7 +11,7 @@ export const PLAN_GOLD: Record<string, PlanGoldEntry> = {
   '1671V8LrEwk:61': { match: /Rae8 takes the open e-file/ },
   '1671V8LrEwk:63': { match: /Rad8 backs (your|their) pawn on d5/ },
   '26ZXZEiudhA:21': { match: /pawn on d4 has no pawn guarding it.*once your knight on c3 moves, c3 gives it one/ },
-  '26ZXZEiudhA:28': { miss: 'a follow-up to a hypothetical …Na5 that is not on the board; no computer plans past a try' },
+  '26ZXZEiudhA:28': { match: /If they play Na5 to hit your bishop, it drops back to d3, aimed at their king/ },
   '26ZXZEiudhA:39': { exclude: 'judgement with no target: "pile on pressure" names no piece, square or weakness a fact could carry' },
   '26ZXZEiudhA:40': { exclude: 'a general principle (look for central squares) with no square named; any computed line is a narrower claim' },
   '26ZXZEiudhA:43': { exclude: 'the same general principle restated about the manoeuvres as a whole, no square or piece named' },
@@ -42,7 +42,7 @@ export const PLAN_GOLD: Record<string, PlanGoldEntry> = {
   '475QvJRimkI:90': { exclude: 'judgement ("steady pressure breeds a tactic"), no specific claim' },
   '6si_sctYAS0:8': { miss: 'the choice to allow …cxd4 (giving up the chain\'s base) is not read as a plan' },
   '6si_sctYAS0:9': { miss: 'giving up d4 to keep developing is not read as a plan' },
-  '6si_sctYAS0:14': { miss: 'the Greek-gift setup is not said before the king castles' },
+  '6si_sctYAS0:14': { match: /If they castle short, your bishop on d3 is already aimed at h7.*Greek gift setup/ },
   '6si_sctYAS0:17': { miss: 'the purpose of an earlier move (provoking …c4) is not read' },
   '6si_sctYAS0:20': { miss: 'no line says to switch to kingside development because the queenside is closed' },
   '6si_sctYAS0:26': { match: /a4 hits (your|their) pawn on b5/ },
@@ -59,10 +59,10 @@ export const PLAN_GOLD: Record<string, PlanGoldEntry> = {
   '6si_sctYAS0:107': { miss: 'why a move is good after a change (a try) is not read' },
   '6si_sctYAS0:117': { miss: 'the h-pawn alternative to a4 (dark-square holes, denying Ng6) is not read' },
   '6si_sctYAS0:120': { miss: 'the chain lever names b3 first, but not why (…b4 would lock the chain after a4)' },
-  '6si_sctYAS0:124': { miss: 'a bishop trade to clear a square for a knight is not read' },
+  '6si_sctYAS0:124': { match: /Ba3 offers to trade their bishop on f8, the only piece guarding d6/ },
   '6si_sctYAS0:125': { match: /f6 changes the plan: (your|their) pawn on e6 .*target, next to c4\. It is also the pawn in front of (their|your) king/ },
-  '6si_sctYAS0:128': { exclude: 'the gold board is the board after 4…cxd4 (move 5), with no pawn on c4 and no …f6: the board does not carry the line it describes' },
-  '6si_sctYAS0:131': { exclude: 'the gold board is the move-5 board, not the board after …f6 and Kf7 the idea is about' },
-  '6si_sctYAS0:137': { exclude: 'the gold board is a placeholder opening board (move 1), not the board of the c3/Nbd2 plan' },
-  '6si_sctYAS0:138': { exclude: 'the gold board is a placeholder opening board (move 1), not the board after Ba3 and Nd6' },
+  '6si_sctYAS0:128': { board: 'r4b1r/p4kpp/1qn1pn2/6N1/2pP4/8/2P2PPP/RNBQR1K1 b - - 3 15', miss: 'on the game board after Ng5+ (video bank): the double hit Nxe6 then Qe2 on e6 and c4 inside a line is not read' },
+  '6si_sctYAS0:131': { board: 'r4b1r/p4kpp/1qn1pn2/8/2pP4/5N2/2P2PPP/RNBQR1K1 w - - 2 15', all: [/pawn on d4 has no pawn guarding it.*c3 gives it one/, /pawn on c4 stands in your half.*Nbd2/] },
+  '6si_sctYAS0:137': { exclude: 'a line spoken over the move-1 placeholder board; the video bank has no board for it (never shown on screen)' },
+  '6si_sctYAS0:138': { exclude: 'a line spoken over the move-1 placeholder board; the video bank has no board for it (never shown on screen)' },
 };

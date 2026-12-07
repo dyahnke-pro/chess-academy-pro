@@ -124,6 +124,27 @@ describe('what the move changed', () => {
   });
 });
 
+describe('greek-gift-setup, outpost-trade, if-kicked', () => {
+  it('Bd3 aimed at h7, Nf3 a jump from g5, their king still on e8: the Greek gift setup', () => {
+    expect(kind(at('r1bqkbnr/pp3ppp/2n1p3/3pP3/2pP4/3B1N2/PPP2PPP/RNBQK2R w KQkq - 0 6'), 'greek-gift-setup', 'w')).toMatchObject({ bishop: 'd3', knight: 'f3', king: 'e8' });
+  });
+  it('no setup once a knight of theirs guards h7 from f6', () => {
+    expect(kind(at('r1bqkb1r/pp3ppp/2n1pn2/3p4/2pP4/3B1N2/PPP2PPP/RNBQK2R w KQkq - 0 6'), 'greek-gift-setup', 'w')).toBeUndefined();
+  });
+  it('Ba3 offers to trade the f8 bishop, the only guard of d6', () => {
+    expect(kind(at(DEEP), 'outpost-trade', 'w')).toMatchObject({ move: 'Ba3', bishop: 'f8', hole: 'd6' });
+  });
+  it('no outpost trade on the start board', () => {
+    expect(kind(at(new Chess().fen()), 'outpost-trade')).toBeUndefined();
+  });
+  it('if …Na5 hits the c4 bishop, it drops back to d3 aimed at the king on g8 (a good engine line plays it)', () => {
+    expect(kind(at('r1br2k1/1pp1bppp/p1n1pn2/6B1/PqBP4/1P3N1P/2P1NPP1/R2Q1RK1 b - - 0 12'), 'if-kicked', 'w')).toMatchObject({ their: 'Na5', from: 'c4', to: 'd3', king: 'g8' });
+  });
+  it('no if-kicked without engine lines', () => {
+    expect(planIdeas({ fen: 'r1br2k1/1pp1bppp/p1n1pn2/6B1/PqBP4/1P3N1P/2P1NPP1/R2Q1RK1 b - - 0 12', prior: null, lines: [] }).some((p) => p.kind === 'if-kicked')).toBe(false);
+  });
+});
+
 describe('the weak-pawn plan hits a pawn deep in your half (boardPlanFacts)', () => {
   it('names Nd2, never "plant your knight on c3"', () => {
     const text = boardPlanFacts(DEEP, 'white')?.plans.map((p) => p.text).join(' ') ?? '';

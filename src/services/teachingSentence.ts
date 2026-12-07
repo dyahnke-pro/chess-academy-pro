@@ -2969,6 +2969,12 @@ export function renderPlanIdea(p: PlanIdea, student: 'w' | 'b', key: string): st
       return `${Your} ${p.move} gives up castling short, so ${your} king on ${p.king} will go long.`;
     case 'pawn-freed':
       return `${Your} ${p.move} frees ${your} pawn on ${p.pawn}: ${orList(p.pushes)} can come now, and a push hits ${their} pawn on ${p.hits}.`;
+    case 'greek-gift-setup':
+      return `If ${mine ? 'they' : 'you'} castle short, ${your} bishop on ${p.bishop} is already aimed at h${p.king[1] === '8' ? '7' : '2'}. With ${your} knight on ${p.knight} one jump from g${p.king[1] === '8' ? '5' : '4'} and the queen behind it, that is the Greek gift setup.`;
+    case 'outpost-trade':
+      return `${p.move} offers to trade ${their} bishop on ${p.bishop}, the only piece guarding ${p.hole}. With that bishop gone, ${your} knight on ${p.knight} has a square on ${p.hole} no pawn can ever chase it from.`;
+    case 'if-kicked':
+      return `If ${mine ? 'they play' : 'you play'} ${p.their} to hit ${your} bishop, it drops back to ${p.to}, aimed at ${their} king on ${p.king}.`;
     case 'target-shift':
       return `${openSentence(their)} ${p.move} changes the plan: ${their} pawn on ${p.pawn} has no pawn left that can guard it, so it is a new target${p.was.length ? `, next to ${andList(p.was)}` : ''}.${p.shieldsKing ? ` It is also the pawn in front of ${their} king on ${p.shieldsKing}.` : ''}`;
   }
