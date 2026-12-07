@@ -1,0 +1,37 @@
+"""Apply the checker's verdicts to a video's tagged ideas (the lead's rules, 2026-12-07):
+- FALSE with a fix: the fix replaces the idea's text ('we/us/our/I' -> 'the streamer'); FALSE
+  without a fix: the idea is dropped (logged).
+- MISSED: added, except remarks that teach no chess (clock talk, rating guesses, emotions,
+  scheduling, stream/viewer talk) - every filtered one is logged for the lead's read.
+Writes merged/<video>/cNNN.json and merged/<video>.log."""
+import json, os, re, sys
+FILLER = re.compile(r"\b(clock|rating|rated|freaking|nervous|messag|chat|viewers?|pause|stream|subscrib|donat|bits|armageddon|ludwig|spending a long time|thinking for)\b", re.I)
+def norm(t):
+    t = re.sub(r"\b[Ww]e\b|\bI\b", "the streamer", t)
+    t = re.sub(r"\b(us|me)\b", "the streamer", t); t = re.sub(r"\b(our|my)\b", "the streamer's", t)
+    return t
+for v in [a for a in sys.argv[1:] if a != '--']:
+    os.makedirs(f'merged/{v}', exist_ok=True); log = []
+    for f in sorted(os.listdir(f'out/{v}')):
+        if not f.endswith('.json') or f.endswith('.check.json'): continue
+        c = f[:-5]; out = json.load(open(f'out/{v}/{f}'))
+        chk = json.load(open(f'out/{v}/{c}.check.json')) if os.path.exists(f'out/{v}/{c}.check.json') else {'missed': [], 'false': []}
+        by = {int(m['i']): m for m in out.get('moments', [])}
+        drop = set()
+        for x in chk.get('false', []):
+            m = by.get(int(x['i'])); k = x.get('k')
+            if m is None or not isinstance(k, int) or k >= len(m['ideas']): continue
+            if x.get('fix'):
+                log.append(f"FIX {c} i={x['i']}: {m['ideas'][k]['text']} -> {norm(x['fix'])}")
+                m['ideas'][k]['text'] = norm(x['fix']); m['ideas'][k]['checked'] = 'fixed'
+            else:
+                log.append(f"DROP {c} i={x['i']}: {m['ideas'][k]['text']} ({x.get('why','')[:80]})"); drop.add((int(x['i']), k))
+        for (i, k) in sorted(drop, reverse=True): del by[i]['ideas'][k]
+        for x in chk.get('missed', []):
+            idea = x.get('idea') or {}; t = idea.get('text', '')
+            if FILLER.search(t): log.append(f"SKIP-FILLER {c} i={x['i']}: {t}"); continue
+            idea['text'] = norm(t); idea['checked'] = 'added-by-checker'
+            by.setdefault(int(x['i']), {'i': int(x['i']), 'ideas': []})['ideas'].append(idea)
+            log.append(f"ADD {c} i={x['i']}: {idea['text']}")
+        json.dump({'moments': list(by.values())}, open(f'merged/{v}/{c}.json', 'w'))
+    open(f'merged/{v}.log', 'w').write('\n'.join(log) + '\n'); print(v, len(log), 'changes')
