@@ -2,7 +2,7 @@
 // (video:index), the claim a produced line must carry, or why it is excluded
 // (no board fact can carry it, or the gold's board is not the board the idea
 // is about), or why it is still missed. Our words, never his.
-export type PlanGoldEntry = ({ match: RegExp } | { all: RegExp[] } | { exclude: string } | { miss: string }) & { board?: string };
+export type PlanGoldEntry = ({ match: RegExp } | { all: RegExp[] } | { exclude: string } | { miss: string }) & { board?: string; via?: 'tensionKept' };
 
 export const PLAN_GOLD: Record<string, PlanGoldEntry> = {
   '1671V8LrEwk:34': { match: /development: Be6/ },
@@ -40,8 +40,8 @@ export const PLAN_GOLD: Record<string, PlanGoldEntry> = {
   '475QvJRimkI:82': { exclude: 'the gold board is move 6, before Bc4 …Nd7; the book continuation it describes is about a later board' },
   '475QvJRimkI:83': { exclude: 'practical/psychological goal (steer them out of preparation), no board fact' },
   '475QvJRimkI:90': { exclude: 'judgement ("steady pressure breeds a tactic"), no specific claim' },
-  '6si_sctYAS0:8': { miss: 'the choice to allow …cxd4 (giving up the chain\'s base) is not read as a plan' },
-  '6si_sctYAS0:9': { miss: 'giving up d4 to keep developing is not read as a plan' },
+  '6si_sctYAS0:8': { match: /Your Nf3 develops and lets cxd4 take your pawn on d4, the base of your chain\. c3 would have kept a pawn behind it/ },
+  '6si_sctYAS0:9': { match: /c3 keeps a pawn behind it, while Bd3 develops and lets cxd4 take the base of your chain\. The engine rates the developing line about half a pawn lower/ },
   '6si_sctYAS0:14': { match: /If they castle short, your bishop on d3 is already aimed at h7.*Greek gift setup/ },
   '6si_sctYAS0:17': { miss: 'the purpose of an earlier move (provoking …c4) is not read' },
   '6si_sctYAS0:20': { miss: 'no line says to switch to kingside development because the queenside is closed' },
@@ -53,12 +53,12 @@ export const PLAN_GOLD: Record<string, PlanGoldEntry> = {
   '6si_sctYAS0:87': { match: /development plan: Nf3 first, then Bd3/ },
   '6si_sctYAS0:92': { match: /development plan: O-O first/ },
   '6si_sctYAS0:94': { miss: 'regaining a pawn later rather than now is not read' },
-  '6si_sctYAS0:100': { miss: 'a follow-up inside a try line' },
+  '6si_sctYAS0:100': { match: /After fxg6, Nbxd4 wins the pawn back/ },
   '6si_sctYAS0:103': { miss: 'the board is after White castled, with Black to move; the kingside development he means is already played' },
-  '6si_sctYAS0:104': { miss: 'holding the e5 pawn as a plan is not read' },
+  '6si_sctYAS0:104': { via: 'tensionKept', match: /Keep the tension\. If you take on f6 with the e-pawn/ },
   '6si_sctYAS0:107': { miss: 'why a move is good after a change (a try) is not read' },
   '6si_sctYAS0:117': { miss: 'the h-pawn alternative to a4 (dark-square holes, denying Ng6) is not read' },
-  '6si_sctYAS0:120': { miss: 'the chain lever names b3 first, but not why (…b4 would lock the chain after a4)' },
+  '6si_sctYAS0:120': { match: /b3 comes first: after a4, their pawn on b5 steps on to b4 and a4 hits nothing/ },
   '6si_sctYAS0:124': { match: /Ba3 offers to trade their bishop on f8, the only piece guarding d6/ },
   '6si_sctYAS0:125': { match: /f6 changes the plan: (your|their) pawn on e6 .*target, next to c4\. It is also the pawn in front of (their|your) king/ },
   '6si_sctYAS0:128': { board: 'r4b1r/p4kpp/1qn1pn2/6N1/2pP4/8/2P2PPP/RNBQR1K1 b - - 3 15', miss: 'on the game board after Ng5+ (video bank): the double hit Nxe6 then Qe2 on e6 and c4 inside a line is not read' },
