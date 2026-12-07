@@ -1937,6 +1937,58 @@
    "ourLineSaid": false,
    "source": "sweep",
    "register": "review"
+  },
+  {
+   "t": 764,
+   "fen": "r4b1r/p3k1pp/1qn1pn2/6N1/2pP4/8/2P2PPP/RNBQR1K1 w - - 4 16",
+   "noteId": null,
+   "san": null,
+   "idea": "When the opponent blunders, work out the cleanest punishment and the order of moves",
+   "kind": "habit",
+   "about": "general",
+   "computedBy": [],
+   "ourLineSaid": false,
+   "register": "live",
+   "source": "adjudicated"
+  },
+  {
+   "t": 1303.5,
+   "fen": null,
+   "noteId": null,
+   "san": null,
+   "idea": "...c4 is a very common choice at lower levels",
+   "kind": "practical",
+   "about": "general",
+   "computedBy": [],
+   "ourLineSaid": false,
+   "register": "review",
+   "source": "adjudicated"
+  },
+  {
+   "t": 1303.5,
+   "fen": null,
+   "noteId": null,
+   "san": null,
+   "idea": "...Bd7 is slightly better than ...Bb7 there because it is more central",
+   "kind": "decision-weight",
+   "about": "board",
+   "computedBy": [],
+   "ourLineSaid": false,
+   "register": "review",
+   "source": "adjudicated"
+  },
+  {
+   "t": 1303.5,
+   "fen": null,
+   "noteId": null,
+   "san": null,
+   "idea": "...Qb6 has the right idea, guarding the queenside chain, but leaves a8 loose",
+   "kind": "evaluation",
+   "about": "board",
+   "computedBy": [],
+   "ourLineSaid": false,
+   "register": "review",
+   "source": "adjudicated"
   }
  ],
  "gameEndsAt": 915

@@ -1155,6 +1155,19 @@
    "ourLineSaid": false,
    "source": "sweep",
    "register": "review"
+  },
+  {
+   "t": 475,
+   "fen": null,
+   "noteId": null,
+   "san": null,
+   "idea": "Rooks still need activating after the queenside expansion plan",
+   "kind": "plan",
+   "about": "board",
+   "computedBy": [],
+   "ourLineSaid": false,
+   "register": "review",
+   "source": "adjudicated"
   }
  ],
  "gameEndsAt": 432.5

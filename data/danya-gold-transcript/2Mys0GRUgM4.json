@@ -1375,6 +1375,19 @@
    "ourLineSaid": false,
    "source": "sweep",
    "register": "review"
+  },
+  {
+   "t": 441.5,
+   "fen": null,
+   "noteId": null,
+   "san": null,
+   "idea": "Black's ...Rb3 is a strong move that forces White's king to a2",
+   "kind": "evaluation",
+   "about": "board",
+   "computedBy": [],
+   "ourLineSaid": false,
+   "register": "live",
+   "source": "adjudicated"
   }
  ],
  "gameEndsAt": 441.5

@@ -2172,6 +2172,19 @@
    "ourLineSaid": false,
    "source": "sweep",
    "register": "review"
+  },
+  {
+   "t": 805.5,
+   "fen": "r1b2k1r/pp4p1/2p2b2/3p4/8/2P1pN2/PP4PP/R4RK1 b - - 1 23",
+   "noteId": null,
+   "san": null,
+   "idea": "In a won position, first name the priorities, then how to achieve them",
+   "kind": "habit",
+   "about": "general",
+   "computedBy": [],
+   "ourLineSaid": false,
+   "register": "live",
+   "source": "adjudicated"
   }
  ],
  "gameEndsAt": 855.5

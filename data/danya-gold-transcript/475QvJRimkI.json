@@ -1402,6 +1402,19 @@
    "ourLineSaid": false,
    "source": "sweep",
    "register": "live"
+  },
+  {
+   "t": 957.5,
+   "fen": "2k1rrn1/ppqn1ppp/2pb4/4p1B1/2NPP3/2PB1RQ1/PP4PP/R5K1 w - - 9 16",
+   "noteId": null,
+   "san": null,
+   "idea": "Rather than provoke ...f6 with Raf1, consider pulling the bishop off g5",
+   "kind": "plan",
+   "about": "board",
+   "computedBy": [],
+   "ourLineSaid": false,
+   "register": "live",
+   "source": "adjudicated"
   }
  ],
  "gameEndsAt": 1074

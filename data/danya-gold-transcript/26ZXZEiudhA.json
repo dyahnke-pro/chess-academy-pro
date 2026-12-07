@@ -1056,6 +1056,19 @@
    "ourLineSaid": false,
    "source": "sweep",
    "register": "review"
+  },
+  {
+   "t": 55,
+   "fen": "r1b1kb1r/ppp1pppp/2nq1n2/8/3P4/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 3 6",
+   "noteId": null,
+   "san": null,
+   "idea": "Habit: ask what the opponent wants next and his development scheme",
+   "kind": "habit",
+   "about": "general",
+   "computedBy": [],
+   "ourLineSaid": false,
+   "register": "live",
+   "source": "adjudicated"
   }
  ],
  "gameEndsAt": 426

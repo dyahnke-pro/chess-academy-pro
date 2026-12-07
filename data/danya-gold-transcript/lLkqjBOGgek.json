@@ -2494,6 +2494,45 @@
    "ourLineSaid": false,
    "source": "sweep",
    "register": "review"
+  },
+  {
+   "t": 1619.5,
+   "fen": "rnbqk1nr/pp2bppp/2p5/3p4/3P1B2/2N2N2/PP2PPPP/R2QKB1R w KQkq - 0 10",
+   "noteId": null,
+   "san": null,
+   "idea": "In that line, retreating the bishop to e7 just wastes time",
+   "kind": "why-not-move",
+   "about": "board",
+   "computedBy": [],
+   "ourLineSaid": false,
+   "register": "review",
+   "source": "adjudicated"
+  },
+  {
+   "t": 1638.5,
+   "fen": null,
+   "noteId": null,
+   "san": null,
+   "idea": "At 1400-1500 opening play is rarely a blunder, just toothless stock moves",
+   "kind": "practical",
+   "about": "general",
+   "computedBy": [],
+   "ourLineSaid": false,
+   "register": "review",
+   "source": "adjudicated"
+  },
+  {
+   "t": 1755,
+   "fen": "r3r1k1/pp1n1ppp/2pb1n2/3p1b2/3P4/2N1PN1P/PP1QBPP1/R4KR1 w - - 11 21",
+   "noteId": null,
+   "san": null,
+   "idea": "White's queenside play needs the queen back and a4 first: too many moves",
+   "kind": "evaluation",
+   "about": "board",
+   "computedBy": [],
+   "ourLineSaid": false,
+   "register": "review",
+   "source": "adjudicated"
   }
  ],
  "gameEndsAt": 1384.5
