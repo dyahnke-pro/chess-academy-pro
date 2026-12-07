@@ -463,8 +463,8 @@ def match(hint_dir):
                 floor = epts[-1][1]
                 times = {ply: round(max(predict(epts, g['elapsed'][ply]), floor), 1)
                          for ply in range(live_ply + 1, len(g['sans']) + 1)}
-                if hinted.get(gid) is not None:
-                    fit['hintStartMinusFitted'] = round(hinted[gid] - med([t - e for e, t in epts]), 1)
+            if fit and hinted.get(gid) is not None:
+                fit['hintStartMinusFitted'] = round(hinted[gid] - med([t - e for e, t in epts]), 1)
             out_games.append(game_out(g, first, times, 'bank', {
                 'moments': len(mine), 'strongMoments': strong.get(gid, 0),
                 'firstTrackedT': min(first.values()), 'lastTrackedPly': last_tracked, 'liveTrackedPly': live_ply,
