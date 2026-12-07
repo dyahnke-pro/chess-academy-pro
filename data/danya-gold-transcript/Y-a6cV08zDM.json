@@ -188,8 +188,14 @@
       "register": "live",
       "tOld": 129.5,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank",
-      "surface": "theory"
+      "screenCheck": "analysis line",
+      "screenFen": "r1bqkbnr/pppp1ppp/2n5/8/2B1P3/5N2/PPP2PPP/RNBQK2R b KQkq - 2 6",
+      "screenBase": "r1bqk1nr/ppppbppp/2n5/8/2BpP3/5N2/PPP2PPP/RNBQK2R w KQkq - 2 5",
+      "screenLine": [
+        "Nxd4",
+        "Bf8",
+        "Nf3"
+      ]
     },
     {
       "t": 136.5,
@@ -1796,7 +1802,15 @@
       "register": "review",
       "tOld": 1423.5,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenFen": "rnbqkbnr/pppp1ppp/8/8/4P3/2Pp4/PP3PPP/RNBQKBNR w KQkq - 1 6",
+      "screenBase": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+      "screenLine": [
+        "Ng1",
+        "d3",
+        "c3",
+        "Nb8"
+      ]
     },
     {
       "t": 1434.9,
@@ -2049,7 +2063,12 @@
       "register": "review",
       "tOld": 1581.5,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenFen": "r1bq1knr/ppppbBpp/8/n7/Q3P3/2Pp1N2/PP3PPP/RNB1K2R b KQ - 2 8",
+      "screenBase": "r1bq1knr/ppppbBpp/8/n7/4P3/1QPp1N2/PP3PPP/RNB1K2R w KQ - 1 8",
+      "screenLine": [
+        "Qa4"
+      ]
     },
     {
       "t": 1591.8,
@@ -2138,12 +2157,9 @@
       "tOld": 1654.5,
       "tSource": "ledger",
       "screenCheck": "analysis line",
-      "screenFen": "r1bk3r/pp1p2p1/2p5/n4QB1/8/2Pp4/PP3PPP/RN2K2R b KQ - 0 16",
-      "screenBase": "r1bq3r/pp1pPkp1/2p5/n4Qp1/8/2Pp4/PP3PPP/RNB1K2R b KQ - 0 14",
+      "screenFen": "r1bq3r/pp1pk1p1/2p5/n4QB1/8/2Pp4/PP3PPP/RN2K2R b KQ - 0 15",
+      "screenBase": "r1bq3r/pp1pk1p1/2p5/n4Qp1/8/2Pp4/PP3PPP/RNB1K2R w KQ - 0 15",
       "screenLine": [
-        "Ke8",
-        "exd8=Q+",
-        "Kxd8",
         "Bxg5+"
       ]
     },
@@ -2195,7 +2211,12 @@
       "register": "review",
       "tOld": 1692.5,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenFen": "r1b2k1r/pp1p2p1/2p2bB1/n5p1/4q3/2Pp4/PP3PPP/RNB1K2R w KQ - 0 16",
+      "screenBase": "r1b2k1r/pp1pq1p1/2p2bB1/n5p1/4Q3/2Pp4/PP3PPP/RNB1K2R b KQ - 3 15",
+      "screenLine": [
+        "Qxe4+"
+      ]
     },
     {
       "t": 1694.4,
@@ -2403,7 +2424,12 @@
       "register": "review",
       "tOld": 1822,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenFen": "r1b2k1r/pp4p1/2p1qbQ1/3p2p1/8/2P1B3/PP3PPP/RN3RK1 w - - 1 20",
+      "screenBase": "r1b2k1r/pp2q1p1/2p2bQ1/3p2p1/8/2P1B3/PP3PPP/RN3RK1 b - - 0 19",
+      "screenLine": [
+        "Qe6"
+      ]
     },
     {
       "t": 1833.2,

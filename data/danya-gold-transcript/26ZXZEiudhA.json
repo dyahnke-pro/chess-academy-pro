@@ -221,7 +221,15 @@
       "register": "live",
       "tOld": 113,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank"
+      "screenCheck": "analysis line",
+      "screenFen": "r1b1kb1r/1pp2ppp/p1nqpn2/8/2BP4/2N2N1P/PPP2PP1/R1BQ2KR w q - 4 10",
+      "screenBase": "r1b1kb1r/1pp2ppp/p1nqpn2/8/2BP4/2N2N1P/PPP2PP1/R1BQK2R w KQkq - 0 8",
+      "screenLine": [
+        "Kf1",
+        "Rg8",
+        "Kg1",
+        "Rh8"
+      ]
     },
     {
       "t": 117.0,
@@ -1350,15 +1358,15 @@
       "tOld": 544,
       "tSource": "ledger",
       "screenCheck": "analysis line",
-      "screenFen": "r1br2k1/1pp1bppp/p3pn2/q5B1/Pn1P4/5N1P/1PP1NPP1/R2Q1RK1 b - - 3 14",
-      "screenBase": "r1br2k1/1pp1bppp/p1nqpn2/6B1/P1BP4/5N1P/1PP1NPP1/R2Q1RK1 b - - 2 11",
+      "screenFen": "r1br2k1/1pp1bppp/p3pn2/n5B1/Pq1P4/5N1P/2P1NPP1/R2Q1RK1 w - - 0 15",
+      "screenBase": "r1br2k1/1pp1bppp/p1n1pn2/6B1/PqBP4/5N1P/1PP1NPP1/R2Q1RK1 w - - 3 12",
       "screenLine": [
-        "Nb4",
         "Bd5",
-        "Qxd5",
-        "Re1",
-        "Qa5",
-        "Rf1"
+        "Na5",
+        "Bc4",
+        "Qxc4",
+        "b4",
+        "Qxb4"
       ]
     },
     {
@@ -1438,7 +1446,7 @@
     {
       "t": 609.7,
       "tEstimated": true,
-      "fen": null,
+      "fen": "r2r2k1/2pb1ppp/ppn1p2q/2Nn4/P1BP4/1P3N1P/2P2PP1/R2QR1K1 w - - 0 18",
       "noteId": null,
       "san": "Nxd7",
       "idea": "Trading on d7 would also help Black's rooks reach the d-file",
@@ -1492,8 +1500,14 @@
       "boardMissing": "post-game analysis board, not tracked",
       "tOld": 612.4,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank",
-      "surface": "theory"
+      "screenCheck": "analysis line",
+      "screenFen": "r5k1/2pr1ppp/ppn1p2q/3n4/P1BP4/1P3N1P/2P2PP1/R2QR1K1 w - - 0 19",
+      "screenBase": "r2r2k1/2pb1ppp/ppn1p2q/2Nn4/P1BP4/1P3N1P/2P2PP1/R2QR1K1 w - - 0 18",
+      "screenLine": [
+        "Nxd7",
+        "Rxd7"
+      ],
+      "fenSource": "screen-base"
     },
     {
       "t": 619.4,
@@ -1615,13 +1629,12 @@
       "tOld": 635.6,
       "tSource": "ledger",
       "fenSource": "screen",
-      "screenCheck": "set from screen",
-      "surface": "theory"
+      "screenCheck": "set from screen"
     },
     {
       "t": 644.2,
       "tEstimated": true,
-      "fen": null,
+      "fen": "r2r2k1/2pb1ppp/ppn1p2q/2Nn4/P1BP4/1P3N1P/2P2PP1/R2QR1K1 w - - 0 18",
       "noteId": null,
       "san": "Nxa6",
       "idea": "Nxa6 strands the knight; Black just guards c7",
@@ -1675,8 +1688,13 @@
       "boardMissing": "post-game analysis board, not tracked",
       "tOld": 654.9,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank",
-      "surface": "theory"
+      "screenCheck": "analysis line",
+      "screenFen": "r2r2k1/2pb1ppp/Npn1p2q/3n4/P1BP4/1P3N1P/2P2PP1/R2QR1K1 b - - 0 18",
+      "screenBase": "r2r2k1/2pb1ppp/ppn1p2q/2Nn4/P1BP4/1P3N1P/2P2PP1/R2QR1K1 w - - 0 18",
+      "screenLine": [
+        "Nxa6"
+      ],
+      "fenSource": "screen-base"
     },
     {
       "t": 660.7,
@@ -1695,8 +1713,7 @@
       "checkerFlag": null,
       "boardMissing": "general / no single board",
       "tOld": 675.9,
-      "tSource": "ledger",
-      "surface": "theory"
+      "tSource": "ledger"
     },
     {
       "t": 665.9,
@@ -1715,8 +1732,7 @@
       "checkerFlag": null,
       "boardMissing": "general / no single board",
       "tOld": 679.0,
-      "tSource": "ledger",
-      "surface": "theory"
+      "tSource": "ledger"
     },
     {
       "t": 682.5,
@@ -1805,8 +1821,7 @@
       "checkerFlag": null,
       "boardMissing": "general / no single board",
       "tOld": 709.9,
-      "tSource": "ledger",
-      "surface": "theory"
+      "tSource": "ledger"
     },
     {
       "t": 713.5,
@@ -1825,8 +1840,7 @@
       "checkerFlag": null,
       "boardMissing": "general / no single board",
       "tOld": 738.1,
-      "tSource": "ledger",
-      "surface": "theory"
+      "tSource": "ledger"
     },
     {
       "t": 751.4,
@@ -1845,8 +1859,7 @@
       "checkerFlag": null,
       "boardMissing": "general / no single board",
       "tOld": 756.8,
-      "tSource": "ledger",
-      "surface": "theory"
+      "tSource": "ledger"
     },
     {
       "t": 761.4,
@@ -1865,8 +1878,7 @@
       "checkerFlag": null,
       "boardMissing": "general / no single board",
       "tOld": 769.9,
-      "tSource": "ledger",
-      "surface": "theory"
+      "tSource": "ledger"
     },
     {
       "t": 788.2,
@@ -1885,8 +1897,7 @@
       "checkerFlag": null,
       "boardMissing": "general / no single board",
       "tOld": 790.2,
-      "tSource": "ledger",
-      "surface": "theory"
+      "tSource": "ledger"
     },
     {
       "t": 713.5,
@@ -1905,8 +1916,7 @@
       "checkerFlag": null,
       "boardMissing": "general / no single board",
       "tOld": 815.2,
-      "tSource": "ledger",
-      "surface": "theory"
+      "tSource": "ledger"
     },
     {
       "t": 826.2,
@@ -1925,8 +1935,7 @@
       "checkerFlag": null,
       "boardMissing": "general / no single board",
       "tOld": 838.4,
-      "tSource": "ledger",
-      "surface": "theory"
+      "tSource": "ledger"
     },
     {
       "t": 859.3,
@@ -1947,8 +1956,7 @@
       "tOld": 857.1,
       "tSource": "ledger",
       "fenSource": "screen",
-      "screenCheck": "set from screen",
-      "surface": "theory"
+      "screenCheck": "set from screen"
     },
     {
       "t": 876.9,
@@ -1969,8 +1977,7 @@
       "tOld": 876.5,
       "tSource": "ledger",
       "fenSource": "screen",
-      "screenCheck": "set from screen",
-      "surface": "theory"
+      "screenCheck": "set from screen"
     },
     {
       "t": 885.0,
@@ -1989,8 +1996,7 @@
       "checkerFlag": null,
       "boardMissing": "general / no single board",
       "tOld": 892.8,
-      "tSource": "ledger",
-      "surface": "theory"
+      "tSource": "ledger"
     },
     {
       "t": 905.2,
@@ -2057,8 +2063,7 @@
       "tOld": 903.7,
       "tSource": "ledger",
       "fenSource": "screen",
-      "screenCheck": "set from screen",
-      "surface": "theory"
+      "screenCheck": "set from screen"
     },
     {
       "t": 404.9,
@@ -2126,8 +2131,7 @@
       "tOld": 922.4,
       "tSource": "ledger",
       "fenSource": "screen",
-      "screenCheck": "set from screen",
-      "surface": "theory"
+      "screenCheck": "set from screen"
     },
     {
       "t": 944.0,
@@ -2269,8 +2273,7 @@
       "tOld": 954.3,
       "tSource": "ledger",
       "fenSource": "screen",
-      "screenCheck": "set from screen",
-      "surface": "theory"
+      "screenCheck": "set from screen"
     },
     {
       "t": 962.1,
@@ -2339,8 +2342,7 @@
       "tOld": 968.4,
       "tSource": "ledger",
       "fenSource": "screen",
-      "screenCheck": "set from screen",
-      "surface": "theory"
+      "screenCheck": "set from screen"
     },
     {
       "t": 979.8,
@@ -2594,8 +2596,7 @@
       "boardMissing": "second game of the video (Modern Defence vs a 2205); untracked, PGN not recovered",
       "game": "second game: Modern Defence",
       "tOld": 1123.7,
-      "tSource": "ledger",
-      "surface": "theory"
+      "tSource": "ledger"
     },
     {
       "t": 1132.8,
@@ -2636,8 +2637,7 @@
       "boardMissing": "second game of the video (Modern Defence vs a 2205); untracked, PGN not recovered",
       "game": "second game: Modern Defence",
       "tOld": 1155.6,
-      "tSource": "ledger",
-      "surface": "theory"
+      "tSource": "ledger"
     },
     {
       "t": 1160.2,
@@ -2783,8 +2783,7 @@
       "boardMissing": "second game of the video (Modern Defence vs a 2205); untracked, PGN not recovered",
       "game": "second game: Modern Defence",
       "tOld": 1256.5,
-      "tSource": "ledger",
-      "surface": "theory"
+      "tSource": "ledger"
     },
     {
       "t": 1238.8,
@@ -2847,8 +2846,7 @@
       "boardMissing": "second game of the video (Modern Defence vs a 2205); untracked, PGN not recovered",
       "game": "second game: Modern Defence",
       "tOld": 1298.1,
-      "tSource": "ledger",
-      "surface": "theory"
+      "tSource": "ledger"
     },
     {
       "t": 1283.3,
@@ -2889,8 +2887,7 @@
       "boardMissing": "second game of the video (Modern Defence vs a 2205); untracked, PGN not recovered",
       "game": "second game: Modern Defence",
       "tOld": 1324.9,
-      "tSource": "ledger",
-      "surface": "theory"
+      "tSource": "ledger"
     },
     {
       "t": 1317.0,
@@ -2910,8 +2907,7 @@
       "boardMissing": "second game of the video (Modern Defence vs a 2205); untracked, PGN not recovered",
       "game": "second game: Modern Defence",
       "tOld": 1334.9,
-      "tSource": "ledger",
-      "surface": "theory"
+      "tSource": "ledger"
     },
     {
       "t": 1330.0,
@@ -3080,8 +3076,7 @@
       "boardMissing": "second game of the video (Modern Defence vs a 2205); untracked, PGN not recovered",
       "game": "second game: Modern Defence",
       "tOld": 1461.2,
-      "tSource": "ledger",
-      "surface": "theory"
+      "tSource": "ledger"
     },
     {
       "t": 1447.6,
@@ -3243,8 +3238,7 @@
       "tOld": 1653.1,
       "tSource": "ledger",
       "fenSource": "screen",
-      "screenCheck": "set from screen",
-      "surface": "theory"
+      "screenCheck": "set from screen"
     },
     {
       "t": 1639.8,
@@ -3266,8 +3260,7 @@
       "tOld": 1636.5,
       "tSource": "ledger",
       "fenSource": "screen",
-      "screenCheck": "set from screen",
-      "surface": "theory"
+      "screenCheck": "set from screen"
     },
     {
       "t": 1663.9,
@@ -3285,16 +3278,16 @@
       "recap": false,
       "checkerFlag": null,
       "boardMissing": "second game of the video (Modern Defence vs a 2205); untracked, PGN not recovered",
-      "screenFen": "rnbq1rk1/ppp1p1bp/6p1/3p2N1/3P4/5N1P/PPP1QPP1/R1B1K2R b KQ - 1 10",
+      "screenFen": "rnbq1rk1/ppp1p1bp/6p1/3p2N1/3P4/5N1P/PPP1QPP1/R1B1K2R b KQ - 3 10",
       "game": "second game: Modern Defence",
       "tOld": 1664.6,
       "tSource": "ledger",
       "screenCheck": "analysis line",
       "screenBase": "rnbq2k1/ppp1prbp/3p2p1/8/3PN3/5N1P/PPP2PP1/R1BQK2R b KQ - 0 8",
       "screenLine": [
-        "Rf8",
-        "Neg5",
         "d5",
+        "Neg5",
+        "Rf8",
         "Qe2"
       ],
       "fenSource": "screen-base"
@@ -3319,8 +3312,7 @@
       "tOld": 1689.9,
       "tSource": "ledger",
       "fenSource": "screen",
-      "screenCheck": "set from screen",
-      "surface": "theory"
+      "screenCheck": "set from screen"
     },
     {
       "t": 1710.1,
@@ -3342,8 +3334,7 @@
       "tOld": 1701.5,
       "tSource": "ledger",
       "fenSource": "screen",
-      "screenCheck": "set from screen",
-      "surface": "theory"
+      "screenCheck": "set from screen"
     },
     {
       "t": 1132.8,
@@ -3386,8 +3377,7 @@
       "tOld": 1732.4,
       "tSource": "ledger",
       "fenSource": "screen",
-      "screenCheck": "set from screen",
-      "surface": "theory"
+      "screenCheck": "set from screen"
     },
     {
       "t": 1749.2,
@@ -3407,8 +3397,7 @@
       "boardMissing": "second game of the video (Modern Defence vs a 2205); untracked, PGN not recovered",
       "game": "second game: Modern Defence",
       "tOld": 1739.9,
-      "tSource": "ledger",
-      "surface": "theory"
+      "tSource": "ledger"
     },
     {
       "t": 1758.6,
@@ -3456,8 +3445,7 @@
       "boardMissing": "second game of the video (Modern Defence vs a 2205); untracked, PGN not recovered",
       "game": "second game: Modern Defence",
       "tOld": 1764.6,
-      "tSource": "ledger",
-      "surface": "theory"
+      "tSource": "ledger"
     },
     {
       "t": 1786.3,
@@ -3477,8 +3465,7 @@
       "boardMissing": "second game of the video (Modern Defence vs a 2205); untracked, PGN not recovered",
       "game": "second game: Modern Defence",
       "tOld": 1786.8,
-      "tSource": "ledger",
-      "surface": "theory"
+      "tSource": "ledger"
     },
     {
       "t": 1822.1,
@@ -3498,8 +3485,7 @@
       "boardMissing": "second game of the video (Modern Defence vs a 2205); untracked, PGN not recovered",
       "game": "second game: Modern Defence",
       "tOld": 1826.8,
-      "tSource": "ledger",
-      "surface": "theory"
+      "tSource": "ledger"
     },
     {
       "t": 1851.8,
@@ -3519,8 +3505,7 @@
       "boardMissing": "second game of the video (Modern Defence vs a 2205); untracked, PGN not recovered",
       "game": "second game: Modern Defence",
       "tOld": 1856.2,
-      "tSource": "ledger",
-      "surface": "theory"
+      "tSource": "ledger"
     },
     {
       "t": 1868.1,
@@ -3542,8 +3527,7 @@
       "tOld": 1870.2,
       "tSource": "ledger",
       "fenSource": "screen",
-      "screenCheck": "set from screen",
-      "surface": "theory"
+      "screenCheck": "set from screen"
     },
     {
       "t": 1885.5,
@@ -3565,12 +3549,11 @@
       "tOld": 1881.8,
       "tSource": "ledger",
       "fenSource": "screen",
-      "screenCheck": "set from screen",
-      "surface": "theory"
+      "screenCheck": "set from screen"
     },
     {
       "t": 635.8,
-      "fen": null,
+      "fen": "r2r2k1/2pbnppp/pp2p2q/3n4/P1BP4/1P1N1N1P/2P2PP1/R2QR1K1 w - - 2 19",
       "noteId": null,
       "san": null,
       "idea": "Nxa6 is not free: the knight gets stranded with no way back",
@@ -3585,8 +3568,13 @@
       "derivedFen": "r2r2k1/2pb1ppp/ppn1p2q/2Nn4/P1BP4/1P3N1P/2P2PP1/R2QR1K1 w - - 0 18",
       "tOld": 641.1,
       "tSource": "ledger",
-      "screenCheck": "screen not in bank",
-      "surface": "theory"
+      "screenCheck": "analysis line",
+      "screenFen": "r2r2k1/2pbnppp/pp2p2q/3nN3/P1BP4/1P1N3P/2P2PP1/R2QR1K1 b - - 3 19",
+      "screenBase": "r2r2k1/2pbnppp/pp2p2q/3n4/P1BP4/1P1N1N1P/2P2PP1/R2QR1K1 w - - 2 19",
+      "screenLine": [
+        "Nfe5"
+      ],
+      "fenSource": "screen-base"
     },
     {
       "t": 660.7,
@@ -3666,8 +3654,7 @@
       "tOld": 838.1,
       "tSource": "ledger",
       "fenSource": "screen",
-      "screenCheck": "set from screen",
-      "surface": "theory"
+      "screenCheck": "set from screen"
     },
     {
       "t": 905.2,
@@ -3687,8 +3674,7 @@
       "tOld": 876.4,
       "tSource": "ledger",
       "fenSource": "screen",
-      "screenCheck": "set from screen",
-      "surface": "theory"
+      "screenCheck": "set from screen"
     },
     {
       "t": 989.0,

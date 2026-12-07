@@ -1857,8 +1857,7 @@
       "checkerFlag": null,
       "boardMissing": "general / no single board",
       "tOld": 1108,
-      "tSource": "ledger",
-      "surface": "theory"
+      "tSource": "ledger"
     },
     {
       "t": 1161.0,
@@ -1877,8 +1876,7 @@
       "checkerFlag": null,
       "boardMissing": "general / no single board",
       "tOld": 1108,
-      "tSource": "ledger",
-      "surface": "theory"
+      "tSource": "ledger"
     },
     {
       "t": 9.1,
@@ -1994,8 +1992,7 @@
       "tOld": 1155.8,
       "tSource": "ledger",
       "fenSource": "screen",
-      "screenCheck": "set from screen",
-      "surface": "theory"
+      "screenCheck": "set from screen"
     },
     {
       "t": 1223.4,
@@ -2016,8 +2013,7 @@
       "tOld": 1163.1,
       "tSource": "ledger",
       "fenSource": "screen",
-      "screenCheck": "set from screen",
-      "surface": "theory"
+      "screenCheck": "set from screen"
     },
     {
       "t": 724.6,
