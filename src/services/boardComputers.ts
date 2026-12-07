@@ -336,7 +336,7 @@ import type { FollowLines } from './exchangeLedger';
 import type { IntentReads } from './moveIntent';
 import { moveIntent, intentRule } from './moveIntent';
 import { moveAspects, evalReadingEvidence, signedBand } from './reviewMoveBriefing';
-import { moveVerdictOf, standingOf, decisionWeightOf, pawnsWords } from './evalWords';
+import { evalWords, pawnsWords } from './evalWords';
 import { renderMoveVerdict, renderStandingWords, renderDecisionWeight } from './teachingSentence';
 import { moveJob, isBareJob, MINE } from './bookMoveWhy';
 import { BOOK_JOB_IDEA, FUNDAMENTAL_IDEA } from './ideaKind';
@@ -6925,8 +6925,7 @@ export const BOARD_COMPUTERS = {
       const mover = sideToMove(w.fenBefore);
       const mine = mover === student;
       const subject = w.moverIsStudent === true && !w.namesPlayedMove ? 'Your move' : w.san.replace(/[!?]+$/, '');
-      const v = moveVerdictOf(w.fenBefore, w.san, before, after);
-      const weight = decisionWeightOf(w.fenBefore, before, w.san, after[0] ? seatCp(after[0], mover) : null);
+      const { verdict: v, weight, standing: st } = evalWords(w.fenBefore, w.san, fenAfter, before, after, after[0] ? seatCp(after[0], mover) : null);
       if (v) {
         const piece = (() => { try { return new Chess(w.fenBefore).move(w.san).piece; } catch { return 'p'; } })();
         const text = renderMoveVerdict({ ...v, piece, costWords: pawnsWords(v.costCp), gapWords: v.runnerUp ? pawnsWords(v.runnerUp.gapCp) : null }, subject, mine ? 'your' : 'their', `${w.fenBefore}|${w.san}`);
@@ -6938,7 +6937,6 @@ export const BOARD_COMPUTERS = {
         const f = moveIdeaFact(fact, w, { kind: 'contrast', idea: 'choice', weight: 44, text, squares: [], extraClaims: ['srr:any-move-fine'] });
         if (f) out.push(f);
       }
-      const st = standingOf(fenAfter, after);
       if (st) {
         const favoursStudent = st.favours === null ? null : st.favours === student;
         const studentCp = st.cp * (student === 'w' ? 1 : -1);

@@ -250,3 +250,17 @@ export function pawnsWords(cp: number): string {
   if (p < 4) return 'about a piece';
   return 'more than a piece';
 }
+
+/** THE THREE READS OF A PLAYED MOVE in one call — what the registry's
+ *  `evalWords` computer reads: the move's grade, whether the choice mattered
+ *  (`playedCp`: the played move's own value, mover POV), and the standing it
+ *  leaves on `fenAfter`. */
+export function evalWords(fenBefore: string, san: string, fenAfter: string, before: readonly EvalLine[], after: readonly EvalLine[], playedCp: number | null): {
+  verdict: MoveVerdict | null; weight: DecisionWeight | null; standing: Standing | null;
+} {
+  return {
+    verdict: moveVerdictOf(fenBefore, san, before, after),
+    weight: decisionWeightOf(fenBefore, before, san, playedCp),
+    standing: standingOf(fenAfter, after),
+  };
+}
