@@ -510,12 +510,12 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
     if (i.story && i.namesOpening) {
       const after = [...i.history, i.san];
       const { det, transposed } = openingNameForBoard(detectOpeningByOrder(after), fenAfter, after.length);
-      if (det && !isWaypointOpening(det.name)) {
+      if (det) {
         const back = i.history.slice(0, Math.max(0, i.history.length - 1));
         const prevFen = (() => { try { const c = new Chess(); for (const s of back) c.move(s); return c.fen(); } catch { return null; } })();
         const prev = prevFen && back.length > 0 ? openingNameForBoard(detectOpeningByOrder(back), prevFen, back.length).det?.name ?? null : null;
         const spokenName = prev && !isWaypointOpening(prev) ? prev : null;
-        for (const f of readBoardAll('openingNamed', { det, history: after, spokenName, student: studentColor, transposed, fen: fenAfter })) {
+        for (const f of readBoardAll('openingNamed', { det, history: after, spokenName, student: studentColor, transposed, fen: fenAfter, roads: true })) {
           facts.push({ ...f, namesStudentMove: false, source: 'openingStory', idea: 'plan', weight: 38 });
         }
       }
@@ -1183,6 +1183,11 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
       push(readBoardAll('evalWords', { words, student, before: i.reads.before, after: i.reads.after }), 'evalRead');
     }
   }
+  // PIECE SQUARES, PAWN WEAKNESSES AND THE KING (`squareReads`, Danya gold):
+  // what the move's square does for its piece, what a pawn move leaves, and on
+  // the board after it a stranded queen, the luft move, a king left in the
+  // middle. Board geometry only, so every surface reads it.
+  push(readBoardAll('squareReads', { words, line: i.line, student: mine === (sideOf(i.fenBefore) === 'w') ? 'w' : 'b' }), 'teachingMove');
   // THE REPLY TREE (his "if Black plays Qe7, you play d4, cementing the
   // knight"), through the one registry: the replies likely at this level and
   // the engine's best, each with the answer its own line proves, off the

@@ -2900,3 +2900,118 @@ export function renderDecisionWeightIdea(played: boolean, key: string): string {
     ? rotateStem(['That was not a big decision — several moves were about equally good.', 'Nothing hinged on that move — several did the same job.'], stemKeyOf(key))
     : rotateStem(['Your next move is not a big decision — several are about equally good.', 'A few moves do the same job here. It is not a critical moment.', 'Nothing hinges on your next move — several do the same job.'], stemKeyOf(key));
 }
+
+// ───────────── SQUARE READS (`squareReads`): what a square does for a piece,
+// what a pawn move leaves, where the king stands (Danya gold 2026-12-06). ─────
+
+const SQ_PIECE: Record<string, string> = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
+const sqOwner = (mine: boolean): string => (mine ? 'your' : 'their');
+const sqOwnerCap = (mine: boolean): string => (mine ? 'Your' : 'Their');
+
+/** The move's piece guards own units from its new square. `subject` names the
+ *  move ("Be6", "Your move"). */
+export function renderSquareGuards(d: { mine: boolean; piece: string; to: string; guards: readonly string[]; units: readonly string[]; hit: { by: string; byPiece: string } | null; quieter: { square: string; room: number; altRoom: number } | null; retreat: boolean }, subject: string, key: string): string {
+  const own = sqOwner(d.mine);
+  const piece = SQ_PIECE[d.piece] ?? 'piece';
+  const things = andList(d.guards.map((s, i) => `${own} ${SQ_PIECE[d.units[i]] ?? 'piece'} on ${s}`));
+  const under = d.hit && d.guards.length === 1 ? `, which ${d.mine ? 'their' : 'your'} ${SQ_PIECE[d.hit.byPiece] ?? 'piece'} on ${d.hit.by} attacks` : '';
+  if (d.quieter) {
+    return rotateStem([
+      `${subject} puts ${own} ${piece} on a modest square, but it has a job there: on ${d.to} it guards ${things}${under}.`,
+      `${d.to} is a quieter square for ${own} ${piece} than ${d.quieter.square}, and it does real work: it guards ${things}${under}.`,
+    ], stemKeyOf(key));
+  }
+  if (d.retreat) return `${subject} drops ${own} ${piece} back to defend: on ${d.to} it guards ${things}${under}.`;
+  return `On ${d.to} ${own} ${piece} guards ${things}${under}.`;
+}
+
+/** The move takes the best square of an own knight still at home. */
+export function renderOwnSquareTaken(d: { mine: boolean; to: string; knight: string; left: readonly string[] }, subject: string): string {
+  const own = sqOwner(d.mine);
+  const left = d.left.length === 0 ? 'and it has no good square left' : `which is left with only ${andList([...d.left])}`;
+  return `${subject} takes ${d.to} from ${own} own knight on ${d.knight}, ${left}.`;
+}
+
+/** The move clears its square for the mover's next piece. */
+export function renderVacatedFor(d: { mine: boolean; square: string; piece: string; from: string }, subject: string): string {
+  return `${subject} clears ${d.square} for ${sqOwner(d.mine)} ${SQ_PIECE[d.piece] ?? 'piece'} on ${d.from}, which goes there next.`;
+}
+
+/** A pawn move hands a knight a guarded rim square that still eyes a hole. */
+export function renderRimSquare(d: { mine: boolean; pawn: string; knight: string; square: string; eyes: readonly string[] }, subject: string): string {
+  const foe = d.mine ? 'theirs' : 'yours';
+  return `${subject} gives ${sqOwner(d.mine)} knight on ${d.knight} a safe square on ${d.square}, guarded by the pawn on ${d.pawn}. The rim is fine there: from ${d.square} the knight eyes ${andList([...d.eyes])}, where no pawn of ${foe} can chase it.`;
+}
+
+/** A knight stepped back to a square that sees nothing ahead: the hop on that does. */
+export function renderKnightReroute(d: { mine: boolean; at: string; next: string; eyes: readonly string[] }): string {
+  return `From ${d.at} ${sqOwner(d.mine)} knight sees nothing in ${d.mine ? 'their' : 'your'} half yet, but it can go on to ${d.next}, where it eyes ${andList([...d.eyes])}.`;
+}
+
+/** A queen deep in the other half with nothing loose to hit and few safe squares. */
+export function renderQueenAdrift(d: { mine: boolean; queen: string; safe: readonly string[] }): string {
+  const back = d.safe.length === 0 ? 'and it has no safe square to go to' : `and only ${andList([...d.safe])} ${d.safe.length === 1 ? 'is' : 'are'} safe for it`;
+  return `${sqOwnerCap(d.mine)} queen on ${d.queen} is stranded in no man's land: it hits nothing loose there, ${back}.`;
+}
+
+/** A bishop captured: the colour left unopposed, or the bad bishop left over. */
+export function renderBishopLeft(d: { kind: 'unopposed' | 'bad'; loserIsStudent: boolean; light: boolean; bishop: string; squares: readonly string[] }): string {
+  const colour = d.light ? 'light' : 'dark';
+  if (d.kind === 'unopposed') {
+    const winner = sqOwner(!d.loserIsStudent);
+    const aim = d.squares.length > 0 ? ` It bears on ${andList(d.squares.map((s) => `${sqOwner(d.loserIsStudent)} pawn on ${s}`))}, beside ${sqOwner(d.loserIsStudent)} king.` : '';
+    return `${sqOwnerCap(d.loserIsStudent)} ${colour}-squared bishop is gone, so ${winner} bishop on ${d.bishop} has no rival on the ${colour} squares.${aim}`;
+  }
+  return `The trade leaves ${d.loserIsStudent ? 'you' : 'them'} the ${colour}-squared bishop on ${d.bishop}, a bad bishop shut in behind ${sqOwner(d.loserIsStudent)} own pawns on ${andList([...d.squares])}.`;
+}
+
+/** A pawn move leaves an own pawn with no pawn to guard it. */
+export function renderGuardLost(d: { mine: boolean; pawn: string; left: string }, subject: string): string {
+  return `${subject} leaves ${sqOwner(d.mine)} pawn on ${d.left} with no pawn to guard it, a lasting weakness.`;
+}
+
+/** A pawn pushed up the board with nothing guarding it. */
+export function renderOverextended(d: { mine: boolean; pawn: string; hitFrom: string }, subject: string): string {
+  return `${subject} runs ${sqOwner(d.mine)} pawn forward to ${d.pawn} with no piece or pawn guarding it, so it is overextended: ${d.hitFrom} hits it at once.`;
+}
+
+/** A pawn that pressed a chain's base steps past it. */
+export function renderChainRelief(d: { mine: boolean; pawn: string; base: string; head: string }, subject: string): string {
+  const chain = sqOwner(!d.mine);
+  return `${subject} takes the pressure off ${chain} pawn on ${d.base}: no pawn hits the base of ${chain} ${d.base}–${d.head} chain any more, so the chain is safe.`;
+}
+
+/** The castled king with no flight square: which pawn makes luft. */
+export function renderLuft(d: { mine: boolean; push: string; flight: string; instead: { push: string; flight: string; bishop: string } | null; weakened: 'light' | 'dark' | null }): string {
+  const own = sqOwner(d.mine);
+  const foe = d.mine ? 'their' : 'your';
+  const head = `${sqOwnerCap(d.mine)} king has no flight square off the back rank, so the last safety step is luft.`;
+  if (!d.instead) return `${head} ${d.push} gives it ${d.flight}.`;
+  return `${head} Make it with ${d.push}, not ${d.instead.push}: ${d.instead.push} would leave ${own} king ${d.instead.flight}, a square ${foe} bishop on ${d.instead.bishop} can cover. ${d.push} weakens the ${d.weakened} squares, and that does not matter: ${d.mine ? 'they have' : 'you have'} no ${d.weakened}-squared bishop.`;
+}
+
+/** A king left in the middle with its pieces at home. */
+export function renderKingStuck(d: { mine: boolean; king: string; home: readonly string[]; pieces: readonly string[]; blocksCastle: { square: string; piece: string } | null }): string {
+  const own = sqOwner(d.mine);
+  const at = andList(d.home.map((s, i) => `${SQ_PIECE[d.pieces[i]] ?? 'piece'} on ${s}`));
+  if (d.blocksCastle) return `${sqOwnerCap(d.mine)} king is still in the middle and cannot castle until the ${SQ_PIECE[d.blocksCastle.piece] ?? 'piece'} on ${d.blocksCastle.square} gets out of the way. ${sqOwnerCap(d.mine)} ${at} have not moved yet.`;
+  return `${sqOwnerCap(d.mine)} king is stuck in the middle on ${d.king}, with ${own} ${at} still at home.`;
+}
+
+/** Where the book goes when the name is not news yet: two families, or the
+ *  named line the move sets up. `san` is the move. */
+export function renderOpeningRoads(d: { kind: 'families'; names: readonly [string, string] } | { kind: 'sets-up'; name: string }, san: string, key: string): string {
+  const move = san.replace(/[+#!?]+$/, '');
+  if (d.kind === 'families') {
+    return rotateStem([
+      `${move} points to two openings: the ${d.names[0]} or the ${d.names[1]}.`,
+      `After ${move} the game heads for the ${d.names[0]} or the ${d.names[1]}.`,
+    ], stemKeyOf(key));
+  }
+  return `${move} sets up ${d.name}.`;
+}
+
+/** A pawn pushed onto a file the other side's heavy piece holds, where no pawn can ever guard it. */
+export function renderFileTarget(d: { mine: boolean; pawn: string; heavy: string; heavyPiece: string }, subject: string): string {
+  return `${subject} makes a new weakness: no pawn can ever guard ${sqOwner(d.mine)} pawn on ${d.pawn}, and ${sqOwner(!d.mine)} ${SQ_PIECE[d.heavyPiece] ?? 'piece'} on ${d.heavy} already bears on it down the ${d.pawn[0]}-file.`;
+}

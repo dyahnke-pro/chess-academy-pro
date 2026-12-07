@@ -1283,6 +1283,25 @@ export function bookLinesThrough(moves: readonly string[]): string[][] {
   return out;
 }
 
+/** THE FAMILIES THE BOOK STILL SPLITS INTO after `moves`: every named line
+ *  extending them, counted by its family (the name before the colon). */
+export function bookFamiliesThrough(moves: readonly string[]): ReadonlyArray<{ family: string; lines: number }> {
+  const withSpace = `${moves.join(' ')} `;
+  const count = new Map<string, number>();
+  for (const e of openingsData) {
+    if (!e.pgn.startsWith(withSpace)) continue;
+    const family = e.name.split(':')[0].trim();
+    count.set(family, (count.get(family) ?? 0) + 1);
+  }
+  return [...count.entries()].map(([family, lines]) => ({ family, lines })).sort((a, b) => b.lines - a.lines || a.family.localeCompare(b.family));
+}
+
+/** The book's own move order for a named line (its PGN moves), or null. */
+export function bookMovesOfName(name: string): string[] | null {
+  const e = openingsData.find((x) => x.name === name);
+  return e ? e.pgn.split(' ').filter(Boolean) : null;
+}
+
 /** Backward-compatible thin wrapper. Existing callers want just the
  *  PGN moves; new code should prefer resolveOpeningEntry to also get
  *  the canonical name (so cache + gen key on the canonical entry,

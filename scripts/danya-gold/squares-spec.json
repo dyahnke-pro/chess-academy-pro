@@ -1,0 +1,675 @@
+{
+ "seats": {
+  "1671V8LrEwk": "b",
+  "26ZXZEiudhA": "w",
+  "2Mys0GRUgM4": "w",
+  "475QvJRimkI": "w",
+  "6si_sctYAS0": "w"
+ },
+ "ideas": [
+  {
+   "v": "1671V8LrEwk",
+   "k": 0,
+   "tasks": [
+    "1671V8LrEwk:4"
+   ],
+   "expect": [
+    "Italian Game"
+   ]
+  },
+  {
+   "v": "1671V8LrEwk",
+   "k": 8,
+   "exclude": "how heavy a line's theory is: the app's masters book stops ~15 plies into every line (d4 and d3 both run 6-7 master moves on), so no book number can tell a heavy line from a light one"
+  },
+  {
+   "v": "1671V8LrEwk",
+   "k": 12,
+   "exclude": "a try (…d5 instead of …Bb4+) the engine rates about a pawn worse; the lesson already says so ('The next best, d5, gives up about a pawn'), so the line his idea recommends is not one the app may"
+  },
+  {
+   "v": "1671V8LrEwk",
+   "k": 17,
+   "tasks": [
+    "1671V8LrEwk:15"
+   ],
+   "expect": [
+    "bishop pair|no rival on the dark squares"
+   ]
+  },
+  {
+   "v": "1671V8LrEwk",
+   "k": 36,
+   "tasks": [
+    "1671V8LrEwk:27"
+   ],
+   "expect": [
+    "modest square|quieter square"
+   ]
+  },
+  {
+   "v": "1671V8LrEwk",
+   "k": 37,
+   "tasks": [
+    "1671V8LrEwk:27"
+   ],
+   "expect": [
+    "guards your pawn on d5 and your pawn on f7"
+   ]
+  },
+  {
+   "v": "1671V8LrEwk",
+   "k": 46,
+   "exclude": "a counterfactual (the king on e8 instead of g8): no board in the game carries it"
+  },
+  {
+   "v": "1671V8LrEwk",
+   "k": 47,
+   "tasks": [
+    "1671V8LrEwk:31"
+   ],
+   "expect": [
+    "safe square on a5",
+    "eyes .*c4"
+   ]
+  },
+  {
+   "v": "1671V8LrEwk",
+   "k": 52,
+   "tasks": [
+    "1671V8LrEwk:31"
+   ],
+   "expect": [
+    "safe square on a5",
+    "eyes .*c4"
+   ]
+  },
+  {
+   "v": "1671V8LrEwk",
+   "k": 58,
+   "exclude": "the offered 'rook and pawn' is not on this board: no capture of a rook is legal for Black here, so the idea belongs to a position the gold does not record"
+  },
+  {
+   "v": "1671V8LrEwk",
+   "k": 62,
+   "exclude": "which rook goes to e8 rests on keeping the other rook's role, and the transcript leaves which rook is meant ambiguous; no board fact settles the rook choice"
+  },
+  {
+   "v": "1671V8LrEwk",
+   "k": 64,
+   "tasks": [
+    "1671V8LrEwk:30",
+    "1671V8LrEwk:31"
+   ],
+   "expect": [
+    "every trade makes your extra"
+   ]
+  },
+  {
+   "v": "1671V8LrEwk",
+   "k": 65,
+   "tasks": [
+    "1671V8LrEwk:30"
+   ],
+   "expect": [
+    "last safety step is luft"
+   ]
+  },
+  {
+   "v": "1671V8LrEwk",
+   "k": 66,
+   "tasks": [
+    "1671V8LrEwk:30"
+   ],
+   "expect": [
+    "g6, not h6",
+    "bishop on f1 can cover"
+   ]
+  },
+  {
+   "v": "1671V8LrEwk",
+   "k": 67,
+   "tasks": [
+    "1671V8LrEwk:30"
+   ],
+   "expect": [
+    "weakens the dark squares, and that does not matter",
+    "no dark-squared bishop"
+   ]
+  },
+  {
+   "v": "26ZXZEiudhA",
+   "k": 1,
+   "exclude": "a restatement of #69 two plies later on the Nf6 board; his 'recently popular' needs game dates the masters book does not carry (the name and 'one of the main moves' are said on …Qd6)"
+  },
+  {
+   "v": "26ZXZEiudhA",
+   "k": 12,
+   "tasks": [
+    "26ZXZEiudhA:15"
+   ],
+   "expect": [
+    "clears the way to castle"
+   ]
+  },
+  {
+   "v": "26ZXZEiudhA",
+   "k": 19,
+   "tasks": [
+    "26ZXZEiudhA:18"
+   ],
+   "expect": [
+    "stops their pawn coming to b5"
+   ]
+  },
+  {
+   "v": "26ZXZEiudhA",
+   "k": 23,
+   "tasks": [
+    "26ZXZEiudhA:20"
+   ],
+   "expect": [
+    "go on to g3"
+   ]
+  },
+  {
+   "v": "26ZXZEiudhA",
+   "k": 29,
+   "tasks": [
+    "26ZXZEiudhA:23"
+   ],
+   "expect": [
+    "queen on b4 is stranded"
+   ]
+  },
+  {
+   "v": "26ZXZEiudhA",
+   "k": 31,
+   "tasks": [
+    "26ZXZEiudhA:24"
+   ],
+   "expect": [
+    "bad bishop"
+   ]
+  },
+  {
+   "v": "26ZXZEiudhA",
+   "k": 33,
+   "exclude": "Re1 discourages …e5 only through a file that opens later behind the e2 knight; the engine reads no change in …e5's worth to put a number on"
+  },
+  {
+   "v": "26ZXZEiudhA",
+   "k": 44,
+   "tasks": [
+    "26ZXZEiudhA:33",
+    "26ZXZEiudhA:34"
+   ],
+   "expect": [
+    "a6 with no pawn to guard|pawn on b6 helps you"
+   ]
+  },
+  {
+   "v": "26ZXZEiudhA",
+   "k": 46,
+   "exclude": "a reason for a move not played (Nfe5); the engine rates Nde5, Nfe5 and Bxd5 equal and the app weighs alternatives only by refutation or cost"
+  },
+  {
+   "v": "26ZXZEiudhA",
+   "k": 49,
+   "exclude": "passivity is a positional judgement, not a priced verdict (also excluded by the evaluation pass)"
+  },
+  {
+   "v": "26ZXZEiudhA",
+   "k": 51,
+   "tasks": [
+    "26ZXZEiudhA:39"
+   ],
+   "expect": [
+    "e6 with no pawn to guard"
+   ]
+  },
+  {
+   "v": "26ZXZEiudhA",
+   "k": 63,
+   "exclude": "a forecast of a mating attack after a move not played (Ng5); the board fact under it (the attackers near the king) needs that move on the board"
+  },
+  {
+   "v": "26ZXZEiudhA",
+   "k": 69,
+   "tasks": [
+    "26ZXZEiudhA:5"
+   ],
+   "expect": [
+    "Gubinsky-Melts|one of the main moves here"
+   ]
+  },
+  {
+   "v": "2Mys0GRUgM4",
+   "k": 0,
+   "exclude": "his repertoire choice (d4 openings for quiet games), not a fact of this board"
+  },
+  {
+   "v": "2Mys0GRUgM4",
+   "k": 2,
+   "tasks": [
+    "2Mys0GRUgM4:3"
+   ],
+   "expect": [
+    "King's Indian Defense or the Grünfeld Defense"
+   ]
+  },
+  {
+   "v": "2Mys0GRUgM4",
+   "k": 4,
+   "tasks": [
+    "2Mys0GRUgM4:5"
+   ],
+   "expect": [
+    "King's Indian"
+   ]
+  },
+  {
+   "v": "2Mys0GRUgM4",
+   "k": 8,
+   "tasks": [
+    "2Mys0GRUgM4:8"
+   ],
+   "expect": [
+    "Sämisch"
+   ]
+  },
+  {
+   "v": "2Mys0GRUgM4",
+   "k": 9,
+   "exclude": "how dangerous the Sämisch is for an unprepared player: a practical judgement about people, not the board"
+  },
+  {
+   "v": "2Mys0GRUgM4",
+   "k": 21,
+   "tasks": [
+    "2Mys0GRUgM4:15"
+   ],
+   "expect": [
+    "takes d7 from their own knight on b8"
+   ]
+  },
+  {
+   "v": "2Mys0GRUgM4",
+   "k": 32,
+   "exclude": "a forecast that opening the centre exposes nothing: a verdict over lines not played; the board's picture lists no weak spot of White's, but saying a negative is not a computed claim"
+  },
+  {
+   "v": "2Mys0GRUgM4",
+   "k": 41,
+   "tasks": [
+    "2Mys0GRUgM4:22"
+   ],
+   "expect": [
+    "tied down"
+   ]
+  },
+  {
+   "v": "2Mys0GRUgM4",
+   "k": 48,
+   "exclude": "a negative claim (nothing can use the c1 king): no computer voices the absence of an attack"
+  },
+  {
+   "v": "475QvJRimkI",
+   "k": 0,
+   "tasks": [
+    "475QvJRimkI:1"
+   ],
+   "expect": [
+    "Caro-Kann"
+   ]
+  },
+  {
+   "v": "475QvJRimkI",
+   "k": 1,
+   "tasks": [
+    "475QvJRimkI:4"
+   ],
+   "expect": [
+    "Fantasy Variation"
+   ]
+  },
+  {
+   "v": "475QvJRimkI",
+   "k": 6,
+   "exclude": "the app's masters book (and its continuations) ends at 5…Bg4 in this Fantasy line, so 'the main reply' has no book number; G3 forbids theory from memory"
+  },
+  {
+   "v": "475QvJRimkI",
+   "k": 13,
+   "exclude": "same: no master games in the app's data reach this position, so 'the book move' cannot be read"
+  },
+  {
+   "v": "475QvJRimkI",
+   "k": 23,
+   "exclude": "advice to keep a piece where it stands (no move carries it); the bishop's aim at f7 itself is said on Bc4 ('bears down on f7')"
+  },
+  {
+   "v": "475QvJRimkI",
+   "k": 26,
+   "tasks": [
+    "475QvJRimkI:18"
+   ],
+   "expect": [
+    "light-squared bishop is gone",
+    "f7"
+   ]
+  },
+  {
+   "v": "475QvJRimkI",
+   "k": 27,
+   "tasks": [
+    "475QvJRimkI:18"
+   ],
+   "expect": [
+    "no rival on the light squares"
+   ]
+  },
+  {
+   "v": "475QvJRimkI",
+   "k": 31,
+   "exclude": "a try (gxf3 then f4): the line of a recapture not played; the lesson weighs gxf3 against Rxf3 by structure"
+  },
+  {
+   "v": "475QvJRimkI",
+   "k": 40,
+   "exclude": "a try: what happens if d4 falls, a board not reached"
+  },
+  {
+   "v": "475QvJRimkI",
+   "k": 47,
+   "exclude": "a try (…exd4 cxd4 …Bxh2+) judged by the engine as fine for White: an engine line about a hypothetical, not a board fact"
+  },
+  {
+   "v": "475QvJRimkI",
+   "k": 48,
+   "exclude": "a try: the centre White gets after a capture not played"
+  },
+  {
+   "v": "475QvJRimkI",
+   "k": 57,
+   "exclude": "a try about taking the d6 bishop later; White already has the bishop pair here (…Bxf3 gave it), so the claim is about trade timing, not a board fact"
+  },
+  {
+   "v": "475QvJRimkI",
+   "k": 60,
+   "exclude": "a try: …exd4 …Bxh2+ judged by compensation in a line not played"
+  },
+  {
+   "v": "475QvJRimkI",
+   "k": 65,
+   "exclude": "a timing judgement (the bishop can be taken whenever); the next idea (#74) says the opposite on the next board — no board fact settles when"
+  },
+  {
+   "v": "475QvJRimkI",
+   "k": 70,
+   "tasks": [
+    "475QvJRimkI:30"
+   ],
+   "expect": [
+    "drops your bishop back to defend",
+    "d4"
+   ]
+  },
+  {
+   "v": "475QvJRimkI",
+   "k": 72,
+   "tasks": [
+    "475QvJRimkI:31",
+    "475QvJRimkI:32"
+   ],
+   "expect": [
+    "no pawn can ever guard it"
+   ]
+  },
+  {
+   "v": "475QvJRimkI",
+   "k": 74,
+   "exclude": "a timing judgement (take the bishop before it retreats), contradicting #65 one board earlier; no board fact settles when"
+  },
+  {
+   "v": "475QvJRimkI",
+   "k": 80,
+   "tasks": [
+    "475QvJRimkI:33"
+   ],
+   "expect": [
+    "takes f6 from their own knight on g8"
+   ]
+  },
+  {
+   "v": "475QvJRimkI",
+   "k": 91,
+   "tasks": [
+    "475QvJRimkI:33"
+   ],
+   "expect": [
+    "makes a new weakness.*f6"
+   ]
+  },
+  {
+   "v": "6si_sctYAS0",
+   "k": 0,
+   "tasks": [
+    "6si_sctYAS0:1"
+   ],
+   "expect": [
+    "French Defense"
+   ]
+  },
+  {
+   "v": "6si_sctYAS0",
+   "k": 1,
+   "exclude": "a practical danger judgement about his recommended line, not a board fact"
+  },
+  {
+   "v": "6si_sctYAS0",
+   "k": 2,
+   "exclude": "his own habit (he usually plays Nd2 here): his repertoire, not the board"
+  },
+  {
+   "v": "6si_sctYAS0",
+   "k": 3,
+   "tasks": [
+    "6si_sctYAS0:4",
+    "6si_sctYAS0:5",
+    "6si_sctYAS0:6"
+   ],
+   "expect": [
+    "Advance Variation",
+    "Nimzowitsch"
+   ]
+  },
+  {
+   "v": "6si_sctYAS0",
+   "k": 4,
+   "tasks": [
+    "6si_sctYAS0:4"
+   ],
+   "expect": [
+    "Advance Variation"
+   ]
+  },
+  {
+   "v": "6si_sctYAS0",
+   "k": 13,
+   "tasks": [
+    "6si_sctYAS0:8"
+   ],
+   "expect": [
+    "Bd3, which is the main move here"
+   ]
+  },
+  {
+   "v": "6si_sctYAS0",
+   "k": 19,
+   "tasks": [
+    "6si_sctYAS0:9"
+   ],
+   "expect": [
+    "chain is safe"
+   ]
+  },
+  {
+   "v": "6si_sctYAS0",
+   "k": 22,
+   "tasks": [
+    "6si_sctYAS0:11"
+   ],
+   "expect": [
+    "overextended"
+   ]
+  },
+  {
+   "v": "6si_sctYAS0",
+   "k": 40,
+   "tasks": [
+    "6si_sctYAS0:21"
+   ],
+   "expect": [
+    "isolated pawn on c4"
+   ]
+  },
+  {
+   "v": "6si_sctYAS0",
+   "k": 63,
+   "tasks": [
+    "6si_sctYAS0:26"
+   ],
+   "expect": [
+    "cannot castle until the bishop on f8"
+   ]
+  },
+  {
+   "v": "6si_sctYAS0",
+   "k": 64,
+   "tasks": [
+    "6si_sctYAS0:26"
+   ],
+   "expect": [
+    "cannot castle until the bishop on f8"
+   ]
+  },
+  {
+   "v": "6si_sctYAS0",
+   "k": 65,
+   "tasks": [
+    "6si_sctYAS0:27",
+    "6si_sctYAS0:28"
+   ],
+   "expect": [
+    "stuck in the middle on f7"
+   ]
+  },
+  {
+   "v": "6si_sctYAS0",
+   "k": 69,
+   "exclude": "clock advice (playing fast with an exposed king): about time, not the board"
+  },
+  {
+   "v": "6si_sctYAS0",
+   "k": 82,
+   "tasks": [
+    "6si_sctYAS0:6"
+   ],
+   "expect": [
+    "sideline.*c3 is the main move"
+   ]
+  },
+  {
+   "v": "6si_sctYAS0",
+   "k": 83,
+   "tasks": [
+    "6si_sctYAS0:6"
+   ],
+   "expect": [
+    "Nimzowitsch"
+   ]
+  },
+  {
+   "v": "6si_sctYAS0",
+   "k": 90,
+   "tasks": [
+    "6si_sctYAS0:4"
+   ],
+   "expect": [
+    "takes d6 and f6 away"
+   ]
+  },
+  {
+   "v": "6si_sctYAS0",
+   "k": 91,
+   "tasks": [
+    "6si_sctYAS0:4"
+   ],
+   "expect": [
+    "takes d6 and f6 away"
+   ]
+  },
+  {
+   "v": "6si_sctYAS0",
+   "k": 95,
+   "exclude": "a try on a side line: the knight's route d2-b3 is a plan in moves not on the board's line"
+  },
+  {
+   "v": "6si_sctYAS0",
+   "k": 96,
+   "tasks": [
+    "6si_sctYAS0:s96"
+   ],
+   "expect": [
+    "hit the pawn on d4"
+   ]
+  },
+  {
+   "v": "6si_sctYAS0",
+   "k": 102,
+   "exclude": "a try: a line of recaptures and c3 not played"
+  },
+  {
+   "v": "6si_sctYAS0",
+   "k": 105,
+   "tasks": [
+    "6si_sctYAS0:s105"
+   ],
+   "expect": [
+    "aimed at your pawn on e5",
+    "main moves here"
+   ]
+  },
+  {
+   "v": "6si_sctYAS0",
+   "k": 123,
+   "exclude": "a try: Ne4 against …Nd5 hitting c3, two moves not played"
+  },
+  {
+   "v": "6si_sctYAS0",
+   "k": 133,
+   "exclude": "a general principle (a chain is judged by its defence, not its space) with no square to anchor"
+  },
+  {
+   "v": "6si_sctYAS0",
+   "k": 135,
+   "exclude": "a typical plan for a piece on a side-example board with reset move counters; no move on it carries the route"
+  },
+  {
+   "v": "6si_sctYAS0",
+   "k": 136,
+   "exclude": "a side line (Qe2 Nxd4) whose board has no castling rights recorded, so the castling claim cannot be read"
+  },
+  {
+   "v": "475QvJRimkI",
+   "k": 55,
+   "tasks": [
+    "475QvJRimkI:24"
+   ],
+   "expect": [
+    "clears c4 for your knight"
+   ]
+  }
+ ]
+}
