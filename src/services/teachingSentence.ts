@@ -30,6 +30,7 @@ import { closeSentence } from '../utils/thinkPause';
 import { evalBandWords, type EvalBand } from './evalBand';
 import type { MistakeCauseKind } from './mistakeCause';
 import type { MisconceptionTagId } from '../data/misconceptionTags';
+import type { PlanIdea } from './planIdeas';
 
 /** The board a fact is about, relative to the board on screen. */
 export type FactRelation = 'now' | 'past' | 'line' | 'try';
@@ -2899,4 +2900,74 @@ export function renderDecisionWeightIdea(played: boolean, key: string): string {
   return played
     ? rotateStem(['That was not a big decision — several moves were about equally good.', 'Nothing hinged on that move — several did the same job.'], stemKeyOf(key))
     : rotateStem(['Your next move is not a big decision — several are about equally good.', 'A few moves do the same job here. It is not a critical moment.', 'Nothing hinges on your next move — several do the same job.'], stemKeyOf(key));
+}
+function castleWords(san: string): string {
+  return san.startsWith('O-O') ? ', the king to safety and a rook toward the centre' : '';
+}
+
+/** THE PLAN READ OFF THE STRUCTURE (`planIdeas`, transcript gold 2026-12-06):
+ *  one sentence per step, from the student's seat. Moves are SAN; the pawns
+ *  and squares come from the computer's data, never from prose. */
+export function renderPlanIdea(p: PlanIdea, student: 'w' | 'b', key: string): string {
+  const mine = p.side === student;
+  const your = mine ? 'your' : 'their';
+  const Your = mine ? 'Your' : 'Their';
+  const their = mine ? 'their' : 'your';
+  const you = mine ? 'you' : 'they';
+  const PIECE: Record<string, string> = { n: 'knight', b: 'bishop', r: 'rook', q: 'queen' };
+  const NUM = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'];
+  switch (p.kind) {
+    case 'chain-lever': {
+      const lead = rotateStem([
+        `Take ${their} pawn chain apart with ${your} own pawns.`,
+        `${openSentence(their)} pawn chain is the target, and ${your} pawns are the tool.`,
+      ], stemKeyOf(key));
+      const steps = p.levers.map((l, i) => {
+        const prep = l.prep && !p.levers.slice(0, i).some((x) => x.move === l.prep) ? `${l.prep} prepares ${l.move}, which ` : `${i === 0 ? '' : 'Then '}${l.move} `;
+        return `${openSentence(prep)}hits ${their} pawn on ${l.hits}.`;
+      });
+      return [lead, ...steps].join(' ');
+    }
+    case 'pawn-guard':
+      return `${Your} pawn on ${p.pawn} has no pawn guarding it, and ${their} pieces hit it ${p.attackers === 1 ? 'once' : p.attackers === 2 ? 'twice' : `${NUM[p.attackers] ?? p.attackers} times`}. A pawn is the steadiest guard: ${p.blocker ? `once ${your} ${PIECE[p.blocker.piece]} on ${p.blocker.square} moves, ` : ''}${p.move} gives it one.`;
+    case 'pawn-target': {
+      const knights = p.hitters.filter((h) => h.piece === 'n').map((h) => h.move);
+      const rest = p.hitters.filter((h) => h.piece !== 'n').map((h) => h.move);
+      const hits = [knights.length ? `${orList(knights)} brings a knight onto it` : null, rest.length ? `${orList(rest)} adds another attacker` : null].filter(Boolean).join(', and ');
+      return `${openSentence(their)} pawn on ${p.pawn} stands in ${your} half, and no pawn of ${mine ? 'theirs' : 'yours'} is left that can guard it. That makes it a target to surround and win: ${hits}.`;
+    }
+    case 'capture-target':
+      return `${p.capture} changes the structure: after ${p.recapture} takes back, ${their} pawn on ${p.pawn} has no pawn left that can guard it, so it becomes a target.`;
+    case 'fianchetto-attack': {
+      const out: string[] = [`${openSentence(their)} king sits behind the fianchetto on ${p.bishop}, and ${your} king is not on that wing, so the plan is a direct attack on it.`];
+      const setup = [p.close ? `${p.close} closes the centre` : null, p.develop.length ? `${andList(p.develop)} ${p.develop.length === 1 ? 'lines' : 'line'} up on the dark squares` : null, p.castleLong ? `${you} castle long` : null].filter((x): x is string => !!x);
+      if (setup.length) out.push(`${openSentence(andList(setup))}.`);
+      if (p.trade) out.push(`${p.trade} trades off ${their} bishop on ${p.bishop}, the best defender of that king.`);
+      if (p.hPawn) out.push(`The h-pawn goes ${p.hPawn.from === p.hPawn.to ? '' : `from ${p.hPawn.from} `}to ${p.hPawn.to} to hit ${their} pawn on ${p.hPawn.hits} and open the h-file.`);
+      if (p.gPawn) out.push(`${Your} pawn on ${p.gPawn.support} backs a g-pawn push${p.gPawn.kicks ? `, and g5 would kick ${their} knight off ${p.gPawn.kicks}` : ''}.`);
+      return out.join(' ');
+    }
+    case 'storm-slow':
+      return `The kings are on opposite wings, but ${your} pawn storm is slow here: the pawn on ${p.pawn} needs ${NUM[p.pushes] ?? p.pushes} moves to reach ${p.contact} and touch the hook on ${p.hook}. Attack with pieces instead: ${p.piece} is among the best moves.`;
+    case 'majority-push':
+      return `${Your} ${p.wing} majority, ${NUM[p.count] ?? p.count} pawns against ${NUM[p.against] ?? p.against}, is the plan. ${p.support ? `${p.support} and then ${p.push}` : p.push} ${p.support ? 'push' : 'pushes'} for a passed pawn.`;
+    case 'rooks-centre': {
+      const out = [`${Your} minor pieces are out and ${your} king is safe, so the rooks go to the centre.`];
+      if (p.open) out.push(`${p.open.move} takes the open ${p.open.file}-file.`);
+      if (p.behind) out.push(`${p.behind.move} backs ${your} pawn on ${p.behind.pawn}.`);
+      return out.join(' ');
+    }
+    case 'develop-next':
+      return p.moves.length === 1
+        ? (mine ? `Next comes development: ${p.moves[0]}${castleWords(p.moves[0])}.` : `Their next move is likely development: ${p.moves[0]}${castleWords(p.moves[0])}.`)
+        : `${openSentence(mine ? 'the development plan' : 'their development plan')}: ${p.moves[0]} first, then ${andList(p.moves.slice(1))}.`;
+    case 'swing':
+      return `${p.first ? '' : 'In the best line, '}${p.move} swings ${your} ${PIECE[p.piece] ?? 'piece'} to the kingside, toward ${their} king.`;
+    case 'castle-signal':
+      return `${Your} ${p.move} gives up castling short, so ${your} king on ${p.king} will go long.`;
+    case 'pawn-freed':
+      return `${Your} ${p.move} frees ${your} pawn on ${p.pawn}: ${orList(p.pushes)} can come now, and a push hits ${their} pawn on ${p.hits}.`;
+    case 'target-shift':
+      return `${openSentence(their)} ${p.move} changes the plan: ${their} pawn on ${p.pawn} has no pawn left that can guard it, so it is a new target${p.was.length ? `, next to ${andList(p.was)}` : ''}.${p.shieldsKing ? ` It is also the pawn in front of ${their} king on ${p.shieldsKing}.` : ''}`;
+  }
 }

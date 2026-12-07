@@ -55,6 +55,7 @@ import type { AnalysisLine } from '../types';
 import { campIdea } from './intoTheirCamp';
 import { exchangeSacIdea } from './exchangeSacrifice';
 import { majorityIdea } from './pawnMajority';
+import { planIdeaKind } from './planIdeas';
 import type { UnpricedCredit } from './engineConstants';
 
 export interface MoveThoughtInput {
@@ -842,7 +843,7 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
         const game = [...i.history, i.san];
         for (const f of readBoardAll('theirHabit', { history: game, student, sound: i.soundPlies })) facts.push({ ...f, source: 'teachingMove', idea: 'plan', weight: 54 });
         for (const f of readBoardAll('yourHabit', { history: game, student, sound: i.soundPlies })) facts.push({ ...f, source: 'teachingMove', idea: 'plan', weight: 54 });
-        for (const f of readBoardAll('knownAttack', { fen: i.fenBefore, student, studentCp: null })) facts.push({ ...f, source: 'teachingMove', idea: 'attack-king', weight: 64 });
+        for (const f of readBoardAll('knownAttack', { fen: i.fenBefore, student, studentCp: null, lines: i.reads?.before.length ? i.reads.before.map((l) => ({ moves: l.moves, cp: l.evaluation, mate: l.mate ?? null })) : null })) facts.push({ ...f, source: 'teachingMove', idea: 'attack-king', weight: 64 });
       }
       // Reading their move: what it threatens quietly, needs, lifted, wrongly
       // expected or handed the student, off the engine's lines after it.
@@ -1031,6 +1032,13 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
             // queen-and-knight net, the piece out of its own king's way, the
             // mate threat that wins material.
             ...readBoardAll('secondFront', { fen: after, lines, student }).map((f) => ({ f, idea: 'plan' as IdeaKind, weight: 52 })),
+            // The plan read off the structure (transcript gold 2026-12-06):
+            // the chain lever, the pawn guard, the pawn deep in your half,
+            // the fianchetto attack, the slow storm, the majority, the rooks
+            // to the centre, development next, the swing to the king, and
+            // what this move changed (a king going long, a pawn freed, a new
+            // target). Both seats; the engine's lines veto and order.
+            ...readBoardAll('planIdeas', { fen: after, prior: { fenBefore: i.fenBefore, san: i.san }, lines, student }).map((f) => ({ f, idea: planIdeaKind(f.claims[0] ?? ''), weight: 50 })),
             ...readBoardAll('lateralRookDefence', { fen: after, lines, student }).map((f) => ({ f, idea: 'guard' as IdeaKind, weight: 48 })),
             ...readBoardAll('squareForPiece', { fen: after, lines, student }).map((f) => ({ f, idea: 'weakness' as IdeaKind, weight: 50 })),
             ...readBoardAll('tradeRelievesCramp', { fen: after, lines, student }).map((f) => ({ f, idea: 'trade' as IdeaKind, weight: 48 })),

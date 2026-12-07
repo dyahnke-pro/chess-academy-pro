@@ -1256,7 +1256,8 @@ export function computeMoveFacets(
   // conditions — once a game per hook.
   if (isStudent && studentColorWB) {
     const cp = ctx.preMoveEval != null ? ctx.preMoveEval * (studentColorWB === 'w' ? 1 : -1) : null;
-    const ka = readBoard('knownAttack', { fen: fenBefore, student: studentColorWB, studentCp: cp });
+    // Review holds no engine lines for the board before the move here: no veto.
+    const ka = readBoard('knownAttack', { fen: fenBefore, student: studentColorWB, studentCp: cp, lines: null });
     if (ka) {
       const f = made('knownAttack', 'attack-pattern', ka.text);
       facets.push(f);

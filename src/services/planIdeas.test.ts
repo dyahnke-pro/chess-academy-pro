@@ -1,0 +1,134 @@
+// planIdeas on real boards from the transcript gold (five Naroditsky games),
+// each read positive and negative. The engine lines are the saved reads
+// (`planIdeas.reads.json`, Stockfish depth 14, MultiPV 5).
+import { describe, it, expect } from 'vitest';
+import { Chess } from 'chess.js';
+import { planIdeas, type PlanIdea } from './planIdeas';
+import { knownAttack } from './attackLibrary';
+import { renderPlanIdea } from './teachingSentence';
+import { boardPlanFacts } from './boardPlanFacts';
+import reads from './planIdeas.reads.json';
+
+type Line = { moves: string[]; cp: number | null; mate: number | null };
+const R = reads as Record<string, Line[]>;
+const at = (fen: string, prior: { fenBefore: string; san: string } | null = null): PlanIdea[] => planIdeas({ fen, prior, lines: R[fen] ?? [] });
+const kind = <K extends PlanIdea['kind']>(ps: PlanIdea[], k: K, side?: 'w' | 'b'): Extract<PlanIdea, { kind: K }> | undefined =>
+  ps.find((p) => p.kind === k && (!side || p.side === side)) as Extract<PlanIdea, { kind: K }> | undefined;
+const after = (fen: string, san: string): string => { const c = new Chess(fen); c.move(san); return c.fen(); };
+
+// French Advance after 6…b5 (6si_sctYAS0): Black's chain b5-c4-d5.
+const CHAIN = 'r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/5N2/PPP1BPPP/RNBQK2R w KQkq - 0 7';
+// …after 11…dxc4: the c4 pawn is deep in White's half.
+const DEEP = 'r3kbnr/p4ppp/1qn1p3/4P3/2pP4/5N2/2P2PPP/RNBQK2R w KQkq - 0 12';
+// King's Indian Sämisch after 6…e5 (2Mys0GRUgM4).
+const SAMISCH = 'rnbq1rk1/ppp2pbp/3p1np1/4p3/2PPP3/2N1BP2/PP4PP/R2QKBNR w KQ - 0 7';
+// Caro Fantasy after 13…O-O-O (475QvJRimkI), White to move.
+const OPPOSITE = '2kr1r2/ppqn1ppp/2pb1n2/4p1B1/3PP3/2PB1R2/PP1N2PP/R3Q1K1 w - - 5 14';
+
+describe('chain-lever', () => {
+  it('hits the front link first, b3 at c4, then a4 at b5', () => {
+    const p = kind(at(CHAIN), 'chain-lever', 'w');
+    expect(p?.levers.map((l) => [l.move, l.hits])).toEqual([['b3', 'c4'], ['a4', 'b5']]);
+  });
+  it('names the prep a lever square needs: …a6 before …b5 at c4 (KID, c4 hit by Nc3 too)', () => {
+    const p = kind(at('rnbq1rk1/pp3pbp/2pp1np1/3Pp3/2P1P3/2N1BP2/PP1Q2PP/R3KBNR b KQ - 1 8'), 'chain-lever', 'b');
+    expect(p?.levers).toContainEqual({ move: 'b5', hits: 'c4', prep: 'a6' });
+  });
+  it('is silent with no chain (the start board)', () => {
+    expect(kind(at(new Chess().fen()), 'chain-lever')).toBeUndefined();
+  });
+});
+
+describe('pawn-guard and pawn-target', () => {
+  it('c3 guards d4 and the engine plays it; the c4 pawn is a target hit by Nd2 and Qe2', () => {
+    const ps = at(DEEP);
+    expect(kind(ps, 'pawn-guard', 'w')).toMatchObject({ pawn: 'd4', move: 'c3' });
+    const t = kind(ps, 'pawn-target', 'w');
+    expect(t?.pawn).toBe('c4');
+    expect(t?.hitters.map((h) => h.move)).toEqual(expect.arrayContaining(['Nbd2', 'Qe2']));
+    expect(t?.hitters.map((h) => h.move)).not.toContain('Nc3');
+  });
+  it('a knight standing on the guarding square steps aside first (26ZXZEiudhA, Nc3 then c3)', () => {
+    const p = kind(at('r1br2k1/1pp1bppp/p1nqpn2/6B1/P1BP4/2N2N1P/1PP2PP1/R2Q1RK1 w - - 1 11'), 'pawn-guard', 'w');
+    expect(p).toMatchObject({ pawn: 'd4', move: 'c3', blocker: { piece: 'n', square: 'c3' } });
+  });
+  it('no pawn target while a pawn of theirs can still guard it (b5 still guards c4)', () => {
+    expect(kind(at(CHAIN), 'pawn-target', 'w')).toBeUndefined();
+  });
+  it('bxc4 leaves the c4 pawn without a pawn to guard it', () => {
+    const p = kind(at('r3kbnr/p4ppp/1qn1p3/1b1pP3/2pP4/1P3N2/2P1BPPP/RNBQK2R w KQkq - 0 10'), 'capture-target', 'w');
+    expect(p).toMatchObject({ capture: 'bxc4', recapture: 'dxc4', pawn: 'c4' });
+  });
+});
+
+describe('fianchetto-attack', () => {
+  it('Sämisch: close with d5, Qd2, castle long, Bh6, the h-pawn at g6', () => {
+    const p = kind(at(SAMISCH), 'fianchetto-attack', 'w');
+    expect(p).toMatchObject({ close: 'd5', develop: ['Qd2'], castleLong: true, trade: 'Bh6', hPawn: { to: 'h5', hits: 'g6' }, gPawn: { support: 'f3', kicks: 'f6' } });
+    const text = renderPlanIdea(p as PlanIdea, 'w', 'k');
+    expect(text).toMatch(/d5 closes the centre, Qd2 lines up on the dark squares and you castle long/);
+  });
+  it('is silent without a fianchetto (no pawn on g6)', () => {
+    expect(kind(at('r1bq1rk1/pppp1ppp/2n2n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQK2R w KQ - 0 6'), 'fianchetto-attack')).toBeUndefined();
+  });
+});
+
+describe('storm-slow and the knownAttack veto', () => {
+  it('the b-pawn storm is two moves off and no good engine move starts it: pieces instead', () => {
+    const p = kind(at(OPPOSITE), 'storm-slow', 'w');
+    expect(p).toMatchObject({ pawn: 'b2', contact: 'b5', pushes: 2, piece: 'Nc4' });
+  });
+  it('knownAttack no longer calls the storm the plan when the engine disagrees', () => {
+    expect(knownAttack(OPPOSITE, 'w', 120, null)).not.toBeNull();
+    expect(knownAttack(OPPOSITE, 'w', 120, R[OPPOSITE])).toBeNull();
+  });
+});
+
+describe('majority, rooks, development, swing', () => {
+  const B = 'r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16';
+  it('two pawns up on the queenside: c5 and then d4', () => {
+    expect(kind(at(B), 'majority-push', 'b')).toMatchObject({ pawn: 'd5', support: 'c5', push: 'd4' });
+  });
+  it('level pawns with queens on: no majority plan (the Sämisch board)', () => {
+    expect(kind(at(SAMISCH), 'majority-push')).toBeUndefined();
+  });
+  it('the rooks to the open e-file and behind d5', () => {
+    expect(kind(at(B), 'rooks-centre', 'b')).toMatchObject({ open: { file: 'e', move: 'Rae8' }, behind: { pawn: 'd5', move: 'Rad8' } });
+  });
+  it('no rooks-centre while a minor is at home', () => {
+    expect(kind(at(DEEP), 'rooks-centre', 'w')).toBeUndefined();
+  });
+  it('a good line that develops: Bg5 first, then Nbd2', () => {
+    expect(kind(at('r2qkb1r/pp1n1ppp/2p2n2/4p2b/2BPP3/2P2N2/PP4PP/RNBQ1RK1 w kq - 1 9'), 'develop-next', 'w')?.moves).toEqual(['Bg5', 'Nbd2']);
+  });
+});
+
+describe('what the move changed', () => {
+  it('…Rf8 gives up short castling: the king goes long', () => {
+    const before = 'r3k2r/ppqn1ppp/2pb1n2/4p1B1/2BPP3/2P2R2/PP1N2PP/R3Q1K1 b kq - 2 12';
+    expect(kind(at(after(before, 'Rf8'), { fenBefore: before, san: 'Rf8' }), 'castle-signal')).toMatchObject({ side: 'b', move: 'Rf8' });
+  });
+  it('…Ng8 frees the f-pawn for …f6 or …f5', () => {
+    const before = '2k1rr2/ppqn1ppp/2pb1n2/4p1B1/2NPP3/2PB1RQ1/PP4PP/R5K1 b - - 8 15';
+    const p = kind(at(after(before, 'Ng8'), { fenBefore: before, san: 'Ng8' }), 'pawn-freed');
+    expect(p).toMatchObject({ side: 'b', pawn: 'f7', pushes: ['f6', 'f5'], hits: 'e4' });
+  });
+  it('…f6 leaves e6 with no pawn to guard it: a new target beside c4, in front of the king', () => {
+    const before = 'r3kbnr/p4ppp/1qn1p3/4P3/2pP4/5N2/2P2PPP/RNBQ1RK1 b kq - 1 12';
+    const p = kind(at(after(before, 'f6'), { fenBefore: before, san: 'f6' }), 'target-shift');
+    expect(p).toMatchObject({ side: 'w', pawn: 'e6', was: ['c4'], shieldsKing: 'e8' });
+  });
+  it('a developing move changes no target', () => {
+    const before = 'r3kbnr/p4ppp/1qn1p3/4P3/2pP4/5N2/2P2PPP/RNBQ1RK1 b kq - 1 12';
+    expect(kind(at(after(before, 'Nge7'), { fenBefore: before, san: 'Nge7' }), 'target-shift')).toBeUndefined();
+  });
+});
+
+describe('the weak-pawn plan hits a pawn deep in your half (boardPlanFacts)', () => {
+  it('names Nd2, never "plant your knight on c3"', () => {
+    const text = boardPlanFacts(DEEP, 'white')?.plans.map((p) => p.text).join(' ') ?? '';
+    expect(text).toMatch(/bring your knight on f3 to d2, where it hits it/);
+    expect(text).not.toMatch(/knight on c3, in front of it/);
+    expect(text).not.toMatch(/stack your rooks/);
+  });
+});
