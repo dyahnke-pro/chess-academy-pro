@@ -12,9 +12,9 @@ import type { WeighRead } from './weighedMoves';
 const R = JSON.parse(readFileSync('src/test/fixtures/whynot-gold-reads.json', 'utf8')) as Record<string, WeighRead[]>;
 const reads = (fen: string): WeighRead[] => { const r = R[fen]; if (!r) throw new Error(`no reads for ${fen}`); return r; };
 const side = (fen: string): 'w' | 'b' => (fen.split(' ')[1] === 'b' ? 'b' : 'w');
-const of = (fen: string, played: string | null = null): WhyNot[] => whyNotMove({ fen, student: side(fen), rating: 1500, reads: reads(fen), played });
+const of = (fen: string, played: string | null = null): WhyNot[] => whyNotMove({ fen, student: side(fen), rating: 1500, reads: reads(fen), played, priorMove: null });
 const find = (all: WhyNot[], san: string, kind: string): WhyNot | undefined => all.find((w) => w.san === san && w.reason.kind === kind);
-const texts = (fen: string, student: 'w' | 'b', played: string | null = null): string[] => readBoardAll('whyNotMove', { fen, student, rating: 1500, reads: reads(fen), played }).map((f) => f.text);
+const texts = (fen: string, student: 'w' | 'b', played: string | null = null): string[] => readBoardAll('whyNotMove', { fen, student, rating: 1500, reads: reads(fen), played, priorMove: null }).map((f) => f.text);
 
 describe('the reply that kicks the piece the try moved', () => {
   // The Italian, …Bb4 attacked by a3: the bishop's retreat to c5 runs into Nde4.
@@ -117,7 +117,7 @@ describe('every line is true on its board', () => {
     }
   }, 60_000);
   it('no reads, no lines', () => {
-    expect(whyNotMove({ fen: 'r1bq1rk1/pppp1ppp/8/8/1bBn4/P1N5/1P1N1PPP/R2Q1RK1 b - - 0 11', student: 'b', rating: 1500, reads: null, played: null })).toEqual([]);
+    expect(whyNotMove({ fen: 'r1bq1rk1/pppp1ppp/8/8/1bBn4/P1N5/1P1N1PPP/R2Q1RK1 b - - 0 11', student: 'b', rating: 1500, reads: null, played: null, priorMove: null })).toEqual([]);
   });
 });
 
@@ -179,11 +179,48 @@ describe('the check that costs castling (reviewer, 2026-12-06)', () => {
       { evaluation: 41, mate: null, moves: ['g8f6', 'd2d4', 'e5d4', 'c3d4', 'c5b4', 'b1c3', 'b4c3', 'b2c3', 'f6e4'], earlier: null },
       { evaluation: 124, mate: null, moves: ['c6a5', 'c4f7', 'e8f7', 'b2b4', 'c5e7', 'b4a5', 'f7e8', 'd2d4', 'd7d6'], earlier: null },
     ];
-    const t = readBoardAll('whyNotMove', { fen: FEN, student: 'b', rating: 1500, reads: rs, played: null }).map((f) => f.text);
+    const t = readBoardAll('whyNotMove', { fen: FEN, student: 'b', rating: 1500, reads: rs, played: null, priorMove: null }).map((f) => f.text);
     const line = t.find((x) => x.startsWith('…Na5 runs into Bxf7+'));
     expect(line).toContain('your king has to move, so it can no longer castle');
     expect(line).not.toMatch(/walk to/);
     const b = new Chess(FEN); b.move('Na5'); b.move('Bxf7+');
     expect(b.moves({ verbose: true }).every((m) => m.piece === 'k')).toBe(true);
+  });
+});
+
+describe('the material rule-out has one owner (reviewer, 2026-12-06)', () => {
+  // French Advance after …c4, Be2 played: temptingRefuted says one try that
+  // fails; whyNotMove does not say that try's "loses" again.
+  const FEN = 'r1bqkbnr/pp3ppp/2n1p3/3pP3/2pP4/3B1N2/PPP2PPP/RNBQK2R w KQkq - 0 6';
+  it('the try temptingRefuted picks gets no "loses" line here', async () => {
+    const { temptingRefuted } = await import('./weighedMoves');
+    const owner = temptingRefuted({ fenBefore: FEN, san: 'Be2', student: 'w', rating: 1500, reads: reads(FEN), priorMove: null });
+    expect(owner).not.toBeNull();
+    const uci = owner!.key.replace(/^tempting:/, '');
+    const own = whyNotMove({ fen: FEN, student: 'w', rating: 1500, reads: reads(FEN), played: 'Be2', priorMove: null });
+    expect(own.filter((w) => w.uci === uci && w.reason.kind === 'loses')).toEqual([]);
+    // the other material rule-outs stay
+    expect(own.some((w) => w.reason.kind === 'loses')).toBe(true);
+  });
+});
+
+describe('one check, many tries (reviewer, 2026-12-06)', () => {
+  // Caro Fantasy (475QvJRimkI) after O-O: …Nxe4, …exd4, …Bd6 and more all run
+  // into Bxf7+, which leaves Black only king moves. One line, not nine.
+  const FEN = 'r2qkbnr/pp1n1ppp/2p5/4p3/2BPP1b1/5N2/PPP3PP/RNBQ1RK1 b kq - 5 7';
+  const RR = JSON.parse(readFileSync('src/test/fixtures/whynot-review-reads.json', 'utf8')) as Record<string, WeighRead[]>;
+  it('says the check once, naming the tries it answers', () => {
+    const t = readBoardAll('whyNotMove', { fen: FEN, student: 'b', rating: 1500, reads: RR[FEN], played: null, priorMove: null }).map((f) => f.text);
+    const checks = t.filter((x) => /into Bxf7\+, and your king has to move/.test(x));
+    expect(checks).toHaveLength(1);
+    expect(checks[0]).toMatch(/all run into Bxf7\+/);
+  });
+  it('every try it names really runs into a check answered only by king moves', () => {
+    const w = whyNotMove({ fen: FEN, student: 'b', rating: 1500, reads: RR[FEN], played: null, priorMove: null }).find((x) => x.reason.kind === 'check-king');
+    expect(w).toBeDefined();
+    for (const name of [w!.san, ...w!.alsoTries.map((s) => s.replace(/^…/, ''))]) {
+      const b = new Chess(FEN); b.move(name); b.move('Bxf7+');
+      expect(b.moves({ verbose: true }).every((m) => m.piece === 'k')).toBe(true);
+    }
   });
 });

@@ -80,6 +80,7 @@ import { pictureVerdictOf, type PictureConclusions, type PictureLedgerIn } from 
 import { costStakes } from './factStakes';
 import { whyNotMove, whyNotName } from './whyNotMove';
 import { tryLines } from './tryLines';
+import { dotted } from '../utils/sanMark';
 import { renderWhyNot, renderTryLine } from './teachingSentence';
 import { pawnBreak } from './pawnBreak';
 import { oppositeBishops } from './oppositeBishops';
@@ -169,7 +170,7 @@ import { threatStoppedBy, playItAnyway } from './opponentMovePurpose';
 import { trickSidestepped } from './forkTrick';
 import { habitsOf, opponentHabits } from './thinkAloud';
 import { knownAttack } from './attackLibrary';
-import { planIdeas, planIdeaSquares } from './planIdeas';
+import { planIdeas, planIdeaSquares, chainLeversOf } from './planIdeas';
 import { lineTactics, standingHitPins, takeBackDrops } from './lineTactics';
 import { purposeIdeas, purposeSquares, type PurposeIdea } from './purposeIdeas';
 import { readTiming, timingClause } from './moveTiming';
@@ -742,7 +743,10 @@ export interface BoardContexts {
   liveMethod: { fen: string; signals: LiveMethodSignals; ply: number; said: ReadonlySet<string> | undefined };
   /** The plans the board earns (development, breaks, files, outposts) —
    *  `withTrump`: the structural trump too, where no plan line said it. */
-  boardPlans: { fen: string; student: Color; withTrump: boolean };
+  /** `planOwnsBreaks`: the surface also reads `planIdeas` on this board, and
+   *  a break it says as a chain lever (the same push on the same link) is
+   *  its claim, not this one's. REQUIRED so a new caller decides. */
+  boardPlans: { fen: string; student: Color; withTrump: boolean; planOwnsBreaks: boolean };
   /** The positional read of the board for both sides. */
   /** The lead computed concept of the board (a tactic, a technique), off the
    *  engine's line when the surface may walk it (`analysis`). */
@@ -820,7 +824,7 @@ export interface BoardContexts {
    *  answer to a try that hits a piece. `played`: the move made on `fen`, read
    *  only for the threat it lines up that turns out guarded; null on a board
    *  read before anyone moves. */
-  whyNotMove: { fen: string; student: Color; rating: number; reads: readonly WeighRead[] | null; played: string | null };
+  whyNotMove: { fen: string; student: Color; rating: number; reads: readonly WeighRead[] | null; played: string | null; priorMove: { fenBefore: string; san: string } | null };
   /** WHAT A TRY LEADS TO (`tryLines`, the Danya gold about = "try"): each
    *  move a player weighs here, walked along the engine's own line, with what
    *  the try does and what its line leads to — relation `try`, "if …". */
@@ -3578,9 +3582,17 @@ export const BOARD_COMPUTERS = {
     surfaces: LIVE_READ,
   },
   boardPlans: {
-    read: ({ fen, student, withTrump }, fact) => safe(() => {
-      const pf = boardPlanFacts(fen, student === 'w' ? 'white' : 'black');
-      if (!pf) return null;
+    read: ({ fen, student, withTrump, planOwnsBreaks }, fact) => safe(() => {
+      const pf0 = boardPlanFacts(fen, student === 'w' ? 'white' : 'black');
+      if (!pf0) return null;
+      // ONE OWNER PER CLAIM: the break that is a chain lever ("b3 hits their
+      // pawn on c4") is `planIdeas`'s to say, with the chain it takes apart
+      // and the order; the same break said here too was the claim twice.
+      const owned = planOwnsBreaks ? chainLeversOf(fen, student) : [];
+      const pf = owned.length === 0 ? pf0 : {
+        ...pf0,
+        levers: pf0.levers.filter((l) => !(l.kind === 'break' && owned.some((o) => o.move === l.squares[0] && o.hits === l.squares[1]))),
+      };
       const out: CoachFact[] = [];
       // 🔴 A PLAN THAT NAMES ITS BREAK NAMES A STUDENT MOVE, AND MUST SAY SO
       // (David 2026-12-03: "Remember not to name any moves in learn"). This
@@ -4060,8 +4072,8 @@ export const BOARD_COMPUTERS = {
     // threat: the bishop on h5 guards f7", "if …h6, the bishop drops to h4".
     // Each reason is read with chess.js on the boards of the engine's own line,
     // and the engine's verdict on the try is said beside it.
-    read: ({ fen, student, rating, reads, played }, fact) => safe(() => {
-      const all = whyNotMove({ fen, student, rating, reads, played });
+    read: ({ fen, student, rating, reads, played, priorMove }, fact) => safe(() => {
+      const all = whyNotMove({ fen, student, rating, reads, played, priorMove });
       if (all.length === 0) return null;
       return all.map((w) => {
         const mine = w.mover === student;
@@ -4069,7 +4081,7 @@ export const BOARD_COMPUTERS = {
         // that move (one claim, one computer): named only against another move.
         const playedSan = played ? ((): string | null => { try { return new Chess(fen).move(played).san; } catch { return null; } })() : null;
         const best = w.best && w.best !== playedSan ? `${fen.split(' ')[1] === 'b' ? '…' : ''}${w.best}` : null;
-        const text = renderWhyNot({ name: whyNotName(w), mine, played: w.played, reason: w.reason, best: w.best, bestName: best, costCp: w.costCp, engineBest: w.engineBest, stem: stemKeyOf(`${fen}|whynot|${w.uci}`) });
+        const text = renderWhyNot({ name: whyNotName(w), alsoNames: w.alsoTries, mine, played: w.played, reason: w.reason, best: w.best, bestName: best, costCp: w.costCp, engineBest: w.engineBest, stem: stemKeyOf(`${fen}|whynot|${w.uci}`) });
         return fact({ key: w.key, claims: w.claims, text, proof: squaresProof(text, w.squares) ?? NO_PROOF.description, squares: w.squares,
           stakes: costStakes(w.costCp ?? 0), seat: mine ? 'student' : 'opponent', namesStudentMove: mine && !w.played, thread: LOCAL_THREAD, fen });
       });
@@ -7082,16 +7094,16 @@ export const BOARD_COMPUTERS = {
       if (!fenAfter || before.length === 0) return out;
       const mover = sideToMove(w.fenBefore);
       const mine = mover === student;
-      const subject = w.moverIsStudent === true && !w.namesPlayedMove ? 'Your move' : w.san.replace(/[!?]+$/, '');
+      const subject = w.moverIsStudent === true && !w.namesPlayedMove ? 'Your move' : dotted(w.san.replace(/[!?]+$/, ''), mover);
       const { verdict: v, weight, standing: st } = evalWords(w.fenBefore, w.san, fenAfter, before, after, after[0] ? seatCp(after[0], mover) : null, priorCostsCp);
       if (v) {
         const piece = (() => { try { return new Chess(w.fenBefore).move(w.san).piece; } catch { return 'p'; } })();
-        const text = renderMoveVerdict({ ...v, piece, costWords: pawnsWords(v.costCp), gapWords: v.runnerUp ? pawnsWords(v.runnerUp.gapCp) : null }, subject, mine ? 'your' : 'their', `${w.fenBefore}|${w.san}`);
+        const text = renderMoveVerdict({ ...v, bestSan: v.bestSan ? dotted(v.bestSan, mover) : null, runnerUp: v.runnerUp ? { ...v.runnerUp, san: dotted(v.runnerUp.san, mover) } : null, piece, costWords: pawnsWords(v.costCp), gapWords: v.runnerUp ? pawnsWords(v.runnerUp.gapCp) : null }, subject, mine ? 'your' : 'their', `${w.fenBefore}|${w.san}`);
         const f = moveIdeaFact(fact, w, { kind: 'quality', idea: 'eval', weight: v.grade === 'good' ? 40 : 66, text, squares: v.square ? [v.square] : [], extraClaims: [`grade:${w.fenBefore.split(' ')[0]}:${w.san}`] });
         if (f) out.push(f);
       }
       if (weight) {
-        const text = renderDecisionWeight({ moves: weight.moves, played: weight.played, mine }, w.fenBefore);
+        const text = renderDecisionWeight({ moves: weight.moves, played: weight.played, mine, mover }, w.fenBefore);
         const f = moveIdeaFact(fact, w, { kind: 'contrast', idea: 'choice', weight: 44, text, squares: [], extraClaims: ['srr:any-move-fine'] });
         if (f) out.push(f);
       }
@@ -7233,7 +7245,7 @@ export const BOARD_COMPUTERS = {
       if (ps.length === 0) return null;
       const mover = sideToMove(w.fenBefore);
       const mine = mover === student;
-      const subject = w.moverIsStudent === true && !w.namesPlayedMove ? 'Your move' : w.san.replace(/[!?]+$/, '');
+      const subject = w.moverIsStudent === true && !w.namesPlayedMove ? 'Your move' : dotted(w.san.replace(/[!?]+$/, ''), mover);
       const m = new Chess(w.fenBefore).move(w.san);
       return ps.flatMap((p: PurposeIdea) => {
         const squares = purposeSquares(p);

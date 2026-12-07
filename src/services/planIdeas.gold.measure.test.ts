@@ -49,8 +49,11 @@ describe.runIf(process.env.PLAN_GOLD === '1')('plan ideas against the transcript
           // An idea another computer already carries on the same board (named in the entry).
           if (entry && 'via' in entry && entry.via === 'tensionKept') for (const fct of readBoardAll('tensionKept', { fen: b.fen, lines: READS[b.fen] ?? [], student })) texts.push(fct.text);
         }
-        const hit = entry && 'match' in entry ? texts.find((t) => entry.match.test(t))
-          : entry && 'all' in entry && entry.all.every((re) => texts.some((t) => re.test(t))) ? entry.all.map((re) => texts.find((t) => re.test(t))).join(' / ') : undefined;
+        // The gold's regexes name moves without the Black-move mark ("…"): the
+        // mark is how a move is said, not part of the claim.
+        const bare = (t: string): string => t.replace(/…/g, '');
+        const hit = entry && 'match' in entry ? texts.find((t) => entry.match.test(bare(t)))
+          : entry && 'all' in entry && entry.all.every((re) => texts.some((t) => re.test(bare(t)))) ? entry.all.map((re) => texts.find((t) => re.test(bare(t)))).join(' / ') : undefined;
         count(x.register, !!hit);
         if (hit) { covered += 1; rows.push(`OK   ${video}:${i} ${x.idea}\n     board ${x.fen}\n     said: ${hit}`); }
         else rows.push(`MISS ${video}:${i} ${x.idea}\n     board ${x.fen}\n     why: ${entry && 'miss' in entry && entry.miss ? entry.miss : 'no computer says it'}`);

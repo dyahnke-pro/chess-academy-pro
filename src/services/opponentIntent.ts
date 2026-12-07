@@ -16,6 +16,7 @@
 // and names them.
 import { Chess } from 'chess.js';
 import type { StockfishAnalysis } from '../types';
+import { dotted } from '../utils/sanMark';
 
 export interface OpponentPlan {
   /** The opponent's candidate move (SAN) — their idea. */
@@ -34,6 +35,9 @@ export interface OpponentPlan {
 export interface OpponentIntent {
   /** The opponent's top plans, most-likely first (best line first). */
   plans: OpponentPlan[];
+  /** The side the plans are for (the side to move on the board read): a
+   *  Black move is said with its '…'. */
+  mover: 'w' | 'b';
 }
 
 function uciToSan(fen: string, uci: string): string | null {
@@ -82,7 +86,7 @@ export function buildOpponentIntent(input: {
     const squares = [l.moves[0].slice(0, 2), l.moves[0].slice(2, 4)];
     if (!plans.some((p) => p.opponentMove === opponentMove)) plans.push({ opponentMove, studentReply, evalCp, squares });
   }
-  return plans.length ? { plans } : null;
+  return plans.length ? { plans, mover: fen.split(' ')[1] === 'b' ? 'b' : 'w' } : null;
 }
 
 /**
@@ -97,5 +101,5 @@ export function buildOpponentIntent(input: {
 export function opponentIntentFacts(oi: OpponentIntent): string {
   const p0 = oi.plans[0];
   if (!p0) return '';
-  return `keep an eye on the opponent's ${p0.opponentMove} — that's their strongest try here.`;
+  return `keep an eye on the opponent's ${dotted(p0.opponentMove, oi.mover)} — that's their strongest try here.`;
 }

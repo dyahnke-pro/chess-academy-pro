@@ -1153,7 +1153,7 @@ export async function computePositionFacts(input: PositionFactsInput): Promise<P
   // question the read carries them; narration opts in after a live walk.
   const askedPlanClauses: ClauseFact[] = [];
   if (asked && !tacticDecides) {
-    for (const f of readBoardAll('boardPlans', { fen, student: studentColor, withTrump: !structureText })) askedPlanClauses.push(readClause(f, 'structure-plan', fen));
+    for (const f of readBoardAll('boardPlans', { fen, student: studentColor, withTrump: !structureText, planOwnsBreaks: false })) askedPlanClauses.push(readClause(f, 'structure-plan', fen));
     // THE POSITIONAL READ AND THE STRUCTURE JUDGEMENTS — the computers chat's
     // "how do I stand?" answered from, for both sides. Every one goes in; the
     // ranking decides (G4.5 — the old answer stopped after two).

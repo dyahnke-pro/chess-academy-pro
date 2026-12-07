@@ -26,6 +26,7 @@ import { Chess, type Square } from 'chess.js';
 import { rotateStem, stemKeyOf } from '../utils/rotateStem';
 import type { WhyNotReason } from './whyNotMove';
 import { andList, orList, countWord } from '../utils/andList';
+import { dotted } from '../utils/sanMark';
 import { openSentence, continueSentence } from '../utils/openSentence';
 import { closeSentence } from '../utils/thinkPause';
 import { evalBandWords, type EvalBand } from './evalBand';
@@ -2913,18 +2914,33 @@ export function renderMoveVerdict(v: { grade: 'clear-best' | 'good' | 'simplest'
 /** Whether the choice mattered: several moves about equally good. `played`
  *  null = the move in front of the side to move; otherwise the move already
  *  made, which is one of them. `mine`: the student chooses. */
-export function renderDecisionWeight(d: { moves: readonly string[]; played: string | null; mine: boolean }, key: string): string {
+export function renderDecisionWeight(d: { moves: readonly string[]; played: string | null; mine: boolean; mover: 'w' | 'b' }, key: string): string {
   const k = stemKeyOf(key);
+  // A Black move carries its "…" (the one helper, `dotted`). A long list is
+  // said as its count and the closest few by the engine's eval (best first):
+  // sixteen SANs read aloud are a score sheet, not a sentence.
+  const say = (m: string): string => dotted(m, d.mover);
+  const CLOSEST = 3;
   if (d.played === null) {
+    const all = d.moves.map(say);
+    const list = all.length <= CLOSEST + 1 ? orList(all) : `${countWord(all.length)} of them, ${andList(all.slice(0, CLOSEST))} the closest`;
     return d.mine
-      ? `Several moves are equally good for your next move: ${orList(d.moves)}. Not every move is a big decision.`
-      : `Several moves are about equally good for them here: ${orList(d.moves)}.`;
+      ? `Several moves are equally good for your next move: ${list}. Not every move is a big decision.`
+      : `Several moves are about equally good for them here: ${list}.`;
   }
-  const clean = (s: string): string => s.replace(/[+#!?]/g, '');
-  const others = d.moves.filter((m) => clean(m) !== clean(d.played as string));
+  const clean = (s: string): string => s.replace(/[+#!?…]/g, '');
+  const others = d.moves.filter((m) => clean(m) !== clean(d.played as string)).map(say);
+  const played = say(d.played);
+  if (others.length <= CLOSEST) {
+    return rotateStem([
+      `${played} was not a big decision: ${orList(others)} ${others.length === 1 ? 'was' : 'were'} about as good.`,
+      `The choice hardly mattered here: ${andList([played, ...others])} are about equally good.`,
+    ], k);
+  }
+  const top = others.slice(0, CLOSEST);
   return rotateStem([
-    `${d.played} was not a big decision: ${orList(others)} ${others.length === 1 ? 'was' : 'were'} about as good.`,
-    `The choice hardly mattered here: ${andList([d.played, ...others])} are about equally good.`,
+    `${played} was not a big decision: ${countWord(others.length)} other moves were about as good, ${andList(top)} the closest.`,
+    `The choice hardly mattered here: ${played} and ${countWord(others.length)} other moves are about equally good, ${andList(top)} the closest.`,
   ], k);
 }
 
@@ -2938,13 +2954,45 @@ export function renderDecisionWeightIdea(played: boolean, key: string): string {
 function them(mine: boolean): string { return mine ? 'them' : 'you'; }
 
 function castleWords(san: string): string {
-  return san.startsWith('O-O') ? ', the king to safety and a rook toward the centre' : '';
+  return san.replace(/^…/, '').startsWith('O-O') ? ', the king to safety and a rook toward the centre' : '';
 }
 
 /** THE PLAN READ OFF THE STRUCTURE (`planIdeas`, transcript gold 2026-12-06):
  *  one sentence per step, from the student's seat. Moves are SAN; the pawns
  *  and squares come from the computer's data, never from prose. */
-export function renderPlanIdea(p: PlanIdea, student: 'w' | 'b', key: string): string {
+/** Every move in a plan as a player says it: a Black move carries its "…"
+ *  (the one helper, `dotted`), whichever side the plan is about. */
+function dotPlan(p: PlanIdea): PlanIdea {
+  const own = (s: string): string => dotted(s, p.side);
+  const opp = (s: string): string => dotted(s, p.side === 'w' ? 'b' : 'w');
+  const ownN = (s: string | null): string | null => (s === null ? null : own(s));
+  switch (p.kind) {
+    case 'chain-lever': return { ...p, levers: p.levers.map((l) => ({ ...l, move: own(l.move), prep: ownN(l.prep) })), order: p.order ? { ...p.order, first: own(p.order.first), later: own(p.order.later) } : null };
+    case 'pawn-guard': return { ...p, move: own(p.move) };
+    case 'pawn-target': return { ...p, hitters: p.hitters.map((h) => ({ ...h, move: own(h.move) })) };
+    case 'capture-target': return { ...p, capture: own(p.capture), recapture: opp(p.recapture) };
+    case 'fianchetto-attack': return { ...p, close: ownN(p.close), develop: p.develop.map(own), trade: ownN(p.trade) };
+    case 'storm-slow': return { ...p, piece: own(p.piece) };
+    case 'majority-push': return { ...p, support: ownN(p.support), push: own(p.push) };
+    case 'rooks-centre': return { ...p, open: p.open ? { ...p.open, move: own(p.open.move) } : null, behind: p.behind ? { ...p.behind, move: own(p.behind.move) } : null };
+    case 'develop-next': return { ...p, moves: p.moves.map(own) };
+    case 'swing': case 'castle-signal': case 'pawn-freed': case 'material-open': case 'rook-behind': case 'outpost-trade':
+      return p.kind === 'pawn-freed' ? { ...p, move: own(p.move), pushes: p.pushes.map(own) } : { ...p, move: own(p.move) };
+    case 'base-choice': return { ...p, hold: own(p.hold), develop: own(p.develop), capture: opp(p.capture) };
+    case 'line-regain': return { ...p, after: opp(p.after), regain: own(p.regain) };
+    case 'route': return { ...p, moves: p.moves.map(own) };
+    case 'minority-attack': return { ...p, pawns: p.pawns.map(own), rook: ownN(p.rook) };
+    case 'king-in': return { ...p, moves: p.moves.map(own) };
+    case 'grab-or-develop': return { ...p, grab: own(p.grab), develop: own(p.develop), played: own(p.played) };
+    case 'pawn-offer': return { ...p, take: own(p.take), push: ownN(p.push), best: own(p.best) };
+    case 'if-kicked': return { ...p, their: opp(p.their) };
+    case 'target-shift': return { ...p, move: opp(p.move) };
+    case 'open-file-king': case 'greek-gift-setup': return p;
+  }
+}
+
+export function renderPlanIdea(raw: PlanIdea, student: 'w' | 'b', key: string): string {
+  const p = dotPlan(raw);
   const mine = p.side === student;
   const your = mine ? 'your' : 'their';
   const Your = mine ? 'Your' : 'Their';
@@ -3099,6 +3147,10 @@ export function renderLineTactic(r: LineTactic, student: 'w' | 'b'): string {
     const line = sans.slice(s.at).join(' ');
     const n = s.mateIn ?? 1;
     const blocks = s.blocks.length > 0 ? ` ${andList(markedSans(r.fen, s.sans).filter((x) => s.blocks.includes(x.replace(/^…/, ''))))} only blocks for one move.` : '';
+    if (r.role === 'standing') {
+      const whose = (r.fen.split(' ')[1] === 'b' ? 'b' : 'w') === student ? 'your' : 'their';
+      return closeSentence(`${openSentence(countWord(r.count ?? 2))} of ${whose} moves here run into ${line}, mate in ${n}`);
+    }
     const lead = r.role === 'try' ? `If ${pre.join(' ')}, ` : r.role === 'walks-into' ? '' : pre.length > 0 ? `After ${pre.join(' ')}, ` : '';
     const body = r.role === 'played' ? `${move} mates in ${n}: ${line}.` : `${lead}${line} is mate in ${n}.`;
     return closeSentence(`${body}${blocks}`);
@@ -3116,10 +3168,8 @@ export function renderLineTactic(r: LineTactic, student: 'w' | 'b'): string {
     case 'walks-into': return closeSentence(`${r.played ?? 'That move'} walks into ${move}, which ${rest}`);
     case 'line': return closeSentence(pre.length > 0 ? `After ${pre.join(' ')}, ${move} ${rest}` : `${move} ${rest}`);
     case 'standing': {
-      const NUM = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
-      const n = r.count ?? 2;
       const whose = (r.fen.split(' ')[1] === 'b' ? 'b' : 'w') === student ? 'your' : 'their';
-      return closeSentence(`${openSentence(NUM[n] ?? String(n))} of ${whose} moves here run into ${move}, which ${rest}`);
+      return closeSentence(`${openSentence(countWord(r.count ?? 2))} of ${whose} moves here run into ${move}, which ${rest}`);
     }
     case 'try': {
       const [first, ...mid] = pre;
@@ -3148,6 +3198,8 @@ export function renderTakeBackDrop(d: DropRead, student: 'w' | 'b'): string {
 export interface WhyNotData {
   /** The try as a player names it ("…Bc5"). */
   name: string;
+  /** Other tries the same reason answers, most tempting first (may be empty). */
+  alsoNames: readonly string[];
   /** The side that would play it is the student's. */
   mine: boolean;
   played: boolean;
@@ -3210,7 +3262,11 @@ export function renderWhyNot(d: WhyNotData): string {
       first = `${d.name} runs into ${r.reply}, which hits ${andList(r.targets.map((t) => `${own} ${t.piece} on ${t.square}`))} at once`;
       break;
     case 'check-king':
-      first = `${d.name} runs into ${r.reply}, and ${own} king has to move, so it can no longer castle`;
+      {
+      const n = d.alsoNames.length;
+      const who = n === 0 ? d.name : n <= 2 ? andList([d.name, ...d.alsoNames]) : `${d.name}, ${d.alsoNames[0]} and ${countWord(n - 1)} other moves`;
+      first = `${who} ${n === 0 ? 'runs' : 'all run'} into ${r.reply}, and ${own} king has to move, so it can no longer castle`;
+    }
       break;
     case 'exposed':
       first = `${d.name} leaves ${own} ${r.piece} loose on ${r.square}: nothing guards it there, and ${r.hitter} hits it`;

@@ -55,7 +55,7 @@ import type { AnalysisLine } from '../types';
 import { campIdea } from './intoTheirCamp';
 import { exchangeSacIdea } from './exchangeSacrifice';
 import { majorityIdea } from './pawnMajority';
-import { planIdeaKind } from './planIdeas';
+import { planIdeaKind, chainLeversOf, developNextOf } from './planIdeas';
 import type { UnpricedCredit } from './engineConstants';
 
 export interface MoveThoughtInput {
@@ -214,6 +214,23 @@ const BOARD_DEPTH: ReadonlyArray<{ key: 'latentDanger' | 'tradeDanger' | 'latent
 ];
 
 /** Every fact a move earns on its own board. */
+/** THE NAME THE GAME ALREADY SAID — the one say-once for the opening's name
+ *  in a lesson (once a game, on the move that makes it). A lesson narrates
+ *  every ply and each new name is said on the move that made it, so the name
+ *  already said is the latest name the game held before this move: the board
+ *  one ply back, or further back past a waypoint name that is never said. It
+ *  read the board TWO plies back, so a name made on one move was said again
+ *  on the next (the Center Attack on d4 and again on …exd4). */
+export function lastSaidOpening(history: readonly string[]): string | null {
+  const fens: string[] = [];
+  try { const c = new Chess(); for (const s of history) { c.move(s); fens.push(c.fen()); } } catch { return null; }
+  for (let k = history.length; k > 0; k -= 1) {
+    const name = openingNameForBoard(detectOpeningByOrder(history.slice(0, k)), fens[k - 1], k).det?.name ?? null;
+    if (name && !isWaypointOpening(name)) return name;
+  }
+  return null;
+}
+
 export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
   let fenAfter: string;
   let from: string;
@@ -436,7 +453,12 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
         claims: f.claims.length > 0 ? f.claims : [depthClaim(f.kind, f.squares, fenAfter)] });
     }
     // The plan this board offers, with its trump.
-    for (const f of readBoardAll('boardPlans', { fen: fenAfter, student: studentSide, withTrump: true })) {
+    for (const f of readBoardAll('boardPlans', { fen: fenAfter, student: studentSide, withTrump: true,
+      // `planIdeas` reads this board too (below, on the engine's lines after
+      // the move) and owns a break that is a chain lever.
+      // Where the surface may name the student's moves: `planIdeas` has no
+      // goal wording, and Learn says this read's held form instead.
+      planOwnsBreaks: (i.reads?.after.length ?? 0) > 0 && i.namesPlayedMove })) {
       facts.push({ ...f, source: 'boardDepth', idea: 'plan', weight: 54,
         claims: f.claims.length > 0 ? f.claims : [depthClaim(f.kind, f.squares, fenAfter)] });
     }
@@ -510,16 +532,14 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
     // THE NAME FIRST, as news on the move that makes it (gold labels
     // 2026-12-06: his speed runs open on "it's a Caro-Kann", "this is the
     // Fantasy Variation"; no lesson said it). The same computer Review names
-    // it with (`openingNamed`); what the game already called it is the name
-    // two plies back, so the name is said once, on the move that made it.
+    // it with (`openingNamed`); what the game already called it is the latest
+    // name before this move (`lastSaidOpening`), so the name is said once, on
+    // the move that made it.
     if (i.story && i.namesOpening) {
       const after = [...i.history, i.san];
       const { det, transposed } = openingNameForBoard(detectOpeningByOrder(after), fenAfter, after.length);
       if (det) {
-        const back = i.history.slice(0, Math.max(0, i.history.length - 1));
-        const prevFen = (() => { try { const c = new Chess(); for (const s of back) c.move(s); return c.fen(); } catch { return null; } })();
-        const prev = prevFen && back.length > 0 ? openingNameForBoard(detectOpeningByOrder(back), prevFen, back.length).det?.name ?? null : null;
-        const spokenName = prev && !isWaypointOpening(prev) ? prev : null;
+        const spokenName = lastSaidOpening(i.history);
         for (const f of readBoardAll('openingNamed', { det, history: after, spokenName, student: studentColor, transposed, fen: fenAfter, roads: true })) {
           facts.push({ ...f, namesStudentMove: false, source: 'openingStory', idea: 'plan', weight: 38 });
         }
@@ -675,8 +695,8 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
     if (i.moveReads) {
       const afterReads: readonly WeighRead[] | null = i.reads && i.reads.after.length >= 2 ? i.reads.after.map((l) => ({ evaluation: l.evaluation, mate: l.mate, moves: l.moves, earlier: l.earlier?.moves ?? null })) : null;
       for (const f of [
-        ...readBoardAll('whyNotMove', { fen: i.fenBefore, student, rating: DEFAULT_STUDENT_RATING, reads: weighReads, played: i.san }),
-        ...readBoardAll('whyNotMove', { fen: fenAfter, student, rating: DEFAULT_STUDENT_RATING, reads: afterReads, played: null }),
+        ...readBoardAll('whyNotMove', { fen: i.fenBefore, student, rating: DEFAULT_STUDENT_RATING, reads: weighReads, played: i.san, priorMove: i.theirLast }),
+        ...readBoardAll('whyNotMove', { fen: fenAfter, student, rating: DEFAULT_STUDENT_RATING, reads: afterReads, played: null, priorMove: { fenBefore: i.fenBefore, san: i.san } }),
       ]) {
         facts.push({ ...f, namesStudentMove: false, source: 'weighed', idea: 'choice', weight: 52 });
       }
@@ -1315,7 +1335,39 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
     pushPicture(readBoardAll('pictureCounterplay', { fen: fenAfter, student, lines, facts: picture }), 'threat', 54);
     pushPicture(readBoardAll('pictureTarget', { fen: fenAfter, student, lines, facts: picture }), 'plan', 54);
   }
-  return withDecisionGap(facts, i, from, to, seat);
+  return withDecisionGap(planOwnsItsClaims(facts, (i.reads?.after ?? []).map((l) => ({ moves: l.moves, cp: l.evaluation, mate: l.mate ?? null }))), i, from, to, seat);
+}
+
+/** ONE OWNER PER CLAIM (review round 2, 2026-12-06): `planIdeas` owns the
+ *  structure plan. Where it says a chain lever, their "counterplay is the push
+ *  b3, against your pawn on c4" (`pictureCounterplay`, alive) is the same push
+ *  on the same link; where it says their development next, "keep an eye on
+ *  their Nge7" (`buildOpponentIntent`) is the same move. On the same board
+ *  only — the other's emission is dropped, never the plan's. */
+export function planOwnsItsClaims(facts: ThoughtFact[], afterLines: readonly { moves: string[]; cp: number; mate: number | null }[]): ThoughtFact[] {
+  const plans = facts.filter((f) => f.computer === 'planIdeas');
+  if (plans.length === 0) return facts;
+  const planOf = (kind: string, f: ThoughtFact): ThoughtFact | undefined =>
+    plans.find((p) => p.fen === f.fen && p.seat === f.seat && (p.claims[0] ?? '').startsWith(`plan-idea:${kind}:`));
+  const sideOfClaim = (p: ThoughtFact): 'w' | 'b' => ((p.claims[0] ?? '').split(':')[2] === 'w' ? 'w' : 'b');
+  const fromTo = (fen: string, san: string): string | null => {
+    try { const m = new Chess(fen).move(san); return m ? `${m.from}${m.to}` : null; } catch { return null; }
+  };
+  return facts.filter((f) => {
+    if (f.computer === 'pictureCounterplay' && (f.claims[0] ?? '').endsWith(':alive')) {
+      const p = planOf('chain-lever', f);
+      if (!p) return true;
+      const [, to, ...hits] = f.squares;
+      return !chainLeversOf(f.fen, sideOfClaim(p)).some((l) => l.move === to && hits.includes(l.hits));
+    }
+    if (f.computer === 'buildOpponentIntent') {
+      const p = planOf('develop-next', f);
+      if (!p) return true;
+      const first = developNextOf(f.fen, sideOfClaim(p), afterLines)[0];
+      return !(first && fromTo(f.fen, first) === `${f.squares[0]}${f.squares[1]}`);
+    }
+    return true;
+  });
 }
 
 /** THE GROUPS THAT EXPLAIN ONE DECISION (rule 1, stakes.md §5.2): the move's

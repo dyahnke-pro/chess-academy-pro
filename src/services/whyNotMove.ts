@@ -16,7 +16,7 @@
 // answer ("If …h6, Bh4: …"). Data only: `teachingSentence.renderWhyNot`
 // writes the sentence.
 import { Chess, type Color, type Move, type Square } from 'chess.js';
-import { eyeRead, CANDIDATE_BAR, refutationOf, candidateMoves, type WeighRead } from './weighedMoves';
+import { eyeRead, CANDIDATE_BAR, refutationOf, candidateMoves, temptingRefuted, temptingOnBoard, type WeighRead } from './weighedMoves';
 import { seatCp } from './winChance';
 import { legalSeeGainFor, asIfToMove } from './positionReadingService';
 import { MATERIAL_VALUE } from './pieceValues';
@@ -86,6 +86,10 @@ export interface WhyNot {
   squares: string[];
   key: string;
   claims: string[];
+  /** Other tries of the side to move that run into the SAME check that costs
+   *  the king its castling (named, most tempting first): one standing reason,
+   *  said once with every try it answers — never one line per try. */
+  alsoTries: string[];
 }
 
 function boardOf(fen: string): Chess | null {
@@ -561,7 +565,10 @@ function replyLines(reads: readonly WeighRead[], uci: string, mover: Color): Arr
  *  board's own reason it falls short; and `played`, the move made on this
  *  board, when it lines up on a unit that turns out guarded. Ordered as the
  *  reads rank them. Empty when nothing has a reason. */
-export function whyNotMove(args: { fen: string; student: Color; rating: number; reads: readonly WeighRead[] | null; played: string | null }): WhyNot[] {
+export function whyNotMove(args: { fen: string; student: Color; rating: number; reads: readonly WeighRead[] | null; played: string | null;
+  /** The move that led to `fen` — the same input `temptingRefuted` /
+   *  `temptingOnBoard` read, so the try they own is known here (REQUIRED). */
+  priorMove: { fenBefore: string; san: string } | null }): WhyNot[] {
   const b = boardOf(args.fen);
   if (!b || !args.reads || args.reads.length < 2) return [];
   const mover = b.turn();
@@ -580,6 +587,16 @@ export function whyNotMove(args: { fen: string; student: Color; rating: number; 
   // player weighs every move that hits such a target.
   const byTarget = new Set<string>();
   for (const [u, m] of legal) if (!picks.has(u) && hitsTarget(args.fen, m)) { picks.add(u); byTarget.add(u); }
+  // THE MATERIAL RULE-OUT HAS ONE OWNER: the try `temptingRefuted` (after the
+  // move played) or `temptingOnBoard` (the board before anyone moves) says is
+  // theirs — the same claim, the same refutation line. Its "loses" reason is
+  // not said again here; a board reason of its own still is.
+  const owned = ((): string | null => {
+    try {
+      if (playedMove) return temptingRefuted({ fenBefore: args.fen, san: playedMove.san, student: args.student, rating: args.rating, reads: args.reads!, priorMove: args.priorMove })?.key ?? null;
+      return temptingOnBoard({ fen: args.fen, student: args.student, rating: args.rating, reads: args.reads!, priorMove: args.priorMove })[0]?.key ?? null;
+    } catch { return null; }
+  })();
   const out: WhyNot[] = [];
   for (const uci of picks) {
     if (uci === playedUci) continue;
@@ -597,7 +614,7 @@ export function whyNotMove(args: { fen: string; student: Color; rating: number; 
     // line's material first (the one cost walker), then the board's.
     const reasons: WhyNotReason[] = isBest
       ? [opensKingFileReason(args.fen, m), shutsInReason(args.fen, m), outpostReason(args.fen, m, line, against?.moves ?? null)].filter((x): x is WhyNotReason => !!x)
-      : [lossReason(args.fen, uci, args.student, uniq) ?? checkHitReason(args.fen, m, line) ?? kingStepsReason(args.fen, m, line) ?? blockGuardReason(args.fen, m, line) ?? metReason(args.fen, m, line)
+      : [(owned === temptingKey(uci) ? null : lossReason(args.fen, uci, args.student, uniq)) ?? checkHitReason(args.fen, m, line) ?? kingStepsReason(args.fen, m, line) ?? blockGuardReason(args.fen, m, line) ?? metReason(args.fen, m, line)
         ?? checkKingReason(args.fen, m, line) ?? kickReason(args.fen, m, line) ?? replyLines(args.reads ?? [], uci, mover).slice(1).map((l) => kickReason(args.fen, m, l)).find((x) => !!x)
         ?? replyLines(args.reads ?? [], uci, mover).map((l) => doubleReason(args.fen, m, l)).find((x) => !!x) ?? leverReason(args.fen, m, line) ?? shutsInReason(args.fen, m) ?? opensKingFileReason(args.fen, m)
         ?? outpostReason(args.fen, m, line, best.moves) ?? guardedReason(args.fen, m) ?? exposedReason(args.fen, m)].filter((x): x is WhyNotReason => !!x);
@@ -613,6 +630,22 @@ export function whyNotMove(args: { fen: string; student: Color; rating: number; 
       for (let j = reasons.length - 1; j >= 0; j -= 1) if (reasons[j].kind === 'guarded' && !kingPawn(reasons[j])) reasons.splice(j, 1);
     }
     for (const reason of reasons) out.push(build(args.fen, m, reason, { best: isBest ? (against ? legal.get(against.moves[0])?.san ?? null : null) : bestSan, cost, engineBest: isBest, played: false, line }));
+  }
+  // ONE CHECK, MANY TRIES: where the same check costs castling after two or
+  // more tries, it is the board's threat, said once with the tries it answers
+  // (most tempting first), not one "runs into" line per try.
+  const tempt = new Map(eyeRead(args.fen, args.rating).map((e) => [e.uci, e.p]));
+  const groups = new Map<string, WhyNot[]>();
+  for (const w of out) if (w.reason.kind === 'check-king') groups.set(w.reason.reply, [...(groups.get(w.reason.reply) ?? []), w]);
+  for (const g of groups.values()) {
+    if (g.length < 2) continue;
+    g.sort((x, y) => (tempt.get(y.uci) ?? 0) - (tempt.get(x.uci) ?? 0) || (y.san.includes('x') ? 1 : 0) - (x.san.includes('x') ? 1 : 0));
+    const [lead, ...rest] = g;
+    lead.alsoTries = rest.map((w) => dotted(w.san, w.mover));
+    lead.claims = [...new Set([...lead.claims, ...rest.flatMap((w) => w.claims)])];
+    lead.squares = [...new Set([...lead.squares, ...rest.flatMap((w) => [w.uci.slice(0, 2), w.uci.slice(2, 4)])])];
+    const drop = new Set(rest);
+    for (let j = out.length - 1; j >= 0; j -= 1) if (drop.has(out[j])) out.splice(j, 1);
   }
   if (playedMove) {
     const g = guardedReason(args.fen, playedMove);
@@ -669,7 +702,7 @@ function build(fen: string, m: Move, reason: WhyNotReason, o: { best: string | n
   // temptingRefuted and lineTactics) is still said once.
   const key = reason.kind === 'guarded' ? `no-threat:${m.from}${m.to}:${reason.targetSq}` : temptingKey(`${m.from}${m.to}${m.promotion ?? ''}`);
   const claims = reason.kind === 'guarded' ? [key] : [key, `try:${m.from}${m.to}${m.promotion ?? ''}`, `why-not:${reason.kind}:${[...sq].join(',')}`];
-  return { san: m.san, uci: `${m.from}${m.to}${m.promotion ?? ''}`, mover: m.color, played: o.played, reason, best: o.best, costCp: o.cost, engineBest: o.engineBest, squares: [...sq], key, claims };
+  return { san: m.san, uci: `${m.from}${m.to}${m.promotion ?? ''}`, mover: m.color, played: o.played, reason, best: o.best, costCp: o.cost, engineBest: o.engineBest, squares: [...sq], key, claims, alsoTries: [] };
 }
 
 /** The try as a player names it ("…Bc5"). */

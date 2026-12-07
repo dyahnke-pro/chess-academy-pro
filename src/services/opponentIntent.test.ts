@@ -23,7 +23,7 @@ describe('buildOpponentIntent — the branched plan, straight from the PVs', () 
   it('own-game disclosure names the opponent idea but withholds your reply (guide-don\'t-tell)', () => {
     const oi = buildOpponentIntent({ analysis, fen: FEN })!;
     const facts = opponentIntentFacts(oi);
-    expect(facts).toMatch(/keep an eye on the opponent's a6/);
+    expect(facts).toMatch(/keep an eye on the opponent's …a6/);
     expect(facts).not.toMatch(/Ba4/); // reply withheld
   });
 
@@ -39,6 +39,6 @@ describe('buildOpponentIntent — the branched plan, straight from the PVs', () 
   it('handles a one-ply line (no reply available)', () => {
     const oi = buildOpponentIntent({ analysis: { topLines: [line(1, 20, ['a7a6'])] }, fen: FEN })!;
     expect(oi.plans[0]).toMatchObject({ opponentMove: 'a6', studentReply: null });
-    expect(opponentIntentFacts(oi)).toMatch(/keep an eye on the opponent's a6/);
+    expect(opponentIntentFacts(oi)).toMatch(/keep an eye on the opponent's …a6/);
   });
 });

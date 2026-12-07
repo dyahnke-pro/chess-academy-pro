@@ -123,3 +123,23 @@ describe('one standing read per striking move', () => {
     expect(r.filter((x) => x.role === 'try').map((x) => x.tryFirst)).toEqual(['e8d8']);
   });
 });
+
+describe('a mate that punishes many tries is one standing line (reviewer, 2026-12-06)', () => {
+  // HvrXmUORIcQ: after …Rxg2+ Kf1, every knight move walks into …Rg2+ Ke1 …Qe2#.
+  const fen = '4r1k1/pb3pb1/4pnN1/1p6/2qP1P2/2N1B2R/PP2r3/R4K2 w - - 0 29';
+  const lines = [
+    { moves: ['c3e2', 'f7g6', 'b2b3', 'c4d3', 'f1e1', 'f6h5'], cp: -703, mate: null },
+    { moves: ['c3b5', 'e2g2', 'f1e1', 'c4e2'], cp: null, mate: -2 },
+    { moves: ['c3b1', 'e2g2', 'f1e1', 'c4e2'], cp: null, mate: -2 },
+    { moves: ['c3a4', 'e2g2', 'f1e1', 'c4e2'], cp: null, mate: -2 },
+    { moves: ['c3d1', 'e2g2', 'f1e1', 'c4e2'], cp: null, mate: -2 },
+  ];
+  it('says the mate once, with the count of tries it answers', () => {
+    const r = lineTactics({ fen, prior: null, priorLines: null, lines, tries: null }).filter((x) => x.strike.motif === 'mate');
+    expect(r).toHaveLength(1);
+    expect(r[0]).toMatchObject({ role: 'standing', count: 4 });
+    expect(renderLineTactic(r[0], 'w')).toBe('Four of your moves here run into …Rg2+ Ke1 …Qe2#, mate in 2.');
+    const b = new Chess(fen); b.move('Nb1'); b.move('Rg2+'); b.move('Ke1'); b.move('Qe2#');
+    expect(b.isCheckmate()).toBe(true);
+  });
+});
