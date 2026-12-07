@@ -73,10 +73,43 @@ def H(t):
     return hashlib.sha1(t.encode()).hexdigest()[:12]
 
 
+KIND_WORDS = {
+    'evaluation': 'win better level equal mistake blunder inaccuracy step choice decided lose over good practical engine worse up down ahead',
+    'decision-weight': 'choice equally good about hardly decision matter both hold better step',
+    'tactic-found': 'fork pin mate skewer win trap discover threat check double guard loose',
+    'tactic-missed': 'fork pin mate skewer win trap discover threat check slip',
+    'threat-made': 'threat attack hit win fork mate',
+    'threat-answered': 'stop guard defend threat save meet answer',
+    'why-not-move': 'fail doesn work run walk lose mistake slip tempting looks but instead prefer',
+    'plan': 'plan then next heads route break push aim',
+    'king-safety': 'king castle safe attack shelter luft',
+    'trade': 'trade exchange swap',
+    'opening-name': 'variation defense defence gambit attack opening main line theory',
+    'weakness': 'weak isolated backward doubled hole target loose',
+    'piece-square': 'square outpost post route heads knight bishop',
+}
+STEM = re.compile(r"(?:\.\.\.|…)?[KQRBN]?[a-h]?[1-8]?x?[a-h][1-8](?:=[QRBN])?[+#]?|O-O-O|O-O|\d+")
+
+
+def rank(it, row):
+    q = it['idea'] + ' ' + (it.get('san') or '')
+    kw = set(KIND_WORDS.get(it['kind'], '').split())
+    def sc(t):
+        w = toks(t)[2]
+        return score(q, t) + 0.5 * min(2, len(kw & w))
+    out, tmpl = [], set()
+    for t in sorted(texts_of(row), key=lambda t: -sc(t)):
+        tp = STEM.sub('#', t)[:45]
+        if tp in tmpl:
+            continue
+        tmpl.add(tp)
+        out.append(t)
+    return out
+
+
 def top_unseen(it, row, seen, k):
-    # the k best facts for the idea, of those not judged yet (a judged top-k is done)
-    allt = sorted(texts_of(row), key=lambda t: -score(it['idea'] + ' ' + (it.get('san') or ''), t))
-    return [t for t in allt[:k] if H(t) not in seen]
+    # the k best facts for the idea (one per template), of those not judged yet (a judged top-k is done)
+    return [t for t in rank(it, row)[:k] if H(t) not in seen]
 
 
 def vload():
