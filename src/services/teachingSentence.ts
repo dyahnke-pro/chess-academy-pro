@@ -4160,3 +4160,13 @@ export function renderQueenCornered(v: { mine: boolean; queen: string; hitter: s
     `${Q} queen on ${v.queen} is running out of room — attacked by the ${hit}, ${left}.`,
   ], stemKeyOf(`${v.queen}|${v.safe.join('')}`));
 }
+
+/** THE UNCONTESTED BISHOP (`uncontestedBishop`). `mine`: the student's bishop. */
+export function renderUncontestedBishop(v: { mine: boolean; bishop: string; colour: 'light' | 'dark'; reach: number }): string {
+  const own = v.mine ? 'Your' : 'Their';
+  const other = v.mine ? 'they have' : 'you have';
+  return rotateStem([
+    `${own} bishop on ${v.bishop} is uncontested: ${other} no ${v.colour}-squared bishop to trade it off, and it sweeps ${countWord(v.reach)} squares.`,
+    `${own} bishop on ${v.bishop} has no rival — ${other} no ${v.colour}-squared bishop — and from there it reaches ${countWord(v.reach)} squares.`,
+  ], stemKeyOf(`${v.bishop}|${v.reach}`));
+}

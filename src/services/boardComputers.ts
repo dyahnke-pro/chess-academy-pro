@@ -216,7 +216,8 @@ import { breakWaits } from './breakWaits';
 import { goodForBad } from './goodForBad';
 import { simplifyAhead } from './simplifyAhead';
 import { noMateYet } from './noMateYet';
-import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad, renderSimplifyAhead, renderNoMateYet, renderQueenCornered } from './teachingSentence';
+import { uncontestedBishop } from './uncontestedBishop';
+import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad, renderSimplifyAhead, renderNoMateYet, renderQueenCornered, renderUncontestedBishop } from './teachingSentence';
 import { blockade, blockadeLine } from './blockade';
 import { tradeOfferAt, tradeOfferLine } from './tradeOffer';
 import { fileTradeAt, fileTradeLine } from './fileTrade';
@@ -3372,6 +3373,14 @@ export const BOARD_COMPUTERS = {
         const key = `king-target:${ut.king}`;
         out.push(fact({ key, claims: [key, `king-attack:${ut.king}`], text, proof: NO_PROOF.description, squares: [ut.king], stakes: null,
           seat: mine ? 'student' : 'opponent', namesStudentMove: mine, thread: LOCAL_THREAD, fen }));
+      }
+      // THE UNCONTESTED BISHOP (his "the c4 bishop became a monster, totally
+      // uncontested"). Either side.
+      for (const ub of uncontestedBishop(fen)) {
+        const mine = ub.side === student;
+        const key = `uncontested-bishop:${ub.bishop}`;
+        out.push(fact({ key, claims: [key], text: renderUncontestedBishop({ mine, bishop: ub.bishop, colour: ub.colour, reach: ub.reach }), proof: NO_PROOF.description, squares: [ub.bishop], stakes: null,
+          seat: mine ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen }));
       }
       // NO MATE YET (his "no immediate mate exists for White").
       const nm = noMateYet(fen);
