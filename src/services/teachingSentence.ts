@@ -3624,3 +3624,59 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
       return `More than one move keeps an edge here, so look for the one that wins the most: ${m.best} gains clearly more than ${m.next}.`;
   }
 }
+
+// ─── OPENING BOOK: depth and trend (openingTheory) ────────────────────────
+
+/** A share of games as players say it ("about a fifth"). */
+export function shareFraction(share: number): string {
+  const marks: Array<[number, string]> = [[0.05, 'about one in twenty'], [0.1, 'about one in ten'], [0.2, 'about a fifth'], [0.25, 'about a quarter'], [1 / 3, 'about a third'], [0.4, 'about two in five'], [0.5, 'about half'], [0.6, 'about three in five'], [2 / 3, 'about two thirds'], [0.75, 'about three quarters'], [0.9, 'nine in ten']];
+  if (share < 0.035) return 'only a handful';
+  let best = marks[0];
+  for (const m of marks) if (Math.abs(m[0] - share) < Math.abs(best[0] - share)) best = m;
+  return best[1];
+}
+
+/** HEAVY THEORY: most of the book's named lines from here run through the
+ *  move (or through the usual reply to it), said with how far the masters'
+ *  main line goes on when it is long. */
+export function renderHeavyTheory(t: { subject: { san: string; mine: boolean } | null; depthMoves: number | null; lead: string | null }): string {
+  const runs = t.depthMoves !== null ? ` Masters keep its main line going for ${t.depthMoves} more moves.` : '';
+  if (t.subject === null && t.lead !== null) return `${t.lead} walks into heavy theory: most of the book's named lines from this position go through it.${runs}`;
+  if (t.subject === null) {
+    return rotateStem([
+      `It walks into heavy theory: most of the book's named lines from here go through it.${runs}`,
+      `That is the heavy-theory road: most of the named lines from this position run through it.${runs}`,
+    ], stemKeyOf(`heavy|${t.depthMoves}`));
+  }
+  const who = t.subject.mine ? 'your' : 'their';
+  if (t.lead !== null) return `${t.lead} is usually met by ${who} ${t.subject.san}, and that walks into heavy theory: most of the book's named lines from there run through it.${runs}`;
+  return `The usual answer is ${who} ${t.subject.san}, and that walks into heavy theory: most of the book's named lines from there run through it.${runs}`;
+}
+
+/** "…Qd6 has grown popular": a move's share of master games, then and now. */
+export function renderLineTrend(t: { san: string; mine: boolean; oldShare: number; recentShare: number; dir: 'rise' | 'fall' }): string {
+  const whose = t.mine ? 'Your' : 'Their';
+  const then = shareFraction(t.oldShare);
+  const now = shareFraction(t.recentShare);
+  return t.dir === 'rise'
+    ? `${whose} ${t.san} line has grown popular with masters: ${then} of their games here chose it through 2005, ${now} since 2016.`
+    : `${whose} ${t.san} line has gone out of fashion with masters: ${then} of their games here chose it through 2005, ${now} since 2016.`;
+}
+
+/** A move masters play beside the main move — too often to be a sideline,
+ *  too rarely to be a main move ("about one game in ten"). */
+export function renderKnownAlternative(t: { share: number; top: string }): { clause: string; sentence: string } {
+  const how = shareFraction(t.share);
+  return {
+    clause: `is a known alternative — masters choose it in ${how} of their games here, and ${t.top} is the main move`,
+    sentence: `It's a known alternative: masters choose it in ${how} of their games here, and ${t.top} is the main move.`,
+  };
+}
+
+/** The masters' main line on from a move, as its moves ("…Nd7, O-O, …Ngf6"). */
+export function renderBookLine(moves: readonly string[]): string {
+  return rotateStem([
+    `The main line goes on ${moves.join(', ')}.`,
+    `Theory continues ${moves.join(', ')}.`,
+  ], stemKeyOf(`bookline|${moves.join(' ')}`));
+}

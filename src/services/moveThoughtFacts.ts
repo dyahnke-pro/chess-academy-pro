@@ -337,7 +337,7 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
   // OPENING THEORY, CALCULATED (David 2026-11-12: "I want the gap filled"):
   // the masters' games at this board. Their move's expected reply is the
   // student's next move: a surface that may not name it holds it.
-  push(readBoardAll('openingTheory', { words }), 'openingTheory');
+  push(readBoardAll('openingTheory', { words, history: i.history, student: mine ? sideOf(i.fenBefore) : (sideOf(i.fenBefore) === 'w' ? 'b' : 'w') }), 'openingTheory');
 
   // A PIECE OUT BEFORE ITS PAWN SHUTS IT IN (gap B1), and THE ORDER read off
   // the board: the mover's next move in the line, played first, would let them
