@@ -208,9 +208,9 @@ import { pieceMovedAgain } from './pieceMovedAgain';
 import { queenChased, queenChasedLine } from './queenChased';
 import { practicalRead } from './practicalRead';
 import { sideStuck } from './sideStuck';
-import { castleFirst } from './castleFirst';
+import { castleFirst, kingTuck } from './castleFirst';
 import { harmlessCheck } from './harmlessCheck';
-import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck } from './teachingSentence';
+import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderKingTuck } from './teachingSentence';
 import { blockade, blockadeLine } from './blockade';
 import { tradeOfferAt, tradeOfferLine } from './tradeOffer';
 import { fileTradeAt, fileTradeLine } from './fileTrade';
@@ -3336,6 +3336,17 @@ export const BOARD_COMPUTERS = {
         const text = renderCastleFirst({ mine, castle: cf.castle, checks: cf.checks });
         const key = `castle-first:${cf.side}`;
         out.push(fact({ key, claims: [key], text, proof: NO_PROOF.description, squares: [], stakes: null,
+          seat: mine ? 'student' : 'opponent', namesStudentMove: mine, thread: LOCAL_THREAD, fen }));
+      }
+      // THE KING TUCKED AWAY after castling long (his "…Kb8 was needed").
+      const kt = kingTuck(fen);
+      if (kt && (kt.side !== student || names)) {
+        const mine = kt.side === student;
+        const mark = (x: string): string => `…${x}`;
+        const text = renderKingTuck({ mine, step: kt.side === 'b' ? mark(kt.step) : kt.step,
+          checks: kt.side === 'w' ? kt.checks.map(mark) : kt.checks, guards: kt.guards });
+        const key = `king-tuck:${kt.side}`;
+        out.push(fact({ key, claims: [key], text, proof: NO_PROOF.description, squares: kt.guards, stakes: null,
           seat: mine ? 'student' : 'opponent', namesStudentMove: mine, thread: LOCAL_THREAD, fen }));
       }
       return out.length ? out : null;

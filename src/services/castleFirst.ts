@@ -53,3 +53,46 @@ export function castleFirst(fen: string): CastleFirst | null {
   }
   return null;
 }
+
+/** THE KING TUCKED AWAY (his "…Kb8 was needed at some point after castling
+ *  long"): the side to move has castled long (king on c1 / c8), the king step
+ *  to b1 / b8 is legal, and it takes something away from the other side: safe
+ *  checks against the king on c1 / c8, or a capture that wins material on the
+ *  rook's-pawn side (a2/b2, a7/b7) that the king then guards. */
+export interface KingTuck { side: Color; step: string; checks: string[]; guards: string[] }
+
+/** The squares (of `side`'s units) where the other side's capture wins material. */
+function winnableAt(fen: string, side: Color, squares: readonly string[]): string[] {
+  const them: Color = side === 'w' ? 'b' : 'w';
+  let c: Chess;
+  try { c = new Chess(fen); } catch { return []; }
+  return squares.filter((s) => {
+    const p = c.get(s as Parameters<Chess['get']>[0]);
+    return !!p && p.color === side && legalSeeGainFor(fen, s as Parameters<Chess['get']>[0], them) > 0;
+  });
+}
+
+export function kingTuck(fen: string): KingTuck | null {
+  let c: Chess;
+  try { c = new Chess(fen); } catch { return null; }
+  if (c.inCheck() || c.isGameOver()) return null;
+  const side = c.turn();
+  const them: Color = side === 'w' ? 'b' : 'w';
+  const from = side === 'w' ? 'c1' : 'c8';
+  const to = side === 'w' ? 'b1' : 'b8';
+  const k = c.get(from);
+  if (!k || k.type !== 'k' || k.color !== side) return null;
+  const step = c.moves({ verbose: true }).find((m) => m.from === from && m.to === to);
+  if (!step) return null;
+  const after = new Chess(fen);
+  after.move(step.san);
+  const now = safeChecks(fen, them);
+  const later = new Set(safeChecks(after.fen(), them).map((x) => x.san));
+  const checks = now.filter((x) => !later.has(x.san)).map((x) => x.san);
+  const wing = side === 'w' ? ['a2', 'b2'] : ['a7', 'b7'];
+  const loose = winnableAt(fen, side, wing);
+  const stillLoose = new Set(winnableAt(after.fen(), side, wing));
+  const guards = loose.filter((s) => !stillLoose.has(s));
+  if (checks.length === 0 && guards.length === 0) return null;
+  return { side, step: step.san, checks, guards };
+}

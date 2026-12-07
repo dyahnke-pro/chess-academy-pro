@@ -4052,3 +4052,15 @@ export function renderHarmlessCheck(v: { mine: boolean; checkSan: string; blocks
     ], stemKeyOf(`${v.checkSan}|${blocks}`))
     : `Your ${v.checkSan} gains little: they block it safely with ${blocks}${dev}.`;
 }
+
+/** THE KING TUCKED AWAY (`castleFirst.kingTuck`). `mine`: the student's king.
+ *  Moves come marked (Black's with the ellipsis). */
+export function renderKingTuck(v: { mine: boolean; step: string; checks: readonly string[]; guards: readonly string[] }): string {
+  const parts: string[] = [];
+  if (v.checks.length) parts.push(`it steps away from ${andList(v.checks)}, ${v.checks.length === 1 ? 'a check' : 'checks'} ${v.mine ? 'they' : 'you'} can give on its square now`);
+  if (v.guards.length) parts.push(`it guards ${v.mine ? 'your' : 'their'} pawn${v.guards.length === 1 ? '' : 's'} on ${andList(v.guards)}, which ${v.mine ? 'they' : 'you'} can win now`);
+  const why = parts.join(', and ');
+  return v.mine
+    ? `After castling long the king is not quite home: ${v.step} tucks it away — ${why}.`
+    : `Their king is not quite home after castling long: ${v.step} would tuck it away — ${why}.`;
+}
