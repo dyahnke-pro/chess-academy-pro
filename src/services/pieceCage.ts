@@ -1,4 +1,4 @@
-// THE CAGE — a move that takes the squares their knight needs (Danya, S-ZY3
+// THE CAGE — a move that takes the squares their knight (or bishop, his "f4 shuts in Black's e3 bishop") needs (Danya, S-ZY3
 // 32.e4: "e4 takes d5; with c4 and d7 also covered, the knight can only
 // shuttle between b6 and a8"; J4WzT: "b4 takes c5 away and leaves the knight
 // only b8"). Restriction is a plan of its own: a knight with one square left
@@ -20,7 +20,7 @@ import { rotateStem, stemKeyOf } from '../utils/rotateStem';
 const FIRST_SQUARES = new Set(['c3', 'f3', 'c6', 'f6']);
 
 export interface PieceCage {
-  /** The caged knight's square. */
+  /** The caged knight's or bishop's square (the field keeps its name). */
   knight: string;
   /** The squares the move took from it. */
   taken: string[];
@@ -77,12 +77,12 @@ export function pieceCage(fenBefore: string, san: string, mine: boolean): PieceC
   const side: Color = mover === 'w' ? 'b' : 'w';
   const theirs = mine ? 'their' : 'your';
   for (const row of after.board()) for (const cell of row) {
-    if (!cell || cell.color !== side || cell.type !== 'n') continue;
+    if (!cell || cell.color !== side || (cell.type !== 'n' && cell.type !== 'b')) continue;
     const sq = cell.square;
     // A knight at home or on its first square (c3, f3, c6, f6) is short of
     // squares in every opening — the centre is contested, that is all (the
     // replay's 2…Nc6 "takes e5 from their knight on f3" was no cage).
-    if (isOnHomeSquare('n', side, sq) || FIRST_SQUARES.has(sq)) continue;
+    if (isOnHomeSquare(cell.type, side, sq) || (cell.type === 'n' && FIRST_SQUARES.has(sq))) continue;
     // A knight already lost where it stands is trapped, a different lesson.
     if (legalSeeGainFor(after.fen(), sq, mover) > 0) continue;
     const was = safeSquares(fenBefore, sq, side);
@@ -96,12 +96,13 @@ export function pieceCage(fenBefore: string, san: string, mine: boolean): PieceC
     if (was.length < 2) continue;
     const key = stemKeyOf(after.fen());
     const left = now;
-    const takes = `takes ${andList(taken)} from ${theirs} knight on ${sq}`;
+    const name = cell.type === 'n' ? 'knight' : 'bishop';
+    const takes = `takes ${andList(taken)} from ${theirs} ${name} on ${sq}`;
     const clause = left.length === 0
-      ? rotateStem([`${takes}, and it has no safe square left`, `${takes} — the knight has nowhere safe to go now`], key)
+      ? rotateStem([`${takes}, and it has no safe square left`, `${takes} — the ${name} has nowhere safe to go now`], key)
       : rotateStem([`${takes}, which has only ${left[0]} left`, `${takes} — ${left[0]} is the one square it has left`], key);
-    // The knight's whole reach, for the board: where it stands and what it lost.
-    const reach = knightReach(sq).filter((s) => taken.includes(s) || left.includes(s));
+    // The piece's whole reach, for the board: where it stands and what it lost.
+    const reach = cell.type === 'n' ? knightReach(sq).filter((s) => taken.includes(s) || left.includes(s)) : [...taken, ...left];
     return { knight: sq, taken, left, clause, squares: [...new Set([to, sq, ...reach])] };
   }
   return null;
