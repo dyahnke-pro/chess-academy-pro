@@ -210,7 +210,8 @@ import { practicalRead } from './practicalRead';
 import { sideStuck } from './sideStuck';
 import { castleFirst, kingTuck } from './castleFirst';
 import { harmlessCheck } from './harmlessCheck';
-import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderKingTuck } from './teachingSentence';
+import { complexMoot } from './complexMoot';
+import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderKingTuck, renderComplexMoot } from './teachingSentence';
 import { blockade, blockadeLine } from './blockade';
 import { tradeOfferAt, tradeOfferLine } from './tradeOffer';
 import { fileTradeAt, fileTradeLine } from './fileTrade';
@@ -4628,6 +4629,18 @@ export const BOARD_COMPUTERS = {
       const top = replies[0];
       const whiteCp = !top || (top.cp === null && top.mate === null) ? null : seatCp({ evaluation: top.cp ?? 0, mate: top.mate }, 'w');
       const out: CoachFact[] = [];
+      // THE WEAKENED COLOUR THAT DOES NOT MATTER (his "g6 weakens the dark
+      // squares, irrelevant without an enemy dark bishop").
+      const cm = complexMoot(fenBefore, san);
+      if (cm) {
+        const mine = cm.mover === student;
+        let moveSan = san;
+        try { moveSan = new Chess(fenBefore).move(san).san; } catch { /* keep */ }
+        const text = renderComplexMoot({ mine, san: cm.mover === 'b' ? `…${moveSan}` : moveSan, colour: cm.colour, squares: cm.squares });
+        const key = `complex-moot:${cm.mover}:${cm.colour}`;
+        out.push(fact({ key, claims: [key], text, proof: NO_PROOF.description, squares: cm.squares, stakes: null,
+          seat: mine ? 'student' : 'opponent', namesStudentMove: mine, thread: LOCAL_THREAD, fen: fenAfter }));
+      }
       // THE HARMLESS CHECK: the move checks, and a knight or bishop blocks it
       // safely with nothing left loose (his "…Qe4+ is a paper tiger").
       const hc = harmlessCheck(fenAfter);

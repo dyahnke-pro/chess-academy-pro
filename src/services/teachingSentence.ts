@@ -4064,3 +4064,13 @@ export function renderKingTuck(v: { mine: boolean; step: string; checks: readonl
     ? `After castling long the king is not quite home: ${v.step} tucks it away — ${why}.`
     : `Their king is not quite home after castling long: ${v.step} would tuck it away — ${why}.`;
 }
+
+/** THE WEAKENED COLOUR THAT DOES NOT MATTER (`complexMoot`). `mine`: the
+ *  student made the pawn move. `san`: the move, marked. */
+export function renderComplexMoot(v: { mine: boolean; san: string; colour: 'light' | 'dark'; squares: readonly string[] }): string {
+  const sq = andList(v.squares);
+  return rotateStem([
+    `${v.san} loosens the ${v.colour} squares ${sq} around ${v.mine ? 'your' : 'their'} king, but ${v.mine ? 'they have' : 'you have'} no ${v.colour}-squared bishop to use them, so it costs little.`,
+    `The ${v.colour} squares ${sq} are weaker after ${v.san}, and it does not matter yet: ${v.mine ? 'they have' : 'you have'} no ${v.colour}-squared bishop.`,
+  ], stemKeyOf(`${v.san}|${sq}`));
+}
