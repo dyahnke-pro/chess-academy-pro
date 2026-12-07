@@ -20,7 +20,7 @@ import { linesOf, moverCost, type EngineRead } from '../test/replayGame';
 import { newLessonVoice, BRIEFING_LINE_PLIES } from './reviewMoveBriefing';
 import { composeThought, NOT_LED, type ThoughtFact, type ThoughtMemory } from './thoughtComposer';
 import { moveThoughtFacts, moveSquaresOf, purposeFact, studentMoveFacts, lessonBoardFacts } from './moveThoughtFacts';
-import { setComposerSelectForTests, setDanyaSelectTableForTests, type SelectTable } from './danyaSelect';
+import { setComposerSelectForTests, setReviewSelectForTests, setDanyaSelectTableForTests, type SelectTable } from './danyaSelect';
 import { writerFor } from './writerRegister';
 import { afterCapture, NO_PREV_CAPTURE, type PrevCaptureContext } from './captureRun';
 import { __setLocalDbForTests } from './masterPlayLookup';
@@ -30,6 +30,7 @@ import { setOpeningPositions } from './openingPositions';
 import { setKnownSlipIndexForTests } from './knownSlips';
 import { plyOfFen } from '../utils/plyOfFen';
 import type { IntentReads } from './moveIntent';
+import { stakeValue } from './factStakes';
 
 const DIR = process.env.COMPOSER_GOLD ?? '';
 const RUN = DIR !== '' && existsSync(`${DIR}/moves.json`);
@@ -87,7 +88,8 @@ it.runIf(RUN)('the composer on his gold games, both registers', { timeout: 6 * 3
   setKnownSlipIndexForTests((JSON.parse(readFileSync('public/data/club-gems.json', 'utf8')) as { boards: Record<string, never[]> }).boards);
 
   const reads = loadReads();
-  const moves = loadMoves().slice(0, Number(process.env.COMPOSER_GOLD_LIMIT ?? 1e9));
+  const onlyVideos = (process.env.COMPOSER_GOLD_VIDEOS ?? '').split(',').filter(Boolean);
+  const moves = loadMoves().filter((m) => onlyVideos.length === 0 || onlyVideos.includes(m.video)).slice(0, Number(process.env.COMPOSER_GOLD_LIMIT ?? 1e9));
   const doors: Door[] = (process.env.COMPOSER_GOLD_DOORS ?? 'order,danya').split(',') as Door[];
   const regs: Register[] = (process.env.COMPOSER_GOLD_REGS ?? 'live,review').split(',') as Register[];
   const rows: string[] = [];
@@ -135,20 +137,25 @@ it.runIf(RUN)('the composer on his gold games, both registers', { timeout: 6 * 3
         }
         const all = facts;
         setComposerSelectForTests(door);
-        setDanyaSelectTableForTests(tablesFor(reg, m.video));
+        setReviewSelectForTests(door);
         const surface = reg === 'live' || process.env.COMPOSER_GOLD_REVIEW_SURFACE === 'lesson' ? 'lesson' : 'review';
+        setDanyaSelectTableForTests(tablesFor(reg, m.video), surface);
         const composed = composeThought(all, surface, voice, NOT_LED, null, moveSquaresOf(fenBefore, m.san));
         const keptIds = new Set(composed.kept.map((f) => f.id));
         const keptTexts = composed.kept.map((f) => f.text);
         kept[door] = all.map((f, i) => (keptIds.has(f.id) || keptTexts.includes(f.text) ? i : -1)).filter((i) => i >= 0);
         kept[`${door}Text`] = keptTexts as unknown as number[];
+        const heldWhy = new Map(composed.held.map((h) => [h.fact.id, h.why]));
+        kept[`${door}Held`] = all.map((f) => heldWhy.get(f.id) ?? '') as unknown as number[];
       }
-      row[reg] = { facts: (facts ?? []).map((f) => ({ id: f.id, computer: f.computer, idea: f.idea, step: f.step, source: f.source, group: f.group, squares: f.squares, text: f.text, alsoText: f.alsoText ?? '', kind: f.kind, seat: f.seat })), kept };
+      row[reg] = { facts: (facts ?? []).map((f) => ({ id: f.id, computer: f.computer, idea: f.idea, step: f.step, source: f.source, group: f.group, squares: f.squares, text: f.text, alsoText: f.alsoText ?? '', kind: f.kind, seat: f.seat, weight: f.weight, stake: stakeValue(f.stakes) ?? null })), kept };
     }
     rows.push(JSON.stringify(row));
     if (n % 25 === 0) writeFileSync(`${DIR}/out/progress-${process.env.COMPOSER_GOLD_TAG ?? 'run'}.log`, `${n}/${moves.length} ${Math.round((Date.now() - started) / 1000)}s\n`);
   }
   setComposerSelectForTests(null);
-  setDanyaSelectTableForTests(null);
+  setReviewSelectForTests(null);
+  setDanyaSelectTableForTests(null, 'lesson');
+  setDanyaSelectTableForTests(null, 'review');
   writeFileSync(`${DIR}/out/facts-${process.env.COMPOSER_GOLD_TAG ?? 'run'}.jsonl`, rows.join('\n') + '\n');
 });

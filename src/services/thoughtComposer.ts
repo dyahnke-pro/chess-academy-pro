@@ -26,7 +26,7 @@
 //      interface talk).
 // Surfaces differ only in which steps they ask for and whose record they
 // read; the order and the choice are this file's.
-import { composerSelect, danyaPick, lastMoveOf, rememberMove } from './danyaSelect';
+import { composerSelect, reviewSelect, danyaPick, lastMoveOf, rememberMove, type SelectSurface } from './danyaSelect';
 import { shortenLevel } from './recordShortening';
 import { fadeText, type FadeLevels } from './fadeText';
 import { stripThink } from '../utils/thinkPause';
@@ -534,9 +534,10 @@ export function selectedByDanya(
   facts: readonly ThoughtFact[],
   memory: ThoughtMemory | null,
   moveSquares: ReadonlySet<string> | null,
+  surface: SelectSurface = 'lesson',
 ): { facts: ThoughtFact[]; held: ComposedThought['held'] } {
   const live = facts.filter((f) => f.text.trim().length > 0);
-  const { kept, held } = danyaPick(live, moveSquares, lastMoveOf(memory));
+  const { kept, held } = danyaPick(live, moveSquares, lastMoveOf(memory), surface);
   rememberMove(memory, live);
   return { facts: kept, held: held.map((fact) => ({ fact, why: 'not-his-idea' as const })) };
 }
@@ -666,8 +667,12 @@ export function composeThought(
   // selector picks the move's facts in place of the kind bar — held out on his
   // own games it says his idea far more often than the order did. The old bar
   // stays one flag away (`COMPOSER_SELECT`).
+  // Review has its own table and its own flag (`REVIEW_SELECT`), fitted on his
+  // review talk only.
   const handed = surface === 'lesson' && composerSelect() === 'danya'
-    ? selectedByDanya(given2, memory, moveSquares)
+    ? selectedByDanya(given2, memory, moveSquares, 'lesson')
+    : surface === 'review' && reviewSelect() === 'danya'
+    ? selectedByDanya(given2, memory, moveSquares, 'review')
     : handedToVoice(given2, GATE.bar, surface !== 'chat');
   // ONE REASON A MOVE was the old door's proxy for "what he would say": with
   // the selector picking, the move's facts it kept are his, and only the

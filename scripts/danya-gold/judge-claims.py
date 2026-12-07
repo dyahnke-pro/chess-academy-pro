@@ -11,7 +11,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 import common
 
 DIR, FACTS = sys.argv[1], sys.argv[2]
-CACHE = f'{DIR}/claims.json'
+CACHE = os.environ.get('CLAIMS_CACHE', f'{DIR}/claims.json')
+MODEL = os.environ.get('CLAIMS_MODEL')
 
 SYS = """You grade a chess coach app against a grandmaster's teaching.
 You get a board (FEN), the move played on it, the grandmaster's IDEAS about that
@@ -23,7 +24,13 @@ that only mentions the same piece or square but makes a different point is NOT
 the same claim. A fact that states the idea's core point, even with more or
 fewer details or different words, IS the same claim. A general idea (a habit,
 a principle) matches a fact that states that principle for this move.
-Be strict: when unsure, leave it out.
+Be strict: when unsure, leave it out. NOT the same claim, for example:
+- idea "recapture to force a trade of the bishop" vs fact "it wins a pawn" (different point);
+- idea "the standard reply" vs fact "it trades pawns" (the fact only restates the move);
+- idea "take the base of the chain first" vs fact "it trades pawns";
+- idea "Black is losing after Bxh6" vs fact "Bxh6 is the engine's choice, they stay a little better" (opposite verdict);
+- idea "the bishop drops to d3" vs fact "the queen goes to d3" (different piece).
+The fact must say what the idea says, not merely touch the same move or square.
 Reply JSON: {"ideas": [{"i": <idea number>, "facts": [<fact numbers>]}]} with an
 entry for every idea (empty list when no fact carries it)."""
 
@@ -63,7 +70,7 @@ def main():
             "\n\nFACTS:\n" + ('\n'.join(f"{k}. {t}" for k, t in enumerate(texts)) or '(none)')
         if not texts:
             return mk, {'sig': sig, 'texts': texts, 'ideas': [x['k'] for x in its], 'match': {str(x['k']): [] for x in its}}
-        out = common.chat(SYS, u, max_tokens=3000)
+        out = common.chat(SYS, u, max_tokens=32000 if MODEL else 3000, model=MODEL)
         d = out if isinstance(out, dict) else json.loads(out)
         m = {}
         for e in d.get('ideas', []):
