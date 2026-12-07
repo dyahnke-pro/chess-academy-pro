@@ -63,7 +63,8 @@ def add_recovered(bank, boards):
         # by its start plus the game's own clock, every ply (31 of 622 games, 2026-12-07).
         by_clock = g.get('hintStartT') is not None and abs(fit.get('hintStartMinusFitted') or 0) > 60
         for r in g.get('moves') or []:
-            sans.append(r.get('san'))
+            if r.get('san'):
+                sans.append(r['san'])
             if by_clock:
                 if r.get('elapsed') is None:
                     continue
