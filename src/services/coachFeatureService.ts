@@ -27,7 +27,7 @@ import { buildReviewMoveTeaching, buildReviewConversionTeaching } from './review
 import { plyFactsClause, moveOnlyRestates, computePvLine, afterCapture, NO_PREV_CAPTURE, tacticWord, type PvLine, type PvEngine, type PrevCaptureContext, type MoveScorer } from './pvPlayback';
 import { countWord, lineShape, lineWinnerFor, withArticle } from '../utils/andList';
 import { BRIEFING_LINE_PLIES, buildReviewMoveBriefing } from './reviewMoveBriefing';
-import { moveThoughtFacts } from './moveThoughtFacts';
+import { moveThoughtFacts, moveSquaresOf } from './moveThoughtFacts';
 import { criticalityFromCandidates } from './criticalityScan';
 import { composeThought, speaksBehindLead, NOT_LED, type ThoughtStep, type ThoughtRecord } from './thoughtComposer';
 import { FUNDAMENTAL_IDEA, claimsFile, type IdeaKind } from './ideaKind';
@@ -2823,7 +2823,7 @@ function* reviewSegmentSteps(
         // with its cause off the board (`planThread.tellPictureFacts`). The
         // kept ones are stated in the story by `commitFacts` below.
         const toldFacts = studentColorWB ? tellPictureFacts(thoughtFacts, story.current(), studentColorWB) : thoughtFacts;
-        const thought = composeThought(toldFacts, 'review', memoryHere, led, thoughtRecord);
+        const thought = composeThought(toldFacts, 'review', memoryHere, led, thoughtRecord, moveSquaresOf(fenPair.fenBefore, m.san));
         if (thought.spoken && !hintsSaid.has(id)) {
           const named = new Set(thought.kept.flatMap((f) => [...f.squares]));
           // The job's attack said here is the teaching statement of the

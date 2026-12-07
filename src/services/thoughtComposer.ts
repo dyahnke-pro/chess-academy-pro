@@ -563,8 +563,26 @@ const PINNED: Record<ThoughtStep, number> = {
   danger: 0, yours: 0, theirs: 0, choices: 0, notYet: 0, line: 0, board: 0, verdict: 0,
 };
 
-function orderWith(record: ThoughtRecord | null): (a: ThoughtFact, b: ThoughtFact, ia: number, ib: number) => number {
+/** 🔴 WHAT THE MOVE CHANGED LEADS (WO-DANYA-SHAPE, David 2026-12-06: "is there
+ *  a calculable fact that makes his ideas stronger? … deterministic"). A fact
+ *  about a square the move came from or landed on is NEWS; a standing read of
+ *  the board ("their pawn on a7 is isolated", the ledger, the generic plan) was
+ *  true a move ago too. MEASURED on the hand-labelled gold set (5 of his games,
+ *  123 notes, `data/danya-gold/`): a fact touching the move's squares is his
+ *  idea 26% of the time against 12% for the rest, and ranking by how many of
+ *  the move's squares a fact touches, then by its stakes, opens on his idea in
+ *  29 of 87 notes against 24 for the stakes alone and 15 for the composer
+ *  before it. */
+function touchesMove(f: ThoughtFact, moveSquares: ReadonlySet<string> | null): number {
+  if (!moveSquares) return 0;
+  let n = 0;
+  for (const sq of new Set(f.squares)) if (moveSquares.has(sq)) n += 1;
+  return n;
+}
+
+function orderWith(record: ThoughtRecord | null, moveSquares: ReadonlySet<string> | null): (a: ThoughtFact, b: ThoughtFact, ia: number, ib: number) => number {
   return (a, b, ia, ib) => (PINNED[a.step] - PINNED[b.step])
+    || (touchesMove(b, moveSquares) - touchesMove(a, moveSquares))
     // THE STAKES LEAD (David's ruling): the biggest thing on the board is the
     // first thing said, whichever step it belongs to. An unstaked fact ranks
     // below every staked one (G4.5.15 step 5) and then falls back on his step
@@ -610,6 +628,10 @@ export function composeThought(
   /** The student's record where the surface knows whose game it is (Review);
    *  null on a lesson (the same for everyone) and an asked question. */
   record: ThoughtRecord | null,
+  /** REQUIRED: the squares the move this thought is about came from and
+   *  landed on — what it changed leads (`touchesMove`). Null where the thought
+   *  is about a board, not a move (a How-to-think step). */
+  moveSquares: ReadonlySet<string> | null,
 ): ComposedThought {
   // NO THINK PAUSE ON A COMPOSED THOUGHT: Learn's pause ("question ‖ answer",
   // the answer waiting for the student's move) belongs to Learn's live turn.
@@ -652,7 +674,7 @@ export function composeThought(
   const saidWithMore = (f: ThoughtFact): boolean => saidWithMoreBy.has(f.id);
   for (const f of facts) if (f.text.trim() && saidWithMore(f)) held.push({ fact: f, why: 'same-idea' });
   const indexed = facts.map((f, i) => ({ f, i })).filter(({ f }) => f.text.trim().length > 0 && !saidWithMore(f));
-  const order = orderWith(record);
+  const order = orderWith(record, moveSquares);
   const sorted = indexed.sort((x, y) => order(x.f, y.f, x.i, y.i)).map(({ f }) => f);
 
   // ONLY THE IDEAS HE WOULD SAY (see the bar above, David 2026-12-04). A fact

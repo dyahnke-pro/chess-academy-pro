@@ -1286,7 +1286,7 @@ export function lessonThought(shown: Omit<MoveThoughtInput, 'phrases' | 'tense' 
   const facts = moveThoughtFacts({ ...input, phrases: voice.phrases });
   const alt = refuted ? refutedFact(refuted, input.fenBefore, input.moverIsStudent !== false ? 'student' : 'opponent') : null;
   const purpose = purposeFact(input, voice);
-  return composeThought([...facts, ...(alt ? [alt] : []), ...(purpose ? [purpose] : []), ...studentMoveFacts(input), ...lessonBoardFacts(input)], 'lesson', voice, NOT_LED, null).spoken;
+  return composeThought([...facts, ...(alt ? [alt] : []), ...(purpose ? [purpose] : []), ...studentMoveFacts(input), ...lessonBoardFacts(input)], 'lesson', voice, NOT_LED, null, moveSquaresOf(input.fenBefore, input.san)).spoken;
 }
 
 /** The story's lines that are about the move itself (its price, what their
@@ -1313,7 +1313,7 @@ export function questionThought(asked: Omit<MoveThoughtInput, 'phrases' | 'tense
   const all = [...facts, ...(alt ? [alt] : []), ...(next ? [next] : []), ...(purpose ? [purpose] : []), ...studentMoveFacts(input), ...lessonBoardFacts(input)];
   // A story line about the board, not the move ("both kings are on the
   // kingside"), answers no question about a move: the lesson's thread only.
-  return composeThought(all.filter((f) => groups.has(f.group) && !(f.source === 'openingStory' && !MOVE_STEPS_OF_STORY.has(f.step))), 'chat', voice, NOT_LED, null);
+  return composeThought(all.filter((f) => groups.has(f.group) && !(f.source === 'openingStory' && !MOVE_STEPS_OF_STORY.has(f.step))), 'chat', voice, NOT_LED, null, moveSquaresOf(input.fenBefore, input.san));
 }
 
 /** A "Learn how to think" step board: the board the question was asked on
@@ -1428,7 +1428,7 @@ export function stepThought(step: ThinkingStep, board: StepBoard, asked: Omit<Mo
       all.push({ ...fact, namesStudentMove: false, source: 'boardRead', idea: r.idea, weight: 50 });
     }
   }
-  return composeThought(all.filter((f) => thinkStepOf(f.computer) === step), 'lesson', voice, NOT_LED, null);
+  return composeThought(all.filter((f) => thinkStepOf(f.computer) === step), 'lesson', voice, NOT_LED, null, null);
 }
 
 /** WHAT LEARN'S STUDENT-MOVE LANES MAY SAY IN A LESSON, AND AS WHICH IDEA
@@ -1698,4 +1698,10 @@ function routineMove(f: CoachFact, idea: IdeaKind, source: ThoughtSource): boole
   try { board = new Chess(f.fen); } catch { return false; }
   const theirs = board.turn();
   return !f.squares.some((sq) => board.get(sq as Square)?.color === theirs);
+}
+
+/** The squares a move came from and landed on (null when it does not play) —
+ *  what the composer ranks first (`thoughtComposer.touchesMove`). */
+export function moveSquaresOf(fenBefore: string, san: string): ReadonlySet<string> | null {
+  try { const m = new Chess(fenBefore).move(san); return m ? new Set([m.from, m.to]) : null; } catch { return null; }
 }
