@@ -98,7 +98,9 @@
    [
     "Rec1",
     "c7",
-    "Rxb7"
+    "Rxb7",
+    "Re3",
+    "Rb3"
    ]
   ]
  },
@@ -155,7 +157,7 @@
   "exclude": "the board does not settle which capture he means: the engine finds \u2026fxg4 gxf4 \u2026Nxd1 costs a third of a pawn and wins the queen back, and \u2026Qxg4 hxg4 simply gives the queen away (no player weighs it)"
  },
  "26ZXZEiudhA:71": {
-  "exclude": "the board on screen has their rook on e4 hitting the queen on f4; \u2026Bf7 is no defence to that, so the idea's board is not the one he describes"
+  "exclude": "no board settles it: on the bank's board after \u2026Qf4 Re4 the rook hits the queen, so \u2026Bf7 is no defence there, and a move earlier \u2026Bf7 drops the queen on h6 to Nxh6+; the line he expected is not on either board"
  },
  "26ZXZEiudhA:72": {
   "subject": [
@@ -396,7 +398,7 @@
   "board": "before"
  },
  "475QvJRimkI:89": {
-  "exclude": "the board on screen has the queen on g3, not e1: the e-file exposure he describes is of an earlier board"
+  "exclude": "the played move's own job (Qg3 takes the queen off the e-file the rook on e8 eyes, on the bank board after \u2026Rde8): the move-purpose kind, not a refuted try"
  },
  "6si_sctYAS0:6": {
   "exclude": "a habit of most players (c3 by reflex, into heavy theory): c3 is the engine's best move here, and nothing on the board refutes it"
@@ -515,7 +517,7 @@
   "exclude": "a pawn-chain plan two moves deep (a4 \u2026b4 \u2026b3), not a refuted move on the board on screen"
  },
  "6si_sctYAS0:130": {
-  "exclude": "the board on screen is not the Qe2 \u2026Nxd4 line he describes (no bishop on e7 to hit)"
+  "exclude": "a line many moves deep from the board on screen (the bank's board at that moment is the rewound opening position after \u2026cxd4): no bishop on e7 exists to hit"
  },
  "6si_sctYAS0:134": {
   "exclude": "a queenside plan (keep a8 protected so \u2026a6 supports \u2026b5), not a refuted move"

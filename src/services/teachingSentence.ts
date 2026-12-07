@@ -3123,6 +3123,9 @@ export function renderWhyNot(d: WhyNotData): string {
     case 'block-guard':
       first = `${d.name} also hits ${opp} ${r.piece} on ${r.square}, but ${r.reply} blocks the check and guards it`;
       break;
+    case 'double':
+      first = `${d.name} runs into ${r.reply}, which hits ${andList(r.targets.map((t) => `${own} ${t.piece} on ${t.square}`))} at once`;
+      break;
     case 'check-king':
       first = `${d.name} runs into ${r.reply}, and ${own} king has to walk to ${r.king}`;
       break;
@@ -3138,6 +3141,8 @@ export function renderWhyNot(d: WhyNotData): string {
   }
   if (d.played || !d.bestName) return `${first}.`;
   if (d.engineBest) return `${first}. The engine still rates it best, a little ahead of ${d.bestName}.`;
-  const close = d.costCp !== null && d.costCp < 30;
-  return `${first}. ${close ? `The engine rates it close to ${d.bestName}.` : `The engine prefers ${d.bestName}.`}`;
+  // Close to the best, the engine has no preference worth saying (the moves
+  // of one worth are evalWords' "any of these" claim).
+  if (d.costCp !== null && d.costCp < 30) return `${first}.`;
+  return `${first}. The engine prefers ${d.bestName}.`;
 }

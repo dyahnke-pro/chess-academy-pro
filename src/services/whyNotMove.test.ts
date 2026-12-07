@@ -26,9 +26,9 @@ describe('the reply that kicks the piece the try moved', () => {
     expect(b.attackers('c5' as Square, 'w')).toContain('e4');
     expect(texts(FEN, 'b')).toContain('After …Bc5, Nde4 hits your bishop on c5, and they gain a tempo. The engine prefers …Bxc3.');
   });
-  it('the queen that takes on d4 is kicked by …Nc6 (the engine rates it close)', () => {
+  it('the queen that takes on d4 is kicked by …Nc6 (the engine rates it close, so no verdict)', () => {
     const t = texts('rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5', 'w');
-    expect(t).toContain('Qxd4 runs into …Nc6, which hits your queen on d4, so they gain a tempo. The engine rates it close to Bd3.');
+    expect(t).toContain('Qxd4 runs into …Nc6, which hits your queen on d4, so they gain a tempo.');
   });
 });
 
@@ -53,7 +53,8 @@ describe('the king\'s file opened, said even when the engine likes the move', ()
     const w = find(of(FEN, 'Nxb5'), 'cxb5', 'opens-king-file');
     expect(w?.engineBest).toBe(true);
     expect(w?.reason).toMatchObject({ file: 'c', king: 'c1' });
-    expect(texts(FEN, 'w', 'Nxb5')).toContain('cxb5 opens the c-file in front of your king on c1. The engine still rates it best, a little ahead of Nxb5.');
+    // Beside the move played the engine's verdict is evalWords' grade of it.
+    expect(texts(FEN, 'w', 'Nxb5')).toContain('cxb5 opens the c-file in front of your king on c1.');
   });
 });
 
@@ -117,5 +118,38 @@ describe('every line is true on its board', () => {
   }, 60_000);
   it('no reads, no lines', () => {
     expect(whyNotMove({ fen: 'r1bq1rk1/pppp1ppp/8/8/1bBn4/P1N5/1P1N1PPP/R2Q1RK1 b - - 0 11', student: 'b', rating: 1500, reads: null, played: null })).toEqual([]);
+  });
+});
+
+describe('the try the eye passes over, and the replies the engine also plays', () => {
+  const FEN = 'r2qkb1r/pp1n1ppp/2p2n2/4p2b/2BPP3/2P2N2/PP4PP/RNBQ1RK1 w kq - 1 9';
+  it('Qb3 is weighed because it goes after b7 and f7; the f7 battery is no threat, the bishop on h5 guards it', () => {
+    const all = of(FEN, 'Qe1');
+    const g = find(all, 'Qb3', 'guarded');
+    expect(g?.reason).toMatchObject({ targetSq: 'f7', guardSq: 'h5' });
+    expect(g?.claims[0]).toBe('no-threat:d1b3:f7');
+  });
+  it('…b5, a reply the engine also plays, kicks the bishop on c4 (its own MultiPV read)', () => {
+    const k = find(of(FEN, 'Qe1'), 'Qb3', 'kick');
+    expect(k?.reason).toMatchObject({ square: 'c4' });
+    const b = new Chess(FEN); b.move('Qb3'); b.move('b5');
+    expect(b.attackers('c4' as Square, 'b')).toContain('b5');
+  });
+  const QH4 = 'r2qk2r/pp1n1ppp/2pb1n2/4p3/2BPP3/2P2R2/PP4PP/RNB1Q1K1 w kq - 1 11';
+  it('Qh4, weighed for the knight it hits, runs into …Qb6 and loses a pawn', () => {
+    const w = find(of(QH4, 'Bg5'), 'Qh4', 'loses');
+    expect(w?.reason.kind === 'loses' ? w.reason.because : '').toMatch(/Qb6/);
+  });
+  it('a queen move weighed only for a guarded piece it eyes says nothing', () => {
+    expect(of(QH4, 'Bg5').some((w) => w.san === 'Qf1')).toBe(false);
+  });
+  it('the double attack: a reply that hits two units and is answered', () => {
+    const b = new Chess(QH4); b.move('Qh4'); b.move('Qb6');
+    expect(b.attackers('b2' as Square, 'b')).toContain('b6');
+    expect(b.attackers('d4' as Square, 'b')).toContain('b6');
+  });
+  it('a try\'s rule-out shares the try claim lineTactics carries', () => {
+    const w = find(of('r1bq1rk1/pppp1ppp/8/8/1bBn4/P1N5/1P1N1PPP/R2Q1RK1 b - - 0 11'), 'Bc5', 'kick');
+    expect(w?.claims).toContain('try:b4c5');
   });
 });

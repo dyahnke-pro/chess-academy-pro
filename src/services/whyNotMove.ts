@@ -60,6 +60,9 @@ export type WhyNotReason =
   /** The piece the try moved stands loose on its new square, and a quiet
    *  move of theirs hits it there. */
   | { kind: 'exposed'; piece: string; square: string; hitter: string }
+  /** The reply hits two units of the mover's at once, and the mover has to
+   *  spend its next move answering it. */
+  | { kind: 'double'; reply: string; targets: Array<{ piece: string; square: string }> }
   /** The line wins material or mates: the one cost walker's refutation
    *  (`weighedMoves.refutationOf`), said in its own words after the try. */
   | { kind: 'loses'; because: string };
@@ -427,6 +430,27 @@ function lossReason(fen: string, uci: string, student: Color, reads: readonly We
   return { kind: 'loses', because: r.because };
 }
 
+/** THE DOUBLE ATTACK: the reply (not a capture, not a check) newly hits two
+ *  units of the mover's, and the mover's next move in the line answers one of
+ *  them (moves it, or cuts the line, or adds a guard). */
+function doubleReason(fen: string, m: Move, line: readonly string[]): WhyNotReason | null {
+  const reply = line[1]; const answer = line[2];
+  const pre = boardAfter(fen, line.slice(0, 1));
+  const post = boardAfter(fen, line.slice(0, 2));
+  const next = boardAfter(fen, line.slice(0, 3));
+  if (!reply || !answer || !pre || !post || !next || post.inCheck()) return null;
+  if (pre.get(reply.slice(2, 4) as Square)) return null;
+  const to = reply.slice(2, 4) as Square;
+  const by = post.get(to);
+  if (!by || by.type === 'p' || by.type === 'k') return null;
+  const before = new Set(attacks(pre, reply.slice(0, 2) as Square));
+  const hit = attacks(post, to).filter((t) => { const p = post.get(t); return !!p && p.color === m.color && p.type !== 'k' && !before.has(t); });
+  if (hit.length < 2) return null;
+  const answered = hit.some((t) => answer.slice(0, 2) === t || !attacks(next, to).includes(t) || next.attackers(t, m.color).length > post.attackers(t, m.color).length);
+  if (!answered) return null;
+  return { kind: 'double', reply: sansOf(fen, line.slice(0, 2))[1] ?? '', targets: hit.map((t) => ({ piece: name(post.get(t)!.type), square: t })) };
+}
+
 /** THE CHECK THAT MOVES THE KING: the reply gives check to a king that could
  *  still castle and the mover's next move in the line is a king step — the
  *  king walks, castling gone. */
@@ -470,6 +494,38 @@ function exposedReason(fen: string, m: Move): WhyNotReason | null {
   return best ? { kind: 'exposed', piece: name(m.piece), square: m.to, hitter: best.san } : null;
 }
 
+/** The quiet piece move whose piece, on its new square, newly hits (directly
+ *  or through a battery) a piece of theirs, a unit nothing guards, or the
+ *  pawn beside their king. */
+function hitsTarget(fen: string, m: Move): boolean {
+  if (m.captured || m.piece === 'p' || m.piece === 'k' || m.san.includes('+')) return false;
+  const before = boardOf(fen);
+  const after = boardOf(fen);
+  if (!before || !after || !play(after, uciOf(m))) return false;
+  const them = other(m.color);
+  const kingAt = after.board().flat().find((p) => p && p.type === 'k' && p.color === them)?.square ?? null;
+  const was = new Set<string>([...attacks(before, m.from), ...hitsThroughBattery(before, m.from)]);
+  return [...attacks(after, m.to), ...hitsThroughBattery(after, m.to)].some((t) => {
+    const p = after.get(t);
+    if (!p || p.color !== them || p.type === 'k' || was.has(t)) return false;
+    const besideKing = !!kingAt && p.type === 'p' && Math.abs(t.charCodeAt(0) - kingAt.charCodeAt(0)) <= 1 && Math.abs(Number(t[1]) - Number(kingAt[1])) <= 1;
+    return besideKing || after.attackers(t, them).length === 0 || value(p.type) >= 3;
+  });
+}
+
+/** THE TRY'S OTHER REFUTATIONS: the engine's other good replies to the try
+ *  (reads of the same try whose reply scores within `ALT_REPLY_CP` of the
+ *  try's main read for the side answering it), each a line of its own. */
+export const ALT_REPLY_CP = 50;
+function replyLines(reads: readonly WeighRead[], uci: string, mover: Color): Array<readonly string[]> {
+  const mine = reads.filter((r) => r.moves[0] === uci && r.moves.length >= 2);
+  if (mine.length === 0) return [];
+  const answer = other(mover);
+  const top = Math.max(...mine.map((r) => seatCp(r, answer)));
+  const seen = new Set<string>();
+  return mine.filter((r) => top - seatCp(r, answer) <= ALT_REPLY_CP && !seen.has(`${r.moves[1]} ${r.moves[2] ?? ""}`) && (seen.add(`${r.moves[1]} ${r.moves[2] ?? ""}`), true)).map((r) => r.moves);
+}
+
 // ── the candidates ──────────────────────────────────────────────────────────
 
 /** WHY NOT — every candidate a player weighs on `fen` (the engine's next
@@ -501,6 +557,11 @@ export function whyNotMove(args: { fen: string; student: Color; rating: number; 
   // …and the moves weighed for what they do: a quiet move that threatens or
   // defends (`weighedMoves.candidateMoves`, the one candidate list).
   for (const c of candidateMoves(args.fen, args.rating, { played: args.played, scored: null })) picks.add(c.uci);
+  // …and the quiet piece move that goes after a piece, a loose unit or the
+  // pawn beside their king (the battery on f7, the queen on b7): the eye rates it low as a
+  // KIND of move, but a player weighs every move that hits such a target.
+  const byTarget = new Set<string>();
+  for (const [u, m] of legal) if (!picks.has(u) && hitsTarget(args.fen, m)) { picks.add(u); byTarget.add(u); }
   // Every capture and every check is weighed: a strong player looks at each
   // (`tryCandidates.reasonTries` weighs them the same way).
   for (const [u, m] of legal) if (m.captured || m.san.includes('+')) picks.add(u);
@@ -522,9 +583,20 @@ export function whyNotMove(args: { fen: string; student: Color; rating: number; 
     const reasons: WhyNotReason[] = isBest
       ? [opensKingFileReason(args.fen, m), shutsInReason(args.fen, m), outpostReason(args.fen, m, line, against?.moves ?? null)].filter((x): x is WhyNotReason => !!x)
       : [lossReason(args.fen, uci, args.student, uniq) ?? checkHitReason(args.fen, m, line) ?? kingStepsReason(args.fen, m, line) ?? blockGuardReason(args.fen, m, line) ?? metReason(args.fen, m, line)
-        ?? checkKingReason(args.fen, m, line) ?? kickReason(args.fen, m, line) ?? shutsInReason(args.fen, m) ?? opensKingFileReason(args.fen, m)
+        ?? checkKingReason(args.fen, m, line) ?? kickReason(args.fen, m, line) ?? replyLines(args.reads ?? [], uci, mover).slice(1).map((l) => kickReason(args.fen, m, l)).find((x) => !!x)
+        ?? replyLines(args.reads ?? [], uci, mover).map((l) => doubleReason(args.fen, m, l)).find((x) => !!x) ?? shutsInReason(args.fen, m) ?? opensKingFileReason(args.fen, m)
         ?? outpostReason(args.fen, m, line, best.moves) ?? guardedReason(args.fen, m) ?? exposedReason(args.fen, m)].filter((x): x is WhyNotReason => !!x);
+    // The threat a try only seems to make is its own claim beside the reason
+    // it falls short ("Qb3 hits nothing on f7 — and …b5 kicks the bishop").
+    if (!isBest && reasons.length > 0 && reasons[0].kind !== 'guarded') { const g = guardedReason(args.fen, m); if (g) reasons.push(g); }
     const cost = isBest ? 0 : Math.max(0, Math.round(seatCp(best, mover) - seatCp(read, mover)));
+    // A move weighed only for what it hits says "no threat" only of the pawn
+    // beside their king (the f7 battery): a guarded piece it merely eyes is
+    // no reason anyone weighed it.
+    if (byTarget.has(uci)) {
+      const kingPawn = (r: WhyNotReason): boolean => r.kind === 'guarded' && r.target === 'pawn';
+      for (let j = reasons.length - 1; j >= 0; j -= 1) if (reasons[j].kind === 'guarded' && !kingPawn(reasons[j])) reasons.splice(j, 1);
+    }
     for (const reason of reasons) out.push(build(args.fen, m, reason, { best: isBest ? (against ? legal.get(against.moves[0])?.san ?? null : null) : bestSan, cost, engineBest: isBest, played: false, line }));
   }
   if (playedMove) {
@@ -546,10 +618,15 @@ function build(fen: string, m: Move, reason: WhyNotReason, o: { best: string | n
     case 'opens-king-file': sq.add(reason.king); break;
     case 'loses': break;
     case 'check-king': sq.add(reason.king); break;
+    case 'double': for (const t of reason.targets) sq.add(t.square); break;
     case 'exposed': sq.add(reason.square); break;
   }
-  const key = temptingKey(`${m.from}${m.to}${m.promotion ?? ''}`);
-  return { san: m.san, uci: `${m.from}${m.to}${m.promotion ?? ''}`, mover: m.color, played: o.played, reason, best: o.best, costCp: o.cost, engineBest: o.engineBest, squares: [...sq], key, claims: [key, `why-not:${reason.kind}:${[...sq].join(',')}`] };
+  // A threat that is no threat is an observation, not the try's rule-out:
+  // its own claim, so the rule-out (`tempting:`/`try:`, shared with
+  // temptingRefuted and lineTactics) is still said once.
+  const key = reason.kind === 'guarded' ? `no-threat:${m.from}${m.to}:${reason.targetSq}` : temptingKey(`${m.from}${m.to}${m.promotion ?? ''}`);
+  const claims = reason.kind === 'guarded' ? [key] : [key, `try:${m.from}${m.to}${m.promotion ?? ''}`, `why-not:${reason.kind}:${[...sq].join(',')}`];
+  return { san: m.san, uci: `${m.from}${m.to}${m.promotion ?? ''}`, mover: m.color, played: o.played, reason, best: o.best, costCp: o.cost, engineBest: o.engineBest, squares: [...sq], key, claims };
 }
 
 /** The try as a player names it ("…Bc5"). */
