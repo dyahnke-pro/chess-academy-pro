@@ -189,6 +189,16 @@ function chainLever(c: Chess, fen: string, side: Color): PlanIdea | null {
   return { kind: 'chain-lever', side, levers, order };
 }
 
+/** THE CHAIN LEVERS `planIdeas` says for `side` on `fen` (the one owner of
+ *  the claim "push X to hit their chain link on Y"): what another computer
+ *  saying the same break on the same board defers to. */
+export function chainLeversOf(fen: string, side: Color): ReadonlyArray<{ move: string; hits: string }> {
+  const c = load(fen);
+  if (!c) return [];
+  const p = chainLever(c, fen, side);
+  return p && p.kind === 'chain-lever' ? p.levers.map((l) => ({ move: l.move, hits: l.hits })) : [];
+}
+
 // ── pawn-guard ─────────────────────────────────────────────────────────────
 function pawnGuard(c: Chess, fen: string, side: Color, lines: readonly EngineLine[]): PlanIdea | null {
   const them = other(side);
@@ -521,6 +531,13 @@ function developNext(fen: string, side: Color, lines: readonly EngineLine[]): Pl
     if (out.length) return { kind: 'develop-next', side, moves: out };
   }
   return null;
+}
+
+/** THE DEVELOPING MOVES `planIdeas` says for `side` on `fen` (develop-next,
+ *  the one owner of "their next move is to bring out X"). */
+export function developNextOf(fen: string, side: Color, lines: readonly EngineLine[]): readonly string[] {
+  const p = developNext(fen, side, lines);
+  return p && p.kind === 'develop-next' ? p.moves : [];
 }
 
 // ── swing ──────────────────────────────────────────────────────────────────

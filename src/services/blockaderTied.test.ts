@@ -33,7 +33,7 @@ describe('the board\'s plan and the structure plan claim one plan', () => {
     // Stockfish, depth 12, Black to move (recorded for the spoken-read bench).
     const lines = [{ rank: 1, moves: ['e2c3', 'g4f5', 'b6b5', 'b4b5', 'c3b5', 'h2g3', 'g8f7', 'g3f4', 'b5d6'], evaluation: 50, mate: null }];
     const plan = readBoard('planOfTheBoard', { fen: MIRACLE, lines, student: 'b', namesMoves: true });
-    const structure = readBoardAll('boardPlans', { fen: MIRACLE, student: 'b', withTrump: true });
+    const structure = readBoardAll('boardPlans', { fen: MIRACLE, student: 'b', withTrump: true, planOwnsBreaks: false });
     expect(plan?.text).toMatch(/weak pawn on b5/);
     const said = structure.find((f) => /weak pawn on b5/.test(f.text));
     expect(said).toBeTruthy();

@@ -169,7 +169,7 @@ import { threatStoppedBy, playItAnyway } from './opponentMovePurpose';
 import { trickSidestepped } from './forkTrick';
 import { habitsOf, opponentHabits } from './thinkAloud';
 import { knownAttack } from './attackLibrary';
-import { planIdeas, planIdeaSquares } from './planIdeas';
+import { planIdeas, planIdeaSquares, chainLeversOf } from './planIdeas';
 import { lineTactics, standingHitPins, takeBackDrops } from './lineTactics';
 import { purposeIdeas, purposeSquares, type PurposeIdea } from './purposeIdeas';
 import { readTiming, timingClause } from './moveTiming';
@@ -742,7 +742,10 @@ export interface BoardContexts {
   liveMethod: { fen: string; signals: LiveMethodSignals; ply: number; said: ReadonlySet<string> | undefined };
   /** The plans the board earns (development, breaks, files, outposts) —
    *  `withTrump`: the structural trump too, where no plan line said it. */
-  boardPlans: { fen: string; student: Color; withTrump: boolean };
+  /** `planOwnsBreaks`: the surface also reads `planIdeas` on this board, and
+   *  a break it says as a chain lever (the same push on the same link) is
+   *  its claim, not this one's. REQUIRED so a new caller decides. */
+  boardPlans: { fen: string; student: Color; withTrump: boolean; planOwnsBreaks: boolean };
   /** The positional read of the board for both sides. */
   /** The lead computed concept of the board (a tactic, a technique), off the
    *  engine's line when the surface may walk it (`analysis`). */
@@ -3545,9 +3548,17 @@ export const BOARD_COMPUTERS = {
     surfaces: LIVE_READ,
   },
   boardPlans: {
-    read: ({ fen, student, withTrump }, fact) => safe(() => {
-      const pf = boardPlanFacts(fen, student === 'w' ? 'white' : 'black');
-      if (!pf) return null;
+    read: ({ fen, student, withTrump, planOwnsBreaks }, fact) => safe(() => {
+      const pf0 = boardPlanFacts(fen, student === 'w' ? 'white' : 'black');
+      if (!pf0) return null;
+      // ONE OWNER PER CLAIM: the break that is a chain lever ("b3 hits their
+      // pawn on c4") is `planIdeas`'s to say, with the chain it takes apart
+      // and the order; the same break said here too was the claim twice.
+      const owned = planOwnsBreaks ? chainLeversOf(fen, student) : [];
+      const pf = owned.length === 0 ? pf0 : {
+        ...pf0,
+        levers: pf0.levers.filter((l) => !(l.kind === 'break' && owned.some((o) => o.move === l.squares[0] && o.hits === l.squares[1]))),
+      };
       const out: CoachFact[] = [];
       // 🔴 A PLAN THAT NAMES ITS BREAK NAMES A STUDENT MOVE, AND MUST SAY SO
       // (David 2026-12-03: "Remember not to name any moves in learn"). This
