@@ -1,5 +1,5 @@
 """Offline tagger: every moment of every Danya video -> list of ideas
-{kind, about, squares, pieces, moves, text<=15 words in our words}.
+{kind, about, squares, pieces, moves, text in our words, ~12 words on average}.
 
 usage: DEEPSEEK_KEY=... python3 -I scripts/danya-table/tag.py --bank /tmp/bank --out /tmp/danya-table/tags \
         [--videos id1,id2] [--workers 6] [--progress /tmp/danya-table/progress.log]
@@ -66,7 +66,7 @@ kind (pick one):
 about: "board" (about the position on screen or the move just played), "try" (about a hypothetical move/line that is not played, or a future possibility), "general" (a rule, habit, story not tied to this board).
 
 For each idea give:
- text: our own paraphrase, at most 15 words, NEVER copying 6 or more of his words in a row. Name moves in SAN and squares.
+ text: our own paraphrase, about 12 words on AVERAGE (no hard limit: a short idea in a few words, a complex one as long as it needs to be complete), NEVER copying 6 or more of his words in a row. Name moves in SAN and squares.
  moves: SAN moves the idea names (e.g. ["Nf6","d4"]); empty if none.
  squares: squares the idea names.
  pieces: pieces the idea names with their CURRENT square, as {"piece":"N","color":"w","square":"f3"}; use only pieces that really stand there (see the piece lists).
@@ -101,7 +101,7 @@ For each TARGET moment you get the board, his words, and the extracted ideas. Re
  - FIX an idea whose side (White/Black), move, square, or piece is wrong, or which overstates/adds a purpose he never gives: rewrite it to say exactly what he means. Use the board to read garbled notation.
  - DROP an idea he does not express, or that is pure filler.
  - ADD any teaching idea he expresses at that moment that the list misses (a move's point, a rejected move, a tactic, an evaluation, a general lesson, a practical remark, a story about another game or player, history of a line).
-Keep ideas split: one claim each. Each idea: kind, about, text (our words, max 15 words, never 6+ of his words in a row), moves, squares, pieces (current squares only), same schema and kinds as given.
+Keep ideas split: one claim each. Each idea: kind, about, text (our words, ~12 words on average, no hard limit, never 6+ of his words in a row), moves, squares, pieces (current squares only), same schema and kinds as given.
 Return strict JSON {"moments":[{"i":<index>,"ideas":[...]}]} with every target index."""
 
 
@@ -109,7 +109,7 @@ SWEEP = """You do a last sweep over a chess teacher's spoken commentary, moment 
 For each TARGET moment you get the board, his words, and the ideas already extracted. Return ONLY ideas he really expresses at that moment that are NOT already in the list (not even reworded).
 Look hardest for the short ones that get skipped inside long talk: a general lesson or rule, a thinking habit, practical advice (clock, level, books, how to play this opponent), how much a choice matters, an evaluation, a trade judgement, a one-line rejected move or its refutation, a concrete short claim ("...f5 does not stop the threat").
 Faithfulness first: never invent, never add a reason he does not give, keep sides right ("we/our" = the streamer), write moves as he says them. If nothing is missing, return an empty list for that moment.
-Each idea: kind, about, text (our words, max 15 words, never 6+ of his words in a row), moves, squares, pieces (current squares only), same schema and kinds as given.
+Each idea: kind, about, text (our words, ~12 words on average, no hard limit, never 6+ of his words in a row), moves, squares, pieces (current squares only), same schema and kinds as given.
 Return strict JSON {"moments":[{"i":<index>,"ideas":[...]}]} with every target index."""
 
 
@@ -190,8 +190,8 @@ def clean(ideas, m, prev):
         if common.shares_run(text, m.get('said') or ''):
             dropped_quote += 1
             continue
-        if len(text.split()) > 15:
-            text = ' '.join(text.split()[:15])
+        # no hard word cap (David 2026-12-07: "make it an average"): a cut sentence
+        # loses the claim's end; length is reported as an average instead
         it = {'kind': k, 'about': a, 'text': text, 'moves': idea.get('moves') or [],
               'squares': idea.get('squares') or [], 'pieces': idea.get('pieces') or []}
         it, d = common.validate(it, m['fen'], prev['fen'] if prev else None, m.get('line'))
