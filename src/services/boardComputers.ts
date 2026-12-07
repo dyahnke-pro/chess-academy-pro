@@ -7163,7 +7163,7 @@ export const BOARD_COMPUTERS = {
       const b = sr.bishop;
       if (b) moveFact('does', b.kind === 'bad' ? 'weakness' : 'diagonal', 54, renderBishopLeft({ kind: b.kind, loserIsStudent: b.loser === student, light: b.light, bishop: b.bishop, squares: b.squares }), [b.bishop, ...b.squares], `bishop:${b.kind}:${b.bishop}`);
       const gl = sr.guardLost;
-      if (gl) moveFact('does', 'weakness', 52, renderGuardLost({ mine, pawn: gl.pawn, left: gl.left }, subject), [gl.left], `guard-lost:${gl.left}`);
+      if (gl) moveFact('does', 'weakness', 52, renderGuardLost({ mine, pawn: gl.pawn, left: gl.left, piece: gl.piece, queenTo: gl.queenTo ?? null }, subject), [gl.left], `guard-lost:${gl.left}`);
       const ox = sr.overextended;
       if (ox) moveFact('does', 'weakness', 52, renderOverextended({ mine, pawn: ox.pawn, hitFrom: ox.hitFrom }, subject), [ox.pawn], `overextended:${ox.pawn}`);
       const ft = sr.fileTarget;

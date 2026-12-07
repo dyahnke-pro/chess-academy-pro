@@ -326,7 +326,7 @@ export function bishopLeft(fenBefore: string, san: string): BishopLeftRead | nul
 }
 
 // ───────────── pawn moves: guardLost, overextended, chainRelief ─────────────
-export interface GuardLostRead { mover: Color; pawn: Square; left: Square }
+export interface GuardLostRead { mover: Color; pawn: Square; left: Square; piece: PieceSymbol; queenTo?: Square | null }
 
 export function guardLost(fenBefore: string, san: string): GuardLostRead | null {
   const p = played(fenBefore, san);
@@ -339,7 +339,29 @@ export function guardLost(fenBefore: string, san: string): GuardLostRead | null 
     if (!pawnGuards(before, c.square, me).includes(m.from as Square) || pawnGuards(after, c.square, me).length > 0) continue;
     const openFile = !cells(after).some((x) => x.color === them && x.type === 'p' && x.square[0] === c.square[0]);
     if (!openFile && after.attackers(c.square, them).length === 0) continue;
-    return { mover: me, pawn: m.to as Square, left: c.square };
+    return { mover: me, pawn: m.to as Square, left: c.square, piece: 'p' };
+  }
+  // …or a knight or bishop that leaned on it (his "drawback of b6: the c6
+  // knight loses its pawn guard"), one their pieces already hit.
+  for (const c of cells(after)) {
+    if (c.color !== me || (c.type !== 'n' && c.type !== 'b')) continue;
+    if (!pawnGuards(before, c.square, me).includes(m.from as Square) || pawnGuards(after, c.square, me).length > 0) continue;
+    let queenTo: Square | null = null;
+    if (after.attackers(c.square, them).length === 0) {
+      // or their queen can hit it next move from a square it is safe on
+      const parts = after.fen().split(' '); parts[1] = them; parts[3] = '-';
+      try {
+        const tb = new Chess(parts.join(' '));
+        for (const q of tb.moves({ verbose: true })) {
+          if (q.piece !== 'q' || q.captured) continue;
+          const nb = new Chess(tb.fen()); nb.move({ from: q.from, to: q.to });
+          if (nb.attackers(q.to, me).length > 0) continue;
+          if (nb.attackers(c.square, them).includes(q.to)) { queenTo = q.to; break; }
+        }
+      } catch { queenTo = null; }
+      if (!queenTo) continue;
+    }
+    return { mover: me, pawn: m.to as Square, left: c.square, piece: c.type, queenTo };
   }
   return null;
 }

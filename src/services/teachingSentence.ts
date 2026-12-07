@@ -3536,7 +3536,8 @@ export function renderBishopLeft(d: { kind: 'unopposed' | 'bad'; loserIsStudent:
 }
 
 /** A pawn move leaves an own pawn with no pawn to guard it. */
-export function renderGuardLost(d: { mine: boolean; pawn: string; left: string }, subject: string): string {
+export function renderGuardLost(d: { mine: boolean; pawn: string; left: string; piece?: string; queenTo?: string | null }, subject: string): string {
+  if (d.piece && d.piece !== 'p') return `${subject} takes the pawn guard away from ${sqOwner(d.mine)} ${PIECE_NAMES[d.piece] ?? 'piece'} on ${d.left}, ${d.queenTo ? `and ${d.mine ? 'their' : 'your'} queen can hit it from ${d.queenTo}` : `where ${d.mine ? 'they' : 'you'} already hit it`}.`;
   return `${subject} leaves ${sqOwner(d.mine)} pawn on ${d.left} with no pawn to guard it, a lasting weakness.`;
 }
 
