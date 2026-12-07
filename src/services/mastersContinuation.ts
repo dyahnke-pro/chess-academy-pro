@@ -49,10 +49,12 @@ export function ensureContinuationsLoaded(): Promise<Table | null> {
 
 /** The masters' moves at a position the book lacks, or null. */
 export function continuationMovesSync(fen: string): LocalDbMove[] | null {
-  const hit = table?.[keyOf(fen)];
-  if (hit && hit.length > 0) return hit;
+  // The explorer book first: the same masters' database as the book file,
+  // asked live, so it outranks the thinner TWIC sample where both hold a board.
   const deeper = explorer?.[keyOf(fen)];
-  return deeper && deeper.length > 0 ? deeper : null;
+  if (deeper && deeper.length > 0) return deeper;
+  const hit = table?.[keyOf(fen)];
+  return hit && hit.length > 0 ? hit : null;
 }
 
 /** Master games per move at a position in the two eras, or null when the

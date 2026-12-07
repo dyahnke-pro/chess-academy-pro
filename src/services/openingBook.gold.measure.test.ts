@@ -12,6 +12,10 @@ import { captureContextsAlong } from './pvPlayback';
 import { __setLocalDbForTests } from './masterPlayLookup';
 import { __setContinuationsForTests, __setExplorerBookForTests } from './mastersContinuation';
 import { setOpeningPositions } from './openingPositions';
+import { BRIEFING_LINE_PLIES } from './reviewMoveBriefing';
+import type { AnalysisLine } from '../types';
+
+const rank = (ls: readonly AnalysisLine[]): AnalysisLine[] => ls.map((l, i) => ({ ...l, rank: i + 1 }) as AnalysisLine);
 
 const RUN = process.env.DANYA_BOOK === '1';
 interface Spec { v: string; k: number; idea: string; nomove?: boolean; fenBefore?: string; san?: string; history?: string[]; expect?: string[]; exclude?: string }
@@ -23,7 +27,7 @@ export function loadBook(): void {
   setOpeningPositions(JSON.parse(readFileSync('public/data/opening-positions.json', 'utf8')));
 }
 
-export function lessonLines(s: Spec, seat: 'w' | 'b'): string[] {
+export function lessonLines(s: Spec, seat: 'w' | 'b', reads?: { line: string[]; before: AnalysisLine[]; after: AnalysisLine[]; passAfter: AnalysisLine[] }): string[] {
   const history = s.history ?? [];
   const ply = history.length;
   const runs = ply > 0 ? captureContextsAlong(new Chess().fen(), [...history, s.san as string]) : [];
@@ -31,9 +35,9 @@ export function lessonLines(s: Spec, seat: 'w' | 'b'): string[] {
   return moveThoughtFacts({ register: 'live', namesPlayedMove: true, poolDepth: true, theory: true, story: true, moveReads: true, namesOpening: true,
     unpricedCredit: 'taught-line', soundPlies: null, plainThreatsSeen: false, tense: 'now', phrases: null,
     fenBefore: s.fenBefore as string, san: s.san as string, prev: runs[ply] ?? null, moverIsStudent: new Chess(s.fenBefore).turn() === seat,
-    line: [], history,
+    line: reads ? reads.line.slice(0, BRIEFING_LINE_PLIES) : [], history,
     theirLast: prevFen ? { fenBefore: prevFen, san: history[ply - 1] } : null,
-    reads: { before: [], after: [], passBefore: [], passAfter: [] }, costCp: null }).map((x) => x.text);
+    reads: reads ? { before: rank(reads.before), after: rank(reads.after), passBefore: [], passAfter: rank(reads.passAfter) } : { before: [], after: [], passBefore: [], passAfter: [] }, costCp: null }).map((x) => x.text);
 }
 
 describe.skipIf(!RUN)('the opening book against the transcript gold', () => {
@@ -53,5 +57,23 @@ describe.skipIf(!RUN)('the opening book against the transcript gold', () => {
     }
     console.log(`\nTOTAL ${counted + excluded}; excluded ${excluded}; produced ${produced}/${counted} (${Math.round((100 * produced) / Math.max(1, counted))}%)`);
     expect(counted).toBeGreaterThan(0);
+
+    // THE RECOVERED BOARDS (1671V8LrEwk, the recap after …b6): each idea on
+    // the board of the game move it names, with saved Stockfish reads.
+    const fxFile = 'src/services/__fixtures__/danyaRecovered.reads.json';
+    if (!existsSync(fxFile)) return;
+    const fx = JSON.parse(readFileSync(fxFile, 'utf8')) as Record<string, Spec & { line: string[]; before: AnalysisLine[]; after: AnalysisLine[]; passAfter: AnalysisLine[] }>;
+    let rOk = 0; let rAll = 0;
+    for (const r of (file as unknown as { recovered: Array<{ v: string; k: number; task: string; expect: string[] }> }).recovered ?? []) {
+      const f = fx[r.task]; if (!f) continue;
+      rAll += 1;
+      const g = JSON.parse(readFileSync(`data/danya-gold-transcript/${r.v}.json`, 'utf8')) as { ideas: Array<{ idea: string }> };
+      const said = lessonLines({ ...f, v: r.v, k: r.k, idea: '' }, file.seats[r.v], f);
+      const hits = r.expect.map((e) => said.find((t) => new RegExp(e, 'i').test(t)));
+      const head = `REC 1671#${r.k} ${g.ideas[r.k].idea} [${f.san} on ${f.fenBefore}]`;
+      if (hits.every(Boolean)) { rOk += 1; console.log(`OK ${head}\n     → ${[...new Set(hits)].join(' | ')}\n     said: ${said.join(' / ')}`); }
+      else console.log(`MISS ${head}\n     said: ${said.join(' / ')}`);
+    }
+    console.log(`\nRECOVERED produced ${rOk}/${rAll} (by the regex; read the lines)`);
   });
 });

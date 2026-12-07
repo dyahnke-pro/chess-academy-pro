@@ -18,7 +18,8 @@ import { scoreWords } from './explorerTranslate';
 import { rotateStem, stemKeyOf } from '../utils/rotateStem';
 import { andList } from '../utils/andList';
 import { trendCountsSync } from './mastersContinuation';
-import { renderBookDepth, renderLineTrend } from './teachingSentence';
+import { renderHeavyTheory, renderLineTrend, renderKnownAlternative, renderBookLine } from './teachingSentence';
+import { bookLinesThrough } from './openingDetectionService';
 
 /** Fewer master games than this and the board has no theory to state. */
 export const THEORY_MIN_GAMES = 40;
@@ -35,13 +36,23 @@ export const RARE_SHARE = 5;
 export const SCORE_EDGE = 0.05;
 export const SCORE_MIN_GAMES = 100;
 
-export type TheoryFactKind = 'book-standing' | 'book-alternatives' | 'book-reply' | 'book-score' | 'book-depth';
+export type TheoryFactKind = 'book-standing' | 'book-alternatives' | 'book-reply' | 'book-score';
 
 /** THE BOOK'S DEPTH: the masters' main line is followed from the board after
  *  a move while at least this many of their games reach each position. */
 export const DEPTH_MIN_GAMES = 50;
-/** A main line this many plies deep or more past the move is deep theory. */
-export const DEEP_THEORY_PLIES = 16;
+/** HEAVY THEORY: a move the book's named lines (the Lichess DB, G3) pass
+ *  through at least this many times… */
+export const HEAVY_NAMED_LINES = 10;
+/** …and at least this many times as often as through any other move from the
+ *  same board — most of the theory from here goes through it. */
+export const HEAVY_SHARE_RATIO = 2;
+/** THE BOOK LINE: said when the masters' main move is this firm (share of
+ *  their games) at each of this many plies after the move. */
+export const BOOK_LINE_PLIES = 3;
+export const FIRM_SHARE = 0.45;
+/** The masters' main line is said with it when it runs this many plies on. */
+export const SAY_DEPTH_PLIES = 8;
 /** THE TREND: each era needs this many master games at the board, and the
  *  move this many in the recent one, before its share is compared. */
 export const TREND_MIN_GAMES = 100;
@@ -126,6 +137,11 @@ export function openingTheoryFacts(fenBefore: string, san: string, mine: boolean
     out.push({ kind: 'book-standing', clause: 'is the main move here', sentence: rotateStem(["It's the main move here.", "That's the main line."], key), squares: [to], names: [san] });
   } else if (played && played.pct >= MAIN_SHARE) {
     out.push({ kind: 'book-standing', clause: `is one of the main moves here, beside ${topSaid}`, sentence: `It's one of the main moves here, beside ${topSaid}.`, squares: [to, top.to], names: [san, top.san] });
+  } else if (played && played.pct >= RARE_SHARE) {
+    // A REAL SECOND CHOICE: not a main move, not a sideline — masters play it
+    // often enough that it is known theory beside the main move.
+    const said = renderKnownAlternative({ share: played.pct / 100, top: topSaid });
+    out.push({ kind: 'book-standing', clause: said.clause, sentence: said.sentence, squares: [to, top.to], names: [san, top.san] });
   } else if (played && played.pct < RARE_SHARE) {
     out.push({ kind: 'book-standing', clause: `is a sideline — masters rarely play it, and ${topSaid} is the main move`, sentence: `It's a sideline — masters rarely play it here, and ${topSaid} is the main move.`, squares: [to, top.to], names: [san, top.san] });
   } else if (!played) {
@@ -181,13 +197,6 @@ export function openingTheoryFacts(fenBefore: string, san: string, mine: boolean
     out.push({ kind: 'book-score', clause: `${scoreWords(played.score)} for ${forWho} in master games`, sentence: `In master games it ${scoreWords(played.score)} for ${forWho}.`, squares: [to], names: [san] });
   }
 
-  // THE BOOK'S DEPTH — how far the masters' main line runs past the move.
-  const deep = bookDepth(fenAfter);
-  if (played && deep >= DEEP_THEORY_PLIES) {
-    const said = renderBookDepth(deep);
-    out.push({ kind: 'book-depth', clause: said.clause, sentence: said.sentence, squares: [to], names: [san] });
-  }
-
   // A3 — what the other side answers, when the masters agree.
   const them: Color = mover === 'w' ? 'b' : 'w';
   const next = readBoard(fenAfter, them);
@@ -200,6 +209,13 @@ export function openingTheoryFacts(fenBefore: string, san: string, mine: boolean
     out.push(replyAim
       ? { kind: 'book-reply', clause: `is met by ${r}, which ${replyAim}`, sentence: `The usual reply is ${r}. It ${replyAim}.`, squares: [reply.to], names: [reply.san] }
       : { kind: 'book-reply', clause: `is ${shareAdverb(reply.pct)} met by ${r} in master games`, sentence: `Masters ${shareAdverb(reply.pct)} answer with ${r}.`, squares: [reply.to], names: [reply.san] });
+  }
+  // THE BOOK LINE ON: where the masters agree for several moves, the main
+  // line itself, said as its moves (the student's next decisions included —
+  // a surface that may not name them holds the fact as it holds the reply).
+  const line = firmMainLine(fenAfter, BOOK_LINE_PLIES);
+  if (line.length >= BOOK_LINE_PLIES) {
+    out.push({ kind: 'book-reply', clause: `starts the main line: ${line.map((m) => m.said).join(', ')}`, sentence: renderBookLine(line.map((m) => m.said)), squares: line.map((m) => m.to), names: line.map((m) => m.san) });
   }
   return out;
 }
@@ -239,6 +255,14 @@ export interface LineTrend {
  *  the eras (through 2005, since 2016), where both eras hold enough games. Read off the
  *  explorer book's counts; null where none moved past the bars. */
 export function lineTrend(moves: readonly string[]): LineTrend | null {
+  // ONLY WHILE THE GAME IS STILL IN THE BOOK: the line is the opening's, and
+  // past the masters' games it is no longer the line on the board.
+  {
+    const end = new Chess();
+    try { for (const m of moves.slice(0, -1)) end.move(m); } catch { return null; }
+    const here = masterMovesCachedSync(end.fen());
+    if (!here || here.reduce((t, m) => t + m.games, 0) < THEORY_MIN_GAMES) return null;
+  }
   const board = new Chess();
   let best: (LineTrend & { strength: number }) | null = null;
   for (let k = 0; k < moves.length; k += 1) {
@@ -278,4 +302,64 @@ export function lineTrendFact(moves: readonly string[], student: Color): { text:
   if (!t) return null;
   const text = renderLineTrend({ san: dotted(t.san, t.mover), mine: t.mover === student, oldShare: t.oldShare, recentShare: t.recentShare, dir: t.dir });
   return { text, names: [t.san], ply: t.ply };
+}
+
+/** HEAVY THEORY on the last of `moves`: the book's named lines from the board
+ *  before it run through it most (≥ HEAVY_NAMED_LINES, and ≥ HEAVY_SHARE_RATIO
+ *  times the next move's), so playing it walks into the theory. With the
+ *  masters' main line from the board after it, in plies (`bookDepth`). */
+export function heavyTheory(moves: readonly string[]): { lines: number; depth: number } | null {
+  if (moves.length === 0) return null;
+  const last = clean(moves[moves.length - 1]);
+  const byNext = new Map<string, number>();
+  for (const tail of bookLinesThrough(moves.slice(0, -1))) byNext.set(clean(tail[0]), (byNext.get(clean(tail[0])) ?? 0) + 1);
+  const mine = byNext.get(last) ?? 0;
+  if (mine < HEAVY_NAMED_LINES) return null;
+  const other = Math.max(0, ...[...byNext.entries()].filter(([m]) => m !== last).map(([, n]) => n));
+  if (mine < HEAVY_SHARE_RATIO * other) return null;
+  const board = new Chess();
+  try { for (const m of moves) board.move(m); } catch { return null; }
+  return { lines: mine, depth: bookDepth(board.fen()) };
+}
+
+/** The heavy-theory facts for the move played (`moves` ends with it) and for
+ *  the masters' usual reply to it — each said where it is the road most of
+ *  the book's named lines take. */
+export function heavyTheoryFacts(moves: readonly string[], student: Color, lead: string | null): Array<{ text: string; names: string[] }> {
+  if (moves.length === 0) return [];
+  const out: Array<{ text: string; names: string[] }> = [];
+  const said = (plies: number): number | null => (plies >= SAY_DEPTH_PLIES ? Math.floor(plies / 2) : null);
+  const own = heavyTheory(moves);
+  if (own) out.push({ text: renderHeavyTheory({ subject: null, depthMoves: said(own.depth), lead }), names: [clean(moves[moves.length - 1])] });
+  const board = new Chess();
+  try { for (const m of moves) board.move(m); } catch { return out; }
+  const them: Color = board.turn();
+  const replies = masterMovesCachedSync(board.fen());
+  if (!replies || replies.length === 0) return out;
+  const total = replies.reduce((t, m) => t + m.games, 0);
+  const top = [...replies].sort((a, b) => b.games - a.games)[0];
+  if (total < THEORY_MIN_GAMES || top.games / total < 0.45) return out;
+  const reply = heavyTheory([...moves, top.san]);
+  if (reply) out.push({ text: renderHeavyTheory({ subject: { san: dotted(clean(top.san), them), mine: them === student }, depthMoves: said(reply.depth), lead }), names: [clean(top.san)] });
+  return out;
+}
+
+/** The masters' main line from `fen` while each main move holds FIRM_SHARE
+ *  of at least THEORY_MIN_GAMES games, up to `plies` moves (SAN, as said). */
+export function firmMainLine(fen: string, plies: number): Array<{ san: string; said: string; to: string }> {
+  const out: Array<{ san: string; said: string; to: string }> = [];
+  let board: Chess;
+  try { board = new Chess(fen); } catch { return out; }
+  while (out.length < plies) {
+    const raw = masterMovesCachedSync(board.fen());
+    if (!raw || raw.length === 0) break;
+    const total = raw.reduce((t, m) => t + m.games, 0);
+    const top = [...raw].sort((a, b) => b.games - a.games)[0];
+    if (total < THEORY_MIN_GAMES || top.games / total < FIRM_SHARE) break;
+    const mover = board.turn();
+    let to: string;
+    try { to = board.move(top.san).to; } catch { break; }
+    out.push({ san: top.san, said: dotted(clean(top.san), mover), to });
+  }
+  return out;
 }

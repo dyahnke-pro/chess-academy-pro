@@ -642,42 +642,8 @@
    "v": "Y-a6cV08zDM",
    "k": 138,
    "idea": "Qxd3 transposes to the game position after d5 and castling",
-   "fenBefore": "r1b2k1r/pp2q1p1/2p2bB1/3p2p1/2n5/2PQB3/PP3PPP/RN2K2R w KQ - 0 17",
-   "san": "O-O",
-   "history": [
-    "e4",
-    "e5",
-    "Nf3",
-    "Nc6",
-    "d4",
-    "exd4",
-    "Bc4",
-    "Bc5",
-    "c3",
-    "Be7",
-    "Qc2",
-    "Na5",
-    "Qb3",
-    "d3",
-    "Bxf7+",
-    "Kf8",
-    "Qd5",
-    "c6",
-    "Qf5",
-    "Nf6",
-    "Ng5",
-    "h6",
-    "e5",
-    "hxg5",
-    "exf6",
-    "Bxf6",
-    "Bg6",
-    "Qe7+",
-    "Be3",
-    "Nc4",
-    "Qxd3",
-    "d5"
-   ]
+   "nomove": true,
+   "fen": "r1b2k1r/pp2q1p1/2p2bB1/3p2p1/2n5/2PQB3/PP3PPP/RN3RK1 b - - 1 17"
   },
   {
    "v": "Y-a6cV08zDM",
@@ -769,7 +735,7 @@
    "v": "lLkqjBOGgek",
    "k": 135,
    "idea": "Bf4 is the main line",
-   "fenBefore": "rnbqk1nr/ppp1bppp/8/3p4/3P4/2N5/PP2PPPP/R1BQKBNR w KQkq - 0 9",
+   "fenBefore": "rnbqk1nr/ppp1bppp/8/3p4/3P4/2N5/PP2PPPP/R1BQKBNR w KQkq - 0 5",
    "san": "Bf4",
    "history": [
     "d4",
@@ -789,7 +755,8 @@
    "v": "lLkqjBOGgek",
    "k": 136,
    "idea": "After e3, ...Bf5 is the most popular move",
-   "fenBefore": "rnbqk1nr/pp2bppp/2p5/3p4/3P1B2/2N1P3/PP3PPP/R2QKBNR b KQkq - 0 10",
+   "fen": "rn1qk1nr/pp2bppp/2p5/3p1b2/3P1B2/2N1P3/PP3PPP/R2QKBNR w KQkq - 1 11",
+   "fenBefore": "rnbqk1nr/pp2bppp/2p5/3p4/3P1B2/2N1P3/PP3PPP/R2QKBNR b KQkq - 0 6",
    "san": "Bf5",
    "history": [
     "d4",
@@ -797,16 +764,8 @@
     "c4",
     "e6",
     "Nc3",
-    "Nf6",
-    "Bg5",
     "Be7",
-    "Bc1",
-    "Ng8",
-    "Nf3",
-    "Nf6",
     "cxd5",
-    "Ng8",
-    "Ng1",
     "exd5",
     "Bf4",
     "c6",
@@ -820,7 +779,7 @@
    "v": "lLkqjBOGgek",
    "k": 137,
    "idea": "...Bd6 trading dark bishops is also popular",
-   "fenBefore": "rnbqk1nr/pp2bppp/2p5/3p4/3P1B2/2N1P3/PP3PPP/R2QKBNR b KQkq - 0 10",
+   "fenBefore": "rnbqk1nr/pp2bppp/2p5/3p4/3P1B2/2N1P3/PP3PPP/R2QKBNR b KQkq - 0 6",
    "san": "Bd6",
    "history": [
     "d4",
@@ -828,16 +787,8 @@
     "c4",
     "e6",
     "Nc3",
-    "Nf6",
-    "Bg5",
     "Be7",
-    "Bc1",
-    "Ng8",
-    "Nf3",
-    "Nf6",
     "cxd5",
-    "Ng8",
-    "Ng1",
     "exd5",
     "Bf4",
     "c6",
@@ -881,7 +832,7 @@
    "v": "lLkqjBOGgek",
    "k": 141,
    "idea": "Bg5 is the main move here; players avoid the bishop trade",
-   "fenBefore": "rnbqk1nr/pp3ppp/2pb4/3p4/3P1B2/2N2N2/PP2PPPP/R2QKB1R w KQkq - 2 11",
+   "fenBefore": "rnbqk1nr/pp3ppp/2pb4/3p4/3P1B2/2N2N2/PP2PPPP/R2QKB1R w KQkq - 2 7",
    "san": "Bg5",
    "history": [
     "d4",
@@ -905,7 +856,8 @@
    "v": "lLkqjBOGgek",
    "k": 142,
    "idea": "Main line continues ...Ne7; ...Nf6 is slightly odd",
-   "fenBefore": "rnbqk1nr/pp3ppp/2pb4/3p2B1/3P4/2N2N2/PP2PPPP/R2QKB1R b KQkq - 3 11",
+   "fen": "rnbqk2r/pp2nppp/2pb4/3p2B1/3P4/2N2N2/PP2PPPP/R2QKB1R w KQkq - 4 12",
+   "fenBefore": "rnbqk1nr/pp3ppp/2pb4/3p2B1/3P4/2N2N2/PP2PPPP/R2QKB1R b KQkq - 3 7",
    "san": "Ne7",
    "history": [
     "d4",
@@ -913,16 +865,8 @@
     "c4",
     "e6",
     "Nc3",
-    "Nf6",
-    "Bg5",
     "Be7",
-    "Bc1",
-    "Ng8",
-    "Nf3",
-    "Nf6",
     "cxd5",
-    "Ng8",
-    "Ng1",
     "exd5",
     "Nf3",
     "c6",
@@ -954,6 +898,182 @@
    "idea": "Defending the minority attack is a deep topic, books and long lectures",
    "nomove": true,
    "fen": "rnbqk2r/pp2bppp/2p2n2/3p2B1/3P4/2N1P3/PP3PPP/R2QKBNR w KQkq - 1 7"
+  }
+ ],
+ "recovered": [
+  {
+   "v": "1671V8LrEwk",
+   "k": 49,
+   "task": "1671:49",
+   "expect": [
+    "d4",
+    "Qa4|Qb5"
+   ]
+  },
+  {
+   "v": "1671V8LrEwk",
+   "k": 50,
+   "task": "1671:50",
+   "expect": [
+    "Na5",
+    "queen"
+   ]
+  },
+  {
+   "v": "1671V8LrEwk",
+   "k": 51,
+   "task": "1671:51",
+   "expect": [
+    "c5",
+    "passed|passer"
+   ]
+  },
+  {
+   "v": "1671V8LrEwk",
+   "k": 52,
+   "task": "1671:52",
+   "expect": [
+    "c4"
+   ]
+  },
+  {
+   "v": "1671V8LrEwk",
+   "k": 53,
+   "task": "1671:53",
+   "expect": [
+    "Qxc3",
+    "Rec1|c7"
+   ]
+  },
+  {
+   "v": "1671V8LrEwk",
+   "k": 54,
+   "task": "1671:54",
+   "expect": [
+    "c6",
+    "queen"
+   ]
+  },
+  {
+   "v": "1671V8LrEwk",
+   "k": 55,
+   "task": "1671:55",
+   "expect": [
+    "ahead|up material|winning"
+   ]
+  },
+  {
+   "v": "1671V8LrEwk",
+   "k": 56,
+   "task": "1671:56",
+   "expect": [
+    "chain|guard.*d5|d5"
+   ]
+  },
+  {
+   "v": "1671V8LrEwk",
+   "k": 57,
+   "task": "1671:57",
+   "expect": [
+    "Bf5",
+    "d5"
+   ]
+  },
+  {
+   "v": "1671V8LrEwk",
+   "k": 58,
+   "task": "1671:58",
+   "expect": [
+    "Bxb1|rook"
+   ]
+  },
+  {
+   "v": "1671V8LrEwk",
+   "k": 59,
+   "task": "1671:59",
+   "expect": [
+    "Ng5|h7|mate"
+   ]
+  },
+  {
+   "v": "1671V8LrEwk",
+   "k": 60,
+   "task": "1671:60",
+   "expect": [
+    "e-file"
+   ]
+  },
+  {
+   "v": "1671V8LrEwk",
+   "k": 61,
+   "task": "1671:61",
+   "expect": [
+    "e-file"
+   ]
+  },
+  {
+   "v": "1671V8LrEwk",
+   "k": 62,
+   "task": "1671:62",
+   "expect": [
+    "e-file"
+   ]
+  },
+  {
+   "v": "1671V8LrEwk",
+   "k": 63,
+   "task": "1671:63",
+   "expect": [
+    "d8|d5"
+   ]
+  },
+  {
+   "v": "1671V8LrEwk",
+   "k": 64,
+   "task": "1671:64",
+   "expect": [
+    "trade"
+   ]
+  },
+  {
+   "v": "1671V8LrEwk",
+   "k": 65,
+   "task": "1671:65",
+   "expect": [
+    "luft|escape square|back rank|air"
+   ]
+  },
+  {
+   "v": "1671V8LrEwk",
+   "k": 66,
+   "task": "1671:66",
+   "expect": [
+    "h6|g6"
+   ]
+  },
+  {
+   "v": "1671V8LrEwk",
+   "k": 67,
+   "task": "1671:67",
+   "expect": [
+    "dark"
+   ]
+  },
+  {
+   "v": "1671V8LrEwk",
+   "k": 68,
+   "task": "1671:68",
+   "expect": [
+    "Ng4|g4"
+   ]
+  },
+  {
+   "v": "1671V8LrEwk",
+   "k": 69,
+   "task": "1671:69",
+   "expect": [
+    "d-pawn|passed|d4"
+   ]
   }
  ]
 }

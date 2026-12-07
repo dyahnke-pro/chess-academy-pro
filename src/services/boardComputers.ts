@@ -86,7 +86,7 @@ import { planSteps, planStepsText, planStepsKey, planStepsHeld } from './planSte
 import { planOf } from './planOf';
 import { masterMovesCachedSync } from './masterPlayLookup';
 import { compensation } from './compensation';
-import { openingTheoryFacts, lineTrendFact } from './openingTheory';
+import { openingTheoryFacts, lineTrendFact, heavyTheoryFacts } from './openingTheory';
 import { moveStops } from './moveStops';
 import { pieceOutFirst } from './pieceOutFirst';
 import { lineCut } from './lineCut';
@@ -2730,14 +2730,19 @@ export const BOARD_COMPUTERS = {
       const mine = w.moverIsStudent !== false;
       const out = openingTheoryFacts(w.fenBefore, w.san, mine).flatMap((t) => {
         const f = moveIdeaFact(fact, w, { kind: t.kind, idea: 'theory', weight: 40, text: t.kind === 'book-standing' ? moveLead(w, t.clause) : t.sentence, alsoText: t.sentence, squares: t.squares, extraClaims: [`theory:${t.kind}:${t.names.join(',')}`] });
-        return f ? [t.kind === 'book-reply' && !mine ? { ...f, namesStudentMove: true } : f] : [];
+        return f ? [t.kind === 'book-reply' && (!mine || t.names.length > 1) ? { ...f, namesStudentMove: true } : f] : [];
       });
       // THE LINE'S TREND: a move of this line (this one included) whose share
       // of master games grew or shrank between the eras — said once a game
       // (its claim is the move and its ply).
       const trend = lineTrendFact([...ctx.history, w.san], ctx.student);
       if (trend) {
-        const f = moveIdeaFact(fact, w, { kind: 'book-standing', idea: 'theory', weight: 38, text: trend.text, squares: [], extraClaims: [`theory:trend:${trend.ply}:${trend.names.join(',')}`] });
+        const f = moveIdeaFact(fact, w, { kind: 'book-standing', idea: 'theory', weight: 38, text: trend.text, squares: [], tag: `trend-${trend.ply}`, extraClaims: [`theory:trend:${trend.ply}:${trend.names.join(',')}`] });
+        if (f) out.push(f);
+      }
+      // HEAVY THEORY: the move (or the usual reply to it) the book's named lines run through.
+      for (const heavy of heavyTheoryFacts([...ctx.history, w.san], ctx.student, null)) {
+        const f = moveIdeaFact(fact, w, { kind: 'book-standing', idea: 'theory', weight: 39, text: heavy.text, squares: [], tag: `heavy-${heavy.names.join('-')}`, extraClaims: [`theory:heavy:${ctx.history.length}:${heavy.names.join(',')}`] });
         if (f) out.push(f);
       }
       return out;
@@ -2756,11 +2761,19 @@ export const BOARD_COMPUTERS = {
         if (!spokenOn) continue;
         const subject = mine ? 'Your move' : `Their ${mover === 'b' ? '…' : ''}${san}`;
         for (const t of openingTheoryFacts(fenBefore, san, mine)) {
-          if (t.kind === 'book-reply' && !mine) continue;
+          if (t.kind === 'book-reply' && (!mine || t.names.length > 1)) continue;
           const text = `${subject} ${t.clause}.`;
           const key = `theory:${k}:${t.kind}:${t.names.join(',')}`;
           out.push(fact({ key, claims: [key], text, proof: squaresProof(text, t.squares) ?? NO_PROOF.name, squares: [...t.squares], stakes: null, seat: mine ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: spokenOn, role: 'teach' }));
         }
+      }
+      const lastMover: Color = (history.length - 1) % 2 === 0 ? 'w' : 'b';
+      const lastLead = lastMover === student ? 'Your move' : `Their ${lastMover === 'b' ? '…' : ''}${history[history.length - 1] ?? ''}`;
+      for (const heavy of history.length > 0 ? heavyTheoryFacts(history, student, lastLead) : []) {
+        const spokenOn = new Chess();
+        for (const san of history) spokenOn.move(san);
+        const key = `theory:heavy:${history.length - 1}:${heavy.names.join(',')}`;
+        out.push(fact({ key, claims: [key], text: heavy.text, proof: NO_PROOF.name, squares: [], stakes: null, seat: lastMover === student ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: spokenOn.fen(), role: 'teach' }));
       }
       const trend = lineTrendFact(history, student);
       if (trend) {

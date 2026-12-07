@@ -46,10 +46,18 @@ function loadCache() {
 /** Lines to walk: the repertoire's main lines and variations, and the gold games. */
 function seedLines() {
   const lines = [];
+  // The boards the graded book ideas sit on (their own lines, analysis included).
+  if (existsSync('scripts/danya-gold/book-spec.json')) {
+    for (const s of JSON.parse(readFileSync('scripts/danya-gold/book-spec.json', 'utf8')).ideas) {
+      if (s.history && s.san) lines.push([...s.history, s.san]);
+    }
+  }
+  if (process.env.SPEC_ONLY === '1') return lines;
   const gold = 'data/danya-gold-transcript';
   const bankDir = process.env.BANK_DIR ?? '/tmp/bank';
   for (const f of existsSync(gold) ? readdirSync(gold) : []) {
     const id = f.replace(/\.json$/, '');
+    if (process.env.SEEDS && !process.env.SEEDS.split(',').includes(id)) continue;
     const bank = `${bankDir}/${id}.json`;
     if (!existsSync(bank)) continue;
     // The game: a beat whose ply goes back is analysis, so only beats past the
@@ -61,6 +69,7 @@ function seedLines() {
     lines.push(game);
   }
   // The gold games first (they are graded), then the repertoire.
+  if (process.env.REPERTOIRE === '0') return lines;
   for (const o of JSON.parse(readFileSync('src/data/repertoire.json', 'utf8'))) {
     lines.push(o.pgn.split(/\s+/).filter(Boolean));
     for (const v of o.variations ?? []) lines.push(v.pgn.split(/\s+/).filter(Boolean));
@@ -101,10 +110,11 @@ async function ask(fen, window) {
 /** The book the app already ships: a position it holds needs no main fetch
  *  (its moves are walked from the file), only the trend counts. */
 function shippedBook() {
+  // The masters book file only: the TWIC table (2500+ players, from move 15)
+  // is a thinner sample than the explorer's, so those boards are asked again.
   const book = JSON.parse(readFileSync('public/data/openings-masters-db.json', 'utf8')).positions;
-  const cont = JSON.parse(readFileSync('public/data/masters-continuations.json', 'utf8')).positions;
   return (k) => {
-    const hit = book[k] ?? cont[k];
+    const hit = book[k];
     return hit && hit.length > 0 ? hit.map((m) => ({ san: m.san, white: m.games, draws: 0, black: 0 })) : null;
   };
 }
