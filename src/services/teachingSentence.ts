@@ -3043,6 +3043,12 @@ export function renderLineTactic(r: LineTactic, student: 'w' | 'b'): string {
     case 'missed': return closeSentence(`${move} was there: it ${rest}`);
     case 'walks-into': return closeSentence(`${r.played ?? 'That move'} walks into ${move}, which ${rest}`);
     case 'line': return closeSentence(pre.length > 0 ? `After ${pre.join(' ')}, ${move} ${rest}` : `${move} ${rest}`);
+    case 'standing': {
+      const NUM = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+      const n = r.count ?? 2;
+      const whose = (r.fen.split(' ')[1] === 'b' ? 'b' : 'w') === student ? 'your' : 'their';
+      return closeSentence(`${openSentence(NUM[n] ?? String(n))} of ${whose} moves here run into ${move}, which ${rest}`);
+    }
     case 'try': {
       const [first, ...mid] = pre;
       return closeSentence(`If ${first}, ${mid.length > 0 ? `${mid.join(' ')} and ` : ''}${move} ${rest}`);

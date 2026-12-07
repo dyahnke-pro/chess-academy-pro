@@ -417,11 +417,15 @@ export type StrikeRole =
   | 'missed'
   /** A try of the side to move (a worse line in the fan, or a tapped try)
    *  that the other side punishes with it. */
-  | 'try';
+  | 'try'
+  /** The same shot punishes two or more of the side to move's tries: a
+   *  threat standing on the board, said once (`count` tries), never once per
+   *  try ("If …d5, Nxe6 forks…", "If …Rb8, Nxe6 forks…", …). */
+  | 'standing';
 
 /** `fen`: the board the strike's line starts on; `played`: the move played
  *  (SAN, marked), for the move that walks into it. */
-export interface LineTactic { role: StrikeRole; strike: Strike; fen: string; tryFirst: string | null; played: string | null }
+export interface LineTactic { role: StrikeRole; strike: Strike; fen: string; tryFirst: string | null; played: string | null; count?: number }
 
 const uciOf = (fen: string, san: string): string | null => {
   try { const m = new Chess(fen).move(san); return `${m.from}${m.to}${m.promotion ?? ''}`; } catch { return null; }
@@ -477,6 +481,7 @@ export function lineTactics(i: LineTacticsInput): LineTactic[] {
   // The side to move's tries the other side punishes.
   const tries = [...i.lines.slice(1), ...(i.tries ?? [])];
   const seen = new Set<string>();
+  const tryReads: LineTactic[] = [];
   for (const t of tries) {
     if (!t.moves[0] || seen.has(t.moves[0])) continue;
     seen.add(t.moves[0]);
@@ -486,7 +491,22 @@ export function lineTactics(i: LineTacticsInput): LineTactic[] {
     // Bxd5+ forks the king and the a8 rook).
     const strikes = strikesInLine(i.fen, t.moves, t.mate).filter((x) => x.seat !== toMove && x.at >= 1 && x.at <= MAX_AT + 2 && MOTIFS_FIRST.includes(x.motif));
     if (strikes.length === 0 || strikes[0].at > MAX_AT) continue;
-    for (const s of strikes.slice(0, 2)) out.push({ role: 'try', strike: s, fen: i.fen, tryFirst: t.moves[0], played: null });
+    for (const s of strikes.slice(0, 2)) tryReads.push({ role: 'try', strike: s, fen: i.fen, tryFirst: t.moves[0], played: null });
+  }
+  // A shot that punishes two or more tries is the board's threat, not any
+  // one try's fault: said once, with how many tries run into it.
+  const shotKey = (r: LineTactic): string | null => (r.strike.motif === 'mate' || r.strike.motif === 'greek-gift' ? null
+    : `${r.strike.motif}:${r.strike.path[r.strike.at]}:${r.strike.targets.map((u) => u.square).join('-')}`);
+  const groups = new Map<string, LineTactic[]>();
+  for (const r of tryReads) { const k = shotKey(r); if (k) groups.set(k, [...(groups.get(k) ?? []), r]); }
+  const said = new Set<string>();
+  for (const r of tryReads) {
+    const k = shotKey(r);
+    const g = k ? groups.get(k)! : [r];
+    if (g.length < 2) { out.push(r); continue; }
+    if (said.has(k!)) continue;
+    said.add(k!);
+    out.push({ role: 'standing', strike: r.strike, fen: i.fen, tryFirst: null, played: null, count: new Set(g.map((x) => x.tryFirst)).size });
   }
   return out;
 }
