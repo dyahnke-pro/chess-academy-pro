@@ -98,6 +98,11 @@ describe('majority, rooks, development, swing', () => {
   it('no rooks-centre while a minor is at home', () => {
     expect(kind(at(DEEP), 'rooks-centre', 'w')).toBeUndefined();
   });
+  it('stops at a move in between: Nc3 d4 Bg5 is "Nc3", never "Nc3 first, then Bg5" (Bg5 is not legal before d4)', () => {
+    const fen = 'rnbqkbnr/pppp1ppp/4p3/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2';
+    const lines = [{ moves: ['b1c3', 'd7d5', 'd2d4', 'g8f6', 'c1g5', 'd5e4'], cp: 32, mate: null }];
+    expect(kind(planIdeas({ fen, prior: null, lines }), 'develop-next', 'w')?.moves).toEqual(['Nc3']);
+  });
   it('a good line that develops: Bg5 first, then Nbd2', () => {
     expect(kind(at('r2qkb1r/pp1n1ppp/2p2n2/4p2b/2BPP3/2P2N2/PP4PP/RNBQ1RK1 w kq - 1 9'), 'develop-next', 'w')?.moves).toEqual(['Bg5', 'Nbd2']);
   });
@@ -205,5 +210,37 @@ describe('the weak-pawn plan hits a pawn deep in your half (boardPlanFacts)', ()
     expect(text).toMatch(/bring your knight on f3 to d2, where it hits it/);
     expect(text).not.toMatch(/knight on c3, in front of it/);
     expect(text).not.toMatch(/stack your rooks/);
+  });
+});
+
+describe('fianchetto-attack, reviewer finds (2026-12-06)', () => {
+  it('ends on an h-pawn already past h5 (the walk to h5 looped forever)', () => {
+    const fen = 'rnbq1rk1/ppp1ppb1/3p1npP/8/3PP3/2N1B3/PPPQ1PP1/2KR1BNR b - - 0 9';
+    const p = kind(at(fen), 'fianchetto-attack', 'w');
+    expect(p?.hPawn ?? null).toBeNull();
+  });
+  it('says g4, not g5, when Black is the side pushing the g-pawn', () => {
+    const p: PlanIdea = { kind: 'fianchetto-attack', side: 'b', king: 'g1', bishop: 'g2', close: null, develop: [], castleLong: false, trade: 'Bh3', hPawn: null, gPawn: { support: 'f6', kicks: 'f3' } };
+    const t = renderPlanIdea(p, 'b', 'k');
+    expect(t).toContain('g4 would kick their knight off f3');
+    expect(t).not.toContain('g5');
+  });
+});
+
+describe('the opponent\'s plan is never an order to the student (reviewer, 2026-12-06)', () => {
+  it('their chain lever: no "Take your pawn chain apart"', () => {
+    const p = kind(at(CHAIN), 'chain-lever', 'w');
+    expect(p).toBeDefined();
+    for (const k of ['a', 'b', 'c', 'd']) {
+      const t = renderPlanIdea(p!, 'b', k);
+      expect(t).not.toMatch(/^Take your/);
+    }
+  });
+  it('their slow storm: no "Attack with pieces instead" to the student', () => {
+    const p = kind(at(OPPOSITE), 'storm-slow', 'w');
+    expect(p).toBeDefined();
+    const t = renderPlanIdea(p!, 'b', 'k');
+    expect(t).not.toContain('Attack with pieces instead');
+    expect(t).toContain('among their best moves');
   });
 });

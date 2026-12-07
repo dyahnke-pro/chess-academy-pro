@@ -68,3 +68,58 @@ describe('lineTactics roles', () => {
     expect(lineTactics({ fen: new Chess().fen(), prior: null, priorLines: null, lines: [{ moves: ['e2e4', 'e7e5', 'g1f3', 'b8c6'], cp: 30, mate: null }], tries: null })).toEqual([]);
   });
 });
+
+describe('no pin the pinned piece simply takes (reviewer, 2026-12-06)', () => {
+  // 26ZXZEiudhA: "If Qe1, …Qxe1 pins their rook on f1 to their king on g1" —
+  // the rook on f1 takes the queen on e1 along the same rank.
+  it('…Qxe1 with the rook on f1 and the king on g1 is no pin', () => {
+    const fen = 'r1br2k1/1pp1bppp/p1n1p3/3n2B1/PqBP4/1P3N1P/2P1NPP1/R2Q1RK1 w - - 1 13';
+    const b = new Chess(fen); b.move('Qe1'); b.move('Qxe1');
+    expect(pinsBy(b, 'e1')).toEqual([]);
+    const s = strikesInLine(fen, ['d1e1', 'b4e1']);
+    expect(s.some((x) => x.motif === 'pin')).toBe(false);
+  });
+  it('a knight between a rook and the king is still pinned', () => {
+    const b = new Chess('4k3/8/8/8/4r3/8/4N3/4K3 w - - 0 1');
+    expect(pinsBy(b, 'e4').map((p) => p.pinned.square)).toEqual(['e2']);
+  });
+});
+
+describe('a shot that punishes many tries is said once (reviewer, 2026-12-06)', () => {
+  // aHzb3XGiG08 after 12.Ng5: Nxe6 forks the f8 rook and the c7 pawn after
+  // …Rb8, …h5 or …Kh8 alike — one threat, not three "If …" lines.
+  const fen = 'r3qrk1/2p1b1pp/p1nppn2/1p2p1N1/4P3/P1NP3P/1PP2PP1/R1BQ1RK1 b - - 3 12';
+  const lines = [
+    { moves: ['c6d8', 'a3a4', 'h7h6', 'g5f3', 'b5b4'], cp: -16, mate: null },
+    { moves: ['a8b8', 'g5e6', 'f8f7', 'e6c7', 'e8c8'], cp: 310, mate: null },
+    { moves: ['h7h5', 'g5e6', 'e8g6', 'e6c7', 'a8c8'], cp: 328, mate: null },
+    { moves: ['g8h8', 'g5e6', 'e8d7', 'e6f8', 'a8f8'], cp: 377, mate: null },
+  ];
+  it('one standing read, counting the tries, and no per-try line of the same fork', () => {
+    const r = lineTactics({ fen, prior: null, priorLines: null, lines, tries: null });
+    const fork = r.filter((x) => x.strike.motif === 'fork' && x.strike.path[x.strike.at] === 'g5e6');
+    expect(fork).toHaveLength(1);
+    expect(fork[0]).toMatchObject({ role: 'standing', count: 3 });
+    const t = renderLineTactic(fork[0], 'b');
+    expect(t).toMatch(/^Three of your moves here run into Nxe6, which forks your rook on f8 and your pawn on c7/);
+    const b = new Chess(fen); b.move('Rb8'); b.move('Nxe6');
+    expect(b.attackers('f8', 'w')).toContain('e6');
+    expect(b.attackers('c7', 'w')).toContain('e6');
+  });
+});
+
+describe('one standing read per striking move', () => {
+  it('a move that takes after some tries and pins after others is said once', () => {
+    const fen = 'r3qrk1/2p1b1pp/p1nppn2/1p2p1N1/4P3/P1NP3P/1PP2PP1/R1BQ1RK1 b - - 3 12';
+    const lines = [
+      { moves: ['c6d8', 'a3a4', 'h7h6', 'g5f3', 'b5b4'], cp: -16, mate: null },
+      { moves: ['a8b8', 'g5e6', 'f8f7', 'e6c7', 'e8c8'], cp: 310, mate: null },
+      { moves: ['h7h5', 'g5e6', 'e8g6', 'e6c7', 'a8c8'], cp: 328, mate: null },
+      { moves: ['e8d8', 'g5e6', 'd8d7', 'e6f8', 'a8f8'], cp: 377, mate: null },
+    ];
+    const r = lineTactics({ fen, prior: null, priorLines: null, lines, tries: null }).filter((x) => x.strike.path[x.strike.at] === 'g5e6');
+    expect(r.filter((x) => x.role === 'standing')).toHaveLength(1);
+    // …Qd8 Nxe6 forks the queen: its own "if", not folded into the rook-and-pawn fork.
+    expect(r.filter((x) => x.role === 'try').map((x) => x.tryFirst)).toEqual(['e8d8']);
+  });
+});

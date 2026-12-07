@@ -2954,7 +2954,7 @@ export function renderPlanIdea(p: PlanIdea, student: 'w' | 'b', key: string): st
   switch (p.kind) {
     case 'chain-lever': {
       const lead = rotateStem([
-        `Take ${their} pawn chain apart with ${your} own pawns.`,
+        mine ? `Take ${their} pawn chain apart with ${your} own pawns.` : `They aim to take your pawn chain apart with their own pawns.`,
         `${openSentence(their)} pawn chain is the target, and ${your} pawns are the tool.`,
       ], stemKeyOf(key));
       const steps = p.levers.map((l, i) => {
@@ -2980,11 +2980,11 @@ export function renderPlanIdea(p: PlanIdea, student: 'w' | 'b', key: string): st
       if (setup.length) out.push(`${openSentence(andList(setup))}.`);
       if (p.trade) out.push(`${p.trade} trades off ${their} bishop on ${p.bishop}, the best defender of that king.`);
       if (p.hPawn) out.push(`The h-pawn goes ${p.hPawn.from === p.hPawn.to ? '' : `from ${p.hPawn.from} `}to ${p.hPawn.to} to hit ${their} pawn on ${p.hPawn.hits} and open the h-file.`);
-      if (p.gPawn) out.push(`${Your} pawn on ${p.gPawn.support} backs a g-pawn push${p.gPawn.kicks ? `, and g5 would kick ${their} knight off ${p.gPawn.kicks}` : ''}.`);
+      if (p.gPawn) out.push(`${Your} pawn on ${p.gPawn.support} backs a g-pawn push${p.gPawn.kicks ? `, and ${p.side === 'w' ? 'g5' : 'g4'} would kick ${their} knight off ${p.gPawn.kicks}` : ''}.`);
       return out.join(' ');
     }
     case 'storm-slow':
-      return `The kings are on opposite wings, but ${your} pawn storm is slow here: the pawn on ${p.pawn} needs ${NUM[p.pushes] ?? p.pushes} moves to reach ${p.contact} and touch the hook on ${p.hook}. Attack with pieces instead: ${p.piece} is among the best moves.`;
+      return `The kings are on opposite wings, but ${your} pawn storm is slow here: the pawn on ${p.pawn} needs ${NUM[p.pushes] ?? p.pushes} moves to reach ${p.contact} and touch the hook on ${p.hook}. ${mine ? `Attack with pieces instead: ${p.piece} is among the best moves.` : `Their attack comes with pieces instead: ${p.piece} is among their best moves.`}`;
     case 'majority-push':
       return `${Your} ${p.wing} majority, ${NUM[p.count] ?? p.count} pawns against ${NUM[p.against] ?? p.against}, is the plan. ${p.support ? `${p.support} and then ${p.push}` : p.push} ${p.support ? 'push' : 'pushes'} for a passed pawn.`;
     case 'rooks-centre': {
@@ -3114,6 +3114,12 @@ export function renderLineTactic(r: LineTactic, student: 'w' | 'b'): string {
     case 'missed': return closeSentence(`${move} was there: it ${rest}`);
     case 'walks-into': return closeSentence(`${r.played ?? 'That move'} walks into ${move}, which ${rest}`);
     case 'line': return closeSentence(pre.length > 0 ? `After ${pre.join(' ')}, ${move} ${rest}` : `${move} ${rest}`);
+    case 'standing': {
+      const NUM = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+      const n = r.count ?? 2;
+      const whose = (r.fen.split(' ')[1] === 'b' ? 'b' : 'w') === student ? 'your' : 'their';
+      return closeSentence(`${openSentence(NUM[n] ?? String(n))} of ${whose} moves here run into ${move}, which ${rest}`);
+    }
     case 'try': {
       const [first, ...mid] = pre;
       return closeSentence(`If ${first}, ${mid.length > 0 ? `${mid.join(' ')} and ` : ''}${move} ${rest}`);
@@ -3203,7 +3209,7 @@ export function renderWhyNot(d: WhyNotData): string {
       first = `${d.name} runs into ${r.reply}, which hits ${andList(r.targets.map((t) => `${own} ${t.piece} on ${t.square}`))} at once`;
       break;
     case 'check-king':
-      first = `${d.name} runs into ${r.reply}, and ${own} king has to walk to ${r.king}`;
+      first = `${d.name} runs into ${r.reply}, and ${own} king has to move, so it can no longer castle`;
       break;
     case 'exposed':
       first = `${d.name} leaves ${own} ${r.piece} loose on ${r.square}: nothing guards it there, and ${r.hitter} hits it`;

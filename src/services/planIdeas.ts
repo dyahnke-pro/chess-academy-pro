@@ -325,7 +325,9 @@ function fianchettoAttack(c: Chess, fen: string, side: Color, sideCp: number | n
   let hPawn: { from: string; to: string; hits: string } | null = null;
   const hp = pawns(c, side).find((p) => p[0] === 'h');
   const h5 = side === 'w' ? 'h5' : 'h4';
-  if (hp) {
+  // A pawn already on (or past) h5 has no push to it: the walk toward h5
+  // would never reach it (it looped forever on an h6 pawn).
+  if (hp && (rankOf(h5) - rankOf(hp)) * dirOf(side) > 0) {
     let clear = true;
     for (let r = rankOf(hp) + dirOf(side); r !== rankOf(h5) + dirOf(side); r += dirOf(side)) if (c.get(sq(7, r) as Square)) clear = false;
     if (clear && rankOf(hp) !== rankOf(h5)) hPawn = { from: hp, to: h5, hits: g };
@@ -473,6 +475,21 @@ function rooksCentre(c: Chess, fen: string, side: Color): PlanIdea | null {
 }
 
 // ── develop-next ───────────────────────────────────────────────────────────
+/** Is `san` legal for `side` once only its moves `own` are played from
+ *  `fen` (the other side passing between them)? */
+function legalAfterOwn(fen: string, side: Color, own: readonly string[], san: string): boolean {
+  let f = fen;
+  for (const o of own) {
+    const c = load(withMover(f, side) ?? '');
+    if (!c) return false;
+    try { c.move(o); } catch { return false; }
+    f = c.fen();
+  }
+  const c = load(withMover(f, side) ?? '');
+  if (!c) return false;
+  try { c.move(san); return true; } catch { return false; }
+}
+
 function developNext(fen: string, side: Color, lines: readonly EngineLine[]): PlanIdea | null {
   const c = load(fen);
   if (!c) return null;
@@ -496,6 +513,9 @@ function developNext(fen: string, side: Color, lines: readonly EngineLine[]): Pl
       const castles = m.flags.includes('k') || m.flags.includes('q');
       const home = castles || ((m.piece === 'n' || m.piece === 'b') && m.from[1] === backRank && !m.captured && minorsHome(b, side));
       if (i === start && !home) break;
+      // "X first, then Y" must be a plan the side can play on its own: Y
+      // stands only when it is legal after the moves already named.
+      if (home && i > start && !legalAfterOwn(fen, side, out, m.san)) break;
       if (home) out.push(m.san);
     }
     if (out.length) return { kind: 'develop-next', side, moves: out };

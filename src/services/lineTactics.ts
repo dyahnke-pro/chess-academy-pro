@@ -133,7 +133,10 @@ export function pinsBy(b: Chess, from: Square): PinRead[] {
           if (u.color === pinner.color || u.piece === 'p' || u.piece === 'k') break;
           first = u;
         } else {
-          if (u.color !== pinner.color && (u.piece === 'k' || ((u.piece === 'q' || u.piece === 'r') && STRIKE_VALUE[u.piece] > STRIKE_VALUE[first.piece]))) {
+          // A pinned piece that moves along the pin line takes the pinner:
+          // the rook on f1 "pinned" to g1 by a queen on e1 just captures it.
+          const alongLine = raysOf(first.piece).some(([a, c]) => a === -df && c === -dr);
+          if (!alongLine && u.color !== pinner.color && (u.piece === 'k' || ((u.piece === 'q' || u.piece === 'r') && STRIKE_VALUE[u.piece] > STRIKE_VALUE[first.piece]))) {
             out.push({ pinner, pinned: first, behind: u });
           }
           break;
@@ -414,11 +417,15 @@ export type StrikeRole =
   | 'missed'
   /** A try of the side to move (a worse line in the fan, or a tapped try)
    *  that the other side punishes with it. */
-  | 'try';
+  | 'try'
+  /** The same shot punishes two or more of the side to move's tries: a
+   *  threat standing on the board, said once (`count` tries), never once per
+   *  try ("If …d5, Nxe6 forks…", "If …Rb8, Nxe6 forks…", …). */
+  | 'standing';
 
 /** `fen`: the board the strike's line starts on; `played`: the move played
  *  (SAN, marked), for the move that walks into it. */
-export interface LineTactic { role: StrikeRole; strike: Strike; fen: string; tryFirst: string | null; played: string | null }
+export interface LineTactic { role: StrikeRole; strike: Strike; fen: string; tryFirst: string | null; played: string | null; count?: number }
 
 const uciOf = (fen: string, san: string): string | null => {
   try { const m = new Chess(fen).move(san); return `${m.from}${m.to}${m.promotion ?? ''}`; } catch { return null; }
@@ -474,6 +481,7 @@ export function lineTactics(i: LineTacticsInput): LineTactic[] {
   // The side to move's tries the other side punishes.
   const tries = [...i.lines.slice(1), ...(i.tries ?? [])];
   const seen = new Set<string>();
+  const tryReads: LineTactic[] = [];
   for (const t of tries) {
     if (!t.moves[0] || seen.has(t.moves[0])) continue;
     seen.add(t.moves[0]);
@@ -483,7 +491,35 @@ export function lineTactics(i: LineTacticsInput): LineTactic[] {
     // Bxd5+ forks the king and the a8 rook).
     const strikes = strikesInLine(i.fen, t.moves, t.mate).filter((x) => x.seat !== toMove && x.at >= 1 && x.at <= MAX_AT + 2 && MOTIFS_FIRST.includes(x.motif));
     if (strikes.length === 0 || strikes[0].at > MAX_AT) continue;
-    for (const s of strikes.slice(0, 2)) out.push({ role: 'try', strike: s, fen: i.fen, tryFirst: t.moves[0], played: null });
+    for (const s of strikes.slice(0, 2)) tryReads.push({ role: 'try', strike: s, fen: i.fen, tryFirst: t.moves[0], played: null });
+  }
+  // A shot that punishes two or more tries is the board's threat, not any
+  // one try's fault: said once, with how many tries run into it.
+  // Keyed by the striking move alone: …Qxc4 that takes a bishop after some
+  // tries and pins a knight after others is still one threat, said as what
+  // it does after most of them.
+  const shotKey = (r: LineTactic): string | null => (r.strike.motif === 'mate' || r.strike.motif === 'greek-gift' ? null
+    : `${r.strike.at}:${r.strike.path[r.strike.at]}`);
+  const groups = new Map<string, LineTactic[]>();
+  for (const r of tryReads) { const k = shotKey(r); if (k) groups.set(k, [...(groups.get(k) ?? []), r]); }
+  const said = new Set<string>();
+  for (const r of tryReads) {
+    const k = shotKey(r);
+    const g = k ? groups.get(k)! : [r];
+    if (new Set(g.map((x) => x.tryFirst)).size < 2) { out.push(r); continue; }
+    if (said.has(k!)) continue;
+    said.add(k!);
+    // The reading most of the tries share (motif and targets), the first of it.
+    const sig = (x: LineTactic): string => `${x.strike.motif}:${x.strike.targets.map((u) => u.square).join('-')}`;
+    const tally = new Map<string, number>();
+    for (const x of g) tally.set(sig(x), (tally.get(sig(x)) ?? 0) + 1);
+    const [top, n] = [...tally.entries()].sort((a, b) => b[1] - a[1])[0];
+    // No reading shared by two tries: each stays its own "if".
+    if (n < 2) { out.push(...g); continue; }
+    const lead = g.find((x) => sig(x) === top)!;
+    out.push({ role: 'standing', strike: lead.strike, fen: i.fen, tryFirst: null, played: null, count: new Set(g.filter((x) => sig(x) === top).map((x) => x.tryFirst)).size });
+    // A try the same move punishes differently (it forks the queen there) keeps its own "if".
+    out.push(...g.filter((x) => sig(x) !== top));
   }
   return out;
 }
