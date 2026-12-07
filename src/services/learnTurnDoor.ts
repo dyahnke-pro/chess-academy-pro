@@ -126,6 +126,33 @@ function occupantOf(fen: string, square: string): string | null {
 /** The square holds the same thing on one of the fact's boards as on the
  *  chance's board — the same piece of the same side, or empty on both. An
  *  unreadable board reads as the same, so the hold stays. */
+/** The squares whose occupant changed between two boards — the move that
+ *  separates them (two squares; four for castling, three for en passant). A
+ *  fact on these squares is about the move just played: on 87 hand-labelled
+ *  notes of his, a fact touching the move was his idea twice as often as the
+ *  rest (26% against 12%), and leading with it took his first idea from 15 to
+ *  29 of 87 (`thoughtComposer.touchesMove`). */
+export function squaresChanged(before: string, after: string): ReadonlySet<string> {
+  const grid = (fen: string): string[] => {
+    const out: string[] = [];
+    for (const row of (fen.split(' ')[0] ?? '').split('/')) {
+      for (const ch of row) {
+        if (/\d/.test(ch)) for (let i = 0; i < Number(ch); i += 1) out.push('');
+        else out.push(ch);
+      }
+    }
+    return out;
+  };
+  const a = grid(before);
+  const b = grid(after);
+  const changed = new Set<string>();
+  if (a.length !== 64 || b.length !== 64) return changed;
+  for (let i = 0; i < 64; i += 1) {
+    if (a[i] !== b[i]) changed.add(`${'abcdefgh'[i % 8]}${8 - Math.floor(i / 8)}`);
+  }
+  return changed;
+}
+
 function sameOccupant(square: string, factBoards: readonly string[], chanceFen: string): boolean {
   const there = occupantOf(chanceFen, square);
   if (there === null) return true;
@@ -1141,6 +1168,16 @@ export function decideTurn(
   //      inside a beat, the lane table only as the tie-break for facts that
   //      carry no stakes.
   const stakeOf = (x: Survivor): number => stakeValue(x.src.stakes) ?? 0;
+  /** THE NEWS FIRST (David 2026-12-06, measured on his gold notes): a fact on
+   *  the squares of their reply — the move just played on the board on screen
+   *  — leads its peers. How many of the move's squares it touches. */
+  const replySquares = boards?.studentMove ? squaresChanged(boards.studentMove, boards.now) : null;
+  const onMove = (f: VoiceFact): number => {
+    if (!replySquares || replySquares.size === 0) return 0;
+    let n = 0;
+    for (const q of new Set(f.squares ?? [])) if (replySquares.has(q)) n += 1;
+    return n;
+  };
   /** A fact that TEACHES — its role says so, or (no role) its lane is not a
    *  board description. A teaching fact is a reason, never "an aside". */
   const teaches = (x: Survivor): boolean => {
@@ -1329,7 +1366,7 @@ export function decideTurn(
   // right (important). An earlier wave's idea anchors this wave's.
   const isCore = (x: Survivor): boolean => CORE_STEPS.has(stepOf(x));
   // A reason leads the thread over a description; then the more valuable.
-  const coreLive = survivors.filter((x) => live(x) && isCore(x)).sort((a, b) => Number(teaches(b)) - Number(teaches(a)) || value(b) - value(a));
+  const coreLive = survivors.filter((x) => live(x) && isCore(x)).sort((a, b) => Number(teaches(b)) - Number(teaches(a)) || onMove(b.fact) - onMove(a.fact) || value(b) - value(a));
   const priorThread = priorLead?.thread ?? null;
   const touches = (x: { fact: VoiceFact }, sq: readonly string[]): boolean => (x.fact.squares ?? []).some((q) => sq.includes(q));
   const thread = priorThread ? coreLive.find((x) => touches(x, priorThread)) ?? null : coreLive[0] ?? null;
@@ -1494,7 +1531,7 @@ export function decideTurn(
   };
   const threadFirst = (f: VoiceFact): number => (thread && f === thread.fact ? 0 : 1);
   const worth = (f: VoiceFact): number => { const src = sourceOf(f); return src ? value({ fact: f, lane: src.lane, src }) : 0; };
-  keep.sort((a, b) => stepRank(a) - stepRank(b) || threadFirst(a) - threadFirst(b) || beatOf(a) - beatOf(b) || worth(b) - worth(a));
+  keep.sort((a, b) => stepRank(a) - stepRank(b) || threadFirst(a) - threadFirst(b) || beatOf(a) - beatOf(b) || onMove(b) - onMove(a) || worth(b) - worth(a));
   // What this wave held joins the turn's holds — the producer's own claims,
   // never the per-move reason marker (a held reason must not silence the
   // reason a later wave gives the same move).
