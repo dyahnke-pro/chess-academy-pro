@@ -4,6 +4,9 @@ This file is loaded automatically in every Claude Code session. Follow these ins
 
 ---
 
+# 🔴 ACTIVE BUILD — THE DANYA VOICE BUILD (David 2026-12-06): read `docs/danya-build/README.md` FIRST
+Its rules (the 95% bar, what may be excluded, nothing cut as small talk, Danya can make mistakes and we won't, speed, main only when David says, no game replay until the composer is trained) and its state live there, updated with every commit of the build. After a context reset, re-read it before touching anything.
+
 # 🎯 THE FOUNDATION — READ THIS FIRST, EVERY SESSION (David 2026-09-18, LOCKED: "This realization is the foundation of your memory. Anytime you regain context it starts at this foundation.")
 
 Everything below this section is detail hanging off this. A session that reads

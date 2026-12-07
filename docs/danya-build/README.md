@@ -1,0 +1,113 @@
+# THE DANYA VOICE BUILD — rules and state (read this first after any context reset)
+
+Started 2026-12-06 with David. Branch: `claude/danya-decision-test`. This file is the
+build's memory: every rule David set, where the data lives, what is merged, what is open.
+Update it in the same commit as the work. If something here disagrees with a chat
+summary, THIS FILE wins.
+
+## The goal (David's words, in order)
+1. The coach (lessons, Learn, Review) says what GM Naroditsky (Danya) would say at that
+   move, computed deterministically: no LLM at app runtime ("so it doesn't cost me money
+   when people use the app").
+2. Step 1: hand gold from his TRANSCRIPTS tied to exact FENs (not our notes — "they are
+   missing key ideas").
+3. Step 2: build EVERY missing computer, not a few ("Build everything that is missing").
+4. Step 3: design/train the composer (and Learn's decider) to say ONLY the things he
+   says, at the moments he says them.
+5. Then work another game and repeat.
+6. The narration TABLE: generated from ALL his videos and ALL positions; it is "a
+   massively important part of the build" — double and triple check it.
+
+## Locked rules (David, 2026-12-06)
+- **THE BAR IS 95%.** Every builder: ≥95% of its kinds' ideas computed as the same
+  claim. Tagger: ≥95% recall and precision vs the hand gold (no kind below 90%).
+  Composer: on held-out videos ≥95% of what it says is his idea, and ≥95% of his
+  computed ideas are said.
+- **Exclusions are reviewed BY HAND by the lead.** Valid only if: false on the board /
+  refuted by the engine; the board truly does not exist; not chess teaching at all.
+  NOT valid: "advice", "a judgement", "a try", "general", "recap", "not a board fact",
+  "small talk", "off-topic". Tries are facts about the try's board (relation `try`,
+  said "if …"); principles/habits/practical advice are triggered reads.
+- **Nothing gets cut as small talk.** General principles, habits, practical advice,
+  history, other games, clock advice, recaps: ALL are ideas and ALL get built.
+- **Danya can make mistakes; we won't.** Where the engine refutes his claim, the gold
+  marks it `checkerFlag` (his view). The coach says the engine-true version. Where his
+  PRACTICAL move differs from the engine's best within a small margin, say his reason AND
+  that the engine prefers another move (engine line behind Show the line).
+- **Never quote him.** Ideas are in our words (≤15 words, never 6+ of his words in a row).
+  Raw transcripts never enter the repo.
+- **Speed.** Build and merge to the branch with as little delay as possible. No
+  typecheck / gate suites while building; each builder runs only its own tests.
+- **Main only when David says.** "It goes to main when I tell you it does. And that will
+  be when we have a FULLY functioning coach." All checks (ship-check, gates, prod audits)
+  run once, before that push — not during the build.
+- **No game replay until the decider and composer are trained** ("Run a game only after
+  the decider and composer have been trained").
+- **Use many agents, at the same level of detail; agents strengthen the work, never
+  detract.** Each builder gets its own worktree; the lead merges. A reviewer agent checks
+  merged work for false lines / duplicates / voice / generality.
+- **Small tests first** (8-note bench subsets, not 40-minute runs) when testing a change.
+- Keep David posted on progress, with honest numbers (say the inflated number AND the
+  real one when exclusions are large).
+
+## Data
+- **Video bank** (his transcript tied to exact boards): 438 videos, 22,888 moments
+  `{ply, t, fen, line, said}`. Gitignored. Recover:
+  `for f in $(git ls-tree -r --name-only 09120f6 -- data/video-narration/); do git show 09120f6:$f > /tmp/bank/$(basename $f); done`
+- **Hand gold:** `data/danya-gold-transcript/<videoId>.json` — 7 games, 903 ideas
+  (first pass + independent checker + a sweep for dropped ideas; `source`: checker |
+  sweep; `checkerFlag` = refuted by board/engine). Games: 6si_sctYAS0 (French Adv.),
+  1671V8LrEwk (Italian), 26ZXZEiudhA (Scandinavian), 2Mys0GRUgM4 (KID Sämisch),
+  475QvJRimkI (Caro Fantasy), lLkqjBOGgek (QGD), Y-a6cV08zDM (Scotch). The last two have
+  no computed-matching yet.
+- Older gold (our notes, superseded): `data/danya-gold/*.json` (123 notes).
+- Agent work inputs (regenerate if /tmp is gone): `/tmp/tgold/input/<id>.json` =
+  bank moments + bench-dump notes (`scripts/` bench: `DANYA_BENCH=1 DANYA_BENCH_READS=…
+  DANYA_BENCH_IDS=… DANYA_BENCH_DUMP=… npx vitest run src/services/danyaBench.measure.test.ts`).
+- Agent briefs: `docs/danya-build/briefs/` (BRIEF = label a game, BRIEF2 = label a new
+  game, CHECK = second-pass checker, SWEEP = dropped-idea sweep, BUILD = builder rules
+  incl. the 95% bar). Copy to /tmp/tgold/ when re-launching agents.
+- Engine reads of every bank position (for the table): `scripts/danya-gold/bank-reads.py`
+  → `/tmp/bankreads/reads.jsonl` (16,652 positions, depth 14, MultiPV 5, resumable).
+
+## Baseline (before the build, on the 5 first games)
+His ideas computed 28%, said 20%. Picking by fact type tops out ~1 line in 4 being his.
+
+## Merged into the branch (2026-12-06)
+- Lesson composer: a fact on the move's own squares leads (`thoughtComposer.touchesMove`);
+  Learn door: the fact on their reply's squares leads (`learnTurnDoor.squaresChanged`).
+- `opponentIntent` reads the seat (never names the student's move as theirs).
+- Lessons name the opening on the move that makes it (`openingNamed`,
+  `WriterSettings.namesOpening`), Maróczy said as the Fantasy Variation.
+- `hisVoice`: picturePlan speaks (his idea 3 of 9).
+- New computers: `evalWords` (grades, main mistake, practical move, decision weight),
+  `planIdeas` (+ knownAttack engine veto, nextPlans d2-knight fix), `lineTactics`,
+  `whyNotMove`, `squareReads` (+ `openingRoadsAhead`), `purposeIdeas` (+ speed-run reads
+  no longer name the engine move on a turn a different move was played).
+- Coverage by group (counted / with exclusions noted): evalWords 52/53 (23 excl.),
+  plans 53/68 (13 excl.), tactics 23/24 (7), why-not 33/44 (26), squares 82/82 (34),
+  purpose 69/69 (9). Exclusions are being re-reviewed under the stricter rule.
+
+## In flight (worktrees /home/claude/wt-<name>, branches danya-build-<name>)
+whynot (to 95%), plans (to 95%), habits (principle/habit/practical as triggers), tries
+(try-board reads), judge (development/passivity/healthy structure/king safe/prediction/
+wing pressure), composer (design + first fit vs held-out videos), review (false lines,
+duplicates, voice, generality), tagger (scripts/danya-table/, DeepSeek offline, must hit
+95% vs gold before running all videos). Background: bank engine reads.
+
+## Next
+1. Merge each group; send the finished ones back for their gaps to 95%.
+2. Match the 2 new games' gold to our computers (held-out test of generality).
+3. Table: tagger passes 95% → tag all 438 videos → a separate agent hand-checks samples
+   on unseen videos → the lead reads a sample → fit the "when he says what" table.
+4. Train the composer and Learn's decider on the table; measure on held-out videos.
+5. Only then replay a game for David. Then main, when David says.
+
+## Known open issues
+- `oneRenderer` gate counts templates in statusBand / wrongTryRefutation /
+  CoachGameReview (pre-existing). Pre-existing failing tests: moveThoughtFacts ×2,
+  planThread ×3, outcomeSentences, captureSaidOnce, chatAnswersEveryComputer, others —
+  all fixed before main.
+- `setUpChance` says "their queen is lost" where the queen escapes (26ZX 21.Ng4).
+- Our opening book stops ~15 plies: "book move" / "heavy theory" ideas need deeper data.
+- Learn line "Take your pawn chain apart with their own pawns" reads wrong (seat).
