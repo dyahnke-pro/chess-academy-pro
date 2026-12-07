@@ -548,16 +548,20 @@ function holeReason(fen: string, m: Move): WhyNotReason | null {
     const sq = `${String.fromCharCode(f)}${r}` as Square;
     const on = after.get(sq);
     if (on && on.color === m.color) continue;
+    // A central square (the c- to f-files): a hole on the rim is no lasting harm.
+    if (sq[0] < 'c' || sq[0] > 'f') continue;
     if (isOutpost(before, sq, them, false) || !isOutpost(after, sq, them, false)) continue;
     // a minor of theirs within reach of the square
     let by: { piece: string; square: string } | null = null;
+    // A knight or bishop of theirs that hits the square now, or a knight that
+    // gets there (or hits it) in one move: the piece that lives in a hole.
     for (const s2 of after.attackers(sq, them)) { const p = after.get(s2); if (p && (p.type === 'n' || p.type === 'b')) { by = { piece: name(p.type), square: s2 }; break; } }
     if (!by) {
       const asThem = asIfToMove(after.fen(), them);
       const tb = asThem ? boardOf(asThem) : null;
       if (tb) {
         for (const mv of tb.moves({ verbose: true })) {
-          if ((mv.piece !== 'n' && mv.piece !== 'b') || mv.captured) continue;
+          if (mv.piece !== 'n' || mv.captured) continue;
           const c = boardOf(tb.fen());
           if (!c || !play(c, uciOf(mv))) continue;
           if (mv.to === sq || c.attackers(sq, them).includes(mv.to)) { by = { piece: name(mv.piece), square: mv.from }; break; }
@@ -584,6 +588,8 @@ function pawnLooseReason(fen: string, m: Move): WhyNotReason | null {
     if (pawnGuards(before, p.square) !== 1 || pawnGuards(after, p.square) !== 0) continue;
     let open = after.board().flat().some((q) => !!q && q.color === them && (q.type === 'r' || q.type === 'q'));
     for (let k = 1; k <= 8; k += 1) { const q = after.get(`${p.square[0]}${k}` as Square); if (q && q.type === 'p' && q.color === them) open = false; }
+    // Only a pawn they can get at: on a file open to their rooks, or hit already.
+    if (!open && after.attackers(p.square, them).length === 0) continue;
     return { kind: 'pawn-loose', square: p.square, open };
   }
   return null;
