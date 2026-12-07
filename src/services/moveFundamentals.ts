@@ -78,6 +78,9 @@ export type MoveFundamentalId =
   /** COVERS THE FORK SQUARE (his "from a6 the knight defends c7"): a square
    *  their knight could land on safely to fork two big pieces is covered now. */
   | 'covers-fork'
+  /** TAKE WITH THE PIECE, NOT THE PAWN (his "recapture on b5 with the knight,
+   *  not the pawn"): the pawn could take too, and would double its pawns. */
+  | 'recapture-structure'
   /** A pawn move that frees a home-square bishop's diagonal (d3 opens c1; g3
    *  prepares the fianchetto). Its own idea, so "develop" taught on move 3 does
    *  not silence it on move 9 (hand walk 2026-09-24). */
@@ -139,6 +142,7 @@ export const FUNDAMENTAL_CLAIM_FAMILY: Record<MoveFundamentalId, string | null> 
   'cuts-guard': null,
   'readies-development': null,
   'covers-fork': null,
+  'recapture-structure': null,
   'open-diagonal': null,
   tempo: null,
   'attack-defender': null,
@@ -239,6 +243,7 @@ export const MOVE_FUNDAMENTAL_TAG: Record<MoveFundamentalId, MisconceptionTagId 
   'cuts-guard': null,
   'readies-development': null,
   'covers-fork': null,
+  'recapture-structure': null,
   outpost: 'misplaced-piece',
   // No tag names "ceded the centre" — `space-conceded` is the space axis, not
   // the centre one, and mapping here would file centre evidence under space.
@@ -1365,6 +1370,33 @@ export function computeMoveFundamentals(
     }
   } catch { /* no read */ }
 
+  // ── TAKE WITH THE PIECE, NOT THE PAWN (his "recapture on b5 with the
+  //    knight, not the pawn"): a piece takes where a pawn of the mover's
+  //    could take too, and the pawn's capture would stack two of its pawns on
+  //    one file.
+  if (mv.captured && mv.piece !== 'p') {
+    try {
+      const pre = new Chess(fenBefore);
+      const pawnTake = pre.moves({ verbose: true }).find((x) => x.piece === 'p' && x.to === mv.to && x.captured);
+      if (pawnTake) {
+        const file = mv.to[0];
+        const stacked = pre.board().flat().some((c) => c && c.type === 'p' && c.color === mover && c.square[0] === file);
+        if (stacked) {
+          const mn = PIECE_NAME[mv.piece] ?? 'piece';
+          out.push({
+            id: 'recapture-structure',
+            weight: 38,
+            led: `takes with the ${mn}, not the pawn: taking with the pawn on ${pawnTake.from} would double your pawns on the ${file}-file`,
+            selfContained: `takes on ${mv.to} with the ${mn} and keeps your pawns healthy — the pawn capture would double them on the ${file}-file`,
+            imperative: `take on ${mv.to} with a piece, not the pawn that would double your pawns`,
+            pointer: `see what a pawn recapture on ${mv.to} does to your pawns`,
+            squares: [mv.to, pawnTake.from],
+          });
+        }
+      }
+    } catch { /* no read */ }
+  }
+
   // ── THE SQUARE, WHILE IT IS FREE (Danya gold: "…Bf5 now, before Bd3 takes
   //    the square away"). A minor developing to a square it lands on safely
   //    now, where one developing move of theirs (a knight or bishop off its
@@ -1909,6 +1941,7 @@ const PRINCIPLE_REASON: Record<MoveFundamental['id'], string | null> = {
   'cuts-guard': 'a guard along a line can be cut: step in between, and what it held is loose',
   'readies-development': 'make the square safe first, then develop to it',
   'covers-fork': 'find the squares where their knight forks, and cover them before it gets there',
+  'recapture-structure': 'before taking back with a pawn, look at what it does to your pawns',
 };
 
 
@@ -1991,6 +2024,7 @@ const REASON_NAMES_SIDES: Record<MoveFundamental['id'], boolean> = {
   'cuts-guard': true,
   'readies-development': true,
   'covers-fork': true,
+  'recapture-structure': true,
 };
 
 /** The reason a rule gives is TRUE on this board. The tempo reason talks about
@@ -2081,6 +2115,7 @@ const REPEAT_TEACHES: Record<MoveFundamental['id'], boolean> = {
   'cuts-guard': false,
   'readies-development': false,
   'covers-fork': false,
+  'recapture-structure': false,
 };
 
 /** Which positive fundamentals are opening PRINCIPLES a beginner is taught.
@@ -2109,6 +2144,7 @@ const IS_OPENING_PRINCIPLE: Record<MoveFundamental['id'], boolean> = {
   'cuts-guard': false,
   'readies-development': false,
   'covers-fork': false,
+  'recapture-structure': false,
   // Kicking a piece with a pawn to gain time is taught as a rule of the
   // opening — his 9.f4 "chasing the knight away".
   tempo: true,
