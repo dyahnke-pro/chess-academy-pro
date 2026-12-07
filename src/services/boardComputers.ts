@@ -97,7 +97,7 @@ import { queenNet, queenNetLine } from './queenNet';
 import { bothSaved, bothSavedLine, type ReplyLine } from './bothSaved';
 import { perpetualCheck, perpetualStartedBy, perpetualLine, winningAnyway, windmill, windmillStartedBy, windmillLine } from './repeatingChecks';
 import { minorMatchup } from './minorMatchup';
-import { kingSiege, siegeSpeaks, siegeLine, siegeSquares, backRankWeakness, backRankLine, backRankSquares, loadedDiscovery, discoverySpeaks, discoveryLine, discoverySquares, kingSacrifice, kingSacrificeLine, kingSacrificeSquares } from './kingSiege';
+import { kingSiege, siegeSpeaks, siegeLine, siegeSquares, thinAttack, backRankWeakness, backRankLine, backRankSquares, loadedDiscovery, discoverySpeaks, discoveryLine, discoverySquares, kingSacrifice, kingSacrificeLine, kingSacrificeSquares } from './kingSiege';
 import { stalemateTrick, stalemateTraps, stalemateTrapLine, stalemateTrickLine } from './stalemateWatch';
 import { intoTheirCamp, intoTheirCampLine } from './intoTheirCamp';
 import { pressureOf, pressureLine } from './targetSelector';
@@ -208,7 +208,7 @@ import { pieceMovedAgain } from './pieceMovedAgain';
 import { queenChased, queenChasedLine } from './queenChased';
 import { practicalRead } from './practicalRead';
 import { sideStuck } from './sideStuck';
-import { renderQueenExposed, renderPracticalRead, renderSideStuck } from './teachingSentence';
+import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack } from './teachingSentence';
 import { blockade, blockadeLine } from './blockade';
 import { tradeOfferAt, tradeOfferLine } from './tradeOffer';
 import { fileTradeAt, fileTradeLine } from './fileTrade';
@@ -4603,7 +4603,22 @@ export const BOARD_COMPUTERS = {
       for (const defender of ['w', 'b'] as const) {
         const atkCp = whiteCp === null ? null : defender === 'b' ? whiteCp : -whiteCp;
         const now = kingSiege(fenAfter, defender);
-        if (!now || !siegeSpeaks(fenAfter, now, atkCp)) continue;
+        if (!now) continue;
+        if (!siegeSpeaks(fenAfter, now, atkCp)) {
+          // The queen alone on the king: the move brought it, nothing else bears.
+          let to: string | null = null;
+          try { const m = new Chess(fenBefore).move(san); to = m.piece === 'q' && m.color !== defender && !m.captured ? m.to : null; } catch { to = null; }
+          const thin = to ? thinAttack(fenAfter, now, to, atkCp) : null;
+          if (thin) {
+            const mine = thin.defender !== student;
+            const text = renderThinAttack({ mine, queen: thin.queen, king: thin.king, defenders: thin.defenders, coming: thin.coming });
+            const squares = [thin.queen, thin.king, ...thin.defenders.map((d) => d.square)];
+            const key = `thin-attack:${thin.queen}:${thin.king}`;
+            out.push(fact({ key, claims: [key, `king-attack:${thin.king}`], text, proof: squaresProof(text, squares) ?? NO_PROOF.description, squares, stakes: null,
+              seat: mine ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: fenAfter }));
+          }
+          continue;
+        }
         const was = kingSiege(fenBefore, defender);
         if (was && siegeSpeaks(fenBefore, was, atkCp)) continue;
         const text = siegeLine(now, student, fenAfter);

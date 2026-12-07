@@ -4015,3 +4015,15 @@ export function renderSideStuck(v: { mine: boolean; pieces: number; free: Readon
     `${v.mine ? 'Your' : 'Their'} pieces are tied up: only the ${SQ_PIECE[f.piece] ?? 'piece'} on ${f.square} can move without losing something${pawns}.`,
   ], stemKeyOf(`${f.square}|${v.pieces}`));
 }
+
+/** THE QUEEN ALONE (`kingSiege.thinAttack`): `mine` — the attacking queen is
+ *  the student's. */
+export function renderThinAttack(v: { mine: boolean; queen: string; king: string; defenders: ReadonlyArray<{ square: string; piece: string }>; coming: ReadonlyArray<{ square: string; piece: string }> }): string {
+  const kingOwner = v.mine ? 'their' : 'your';
+  const defs = andList(v.defenders.map((d) => `${SQ_PIECE[d.piece] ?? 'piece'} on ${d.square}`));
+  const join = v.coming.length === 1 ? ` The ${SQ_PIECE[v.coming[0].piece] ?? 'piece'} on ${v.coming[0].square} is the one piece a move from joining.` : '';
+  return rotateStem([
+    `${v.mine ? 'Your' : 'Their'} queen on ${v.queen} is the only piece aimed at ${kingOwner} king on ${v.king}, and the ${defs} guard it. An attack with the queen alone is not yet convincing: it needs more pieces.${join}`,
+    `That is an attack with one piece: ${v.mine ? 'your' : 'their'} queen on ${v.queen} against ${kingOwner} king, with the ${defs} defending. Not enough attackers yet.${join}`,
+  ], stemKeyOf(`${v.queen}|${v.king}`));
+}

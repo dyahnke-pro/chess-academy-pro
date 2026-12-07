@@ -238,6 +238,31 @@ export function kingSiege(fen: string, defender: Color): KingSiege | null {
   };
 }
 
+/** THE ATTACK WITH THE QUEEN ALONE (his "an attack with only the queen
+ *  involved is not yet convincing", "no knockout yet: not enough attackers"):
+ *  the queen move to `movedTo` (not a capture, past move ten, within three
+ *  squares of the king, the queen itself not attacked — a trade offer is not
+ *  an attack) is the only piece bearing on the king's squares, at most one
+ *  more is a move from joining, two or more defenders guard the king, the
+ *  queen threatens no mate, and the engine does not already call it winning.
+ *  Data: the queen's square, the defenders, the pieces that could join. */
+export interface ThinAttack { king: Square; defender: Color; queen: Square; defenders: SiegePiece[]; coming: SiegePiece[] }
+export const THIN_ATTACK_CP = 150;
+export function thinAttack(fen: string, s: KingSiege, movedTo: string, attackerCp: number | null): ThinAttack | null {
+  const c = load(fen);
+  if (!c) return null;
+  const q = c.get(movedTo as Square);
+  if (!q || q.type !== 'q' || q.color === s.defender) return null;
+  if (Number(fen.split(' ')[5] ?? '0') < 10) return null;
+  if (Math.max(Math.abs(fileOf(movedTo) - fileOf(s.king)), Math.abs(rankOf(movedTo) - rankOf(s.king))) > 3) return null;
+  if (c.isAttacked(movedTo as Square, s.defender)) return null;
+  if (s.attackers.length !== 1 || s.attackers[0].square !== movedTo) return null;
+  if (s.coming.length > 1 || s.defenders.length < 2) return null;
+  if (attackerCp !== null && attackerCp >= THIN_ATTACK_CP) return null;
+  if (hasMateThreat(fen, s.defender)) return null;
+  return { king: s.king, defender: s.defender, queen: movedTo, defenders: s.defenders, coming: s.coming };
+}
+
 /** The pieces far from home: two moves or more from helping, or out of reach. */
 export function farFromHome(s: KingSiege): KingSiege['away'] {
   return s.away.filter((p) => p.moves === null || p.moves >= 2);
