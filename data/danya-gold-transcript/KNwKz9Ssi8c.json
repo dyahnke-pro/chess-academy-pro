@@ -10,7 +10,7 @@
    "idea": "Sound basic principles alone produce the moves of this game",
    "kind": "principle",
    "about": "general",
-   "register": "review",
+   "register": "live",
    "computedBy": [],
    "ourLineSaid": false
   },
@@ -1584,41 +1584,6 @@
    "register": "review",
    "computedBy": [],
    "ourLineSaid": false
-  },
-  {
-   "t": 1225.5,
-   "fen": "rnb1kb1r/pp2pppp/5n2/2pq4/3P4/2P2N2/PP3PPP/RNBQKB1R b KQkq - 2 5",
-   "noteId": "vc-KNwKz9Ssi8c-10",
-   "san": "Nf3",
-   "side": "w",
-   "idea": "Nf6 and Nf3 reach a famous, deeply studied theoretical position",
-   "kind": "opening-name",
-   "about": "board",
-   "computedBy": [
-    "habitMoments"
-   ],
-   "ourLineSaid": true,
-   "source": "first-tagger",
-   "checkerFlag": null,
-   "register": "review"
-  },
-  {
-   "t": 1272,
-   "fen": "r1b1kb1r/1p1n1ppp/p3pn2/2pq4/2NP4/2P2N2/PP3PPP/R1BQKB1R w KQkq - 2 8",
-   "noteId": "vc-KNwKz9Ssi8c-25",
-   "san": "Nbd7",
-   "side": "b",
-   "idea": "...Nbd7 covers b6 while developing a piece",
-   "kind": "threat-answered",
-   "about": "board",
-   "computedBy": [
-    "moveStops",
-    "orderByThreat"
-   ],
-   "ourLineSaid": false,
-   "source": "first-tagger",
-   "checkerFlag": null,
-   "register": "review"
   },
   {
    "t": 1272,
@@ -5390,6 +5355,110 @@
     "Nbd7",
     "f4"
    ]
+  },
+  {
+   "t": 23.6,
+   "fen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+   "san": null,
+   "idea": "The speedrun alternates the Alapin and the Morra Gambit against the Sicilian",
+   "kind": "history",
+   "about": "general",
+   "register": "live",
+   "source": "ledger",
+   "pieces": [
+    1
+   ],
+   "computedBy": [],
+   "ourLineSaid": false,
+   "engine": null,
+   "checkerFlag": null
+  },
+  {
+   "t": 181.2,
+   "fen": "rnb1kb1r/pp3ppp/4pn2/2pq4/3P4/2P2N2/PP3PPP/RNBQKB1R w KQkq - 0 6",
+   "san": "e6",
+   "idea": "Immediate ...e6 is a recently popular choice; he met it in blitz",
+   "kind": "history",
+   "about": "board",
+   "register": "live",
+   "source": "ledger",
+   "pieces": [
+    17,
+    18
+   ],
+   "computedBy": [],
+   "ourLineSaid": false,
+   "engine": null,
+   "checkerFlag": null
+  },
+  {
+   "t": 452.5,
+   "fen": "rnb1k2r/pp3ppp/3bpn2/1N1q4/3p4/2P2N2/PP3PPP/R1BQKB1R w KQkq - 2 8",
+   "san": "Bc4",
+   "idea": "With the initiative, squeeze the most out rather than settle for the simple gain",
+   "kind": "practical",
+   "about": "board",
+   "register": "live",
+   "source": "ledger",
+   "pieces": [
+    45
+   ],
+   "computedBy": [],
+   "ourLineSaid": false,
+   "engine": "d18: Bc4 +1.26 vs Nxd6+ +0.66 (best Qxd4 +1.65); claim holds",
+   "checkerFlag": null
+  },
+  {
+   "t": 739.1,
+   "fen": "rnb4r/pp2kppp/3bpn2/1N6/2Bpq3/2P1BN2/PP3PPP/R2QK2R w KQ - 6 10",
+   "san": "Nxd6",
+   "idea": "No need to work out the Qxg2 line now; deal with it if it happens",
+   "kind": "practical",
+   "about": "try",
+   "register": "live",
+   "source": "ledger",
+   "pieces": [
+    75,
+    76
+   ],
+   "computedBy": [],
+   "ourLineSaid": false,
+   "engine": null,
+   "checkerFlag": null
+  },
+  {
+   "t": 944.0,
+   "fen": "rnbr4/pp2kppp/5n2/4p3/2BNq3/2P1B3/PP3PPP/R2QR1K1 w - - 0 14",
+   "san": "Bg5",
+   "idea": "The finishing tactic comes straight from Black never developing the queenside",
+   "kind": "principle",
+   "about": "board",
+   "register": "live",
+   "source": "ledger",
+   "pieces": [
+    98
+   ],
+   "computedBy": [],
+   "ourLineSaid": false,
+   "engine": "d18: Bg5 +6.37, best; White winning, claim holds",
+   "checkerFlag": null
+  },
+  {
+   "t": 575.9,
+   "fen": "rnb1k2r/pp3ppp/3bpn2/1N6/2Bpq3/2P2N2/PP3PPP/R1BQK2R w KQkq - 4 9",
+   "san": "Be3",
+   "idea": "Be2 was the other natural block, but Be3 is the stronger choice",
+   "kind": "decision-weight",
+   "about": "board",
+   "register": "live",
+   "source": "ledger",
+   "pieces": [
+    59
+   ],
+   "computedBy": [],
+   "ourLineSaid": false,
+   "engine": "d18: Be3 +2.84, Be2 +2.49, Kf1 +1.08; claim holds",
+   "checkerFlag": null
   }
  ],
  "summary": {
@@ -5424,5 +5493,6 @@
  },
  "gameEndsAt": 1209.6,
  "lead": "Third check by the lead 2026-12-07: merged the blind tagger with 7 first-tagger ideas; whole video is post-game, so register review; flags checked on the board.",
- "extended": "2026-12-07: ideas from the talk the bank lost, from his original captions; two blind taggers (A/B), merged, the lead checked a sample of single-tagger ideas (26/40 confirmed, ~2 wrong, rest unplaceable)."
+ "extended": "2026-12-07: ideas from the talk the bank lost, from his original captions; two blind taggers (A/B), merged, the lead checked a sample of single-tagger ideas (26/40 confirmed, ~2 wrong, rest unplaceable).",
+ "ledger": "2026-12-07: word-by-word ledger, 221 pieces, 0 unaccounted; lead read every no-teaching piece, the adds and a sample of mapped pieces."
 }
