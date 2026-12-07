@@ -105,15 +105,19 @@ describe('the lesson says "not yet — first this"', () => {
 // student's own.
 describe("the opponent's move gets its fundamentals, from the student's seat", () => {
   const fenAfter = (sans: string[]): string => { const c = new Chess(); for (const s of sans) c.move(s); return c.fen(); };
-  it('their castling is said as theirs', () => {
+  // A ROUTINE MOVE PASSES IN SILENCE (8ed42fb2, David 2026-12-05: "these
+  // sentences are garbage"): castling that answers nothing is a stock phrase,
+  // from whichever of the move's own readers says it — the board teacher's
+  // "the king is tucked safely away" escaped the rule until 2026-12-07.
+  it('their routine castling passes in silence, and never as yours', () => {
     const giuoco = ['e4', 'e5', 'Nf3', 'Nc6', 'Bc4', 'Bc5', 'c3', 'Nf6', 'd3', 'd6'];
     const text = lessonThought({ register: 'live', namesPlayedMove: true, poolDepth: false, story: false, theory: true, fenBefore: fenAfter(giuoco), san: 'O-O', prev: NO_PREV_CAPTURE, moverIsStudent: false, line: ['O-O', 'Re1'], history: [], theirLast: null, reads: null, costCp: null }, newLessonVoice(), null);
-    expect(text).toBe('They castle kingside — it tucks their king into safety and swings the rook toward the center.');
+    expect(text).toBe('');
   });
-  it('their developing move says what it develops toward', () => {
+  it('their developing move says its reason, not the stock develop', () => {
     const text = lessonThought({ register: 'live', namesPlayedMove: true, story: false, theory: true, fenBefore: fenAfter(['e4', 'e5', 'Nf3']), san: 'Nc6', prev: NO_PREV_CAPTURE, moverIsStudent: false, line: ['Bb5', 'a6'], history: [], theirLast: null, reads: null, costCp: null }, newLessonVoice(), null);
-    // The plain develop is what anyone sees: it comes after the move's reason.
-    expect(text).toMatch(/develops into the game, fighting for the center on d4/);
+    expect(text).toMatch(/They play Nc6 — it adds one guard to their pawn on e5, which your knight on f3 attacks\./);
+    expect(text).not.toMatch(/develops into the game/);
   });
 });
 
@@ -210,9 +214,11 @@ describe('their move leaves two plans', () => {
   const A = ['d2d3', 'f8c5', 'c2c3', 'd7d6', 'b1d2', 'a7a6', 'd2f1', 'e8g8', 'f1g3'];
   const B = ['b1c3', 'f8c5', 'd2d3', 'd7d6', 'c1g5', 'h7h6', 'g5h4', 'g7g5', 'h4g3'];
   const reads = { before: [], after: [{ rank: 1, evaluation: 30, mate: null, moves: A }, { rank: 2, evaluation: 20, mate: null, moves: B }], passBefore: [], passAfter: [] };
-  it('both plans are said on their move', () => {
-    const text = lessonThought({ register: 'live', namesPlayedMove: true, poolDepth: false, story: false, theory: true, fenBefore: before, san: 'Nf6', prev: NO_PREV_CAPTURE, moverIsStudent: false, line: null, history: [], theirLast: null, reads, costCp: null }, newLessonVoice(), null);
-    expect(text).toMatch(/Two plans hold here — getting the knight to f1, or getting the bishop to h4\./);
+  // A FACT OF THEIR MOVE: whether the lesson SAYS it is the fitted
+  // selector's call (6b82666e, `danyaSelect`), not this producer's.
+  it('both plans are a fact of their move', () => {
+    const facts = moveThoughtFacts({ register: 'live', namesPlayedMove: true, poolDepth: false, story: false, theory: true, fenBefore: before, san: 'Nf6', prev: NO_PREV_CAPTURE, moverIsStudent: false, line: null, history: [], theirLast: null, reads, costCp: null });
+    expect(facts.map((f) => f.text).join(' ')).toMatch(/Two plans hold here — getting the knight to f1, or getting the bishop to h4\./);
   });
   it('never on the student\'s own move (the plans are theirs to choose next)', () => {
     const text = lessonThought({ register: 'live', namesPlayedMove: true, story: false, theory: true, fenBefore: before, san: 'Nf6', prev: NO_PREV_CAPTURE, moverIsStudent: true, line: null, history: [], theirLast: null, reads, costCp: null }, newLessonVoice(), null);

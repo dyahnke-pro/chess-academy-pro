@@ -167,7 +167,7 @@
     "Y-a6cV08zDM:51"
    ],
    "expect": [
-    "chart the order"
+    "chart their order"
    ]
   },
   {
@@ -194,7 +194,7 @@
    "v": "lLkqjBOGgek",
    "k": 183,
    "tasks": [
-    "lLkqj183"
+    "lLkqjBOGgek:65"
    ],
    "expect": [
     "trade pieces"
@@ -217,7 +217,7 @@
     "26ZXZEiudhA:10"
    ],
    "expect": [
-    "h3 stops \u2026Bg4"
+    "h3 stops …Bg4"
    ]
   },
   {
@@ -243,12 +243,7 @@
   {
    "v": "Y-a6cV08zDM",
    "k": 151,
-   "tasks": [
-    "Y-a6cV08zDM:1"
-   ],
-   "expect": [
-    "main road"
-   ]
+   "miss": "needs club-level move counts for 1.e4: the shipped club tree holds none of this game's boards (it ships only the All-section pages' boards); masters say …e5 24%, …c5 46%, so the master book cannot carry \"most club players\""
   },
   {
    "v": "475QvJRimkI",
@@ -267,18 +262,13 @@
     "lLkqjBOGgek:3"
    ],
    "expect": [
-    "main road"
+    "solid opening.*before sharper openings"
    ]
   },
   {
    "v": "1671V8LrEwk",
    "k": 82,
-   "tasks": [
-    "1671V8LrEwk:13"
-   ],
-   "expect": [
-    "rare move"
-   ]
+   "miss": "needs club-level knowledge of Nxe4: the master book has it at 26% (182 of 710 games), a respected line there, so \"little known\" is a club claim with no shipped data"
   },
   {
    "v": "6si_sctYAS0",
@@ -327,7 +317,7 @@
     "475QvJRimkI:28"
    ],
    "expect": [
-    "extra minute|knife-edge"
+    "check it once and commit"
    ]
   },
   {
@@ -378,47 +368,82 @@
   {
    "v": "26ZXZEiudhA",
    "k": 77,
-   "exclude": "the claim is about the clock (time left, speed, premoves); no board or read the app has carries a clock"
+   "exclude": "board not in the bank: the game's last moves (where he takes a rook with either rook) are not recorded; the row carries the review's opening board"
   },
   {
    "v": "475QvJRimkI",
    "k": 101,
-   "exclude": "the claim is about the clock (time left, speed, premoves); no board or read the app has carries a clock"
+   "tasks": [
+    "475QvJRimkI:24"
+   ],
+   "expect": [
+    "once the idea is clear.*commit"
+   ]
   },
   {
    "v": "475QvJRimkI",
    "k": 107,
-   "exclude": "the claim is about the clock (time left, speed, premoves); no board or read the app has carries a clock"
+   "tasks": [
+    "475QvJRimkI:28"
+   ],
+   "expect": [
+    "does not need a long think"
+   ]
   },
   {
    "v": "475QvJRimkI",
    "k": 110,
-   "exclude": "the claim is about the clock (time left, speed, premoves); no board or read the app has carries a clock"
+   "tasks": [
+    "475QvJRimkI:32"
+   ],
+   "expect": [
+    "does not need a long think"
+   ]
   },
   {
    "v": "475QvJRimkI",
    "k": 95,
-   "exclude": "the claim is about the clock (time left, speed, premoves); no board or read the app has carries a clock"
+   "tasks": [
+    "475QvJRimkI:16"
+   ],
+   "expect": [
+    "does not need a long think"
+   ]
   },
   {
    "v": "475QvJRimkI",
    "k": 98,
-   "exclude": "the claim is about the clock (time left, speed, premoves); no board or read the app has carries a clock"
+   "tasks": [
+    "475QvJRimkI:20"
+   ],
+   "expect": [
+    "does not need a long think"
+   ]
   },
   {
    "v": "Y-a6cV08zDM",
    "k": 154,
-   "exclude": "the claim is about the clock (time left, speed, premoves); no board or read the app has carries a clock"
+   "tasks": [
+    "Y-a6cV08zDM:27"
+   ],
+   "expect": [
+    "deserves your time"
+   ]
   },
   {
    "v": "Y-a6cV08zDM",
    "k": 159,
-   "exclude": "the claim is about the clock (time left, speed, premoves); no board or read the app has carries a clock"
+   "tasks": [
+    "Y-a6cV08zDM:51"
+   ],
+   "expect": [
+    "play quickly"
+   ]
   },
   {
    "v": "1671V8LrEwk",
    "k": 60,
-   "exclude": "\"in slower play\" (a clock claim); and h6/Rfe8 are not in the engine top five here (b6 \u22122.50, Rfe8 outside)"
+   "exclude": "\"in slower play\" (a clock claim); and h6/Rfe8 are not in the engine top five here (b6 −2.50, Rfe8 outside)"
   },
   {
    "v": "1671V8LrEwk",
@@ -463,7 +488,302 @@
   {
    "v": "475QvJRimkI",
    "k": 108,
-   "exclude": "refuted by the engine: the \u2026Ng8 he praises costs about 0.9 pawn at depth 14 (+1.42 \u2192 +2.36 for White)"
+   "exclude": "refuted by the engine: the …Ng8 he praises costs about 0.9 pawn at depth 14 (+1.42 → +2.36 for White)"
+  },
+  {
+   "v": "1671V8LrEwk",
+   "k": 88,
+   "tasks": [
+    "1671V8LrEwk:12"
+   ],
+   "expect": [
+    "does two jobs at once"
+   ]
+  },
+  {
+   "v": "26ZXZEiudhA",
+   "k": 76,
+   "tasks": [
+    "26ZXZEiudhA:46"
+   ],
+   "expect": [
+    "follows from Rxe6.*one logic"
+   ]
+  },
+  {
+   "v": "26ZXZEiudhA",
+   "k": 81,
+   "tasks": [
+    "26ZXZEiudhA:9"
+   ],
+   "expect": [
+    "Ask what they want next"
+   ]
+  },
+  {
+   "v": "475QvJRimkI",
+   "k": 94,
+   "tasks": [
+    "475QvJRimkI:10"
+   ],
+   "expect": [
+    "past the book.*fall back"
+   ]
+  },
+  {
+   "v": "475QvJRimkI",
+   "k": 96,
+   "tasks": [
+    "475QvJRimkI:4"
+   ],
+   "expect": [
+    "attacking opening.*spirit"
+   ]
+  },
+  {
+   "v": "475QvJRimkI",
+   "k": 100,
+   "exclude": "false on the board: after Nd2 no rim pawn of White's can be taken (SEE on a2 and h2 is 0) and none of the engine's five lines after it wins one"
+  },
+  {
+   "v": "475QvJRimkI",
+   "k": 105,
+   "tasks": [
+    "475QvJRimkI:28"
+   ],
+   "expect": [
+    "position is dynamic"
+   ]
+  },
+  {
+   "v": "6si_sctYAS0",
+   "k": 140,
+   "tasks": [
+    "6si_sctYAS0:4"
+   ],
+   "expect": [
+    "school for closed positions"
+   ]
+  },
+  {
+   "v": "6si_sctYAS0",
+   "k": 142,
+   "tasks": [
+    "6si_sctYAS0:34"
+   ],
+   "expect": [
+    "already lost.*first moves"
+   ]
+  },
+  {
+   "v": "6si_sctYAS0",
+   "k": 148,
+   "exclude": "board not in the bank: the bank's transcript of this review stops at t=1303.5, before he shows the line; no recorded board has a knight on f5 for g4 to kick"
+  },
+  {
+   "v": "6si_sctYAS0",
+   "k": 150,
+   "exclude": "board not in the bank: the bank's transcript of this review stops at t=1303.5, before the line with the lone queen attack; no recorded board carries it"
+  },
+  {
+   "v": "6si_sctYAS0",
+   "k": 154,
+   "tasks": [
+    "6si_sctYAS0:30"
+   ],
+   "expect": [
+    "one clean way.*order"
+   ]
+  },
+  {
+   "v": "Y-a6cV08zDM",
+   "k": 152,
+   "tasks": [
+    "Y-a6cV08zDM:10"
+   ],
+   "expect": [
+    "Dodging the main line"
+   ]
+  },
+  {
+   "v": "Y-a6cV08zDM",
+   "k": 153,
+   "tasks": [
+    "Y-a6cV08zDM:17"
+   ],
+   "expect": [
+    "don't panic.*key issue"
+   ]
+  },
+  {
+   "v": "Y-a6cV08zDM",
+   "k": 164,
+   "tasks": [
+    "Y-a6h6"
+   ],
+   "expect": [
+    "happens to strong players"
+   ]
+  },
+  {
+   "v": "Y-a6cV08zDM",
+   "k": 167,
+   "tasks": [
+    "Y-a6cV08zDM:45"
+   ],
+   "expect": [
+    "name your priorities"
+   ]
+  },
+  {
+   "v": "lLkqjBOGgek",
+   "k": 173,
+   "tasks": [
+    "lLkqjBOGgek:14"
+   ],
+   "expect": [
+    "no mistake.*balanced"
+   ]
+  },
+  {
+   "v": "lLkqjBOGgek",
+   "k": 174,
+   "tasks": [
+    "lLkqjBOGgek:16"
+   ],
+   "expect": [
+    "quiet position"
+   ]
+  },
+  {
+   "v": "lLkqjBOGgek",
+   "k": 176,
+   "tasks": [
+    "lLkqjBOGgek:27"
+   ],
+   "expect": [
+    "shoes.*not lame"
+   ]
+  },
+  {
+   "v": "lLkqjBOGgek",
+   "k": 178,
+   "tasks": [
+    "lLkqjBOGgek:30"
+   ],
+   "expect": [
+    "attacks fail"
+   ]
+  },
+  {
+   "v": "lLkqjBOGgek",
+   "k": 179,
+   "tasks": [
+    "lLkqjBOGgek:31"
+   ],
+   "expect": [
+    "centralised piece"
+   ]
+  },
+  {
+   "v": "lLkqjBOGgek",
+   "k": 180,
+   "tasks": [
+    "lLkqjBOGgek:43"
+   ],
+   "expect": [
+    "no counterplay"
+   ]
+  },
+  {
+   "v": "lLkqjBOGgek",
+   "k": 181,
+   "tasks": [
+    "lLkqjBOGgek:43"
+   ],
+   "expect": [
+    "costs a move.*regroup"
+   ]
+  },
+  {
+   "v": "lLkqjBOGgek",
+   "k": 182,
+   "tasks": [
+    "lLkqjBOGgek:59"
+   ],
+   "expect": [
+    "cashes in.*two pawns"
+   ]
+  },
+  {
+   "v": "lLkqjBOGgek",
+   "k": 185,
+   "tasks": [
+    "lLkqjBOGgek:3"
+   ],
+   "expect": [
+    "won slowly, by structure"
+   ]
+  },
+  {
+   "v": "lLkqjBOGgek",
+   "k": 186,
+   "tasks": [
+    "lLkqjBOGgek:8"
+   ],
+   "expect": [
+    "opening explorer"
+   ]
+  },
+  {
+   "v": "lLkqjBOGgek",
+   "k": 188,
+   "tasks": [
+    "lLkqjBOGgek:21"
+   ],
+   "expect": [
+    "poor shelter"
+   ]
+  },
+  {
+   "v": "6si_sctYAS0",
+   "k": 146,
+   "miss": "the Greek-gift setup is computed (planIdeas greek-gift-setup), but \"wins many practical games\" needs club results for this line, which no shipped data holds"
+  },
+  {
+   "v": "lLkqjBOGgek",
+   "k": 175,
+   "miss": "our model of real players does not support it: scoring every legal reply (depth 12), humanMove gives Nh4 about 8% at 1400 and at 2000 alike — one of the two most likely moves — so \"beyond most 1400 players\" cannot be said"
+  },
+  {
+   "v": "lLkqjBOGgek",
+   "k": 187,
+   "miss": "a claim about the rating at which players adapt to unfamiliar positions; no data the app holds measures adaptation by rating"
+  },
+  {
+   "v": "lLkqjBOGgek",
+   "k": 177,
+   "miss": "needs a table of known manoeuvres by opening (Nf1-g3 in the Ruy Lopez and Giuoco Piano); none is shipped"
+  },
+  {
+   "v": "lLkqjBOGgek",
+   "k": 189,
+   "miss": "needs the share of QGD games with queenside castling for Black; the master book stops at move 9 of this game"
+  },
+  {
+   "v": "lLkqjBOGgek",
+   "k": 191,
+   "miss": "a remark about literature (books and lectures on the minority attack), no board fact"
+  },
+  {
+   "v": "26ZXZEiudhA",
+   "k": 78,
+   "miss": "a remark about literature (a book on the …Qd6 Scandinavian), no board fact"
+  },
+  {
+   "v": "2Mys0GRUgM4",
+   "k": 106,
+   "miss": "needs how the move SCORES in practice: the master book here stores game counts only (…e5 213 of 15,229 games after f3), no results, and no club results are shipped"
   }
  ]
 }

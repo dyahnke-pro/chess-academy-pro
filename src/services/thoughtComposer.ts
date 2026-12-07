@@ -536,9 +536,16 @@ export function selectedByDanya(
   moveSquares: ReadonlySet<string> | null,
 ): { facts: ThoughtFact[]; held: ComposedThought['held'] } {
   const live = facts.filter((f) => f.text.trim().length > 0);
-  const { kept, held } = danyaPick(live, moveSquares, lastMoveOf(memory));
+  // THE LOCKED EXEMPTIONS hold here as they hold at the kind bar (CLAUDE.md
+  // "AND ONLY THE IDEAS HE WOULD SAY ARE HANDED OVER"): the move's top-staked
+  // fact, the opening's name and the danger step are said whatever they score.
+  // The selector chooses among the rest.
+  const topStake = live.reduce((m, f) => Math.max(m, stakeValue(f.stakes) ?? 0), 0);
+  const exempt = new Set(live.filter((f) => BAR_EXEMPT_STEPS.has(f.step) || ((stakeValue(f.stakes) ?? 0) >= GATE.stakeClearsCp && (stakeValue(f.stakes) ?? 0) >= topStake)));
+  const { kept } = danyaPick(live.filter((f) => !exempt.has(f)), moveSquares, lastMoveOf(memory));
+  const chosen = new Set<ThoughtFact>([...exempt, ...kept]);
   rememberMove(memory, live);
-  return { facts: kept, held: held.map((fact) => ({ fact, why: 'not-his-idea' as const })) };
+  return { facts: live.filter((f) => chosen.has(f)), held: live.filter((f) => !chosen.has(f)).map((fact) => ({ fact, why: 'not-his-idea' as const })) };
 }
 
 /** HIS VOICE (`hisVoice.ts`, one table for every door): a fact a computer of

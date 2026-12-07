@@ -16,9 +16,11 @@ import type { AnalysisLine } from '../types';
 
 const RUN = process.env.DANYA_HABITS === '1';
 const DUMP = process.env.DANYA_HABITS_DUMP === '1';
+/** Only these ideas ("1671#82,lLkq#170"), to look at a few quickly. */
+const ONLY = (process.env.DANYA_HABITS_ONLY ?? '').split(',').filter(Boolean);
 const KINDS = new Set(['principle', 'habit', 'practical', 'history', 'other-game']);
 
-interface Spec { v: string; k: number; exclude?: string; tasks?: string[]; expect?: string[] }
+interface Spec { v: string; k: number; exclude?: string; miss?: string; tasks?: string[]; expect?: string[] }
 interface Fx { fenBefore: string; san: string; history: string[]; line: string[]; before: Omit<AnalysisLine, 'rank'>[]; after: Omit<AnalysisLine, 'rank'>[] }
 
 describe.skipIf(!RUN)('habit moments against the transcript gold', () => {
@@ -47,6 +49,9 @@ describe.skipIf(!RUN)('habit moments against the transcript gold', () => {
       return out;
     };
     let total = 0; let produced = 0; let excluded = 0;
+    /** The habit group proper: his principles, habits and practical advice. */
+    const CORE = new Set(['principle', 'habit', 'practical']);
+    const core = { on: 0, got: 0, ex: 0 };
     const byKind: Record<string, { on: number; got: number; ex: number }> = {};
     const misses: string[] = [];
     const seatOf = (v: string, key: string): 'w' | 'b' => (key.startsWith('lLkqj18') ? 'b' : spec.seats[v]);
@@ -55,17 +60,21 @@ describe.skipIf(!RUN)('habit moments against the transcript gold', () => {
       g.ideas.forEach((idea, k) => {
         const extra = spec.extra[g.video]?.includes(k) ?? false;
         if ((!KINDS.has(idea.kind) && !extra) || !idea.fen) return;
+        if (ONLY.length && !ONLY.includes(`${g.video.slice(0, 4)}#${k}`)) return;
         total += 1;
         const kind = extra ? `${idea.kind} (handed over)` : idea.kind;
         const row = (byKind[kind] ??= { on: 0, got: 0, ex: 0 });
         row.on += 1;
+        const isCore = CORE.has(idea.kind) && !extra;
+        if (isCore) core.on += 1;
         const head = `${g.video.slice(0, 4)}#${k} [${kind}] ${idea.idea}`;
         const s = spec.ideas.find((x) => x.v === g.video && x.k === k);
         if (!s) { misses.push(head); console.log(`MISS ${head} — no spec`); return; }
-        if (s.exclude) { excluded += 1; row.ex += 1; console.log(`EXCLUDED ${head} — ${s.exclude}`); return; }
+        if (s.exclude) { excluded += 1; row.ex += 1; if (isCore) core.ex += 1; console.log(`EXCLUDED ${head} — ${s.exclude}`); return; }
+        if (s.miss) { misses.push(`${head} — ${s.miss}`); console.log(`MISS ${head} — ${s.miss}`); return; }
         const said = (s.tasks ?? []).flatMap((t) => lessonOf(t, seatOf(g.video, t)));
         const hits = (s.expect ?? []).map((e) => said.find((t) => new RegExp(e, 'i').test(t)));
-        if (hits.every(Boolean) && hits.length > 0) { produced += 1; row.got += 1; console.log(`OK ${head}\n     → ${[...new Set(hits)].join(' | ')}`); return; }
+        if (hits.every(Boolean) && hits.length > 0) { produced += 1; row.got += 1; if (isCore) core.got += 1; console.log(`OK ${head}\n     → ${[...new Set(hits)].join(' | ')}`); return; }
         misses.push(head);
         console.log(`MISS ${head}\n     wanted ${(s.expect ?? []).join(' & ')}`);
       });
@@ -73,6 +82,7 @@ describe.skipIf(!RUN)('habit moments against the transcript gold', () => {
     const counted = total - excluded;
     console.log(`\nTOTAL on boards ${total}; excluded ${excluded}; produced ${produced}/${counted} (${Math.round((100 * produced) / Math.max(1, counted))}%)`);
     for (const [kind, r] of Object.entries(byKind)) console.log(`  ${kind}: ${r.got}/${r.on - r.ex} (excluded ${r.ex})`);
+    console.log(`HABIT GROUP (principle + habit + practical): ${core.got}/${core.on - core.ex} (${Math.round((100 * core.got) / Math.max(1, core.on - core.ex))}%), excluded ${core.ex} of ${core.on} on boards`);
     if (misses.length) console.log(`MISSES:\n  ${misses.join('\n  ')}`);
     expect(counted).toBeGreaterThan(0);
   });
