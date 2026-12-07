@@ -49,7 +49,7 @@ export function practicalRead(fen: string, topLines: readonly CriticalFanLine[] 
   if (!cm || !cm.resolved || cm.count < 1 || cm.count > 2 || cm.gapCp < PRACTICAL_GAP_CP) return null;
   const sign = mover === 'w' ? 1 : -1;
   const cpOf = (l: CriticalFanLine): number => (l.mate != null ? (l.mate > 0 ? 2000 : -2000) : l.evaluation) * sign;
-  const scored = lines.map((l) => ({ uci: l.moves![0], cp: cpOf(l) })).sort((a, b) => b.cp - a.cp);
+  const scored = lines.map((l) => ({ uci: l.moves?.[0] ?? '', cp: cpOf(l) })).sort((a, b) => b.cp - a.cp);
   const best = scored[0];
   const holdingUcis = new Set(scored.slice(0, cm.count).map((s) => s.uci));
   // HOW OFTEN IT IS PLAYED: the full model (the move's look AND its cost)
@@ -72,7 +72,7 @@ export function practicalRead(fen: string, topLines: readonly CriticalFanLine[] 
   const pBest = pHold;
   // THE LIKELY WRONG TURN: the move a player at the rating plays most of the
   // ones that do not hold.
-  const natural = [...probs].filter((e) => !holdingUcis.has(e.uci)).sort((a, b) => b.p - a.p)[0];
+  const natural = [...probs].filter((e) => !holdingUcis.has(e.uci)).sort((a, b) => b.p - a.p).at(0);
   if (!natural) return null;
   const legal = board.moves({ verbose: true });
   const sanOf = (uci: string): string | null => legal.find((m) => uciOf(m) === uci)?.san ?? null;
