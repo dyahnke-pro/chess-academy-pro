@@ -7,11 +7,20 @@ Writes merged/<video>/cNNN.json and merged/<video>.log."""
 import json, os, re, sys
 FILLER = re.compile(r"\b(clock|rating|rated|freaking|nervous|messag|chat|viewers?|pause|stream|subscrib|donat|bits|armageddon|ludwig|spending a long time|thinking for)\b", re.I)
 def norm(t):
-    t = re.sub(r",? ?\bI think,? ?", " ", t); t = re.sub(r"\bI'm\b", "the streamer is", t)
+    for a, b in ((r"\b[Ww]e are\b|\b[Ww]e're\b", "the streamer is"), (r"\b[Ww]e have\b|\b[Ww]e've\b", "the streamer has"),
+                 (r"\b[Ww]e do not\b|\b[Ww]e don't\b", "the streamer does not"), (r"\b[Ww]e were\b", "the streamer was"),
+                 (r"\bthe streamer do not\b", "the streamer does not"), (r"\bthe streamer are\b", "the streamer is"),
+                 (r"\bthe streamer have\b", "the streamer has")):
+        t = re.sub(a, b, t)
+    t = re.sub(r",? ?\bI think,? ?", " ", t); t = re.sub(r"\bI'm\b|\bI am\b", "the streamer is", t); t = re.sub(r"\bI was\b", "the streamer was", t)
     t = re.sub(r"\b[Ww]e\b|\bI\b", "the streamer", t)
     t = re.sub(r"\b(us|me)\b", "the streamer", t); t = re.sub(r"\b(our|my)\b", "the streamer's", t)
+    for a, b in ((r"\bthe streamer do not\b", "the streamer does not"), (r"\bthe streamer are\b", "the streamer is"),
+                 (r"\bthe streamer have\b", "the streamer has"), (r"\bthe streamer think\b", "the streamer thinks"),
+                 (r"\bthe streamer need\b", "the streamer needs"), (r"\bthe streamer want\b", "the streamer wants")):
+        t = re.sub(a, b, t)
     return t
-BOARD_MISMATCH = r"not on (this|the) board|another (game|position)|not legal|cannot be played|cannot reach|in one move|no (white |black )?\w+ (is )?(on|left on|stands on)|there is no|board mismatch"
+BOARD_MISMATCH = r"not on (this|the) board|another (game|position)|not legal|cannot be played|cannot reach|in one move|no (white |black )?\w+ (is )?(on|left on|stands on)|there is no|board mismatch|pieces lists|stands there|not there|on the board shown"
 LEAD = json.load(open('/home/claude/haiku/lead.json')) if os.path.exists('/home/claude/haiku/lead.json') else []
 for v in [a for a in sys.argv[1:] if a != '--']:
     os.makedirs(f'merged/{v}', exist_ok=True); log = []
@@ -29,6 +38,9 @@ for v in [a for a in sys.argv[1:] if a != '--']:
                 # bend his moves to fit it; keep his words for the screen rebuild to place
                 log.append(f"KEEP-BOARD {c} i={x['i']}: {m['ideas'][k]['text']} ({x.get('why','')[:80]})")
                 m['ideas'][k]['boardCheck'] = 'needs-screen'
+            elif x.get('fix') and re.match(r"\s*(pieces|moves|squares|about|kind)\b.{0,20}\b(should|field)", x['fix'], re.I):
+                # a fix to another field, not the text: the text stands
+                log.append(f"FIELD-FIX-IGNORED {c} i={x['i']}: {x['fix'][:80]}")
             elif x.get('fix') and re.search(r'transcript|cut off|breaks off|stops at', x['fix'], re.I):
                 log.append(f"DROP-NOTEACH {c} i={x['i']}: {m['ideas'][k]['text']}"); drop.add((int(x['i']), k))
             elif x.get('fix'):

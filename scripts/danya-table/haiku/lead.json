@@ -96,5 +96,96 @@
   "i": 76,
   "pat": "2012 game",
   "new": null
+ },
+ {
+  "v": "358seoKegqA",
+  "c": "c032",
+  "i": 149,
+  "pat": "accuracy",
+  "new": null
+ },
+ {
+  "v": "358seoKegqA",
+  "c": "c033",
+  "i": 154,
+  "pat": "emotional",
+  "new": null
+ },
+ {
+  "v": "358seoKegqA",
+  "c": "c033",
+  "i": 158,
+  "pat": "cheat",
+  "new": null
+ },
+ {
+  "v": "358seoKegqA",
+  "c": "c034",
+  "i": 161,
+  "pat": "rating gap",
+  "new": null
+ },
+ {
+  "v": "358seoKegqA",
+  "c": "c034",
+  "i": 162,
+  "pat": "1500",
+  "new": null
+ },
+ {
+  "v": "3XUh57mV8a8",
+  "c": "c011",
+  "i": 66,
+  "pat": "super clinical",
+  "new": null
+ },
+ {
+  "v": "3XUh57mV8a8",
+  "c": "c009",
+  "i": 58,
+  "pat": "personal rule",
+  "new": null
+ },
+ {
+  "v": "3dnTa3IoD9g",
+  "c": "c018",
+  "i": 57,
+  "pat": "Slovakian",
+  "new": null
+ },
+ {
+  "v": "3dnTa3IoD9g",
+  "c": "c035",
+  "i": 91,
+  "pat": "mates in the position",
+  "new": null
+ },
+ {
+  "v": "3dnTa3IoD9g",
+  "c": "c036",
+  "i": 93,
+  "pat": "first classical game",
+  "new": null
+ },
+ {
+  "v": "91lZ8sfu-XU",
+  "c": "c010",
+  "i": 31,
+  "pat": "Beth Harmon",
+  "new": null
+ },
+ {
+  "v": "AtNlFBWBWPw",
+  "c": "c014",
+  "i": 57,
+  "pat": "1500",
+  "new": null
+ },
+ {
+  "v": "CZC9BI_joNU",
+  "c": "c026",
+  "i": 96,
+  "pat": "Min's book",
+  "new": null
  }
 ]
