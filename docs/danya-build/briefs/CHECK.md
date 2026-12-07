@@ -1,5 +1,7 @@
 # Check one transcript-gold file (second pair of eyes)
 
+> **Standard (2026-12-07):** the check covers every ledger piece (WORDBYWORD.md), especially every piece marked no-teaching.
+
 You check another agent's work. Input: /tmp/tgold/input/<VIDEO>.json (his transcript moments with exact boards, and our app's computed facts per move) and its output /tmp/tgold/out/<VIDEO>.json (see /tmp/tgold/BRIEF.md for what it was asked).
 
 Read the WHOLE transcript yourself first, with each board, and make your own idea list before looking closely at theirs. Then compare and judge:

@@ -19,6 +19,11 @@ summary, THIS FILE wins.
    massively important part of the build" — double and triple check it.
 
 ## Locked rules (David, 2026-12-06)
+- **WORD BY WORD (David 2026-12-07).** Gold is built and checked over his FULL original
+  captions, cut into ~30-word pieces; every piece is accounted for (its gold ideas, or one
+  allowed no-teaching reason) and the lead reads every no-teaching piece. Brief:
+  `docs/danya-build/briefs/WORDBYWORD.md`, tool `scripts/danya-gold/build-ledger.py`.
+  The tagger for the table is graded against gold built this way.
 - **THE BAR IS 95%.** Every builder: ≥95% of its kinds' ideas computed as the same
   claim. Tagger: ≥95% recall and precision vs the hand gold (no kind below 90%).
   Composer: on held-out videos ≥95% of what it says is his idea, and ≥95% of his

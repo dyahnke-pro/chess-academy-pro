@@ -1,5 +1,7 @@
 # Transcript gold — one Naroditsky speedrun game
 
+> **Standard (2026-12-07):** gold is built and checked WORD BY WORD with the ledger — see WORDBYWORD.md. A moment-by-moment pass is not enough.
+
 Goal: list every chess IDEA he states, at the exact board he says it on, and whether our app computes / says it.
 
 Input: /tmp/tgold/input/<VIDEO>.json
