@@ -4218,3 +4218,17 @@ export function renderRookVsMinors(v: { mine: boolean; phase: 'middlegame' | 'en
     ? `Counting points, ${rook} against ${minors} looks close, but in the middlegame two pieces usually beat a rook: they work together and make threats the rook cannot meet alone.`
     : `With little else left, ${rook} gets stronger against ${minors}: it goes after the pawns, and the minors struggle to guard them all.`;
 }
+
+/** THE PAWN THAT TAKES A SQUARE FROM THE KING (`pawnShutsKing`). `mine`: the
+ *  student's pawn moved. The move comes marked (Black's with the ellipsis). */
+export function renderPawnShutsKing(v: { mine: boolean; names: boolean; san: string; king: string; squares: readonly string[] }): string {
+  const sq = andList(v.squares);
+  if (v.mine) {
+    const subj = v.names ? v.san : 'Your pawn move';
+    return rotateStem([
+      `${subj} also takes ${sq} from their king on ${v.king}.`,
+      `${subj} keeps their king off ${sq}: the pawn guards it now.`,
+    ], stemKeyOf(`${v.san}|${sq}`));
+  }
+  return `Their ${v.san} takes ${sq} from your king on ${v.king}: it cannot step there now.`;
+}
