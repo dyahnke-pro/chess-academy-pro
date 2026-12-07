@@ -161,6 +161,23 @@ describe('step purposes: faces and offers-trade', () => {
   });
 });
 
+describe('recapture-choice', () => {
+  it('…dxe4 takes back with the pawn and clears d5; …Bxe4 is worse', () => {
+    const p = of(read('r4rk1/pp1n1ppp/2pq4/3p1b2/3PN3/4PN1P/PP1QBPP1/R4RK1 b - - 0 13'), 'recapture-choice')[0];
+    expect(p).toMatchObject({ side: 'b', pawn: 'dxe4', piece: 'Bxe4', clears: 'd5' });
+  });
+});
+
+describe('keep-pressure', () => {
+  it('clearly better, four quiet good moves, no tactic yet', () => {
+    const p = of(read('2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18'), 'keep-pressure')[0];
+    expect(p).toMatchObject({ side: 'w', first: 'b4' });
+  });
+  it('not on a level board', () => {
+    expect(of(read('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1'), 'keep-pressure')).toEqual([]);
+  });
+});
+
 describe('best-retreat', () => {
   it('Be3 pulls the bishop off g5, Raf1 close behind', () => {
     const p = of(read('2k1rrn1/ppqn1ppp/2pb4/4p1B1/2NPP3/2PB1RQ1/PP4PP/R5K1 w - - 9 16'), 'best-retreat')[0];

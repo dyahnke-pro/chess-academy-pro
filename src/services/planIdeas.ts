@@ -85,6 +85,8 @@ export type PlanIdea =
   | { kind: 'practical-move'; side: Color; move: string; does: StepDoes[]; then: PlanStep | null; best: string; costCp: number }
   | { kind: 'best-retreat'; side: Color; move: string; piece: string; from: string; next: string | null; nextCost: number | null }
   | { kind: 'develop-race'; side: Color; need: number; theirNeed: number; strike: string; does: StepDoes[] }
+  | { kind: 'recapture-choice'; side: Color; pawn: string; piece: string; square: string; clears: string; users: string[]; costCp: number }
+  | { kind: 'keep-pressure'; side: Color; cp: number; quiet: number; first: string }
   | { kind: 'knight-starved'; side: Color; knight: string; takes: Array<{ pawn: string; square: string }> }
   | { kind: 'clear-queening'; side: Color; piece: string; square: string; pawn: string; move: string; promote: string };
 
@@ -1596,6 +1598,52 @@ function developRace(c: Chess, fen: string, lines: readonly EngineLine[]): PlanI
   return null;
 }
 
+// ── recapture-choice ───────────────────────────────────────────────────────
+/** Two ways to take back on a square, the best good line with a pawn and
+ *  another with a piece: the pawn recapture clears the square it left for the
+ *  pieces that can step on to it. */
+function recaptureChoice(fen: string, lines: readonly EngineLine[]): PlanIdea | null {
+  const c = load(fen);
+  if (!c) return null;
+  const side = c.turn();
+  const ls = sortedLines(lines, side);
+  if (ls.length < 2) return null;
+  const first = (l: EngineLine): Move | undefined => playLine(fen, l.moves, 1).moves[0];
+  const pm = first(ls[0]);
+  if (!pm || pm.piece !== 'p' || !pm.captured) return null;
+  const other2 = ls.slice(1).find((l) => { const m = first(l); return !!m && m.to === pm.to && m.piece !== 'p' && !!m.captured; });
+  if (!other2) return null;
+  const after = load(playLine(fen, ls[0].moves, 1).boards[1]);
+  if (!after) return null;
+  const users = movesOf(after.fen(), side).filter((m) => m.to === pm.from && m.piece !== 'p' && m.piece !== 'k').map((m) => m.piece);
+  if (users.length === 0) return null;
+  return { kind: 'recapture-choice', side, pawn: pm.san, piece: first(other2)!.san, square: pm.to, clears: pm.from, users: [...new Set(users)], costCp: lineScore(ls[0], side) - lineScore(other2, side) };
+}
+
+// ── keep-pressure ──────────────────────────────────────────────────────────
+/** A side better by more than half a pawn with no forcing move to cash in:
+ *  its next move in the best line is quiet and three or more good lines open
+ *  with different quiet moves. The principle: keep adding pressure, the
+ *  tactic grows out of it. */
+function keepPressure(fen: string, lines: readonly EngineLine[]): PlanIdea | null {
+  const c = load(fen);
+  if (!c) return null;
+  const mover = c.turn();
+  const ls = sortedLines(lines, mover);
+  if (ls.length < 3) return null;
+  for (const side of ['w', 'b'] as const) {
+    const cp = lineScore(ls[0], side);
+    if (cp < 60 || cp > 400) continue;
+    const at = mover === side ? 0 : 1;
+    const top = lineScore(ls[0], mover);
+    const firsts = ls.filter((l) => top - lineScore(l, mover) <= GOOD_CP).map((l) => playLine(fen, l.moves, at + 1).moves[at]).filter((m): m is Move => !!m);
+    const quiet = firsts.filter((m) => !m.captured && !m.san.includes('+'));
+    if (firsts.length < 3 || quiet.length < 3 || firsts[0].captured || firsts[0].san.includes('+')) continue;
+    return { kind: 'keep-pressure', side, cp, quiet: new Set(quiet.map((m) => m.san)).size, first: firsts[0].san };
+  }
+  return null;
+}
+
 /** Every plan idea on the board, both seats. */
 export function planIdeas(input: PlanIdeasInput): PlanIdea[] {
   const c = load(input.fen);
@@ -1635,7 +1683,7 @@ export function planIdeas(input: PlanIdeasInput): PlanIdea[] {
     }
   }
   if (input.lines.length) {
-    for (const p of [ifKicked(input.fen, input.lines), baseChoice(c, input.fen, input.lines, input.prior), lineRegain(input.fen, input.lines), pawnOffer(input.fen, input.lines), guard(() => cannotStop(input.fen, input.lines), null), guard(() => regainLater(c, input.fen, input.lines), null), guard(() => bestRetreat(input.fen, input.lines), null), guard(() => developRace(c, input.fen, input.lines), null)]) if (p) out.push(p);
+    for (const p of [ifKicked(input.fen, input.lines), baseChoice(c, input.fen, input.lines, input.prior), lineRegain(input.fen, input.lines), pawnOffer(input.fen, input.lines), guard(() => cannotStop(input.fen, input.lines), null), guard(() => regainLater(c, input.fen, input.lines), null), guard(() => bestRetreat(input.fen, input.lines), null), guard(() => recaptureChoice(input.fen, input.lines), null), guard(() => keepPressure(input.fen, input.lines), null), guard(() => developRace(c, input.fen, input.lines), null)]) if (p) out.push(p);
   }
   if (input.prior) { const mo = materialOpen(input.fen, input.lines, input.prior); if (mo) out.push(mo); }
   if (input.prior && input.priorLines?.length) { const g = grabOrDevelop(input.prior, input.priorLines); if (g) out.push(g); }
@@ -1690,6 +1738,8 @@ export function planIdeaSquares(p: PlanIdea): string[] {
     case 'knight-starved': return [p.knight, ...p.takes.map((t) => t.square)];
     case 'practical-move': return [...sqOf(p.move), ...(p.then ? sqOf(p.then.move) : [])];
     case 'best-retreat': return [p.from, ...sqOf(p.move)];
+    case 'recapture-choice': return [p.square, p.clears];
+    case 'keep-pressure': return sqOf(p.first);
     case 'develop-race': return sqOf(p.strike);
   }
 }
@@ -1703,7 +1753,7 @@ const PLAN_IDEA_KIND: Record<PlanIdea['kind'], IdeaKind> = {
   'base-choice': 'choice', 'material-open': 'plan', 'line-regain': 'win-material',
   route: 'route', 'pawn-offer': 'choice', 'minority-attack': 'structure', 'king-in': 'king-activity', 'rook-behind': 'file', 'open-file-king': 'attack-king', 'grab-or-develop': 'choice',
   'greek-gift-setup': 'attack-king', 'outpost-trade': 'outpost', 'if-kicked': 'attack-king',
-  'line-plan': 'plan', 'cannot-stop': 'prepare', 'target-gone': 'king-safety', 'develop-lag': 'develop', 'ending-plan': 'king-activity', 'clear-queening': 'passed-pawn', 'regain-later': 'win-material', 'knight-starved': 'pressure', 'practical-move': 'choice', 'best-retreat': 'choice', 'develop-race': 'tempo',
+  'line-plan': 'plan', 'cannot-stop': 'prepare', 'target-gone': 'king-safety', 'develop-lag': 'develop', 'ending-plan': 'king-activity', 'clear-queening': 'passed-pawn', 'regain-later': 'win-material', 'knight-starved': 'pressure', 'practical-move': 'choice', 'best-retreat': 'choice', 'recapture-choice': 'choice', 'keep-pressure': 'pressure', 'develop-race': 'tempo',
 };
 export function planIdeaKind(key: string): IdeaKind {
   return PLAN_IDEA_KIND[key.split(':')[1] as PlanIdea['kind']] ?? 'plan';

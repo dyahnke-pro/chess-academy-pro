@@ -3023,6 +3023,8 @@ function dotPlan(p: PlanIdea): PlanIdea {
     case 'clear-queening': return { ...p, move: own(p.move), promote: own(p.promote) };
     case 'practical-move': return { ...p, move: own(p.move), best: own(p.best), then: p.then ? { ...p.then, move: own(p.then.move) } : null };
     case 'best-retreat': return { ...p, move: own(p.move), next: ownN(p.next) };
+    case 'recapture-choice': return { ...p, pawn: own(p.pawn), piece: own(p.piece) };
+    case 'keep-pressure': return { ...p, first: own(p.first) };
     case 'develop-race': return { ...p, strike: own(p.strike) };
     case 'regain-later': return { ...p, capture: own(p.capture), prep: p.prep.map(own) };
   }
@@ -3162,6 +3164,15 @@ export function renderPlanIdea(raw: PlanIdea, student: 'w' | 'b', key: string): 
       if (p.costCp < 15) return `${openSentence(what)}: as good as the engine's ${p.best}.`;
       const price = p.costCp < 30 ? 'a little better' : 'about half a pawn better';
       return `${openSentence(what)}: a fair plan. The engine prefers ${p.best}, ${price}.`;
+    }
+    case 'keep-pressure':
+      return mine
+        ? `You are better, but there is no tactic to cash in yet: ${NUM[p.quiet] ?? p.quiet} quiet moves are about as good, ${p.first} first. Keep piling on the pressure; the tactic grows out of it.`
+        : `They are better, but there is no tactic for them yet: ${NUM[p.quiet] ?? p.quiet} quiet moves are about as good, ${p.first} first. They will keep piling on the pressure until one comes.`;
+    case 'recapture-choice': {
+      const NAME: Record<string, string> = { n: 'knight', b: 'bishop', r: 'rook', q: 'queen' };
+      const price = p.costCp < 25 ? 'a little worse' : p.costCp < 60 ? 'about half a pawn worse' : 'clearly worse';
+      return `Take back on ${p.square} with the pawn: ${p.pawn} clears ${p.clears} for ${your} ${andList(p.users.map((u) => NAME[u]))}. ${p.piece} is ${price}.`;
     }
     case 'best-retreat':
       return `The best move is a retreat: ${p.move} drops ${your} ${PIECE[p.piece] ?? 'piece'} back from ${p.from}.${p.next && p.nextCost !== null ? ` ${p.next}, the next choice, is ${p.nextCost < 25 ? 'close behind' : p.nextCost < 60 ? 'about half a pawn worse' : 'clearly worse'}.` : ''}`;
