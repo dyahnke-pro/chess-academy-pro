@@ -151,3 +151,21 @@ describe('fianchetto-attack, reviewer finds (2026-12-06)', () => {
     expect(t).not.toContain('g5');
   });
 });
+
+describe('the opponent\'s plan is never an order to the student (reviewer, 2026-12-06)', () => {
+  it('their chain lever: no "Take your pawn chain apart"', () => {
+    const p = kind(at(CHAIN), 'chain-lever', 'w');
+    expect(p).toBeDefined();
+    for (const k of ['a', 'b', 'c', 'd']) {
+      const t = renderPlanIdea(p!, 'b', k);
+      expect(t).not.toMatch(/^Take your/);
+    }
+  });
+  it('their slow storm: no "Attack with pieces instead" to the student', () => {
+    const p = kind(at(OPPOSITE), 'storm-slow', 'w');
+    expect(p).toBeDefined();
+    const t = renderPlanIdea(p!, 'b', 'k');
+    expect(t).not.toContain('Attack with pieces instead');
+    expect(t).toContain('among their best moves');
+  });
+});

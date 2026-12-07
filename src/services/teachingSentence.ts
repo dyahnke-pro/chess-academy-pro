@@ -2921,7 +2921,7 @@ export function renderPlanIdea(p: PlanIdea, student: 'w' | 'b', key: string): st
   switch (p.kind) {
     case 'chain-lever': {
       const lead = rotateStem([
-        `Take ${their} pawn chain apart with ${your} own pawns.`,
+        mine ? `Take ${their} pawn chain apart with ${your} own pawns.` : `They aim to take your pawn chain apart with their own pawns.`,
         `${openSentence(their)} pawn chain is the target, and ${your} pawns are the tool.`,
       ], stemKeyOf(key));
       const steps = p.levers.map((l, i) => {
@@ -2950,7 +2950,7 @@ export function renderPlanIdea(p: PlanIdea, student: 'w' | 'b', key: string): st
       return out.join(' ');
     }
     case 'storm-slow':
-      return `The kings are on opposite wings, but ${your} pawn storm is slow here: the pawn on ${p.pawn} needs ${NUM[p.pushes] ?? p.pushes} moves to reach ${p.contact} and touch the hook on ${p.hook}. Attack with pieces instead: ${p.piece} is among the best moves.`;
+      return `The kings are on opposite wings, but ${your} pawn storm is slow here: the pawn on ${p.pawn} needs ${NUM[p.pushes] ?? p.pushes} moves to reach ${p.contact} and touch the hook on ${p.hook}. ${mine ? `Attack with pieces instead: ${p.piece} is among the best moves.` : `Their attack comes with pieces instead: ${p.piece} is among their best moves.`}`;
     case 'majority-push':
       return `${Your} ${p.wing} majority, ${NUM[p.count] ?? p.count} pawns against ${NUM[p.against] ?? p.against}, is the plan. ${p.support ? `${p.support} and then ${p.push}` : p.push} ${p.support ? 'push' : 'pushes'} for a passed pawn.`;
     case 'rooks-centre': {
