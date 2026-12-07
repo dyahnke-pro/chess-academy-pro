@@ -114,7 +114,7 @@ def verify_window(moves, lo, hi, title, side, tagged):
         blocks.append(b)
     who = {'white': 'The streamer (we/I) plays White.', 'black': 'The streamer (we/I) plays Black.'}.get(side, 'Decide from context which side the streamer plays.')
     kinds = 'Kinds: ' + ', '.join(common.KINDS) + '. about: board | try | general.'
-    out = common.chat(VERIFY, f"Video: {title}\n{who}\n{kinds}\n\n" + '\n\n'.join(blocks), max_tokens=20000, model=VERIFY_MODEL)
+    out = common.chat(VERIFY, f"Video: {title}\n{who}\n{kinds}\n\n" + '\n\n'.join(blocks), max_tokens=32000, model=VERIFY_MODEL)
     res = dict(tagged)
     for mo in out.get('moments', []):
         try:
@@ -203,7 +203,14 @@ def tag_video(path, out_dir, progress, lock):
         for _attempt in range(3):  # a malformed reply is retried before it costs the video
             try:
                 first = tag_window(units, lo, hi, v.get('title', ''), side)
-                tagged_u.update(verify_window(units, lo, hi, v.get('title', ''), side, first))
+                try:
+                    tagged_u.update(verify_window(units, lo, hi, v.get('title', ''), side, first))
+                except Exception:
+                    # a long window can leave the checker no room to answer: check it a
+                    # moment at a time rather than lose the window
+                    for k in range(lo, hi):
+                        if k in first:
+                            tagged_u.update(verify_window(units, k, k + 1, v.get('title', ''), side, {k: first[k]}))
                 last = None
                 break
             except Exception as e:
