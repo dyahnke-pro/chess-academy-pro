@@ -30,7 +30,8 @@ import { dotted } from '../utils/sanMark';
 import { openSentence, continueSentence } from '../utils/openSentence';
 import { closeSentence } from '../utils/thinkPause';
 import { evalBandWords, type EvalBand } from './evalBand';
-import type { HabitMoment, Unit } from './habitMoments';
+import type { HabitMoment, HabitJob, OpeningClass, Unit } from './habitMoments';
+import { openingInWords } from './openingAnnouncement';
 import type { MistakeCauseKind } from './mistakeCause';
 import type { MisconceptionTagId } from '../data/misconceptionTags';
 import type { PlanIdea } from './planIdeas';
@@ -3630,6 +3631,8 @@ export function renderWingPressure(d: { mine: boolean; wing: string; attackers: 
 // the move they belong to (Danya gold, principle / habit / practical).
 const habitUnitWords = (u: Unit): string => `${PIECE_NAMES[u.piece as keyof typeof PIECE_NAMES] ?? 'piece'} on ${u.square}`;
 const habitPawnsLead = (n: number): string => (n === 1 ? 'a pawn' : `${countWord(n)} pawns`);
+/** Centipawns as a player says them ("about half a pawn"). */
+const habitCpWords = (cp: number): string => (cp < 40 ? 'a little' : cp < 75 ? 'about half a pawn' : cp < 130 ? 'about a pawn' : `about ${countWord(Math.round(cp / 100))} pawns`);
 /** One habit moment as a sentence. `san`: the move it is read on. */
 export function renderHabitMoment(m: HabitMoment, san: string, key: string): string {
   const yours = (mine: boolean): string => (mine ? 'your' : 'their');
@@ -3648,7 +3651,7 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
     case 'threat-bias':
       return `${m.threatSan} looks tempting because it hits their ${habitUnitWords(m.hit)}, but ${m.quietSan} is ${m.gapCp >= 50 ? 'better' : 'just as good'}. A move is not stronger just because it makes a threat — players over-value threats.`;
     case 'centre-locked':
-      return `The pawns on ${m.white} and ${m.black} now block each other, so the centre is locked. In a closed centre nothing is decided by force: the game turns on small things, and the side that places its pieces better wins it.`;
+      return `With the pawns on ${m.white} and ${m.black} blocking each other and no pawn left to take another, the centre is locked. In a closed centre nothing is decided by force: the game turns on small things, and the side that places its pieces better wins it.${m.early ? ' A line that locks the centre this early is a school for closed positions: the plans come from the pawn chain, not from tactics.' : ''}`;
     case 'second-move':
       return `${m.home === 1 ? 'A minor piece is' : `${countWord(m.home)} minor pieces are`} still at home, yet moving ${yours(m.mine)} ${PIECE_NAMES[m.piece as keyof typeof PIECE_NAMES]} again to ${m.to} is fine here: the centre is closed, so the lost time is not punished. "Don't move a piece twice" is a rule to weigh against the position, not to obey blindly.`;
     case 'chain-defence':
@@ -3663,7 +3666,7 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
     }
     case 'won-ending': {
       const plan = m.wing ? `the passed pawn will come from your ${m.wing} majority, so bring your king and rooks in first and push the majority after` : m.passers.length ? `your passed pawn on ${andList(m.passers)} is the way through, so bring the king and rooks up behind it first` : 'activate your king and rooks first, then go after their pawns';
-      return `This ending is won, so chart the order before you play: ${plan}. With the plan set in advance you can play quickly, trusting judgement over calculation.`;
+      return `This ending is won, so name your priorities and chart their order before you play: ${plan}. With the plan set in advance you can play quickly, trusting judgement over calculation.`;
     }
     case 'ahead-trade':
       return `You are ${habitPawnsLead(m.lead)} up, and ${san} trades like for like. When you are ahead, trade pieces: every trade leaves your extra material counting for more.`;
@@ -3678,6 +3681,78 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
         : `${san} is a rare move here: only ${m.games} of ${m.total} master games tried it, so many opponents will not know it.`;
     case 'win-most':
       return `More than one move keeps an edge here, so look for the one that wins the most: ${m.best} gains clearly more than ${m.next}.`;
+    case 'two-jobs': {
+      const job = (j: HabitJob): string => j.job === 'blocks-check' ? 'blocks the check'
+        : j.job === 'defends' ? `guards ${yours(m.mine)} ${habitUnitWords(j.unit)}`
+        : j.job === 'develops' ? `develops ${m.mine ? 'a' : 'their'} ${PIECE_NAMES[j.piece as keyof typeof PIECE_NAMES]}`
+        : j.job === 'threatens' ? `hits ${yours(!m.mine)} ${habitUnitWords(j.unit)}`
+        : `wins ${yours(!m.mine)} ${habitUnitWords(j.unit)}`;
+      return `${san} does ${countWord(m.jobs.length)} jobs at once: it ${andList(m.jobs.map(job))}. Look for moves like this — a move that does two things is worth more than one that does one.`;
+    }
+    case 'same-target':
+      return `${san} follows from ${m.prev}: ${m.prev} took ${andList(m.took)} away from their ${habitUnitWords(m.target)}, and ${san} now hits it with ${m.safeLeft.length === 0 ? 'no safe square left' : `only ${m.safeLeft[0]} left`}. Good moves follow one logic — none of them should look like a mystery.`;
+    case 'their-next': {
+      const hit = andList(m.attacked.map((u) => `your ${habitUnitWords(u)}`));
+      const next = m.next ? ` The engine's line has them follow with ${m.next}.` : '';
+      const home = m.home.length > 0 ? ` Their ${andList(m.home.map(habitUnitWords))} still ${m.home.length === 1 ? 'has' : 'have'} to come out, so ask where ${m.home.length === 1 ? 'it goes' : 'they go'} too.` : '';
+      return `${san} goes after ${hit}. Ask what they want next and how the rest of their pieces will develop.${next}${home}`;
+    }
+    case 'sideline-answer':
+      return `Their ${m.theirs} is a sideline: only ${m.theirPct}% of master games go that way. When you don't know a sideline's theory, fall back on the sound move you do know — ${san} is played in ${m.pct}% of master games here.`;
+    case 'sideline-met':
+      return `You stepped off the main road with ${m.yours} (${m.yourPct === 0 ? 'no master game here plays it' : `only ${m.yourPct}% of master games`}), but ${san} is the sharpest answer, the engine's first choice. Dodging the main line does not always dodge the theory.`;
+    case 'rim-for-centre':
+      return `${san} leaves your ${habitUnitWords(m.rim)} for them to take, but it backs your ${andList(m.guards.map(habitUnitWords))}. A pawn on the rim is a fair price for holding the centre.`;
+    case 'think-budget':
+      return m.band === 'quick'
+        ? `${andList(m.moves)} all keep about the same score here, so this board does not need a long think: once the idea is clear, check it once and commit.`
+        : `This board deserves your time: only ${m.moves[0]} keeps the score, and the next best${m.moves[1] ? `, ${m.moves[1]},` : ''} gives up ${habitCpWords(m.gapCp)}.`;
+    case 'dynamic':
+      return `The position is dynamic: ${countWord(m.contacts.length)} captures are on the board for the two sides, so what was true a move ago can change with every move. Re-check the threats each turn.`;
+    case 'lost-early':
+      return `It is only move ${m.move} and their game is already lost — the damage was done in the opening. That is why the thinking has to start with the first moves, not once it is too late.`;
+    case 'punish-order':
+      return `There is one clean way to cash in, and it has an order: ${m.order.join(' ')}. Work the order out before you start — the next best, ${m.next}, wins clearly less.`;
+    case 'key-issue': {
+      const where = m.band === 'level' ? 'the engine still has it level' : m.band === 'slightly' ? 'the engine still calls it close' : 'it is far from over';
+      const issue = m.threat ? `their ${habitUnitWords(m.threat.by)} hits your ${habitUnitWords(m.threat.target)}` : m.watch ? `their main idea now is ${m.watch}` : 'what they threaten next';
+      const lost = m.lost === 1 ? 'a pawn' : `${countWord(m.lost)} pawns' worth of material`;
+      return `You are ${lost} down from the last few moves, but don't panic: ${where}. Name the key issue first — ${issue} — and answer that.`;
+    }
+    case 'keep-going':
+      return `${san} is a slip${m.reply ? `: ${m.reply} punishes it` : ''}. A hallucination like this happens to strong players too — don't dwell on it, keep playing the position in front of you.`;
+    case 'level-not-mistake':
+      return `${san} is no mistake${m.best ? ` — it is a hair from ${m.best}, the engine's choice` : ' — it is the engine\'s own choice'}. A level game does not mean someone went wrong: the position is simply balanced.`;
+    case 'past-book':
+      return `The master games stop at their ${m.theirs}: from here you are past the book. When you don't know the theory, fall back on a sound move you know — ${san} develops a piece and is among the engine's best.`;
+    case 'toothless':
+      return `${san} is no blunder — it gives up only ${habitCpWords(m.costCp)} — but it is a stock move with no bite, and the small edge they had is gone. ${m.best} was the move with a point.`;
+    case 'quiet':
+      return 'This is a quiet position: no capture wins anything for either side, so the game is about plans and where the pieces stand. Learn to play boards like this — the sharp ones build on them.';
+    case 'squeeze':
+      return `Put yourself in their shoes after ${san}: only ${m.only} keeps their score, and the next best, ${m.next}, gives up ${habitCpWords(m.gapCp)}. Patient play like this is not lame — it leaves them almost no good moves.`;
+    case 'centre-piece':
+      return `${san} plants your ${PIECE_NAMES[m.piece as keyof typeof PIECE_NAMES]} in the centre, where no pawn of theirs can ever chase it. Ask what each piece does${m.eyes.length ? ` — from ${m.square} it eyes ${andList(m.eyes)}` : ''} — but a centralised piece is worth something even before it has a target.`;
+    case 'save-or-play':
+      return `${san} takes your pawn from ${m.pawn} out of reach so they get no counterplay against it. ${m.best} was a touch stronger but leaves that pawn unprotected: saving a pawn costs a move, and a move can give them time to regroup.`;
+    case 'cash-in':
+      return `${san} cashes in: by the end of the line you are ${habitPawnsLead(m.lead)} up. Turning pressure into material is worth it when it wins this much — not for a single pawn.`;
+    case 'castle-side':
+      return `Castling ${m.wing === 'queenside' ? 'short' : 'long'} is right here: your ${m.wing} pawns are a fine structure, but with ${m.gap} empty they would make a poor shelter for the king.`;
+    case 'opening-character': {
+      const has = (c: OpeningClass): boolean => m.classes.includes(c);
+      const what = andList(m.classes.map((c) => (c === 'solid' ? 'solid' : c === 'positional' ? 'positional' : c === 'attacking' ? 'attacking' : 'dynamic')));
+      const gloss = has('attacking') ? 'it is played for the initiative, so play it in that spirit: develop fast and go after the king'
+        : has('positional') && has('solid') ? 'its games are won slowly, by structure and piece placement, which makes it a sound base to learn before sharper openings'
+        : has('positional') ? 'its games are won by structure and piece placement more than by early tactics'
+        : has('solid') ? 'its structure is sound and its risks are few — a good base to learn before sharper openings'
+        : 'its play is double-edged, with chances and risks for both sides';
+      return `This is ${openingInWords(m.name)}, a${/^[aeiou]/.test(what) ? 'n' : ''} ${what} opening: ${gloss}.`;
+    }
+    case 'out-of-book':
+      return `${san} takes the game out of the book: ${m.games === 0 ? `none of the ${m.total} master games here played it` : `the master database follows none of its ${m.games} games past this move`}, so from now on both sides are on their own. After the game, look this position up in an opening explorer.`;
+    case 'attack-stalled':
+      return `Their last plan was on the ${m.wing}, where your king is (${m.went}), and now ${san} turns to the other wing: the attack found nothing, and the engine has the game level. There is no way to know in advance that an attack will fail — that is exactly why attacks fail.`;
   }
 }
 

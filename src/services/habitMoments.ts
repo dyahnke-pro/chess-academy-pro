@@ -28,13 +28,15 @@ import { legalSeeGainFor } from './positionReadingService';
 import { lockedPawnPairs, isPassedPawnAt } from './boardStructure';
 import type { AnalysisLine } from '../types';
 import { mastersMovesSync } from './masterPlayLookup';
+import { evalBand, type EvalBand } from './evalBand';
+import OPENING_CHARACTER from '../data/opening-character.json';
 
 export interface Unit { square: string; piece: PieceSymbol }
 export type HabitMoment =
   | { kind: 'ahead-check'; seat: 'student'; lead: number; loose: Unit[] }
   | { kind: 'fork-scan'; seat: 'student'; grab: string; forks: Array<{ knight: string; square: string; targets: Unit[] }> }
   | { kind: 'threat-bias'; seat: 'student'; threatSan: string; hit: Unit; quietSan: string; gapCp: number }
-  | { kind: 'centre-locked'; mine: boolean; white: string; black: string }
+  | { kind: 'centre-locked'; mine: boolean; white: string; black: string; early: boolean }
   | { kind: 'second-move'; mine: boolean; piece: PieceSymbol; to: string; home: number }
   | { kind: 'chain-defence'; mine: boolean; pawn: string; lever: string; target: string }
   | { kind: 'open-centre'; mine: boolean; king: string }
@@ -45,7 +47,35 @@ export type HabitMoment =
   | { kind: 'ahead-trade'; seat: 'student'; lead: number }
   | { kind: 'defender-back'; mine: boolean; piece: PieceSymbol; to: string; covers: string[] }
   | { kind: 'see-the-mate'; seat: 'student'; moves: number }
-  | { kind: 'book-standing'; mine: boolean; band: 'main' | 'respected' | 'rare'; pct: number; games: number; total: number };
+  | { kind: 'book-standing'; mine: boolean; band: 'main' | 'respected' | 'rare'; pct: number; games: number; total: number }
+  // ── round 3 (habits3, 2026-12-07) ──
+  | { kind: 'two-jobs'; mine: boolean; jobs: HabitJob[] }
+  | { kind: 'same-target'; seat: 'student'; prev: string; target: Unit; took: string[]; safeLeft: string[] }
+  | { kind: 'their-next'; attacked: Unit[]; next: string | null; home: Unit[] }
+  | { kind: 'sideline-answer'; seat: 'student'; theirs: string; theirPct: number; pct: number }
+  | { kind: 'past-book'; seat: 'student'; theirs: string }
+  | { kind: 'attack-stalled'; mine: false; went: string; wing: 'kingside' | 'queenside' }
+  | { kind: 'toothless'; mine: false; best: string; costCp: number }
+  | { kind: 'sideline-met'; mine: false; yours: string; yourPct: number; engineBest: boolean; bookPct: number | null }
+  | { kind: 'rim-for-centre'; seat: 'student'; rim: Unit; guards: Unit[] }
+  | { kind: 'think-budget'; mine: boolean; band: 'quick' | 'only'; moves: string[]; gapCp: number; played: boolean }
+  | { kind: 'dynamic'; mine: boolean; contacts: Array<{ from: string; to: string }> }
+  | { kind: 'lost-early'; seat: 'student'; move: number }
+  | { kind: 'punish-order'; seat: 'student'; order: string[]; next: string; gapCp: number }
+  | { kind: 'key-issue'; seat: 'student'; lost: number; threat: { by: Unit; target: Unit } | null; watch: string | null; band: EvalBand }
+  | { kind: 'keep-going'; seat: 'student'; reply: string | null; costCp: number }
+  | { kind: 'level-not-mistake'; mine: false; best: string | null; costCp: number }
+  | { kind: 'quiet'; mine: boolean }
+  | { kind: 'squeeze'; seat: 'student'; only: string; next: string; gapCp: number }
+  | { kind: 'centre-piece'; seat: 'student'; piece: PieceSymbol; square: string; eyes: string[] }
+  | { kind: 'save-or-play'; seat: 'student'; pawn: string; best: string; gapCp: number }
+  | { kind: 'cash-in'; seat: 'student'; lead: number; plies: number }
+  | { kind: 'castle-side'; seat: 'student'; wing: 'kingside' | 'queenside'; gap: string; healthy: boolean }
+  | { kind: 'opening-character'; name: string; classes: OpeningClass[] }
+  | { kind: 'out-of-book'; mine: boolean; total: number; games: number };
+
+export type HabitJob = { job: 'blocks-check' } | { job: 'develops'; piece: PieceSymbol } | { job: 'threatens'; unit: Unit } | { job: 'defends'; unit: Unit } | { job: 'wins'; unit: Unit };
+export type OpeningClass = 'solid' | 'positional' | 'attacking' | 'dynamic';
 
 const other = (c: Color): Color => (c === 'w' ? 'b' : 'w');
 const boardOf = (fen: string): Chess | null => { try { return new Chess(fen); } catch { return null; } };
@@ -191,7 +221,10 @@ const SOUND_CP = 30;
 
 /** No pawn on c–f can take a pawn on c–f, and a head-to-head pair stands there. */
 function closedCentre(c: Chess, locked: number): boolean {
-  if (locked === 0) return false;
+  // One head-to-head pair (1.e4 e5, an exchange's d4/d5) is not a closed
+  // centre: the pawns beside it can still strike. Two pairs on c–f with no
+  // capture left are.
+  if (locked < 2) return false;
   for (const row of c.board()) for (const p of row) {
     if (!p || p.type !== 'p' || !CENTRE_FILES.has(p.square[0])) continue;
     const dir = p.color === 'w' ? 1 : -1;
@@ -203,6 +236,73 @@ function closedCentre(c: Chess, locked: number): boolean {
   }
   return true;
 }
+
+
+// ───────────── round 3 helpers ─────────────
+const key4 = (fen: string): string => fen.split(' ').slice(0, 4).join(' ');
+const CHARACTER = OPENING_CHARACTER as Record<string, { name: string; classes: OpeningClass[]; ply: number }>;
+/** The board after `moves` from the start, or null. */
+function boardAfter(moves: readonly string[]): Chess | null {
+  const c = new Chess();
+  try { for (const m of moves) c.move(m); } catch { return null; }
+  return c;
+}
+/** The SANs of the first `n` moves of a read's line from `fen`. */
+function lineSans(fen: string, uci: readonly string[], n: number): string[] {
+  const c = boardOf(fen);
+  const out: string[] = [];
+  if (!c) return out;
+  for (const u of uci.slice(0, n)) {
+    try { out.push(c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }).san); } catch { break; }
+  }
+  return out;
+}
+/** `fen` with `side` to move and no en passant square. */
+function asIfToMove(fen: string, side: Color): string {
+  const p = fen.split(' '); p[1] = side; p[3] = '-'; return p.join(' ');
+}
+/** The squares the piece on `sq` can go to without being lost there. */
+function safeSquares(fen: string, sq: string): string[] {
+  const c0 = boardOf(fen);
+  const p = c0?.get(sq as Square);
+  if (!c0 || !p) return [];
+  const probe = boardOf(asIfToMove(fen, p.color));
+  if (!probe) return [];
+  const out: string[] = [];
+  for (const m of probe.moves({ verbose: true })) {
+    if (m.from !== sq) continue;
+    const a = boardOf(probe.fen()); if (!a) continue;
+    a.move(m.san);
+    if (legalSeeGainFor(a.fen(), m.to as Square, other(p.color)) <= 0) out.push(m.to);
+  }
+  return [...new Set(out)];
+}
+/** Units of `of` attacked by the piece standing on `from` (as if it were to move). */
+function hitBy(fen: string, from: string, of: Color): Unit[] {
+  const c = boardOf(fen);
+  const p = c?.get(from as Square);
+  if (!c || !p) return [];
+  const probe = boardOf(asIfToMove(fen, p.color));
+  if (!probe) return [];
+  const out: Unit[] = [];
+  for (const m of probe.moves({ verbose: true })) {
+    if (m.from === from && m.captured && m.captured !== 'k') out.push({ square: m.to, piece: m.captured });
+  }
+  // a pawn hits diagonally whether or not it may move there now
+  return out.filter((u, k) => out.findIndex((x) => x.square === u.square) === k && c.get(u.square as Square)?.color === of);
+}
+/** The masters' share of `san` at `fen` (0–100) and the board's total, or null. */
+function bookShare(fen: string, san: string): { pct: number; total: number; top: boolean } | null {
+  const book = mastersMovesSync(fen);
+  if (!book || book.length === 0) return null;
+  const total = book.reduce((n, m) => n + m.games, 0);
+  if (total === 0) return null;
+  const clean = (x: string): string => x.replace(/[+#!?]/g, '');
+  const hit = book.find((m) => clean(m.san) === clean(san));
+  const top = [...book].sort((a, b) => b.games - a.games)[0];
+  return { pct: Math.round((100 * (hit?.games ?? 0)) / total), total, top: !!hit && hit === top };
+}
+const CENTRE_SQUARES = ['d4', 'd5', 'e4', 'e5'];
 
 export function habitMoments(i: HabitInput): HabitMoment[] {
   const out: HabitMoment[] = [];
@@ -258,7 +358,7 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
   const lockedBefore = lockedPawnPairs(before).filter((p) => CENTRE_FILES.has(p.white[0]));
   const lockedAfter = lockedPawnPairs(after).filter((p) => CENTRE_FILES.has(p.white[0]));
   if (mv.piece === 'p' && !closedCentre(before, lockedBefore.length) && closedCentre(after, lockedAfter.length)) {
-    out.push({ kind: 'centre-locked', mine, white: lockedAfter[0].white, black: lockedAfter[0].black });
+    out.push({ kind: 'centre-locked', mine, white: lockedAfter[0].white, black: lockedAfter[0].black, early: Number(i.fenBefore.split(' ')[5] ?? 99) <= 5 });
   }
 
   // THE SECOND MOVE OF A PIECE, AND THE CENTRE CLOSED. Opening; a minor that
@@ -343,7 +443,10 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
   }
   // AHEAD — TRADE. The student, ahead by two pawns or more, trades like for like.
   if (mine && mv.captured && mv.captured !== 'p' && MATERIAL_VALUE[mv.captured] === MATERIAL_VALUE[mv.piece] && cost != null && cost <= 50) {
-    const lead = sign(i.student) * materialBalance(i.fenBefore);
+    // The lead counts what the engine's line wins by force (a piece hanging
+    // to the next move is already the student's).
+    const pvEnd = playedLine ? (() => { const c2 = boardOf(i.fenBefore); for (const u of playedLine.moves.slice(0, 4)) { try { c2!.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); } catch { break; } } return c2 ? sign(i.student) * materialBalance(c2.fen()) : -99; })() : -99;
+    const lead = Math.max(sign(i.student) * materialBalance(i.fenBefore), pvEnd);
     if (lead >= LEAD) out.push({ kind: 'ahead-trade', seat: 'student', lead });
   }
 
@@ -372,8 +475,292 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
       const pct = Math.round((100 * games) / total);
       if (hit && hit === top && pct >= 45) out.push({ kind: 'book-standing', mine, band: 'main', pct, games, total });
       else if (hit && pct >= 10) out.push({ kind: 'book-standing', mine, band: 'respected', pct, games, total });
-      else if (pct < 5 && cost != null && cost <= 50) out.push({ kind: 'book-standing', mine, band: 'rare', pct, games, total });
+      else if (hit && pct < 5 && cost != null && cost <= 50) out.push({ kind: 'book-standing', mine, band: 'rare', pct, games, total });
     }
+  }
+  // ════════════ round 3 (habits3) ════════════
+  const fullmoveNo = Number(i.fenBefore.split(' ')[5] ?? 99);
+  const moverLines = i.before.map((l) => ({ l, cp: cpFor(l, mover), san: sanOf(i.fenBefore, l.moves[0]) }));
+  const playedCp = playedLine ? cpFor(playedLine, mover) : (moverAfter != null ? moverAfter : null);
+  const playedCost = moverBefore != null && playedCp != null ? Math.max(0, moverBefore - playedCp) : null;
+
+  // TWO JOBS AT ONCE. One move answers a check or saves a unit AND develops,
+  // threatens or wins something.
+  {
+    const jobs: HabitJob[] = [];
+    if (before.inCheck() && mv.piece !== 'k' && !mv.captured) jobs.push({ job: 'blocks-check' });
+    const looseThen = looseUnits(i.fenBefore, mover).filter((u) => u.square !== mv.from);
+    const looseNow = new Set(looseUnits(fenAfter, mover).map((u) => u.square));
+    const saved = looseThen.find((u) => !looseNow.has(u.square));
+    if (saved && !mv.captured) jobs.push({ job: 'defends', unit: saved });
+    if ((mv.piece === 'n' || mv.piece === 'b') && HOME[`${mover}${mv.piece}`].includes(mv.from) && fullmoveNo <= 15) jobs.push({ job: 'develops', piece: mv.piece });
+    const threat = newThreat(i.fenBefore, i.san);
+    if (threat) jobs.push({ job: 'threatens', unit: threat });
+    if (mv.captured && mv.captured !== 'p' && legalSeeGainFor(fenAfter, mv.to as Square, other(mover)) <= 0) jobs.push({ job: 'wins', unit: { square: mv.to, piece: mv.captured } });
+    const answers = jobs.some((j) => j.job === 'blocks-check' || j.job === 'defends');
+    if (jobs.length >= 2 && answers && (playedCost == null || playedCost <= 50)) out.push({ kind: 'two-jobs', mine, jobs });
+  }
+
+  // GOOD MOVES HANG TOGETHER. The student's move hits an enemy piece whose
+  // safe squares the student's previous move had already taken.
+  if (mine && i.history.length >= 2) {
+    const target = newThreat(i.fenBefore, i.san);
+    const p0 = boardAfter(i.history.slice(0, -2));
+    const prev = i.history[i.history.length - 2];
+    if (target && MATERIAL_VALUE[target.piece] >= 3 && p0) {
+      const p1 = boardOf(p0.fen()); let pm; try { pm = p1?.move(prev); } catch { pm = null; }
+      const tp = p0.get(target.square as Square);
+      if (p1 && pm && tp && tp.type === target.piece && tp.color !== mover) {
+        const was = safeSquares(p0.fen(), target.square);
+        const then = new Set(safeSquares(p1.fen(), target.square));
+        const took = was.filter((sq) => !then.has(sq));
+        const left = safeSquares(asIfToMove(fenAfter, other(mover)), target.square);
+        if (took.length > 0 && left.length <= 1 && (playedCost == null || playedCost <= 50)) {
+          out.push({ kind: 'same-target', seat: 'student', prev: pm.san, target, took, safeLeft: left });
+        }
+      }
+    }
+  }
+
+  // ASK WHAT THEY WANT NEXT. Their developing move in the opening that newly
+  // hits a unit of the student's; their follow-up is the engine's line.
+  if (!mine && fullmoveNo <= 12 && (mv.piece === 'n' || mv.piece === 'b') && HOME[`${mover}${mv.piece}`].includes(mv.from)) {
+    const hits = hitBy(fenAfter, mv.to, i.student);
+    const was = new Set(hitBy(i.fenBefore, mv.from, i.student).map((u) => u.square));
+    const fresh = hits.filter((u) => !was.has(u.square));
+    if (fresh.length > 0) {
+      const pv = lineSans(fenAfter, i.after[0]?.moves ?? [], 2);
+      const home: Unit[] = [];
+      for (const t of ['n', 'b'] as const) for (const sq of HOME[`${mover}${t}`]) { const p = after.get(sq as Square); if (p?.type === t && p.color === mover) home.push({ square: sq, piece: t }); }
+      out.push({ kind: 'their-next', attacked: fresh, next: pv.length === 2 ? pv[1] : null, home });
+    }
+  }
+
+  // THE SIDELINE, AND THE MOVE YOU KNOW. Their last move is rare among
+  // masters; the student answers with a well-trodden, sound move.
+  if (mine && i.history.length >= 1) {
+    const pb = boardAfter(i.history.slice(0, -1));
+    const theirs = i.history[i.history.length - 1];
+    const tShare = pb ? bookShare(pb.fen(), theirs) : null;
+    const mShare = bookShare(i.fenBefore, i.san);
+    if (tShare && mShare && tShare.total >= 200 && tShare.pct < 5 && mShare.pct >= 10 && (playedCost == null || playedCost <= 30)) {
+      out.push({ kind: 'sideline-answer', seat: 'student', theirs, theirPct: tShare.pct, pct: mShare.pct });
+    }
+    // Past the book: the master games stop at their move, and the student
+    // plays a sound developing move (one of the engine's best).
+    const bookThen = pb ? mastersMovesSync(pb.fen()) : null;
+    const bookNow = mastersMovesSync(i.fenBefore);
+    const sound = playedCost != null && playedCost <= 30;
+    const develops = (mv.piece === 'n' || mv.piece === 'b') && HOME[`${mover}${mv.piece}`].includes(mv.from);
+    if (bookThen && bookThen.length > 0 && (!bookNow || bookNow.length === 0) && sound && develops) {
+      out.push({ kind: 'past-book', seat: 'student', theirs });
+    }
+  }
+  // DODGING THE MAIN LINE DOES NOT ALWAYS DODGE THE THEORY. The student's last
+  // move was rare among masters; their reply is the engine's best.
+  if (!mine && i.history.length >= 1) {
+    const pb = boardAfter(i.history.slice(0, -1));
+    const yours = i.history[i.history.length - 1];
+    const yShare = pb ? bookShare(pb.fen(), yours) : null;
+    const rShare = bookShare(i.fenBefore, i.san);
+    const engineBest = playedLine === i.before[0] && moverLines.length > 1 && moverLines[1].cp != null && moverLines[0].cp != null && moverLines[0].cp - moverLines[1].cp >= 15;
+    if (yShare && !yShare.top && yShare.total >= 50 && yShare.pct < 20 && engineBest) {
+      out.push({ kind: 'sideline-met', mine: false, yours, yourPct: yShare.pct, engineBest, bookPct: rShare ? rShare.pct : null });
+    }
+  }
+
+  // A RIM PAWN FOR THE CENTRE. The student's best-or-near move leaves a rim
+  // pawn they can take, and guards a central unit of the student's.
+  if (mine && playedCost != null && playedCost <= 30 && !mv.captured) {
+    const rim = looseUnits(fenAfter, mover).find((u) => u.piece === 'p' && (u.square[0] === 'a' || u.square[0] === 'h'));
+    if (rim) {
+      const guardedThen = (fen: string, sq: string): number => { const c = boardOf(fen); return c ? c.attackers(sq as Square, mover).length : 0; };
+      const guards: Unit[] = [];
+      for (const sq of CENTRE_SQUARES) {
+        const p = after.get(sq as Square);
+        if (p && p.color === mover && p.type === 'p' && guardedThen(fenAfter, sq) > guardedThen(i.fenBefore, sq)) guards.push({ square: sq, piece: p.type });
+      }
+      if (guards.length > 0) out.push({ kind: 'rim-for-centre', seat: 'student', rim, guards });
+    }
+  }
+
+  // HOW MUCH THIS BOARD DESERVES (his clock remarks, read off the board): many
+  // moves keep the same score (no long think needed), or only one holds.
+  if (mine && fullmoveNo >= 8 && moverLines.length >= 3 && moverLines.every((x) => x.cp != null && Math.abs(x.cp) < 5000)) {
+    const best = moverLines[0].cp as number;
+    const close = moverLines.filter((x) => best - (x.cp as number) <= 25 && x.san);
+    const played = playedCost != null && playedCost <= 25;
+    if (close.length >= 3 && played) out.push({ kind: 'think-budget', mine, band: 'quick', moves: close.map((x) => x.san as string), gapCp: 0, played: true });
+    else if (best - (moverLines[1].cp as number) >= 60 && moverLines[0].san && Math.abs(best) < 600) {
+      out.push({ kind: 'think-budget', mine, band: 'only', moves: [moverLines[0].san, moverLines[1].san ?? ''].filter(Boolean), gapCp: best - (moverLines[1].cp as number), played: playedLine === i.before[0] });
+    }
+  }
+
+  // A DYNAMIC POSITION: pieces in contact, so the threats change every move.
+  {
+    const contacts: Array<{ from: string; to: string }> = [];
+    for (const side of [mover, other(mover)] as Color[]) {
+      const probe = boardOf(asIfToMove(fenAfter, side));
+      for (const m of probe?.moves({ verbose: true }) ?? []) if (m.captured && m.captured !== 'k' && !contacts.some((x) => x.from === m.from && x.to === m.to)) contacts.push({ from: m.from, to: m.to });
+    }
+    const theirs = contacts.filter((x) => after.get(x.from as Square)?.color !== mover).length;
+    const yours = contacts.length - theirs;
+    const spread = moverLines.length >= 5 && moverLines[0].cp != null && moverLines[4].cp != null ? (moverLines[0].cp as number) - (moverLines[4].cp as number) : 0;
+    if (mine && contacts.length >= 8 && theirs >= 2 && yours >= 2 && spread >= 30 && fullmoveNo >= 10) out.push({ kind: 'dynamic', mine, contacts });
+  }
+
+  // LOST EARLY. The student is winning by a mile while the game is young.
+  if (mine && fullmoveNo <= 20 && moverBefore != null && moverBefore >= 600) out.push({ kind: 'lost-early', seat: 'student', move: fullmoveNo });
+
+  // THE PUNISHMENT HAS AN ORDER. Winning, one move clearly cleanest, a line to it.
+  if (mine && playedLine === i.before[0] && moverLines.length >= 2 && moverLines[0].cp != null && moverLines[1].cp != null && moverLines[1].san) {
+    const gap = (moverLines[0].cp as number) - (moverLines[1].cp as number);
+    const order = lineSans(i.fenBefore, i.before[0].moves, 5);
+    if ((moverLines[0].cp as number) >= 300 && gap >= 100 && order.length >= 5 && (moverLines[0].cp as number) < 10000) {
+      out.push({ kind: 'punish-order', seat: 'student', order, next: moverLines[1].san, gapCp: gap });
+    }
+  }
+
+  // DON'T PANIC — NAME THE KEY ISSUE. The student is material down from the
+  // last few moves, the engine does not call it lost, and here is their threat.
+  if (mine && bals && bals.length >= 2 && moverBefore != null && moverBefore > -300 && moverBefore <= 100) {
+    const now = sign(i.student) * materialBalance(fenAfter);
+    const then = bals[Math.max(0, bals.length - 7)];
+    if (now <= then - 1) {
+      let threat: { by: Unit; target: Unit } | null = null;
+      const probe = boardOf(fenAfter);
+      for (const m of probe?.moves({ verbose: true }) ?? []) {
+        if (!m.captured || m.captured === 'k') continue;
+        if (legalSeeGainFor(fenAfter, m.to as Square, other(mover)) <= 0) continue;
+        if (!threat || MATERIAL_VALUE[m.captured] > MATERIAL_VALUE[threat.target.piece]) threat = { by: { square: m.from, piece: m.piece }, target: { square: m.to, piece: m.captured } };
+      }
+      const watch = threat ? null : lineSans(fenAfter, i.after[0]?.moves ?? [], 1)[0] ?? null;
+      out.push({ kind: 'key-issue', seat: 'student', lost: then - now, threat, watch, band: evalBand(moverBefore) });
+    }
+  }
+
+  // A SLIP HAPPENS — KEEP GOING. The student's move costs a lot.
+  if (mine && playedCost != null && playedCost >= 200 && moverBefore != null && moverBefore > -500) {
+    const reply = lineSans(fenAfter, i.after[0]?.moves ?? [], 1)[0] ?? null;
+    out.push({ kind: 'keep-going', seat: 'student', reply, costCp: playedCost });
+  }
+
+  // LEVEL IS NOT THEIR MISTAKE. Their move is within a hair of the best and the
+  // game is level.
+  if (!mine && fullmoveNo >= 5 && fullmoveNo <= 15 && playedCost != null && playedCost <= 15 && moverAfter != null && evalBand(moverAfter) === 'level') {
+    out.push({ kind: 'level-not-mistake', mine: false, best: playedLine === i.before[0] ? null : moverLines[0]?.san ?? null, costCp: playedCost });
+  }
+
+  // TOOTHLESS, NOT A BLUNDER. Their quiet move gives up a little and with it
+  // the edge they had: a stock move, no mistake, no bite.
+  if (!mine && !mv.captured && !after.inCheck() && moverBefore != null && moverAfter != null && moverBefore >= 0 && moverAfter < 0
+    && playedCost != null && playedCost >= 25 && playedCost <= 80 && playedLine !== i.before[0] && moverLines[0].san && !newThreat(i.fenBefore, i.san)) {
+    out.push({ kind: 'toothless', mine: false, best: moverLines[0].san, costCp: playedCost });
+  }
+
+  // AN ATTACK THAT FOUND NOTHING. Their earlier move went to the wing of the
+  // student's king; now they turn to the other wing, and the engine has the
+  // game level.
+  if (!mine && i.history.length >= 2 && moverAfter != null && Math.abs(moverAfter) <= 50 && mv.piece !== 'p' && mv.piece !== 'k') {
+    const sk = kingSquare(after, i.student);
+    const kingWing = sk ? (sk[0] >= 'e' ? 'k' : 'q') : null;
+    const onWing = (sq: string, w: 'k' | 'q'): boolean => (w === 'k' ? sq[0] >= 'f' : sq[0] <= 'c');
+    const prevB = boardAfter(i.history.slice(0, -2));
+    let pm; try { pm = prevB?.move(i.history[i.history.length - 2]); } catch { pm = null; }
+    if (kingWing && pm && pm.color === mover && pm.piece !== 'p' && onWing(pm.to, kingWing)
+      && onWing(mv.to, kingWing === 'k' ? 'q' : 'k') && !onWing(mv.from, kingWing === 'k' ? 'q' : 'k')) {
+      out.push({ kind: 'attack-stalled', mine: false, went: pm.san, wing: kingWing === 'k' ? 'kingside' : 'queenside' });
+    }
+  }
+
+  // A QUIET POSITION: nothing wins material for either side, no check, and the
+  // engine's best moves sit close together.
+  {
+    const winsSomething = (side: Color): boolean => {
+      const probe = boardOf(asIfToMove(fenAfter, side));
+      return (probe?.moves({ verbose: true }) ?? []).some((m) => !!m.captured && legalSeeGainFor(fenAfter, m.to as Square, side) > 0);
+    };
+    const al = i.after.map((l) => cpFor(l, other(mover)));
+    const calm = al.length >= 3 && al.every((x) => x != null) && (al[0] as number) - (al[2] as number) <= 25 && Math.abs(al[0] as number) < 80;
+    if (fullmoveNo >= 6 && fullmoveNo <= 25 && !after.inCheck() && !mv.captured && calm && !winsSomething('w') && !winsSomething('b')) out.push({ kind: 'quiet', mine });
+  }
+
+  // THE SQUEEZE. After the student's sound quiet move only one reply of theirs
+  // keeps the score; the next gives up clearly more.
+  const theirLast = i.history.length > 0 ? (() => { const pb = boardAfter(i.history.slice(0, -1)); try { return pb?.move(i.history[i.history.length - 1]) ?? null; } catch { return null; } })() : null;
+  const recapture = !!mv.captured && !!theirLast?.captured && theirLast.to === mv.to;
+  if (mine && (!mv.captured || recapture) && !after.inCheck() && (recapture || !newThreat(i.fenBefore, i.san)) && playedCost != null && playedCost <= 20 && i.after.length >= 3) {
+    const theirs = i.after.map((l) => ({ cp: cpFor(l, other(mover)), san: sanOf(fenAfter, l.moves[0]) }));
+    if (theirs[0].cp != null && theirs[1].cp != null && theirs[0].san && theirs[1].san && theirs[0].cp - theirs[1].cp >= 60 && Math.abs(theirs[0].cp) < 300) {
+      out.push({ kind: 'squeeze', seat: 'student', only: theirs[0].san, next: theirs[1].san, gapCp: theirs[0].cp - theirs[1].cp });
+    }
+  }
+
+  // A PIECE IN THE CENTRE. The student's minor lands on d4/d5/e4/e5 where no
+  // enemy pawn can ever hit it.
+  if (mine && (mv.piece === 'n' || mv.piece === 'b') && !mv.captured && CENTRE_SQUARES.includes(mv.to) && playedCost != null && playedCost <= 30) {
+    const f = mv.to.charCodeAt(0); const r = Number(mv.to[1]); const dir = mover === 'w' ? 1 : -1;
+    // An enemy pawn can kick it if it stands on the square that hits it, or
+    // can walk there up its file with nothing in the way.
+    const kick = [-1, 1].some((df) => {
+      const file = String.fromCharCode(f + df);
+      if (file < 'a' || file > 'h') return false;
+      const hitRank = r + dir;
+      if (hitRank < 1 || hitRank > 8) return false;
+      for (let rr = hitRank; rr >= 1 && rr <= 8; rr += dir) {
+        const p = after.get(`${file}${rr}` as Square);
+        if (!p) continue;
+        return p.type === 'p' && p.color !== mover;
+      }
+      return false;
+    });
+    if (!kick) {
+      const eyes = mv.piece === 'n' ? knightReach(mv.to).filter((sq) => (mover === 'w' ? Number(sq[1]) >= 4 : Number(sq[1]) <= 5) && after.get(sq as Square)?.color !== mover) : [];
+      out.push({ kind: 'centre-piece', seat: 'student', piece: mv.piece, square: mv.to, eyes });
+    }
+  }
+
+  // SAVE THE PAWN, OR PLAY. The student moves a pawn that the engine's best
+  // move would have left unprotected; the best was only a little better.
+  if (mine && mv.piece === 'p' && !mv.captured && playedLine !== i.before[0] && playedCost != null && playedCost <= 40 && moverLines[0].san) {
+    const bestUci = i.before[0].moves[0];
+    const b = boardOf(i.fenBefore); let bm; try { bm = b?.move({ from: bestUci.slice(0, 2), to: bestUci.slice(2, 4), promotion: bestUci[4] }); } catch { bm = null; }
+    if (b && bm && bm.from !== mv.from && legalSeeGainFor(b.fen(), mv.from as Square, other(mover)) > 0 && legalSeeGainFor(i.fenBefore, mv.from as Square, other(mover)) <= 0) {
+      out.push({ kind: 'save-or-play', seat: 'student', pawn: mv.from, best: moverLines[0].san, gapCp: playedCost });
+    }
+  }
+
+  // CASH IN WHEN IT PAYS. The student's forcing line nets two pawns or more,
+  // starting from a level count a few moves ago.
+  if (mine && playedLine === i.before[0] && bals && bals.length >= 4 && (mv.captured || after.inCheck())) {
+    const c = boardOf(i.fenBefore);
+    let plies = 0;
+    for (const u of i.before[0].moves.slice(0, 8)) { try { c!.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); plies++; } catch { break; } }
+    const end = c ? sign(i.student) * materialBalance(c.fen()) : 0;
+    const start = Math.min(...bals.slice(-6));
+    if (plies >= 4 && end >= 2 && end <= 4 && start <= 0) out.push({ kind: 'cash-in', seat: 'student', lead: end, plies });
+  }
+
+  // WHICH WING FOR THE KING. Castling while the other wing's pawns, healthy as
+  // a structure, would leave a gap in front of the king.
+  if (mine && mv.san.startsWith('O-O')) {
+    const wing: 'kingside' | 'queenside' = mv.san === 'O-O' ? 'queenside' : 'kingside';
+    const back = mover === 'w' ? 1 : 2; const files = wing === 'queenside' ? ['a', 'b', 'c'] : ['f', 'g', 'h'];
+    const gaps = files.filter((f) => { const p = after.get(`${f}${back === 1 ? 2 : 7}` as Square); return !(p?.type === 'p' && p.color === mover); });
+    const pawnsThere = files.filter((f) => after.board().flat().some((p) => p && p.type === 'p' && p.color === mover && p.square[0] === f)).length;
+    if (gaps.length === 1 && pawnsThere === 3) out.push({ kind: 'castle-side', seat: 'student', wing, gap: `${gaps[0]}${back === 1 ? 2 : 7}`, healthy: true });
+  }
+
+  // THE OPENING'S CHARACTER, on the move that makes it (curated styles).
+  const ch = CHARACTER[key4(fenAfter)];
+  if (ch && i.history.length + 1 === ch.ply) out.push({ kind: 'opening-character', name: ch.name, classes: ch.classes });
+
+  // OUT OF THE BOOK. The move no master game here has played.
+  {
+    const share = bookShare(i.fenBefore, i.san);
+    const next = mastersMovesSync(fenAfter);
+    const games = (mastersMovesSync(i.fenBefore) ?? []).find((m) => m.san.replace(/[+#!?]/g, '') === i.san.replace(/[+#!?]/g, ''))?.games ?? 0;
+    if (share && share.total >= 20 && fullmoveNo <= 20 && (games === 0 || !next || next.length === 0)) out.push({ kind: 'out-of-book', mine, total: share.total, games });
   }
   return out;
 }
