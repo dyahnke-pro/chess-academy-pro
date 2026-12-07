@@ -1303,7 +1303,9 @@ function isStudentPly(n) { return (n % 2 === 1) === (GAME.studentSide === 'white
       // 2026-10-21, ply 54 false red: "from there it would hit their queen on
       // g6" — the queen stood on g6 after …Qg6+, the checker read the board
       // before it).
-      const NAMES_ALT = /\b(?:stronger move was|was the move|was better|would have)\b/i;
+      // A PASS sentence ("Pass there and their knight takes your rook on a1") is the
+      // threat the move answered: the board before it (2026-12-07).
+      const NAMES_ALT = /\b(?:stronger move was|was the move|was better|would have|pass there)\b/i;
       const prevStart = scan.lastIndexOf('.', Math.max(0, scan.lastIndexOf('.', m.index) - 1));
       const alternative = NAMES_ALT.test(sentence)
         || (/\bwould\b/i.test(sentence) && NAMES_ALT.test(scan.slice(prevStart + 1, m.index)));
