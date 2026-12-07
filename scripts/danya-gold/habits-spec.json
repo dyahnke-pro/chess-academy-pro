@@ -1,0 +1,234 @@
+{
+ "seats": {
+  "1671V8LrEwk": "b",
+  "26ZXZEiudhA": "w",
+  "2Mys0GRUgM4": "w",
+  "475QvJRimkI": "w",
+  "6si_sctYAS0": "w",
+  "Y-a6cV08zDM": "b",
+  "lLkqjBOGgek": "b"
+ },
+ "extra": {
+  "1671V8LrEwk": [
+   3,
+   20,
+   55,
+   60
+  ],
+  "6si_sctYAS0": [
+   53,
+   69,
+   133,
+   81,
+   1
+  ],
+  "2Mys0GRUgM4": [
+   0,
+   53,
+   9
+  ]
+ },
+ "ideas": [
+  {
+   "v": "1671V8LrEwk",
+   "k": 83,
+   "tasks": [
+    "1671V8LrEwk:31"
+   ],
+   "expect": [
+    "before you relax.*loose"
+   ]
+  },
+  {
+   "v": "1671V8LrEwk",
+   "k": 55,
+   "tasks": [
+    "1671V8LrEwk:31"
+   ],
+   "expect": [
+    "sound moves, not brilliant calculation"
+   ]
+  },
+  {
+   "v": "1671V8LrEwk",
+   "k": 20,
+   "tasks": [
+    "1671V8LrEwk:19"
+   ],
+   "expect": [
+    "scan for forks"
+   ]
+  },
+  {
+   "v": "2Mys0GRUgM4",
+   "k": 104,
+   "tasks": [
+    "2Mys0GRUgM4:30"
+   ],
+   "expect": [
+    "right after winning material"
+   ]
+  },
+  {
+   "v": "2Mys0GRUgM4",
+   "k": 103,
+   "tasks": [
+    "2Mys0GRUgM4:20"
+   ],
+   "expect": [
+    "over-value threats"
+   ]
+  },
+  {
+   "v": "475QvJRimkI",
+   "k": 102,
+   "tasks": [
+    "475QvJRimkI:25"
+   ],
+   "expect": [
+    "pawn storm is slow.*Attack with pieces"
+   ]
+  },
+  {
+   "v": "475QvJRimkI",
+   "k": 103,
+   "tasks": [
+    "475QvJRimkI:27"
+   ],
+   "expect": [
+    "pawn storm is slow.*Attack with pieces"
+   ]
+  },
+  {
+   "v": "6si_sctYAS0",
+   "k": 147,
+   "tasks": [
+    "6si_sctYAS0:4"
+   ],
+   "expect": [
+    "side that places its pieces better"
+   ]
+  },
+  {
+   "v": "6si_sctYAS0",
+   "k": 153,
+   "tasks": [
+    "6si_sctYAS0:4"
+   ],
+   "expect": [
+    "pawn chain apart with your own pawns"
+   ]
+  },
+  {
+   "v": "6si_sctYAS0",
+   "k": 133,
+   "tasks": [
+    "6si_sctYAS0:11"
+   ],
+   "expect": [
+    "worth what its defence is worth"
+   ]
+  },
+  {
+   "v": "6si_sctYAS0",
+   "k": 53,
+   "tasks": [
+    "6si_sctYAS0:24"
+   ],
+   "expect": [
+    "Open lines favour the side with more pieces out"
+   ]
+  },
+  {
+   "v": "6si_sctYAS0",
+   "k": 69,
+   "tasks": [
+    "6si_sctYAS0:29"
+   ],
+   "expect": [
+    "no time to play fast"
+   ]
+  },
+  {
+   "v": "Y-a6cV08zDM",
+   "k": 156,
+   "tasks": [
+    "Y-a6cV08zDM:33",
+    "Y-a6cV08zDM:34"
+   ],
+   "expect": [
+    "list your assets"
+   ]
+  },
+  {
+   "v": "Y-a6cV08zDM",
+   "k": 157,
+   "tasks": [
+    "Y-a6cV08zDM:51"
+   ],
+   "expect": [
+    "chart the order"
+   ]
+  },
+  {
+   "v": "Y-a6cV08zDM",
+   "k": 158,
+   "tasks": [
+    "Y-a6cV08zDM:51"
+   ],
+   "expect": [
+    "you can play quickly"
+   ]
+  },
+  {
+   "v": "lLkqjBOGgek",
+   "k": 184,
+   "tasks": [
+    "lLkqj184"
+   ],
+   "expect": [
+    "trusting judgement over calculation"
+   ]
+  },
+  {
+   "v": "lLkqjBOGgek",
+   "k": 183,
+   "tasks": [
+    "lLkqj183"
+   ],
+   "expect": [
+    "trade pieces"
+   ]
+  },
+  {
+   "v": "lLkqjBOGgek",
+   "k": 172,
+   "tasks": [
+    "lLkqjBOGgek:11"
+   ],
+   "expect": [
+    "weigh against the position"
+   ]
+  },
+  {
+   "v": "26ZXZEiudhA",
+   "k": 73,
+   "tasks": [
+    "26ZXZEiudhA:10"
+   ],
+   "expect": [
+    "h3 stops \u2026Bg4"
+   ]
+  },
+  {
+   "v": "26ZXZEiudhA",
+   "k": 74,
+   "tasks": [
+    "26ZXZEiudhA:45"
+   ],
+   "expect": [
+    "Nc3 is a blunder"
+   ]
+  }
+ ]
+}
