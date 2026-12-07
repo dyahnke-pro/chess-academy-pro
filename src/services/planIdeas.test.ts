@@ -132,3 +132,17 @@ describe('the weak-pawn plan hits a pawn deep in your half (boardPlanFacts)', ()
     expect(text).not.toMatch(/stack your rooks/);
   });
 });
+
+describe('fianchetto-attack, reviewer finds (2026-12-06)', () => {
+  it('ends on an h-pawn already past h5 (the walk to h5 looped forever)', () => {
+    const fen = 'rnbq1rk1/ppp1ppb1/3p1npP/8/3PP3/2N1B3/PPPQ1PP1/2KR1BNR b - - 0 9';
+    const p = kind(at(fen), 'fianchetto-attack', 'w');
+    expect(p?.hPawn ?? null).toBeNull();
+  });
+  it('says g4, not g5, when Black is the side pushing the g-pawn', () => {
+    const p: PlanIdea = { kind: 'fianchetto-attack', side: 'b', king: 'g1', bishop: 'g2', close: null, develop: [], castleLong: false, trade: 'Bh3', hPawn: null, gPawn: { support: 'f6', kicks: 'f3' } };
+    const t = renderPlanIdea(p, 'b', 'k');
+    expect(t).toContain('g4 would kick their knight off f3');
+    expect(t).not.toContain('g5');
+  });
+});

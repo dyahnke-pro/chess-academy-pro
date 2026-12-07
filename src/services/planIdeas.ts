@@ -297,7 +297,9 @@ function fianchettoAttack(c: Chess, fen: string, side: Color, sideCp: number | n
   let hPawn: { from: string; to: string; hits: string } | null = null;
   const hp = pawns(c, side).find((p) => p[0] === 'h');
   const h5 = side === 'w' ? 'h5' : 'h4';
-  if (hp) {
+  // A pawn already on (or past) h5 has no push to it: the walk toward h5
+  // would never reach it (it looped forever on an h6 pawn).
+  if (hp && (rankOf(h5) - rankOf(hp)) * dirOf(side) > 0) {
     let clear = true;
     for (let r = rankOf(hp) + dirOf(side); r !== rankOf(h5) + dirOf(side); r += dirOf(side)) if (c.get(sq(7, r) as Square)) clear = false;
     if (clear && rankOf(hp) !== rankOf(h5)) hPawn = { from: hp, to: h5, hits: g };

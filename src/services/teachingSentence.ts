@@ -2946,7 +2946,7 @@ export function renderPlanIdea(p: PlanIdea, student: 'w' | 'b', key: string): st
       if (setup.length) out.push(`${openSentence(andList(setup))}.`);
       if (p.trade) out.push(`${p.trade} trades off ${their} bishop on ${p.bishop}, the best defender of that king.`);
       if (p.hPawn) out.push(`The h-pawn goes ${p.hPawn.from === p.hPawn.to ? '' : `from ${p.hPawn.from} `}to ${p.hPawn.to} to hit ${their} pawn on ${p.hPawn.hits} and open the h-file.`);
-      if (p.gPawn) out.push(`${Your} pawn on ${p.gPawn.support} backs a g-pawn push${p.gPawn.kicks ? `, and g5 would kick ${their} knight off ${p.gPawn.kicks}` : ''}.`);
+      if (p.gPawn) out.push(`${Your} pawn on ${p.gPawn.support} backs a g-pawn push${p.gPawn.kicks ? `, and ${p.side === 'w' ? 'g5' : 'g4'} would kick ${their} knight off ${p.gPawn.kicks}` : ''}.`);
       return out.join(' ');
     }
     case 'storm-slow':
