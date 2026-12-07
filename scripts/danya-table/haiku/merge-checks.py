@@ -10,6 +10,7 @@ def norm(t):
     t = re.sub(r"\b[Ww]e\b|\bI\b", "the streamer", t)
     t = re.sub(r"\b(us|me)\b", "the streamer", t); t = re.sub(r"\b(our|my)\b", "the streamer's", t)
     return t
+LEAD = json.load(open('/home/claude/haiku/lead.json')) if os.path.exists('/home/claude/haiku/lead.json') else []
 for v in [a for a in sys.argv[1:] if a != '--']:
     os.makedirs(f'merged/{v}', exist_ok=True); log = []
     for f in sorted(os.listdir(f'out/{v}')):
@@ -35,5 +36,14 @@ for v in [a for a in sys.argv[1:] if a != '--']:
             idea['text'] = norm(t); idea['checked'] = 'added-by-checker'
             by.setdefault(int(x['i']), {'i': int(x['i']), 'ideas': []})['ideas'].append(idea)
             log.append(f"ADD {c} i={x['i']}: {idea['text']}")
+        for L in LEAD:  # the lead's own third-check edits, kept across re-merges
+            if L['v'] != v or L['c'] != c or int(L['i']) not in by: continue
+            m = by[int(L['i'])]; keep = []
+            for x in m['ideas']:
+                if L['pat'] in x['text']:
+                    log.append(f"LEAD {'FIX' if L['new'] else 'DROP'} {c} i={L['i']}: {x['text']}")
+                    if L['new']: x['text'] = L['new']; x['checked'] = 'lead'; keep.append(x)
+                else: keep.append(x)
+            m['ideas'] = keep
         json.dump({'moments': list(by.values())}, open(f'merged/{v}/{c}.json', 'w'))
     open(f'merged/{v}.log', 'w').write('\n'.join(log) + '\n'); print(v, len(log), 'changes')
