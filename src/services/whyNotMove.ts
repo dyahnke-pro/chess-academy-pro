@@ -540,6 +540,7 @@ function opensLineReason(fen: string, m: Move, line: readonly string[]): WhyNotR
     if (!b) return null;
     const x = ((): Move | null => { const c = new Chess(b.fen()); return play(c, line[j]); })();
     if (!x || !x.captured || !['r', 'b', 'q'].includes(x.piece) || x.color === m.color || value(x.captured) < 3) continue;
+    if (line[j - 1]?.slice(2, 4) === x.to) continue; // a recapture is a trade, not a line opened
     const df = Math.sign(x.to.charCodeAt(0) - x.from.charCodeAt(0)); const dr = Math.sign(Number(x.to[1]) - Number(x.from[1]));
     let opened = false;
     for (let f = x.from.charCodeAt(0) + df, r = Number(x.from[1]) + dr; `${String.fromCharCode(f)}${r}` !== x.to; f += df, r += dr) {
@@ -565,11 +566,15 @@ function pinReason(fen: string, m: Move, line: readonly string[]): WhyNotReason 
   for (const p of findPins(tryBoard)) {
     const [pinnerSq, pinnedSq, behindSq] = p.involvedSquares;
     const pr = tryBoard.get(pinnerSq as Square); const behind = tryBoard.get(behindSq as Square);
-    if (pinnedSq !== m.to || !pr || !behind || pr.color === m.color || behind.color !== m.color || startPins.has(pinnedSq)) continue;
+    if (pinnedSq !== m.to || !pr || !behind || pr.color === m.color || behind.color !== m.color || startPins.has(pinnedSq) || value(m.piece) < 3) continue;
     if (behind.type !== 'k' && value(behind.type) <= value(m.piece)) continue;
     return { kind: 'walks-into-pin', reply: '', pinner: name(pr.type), pinnerSq, piece: name(m.piece), square: m.to, behind: name(behind.type), behindSq };
   }
+  // a reply that takes a piece is the material reason, said by the loss walker
+  const took = tryBoard.get(line[1].slice(2, 4) as Square);
+  if (took && took.color === m.color && value(took.type) >= 3) return null;
   const to = line[1].slice(2, 4) as Square;
+  if (post.isCheckmate()) return null;
   const pinner = post.get(to);
   if (!pinner || pinner.color === m.color || !['b', 'r', 'q'].includes(pinner.type)) return null;
   const before = new Set(findPins(tryBoard).map((p) => p.involvedSquares[1]));
@@ -577,8 +582,12 @@ function pinReason(fen: string, m: Move, line: readonly string[]): WhyNotReason 
     const [, pinnedSq, behindSq] = p.involvedSquares;
     const pinned = post.get(pinnedSq as Square);
     const behind = post.get(behindSq as Square);
-    if (!pinned || !behind || pinned.color !== m.color || behind.color !== m.color || before.has(pinnedSq)) continue;
+    if (!pinned || !behind || pinned.color !== m.color || behind.color !== m.color || before.has(pinnedSq) || value(pinned.type) < 3) continue;
     if (behind.type !== 'k' && value(behind.type) <= value(pinned.type)) continue;
+    // the try's doing: the same reply on the board before it pins nothing
+    const asThem = asIfToMove(fen, other(m.color));
+    const pre = asThem ? boardOf(asThem) : null;
+    if (pre && play(pre, line[1]) && findPins(pre, to).some((q) => q.involvedSquares[1] === pinnedSq)) continue;
     return { kind: 'walks-into-pin', reply: sansOf(fen, line.slice(0, 2))[1] ?? '', pinner: name(pinner.type), pinnerSq: to, piece: name(pinned.type), square: pinnedSq, behind: name(behind.type), behindSq };
   }
   return null;

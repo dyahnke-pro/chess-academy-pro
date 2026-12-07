@@ -3236,21 +3236,6 @@ function strikeRest(s: Strike, student: 'w' | 'b'): string {
       const behind = s.behind ? s.behind : null;
       return `hits ${t[0]}, pinned to ${behind ? unitWords(behind, student) : 'what stands behind it'}: it cannot move without losing the ${behind ? STRIKE_PIECE[behind.piece] : 'piece behind it'}`;
     }
-    case 'gets-trapped':
-      first = rotateStem([`${d.name} runs into ${r.reply}, which traps ${own} ${r.piece} on ${r.square}`, `After ${d.name}, ${r.reply} leaves ${own} ${r.piece} on ${r.square} with no way out`], d.stem);
-      break;
-    case 'skewer':
-      first = `${d.name} runs into ${r.reply}, a check that skewers ${own} king to ${own} ${r.piece} on ${r.square}`;
-      break;
-    case 'leaves-king':
-      first = r.moves.length ? `${d.name} takes ${own} queen away from ${own} king: after ${r.moves.join(' ')}, ${r.check} comes with check` : `${d.name} takes ${own} queen away from ${own} king, and ${r.check} comes with check`;
-      break;
-    case 'opens-line':
-      first = `${d.name} opens a line for them: after ${r.moves.join(' ')}, ${r.taker} takes ${own} ${r.piece} on ${r.square}`;
-      break;
-    case 'walks-into-pin':
-      first = !r.reply ? `${d.name} walks into a pin: ${opp} ${r.pinner} on ${r.pinnerSq} pins ${own} ${r.piece} on ${r.square} to ${own} ${r.behind} on ${r.behindSq}` : rotateStem([`${d.name} walks into a pin: ${r.reply} pins ${own} ${r.piece} on ${r.square} to ${own} ${r.behind} on ${r.behindSq}`, `After ${d.name}, ${r.reply} pins ${own} ${r.piece} on ${r.square} against ${own} ${r.behind}`], d.stem);
-      break;
     case 'discovered':
       return `uncovers ${s.uncovered ? unitWords(s.uncovered, student) : 'a piece'} onto ${t[0]}`;
     case 'greek-gift':
@@ -3426,6 +3411,21 @@ export function renderWhyNot(d: WhyNotData): string {
       break;
     case 'king-runs':
       first = `${d.name} only chases the king: ${r.reply} steps it to ${r.to}`;
+      break;
+    case 'gets-trapped':
+      first = rotateStem([`${d.name} runs into ${r.reply}, which traps ${own} ${r.piece} on ${r.square}`, `After ${d.name}, ${r.reply} leaves ${own} ${r.piece} on ${r.square} with no way out`], d.stem);
+      break;
+    case 'skewer':
+      first = `${d.name} runs into ${r.reply}, a check that skewers ${own} king to ${own} ${r.piece} on ${r.square}`;
+      break;
+    case 'leaves-king':
+      first = r.moves.length ? `${d.name} takes ${own} queen away from ${own} king: after ${r.moves.join(' ')}, ${r.check} comes with check` : `${d.name} takes ${own} queen away from ${own} king, and ${r.check} comes with check`;
+      break;
+    case 'opens-line':
+      first = `${d.name} opens a line for them: after ${r.moves.join(' ')}, ${r.taker} takes ${own} ${r.piece} on ${r.square}`;
+      break;
+    case 'walks-into-pin':
+      first = !r.reply ? `${d.name} walks into a pin: ${opp} ${r.pinner} on ${r.pinnerSq} pins ${own} ${r.piece} on ${r.square} to ${own} ${r.behind} on ${r.behindSq}` : rotateStem([`${d.name} walks into a pin: ${r.reply} pins ${own} ${r.piece} on ${r.square} to ${own} ${r.behind} on ${r.behindSq}`, `After ${d.name}, ${r.reply} pins ${own} ${r.piece} on ${r.square} against ${own} ${r.behind}`], d.stem);
       break;
     case 'discovered':
       first = `${d.name} runs into ${r.reply}${r.took ? `, which takes ${own} ${r.took}` : ''}: a discovered check from ${opp} ${r.checker} on ${r.checkerSq}`;
