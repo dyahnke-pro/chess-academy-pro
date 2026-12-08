@@ -14,6 +14,7 @@ import { Chess, type Color, type Square } from 'chess.js';
 import { sideMaterial } from './pieceValues';
 import { isOnHomeSquare } from './development';
 import { findPins } from './pinGeometry';
+import { asIfToMove, legalSeeGainFor } from './positionReadingService';
 
 export interface KingQueenLine { side: Color; king: Square; queen: Square; line: 'file' | 'rank' | 'diagonal'; between: Square[] }
 
@@ -88,7 +89,31 @@ export function developWhenAhead(fen: string): DevelopWhenAhead[] {
 
 /** THE MINOR GUARDED ONLY BY THE QUEEN (his "a queen guarding a minor piece
  *  invites tactics"): a knight or bishop attacked by the other side whose one
- *  defender is its own queen. */
+ *  defender is its own queen, and the other side has a safe move (not a
+ *  capture) that hits the queen and leaves it no safe square still guarding
+ *  the minor. */
+function queenChased(fen: string, queen: Square, minor: Square, them: Color): boolean {
+  const f = asIfToMove(fen, them);
+  if (!f) return false;
+  const c = new Chess(f);
+  for (const m of c.moves({ verbose: true })) {
+    if (m.captured || m.to === minor) continue;
+    const a = new Chess(f);
+    a.move(m.san);
+    if (!a.attackers(queen, them).includes(m.to)) continue;
+    const own: Color = them === 'w' ? 'b' : 'w';
+    if (legalSeeGainFor(a.fen(), m.to, own) > 0) continue;
+    // And the queen has no safe square that still guards the minor.
+    const keeps = a.moves({ square: queen, verbose: true }).some((qm) => {
+      const b = new Chess(a.fen());
+      b.move(qm.san);
+      return b.attackers(minor, own).includes(qm.to) && legalSeeGainFor(b.fen(), qm.to, them) <= 0;
+    });
+    if (keeps) continue;
+    return true;
+  }
+  return false;
+}
 export interface QueenGuardsMinor { side: Color; minor: Square; queen: Square; attackers: Square[] }
 
 export function queenGuardsMinor(fen: string): QueenGuardsMinor[] {
@@ -102,6 +127,9 @@ export function queenGuardsMinor(fen: string): QueenGuardsMinor[] {
     if (attackers.length === 0) continue;
     const defenders = c.attackers(x.square, x.color);
     if (defenders.length !== 1 || c.get(defenders[0])?.type !== 'q') continue;
+    // The tactic it invites: a safe move of theirs that hits the queen, after
+    // which the minor falls (the queen cannot guard it and step away).
+    if (!queenChased(fen, defenders[0], x.square, them)) continue;
     out.push({ side: x.color, minor: x.square, queen: defenders[0], attackers });
   }
   return out;

@@ -1,5 +1,5 @@
 // NO MATE YET (his "no immediate mate exists for White"): the side NOT to
-// move has two or more pieces near the other king and two or more checks it
+// move has three or more pieces near the other king, its queen among them, and two or more checks it
 // could give, and none of them is mate — the attack looks dangerous but has
 // no mate in one. Read as if the attacker were to move (chess.js). Data only;
 // `teachingSentence` words it.
@@ -20,9 +20,10 @@ export function noMateYet(fen: string): NoMateYet | null {
   const king = a.board().flat().find((x) => x?.type === 'k' && x.color === defender)?.square;
   if (!king) return null;
   const kf = king.charCodeAt(0); const kr = Number(king[1]);
-  const near = a.board().flat().filter((x) => x && x.color === attacker && x.type !== 'p' && x.type !== 'k'
-    && Math.max(Math.abs(x.square.charCodeAt(0) - kf), Math.abs(Number(x.square[1]) - kr)) <= 3).length;
-  if (near < 2) return null;
+  const nearPieces = a.board().flat().filter((x) => x && x.color === attacker && x.type !== 'p' && x.type !== 'k'
+    && Math.max(Math.abs(x.square.charCodeAt(0) - kf), Math.abs(Number(x.square[1]) - kr)) <= 3);
+  // An attack, not a stray check: three pieces near the king, the queen one.
+  if (nearPieces.length < 3 || !nearPieces.some((x) => x?.type === 'q')) return null;
   const checks: string[] = [];
   for (const m of a.moves({ verbose: true })) {
     if (!m.san.includes('+') && !m.san.includes('#')) continue;

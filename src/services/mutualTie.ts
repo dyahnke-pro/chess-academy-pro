@@ -10,7 +10,7 @@
 //
 // chess.js and the legal exchange only. A pawn (not a passer race, any rank)
 // that the other side's queen is the only unit to attack and the owner's rook
-// the only unit to guard; with the rook taken off the board the queen's
+// the only unit to guard, all three on the pawn's file; with the rook taken off the board the queen's
 // capture wins the pawn, with the rook on it wins nothing.
 import { Chess, type Color, type Square } from 'chess.js';
 import { legalSeeGainFor } from './positionReadingService';
@@ -30,6 +30,11 @@ export function mutualTie(fen: string): MutualTie[] {
     if (atk.length !== 1 || c.get(atk[0])?.type !== 'q') continue;
     const guards = c.attackers(p.square, owner);
     if (guards.length !== 1 || c.get(guards[0])?.type !== 'r') continue;
+    // One file: the queen in front of the pawn, the rook behind it (his b3,
+    // b7, b8). A rook guarding from the side is doing its own job.
+    if (atk[0][0] !== p.square[0] || guards[0][0] !== p.square[0]) continue;
+    // A rook still in its corner has not been tied: it has not moved at all.
+    if (['a1', 'h1', 'a8', 'h8'].includes(guards[0])) continue;
     if (legalSeeGainFor(fen, p.square, enemy) > 0) continue;
     const without = new Chess(fen);
     without.remove(guards[0]);
