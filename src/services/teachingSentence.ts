@@ -3475,7 +3475,7 @@ export function renderWhyNot(d: WhyNotData): string {
       ], d.stem);
       break;
     case 'pawn-loose':
-      first = `${d.name} leaves ${own} pawn on ${r.square} with no pawn to guard it${r.open ? `, on a file open to ${opp} rooks` : ''}`;
+      first = `${d.name} leaves ${own} pawn on ${r.square} with no pawn to guard it${r.open ? `, on a file open to ${opp} rooks` : r.hitBy ? `, and after ${r.hitBy} it is under fire` : ''}`;
       break;
     case 'hangs':
       first = rotateStem([`${d.name} leaves ${own} ${r.piece} on ${r.square} to be taken: ${r.taker} wins it`, `${d.name} drops ${own} ${r.piece}: ${r.taker} takes it`], d.stem);

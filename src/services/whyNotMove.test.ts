@@ -282,3 +282,16 @@ describe('no "does nothing against the threat" when the best move does not meet 
     expect(w.some((x) => x.reason.kind === 'ignores-threat')).toBe(false);
   });
 });
+
+describe('pawn-loose: the reply goes after the pawn left unguarded (Naroditsky, lLkqjBOGgek: "g3 would badly weaken White\'s king")', () => {
+  const FEN = '5rk1/1p4pp/2pqr3/3n1p2/p2Pp3/P3P2P/1PRQ1PP1/2R2NK1 w - - 2 24';
+  const READS: WeighRead[] = [
+    { evaluation: -97, mate: null, moves: ['c1e1', 'd6e7', 'f1g3', 'g7g5'] },
+    { evaluation: -108, mate: null, moves: ['f1g3', 'f5f4', 'e3f4', 'e4e3'] },
+    { evaluation: -207, mate: null, moves: ['g2g3', 'e6h6', 'g1g2', 'g7g5'] },
+  ];
+  it('g3 leaves h3 with no pawn to guard it, and …Rh6 hits it', () => {
+    const w = whyNotMove({ fen: FEN, student: 'b', rating: 1500, reads: READS, played: 'g3', priorMove: null }).find((x) => x.reason.kind === 'pawn-loose');
+    expect(w?.reason).toMatchObject({ square: 'h3', hitBy: '…Rh6' });
+  });
+});

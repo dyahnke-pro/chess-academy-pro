@@ -93,7 +93,7 @@ export type WhyNotReason =
   | { kind: 'hands-square'; reply: string; piece: string; from: string; square: string; landing: ActiveLanding }
   /** A pawn move leaves another pawn of the mover's with no pawn to guard it
    *  (`open`: on a file with no pawn of theirs, open to their rooks). */
-  | { kind: 'pawn-loose'; square: string; open: boolean }
+  | { kind: 'pawn-loose'; square: string; open: boolean; hitBy?: string }
   /** A check met by a block that develops a piece off its home square. */
   | { kind: 'block-develops'; reply: string; piece: string }
   /** A check the king simply steps out of (not a discovery). */
@@ -1044,7 +1044,7 @@ export function handsSquareReason(fen: string, m: Move): WhyNotReason | null {
 
 /** THE PAWN LEFT WITHOUT A PAWN GUARD (his "…b6 weakens c6"): a quiet pawn
  *  move that took away the only pawn guarding another pawn of the mover's. */
-function pawnLooseReason(fen: string, m: Move): WhyNotReason | null {
+function pawnLooseReason(fen: string, m: Move, line: readonly string[] = []): WhyNotReason | null {
   if (m.piece !== 'p' || m.captured) return null;
   const before = boardOf(fen);
   const after = boardOf(fen);
@@ -1057,9 +1057,18 @@ function pawnLooseReason(fen: string, m: Move): WhyNotReason | null {
     if (pawnGuards(before, p.square) !== 1 || pawnGuards(after, p.square) !== 0) continue;
     let open = after.board().flat().some((q) => !!q && q.color === them && (q.type === 'r' || q.type === 'q'));
     for (let k = 1; k <= 8; k += 1) { const q = after.get(`${p.square[0]}${k}` as Square); if (q && q.type === 'p' && q.color === them) open = false; }
-    // Only a pawn they can get at: on a file open to their rooks, or hit already.
-    if (!open && after.attackers(p.square, them).length === 0) continue;
-    return { kind: 'pawn-loose', square: p.square, open };
+    // Only a pawn they can get at: on a file open to their rooks, or hit already,
+    // or hit by the line's reply (his "g3 would badly weaken White's king":
+    // g2-g3 leaves h3 unguarded, and …Rh6 goes straight at it).
+    let hitBy: string | undefined;
+    if (!open && after.attackers(p.square, them).length === 0) {
+      if (line[0] !== uciOf(m) || !line[1]) continue;
+      const r = boardAfter(fen, line.slice(0, 2));
+      if (!r || r.attackers(p.square, them).length === 0) continue;
+      hitBy = sansOf(fen, line.slice(0, 2))[1];
+      if (!hitBy) continue;
+    }
+    return { kind: 'pawn-loose', square: p.square, open, ...(hitBy ? { hitBy } : {}) };
   }
   return null;
 }
@@ -1178,11 +1187,11 @@ export function whyNotMove(args: { fen: string; student: Color; rating: number; 
     // line's material first (the one cost walker), then the board's.
     const cost0 = isBest ? 0 : Math.max(0, Math.round(seatCp(best, mover) - seatCp(read, mover)));
     const reasons: WhyNotReason[] = isBest
-      ? [m.piece === 'q' && Number(args.fen.split(' ')[5] ?? '99') <= 12 ? kickReason(args.fen, m, line) : null, opensKingFileReason(args.fen, m), shutsInReason(args.fen, m), outpostReason(args.fen, m, line, against?.moves ?? null), holeReason(args.fen, m) ?? handsSquareReason(args.fen, m), pawnLooseReason(args.fen, m)].filter((x): x is WhyNotReason => !!x)
+      ? [m.piece === 'q' && Number(args.fen.split(' ')[5] ?? '99') <= 12 ? kickReason(args.fen, m, line) : null, opensKingFileReason(args.fen, m), shutsInReason(args.fen, m), outpostReason(args.fen, m, line, against?.moves ?? null), holeReason(args.fen, m) ?? handsSquareReason(args.fen, m), pawnLooseReason(args.fen, m, line)].filter((x): x is WhyNotReason => !!x)
       : [grabTrappedReason(args.fen, m, line) ?? ignoresThreatReason(args.fen, m, line, best?.moves ?? null) ?? (cost0 >= WHY_NOT_PLAYED_COST ? lureReason(args.fen, m, line) ?? discoveredReason(args.fen, m, line) ?? skewerReason(args.fen, m, line) ?? trappedByReplyReason(args.fen, m, line) ?? pinReason(args.fen, m, line) ?? opensLineReason(args.fen, m, line) ?? leavesKingReason(args.fen, m, line) : null) ?? (owned === temptingKey(uci) ? null : lossReason(args.fen, uci, args.student, uniq)) ?? checkHitReason(args.fen, m, line) ?? kingStepsReason(args.fen, m, line) ?? blockGuardReason(args.fen, m, line) ?? blockDevelopsReason(args.fen, m, line) ?? escapesReason(args.fen, m, line) ?? metReason(args.fen, m, line)
         ?? checkKingReason(args.fen, m, line) ?? (cost0 >= WHY_NOT_PLAYED_COST ? kingRunsReason(args.fen, m, line) : null) ?? kickReason(args.fen, m, line) ?? replyLines(args.reads ?? [], uci, mover).slice(1).map((l) => kickReason(args.fen, m, l)).find((x) => !!x)
         ?? replyLines(args.reads ?? [], uci, mover).map((l) => doubleReason(args.fen, m, l)).find((x) => !!x) ?? leverReason(args.fen, m, line) ?? shutsInReason(args.fen, m) ?? opensKingFileReason(args.fen, m) ?? doublesReason(args.fen, m) ?? castlesIntoHookReason(args.fen, m) ?? makesHookReason(args.fen, m) ?? retreatTempoReason(args.fen, m)
-        ?? outpostReason(args.fen, m, line, best.moves) ?? holeReason(args.fen, m) ?? handsSquareReason(args.fen, m) ?? pawnLooseReason(args.fen, m) ?? guardedReason(args.fen, m) ?? exposedReason(args.fen, m)].filter((x): x is WhyNotReason => !!x);
+        ?? outpostReason(args.fen, m, line, best.moves) ?? holeReason(args.fen, m) ?? handsSquareReason(args.fen, m) ?? pawnLooseReason(args.fen, m, line) ?? guardedReason(args.fen, m) ?? exposedReason(args.fen, m)].filter((x): x is WhyNotReason => !!x);
     // The threat a try only seems to make is its own claim beside the reason
     // it falls short ("Qb3 hits nothing on f7 — and …b5 kicks the bishop").
     if (!isBest && byTarget.has(uci) && reasons.length > 0 && reasons[0].kind !== 'guarded') { const g = guardedReason(args.fen, m); if (g) reasons.push(g); }
@@ -1235,7 +1244,7 @@ export function whyNotMove(args: { fen: string; student: Color; rating: number; 
     // cover again, the pawn left with no pawn to guard it.
     {
       const done = new Set(out.filter((w) => w.played).map((w) => w.reason.kind));
-      for (const r of [holeReason(args.fen, playedMove), pawnLooseReason(args.fen, playedMove)]) {
+      for (const r of [holeReason(args.fen, playedMove), pawnLooseReason(args.fen, playedMove, read?.moves ?? [])]) {
         if (r && !done.has(r.kind)) out.push(build(args.fen, playedMove, r, { best: bestSan, cost, engineBest: false, played: true, line: read?.moves ?? [] }));
       }
     }
