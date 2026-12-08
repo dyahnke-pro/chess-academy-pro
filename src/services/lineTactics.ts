@@ -897,3 +897,77 @@ export function forkAnswered(fenBefore: string, san: string): ForkAnswered | nul
   }
   return null;
 }
+
+/** THE SHOT A MOVE STOPS ("h3 stops …Bg4, which would pin the knight",
+ *  "…Ng6 stops Bxh7", "Qe1 takes the sting out of …exd4"): a move of theirs
+ *  the engine reads first on the board where the mover passes (`passLines`)
+ *  that lands a shot — a pin, a fork, or a capture that wins (an unguarded
+ *  unit, or one worth more than the capturer) — and that after the move is
+ *  gone: illegal, losing its piece where it lands, or its target now guarded
+ *  or moved. Pure: chess.js on the two boards. */
+export type ShotKind = 'pin' | 'fork' | 'takes';
+export type StopHow = 'gone' | 'covered' | 'guarded' | 'moved';
+export interface ShotStopped { san: string; mover: Color; shot: string; kind: ShotKind; targets: readonly StrikeUnit[]; behind: StrikeUnit | null; how: StopHow; by: StrikeUnit | null }
+function shotOf(b: Chess, y: Move): { kind: ShotKind; targets: StrikeUnit[]; behind: StrikeUnit | null } | null {
+  const after = new Chess(b.fen());
+  after.move(y);
+  const me = y.color;
+  if ('brq'.includes(y.piece)) {
+    const pin = pinsBy(after, y.to as Square)[0];
+    if (pin && !lostWhereItStands(after, y.to as Square)) return { kind: 'pin', targets: [pin.pinned], behind: pin.behind };
+  }
+  if (y.captured && y.captured !== 'k') {
+    const u: StrikeUnit = { piece: y.captured, square: y.to as Square, color: other(me) };
+    if (!guarded(after, y.to as Square, other(me)) || STRIKE_VALUE[y.captured] > STRIKE_VALUE[y.piece]) return { kind: 'takes', targets: [u], behind: null };
+  }
+  if (!lostWhereItStands(after, y.to as Square)) {
+    const hit = attackedBy(after, y.to as Square).map((sq) => unitAt(after, sq) as StrikeUnit)
+      .filter((u) => u.color !== me && (u.piece === 'k' || STRIKE_VALUE[u.piece] > STRIKE_VALUE[y.piece] || (u.piece !== 'p' && !guarded(after, u.square, u.color))));
+    if (hit.length >= 2 && hit.some((u) => u.piece !== 'k')) return { kind: 'fork', targets: hit, behind: null };
+  }
+  return null;
+}
+export function shotsStopped(fenBefore: string, san: string, passLines: readonly EngineLine[]): ShotStopped[] {
+  let b: Chess;
+  let m: Move;
+  try { b = new Chess(fenBefore); m = b.move(san); } catch { return []; }
+  const them = other(m.color);
+  const pass = withTurn(new Chess(fenBefore), them);
+  if (!pass || b.isGameOver()) return [];
+  const out: ShotStopped[] = [];
+  const seen = new Set<string>();
+  for (const l of passLines) {
+    const u = l.moves[0];
+    if (!u || seen.has(u)) continue;
+    seen.add(u);
+    let y: Move;
+    try { y = new Chess(pass.fen()).move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); } catch { continue; }
+    const shot = shotOf(pass, y);
+    if (!shot) continue;
+    // The same move on the board after the mover's move.
+    let y2: Move | null = null;
+    try { y2 = new Chess(b.fen()).move({ from: y.from, to: y.to, promotion: y.promotion }); } catch { y2 = null; }
+    let how: StopHow | null = null;
+    let by: StrikeUnit | null = null;
+    const movedTarget = shot.targets.find((t) => t.piece !== 'k' && b.get(t.square)?.type !== t.piece);
+    if (!y2) how = 'gone';
+    else if (movedTarget) how = 'moved';
+    else {
+      const again = shotOf(b, y2);
+      if (again && again.kind === shot.kind) continue;
+      const a = new Chess(b.fen()); a.move(y2);
+      if (lostWhereItStands(a, y2.to as Square)) {
+        how = 'covered';
+        const hitters = a.attackers(y2.to as Square, m.color).map((sq) => unitAt(a, sq) as StrikeUnit);
+        by = hitters.find((h) => h.square === m.to) ?? hitters.sort((p, q) => STRIKE_VALUE[p.piece] - STRIKE_VALUE[q.piece])[0] ?? null;
+      } else if (shot.kind === 'takes') {
+        how = 'guarded';
+        const gs = a.attackers(y2.to as Square, m.color).map((sq) => unitAt(a, sq) as StrikeUnit);
+        by = gs.find((h) => h.square === m.to) ?? gs[0] ?? null;
+      } else continue;
+    }
+    if (!how) continue;
+    out.push({ san: m.san, mover: m.color, shot: y.san, kind: shot.kind, targets: shot.targets, behind: shot.behind, how, by });
+  }
+  return out;
+}

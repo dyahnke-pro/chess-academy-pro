@@ -39,7 +39,7 @@ import { openingInWords } from './openingAnnouncement';
 import type { MistakeCauseKind } from './mistakeCause';
 import type { MisconceptionTagId } from '../data/misconceptionTags';
 import type { PlanIdea, StepDoes } from './planIdeas';
-import type { LineTactic, Strike, StrikeUnit, HitPin, DropRead, XrayRead, GuardedCaptureRead, DropShift, ForkAnswered } from './lineTactics';
+import type { LineTactic, Strike, StrikeUnit, HitPin, DropRead, XrayRead, GuardedCaptureRead, DropShift, ForkAnswered, ShotStopped } from './lineTactics';
 import type { PurposeIdea } from './purposeIdeas';
 import type { TryLine, TryUnit } from './tryLines';
 
@@ -4645,4 +4645,19 @@ export function renderForkAnswered(f: ForkAnswered, student: 'w' | 'b'): string 
   const ck = `${f.mover === 'b' ? '' : '…'}${f.check}`;
   const rp = `${f.mover === 'b' ? '…' : ''}${f.reply}`;
   return closeSentence(`${mv} does not hang ${unitWords(f.piece, student)}: ${ck} hits it with check, but ${rp} answers the check and keeps the ${STRIKE_PIECE[f.piece.piece]} safe`);
+}
+
+/** The shot a move stops (`shotsStopped`). */
+export function renderShotStopped(x: ShotStopped, student: 'w' | 'b'): string {
+  const mv = `${x.mover === 'b' ? '…' : ''}${x.san}`;
+  const shot = `${x.mover === 'b' ? '' : '…'}${x.shot}`;
+  const t = x.targets.map((u) => unitWords(u, student));
+  const what = x.kind === 'pin' ? `which would pin ${t[0]} to ${x.behind ? unitWords(x.behind, student) : 'what stands behind it'}`
+    : x.kind === 'fork' ? `which would fork ${andList(t)}`
+    : `which would take ${t[0]}`;
+  const how = x.how === 'gone' ? `${shot} is no longer possible`
+    : x.how === 'moved' ? `the ${STRIKE_PIECE[x.targets.find((u) => u.piece !== 'k')!.piece]} has stepped away`
+    : x.how === 'covered' ? `${x.by ? `the ${STRIKE_PIECE[x.by.piece]} on ${x.by.square}` : 'a guard'} would take the piece that lands there`
+    : `${x.by ? `the ${STRIKE_PIECE[x.by.piece]} on ${x.by.square}` : 'a new guard'} now guards it`;
+  return closeSentence(`${mv} stops ${shot}, ${what}: ${how}`);
 }

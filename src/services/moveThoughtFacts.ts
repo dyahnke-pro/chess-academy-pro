@@ -1099,7 +1099,7 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
             // the move walked into, the one the mover's best move had, the
             // tries it punishes ("if …"), a standing pin a cheaper unit hits,
             // and the pawn defence whose take-back drops a piece.
-            ...readBoardAll('lineTactics', { fen: after, prior: { fenBefore: i.fenBefore, san: i.san }, priorLines: i.reads?.before.length ? i.reads.before.map((l) => ({ moves: l.moves, cp: l.evaluation, mate: l.mate ?? null })) : null, lines, tries: null, student }).map((f) => ({ f, idea: 'tactic' as IdeaKind, weight: 62 })),
+            ...readBoardAll('lineTactics', { fen: after, prior: { fenBefore: i.fenBefore, san: i.san }, priorLines: i.reads?.before.length ? i.reads.before.map((l) => ({ moves: l.moves, cp: l.evaluation, mate: l.mate ?? null })) : null, lines, tries: null, student, passLines: i.reads?.passBefore?.length ? i.reads.passBefore.map((l) => ({ moves: l.moves, cp: l.evaluation, mate: l.mate ?? null })) : null }).map((f) => ({ f, idea: 'tactic' as IdeaKind, weight: 62 })),
             // The tactic in each try the mover weighs on the board before the
             // move (`reads.weigh`, the candidates' own lines): "if …Nd6, Bb5
             // pins it", said with "if".

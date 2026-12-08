@@ -104,3 +104,18 @@ describe('a try that walks into a pin', () => {
     expect(renderLineTactic(r!, 'w')).toBe('Nd6 walks into a pin: their rook on d8 pins your knight on d6 to your queen on d2.');
   });
 });
+
+describe('the shot a move stops', () => {
+  it('h3 stops …Bg4, which would pin the knight on f3 to the queen', async () => {
+    const { shotsStopped } = await import('./lineTactics');
+    const { renderShotStopped } = await import('./teachingSentence');
+    const fen = 'r1b1kb1r/ppp1pppp/2nq1n2/8/3P4/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 3 6';
+    // The engine's first move for Black where White passes.
+    const pass = [{ moves: ['c8g4', 'f1e2'], cp: 0, mate: null }, { moves: ['g7g6', 'f1e2'], cp: 0, mate: null }];
+    const x = shotsStopped(fen, 'h3', pass);
+    expect(x).toHaveLength(1);
+    expect(x[0]).toMatchObject({ shot: 'Bg4', kind: 'pin', how: 'covered', by: { piece: 'p', square: 'h3' } });
+    expect(renderShotStopped(x[0], 'w')).toBe('h3 stops …Bg4, which would pin your knight on f3 to your queen on d1: the pawn on h3 would take the piece that lands there.');
+    expect(shotsStopped(fen, 'a3', pass)).toEqual([]);
+  });
+});
