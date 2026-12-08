@@ -23,14 +23,15 @@
  },
  {
   "video": "475QvJRimkI",
-  "id": "475QvJRimkI#288",
+  "id": "475QvJRimkI#286",
   "idea": "After ...Bg4 the first real decision was c3 or Bc4",
   "fen": "rnbqkbnr/pp3ppp/2p5/4p3/3PP3/8/PPP3PP/RNBQKBNR w KQkq - 0 5",
   "san": "Nf3",
   "role": "next",
   "computer": "openingTheoryFacts",
   "claim": "first real decision comes",
-  "student": "w"
+  "student": "w",
+  "idWas": "475QvJRimkI#288"
  },
  {
   "video": "26ZXZEiudhA",
@@ -45,7 +46,7 @@
  },
  {
   "video": "6si_sctYAS0",
-  "id": "6si_sctYAS0#156",
+  "id": "6si_sctYAS0#154",
   "idea": "...Bd7 is slightly better than ...Bb7 there because it is more central",
   "fen": "r2qkbnr/p2b1ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R w KQkq - 1 8",
   "san": "Bd7",
@@ -54,18 +55,20 @@
   "claim": "more central",
   "student": "w",
   "readFen": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
-  "note": "gold-r1 corrected: the board is after ...Bd7; read on the board before it, with ...Bd7 played"
+  "note": "gold-r1 corrected: the board is after ...Bd7; read on the board before it, with ...Bd7 played",
+  "idWas": "6si_sctYAS0#156"
  },
  {
   "video": "6si_sctYAS0",
-  "id": "6si_sctYAS0#140",
+  "id": "6si_sctYAS0#138",
   "idea": "A sharp line also trains closed-structure and positional understanding",
   "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3",
   "san": "e5",
   "role": "next",
   "computer": "habitMoments",
   "claim": "school for closed positions",
-  "student": "w"
+  "student": "w",
+  "idWas": "6si_sctYAS0#140"
  },
  {
   "video": "475QvJRimkI",
@@ -124,7 +127,7 @@
  },
  {
   "video": "26ZXZEiudhA",
-  "id": "26ZXZEiudhA#188",
+  "id": "26ZXZEiudhA#182",
   "idea": "Bishop to f6 or d6: both fine, the choice hardly matters",
   "fen": "r5k1/2p1p3/1p4pp/p2qbb2/5r2/1NP4P/PP3PP1/2KR3R w - - 0 19",
   "san": "Bf6",
@@ -133,7 +136,8 @@
   "claim": "about equally good",
   "student": "w",
   "readFen": "r5k1/2p1p3/1p4pp/p2Rbb2/5r2/1NP4P/PP3PP1/2K4R b - - 0 19",
-  "note": "gold-r1 corrected: the board is after ...Qxd5; his choice (Bf6 or Bd6) is the move before, read on that board"
+  "note": "gold-r1 corrected: the board is after ...Qxd5; his choice (Bf6 or Bd6) is the move before, read on that board",
+  "idWas": "26ZXZEiudhA#188"
  },
  {
   "video": "2Mys0GRUgM4",
@@ -159,14 +163,15 @@
  },
  {
   "video": "6si_sctYAS0",
-  "id": "6si_sctYAS0#129",
+  "id": "6si_sctYAS0#128",
   "idea": "Qe2 instead of Re1 was also winning",
   "fen": "r3kb1r/p5pp/1qn1pn2/8/2pP4/5N2/2P2PPP/RNBQ1RK1 w kq - 0 14",
   "san": "Re1",
   "role": "past",
   "computer": "evalWords",
   "claim": "about equally good",
-  "student": "w"
+  "student": "w",
+  "idWas": "6si_sctYAS0#129"
  },
  {
   "video": "KNwKz9Ssi8c",
@@ -214,29 +219,31 @@
  },
  {
   "video": "1671V8LrEwk",
-  "id": "1671V8LrEwk#80",
+  "id": "1671V8LrEwk#77",
   "idea": "At this level, stick to traditional, solid openings",
   "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
   "san": "Bc4",
   "role": "next",
   "student": "b",
   "computer": "habitMoments",
-  "claim": "fully respected master line"
+  "claim": "fully respected master line",
+  "idWas": "1671V8LrEwk#80"
  },
  {
   "video": "1671V8LrEwk",
-  "id": "1671V8LrEwk#92",
+  "id": "1671V8LrEwk#86",
   "idea": "Speedrun premise: play traditional, old-school openings",
   "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
   "san": "Nf3",
   "role": "next",
   "student": "b",
   "computer": "habitMoments",
-  "claim": "solid, well-trodden"
+  "claim": "solid, well-trodden",
+  "idWas": "1671V8LrEwk#92"
  },
  {
   "video": "475QvJRimkI",
-  "id": "475QvJRimkI#204",
+  "id": "475QvJRimkI#203",
   "idea": "Qxh7 was a viable alternative to Qe6",
   "fen": "2kq1r2/pp1nn2p/2p2pp1/4b3/2N1P3/2P2R1Q/PP2B1P1/5R1K w - - 2 24",
   "san": "Qe6",
@@ -245,11 +252,12 @@
   "computer": "whyNotMove",
   "claim": "Qxh7",
   "status": "excluded",
-  "why": "Engine refutes it: on that board (move 24) Qxh7 is -2.9 at depth 16 (24.Qxh7 Rh8 25.Rh3 Rxh7, the queen is trapped) against Qe6 +3.6 and Nxe5 +5.9. Calling it viable would be false; the coach already says Qxh7 is a slip that Rh8 punishes."
+  "why": "Engine refutes it: on that board (move 24) Qxh7 is -2.9 at depth 16 (24.Qxh7 Rh8 25.Rh3 Rxh7, the queen is trapped) against Qe6 +3.6 and Nxe5 +5.9. Calling it viable would be false; the coach already says Qxh7 is a slip that Rh8 punishes.",
+  "idWas": "475QvJRimkI#204"
  },
  {
   "video": "475QvJRimkI",
-  "id": "475QvJRimkI#261",
+  "id": "475QvJRimkI#259",
   "idea": "Rxf6 line almost works but one line only reaches a draw",
   "fen": "2k2r2/ppqnn2p/2p1Qpp1/4b3/2N1P3/2PB1R2/PP4P1/5R1K b - - 1 23",
   "san": "Re8",
@@ -258,7 +266,8 @@
   "computer": "whyNotMove",
   "claim": "only reaches a level position",
   "status": "excluded",
-  "why": "No line of ours ends level: Rxf6 at move 23 loses (-4.0, depth 12: Rxf6 Rxf6 Rxf6 Bxf6 Qe6 Kb8), and after ...Re8 it wins (+2.8: Rxf6 Bxf6 Nd6+). The onlyDraws story (futures.lineStory) is built and fires where a forcing try does end level; on this board the engine shows no draw."
+  "why": "No line of ours ends level: Rxf6 at move 23 loses (-4.0, depth 12: Rxf6 Rxf6 Rxf6 Bxf6 Qe6 Kb8), and after ...Re8 it wins (+2.8: Rxf6 Bxf6 Nd6+). The onlyDraws story (futures.lineStory) is built and fires where a forcing try does end level; on this board the engine shows no draw.",
+  "idWas": "475QvJRimkI#261"
  },
  {
   "video": "2Mys0GRUgM4",
