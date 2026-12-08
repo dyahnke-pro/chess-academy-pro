@@ -27,6 +27,7 @@
  */
 import { Chess, type Color, type Move, type PieceSymbol, type Square } from 'chess.js';
 import type { EngineLine } from './engineLineRead';
+import type { CandidateWhy } from './coachFact';
 import { findXrays } from './positionReadingService';
 import { trappedAt, lineTakesPiece } from './trappedPiece';
 import { pieceCornered } from './queenNet';
@@ -618,7 +619,15 @@ export type StrikeRole =
 
 /** `fen`: the board the strike's line starts on; `played`: the move played
  *  (SAN, marked), for the move that walks into it. */
-export interface LineTactic { role: StrikeRole; strike: Strike; fen: string; tryFirst: string | null; played: string | null; count?: number; tries?: readonly string[] }
+/** WHY A TRY IS A REAL CANDIDATE (the decider's cap reads it; a try with no
+ *  reason is never emitted): a capture or check that fails ('tempting'), a move
+ *  within the margin of the best ('close'), level with it ('equal'), a move the
+ *  human model picks at the student's level ('natural', the weighed
+ *  candidates), a move played before ('played-before'). */
+export type { CandidateWhy };
+export interface LineTactic { role: StrikeRole; strike: Strike; fen: string; tryFirst: string | null; played: string | null; count?: number; tries?: readonly string[];
+  /** REQUIRED on a try (role 'try'), null otherwise. */
+  candidateWhy: CandidateWhy | null }
 
 const uciOf = (fen: string, san: string): string | null => {
   try { const m = new Chess(fen).move(san); return `${m.from}${m.to}${m.promotion ?? ''}`; } catch { return null; }
@@ -641,6 +650,8 @@ const MAX_AT = 3;
 /** A try's shot is said only when the try costs this much against the best
  *  move (the standing rule: real stakes, never a technically-true aside). */
 export const TRY_STAKES_CP = 100;
+/** A shot a move stops is said only when passing would cost this much. */
+export const STOP_STAKES_CP = 150;
 
 /** A shot's identity across boards: the striking move, the motif and what it
  *  hits; a mate is one threat per seat however its line reorders. */
@@ -701,12 +712,12 @@ function lineTacticsAll(i: LineTacticsInput): LineTactic[] {
     const own = i.priorLines?.find((l) => l.moves[0] === pu) ?? null;
     const line = own ? own.moves : pu && best ? [pu, ...best.moves] : pu ? [pu] : [];
     const s = strikesInLine(i.prior.fenBefore, line, own ? own.mate : best ? best.mate : null).find((x) => x.seat === mover && (x.at === 0 || (x.motif === 'mate' && x.at === 0)));
-    if (s) out.push({ role: 'played', strike: s, fen: i.prior.fenBefore, tryFirst: null, played: null });
+    if (s) out.push({ role: 'played', strike: s, fen: i.prior.fenBefore, tryFirst: null, played: null, candidateWhy: null });
     // The mover's best move was a shot, and the move played was not it.
     const top = i.priorLines?.[0];
     if (!s && top && top.moves[0] !== pu) {
       const t = strikesInLine(i.prior.fenBefore, top.moves, top.mate).find((x) => x.seat === mover && x.at === 0 && x.motif !== 'loose');
-      if (t) out.push({ role: 'missed', strike: t, fen: i.prior.fenBefore, tryFirst: null, played: null });
+      if (t) out.push({ role: 'missed', strike: t, fen: i.prior.fenBefore, tryFirst: null, played: null, candidateWhy: null });
     }
   }
   // The shot the board holds now.
@@ -719,20 +730,35 @@ function lineTacticsAll(i: LineTacticsInput): LineTactic[] {
         const cost = seatScore(i.priorLines[0], mover) - seatScore(best, mover);
         if (cost >= 150) role = 'walks-into';
       }
-      out.push({ role, strike: s, fen: i.fen, tryFirst: null, played: role === 'walks-into' && i.prior ? `${new Chess(i.prior.fenBefore).turn() === 'b' ? '…' : ''}${i.prior.san}` : null });
+      out.push({ role, strike: s, fen: i.fen, tryFirst: null, played: role === 'walks-into' && i.prior ? `${new Chess(i.prior.fenBefore).turn() === 'b' ? '…' : ''}${i.prior.san}` : null, candidateWhy: null });
     }
     // The x-ray the best line has to answer at once (Qxe7+ before a
     // discovered check), said beside the line's first shot.
     const xa = strikesInLine(i.fen, best.moves, best.mate).find((x) => x.motif === 'xray-answer' && x.at <= MAX_AT + 3);
-    if (xa && xa !== s && !(s && s.motif === 'xray-answer')) out.push({ role: 'line', strike: xa, fen: i.fen, tryFirst: null, played: null });
+    if (xa && xa !== s && !(s && s.motif === 'xray-answer')) out.push({ role: 'line', strike: xa, fen: i.fen, tryFirst: null, played: null, candidateWhy: null });
   }
   // The side to move's tries the other side punishes.
   const tries = [...i.lines.slice(1), ...(i.tries ?? [])];
+  const weighed = new Set((i.tries ?? []).map((t) => t.moves[0]));
+  const whyOf = (t: EngineLine): CandidateWhy | null => {
+    const gap = best ? seatScore(best, toMove) - seatScore(t, toMove) : 0;
+    if (gap <= 10) return 'equal';
+    if (gap <= 30) return 'close';
+    const w0 = walk(i.fen, t.moves.slice(0, 1));
+    if (w0 && (w0.moves[0].captured || w0.boards[1].inCheck())) return 'tempting';
+    // The weighed candidates (the human model's pick) and the engine's own
+    // top lines on this board are the moves a player weighs.
+    if (weighed.has(t.moves[0]) || i.lines.slice(1).includes(t)) return 'natural';
+    return null;
+  };
   const seen = new Set<string>();
   const tryReads: LineTactic[] = [];
   for (const t of tries) {
     if (!t.moves[0] || seen.has(t.moves[0])) continue;
     seen.add(t.moves[0]);
+    // A try with no reason to be weighed is not a candidate: nothing said.
+    const why = whyOf(t);
+    if (!why) continue;
     // A TRY WITH TEMPO: it hits a piece of theirs worth more than the mover
     // (or one they do not guard), and the line's reply moves that piece away.
     {
@@ -745,18 +771,25 @@ function lineTacticsAll(i: LineTacticsInput): LineTactic[] {
         const good = !best || seatScore(t, toMove) >= seatScore(best, toMove) - 30;
         if (fled && good && !lostWhereItStands(w.boards[1], m0.to)) {
           tryReads.push({ role: 'try', strike: { motif: 'tempo', seat: toMove, at: 0, sans: [m0.san, w.moves[1].san], path: t.moves.slice(0, 2), striker: { piece: m0.piece, square: m0.to, color: toMove },
-            targets: [fled], behind: null, uncovered: null, wins: null, check: false, mateIn: null, blocks: [] }, fen: i.fen, tryFirst: t.moves[0], played: null });
+            targets: [fled], behind: null, uncovered: null, wins: null, check: false, mateIn: null, blocks: [] }, fen: i.fen, tryFirst: t.moves[0], played: null, candidateWhy: why });
         }
       }
     }
-    // REAL STAKES: a try is said only when it costs a pawn or more.
+    // BOTH DIRECTIONS ARE STAKES: a try that itself lands a shot winning
+    // material (or mating) for the mover, good by the engine (within 30 of the
+    // best), is said as the try's point — "Nd5 forks the queen and the rook".
+    if (!best || seatScore(t, toMove) >= seatScore(best, toMove) - 30) {
+      const own = strikesInLine(i.fen, t.moves, t.mate).find((x) => x.seat === toMove && x.at === 0 && MOTIFS_FIRST.includes(x.motif) && (x.motif === 'mate' || x.wins !== null));
+      if (own && (!best || t.moves[0] !== best.moves[0])) tryReads.push({ role: 'try', strike: own, fen: i.fen, tryFirst: t.moves[0], played: null, candidateWhy: why });
+    }
+    // REAL STAKES: a refuted try is said only when it costs a pawn or more.
     if (best && seatScore(t, toMove) > seatScore(best, toMove) - TRY_STAKES_CP) continue;
     // The first shot within the move, the reply and the shot after it; the
     // next shot the same line lands is said beside it (…Ned5 Bc4, and later
     // Bxd5+ forks the king and the a8 rook).
     const strikes = strikesInLine(i.fen, t.moves, t.mate).filter((x) => x.seat !== toMove && (x.at >= 1 || x.motif === 'self-pin') && x.at <= MAX_AT + 2 && MOTIFS_FIRST.includes(x.motif));
     if (strikes.length === 0 || strikes[0].at > MAX_AT) continue;
-    for (const s of strikes.slice(0, 2)) tryReads.push({ role: 'try', strike: s, fen: i.fen, tryFirst: t.moves[0], played: null });
+    for (const s of strikes.slice(0, 2)) tryReads.push({ role: 'try', strike: s, fen: i.fen, tryFirst: t.moves[0], played: null, candidateWhy: why });
   }
   // A shot that punishes two or more tries is the board's threat, not any
   // one try's fault: said once, with how many tries run into it.
@@ -785,7 +818,7 @@ function lineTacticsAll(i: LineTacticsInput): LineTactic[] {
     if (n < 2) { out.push(...g); continue; }
     const lead = g.find((x) => sig(x) === top)!;
     const firsts = [...new Set(g.filter((x) => sig(x) === top).map((x) => x.tryFirst).filter((x): x is string => x !== null))];
-    out.push({ role: 'standing', strike: lead.strike, fen: i.fen, tryFirst: null, played: null, count: firsts.length, tries: firsts });
+    out.push({ role: 'standing', strike: lead.strike, fen: i.fen, tryFirst: null, played: null, count: firsts.length, tries: firsts, candidateWhy: null });
     // A try the same move punishes differently (it forks the queen there) keeps its own "if".
     out.push(...g.filter((x) => sig(x) !== top));
   }
@@ -927,7 +960,7 @@ export function shotsStopped(fenBefore: string, san: string, passLines: readonly
   // REAL STAKES: the shot is a threat only when passing would cost the mover
   // a pawn or more against the board's own best line.
   const top = passLines[0];
-  if (!top || (ownLines[0] && seatScore(top, them) - seatScore(ownLines[0], them) < TRY_STAKES_CP)) return [];
+  if (!top || (ownLines[0] && seatScore(top, them) - seatScore(ownLines[0], them) < STOP_STAKES_CP)) return [];
   for (const l of passLines.slice(0, 1)) {
     const u = l.moves[0];
     if (!u || seen.has(u)) continue;
@@ -935,7 +968,7 @@ export function shotsStopped(fenBefore: string, san: string, passLines: readonly
     let y: Move;
     try { y = new Chess(pass.fen()).move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); } catch { continue; }
     const shot = shotOf(pass, y);
-    if (!shot) continue;
+    if (!shot || (shot.kind === 'takes' && STRIKE_VALUE[shot.targets[0].piece] < 3)) continue;
     // The same move on the board after the mover's move.
     let y2: Move | null = null;
     try { y2 = new Chess(b.fen()).move({ from: y.from, to: y.to, promotion: y.promotion }); } catch { y2 = null; }
@@ -958,7 +991,9 @@ export function shotsStopped(fenBefore: string, san: string, passLines: readonly
         by = gs.find((h) => h.square === m.to) ?? gs[0] ?? null;
       } else continue;
     }
-    if (!how) continue;
+    if (!how || how === 'moved') continue;
+    // The move itself does the stopping: its piece covers, guards or blocks.
+    if ((how === 'covered' || how === 'guarded') && by && by.square !== m.to) continue;
     out.push({ san: m.san, mover: m.color, shot: y.san, kind: shot.kind, targets: shot.targets, behind: shot.behind, how, by });
   }
   return out;

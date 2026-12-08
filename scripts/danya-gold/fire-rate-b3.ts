@@ -18,6 +18,8 @@ const tries = new Map<string, { fan: R[]; wide: R[] }>();
 for (const l of readFileSync('data/danya-build-benchmark/try-reads.jsonl', 'utf8').split('\n')) { if (!l) continue; try { const r = JSON.parse(l); tries.set(key(r.fen), r); } catch { /* */ } }
 const EL = (x: R) => ({ moves: x.uci, cp: x.cp, mate: x.mate });
 const count = new Map<string, number>();
+const perBoard: number[] = [];
+const whyCount = new Map<string, number>();
 const bump = (k: string, s: Set<string>) => { if (!s.has(k)) { s.add(k); count.set(k, (count.get(k) ?? 0) + 1); } };
 let n = 0;
 const limit = Number(process.env.LIMIT ?? 1e9);
@@ -34,7 +36,7 @@ for (const b of boards) {
   const t = tries.get(key(b.fen));
   // The app's candidate pick, as Review's weighing read makes it.
   const picks = t ? new Set(weighCandidateUcis(b.fen, san, linesOf(t.wide.filter((x) => x.uci.length).map((x) => ({ uci: x.uci[0], cp: x.cp, mate: x.mate, pv: x.uci }))).map((l) => ({ uci: l.moves[0], evaluation: l.evaluation, mate: l.mate })), foldScore)) : null;
-  if (t && picks) { try { for (const r of lineTactics({ fen: b.fen, prior: null, priorLines: null, lines: L.map(EL), tries: t.fan.filter((x) => x.uci.length && picks.has(x.uci[0])).map(EL) })) if (r.role === 'try' || r.role === 'standing') bump(`tries:${r.role}:${r.strike.motif}`, fired); } catch { /* */ } }
+  if (t && picks) { try { let k = 0; for (const r of lineTactics({ fen: b.fen, prior: null, priorLines: null, lines: L.map(EL), tries: t.fan.filter((x) => x.uci.length && picks.has(x.uci[0])).map(EL) })) if (r.role === 'try' || r.role === 'standing') { bump(`tries:${r.role}:${r.strike.motif}`, fired); k++; const w = (r as { candidateWhy?: string | null }).candidateWhy ?? 'standing'; whyCount.set(w, (whyCount.get(w) ?? 0) + 1); } perBoard.push(k); } catch { /* */ } }
   if ((newXrays as (...a: unknown[]) => unknown[])(after, b.fen, aL).length) bump('newXrays', fired);
   if (guardedCapture(b.fen, san)) bump('guardedCapture', fired);
   if (dropsShifted(b.fen, san)) bump('dropsShifted', fired);
@@ -44,6 +46,7 @@ for (const b of boards) {
   if (fired.size) bump('ANY', fired);
 }
 const rows = [...count.entries()].sort((a, b) => b[1] - a[1]).map(([k, v]) => `${(100 * v / n).toFixed(1).padStart(5)}%  ${String(v).padStart(5)}  ${k}`);
-const out = `boards ${n} (${tries.size} with try reads)\n${rows.join('\n')}\n`;
+const dist = [0, 1, 2, 3].map((x) => `${x}${x === 3 ? '+' : ''}: ${perBoard.filter((k) => (x === 3 ? k >= 3 : k === x)).length}`).join(', ');
+const out = `boards ${n} (${tries.size} with try reads)\ntry facts per try board (${perBoard.length} boards): mean ${(perBoard.reduce((a, b) => a + b, 0) / Math.max(1, perBoard.length)).toFixed(2)}; ${dist}\ncandidateWhy: ${[...whyCount.entries()].map(([k, v]) => `${k} ${v}`).join(', ')}\n${rows.join('\n')}\n`;
 console.log(out);
 if (process.env.OUT) writeFileSync(process.env.OUT, out);

@@ -9301,8 +9301,9 @@ export const BOARD_COMPUTERS = {
         const text = ctx.pathSans?.length ? renderInsideTry(ctx.pathSans, renderLineTactic(r, ctx.student)) : renderLineTactic(r, ctx.student);
         // A try's tactic is that try's one claim (`try:<uci>`, shared with
         // `whyNotMove`): one try, one computer says it.
-        out.push(fact({ key, claims: r.tryFirst ? [key, `try:${r.tryFirst}`] : [key], text, proof: squaresProof(text, squares) ?? NO_PROOF.description, squares, stakes: null,
-          seat: s.seat === ctx.student ? 'student' : 'opponent', namesStudentMove: s.seat === ctx.student && r.role !== 'played', thread: LOCAL_THREAD, fen: ctx.fen }));
+        const made = fact({ key, claims: r.tryFirst ? [key, `try:${r.tryFirst}`] : [key], text, proof: squaresProof(text, squares) ?? NO_PROOF.description, squares, stakes: null,
+          seat: s.seat === ctx.student ? 'student' : 'opponent', namesStudentMove: s.seat === ctx.student && r.role !== 'played', thread: LOCAL_THREAD, fen: ctx.fen });
+        out.push(r.candidateWhy ? { ...made, candidateWhy: r.candidateWhy } : made);
       }
       if (ctx.triesOnly) return out.length > 0 ? out : null;
       for (const p of newHitPins(ctx.fen, ctx.prior?.fenBefore ?? null)) {
