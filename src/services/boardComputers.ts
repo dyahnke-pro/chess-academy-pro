@@ -8773,7 +8773,7 @@ export const BOARD_COMPUTERS = {
     kind: 'tactic',
     phase: ANY,
     surfaces: {
-      lesson: { wired: 'services/moveThoughtFacts.ts' }, review: REVIEW, play: PLAY_READ, chat: CHAT_VIA_THOUGHT, think: THINK,
+      lesson: { wired: 'services/moveThoughtFacts.ts' }, review: { wired: 'services/moveThoughtFacts.ts' }, play: PLAY_READ, chat: CHAT_VIA_THOUGHT, think: THINK,
       learn: LEARN_VIA_THOUGHT,
       tactics: TACTICS_READ,
       weaknesses: { not: 'a pin\'s strain is a reading of the board, not a find the record keeps' },
@@ -8800,7 +8800,7 @@ export const BOARD_COMPUTERS = {
     kind: 'tactic',
     phase: ANY,
     surfaces: {
-      lesson: { wired: 'services/moveThoughtFacts.ts' }, review: REVIEW, play: PLAY_READ, chat: CHAT_VIA_THOUGHT, think: THINK,
+      lesson: { wired: 'services/moveThoughtFacts.ts' }, review: { wired: 'services/moveThoughtFacts.ts' }, play: PLAY_READ, chat: CHAT_VIA_THOUGHT, think: THINK,
       learn: LEARN_VIA_THOUGHT,
       tactics: TACTICS_READ,
       weaknesses: { not: 'a pin to come is a reading of the board, not a find the record keeps' },
@@ -8824,7 +8824,7 @@ export const BOARD_COMPUTERS = {
     kind: 'structure',
     phase: NOT_ENDING,
     surfaces: {
-      lesson: { wired: 'services/moveThoughtFacts.ts' }, review: REVIEW, play: PLAY_READ, chat: CHAT_VIA_THOUGHT, think: THINK,
+      lesson: { wired: 'services/moveThoughtFacts.ts' }, review: { wired: 'services/moveThoughtFacts.ts' }, play: PLAY_READ, chat: CHAT_VIA_THOUGHT, think: THINK,
       learn: LEARN_VIA_THOUGHT,
       tactics: TACTICS_READ,
       weaknesses: { not: 'where the play is, a judgement of the board, not a find the record keeps' },
@@ -8849,7 +8849,7 @@ export const BOARD_COMPUTERS = {
     phase: NOT_ENDING,
     surfaces: {
       lesson: { wired: 'services/moveThoughtFacts.ts' },
-      learn: LEARN,
+      learn: LEARN_VIA_THOUGHT,
       review: { wired: 'services/moveThoughtFacts.ts' },
       play: PLAY_READ,
       chat: { wired: 'services/moveThoughtFacts.ts' },

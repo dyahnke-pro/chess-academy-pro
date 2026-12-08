@@ -268,7 +268,7 @@ export interface PinComing {
 }
 
 /** On `fen` (side to move = the one that must move a kicked piece). */
-export function pinComing(fen: string): PinComing | null {
+export function pinComing(fen: string, only?: Square): PinComing | null {
   let chess: Chess;
   try { chess = new Chess(fen); } catch { return null; }
   if (chess.inCheck()) return null;
@@ -277,6 +277,7 @@ export function pinComing(fen: string): PinComing | null {
   for (const row of chess.board()) {
     for (const p of row) {
       if (!p || p.color !== me || p.type === 'p' || p.type === 'k') continue;
+      if (only && p.square !== only) continue;
       const kickers = chess.attackers(p.square, holder).filter((a) => chess.get(a)?.type === 'p');
       if (kickers.length === 0) continue;
       const retreats = chess.moves({ square: p.square, verbose: true }).filter((m) => {
@@ -290,7 +291,8 @@ export function pinComing(fen: string): PinComing | null {
         const a = new Chess(fen); a.move(r.san);
         const here = new Map<string, { m: { san: string; from: Square; to: Square }; d: PinnedDuties }>();
         for (const x of a.moves({ verbose: true })) {
-          if (x.captured || x.piece === 'k') continue;
+          // Only a slider can pin.
+          if (x.captured || (x.piece !== 'b' && x.piece !== 'r' && x.piece !== 'q')) continue;
           const b = new Chess(a.fen()); b.move(x.san);
           if (winsOnCapture(b.fen(), x.to, me)) continue;
           const made = pinStrain(a.fen(), x.san).find((d) => d.pinner === x.to);
@@ -321,6 +323,15 @@ export function pinComingAfter(fenBefore: string, san: string): PinComing | null
     if (!m || m.piece !== 'p') return null;
     to = m.to;
   } catch { return null; }
-  const read = pinComing(after.fen());
-  return read && read.by.includes(to) ? read : null;
+  // Cheap first: the pushed pawn must hit an enemy piece (not a pawn or king).
+  const ahead = Number(to[1]) + (after.turn() === 'w' ? -1 : 1);
+  const hit = [-1, 1].map((d) => {
+    const f = to.charCodeAt(0) + d;
+    return f >= 97 && f <= 104 && ahead >= 1 && ahead <= 8 ? (`${String.fromCharCode(f)}${ahead}` as Square) : null;
+  }).filter((x): x is Square => { if (!x) return false; const u = after.get(x); return !!u && u.color === after.turn() && u.type !== 'p' && u.type !== 'k'; });
+  for (const sq of hit) {
+    const read = pinComing(after.fen(), sq);
+    if (read && read.by.includes(to)) return read;
+  }
+  return null;
 }
