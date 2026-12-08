@@ -14,20 +14,54 @@ David reads this, not the chat. Update it the moment a section finishes:
   and the Phase 1 / Phase 5 items. Lead session: everything else (computers, phases 2–4,
   next/done for the loop). Tick nothing without its number.
 
-## Sessions and workers now (2026-12-08)
-- **Lead session** (this branch): plan, builders, composer chain, checker, merges.
-- **Board session** (scheduled task "Danya gold boards (Phase 1)", runs on David's Mac):
-  owns Phase 1 and GOLD-CHECKLIST.md. Works on its own copy of the idea files (from the
-  danya-build-data backup); it changes board fields only. The lead merges per idea:
-  kinds from the lead's copy, board fields from the board session's.
-- **Tag sweep agent** (lead's): re-checks the kind of all 10,751 ideas; progress in
-  /home/claude/haiku/sweep-progress.jsonl.
-- Tagging state: every idea has a kind; 179 mis-kinded "other" ideas re-kinded, 416 kept
-  as `other` with a `sub` tag (COMPUTERS-NEEDED.md "Tagging check").
-- Real games: 42 of 45 videos matched on chess.com (-B2wrOqn5sQ, PmStO-m1Eu4 unmatched;
-  HiCeU8tIh0U no game).
-- The loop (5 games → build all missing computers → rerun until 100% → next 5) waits for
-  David's go.
+## 🔴 THE BUILD STANDARD — RESTART FROM HERE IF USAGE RUNS OUT (David 2026-12-08)
+If a session dies or usage resets, a new lead reads THIS section, PLAN.md, then the
+dashboard, and picks up the loop where the dashboard's `now` rows say. Nothing in chat counts.
+
+**Success:** play out all 40 videos move by move and the app generates his ideas at each
+move. Bars: boards 99.6% (his play + review boards; database sample games excluded);
+computers and composer 95%. Only then does training start.
+
+**The loop (5 games at a time, always one step ahead):**
+1. Board session turns 5 games gold (picker reader + real chess.com game; unreadable
+   boards read BY EYE from screenshots; his on-screen arrows read by `read-arrows.py`).
+   Gold: `data/danya-gold-r1/<v>.json` (games 1–5: 853 ideas, 0 held out).
+2. Benchmark the 5 on the current computers (BENCH_GOLD / BENCH_OUT, under flock).
+3. ONE gap judge reads every gap once, then is switched off. BEFORE the list goes out,
+   each gap gets an OWNER (existing computer file:function to strengthen) — duplicates
+   are folded, not rebuilt. The double check after merging still runs.
+4. Builders (max 3) ONLY build, owner bucket by owner bucket, straight through — no
+   stop/restart (stopping costs more usage). Each on its own branch/worktree
+   (danya-build-b1/b2/b3), resumed, not respawned.
+5. Rerun ONLY when every builder's list is done, every held-out board is read, and the
+   duplicates are folded. Merge into danya-build-r1, typecheck + builder tests, rerun,
+   then the checker (recall, precision, arrows vs his).
+6. Rerun until one replay shows 100%; then the next 5. Games 6–10 must be gold and
+   benchmarked by the time the rerun of 1–5 ends. The number of new computers per game
+   should fall game by game — report it each round.
+7. Composer chain (danya-build-comp1): 77 types in `danya-types.json`, exemptions
+   removed; precision ~9% held out because types need CONDITIONS (stakes, about the
+   move, novelty). Refit after the rerun.
+
+**What counts / what doesn't:** meta talk is outside the bar; viewer questions must be
+ANSWERABLE the way he answers (computer 28, caption pass after the rerun); fragments are
+filled from the captions (83 done). Never quote him (6+ words); raw transcripts never in
+the repo.
+
+**Ideas carry their play component (`comp`, 2026-12-08):** register (live/review), phase,
+inBook, seat, tryDepth, boardType — first pass `derive-components.py`; register/phase/
+boardType HANDED TO THE BOARD SESSION (`data/danya-build-backup/components/HANDOFF.md`
+on danya-build-data) because only the picker timelines carry video time.
+
+**Usage:** workers run only with queued work; builders capped at 3; agents get short,
+owner-scoped briefs; the lead reads reports, not work in progress. Updates to David
+every 8 minutes and the dashboard kept current (click-through `details` map).
+
+**Where things live:** Haiku tags `/home/claude/haiku/merged/<v>/cNNN.json` (backup:
+danya-build-data `haiku-merged/`); gap lists danya-build-gaps `scripts/danya-gold/
+gaps-row*.owners.json`; duplicate review `/home/claude/dedupe-r1.json`; board session
+files on David's Mac `~/danya-speedrun/dtpack/` (pick/, track/, arrows/). Nothing to
+main until David says. Caffeinate on David's Mac stays on until done.
 
 Started 2026-12-06 with David. Branch: `claude/danya-decision-test`. This file is the
 build's memory: every rule David set, where the data lives, what is merged, what is open.
