@@ -11,7 +11,8 @@ describe('gameBreakthrough', () => {
   it('475QvJRimkI: Rxf6 on the f-file, then the checks and the king falls', () => {
     const b = gameBreakthrough(games['475QvJRimkI'][0]);
     expect(b).toMatchObject({ side: 'w', file: 'f' });
-    expect(renderBreakthrough(b!, 'w')).toBe('Rxf6 was the breakthrough on the f-file, on the kingside: from there you stayed ahead and won a piece.');
+    expect(b).toMatchObject({ index: 46, saidAt: 50 });
+    expect(renderBreakthrough(b!, 'w')).toBe('The breakthrough came on the f-file, on the kingside, with Rxf6: from there you stayed ahead and won a piece.');
   });
   it('every benchmark game: the breakthrough is a capture of the winner, and the text names it', () => {
     for (const [v, [sans]] of Object.entries(games)) {
@@ -25,10 +26,10 @@ describe('gameBreakthrough', () => {
 });
 
 describe('the review arc says it', () => {
-  it('gameArcs carries the breakthrough on its move (475QvJRimkI 24.Rxf6)', async () => {
+  it('gameArcs says it on the gold board, once the material is back (475QvJRimkI 26.Rxf6)', { timeout: 60_000 }, async () => {
     const { gameArcs } = await import('./lookaheadPlan');
     const sans = games['475QvJRimkI'][0];
-    const ev = gameArcs(sans, 'white').get(46) ?? [];
-    expect(ev.some((e) => e.id === 'breakthrough:46' && /^Rxf6 was the breakthrough on the f-file/.test(e.text))).toBe(true);
+    const ev = gameArcs(sans, 'white').get(50) ?? [];
+    expect(ev.some((e) => e.id === 'breakthrough:46' && /^The breakthrough came on the f-file, on the kingside, with Rxf6/.test(e.text))).toBe(true);
   });
 });

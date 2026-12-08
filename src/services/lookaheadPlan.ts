@@ -1817,7 +1817,7 @@ export function* gameArcSteps(sans: readonly string[], studentColor: 'white' | '
   const bt = gameBreakthrough(sans);
   if (bt) {
     const seat: Seat = bt.side === studentWB ? 'student' : 'opponent';
-    out.set(bt.index, [...(out.get(bt.index) ?? []), { id: `breakthrough:${bt.index}`, kind: 'arrive', seat, text: renderBreakthrough(bt, studentWB), squares: bt.squares }]);
+    out.set(bt.saidAt, [...(out.get(bt.saidAt) ?? []), { id: `breakthrough:${bt.index}`, kind: 'arrive', seat, text: renderBreakthrough(bt, studentWB), squares: bt.squares }]);
   }
   return out;
 }

@@ -15,8 +15,11 @@ import { Chess, type Square } from 'chess.js';
 import { materialBalance } from './pieceValues';
 
 export interface Breakthrough {
-  /** Index into the game's moves (0-based). */
+  /** Index into the game's moves (0-based) of the breakthrough move. */
   index: number;
+  /** The move it is said on: where the breakthrough is complete (a sacrifice
+   *  is said once the material is back), the board he speaks on. */
+  saidAt: number;
   side: 'w' | 'b';
   san: string;
   file: string;
@@ -44,14 +47,14 @@ export function gameBreakthrough(sans: readonly string[]): Breakthrough | null {
   const sign = winner === 'w' ? 1 : -1;
   const lead = (k: number): number => materialBalance(fens[k]) * sign;
   const finalLead = lead(fens.length - 1);
-  const said = (i: number): Breakthrough => {
+  const said = (i: number, at = i): Breakthrough => {
     const m = moves[i];
     const before = lead(i);
     const checks = moves.slice(i).filter((x) => x.color === winner && x.check).length;
     const f = m.to[0];
     const wing = 'abc'.includes(f) ? 'queenside' : 'fgh'.includes(f) ? 'kingside' : 'centre';
     const then: Breakthrough['then'] = mated ? { kind: 'mate' } : checks >= 3 ? { kind: 'hunt', checks } : { kind: 'material', points: finalLead - before };
-    return { index: i, side: winner, san: m.san, file: f, wing, then, squares: [m.to] };
+    return { index: i, saidAt: at, side: winner, san: m.san, file: f, wing, then, squares: [m.to] };
   };
   // THE SACRIFICE THAT BROKE THROUGH: a rook or queen of the winner takes, is
   // taken back (the lead dips two points or more), the winner checks within
@@ -64,7 +67,11 @@ export function gameBreakthrough(sans: readonly string[]): Breakthrough | null {
     if (!moves.slice(i + 2, i + 6).some((x) => x.color === winner && x.check)) continue;
     let holds = true;
     for (let k = i + 3; k < fens.length; k += 1) if (lead(k) < dip) { holds = false; break; }
-    if (holds) return said(i);
+    if (!holds) continue;
+    // Said where the material is back (within a point of before the sacrifice).
+    let at = i;
+    for (let k = i + 2; k < moves.length; k += 1) if (moves[k].color === winner && lead(k + 1) >= lead(i) - 1) { at = k; break; }
+    return said(i, at);
   }
   // The last board on which the winner was not ahead: the game turned after it.
   let K = 0;
@@ -79,7 +86,7 @@ export function gameBreakthrough(sans: readonly string[]): Breakthrough | null {
     const f = m.to[0];
     const wing = 'abc'.includes(f) ? 'queenside' : 'fgh'.includes(f) ? 'kingside' : 'centre';
     const then: Breakthrough['then'] = mated ? { kind: 'mate' } : checks >= 3 ? { kind: 'hunt', checks } : { kind: 'material', points: finalLead - before };
-    return { index: i, side: winner, san: m.san, file: f, wing, then, squares: [m.to] };
+    return { index: i, saidAt: i, side: winner, san: m.san, file: f, wing, then, squares: [m.to] };
   }
   return null;
 }

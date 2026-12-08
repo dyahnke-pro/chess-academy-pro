@@ -4565,5 +4565,5 @@ export function renderBreakthrough(b: { san: string; file: string; wing: string;
   const after = b.then.kind === 'mate' ? `from there the game was won, and it ended in mate`
     : b.then.kind === 'hunt' ? `from there the checks came and ${theirKing} fell`
       : `from there ${mine ? 'you' : 'they'} stayed ahead and won ${b.then.points >= 5 ? 'more than a rook' : b.then.points >= 3 ? 'a piece' : 'material'}`;
-  return `${move} was the breakthrough ${where}: ${after}.`;
+  return `The breakthrough came ${where}, with ${move}: ${after}.`;
 }
