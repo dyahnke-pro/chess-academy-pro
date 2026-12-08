@@ -1,0 +1,1755 @@
+{
+ "about": "HIS IDEA TYPES (Danya build, composer chain). Which kinds of computed fact\nSTATE one of his ideas, on his 5 benchmark games, and how often a fact of that\nkind is his idea where it fires.",
+ "games": [
+  "1671V8LrEwk",
+  "26ZXZEiudhA",
+  "2Mys0GRUgM4",
+  "475QvJRimkI",
+  "6si_sctYAS0"
+ ],
+ "bar": 0.08,
+ "minIdeas": 2,
+ "learnK": 2,
+ "variantAt": {
+  "tryLines": 3,
+  "planIdeas": 1,
+  "lineTactics": 2,
+  "whyNotMove": 1,
+  "openingStoryAt": 2
+ },
+ "types": [
+  {
+   "id": "moveJob-move-job-castle-student",
+   "description": "moveJob says \"move-job\" (castle) about the student's side. E.g. \"You go Qd2, which clears the way to castle long next move.\"",
+   "computers": [
+    "moveJob"
+   ],
+   "match": {
+    "computer": "moveJob",
+    "kind": "move-job",
+    "idea": "castle",
+    "seat": "student"
+   },
+   "examples": [
+    "2Mys0GRUgM4#19",
+    "2Mys0GRUgM4#25"
+   ],
+   "fired": 2,
+   "his": 2,
+   "rate": 1.0
+  },
+  {
+   "id": "purposeIdeas-point-unpin-student",
+   "description": "purposeIdeas says \"point\" (unpin) about the student's side. E.g. \"Qe1 steps your queen out of the pin: their bishop on h5 no longer pins your knight on f3 to it, so the knight is free to move.\"",
+   "computers": [
+    "purposeIdeas"
+   ],
+   "match": {
+    "computer": "purposeIdeas",
+    "kind": "point",
+    "idea": "unpin",
+    "seat": "student"
+   },
+   "examples": [
+    "475QvJRimkI#16",
+    "475QvJRimkI#240"
+   ],
+   "fired": 2,
+   "his": 2,
+   "rate": 1.0
+  },
+  {
+   "id": "boardJudgements-king-king-safety-opponent-about1",
+   "description": "boardJudgements says \"king\" (king-safety) about the opponent's side; on the move's own squares. E.g. \"Their slow development is costing them. Your rook on e1 already stands on the half-open e-file, at their king on e8, with their rook on a8, \"",
+   "computers": [
+    "boardJudgements"
+   ],
+   "match": {
+    "computer": "boardJudgements",
+    "kind": "king",
+    "idea": "king-safety",
+    "seat": "opponent",
+    "about": "1"
+   },
+   "examples": [
+    "6si_sctYAS0#63",
+    "6si_sctYAS0#65"
+   ],
+   "fired": 8,
+   "his": 4,
+   "rate": 0.5
+  },
+  {
+   "id": "purposeIdeas-point-prevent-student-about1",
+   "description": "purposeIdeas says \"point\" (prevent) about the student's side; on the move's own squares. E.g. \"On e3 your bishop is safe from Ng4: your pawn on f3 covers g4.\"",
+   "computers": [
+    "purposeIdeas"
+   ],
+   "match": {
+    "computer": "purposeIdeas",
+    "kind": "point",
+    "idea": "prevent",
+    "seat": "student",
+    "about": "1"
+   },
+   "examples": [
+    "2Mys0GRUgM4#114",
+    "2Mys0GRUgM4#12",
+    "2Mys0GRUgM4#13"
+   ],
+   "fired": 4,
+   "his": 2,
+   "rate": 0.5
+  },
+  {
+   "id": "habitMoments-method-choice-student",
+   "description": "habitMoments says \"method\" (choice) about the student's side. E.g. \"cxb5 looks tempting because it hits their knight on c6, but Nxb5 is just as good. A move is not stronger just because it makes a threat \u2014 pl\"",
+   "computers": [
+    "habitMoments"
+   ],
+   "match": {
+    "computer": "habitMoments",
+    "kind": "method",
+    "idea": "choice",
+    "seat": "student"
+   },
+   "examples": [
+    "2Mys0GRUgM4#103",
+    "2Mys0GRUgM4#34"
+   ],
+   "fired": 4,
+   "his": 2,
+   "rate": 0.5
+  },
+  {
+   "id": "tryLines-refuted-choice-opponent-reply-pins",
+   "description": "tryLines says \"refuted\" (choice) about the opponent's side; sub-kind reply-pins. E.g. \"If \u2026Nd5, Bc4 pins their knight on d5 to their king.\"",
+   "computers": [
+    "tryLines"
+   ],
+   "match": {
+    "computer": "tryLines",
+    "kind": "refuted",
+    "idea": "choice",
+    "seat": "opponent",
+    "variant": "reply-pins"
+   },
+   "examples": [
+    "26ZXZEiudhA#62",
+    "26ZXZEiudhA#65"
+   ],
+   "fired": 11,
+   "his": 5,
+   "rate": 0.4545
+  },
+  {
+   "id": "squareReads-does-guard-student",
+   "description": "squareReads says \"does\" (guard) about the student's side. E.g. \"e6 is a quieter square for your bishop than f5, and it does real work: it guards your pawn on d5 and your pawn on f7.\"",
+   "computers": [
+    "squareReads"
+   ],
+   "match": {
+    "computer": "squareReads",
+    "kind": "does",
+    "idea": "guard",
+    "seat": "student"
+   },
+   "examples": [
+    "1671V8LrEwk#36",
+    "1671V8LrEwk#37",
+    "475QvJRimkI#54",
+    "475QvJRimkI#69"
+   ],
+   "fired": 14,
+   "his": 6,
+   "rate": 0.4286
+  },
+  {
+   "id": "queenNet-tactic-tactic-student-about1",
+   "description": "queenNet says \"tactic\" (tactic) about the student's side; on the move's own squares. E.g. \"Their queen is running short of squares: your rook on e6 covers d6. It has no safe square left.\"",
+   "computers": [
+    "queenNet"
+   ],
+   "match": {
+    "computer": "queenNet",
+    "kind": "tactic",
+    "idea": "tactic",
+    "seat": "student",
+    "about": "1"
+   },
+   "examples": [
+    "26ZXZEiudhA#100",
+    "26ZXZEiudhA#166",
+    "26ZXZEiudhA#55",
+    "26ZXZEiudhA#56"
+   ],
+   "fired": 10,
+   "his": 4,
+   "rate": 0.4
+  },
+  {
+   "id": "gambitIdea-compensation-eval-opponent",
+   "description": "gambitIdea says \"compensation\" (eval) about the opponent's side. E.g. \"They go b6, which offers a pawn, and you can take with Nxa6. It does not pay: it costs about half a point.\"",
+   "computers": [
+    "gambitIdea"
+   ],
+   "match": {
+    "computer": "gambitIdea",
+    "kind": "compensation",
+    "idea": "eval",
+    "seat": "opponent"
+   },
+   "examples": [
+    "26ZXZEiudhA#41",
+    "2Mys0GRUgM4#27"
+   ],
+   "fired": 10,
+   "his": 4,
+   "rate": 0.4
+  },
+  {
+   "id": "moveJob-move-job-prepare-opponent",
+   "description": "moveJob says \"move-job\" (prepare) about the opponent's side. E.g. \"They go Nc6, which prepares e5: after it, their pawn can come to e5 and hold there.\"",
+   "computers": [
+    "moveJob"
+   ],
+   "match": {
+    "computer": "moveJob",
+    "kind": "move-job",
+    "idea": "prepare",
+    "seat": "opponent"
+   },
+   "examples": [
+    "26ZXZEiudhA#115",
+    "2Mys0GRUgM4#96",
+    "475QvJRimkI#164"
+   ],
+   "fired": 18,
+   "his": 6,
+   "rate": 0.3333
+  },
+  {
+   "id": "allowedClause-consequence-win-material-student",
+   "description": "allowedClause says \"consequence\" (win-material) about the student's side. E.g. \"You play Bf4 \u2014 it lets them play \u2026Rxf4, winning a bishop.\"",
+   "computers": [
+    "allowedClause"
+   ],
+   "match": {
+    "computer": "allowedClause",
+    "kind": "consequence",
+    "idea": "win-material",
+    "seat": "student"
+   },
+   "examples": [
+    "26ZXZEiudhA#185",
+    "26ZXZEiudhA#187",
+    "475QvJRimkI#290"
+   ],
+   "fired": 18,
+   "his": 6,
+   "rate": 0.3333
+  },
+  {
+   "id": "purposeIdeas-point-prepare-student",
+   "description": "purposeIdeas says \"point\" (prepare) about the student's side. E.g. \"Ne2 clears c3 for your c-pawn: c3 comes next, and on c3 it guards your pawn on d4.\"",
+   "computers": [
+    "purposeIdeas"
+   ],
+   "match": {
+    "computer": "purposeIdeas",
+    "kind": "point",
+    "idea": "prepare",
+    "seat": "student"
+   },
+   "examples": [
+    "26ZXZEiudhA#21",
+    "26ZXZEiudhA#22"
+   ],
+   "fired": 6,
+   "his": 2,
+   "rate": 0.3333
+  },
+  {
+   "id": "tryLines-refuted-choice-student-open-file-aboutplayed",
+   "description": "tryLines says \"refuted\" (choice) about the student's side; sub-kind open-file; the try is the move played. E.g. \"\u2026Rfe8 puts the rook on the open e-file.\"",
+   "computers": [
+    "tryLines"
+   ],
+   "match": {
+    "computer": "tryLines",
+    "kind": "refuted",
+    "idea": "choice",
+    "seat": "student",
+    "variant": "open-file",
+    "about": "played"
+   },
+   "examples": [
+    "1671V8LrEwk#61",
+    "1671V8LrEwk#62",
+    "475QvJRimkI#286",
+    "475QvJRimkI#77"
+   ],
+   "fired": 14,
+   "his": 4,
+   "rate": 0.2857
+  },
+  {
+   "id": "lineTactics-tactic-tactic-student-walks-into",
+   "description": "lineTactics says \"tactic\" (tactic) about the student's side; sub-kind walks-into. E.g. \"\u2026Ke7 walks into Rxe6+, which gives check, but the pin is the point: it pins their knight on c6 to their queen on b6.\"",
+   "computers": [
+    "lineTactics"
+   ],
+   "match": {
+    "computer": "lineTactics",
+    "kind": "tactic",
+    "idea": "tactic",
+    "seat": "student",
+    "variant": "walks-into"
+   },
+   "examples": [
+    "6si_sctYAS0#70",
+    "6si_sctYAS0#72",
+    "6si_sctYAS0#78"
+   ],
+   "fired": 14,
+   "his": 4,
+   "rate": 0.2857
+  },
+  {
+   "id": "moveJob-move-job-prevent-student",
+   "description": "moveJob says \"move-job\" (prevent) about the student's side. E.g. \"You go h3, which keeps their bishop off g4, where it would pin your knight on f3.\"",
+   "computers": [
+    "moveJob"
+   ],
+   "match": {
+    "computer": "moveJob",
+    "kind": "move-job",
+    "idea": "prevent",
+    "seat": "student"
+   },
+   "examples": [
+    "26ZXZEiudhA#17",
+    "26ZXZEiudhA#18",
+    "26ZXZEiudhA#6"
+   ],
+   "fired": 14,
+   "his": 4,
+   "rate": 0.2857
+  },
+  {
+   "id": "squareReads-does-weakness-student",
+   "description": "squareReads says \"does\" (weakness) about the student's side. E.g. \"The trade leaves them the light-squared bishop on c8, a bad bishop shut in behind their own pawns on b7 and e6.\"",
+   "computers": [
+    "squareReads"
+   ],
+   "match": {
+    "computer": "squareReads",
+    "kind": "does",
+    "idea": "weakness",
+    "seat": "student"
+   },
+   "examples": [
+    "26ZXZEiudhA#132",
+    "26ZXZEiudhA#31"
+   ],
+   "fired": 14,
+   "his": 4,
+   "rate": 0.2857
+  },
+  {
+   "id": "squareReads-judgement-pressure-opponent-about0",
+   "description": "squareReads says \"judgement\" (pressure) about the opponent's side; away from the move's squares. E.g. \"Their queen on b4 is stranded in no man's land: it hits nothing loose there, and only a5, b6 and d6 are safe for it.\"",
+   "computers": [
+    "squareReads"
+   ],
+   "match": {
+    "computer": "squareReads",
+    "kind": "judgement",
+    "idea": "pressure",
+    "seat": "opponent",
+    "about": "0"
+   },
+   "examples": [
+    "26ZXZEiudhA#100",
+    "26ZXZEiudhA#166",
+    "26ZXZEiudhA#29"
+   ],
+   "fired": 36,
+   "his": 10,
+   "rate": 0.2778
+  },
+  {
+   "id": "lineTactics-tactic-tactic-student-played",
+   "description": "lineTactics says \"tactic\" (tactic) about the student's side; sub-kind played. E.g. \"\u2026Re1 pins their bishop on f1 to their king on g1.\"",
+   "computers": [
+    "lineTactics"
+   ],
+   "match": {
+    "computer": "lineTactics",
+    "kind": "tactic",
+    "idea": "tactic",
+    "seat": "student",
+    "variant": "played"
+   },
+   "examples": [
+    "1671V8LrEwk#93",
+    "2Mys0GRUgM4#52",
+    "475QvJRimkI#127",
+    "475QvJRimkI#190",
+    "475QvJRimkI#78",
+    "6si_sctYAS0#72",
+    "6si_sctYAS0#78"
+   ],
+   "fired": 52,
+   "his": 14,
+   "rate": 0.2692
+  },
+  {
+   "id": "buildReviewMoveTeachingFact-board-teacher-castle-student",
+   "description": "buildReviewMoveTeachingFact says \"board-teacher\" (castle) about the student's side. E.g. \"You play O-O \u2014 the king is tucked safely away and the rook connects to the center.\"",
+   "computers": [
+    "buildReviewMoveTeachingFact"
+   ],
+   "match": {
+    "computer": "buildReviewMoveTeachingFact",
+    "kind": "board-teacher",
+    "idea": "castle",
+    "seat": "student"
+   },
+   "examples": [
+    "1671V8LrEwk#21",
+    "475QvJRimkI#10"
+   ],
+   "fired": 16,
+   "his": 4,
+   "rate": 0.25
+  },
+  {
+   "id": "lineCompare-contrast-choice-student",
+   "description": "lineCompare says \"contrast\" (choice) about the student's side. E.g. \"After Bf4 Rxf4, you lose a bishop. Nd3 keeps it.\"",
+   "computers": [
+    "lineCompare"
+   ],
+   "match": {
+    "computer": "lineCompare",
+    "kind": "contrast",
+    "idea": "choice",
+    "seat": "student"
+   },
+   "examples": [
+    "26ZXZEiudhA#178",
+    "26ZXZEiudhA#185"
+   ],
+   "fired": 16,
+   "his": 4,
+   "rate": 0.25
+  },
+  {
+   "id": "tryLines-refuted-choice-student-open-file-about1",
+   "description": "tryLines says \"refuted\" (choice) about the student's side; sub-kind open-file; on the move's own squares. E.g. \"\u2026Rae8 puts the rook on the open e-file.\"",
+   "computers": [
+    "tryLines"
+   ],
+   "match": {
+    "computer": "tryLines",
+    "kind": "refuted",
+    "idea": "choice",
+    "seat": "student",
+    "variant": "open-file",
+    "about": "1"
+   },
+   "examples": [
+    "1671V8LrEwk#61",
+    "1671V8LrEwk#62"
+   ],
+   "fired": 12,
+   "his": 3,
+   "rate": 0.25
+  },
+  {
+   "id": "buildReviewMoveTeachingFact-board-teacher-prepare-opponent",
+   "description": "buildReviewMoveTeachingFact says \"board-teacher\" (prepare) about the opponent's side. E.g. \"They play a5 \u2014 it prepares a4, which would kick your knight.\"",
+   "computers": [
+    "buildReviewMoveTeachingFact"
+   ],
+   "match": {
+    "computer": "buildReviewMoveTeachingFact",
+    "kind": "board-teacher",
+    "idea": "prepare",
+    "seat": "opponent"
+   },
+   "examples": [
+    "26ZXZEiudhA#120",
+    "26ZXZEiudhA#122",
+    "26ZXZEiudhA#174"
+   ],
+   "fired": 8,
+   "his": 2,
+   "rate": 0.25
+  },
+  {
+   "id": "planIdeas-structure-plan-choice-student",
+   "description": "planIdeas says \"structure-plan\" (choice) about the student's side. E.g. \"\u2026O-O puts your king in safety: as good as the engine's \u2026Nxd4.\"",
+   "computers": [
+    "planIdeas"
+   ],
+   "match": {
+    "computer": "planIdeas",
+    "kind": "structure-plan",
+    "idea": "choice",
+    "seat": "student"
+   },
+   "examples": [
+    "1671V8LrEwk#21",
+    "1671V8LrEwk#31",
+    "1671V8LrEwk#50",
+    "1671V8LrEwk#62",
+    "26ZXZEiudhA#18",
+    "26ZXZEiudhA#63",
+    "26ZXZEiudhA#8",
+    "26ZXZEiudhA#9"
+   ],
+   "fired": 152,
+   "his": 36,
+   "rate": 0.2368
+  },
+  {
+   "id": "buildReviewMoveTeachingFact-board-teacher-check-student",
+   "description": "buildReviewMoveTeachingFact says \"board-teacher\" (check) about the student's side. E.g. \"You go Bb4+, which forces the king to react, seizing the initiative for a move.\"",
+   "computers": [
+    "buildReviewMoveTeachingFact"
+   ],
+   "match": {
+    "computer": "buildReviewMoveTeachingFact",
+    "kind": "board-teacher",
+    "idea": "check",
+    "seat": "student"
+   },
+   "examples": [
+    "1671V8LrEwk#10",
+    "2Mys0GRUgM4#101",
+    "475QvJRimkI#138",
+    "475QvJRimkI#250"
+   ],
+   "fired": 34,
+   "his": 8,
+   "rate": 0.2353
+  },
+  {
+   "id": "moveAspects-aspect-check-check-student",
+   "description": "moveAspects says \"aspect-check\" (check) about the student's side. E.g. \"You go Bb4+, which checks the king, forcing a reply.\"",
+   "computers": [
+    "moveAspects"
+   ],
+   "match": {
+    "computer": "moveAspects",
+    "kind": "aspect-check",
+    "idea": "check",
+    "seat": "student"
+   },
+   "examples": [
+    "1671V8LrEwk#10",
+    "2Mys0GRUgM4#101",
+    "475QvJRimkI#138",
+    "475QvJRimkI#250"
+   ],
+   "fired": 36,
+   "his": 8,
+   "rate": 0.2222
+  },
+  {
+   "id": "computeMoveFundamentals-fundamental-rescue-student",
+   "description": "computeMoveFundamentals says \"fundamental\" (rescue) about the student's side. E.g. \"You go Bb4+, which steps out of the pawn's reach, keeping the bishop rather than letting the pawn win it.\"",
+   "computers": [
+    "computeMoveFundamentals"
+   ],
+   "match": {
+    "computer": "computeMoveFundamentals",
+    "kind": "fundamental",
+    "idea": "rescue",
+    "seat": "student"
+   },
+   "examples": [
+    "1671V8LrEwk#10",
+    "26ZXZEiudhA#50",
+    "26ZXZEiudhA#72",
+    "2Mys0GRUgM4#66",
+    "6si_sctYAS0#16"
+   ],
+   "fired": 46,
+   "his": 10,
+   "rate": 0.2174
+  },
+  {
+   "id": "openingAnnouncementForGame-opening-plan-student",
+   "description": "openingAnnouncementForGame says \"opening\" (plan) about the student's side. E.g. \"It's the Mieses-Kotroc Variation of the Scandinavian Defense.\"",
+   "computers": [
+    "openingAnnouncementForGame"
+   ],
+   "match": {
+    "computer": "openingAnnouncementForGame",
+    "kind": "opening",
+    "idea": "plan",
+    "seat": "student"
+   },
+   "examples": [
+    "26ZXZEiudhA#0",
+    "2Mys0GRUgM4#8",
+    "475QvJRimkI#0",
+    "6si_sctYAS0#4"
+   ],
+   "fired": 48,
+   "his": 10,
+   "rate": 0.2083
+  },
+  {
+   "id": "computeMoveFundamentals-fundamental-tempo-student",
+   "description": "computeMoveFundamentals says \"fundamental\" (tempo) about the student's side. E.g. \"You played d5 \u2014 it kicks their bishop off c4, gaining time.\"",
+   "computers": [
+    "computeMoveFundamentals"
+   ],
+   "match": {
+    "computer": "computeMoveFundamentals",
+    "kind": "fundamental",
+    "idea": "tempo",
+    "seat": "student"
+   },
+   "examples": [
+    "1671V8LrEwk#33",
+    "1671V8LrEwk#54",
+    "2Mys0GRUgM4#46"
+   ],
+   "fired": 24,
+   "his": 5,
+   "rate": 0.2083
+  },
+  {
+   "id": "moveJob-move-job-threat-student",
+   "description": "moveJob says \"move-job\" (threat) about the student's side. E.g. \"Your d5 attacks their bishop on c4.\"",
+   "computers": [
+    "moveJob"
+   ],
+   "match": {
+    "computer": "moveJob",
+    "kind": "move-job",
+    "idea": "threat",
+    "seat": "student"
+   },
+   "examples": [
+    "1671V8LrEwk#33",
+    "1671V8LrEwk#50",
+    "1671V8LrEwk#54",
+    "1671V8LrEwk#57",
+    "1671V8LrEwk#62",
+    "26ZXZEiudhA#3",
+    "26ZXZEiudhA#36",
+    "475QvJRimkI#130"
+   ],
+   "fired": 128,
+   "his": 26,
+   "rate": 0.2031
+  },
+  {
+   "id": "moveAspects-aspect-tactic-lands-tactic-student",
+   "description": "moveAspects says \"aspect-tactic-lands\" (tactic) about the student's side. E.g. \"You play Re1 \u2014 it lands a pin.\"",
+   "computers": [
+    "moveAspects"
+   ],
+   "match": {
+    "computer": "moveAspects",
+    "kind": "aspect-tactic-lands",
+    "idea": "tactic",
+    "seat": "student"
+   },
+   "examples": [
+    "1671V8LrEwk#93",
+    "2Mys0GRUgM4#52",
+    "2Mys0GRUgM4#54",
+    "475QvJRimkI#190",
+    "475QvJRimkI#77"
+   ],
+   "fired": 40,
+   "his": 8,
+   "rate": 0.2
+  },
+  {
+   "id": "buildReviewMoveTeachingFact-board-teacher-prepare-student",
+   "description": "buildReviewMoveTeachingFact says \"board-teacher\" (prepare) about the student's side. E.g. \"You go Ka1, which steps off b1 so the rook can come to b1.\"",
+   "computers": [
+    "buildReviewMoveTeachingFact"
+   ],
+   "match": {
+    "computer": "buildReviewMoveTeachingFact",
+    "kind": "board-teacher",
+    "idea": "prepare",
+    "seat": "student"
+   },
+   "examples": [
+    "2Mys0GRUgM4#73",
+    "2Mys0GRUgM4#78"
+   ],
+   "fired": 20,
+   "his": 4,
+   "rate": 0.2
+  },
+  {
+   "id": "evalReading-eval-eval-opponent-about1",
+   "description": "evalReading says \"eval\" (eval) about the opponent's side; on the move's own squares. E.g. \"You're winning \u2014 you're up a pawn, their queen on f4 is stranded with no safe square and their knight on c3 is stranded with one safe square\"",
+   "computers": [
+    "evalReading"
+   ],
+   "match": {
+    "computer": "evalReading",
+    "kind": "eval",
+    "idea": "eval",
+    "seat": "opponent",
+    "about": "1"
+   },
+   "examples": [
+    "26ZXZEiudhA#100",
+    "26ZXZEiudhA#166"
+   ],
+   "fired": 10,
+   "his": 2,
+   "rate": 0.2
+  },
+  {
+   "id": "tryLines-refuted-choice-student-pawn-guard-aboutplayed",
+   "description": "tryLines says \"refuted\" (choice) about the student's side; sub-kind pawn-guard; the try is the move played. E.g. \"\u2026c6 puts a pawn where it guards your pawn on d5.\"",
+   "computers": [
+    "tryLines"
+   ],
+   "match": {
+    "computer": "tryLines",
+    "kind": "refuted",
+    "idea": "choice",
+    "seat": "student",
+    "variant": "pawn-guard",
+    "about": "played"
+   },
+   "examples": [
+    "1671V8LrEwk#56",
+    "475QvJRimkI#12",
+    "475QvJRimkI#29"
+   ],
+   "fired": 16,
+   "his": 3,
+   "rate": 0.1875
+  },
+  {
+   "id": "moveJob-move-job-guard-student",
+   "description": "moveJob says \"move-job\" (guard) about the student's side. E.g. \"Your f3 adds a second guard to your pawn on e4, which their knight on f6 attacks.\"",
+   "computers": [
+    "moveJob"
+   ],
+   "match": {
+    "computer": "moveJob",
+    "kind": "move-job",
+    "idea": "guard",
+    "seat": "student"
+   },
+   "examples": [
+    "2Mys0GRUgM4#10",
+    "2Mys0GRUgM4#119",
+    "2Mys0GRUgM4#78",
+    "475QvJRimkI#147",
+    "475QvJRimkI#17",
+    "475QvJRimkI#69"
+   ],
+   "fired": 66,
+   "his": 12,
+   "rate": 0.1818
+  },
+  {
+   "id": "computeMoveFundamentals-fundamental-center-student",
+   "description": "computeMoveFundamentals says \"fundamental\" (center) about the student's side. E.g. \"Your c6 supports the center, guarding d5.\"",
+   "computers": [
+    "computeMoveFundamentals"
+   ],
+   "match": {
+    "computer": "computeMoveFundamentals",
+    "kind": "fundamental",
+    "idea": "center",
+    "seat": "student"
+   },
+   "examples": [
+    "1671V8LrEwk#56",
+    "26ZXZEiudhA#182",
+    "26ZXZEiudhA#79",
+    "2Mys0GRUgM4#0",
+    "2Mys0GRUgM4#10",
+    "2Mys0GRUgM4#17",
+    "2Mys0GRUgM4#84",
+    "475QvJRimkI#12"
+   ],
+   "fired": 104,
+   "his": 18,
+   "rate": 0.1731
+  },
+  {
+   "id": "tryLines-refuted-choice-student-hits-aboutplayed",
+   "description": "tryLines says \"refuted\" (choice) about the student's side; sub-kind hits; the try is the move played. E.g. \"\u2026d5 hits their bishop on c4.\"",
+   "computers": [
+    "tryLines"
+   ],
+   "match": {
+    "computer": "tryLines",
+    "kind": "refuted",
+    "idea": "choice",
+    "seat": "student",
+    "variant": "hits",
+    "about": "played"
+   },
+   "examples": [
+    "1671V8LrEwk#33",
+    "1671V8LrEwk#50",
+    "1671V8LrEwk#54",
+    "1671V8LrEwk#57",
+    "1671V8LrEwk#93",
+    "26ZXZEiudhA#36",
+    "2Mys0GRUgM4#46",
+    "475QvJRimkI#190"
+   ],
+   "fired": 53,
+   "his": 9,
+   "rate": 0.1698
+  },
+  {
+   "id": "moveJob-move-job-develop-student",
+   "description": "moveJob says \"move-job\" (develop) about the student's side. E.g. \"You go Bc4, which brings your bishop out and clears the way to castle next move.\"",
+   "computers": [
+    "moveJob"
+   ],
+   "match": {
+    "computer": "moveJob",
+    "kind": "move-job",
+    "idea": "develop",
+    "seat": "student"
+   },
+   "examples": [
+    "26ZXZEiudhA#13",
+    "26ZXZEiudhA#8",
+    "26ZXZEiudhA#9",
+    "2Mys0GRUgM4#69",
+    "2Mys0GRUgM4#72"
+   ],
+   "fired": 48,
+   "his": 8,
+   "rate": 0.1667
+  },
+  {
+   "id": "computeMoveFundamentals-fundamental-file-student",
+   "description": "computeMoveFundamentals says \"fundamental\" (file) about the student's side. E.g. \"You go Rfe8, which takes the open e-file, pressing their rook on e1.\"",
+   "computers": [
+    "computeMoveFundamentals"
+   ],
+   "match": {
+    "computer": "computeMoveFundamentals",
+    "kind": "fundamental",
+    "idea": "file",
+    "seat": "student"
+   },
+   "examples": [
+    "1671V8LrEwk#61",
+    "1671V8LrEwk#62",
+    "475QvJRimkI#174",
+    "475QvJRimkI#286",
+    "475QvJRimkI#71",
+    "475QvJRimkI#77",
+    "6si_sctYAS0#55",
+    "6si_sctYAS0#58"
+   ],
+   "fired": 82,
+   "his": 13,
+   "rate": 0.1585
+  },
+  {
+   "id": "planIdeas-structure-plan-structure-student",
+   "description": "planIdeas says \"structure-plan\" (structure) about the student's side. E.g. \"Take their pawn chain apart with your own pawns. b3 hits their pawn on c4. Then a4 hits their pawn on b5. b3 comes first: after a4, their pa\"",
+   "computers": [
+    "planIdeas"
+   ],
+   "match": {
+    "computer": "planIdeas",
+    "kind": "structure-plan",
+    "idea": "structure",
+    "seat": "student"
+   },
+   "examples": [
+    "6si_sctYAS0#23",
+    "6si_sctYAS0#27"
+   ],
+   "fired": 38,
+   "his": 6,
+   "rate": 0.1579
+  },
+  {
+   "id": "buildReviewMoveTeachingFact-board-teacher-guard-student",
+   "description": "buildReviewMoveTeachingFact says \"board-teacher\" (guard) about the student's side. E.g. \"Your b3 guards the bishop on c4, which their queen attacks.\"",
+   "computers": [
+    "buildReviewMoveTeachingFact"
+   ],
+   "match": {
+    "computer": "buildReviewMoveTeachingFact",
+    "kind": "board-teacher",
+    "idea": "guard",
+    "seat": "student"
+   },
+   "examples": [
+    "26ZXZEiudhA#27",
+    "26ZXZEiudhA#72"
+   ],
+   "fired": 26,
+   "his": 4,
+   "rate": 0.1538
+  },
+  {
+   "id": "openingTheoryFacts-book-reply-theory-student-about0",
+   "description": "openingTheoryFacts says \"book-reply\" (theory) about the student's side; away from the move's squares. E.g. \"The usual reply is \u2026d6. It prepares e5: after it, their pawn can come to e5 and hold there.\"",
+   "computers": [
+    "openingTheoryFacts"
+   ],
+   "match": {
+    "computer": "openingTheoryFacts",
+    "kind": "book-reply",
+    "idea": "theory",
+    "seat": "student",
+    "about": "0"
+   },
+   "examples": [
+    "2Mys0GRUgM4#18",
+    "2Mys0GRUgM4#20",
+    "2Mys0GRUgM4#96",
+    "475QvJRimkI#160",
+    "475QvJRimkI#164",
+    "475QvJRimkI#288",
+    "475QvJRimkI#8",
+    "475QvJRimkI#82"
+   ],
+   "fired": 118,
+   "his": 18,
+   "rate": 0.1525
+  },
+  {
+   "id": "computeMoveFundamentals-fundamental-castle-student",
+   "description": "computeMoveFundamentals says \"fundamental\" (castle) about the student's side. E.g. \"You castle kingside \u2014 it tucks your king into safety and swings the rook toward the center.\"",
+   "computers": [
+    "computeMoveFundamentals"
+   ],
+   "match": {
+    "computer": "computeMoveFundamentals",
+    "kind": "fundamental",
+    "idea": "castle",
+    "seat": "student"
+   },
+   "examples": [
+    "1671V8LrEwk#21",
+    "475QvJRimkI#10"
+   ],
+   "fired": 20,
+   "his": 3,
+   "rate": 0.15
+  },
+  {
+   "id": "computeMoveFundamentals-fundamental-develop-student",
+   "description": "computeMoveFundamentals says \"fundamental\" (develop) about the student's side. E.g. \"You go Nf3, which develops into the game, fighting for the center on e5, holding back the e-pawn.\"",
+   "computers": [
+    "computeMoveFundamentals"
+   ],
+   "match": {
+    "computer": "computeMoveFundamentals",
+    "kind": "fundamental",
+    "idea": "develop",
+    "seat": "student"
+   },
+   "examples": [
+    "26ZXZEiudhA#10",
+    "26ZXZEiudhA#13",
+    "26ZXZEiudhA#2",
+    "26ZXZEiudhA#8",
+    "26ZXZEiudhA#9",
+    "2Mys0GRUgM4#3",
+    "2Mys0GRUgM4#69",
+    "2Mys0GRUgM4#72"
+   ],
+   "fired": 82,
+   "his": 12,
+   "rate": 0.1463
+  },
+  {
+   "id": "moveJob-move-job-rescue-student",
+   "description": "moveJob says \"move-job\" (rescue) about the student's side. E.g. \"You go Bb4+, which gives check and takes your bishop out of reach of their d-pawn.\"",
+   "computers": [
+    "moveJob"
+   ],
+   "match": {
+    "computer": "moveJob",
+    "kind": "move-job",
+    "idea": "rescue",
+    "seat": "student"
+   },
+   "examples": [
+    "1671V8LrEwk#10",
+    "1671V8LrEwk#44",
+    "2Mys0GRUgM4#66",
+    "6si_sctYAS0#16"
+   ],
+   "fired": 56,
+   "his": 8,
+   "rate": 0.1429
+  },
+  {
+   "id": "computeMustDefend-threat-prevent-student",
+   "description": "computeMustDefend says \"threat\" (prevent) about the student's side. E.g. \"Had you passed, their queen would have taken your bishop on c4. Your move answered it.\"",
+   "computers": [
+    "computeMustDefend"
+   ],
+   "match": {
+    "computer": "computeMustDefend",
+    "kind": "threat",
+    "idea": "prevent",
+    "seat": "student"
+   },
+   "examples": [
+    "26ZXZEiudhA#27",
+    "26ZXZEiudhA#72"
+   ],
+   "fired": 28,
+   "his": 4,
+   "rate": 0.1429
+  },
+  {
+   "id": "computeMoveFundamentals-fundamental-space-student",
+   "description": "computeMoveFundamentals says \"fundamental\" (space) about the student's side. E.g. \"You go a4, which grabs space on the queenside, taking b5 away from their pieces.\"",
+   "computers": [
+    "computeMoveFundamentals"
+   ],
+   "match": {
+    "computer": "computeMoveFundamentals",
+    "kind": "fundamental",
+    "idea": "space",
+    "seat": "student"
+   },
+   "examples": [
+    "26ZXZEiudhA#18",
+    "475QvJRimkI#263"
+   ],
+   "fired": 28,
+   "his": 4,
+   "rate": 0.1429
+  },
+  {
+   "id": "pawnBreak-pawn-break-file-student",
+   "description": "pawnBreak says \"pawn-break\" (file) about the student's side. E.g. \"A pawn break: f5 attacks their pawn on g6. If they take, it opens the f-file for your rooks, toward their king.\"",
+   "computers": [
+    "pawnBreak"
+   ],
+   "match": {
+    "computer": "pawnBreak",
+    "kind": "pawn-break",
+    "idea": "file",
+    "seat": "student"
+   },
+   "examples": [
+    "2Mys0GRUgM4#84",
+    "6si_sctYAS0#36",
+    "6si_sctYAS0#37"
+   ],
+   "fired": 28,
+   "his": 4,
+   "rate": 0.1429
+  },
+  {
+   "id": "pawnBreak-pawn-break-file-opponent",
+   "description": "pawnBreak says \"pawn-break\" (file) about the opponent's side. E.g. \"A pawn break: \u2026c5 attacks your pawn on d4 in the centre. If you take, it half-opens the b-file for their rooks.\"",
+   "computers": [
+    "pawnBreak"
+   ],
+   "match": {
+    "computer": "pawnBreak",
+    "kind": "pawn-break",
+    "idea": "file",
+    "seat": "opponent"
+   },
+   "examples": [
+    "26ZXZEiudhA#104",
+    "475QvJRimkI#151"
+   ],
+   "fired": 30,
+   "his": 4,
+   "rate": 0.1333
+  },
+  {
+   "id": "buildReviewMoveTeachingFact-board-teacher-center-student",
+   "description": "buildReviewMoveTeachingFact says \"board-teacher\" (center) about the student's side. E.g. \"You go Nf3, which bears down on e5, holding back their e-pawn.\"",
+   "computers": [
+    "buildReviewMoveTeachingFact"
+   ],
+   "match": {
+    "computer": "buildReviewMoveTeachingFact",
+    "kind": "board-teacher",
+    "idea": "center",
+    "seat": "student"
+   },
+   "examples": [
+    "26ZXZEiudhA#10",
+    "26ZXZEiudhA#145",
+    "26ZXZEiudhA#182",
+    "26ZXZEiudhA#2",
+    "26ZXZEiudhA#42",
+    "26ZXZEiudhA#79",
+    "26ZXZEiudhA#8",
+    "26ZXZEiudhA#84"
+   ],
+   "fired": 154,
+   "his": 20,
+   "rate": 0.1299
+  },
+  {
+   "id": "openingTheoryFacts-book-standing-theory-opponent",
+   "description": "openingTheoryFacts says \"book-standing\" (theory) about the opponent's side. E.g. \"They play Bxb4 \u2014 it is the main move here.\"",
+   "computers": [
+    "openingTheoryFacts"
+   ],
+   "match": {
+    "computer": "openingTheoryFacts",
+    "kind": "book-standing",
+    "idea": "theory",
+    "seat": "opponent"
+   },
+   "examples": [
+    "1671V8LrEwk#7",
+    "1671V8LrEwk#70",
+    "1671V8LrEwk#8",
+    "26ZXZEiudhA#1",
+    "2Mys0GRUgM4#14",
+    "2Mys0GRUgM4#20",
+    "475QvJRimkI#2",
+    "475QvJRimkI#5"
+   ],
+   "fired": 160,
+   "his": 20,
+   "rate": 0.125
+  },
+  {
+   "id": "attackerDefenderCount-count-win-material-student-about1",
+   "description": "attackerDefenderCount says \"count\" (win-material) about the student's side; on the move's own squares. E.g. \"Count the attackers and defenders on their queen on f5: one attacks it and nothing guards it \u2014 more attackers than defenders, so it falls.\"",
+   "computers": [
+    "attackerDefenderCount"
+   ],
+   "match": {
+    "computer": "attackerDefenderCount",
+    "kind": "count",
+    "idea": "win-material",
+    "seat": "student",
+    "about": "1"
+   },
+   "examples": [
+    "1671V8LrEwk#58",
+    "26ZXZEiudhA#60"
+   ],
+   "fired": 32,
+   "his": 4,
+   "rate": 0.125
+  },
+  {
+   "id": "tryLines-refuted-choice-student-clears-castle-aboutplayed",
+   "description": "tryLines says \"refuted\" (choice) about the student's side; sub-kind clears-castle; the try is the move played. E.g. \"Qd2 clears the way, so you can castle next.\"",
+   "computers": [
+    "tryLines"
+   ],
+   "match": {
+    "computer": "tryLines",
+    "kind": "refuted",
+    "idea": "choice",
+    "seat": "student",
+    "variant": "clears-castle",
+    "about": "played"
+   },
+   "examples": [
+    "2Mys0GRUgM4#19",
+    "2Mys0GRUgM4#25"
+   ],
+   "fired": 8,
+   "his": 1,
+   "rate": 0.125
+  },
+  {
+   "id": "evalWords-quality-eval-student-about1",
+   "description": "evalWords says \"quality\" (eval) about the student's side; on the move's own squares. E.g. \"\u2026Nxe4 grabs a pawn, and it holds.\"",
+   "computers": [
+    "evalWords"
+   ],
+   "match": {
+    "computer": "evalWords",
+    "kind": "quality",
+    "idea": "eval",
+    "seat": "student",
+    "about": "1"
+   },
+   "examples": [
+    "1671V8LrEwk#1",
+    "1671V8LrEwk#14",
+    "1671V8LrEwk#15",
+    "1671V8LrEwk#24",
+    "26ZXZEiudhA#13",
+    "26ZXZEiudhA#2",
+    "26ZXZEiudhA#8",
+    "26ZXZEiudhA#86"
+   ],
+   "fired": 242,
+   "his": 30,
+   "rate": 0.124
+  },
+  {
+   "id": "computeMoveFundamentals-fundamental-outpost-student",
+   "description": "computeMoveFundamentals says \"fundamental\" (outpost) about the student's side. E.g. \"You play Na5 \u2014 it eyes their queen on b3 and c4, squares no pawn of theirs can cover.\"",
+   "computers": [
+    "computeMoveFundamentals"
+   ],
+   "match": {
+    "computer": "computeMoveFundamentals",
+    "kind": "fundamental",
+    "idea": "outpost",
+    "seat": "student"
+   },
+   "examples": [
+    "1671V8LrEwk#52",
+    "475QvJRimkI#138"
+   ],
+   "fired": 34,
+   "his": 4,
+   "rate": 0.1176
+  },
+  {
+   "id": "moveJob-move-job-threat-opponent",
+   "description": "moveJob says \"move-job\" (threat) about the opponent's side. E.g. \"They go Rb1, which attacks your pawn on b7.\"",
+   "computers": [
+    "moveJob"
+   ],
+   "match": {
+    "computer": "moveJob",
+    "kind": "move-job",
+    "idea": "threat",
+    "seat": "opponent"
+   },
+   "examples": [
+    "1671V8LrEwk#42",
+    "26ZXZEiudhA#104",
+    "26ZXZEiudhA#112",
+    "26ZXZEiudhA#135",
+    "26ZXZEiudhA#179",
+    "2Mys0GRUgM4#108",
+    "2Mys0GRUgM4#120",
+    "2Mys0GRUgM4#44"
+   ],
+   "fired": 186,
+   "his": 21,
+   "rate": 0.1129
+  },
+  {
+   "id": "tryLines-refuted-choice-student-double-hit-aboutplayed",
+   "description": "tryLines says \"refuted\" (choice) about the student's side; sub-kind double-hit; the try is the move played. E.g. \"If Bg5, \u2026Qb6 hits your units on d4 and b2 at once.\"",
+   "computers": [
+    "tryLines"
+   ],
+   "match": {
+    "computer": "tryLines",
+    "kind": "refuted",
+    "idea": "choice",
+    "seat": "student",
+    "variant": "double-hit",
+    "about": "played"
+   },
+   "examples": [
+    "475QvJRimkI#135",
+    "475QvJRimkI#138",
+    "475QvJRimkI#190",
+    "475QvJRimkI#36",
+    "475QvJRimkI#78",
+    "6si_sctYAS0#56",
+    "6si_sctYAS0#57"
+   ],
+   "fired": 62,
+   "his": 7,
+   "rate": 0.1129
+  },
+  {
+   "id": "openingTheoryFacts-book-standing-theory-student",
+   "description": "openingTheoryFacts says \"book-standing\" (theory) about the student's side. E.g. \"Your \u2026exd4 walks into heavy theory: most of the book's named lines from this position go through it. Masters keep its main line going for 12\"",
+   "computers": [
+    "openingTheoryFacts"
+   ],
+   "match": {
+    "computer": "openingTheoryFacts",
+    "kind": "book-standing",
+    "idea": "theory",
+    "seat": "student"
+   },
+   "examples": [
+    "1671V8LrEwk#70",
+    "1671V8LrEwk#8",
+    "26ZXZEiudhA#1",
+    "26ZXZEiudhA#182",
+    "2Mys0GRUgM4#1",
+    "2Mys0GRUgM4#112",
+    "475QvJRimkI#13",
+    "475QvJRimkI#4"
+   ],
+   "fired": 142,
+   "his": 16,
+   "rate": 0.1127
+  },
+  {
+   "id": "theirMoveCost-their-cost-weakness-opponent",
+   "description": "theirMoveCost says \"their-cost\" (weakness) about the opponent's side. E.g. \"Their \u2026d5 costs them e5: no pawn of theirs can ever guard it again. Your knight on f3 can jump straight in.\"",
+   "computers": [
+    "theirMoveCost"
+   ],
+   "match": {
+    "computer": "theirMoveCost",
+    "kind": "their-cost",
+    "idea": "weakness",
+    "seat": "opponent"
+   },
+   "examples": [
+    "26ZXZEiudhA#113",
+    "6si_sctYAS0#41"
+   ],
+   "fired": 36,
+   "his": 4,
+   "rate": 0.1111
+  },
+  {
+   "id": "tryLines-refuted-choice-student-opening-aboutplayed",
+   "description": "tryLines says \"refuted\" (choice) about the student's side; sub-kind opening; the try is the move played. E.g. \"e4 would be the King's Pawn Game.\"",
+   "computers": [
+    "tryLines"
+   ],
+   "match": {
+    "computer": "tryLines",
+    "kind": "refuted",
+    "idea": "choice",
+    "seat": "student",
+    "variant": "opening",
+    "about": "played"
+   },
+   "examples": [
+    "26ZXZEiudhA#182",
+    "6si_sctYAS0#4"
+   ],
+   "fired": 18,
+   "his": 2,
+   "rate": 0.1111
+  },
+  {
+   "id": "lineTactics-tactic-tactic-student-line",
+   "description": "lineTactics says \"tactic\" (tactic) about the student's side; sub-kind line. E.g. \"After \u2026Nd5, Bc4 pins their knight on d5 to their king on g8.\"",
+   "computers": [
+    "lineTactics"
+   ],
+   "match": {
+    "computer": "lineTactics",
+    "kind": "tactic",
+    "idea": "tactic",
+    "seat": "student",
+    "variant": "line"
+   },
+   "examples": [
+    "26ZXZEiudhA#134",
+    "26ZXZEiudhA#65",
+    "2Mys0GRUgM4#94",
+    "475QvJRimkI#127",
+    "475QvJRimkI#135",
+    "475QvJRimkI#138",
+    "475QvJRimkI#209",
+    "475QvJRimkI#260"
+   ],
+   "fired": 184,
+   "his": 20,
+   "rate": 0.1087
+  },
+  {
+   "id": "buildReviewMoveTeachingFact-board-teacher-pressure-opponent",
+   "description": "buildReviewMoveTeachingFact says \"board-teacher\" (pressure) about the opponent's side. E.g. \"They go Rb1, which hits your pawn on b7, and nothing guards it.\"",
+   "computers": [
+    "buildReviewMoveTeachingFact"
+   ],
+   "match": {
+    "computer": "buildReviewMoveTeachingFact",
+    "kind": "board-teacher",
+    "idea": "pressure",
+    "seat": "opponent"
+   },
+   "examples": [
+    "1671V8LrEwk#42",
+    "26ZXZEiudhA#104",
+    "2Mys0GRUgM4#44",
+    "475QvJRimkI#182",
+    "475QvJRimkI#219",
+    "6si_sctYAS0#5"
+   ],
+   "fired": 112,
+   "his": 12,
+   "rate": 0.1071
+  },
+  {
+   "id": "tryLines-refuted-choice-student-break-reply-about1",
+   "description": "tryLines says \"refuted\" (choice) about the student's side; sub-kind break-reply; on the move's own squares. E.g. \"If Raf1, \u2026f6 strikes in the centre and hits your bishop on g5.\"",
+   "computers": [
+    "tryLines"
+   ],
+   "match": {
+    "computer": "tryLines",
+    "kind": "refuted",
+    "idea": "choice",
+    "seat": "student",
+    "variant": "break-reply",
+    "about": "1"
+   },
+   "examples": [
+    "26ZXZEiudhA#107",
+    "475QvJRimkI#68"
+   ],
+   "fired": 28,
+   "his": 3,
+   "rate": 0.1071
+  },
+  {
+   "id": "buildReviewMoveTeachingFact-board-teacher-file-student",
+   "description": "buildReviewMoveTeachingFact says \"board-teacher\" (file) about the student's side. E.g. \"You go Rfe8, which takes the open e-file \u2014 a highway straight into their position.\"",
+   "computers": [
+    "buildReviewMoveTeachingFact"
+   ],
+   "match": {
+    "computer": "buildReviewMoveTeachingFact",
+    "kind": "board-teacher",
+    "idea": "file",
+    "seat": "student"
+   },
+   "examples": [
+    "1671V8LrEwk#61",
+    "1671V8LrEwk#62",
+    "475QvJRimkI#30"
+   ],
+   "fired": 80,
+   "his": 8,
+   "rate": 0.1
+  },
+  {
+   "id": "computeMoveFundamentals-fundamental-tempo-opponent",
+   "description": "computeMoveFundamentals says \"fundamental\" (tempo) about the opponent's side. E.g. \"They play d5 \u2014 it kicks your knight off e4, gaining time.\"",
+   "computers": [
+    "computeMoveFundamentals"
+   ],
+   "match": {
+    "computer": "computeMoveFundamentals",
+    "kind": "fundamental",
+    "idea": "tempo",
+    "seat": "opponent"
+   },
+   "examples": [
+    "26ZXZEiudhA#112",
+    "6si_sctYAS0#15"
+   ],
+   "fired": 40,
+   "his": 4,
+   "rate": 0.1
+  },
+  {
+   "id": "squareReads-king-king-safety-student-about0",
+   "description": "squareReads says \"king\" (king-safety) about the student's side; away from the move's squares. E.g. \"Your king has no flight square off the back rank, so the last safety step is luft. Make it with g6, not h6: h6 would leave your king h7, a s\"",
+   "computers": [
+    "squareReads"
+   ],
+   "match": {
+    "computer": "squareReads",
+    "kind": "king",
+    "idea": "king-safety",
+    "seat": "student",
+    "about": "0"
+   },
+   "examples": [
+    "1671V8LrEwk#65",
+    "1671V8LrEwk#66",
+    "1671V8LrEwk#84"
+   ],
+   "fired": 40,
+   "his": 4,
+   "rate": 0.1
+  },
+  {
+   "id": "allowedClause-consequence-win-material-opponent-about1",
+   "description": "allowedClause says \"consequence\" (win-material) about the opponent's side; on the move's own squares. E.g. \"They play Nf8 \u2014 it lets you play Nd6+.\"",
+   "computers": [
+    "allowedClause"
+   ],
+   "match": {
+    "computer": "allowedClause",
+    "kind": "consequence",
+    "idea": "win-material",
+    "seat": "opponent",
+    "about": "1"
+   },
+   "examples": [
+    "26ZXZEiudhA#103",
+    "475QvJRimkI#148"
+   ],
+   "fired": 40,
+   "his": 4,
+   "rate": 0.1
+  },
+  {
+   "id": "openingTheoryFacts-book-alternatives-theory-opponent",
+   "description": "openingTheoryFacts says \"book-alternatives\" (theory) about the opponent's side. E.g. \"The key decision: d4. d3 is the other road. It adds one guard to their pawn on e4, which your knight on f6 attacks.\"",
+   "computers": [
+    "openingTheoryFacts"
+   ],
+   "match": {
+    "computer": "openingTheoryFacts",
+    "kind": "book-alternatives",
+    "idea": "theory",
+    "seat": "opponent"
+   },
+   "examples": [
+    "1671V8LrEwk#5",
+    "2Mys0GRUgM4#109",
+    "475QvJRimkI#158",
+    "475QvJRimkI#266"
+   ],
+   "fired": 82,
+   "his": 8,
+   "rate": 0.0976
+  },
+  {
+   "id": "theirTarget-opp-target-threat-opponent",
+   "description": "theirTarget says \"opp-target\" (threat) about the opponent's side. E.g. \"Their Rb1 is aimed at your pawn on b7.\"",
+   "computers": [
+    "theirTarget"
+   ],
+   "match": {
+    "computer": "theirTarget",
+    "kind": "opp-target",
+    "idea": "threat",
+    "seat": "opponent"
+   },
+   "examples": [
+    "1671V8LrEwk#42",
+    "26ZXZEiudhA#104",
+    "26ZXZEiudhA#112",
+    "26ZXZEiudhA#179",
+    "2Mys0GRUgM4#44",
+    "475QvJRimkI#151",
+    "475QvJRimkI#182",
+    "475QvJRimkI#219"
+   ],
+   "fired": 166,
+   "his": 16,
+   "rate": 0.0964
+  },
+  {
+   "id": "habitMoments-method-plan-student-about1",
+   "description": "habitMoments says \"method\" (plan) about the student's side; on the move's own squares. E.g. \"Before grabbing with Nxe4, scan for forks: after it, no knight of theirs can land on a square that hits two of your pieces, so the grab is s\"",
+   "computers": [
+    "habitMoments"
+   ],
+   "match": {
+    "computer": "habitMoments",
+    "kind": "method",
+    "idea": "plan",
+    "seat": "student",
+    "about": "1"
+   },
+   "examples": [
+    "1671V8LrEwk#15",
+    "1671V8LrEwk#19",
+    "1671V8LrEwk#20",
+    "1671V8LrEwk#29",
+    "1671V8LrEwk#3",
+    "1671V8LrEwk#30",
+    "1671V8LrEwk#55",
+    "1671V8LrEwk#80"
+   ],
+   "fired": 610,
+   "his": 58,
+   "rate": 0.0951
+  },
+  {
+   "id": "moveJob-move-job-guard-opponent",
+   "description": "moveJob says \"move-job\" (guard) about the opponent's side. E.g. \"They play Bh5 \u2014 it adds a second guard to their pawn on f7, which your light-squared bishop attacks.\"",
+   "computers": [
+    "moveJob"
+   ],
+   "match": {
+    "computer": "moveJob",
+    "kind": "move-job",
+    "idea": "guard",
+    "seat": "opponent"
+   },
+   "examples": [
+    "475QvJRimkI#239",
+    "475QvJRimkI#50",
+    "475QvJRimkI#88",
+    "6si_sctYAS0#66"
+   ],
+   "fired": 88,
+   "his": 8,
+   "rate": 0.0909
+  },
+  {
+   "id": "planIdeas-structure-plan-choice-opponent-about1",
+   "description": "planIdeas says \"structure-plan\" (choice) about the opponent's side; on the move's own squares. E.g. \"\u2026h6 takes g5 from your knight: a fair plan. The engine prefers \u2026d5, a little better.\"",
+   "computers": [
+    "planIdeas"
+   ],
+   "match": {
+    "computer": "planIdeas",
+    "kind": "structure-plan",
+    "idea": "choice",
+    "seat": "opponent",
+    "about": "1"
+   },
+   "examples": [
+    "26ZXZEiudhA#120",
+    "26ZXZEiudhA#122",
+    "26ZXZEiudhA#147",
+    "26ZXZEiudhA#170",
+    "2Mys0GRUgM4#65",
+    "475QvJRimkI#88"
+   ],
+   "fired": 90,
+   "his": 8,
+   "rate": 0.0889
+  },
+  {
+   "id": "whyNotMove-refuted-choice-opponent-aboutplayed",
+   "description": "whyNotMove says \"refuted\" (choice) about the opponent's side; the try is the move played. E.g. \"\u2026Rb8 hits your pawn on b2, but it is guarded: the queen on c2 covers it.\"",
+   "computers": [
+    "whyNotMove"
+   ],
+   "match": {
+    "computer": "whyNotMove",
+    "kind": "refuted",
+    "idea": "choice",
+    "seat": "opponent",
+    "about": "played"
+   },
+   "examples": [
+    "2Mys0GRUgM4#108",
+    "2Mys0GRUgM4#71"
+   ],
+   "fired": 23,
+   "his": 2,
+   "rate": 0.087
+  },
+  {
+   "id": "readTheirMove-their-read-threat-opponent",
+   "description": "readTheirMove says \"their-read\" (threat) about the opponent's side. E.g. \"Their queen on b5 helps you: the pawn to c6 now comes with gain of time, hitting the queen they just moved.\"",
+   "computers": [
+    "readTheirMove"
+   ],
+   "match": {
+    "computer": "readTheirMove",
+    "kind": "their-read",
+    "idea": "threat",
+    "seat": "opponent"
+   },
+   "examples": [
+    "1671V8LrEwk#54",
+    "26ZXZEiudhA#36",
+    "2Mys0GRUgM4#46"
+   ],
+   "fired": 70,
+   "his": 6,
+   "rate": 0.0857
+  },
+  {
+   "id": "openingTheoryFacts-book-reply-theory-opponent",
+   "description": "openingTheoryFacts says \"book-reply\" (theory) about the opponent's side. E.g. \"Theory continues \u2026Bxd2, Nbxd2, \u2026d5.\"",
+   "computers": [
+    "openingTheoryFacts"
+   ],
+   "match": {
+    "computer": "openingTheoryFacts",
+    "kind": "book-reply",
+    "idea": "theory",
+    "seat": "opponent"
+   },
+   "examples": [
+    "1671V8LrEwk#1",
+    "1671V8LrEwk#13",
+    "475QvJRimkI#10",
+    "475QvJRimkI#288",
+    "475QvJRimkI#6",
+    "475QvJRimkI#82"
+   ],
+   "fired": 142,
+   "his": 12,
+   "rate": 0.0845
+  },
+  {
+   "id": "planIdeas-structure-plan-prepare-opponent",
+   "description": "planIdeas says \"structure-plan\" (prepare) about the opponent's side. E.g. \"\u2026O-O-O comes in every good line for them: you cannot stop it, only get ready for it.\"",
+   "computers": [
+    "planIdeas"
+   ],
+   "match": {
+    "computer": "planIdeas",
+    "kind": "structure-plan",
+    "idea": "prepare",
+    "seat": "opponent"
+   },
+   "examples": [
+    "475QvJRimkI#52",
+    "475QvJRimkI#67"
+   ],
+   "fired": 48,
+   "his": 4,
+   "rate": 0.0833
+  },
+  {
+   "id": "computeMoveFundamentals-fundamental-center-opponent",
+   "description": "computeMoveFundamentals says \"fundamental\" (center) about the opponent's side. E.g. \"They play c5 \u2014 it opens up the center, challenging your pawn on d4.\"",
+   "computers": [
+    "computeMoveFundamentals"
+   ],
+   "match": {
+    "computer": "computeMoveFundamentals",
+    "kind": "fundamental",
+    "idea": "center",
+    "seat": "opponent"
+   },
+   "examples": [
+    "26ZXZEiudhA#104",
+    "26ZXZEiudhA#112",
+    "26ZXZEiudhA#127",
+    "26ZXZEiudhA#129"
+   ],
+   "fired": 98,
+   "his": 8,
+   "rate": 0.0816
+  },
+  {
+   "id": "picturePlan-plan-now-plan-student-about1",
+   "description": "picturePlan says \"plan-now\" (plan) about the student's side; on the move's own squares. E.g. \"So the quiet \u2026Nxd2 instead. On d2 the knight hits their bishop, which answers \u2026d5 with Bxd5.\"",
+   "computers": [
+    "picturePlan"
+   ],
+   "match": {
+    "computer": "picturePlan",
+    "kind": "plan-now",
+    "idea": "plan",
+    "seat": "student",
+    "about": "1"
+   },
+   "examples": [
+    "1671V8LrEwk#18",
+    "2Mys0GRUgM4#69",
+    "475QvJRimkI#49"
+   ],
+   "fired": 100,
+   "his": 8,
+   "rate": 0.08
+  }
+ ]
+}

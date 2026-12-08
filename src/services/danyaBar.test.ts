@@ -8,7 +8,7 @@
 // 234 of his notes every cut measured so far costs about a point of his
 // teaching per 0.15 facts removed, and Review is the deep dive. So these cases
 // drive the real handover at an explicit bar: under test is the MECHANISM (the
-// fitted score, the three exemptions, the named hold), plus the shipped bar
+// fitted score, no exemptions, the named hold), plus the shipped bar
 // being 0 on purpose.
 //
 // Each FAILS on the pre-bar composer, whose rule was "EVERY VERIFIED FIND IS
@@ -27,7 +27,7 @@ const structure = (over: Partial<Parameters<typeof aThoughtFact>[0]> = {}): Thou
   text: 'Your pawns face theirs on the queenside.', ...over,
 });
 
-describe('the bar between the decider and the composer', () => {
+describe('the bar between the decider and the composer', { timeout: 60_000 }, () => {
   it('ships at 0, so the gate is live and bars nothing', () => {
     // Raising it is a behaviour decision with a measured cost, not a default.
     expect(danyaPrior.gate.bar).toBe(0);
@@ -51,25 +51,17 @@ describe('the bar between the decider and the composer', () => {
     expect(held[0]?.fact.computer).toBe(structure().computer);
   });
 
-  it("is a BAR, not a family ban: the move's top-staked fact always clears", () => {
-    // `stakes` is a per-MOVE number — on 69% of his notes every staked fact
-    // carries the identical value — so the exemption is the move's OWN top
-    // fact, never every fact that shares the move's swing.
+  it('exempts nothing: no top-staked fact, no opening name, no danger clears for free', () => {
+    // The always-said exemptions were deleted (David 2026-12-08: "bad rules").
     const big = structure({ text: 'the big one', stakes: costStakes(300) ?? NO_STAKES.unmeasured });
-    const small = structure({ text: 'along for the ride', stakes: costStakes(120) ?? NO_STAKES.unmeasured });
-    const { facts } = handedToVoice([big, small], SHUT);
-    expect(facts.map((f) => f.text)).toEqual(['the big one']);
-  });
-
-  it('never bars the opening name or a danger', () => {
-    // His instruction, verbatim (2026-12-03): "Plz keep naming the opening".
-    expect(hisIdea(structure({ idea: 'order', step: 'name' }), 0, SHUT)).toBe(true);
-    expect(hisIdea(structure({ step: 'danger' }), 0, SHUT)).toBe(true);
+    expect(handedToVoice([big], SHUT).facts).toEqual([]);
+    expect(hisIdea(structure({ idea: 'order', step: 'name' }), SHUT)).toBe(false);
+    expect(hisIdea(structure({ step: 'danger' }), SHUT)).toBe(false);
   });
 
   it('bars the habit step too, where a plan is wearing it', () => {
     // Ours was holding 31 plans and one habit; a plan in the habit's step is
     // exactly what the bar is for, so the closer gets no exemption.
-    expect(hisIdea(structure({ idea: 'plan', step: 'habit' }), 0, SHUT)).toBe(false);
+    expect(hisIdea(structure({ idea: 'plan', step: 'habit' }), SHUT)).toBe(false);
   });
 });

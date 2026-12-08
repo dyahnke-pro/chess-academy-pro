@@ -1,6 +1,13 @@
 import { readFileSync } from 'node:fs';
 import { NO_STAKES } from './factStakes';
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, beforeAll, afterAll } from 'vitest';
+import { setTypeSelectForTests } from './danyaTypes';
+
+// These cases test the composer's own mechanics (order, holds, say-once) on
+// hand-built facts, not the decider: they run behind the old door. The type
+// decider has its own gate (`danyaTypes.gate.test.ts`).
+beforeAll(() => setTypeSelectForTests('old'));
+afterAll(() => setTypeSelectForTests(null));
 import { composeThought, type ThoughtFact, type ThoughtRecord, NOT_LED, SOURCE_DEPTH, IDEA_DEPTH, factDepth, IDEA_TIER, fundamentalsHeld, IDEA_SKILL } from './thoughtComposer';
 import { IDEA_FAMILY } from './ideaKind';
 import { NO_PROOF } from './proof';

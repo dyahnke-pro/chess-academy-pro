@@ -27,6 +27,7 @@
 // Surfaces differ only in which steps they ask for and whose record they
 // read; the order and the choice are this file's.
 import { composerSelect, reviewSelect, danyaPick, lastMoveOf, rememberMove, type SelectSurface } from './danyaSelect';
+import { typeSelect, pickByType, type TypeSurface } from './danyaTypes';
 import { shortenLevel } from './recordShortening';
 import { fadeText, type FadeLevels } from './fadeText';
 import { stripThink } from '../utils/thinkPause';
@@ -463,19 +464,9 @@ const TRY_SOURCES: ReadonlySet<ThoughtSource> = new Set<ThoughtSource>(['refuted
  *  `choice` scores +0.92 and lands 7.0%.
  *
  *  A BAR, NEVER A CAP (G4.5): it admits everything worth the bar however many
- *  clear it, and three things clear it whatever they score —
- *    - the move's own TOP-STAKED fact, because the biggest thing on the board
- *      is always said (his lead idea is the highest-stakes idea of his note
- *      81% of the time). The move's TOP fact, not every staked one: `stakes`
- *      is a per-MOVE number — on 69% of his notes every staked fact carries
- *      the identical value, so `sv >= 100` alone waved through 44.2% of all
- *      facts, which cover his ideas 20.6% of the time against the corpus's
- *      22.0%, i.e. LESS often than average;
- *    - the opening's NAME, his instruction (2026-12-03: "Plz keep naming the
- *      opening");
- *    - the DANGER step, what is attacked on the board right now.
- *  The habit step is NOT exempt: ours was holding 31 plans and one habit, and
- *  a plan wearing a habit's step is exactly what the bar is for.
+ *  clear it. NOTHING clears it for free (David 2026-12-08: the always-said
+ *  exemptions — the move's top-staked fact, the opening's name, the danger
+ *  step — were "bad rules", deleted): a fact speaks because it is his idea.
  *
  *  🔒 IT SHIPS AT 0 — the gate is live and bars nothing (David's rule: Review
  *  is the deep dive). Held out, every cut measured so far costs about a point
@@ -486,7 +477,6 @@ const TRY_SOURCES: ReadonlySet<ThoughtSource> = new Set<ThoughtSource>(['refuted
 const GATE = (danyaPrior as unknown as {
   gate: { bar: number; stakeClearsCp: number; model: { base: number; rates: Record<string, number> } };
 }).gate;
-const BAR_EXEMPT_STEPS: ReadonlySet<ThoughtStep> = new Set<ThoughtStep>(['name', 'danger']);
 
 /** How often he says a fact of this one's cell — its fitted cover rate. */
 export function hisValue(f: ThoughtFact): number {
@@ -495,13 +485,10 @@ export function hisValue(f: ThoughtFact): number {
   return cells.reduce((sum, k) => sum + (rates[k] ?? base), 0) / cells.length;
 }
 
-/** Does this fact reach the voice at all? `topStake` is the biggest stake on
- *  this move (its own fact is always said); `bar` overrides the fitted bar —
- *  for the sweep that fits it, never for a surface. */
-export function hisIdea(f: ThoughtFact, topStake = 0, bar: number = GATE.bar): boolean {
-  if (BAR_EXEMPT_STEPS.has(f.step)) return true;
-  const sv = stakeValue(f.stakes) ?? 0;
-  if (sv >= GATE.stakeClearsCp && sv >= topStake) return true;
+/** Does this fact reach the voice at all? `bar` overrides the fitted bar —
+ *  for the sweep that fits it, never for a surface. No step and no stake is
+ *  exempt (the exemptions were deleted, David 2026-12-08). */
+export function hisIdea(f: ThoughtFact, bar: number = GATE.bar): boolean {
   return hisValue(f) >= bar;
 }
 
@@ -516,10 +503,9 @@ export function handedToVoice(
   bar: number = GATE.bar,
   voice: boolean = false,
 ): { facts: ThoughtFact[]; held: ComposedThought['held'] } {
-  const topStake = facts.reduce((m, f) => Math.max(m, stakeValue(f.stakes) ?? 0), 0);
   const held: ComposedThought['held'] = [];
   const kept = facts.filter((f) => {
-    if (!f.text.trim() || (hisIdea(f, topStake, bar) && (!voice || hisVoiceOf(f)))) return true;
+    if (!f.text.trim() || (hisIdea(f, bar) && (!voice || hisVoiceOf(f)))) return true;
     held.push({ fact: f, why: 'not-his-idea' });
     return false;
   });
@@ -537,16 +523,24 @@ export function selectedByDanya(
   surface: SelectSurface = 'lesson',
 ): { facts: ThoughtFact[]; held: ComposedThought['held'] } {
   const live = facts.filter((f) => f.text.trim().length > 0);
-  // THE LOCKED EXEMPTIONS hold here as they hold at the kind bar (CLAUDE.md
-  // "AND ONLY THE IDEAS HE WOULD SAY ARE HANDED OVER"): the move's top-staked
-  // fact, the opening's name and the danger step are said whatever they score.
-  // The selector chooses among the rest.
-  const topStake = live.reduce((m, f) => Math.max(m, stakeValue(f.stakes) ?? 0), 0);
-  const exempt = new Set(live.filter((f) => BAR_EXEMPT_STEPS.has(f.step) || ((stakeValue(f.stakes) ?? 0) >= GATE.stakeClearsCp && (stakeValue(f.stakes) ?? 0) >= topStake)));
-  const { kept } = danyaPick(live.filter((f) => !exempt.has(f)), moveSquares, lastMoveOf(memory), surface);
-  const chosen = new Set<ThoughtFact>([...exempt, ...kept]);
+  // No exemptions (deleted, David 2026-12-08): the selector chooses among all.
+  const { kept } = danyaPick(live, moveSquares, lastMoveOf(memory), surface);
+  const chosen = new Set<ThoughtFact>(kept);
   rememberMove(memory, live);
   return { facts: live.filter((f) => chosen.has(f)), held: live.filter((f) => !chosen.has(f)).map((fact) => ({ fact, why: 'not-his-idea' as const })) };
+}
+
+/** HIS TYPES' handover (`danyaTypes`): only facts of one of his idea types
+ *  speak — Review all of them, a lesson the top two by the type's rate. The
+ *  rest held as `not-his-idea`, never deleted. */
+export function selectedByType(
+  facts: readonly ThoughtFact[],
+  moveSquares: ReadonlySet<string> | null,
+  surface: TypeSurface,
+): { facts: ThoughtFact[]; held: ComposedThought['held'] } {
+  const live = facts.filter((f) => f.text.trim().length > 0);
+  const { kept, held } = pickByType(live, moveSquares, surface);
+  return { facts: kept, held: held.map((fact) => ({ fact, why: 'not-his-idea' as const })) };
 }
 
 /** HIS VOICE (`hisVoice.ts`, one table for every door): a fact a computer of
@@ -676,7 +670,9 @@ export function composeThought(
   // stays one flag away (`COMPOSER_SELECT`).
   // Review has its own table and its own flag (`REVIEW_SELECT`), fitted on his
   // review talk only.
-  const handed = surface === 'lesson' && composerSelect() === 'danya'
+  const handed = surface !== 'chat' && typeSelect() === 'types'
+    ? selectedByType(given2, moveSquares, surface === 'lesson' ? 'lesson' : 'review')
+    : surface === 'lesson' && composerSelect() === 'danya'
     ? selectedByDanya(given2, memory, moveSquares, 'lesson')
     : surface === 'review' && reviewSelect() === 'danya'
     ? selectedByDanya(given2, memory, moveSquares, 'review')
@@ -684,7 +680,7 @@ export function composeThought(
   // ONE REASON A MOVE was the old door's proxy for "what he would say": with
   // the selector picking, the move's facts it kept are his, and only the
   // same-claim, already-said and refused holds still apply.
-  const voiceOnly = surface === 'lesson' && composerSelect() !== 'danya';
+  const voiceOnly = surface === 'lesson' && composerSelect() !== 'danya' && typeSelect() !== 'types';
   const facts = handed.facts;
   const held: ComposedThought['held'] = [...handed.held];
   // ONE CLAIM, THE WORDS THAT SAY MORE: a fact whose idea another fact on the

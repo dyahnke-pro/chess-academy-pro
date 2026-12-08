@@ -226,6 +226,25 @@ of 30 matches: ~25 right, so "computed" is inflated by ~15%), `fit-composer.py`.
   move-job family (moveJob / boardTeacher / fundamentals / moveAspects) saying one
   claim several ways. Review has too few labels (84) to fit.
 
+## The decider speaks only his idea types (danya-build-comp1, 2026-12-08)
+David: the decider speaks ONLY his idea types; the always-said exemptions (move's top
+fact, opening name, danger step) are deleted as bad rules.
+- `scripts/danya-gold/fit-types.py` fits `src/data/danya-types.json`: 77 types, each a
+  cell of (computer, kind, idea, seat) split by the computer's sub-kind (`variant`, off
+  its id) and by whether it is about the move played (`about`), kept at rate >= 0.08 with
+  >= 2 of his ideas. Labels: the benchmark's `same` judgements on the Dec-7 facts of the 5
+  games. Cover 227 of 454 of his computed ideas.
+- `danyaTypes.ts` matches in pure code; `thoughtComposer.selectedByType`: Review says
+  every matched fact, a lesson the top 2 by type rate. Flag `TYPE_SELECT` ('old').
+- Measured (`fit-types.py --loo` held out by video / in-sample):
+  BEFORE (old door's kept): Learn P .06 R .30; Review P .04 R .81.
+  AFTER in-sample: Learn P .16 R .35; Review P .14 R .58.
+  AFTER held out: Learn P .09 R .20; Review P .09 R .40.
+- Open: rates per cell top out near 0.2-0.5, so precision cannot reach 95% by cells
+  alone (most of his ideas live in families like tryLines at ~1.4%); today's new
+  computers (rerun2 facts) have no same-claim judgement yet, so their types are unfitted;
+  `--per-type` prints each type's precision/recall.
+
 ## Known open issues
 - `oneRenderer` gate counts templates in statusBand / wrongTryRefutation /
   CoachGameReview (pre-existing). Pre-existing failing tests: moveThoughtFacts ×2,
