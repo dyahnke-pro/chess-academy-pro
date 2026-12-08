@@ -25,6 +25,10 @@ All steps run at the same time; a worker runs only when its next job is in the q
 - **Checker (1, never builds):** reruns the games: his ideas computed AND spoken (recall),
   and what we say that he did not (precision). Reruns every earlier game each round.
 - **Held-out:** a few videos never used to build, checked now and then.
+Always one step ahead (David 2026-12-08): games 6-10 = the next 5 videos the board session
+turns gold. As each turns gold the lead preps its benchmark (items + engine reads, machine
+time only). Gap reading for the next 5 waits until this round's computers land and the
+rerun is done, so the builders get a fresh list; the judge then reads and turns off.
 Loop: 5 games → build every missing computer → rerun → repeat until a rerun shows 100%
 → next 5. Success for the loop: one replay at 100% after the first build. "Done building"
 is said only after the rerun confirms it.
