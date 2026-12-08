@@ -3146,8 +3146,12 @@ export function renderPlanIdea(raw: PlanIdea, student: 'w' | 'b', key: string): 
       return `If ${mine ? 'they' : 'you'} castle short, ${your} bishop on ${p.bishop} is already aimed at h${p.king[1] === '8' ? '7' : '2'}. With ${your} knight on ${p.knight} one jump from g${p.king[1] === '8' ? '5' : '4'} and the queen behind it, that is the Greek gift setup.`;
     case 'outpost-trade':
       return `${p.move} offers to trade ${their} bishop on ${p.bishop}, the only piece guarding ${p.hole}. With that bishop gone, ${your} knight on ${p.knight} has a square on ${p.hole} no pawn can ever chase it from.`;
-    case 'if-kicked':
-      return `If ${mine ? 'they play' : 'you play'} ${p.their} to hit ${your} bishop, it drops back to ${p.to}, aimed at ${their} king on ${p.king}.`;
+    case 'if-kicked': {
+      const where = orList([p.to, ...p.also]);
+      const piece = p.piece === 'n' ? 'knight' : 'bishop';
+      if (p.played) return `${openSentence(mine ? 'their' : 'your')} ${p.their} hits ${your} ${piece} on ${p.from}, but it can drop back to ${where}, aimed at ${their} king on ${p.king}.`;
+      return `If ${mine ? 'they play' : 'you play'} ${p.their} to hit ${your} ${piece}, it drops back to ${where}, aimed at ${their} king on ${p.king}.`;
+    }
     case 'line-plan': {
       const doesWords = (d: StepDoes): string | null => stepDoesWords(d, your, their);
       const parts = p.steps.map((st, i) => {
@@ -3689,13 +3693,6 @@ export function renderPurposeIdea(x: PurposeIdea, subject: string, mine: boolean
     }
     case 'releasesTension':
       return `${Sub} hits ${other} ${P(x.kicked.piece)} on ${x.kicked.square}, but it lets go of ${other} pawn on ${x.released}: the tension in the centre is gone.`;
-    case 'kickRetreat': {
-      const v = P(x.victim.piece);
-      return rotateStem([
-        `${Sub} hits ${other} ${v} on ${x.victim.square}, but it can drop back to ${orList(x.to)}, aimed at ${own} king on ${x.king}.`,
-        `${Sub} chases ${other} ${v} from ${x.victim.square}, and it has ${orList(x.to)} to go to, aimed at ${own} king on ${x.king}.`,
-      ], stemKeyOf(key));
-    }
     case 'kingOffLine':
       return `After ${x.reply}, ${own} ${P(x.pinned.piece)} on ${x.pinned.square} is pinned to ${own} king on ${x.king}. ${x.kingMove} first takes the king off that ${x.line}.`;
   }

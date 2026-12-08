@@ -75,7 +75,7 @@ export type PlanIdea =
   | { kind: 'pawn-offer'; side: Color; offer: string; take: string; takeCost: number; push: string | null; pushCost: number | null; best: string }
   | { kind: 'greek-gift-setup'; side: Color; bishop: string; knight: string; king: string }
   | { kind: 'outpost-trade'; side: Color; move: string; bishop: string; hole: string; knight: string }
-  | { kind: 'if-kicked'; side: Color; their: string; piece: string; from: string; to: string; king: string }
+  | { kind: 'if-kicked'; side: Color; their: string; piece: string; from: string; to: string; king: string; also: readonly string[]; played: boolean }
   | { kind: 'target-shift'; side: Color; move: string; pawn: string; was: string[]; shieldsKing: string | null }
   | { kind: 'line-plan'; side: Color; steps: PlanStep[]; best: boolean; improve: boolean }
   | { kind: 'cannot-stop'; side: Color; move: string; lines: number }
@@ -905,8 +905,43 @@ function ifKicked(fen: string, lines: readonly EngineLine[]): PlanIdea | null {
         return true;
       });
       if (!aims) continue;
-      return { kind: 'if-kicked', side, their: m.san, piece: 'b', from: reply.from, to: reply.to, king: k };
+      return { kind: 'if-kicked', side, their: m.san, piece: 'b', from: reply.from, to: reply.to, king: k, also: [], played: false };
     }
+  }
+  return null;
+}
+
+
+/** THE KICK JUST PLAYED (his "if …Na5, the bishop drops to d3 aiming at the
+ *  king"): the move that reached the board newly attacks a bishop or knight
+ *  of the side to move with a cheaper unit (or a knight on a bishop), and
+ *  that piece has quiet retreats toward its own side, safe there, that bear
+ *  on a square beside the kicker's king. */
+function kickedJustNow(prior: { fenBefore: string; san: string }, fen: string): PlanIdea | null {
+  const c = load(fen); const before = load(prior.fenBefore);
+  if (!c || !before || c.inCheck()) return null;
+  let m: Move;
+  try { m = new Chess(prior.fenBefore).move(prior.san); } catch { return null; }
+  const side = c.turn(); const kicker = other(side);
+  const king = kingOf(c, kicker);
+  if (!king) return null;
+  const V: Record<string, number> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 99 };
+  const zone = [-1, 0, 1].flatMap((df) => [-1, 0, 1].map((dr) => sq(fileOf(king) + df, rankOf(king) + dr))).filter((y): y is Square => !!y && y !== king);
+  const back = side === 'w' ? -1 : 1;
+  for (const v of c.board().flat()) {
+    if (!v || v.color !== side || (v.type !== 'b' && v.type !== 'n')) continue;
+    if (!c.attackers(v.square, kicker).includes(m.to) || before.attackers(v.square, kicker).includes(m.from)) continue;
+    if (V[m.piece] > V[v.type] || m.piece === v.type) continue;
+    const to: string[] = [];
+    for (const x of c.moves({ verbose: true })) {
+      if (x.from !== v.square || x.captured || Math.sign(rankOf(x.to) - rankOf(x.from)) !== back) continue;
+      const t = load(c.fen()); if (!t) continue;
+      t.move({ from: x.from, to: x.to });
+      if (t.attackers(x.to, kicker).length) continue;
+      if (!zone.some((z) => { const o = t.get(z); return !(o && o.color === side) && t.attackers(z, side).includes(x.to); })) continue;
+      to.push(x.to);
+    }
+    if (to.length) return { kind: 'if-kicked', side, their: m.san, piece: v.type, from: v.square, to: to[0], king, also: to.slice(1), played: true };
   }
   return null;
 }
@@ -1790,6 +1825,7 @@ export function planIdeas(input: PlanIdeasInput): PlanIdea[] {
   if (input.lines.length) {
     for (const p of [ifKicked(input.fen, input.lines), baseChoice(c, input.fen, input.lines, input.prior), lineRegain(input.fen, input.lines), pawnOffer(input.fen, input.lines), guard(() => cannotStop(input.fen, input.lines), null), guard(() => regainLater(c, input.fen, input.lines), null), guard(() => bestRetreat(input.fen, input.lines), null), guard(() => recaptureChoice(input.fen, input.lines), null), guard(() => keepPressure(input.fen, input.lines), null), guard(() => developRace(c, input.fen, input.lines), null)]) if (p) out.push(p);
   }
+  if (input.prior) { const k = guard(() => kickedJustNow(input.prior!, input.fen), null); if (k) out.push(k); }
   if (input.prior) { const mo = materialOpen(input.fen, input.lines, input.prior); if (mo) out.push(mo); }
   if (input.prior && input.priorLines?.length) { const g = grabOrDevelop(input.prior, input.priorLines); if (g) out.push(g); }
   if (input.prior && input.priorLines?.length && input.lines.length) { const pm = practicalMove(input.prior, input.fen, input.lines, input.priorLines); if (pm) out.push(pm); }
@@ -1833,7 +1869,7 @@ export function planIdeaSquares(p: PlanIdea): string[] {
     case 'material-open': return [...sqOf(p.move)];
     case 'line-regain': return [...sqOf(p.regain)];
     case 'outpost-trade': return [...sqOf(p.move), p.bishop, p.hole];
-    case 'if-kicked': return [p.from, p.to, p.king];
+    case 'if-kicked': return [p.from, p.to, ...p.also, p.king];
     case 'line-plan': return p.steps.flatMap((st) => sqOf(st.move));
     case 'cannot-stop': return sqOf(p.move);
     case 'target-gone': return [p.pawn, p.king];

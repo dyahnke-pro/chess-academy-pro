@@ -18,24 +18,6 @@ describe('room read off the board', () => {
   });
 });
 
-describe('kickRetreat', () => {
-  it('…Na5 hits the bishop on c4, which drops back to d3 or a2 at the king on g8 (26ZXZEiudhA 12…Na5)', () => {
-    const r = run('r1br2k1/1pp1bppp/p1n1pn2/6B1/PqBP4/1P3N1P/2P1NPP1/R2Q1RK1 b - - 0 12', 'Na5').find((x) => x.kind === 'kickRetreat');
-    expect(r).toBeTruthy();
-    if (r?.kind !== 'kickRetreat') return;
-    expect(r.victim).toEqual({ square: 'c4', piece: 'b' });
-    expect(r.to).toContain('d3');
-    expect(renderPurposeIdea(r, '…Na5', false, 'k')).toMatch(/your bishop on c4.*d3.*their king on g8/);
-  });
-  it('…a6 on the Ruy bishop: only Bc4, aimed at f7, is named (a4 is blocked by the knight)', () => {
-    const r = run('r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3', 'a6').find((x) => x.kind === 'kickRetreat');
-    expect(r?.kind === 'kickRetreat' && r.to).toEqual(['c4']);
-  });
-  it('no kickRetreat when no retreat reaches the king (a3 on a far knight)', () => {
-    expect(run('4k3/8/8/8/1n6/8/P7/4K3 w - - 0 1', 'a3').some((x) => x.kind === 'kickRetreat')).toBe(false);
-  });
-});
-
 const line = (moves: string, evaluation: number) => ({ rank: 1, evaluation, mate: null, moves: moves.split(' ') });
 describe('wrongWing', () => {
   // 475QvJRimkI 11…: the fan (depth 16) has …O-O at +0.60 and …Qc7 (heading for …O-O-O) at +1.27.

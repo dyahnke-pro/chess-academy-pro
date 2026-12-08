@@ -32,10 +32,6 @@
 //   · releasesTension — a pawn push that kicks a piece but lets go of the
 //               enemy pawn it pressed ("provoking …c4": the c5-d4 tension is
 //               gone);
-//   · kickRetreat — the move hits an enemy bishop or knight, and that piece
-//               has safe retreats toward its own side that aim at the
-//               mover's king ("if …Na5, the bishop drops to d3 aiming at
-//               the king");
 //   · kingOffLine — the other side's best reply pins a unit to the mover's
 //               king, and a king move of the fan before, as good as the move
 //               played, takes the king off that line first.
@@ -70,7 +66,6 @@ export type PurposeIdea =
   | { kind: 'keepsGuard'; guard: { square: Square; piece: PieceSymbol }; target: { square: Square; piece: PieceSymbol }; attackers: ReadonlyArray<{ square: Square; piece: PieceSymbol }> }
   | { kind: 'wrongWing'; castle: string; costCp: number }
   | { kind: 'releasesTension'; kicked: { square: Square; piece: PieceSymbol }; released: Square }
-  | { kind: 'kickRetreat'; victim: { square: Square; piece: PieceSymbol }; to: readonly Square[]; king: Square }
   | { kind: 'kingOffLine'; reply: string; pinned: { square: Square; piece: PieceSymbol }; king: Square; kingMove: string; line: 'diagonal' | 'file' | 'rank' };
 
 export interface PurposeInput {
@@ -488,36 +483,6 @@ function releasesTension(before: Chess, after: Chess, m: Move): PurposeIdea | nu
   return { kind: 'releasesTension', kicked: { square: k, piece: after.get(k)!.type }, released };
 }
 
-// ── kickRetreat ───────────────────────────────────────────────────────────
-/** The move newly attacks an enemy bishop or knight with a cheaper unit (or a
- *  knight on a bishop), and the victim has quiet retreats toward its own side
- *  that are safe and bear on a square beside the mover's king. */
-function kickRetreat(before: Chess, after: Chess, m: Move): PurposeIdea | null {
-  if (after.inCheck()) return null;
-  const them = other(m.color);
-  const king = kingSquare(after, m.color);
-  if (!king) return null;
-  const back = them === 'w' ? -1 : 1;
-  for (const row of after.board()) for (const v of row) {
-    if (!v || v.color !== them || (v.type !== 'b' && v.type !== 'n')) continue;
-    if (!after.attackers(v.square, m.color).includes(m.to) || before.attackers(v.square, m.color).includes(m.from)) continue;
-    if (MATERIAL_VALUE[m.piece] > MATERIAL_VALUE[v.type] || (m.piece === v.type)) continue;
-    const mover = asMover(after.fen(), them);
-    if (!mover) return null;
-    const to: Square[] = [];
-    for (const x of mover.moves({ verbose: true })) {
-      if (x.from !== v.square || x.captured) continue;
-      if (Math.sign(rankOf(x.to) - rankOf(x.from)) !== Math.sign(back)) continue;
-      const t = new Chess(mover.fen()); t.move({ from: x.from, to: x.to });
-      if (t.attackers(x.to, m.color).length) continue;
-      if (!kingAim(t, x.to, them)) continue;
-      to.push(x.to);
-    }
-    if (to.length) return { kind: 'kickRetreat', victim: { square: v.square, piece: v.type }, to, king };
-  }
-  return null;
-}
-
 // ── handover ──────────────────────────────────────────────────────────────
 function handover(before: Chess, after: Chess, m: Move, line: readonly string[]): PurposeIdea | null {
   // A king step or castling is the king's own business, never a guard handed over.
@@ -666,7 +631,6 @@ export function purposeIdeas(i: PurposeInput): PurposeIdea[] {
   push(twoThreats(after, m.color, i));
   push(kickSafe(after, m));
   for (const l of i.lines) push(handover(before, after, m, l));
-  push(kickRetreat(before, after, m));
   push(wrongWing(i.fenBefore, after, m, i));
   push(releasesTension(before, after, m));
   push(kingOffLine(i.fenBefore, after, m, i));
@@ -687,7 +651,6 @@ export function purposeSquares(x: PurposeIdea): string[] {
     case 'clearsLine': return [x.slider.square, x.target.square, ...x.between.map((b) => b.square)];
     case 'pressure': return [x.target.square];
     case 'twoThreats': return [];
-    case 'kickRetreat': return [x.victim.square, ...x.to, x.king];
     case 'wrongWing': return [];
     case 'releasesTension': return [x.kicked.square, x.released];
     case 'kickSafe': return [x.square, ...x.kicks.flatMap((k) => [k.to, k.cover])];
