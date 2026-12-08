@@ -9323,7 +9323,7 @@ export const BOARD_COMPUTERS = {
       }
       // A slider behind its own piece, newly aimed at a king or a piece:
       // the discovery that stands ready (both seats).
-      for (const x of newXrays(ctx.fen, ctx.prior?.fenBefore ?? null)) {
+      for (const x of newXrays(ctx.fen, ctx.prior?.fenBefore ?? null, ctx.lines)) {
         const key = `xray:${x.slider.square}-${x.mask.square}-${x.target.square}`;
         const squares = [x.slider.square, x.mask.square, x.target.square];
         const text = renderXray(x, ctx.student);
@@ -9341,7 +9341,7 @@ export const BOARD_COMPUTERS = {
         }
         // The shot of theirs the move stops (read on the board where the
         // mover passes): …Bg4's pin that h3 forbids.
-        for (const x of shotsStopped(ctx.prior.fenBefore, ctx.prior.san, ctx.passLines ?? [])) {
+        for (const x of shotsStopped(ctx.prior.fenBefore, ctx.prior.san, ctx.passLines ?? [], ctx.priorLines ?? [])) {
           const key = `shot-stopped:${x.shot}`;
           const squares = x.targets.map((u) => u.square);
           const text = renderShotStopped(x, ctx.student);

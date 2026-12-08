@@ -165,7 +165,7 @@ function xraysBy(b: Chess, by: Color): XrayRead[] {
 /** The x-rays a side holds on the board that the board before (`priorFen`)
  *  did not hold, both seats: the discovered attack or check that stands
  *  ready. */
-export function newXrays(fen: string, priorFen: string | null): XrayRead[] {
+export function newXrays(fen: string, priorFen: string | null, lines: readonly EngineLine[] | null = null): XrayRead[] {
   let b: Chess;
   try { b = new Chess(fen); } catch { return []; }
   if (b.isGameOver()) return [];
@@ -175,7 +175,10 @@ export function newXrays(fen: string, priorFen: string | null): XrayRead[] {
   let pb: Chess;
   try { pb = new Chess(priorFen); } catch { return now; }
   const was = new Set([...xraysBy(pb, 'w'), ...xraysBy(pb, 'b')].map(sig));
-  return now.filter((x) => !was.has(sig(x)));
+  // REAL STAKES: an engine line on this board moves the front piece within
+  // its first three moves (the discovery is in play), when lines are given.
+  const inPlay = (x: XrayRead): boolean => !lines || lines.some((l) => l.moves.slice(0, 3).some((u) => u.slice(0, 2) === x.mask.square));
+  return now.filter((x) => !was.has(sig(x)) && inPlay(x));
 }
 
 export interface PinRead { pinner: StrikeUnit; pinned: StrikeUnit; behind: StrikeUnit }
@@ -635,6 +638,10 @@ const MOTIFS_FIRST: readonly StrikeMotif[] = ['mate', 'greek-gift', 'f7-shot', '
  *  shot after it (his tries are two or three moves long). */
 const MAX_AT = 3;
 
+/** A try's shot is said only when the try costs this much against the best
+ *  move (the standing rule: real stakes, never a technically-true aside). */
+export const TRY_STAKES_CP = 100;
+
 /** A shot's identity across boards: the striking move, the motif and what it
  *  hits; a mate is one threat per seat however its line reorders. */
 const shotSig = (s: Strike): string => (s.motif === 'mate' ? `mate:${s.seat}`
@@ -734,14 +741,16 @@ function lineTacticsAll(i: LineTacticsInput): LineTactic[] {
         const m0 = w.moves[0];
         const hit = attackedBy(w.boards[1], m0.to).map((sq) => unitAt(w.boards[1], sq) as StrikeUnit)
           .filter((u) => u.piece !== 'k' && u.piece !== 'p' && (STRIKE_VALUE[u.piece] > STRIKE_VALUE[m0.piece] || !guarded(w.boards[1], u.square, u.color)));
-        const fled = hit.find((u) => w.moves[1].from === u.square && !w.moves[1].captured);
-        if (fled && !lostWhereItStands(w.boards[1], m0.to)) {
+        const fled = hit.find((u) => w.moves[1].from === u.square && !w.moves[1].captured && (u.piece === 'q' || u.piece === 'r' || !guarded(w.boards[1], u.square, u.color)));
+        const good = !best || seatScore(t, toMove) >= seatScore(best, toMove) - 30;
+        if (fled && good && !lostWhereItStands(w.boards[1], m0.to)) {
           tryReads.push({ role: 'try', strike: { motif: 'tempo', seat: toMove, at: 0, sans: [m0.san, w.moves[1].san], path: t.moves.slice(0, 2), striker: { piece: m0.piece, square: m0.to, color: toMove },
             targets: [fled], behind: null, uncovered: null, wins: null, check: false, mateIn: null, blocks: [] }, fen: i.fen, tryFirst: t.moves[0], played: null });
         }
       }
     }
-    if (best && seatScore(t, toMove) > seatScore(best, toMove) - 30) continue;
+    // REAL STAKES: a try is said only when it costs a pawn or more.
+    if (best && seatScore(t, toMove) > seatScore(best, toMove) - TRY_STAKES_CP) continue;
     // The first shot within the move, the reply and the shot after it; the
     // next shot the same line lands is said beside it (…Ned5 Bc4, and later
     // Bxd5+ forks the king and the a8 rook).
@@ -799,6 +808,9 @@ export function guardedCapture(fenBefore: string, san: string): GuardedCaptureRe
   const guards = b.attackers(m.to, m.color).map((sq) => unitAt(b, sq) as StrikeUnit).filter((u) => u.piece !== 'k');
   if (guards.length === 0) return null;
   if (!hitters.every((h) => h.piece === 'k' || STRIKE_VALUE[h.piece] >= STRIKE_VALUE[m.piece])) return null;
+  // REAL STAKES: the king is kept from taking back, or a taker would lose two
+  // points or more.
+  if (!hitters.some((h) => h.piece === 'k' || STRIKE_VALUE[h.piece] >= STRIKE_VALUE[m.piece] + 2)) return null;
   return { san: m.san, mover: m.color, capturer: { piece: m.piece, square: m.to, color: m.color }, taken: { piece: m.captured, square: m.to, color: other(m.color) }, guards, deterred: hitters };
 }
 
@@ -903,7 +915,7 @@ function shotOf(b: Chess, y: Move): { kind: ShotKind; targets: StrikeUnit[]; beh
   }
   return null;
 }
-export function shotsStopped(fenBefore: string, san: string, passLines: readonly EngineLine[]): ShotStopped[] {
+export function shotsStopped(fenBefore: string, san: string, passLines: readonly EngineLine[], ownLines: readonly EngineLine[] = []): ShotStopped[] {
   let b: Chess;
   let m: Move;
   try { b = new Chess(fenBefore); m = b.move(san); } catch { return []; }
@@ -912,7 +924,11 @@ export function shotsStopped(fenBefore: string, san: string, passLines: readonly
   if (!pass || b.isGameOver()) return [];
   const out: ShotStopped[] = [];
   const seen = new Set<string>();
-  for (const l of passLines) {
+  // REAL STAKES: the shot is a threat only when passing would cost the mover
+  // a pawn or more against the board's own best line.
+  const top = passLines[0];
+  if (!top || (ownLines[0] && seatScore(top, them) - seatScore(ownLines[0], them) < TRY_STAKES_CP)) return [];
+  for (const l of passLines.slice(0, 1)) {
     const u = l.moves[0];
     if (!u || seen.has(u)) continue;
     seen.add(u);
