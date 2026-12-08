@@ -1,0 +1,50 @@
+{
+ "moments": [
+  {
+   "i": 70,
+   "ideas": []
+  },
+  {
+   "i": 71,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He mentions the 10-minute game clock.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "clock"
+    }
+   ]
+  },
+  {
+   "i": 72,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He refers to the speedrun format.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta"
+    }
+   ]
+  },
+  {
+   "i": 73,
+   "ideas": []
+  },
+  {
+   "i": 74,
+   "ideas": []
+  },
+  {
+   "i": 75,
+   "ideas": []
+  }
+ ]
+}

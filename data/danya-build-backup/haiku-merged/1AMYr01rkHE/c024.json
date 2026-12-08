@@ -1,0 +1,100 @@
+{
+ "moments": [
+  {
+   "i": 123,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "general",
+     "text": "Says the Black c5 pawn is weak, and White can pick it off with the bishop to e3.",
+     "moves": [
+      "Be3"
+     ],
+     "squares": [
+      "e3",
+      "c5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says a rook move to f8 would let White counterattack the c5 pawn with Be3, which is hard to meet.",
+     "moves": [
+      "Rf8",
+      "Be3"
+     ],
+     "squares": [
+      "f8",
+      "e3",
+      "c5"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    },
+    {
+     "kind": "decision-weight",
+     "about": "general",
+     "text": "Says he underestimated these ideas and the position became very complicated.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Says after a5 White can answer with queen b3, creating new possibilities.",
+     "moves": [
+      "Qb3"
+     ],
+     "squares": [
+      "b3"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 124,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Black's b4 would be met by cxb4, so he chose queen e6 instead.",
+     "moves": [
+      "b4",
+      "Qe6"
+     ],
+     "squares": [
+      "b4",
+      "b3",
+      "e6"
+     ],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Says White then has the simple queen b3 check.",
+     "moves": [
+      "Qb3"
+     ],
+     "squares": [
+      "b3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "general",
+     "text": "Says some viewers may think a trade here is acceptable.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

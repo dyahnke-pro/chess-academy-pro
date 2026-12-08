@@ -1,0 +1,150 @@
+{
+ "moments": [
+  {
+   "i": 88,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "If White plays h5, Black can answer g5 and lock the position up.",
+     "moves": [
+      "h5",
+      "g5"
+     ],
+     "squares": [
+      "h5",
+      "g5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "He still plays h5, one of his favourite attacking ideas against this flimsy setup.",
+     "moves": [
+      "h5"
+     ],
+     "squares": [
+      "h5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "king-safety",
+     "about": "board",
+     "text": "Black has not castled kingside.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  },
+  {
+   "i": 89,
+   "ideas": []
+  },
+  {
+   "i": 90,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "This is not a particularly weak pawn chain.",
+     "moves": [
+      "g5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The g5 pawn is a hook; pushing f4 opens the kingside and the centre.",
+     "moves": [
+      "f4"
+     ],
+     "squares": [
+      "g5",
+      "f4"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 91,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Black's d6 pawn is weak.",
+     "moves": [],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "d6"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The f4 idea targets the weak d6 pawn.",
+     "moves": [
+      "f4"
+     ],
+     "squares": [
+      "f4",
+      "d6"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 92,
+   "ideas": [
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "This is very common in these Pirc and modern-type openings: Black plays an ugly move here.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "f6 signals to him a central explosion that could collapse Black's position.",
+     "moves": [
+      "f6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "No need to look for the explosion yet; start with Nf3 and let Black show its cards while developing.",
+     "moves": [
+      "Nf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

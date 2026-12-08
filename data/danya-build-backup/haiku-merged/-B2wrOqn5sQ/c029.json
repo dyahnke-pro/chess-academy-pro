@@ -1,0 +1,102 @@
+{
+ "moments": [
+  {
+   "i": 70,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "This is probably the right move.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "He analyzes too long; he should trust his instincts now.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He beat Ludwig with about a minute on the clock.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "clock"
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He can play well with two minutes left.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He is playing like a grandmaster.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 71,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Taking the knight and the pawn wins on the spot.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He is up a piece and could be up a second.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "A capture leaves both rooks under attack.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "He takes on c5, and that is good enough.",
+     "moves": [],
+     "squares": [
+      "c5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Exposing the attack on the bishop is the point.",
+     "moves": [],
+     "squares": [],
+     "pieces": [
+      "bishop"
+     ],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

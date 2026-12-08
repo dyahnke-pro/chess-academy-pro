@@ -1,0 +1,166 @@
+{
+ "moments": [
+  {
+   "i": 51,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Pushing the f-pawn to f6 chases the knight away.",
+     "moves": [
+      "f6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "f5"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Knight from f6 to d7, and if White plays f4, Black answers f6.",
+     "moves": [
+      "Nfd7",
+      "f6"
+     ],
+     "squares": [
+      "d7",
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "f6"
+      }
+     ]
+    },
+    {
+     "kind": "weakness",
+     "about": "try",
+     "text": "After that the e3 pawn becomes extremely weak.",
+     "moves": [],
+     "squares": [
+      "e3"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "e3"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black can start doubling rooks on the e-file again.",
+     "moves": [],
+     "squares": [
+      "e4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Doubled pawns can be a good thing, he says.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Black does not need to rush knight to c6, though in some positions it can get congested.",
+     "moves": [
+      "Nc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "b8"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 52,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "White could take with a pawn to defend the e5 square, which he finds interesting.",
+     "moves": [],
+     "squares": [
+      "e5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Knight to e4 is a good move for Black.",
+     "moves": [
+      "Ne4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "f6"
+      }
+     ]
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "White then gets to make a rook move, which he calls the pass.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Players at this level tend to default to moves like this.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "He says a top player he names as AGM would see that White has no time for meaningless rook moves.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "White has to open things up rather than bring pieces into the centre slowly.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

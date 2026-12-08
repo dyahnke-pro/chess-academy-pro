@@ -1,0 +1,112 @@
+{
+ "moments": [
+  {
+   "i": 26,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "He says the bishop drops back to e2, and the knight goes to c6.",
+     "moves": [
+      "Be2"
+     ],
+     "squares": [
+      "e2"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "e2"
+      }
+     ],
+     "checked": "fixed"
+    }
+   ]
+  },
+  {
+   "i": 27,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "He admits he committed a small inaccuracy himself, and says the correct move was a queen move.",
+     "moves": [
+      "Nc6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "kindWas": "other",
+     "sub": "self-assessment"
+    }
+   ]
+  },
+  {
+   "i": 28,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Qc3 looks like an odd move, but it stops Black developing the bishop, and Black has a very hard time solving that problem.",
+     "moves": [
+      "Qc3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "c3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 29,
+   "ideas": []
+  },
+  {
+   "i": 30,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "After the queen trade Black is worse, because of the pawn structure and the weak dark squares.",
+     "moves": [
+      "Qxf6",
+      "gxf6"
+     ],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 31,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "c3 is really good for White.",
+     "moves": [
+      "c3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "c3"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

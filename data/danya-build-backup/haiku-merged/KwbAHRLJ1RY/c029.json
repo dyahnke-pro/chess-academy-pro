@@ -1,0 +1,64 @@
+{
+ "moments": [
+  {
+   "i": 109,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "A grandmaster would be believable, but this player is not one, since he plays at this level in most games.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "cheat-analysis"
+    }
+   ]
+  },
+  {
+   "i": 110,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "The Ruy Lopez gave few winning chances, because the opponent played the opening so well.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He wants to look at the opponent's loss and his other openings next.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "cheat-analysis"
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "If the opponent is not cheating, his real strength is probably 2300 to 2400.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "other",
+     "sub": "cheat-analysis"
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "A rook hangs on c3 and the opponent is blundering pieces.",
+     "moves": [],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

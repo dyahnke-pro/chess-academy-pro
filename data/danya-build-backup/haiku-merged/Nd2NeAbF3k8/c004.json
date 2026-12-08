@@ -1,0 +1,126 @@
+{
+ "moments": [
+  {
+   "i": 20,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "F6 is the main move here.",
+     "moves": [
+      "f6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "F6 opens up the center and activates Black's bishop.",
+     "moves": [
+      "f6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "f5"
+      }
+     ]
+    },
+    {
+     "kind": "weakness",
+     "about": "try",
+     "text": "The drawback of f6 is that the e6 pawn gets very weak once the trade happens.",
+     "moves": [
+      "f6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "e6"
+      }
+     ]
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He analyzed this line about a year ago.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White is better, but the position is very complicated, so the advantage is not clear.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black does not get any fun from this position.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "He is not familiar with the move a5.",
+     "moves": [
+      "a5"
+     ],
+     "squares": [
+      "a5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "a5"
+      }
+     ],
+     "kindWas": "other",
+     "sub": "self-assessment"
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Black is probably trying to expand on the queenside, but that idea is too slow.",
+     "moves": [
+      "a5"
+     ],
+     "squares": [
+      "a5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "White can already step on the gas, since development is complete and the center is well defended.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

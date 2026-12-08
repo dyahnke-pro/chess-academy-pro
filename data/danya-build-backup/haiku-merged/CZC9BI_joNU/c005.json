@@ -1,0 +1,181 @@
+{
+ "moments": [
+  {
+   "i": 30,
+   "ideas": [
+    {
+     "kind": "trade",
+     "about": "board",
+     "text": "Black recaptures on d5, and the pieces simplify.",
+     "moves": [
+      "exd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "p",
+       "color": "b",
+       "square": "d5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 31,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "White's rook goes back from e4 to e1.",
+     "moves": [
+      "Ree1"
+     ],
+     "squares": [
+      "e1"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "e4"
+      }
+     ],
+     "checked": "fixed"
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He says the position is essentially winning.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 32,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Black develops the bishop to f5.",
+     "moves": [
+      "Bf5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [
+      {
+       "piece": "b",
+       "color": "b",
+       "square": "f5"
+      }
+     ]
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "He says it was important to establish that the bishop on e7 is protected.",
+     "moves": [],
+     "squares": [
+      "e7"
+     ],
+     "pieces": [
+      {
+       "piece": "b",
+       "color": "b",
+       "square": "e7"
+      }
+     ],
+     "checked": "added-by-checker",
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  },
+  {
+   "i": 33,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "White plays c3, and he says he noticed the knight.",
+     "moves": [
+      "c3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 34,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Black moves the bishop to f6, developing another piece.",
+     "moves": [
+      "Bf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "b",
+       "color": "b",
+       "square": "f6"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 35,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Black's other bishop goes to f6 to hit the c3 pawn again.",
+     "moves": [
+      "Rac1"
+     ],
+     "squares": [
+      "c1"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "a1"
+      }
+     ],
+     "checked": "fixed"
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Black is well ahead in material, so the position is winning.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "A traditional plan is to make a passed pawn and push it, and open files offer another route.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

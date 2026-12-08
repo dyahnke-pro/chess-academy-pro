@@ -1,0 +1,133 @@
+{
+ "moments": [
+  {
+   "i": 0,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "Says this is an Alekhine's Defense after 1...Nf6, and he will go for an e4 attack.",
+     "moves": [
+      "e4",
+      "Nf6"
+     ],
+     "squares": [
+      "e4",
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "f6"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says he will play e4 to go for a quick kill against this opponent.",
+     "moves": [
+      "e4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says e5 is going for the absolute maximum.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "e5"
+      }
+     ],
+     "checked": "fixed"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "Names the Four Pawns Attack as the line he is going to play.",
+     "moves": [
+      "Nd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "d5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "ideas": [
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "Says they have played this Alekhine structure before, though he trails off mid-thought.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "d4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Says he does not remember facing this as White in the speedrun, though maybe once or twice.",
+     "moves": [
+      "d6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "story-history"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "ideas": []
+  }
+ ]
+}

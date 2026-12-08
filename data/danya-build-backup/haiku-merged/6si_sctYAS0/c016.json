@@ -1,0 +1,137 @@
+{
+ "moments": [
+  {
+   "i": 58,
+   "ideas": [
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "Says the concepts in My System were new and not in common chess vocabulary, so readers were amazed.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "history",
+     "about": "board",
+     "text": "Says Nf3 was first played in 1826 by an unknown player.",
+     "moves": [
+      "Nf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "f3"
+      }
+     ]
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "Says Nimzowitsch was perhaps the seventh or eighth player to play Nf3, but he played it religiously and exclusively against the French.",
+     "moves": [
+      "Nf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 59,
+   "ideas": [
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "Says in the early 1900s most of Nimzowitsch's opponents did not take on d4.",
+     "moves": [],
+     "squares": [
+      "d4"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 60,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says Nimzowitsch was the first to realize that Nxd4 is not the best move in this position.",
+     "moves": [
+      "Nxd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "f3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 61,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Says Nxd4 defeats the purpose of the line.",
+     "moves": [
+      "Nxd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "d4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 62,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "Says Black's Nc6 raises the question of why White did not play something else on this move.",
+     "moves": [
+      "Nc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "c6"
+      }
+     ],
+     "kindWas": "other",
+     "sub": "question-to-viewers"
+    }
+   ]
+  },
+  {
+   "i": 63,
+   "ideas": []
+  }
+ ]
+}

@@ -1,0 +1,191 @@
+{
+ "moments": [
+  {
+   "i": 33,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Moving the queen to f6 keeps the bishop and unpins the bishop.",
+     "moves": [
+      "Qf6"
+     ],
+     "squares": [
+      "f6",
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "f6"
+      }
+     ]
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "He counts six squares the queen could move to.",
+     "moves": [],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "f6"
+      }
+     ],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  },
+  {
+   "i": 34,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black needs to defend the bishop, and then Black is ready.",
+     "moves": [
+      "Rxd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "d4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 35,
+   "ideas": [
+    {
+     "kind": "trade",
+     "about": "board",
+     "text": "Black's queen recaptures on d4 and trades off the white piece.",
+     "moves": [
+      "Qxd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "d4"
+      }
+     ]
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "When ahead, keep trading pieces.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 36,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black is now up a queen and a rook.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "White cannot take the queen because of the pin.",
+     "moves": [],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "d4"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black will attack a pawn with the queen as the way to mate.",
+     "moves": [],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "d4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 37,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "In such positions, involve all your pieces and ask which ones are idle.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The idle rook should be brought into the game.",
+     "moves": [
+      "Rad8"
+     ],
+     "squares": [
+      "d8"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "d8"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 38,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Black does not need to move the queen now, but it matters if White moves.",
+     "moves": [],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "d4"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

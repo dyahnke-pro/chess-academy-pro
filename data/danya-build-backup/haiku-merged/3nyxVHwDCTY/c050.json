@@ -1,0 +1,151 @@
+{
+ "moments": [
+  {
+   "i": 192,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "The bishop on b5 guards f1, and Black is setting up a nasty attack.",
+     "moves": [],
+     "squares": [
+      "b5",
+      "f1"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "b5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 193,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Queen to b6 goes after the f2 pawn.",
+     "moves": [
+      "Qb6"
+     ],
+     "squares": [
+      "b6",
+      "f2"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "b6"
+      }
+     ]
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "White has no way to hold the f2 pawn without losing material.",
+     "moves": [],
+     "squares": [
+      "f2"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "f2"
+      }
+     ]
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "This is how quickly the position became lost for White.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 194,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "If White plays h3, Black answers Nxf2 and then Qb6 with check.",
+     "moves": [
+      "h3",
+      "Nxf2",
+      "Qb6"
+     ],
+     "squares": [
+      "h3",
+      "f2",
+      "b6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "g4"
+      }
+     ]
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He promises a follow-up after the game about the dark-squared bishop, which often gets involved in unexpected ways.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta"
+    }
+   ]
+  },
+  {
+   "i": 195,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says White's King's Indian set-up is busted here.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 196,
+   "ideas": []
+  },
+  {
+   "i": 197,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "He plans to recapture on e3 with the rook from b3.",
+     "moves": [
+      "Rxe3"
+     ],
+     "squares": [
+      "e3"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "b3"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+{
+ "moments": [
+  {
+   "i": 98,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says g5 is bad from a human standpoint, even if the engine does not care.",
+     "moves": [
+      "g5"
+     ],
+     "squares": [],
+     "pieces": [
+      "pawn"
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says b5 is the best move, and it is the one he played.",
+     "moves": [
+      "b5"
+     ],
+     "squares": [],
+     "pieces": [
+      "pawn"
+     ],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Says Ne2 is the answer, since White is preparing f4, which would leave the king side and the h pawn weak.",
+     "moves": [
+      "Ne2",
+      "f4"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [
+      "knight",
+      "pawn"
+     ],
+     "boardCheck": "needs-screen"
+    }
+   ]
+  },
+  {
+   "i": 99,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says there is no need to play g5, because Black is not afraid of f4.",
+     "moves": [
+      "g5",
+      "f4"
+     ],
+     "squares": [],
+     "pieces": [
+      "pawn"
+     ]
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says the bishop can go to d4 or back to g7 if White plays f4.",
+     "moves": [
+      "Bd4",
+      "Bg7"
+     ],
+     "squares": [
+      "d4",
+      "g7"
+     ],
+     "pieces": [
+      "bishop"
+     ],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Says a viewer asks what to do when White answers with a4 against the b5 plan, and he gives two answers.",
+     "moves": [
+      "a4",
+      "b5"
+     ],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "question-to-viewers"
+    }
+   ]
+  }
+ ]
+}

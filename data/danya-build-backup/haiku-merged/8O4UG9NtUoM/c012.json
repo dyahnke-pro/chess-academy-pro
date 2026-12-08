@@ -1,0 +1,69 @@
+{
+ "moments": [
+  {
+   "i": 56,
+   "ideas": []
+  },
+  {
+   "i": 57,
+   "ideas": []
+  },
+  {
+   "i": 58,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He starts a piece of advice about being stuck in an opening.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "fragment"
+    }
+   ]
+  },
+  {
+   "i": 59,
+   "ideas": []
+  },
+  {
+   "i": 60,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "If move order put you into an opening you do not play, focus on pressure points.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "First make sure you are not blundering anything; accuracy matters less.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 61,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "He says dxe4 would be a good option for Black.",
+     "moves": [
+      "dxe4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

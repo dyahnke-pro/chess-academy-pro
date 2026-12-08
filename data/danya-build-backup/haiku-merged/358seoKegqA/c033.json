@@ -1,0 +1,48 @@
+{
+ "moments": [
+  {
+   "i": 153,
+   "ideas": []
+  },
+  {
+   "i": 154,
+   "ideas": []
+  },
+  {
+   "i": 155,
+   "ideas": []
+  },
+  {
+   "i": 156,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Such accusations are made without proper judgment.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 157,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He is implying that accusers lack consideration.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta"
+    }
+   ]
+  },
+  {
+   "i": 158,
+   "ideas": []
+  }
+ ]
+}

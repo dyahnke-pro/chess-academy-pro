@@ -1,0 +1,85 @@
+{
+ "moments": [
+  {
+   "i": 113,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "He played the Alapin all through his early career, until around 1900.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "White should simply develop the knights, Nf3 and Nc3, in this position.",
+     "moves": [
+      "Nf3",
+      "Nc3"
+     ],
+     "squares": [
+      "f3",
+      "c3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Black's Be7 is a fatal mistake that loses the game, he says.",
+     "moves": [
+      "Be7"
+     ],
+     "squares": [
+      "e7"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 114,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "He calls Black's move a nonchalant developing move that looks harmless.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  },
+  {
+   "i": 115,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Taking on d5 and swinging the knight to b4 is almost always deadly, he says.",
+     "moves": [
+      "d5",
+      "Nb4"
+     ],
+     "squares": [
+      "d5",
+      "b4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If the bishop drops back, a queen check follows and the bishop must return.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,95 @@
+{
+ "moments": [
+  {
+   "i": 74,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says the opponent's mastery would not help down two rooks.",
+     "moves": [
+      "Rxc2",
+      "Bxc2"
+     ],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 75,
+   "ideas": []
+  },
+  {
+   "i": 76,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says Black is up two rooks, and he will not comment further.",
+     "moves": [
+      "Ra2"
+     ],
+     "squares": [],
+     "pieces": [
+      "rook"
+     ]
+    }
+   ]
+  },
+  {
+   "i": 77,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Says the position is an insult to people's intelligence.",
+     "moves": [
+      "Bxe4"
+     ],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "analogy-joke"
+    }
+   ]
+  },
+  {
+   "i": 78,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says Black is just picking up pawns and then delivering checkmate, a classic pattern.",
+     "moves": [
+      "Bh3"
+     ],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 79,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Recommends the Avrukh 1.d4 books to anyone trying to learn 1.d4, even if some editions are newer.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "Says this is a King's Indian game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "moments": [
+  {
+   "i": 47,
+   "ideas": []
+  },
+  {
+   "i": 48,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The mating attack is just standard attacking play, not worth a close look.",
+     "moves": [
+      "Qxf7"
+     ],
+     "squares": [
+      "f7"
+     ],
+     "pieces": [],
+     "checked": "fixed"
+    }
+   ]
+  },
+  {
+   "i": 49,
+   "ideas": []
+  },
+  {
+   "i": 50,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "A very instructive game for the Italian's main ideas, to be covered after.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta"
+    }
+   ]
+  },
+  {
+   "i": 51,
+   "ideas": []
+  },
+  {
+   "i": 52,
+   "ideas": []
+  }
+ ]
+}

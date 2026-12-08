@@ -1,0 +1,178 @@
+{
+ "moments": [
+  {
+   "i": 35,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "f5 wins the trapped queen on g6.",
+     "moves": [
+      "f5"
+     ],
+     "squares": [
+      "f5",
+      "g6"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "g6"
+      }
+     ]
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If Black takes on f5 and the queen recaptures, White can take the knight and be two pieces up.",
+     "moves": [
+      "Bxf5",
+      "exf5",
+      "Qxf5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Bd3 pins the queen to the king.",
+     "moves": [
+      "Bd3"
+     ],
+     "squares": [
+      "d3",
+      "g6",
+      "h7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "e2"
+      }
+     ]
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The game is over.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 36,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Taking on e3 only gives queen for rook, which is still completely winning for White.",
+     "moves": [
+      "Nxe3"
+     ],
+     "squares": [
+      "e3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "This was an easy game.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "The opponent played too passively.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "game-summary"
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "The Four Knights Scotch lets you practise basic attacking technique, which is very valuable.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 37,
+   "ideas": []
+  },
+  {
+   "i": 38,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He describes the position after exf5 as a solid foundation.",
+     "moves": [
+      "exf5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 39,
+   "ideas": []
+  },
+  {
+   "i": 40,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Nothing he did here was obscure, perhaps except Qg2.",
+     "moves": [
+      "Qg2"
+     ],
+     "squares": [
+      "g2"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "kindWas": "other",
+     "sub": "self-assessment"
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Bd3 is winning, so taking on c4 is not automatic.",
+     "moves": [
+      "Bxc4",
+      "Bd3"
+     ],
+     "squares": [
+      "c4",
+      "d3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "d3"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

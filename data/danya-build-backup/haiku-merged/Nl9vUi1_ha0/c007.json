@@ -1,0 +1,142 @@
+{
+ "moments": [
+  {
+   "i": 36,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Castling kingside here is a mistake that very strong GMs have made, though the position is still close to equal.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [
+      "g8"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "The way to punish castling kingside here is the center fork trick, which is fairly unknown.",
+     "moves": [],
+     "squares": [
+      "e5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White is now contending for an advantage.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 37,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "Knight takes on e5, which he has already discussed at length.",
+     "moves": [
+      "Nxe5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta"
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Bishop takes on f2 is the next idea in this line.",
+     "moves": [
+      "Bxf2+"
+     ],
+     "squares": [
+      "f2"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 38,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "Bxf2+ is nothing to fear in particular.",
+     "moves": [
+      "Bxf2+"
+     ],
+     "squares": [
+      "f2"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 39,
+   "ideas": []
+  },
+  {
+   "i": 40,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "We can play d4 here.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "king-safety",
+     "about": "board",
+     "text": "The king walk to f2 is close to completing a manual castle.",
+     "moves": [],
+     "squares": [
+      "f2"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "w",
+       "square": "f2"
+      }
+     ],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 41,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "d4 grabs control of the centre.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

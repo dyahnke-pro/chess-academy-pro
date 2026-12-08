@@ -1,0 +1,146 @@
+{
+ "moments": [
+  {
+   "i": 6,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "Calls c3 the Sicilian recommendation and says Black now faces an elephant.",
+     "moves": [
+      "c3"
+     ],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "c3"
+      }
+     ],
+     "checked": "fixed"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says he likes the Nc6 reply.",
+     "moves": [
+      "Nc6"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "Remarks that Black has not faced many of these elephant setups.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed"
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "general",
+     "text": "His usual recommendation in this position is Nf6.",
+     "moves": [
+      "Nf6"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Will show a practical, less-known line that starts with ...d5 instead.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says this line is practical and not well known to many players.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "The same line can be reached by playing d5 first, without Nc6.",
+     "moves": [
+      "d5",
+      "Nc6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "theory-popularity"
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Calls White's e5 a weird move.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "e5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "Warns that this move order can push Black into a French it does not want.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A move order can pull you into a line you never planned to play.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

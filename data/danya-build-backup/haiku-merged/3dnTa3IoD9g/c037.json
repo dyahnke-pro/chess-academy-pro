@@ -1,0 +1,33 @@
+{
+ "moments": [
+  {
+   "i": 95,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He worries his game recaps are boring, though outsiders might find them interesting.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta"
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He plans a separate recap for the last-round and penultimate games.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta"
+    }
+   ]
+  },
+  {
+   "i": 96,
+   "ideas": []
+  }
+ ]
+}

@@ -1,0 +1,126 @@
+{
+ "moments": [
+  {
+   "i": 96,
+   "ideas": []
+  },
+  {
+   "i": 97,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Knight to e6 carries a great deal of risk, because it allows a check.",
+     "moves": [
+      "Ne6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "After White doubles rooks, he wants to pause and think before continuing.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  },
+  {
+   "i": 98,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "The king run to f6 is tactical and complicated, so it may not be needed.",
+     "moves": [],
+     "squares": [
+      "f6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "There are plenty of other things to improve in this position.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "The g5 move someone else proposed is one candidate.",
+     "moves": [
+      "g5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    },
+    {
+     "kind": "trade",
+     "about": "try",
+     "text": "Bishop to c6 allows the knight to a7, an undesirable trade that is still better for Black.",
+     "moves": [
+      "Bc6",
+      "Na7"
+     ],
+     "squares": [
+      "c6",
+      "a7"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 99,
+   "ideas": []
+  },
+  {
+   "i": 100,
+   "ideas": []
+  },
+  {
+   "i": 101,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Bishop to b7 is the next move he is considering.",
+     "moves": [
+      "Bb7"
+     ],
+     "squares": [
+      "b7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "piece-square",
+     "about": "general",
+     "text": "Keeping the knight on f8 defends the d7 square.",
+     "moves": [],
+     "squares": [
+      "f8",
+      "d7"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen",
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "moments": [
+  {
+   "i": 107,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Some of White's moves were at grandmaster level, such as Qe6 and Rd1.",
+     "moves": [
+      "Qe6",
+      "Rd1"
+     ],
+     "squares": [
+      "e6",
+      "d1"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "cheat-analysis"
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Evidence that would hold up in court is not there, which is why anti-cheating methods exist.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "cheat-analysis"
+    }
+   ]
+  },
+  {
+   "i": 108,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Being reported does not mean being convicted, since chess.com treats all reports the same.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "cheat-analysis"
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He gives a 95 per cent belief that the opponent cheated, or that he is extremely underrated.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "cheat-analysis"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,166 @@
+{
+ "moments": [
+  {
+   "i": 54,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Black's Bh3 is a textbook idea that forces the g-pawn out.",
+     "moves": [
+      "Bh3"
+     ],
+     "squares": [
+      "h3",
+      "g2"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "h3"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Next Black plans to take the knight and promote the pawn, or force White to give up his bishop.",
+     "moves": [],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "g3"
+      }
+     ]
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says the bishop move on H3 ends the game.",
+     "moves": [
+      "Bh3"
+     ],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 55,
+   "ideas": []
+  },
+  {
+   "i": 56,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Black captures on g2 with the bishop.",
+     "moves": [
+      "Bxg2"
+     ],
+     "squares": [
+      "g2"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "g2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 57,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says the knight on g1 attacks nothing.",
+     "moves": [
+      "Ng1"
+     ],
+     "squares": [
+      "g1"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "g1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 58,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Black takes on f1, and he says the knight is lost.",
+     "moves": [
+      "Bxf1"
+     ],
+     "squares": [
+      "f1"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "f1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 59,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says the game is over.",
+     "moves": [
+      "Kxf1",
+      "Rxc2"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Black sends the knight forward to checkmate or to promote the pawn, one of many ways.",
+     "moves": [],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "c5"
+      }
+     ]
+    },
+    {
+     "kind": "move-only",
+     "about": "board",
+     "text": "He says White resigns.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  }
+ ]
+}

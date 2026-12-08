@@ -1,0 +1,162 @@
+{
+ "moments": [
+  {
+   "i": 51,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "This line now has issues for White.",
+     "moves": [
+      "Nxe4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "e4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 52,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black is up a pawn after taking on h4.",
+     "moves": [
+      "Bxh4"
+     ],
+     "squares": [
+      "h4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "h4"
+      }
+     ]
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "If White is clever, the knight goes to c5.",
+     "moves": [
+      "Nc5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  },
+  {
+   "i": 53,
+   "ideas": []
+  },
+  {
+   "i": 54,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Black has ruined White's pawn structure.",
+     "moves": [
+      "dxe4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "e4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 55,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Taking here loses, because Bxb7 wins the exchange.",
+     "moves": [
+      "Bxb7"
+     ],
+     "squares": [
+      "b7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "A sacrifice is worth considering, but it is not how Black plays; he plays meat and potatoes.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "A rook on e4 could lift to g4, which is unpleasant.",
+     "moves": [],
+     "squares": [
+      "e4",
+      "g4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "The bishop is not really under threat, and the king can take back.",
+     "moves": [],
+     "squares": [
+      "h7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "h7"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 56,
+   "ideas": [
+    {
+     "kind": "tactic-missed",
+     "about": "try",
+     "text": "b6 blunders the rook, because White takes the knight on c6.",
+     "moves": [
+      "b6"
+     ],
+     "squares": [
+      "b6",
+      "c6"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    }
+   ]
+  }
+ ]
+}

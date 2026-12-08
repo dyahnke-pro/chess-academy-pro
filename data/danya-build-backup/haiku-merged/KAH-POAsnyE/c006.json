@@ -1,0 +1,83 @@
+{
+ "moments": [
+  {
+   "i": 33,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Says Kc6 would also be fine.",
+     "moves": [
+      "Kc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "endgame-technique",
+     "about": "general",
+     "text": "Says being a piece up means the king need not go to the centre, so standard endgame rules matter less.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 34,
+   "ideas": []
+  },
+  {
+   "i": 35,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Says his speedrun rating had sat at about 2370, and he was going to push on to 2500.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "kindWas": "other",
+     "sub": "story-history"
+    }
+   ]
+  },
+  {
+   "i": 36,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Says Black is running into many cheaters in the five-minute pool at that level.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta"
+    }
+   ]
+  },
+  {
+   "i": 37,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Feels Black has played enough high-level games to satisfy the higher-rated viewers.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta"
+    }
+   ]
+  },
+  {
+   "i": 38,
+   "ideas": []
+  }
+ ]
+}

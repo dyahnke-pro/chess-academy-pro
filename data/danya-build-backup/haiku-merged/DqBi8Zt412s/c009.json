@@ -1,0 +1,135 @@
+{
+ "moments": [
+  {
+   "i": 30,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Bb5 is fancy but lacks tempo, unlike Bd3 which attacks the queen.",
+     "moves": [
+      "Bb5",
+      "Bd3"
+     ],
+     "squares": [
+      "b5",
+      "d3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "d4 is a super strong defensive move, and the only way Black stays alive.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He admits he missed d4 earlier.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "self-assessment"
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black is still in very big trouble.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "After Nxd4, Black plays Bg4 and gets pieces out quickly.",
+     "moves": [
+      "Nxd4",
+      "Bg4"
+     ],
+     "squares": [
+      "d4",
+      "g4"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  },
+  {
+   "i": 31,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Bxc4 gives a better endgame.",
+     "moves": [
+      "Bxc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Qxb4 leads to an endgame.",
+     "moves": [
+      "Qxb4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "trade",
+     "about": "try",
+     "text": "Moving the queen loses touch with the rook, but keeps a huge initiative.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Consider where Black will put his queen before choosing.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 32,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Bringing the queen up to c5 is one of the better options.",
+     "moves": [
+      "Qc5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

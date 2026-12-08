@@ -1,0 +1,188 @@
+{
+ "moments": [
+  {
+   "i": 122,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "The discovered check is one option; Nxe7 is possible, but then the king recaptures.",
+     "moves": [
+      "Nxe7"
+     ],
+     "squares": [
+      "e7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Ne5 check, Kd8 is nothing special, and Nxa7 just wins.",
+     "moves": [
+      "Ne5+",
+      "Kd8",
+      "Nxa7"
+     ],
+     "squares": [
+      "e5",
+      "d8",
+      "a7"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Taking the rook on c8 wins material.",
+     "moves": [
+      "Nxc8"
+     ],
+     "squares": [
+      "c8"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If Black takes the knight, we take the queen with check.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "It does not matter whether we take the queen or the knight.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "He sees a potential checkmate.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 123,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "He will try to set up a checkmate.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "He hopes the opponent plays e6.",
+     "moves": [
+      "e6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "prediction"
+    },
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "He hopes the opponent takes the knight.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "prediction"
+    }
+   ]
+  },
+  {
+   "i": 124,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "He hopes the opponent takes the knight, even if it goes that way.",
+     "moves": [
+      "Nxa7+"
+     ],
+     "squares": [
+      "a7"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "prediction"
+    }
+   ]
+  },
+  {
+   "i": 125,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If the opponent takes with a pawn, it is checkmate.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 126,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Nxc8 works.",
+     "moves": [
+      "Nxc8"
+     ],
+     "squares": [
+      "c8"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He wonders whether to pre-move first and then thinks about how to set it up.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "clock"
+    }
+   ]
+  },
+  {
+   "i": 127,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "He considers g4 to set this up.",
+     "moves": [
+      "g4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

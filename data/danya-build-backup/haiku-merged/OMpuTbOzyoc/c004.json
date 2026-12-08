@@ -1,0 +1,262 @@
+{
+ "moments": [
+  {
+   "i": 20,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's e6 sets up the position in a very good way.",
+     "moves": [
+      "e6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black will be slightly worse here, but has avoided the worst.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "practical",
+     "about": "board",
+     "text": "White will have to settle in for the long haul.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "The c1 bishop can be developed to a wide variety of squares.",
+     "moves": [],
+     "squares": [
+      "c1"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c1"
+      }
+     ]
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "Qa4 is no longer check now.",
+     "moves": [
+      "Qa4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The earlier move now becomes a serious headache.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The plan is to eliminate the headache.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White has the luxury to do that because White has the center.",
+     "moves": [],
+     "squares": [
+      "d4",
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "d4"
+      },
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "e4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "This is a solid position for White.",
+     "moves": [
+      "a3"
+     ],
+     "squares": [
+      "a3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White has a couple of tempi in hand.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "The bishop can go to f4 or g5, and a case can be made for both.",
+     "moves": [
+      "Bf4",
+      "Bg5"
+     ],
+     "squares": [
+      "f4",
+      "g5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c1"
+      }
+     ]
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "He prefers the bishop to f4.",
+     "moves": [
+      "Bf4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Bg5 loses much of its effect when it does not pin the knight.",
+     "moves": [
+      "Bg5"
+     ],
+     "squares": [
+      "g5",
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "f6"
+      }
+     ]
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "The pawn on d6 is a bit tender.",
+     "moves": [],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "d6"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Bf4 begins to harass the d6 pawn a little.",
+     "moves": [
+      "Bf4"
+     ],
+     "squares": [
+      "f4",
+      "d6"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "f4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The next improving move is Rc1, bringing another piece into the game.",
+     "moves": [
+      "Rc1"
+     ],
+     "squares": [
+      "c1"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "a1"
+      }
+     ]
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Improving moves bring pieces into the game.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

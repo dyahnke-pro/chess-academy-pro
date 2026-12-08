@@ -1,0 +1,213 @@
+{
+ "moments": [
+  {
+   "i": 89,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "try",
+     "text": "The main line here is f6, exf6, Bxf6, which he calls a very interesting position.",
+     "moves": [
+      "f6",
+      "exf6",
+      "Bxf6"
+     ],
+     "squares": [
+      "f6",
+      "f5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "White is slightly better after that, with very good piece coordination, but Black has active play.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "White typically plays Qd2 and Rad1 to secure the d4 pawn, while Black plays Qe7.",
+     "moves": [
+      "Qd2",
+      "Rad1",
+      "Qe7"
+     ],
+     "squares": [
+      "d2",
+      "d1",
+      "e7",
+      "d4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Some people know these positions very well.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 90,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "f6 is the move he recommends here.",
+     "moves": [
+      "f6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He says the position is fairly easy to understand, with nothing crazy going on.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  },
+  {
+   "i": 91,
+   "ideas": []
+  },
+  {
+   "i": 92,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "a5 is too slow, and White has a monster centre.",
+     "moves": [
+      "a5"
+     ],
+     "squares": [
+      "a5",
+      "e5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "The knight on b6 is now a little looser.",
+     "moves": [],
+     "squares": [
+      "b6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "b6"
+      }
+     ]
+    },
+    {
+     "kind": "pawn-break",
+     "about": "board",
+     "text": "The c7 pawn plays an important role as a foil to the d-pawn, which is why White played the move he did.",
+     "moves": [],
+     "squares": [
+      "c7",
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "c7"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 93,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "White plays d5 here.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "d5"
+      }
+     ]
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "After d5, the bishop on e3 attacks the knight on b6, so that knight has to move first.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "e3",
+      "b6",
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "e3"
+      },
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "b6"
+      }
+     ],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 94,
+   "ideas": [
+    {
+     "kind": "trade",
+     "about": "board",
+     "text": "After Bxb6, Black recaptures with the c-pawn.",
+     "moves": [
+      "Bxb6",
+      "cxb6"
+     ],
+     "squares": [
+      "b6"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "b6"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,108 @@
+{
+ "moments": [
+  {
+   "i": 124,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Re6 pins the queen.",
+     "moves": [
+      "Re6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After Nd6, nothing works for Black; if f5, Qc4 pins the rook and wins.",
+     "moves": [
+      "Nd6",
+      "f5",
+      "Qc4"
+     ],
+     "squares": [
+      "d6",
+      "f5",
+      "c4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Black forgot the importance of the e-file.",
+     "moves": [],
+     "squares": [
+      "e7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He does not see a forced win for Black here.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  },
+  {
+   "i": 125,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says White may be in better shape than it appeared.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Ng5 to force a rook trade, but Nh5 attacks the queen.",
+     "moves": [
+      "Ng5",
+      "Nh5"
+     ],
+     "squares": [
+      "g5",
+      "h5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After Nh5, Black has Rg6 and the knight is in trouble.",
+     "moves": [
+      "Rg6"
+     ],
+     "squares": [
+      "g6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Playing f4 allows a knight to take on f4.",
+     "moves": [
+      "f4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

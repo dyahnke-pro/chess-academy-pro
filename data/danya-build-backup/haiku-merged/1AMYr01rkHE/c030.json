@@ -1,0 +1,141 @@
+{
+ "moments": [
+  {
+   "i": 135,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Black's c5 is meant to shut White's bishop out of b5, leaving it trapped.",
+     "moves": [
+      "c5"
+     ],
+     "squares": [
+      "c5",
+      "b5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Black's h5 was meant to chase White's knight off g3 and push it back.",
+     "moves": [
+      "h5"
+     ],
+     "squares": [
+      "h5",
+      "g3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "board",
+     "text": "Black forgot White could drop its bishop back, so the moves repeated.",
+     "moves": [
+      "Bh6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "kindWas": "other",
+     "sub": "re-kinded"
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He judges Black to be much better in this position.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "He calls Black's queen move to d6 a big mistake that let White find a brilliant idea.",
+     "moves": [
+      "Qd6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "He asks why Black's queen went to d6 and what White's idea is there.",
+     "moves": [
+      "Qd6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "question-to-viewers"
+    }
+   ]
+  },
+  {
+   "i": 136,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "He questions why White's queen move was needed at that moment.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "question-to-viewers"
+    },
+    {
+     "kind": "trade",
+     "about": "board",
+     "text": "White wants a rook trade, which Black refuses; Black keeps his rook on d3.",
+     "moves": [],
+     "squares": [
+      "d3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "Black's rook on d3 is strong and bothers White, so Black will not give it up.",
+     "moves": [
+      "Rd3"
+     ],
+     "squares": [
+      "d3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Before choosing a move, ask what the opponent wants with it.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "board",
+     "text": "Black missed that White's knight to f2 was the opponent's idea.",
+     "moves": [
+      "Nf2"
+     ],
+     "squares": [
+      "f2"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

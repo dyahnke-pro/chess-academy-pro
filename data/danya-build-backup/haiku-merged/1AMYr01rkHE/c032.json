@@ -1,0 +1,129 @@
+{
+ "moments": [
+  {
+   "i": 139,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Pushing c4 is a tempting move, but it frees White's trapped bishop.",
+     "moves": [
+      "c4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "He asks viewers what drawback the move c4 carries.",
+     "moves": [
+      "c4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "question-to-viewers"
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "With White's bishop shut in, Black's chance is to attack White's king with one of its pieces.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Black does not have the resources to guard the pawn on b3.",
+     "moves": [],
+     "squares": [
+      "b3"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 140,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Qe6 was forced, and it lets White's bishop out of its trap.",
+     "moves": [
+      "Qe6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Taking on d2 would be bad, because Black's dark-squared bishop is the main attacker.",
+     "moves": [],
+     "squares": [
+      "d2"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "He is unsure whether taking on d2 would have been the better choice.",
+     "moves": [],
+     "squares": [
+      "d2"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black's idea was to capture on h3, which the knight did a little later.",
+     "moves": [
+      "Nxh3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "He asks why White cannot take the knight on h3.",
+     "moves": [
+      "Nxh3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "question-to-viewers"
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "He answers his own question: White cannot take back on h3 because of Black's queen takes on h3.",
+     "moves": [],
+     "squares": [
+      "h3"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  }
+ ]
+}

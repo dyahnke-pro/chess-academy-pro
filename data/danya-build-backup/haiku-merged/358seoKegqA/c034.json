@@ -1,0 +1,63 @@
+{
+ "moments": [
+  {
+   "i": 159,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Losers may say the winner cheated, because their ego cannot take the defeat.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta"
+    }
+   ]
+  },
+  {
+   "i": 160,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "A GM playing an FM in a 3+0 game, he says, cannot just start accusing anyone.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta"
+    }
+   ]
+  },
+  {
+   "i": 161,
+   "ideas": []
+  },
+  {
+   "i": 162,
+   "ideas": []
+  },
+  {
+   "i": 163,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Playing at master level for a whole 15-minute game is statistically unlikely.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "High accuracy like that means the game needs a closer look.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

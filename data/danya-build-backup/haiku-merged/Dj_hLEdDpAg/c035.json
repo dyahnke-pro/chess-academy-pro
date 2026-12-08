@@ -1,0 +1,109 @@
+{
+ "moments": [
+  {
+   "i": 162,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Closing a bishop in with pawns on its own colour is not automatically bad; you must assess the actual position.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Playing a4 instead of b3, with the idea of a6 and a5, is an interesting question.",
+     "moves": [
+      "a4",
+      "b3",
+      "a6",
+      "a5"
+     ],
+     "squares": [
+      "a4",
+      "b3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "The bishop on g6 still has its diagonal, so it has plenty of room.",
+     "moves": [
+      "Bg6"
+     ],
+     "squares": [
+      "g6"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "g6"
+      }
+     ],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 163,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "After b3, taking on b3 is not scary; Black can simply capture and White is left with weak pawns.",
+     "moves": [
+      "b3",
+      "cxb3"
+     ],
+     "squares": [
+      "b3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "d4 is also playable, and he believes Bb5 is an established theory line the viewer can look up.",
+     "moves": [
+      "d4",
+      "Bb5"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "theory-popularity"
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "He is not sure of the evaluation, but it is quite possible that d4 is also good.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "king-safety",
+     "about": "try",
+     "text": "Black could simply castle here.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

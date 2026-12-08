@@ -1,0 +1,164 @@
+{
+ "moments": [
+  {
+   "i": 39,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Says Black's bishop on d3 is not as big a problem as it looks, since White can simply defend it.",
+     "moves": [
+      "Bd3"
+     ],
+     "squares": [
+      "d3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "d3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 40,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Describes the rook move to e1 as the way to defend the bishop on d3.",
+     "moves": [
+      "Re1"
+     ],
+     "squares": [
+      "e1",
+      "d3"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "e1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 41,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Says this is tremendously complex, and at this level the game just happens; you make the most of the chaos.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says a rook move to c1 is met by queen to a4, which defends the bishop and offers a queen trade.",
+     "moves": [
+      "Rc1",
+      "Qa4"
+     ],
+     "squares": [
+      "c1",
+      "a4",
+      "b5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "general",
+     "text": "Says Black found a strong resource here.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  },
+  {
+   "i": 42,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Says a rook move there lets Black take, and then White takes back.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 43,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says Rb1 is probably the better idea, and then Rec1 tries to get rid of the queen after Bc6.",
+     "moves": [
+      "Rb1",
+      "Bc6",
+      "Rec1"
+     ],
+     "squares": [
+      "b1",
+      "c6",
+      "c1"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "b1"
+      }
+     ],
+     "checked": "fixed"
+    }
+   ]
+  },
+  {
+   "i": 44,
+   "ideas": [
+    {
+     "kind": "tactic-missed",
+     "about": "board",
+     "text": "Says queen to a4 was a brilliant move he missed, and White has to take on a4.",
+     "moves": [
+      "Qa4",
+      "Qxa4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "a4"
+      }
+     ],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Says the ending is not worse for White, but now they have to enter an endgame.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

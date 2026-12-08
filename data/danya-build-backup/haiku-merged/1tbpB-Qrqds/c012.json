@@ -1,0 +1,92 @@
+{
+ "moments": [
+  {
+   "i": 40,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Even without queens there are tactical ideas, and after Qg5+ White still has reasonable chances to pose problems.",
+     "moves": [
+      "Qg5+"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He already sees an idea, though he does not say it yet.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "fragment"
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Even in a lost position, chess has magic: playing purposefully keeps the game alive.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 41,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Make moves aimed at making the opponent's task hard, without shooting yourself in the foot.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 42,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Black's rook on c8 hits the pawn on c3.",
+     "moves": [
+      "Rc8"
+     ],
+     "squares": [
+      "c8",
+      "c3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Defending c3 with king moves such as Kb2 or Kc2 squeezes too little out of the position.",
+     "moves": [
+      "Kb2",
+      "Kc2"
+     ],
+     "squares": [
+      "b2",
+      "c2"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Every tempo counts, so get the most out of each move.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

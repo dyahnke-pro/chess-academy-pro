@@ -1,0 +1,96 @@
+{
+ "moments": [
+  {
+   "i": 241,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "general",
+     "text": "Dark-square weaknesses on the kingside are the theme he points to.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "In an earlier game the bishop went to f8, then e7, and then his side played Bg5 to trade the bishops.",
+     "moves": [
+      "Bf8",
+      "Be7",
+      "Bg5"
+     ],
+     "squares": [
+      "f8",
+      "e7",
+      "g5"
+     ],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "A different opening offers a good example, which he calls a reverse King's Indian.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "The earlier game he shows is not a great illustration, though it still makes the point.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 242,
+   "ideas": [
+    {
+     "kind": "other-game",
+     "about": "board",
+     "text": "A strong Dutch GM he names, Picket, plays f4 here, the standard move.",
+     "moves": [
+      "f4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "The last two examples were about trading the light-squared bishop.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta"
+    },
+    {
+     "kind": "piece-square",
+     "about": "general",
+     "text": "The h3 and h6 squares are important jumping-off points for the King's Indian bishop, which does not always stay on g7.",
+     "moves": [],
+     "squares": [
+      "h3",
+      "h6",
+      "g7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "g7"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

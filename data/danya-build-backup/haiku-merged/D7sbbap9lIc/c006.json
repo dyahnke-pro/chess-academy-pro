@@ -1,0 +1,137 @@
+{
+ "moments": [
+  {
+   "i": 31,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's Qg6 leads to trouble for Black.",
+     "moves": [
+      "Qg6"
+     ],
+     "squares": [
+      "g6"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "g6"
+      }
+     ]
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "He says the squares around here are unforkable.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  },
+  {
+   "i": 32,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "f4 very likely wins at least a piece, and possibly the queen.",
+     "moves": [
+      "f4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 33,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Many players would be tempted to take on c4, which needs real care.",
+     "moves": [
+      "Bxc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "c4"
+      }
+     ]
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "The first question to ask is whether you can play the planned move anyway, despite the threat.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "He credits this question to a player named Sam, who teaches students to ask it.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "f4 was played in order to enable f5.",
+     "moves": [
+      "f4",
+      "f5"
+     ],
+     "squares": [
+      "f4",
+      "f5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Do not automatically get scared of a threat.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 34,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "A Black knight taking the bishop on e3 and hitting the queen looks scary, but it is not a real worry.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Taking Black's queen would give check, so the threat is answered.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

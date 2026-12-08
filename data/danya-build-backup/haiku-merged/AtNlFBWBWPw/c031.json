@@ -1,0 +1,90 @@
+{
+ "moments": [
+  {
+   "i": 97,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Black's Nc6 makes a lot of noise.",
+     "moves": [
+      "Nc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Queens are powerful but easy to attack, and a queen forced to move can become a liability.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 98,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "That is a creative move: Black counter-attacks instead of defending.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  },
+  {
+   "i": 99,
+   "ideas": [
+    {
+     "kind": "trade",
+     "about": "board",
+     "text": "Taking the queen keeps the material edge, up a knight and two pawns.",
+     "moves": [
+      "Nxe6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Black recaptures the queen, White takes his knight, and White ends up another knight up.",
+     "moves": [
+      "Nxe6",
+      "Nxe6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 100,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "We are going to be up material from here.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

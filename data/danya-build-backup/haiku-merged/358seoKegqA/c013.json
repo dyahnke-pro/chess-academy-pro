@@ -1,0 +1,96 @@
+{
+ "moments": [
+  {
+   "i": 57,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White is fine here, and this is probably equal; he does not know where he went wrong.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "They will analyze it afterward, a good learning experience for him too.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta"
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "There is a move he is scared of, which threatens Nxf2 and something with the bishop (garbled).",
+     "moves": [
+      "Nxf2"
+     ],
+     "squares": [
+      "f2"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "g4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 58,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He is in serious danger of losing this game.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Queen to d2 is White's idea.",
+     "moves": [
+      "Qd2"
+     ],
+     "squares": [
+      "d2"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d2"
+      }
+     ],
+     "checked": "fixed"
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "He hopes to lure Black into Bxe4, Rxe4, Rxf2, then Queen back to e1 leaves Black facing twin threats.",
+     "moves": [
+      "Bxe4",
+      "Rxe4",
+      "Rxf2",
+      "Qe1"
+     ],
+     "squares": [
+      "e4",
+      "f2",
+      "e1",
+      "g4"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    }
+   ]
+  }
+ ]
+}

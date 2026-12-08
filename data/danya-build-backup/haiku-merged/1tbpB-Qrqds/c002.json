@@ -1,0 +1,164 @@
+{
+ "moments": [
+  {
+   "i": 8,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Nc3 is a developing move.",
+     "moves": [
+      "Nc3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Bg5 would have been a better chance to blunder than Nc3.",
+     "moves": [
+      "Bg5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "He thinks Black will probably play Nf6 next, and says that stops him repeating the chance.",
+     "moves": [
+      "Nf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "kindWas": "other",
+     "sub": "prediction"
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black's Bb4 gives him the chance he wants, and he plans to answer with Bg5.",
+     "moves": [
+      "Bb4",
+      "Bg5"
+     ],
+     "squares": [
+      "b4",
+      "g5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "He finds the Bg5 idea a pretty believable move.",
+     "moves": [
+      "Bg5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Bg5 develops a piece for White.",
+     "moves": [
+      "Bg5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "He expects Black to take the bishop on g5 and would find it funny if Black did not.",
+     "moves": [],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "prediction"
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He reckons an opponent rated around 1400 should see the capture.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "ideas": []
+  },
+  {
+   "i": 12,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Ba6 is a bid to give the bishop away, inviting Black to capture it.",
+     "moves": [
+      "Ba6"
+     ],
+     "squares": [
+      "a6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Blundering a piece on purpose is one of the hardest things to achieve in chess.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Black captured on c3 with the bishop, giving check.",
+     "moves": [
+      "Bxc3+"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

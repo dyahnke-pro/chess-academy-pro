@@ -1,0 +1,115 @@
+{
+ "moments": [
+  {
+   "i": 141,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He calls the king move perfectly executed.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 142,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He is happy with the draw.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 143,
+   "ideas": []
+  },
+  {
+   "i": 144,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Analyse the game with the engine before celebrating the result.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He calls the opponent an absolute monster, a very strong player.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "opponent-read"
+    },
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "He says the opponent is still playing for a win here.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "other",
+     "sub": "opponent-read"
+    }
+   ]
+  },
+  {
+   "i": 145,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black came very close to winning here.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Rc1 loses, so it is not the move for Black.",
+     "moves": [
+      "Rc1"
+     ],
+     "squares": [
+      "c1"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 146,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "It is a draw, and Black found the only move.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "A draw holds only if Black does not get too cute.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

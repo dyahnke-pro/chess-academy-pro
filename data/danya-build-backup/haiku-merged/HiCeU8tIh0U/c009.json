@@ -1,0 +1,255 @@
+{
+ "moments": [
+  {
+   "i": 50,
+   "ideas": [
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "Queen to h5 has been played by famous players even in classical games.",
+     "moves": [
+      "Qh5"
+     ],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "h5"
+      }
+     ]
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Queen to h5 is not a bad move, but it is not good either.",
+     "moves": [
+      "Qh5"
+     ],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "h5"
+      }
+     ]
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Watch out for moves that block the development of your other pieces.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Queen to e7 is inaccurate because it blocks the bishop's development.",
+     "moves": [
+      "Qe7"
+     ],
+     "squares": [
+      "e7"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "e7"
+      },
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "c8"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "He asks how Black can still develop the bishop after Qe7.",
+     "moves": [],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "c8"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 51,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "The bishop development he is looking for is called a fianchetto.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Pawn to g6 also attacks the queen on h5.",
+     "moves": [
+      "g6"
+     ],
+     "squares": [
+      "h5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "g7"
+      },
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "h5"
+      }
+     ]
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Fianchettoing the bishop after g6 is the plan.",
+     "moves": [
+      "g6"
+     ],
+     "squares": [
+      "g7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "f8"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 52,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "White's knight to c3 attacks Black's queen and centralises the knight.",
+     "moves": [
+      "Nc3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "c3"
+      },
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "e7"
+      }
+     ]
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "There is no need to allow the knight to c3; Black should play g6.",
+     "moves": [
+      "g6"
+     ],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 53,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "White's queen on f3 cannot take the knight on f6, because Black's queen defends that square.",
+     "moves": [
+      "Qf3",
+      "Nxf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "f3"
+      }
+     ],
+     "checked": "fixed"
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "He mentions a possible continuation with d3.",
+     "moves": [
+      "d3"
+     ],
+     "squares": [
+      "d3"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  },
+  {
+   "i": 54,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "He mentions f6 as the next square to consider.",
+     "moves": [
+      "f6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  },
+  {
+   "i": 55,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Ask whether a queen move blocks the development of other pieces.",
+     "moves": [],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "d8"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

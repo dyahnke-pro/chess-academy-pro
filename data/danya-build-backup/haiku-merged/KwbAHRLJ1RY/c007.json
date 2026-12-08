@@ -1,0 +1,195 @@
+{
+ "moments": [
+  {
+   "i": 27,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Beginners often feel tempted to trade pieces whenever they can.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Taking the knight on f3 with the bishop is not necessary.",
+     "moves": [
+      "Bxf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "g4"
+      }
+     ]
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "The bishop on g4 pins White's knight on f3 to the queen, so it is valuable.",
+     "moves": [],
+     "squares": [
+      "g4",
+      "f3",
+      "d1"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "g4"
+      },
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "f3"
+      }
+     ]
+    },
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "He wonders at which point White will deviate from theory with h3.",
+     "moves": [
+      "h3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "theory-popularity"
+    }
+   ]
+  },
+  {
+   "i": 28,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Bh5 keeps the pin against the knight.",
+     "moves": [
+      "Bh5"
+     ],
+     "squares": [
+      "h5",
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "h5"
+      }
+     ]
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Retreating moves are not bad in themselves; they can be good or bad depending on the case.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Bh5 is perfectly acceptable here.",
+     "moves": [
+      "Bh5"
+     ],
+     "squares": [
+      "h5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "h5"
+      }
+     ]
+    },
+    {
+     "kind": "practical",
+     "about": "try",
+     "text": "A beginner may worry about White chasing the bishop with a pawn, such as g4.",
+     "moves": [
+      "g4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  },
+  {
+   "i": 29,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "White could chase the bishop with the pawn push g4.",
+     "moves": [
+      "g4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 30,
+   "ideas": [
+    {
+     "kind": "king-safety",
+     "about": "general",
+     "text": "Pushing pawns in front of your own king exposes the king and makes those pawns easier to attack.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "The push g4 would be a mistake for that reason.",
+     "moves": [
+      "g4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 31,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White's dxe5 plays into Black's hands.",
+     "moves": [
+      "dxe5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

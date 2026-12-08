@@ -1,0 +1,181 @@
+{
+ "moments": [
+  {
+   "i": 45,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Leaving the pawn on d6 is going to be a pretty big mistake.",
+     "moves": [],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "d6"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "There will be an idea that uses the pawn on d6 as a decoy.",
+     "moves": [],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "d6"
+      }
+     ]
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The strain on Black's position is just too much.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's pieces are not quite capable of dealing with it.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "This is not winning.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 46,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "A GM would play Nf3 or Nh3 with the knight on g5.",
+     "moves": [
+      "Nf3",
+      "Nh3"
+     ],
+     "squares": [
+      "f3",
+      "h3",
+      "g5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "g5"
+      }
+     ]
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "The knight is already lost, so it can ruin White's structure.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After Nf3, White takes on f3 and opens the g-file.",
+     "moves": [
+      "Nf3"
+     ],
+     "squares": [
+      "f3",
+      "g2"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "g2"
+      }
+     ]
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Opening the g-file could get Black checkmated unless Black is very careful.",
+     "moves": [],
+     "squares": [
+      "g2"
+     ],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Nf8 would not be a bad move for Black either.",
+     "moves": [
+      "Nf8"
+     ],
+     "squares": [
+      "f8"
+     ],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "move-only",
+     "about": "board",
+     "text": "The opponent finds a queen move.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  },
+  {
+   "i": 47,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "That line is definitely the best one so far.",
+     "moves": [
+      "d7"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "One idea he sees immediately is lifting a knight up.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 48,
+   "ideas": []
+  }
+ ]
+}

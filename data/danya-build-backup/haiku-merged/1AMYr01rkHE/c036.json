@@ -1,0 +1,52 @@
+{
+ "moments": [
+  {
+   "i": 147,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "The higher the rating, the more complicated this gets; you must engage fully with the position against strong players.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Black's b5 created a weakness he did not realize would cost him.",
+     "moves": [
+      "b5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He makes mistakes too, though his are more subtle.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "self-assessment"
+    }
+   ]
+  },
+  {
+   "i": 148,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He makes the same kinds of misjudgments as the viewers, so nobody should be put on a pedestal.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

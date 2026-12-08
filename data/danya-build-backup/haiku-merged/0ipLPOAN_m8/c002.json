@@ -1,0 +1,121 @@
+{
+ "moments": [
+  {
+   "i": 9,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says he has tried almost every system against the fianchetto over his career.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Says Black will play the classical system, the oldest of the options.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Says Black has many lines available against the fianchetto.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "other",
+     "sub": "theory-popularity"
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Says the classical system is not objectively best, but is a very practical way to play.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says the system is easy to learn and easy to understand.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says this is what he plays in his serious blitz games.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says Nbd7 is the first move of the system.",
+     "moves": [
+      "Nbd7"
+     ],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "ideas": []
+  },
+  {
+   "i": 13,
+   "ideas": [
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "Says Nbd7 is just as common as, if not more common than, Nc6.",
+     "moves": [
+      "Nbd7",
+      "Nc6"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "Says Nc6 is also a main line, called the Panno system.",
+     "moves": [
+      "Nc6"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Says Nc6 invites the move d5.",
+     "moves": [
+      "Nc6",
+      "d5"
+     ],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,113 @@
+{
+ "moments": [
+  {
+   "i": 13,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Black's Nf6 develops the knight.",
+     "moves": [
+      "Nf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "f6"
+      }
+     ]
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "In this kind of position White usually castles queenside to attack Black's king, which castles kingside, so both kings are attacked on opposite sides.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "He will look at the elements of an attack if Black castles.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "The knight could jump to g4 and dislodge White's bishop on e3.",
+     "moves": [
+      "Ng4"
+     ],
+     "squares": [
+      "g4",
+      "e3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "e3"
+      }
+     ]
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "h3 would stop Ng4, but he wants a move that also reinforces the centre.",
+     "moves": [
+      "h3"
+     ],
+     "squares": [
+      "h3",
+      "g4"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "He plays f3.",
+     "moves": [
+      "f3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "f3"
+      }
+     ]
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He will explain why after the game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta"
+    }
+   ]
+  }
+ ]
+}

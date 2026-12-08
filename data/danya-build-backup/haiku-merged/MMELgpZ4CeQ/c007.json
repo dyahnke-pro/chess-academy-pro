@@ -1,0 +1,101 @@
+{
+ "moments": [
+  {
+   "i": 35,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "He cannot guarantee that he reacted correctly to Be6.",
+     "moves": [
+      "Be6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "self-assessment"
+    }
+   ]
+  },
+  {
+   "i": 36,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He will check this with an engine because he is not sure of his reaction.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 37,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "The Gleck is not an opening for a long middlegame; quick miniatures come when Black does not react well.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 38,
+   "ideas": []
+  },
+  {
+   "i": 39,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Black's castling is actually a mistake.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [
+      "g8"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black makes common-sense developing moves but is just much worse.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 40,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "After Nxe5, the center fork trick works perfectly here.",
+     "moves": [
+      "Nxe5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "e5"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

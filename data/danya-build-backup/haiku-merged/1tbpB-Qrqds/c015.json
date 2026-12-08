@@ -1,0 +1,87 @@
+{
+ "moments": [
+  {
+   "i": 50,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "You often want to attack a pawn from the side, because that is much harder to stop.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Nf7 is harder for Black to stop than after Rf4.",
+     "moves": [
+      "Nf7",
+      "Rf4"
+     ],
+     "squares": [
+      "f7",
+      "f4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "There is an immediate refutation for Black, which he sees.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 51,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "He hopes Black misses and plays f6.",
+     "moves": [
+      "f6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "prediction"
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He thinks, if his understanding of this level is right, there is a non-zero chance of pulling off a miracle.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Bb4 is the strong reply that Black finds, but the game is not over after it.",
+     "moves": [
+      "Bb4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Put yourself in the opponent's shoes: he may not know the move exists.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+{
+ "moments": [
+  {
+   "i": 66,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Rg5 looks like a nice defensive move.",
+     "moves": [
+      "Bxg7",
+      "fxg7+"
+     ],
+     "squares": [
+      "g7",
+      "h8"
+     ],
+     "pieces": [],
+     "checked": "lead"
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Re5 is a nice defensive move, but it is one he already saw.",
+     "moves": [
+      "Re5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Qh7 is just checking, and White needs to look at the whole board.",
+     "moves": [
+      "Qh7+"
+     ],
+     "squares": [
+      "h7"
+     ],
+     "pieces": [],
+     "checked": "fixed"
+    }
+   ]
+  },
+  {
+   "i": 67,
+   "ideas": []
+  },
+  {
+   "i": 68,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "general",
+     "text": "The development moves were already explained: Na3, then Nc4 pressuring the central pawn.",
+     "moves": [
+      "Na3",
+      "Nc4"
+     ],
+     "squares": [
+      "a3",
+      "c4"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  },
+  {
+   "i": 69,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "That is a weakening move, but at least White is not susceptible to f4.",
+     "moves": [],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "checked": "fixed"
+    }
+   ]
+  },
+  {
+   "i": 70,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Ask yourself what a good move would be in this position.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "moments": [
+  {
+   "i": 31,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Opposite-side castling positions are full of pitfalls for anyone who has not played them before.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "In opposite-side castling, both sides attack each other's king, so there are many tactics.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He guesses many viewers came after The Queen's Gambit, and Beth Harmon would be good at these positions.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "kindWas": "other",
+     "sub": "meta"
+    }
+   ]
+  },
+  {
+   "i": 32,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "These positions suit his own aggressive style, so he enjoys them.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "taste-style"
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "A 15-minute game gives both sides time to think through the consequences, unlike three-minute games.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black is thinking about whether to take on e6.",
+     "moves": [],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "e6"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

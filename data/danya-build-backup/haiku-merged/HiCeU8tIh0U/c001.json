@@ -1,0 +1,146 @@
+{
+ "moments": [
+  {
+   "i": 6,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "White cannot take the knight on f6 because it is defended.",
+     "moves": [],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "f6"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "He wants to chase White's queen away from f3.",
+     "moves": [],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "f3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Knight to d4 centralises the knight.",
+     "moves": [
+      "Nd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "d4"
+      }
+     ]
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "The rule against moving one piece twice in the opening has many exceptions.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "White has already moved the queen twice, so Black can spend a tempo.",
+     "moves": [
+      "Qh5",
+      "Qf3"
+     ],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "f3"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "He accepts a one-move delay to remove the annoying queen.",
+     "moves": [],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "f3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "He would normally play bishop to g7 but is illustrating a different idea.",
+     "moves": [
+      "Bg7"
+     ],
+     "squares": [
+      "g7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "f8"
+      }
+     ]
+    },
+    {
+     "kind": "move-only",
+     "about": "board",
+     "text": "He notes that White's queen went to e3.",
+     "moves": [
+      "Qe3"
+     ],
+     "squares": [
+      "e3"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "e3"
+      }
+     ],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  }
+ ]
+}

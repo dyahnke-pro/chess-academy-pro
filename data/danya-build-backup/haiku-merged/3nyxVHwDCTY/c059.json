@@ -1,0 +1,164 @@
+{
+ "moments": [
+  {
+   "i": 233,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "the streamer resisted the urge to play Bf5 and kept that move in reserve.",
+     "moves": [
+      "Bf5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "If the opponent is missing a move like this, keeping it in reserve can be good.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "the streamer tried to provoke White into playing b3.",
+     "moves": [
+      "b3"
+     ],
+     "squares": [
+      "b3"
+     ],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Bf5 would be much stronger now, because the rook is trapped.",
+     "moves": [
+      "Bf5"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If the rook slides back into the corner, Nxd5 is a simple tactic that exposes a discovered attack on the rook.",
+     "moves": [
+      "Nxd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Rook to b2 is the next move he names.",
+     "moves": [
+      "Rb2"
+     ],
+     "squares": [
+      "b2"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 234,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "try",
+     "text": "In all cases the rook is trapped again.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "A5 grabs space and prevents b4.",
+     "moves": [
+      "a5"
+     ],
+     "squares": [
+      "a5",
+      "b4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A5 is a very typical King's Indian move.",
+     "moves": [
+      "a5"
+     ],
+     "squares": [
+      "a5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "The opponent dodged some of these bullets early on.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "opponent-read"
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "The opponent played really well for a long time before things crumbled.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Playing e5 was the serious mistake.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "The e5 move created the positional threat of cxd5.",
+     "moves": [
+      "cxd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "c4"
+      }
+     ],
+     "boardCheck": "needs-screen"
+    }
+   ]
+  }
+ ]
+}

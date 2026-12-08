@@ -1,0 +1,191 @@
+{
+ "moments": [
+  {
+   "i": 36,
+   "ideas": []
+  },
+  {
+   "i": 37,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "If Black plays e5, White will cross that bridge when they get there.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Bh4 is the typical retreating move.",
+     "moves": [
+      "Bh4"
+     ],
+     "squares": [
+      "h4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "h4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 38,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "He had kind of expected Nh5.",
+     "moves": [
+      "Nh5"
+     ],
+     "squares": [
+      "h5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "h5"
+      }
+     ]
+    },
+    {
+     "kind": "trade",
+     "about": "try",
+     "text": "Black's position leads to a trade of the dark-squared bishops, which White is not forced to enter.",
+     "moves": [
+      "Bxe7"
+     ],
+     "squares": [
+      "e7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "White can drop the bishop back to g3, a prospect people often forget.",
+     "moves": [
+      "Bg3"
+     ],
+     "squares": [
+      "g3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Retreating to g3 keeps both of White's bishops on the board.",
+     "moves": [
+      "Bg3"
+     ],
+     "squares": [
+      "g3"
+     ],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "piece-square",
+     "about": "try",
+     "text": "The bishop from e7 can reposition itself to f6.",
+     "moves": [],
+     "squares": [
+      "e7",
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "e7"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The unstated battle in this position is for control of d4.",
+     "moves": [],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  },
+  {
+   "i": 39,
+   "ideas": []
+  },
+  {
+   "i": 40,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black wants at least two things; the old idea of e5 followed by a knight to d4 is less scary now.",
+     "moves": [
+      "e5",
+      "Nd4"
+     ],
+     "squares": [
+      "e5",
+      "d4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "After e5, Nd5 can be met, giving White an outpost of its own.",
+     "moves": [
+      "Nd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "The scarier prospect for White is the knight going to f4.",
+     "moves": [
+      "Nf4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "g3 weakens the king side a little, so he would not play it unless desperate.",
+     "moves": [
+      "g3"
+     ],
+     "squares": [
+      "g3"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

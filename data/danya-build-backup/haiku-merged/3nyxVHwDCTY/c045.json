@@ -1,0 +1,95 @@
+{
+ "moments": [
+  {
+   "i": 167,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "At around the 1700 to 1800 level, King's Indian players can expect to meet more mainstream lines.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "theory-popularity"
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "The fianchetto is often recommended as a reliable way to get a small but steady advantage, and he does not think that is true.",
+     "moves": [
+      "g3"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Black has several compelling ways to fight for equality, and the right choice depends on the kind of position Black wants.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 168,
+   "ideas": [
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "He is showing the variation he used over the board until he became an IM, which brought him a lot of success.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "This variation has a tremendous amount of practical value and should work well at this level.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "The traditional way to play the King's Indian is to prepare ...e5.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 169,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black gets ...e5 ready by playing ...Nbd7.",
+     "moves": [
+      "Nbd7",
+      "e5"
+     ],
+     "squares": [
+      "d7",
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "d7"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

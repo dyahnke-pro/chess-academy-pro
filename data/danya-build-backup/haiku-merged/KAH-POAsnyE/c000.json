@@ -1,0 +1,142 @@
+{
+ "moments": [
+  {
+   "i": 0,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "Names 1.d4 as the Queen's Gambit line he has been playing.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "Names e4 as the Blackmar-Diemer Gambit.",
+     "moves": [
+      "e4"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "Says the gambit shows up at beginner level and sometimes at high level.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says the best answer to the Blackmar is to take the pawn.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Expects White to play f3 against the pawn on e4, and says that is fine.",
+     "moves": [
+      "f3"
+     ],
+     "squares": [
+      "e4",
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "e4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Calls White's Nc3 a nice move.",
+     "moves": [
+      "Nc3"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says the next move is Nf6.",
+     "moves": [
+      "Nf6"
+     ],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Nf6 defends the pawn on e4.",
+     "moves": [
+      "Nf6"
+     ],
+     "squares": [
+      "e4",
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "f6"
+      }
+     ]
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says White does not seem to know how to continue.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Compares the Blackmar idea to the Smith-Morra Gambit seen from the other side of the board.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "theory-popularity"
+    }
+   ]
+  }
+ ]
+}

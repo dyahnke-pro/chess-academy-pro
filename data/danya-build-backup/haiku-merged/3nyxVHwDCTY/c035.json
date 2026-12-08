@@ -1,0 +1,231 @@
+{
+ "moments": [
+  {
+   "i": 131,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Bg5 is a mistake, because ...Nxf3 is check and White loses the bishop.",
+     "moves": [
+      "Bg5",
+      "Nxf3"
+     ],
+     "squares": [
+      "g5",
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c1"
+      },
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "d4"
+      }
+     ]
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Capturing on d4 is the other option White has here.",
+     "moves": [
+      "Nxd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "d4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 132,
+   "ideas": []
+  },
+  {
+   "i": 133,
+   "ideas": []
+  },
+  {
+   "i": 134,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Everything is totally winning here; the rest is pedantry.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Qxd4 is not the best capture for White, because it lets the knight rejoin the game through c5.",
+     "moves": [
+      "Qxd4",
+      "Nc5"
+     ],
+     "squares": [
+      "d4",
+      "c5"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d1"
+      },
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "d4"
+      }
+     ]
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "There is a small weakness on b3.",
+     "moves": [],
+     "squares": [
+      "b3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "piece-square",
+     "about": "try",
+     "text": "White would have to move the bishop away from the centre, which lets Black develop the bishop instead of going for an extra pawn.",
+     "moves": [],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "e4"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The real prize is on d6 and f6, and White should keep the eyes focused there.",
+     "moves": [],
+     "squares": [
+      "d6",
+      "f6"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 135,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Knight to c3 comes to mind, to speed up getting the knight to one of the key squares while keeping the other knight out of play.",
+     "moves": [
+      "Nc3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "b1"
+      }
+     ]
+    },
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "Black might answer with ...Bb7.",
+     "moves": [
+      "Bb7"
+     ],
+     "squares": [
+      "b7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "c8"
+      }
+     ],
+     "kindWas": "other",
+     "sub": "prediction"
+    },
+    {
+     "kind": "trade",
+     "about": "try",
+     "text": "If Black plays ...Bb7, White is happy to trade bishops.",
+     "moves": [
+      "Bb7",
+      "Bxb7"
+     ],
+     "squares": [
+      "b7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c1"
+      }
+     ],
+     "boardCheck": "needs-screen"
+    }
+   ]
+  },
+  {
+   "i": 136,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "try",
+     "text": "Taking on d4 is not a bad idea, but as a matter of principle he wants to leave the knight on d4 for as long as possible.",
+     "moves": [
+      "Nxd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "d4"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Leaving the knight on d4 keeps two different routes open for White's pieces.",
+     "moves": [],
+     "squares": [
+      "d4"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

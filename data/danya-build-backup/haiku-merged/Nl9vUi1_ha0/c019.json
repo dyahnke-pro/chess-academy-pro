@@ -1,0 +1,70 @@
+{
+ "moments": [
+  {
+   "i": 92,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "When you see a forkable square, the correct move can come on the other side of the board.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "b4 chases the bishop and the knight and sets up a fork thread.",
+     "moves": [
+      "b4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He asks for questions about whole board awareness before the next game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta"
+    }
+   ]
+  },
+  {
+   "i": 93,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He will play with the white pieces again.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta"
+    }
+   ]
+  },
+  {
+   "i": 94,
+   "ideas": []
+  },
+  {
+   "i": 95,
+   "ideas": []
+  },
+  {
+   "i": 96,
+   "ideas": []
+  },
+  {
+   "i": 97,
+   "ideas": []
+  }
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "moments": [
+  {
+   "i": 59,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Things get even worse for Black after Bg5, which is also quite good for White.",
+     "moves": [
+      "Bg5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 60,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "There is more to analyze here, and he will get to it later.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta"
+    }
+   ]
+  },
+  {
+   "i": 61,
+   "ideas": []
+  },
+  {
+   "i": 62,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "d6 is the best move for Black in this position.",
+     "moves": [
+      "d6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 63,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "He expects this position to come up multiple times after d3.",
+     "moves": [
+      "d3"
+     ],
+     "squares": [
+      "d3"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "prediction"
+    }
+   ]
+  },
+  {
+   "i": 64,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "This goes beyond the scope of the current game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta"
+    }
+   ]
+  }
+ ]
+}

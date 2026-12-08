@@ -1,0 +1,218 @@
+{
+ "moments": [
+  {
+   "i": 27,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "bxc4 softens up the c4 pawn so nothing protects it.",
+     "moves": [
+      "bxc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Knight to d2 then attacks that pawn.",
+     "moves": [
+      "Nd2"
+     ],
+     "squares": [
+      "d2",
+      "c4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Queen to e2 is another idea, which he calls very smart.",
+     "moves": [
+      "Qe2"
+     ],
+     "squares": [
+      "e2"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 28,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Queen to e2 is good, and the knight to d2 has a similarly good secondary idea.",
+     "moves": [
+      "Qe2",
+      "Nd2"
+     ],
+     "squares": [
+      "e2",
+      "d2"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Queen to e4 gives two ideas with one move.",
+     "moves": [
+      "Qe4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 29,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "The queen and bishop battery threatens checkmate.",
+     "moves": [
+      "Qe2"
+     ],
+     "squares": [
+      "e2",
+      "c2"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "e2"
+      },
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c2"
+      }
+     ]
+    },
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "He asks how Black can defend.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "question-to-viewers"
+    }
+   ]
+  },
+  {
+   "i": 30,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "Black needs something against the battery threat, which he starts to explain.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 31,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "The rook on a8 is attacked from e4, but the knight on b6 defends it.",
+     "moves": [
+      "Qe4"
+     ],
+     "squares": [
+      "a8",
+      "b6"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "a8"
+      },
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "b6"
+      }
+     ]
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Bishop to f5 can be taken, since White has an x-ray defence on that square.",
+     "moves": [
+      "Bf5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Black must choose between g6 and Qg6, and without Qg6 the queen reaches h7.",
+     "moves": [
+      "g6",
+      "Qg6",
+      "Qh7"
+     ],
+     "squares": [
+      "g6",
+      "h7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "g6 would tremendously weaken the king's side.",
+     "moves": [
+      "g6"
+     ],
+     "squares": [
+      "g6"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 32,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black is in a lose-lose scenario, which is devastating.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "This shows how effective a battery can be.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

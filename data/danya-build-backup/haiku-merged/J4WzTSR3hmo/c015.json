@@ -1,0 +1,120 @@
+{
+ "moments": [
+  {
+   "i": 52,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Pushing the b-pawn to b4 would be a blunder here.",
+     "moves": [
+      "b4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "b2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 53,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Rook to b1 is a necessity to guard the pawn for now, not a permanent setup.",
+     "moves": [
+      "Rab1"
+     ],
+     "squares": [
+      "b1",
+      "b2"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "b1"
+      }
+     ]
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "After Nb5, Black's rook can slide to b7 and hit the knight.",
+     "moves": [
+      "Nb5",
+      "Rb7"
+     ],
+     "squares": [
+      "b5",
+      "b7"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "c7"
+      },
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "c3"
+      }
+     ]
+    },
+    {
+     "text": "The pawn on b2 defends the knight on c3, which is why the rook has to guard that pawn for now.",
+     "kind": "piece-square",
+     "about": "board",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fieldCheck": "missed idea given as text only",
+     "checked": "added-by-checker",
+     "kindWas": "unknown",
+     "sub": "re-kinded"
+    }
+   ]
+  },
+  {
+   "i": 54,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Knight to c6 next would protect the pawn and attack the rook on b8.",
+     "moves": [
+      "Nc6"
+     ],
+     "squares": [
+      "c6",
+      "b8"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "d4"
+      }
+     ]
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Breaking basic principles does not matter much while he is a piece up.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

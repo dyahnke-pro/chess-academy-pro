@@ -1,0 +1,228 @@
+{
+ "moments": [
+  {
+   "i": 46,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Says the queen is pinned and mate comes in three moves, starting with dxc6.",
+     "moves": [
+      "dxc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "b6"
+      }
+     ]
+    },
+    {
+     "kind": "piece-square",
+     "about": "try",
+     "text": "Says d7 is protected by Black's knight on f6.",
+     "moves": [],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "f6"
+      }
+     ],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Says it is good practice to visualize mating lines in your head without moving the pieces.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 47,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Says after Kc7, the mating move is Bf4.",
+     "moves": [
+      "Kc7",
+      "Bf4"
+     ],
+     "squares": [
+      "f4",
+      "c7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c1"
+      }
+     ]
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Says bringing the queenside pieces out is worthwhile, as Bf4 shows.",
+     "moves": [
+      "Bf4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 48,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "Says White's knight on g5 defends the rook on e6, which is very important.",
+     "moves": [
+      "dxc6+"
+     ],
+     "squares": [
+      "g5",
+      "e6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "g5"
+      },
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "e6"
+      }
+     ]
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Says Bf4 is the mate after Kc7, since Black's Bd6 is the defence that makes it take three moves, and Qxd6 is mate.",
+     "moves": [
+      "Bf4",
+      "Bd6",
+      "Qxd6"
+     ],
+     "squares": [
+      "f4",
+      "d6"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c1"
+      },
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "f8"
+      },
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 49,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Calls the attack straightforward.",
+     "moves": [
+      "Kc7"
+     ],
+     "squares": [
+      "c7"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "b",
+       "square": "c7"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 50,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Calls Bf4+ a devastating check that ends the game on the spot.",
+     "moves": [
+      "Bf4+"
+     ],
+     "squares": [
+      "f4",
+      "c7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "f4"
+      }
+     ]
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Says it is a straightforward game that shows the power of the pieces.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 51,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "Refers to the line they played as a French line.",
+     "moves": [
+      "Bd6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "d6"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

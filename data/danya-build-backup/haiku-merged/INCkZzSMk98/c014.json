@@ -1,0 +1,115 @@
+{
+ "moments": [
+  {
+   "i": 82,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "The easy move here is queen to a square he does not finish naming.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 83,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Bd3 is a forcing move.",
+     "moves": [
+      "Bd3"
+     ],
+     "squares": [
+      "d3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "h3"
+      }
+     ],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If Black plays g6, the seventh rank opens and allows a ladder mate.",
+     "moves": [
+      "g6"
+     ],
+     "squares": [
+      "g6"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 84,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "There are several ways to win here.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Because of the pin, the rook is mobile, so Rf8.",
+     "moves": [
+      "Rf8"
+     ],
+     "squares": [
+      "f8"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    }
+   ]
+  },
+  {
+   "i": 85,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says it is easy and calls it good game.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 86,
+   "ideas": [
+    {
+     "kind": "move-only",
+     "about": "board",
+     "text": "He notes that Black takes the new queen.",
+     "moves": [
+      "Qxc8"
+     ],
+     "squares": [
+      "c8"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  },
+  {
+   "i": 87,
+   "ideas": []
+  }
+ ]
+}

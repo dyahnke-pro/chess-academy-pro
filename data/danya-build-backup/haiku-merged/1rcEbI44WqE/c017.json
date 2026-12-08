@@ -1,0 +1,120 @@
+{
+ "moments": [
+  {
+   "i": 93,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Says taking on d4 gets Black no more than that pawn.",
+     "moves": [
+      "Bxd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "d4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 94,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Says in endgames you want the king as close to the centre as possible, away from mating nets.",
+     "moves": [
+      "Rf6+"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "f6"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 95,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "board",
+     "text": "Says Ke2 is better than Ke1, because it centralises the king and avoids random mating nets.",
+     "moves": [
+      "Ke2"
+     ],
+     "squares": [
+      "e2",
+      "e1"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "w",
+       "square": "e2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 96,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Says rook to c8 is mate, and calls it a tough game.",
+     "moves": [
+      "Rc8"
+     ],
+     "squares": [
+      "c8"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "c8"
+      }
+     ]
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Says the game had many mistakes, and he does not pretend he played well.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "game-summary"
+    }
+   ]
+  },
+  {
+   "i": 97,
+   "ideas": [
+    {
+     "kind": "tactic-missed",
+     "about": "general",
+     "text": "Says he missed an earlier chance to finish the game, around the queen moves, and cannot say why.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

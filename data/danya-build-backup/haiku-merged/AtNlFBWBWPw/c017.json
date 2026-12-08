@@ -1,0 +1,140 @@
+{
+ "moments": [
+  {
+   "i": 48,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "The knight on c5 keeps the pressure on the weak d5 pawn.",
+     "moves": [
+      "Nc5"
+     ],
+     "squares": [
+      "c5",
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "c5"
+      },
+      {
+       "piece": "p",
+       "color": "b",
+       "square": "d5"
+      }
+     ]
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "Black can chase the knight away with b6, but that does not settle the matter.",
+     "moves": [
+      "b6"
+     ],
+     "squares": [
+      "b6",
+      "c5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The knight could later centralise on e4, a square the d5 pawn seems to defend.",
+     "moves": [
+      "Ne4"
+     ],
+     "squares": [
+      "e4",
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "c3"
+      }
+     ]
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "He says the d5 pawn is pinned and cannot move.",
+     "moves": [],
+     "squares": [
+      "d5",
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "d5"
+      }
+     ],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 49,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "general",
+     "text": "Black's undeveloped queenside makes the attack on d5 hard to meet.",
+     "moves": [],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "p",
+       "color": "b",
+       "square": "d5"
+      }
+     ]
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "Had Black developed the queenside, with the bishop on f5, the attack on d5 would be much easier for Black to deal with.",
+     "moves": [],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He guesses Black will reply b6, perhaps because Black is trying something different.",
+     "moves": [
+      "b6"
+     ],
+     "squares": [
+      "b6"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "prediction"
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "He expects White to eliminate the d5 pawn.",
+     "moves": [],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

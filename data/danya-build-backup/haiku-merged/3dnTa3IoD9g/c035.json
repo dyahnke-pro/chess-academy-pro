@@ -1,0 +1,123 @@
+{
+ "moments": [
+  {
+   "i": 91,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "e6 is check and causes total destruction.",
+     "moves": [
+      "e6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If Black takes with a bishop, White still has a strong reply.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Black resigned after Bf8, because mate comes in three moves.",
+     "moves": [
+      "Bf8",
+      "Kg7"
+     ],
+     "squares": [
+      "f8",
+      "g7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "A pawn promotes with checkmate.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "The pieces work together, with pawns defending the queen and the bishop.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    },
+    {
+     "kind": "practical",
+     "about": "board",
+     "text": "E6 is so obvious that a player's hand should just play it.",
+     "moves": [
+      "e6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 92,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "The pawn supports the queen, and the rook holds the fork square.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black is overwhelmed step by step despite being a piece up.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Rxc4 let the attack happen.",
+     "moves": [
+      "Rxc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Black had to remove the threat at any cost, even giving up the centre pawns.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He thinks the sacrifice had high practical value, though it is technically unsound.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

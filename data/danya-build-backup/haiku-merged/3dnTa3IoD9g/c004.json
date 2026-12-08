@@ -1,0 +1,115 @@
+{
+ "moments": [
+  {
+   "i": 20,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black is worse here after Nxd4.",
+     "moves": [
+      "Nxd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "d4"
+      }
+     ]
+    },
+    {
+     "kind": "piece-square",
+     "about": "try",
+     "text": "He says the instinct to put the other knight on c6 is natural, but black is worse.",
+     "moves": [
+      "Nc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "b1"
+      }
+     ],
+     "checked": "fixed"
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Qb6 is the best chance for Black to equalise.",
+     "moves": [
+      "Qb6"
+     ],
+     "squares": [
+      "b6"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "d8"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "ideas": []
+  },
+  {
+   "i": 23,
+   "ideas": []
+  },
+  {
+   "i": 24,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "He expects Black to answer the capture with a6.",
+     "moves": [
+      "a6"
+     ],
+     "squares": [
+      "a6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "a6"
+      }
+     ],
+     "kindWas": "other",
+     "sub": "prediction"
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "ideas": [
+    {
+     "kind": "history",
+     "about": "board",
+     "text": "This is still a well-known line with many games in the database.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

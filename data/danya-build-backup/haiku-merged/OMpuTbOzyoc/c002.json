@@ -1,0 +1,234 @@
+{
+ "moments": [
+  {
+   "i": 12,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Bd3 is almost a prophylactic move.",
+     "moves": [
+      "Bd3"
+     ],
+     "squares": [
+      "d3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "f1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Bd3 defends the e4 pawn, so bad things cannot happen to it.",
+     "moves": [
+      "Bd3"
+     ],
+     "squares": [
+      "d3",
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "d3"
+      }
+     ]
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "He expects Black to settle down and play Bb7.",
+     "moves": [
+      "Bb7"
+     ],
+     "squares": [
+      "b7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "c8"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The setup is pretty sensible and nothing is horribly wrong with it.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "practical",
+     "about": "board",
+     "text": "Black will have to be extremely careful.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "b4 is not a threat, for a conceptual reason.",
+     "moves": [
+      "b4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "b5"
+      }
+     ]
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "b4 is also not a threat for a specific reason.",
+     "moves": [
+      "b4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "b5"
+      }
+     ]
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If Black plays b4, White can win it with Qa4 check.",
+     "moves": [
+      "b4",
+      "Qa4"
+     ],
+     "squares": [
+      "a4",
+      "b4"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Black could answer Qa4 with a knight move; he will go into it after the game.",
+     "moves": [
+      "Qa4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    },
+    {
+     "kind": "king-safety",
+     "about": "try",
+     "text": "White can castle, unless Black plays first.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Black's Nc6 loses the game there too.",
+     "moves": [
+      "Nc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "b8"
+      }
+     ]
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Nc6 runs into a very pretty tactical sequence.",
+     "moves": [
+      "Nc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "b8"
+      }
+     ]
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "He expects Black to play Nbd7.",
+     "moves": [
+      "Nbd7"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "b8"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

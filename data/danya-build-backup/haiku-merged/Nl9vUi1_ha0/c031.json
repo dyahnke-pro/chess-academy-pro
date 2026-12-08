@@ -1,0 +1,113 @@
+{
+ "moments": [
+  {
+   "i": 145,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "No matter where the king goes, White can recapture the queen with check.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "If the king goes to e7, White takes the bishop with check, then recaptures the queen, and is completely winning.",
+     "moves": [
+      "Ke7"
+     ],
+     "squares": [
+      "e7"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "This is a subtle point, and White is completely winning.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "general",
+     "text": "Black's last chance was e5, and the knight move to e5 is a difficult one for White.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen",
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  },
+  {
+   "i": 146,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Re1 pins the queen, which is one candidate.",
+     "moves": [
+      "Re1"
+     ],
+     "squares": [
+      "e1"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "e1"
+      }
+     ],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "The crushing blow is not easy to deliver here, because Black's bishop on e7 is there.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "A calm line is Bxb4, then Qxd4, then a move like Qe2, aiming for a6 and setting up Be3.",
+     "moves": [
+      "Bxb4",
+      "Qxd4",
+      "Qe2"
+     ],
+     "squares": [
+      "b4",
+      "d4",
+      "e2",
+      "a6",
+      "e3"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "When you do not see the direct win, make slower moves instead.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

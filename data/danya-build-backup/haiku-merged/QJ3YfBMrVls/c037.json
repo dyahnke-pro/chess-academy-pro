@@ -1,0 +1,48 @@
+{
+ "moments": [
+  {
+   "i": 146,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He shows a file from 2015, when he was already a grandmaster.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "story-history"
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "The file is his Chigorin, analysed from Black's side.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 147,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "This is one of his main lines, kept as a ChessBase file that can be exported to PGN.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He writes long text notes in the file because he reviews it years later.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

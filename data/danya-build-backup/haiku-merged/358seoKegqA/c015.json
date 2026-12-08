@@ -1,0 +1,106 @@
+{
+ "moments": [
+  {
+   "i": 61,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "This move causes a lot of problems for White but does not win, leading to a good position for Black.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Black may go for Bxe4, Rxe4 and Rxf2, a line he is curious about, probably a sacrifice.",
+     "moves": [
+      "Rxe4",
+      "Rxf2"
+     ],
+     "squares": [
+      "e4",
+      "f2"
+     ],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He is very curious what the opponent wants here.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "opponent-read"
+    }
+   ]
+  },
+  {
+   "i": 62,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "After Qe1 and Rxg2, the exchange is not terrifying for White.",
+     "moves": [
+      "Qe1",
+      "Rxg2"
+     ],
+     "squares": [
+      "e1",
+      "g2"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "He has two reasons he does not find it scary, which he goes on to explain.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "fragment"
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "White can bail out, and he thinks they probably should.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 63,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "They should probably bail out because the king is permanently weak.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "piece-square",
+     "about": "try",
+     "text": "The knight on e3 is super strong.",
+     "moves": [],
+     "squares": [
+      "e3"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 64,
+   "ideas": []
+  }
+ ]
+}

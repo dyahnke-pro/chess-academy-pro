@@ -1,0 +1,87 @@
+{
+ "moments": [
+  {
+   "i": 105,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "c4 is the engine's top move, and it made him suspicious because it is hard to play.",
+     "moves": [
+      "c4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "cheat-analysis"
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says Rc1 is also the top move and Bb4 is also among the top moves.",
+     "moves": [
+      "Rc1",
+      "Bb4"
+     ],
+     "squares": [
+      "c1",
+      "b4"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "kindWas": "other",
+     "sub": "cheat-analysis"
+    }
+   ]
+  },
+  {
+   "i": 106,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Ra6 and Kh2 were both top-level moves, Kh2 being the engine's second choice.",
+     "moves": [
+      "Ra6",
+      "Kh2"
+     ],
+     "squares": [
+      "a6",
+      "h2"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "cheat-analysis"
+    },
+    {
+     "kind": "why-not-move",
+     "about": "general",
+     "text": "Taking on b4 led to equality, and Rb7 would have been the more patient move.",
+     "moves": [
+      "Rxb4",
+      "Rb7"
+     ],
+     "squares": [
+      "b4",
+      "b7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Rd5 was very accurate.",
+     "moves": [
+      "Rd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

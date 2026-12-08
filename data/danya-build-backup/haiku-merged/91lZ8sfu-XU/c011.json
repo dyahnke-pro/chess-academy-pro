@@ -1,0 +1,153 @@
+{
+ "moments": [
+  {
+   "i": 49,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "He likes Black's pawns, comparing them to a Maróczy bind shifted over.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "analogy-joke"
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says the opponent played well at first, and that b3 was even, which is where the opponent started going wrong.",
+     "moves": [
+      "b3"
+     ],
+     "squares": [
+      "b3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "White has to open the position as quickly as possible.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Bishop to a3 is the correct move here, in his view.",
+     "moves": [
+      "Ba3"
+     ],
+     "squares": [
+      "a3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c1"
+      }
+     ]
+    },
+    {
+     "kind": "piece-square",
+     "about": "try",
+     "text": "The bishop on d6 is an excellent piece: it guards e5 and aims at the king.",
+     "moves": [
+      "Bd6"
+     ],
+     "squares": [
+      "d6",
+      "e5"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 50,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Bishop to a3 offers a trade that Black cannot really do anything about.",
+     "moves": [
+      "Ba3"
+     ],
+     "squares": [
+      "a3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c1"
+      }
+     ]
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Pawn to c6 does not work, he says.",
+     "moves": [
+      "c6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "c7"
+      }
+     ]
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "After g6 and a trade, he still thinks Black is slightly better.",
+     "moves": [
+      "g6"
+     ],
+     "squares": [
+      "g6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "g7"
+      }
+     ]
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "If White plays c4 and then Nc3, he thinks White has a pretty reasonable position.",
+     "moves": [
+      "c4",
+      "Nc3"
+     ],
+     "squares": [
+      "c4",
+      "c3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The e5 square is not a weak square, and Black should not fear it.",
+     "moves": [],
+     "squares": [
+      "e5"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

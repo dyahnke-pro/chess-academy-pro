@@ -1,0 +1,177 @@
+{
+ "moments": [
+  {
+   "i": 118,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Queen to d6 attacks the bishop on c5.",
+     "moves": [
+      "Qd6"
+     ],
+     "squares": [
+      "d6",
+      "c5"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d6"
+      },
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "c5"
+      }
+     ]
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "By the book, activate your pieces.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "He says Black drops the bishop on c5, which the queen move threatens.",
+     "moves": [
+      "Qd6"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 119,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Queen to e5 is chosen to induce a weakness in Black's position.",
+     "moves": [
+      "Qe5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "e5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 120,
+   "ideas": []
+  },
+  {
+   "i": 121,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says he is not counting on Black blundering.",
+     "moves": [
+      "Bc4+"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c4"
+      }
+     ],
+     "kindWas": "other",
+     "sub": "prediction"
+    }
+   ]
+  },
+  {
+   "i": 122,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The check on Kh8 is not the point; the point is inducing a weakness.",
+     "moves": [
+      "Bc4+"
+     ],
+     "squares": [
+      "h8"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "b",
+       "square": "h8"
+      }
+     ]
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He calls the position a beautiful win.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 123,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Rook takes f6 breaks open the diagonal, and Black's king has no squares left, so it threatens mate.",
+     "moves": [
+      "Rxf6"
+     ],
+     "squares": [
+      "f6",
+      "g7",
+      "h8"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "f6"
+      },
+      {
+       "piece": "K",
+       "color": "b",
+       "square": "h8"
+      }
+     ]
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He links this rook-sacrifice theme to a famous 19th-century game by Pillsbury.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "story-history"
+    }
+   ]
+  }
+ ]
+}

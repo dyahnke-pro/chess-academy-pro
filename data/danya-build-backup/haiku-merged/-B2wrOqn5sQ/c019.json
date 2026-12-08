@@ -1,0 +1,167 @@
+{
+ "moments": [
+  {
+   "i": 50,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Black can take on f2 with the knight, and White is up a piece.",
+     "moves": [
+      "Nxf2"
+     ],
+     "squares": [
+      "f2"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Charlie should get his knight out, castle, and bring the rook over.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "This is a great line for White.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Charlie should bring his bishop back toward b3.",
+     "moves": [],
+     "squares": [
+      "b3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Develop your pieces.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Charlie is usually uncomfortable in these lines.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After Black takes on f2, Charlie takes back with the queen on f2.",
+     "moves": [
+      "Nxf2",
+      "Qxf2"
+     ],
+     "squares": [
+      "f2"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says the opponent's move goes against logic.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Says he predicted nothing on his own; he just looked at what the opponent played and expected a repeat.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "other",
+     "sub": "prediction"
+    }
+   ]
+  },
+  {
+   "i": 51,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Bd5 is fine here.",
+     "moves": [
+      "Bd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Bb3 is best; Charlie should not overthink it.",
+     "moves": [
+      "Bb3"
+     ],
+     "squares": [
+      "b3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Be3 is one of his options.",
+     "moves": [
+      "Be3"
+     ],
+     "squares": [
+      "e3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Worried Charlie will get scared when Black brings the knight back.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Says this was prepared off stream.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "story-history"
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Says the knight coming back is not scary for Charlie.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

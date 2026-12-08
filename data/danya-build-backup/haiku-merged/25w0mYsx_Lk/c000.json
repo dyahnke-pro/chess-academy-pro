@@ -1,0 +1,120 @@
+{
+ "moments": [
+  {
+   "i": 0,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "Black answers with g6, the Modern defence.",
+     "moves": [
+      "e4",
+      "g6"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "The opponent is pretty good, so he treats this as a serious game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "other",
+     "sub": "opponent-read"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He is going to show a good positional line in the Modern.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "A good positional line in the Modern is c3.",
+     "moves": [
+      "c3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "ideas": []
+  },
+  {
+   "i": 4,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "c3 means the bishop on g7 bites on granite against the d4 pawn.",
+     "moves": [
+      "c3"
+     ],
+     "squares": [
+      "c3",
+      "d4",
+      "g7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Then the bishop can develop into the little gap on d3.",
+     "moves": [
+      "Bd3"
+     ],
+     "squares": [
+      "d3"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Bd3 defends the e4 pawn, and the pawn chain protects the d-pawn.",
+     "moves": [
+      "Bd3"
+     ],
+     "squares": [
+      "d3",
+      "e4",
+      "d4",
+      "c3"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

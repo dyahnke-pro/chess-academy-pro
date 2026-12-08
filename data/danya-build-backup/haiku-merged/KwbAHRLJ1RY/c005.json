@@ -1,0 +1,147 @@
+{
+ "moments": [
+  {
+   "i": 19,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "board",
+     "text": "Black lost a developed piece in the exchange, so keeping the centre closed matters.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Trading queens makes it less likely that the opponent can checkmate you.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The next move he plans is bishop to g4, which he mentioned a move earlier.",
+     "moves": [
+      "Bg4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "c8"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Bg4 pins the knight on f3.",
+     "moves": [
+      "Bg4"
+     ],
+     "squares": [
+      "g4",
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "g4"
+      }
+     ]
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "He begins to define a pin: a piece pinned in front of a more valuable piece.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Nf3 cannot move, because a more valuable piece stands behind it.",
+     "moves": [],
+     "squares": [
+      "f3",
+      "d1"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "f3"
+      },
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d1"
+      }
+     ]
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White's c3 is also a good move.",
+     "moves": [
+      "c3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "c3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "ideas": [
+    {
+     "kind": "trade",
+     "about": "try",
+     "text": "If White had taken on e5, Black would have traded queens and then recaptured.",
+     "moves": [
+      "dxe5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He promises to talk about the endgame that arises after c3.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta"
+    }
+   ]
+  }
+ ]
+}

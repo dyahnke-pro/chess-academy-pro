@@ -1,0 +1,238 @@
+{
+ "moments": [
+  {
+   "i": 31,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Build a battery, and White is ready to sacrifice on h6 if the conditions are right.",
+     "moves": [
+      "Qd2"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d2"
+      }
+     ]
+    },
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "The opponent finds good moves despite playing instantly.",
+     "moves": [
+      "Re8"
+     ],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "opponent-read"
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He has to calculate here, unlike the opponent who plays instantly.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "There is something very interesting: a sacrifice on h6.",
+     "moves": [
+      "Bxh6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "f4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 32,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "White sacrifices on h6 with the bishop.",
+     "moves": [
+      "Bxh6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "h6"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 33,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Re8 is a genius move for Black.",
+     "moves": [
+      "Re8"
+     ],
+     "squares": [
+      "e8"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "e8"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "After Qxh6, Black can drop the bishop to f8 and bring pieces into the defense.",
+     "moves": [
+      "Qxh6",
+      "Bf8"
+     ],
+     "squares": [
+      "h6",
+      "f8"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d2"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The bishop went to d3 so that White can play e5.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "d3",
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "d3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 34,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "e5 opens up the bishop, which attacks the knight.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5",
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "d3"
+      }
+     ]
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Qxh6 would come with far greater effect.",
+     "moves": [
+      "Qxh6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d2"
+      }
+     ]
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If the knight moves, White takes on h6, which would be suicidal for Black.",
+     "moves": [
+      "Qxh6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "The attack would be totally crushing.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "This sacrifice is dubious.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He would not play this sacrifice against a GM, but shows the attacking ideas.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The opponent has concrete problems to deal with.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  }
+ ]
+}

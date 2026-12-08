@@ -1,0 +1,158 @@
+{
+ "moments": [
+  {
+   "i": 90,
+   "ideas": []
+  },
+  {
+   "i": 91,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "He is really hoping for the king move to h2.",
+     "moves": [],
+     "squares": [
+      "h2"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "other",
+     "sub": "prediction"
+    }
+   ]
+  },
+  {
+   "i": 92,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Rg3 sets a trap: if the king goes back to h4, the moves repeat.",
+     "moves": [
+      "Rg3",
+      "Kh4"
+     ],
+     "squares": [
+      "g3",
+      "h4"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 93,
+   "ideas": [
+    {
+     "kind": "tactic-missed",
+     "about": "try",
+     "text": "Rf5 looked like it wins the game, but he missed Black's answer.",
+     "moves": [
+      "Rf5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White does not quite have enough pieces to deliver the ladder mate.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Black answers with rook takes d7, and then the bishop on c8 comes with a pin.",
+     "moves": [
+      "Rxd7",
+      "Bc8"
+     ],
+     "squares": [
+      "d7",
+      "c8"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 94,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The rooks are not accomplishing the task, and he asks what the king can do.",
+     "moves": [
+      "Rf2",
+      "Rg3"
+     ],
+     "squares": [
+      "f2",
+      "g3"
+     ],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's king is totally tied down, and there is nothing Black can do.",
+     "moves": [],
+     "squares": [
+      "h5"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 95,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "White brings the king in, travelling through the dark squares.",
+     "moves": [
+      "Kc2"
+     ],
+     "squares": [
+      "c1",
+      "b2"
+     ],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Kc2 would have allowed d4 with a bishop fork of the king and rook before the check.",
+     "moves": [
+      "Kc2",
+      "d4"
+     ],
+     "squares": [
+      "c2",
+      "d4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "White's king travels through the dark squares to join in.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "lead"
+    }
+   ]
+  }
+ ]
+}

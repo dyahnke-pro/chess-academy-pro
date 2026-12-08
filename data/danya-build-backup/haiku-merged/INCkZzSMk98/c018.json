@@ -1,0 +1,127 @@
+{
+ "moments": [
+  {
+   "i": 104,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black plays e5 and Bc5 for full compensation for the pawn.",
+     "moves": [
+      "e5",
+      "Bc5"
+     ],
+     "squares": [
+      "e5",
+      "c5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "d4 transposes into a known attack, which he calls cashing in a lottery ticket.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "The Panov avoids learning a new line; Bb5 check and then Be2 is the move.",
+     "moves": [
+      "Bb5+",
+      "Be2"
+     ],
+     "squares": [
+      "b5",
+      "e2"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "theory-popularity"
+    }
+   ]
+  },
+  {
+   "i": 105,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "try",
+     "text": "After d4 and Bd7, the bishop is very awkward, cutting connections between Black's pieces.",
+     "moves": [
+      "d4",
+      "Bd7"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "d7"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black often moves the bishop again to f5, and White gets a slightly better position.",
+     "moves": [
+      "Bf5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "White usually plays a3 first to prepare c4.",
+     "moves": [
+      "a3",
+      "c4"
+     ],
+     "squares": [
+      "a3",
+      "c4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "An immediate c4 allows an annoying knight move, which a3 prevents.",
+     "moves": [
+      "c4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black can answer with e6 and castle.",
+     "moves": [
+      "e6",
+      "O-O"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

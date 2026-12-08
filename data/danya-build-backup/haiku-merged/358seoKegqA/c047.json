@@ -1,0 +1,82 @@
+{
+ "moments": [
+  {
+   "i": 188,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Ke7 would have caused more trouble for White, since it stops White's king reaching d6.",
+     "moves": [
+      "Ke7"
+     ],
+     "squares": [
+      "e7",
+      "d6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's Rb2 would let White drop the rook back to d3, which opened more routes for White's king.",
+     "moves": [
+      "Rb2",
+      "Rd3"
+     ],
+     "squares": [
+      "b2",
+      "d3"
+     ],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "b4 was an accurate defence, and he kept the draw.",
+     "moves": [
+      "b4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He could feel early that the opponent was a serious player.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "opponent-read"
+    }
+   ]
+  },
+  {
+   "i": 189,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He will not report the opponent, but will study the game himself.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Comments on his videos often accuse him of judging the opponent unfairly.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta"
+    }
+   ]
+  }
+ ]
+}

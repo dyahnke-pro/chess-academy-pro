@@ -1,0 +1,49 @@
+{
+ "moments": [
+  {
+   "i": 57,
+   "ideas": [
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "At this point he had five points from six, having lost one game in round three, and he was tired.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 58,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "His opponent is a strong player and an underrated IM, who had just beaten Andrew Hong with Black in this tournament.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "opponent-read"
+    },
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "It was his first classical game in a long time, and he feared he might forget how the pieces move, but that did not happen.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "He checked briefly what the opponent played and found it was a Sicilian.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed"
+    }
+   ]
+  }
+ ]
+}

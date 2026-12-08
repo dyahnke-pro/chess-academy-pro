@@ -1,0 +1,138 @@
+{
+ "moments": [
+  {
+   "i": 62,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says the other rook can go to c8, though a more effective idea exists.",
+     "moves": [
+      "Rc8"
+     ],
+     "squares": [
+      "c8"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 63,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says Rfa8 forces White's knight back to c1, and asks what that opens up.",
+     "moves": [
+      "Rfa8"
+     ],
+     "squares": [
+      "a8",
+      "c1"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says Bc4 is not the answer, and Rd4 is not either.",
+     "moves": [
+      "Bc4",
+      "Rd4"
+     ],
+     "squares": [
+      "c4",
+      "d4"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 64,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says that if the knight returns to c1, Rb4 is the most effective way to win, followed by Rb1.",
+     "moves": [
+      "Rb4",
+      "Rb1"
+     ],
+     "squares": [
+      "b4",
+      "b1"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 65,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says White simply gives up the a2 pawn, and the opponent is relying on something.",
+     "moves": [
+      "Rxa2"
+     ],
+     "squares": [
+      "a2"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  },
+  {
+   "i": 66,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "Says the opponent is relying on Nd4, but that is not a particularly threatening move.",
+     "moves": [
+      "Kh2",
+      "Nd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says Black has many ways to win.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 67,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says the other rook goes to a3, and he is making sure of the next step.",
+     "moves": [
+      "Ra3"
+     ],
+     "squares": [
+      "a3"
+     ],
+     "pieces": [
+      "rook"
+     ]
+    }
+   ]
+  }
+ ]
+}

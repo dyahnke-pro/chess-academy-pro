@@ -1,0 +1,115 @@
+{
+ "moments": [
+  {
+   "i": 280,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says the game is a simple, easy win for Black, and White has resigned.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Asks the viewer to notice Black's c6, since it prepares the ...d5 break.",
+     "moves": [
+      "c6"
+     ],
+     "squares": [
+      "c6",
+      "d5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "Says White's usual move here is e4, which he calls the bananic setup.",
+     "moves": [
+      "e4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "Says the game can return to a King's Indian structure if they want.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "If White allows ...d5, White can no longer contest an advantage at all.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 281,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "In a fianchetto King's Indian, Black can play c6 and then d5 to reach this structure.",
+     "moves": [
+      "c6",
+      "d5"
+     ],
+     "squares": [
+      "c6",
+      "d5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Repeats that this structure tends to come up with the colours swapped.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Compares White playing e3 then e4 to a Ruy Lopez with colours reversed.",
+     "moves": [
+      "e3",
+      "e4"
+     ],
+     "squares": [
+      "e3",
+      "e4"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "theory-popularity"
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Notes that theory is hard to remember when the colours are reversed.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

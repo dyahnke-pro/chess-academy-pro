@@ -1,0 +1,79 @@
+{
+ "moments": [
+  {
+   "i": 66,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says he is getting nervous himself.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 67,
+   "ideas": []
+  },
+  {
+   "i": 68,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says Black is going to sacrifice on h3.",
+     "moves": [],
+     "squares": [
+      "h3"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 69,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Mentions the Russian players, without further explanation.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "fragment"
+    }
+   ]
+  },
+  {
+   "i": 70,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says those players are extremely good.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 71,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Returns to the Russian players and repeats that they are very strong.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "fragment"
+    }
+   ]
+  }
+ ]
+}

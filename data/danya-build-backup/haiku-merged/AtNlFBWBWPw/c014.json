@@ -1,0 +1,135 @@
+{
+ "moments": [
+  {
+   "i": 42,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "The knight returns to b3 with tempo, hitting the c5 pawn.",
+     "moves": [
+      "Nb3"
+     ],
+     "squares": [
+      "b3",
+      "c5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "b3"
+      },
+      {
+       "piece": "p",
+       "color": "b",
+       "square": "c5"
+      }
+     ]
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Black's d4 looks like it forks the bishop and the knight, but it does not really threaten either one.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [
+      "d4",
+      "e3",
+      "b3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "e3"
+      },
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "b3"
+      }
+     ]
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Look past the surface indicators of a position before trusting a first impression.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "The c5 pawn is now attacked by two different pieces, the knight and the bishop.",
+     "moves": [],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "b3"
+      },
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "e3"
+      }
+     ],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 43,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "Black's queen on d8 is x-rayed by White's queen and rook, so Black cannot afford to give it up.",
+     "moves": [],
+     "squares": [
+      "d8",
+      "d2",
+      "d1"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "d8"
+      }
+     ]
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After d4, White needs a tempo to escape the fork; if not, Black's queen moves away and Black hands White a fork.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "He says the opponent is mulling over the options.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "other",
+     "sub": "opponent-read"
+    }
+   ]
+  }
+ ]
+}

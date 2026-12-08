@@ -1,0 +1,169 @@
+{
+ "moments": [
+  {
+   "i": 6,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says he will play a line he personally likes, which he calls very interesting.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "taste-style"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Black's exd4 captures on d4, though he does not finish the point.",
+     "moves": [
+      "exd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "ideas": []
+  },
+  {
+   "i": 9,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "He contrasts the pawn on c7 with the same pawn placed on e7 in another line.",
+     "moves": [
+      "Re8"
+     ],
+     "squares": [
+      "c7",
+      "e7"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "c7"
+      }
+     ],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Black's pawn on e7 gives a direct line at White's e4 pawn.",
+     "moves": [
+      "f3"
+     ],
+     "squares": [
+      "e7",
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "e4"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "He asks which breakthrough Black can prepare to build on that line.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "He says this is also the main line.",
+     "moves": [
+      "f3"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "pawn-break",
+     "about": "general",
+     "text": "The typical idea in this setup is ...c6 followed by ...d5.",
+     "moves": [
+      "c6",
+      "d5"
+     ],
+     "squares": [
+      "c6",
+      "d5"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "He says c6 is the main line.",
+     "moves": [
+      "c6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Nc6 is also possible here, instead of c6.",
+     "moves": [
+      "Nc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "b8"
+      }
+     ]
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He calls c6 a combative move.",
+     "moves": [
+      "c6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

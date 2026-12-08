@@ -1,0 +1,88 @@
+{
+ "moments": [
+  {
+   "i": 130,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White is up material, and the queen trade is always good for White here.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Qc3 links the queen and the rook and uses the queen trade as a weapon.",
+     "moves": [
+      "Qc3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Qg3 is the move that makes the magic happen, because Black is helpless.",
+     "moves": [
+      "Qg3"
+     ],
+     "squares": [
+      "g3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Then White pushes, supports the promotion square, takes, and wins.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 131,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "The mouse slip was an instructive moment.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta"
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Bxf6 is a mistake: the engine says it is not winning.",
+     "moves": [
+      "Bxf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "The engine's best move here is h3.",
+     "moves": [
+      "h3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

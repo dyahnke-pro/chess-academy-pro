@@ -1,0 +1,154 @@
+{
+ "moments": [
+  {
+   "i": 282,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Says positions with reversed colours are often hard to remember, but this one is not.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Says White must understand a lot to keep equality.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Says the correct move for White is Bf4, which he is double-checking.",
+     "moves": [
+      "Bf4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Gives the continuation: Black takes on c3 with the knight, White recaptures with the b-pawn, then Black plays Bf5.",
+     "moves": [
+      "Nxc3",
+      "bxc3",
+      "Bf5"
+     ],
+     "squares": [
+      "c3",
+      "f5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "move-only",
+     "about": "general",
+     "text": "Notes that the game went the same way, with White playing e3.",
+     "moves": [
+      "e3"
+     ],
+     "squares": [
+      "e3"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  },
+  {
+   "i": 283,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "general",
+     "text": "Judges that move as poor, since it leaves a bishop stranded for the remainder of play.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "piece-square",
+     "about": "general",
+     "text": "Black controls the light squares, and the bishop returns to e6.",
+     "moves": [],
+     "squares": [
+      "e6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "general",
+     "text": "Calls this idea very important.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "general",
+     "text": "Says the same move overprotects the d-pawn and stops c4.",
+     "moves": [],
+     "squares": [
+      "c4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "piece-square",
+     "about": "general",
+     "text": "Says this also makes e4 less attractive, since that bishop could shift onto d5.",
+     "moves": [
+      "e4"
+     ],
+     "squares": [
+      "e4",
+      "d5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "general",
+     "text": "Calls this a big takeaway.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says they played simple moves and let the opponent's ideas happen.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "trade",
+     "about": "general",
+     "text": "Says the queen exchange served as an attacking tool.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Says the plan turned from restraining a pawn to collecting it.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,191 @@
+{
+ "moments": [
+  {
+   "i": 76,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black plans Nc6, with the rook on a6, to chase the bishop from b4.",
+     "moves": [
+      "Nc6"
+     ],
+     "squares": [
+      "c6",
+      "b4",
+      "a6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "e7"
+      },
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "a6"
+      },
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "b4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 77,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "White's king move to h2 surprises him, though he thinks Black is playing well.",
+     "moves": [
+      "Kh2"
+     ],
+     "squares": [
+      "h2"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "w",
+       "square": "h2"
+      }
+     ],
+     "kindWas": "other",
+     "sub": "opponent-read"
+    }
+   ]
+  },
+  {
+   "i": 78,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White's h3 and Kh2 look harmless to him, so he keeps to his own plan.",
+     "moves": [
+      "h3",
+      "Kh2"
+     ],
+     "squares": [
+      "h2",
+      "h3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black keeps to the plan of chasing the bishop with the knight.",
+     "moves": [
+      "Nc6"
+     ],
+     "squares": [
+      "c6",
+      "b4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "c6"
+      },
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "b4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 79,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black should attack White's b3 pawn at once.",
+     "moves": [],
+     "squares": [
+      "b3"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "b3"
+      }
+     ]
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "White's bishop may drop back to b2.",
+     "moves": [
+      "Bb2"
+     ],
+     "squares": [
+      "b2"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 80,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Ra3 goes after the b3 pawn.",
+     "moves": [
+      "Ra3"
+     ],
+     "squares": [
+      "a3",
+      "b3"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "a3"
+      }
+     ]
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Bb2 hits both the rook and the knight, but Black's rook takes the pawn.",
+     "moves": [
+      "Bb2",
+      "Rxb3"
+     ],
+     "squares": [
+      "b2",
+      "a3",
+      "c6"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c3"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

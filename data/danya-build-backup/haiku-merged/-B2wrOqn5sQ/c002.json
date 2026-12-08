@@ -1,0 +1,116 @@
+{
+ "moments": [
+  {
+   "i": 11,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "This is not a disaster for Black.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "d6 is a great move here.",
+     "moves": [
+      "d6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "The e5 pawn has two attackers on it.",
+     "moves": [],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "e5"
+      }
+     ]
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Says a Black knight got trapped.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Fear from an earlier game makes the player psych himself out.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The e5 pawn must go so the knight can return to f6.",
+     "moves": [
+      "Nf6"
+     ],
+     "squares": [
+      "e5",
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "g8"
+      }
+     ]
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Says the player now understands these positions better than before.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "opponent-read"
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "After the knight returns to f6, Black should develop before pushing the d-pawn.",
+     "moves": [
+      "Nf6",
+      "d6"
+     ],
+     "squares": [
+      "f6",
+      "d6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "g8"
+      }
+     ],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

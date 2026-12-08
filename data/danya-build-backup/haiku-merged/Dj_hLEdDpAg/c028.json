@@ -1,0 +1,89 @@
+{
+ "moments": [
+  {
+   "i": 148,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The exchange given up on b1 leaves White insufficient compensation.",
+     "moves": [],
+     "squares": [
+      "b1"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "He won this game convincingly against a strong player.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "When b3 is played, look for this kind of concept.",
+     "moves": [
+      "b3"
+     ],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 149,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Ba3 is a candidate worth considering, possibly winning a rook or the exchange.",
+     "moves": [
+      "Ba3"
+     ],
+     "squares": [
+      "a3"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "e4 would be messy, so he chose the more positional path.",
+     "moves": [
+      "e4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Most players would automatically play a6 here.",
+     "moves": [
+      "a6"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says the bishop-a3 idea can also start by taking the bishop first, then playing Bg6, with very similar effect.",
+     "moves": [
+      "Bg6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

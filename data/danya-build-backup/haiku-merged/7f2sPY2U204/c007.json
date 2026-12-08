@@ -1,0 +1,161 @@
+{
+ "moments": [
+  {
+   "i": 42,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "He says the same ideas apply in this position.",
+     "moves": [
+      "b3"
+     ],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 43,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black's king move to f6 brings the king into the game.",
+     "moves": [
+      "Kf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "b",
+       "square": "f6"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 44,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "He asks how Black should proceed on the kingside.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "He says the position is like a textbook King's Indian.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "The pawn on c6 protects d5.",
+     "moves": [],
+     "squares": [
+      "c6",
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "c6"
+      }
+     ],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "He says Black should push the g-pawn.",
+     "moves": [
+      "g4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 45,
+   "ideas": [
+    {
+     "kind": "pawn-break",
+     "about": "board",
+     "text": "The g4 push breaks through on the kingside.",
+     "moves": [
+      "g4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "g4"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The push gives Black a pathway, should Black want it.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 46,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The idea is for the king to get all the way to g3.",
+     "moves": [
+      "hxg4",
+      "hxg4"
+     ],
+     "squares": [
+      "g3"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "b",
+       "square": "f6"
+      }
+     ]
+    },
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "He compares the idea to the Russian school of play, sentence cut off.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 47,
+   "ideas": []
+  }
+ ]
+}

@@ -1,0 +1,102 @@
+{
+ "moments": [
+  {
+   "i": 98,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Says there are dark-square weaknesses around the opponent's king.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Says two bishops aim at the king, so Black is busted long term.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Says the player could skip castling and attack the king instead.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Says he regretted castling in the stream, wishing he had pushed the h-pawn.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "self-assessment"
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Says he was happy the player castled, and praises the play.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 99,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Says mastering fundamentals matters more than finding a slightly more accurate move.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Calls Na4 a grandmaster move.",
+     "moves": [
+      "Na4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Says the knight on a4 goes after the c-pawn.",
+     "moves": [
+      "Na4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Says he had doubted the player would find Na4.",
+     "moves": [
+      "Na4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "opponent-read"
+    }
+   ]
+  }
+ ]
+}

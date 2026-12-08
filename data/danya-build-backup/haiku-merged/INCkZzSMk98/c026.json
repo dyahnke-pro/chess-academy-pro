@@ -1,0 +1,119 @@
+{
+ "moments": [
+  {
+   "i": 120,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Bxe2 then Nxd7 wins material, leaving White up the exchange.",
+     "moves": [
+      "Bxe2",
+      "Nxd7"
+     ],
+     "squares": [
+      "e2",
+      "d7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After Qxe2, Black has Bxe5 at least, an overloaded queen.",
+     "moves": [
+      "Qxe2",
+      "Bxe5"
+     ],
+     "squares": [
+      "e2",
+      "e5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If Rxc2, he thinks Black has a beautiful save with Bxe5.",
+     "moves": [
+      "Rxc2",
+      "Bxe5"
+     ],
+     "squares": [
+      "c2",
+      "e5"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    },
+    {
+     "kind": "piece-square",
+     "about": "general",
+     "text": "He points out the standoff between the queens.",
+     "moves": [],
+     "squares": [
+      "d1",
+      "d8"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  },
+  {
+   "i": 121,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "try",
+     "text": "The knight on d2 is very vulnerable.",
+     "moves": [
+      "Nd2"
+     ],
+     "squares": [
+      "d2"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black plays Rd6, and White can drop back to defend the knight, but Rd8 wins it back.",
+     "moves": [
+      "Rd6",
+      "Rd8"
+     ],
+     "squares": [
+      "d6",
+      "d8"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Defending with the queen does not help, because of Rxd2.",
+     "moves": [
+      "Rxd2"
+     ],
+     "squares": [
+      "d2"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He now doubts that the earlier move was winning, and says he missed Bishop play.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "self-assessment"
+    }
+   ]
+  }
+ ]
+}

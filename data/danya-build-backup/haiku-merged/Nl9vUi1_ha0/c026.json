@@ -1,0 +1,182 @@
+{
+ "moments": [
+  {
+   "i": 128,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "He is trying to encourage Black to capture on d5 with the queen.",
+     "moves": [
+      "Qxd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "He expects Black to capture on c2 instead.",
+     "moves": [
+      "Qxc2"
+     ],
+     "squares": [
+      "c2"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen",
+     "kindWas": "other",
+     "sub": "prediction"
+    }
+   ]
+  },
+  {
+   "i": 129,
+   "ideas": []
+  },
+  {
+   "i": 130,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Qxd5 and then Bb8 is a lovely mate to end the game.",
+     "moves": [
+      "Qxd5",
+      "Bb8"
+     ],
+     "squares": [
+      "d5",
+      "b8"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "You cannot play the Scandinavian unless you know all of the theory.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 131,
+   "ideas": [
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "This game has nothing special apart from a couple of instructive moments.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Nc6 is a really bad move in this position.",
+     "moves": [
+      "Nc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 132,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Nc6 is a bad move in most Scandinavian positions.",
+     "moves": [
+      "Nc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "In the Scandinavian you put the pawn on c6 to clamp down on d5.",
+     "moves": [
+      "c6"
+     ],
+     "squares": [
+      "c6",
+      "d5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "After Nc6, d5 is pretty terrifying.",
+     "moves": [
+      "Nc6",
+      "d5"
+     ],
+     "squares": [
+      "c6",
+      "d5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Bb5 is a very awkward piece in the Scandinavian.",
+     "moves": [
+      "Bb5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Bc4 is one of the main lines, and Black is supposed to play Bf5.",
+     "moves": [
+      "Bc4",
+      "Bf5"
+     ],
+     "squares": [
+      "c4",
+      "f5"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 133,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "We play Ne5.",
+     "moves": [
+      "Ne5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    }
+   ]
+  }
+ ]
+}

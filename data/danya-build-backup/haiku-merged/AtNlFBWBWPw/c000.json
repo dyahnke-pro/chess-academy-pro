@@ -1,0 +1,34 @@
+{
+ "moments": [
+  {
+   "i": 0,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He made an earlier video playing a long game against a beginner-range player and explaining each move.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He will play a rapid chess.com game against a beginner-to-intermediate opponent and explain his thinking as he goes.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta"
+    }
+   ]
+  }
+ ]
+}

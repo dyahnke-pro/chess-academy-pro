@@ -1,0 +1,107 @@
+{
+ "moments": [
+  {
+   "i": 88,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "After the knight is out of danger, Black's next move is the queen to a5, which he thinks is much easier to play.",
+     "moves": [
+      "Qa5"
+     ],
+     "squares": [
+      "a5"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "White has to find the knight to b5 to start the queen trade.",
+     "moves": [
+      "Nb5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "A standard knight to f3 after bishop to b4 puts the knight under serious fire and leaves White in huge trouble.",
+     "moves": [
+      "Nf3",
+      "Bb4"
+     ],
+     "squares": [
+      "f3",
+      "b4"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He cites eleven games in the database, and says the line is still fairly well known.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "theory-popularity"
+    }
+   ]
+  },
+  {
+   "i": 89,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Bishop to b4 develops with tempo, and the move is a subtle one that must be known.",
+     "moves": [
+      "Bb4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "b4"
+      }
+     ],
+     "fieldCheck": "board mismatch: the pieces entry names a white bishop on b4, but White has no bishop on this board, so Bb4 cannot be played"
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After the king goes to d7, both pieces are hanging and the knight cannot get out, so the check is not to be feared.",
+     "moves": [
+      "Kd7"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "After long castling, Black can be better, judging by piece activity and White's uncoordinated kingside.",
+     "moves": [
+      "O-O-O"
+     ],
+     "squares": [],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    }
+   ]
+  }
+ ]
+}

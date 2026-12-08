@@ -1,0 +1,46 @@
+{
+ "moments": [
+  {
+   "i": 70,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Qh3 aims the queen at c8, a square that is uncovered.",
+     "moves": [
+      "Qh3"
+     ],
+     "squares": [
+      "c8"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 71,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Qd3 was not chosen, since the queen works better in a supporting role.",
+     "moves": [
+      "Qd3"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Credits Yasser with changing his view of the queen, which he wrote about.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "story-history"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,113 @@
+{
+ "moments": [
+  {
+   "i": 60,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "The Alekhine is a high-risk, high-reward opening.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "At a level where White knows what to do, it is especially risky for Black.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Objectively, Black's position is quite dubious, so you need to know the theory very well to compensate.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "If you forget a single line, you can end up suffering and struggling every game.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "If you know the Alekhine very well, you can win many games and reach good positions.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 61,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "For a player around 1900, a Black repertoire like the Alekhine could be worth considering, if they will invest time in it.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "You have to be comfortable playing cramped positions where the opponent has a big centre.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "He has played the Alekhine himself, and says it is a very sharp opening for the most part.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He personally likes cramped positions like these, as some people do.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "other",
+     "sub": "taste-style"
+    }
+   ]
+  },
+  {
+   "i": 62,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "Some Sicilian lines can be very positional, while most are tactical.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He compares the Alekhine's sharpness with the Sicilian's.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "theory-popularity"
+    }
+   ]
+  }
+ ]
+}

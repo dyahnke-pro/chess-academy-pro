@@ -1,0 +1,164 @@
+{
+ "moments": [
+  {
+   "i": 24,
+   "ideas": []
+  },
+  {
+   "i": 25,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Bxd4 opens the e-file, which plays right into Black's hands.",
+     "moves": [
+      "Bxd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Black's rook on e8 has an x-ray against White's queen on e2.",
+     "moves": [],
+     "squares": [
+      "e8",
+      "e2"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "e8"
+      },
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "e2"
+      }
+     ]
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Exploiting an x-ray well often means a knight landing on a square this pawn used to guard.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Nb5 is one of several knight moves that does this.",
+     "moves": [
+      "Nb5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 26,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "The knight from c7 goes to e6.",
+     "moves": [
+      "N7e6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "e6"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 27,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The knight should get over to f4.",
+     "moves": [
+      "Nf4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 28,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "f4 is prime real estate for the knight.",
+     "moves": [
+      "Nf4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "f4"
+      }
+     ]
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He will explain later why he is not worried about the king-side attack.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta"
+    }
+   ]
+  },
+  {
+   "i": 29,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A knight on f4 usually leads to further tactics.",
+     "moves": [],
+     "squares": [
+      "f4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Look carefully for the undefended pieces to find the tactic.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,225 @@
+{
+ "moments": [
+  {
+   "i": 12,
+   "ideas": [
+    {
+     "kind": "king-safety",
+     "about": "board",
+     "text": "Castling now lets White complete development safely.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [
+      "g1",
+      "f1"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "w",
+       "square": "g1"
+      },
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "f1"
+      }
+     ]
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "With the king safe, you can focus on attacking, since a king in the centre stays on your mind.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "He thinks Nf3 was a mistake.",
+     "moves": [
+      "Nf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "f3"
+      }
+     ]
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "He feels Black should not be able to get the bishop to g4 this way.",
+     "moves": [
+      "Bg4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "g4"
+      }
+     ],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Says White should not change the plan too much.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's Nf6 gives White a good try in this line.",
+     "moves": [
+      "Nf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "f6"
+      }
+     ],
+     "checked": "fixed"
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Bc4 is what you are supposed to start with, he says.",
+     "moves": [
+      "Bc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c4"
+      }
+     ],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "In a gambit, the compensation has a limited shelf life.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "If Black plays Be7 and castles, White runs out of compensation.",
+     "moves": [
+      "Be7",
+      "O-O"
+     ],
+     "squares": [
+      "e7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "e7"
+      }
+     ]
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Says White will still make something of this.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "e5 comes very naturally here.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "e5"
+      }
+     ]
+    },
+    {
+     "kind": "practical",
+     "about": "board",
+     "text": "The push needs some calculation, but White will play it quickly.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "The obvious objection is that Black can take on e5 with the d-pawn.",
+     "moves": [
+      "dxe5"
+     ],
+     "squares": [
+      "e5",
+      "d6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "d6"
+      }
+     ],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  }
+ ]
+}

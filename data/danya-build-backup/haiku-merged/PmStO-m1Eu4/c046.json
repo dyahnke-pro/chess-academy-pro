@@ -1,0 +1,135 @@
+{
+ "moments": [
+  {
+   "i": 141,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Knight to c5 looks like an outpost, but White does have a nice position; Black is still very solid.",
+     "moves": [
+      "Nc5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "The rook can be chased out of d5 eventually if the knight gets around to f6.",
+     "moves": [],
+     "squares": [
+      "d5",
+      "f6"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "After b4, Black drops a very important pawn.",
+     "moves": [
+      "b4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Knight to d7, knight takes d6, bishop takes a6 is correct according to the engine.",
+     "moves": [
+      "Nd7",
+      "Nxd6",
+      "Bxa6"
+     ],
+     "squares": [
+      "d7",
+      "d6",
+      "a6"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Knight to b8 is still the correct move.",
+     "moves": [
+      "Nb8"
+     ],
+     "squares": [
+      "b8"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    }
+   ]
+  },
+  {
+   "i": 142,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "White gets out of the situation with knight to b5 and bishop to c8.",
+     "moves": [
+      "Nb5",
+      "Bc8"
+     ],
+     "squares": [
+      "b5",
+      "c8"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "After rook takes c8 the fork looks great, but White goes immediately knight to a7.",
+     "moves": [
+      "Rxc8",
+      "Na7"
+     ],
+     "squares": [
+      "c8",
+      "a7"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Three pieces against two rooks is a situation that does not happen too commonly.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "His opponent was playing perfectly, and he did not see the knight to a7 at the time.",
+     "moves": [],
+     "squares": [
+      "a7"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen",
+     "kindWas": "other",
+     "sub": "self-assessment"
+    }
+   ]
+  }
+ ]
+}

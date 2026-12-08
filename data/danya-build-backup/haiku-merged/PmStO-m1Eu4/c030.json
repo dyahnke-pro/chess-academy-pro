@@ -1,0 +1,119 @@
+{
+ "moments": [
+  {
+   "i": 87,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "The e4 pawn is also weak.",
+     "moves": [],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "e4"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Force White to play, and then the dark squares on the kingside become weak.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "The c3 and a4 squares are the weaknesses to aim at.",
+     "moves": [],
+     "squares": [
+      "c3",
+      "a4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 88,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Set up a mating attack in the endgame, starting with a knight move.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "The knight to f6 idea is very hard for White to defend against.",
+     "moves": [],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    }
+   ]
+  },
+  {
+   "i": 89,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Knight to f8 and then to e6 is a maneuver to bring the knight in.",
+     "moves": [],
+     "squares": [
+      "f8",
+      "e6"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "piece-square",
+     "about": "general",
+     "text": "The rooks are out of the game and stumbling in the way of the king.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    },
+    {
+     "kind": "weakness",
+     "about": "try",
+     "text": "Pushing g4 is a wildly weakening move.",
+     "moves": [
+      "g4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Many maneuvers exist here, but Black is going for the kill.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

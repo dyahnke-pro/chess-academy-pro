@@ -1,0 +1,120 @@
+{
+ "moments": [
+  {
+   "i": 48,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "The streamer and Charlie had this exact position prepared this morning.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "kindWas": "other",
+     "sub": "story-history"
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Knight to f3 is the plan, to chase the knight away.",
+     "moves": [
+      "Nf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "f3"
+      }
+     ]
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If Black captures here, Black loses a piece.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Says Black loses a piece in this line.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Black can take on f2 as a desperado, but Black still loses a piece.",
+     "moves": [
+      "Nxf2"
+     ],
+     "squares": [
+      "f2"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says bishop to e6 loses the knight, which they discussed beforehand.",
+     "moves": [
+      "Be6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 49,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black loses a piece here; the prep was nice.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Spent an hour choosing which line to recommend against the opponent.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "story-history"
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Charlie needs to carry the game home and slow down.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "general",
+     "text": "Says this was the line most likely to cause the opponent trouble.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

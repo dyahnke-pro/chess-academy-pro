@@ -1,0 +1,98 @@
+{
+ "moments": [
+  {
+   "i": 110,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Says this was the player's last winning chance, asking him to find it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Says Qg2 works: if the opponent takes the rook, the player takes his rook.",
+     "moves": [
+      "Qg2"
+     ],
+     "squares": [
+      "g2"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Says things look clear only after the fact.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says panic is hard to avoid during the game, always true to some degree.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 111,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "Says the opponent took with the wrong pawn, and he had hoped for the other.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "prediction"
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Says the other capture would have let the rook take with check.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Calls the capture on f7 supernatural.",
+     "moves": [],
+     "squares": [
+      "f7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Asks whether pushing the h-pawn takes the h6 square away from the king.",
+     "moves": [],
+     "squares": [
+      "h6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Says that would have forced the opponent into an only move.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,127 @@
+{
+ "moments": [
+  {
+   "i": 41,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "g3 is not that weakening, since Black's light-squared bishop cannot reach g4 or h3.",
+     "moves": [
+      "g3"
+     ],
+     "squares": [
+      "g3",
+      "g4",
+      "h3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "d7"
+      }
+     ]
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "After g3, Nh4 becomes an idea, because the knight gets access to the forkable square g6.",
+     "moves": [
+      "Nh4"
+     ],
+     "squares": [
+      "h4",
+      "g6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "He likes this idea a bit more than Re1, his other candidate.",
+     "moves": [
+      "Re1"
+     ],
+     "squares": [
+      "e1"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Answering ...Nf4 with Bf1 is another idea you should be fully aware of.",
+     "moves": [
+      "Nf4",
+      "Bf1"
+     ],
+     "squares": [
+      "f4",
+      "f1"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 42,
+   "ideas": []
+  },
+  {
+   "i": 43,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He would not say White is more than very slightly better here.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "White is going to play more drastically here to land on f4.",
+     "moves": [],
+     "squares": [
+      "f4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If White plays Nh4, Black can answer Nf4, a typical tactic in King's Indian positions.",
+     "moves": [
+      "Nh4",
+      "Nf4"
+     ],
+     "squares": [
+      "h4",
+      "f4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "The opponent is still playing instantly and not badly at all.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He will show the Nh4, Nf4 idea after the game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta"
+    }
+   ]
+  }
+ ]
+}

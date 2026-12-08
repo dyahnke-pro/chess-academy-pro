@@ -1,0 +1,83 @@
+{
+ "moments": [
+  {
+   "i": 58,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Says a Sicilian player should not make pawn structure their main concern.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "Says this pawn structure is called the Rauzer, from a classical Sicilian variation that is very playable.",
+     "moves": [
+      "Nc6"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "opening-name",
+     "about": "try",
+     "text": "Says the main line in this Sicilian is Bg5, e6, Qd2.",
+     "moves": [
+      "Bg5",
+      "e6",
+      "Qd2"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "history",
+     "about": "try",
+     "text": "Says that main line is played more often than not.",
+     "moves": [
+      "Bg5",
+      "e6",
+      "Qd2"
+     ],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 59,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "Says White's capture on f6 reaches the typical Rauzer structure, which signals where it came from.",
+     "moves": [
+      "Bxf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "theory-popularity"
+    },
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "Says the other way for White to develop is Nc3, skipping the Maroczy setup and prioritising development.",
+     "moves": [
+      "Nc3",
+      "c4"
+     ],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "theory-popularity"
+    }
+   ]
+  }
+ ]
+}

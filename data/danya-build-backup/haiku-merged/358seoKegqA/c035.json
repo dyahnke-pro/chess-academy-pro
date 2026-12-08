@@ -1,0 +1,49 @@
+{
+ "moments": [
+  {
+   "i": 164,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Accuracy around 95 is rarely reached by 2000-rated players.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "His opponent was playing almost instantly, which he noticed.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "opponent-read"
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He felt the opponent always had an accurate reply ready, which left him feeling helpless.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 165,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He will check the critical moments with an engine to see whether they were top moves.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

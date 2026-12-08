@@ -1,0 +1,107 @@
+{
+ "moments": [
+  {
+   "i": 75,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Says steady pressure is how blunders come, and that White got lucky this time.",
+     "moves": [
+      "Ne5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "e5"
+      }
+     ],
+     "checked": "fixed"
+    }
+   ]
+  },
+  {
+   "i": 76,
+   "ideas": []
+  },
+  {
+   "i": 77,
+   "ideas": [
+    {
+     "kind": "tactic-missed",
+     "about": "board",
+     "text": "Says the opponent missed a fork, probably because they expected the knight to go to a5.",
+     "moves": [
+      "Nd7"
+     ],
+     "squares": [
+      "d7",
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "e5"
+      }
+     ]
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Says a common source of blunders is that the last move looked obvious to the player who made it, but not to the opponent.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 78,
+   "ideas": []
+  },
+  {
+   "i": 79,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "Says the opponent may have thought the knight was heading to a5, and so did not see the knight on d7.",
+     "moves": [
+      "Nxd7"
+     ],
+     "squares": [
+      "d7",
+      "a5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "d7"
+      }
+     ],
+     "kindWas": "other",
+     "sub": "opponent-read"
+    }
+   ]
+  },
+  {
+   "i": 80,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "general",
+     "text": "Says another pawn could be grabbed, but he does not want to let the rook become active.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

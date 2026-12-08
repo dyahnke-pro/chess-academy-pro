@@ -1,0 +1,100 @@
+{
+ "moments": [
+  {
+   "i": 34,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says the player is capable of far more than this.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Says a rook move ends the game.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Says the player found many tactics in an earlier lesson.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "story-history"
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says the opponent is good for sure.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 35,
+   "ideas": [
+    {
+     "kind": "tactic-missed",
+     "about": "try",
+     "text": "Says Qb6 gives check, and the queen then gets blundered.",
+     "moves": [
+      "Qb6"
+     ],
+     "squares": [
+      "b6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says it is over; the queen placement no longer matters.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Calls this possibly the worst game in Pog Champs.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "story-history"
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "A bishop to e6 is fine and gives a bounce-back.",
+     "moves": [
+      "Be6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says Charlie does not listen to his advice.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

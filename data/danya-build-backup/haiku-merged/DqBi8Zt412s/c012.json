@@ -1,0 +1,158 @@
+{
+ "moments": [
+  {
+   "i": 43,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Take the knight on f4 first, then the bishop.",
+     "moves": [
+      "Bxf4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "Our pieces are nicely placed around the king on d1.",
+     "moves": [],
+     "squares": [
+      "d1"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Bringing the rook to d1 was the money decision.",
+     "moves": [
+      "Rd1"
+     ],
+     "squares": [
+      "d1"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The game is on the doorstep of a miniature.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "This game began e4, e5, d4 and Nc6, and was interesting.",
+     "moves": [
+      "e4",
+      "e5",
+      "d4",
+      "Nc6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "game-summary"
+    }
+   ]
+  },
+  {
+   "i": 44,
+   "ideas": []
+  },
+  {
+   "i": 45,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Nc3 is a very flexible move.",
+     "moves": [
+      "Nc3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Watch Black develop before deciding how to chase the knight away.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 46,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Once Black plays Nf6, White plays f4 next, a setup White has faced before.",
+     "moves": [
+      "Nf6",
+      "f4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "checked": "fixed"
+    }
+   ]
+  },
+  {
+   "i": 47,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "f4 is much stronger, because the queen's route to h4 is blocked.",
+     "moves": [
+      "f4",
+      "Qh4"
+     ],
+     "squares": [
+      "f4",
+      "h4"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 48,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Developing pieces without moving pawns leaves them open to a simple pawn storm.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "A pawn push to f5 would be the storm.",
+     "moves": [
+      "f5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,107 @@
+{
+ "moments": [
+  {
+   "i": 0,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says they are rated 888 and are ready to start.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta"
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Ten plus Z is a happy medium between the longer 15-minute games and blitz.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "The game started as the Four Knights.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He finally has a GLE system and wants to play this game for that reason.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "Playing g3 is the GLE system.",
+     "moves": [
+      "g3"
+     ],
+     "squares": [
+      "g3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "g3 is his official recommendation in this setup.",
+     "moves": [
+      "g3"
+     ],
+     "squares": [
+      "g3"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "ideas": []
+  },
+  {
+   "i": 4,
+   "ideas": []
+  },
+  {
+   "i": 5,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "He will explain what this setup is after Bg2.",
+     "moves": [
+      "Bg2"
+     ],
+     "squares": [
+      "g2"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta"
+    }
+   ]
+  }
+ ]
+}

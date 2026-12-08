@@ -1,0 +1,253 @@
+{
+ "moments": [
+  {
+   "i": 35,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "He says he has to play the knight to h4.",
+     "moves": [
+      "Nh4"
+     ],
+     "squares": [
+      "h4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "h4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 36,
+   "ideas": []
+  },
+  {
+   "i": 37,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The position is completely lost for White.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White was winning until he made a stupid move.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "The g4 push was ridiculous.",
+     "moves": [
+      "g4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "board",
+     "text": "He did not see Black's rook move to g6.",
+     "moves": [
+      "Rg6"
+     ],
+     "squares": [
+      "g6"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "g6"
+      }
+     ],
+     "checked": "added-by-checker"
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The position is lost, but the win is not so easy to find.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "The opponent is playing very well.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 38,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "He calls this the only move here.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White is a pawn down.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 39,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He is almost getting mated, but sees nothing forced.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "If Black gives White time, White's knight can get into the defence.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed"
+    }
+   ]
+  },
+  {
+   "i": 40,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "The knight to f3 is one of the only moves he has been finding.",
+     "moves": [
+      "Nf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "f3"
+      }
+     ]
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He does not see the mate for Black.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Queen and king moves are the only safe options he has found so far.",
+     "moves": [
+      "Qh2",
+      "Kf1"
+     ],
+     "squares": [
+      "h2",
+      "f1"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Knight to e4 would get the knight into the defence.",
+     "moves": [
+      "Ne4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Nd6 is a threat he says the opponent has to watch.",
+     "moves": [
+      "Nd6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "He wonders whether the opponent just blundered.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "opponent-read"
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "If Black plays Rg6, White can then move the queen.",
+     "moves": [
+      "Rg6"
+     ],
+     "squares": [
+      "g6"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "If Black goes with the knight, that is another really good move.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,162 @@
+{
+ "moments": [
+  {
+   "i": 19,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Qg6 creates the threat of Qxg3.",
+     "moves": [
+      "Qg6",
+      "Qxg3"
+     ],
+     "squares": [
+      "g6",
+      "g3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "There is a resource: the king and queen cannot both be forked, and the forking square is reachable for the knight.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Put on your tactical thinking cap and look for forking squares.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If the knight on c6 can be deflected, it is basically a win.",
+     "moves": [],
+     "squares": [
+      "c6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Nxc5 does not work, because Black recaptures with the pawn.",
+     "moves": [
+      "Nxc5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "He has a perfect illustration for b4.",
+     "moves": [
+      "b4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta"
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "b4 is a move White can play here.",
+     "moves": [
+      "b4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "b4"
+      }
+     ],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "ideas": [
+    {
+     "kind": "move-only",
+     "about": "board",
+     "text": "The opponent's Bb6 is the illustration he means.",
+     "moves": [
+      "Bb6"
+     ],
+     "squares": [
+      "b6"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "The opponent is completely unsuspecting and does not see what is coming.",
+     "moves": [
+      "b5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "opponent-read"
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "The opponent seems to sense that something is wrong.",
+     "moves": [
+      "Nd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "opponent-read"
+    }
+   ]
+  }
+ ]
+}

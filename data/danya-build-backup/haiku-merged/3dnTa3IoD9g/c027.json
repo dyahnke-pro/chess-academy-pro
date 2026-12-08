@@ -1,0 +1,112 @@
+{
+ "moments": [
+  {
+   "i": 75,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "The square e4 is now available to White, the side that owns the knight jump there.",
+     "moves": [
+      "Ne4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White is already up a piece, even though everything on the board is hanging.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Bxa1 is the main idea, because the rook in the corner is left hanging, and there are a great many checks threatened.",
+     "moves": [
+      "Bxa1"
+     ],
+     "squares": [
+      "a1"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "After Bc5 his strategy has worked fully, the bishop is secure, and with no knight left Black has no tactical potential.",
+     "moves": [
+      "Bc5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "His opponent thought for five or six minutes before taking on d7.",
+     "moves": [
+      "Nxd7"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "clock"
+    }
+   ]
+  },
+  {
+   "i": 76,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "White's clear plan is to castle and open the queenside with c4.",
+     "moves": [
+      "c4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "c4"
+      }
+     ]
+    },
+    {
+     "kind": "weakness",
+     "about": "try",
+     "text": "The bishop is still hard to get off its square, and Black's f6 with Kf7 is a reasonable but slow, clunky and weakening way to castle by hand.",
+     "moves": [
+      "f6",
+      "Kf7"
+     ],
+     "squares": [
+      "f6",
+      "f7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "He had no time to waste, so he had to get things moving on the queenside.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,119 @@
+{
+ "moments": [
+  {
+   "i": 49,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Spending a whole rook to protect a pawn is a bad use of resources.",
+     "moves": [
+      "Rac1"
+     ],
+     "squares": [
+      "c1"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Preparing a knight jump too openly tells the opponent where it is going.",
+     "moves": [
+      "Nb5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "c3"
+      }
+     ]
+    },
+    {
+     "text": "Rook to c1 gives Black enough time to prepare against the knight jump to b5.",
+     "kind": "why-not-move",
+     "about": "board",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fieldCheck": "missed idea given as text only",
+     "checked": "added-by-checker",
+     "kindWas": "unknown",
+     "sub": "re-kinded"
+    }
+   ]
+  },
+  {
+   "i": 50,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Knight to d4 is more efficient: it centralises and still threatens a trip to b5.",
+     "moves": [
+      "Nd4"
+     ],
+     "squares": [
+      "d4",
+      "b5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "d4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 51,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The c6 square is a possible outpost for the knight, protected by the pawn on d5.",
+     "moves": [
+      "Nc6"
+     ],
+     "squares": [
+      "c6",
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "d4"
+      }
+     ]
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "An outpost is a square deep in the enemy camp, guarded by a pawn, that pawns cannot kick away.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "text": "The other knight stays on c3 to protect d5 while this knight aims for c6.",
+     "kind": "move-purpose",
+     "about": "board",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fieldCheck": "missed idea given as text only",
+     "checked": "added-by-checker",
+     "kindWas": "unknown",
+     "sub": "re-kinded"
+    }
+   ]
+  }
+ ]
+}

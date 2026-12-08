@@ -1,0 +1,187 @@
+{
+ "moments": [
+  {
+   "i": 5,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "This line gives an easy position and avoids much of the theory.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "White played this line on a previous speedrun and remembers facing it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Bb5 delivers check, which he says should make sense.",
+     "moves": [
+      "Bb5+"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "b5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Bd7 is a developing move that forces a piece onto d7.",
+     "moves": [
+      "Bd7"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "d7"
+      }
+     ]
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Bd7 cuts the connection between Black's queen and the d5 pawn.",
+     "moves": [],
+     "squares": [
+      "d5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Clinging to d5 with Bxd7, Qxd7 and c4 is the option less experienced players pick.",
+     "moves": [
+      "Bxd7",
+      "Qxd7",
+      "c4"
+     ],
+     "squares": [
+      "d5",
+      "c4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Clinging to the d5 pawn this way is not good in many openings.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He will show analogous positions after the game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta"
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "After ...c6, Black gets massive positional compensation for the pawn.",
+     "moves": [
+      "c6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "practical",
+     "about": "try",
+     "text": "That position is not an easy one to play, he says.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "White drops the bishop back to e2.",
+     "moves": [
+      "Be2"
+     ],
+     "squares": [
+      "e2"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "e2"
+      }
+     ],
+     "checked": "fixed"
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The point is that White gives away the d5 pawn.",
+     "moves": [
+      "Nxd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "d5"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

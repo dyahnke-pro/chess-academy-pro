@@ -1,0 +1,174 @@
+{
+ "moments": [
+  {
+   "i": 84,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The knight move to b4 looks strange, and White may be missing the threat.",
+     "moves": [
+      "Nb4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "b4"
+      }
+     ]
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "White can simply take the knight on b4 with the bishop.",
+     "moves": [
+      "Bxb4"
+     ],
+     "squares": [
+      "c3",
+      "b4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 85,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "After the bishop takes, he calls the game a draw.",
+     "moves": [
+      "Bxb4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "b4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 86,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Even a pawn up, Black's weaknesses mean the game should still end in a draw.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black may be able to grind the opponent down, given the last few moves.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 87,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He plans to check the game with an engine after it ends.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta"
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "If White is careful, he should be able to make the draw without problems.",
+     "moves": [
+      "Rd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "d5"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The passed pawn needs to push, but Black's own rook on b4 blocks it.",
+     "moves": [],
+     "squares": [
+      "b4",
+      "b5"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "b4"
+      },
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "b5"
+      }
+     ]
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "If the rook goes to b2, it stands in the way of the pawn once that pawn advances to b3.",
+     "moves": [
+      "Rb2"
+     ],
+     "squares": [
+      "b2",
+      "b3"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "b4"
+      }
+     ],
+     "checked": "added-by-checker"
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Black needs tactics to move the rook out of the pawn's way.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,95 @@
+{
+ "moments": [
+  {
+   "i": 274,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "Points at the rook's route to b2 and calls that access a nice idea.",
+     "moves": [],
+     "squares": [
+      "b2"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "b2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 275,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Calls this a small theme that keeps coming up.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  },
+  {
+   "i": 276,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Black could also play the b-pawn to b3 here instead of the rook move.",
+     "moves": [
+      "Rb3"
+     ],
+     "squares": [
+      "b3"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "b3"
+      }
+     ],
+     "checked": "fixed"
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says this kind of rook method has won many games and is sometimes the only winning way.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 277,
+   "ideas": []
+  },
+  {
+   "i": 278,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "In a less one-sided version of this position, a concept he thinks is worth knowing applies.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  },
+  {
+   "i": 279,
+   "ideas": []
+  }
+ ]
+}

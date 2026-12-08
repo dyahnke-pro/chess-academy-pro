@@ -1,0 +1,139 @@
+{
+ "moments": [
+  {
+   "i": 129,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "White's h3 is a neutral move, played once by a Swedish GM.",
+     "moves": [
+      "h3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "theory-popularity"
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "In that game Black answered knight to e5 and lost.",
+     "moves": [
+      "Ne5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "The engine prefers a6 or b6 here, which is what was played, so a6 was chosen.",
+     "moves": [
+      "a6"
+     ],
+     "squares": [
+      "a6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "move-only",
+     "about": "general",
+     "text": "The bishop goes back to f1.",
+     "moves": [
+      "Bf1"
+     ],
+     "squares": [
+      "f1"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Knight to e5 is not liked, because it lets White double pawns.",
+     "moves": [
+      "Ne5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 130,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "general",
+     "text": "The engine's f4 is a wild tactic.",
+     "moves": [
+      "f4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After the knight takes, White recovers the piece: win a5, and bishop takes f6.",
+     "moves": [
+      "a5",
+      "Bxf6"
+     ],
+     "squares": [
+      "a5",
+      "f6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "White is better here, plus-minus, so e5 is wrong.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "habit",
+     "about": "try",
+     "text": "Taking with the knight looks natural but needs one more step of calculation.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "The engine often deepens understanding quickly through wild tactics.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "other",
+     "sub": "meta"
+    }
+   ]
+  }
+ ]
+}

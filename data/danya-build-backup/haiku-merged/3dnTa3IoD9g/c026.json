@@ -1,0 +1,105 @@
+{
+ "moments": [
+  {
+   "i": 73,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "The position is dicey for White, and if Black wants a draw, Bf6 followed by Qb4 with check is the route.",
+     "moves": [
+      "Bf6",
+      "Qb4"
+     ],
+     "squares": [
+      "f6",
+      "b4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "The computer's line runs Kf1, Qxd4 and Re1 with check, and then Ba6, Kg1 and Qd2, all essentially forced.",
+     "moves": [
+      "Kf1",
+      "Qxd4",
+      "Re1",
+      "Ba6",
+      "Kg1",
+      "Qd2"
+     ],
+     "squares": [
+      "f1",
+      "d4",
+      "e1",
+      "a6",
+      "g1",
+      "d2"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Qc3 leaves the rook chased in a perpetual, which would have forced him to scramble just to hold.",
+     "moves": [
+      "Qc3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Tactical ideas are dangerous, because if you miss one thing, the position can go very badly.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 74,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "board",
+     "text": "Black played Nd7, which he calls the human move.",
+     "moves": [
+      "Nd7"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "He says Nc5 is a mistake, because Black forks the rook and picks up the whole rook for no minor piece.",
+     "moves": [
+      "Nc5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "White has an essentially winning tactical shot here, which he was proud to have seen during the game.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

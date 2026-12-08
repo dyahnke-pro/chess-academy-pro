@@ -1,0 +1,108 @@
+{
+ "moments": [
+  {
+   "i": 183,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "He admits he erred, after Black moved the bishop to a8.",
+     "moves": [
+      "Ba8"
+     ],
+     "squares": [
+      "a8"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "self-assessment"
+    }
+   ]
+  },
+  {
+   "i": 184,
+   "ideas": [
+    {
+     "kind": "tactic-missed",
+     "about": "board",
+     "text": "He thought Bxf6 would win, but it is a pin if Black takes.",
+     "moves": [
+      "Bxf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 185,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Nxf6 takes White's bishop.",
+     "moves": [
+      "Nxf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 186,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "Rxc7 wins the rook, but he asks what Black has in reply.",
+     "moves": [
+      "Rxc7"
+     ],
+     "squares": [
+      "c7"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 187,
+   "ideas": [
+    {
+     "kind": "tactic-missed",
+     "about": "board",
+     "text": "He admits he missed a check on c1, which Black then plays.",
+     "moves": [
+      "Rc1+"
+     ],
+     "squares": [
+      "c1"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 188,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Black's check on c1 must be dealt with.",
+     "moves": [
+      "Rc1+"
+     ],
+     "squares": [
+      "c1"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

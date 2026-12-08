@@ -1,0 +1,56 @@
+{
+ "moments": [
+  {
+   "i": 150,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Computers have grown stronger, so older preparation files will contain mistakes he would update.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "His main line in the file runs through move 34.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "story-history"
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Deep analysis now ends this line in equality, which is what Black wants.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 151,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He is not a specialist in this opening, so his files are thinner than they should be.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He will not show a recent variation file yet, because it is too fresh.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

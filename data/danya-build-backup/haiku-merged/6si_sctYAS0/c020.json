@@ -1,0 +1,129 @@
+{
+ "moments": [
+  {
+   "i": 82,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "Says this is a position that actually arises in theory.",
+     "moves": [
+      "Nb3"
+     ],
+     "squares": [
+      "b3"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "theory-popularity"
+    }
+   ]
+  },
+  {
+   "i": 83,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Calls this a legitimate theoretical position in this line.",
+     "moves": [
+      "Re1"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Says Black can avoid the Greek gift by delaying.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 84,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Says Black can castle, or play Bd7 first.",
+     "moves": [
+      "Bd7",
+      "O-O"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "b6"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 85,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "Says Ng6 puts a knight on g6 and stops the bishop taking on h7.",
+     "moves": [
+      "Ng6"
+     ],
+     "squares": [
+      "g6",
+      "h7"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "g6"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says White can already win the pawn back at this point.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 86,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Plays Bxg6, taking the knight with the bishop.",
+     "moves": [
+      "Bxg6"
+     ],
+     "squares": [
+      "g6"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "g6"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 87,
+   "ideas": []
+  }
+ ]
+}

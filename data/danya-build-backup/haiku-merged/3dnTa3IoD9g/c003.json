@@ -1,0 +1,157 @@
+{
+ "moments": [
+  {
+   "i": 14,
+   "ideas": [
+    {
+     "kind": "history",
+     "about": "try",
+     "text": "Another move ranks only third in popularity, online and over the board.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "d4 is the move, taking the game into open, Sicilian-flavoured territory.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "d4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "White's bishop on b5 is awkwardly placed, but so is Black's knight on e7.",
+     "moves": [],
+     "squares": [
+      "b5",
+      "e7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "b5"
+      },
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "e7"
+      }
+     ]
+    },
+    {
+     "kind": "piece-square",
+     "about": "general",
+     "text": "In these e6 Sicilians the knight usually wants to reach f6.",
+     "moves": [],
+     "squares": [
+      "f6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He thinks it is an interesting, underrated line where Black has a hard time equalizing.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "Nepo has played this line a lot.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "It is a well-known line, and he gives 1981 as the year it was first played, after a joke about the date.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "ideas": [
+    {
+     "kind": "move-only",
+     "about": "try",
+     "text": "He says his opponent plays Nxd4.",
+     "moves": [
+      "Nxd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Nxd4 is already a serious inaccuracy.",
+     "moves": [
+      "Nxd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "d4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He calls the move a pretty natural choice.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed"
+    }
+   ]
+  }
+ ]
+}

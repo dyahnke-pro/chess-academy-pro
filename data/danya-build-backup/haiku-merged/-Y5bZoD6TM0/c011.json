@@ -1,0 +1,119 @@
+{
+ "moments": [
+  {
+   "i": 46,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "general",
+     "text": "Says Bd7 and Nc6 are playable lines for players who have learned them.",
+     "moves": [
+      "Bd7",
+      "Nc6"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "general",
+     "text": "Recommends Nd7 as the most principled move.",
+     "moves": [
+      "Nd7"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Says Nd7 is the most exciting line, and one people dislike facing.",
+     "moves": [
+      "Nd7"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "try",
+     "text": "Says Nd7 avoids playing into White's hands by offering a bishop exchange.",
+     "moves": [
+      "Nd7"
+     ],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 47,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says a6 aims to grab the bishop pair by compelling White to take on d7.",
+     "moves": [
+      "a6"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "Says castling kingside is the most popular move in the database.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "Says d4 was most popular until a couple of years ago, but top players now castle instead.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "Says c3 is also very popular, an idea that controls the centre.",
+     "moves": [
+      "c3"
+     ],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "theory-popularity"
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says a6 may look a little awkward right now.",
+     "moves": [
+      "a6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    },
+    {
+     "kind": "opening-name",
+     "about": "try",
+     "text": "Says the c3 idea is very Alapin-like, aiming to control the centre.",
+     "moves": [
+      "c3"
+     ],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

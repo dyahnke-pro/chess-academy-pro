@@ -1,0 +1,105 @@
+{
+ "moments": [
+  {
+   "i": 66,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He did not spend much time in recovery: he castled by hand straightforwardly and got a little lucky.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "self-assessment"
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "White's b3 would be very nasty, because the bishop comes to a3.",
+     "moves": [
+      "b3",
+      "Ba3"
+     ],
+     "squares": [
+      "b3",
+      "a3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Re8 would lose the queen to the bishop from a3.",
+     "moves": [
+      "Re8"
+     ],
+     "squares": [
+      "e8"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Here he would probably have played Nbd7 and then walked the king out.",
+     "moves": [
+      "Nbd7"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 67,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Black plays c5 immediately to contest the centre, then trades everything and plays Nc6 to pound the centre.",
+     "moves": [
+      "c5",
+      "Nc6"
+     ],
+     "squares": [
+      "c5",
+      "c6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Black is down a bunch of tempi, but it is still fine.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He calls a bishop move on e3 passive, and Qd3 a very nice move for White.",
+     "moves": [
+      "Qd3"
+     ],
+     "squares": [
+      "e3",
+      "d3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "At this point he thinks White is worse.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "moments": [
+  {
+   "i": 120,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "There is a way to win on the spot, and many players botch these games by letting them drag on.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Grabbing the e5 pawn still wins, since the king can run to g8, but there is a cleaner way to remove all counterplay.",
+     "moves": [
+      "Nxe5"
+     ],
+     "squares": [
+      "e5",
+      "g8"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 121,
+   "ideas": []
+  },
+  {
+   "i": 122,
+   "ideas": []
+  },
+  {
+   "i": 123,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He asks whether all the checks have been considered.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "question-to-viewers"
+    }
+   ]
+  },
+  {
+   "i": 124,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Qxc5+ is the least intuitive of the checks, and it is the most winning one.",
+     "moves": [
+      "Qxc5+"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "If Black plays Qd6, you have to spot the correct follow-up.",
+     "moves": [
+      "Qd6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

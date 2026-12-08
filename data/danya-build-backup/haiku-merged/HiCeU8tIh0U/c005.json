@@ -1,0 +1,200 @@
+{
+ "moments": [
+  {
+   "i": 27,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "He answers yes: Black can occupy those files.",
+     "moves": [
+      "Re8"
+     ],
+     "squares": [
+      "e8"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "e8"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 28,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "The bishop on g4 x-rays the king through the knight on f3.",
+     "moves": [
+      "Bg4"
+     ],
+     "squares": [
+      "f3",
+      "e2"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "g4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 29,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "He asks the viewer to notice something about the bishop trade on f3.",
+     "moves": [
+      "Bxf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "f3"
+      }
+     ],
+     "kindWas": "other",
+     "sub": "question-to-viewers"
+    }
+   ]
+  },
+  {
+   "i": 30,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black is up a queen, opening the centre and developing actively.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "He points out a pin that leaves one bishop immobile.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 31,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Black can take on d4 because the bishop is effectively a ghost.",
+     "moves": [
+      "Bxd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "d4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 32,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Many people think Black is blundering a bishop, but Black is not.",
+     "moves": [
+      "Bxd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "d4"
+      }
+     ]
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Count the attackers and defenders before any capture.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "The immobile bishop on e3 is not a real defender, so only the rook defends the pawn.",
+     "moves": [],
+     "squares": [
+      "e3",
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "e3"
+      }
+     ]
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Taking on e3 is not possible here.",
+     "moves": [
+      "Bxe3"
+     ],
+     "squares": [
+      "e3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "e3"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "He asks where the queen can move to unpin the bishop.",
+     "moves": [],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "d8"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

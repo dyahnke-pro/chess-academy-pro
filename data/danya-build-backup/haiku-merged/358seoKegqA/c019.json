@@ -1,0 +1,127 @@
+{
+ "moments": [
+  {
+   "i": 82,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Black is winning, and he says he would simply take the queen.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Rf5 is a move he considers trying.",
+     "moves": [
+      "Rf5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "f1"
+      }
+     ],
+     "kindWas": "try",
+     "sub": "re-kinded"
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "The lesson of this game is that the opponent needed very little time to outplay him.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "This feels like the Nepo game he once discussed, and he notes that black is the side pressing here.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 83,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Black's passed e-pawn looks harmless at first glance, but it is more dangerous than it seems.",
+     "moves": [
+      "e4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "e4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 84,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "The path for the e-pawn is totally clear, so it becomes the main problem.",
+     "moves": [
+      "e4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "e4"
+      }
+     ]
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "White cannot afford a passive piece on e2 and must defend actively with tactics to stop the pawn.",
+     "moves": [],
+     "squares": [
+      "e2"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Qf4 looks like a good defensive move from the queen on g4.",
+     "moves": [
+      "Qf4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "g4"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

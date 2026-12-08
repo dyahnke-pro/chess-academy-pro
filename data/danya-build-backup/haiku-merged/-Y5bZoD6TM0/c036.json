@@ -1,0 +1,134 @@
+{
+ "moments": [
+  {
+   "i": 100,
+   "ideas": []
+  },
+  {
+   "i": 101,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "This setup is modest and passive, not inherently wrong, and it lets White do anything it wants.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Says he has already laid the theoretical groundwork against this setup.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "other",
+     "sub": "meta"
+    }
+   ]
+  },
+  {
+   "i": 102,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "Bc5, Bb4 and d5 are the three main Black lines in this system, and Bc5 was the topical one White faced.",
+     "moves": [
+      "Bc5",
+      "Bb4",
+      "d5"
+     ],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 103,
+   "ideas": []
+  },
+  {
+   "i": 104,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "In this system the typical first move is castling.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Throwing in h3 at some point is not a major idea.",
+     "moves": [
+      "h3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 105,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "general",
+     "text": "Whether the plan works depends on where Black puts the light-squared bishop.",
+     "moves": [
+      "Be6"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Be6 invites the tempting reply d4.",
+     "moves": [
+      "Be6",
+      "d4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Pushing d4 needs care, though Black trading on d4 would suit White.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Bg4 is a nasty reply to d4, even at the cost of a tempo, to force White to close the centre with d5.",
+     "moves": [
+      "Bg4",
+      "d5"
+     ],
+     "squares": [
+      "g4",
+      "d5"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

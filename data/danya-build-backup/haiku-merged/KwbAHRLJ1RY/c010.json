@@ -1,0 +1,163 @@
+{
+ "moments": [
+  {
+   "i": 39,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Ng5 threatens to take the bishop on f7.",
+     "moves": [
+      "Nxf7"
+     ],
+     "squares": [
+      "f7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "f7"
+      }
+     ]
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Black has to find a way to defend the pawn on b7.",
+     "moves": [],
+     "squares": [
+      "b7"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "b7"
+      }
+     ]
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "He thinks b5 attacks a knight and forces White to take the bishop on f7.",
+     "moves": [
+      "b5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "b7"
+      }
+     ]
+    },
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "He admits he does not remember the top move in this position.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "self-assessment"
+    }
+   ]
+  },
+  {
+   "i": 40,
+   "ideas": []
+  },
+  {
+   "i": 41,
+   "ideas": []
+  },
+  {
+   "i": 42,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Rxf7 recaptures the knight on f7.",
+     "moves": [
+      "Rxf7"
+     ],
+     "squares": [
+      "f7"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "f8"
+      }
+     ]
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If Black had taken the other knight, White would take the queen on d8, and Black would take that queen back.",
+     "moves": [],
+     "squares": [
+      "d8"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 43,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "White plays Nxd6, the knight taking on d6.",
+     "moves": [
+      "Nxd6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "d6"
+      }
+     ]
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Black should recapture with the pawn rather than the queen.",
+     "moves": [
+      "cxd6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "c6"
+      }
+     ]
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "In that line White's knight escapes via e6.",
+     "moves": [],
+     "squares": [
+      "e6"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

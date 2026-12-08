@@ -1,0 +1,89 @@
+{
+ "moments": [
+  {
+   "i": 69,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "After g4, Black's knight is essentially forced to d6.",
+     "moves": [
+      "g4",
+      "Nd6"
+     ],
+     "squares": [
+      "g4",
+      "d6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If the knight goes back to e7, a rook pins it from two sources and wins it.",
+     "moves": [
+      "Ne7"
+     ],
+     "squares": [
+      "e7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "He has a secondary idea that he will not reveal yet, and it starts with g4.",
+     "moves": [
+      "g4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "other",
+     "sub": "fragment"
+    }
+   ]
+  },
+  {
+   "i": 70,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "After Nd6 White executes the secondary idea, which maximises the activity of the rooks.",
+     "moves": [
+      "Nd6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White's rooks have been made as active as possible.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "f4 breaks through to create a passed pawn, supported by a rook that cuts the king off on the seventh rank.",
+     "moves": [
+      "f4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

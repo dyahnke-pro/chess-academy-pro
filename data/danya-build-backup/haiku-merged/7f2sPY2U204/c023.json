@@ -1,0 +1,88 @@
+{
+ "moments": [
+  {
+   "i": 124,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says a famous earlier game ended in a very similar way, with a queen sacrifice.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "story-history"
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "He says there are several different options from here.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 125,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Taking on e8 and then Rf8 is not good, since f8 is protected, so Rxg6 is the cleaner route.",
+     "moves": [
+      "Rxe8",
+      "Rf8",
+      "Rxg6"
+     ],
+     "squares": [
+      "e8",
+      "f8",
+      "g6"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "g6"
+      }
+     ]
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Rook to g6 is a discovered attack, the same idea as rook to f8 without inviting Black's bishop to f8.",
+     "moves": [
+      "Rxg6"
+     ],
+     "squares": [
+      "g6",
+      "f8"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "g6"
+      },
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "c5"
+      }
+     ]
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He will explain the details after the game and does not need to find the Pillsbury game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,175 @@
+{
+ "moments": [
+  {
+   "i": 231,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "He checked the sacrifice with the engine and says Black's piece activity compensates for the pawn.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "He calls the knight move he names a perfectly sufficient and easy-to-learn option.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "theory-popularity"
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "After White's knight goes to d2, the bishop move he names prepares c6.",
+     "moves": [],
+     "squares": [
+      "d2"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "b1"
+      }
+     ]
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Playing c6 straight away is slightly more accurate.",
+     "moves": [
+      "c6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "If White plays Nd4 as well, Black answers with the bishop move.",
+     "moves": [
+      "Nd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "f3"
+      }
+     ],
+     "boardCheck": "needs-screen"
+    }
+   ]
+  },
+  {
+   "i": 232,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "After c6, the queen slides up to c7.",
+     "moves": [
+      "c6",
+      "Qc7"
+     ],
+     "squares": [
+      "c7"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "d8"
+      }
+     ],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Queen to d7 is apparently a better move, hitting the knight.",
+     "moves": [
+      "Qd7"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "d8"
+      }
+     ]
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Black has technically sacrificed the pawn, but the piece activity makes up for it.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "White is in huge trouble, and this pawn can hardly be defended.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "If White plays b3, Black can blast open the centre.",
+     "moves": [
+      "b3"
+     ],
+     "squares": [
+      "b3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Tactics will come up along the main long diagonal.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "White is borderline lost if he simply grabs the pawn.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "C6 can be played right away, but preparing it first is also fine.",
+     "moves": [
+      "c6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

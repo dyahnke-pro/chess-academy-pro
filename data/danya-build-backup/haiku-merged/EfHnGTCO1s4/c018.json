@@ -1,0 +1,137 @@
+{
+ "moments": [
+  {
+   "i": 105,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "Black's c6 is the Slav set-up.",
+     "moves": [
+      "c6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "c6"
+      }
+     ],
+     "checked": "fixed"
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Black has several ways to respond to the gambit.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "other",
+     "sub": "theory-popularity"
+    }
+   ]
+  },
+  {
+   "i": 106,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Black can decline the gambit with ...e6 instead of taking on c4.",
+     "moves": [
+      "e6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 107,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "Black's ...e6 is the Queen's Gambit Declined.",
+     "moves": [
+      "e6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "e6"
+      }
+     ]
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Both sides are developing their pieces at this stage.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "Black's c6 is the Slav set-up.",
+     "moves": [
+      "c6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 108,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Black's ...e6 backs up the d5 pawn and frees the f8 bishop.",
+     "moves": [
+      "e6"
+     ],
+     "squares": [
+      "d5",
+      "f8"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "d5"
+      },
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "f8"
+      }
+     ]
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Develop your pieces onto good squares, because the goal of the game is checkmate.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,116 @@
+{
+ "moments": [
+  {
+   "i": 50,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says Black does not have to play g5 just yet, and that Black can play c3.",
+     "moves": [
+      "c3"
+     ],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed"
+    }
+   ]
+  },
+  {
+   "i": 51,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Says newer viewers would grab with Bxe3 to win rooks, but he chooses a King's Indian move instead.",
+     "moves": [
+      "bxc3",
+      "Bxe3"
+     ],
+     "squares": [
+      "e3"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 52,
+   "ideas": [
+    {
+     "kind": "move-only",
+     "about": "board",
+     "text": "Notes the pawn recapture bxc3 on c3.",
+     "moves": [
+      "bxc3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  },
+  {
+   "i": 53,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says he will explain after the game why Bxc3 is not played.",
+     "moves": [
+      "Bxc3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 54,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says g5 means Black does not have to worry about the kingside opening up.",
+     "moves": [
+      "g5"
+     ],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 55,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says the final queenside stage has two approaches, and the first is bishop to a4.",
+     "moves": [
+      "Ba4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says there is also a second, more Russian way to carry out the queenside operation.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

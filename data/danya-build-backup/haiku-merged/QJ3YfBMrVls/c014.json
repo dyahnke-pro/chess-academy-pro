@@ -1,0 +1,50 @@
+{
+ "moments": [
+  {
+   "i": 72,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Yasser taught that the queen is often best in a supporting role.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Uses the Napoleon analogy of a general sent into battle.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "analogy-joke"
+    }
+   ]
+  },
+  {
+   "i": 73,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "The queen is often best in the shadows, using long-range power.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Moves like Qd3 that aim the queen at the king are not always best.",
+     "moves": [
+      "Qd3"
+     ],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

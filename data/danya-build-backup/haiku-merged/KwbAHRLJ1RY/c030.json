@@ -1,0 +1,96 @@
+{
+ "moments": [
+  {
+   "i": 111,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Says the opponent's opening play shut Black down, leaving few winning chances.",
+     "moves": [
+      "e5",
+      "e4"
+     ],
+     "squares": [
+      "e4",
+      "e5"
+     ],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "Says he will look at the opponent's other games, especially the loss.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "The opponent played Black in the other game he is looking at, which he calls weird.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Calls the opponent very good.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 112,
+   "ideas": [
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "Says the rook was hanging on c3 earlier, and the opponent keeps blundering pieces.",
+     "moves": [
+      "Bxc3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Says the game was still a good one, with plenty to analyse.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Says the opponent keeps dropping pieces.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Guesses the opponent's strength is around 2300 to 2400, assuming fair play.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "other",
+     "sub": "cheat-analysis"
+    }
+   ]
+  }
+ ]
+}

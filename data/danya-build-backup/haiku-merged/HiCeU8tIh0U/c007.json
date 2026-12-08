@@ -1,0 +1,148 @@
+{
+ "moments": [
+  {
+   "i": 39,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He notes that White's king has moved away.",
+     "moves": [
+      "Kf1"
+     ],
+     "squares": [
+      "f1"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "w",
+       "square": "f1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 40,
+   "ideas": []
+  },
+  {
+   "i": 41,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "A Black piece is untouchable because of a pin, and the king moved away from it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "e3"
+      }
+     ]
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "In such a pin situation, the side with the pin must be very careful.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Black sacrifices the rook.",
+     "moves": [
+      "Qxe3"
+     ],
+     "squares": [
+      "e3"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "e3"
+      }
+     ],
+     "checked": "lead"
+    }
+   ]
+  },
+  {
+   "i": 42,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Giving up material for the bishop is fine because Black is ahead.",
+     "moves": [
+      "Re1"
+     ],
+     "squares": [
+      "e1"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "e1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 43,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He will talk about that capture after the game.",
+     "moves": [
+      "Qxf3+"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "f3"
+      }
+     ],
+     "kindWas": "other",
+     "sub": "meta"
+    }
+   ]
+  },
+  {
+   "i": 44,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Queen on f3 keeps taking White's pieces, calling it vacuuming up.",
+     "moves": [
+      "Qxf3+"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "f3"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

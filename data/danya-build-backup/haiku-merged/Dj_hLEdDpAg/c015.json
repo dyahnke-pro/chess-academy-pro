@@ -1,0 +1,131 @@
+{
+ "moments": [
+  {
+   "i": 85,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "If White takes on f5, Black must recapture because of a fork threat on e7.",
+     "moves": [
+      "Nxf5"
+     ],
+     "squares": [
+      "f5",
+      "e7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "The threat of Rb1 afterwards is utterly devastating.",
+     "moves": [
+      "Rb1"
+     ],
+     "squares": [
+      "b1"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says the knight has done its job.",
+     "moves": [],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "f5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 86,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says the knight has done its job and can delegate the rest.",
+     "moves": [
+      "Bxf3"
+     ],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  },
+  {
+   "i": 87,
+   "ideas": []
+  },
+  {
+   "i": 88,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White's Kg2 loses immediately; the opponent does not even take the knight.",
+     "moves": [
+      "Kg2"
+     ],
+     "squares": [
+      "g2"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Knight h4 check looks like the fastest win.",
+     "moves": [
+      "Nh4"
+     ],
+     "squares": [
+      "h4"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 89,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Could take the pawn on f3 instead.",
+     "moves": [],
+     "squares": [
+      "f3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Prefers Rb1 first, calling it maximally flexible.",
+     "moves": [
+      "Rb1"
+     ],
+     "squares": [
+      "b1"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 90,
+   "ideas": []
+  }
+ ]
+}

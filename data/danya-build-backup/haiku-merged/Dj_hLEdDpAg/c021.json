@@ -1,0 +1,157 @@
+{
+ "moments": [
+  {
+   "i": 116,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Listen carefully: after cxd4, Black plays ...e5.",
+     "moves": [
+      "cxd4",
+      "e5"
+     ],
+     "squares": [
+      "d4",
+      "e5"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 117,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "Calls this a line you can play against the elephant.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "With ideal play, White is slightly better.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 118,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Many people who play this casually do not know this line.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "The point is what happens if White plays d5.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  },
+  {
+   "i": 119,
+   "ideas": [
+    {
+     "kind": "trade",
+     "about": "board",
+     "text": "Says you trade queens.",
+     "moves": [
+      "dxe5"
+     ],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 120,
+   "ideas": [
+    {
+     "kind": "trade",
+     "about": "board",
+     "text": "The queens are traded on d1.",
+     "moves": [
+      "Qxd1+",
+      "Kxd1"
+     ],
+     "squares": [
+      "d1"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Next, play Bg4.",
+     "moves": [
+      "Bg4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 121,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "In return for the pawn, Black gets very obvious and very strong compensation.",
+     "moves": [
+      "Bg4"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "king-safety",
+     "about": "board",
+     "text": "White's king is weak, and Black is about to castle queenside.",
+     "moves": [
+      "O-O-O"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black threatens to win back the pawn.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says the line can be analysed on your own and that it is good.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,113 @@
+{
+ "moments": [
+  {
+   "i": 59,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Asking where the danger comes from makes the position less overwhelming.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "The rook is hanging.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Nd6 is a massive threat.",
+     "moves": [
+      "Nd6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "Rd5 solves both the hanging rook and the Nd6 threat, and everybody should see it.",
+     "moves": [
+      "Rd5"
+     ],
+     "squares": [
+      "d5",
+      "d6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Black's king has become a serious weakness, which will be discussed after the game.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Nf5 defends d6 but leaves the rook where it is, so White should take the rook.",
+     "moves": [
+      "Nf5"
+     ],
+     "squares": [
+      "f5",
+      "d6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "White should obviously take the rook.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed"
+    }
+   ]
+  },
+  {
+   "i": 60,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White wins back some material but is still much worse here, though getting somewhere.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed"
+    }
+   ]
+  },
+  {
+   "i": 61,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "He says he has an idea.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "fragment"
+    }
+   ]
+  },
+  {
+   "i": 62,
+   "ideas": []
+  }
+ ]
+}

@@ -1,0 +1,100 @@
+{
+ "moments": [
+  {
+   "i": 227,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Learning this move well can make classical results fantastic too.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "If White goes into the main line, he recommends c6 right away.",
+     "moves": [
+      "c6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "c7"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Against the most popular White reply, Black's queen goes to a5.",
+     "moves": [
+      "Qa5"
+     ],
+     "squares": [
+      "a5"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "d8"
+      }
+     ],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says many viewers have seen him play this line in blitz.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "story-history"
+    }
+   ]
+  },
+  {
+   "i": 228,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "The opponent's d5 is not a terrible move.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "In the King's Indian you cannot approach the opening the way you approach the London System.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Many people think the King's Indian works like the London, where the same moves are reliable.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  }
+ ]
+}

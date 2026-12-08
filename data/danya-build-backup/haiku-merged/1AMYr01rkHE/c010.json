@@ -1,0 +1,138 @@
+{
+ "moments": [
+  {
+   "i": 60,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Says losing the bishop is acceptable, since Black can give it up anyway.",
+     "moves": [
+      "Bf4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "f4"
+      }
+     ]
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Describes the opponent as strong, playing at a high level with ease.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 61,
+   "ideas": []
+  },
+  {
+   "i": 62,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says Ng5 is the knight move for the exchange sacrifice.",
+     "moves": [
+      "Ng5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "g5"
+      }
+     ]
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Says the rook on d3 will be replaced by something, but the sentence is cut off.",
+     "moves": [],
+     "squares": [
+      "d3"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "d3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 63,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "Calls the pawn on d3 a beast.",
+     "moves": [
+      "cxd3"
+     ],
+     "squares": [
+      "d3"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "d3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 64,
+   "ideas": []
+  },
+  {
+   "i": 65,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says Qe6 is there to defend something.",
+     "moves": [
+      "Qe6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "e6"
+      }
+     ]
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Admits he blundered a moment earlier.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "self-assessment"
+    }
+   ]
+  }
+ ]
+}

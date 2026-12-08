@@ -1,0 +1,99 @@
+{
+ "moments": [
+  {
+   "i": 14,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Black's Be6 does not change White's plan, so White castles.",
+     "moves": [
+      "O-O",
+      "Be6"
+     ],
+     "squares": [
+      "g1"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "ideas": [
+    {
+     "kind": "history",
+     "about": "board",
+     "text": "The Qd7 system is not very common at top level.",
+     "moves": [
+      "Qd7"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "d7"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "ideas": []
+  },
+  {
+   "i": 17,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Usually both sides castle kingside, and the game becomes a more positional battle.",
+     "moves": [
+      "Bc8"
+     ],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "A Bh3 plan with the h-pawn run and queenside castling looks scary, but it can be fought.",
+     "moves": [
+      "Bh3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Black's position has more flaws and holes than it first seems.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "White has a couple of ways to fight this system.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

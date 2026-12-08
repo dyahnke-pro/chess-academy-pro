@@ -1,0 +1,139 @@
+{
+ "moments": [
+  {
+   "i": 80,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Rooks normally come before queens.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black might not need to win d4; Rb8 and Rb1 could let the problems solve themselves.",
+     "moves": [
+      "Rb8",
+      "Rb1"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Taking the knight leaves Black's best knight against White's worst bishop.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Protects the bishop, which removes potential fork issues.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "If White's queen moves, d4 is lost, and he calls the position completely lost for White.",
+     "moves": [],
+     "squares": [
+      "d4"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 81,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Ng3 is a good move for White.",
+     "moves": [
+      "Ng3"
+     ],
+     "squares": [
+      "g3"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "g3"
+      }
+     ]
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says transforming an advantage is one of the hardest things to teach.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 82,
+   "ideas": [
+    {
+     "kind": "move-only",
+     "about": "board",
+     "text": "Notes the knight has moved away from f1.",
+     "moves": [
+      "Ng3"
+     ],
+     "squares": [
+      "f1"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  },
+  {
+   "i": 83,
+   "ideas": [
+    {
+     "kind": "king-safety",
+     "about": "board",
+     "text": "Notes that the king and queen are now aligned on the first rank.",
+     "moves": [
+      "Bxc3"
+     ],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  },
+  {
+   "i": 84,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Rb8 followed by Rb1 would be particularly devastating.",
+     "moves": [
+      "Rb8",
+      "Rb1"
+     ],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

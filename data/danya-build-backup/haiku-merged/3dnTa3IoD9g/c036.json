@@ -1,0 +1,65 @@
+{
+ "moments": [
+  {
+   "i": 93,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "With a computer it is hard to appreciate the practical value of a move.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Moving the queen to e8 or f7 looks natural, but Rxa4 is the most natural move.",
+     "moves": [
+      "Qe8",
+      "Qf7",
+      "Rxa4"
+     ],
+     "squares": [
+      "e8",
+      "f7",
+      "a4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A natural move can be hard to see when you only look at engine lines.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 94,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says the games had mistakes, with rust showing and basic tactics missed.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "game-summary"
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "general",
+     "text": "An early oversight started a run of mistakes in the game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

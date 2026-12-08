@@ -1,0 +1,178 @@
+{
+ "moments": [
+  {
+   "i": 24,
+   "ideas": [
+    {
+     "kind": "move-only",
+     "about": "board",
+     "text": "Black's queen takes the pawn on e4, a variation of the idea he described.",
+     "moves": [
+      "Qxe4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "q",
+       "color": "b",
+       "square": "e4"
+      }
+     ],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "ideas": [
+    {
+     "kind": "trade",
+     "about": "board",
+     "text": "White's queen recaptures on e4.",
+     "moves": [
+      "Qxe4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "e4"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black plans to win back material with the move d5.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 26,
+   "ideas": [
+    {
+     "kind": "trade",
+     "about": "board",
+     "text": "Black's knight takes on e4, winning the piece back with interest.",
+     "moves": [
+      "Nxe4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "n",
+       "color": "b",
+       "square": "e4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 27,
+   "ideas": [
+    {
+     "kind": "trade",
+     "about": "board",
+     "text": "White's rook recaptures on e4.",
+     "moves": [
+      "Rxe4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "e4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 28,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Black's d5 attacks the bishop on c4, which is left hanging.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5",
+      "c4"
+     ],
+     "pieces": [
+      {
+       "piece": "p",
+       "color": "b",
+       "square": "d5"
+      },
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c4"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "The whole plan of this line is to trade pieces.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 29,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "White's bishop takes on d5.",
+     "moves": [
+      "Bxd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "d5"
+      }
+     ]
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Black is up two pieces.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,178 @@
+{
+ "moments": [
+  {
+   "i": 63,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "Says Black takes the knight on e5, and he expects that capture.",
+     "moves": [
+      "Nxe5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "e5"
+      }
+     ],
+     "kindWas": "other",
+     "sub": "prediction"
+    }
+   ]
+  },
+  {
+   "i": 64,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says the knight on e5 is a very nice piece to have there.",
+     "moves": [
+      "Nxe5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "e5"
+      }
+     ]
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Says the king has to leave d7, which makes the e6 pawn much weaker, and asks how to exploit it.",
+     "moves": [],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "e6"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 65,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Asks how to press the weak e6 pawn, and mentions moving the knight back.",
+     "moves": [],
+     "squares": [
+      "e6"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 66,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says the knight to g4 attacks the rook and prepares to take on e6.",
+     "moves": [
+      "Ng4"
+     ],
+     "squares": [
+      "g4",
+      "f6",
+      "e6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "g4"
+      }
+     ]
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Says if the rook goes to g6, taking on e6 becomes complicated.",
+     "moves": [
+      "Rg6"
+     ],
+     "squares": [
+      "e6",
+      "g6"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 67,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Says Black can take on d4, and he is not convinced that position is so clear.",
+     "moves": [
+      "Rxd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "d5"
+      }
+     ],
+     "checked": "fixed"
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Says he prefers to play more patiently rather than rush.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 68,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says the rook on f1 takes the open file that Black's rook has left, and it can later reach f7.",
+     "moves": [
+      "Rf1",
+      "Rf7"
+     ],
+     "squares": [
+      "f1",
+      "f7"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "f1"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

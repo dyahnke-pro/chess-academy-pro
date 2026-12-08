@@ -1,0 +1,155 @@
+{
+ "moments": [
+  {
+   "i": 14,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "In the last game the Grunfeld-style d5 was a good idea.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Keep flexibility in deciding which pawn break to play.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Against this setup either c5 or e5 is a good choice.",
+     "moves": [
+      "c5",
+      "e5"
+     ],
+     "squares": [
+      "c5",
+      "e5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "c5 could create a standoff between the bishops, which is good for Black while White's king is still in the centre.",
+     "moves": [
+      "c5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He also wants to show the typical King's Indian way of playing.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "So Black plays d6.",
+     "moves": [
+      "d6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "He will show how to carry out the e5 break in this game.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White's bishop on b2 may be discouraging e5, perhaps unintentionally.",
+     "moves": [
+      "Bb2"
+     ],
+     "squares": [
+      "b2"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "In the King's Indian you can usually force the e5 break in almost any position.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Playing e5 here allows a queen trade, which he does not want.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "After White's Nc3 he now prefers c5 to e5.",
+     "moves": [
+      "Nc3",
+      "c5",
+      "e5"
+     ],
+     "squares": [
+      "c5",
+      "e5"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

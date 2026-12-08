@@ -1,0 +1,105 @@
+{
+ "moments": [
+  {
+   "i": 132,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Bishop on b2 is strong on the long diagonal, and it is still fine if Black does not take on b4.",
+     "moves": [
+      "Bb2"
+     ],
+     "squares": [
+      "b2"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "b2"
+      }
+     ]
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Not every piece has to be doing something dramatic at every moment; connecting rooks and developing is enough.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Bishop to f4 was considered as another square.",
+     "moves": [
+      "Bf4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  },
+  {
+   "i": 133,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Black's bishop to f6 would be a nasty idea on the long diagonal.",
+     "moves": [
+      "Bf6"
+     ],
+     "squares": [
+      "f6",
+      "b2"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "f6"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Bishop to b2 is a prophylactic move that discourages Black from using the long diagonal.",
+     "moves": [
+      "Bb2"
+     ],
+     "squares": [
+      "b2"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "b2"
+      }
+     ]
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Knight takes on c5 is a strange move, and undermining the pawn chain would have been answered.",
+     "moves": [
+      "Nxc5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,157 @@
+{
+ "moments": [
+  {
+   "i": 229,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "general",
+     "text": "The belief that Black always plays e5 against whatever White does is not the case.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Against b3, Black should push c5 rather than e5.",
+     "moves": [
+      "b3",
+      "c5"
+     ],
+     "squares": [
+      "b3",
+      "c5",
+      "e5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "In his London system line he recommends c5 on move two.",
+     "moves": [
+      "c5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "theory-popularity"
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Pushing e5 in the main lines here is a pretty bad move.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 230,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "try",
+     "text": "After e5, weaknesses on the king and the e6 square can be attacked.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Playing e5 again looks visually unappealing, because it weakens the light squares.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "The king is uncomfortable in that set-up.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Knight to g5 is going to be annoying.",
+     "moves": [
+      "Ng5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "f3"
+      }
+     ]
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Playing c6 too early drops a pawn.",
+     "moves": [
+      "c6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Black can sacrifice this pawn, and he says that equalizes.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "How c6 drops a pawn: White trades and puts a knight on e5.",
+     "moves": [
+      "c6",
+      "Ne5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "f3"
+      }
+     ],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

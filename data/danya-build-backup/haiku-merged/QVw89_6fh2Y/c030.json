@@ -1,0 +1,149 @@
+{
+ "moments": [
+  {
+   "i": 143,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "White's knight regrouping into the attack is slow, and the attack goes nowhere.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Black has a wide choice of defensive options here.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black can fianchetto the bishop as a common defensive setup.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black could also play Bg5 among those options.",
+     "moves": [
+      "Bg5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "e7"
+      }
+     ]
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Do not fear a sacrifice in every position.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "move-only",
+     "about": "board",
+     "text": "Black played Kh7 at once, as if expecting the sacrifice.",
+     "moves": [
+      "Kh7"
+     ],
+     "squares": [
+      "h7"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "b",
+       "square": "h7"
+      }
+     ],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  },
+  {
+   "i": 144,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Black's Nf8 is strong because it prepares Be6 and Ng6.",
+     "moves": [
+      "Nf8",
+      "Be6",
+      "Ng6"
+     ],
+     "squares": [
+      "f8",
+      "e6",
+      "g6"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Against that, White would reply d4.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Many players wrongly think d3 rules out d4 for good.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "London system players often refuse to play c4 in these setups.",
+     "moves": [
+      "c4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "c4 controls the centre.",
+     "moves": [
+      "c4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

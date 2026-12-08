@@ -1,0 +1,146 @@
+{
+ "moments": [
+  {
+   "i": 19,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Na4 should stay on your radar while Black has not pushed the a-pawn.",
+     "moves": [
+      "Na4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "Many top players play a5 or a6 to defend against Na4.",
+     "moves": [
+      "a5",
+      "a6",
+      "Na4"
+     ],
+     "squares": [
+      "a5",
+      "a6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "In this position he is not a fan of Na4, since it does nothing against Bh3.",
+     "moves": [
+      "Na4",
+      "Bh3"
+     ],
+     "squares": [
+      "a4",
+      "h3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "trade",
+     "about": "try",
+     "text": "If White trades on c5 there, Black will clamp down.",
+     "moves": [],
+     "squares": [
+      "c5"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Ng5 is rejected because Bg4 refutes it concretely, and after h6 nothing is gained.",
+     "moves": [
+      "Ng5",
+      "Bg4",
+      "h6"
+     ],
+     "squares": [
+      "g5",
+      "g4",
+      "h6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "He points out that a move to f3 is not legal here.",
+     "moves": [],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He finds the move Bg5 strange at first.",
+     "moves": [
+      "Bg5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "g5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's Bh3 is a positional move that walks straight into White's Bg5 plan.",
+     "moves": [
+      "Bh3",
+      "Bg5"
+     ],
+     "squares": [
+      "h3",
+      "g5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "h3"
+      },
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "g5"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

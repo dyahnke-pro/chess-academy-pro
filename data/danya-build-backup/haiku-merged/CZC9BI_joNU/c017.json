@@ -1,0 +1,119 @@
+{
+ "moments": [
+  {
+   "i": 68,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "A4 followed by a capture on b5 wins the pawn, and the attack then collapses.",
+     "moves": [
+      "a4",
+      "axb5"
+     ],
+     "squares": [
+      "a4",
+      "b5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "When an opponent plays f6, make a mental note of the weakness that move creates.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "After a4 the opponent would panic and play Nc4.",
+     "moves": [
+      "a4",
+      "Nc4"
+     ],
+     "squares": [
+      "a4",
+      "c4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "He asks what happens after Nxb2, which he thinks the opponent has in mind.",
+     "moves": [
+      "Nxb2"
+     ],
+     "squares": [
+      "b2"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "The rooks face each other in a standoff.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  },
+  {
+   "i": 69,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "A check on b3 is there to spot, and it is easy to see if you are primed for it.",
+     "moves": [],
+     "squares": [
+      "b3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Black's best reply here is to take on e3.",
+     "moves": [
+      "Nxe3"
+     ],
+     "squares": [
+      "e3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Recapturing with the f-pawn opens the f-file for an attack on the king.",
+     "moves": [
+      "fxe3"
+     ],
+     "squares": [
+      "f3",
+      "e3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He calls the opponent good and competent.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

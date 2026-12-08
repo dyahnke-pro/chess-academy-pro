@@ -1,0 +1,142 @@
+{
+ "moments": [
+  {
+   "i": 116,
+   "ideas": []
+  },
+  {
+   "i": 117,
+   "ideas": []
+  },
+  {
+   "i": 118,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "a4 is played to stop the b-pawn advancing to b5.",
+     "moves": [
+      "a4"
+     ],
+     "squares": [
+      "a4",
+      "b5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Not every so-called threat has to be stopped.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Many players automatically play a4 to stop b5 in such positions.",
+     "moves": [
+      "a4"
+     ],
+     "squares": [
+      "a4",
+      "b5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 119,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "try",
+     "text": "Black's b5 is a positional mistake.",
+     "moves": [
+      "b5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "general",
+     "text": "A sacrifice on g5 is worth considering in such positions, though maybe premature.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "He does not think White has enough for e5 yet.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 120,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Prophylaxis is great, but only when it is necessary.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "After a4, Black will have to deal with a weakness later.",
+     "moves": [
+      "a4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "The bishop goes to e3 as part of transferring pieces.",
+     "moves": [
+      "Be3"
+     ],
+     "squares": [
+      "e3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A move Black plays alone does not mean much by itself.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 121,
+   "ideas": []
+  }
+ ]
+}

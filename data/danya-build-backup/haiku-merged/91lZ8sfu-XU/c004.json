@@ -1,0 +1,127 @@
+{
+ "moments": [
+  {
+   "i": 21,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Pawn to c6 is the move he wants, to protect the d5 pawn.",
+     "moves": [
+      "c6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "c7"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The knight from b8 will find a route, going to a6 and back to c7.",
+     "moves": [
+      "Na6",
+      "Nc7"
+     ],
+     "squares": [
+      "a6",
+      "c7"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "b8"
+      }
+     ]
+    },
+    {
+     "kind": "principle",
+     "about": "board",
+     "text": "The position is closed, so Black does not need to develop all pieces at once.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "He says the bishop move to b2 reinforces the d5 pawn.",
+     "moves": [
+      "Bb2"
+     ],
+     "squares": [
+      "b2"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "b2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The queen has done its job on d7 and now looks awkward, so it could move aside to free d7 for the knight.",
+     "moves": [],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "d7"
+      }
+     ]
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Rerouting through d7 is more palatable to him than knight to a6.",
+     "moves": [
+      "Na6"
+     ],
+     "squares": [
+      "a6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "b8"
+      }
+     ]
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He refers back to a concept already covered earlier in the stream.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,167 @@
+{
+ "moments": [
+  {
+   "i": 62,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black wants a healthy waiting move and then the king to e6.",
+     "moves": [],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "b",
+       "square": "g8"
+      }
+     ]
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Taking on c4 is debatable, since White's rook reaches b1 after the trade.",
+     "moves": [
+      "bxc4",
+      "Rb1"
+     ],
+     "squares": [
+      "c4",
+      "b1"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He thinks White's c4 is a tremendous move.",
+     "moves": [
+      "c4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "c4"
+      }
+     ],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 63,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "White's rook arriving on b6 looks fine for him.",
+     "moves": [
+      "Rb6"
+     ],
+     "squares": [
+      "b6"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "a1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 64,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black's king goes to f7 and the position stays under control.",
+     "moves": [
+      "Kf7"
+     ],
+     "squares": [
+      "f7"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "b",
+       "square": "f7"
+      }
+     ]
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "The trade on b5 is the main worry for Black.",
+     "moves": [],
+     "squares": [
+      "b5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black is fine and not in mortal danger of losing.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 65,
+   "ideas": []
+  },
+  {
+   "i": 66,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Recapturing toward the centre is the choice, and the c-pawn recapture is what he avoids.",
+     "moves": [
+      "cxb5"
+     ],
+     "squares": [
+      "c6",
+      "b5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "c6"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 67,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "He flags a6 as the square that matters on the a-file.",
+     "moves": [],
+     "squares": [
+      "a6"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  }
+ ]
+}

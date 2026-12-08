@@ -1,0 +1,85 @@
+{
+ "moments": [
+  {
+   "i": 138,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Not finding a defence for Black is a good test for whether a resource works at about a 1300 to 1400 level.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Analysing with an engine is valid, but at some point that is part of why the speed comes.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 139,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Nf6 is the blunder that comes right after Kb2.",
+     "moves": [
+      "Nf6",
+      "Kb2"
+     ],
+     "squares": [
+      "f6",
+      "b2"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Rc6 or Ng5 might be options, but then White just picks up pawns on d7 and a7.",
+     "moves": [
+      "Rc6",
+      "Ng5"
+     ],
+     "squares": [
+      "c6",
+      "g5",
+      "d7",
+      "a7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He admits he does not know what Black should have played instead.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "self-assessment"
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Bc6 is another defence he floats for Black, with f3 to follow.",
+     "moves": [
+      "Bc6",
+      "f3"
+     ],
+     "squares": [
+      "c6",
+      "f3"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

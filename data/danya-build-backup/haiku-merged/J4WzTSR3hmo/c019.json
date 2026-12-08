@@ -1,0 +1,114 @@
+{
+ "moments": [
+  {
+   "i": 66,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Taking the a7 pawn is a free pawn, with no reason to refuse it.",
+     "moves": [
+      "Bxa7"
+     ],
+     "squares": [
+      "a7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "a7"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 67,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "With a huge material edge, push pawns to queen rather than hunting mate with two rooks.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 68,
+   "ideas": []
+  },
+  {
+   "i": 69,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Rook takes e4 with check is a skewer pattern against the exposed king.",
+     "moves": [
+      "Rxe4+"
+     ],
+     "squares": [
+      "e4",
+      "e6"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "e4"
+      }
+     ]
+    },
+    {
+     "text": "The knight on b8 covers d7, the square the king would run to, so the skewer on the e-file is easy to follow up.",
+     "kind": "tactic-found",
+     "about": "board",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fieldCheck": "missed idea given as text only",
+     "checked": "added-by-checker",
+     "kindWas": "unknown",
+     "sub": "re-kinded"
+    }
+   ]
+  },
+  {
+   "i": 70,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Being far ahead does not mean ignoring free pieces, and the opponent keeps giving pieces away.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 71,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "A king that defends a piece is a construction to notice early and often.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "He asks the viewer to find two moves that win the bishop.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

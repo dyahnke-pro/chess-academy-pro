@@ -1,0 +1,102 @@
+{
+ "moments": [
+  {
+   "i": 47,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Qc7 is the move he would play here.",
+     "moves": [
+      "Qc7"
+     ],
+     "squares": [
+      "c7"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "c7"
+      }
+     ]
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He does not love Black's position and thinks he did something wrong.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "If White plays Rd1 and induces Rd8, White may later push a4 to open a second front.",
+     "moves": [
+      "Rd1",
+      "Rd8",
+      "a4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 48,
+   "ideas": []
+  },
+  {
+   "i": 49,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He finds it plausible that White knew this theory.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "opponent-read"
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "a4 is a very strong move.",
+     "moves": [
+      "a4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "a4 opens the a-file, because Black's rook has left that file.",
+     "moves": [
+      "a4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "weakness",
+     "about": "try",
+     "text": "If White trades on b5, White's rook gets an uncontested open a-file.",
+     "moves": [],
+     "squares": [
+      "b5"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

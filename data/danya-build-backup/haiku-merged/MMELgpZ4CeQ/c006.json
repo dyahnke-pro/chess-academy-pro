@@ -1,0 +1,185 @@
+{
+ "moments": [
+  {
+   "i": 29,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Ng5 is very awkward, since the knight then has to go back to f3.",
+     "moves": [
+      "Ng5",
+      "Nf3"
+     ],
+     "squares": [
+      "g5",
+      "f3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After Bxh3 Qxh3 and Ng5, the queen is nearly trapped with only h6 open.",
+     "moves": [
+      "Bxh3",
+      "Qxh3",
+      "Ng5",
+      "Qh6"
+     ],
+     "squares": [
+      "h3",
+      "g5",
+      "h6"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "e6"
+      }
+     ]
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "He does not see a clear-cut follow-up for White.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 30,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Both of White's knights are hanging.",
+     "moves": [],
+     "squares": [
+      "f3",
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "f3"
+      },
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "f6"
+      }
+     ]
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "A knight capture on f7 is not really effective there.",
+     "moves": [],
+     "squares": [
+      "f7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "A check on g4 exists but looks too complicated.",
+     "moves": [],
+     "squares": [
+      "g4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "A simple move is powerful; if a line looks messy, consider avoiding it.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 31,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "A very simple alternative is to play the knight back to d5.",
+     "moves": [
+      "Nd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "d5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 32,
+   "ideas": [
+    {
+     "kind": "tactic-missed",
+     "about": "board",
+     "text": "Black ignores the threats White has been creating.",
+     "moves": [
+      "h5"
+     ],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 33,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Ng5 worked like a charm, and Black resigns.",
+     "moves": [
+      "Ng5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "g5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 34,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says he has never analyzed this line.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "self-assessment"
+    }
+   ]
+  }
+ ]
+}

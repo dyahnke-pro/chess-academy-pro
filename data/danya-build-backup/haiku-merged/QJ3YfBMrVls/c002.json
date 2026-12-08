@@ -1,0 +1,111 @@
+{
+ "moments": [
+  {
+   "i": 8,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Calm, dull-looking play is a useful way to teach core principles.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "c3 prepares d4 next.",
+     "moves": [
+      "c3",
+      "d4"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "Calls c3 typical theory in this line.",
+     "moves": [
+      "c3"
+     ],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "Calls this the mainline Italian.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "The mainline Italian has become very popular recently.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "ideas": [
+    {
+     "kind": "other-game",
+     "about": "board",
+     "text": "He played this line once as a GM, to beat a super-GM.",
+     "moves": [
+      "Nbd2"
+     ],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "ideas": [
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "He has good experience with this line against Yakovenko.",
+     "moves": [
+      "a6"
+     ],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Admits he lacks a firm handle on the main ideas of this setup.",
+     "moves": [
+      "Bb3"
+     ],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "self-assessment"
+    }
+   ]
+  }
+ ]
+}

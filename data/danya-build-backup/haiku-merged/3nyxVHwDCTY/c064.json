@@ -1,0 +1,108 @@
+{
+ "moments": [
+  {
+   "i": 243,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Most people would play f5, but that leaves the bishop imprisoned forever.",
+     "moves": [
+      "f5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Bh3 is played with simple tactics to trade off the bishops.",
+     "moves": [
+      "Bh3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Qh5 check picks up the bishop.",
+     "moves": [
+      "Qh5+"
+     ],
+     "squares": [
+      "h5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "He points to the light squares in Black's territory.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "The queen jumps straight in to e6.",
+     "moves": [
+      "Qe6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "The dark-squared bishop is often the unsung hero of Black's position.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "The dark-squared bishop was deployed straightforwardly, using the open queenside files.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 244,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "The interplay between the bishops was instructive in this game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "game-summary"
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Do not expect to absorb this opening in five minutes; study it slowly through many games and failures.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 245,
+   "ideas": []
+  }
+ ]
+}

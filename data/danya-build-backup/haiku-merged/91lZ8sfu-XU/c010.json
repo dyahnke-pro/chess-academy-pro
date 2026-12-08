@@ -1,0 +1,178 @@
+{
+ "moments": [
+  {
+   "i": 44,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Knight takes f3, knight takes f3 is the simplest win, he says.",
+     "moves": [
+      "Nxf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "g4"
+      }
+     ],
+     "checked": "fixed"
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Lining up the queen and knight and jumping north to f6 wins a knight and then mates.",
+     "moves": [
+      "Nf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "g4"
+      }
+     ]
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If White does not take on f5, the rook goes to h6 and the knight takes h2.",
+     "moves": [
+      "Rh6",
+      "Nxh2"
+     ],
+     "squares": [
+      "h6",
+      "h2"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "e8"
+      },
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "g4"
+      }
+     ]
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Knight takes h2 is a cool idea he points out.",
+     "moves": [
+      "Nxh2"
+     ],
+     "squares": [
+      "h2"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "g4"
+      }
+     ],
+     "checked": "fixed"
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Dropping the knight back to f3 is another cool tactic he has seen people play.",
+     "moves": [
+      "Nf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "g4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 45,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says the finish is very easy, like target practice, since White has no counter.",
+     "moves": [],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "h2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 46,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He calls the move great straight away, because it lets Black do something he does not finish saying.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 47,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Bishop to f5 gets the bishop out, and he hopes for something after it.",
+     "moves": [
+      "Bf5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "f5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 48,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Through this game, he says, viewers can see why he likes this setup.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "taste-style"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,97 @@
+{
+ "moments": [
+  {
+   "i": 83,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "exf5 merely helps us open up the king side.",
+     "moves": [
+      "exf5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "We can take and then play Na4.",
+     "moves": [
+      "Na4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 84,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Na4 roots out the bishop.",
+     "moves": [
+      "Na4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The engine gives about plus two, which makes sense, so this is a really bad position for Black.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 85,
+   "ideas": [
+    {
+     "kind": "tactic-missed",
+     "about": "board",
+     "text": "The opponent walked into Nd5.",
+     "moves": [
+      "Nd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Now comes the critical moment, and he asks how to find the move.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "question-to-viewers"
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "This is only a conceptual overview, and there will be more chances to go into the details.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta"
+    }
+   ]
+  }
+ ]
+}

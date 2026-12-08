@@ -1,0 +1,107 @@
+{
+ "moments": [
+  {
+   "i": 64,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Knight to f1 heads toward g3, gathering pieces on the king side.",
+     "moves": [
+      "Nf1",
+      "Ng3"
+     ],
+     "squares": [
+      "f1",
+      "g3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Bishop to h4 is one candidate for the bishop, while keeping it on its diagonal is another.",
+     "moves": [
+      "Bh4"
+     ],
+     "squares": [
+      "h4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Knight to f1 looks very ugly, but he likes the move anyway.",
+     "moves": [
+      "Nf1"
+     ],
+     "squares": [
+      "f1"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "He compares the knight regrouping to the same idea in the Ruy Lopez.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "other",
+     "sub": "re-kinded"
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "He says the opponent's knights are sort of dangling.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 65,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Bishop to h4 could fall into a trap on g5, so it is the wrong square.",
+     "moves": [
+      "Bh4"
+     ],
+     "squares": [
+      "h4",
+      "g5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Bishop back to e3 is simply a good square, not needed for defence.",
+     "moves": [
+      "Be3"
+     ],
+     "squares": [
+      "e3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Think about where the bishop should go given where the other pieces are heading.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

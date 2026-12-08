@@ -1,0 +1,129 @@
+{
+ "moments": [
+  {
+   "i": 100,
+   "ideas": []
+  },
+  {
+   "i": 101,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "He points at c6 as the square Black answers on.",
+     "moves": [],
+     "squares": [
+      "c6"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 102,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says this is not a great position for White.",
+     "moves": [
+      "Nxc6"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "Black has total control over d4.",
+     "moves": [],
+     "squares": [
+      "d4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "He says he has seen this position in earlier speedruns.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 103,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "After d5 he says not to take on d5 but to play Nf6.",
+     "moves": [
+      "Nf6"
+     ],
+     "squares": [
+      "d5",
+      "f6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "White can play c4 again, but Black answers with e6.",
+     "moves": [
+      "c4",
+      "e6"
+     ],
+     "squares": [
+      "c4",
+      "e6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says Black is just better here, with total control over d4.",
+     "moves": [],
+     "squares": [
+      "d4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says the Grand Prix attack starts with Nc3.",
+     "moves": [
+      "Nc3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "theory-popularity"
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "He says he has had this position a couple of times in speedruns.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "He calls this position the early f4 Sicilian variation.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

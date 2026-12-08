@@ -1,0 +1,122 @@
+{
+ "moments": [
+  {
+   "i": 121,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A queen is a poor defender, because it is easy to distract.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Queen takes d7 is not possible, because of Qg5.",
+     "moves": [
+      "Qxd7",
+      "Qg5"
+     ],
+     "squares": [
+      "d7",
+      "g5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After the knight goes to h4, the knight is trapped.",
+     "moves": [
+      "Nh4"
+     ],
+     "squares": [
+      "h4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Qf6 was the last chance for the opponent, in his view.",
+     "moves": [
+      "Qf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White takes on g5 and is up two.",
+     "moves": [],
+     "squares": [
+      "g5"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 122,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "This is technically winning.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The opponent collapses with Nf8.",
+     "moves": [
+      "Nf8"
+     ],
+     "squares": [
+      "f8"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Bb4 paves the way for the knight to come to f6.",
+     "moves": [
+      "Bb4",
+      "Nf6"
+     ],
+     "squares": [
+      "b4",
+      "f6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "He asks viewers the fastest path to mate if Black had taken and played rook takes rook.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "He calls the line funny.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "analogy-joke"
+    }
+   ]
+  }
+ ]
+}

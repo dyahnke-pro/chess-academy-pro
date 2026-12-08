@@ -1,0 +1,93 @@
+{
+ "moments": [
+  {
+   "i": 68,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says Nf6 can be met by Re1.",
+     "moves": [
+      "Nf6",
+      "Re1"
+     ],
+     "squares": [
+      "e1"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says after a6, the white bishop can tuck itself away on f1.",
+     "moves": [
+      "a6",
+      "Bf1"
+     ],
+     "squares": [
+      "f1"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "Says White can then carry out a very annoying idea that Alapin players know well.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "theory-popularity"
+    }
+   ]
+  },
+  {
+   "i": 69,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Says this is the best Sicilian, in his view.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says White wants c3 and d4, a very hard idea to stop.",
+     "moves": [
+      "c3",
+      "d4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Says after e6, c3 and d4, Black is only a tiny bit worse, not lost.",
+     "moves": [
+      "e6",
+      "c3",
+      "d4"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Says the engine shows Black can equalise after b5 with accurate play.",
+     "moves": [
+      "b5"
+     ],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

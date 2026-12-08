@@ -1,0 +1,98 @@
+{
+ "moments": [
+  {
+   "i": 105,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Consider these moves carefully, but do not obsess over them.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Sometimes keeping the status quo is the best general option.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Building a battery is one of the plans White can consider, to eventually threaten the knight on d5.",
+     "moves": [],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "d5"
+      }
+     ]
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Taking on h6 first is bad, because of Bf8.",
+     "moves": [
+      "Bf8"
+     ],
+     "squares": [
+      "h6",
+      "f8"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 106,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "The bishop is a crucial defender here.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He is not sure White has enough resources here.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "trade",
+     "about": "try",
+     "text": "After dxe5 dxe5, he would have taken on e5 first.",
+     "moves": [
+      "dxe5",
+      "dxe5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "One of the things he would consider here for Black is something you will see often in GM games.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

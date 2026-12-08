@@ -1,0 +1,138 @@
+{
+ "moments": [
+  {
+   "i": 139,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Nxd5 and then Nc7 is checkmate.",
+     "moves": [
+      "Nxd5",
+      "Nc7"
+     ],
+     "squares": [
+      "d5",
+      "c7"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "A3 would have been a very precise move.",
+     "moves": [
+      "a3"
+     ],
+     "squares": [
+      "a3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Giving check on b5 and playing dxc6 is totally fine.",
+     "moves": [
+      "Bb5+",
+      "dxc6"
+     ],
+     "squares": [
+      "b5",
+      "c6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Nxc6 is not played because after Qxd1 check it is awkward.",
+     "moves": [
+      "Nxc6",
+      "Qxd1+"
+     ],
+     "squares": [
+      "c6",
+      "d1"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Kxd1 would leave the king very vulnerable.",
+     "moves": [
+      "Kxd1"
+     ],
+     "squares": [
+      "d1"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He was not totally convinced by the position.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 140,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Black has a cool defensive trick with a6, which attacks the piece giving the discovered check.",
+     "moves": [
+      "a6"
+     ],
+     "squares": [
+      "a6"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If White plays Ba4, Bxc2 check is an unfortunate tactic that keeps Black in the game.",
+     "moves": [
+      "Ba4",
+      "Bxc2+"
+     ],
+     "squares": [
+      "a4",
+      "c2"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He asks who sees the tactical trick that keeps Black in the game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "question-to-viewers"
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "If the knight moves away, Black can take the bishop and keep some chances.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,224 @@
+{
+ "moments": [
+  {
+   "i": 33,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "White's g3 weakens the h3 square.",
+     "moves": [
+      "g3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "g3"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black can exploit the weakness by putting the queen on h3.",
+     "moves": [
+      "Qh3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "h6"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Once the queen is on h3, the knight can come to g4.",
+     "moves": [
+      "Ng4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "The knight on f3 is a flimsy piece, the only thing saving White, he says.",
+     "moves": [],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "f3"
+      }
+     ]
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "When you are attacking, ask yourself what the drawback of each move is.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Queen on h3 with the knight to g4 puts White in a bad way, he says, though the sentence breaks off.",
+     "moves": [
+      "Qh3",
+      "Ng4"
+     ],
+     "squares": [
+      "h3",
+      "g4"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "h6"
+      },
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "d7"
+      }
+     ],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 34,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "general",
+     "text": "He says viewers may already know ideas of sacrificing on g3.",
+     "moves": [],
+     "squares": [
+      "g3"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "g3"
+      }
+     ],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  },
+  {
+   "i": 35,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Here the attack is less appetizing, and there are several approaches.",
+     "moves": [
+      "Qh3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "h3"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Lifting the rook to h6 is one option he names.",
+     "moves": [
+      "Rh6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "e8"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The best plan he sees is knight from d7 to f6, then to g4.",
+     "moves": [
+      "Nf6",
+      "Ng4"
+     ],
+     "squares": [
+      "f6",
+      "g4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "d7"
+      }
+     ]
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Knight to f6 straight away is possible, but White can answer h4 and keep the queen off h3.",
+     "moves": [
+      "Nf6",
+      "h4"
+     ],
+     "squares": [
+      "f6",
+      "h4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "d7"
+      },
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "h2"
+      }
+     ]
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He asks whether it is necessary to answer that White move, leaving it open.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

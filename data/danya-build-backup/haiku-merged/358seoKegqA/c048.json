@@ -1,0 +1,31 @@
+{
+ "moments": [
+  {
+   "i": 190,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "It is not his place to report people in a speedrun, unless it is blatant.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says he is smurfing as well.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta"
+    }
+   ]
+  },
+  {
+   "i": 191,
+   "ideas": []
+  }
+ ]
+}

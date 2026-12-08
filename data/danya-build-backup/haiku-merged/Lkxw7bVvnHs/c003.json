@@ -1,0 +1,194 @@
+{
+ "moments": [
+  {
+   "i": 15,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Nh5 is a poor move with many problems.",
+     "moves": [
+      "Nh5"
+     ],
+     "squares": [
+      "h5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "h5"
+      }
+     ]
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's Nh5 gives White what White wants.",
+     "moves": [
+      "Nh5"
+     ],
+     "squares": [
+      "h5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "h5"
+      }
+     ],
+     "checked": "fixed"
+    },
+    {
+     "kind": "trade",
+     "about": "try",
+     "text": "Trading queens would be bad for White, who has sacrificed material.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Otherwise White has to give up two pawns.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Says White has a very simple move available here.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "other",
+     "sub": "re-kinded"
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Says the line Black avoided would have been good for White.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "ideas": []
+  },
+  {
+   "i": 17,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "h3 is very strong.",
+     "moves": [
+      "h3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "h3"
+      }
+     ]
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "h3 attacks the bishop on g4, which has nowhere to go.",
+     "moves": [
+      "h3"
+     ],
+     "squares": [
+      "h3",
+      "g4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "h3"
+      },
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "g4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "ideas": [
+    {
+     "kind": "move-only",
+     "about": "board",
+     "text": "Black takes on f3 with the bishop.",
+     "moves": [
+      "Bxf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "f3"
+      }
+     ],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Recapturing with the queen on f3 is the answer.",
+     "moves": [
+      "Qxf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "f3"
+      }
+     ]
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If Black goes to f5, g4 is another simple fork that just wins the queen.",
+     "moves": [
+      "g4"
+     ],
+     "squares": [
+      "g4",
+      "f5"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

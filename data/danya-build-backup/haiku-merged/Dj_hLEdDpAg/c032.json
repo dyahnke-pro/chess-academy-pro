@@ -1,0 +1,96 @@
+{
+ "moments": [
+  {
+   "i": 156,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "A sacrifice that looks like a dead end still leads to a forced mate; once the rook takes on g8 it is the Arabian mate pattern.",
+     "moves": [
+      "Rxg8"
+     ],
+     "squares": [
+      "g8",
+      "h8"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "piece-square",
+     "about": "try",
+     "text": "Says the difference from the knight f6 version is that Black has the h8 square.",
+     "moves": [
+      "Nf6"
+     ],
+     "squares": [
+      "h8"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  },
+  {
+   "i": 157,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Knowing mating patterns really helps in games like this.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Rook to a3 is impossible here, because the other rook must keep guarding f3.",
+     "moves": [
+      "Ra3"
+     ],
+     "squares": [
+      "a3",
+      "f3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Rook to b2 wins the queen, and if the queen moves, the rook takes f2 as mate.",
+     "moves": [
+      "Rb2",
+      "Rxf2#"
+     ],
+     "squares": [
+      "b2",
+      "f2"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Once the queen is won, the rest of the game is simple.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "In this mating pattern the rook covers the h1 square.",
+     "moves": [],
+     "squares": [
+      "h1"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

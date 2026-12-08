@@ -1,0 +1,184 @@
+{
+ "moments": [
+  {
+   "i": 102,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "Ne5 is a nice central square where the knight is safely protected.",
+     "moves": [
+      "Ne5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "e5"
+      }
+     ]
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Knight to d2 would be a little bit passive.",
+     "moves": [
+      "Nd2"
+     ],
+     "squares": [
+      "d2"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "He asks where the knight is threatening to go.",
+     "moves": [],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "e5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 103,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Many players get in trouble by playing passively when they are up material.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "Black's Rad8 stops the Nd7 idea, because Black would then take on d7.",
+     "moves": [
+      "Rad8",
+      "Nd7"
+     ],
+     "squares": [
+      "d7",
+      "d8"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "d8"
+      }
+     ]
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "White's queen on b3 is unprotected, which is important to recognize.",
+     "moves": [],
+     "squares": [
+      "b3"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "b3"
+      }
+     ]
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "The default is to bring pieces into the game, and the second question is what the opponent wants.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black wants to plant a rook on d2.",
+     "moves": [],
+     "squares": [
+      "d2"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 104,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "He says viewers are forgetting something about the rook on d1 and the bishop; the sentence is cut off.",
+     "moves": [],
+     "squares": [
+      "d1"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "fragment"
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Because White is up a piece, the rook on a1 need not come in immediately.",
+     "moves": [],
+     "squares": [
+      "a1"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "a1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 105,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "board",
+     "text": "He asks viewers what to play here.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "The queen move to g3 is the particular move he has in mind.",
+     "moves": [
+      "Qg3"
+     ],
+     "squares": [
+      "g3"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "g3"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,134 @@
+{
+ "moments": [
+  {
+   "i": 63,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "There are many good lines to play against the Alekhine's knight.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "Nf3 was long considered the cool move against the Alekhine, though he is less sure of that now.",
+     "moves": [
+      "Nf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 64,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Nf3 still gives White an edge.",
+     "moves": [
+      "Nf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "f3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 65,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "This is one of the craziest lines in the Alekhine.",
+     "moves": [
+      "dxe5",
+      "Nxe5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "e5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 66,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "board",
+     "text": "Nd7 is an old move that tries to trade the knights.",
+     "moves": [
+      "Nd7"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "d7"
+      }
+     ]
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Nxf7 Kxf7 and Qh5+ leads to a messy line where the king steps to e6 defending the knight.",
+     "moves": [
+      "Nxf7",
+      "Kxf7",
+      "Qh5+",
+      "Ke6"
+     ],
+     "squares": [
+      "f7",
+      "h5",
+      "e6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "After that, White hunts the king around the board in a chaotic position.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "This is a theoretical line, and it does not win for White.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "theory-popularity"
+    }
+   ]
+  }
+ ]
+}

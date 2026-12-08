@@ -1,0 +1,69 @@
+{
+ "moments": [
+  {
+   "i": 74,
+   "ideas": [
+    {
+     "kind": "tactic-missed",
+     "about": "try",
+     "text": "Knight to a6 is an idea he missed, which wins back the bishop and a passed pawn.",
+     "moves": [
+      "Na6",
+      "Bxa6",
+      "Rxa7"
+     ],
+     "squares": [
+      "a6",
+      "a7"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 75,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Taking on b8 with the pawn wins a piece, but then our bishop is left hanging.",
+     "moves": [
+      "axb8=Q",
+      "Rxb8"
+     ],
+     "squares": [
+      "b8",
+      "c3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "the streamer needs to glue the pawns together, preferably while tying down the rook and queen.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "He thinks the opponent does not see Na6, so taking on b8 may get away with it.",
+     "moves": [
+      "Na6",
+      "axb8=Q"
+     ],
+     "squares": [
+      "a6",
+      "b8"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "other",
+     "sub": "opponent-read"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "moments": [
+  {
+   "i": 103,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Checking whether a player matches the engine's top two or three moves is the test for suspicion.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "cheat-analysis"
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Several of White's moves, such as h3 and Nc4, were the engine's top choices.",
+     "moves": [
+      "h3",
+      "Nc4"
+     ],
+     "squares": [
+      "h3",
+      "c4"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "cheat-analysis"
+    }
+   ]
+  },
+  {
+   "i": 104,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Qe6 was only the engine's third choice, a good move but not the best.",
+     "moves": [
+      "Qe6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "cheat-analysis"
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Playing h3 was an inaccuracy, not an engine move.",
+     "moves": [
+      "h3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "cheat-analysis"
+    }
+   ]
+  }
+ ]
+}

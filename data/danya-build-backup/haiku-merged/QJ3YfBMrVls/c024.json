@@ -1,0 +1,60 @@
+{
+ "moments": [
+  {
+   "i": 120,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "This is a rich opening that is often drawn at the high level, similar to the Ruy Lopez.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Both sides are very solid here.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 121,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "White's d4 idea gives a little something structurally.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "The Ruy Lopez is what e4 players should know best, in his view.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He played the Ruy Lopez for much longer than the Italian.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "story-history"
+    }
+   ]
+  }
+ ]
+}

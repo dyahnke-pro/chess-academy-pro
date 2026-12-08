@@ -1,0 +1,121 @@
+{
+ "moments": [
+  {
+   "i": 106,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Knight to e6 is possible, and once the knight reaches f4 the game ends, because White collapses on all the squares.",
+     "moves": [],
+     "squares": [
+      "e6",
+      "f4"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After White blunders a piece, bishop takes d6 wins it.",
+     "moves": [],
+     "squares": [
+      "d6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Rook takes b6 is what White wants, but the bishop can still be defended.",
+     "moves": [],
+     "squares": [
+      "b6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Give the opponent zero chances.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 107,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "A fork is being threatened.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "general",
+     "text": "Taking the knight may not be wanted; going for checkmate directly is possible if the king stays in this area.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Knight to f4 can be thrown in, and that is not going to hurt.",
+     "moves": [],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Set up mating nets.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He has spotted a much easier win, and a beautiful mating idea he will not play.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "self-assessment"
+    }
+   ]
+  },
+  {
+   "i": 108,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Do not fixate on a mating net you saw; stay flexible.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Chasing that mating idea is not what the speed run is about.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,174 @@
+{
+ "moments": [
+  {
+   "i": 140,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After Qc7, Bb5 is basically checkmate.",
+     "moves": [
+      "Qc7",
+      "Bb5"
+     ],
+     "squares": [
+      "c7",
+      "b5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If Black takes the knight, Bb5 check, then d6 check, and Qd8 mates.",
+     "moves": [
+      "Bb5",
+      "d6",
+      "Qd8"
+     ],
+     "squares": [
+      "b5",
+      "d6",
+      "d8"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If the queen goes to f8, White simply takes the knight.",
+     "moves": [],
+     "squares": [
+      "f8"
+     ],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Nobody in their right mind would consider Ne4.",
+     "moves": [
+      "Ne4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Qf2 is a much more human move.",
+     "moves": [
+      "Qf2"
+     ],
+     "squares": [
+      "f2"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "D5 is a lot better than E5, which is a similar kind of move.",
+     "moves": [
+      "d5",
+      "e5"
+     ],
+     "squares": [
+      "d5",
+      "e5"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 141,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "D5 is a major advantage because it does not open a line for the bishop.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "Queen and rook are lined up on the d-file, and d5 nearly opens it.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5",
+      "d6",
+      "d1"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d6"
+      },
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "d1"
+      }
+     ]
+    },
+    {
+     "kind": "trade",
+     "about": "try",
+     "text": "After e5, Black can capture on f and then on e, and recapturing allows a queen trade.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "A little calculation shows why d5 is the better move.",
+     "moves": [
+      "d5",
+      "e5"
+     ],
+     "squares": [
+      "d5",
+      "e5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "He recounts playing Qf2, taking on g5, then Nb5.",
+     "moves": [
+      "Qf2",
+      "fxg5",
+      "Nb5"
+     ],
+     "squares": [
+      "f2",
+      "g5",
+      "b5"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "story-history"
+    }
+   ]
+  }
+ ]
+}

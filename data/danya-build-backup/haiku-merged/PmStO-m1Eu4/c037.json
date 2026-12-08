@@ -1,0 +1,110 @@
+{
+ "moments": [
+  {
+   "i": 121,
+   "ideas": [
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "The older line that everybody used to play was d4, cxd4 and then Qxd4, now out of fashion.",
+     "moves": [
+      "d4",
+      "cxd4",
+      "Qxd4"
+     ],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 122,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "A4 has become wildly popular.",
+     "moves": [
+      "a4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "theory-popularity"
+    }
+   ]
+  },
+  {
+   "i": 123,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He turns on the stronger Stockfish so the line can be analysed seriously.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta"
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Searching online shows lots of games from 2023 for this idea.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "theory-popularity"
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "Carlsen has played this idea.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 124,
+   "ideas": [
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "The first known play was by Arne Zweig from Norway, in an obscure game.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "A Hungarian GM played it in the early 1970s.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "The idea has been known for a long time, and modern players picked it up until everybody played it.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "The basic idea is to keep flexibility and expand on the queenside.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

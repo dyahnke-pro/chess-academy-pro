@@ -1,0 +1,172 @@
+{
+ "moments": [
+  {
+   "i": 59,
+   "ideas": []
+  },
+  {
+   "i": 60,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "board",
+     "text": "The pawn-structure rule he uses has an exception here, because this structure is very unusual.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    },
+    {
+     "kind": "weakness",
+     "about": "try",
+     "text": "If Black plays d5, the pawns face a deep freeze, and after b4 the c5 push is not normal.",
+     "moves": [
+      "d5",
+      "b4",
+      "c5"
+     ],
+     "squares": [
+      "d5",
+      "b4",
+      "c5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's pawns are not doubled, so that is not a problem.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 61,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Now Black goes d5.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "d6"
+      }
+     ],
+     "fieldCheck": "The pieces field names a black pawn on d6. The piece that goes to d5 is the queen on d6; the text 'Black goes d5' is right."
+    }
+   ]
+  },
+  {
+   "i": 62,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "There is not even a pawn race to speak of; the game is effectively over.",
+     "moves": [
+      "Qd5"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black will push d4 next.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White has gone completely wrong here.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "The opponent never asked how Black can create passed pawns; he just assumed.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 63,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He thinks White put no real thought into the f4 idea.",
+     "moves": [
+      "f4+"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "f4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 64,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Ke4 does not really matter; Black is obviously going to win the pawn race.",
+     "moves": [
+      "Ke4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "b",
+       "square": "e4"
+      }
+     ]
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "By the time White promotes on f7, there is no real pawn race.",
+     "moves": [
+      "f7"
+     ],
+     "squares": [
+      "f7"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

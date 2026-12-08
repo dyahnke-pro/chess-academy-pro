@@ -1,0 +1,105 @@
+{
+ "moments": [
+  {
+   "i": 59,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He did not want anything too theoretical, so he chose d4 and planned to decide his moves on the spot.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "d4"
+      }
+     ],
+     "kindWas": "other",
+     "sub": "taste-style"
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "His opponent plays the Nimzo-Indian, and he expected the opponent to look at the Jobava line quickly and be booked up.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "opponent-read"
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "He played an opening he had not played for a while, with Nf3 and e3, which he calls the inferior brother of the London system.",
+     "moves": [
+      "Nf3",
+      "e3"
+     ],
+     "squares": [
+      "f3",
+      "e3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Many people groan when they see e3, but the opening is very misunderstood.",
+     "moves": [
+      "e3"
+     ],
+     "squares": [
+      "e3"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 60,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "This system is more boring than the London and more innocuous, yet he calls it a very poisonous system.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "He has played it very successfully with White, including a win in the 2021 US Championship and another in World Rapid and Blitz with a similar system.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He never formally studied the theory, but the system is easy to play and fairly non-theoretical.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "story-history"
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "He says the system is also called the zuker .",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

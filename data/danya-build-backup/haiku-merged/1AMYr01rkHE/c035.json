@@ -1,0 +1,86 @@
+{
+ "moments": [
+  {
+   "i": 145,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White might still draw by bringing the king to g1, though it is very close; he thinks Black may be winning but is not sure.",
+     "moves": [],
+     "squares": [
+      "g1"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "White lost on time in this unclear, rich game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "game-summary"
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "At first Black was outplaying White, until White found a very nice idea.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "White's idea introduced many weaknesses into Black's position, and the battle revolved around the d-file.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 146,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "The game passed through several stages: a locked position, a maneuvering phase, a fight for the d-file, and a rook trap.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "game-summary"
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "At one stage White was up the exchange.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He hopes he partly explained the reasons behind his moves; the game was very complex.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta"
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He judges the opponent to have played an unbelievably good game.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

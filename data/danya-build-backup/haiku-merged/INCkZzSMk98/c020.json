@@ -1,0 +1,112 @@
+{
+ "moments": [
+  {
+   "i": 108,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "White can play c3 or Be3.",
+     "moves": [
+      "c3",
+      "Be3"
+     ],
+     "squares": [
+      "c3",
+      "e3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says Black has insufficient compensation for the pawn.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "He would probably play c3, which gives an isolated queen's pawn.",
+     "moves": [
+      "c3"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "general",
+     "text": "He will check with the engine, and says Black does not play c5.",
+     "moves": [
+      "c5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "White develops with Bd6 and Nf3.",
+     "moves": [
+      "Bd6",
+      "Nf3"
+     ],
+     "squares": [
+      "d6",
+      "f3"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 109,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "c4 is tempting because it threatens a fork.",
+     "moves": [
+      "c4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "After Nc3, Black has a small tactic that is annoying, but White keeps the pawn edge.",
+     "moves": [
+      "Nc3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Taking on f3 comes first, since Black can take with the knight.",
+     "moves": [
+      "Nxf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

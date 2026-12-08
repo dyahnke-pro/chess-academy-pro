@@ -1,0 +1,118 @@
+{
+ "moments": [
+  {
+   "i": 113,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "After this game he is back to pushing pawns in front of his own king.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "taste-style"
+    }
+   ]
+  },
+  {
+   "i": 114,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Black has pushed many pawns in front of the king; this is a classic situation.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "In lessons he asks students for a concrete attacking move, not a vague worry.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "After Be2, Black can play Nxd4.",
+     "moves": [
+      "Be2",
+      "Nxd4"
+     ],
+     "squares": [
+      "e2",
+      "d4"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    }
+   ]
+  },
+  {
+   "i": 115,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black can move the queen to g5 and attack on the kingside with h5 and h4.",
+     "moves": [
+      "Qg5",
+      "h5",
+      "h4"
+     ],
+     "squares": [
+      "g5",
+      "h5",
+      "h4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "The white bishop on h4 is going to be in trouble.",
+     "moves": [],
+     "squares": [
+      "h4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "h4"
+      }
+     ]
+    },
+    {
+     "kind": "piece-square",
+     "about": "general",
+     "text": "The white bishop belongs on d3, and not putting it there is one of the opponent's main mistakes.",
+     "moves": [
+      "Bd3"
+     ],
+     "squares": [
+      "d3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Bf4 is quite annoying, but he would play Qf6 over the board.",
+     "moves": [
+      "Bf4",
+      "Qf6"
+     ],
+     "squares": [
+      "f4",
+      "f6"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

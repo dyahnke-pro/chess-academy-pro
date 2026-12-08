@@ -1,0 +1,94 @@
+{
+ "moments": [
+  {
+   "i": 108,
+   "ideas": []
+  },
+  {
+   "i": 109,
+   "ideas": []
+  },
+  {
+   "i": 110,
+   "ideas": []
+  },
+  {
+   "i": 111,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says his passed pawn on h3 is the winning idea and will promote.",
+     "moves": [
+      "h3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "h3"
+      }
+     ]
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Thinks he is winning at this point, though White had a chance to fight back.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says the opponent played at roughly grandmaster strength.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 112,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says the game crossed 2100 and he will make it understandable.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Calls the opponent incredible and says Russian players are built differently.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Says analysis will pay off, though viewers may want to keep playing.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta"
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says accuracy was low because of time pressure, so it should not be trusted much.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

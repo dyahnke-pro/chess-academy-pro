@@ -1,0 +1,101 @@
+{
+ "moments": [
+  {
+   "i": 174,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Nf6 is not intuitive to him, since he felt Black wanted Nf4.",
+     "moves": [
+      "Nf6",
+      "Nf4"
+     ],
+     "squares": [
+      "f6",
+      "f4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After Nh4, Black has Nf4, which must be foreseen.",
+     "moves": [
+      "Nh4",
+      "Nf4"
+     ],
+     "squares": [
+      "h4",
+      "f4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Black's replies took 15 to 17 seconds, which made him suspicious of such strong moves.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "opponent-read"
+    }
+   ]
+  },
+  {
+   "i": 175,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Nd4 is the top move, though he had thought it a mistake.",
+     "moves": [
+      "Nd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Bc6 is one of the top moves and a good move.",
+     "moves": [
+      "Bc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black made a mistake, and the best move was Ng4.",
+     "moves": [
+      "Ng4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says he is defending very well with Qd2.",
+     "moves": [
+      "Qd2"
+     ],
+     "squares": [
+      "d2"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

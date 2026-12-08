@@ -1,0 +1,105 @@
+{
+ "moments": [
+  {
+   "i": 61,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "The zukertort-style setup is Nf3 and then b3, and it often transposes, because White can play e3 and d4 in a different order.",
+     "moves": [
+      "Nf3",
+      "b3"
+     ],
+     "squares": [
+      "f3",
+      "b3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "history",
+     "about": "board",
+     "text": "This is a very well-known position, and the most popular moves here are Bd6, then Be7, then cxd4.",
+     "moves": [
+      "Bd6",
+      "Be7",
+      "cxd4"
+     ],
+     "squares": [
+      "d6",
+      "e7",
+      "d4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "He says e6 leads to the main line with b3, which is the typical setup.",
+     "moves": [
+      "e6",
+      "b3"
+     ],
+     "squares": [
+      "e6",
+      "b3"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 62,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "Almost everybody here plays Bd6, which he calls super standard, and his opponent surprised him by not doing so.",
+     "moves": [
+      "Bd6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "theory-popularity"
+    },
+    {
+     "kind": "history",
+     "about": "board",
+     "text": "White typically plays Bd3 and castles short, which has been well-known theory for many years.",
+     "moves": [
+      "Bd3"
+     ],
+     "squares": [
+      "d3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "history",
+     "about": "board",
+     "text": "The first game to reach this position was played in 1900, and the second was Capablanca against Corzo in 1901, Corzo being the Cuban champion at the time.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "He dates the first game with b6 to 1893 and names Tarrasch.",
+     "moves": [
+      "b6"
+     ],
+     "squares": [
+      "b6"
+     ],
+     "pieces": [],
+     "checked": "fixed"
+    }
+   ]
+  }
+ ]
+}

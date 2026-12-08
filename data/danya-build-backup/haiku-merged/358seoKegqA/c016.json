@@ -1,0 +1,117 @@
+{
+ "moments": [
+  {
+   "i": 65,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "They have to bail out with Rxc3 and then Qxe3, his line.",
+     "moves": [
+      "Rxc3",
+      "Qxe3"
+     ],
+     "squares": [
+      "c3",
+      "e3"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White is not worse here; the king is a little weaker, but Black lacks the material to exploit it.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Qf6 is an excellent move for Black.",
+     "moves": [
+      "Qf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "e7"
+      }
+     ]
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "This has been a very humbling experience for him.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "self-assessment"
+    }
+   ]
+  },
+  {
+   "i": 66,
+   "ideas": []
+  },
+  {
+   "i": 67,
+   "ideas": []
+  },
+  {
+   "i": 68,
+   "ideas": []
+  },
+  {
+   "i": 69,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "A rook move to b1 would be very passive.",
+     "moves": [
+      "Rb1"
+     ],
+     "squares": [
+      "b1"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "There is plenty of chess left, so White can still try to win.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "If Black plays normally White should have no winning chances, but he has seen crazier things.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Try to win without doing anything crazy.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 70,
+   "ideas": []
+  }
+ ]
+}

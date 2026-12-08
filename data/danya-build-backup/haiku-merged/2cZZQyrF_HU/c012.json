@@ -1,0 +1,84 @@
+{
+ "moments": [
+  {
+   "i": 47,
+   "ideas": [
+    {
+     "kind": "move-only",
+     "about": "board",
+     "text": "Black keeps the knight.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  },
+  {
+   "i": 48,
+   "ideas": [
+    {
+     "kind": "tactic-missed",
+     "about": "board",
+     "text": "Had White played Kb1 earlier, Qh6 would not have been possible.",
+     "moves": [
+      "Kb1",
+      "Qh6"
+     ],
+     "squares": [
+      "b1",
+      "h6"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Black loses the rook after the knight check, and the queen is then exposed.",
+     "moves": [
+      "Nf6+"
+     ],
+     "squares": [
+      "f6",
+      "d7"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    }
+   ]
+  },
+  {
+   "i": 49,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Qc3 would pick off the knight after the check.",
+     "moves": [
+      "Qc3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    }
+   ]
+  },
+  {
+   "i": 50,
+   "ideas": []
+  },
+  {
+   "i": 51,
+   "ideas": []
+  },
+  {
+   "i": 52,
+   "ideas": []
+  }
+ ]
+}

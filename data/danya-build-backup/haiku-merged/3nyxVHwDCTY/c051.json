@@ -1,0 +1,182 @@
+{
+ "moments": [
+  {
+   "i": 198,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The other knight on a4 can jump to b2.",
+     "moves": [
+      "Nb2"
+     ],
+     "squares": [
+      "a4",
+      "b2"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "a4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 199,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "The knight on b2 is hanging.",
+     "moves": [
+      "Nb2"
+     ],
+     "squares": [
+      "b2"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "b2"
+      }
+     ]
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "The point of Nb2 is not an outpost, but to remove White's dark-squared bishop.",
+     "moves": [
+      "Nb2"
+     ],
+     "squares": [
+      "b2"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "b2"
+      },
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "a1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 200,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black should occupy the c-file now.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Trapping White's queen is also raised as an option, though he does not finish the thought.",
+     "moves": [],
+     "squares": [
+      "b3"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "b3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 201,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "The rook from f8 comes to c8 to get into the action.",
+     "moves": [
+      "Rfc8"
+     ],
+     "squares": [
+      "c8"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "c8"
+      }
+     ]
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "He says there is no urgency for the move he has in mind.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 202,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "board",
+     "text": "He calls White's capture on b2 an instinctive move.",
+     "moves": [
+      "Bxb2"
+     ],
+     "squares": [
+      "b2"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "b2"
+      }
+     ],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  },
+  {
+   "i": 203,
+   "ideas": [
+    {
+     "kind": "trade",
+     "about": "board",
+     "text": "He says he has given something away in the trade on b2.",
+     "moves": [
+      "axb2"
+     ],
+     "squares": [
+      "b2"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "b2"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

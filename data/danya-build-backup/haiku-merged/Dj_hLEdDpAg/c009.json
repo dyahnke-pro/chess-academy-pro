@@ -1,0 +1,183 @@
+{
+ "moments": [
+  {
+   "i": 51,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Plans to look at Ba3 after the game.",
+     "moves": [
+      "Ba3"
+     ],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta"
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Wants to play classic, solid chess here, not two overly adventurous ideas.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 52,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says Black should just play a6.",
+     "moves": [
+      "a6"
+     ],
+     "squares": [
+      "a6"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 53,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Bishop a3 is still an option to consider.",
+     "moves": [
+      "Ba3"
+     ],
+     "squares": [
+      "a3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The move he has in mind is bxa4.",
+     "moves": [
+      "bxa4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "bxa4 is unconventional and not usually played in these positions.",
+     "moves": [
+      "bxa4"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Generally it is not a great idea to open up the queenside like this.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Thinks opening the queenside is justified in this particular instance.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 54,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The b-file is in Black's favour.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If White captures on c4 with the b-pawn, Black recaptures with the d-pawn and ends up a pawn up.",
+     "moves": [],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 55,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Plans to establish the bishop on a3.",
+     "moves": [
+      "Ba3"
+     ],
+     "squares": [
+      "a3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "The pawn on a4 is now extremely weak.",
+     "moves": [],
+     "squares": [
+      "a4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "a4"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Next, complete development by castling.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 56,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "a5 is not a real worry; many people feel the instinct to play it, but it is not needed.",
+     "moves": [
+      "a5"
+     ],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

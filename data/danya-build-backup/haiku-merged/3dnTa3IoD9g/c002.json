@@ -1,0 +1,123 @@
+{
+ "moments": [
+  {
+   "i": 8,
+   "ideas": [
+    {
+     "kind": "history",
+     "about": "board",
+     "text": "Nf6 is a topical response these days.",
+     "moves": [
+      "Nf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "f6"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "ideas": []
+  },
+  {
+   "i": 10,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "He names Black's e6 reply, with a short remark.",
+     "moves": [
+      "e6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "prediction"
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "ideas": [
+    {
+     "kind": "move-only",
+     "about": "board",
+     "text": "He castles kingside, and Black's knight is about to go to e7.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [
+      "g1"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "w",
+       "square": "g1"
+      }
+     ],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "ideas": [
+    {
+     "kind": "history",
+     "about": "board",
+     "text": "This is where he learned the knight move to e7.",
+     "moves": [
+      "Nge7"
+     ],
+     "squares": [
+      "e7"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "e7"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "ideas": [
+    {
+     "kind": "history",
+     "about": "board",
+     "text": "Re1 is by far the most popular move here, with c3 next.",
+     "moves": [
+      "Re1",
+      "c3"
+     ],
+     "squares": [
+      "e1",
+      "c3"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "e1"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

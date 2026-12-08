@@ -1,0 +1,126 @@
+{
+ "moments": [
+  {
+   "i": 134,
+   "ideas": []
+  },
+  {
+   "i": 135,
+   "ideas": []
+  },
+  {
+   "i": 136,
+   "ideas": []
+  },
+  {
+   "i": 137,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "Bg4 gets the bishop outside the pawn chain.",
+     "moves": [
+      "Bg4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "g4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 138,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "Says it should be Qc7, following a couple of games in the opening explorer with Bxc6 and Qxc6.",
+     "moves": [
+      "Qc7",
+      "Bxc6",
+      "Qxc6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "theory-popularity"
+    },
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "The explorer shows 12 games where everybody played g6 here.",
+     "moves": [
+      "g6"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Calls g6 a weird move.",
+     "moves": [
+      "g6"
+     ],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 139,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "e6 feels more natural than the alternatives.",
+     "moves": [
+      "e6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Bishop e3 and knight e7 are the natural follow-ups.",
+     "moves": [
+      "Be3",
+      "Ne7"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "dxc5 is almost never scary in these positions, though Black should not have allowed it.",
+     "moves": [
+      "dxc5"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "The complicated pawn structure that results arises in a known variation, with either colour.",
+     "moves": [
+      "c5"
+     ],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

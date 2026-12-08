@@ -1,0 +1,84 @@
+{
+ "moments": [
+  {
+   "i": 72,
+   "ideas": []
+  },
+  {
+   "i": 73,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says the knight to h3 is a sacrifice.",
+     "moves": [
+      "Nxh3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "h3"
+      }
+     ]
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Says that if White takes the knight, Black gets something back, though the sentence is cut off.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 74,
+   "ideas": []
+  },
+  {
+   "i": 75,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Says 'checkmated', though no mate is on the board.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "fragment"
+    }
+   ]
+  },
+  {
+   "i": 76,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Thinks his opponent may already know the answer.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 77,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says the opponent is playing against him with his best, as he always does.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

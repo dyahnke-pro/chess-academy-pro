@@ -1,0 +1,138 @@
+{
+ "moments": [
+  {
+   "i": 59,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Says the knight on f3 is the problem for this idea.",
+     "moves": [
+      "Qxf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  },
+  {
+   "i": 60,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Black had to take the knight to be able to recapture the pawn.",
+     "moves": [
+      "Bxf3",
+      "dxe5"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "This is exactly how the Morphy game went.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 61,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Bc4 is a very natural move.",
+     "moves": [
+      "Bc4"
+     ],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 62,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "He guesses Morphy's Bc4 was played to gain a tempo.",
+     "moves": [
+      "Bc4"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Bc4 is not meant to threaten Scholar's mate; that is not the game.",
+     "moves": [
+      "Bc4"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "In the Duke of Brunswick game Black played Nf6, then Morphy played Qb3.",
+     "moves": [
+      "Nf6",
+      "Qb3"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Qb3 could be played, but Black would first play Qe7.",
+     "moves": [
+      "Qb3",
+      "Qe7"
+     ],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 63,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Continuing to develop is the right approach here.",
+     "moves": [
+      "Nc3"
+     ],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed"
+    }
+   ]
+  },
+  {
+   "i": 64,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "He cannot recreate the Morphy game, so he keeps developing.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

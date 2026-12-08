@@ -1,0 +1,136 @@
+{
+ "moments": [
+  {
+   "i": 78,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says it is still winning, still a rook up.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Calls Be6 the simplest move here and asks if the player sees it.",
+     "moves": [
+      "Be6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Says g4 is fine but weak.",
+     "moves": [
+      "g4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Warns that after Qc5 a fork could follow.",
+     "moves": [
+      "Qc5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "Says the queen has to be covered, with Qf3 or Qf2 as the answers.",
+     "moves": [
+      "Qf3",
+      "Qf2"
+     ],
+     "squares": [
+      "f3",
+      "f2"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "Names Qc6 without saying what it does.",
+     "moves": [
+      "Qc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "fragment"
+    }
+   ]
+  },
+  {
+   "i": 79,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Lists Qg2 or Qf3 as the two options.",
+     "moves": [
+      "Qg2",
+      "Qf3"
+     ],
+     "squares": [
+      "g2",
+      "f3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Calls one of the player's moves a complete meltdown, saying he does not understand it.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Suggests moving the queen to f3, saying the player is still fine.",
+     "moves": [
+      "Qf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Suggests moving the king.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Notes the player is taking three seconds and may lose on time.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

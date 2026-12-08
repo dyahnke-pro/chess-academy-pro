@@ -1,0 +1,95 @@
+{
+ "moments": [
+  {
+   "i": 40,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says psychology is tied to how you approach games against stronger opponents.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "Thinks White might play Qb7 next.",
+     "moves": [
+      "Qb7"
+     ],
+     "squares": [
+      "b7"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "prediction"
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White is repeating moves, close to a threefold repetition.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "A position can repeat by accident, so watch for it.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Hopes Charlie just tells himself there is nothing to lose and plays confidently.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 41,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Qa7 would have led to a draw by repetition.",
+     "moves": [
+      "Qa7"
+     ],
+     "squares": [
+      "a7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Says the tactic is elementary.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Says the opponent is decent, and that the repetition was a close call.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "other",
+     "sub": "opponent-read"
+    }
+   ]
+  }
+ ]
+}

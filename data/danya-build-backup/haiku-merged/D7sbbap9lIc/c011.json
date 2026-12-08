@@ -1,0 +1,81 @@
+{
+ "moments": [
+  {
+   "i": 59,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "If White slips further, the queen is lost and the game with it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "h3"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The position is now about converting the advantage.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "The g-pawn takes on h6.",
+     "moves": [
+      "gxh6"
+     ],
+     "squares": [
+      "g5",
+      "h6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "g5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 60,
+   "ideas": []
+  },
+  {
+   "i": 61,
+   "ideas": []
+  },
+  {
+   "i": 62,
+   "ideas": []
+  },
+  {
+   "i": 63,
+   "ideas": []
+  },
+  {
+   "i": 64,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "He is worried he will move the queen by accident.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta"
+    }
+   ]
+  }
+ ]
+}

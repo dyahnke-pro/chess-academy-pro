@@ -1,0 +1,89 @@
+{
+ "moments": [
+  {
+   "i": 68,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "Says Bd3 means the c2 pawn is protected.",
+     "moves": [
+      "Bd3"
+     ],
+     "squares": [
+      "c2"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says Ra1 is a seriously inaccurate move, so it will not be played.",
+     "moves": [
+      "Ra1"
+     ],
+     "squares": [
+      "a1"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 69,
+   "ideas": []
+  },
+  {
+   "i": 70,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Says the knight on b5 was simply blundered, so the question is moot.",
+     "moves": [
+      "Bxb5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 71,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says he expects White to resign the game.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 72,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Starts a sentence about the opponent not taking, which is cut off.",
+     "moves": [
+      "Bd3"
+     ],
+     "squares": [],
+     "pieces": [],
+     "boardCheck": "needs-screen",
+     "kindWas": "other",
+     "sub": "fragment"
+    }
+   ]
+  },
+  {
+   "i": 73,
+   "ideas": []
+  }
+ ]
+}

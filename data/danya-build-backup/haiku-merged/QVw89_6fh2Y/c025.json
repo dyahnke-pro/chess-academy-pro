@@ -1,0 +1,114 @@
+{
+ "moments": [
+  {
+   "i": 117,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Bxf7 is a sacrifice, which he calls a sack.",
+     "moves": [
+      "Bxf7"
+     ],
+     "squares": [
+      "f7"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 118,
+   "ideas": [
+    {
+     "kind": "tactic-missed",
+     "about": "board",
+     "text": "The opponent immediately blunders on f7.",
+     "moves": [
+      "Bxf7"
+     ],
+     "squares": [
+      "f7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "White should not just drop back to a2; there is a choice to make.",
+     "moves": [
+      "Ba2"
+     ],
+     "squares": [
+      "a2"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Once you have won a little material, pause and check your next move before playing it.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 119,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "No more gains can be squeezed out of the position here.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 120,
+   "ideas": []
+  },
+  {
+   "i": 121,
+   "ideas": []
+  },
+  {
+   "i": 122,
+   "ideas": [
+    {
+     "kind": "trade",
+     "about": "board",
+     "text": "This sets up another trade.",
+     "moves": [
+      "Qxc8"
+     ],
+     "squares": [
+      "c8"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "board",
+     "text": "The opponent has blundered another pawn.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "He asks viewers whether the pawn can be taken in either order and says no.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "question-to-viewers"
+    }
+   ]
+  }
+ ]
+}

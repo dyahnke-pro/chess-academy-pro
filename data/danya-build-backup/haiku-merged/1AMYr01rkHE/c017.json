@@ -1,0 +1,39 @@
+{
+ "moments": [
+  {
+   "i": 102,
+   "ideas": []
+  },
+  {
+   "i": 103,
+   "ideas": []
+  },
+  {
+   "i": 104,
+   "ideas": []
+  },
+  {
+   "i": 105,
+   "ideas": []
+  },
+  {
+   "i": 106,
+   "ideas": []
+  },
+  {
+   "i": 107,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Says 'time', with no teaching content.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "fragment"
+    }
+   ]
+  }
+ ]
+}

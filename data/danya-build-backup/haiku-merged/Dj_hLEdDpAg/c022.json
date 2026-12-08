@@ -1,0 +1,80 @@
+{
+ "moments": [
+  {
+   "i": 122,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "board",
+     "text": "Says White has to know the idea of Nc3.",
+     "moves": [
+      "Nc3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  },
+  {
+   "i": 123,
+   "ideas": []
+  },
+  {
+   "i": 124,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The typical sequence is Bb4, then Bd2.",
+     "moves": [
+      "Bb4",
+      "Bd2"
+     ],
+     "squares": [
+      "b4",
+      "d2"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 125,
+   "ideas": [
+    {
+     "kind": "trade",
+     "about": "board",
+     "text": "Expects trades to follow.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 126,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Next comes e4.",
+     "moves": [
+      "e4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 127,
+   "ideas": []
+  }
+ ]
+}

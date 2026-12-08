@@ -1,0 +1,125 @@
+{
+ "moments": [
+  {
+   "i": 141,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "A bishop check on h2 would win White's queen, and mate would follow soon after.",
+     "moves": [
+      "Bh2+"
+     ],
+     "squares": [
+      "h2"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Nxh3 is a good tactical idea that wins material back.",
+     "moves": [
+      "Nxh3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "Black's knight is very nicely placed on an outpost.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Qf6 was a very good move: it ties White's piece to one diagonal, since moving it allows mate.",
+     "moves": [
+      "Qf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "White found a beautiful way out of the attack.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 142,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "White's queen on f2 threatens a run of checks that drives Black's king out.",
+     "moves": [
+      "Qf2"
+     ],
+     "squares": [
+      "f2"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Nd4 was played to cut off the queen's access to a7.",
+     "moves": [
+      "Nd4"
+     ],
+     "squares": [
+      "d4",
+      "a7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Repeating moves could probably have drawn, but Black did not want the draw.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "king-safety",
+     "about": "board",
+     "text": "Black was able to park the king safely on h6.",
+     "moves": [],
+     "squares": [
+      "h6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "He says Black left White's bishop out of its trap, and that is why Nd4 was played.",
+     "moves": [
+      "Nd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  }
+ ]
+}

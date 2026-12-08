@@ -1,0 +1,143 @@
+{
+ "moments": [
+  {
+   "i": 29,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says h3 is a probing move, keeping g4 ready in reserve in case Black plays Bh5.",
+     "moves": [
+      "h3",
+      "Bh5",
+      "g4"
+     ],
+     "squares": [
+      "h3",
+      "h5",
+      "g4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "h3"
+      }
+     ]
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Says he will see Black's reply first, then map out the next course of action.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says after h3 and Black's reply he wants to play queen to a4.",
+     "moves": [
+      "Qa4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 30,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "Says Bf5 is a little unexpected, since he expected Bh5, but he will take it.",
+     "moves": [
+      "Bf5",
+      "Bh5"
+     ],
+     "squares": [
+      "f5",
+      "h5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "f5"
+      }
+     ],
+     "kindWas": "other",
+     "sub": "prediction"
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Says the goal is to bring the queen to the queenside, then play b4 and b5 to dislodge the knight on c6 and break through on a7.",
+     "moves": [
+      "b4",
+      "b5"
+     ],
+     "squares": [
+      "b4",
+      "b5",
+      "c6",
+      "a7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Says Bf5 now threatens to take on e5, which is the immediate threat.",
+     "moves": [
+      "Bxe5"
+     ],
+     "squares": [
+      "f5",
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "f5"
+      }
+     ]
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Says Bh5 would have been more dangerous than Bf5.",
+     "moves": [
+      "Bh5",
+      "Bf5"
+     ],
+     "squares": [
+      "h5",
+      "f5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Says Black's bishop to e4 might come, but he does not think queen to e4 is dangerous.",
+     "moves": [
+      "Be4",
+      "Qe4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

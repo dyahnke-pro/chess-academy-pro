@@ -1,0 +1,81 @@
+{
+ "moments": [
+  {
+   "i": 44,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Expects Charlie's Bc4 and Qe2, which the streamer's side prepared.",
+     "moves": [
+      "Bc4",
+      "Qe2"
+     ],
+     "squares": [
+      "c4",
+      "e2"
+     ],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Expects Black's Nf6 in reply.",
+     "moves": [
+      "Nf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 45,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "This is a very dangerous line for Black.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "If Black castles, Charlie can push e5 hard.",
+     "moves": [
+      "O-O",
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black must get the other knight out.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Says this is exactly what the streamer's side practiced.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "kindWas": "other",
+     "sub": "story-history"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,162 @@
+{
+ "moments": [
+  {
+   "i": 7,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "d6 opens up one bishop but blocks the other, which is the thing to be careful about.",
+     "moves": [
+      "d6"
+     ],
+     "squares": [
+      "d6",
+      "c8",
+      "f8"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "c8"
+      },
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "f8"
+      }
+     ]
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "The dark-squared bishop can then only reach e7, which is a serviceable square but not a great one.",
+     "moves": [],
+     "squares": [
+      "e7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "f8"
+      }
+     ]
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "d6 is not terrible but it is far from a perfect move.",
+     "moves": [
+      "d6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "d6"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "Bc5 is one of the main moves for Black here.",
+     "moves": [
+      "Bc5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Nf6 is the other main move for Black here.",
+     "moves": [
+      "Nf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "The plan is simply to develop.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Nc3 is White's knight move, an obvious developing move.",
+     "moves": [
+      "Nc3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "c3"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Now White needs to develop the bishops.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "piece-square",
+     "about": "try",
+     "text": "The bishop has two squares to consider, b5 and c4.",
+     "moves": [],
+     "squares": [
+      "b5",
+      "c4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He expects Black to develop the knight, though he says it may not happen.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "prediction"
+    }
+   ]
+  }
+ ]
+}

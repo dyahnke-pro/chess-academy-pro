@@ -1,0 +1,111 @@
+{
+ "moments": [
+  {
+   "i": 47,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "Viewers were suggesting Bxb4 followed by Nf6.",
+     "moves": [
+      "Bxb4",
+      "Nf6"
+     ],
+     "squares": [
+      "b4",
+      "f6"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta"
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "A tempting sequence after Bxb4 and Nf6 does not work, and he gives Qg3 and Kh8 as the continuation.",
+     "moves": [
+      "Qg3",
+      "Kh8"
+     ],
+     "squares": [
+      "g3",
+      "h8"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Qh4 is wrong because of f5, and then White has only a perpetual check.",
+     "moves": [
+      "Qh4",
+      "f5"
+     ],
+     "squares": [
+      "h4",
+      "f5"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 48,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Bxb4 comes first, because it removes the threat to the other bishop and removes its defender.",
+     "moves": [
+      "Bxb4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Nf6 is the correct knight move, but it needs a follow-up.",
+     "moves": [
+      "Nf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Bxh7 gives up a second piece, a version of the double bishop sacrifice.",
+     "moves": [
+      "Bxh7"
+     ],
+     "squares": [
+      "h7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "If Black does not take, White drives the queen behind the bishop and sets up many mate threats.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "He says it is just like the classic double bishop sacrifice.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed"
+    }
+   ]
+  }
+ ]
+}

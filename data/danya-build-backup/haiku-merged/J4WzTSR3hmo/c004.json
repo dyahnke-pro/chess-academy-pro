@@ -1,0 +1,84 @@
+{
+ "moments": [
+  {
+   "i": 16,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Bishop to b5 looks tempting against the unprotected knight on c6, but Black can defend.",
+     "moves": [
+      "Bb5"
+     ],
+     "squares": [
+      "b5",
+      "c6"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "d3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Bishop to b5 wastes a tempo, since Black can unpin and defend with the bishop to d7.",
+     "moves": [
+      "Bb5",
+      "Bd7"
+     ],
+     "squares": [
+      "b5",
+      "c6",
+      "d7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "d3"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Opening the centre with the pawn to d5 is the plan he prefers.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "d4"
+      }
+     ]
+    },
+    {
+     "text": "After Bb5, d5 attacks the knight on c6, which is pinned to the king, so Black has to answer with Bd7 to unpin it.",
+     "kind": "threat-made",
+     "about": "board",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fieldCheck": "missed idea given as text only",
+     "checked": "added-by-checker",
+     "kindWas": "unknown",
+     "sub": "re-kinded"
+    }
+   ]
+  }
+ ]
+}

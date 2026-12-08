@@ -1,0 +1,234 @@
+{
+ "moments": [
+  {
+   "i": 32,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Black simply takes back with the f-pawn, fxe5.",
+     "moves": [
+      "fxe5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "e5"
+      }
+     ]
+    },
+    {
+     "kind": "opening-name",
+     "about": "try",
+     "text": "Qb3 is the theoretical move, he thinks, though he is not certain.",
+     "moves": [
+      "Qb3"
+     ],
+     "squares": [
+      "b3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says he does not know the theory in this position.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "self-assessment"
+    }
+   ]
+  },
+  {
+   "i": 33,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Nc4 is also very good for White.",
+     "moves": [
+      "Nc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "c4"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "He decides there is no real problem, and Black should simply castle.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 34,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Black castles, O-O.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [
+      "g8"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "b",
+       "square": "g8"
+      }
+     ]
+    },
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "The bishop on d6 is not hanging, because the c7 pawn guards it.",
+     "moves": [],
+     "squares": [
+      "d6",
+      "c7"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "c7"
+      },
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "d6"
+      }
+     ]
+    },
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "He thinks Black is still following main line theory.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 35,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Qb3 is a very powerful move.",
+     "moves": [
+      "Qb3"
+     ],
+     "squares": [
+      "b3"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "b3"
+      }
+     ]
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Qb3 sets up an x-ray against Black's king.",
+     "moves": [
+      "Qb3"
+     ],
+     "squares": [
+      "b3",
+      "g8"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "b3"
+      },
+      {
+       "piece": "K",
+       "color": "b",
+       "square": "g8"
+      }
+     ]
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Qb3 unpins the knight on f3, so that knight can move without losing the queen.",
+     "moves": [
+      "Qb3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "f3"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black's top priority is to get rid of this x-ray.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "An x-ray can lead to a discovered check in many cases.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "White is threatening to take on d6 with the knight, which would be a devastating check.",
+     "moves": [
+      "Nxd6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "c4"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

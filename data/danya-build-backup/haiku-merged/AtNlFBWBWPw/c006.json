@@ -1,0 +1,154 @@
+{
+ "moments": [
+  {
+   "i": 19,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He hopes his opponent responds accurately.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "practical",
+     "about": "try",
+     "text": "If he were Black, he would strike in the centre to distract White's attention.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Bh6 is tempting, but after the bishops trade the d4 pawn would be lost.",
+     "moves": [
+      "Bh6",
+      "Bxh6",
+      "Qxh6"
+     ],
+     "squares": [
+      "d4",
+      "h6"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "e3"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Before anything else, White should ask whether the d4 pawn can be reinforced.",
+     "moves": [],
+     "squares": [
+      "d4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Bringing another piece out could add control over d4.",
+     "moves": [],
+     "squares": [
+      "d4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "Black's e5 is the central strike he said the opponent would play.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "e5"
+      }
+     ],
+     "checked": "added-by-checker",
+     "kindWas": "other",
+     "sub": "prediction"
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Reinforce control of d4 first, to prepare Bh6.",
+     "moves": [
+      "Bh6"
+     ],
+     "squares": [
+      "d4",
+      "h6"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Ne2 develops the knight, though it is not the optimal square because it blocks the bishop.",
+     "moves": [
+      "Ne2"
+     ],
+     "squares": [
+      "e2",
+      "e3"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "e2"
+      }
+     ]
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Chess is about priorities, and some pieces must be placed sub-optimally to reach the goal.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "The priority is to attack Black's king.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

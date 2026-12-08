@@ -1,0 +1,66 @@
+{
+ "moments": [
+  {
+   "i": 99,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "The accuracy came out at 95, which is very high.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "cheat-analysis"
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He is suspicious because 1200s rarely play this well, but suspicion is not an accusation.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "cheat-analysis"
+    }
+   ]
+  },
+  {
+   "i": 100,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Cheating claims need clear evidence, such as comparing the game with engine analysis.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "cheat-analysis"
+    },
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "The game was an exchange Ruy Lopez.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If White plays Nxe5, Black's queen on d4 forks the pieces.",
+     "moves": [
+      "Nxe5",
+      "Qd4"
+     ],
+     "squares": [
+      "e5",
+      "d4"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,111 @@
+{
+ "moments": [
+  {
+   "i": 161,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "The opponent's combination with Nb6 and Qg5 was incredible.",
+     "moves": [
+      "Nb6",
+      "Qg5"
+     ],
+     "squares": [
+      "b6",
+      "g5"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "White could have avoided taking on a6 and brought the knight back to c4.",
+     "moves": [
+      "Nc4"
+     ],
+     "squares": [
+      "a6",
+      "c4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "There were other ways to convert at various points.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "game-summary"
+    },
+    {
+     "kind": "decision-weight",
+     "about": "general",
+     "text": "In a blitz game the streamer would probably play the knight back to c4, as it is easier.",
+     "moves": [
+      "Nc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The next move would be Nc5, then taking with the rook, playing without risk.",
+     "moves": [
+      "Nc5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Ba6 is the correct move but a very risky one.",
+     "moves": [
+      "Ba6"
+     ],
+     "squares": [
+      "a6"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    }
+   ]
+  },
+  {
+   "i": 162,
+   "ideas": [
+    {
+     "kind": "tactic-missed",
+     "about": "board",
+     "text": "The streamer assumes the opponent missed Nb8.",
+     "moves": [
+      "Nb8"
+     ],
+     "squares": [
+      "b8"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "If you have to win with Black, play that endgame and outplay the opponent.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

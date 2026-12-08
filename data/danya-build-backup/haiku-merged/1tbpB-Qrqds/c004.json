@@ -1,0 +1,102 @@
+{
+ "moments": [
+  {
+   "i": 18,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's h6 creates a small weakness, but with a piece down that is not enough.",
+     "moves": [
+      "h6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "White needs something more concrete to complicate the game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The idea is exf6 now; if Black recaptures hxg5, then fxg7 follows.",
+     "moves": [
+      "exf6",
+      "hxg5",
+      "fxg7"
+     ],
+     "squares": [
+      "f6",
+      "g5",
+      "g7"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "After Rg8, the pawn on g7 cannot be defended directly.",
+     "moves": [
+      "Rg8"
+     ],
+     "squares": [
+      "g8",
+      "g7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "Qh5 defends the g7 pawn indirectly.",
+     "moves": [
+      "Qh5"
+     ],
+     "squares": [
+      "h5",
+      "g7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If the rook takes on g7, Qh8 forks.",
+     "moves": [
+      "Qh8"
+     ],
+     "squares": [
+      "h8",
+      "g7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Black does not have to take on g7.",
+     "moves": [],
+     "squares": [
+      "g7"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  }
+ ]
+}

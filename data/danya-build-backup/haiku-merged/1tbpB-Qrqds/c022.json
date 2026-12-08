@@ -1,0 +1,105 @@
+{
+ "moments": [
+  {
+   "i": 67,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "He senses Black may blunder: by Bxd5, by missing dxc6, or by playing Rc5.",
+     "moves": [
+      "Bxd5",
+      "dxc6",
+      "Rc5"
+     ],
+     "squares": [
+      "d5",
+      "c6",
+      "c5"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "prediction"
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Bxd5 is not the only option; e5 is also very good for Black.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "He would not be shocked if Black plays e5, and that would still be an encouraging sign.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "prediction"
+    }
+   ]
+  },
+  {
+   "i": 68,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "The position is still holdable for Black.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Rxd5 after exd5 is unnecessarily fancy; White wants to keep both rooks on the board.",
+     "moves": [
+      "Rxd5",
+      "exd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Black correctly played exd5, though it took a while.",
+     "moves": [
+      "exd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "g4 keeps the option of a check on e3.",
+     "moves": [
+      "g4"
+     ],
+     "squares": [
+      "g4",
+      "e3"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

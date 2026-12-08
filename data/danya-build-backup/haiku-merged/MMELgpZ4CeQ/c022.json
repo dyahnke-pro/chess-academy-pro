@@ -1,0 +1,110 @@
+{
+ "moments": [
+  {
+   "i": 100,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "This kind of position is hard to teach, because there are so many good attacking moves on every turn.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta"
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "The knight on b6 is very weak, so attacking it is the natural target.",
+     "moves": [],
+     "squares": [
+      "b6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "b6"
+      }
+     ]
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Deflecting the queen would be nice, but it is not possible here.",
+     "moves": [],
+     "squares": [
+      "d8"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 101,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Forcing the knight back to d7 cramps Black's development and shuts down the bishop.",
+     "moves": [
+      "Nd7"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Bishop to d3 and bishop to g6 are possible maneuvers.",
+     "moves": [
+      "Bd3",
+      "Bg6"
+     ],
+     "squares": [
+      "d3",
+      "g6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Black's attack on the f4 pawn leaves it hanging, so Qf2 is a candidate defence.",
+     "moves": [
+      "Qf2"
+     ],
+     "squares": [
+      "f4",
+      "f2"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 102,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Once the knight is induced back, the d6 pawn becomes an easy target.",
+     "moves": [],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "d6"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

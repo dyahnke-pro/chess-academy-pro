@@ -1,0 +1,96 @@
+{
+ "moments": [
+  {
+   "i": 57,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "The knight on d4 can move out of the way, a discovered attack on the rook on c5.",
+     "moves": [
+      "Nc6"
+     ],
+     "squares": [
+      "d4",
+      "c5",
+      "e3"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "d4"
+      },
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "e3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 58,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Knight to c6 creates its own threat on the rook on b8, on top of the discovered attack.",
+     "moves": [
+      "Nc6"
+     ],
+     "squares": [
+      "c6",
+      "b8",
+      "c5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "d4"
+      }
+     ]
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "The knight belongs on c6, so the move follows from where it already wants to go.",
+     "moves": [
+      "Nc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 59,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Newer players should look for x-rays between their pieces and the opponent's valuable pieces.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "text": "This move can be reached by pure logic, but with experience it shows up at once as pattern recognition.",
+     "kind": "habit",
+     "about": "board",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fieldCheck": "missed idea given as text only",
+     "checked": "added-by-checker",
+     "kindWas": "unknown",
+     "sub": "re-kinded"
+    }
+   ]
+  }
+ ]
+}

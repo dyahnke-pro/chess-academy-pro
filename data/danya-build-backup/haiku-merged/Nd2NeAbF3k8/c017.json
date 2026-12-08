@@ -1,0 +1,99 @@
+{
+ "moments": [
+  {
+   "i": 73,
+   "ideas": [
+    {
+     "kind": "pawn-break",
+     "about": "board",
+     "text": "After cxd6, the pawn structure is balanced: White gets a queenside majority and Black gets a central majority.",
+     "moves": [
+      "cxd6"
+     ],
+     "squares": [
+      "d6",
+      "c4",
+      "d4"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 74,
+   "ideas": []
+  },
+  {
+   "i": 75,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "exd6 keeps the pawn structure balanced and speeds up the development of the bishop, but it is a little more passive.",
+     "moves": [
+      "exd6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 76,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Viewers can find videos online that give an overview of this line.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta"
+    }
+   ]
+  },
+  {
+   "i": 77,
+   "ideas": []
+  },
+  {
+   "i": 78,
+   "ideas": [
+    {
+     "kind": "pawn-break",
+     "about": "board",
+     "text": "f4 is the principled move here.",
+     "moves": [
+      "f4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "f4"
+      }
+     ]
+    },
+    {
+     "kind": "pawn-break",
+     "about": "try",
+     "text": "After dxe5, fxe5 follows.",
+     "moves": [
+      "dxe5",
+      "fxe5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

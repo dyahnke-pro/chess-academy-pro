@@ -1,0 +1,82 @@
+{
+ "moments": [
+  {
+   "i": 67,
+   "ideas": [
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "Capablanca's account suggests Tarrasch chose the opening himself.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "Black did not play Bd6 here, and instead spent about 15 minutes before playing g6, which surprised him.",
+     "moves": [
+      "g6"
+     ],
+     "squares": [
+      "g6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "g7"
+      }
+     ],
+     "kindWas": "other",
+     "sub": "opponent-read"
+    },
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "Fianchettoing in this way is rare in this opening, but good players have played it, including Kramnik and Nakamura in classical chess in 2017.",
+     "moves": [
+      "g6"
+     ],
+     "squares": [
+      "g6"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 68,
+   "ideas": [
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "He says he played in the style of Kramnik here, and that this is the only serious classical game to feature this move.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "The default here is Bd3, but he chose a different idea because it fits well with his opponent's setup.",
+     "moves": [
+      "Bd3"
+     ],
+     "squares": [
+      "d3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "He expected Black to fianchetto both bishops, and that looks like a reasonable setup for Black.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

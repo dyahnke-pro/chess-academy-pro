@@ -1,0 +1,162 @@
+{
+ "moments": [
+  {
+   "i": 26,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "The knight on b6 has lost some support, now defended by the c-pawn only.",
+     "moves": [
+      "a5"
+     ],
+     "squares": [
+      "b6",
+      "c7"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "b6"
+      }
+     ]
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Bishop takes knight could force Black to give up the center, giving the d-pawn a path forward.",
+     "moves": [
+      "Bxb6"
+     ],
+     "squares": [
+      "e3",
+      "b6",
+      "d5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Viewers should already be noticing patterns like this one.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 27,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Think about the correct approach after Nb4, before playing Bxb6.",
+     "moves": [
+      "Nb4",
+      "Bxb6"
+     ],
+     "squares": [
+      "b4",
+      "b6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After Bxb6 cxb6 and d6, the bishop is almost trapped.",
+     "moves": [
+      "Bxb6",
+      "cxb6",
+      "d6"
+     ],
+     "squares": [
+      "b6",
+      "d6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "That d-pawn is going to be a total monster.",
+     "moves": [
+      "d6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He knows this type of idea well, so it was easier for him to spot.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Playing d5 before trading is what the streamer is doing.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He asks viewers whether White could play d6 before trading.",
+     "moves": [
+      "d6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "question-to-viewers"
+    }
+   ]
+  },
+  {
+   "i": 28,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "D6 first is wrong, because Black simply takes the pawn.",
+     "moves": [
+      "d6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "move-only",
+     "about": "try",
+     "text": "Black's move is Nb4.",
+     "moves": [
+      "Nb4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  }
+ ]
+}

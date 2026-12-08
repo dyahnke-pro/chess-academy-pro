@@ -1,0 +1,106 @@
+{
+ "moments": [
+  {
+   "i": 141,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "The move makes contact with the h6 pawn.",
+     "moves": [],
+     "squares": [
+      "h6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "The line with the rook on h4 is a slightly inferior version of the line with the rook on g4.",
+     "moves": [
+      "Rg4",
+      "Rh4"
+     ],
+     "squares": [
+      "g4",
+      "h4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "It is still technically winning, since Black will pick up some queenside pawns.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "In the game he first got his king involved, then brought the rook in.",
+     "moves": [],
+     "squares": [
+      "g2"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "He stresses that the rook was protected when it came into play.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  },
+  {
+   "i": 142,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Once the knight gets into the game, the black king is toast.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "There are many threats; Black can pick up pawns, but the king gets massacred and loses more material.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "If Black resisted with Ke8, he would simply take the pawn and convert in a dull way.",
+     "moves": [
+      "Ke8"
+     ],
+     "squares": [
+      "e8"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Black gave up the rook, and Ng5 is hitting it.",
+     "moves": [
+      "Ng5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

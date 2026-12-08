@@ -1,0 +1,87 @@
+{
+ "moments": [
+  {
+   "i": 38,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "There is still a second game to win if the mindset changes.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Says the fear of having to fake confidence is less destructive than the fear of the opponent.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says there is nothing to do here and to grab a pawn.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Says he tried to stress the psychology to Charlie earlier that morning.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "other",
+     "sub": "story-history"
+    }
+   ]
+  },
+  {
+   "i": 39,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Players sometimes resign mentally before the game even starts.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Says he has resigned in his head before games himself.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "story-history"
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Charlie can still win the second game if he believes it.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Thinks Charlie subconsciously resigned before this game began, though he does not accuse him of it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "other",
+     "sub": "opponent-read"
+    }
+   ]
+  }
+ ]
+}

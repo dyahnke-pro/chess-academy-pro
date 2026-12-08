@@ -1,0 +1,90 @@
+{
+ "moments": [
+  {
+   "i": 135,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Tactical details six or seven moves into a variation need a well-developed calculation.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "This is a grandmaster-level problem.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "His coach would give him an hour to choose between the candidate moves, such as Rc1.",
+     "moves": [
+      "Rc1"
+     ],
+     "squares": [
+      "c1"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "This is a good example of what grandmasters solve.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta"
+    }
+   ]
+  },
+  {
+   "i": 136,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "board",
+     "text": "He would need about thirty minutes to choose between these three moves.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "You do not have to learn from every variation; enjoying an engine line now and then is fine.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "A move he calls five has the right idea but the wrong execution.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "After the bishops are traded and Nh3, there is no Bg4, so Black can still win another piece.",
+     "moves": [
+      "Nh3",
+      "Bg4"
+     ],
+     "squares": [
+      "h3",
+      "g4"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

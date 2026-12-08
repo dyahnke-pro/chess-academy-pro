@@ -1,0 +1,94 @@
+{
+ "moments": [
+  {
+   "i": 53,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "He declines to comment on this exchange.",
+     "moves": [
+      "Rxe1+"
+     ],
+     "squares": [
+      "e1"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "fragment"
+    }
+   ]
+  },
+  {
+   "i": 54,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "He suggests moving the rook to g1.",
+     "moves": [
+      "Rg1"
+     ],
+     "squares": [
+      "g1"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "e1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 55,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Activate the rook first, then try to mate down the g-file.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 56,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The other rook can come to f1 and the knight can come to e4.",
+     "moves": [],
+     "squares": [
+      "f1",
+      "e4"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 57,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says the opponent should not give up.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "opponent-read"
+    }
+   ]
+  },
+  {
+   "i": 58,
+   "ideas": []
+  }
+ ]
+}

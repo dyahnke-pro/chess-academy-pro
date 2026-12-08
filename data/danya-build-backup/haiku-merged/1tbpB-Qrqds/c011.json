@@ -1,0 +1,82 @@
+{
+ "moments": [
+  {
+   "i": 38,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "f3 keeps the queens on the board.",
+     "moves": [
+      "f3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He feels a little better in the position.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "The aim is to complicate the game and generate chances, the only real option in such a position.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "He asks how White should proceed after Black's Bb7.",
+     "moves": [
+      "Bb7"
+     ],
+     "squares": [
+      "b7"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "question-to-viewers"
+    }
+   ]
+  },
+  {
+   "i": 39,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "The obvious centralising move lets Black trade queens again, which must be accepted.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Without that move Black captures the knight, and without minor pieces White's chances are much lower than in the endgame.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "In the endgame White would have an active knight and use the h-file.",
+     "moves": [],
+     "squares": [
+      "h1"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

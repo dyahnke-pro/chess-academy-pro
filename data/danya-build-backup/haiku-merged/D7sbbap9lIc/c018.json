@@ -1,0 +1,121 @@
+{
+ "moments": [
+  {
+   "i": 96,
+   "ideas": [
+    {
+     "kind": "king-safety",
+     "about": "general",
+     "text": "Black's h6 weakens the kingside, and the king move to h7 adds another unnecessary weakness.",
+     "moves": [
+      "h6",
+      "Kh7"
+     ],
+     "squares": [
+      "h6",
+      "h7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "If Black grabs on d5, a discovered attack on h7 follows.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5",
+      "h7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "threat-made",
+     "about": "general",
+     "text": "Black's fear of Bxh6 is misplaced, because White has no other pieces ready on the kingside.",
+     "moves": [
+      "Bxh6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "He does not know what the opponent is trying to prevent, probably Bg5.",
+     "moves": [
+      "Bg5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "other",
+     "sub": "opponent-read"
+    }
+   ]
+  },
+  {
+   "i": 97,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Bd3 is a very good move he did not notice at the time, because it prepares a discovered check.",
+     "moves": [
+      "Bd3"
+     ],
+     "squares": [
+      "d3",
+      "h7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "f1"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "He kept to the overall plan of the position rather than play the sharper Bd3.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "The knight move to g4 is not always scary, and players fear it too often.",
+     "moves": [
+      "Ng4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black should simply develop with d6 and Bb6 instead of wasting time.",
+     "moves": [
+      "d6",
+      "Bb6"
+     ],
+     "squares": [
+      "d6",
+      "b6"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

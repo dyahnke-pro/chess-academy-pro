@@ -1,0 +1,155 @@
+{
+ "moments": [
+  {
+   "i": 66,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "The operation fails because White's king has the f2 square to escape to.",
+     "moves": [],
+     "squares": [
+      "f2"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Bb6 is a move that does the work for Black.",
+     "moves": [
+      "Bb6"
+     ],
+     "squares": [
+      "b6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Knight to d7 is the next knight move.",
+     "moves": [
+      "Nd7"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If White takes on b7, Black plays Rb8 and takes on b2, which he thinks would have been even better.",
+     "moves": [
+      "Rb8",
+      "Rxb2"
+     ],
+     "squares": [
+      "b7",
+      "b8",
+      "b2"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "general",
+     "text": "Giving up a pawn to trade queens is the simplest technique, though maybe not the best.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 67,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "He says Black simply deploys the knight, and that the idea was explained in the game.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Bishop to h3 is the traditional classical idea of breaking through.",
+     "moves": [
+      "Bh3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "He played White in this game against Roy Christian.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 68,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "He chooses to start with e4.",
+     "moves": [
+      "e4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 69,
+   "ideas": []
+  },
+  {
+   "i": 70,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "He says White will continue with the c3 Sicilian.",
+     "moves": [
+      "c3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [],
+     "checked": "fixed"
+    }
+   ]
+  },
+  {
+   "i": 71,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says he has stuck with this line.",
+     "moves": [
+      "e6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "taste-style"
+    }
+   ]
+  }
+ ]
+}

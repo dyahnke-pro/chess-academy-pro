@@ -1,0 +1,109 @@
+{
+ "moments": [
+  {
+   "i": 81,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says the rook on f1 offers a rook trade to force Black's rook off the f-file, then the rook infiltrates to f7 or f3.",
+     "moves": [
+      "Rf1",
+      "Rf7",
+      "Rf3"
+     ],
+     "squares": [
+      "f1",
+      "f7",
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "f1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 82,
+   "ideas": []
+  },
+  {
+   "i": 83,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says the rook on f7 uses the seventh rank, and it could drop to h7 to go after the h-pawn.",
+     "moves": [
+      "Rf7",
+      "Rh7"
+     ],
+     "squares": [
+      "f7",
+      "h7",
+      "h5"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "f7"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 84,
+   "ideas": []
+  },
+  {
+   "i": 85,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Says the opponent is not going down without a fight.",
+     "moves": [
+      "Rh7"
+     ],
+     "squares": [
+      "h7"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "opponent-read"
+    }
+   ]
+  },
+  {
+   "i": 86,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Says he wants to prevent Black's rook reaching f6 and then f2, which he calls a scenario to avoid.",
+     "moves": [
+      "Rf6",
+      "Rf2"
+     ],
+     "squares": [
+      "f6",
+      "f2"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "g6"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

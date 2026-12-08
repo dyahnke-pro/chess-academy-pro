@@ -1,0 +1,95 @@
+{
+ "moments": [
+  {
+   "i": 146,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "general",
+     "text": "Trapping the rook like this wins an exchange in several openings.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "He trapped a strong player's rook like this in a game with a similar opening.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "He names a variation with Bb4, though the transcript garbles the name.",
+     "moves": [
+      "Bb4"
+     ],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 147,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "Calls the early exchange line dubious, and says White then plays Bf4.",
+     "moves": [
+      "Bf4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "kindWas": "other",
+     "sub": "theory-popularity"
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "White has to develop quickly, starting with e3.",
+     "moves": [
+      "e3"
+     ],
+     "squares": [
+      "e3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Bf5 develops and also controls b1, a square the rook needs.",
+     "moves": [
+      "Bf5"
+     ],
+     "squares": [
+      "f5",
+      "b1"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Nc3 and Ba3 leave the rook on a1 trapped.",
+     "moves": [
+      "Nc3",
+      "Ba3"
+     ],
+     "squares": [
+      "c3",
+      "a3",
+      "a1"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

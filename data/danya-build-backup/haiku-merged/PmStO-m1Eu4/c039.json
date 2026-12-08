@@ -1,0 +1,125 @@
+{
+ "moments": [
+  {
+   "i": 127,
+   "ideas": [
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "Knight to c5 was the wrong idea, forgetting that White can send the knight back with b4.",
+     "moves": [
+      "Nc5",
+      "b4"
+     ],
+     "squares": [
+      "c5",
+      "b4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "After the knight on c4 is defended by bishop to b2, d6 cannot really be defended.",
+     "moves": [
+      "Bb2"
+     ],
+     "squares": [
+      "c4",
+      "d6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "This is a dangerous line if Black does not play it correctly.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 128,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Bishop to e7 delays the move a6.",
+     "moves": [
+      "Be7"
+     ],
+     "squares": [
+      "e7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "D4 has dozens of games in the database, and castling is the main move.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "At a lower depth the engine prefers a6, though queen to c7 is also pretty decent.",
+     "moves": [
+      "a6",
+      "Qc7"
+     ],
+     "squares": [
+      "a6",
+      "c7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "It gives a very small edge for White, but nothing major.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "The mistake did not come until later.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "game-summary"
+    },
+    {
+     "kind": "history",
+     "about": "board",
+     "text": "Queen to c7 has nine games in the database.",
+     "moves": [
+      "Qc7"
+     ],
+     "squares": [
+      "c7"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "The line is still central theory.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

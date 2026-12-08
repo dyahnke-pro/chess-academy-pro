@@ -1,0 +1,76 @@
+{
+ "moments": [
+  {
+   "i": 97,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Whether to play a move at once or prepare it first is one of the biggest questions in chess.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He calls Black's h6 a subpar move, and b6 possibly the decisive mistake.",
+     "moves": [
+      "h6",
+      "b6"
+     ],
+     "squares": [
+      "h6",
+      "b6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "h6"
+      },
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "b6"
+      }
+     ],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "habit",
+     "about": "try",
+     "text": "The right approach for Black was to finish kingside development at once.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 98,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says the position is crushing for Black, since the knight is effectively lost.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He asks viewers where the knight should go to salvage it, and says most answers are wrong.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "boardCheck": "needs-screen",
+     "kindWas": "other",
+     "sub": "question-to-viewers"
+    }
+   ]
+  }
+ ]
+}

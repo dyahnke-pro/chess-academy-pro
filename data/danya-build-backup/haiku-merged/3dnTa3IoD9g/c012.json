@@ -1,0 +1,86 @@
+{
+ "moments": [
+  {
+   "i": 45,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "The disconnected rooks are part of why the knight jump is easy to find here.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After Nxf6, Black cannot recapture because the queen is overloaded, and f5 then buries Black.",
+     "moves": [
+      "Nxf6",
+      "f5"
+     ],
+     "squares": [
+      "f6",
+      "f5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Ne4 is a natural move because it attacks the knight and threatens Nxf6.",
+     "moves": [
+      "Ne4",
+      "Nxf6"
+     ],
+     "squares": [
+      "e4",
+      "f6"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 46,
+   "ideas": [
+    {
+     "kind": "tactic-missed",
+     "about": "board",
+     "text": "Black's knight takes on d3 is a terrible move, because it allows a knight to f6 and exposes the king.",
+     "moves": [
+      "Nxd3",
+      "Nf6"
+     ],
+     "squares": [
+      "d3",
+      "f6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "move-only",
+     "about": "board",
+     "text": "Black played Be7 without suspecting anything.",
+     "moves": [
+      "Be7"
+     ],
+     "squares": [
+      "e7"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "White has a forced win here, and he spotted the whole line after about two minutes.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

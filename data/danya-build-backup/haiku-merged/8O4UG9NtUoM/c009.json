@@ -1,0 +1,116 @@
+{
+ "moments": [
+  {
+   "i": 42,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Loose pieces drop off, and this rule applies in many positions.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Keeping the f-rook home is better, as an emergency defender.",
+     "moves": [],
+     "squares": [
+      "f1"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "f1"
+      }
+     ]
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If Black plays Qd3, White can take the knight on b6 straight away.",
+     "moves": [
+      "Qd3",
+      "Qxb6"
+     ],
+     "squares": [
+      "d3",
+      "b6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "He says taking the knight would leave White up a full rook.",
+     "moves": [
+      "Qxb6"
+     ],
+     "squares": [
+      "b6"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 43,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "He asks what White does next with the bishop on d2.",
+     "moves": [],
+     "squares": [
+      "d2"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "d2"
+      }
+     ]
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He comments that he is tired.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta"
+    }
+   ]
+  },
+  {
+   "i": 44,
+   "ideas": []
+  },
+  {
+   "i": 45,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Converting an advantage works by trades or by attack.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "An attack on Black's king seems imprudent, so White should look for trades.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

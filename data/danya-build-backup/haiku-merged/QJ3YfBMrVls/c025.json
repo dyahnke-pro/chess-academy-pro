@@ -1,0 +1,52 @@
+{
+ "moments": [
+  {
+   "i": 122,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He used to play the Scotch, then the Ruy Lopez, and has kept his old score sheets.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "story-history"
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "The Italian and the Ruy Lopez lead to different types of positions, hard to summarise.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 123,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "The Italian and the Ruy Lopez transpose into each other.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Bishop e3 is a common idea in both openings.",
+     "moves": [
+      "Be3"
+     ],
+     "squares": [
+      "e3"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

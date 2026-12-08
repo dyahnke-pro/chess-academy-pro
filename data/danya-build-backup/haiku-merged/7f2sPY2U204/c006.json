@@ -1,0 +1,183 @@
+{
+ "moments": [
+  {
+   "i": 36,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Black's knight on c5 threatens a check on d2 that would win White's knight.",
+     "moves": [
+      "Nc5"
+     ],
+     "squares": [
+      "c5",
+      "d2"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "c5"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "He asks how Black can cement the knight on c5.",
+     "moves": [],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "c5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 37,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "He doubts White realises that White is down the exchange.",
+     "moves": [
+      "Rd1"
+     ],
+     "squares": [
+      "d1"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "opponent-read"
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black will put the other rook on d8.",
+     "moves": [],
+     "squares": [
+      "d8"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "e8"
+      }
+     ]
+    },
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "Black's a5 stops White from chasing the knight away.",
+     "moves": [
+      "a5"
+     ],
+     "squares": [
+      "a5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "a5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 38,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Being in an endgame does not mean the typical middlegame ideas stop applying.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 39,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black must bring the king into the picture.",
+     "moves": [
+      "Kf7"
+     ],
+     "squares": [
+      "f7"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "b",
+       "square": "f7"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "He asks how Black would provoke if White plays a3.",
+     "moves": [
+      "a3"
+     ],
+     "squares": [
+      "a3"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 40,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black now begins to attack on the kingside with g5.",
+     "moves": [
+      "g5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "g5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 41,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "He says the position is treated as a middlegame, though the sentence is cut off.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "fragment"
+    }
+   ]
+  }
+ ]
+}

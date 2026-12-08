@@ -1,0 +1,75 @@
+{
+ "moments": [
+  {
+   "i": 126,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If Black's bishop moves, the queen takes on g7 and that is checkmate.",
+     "moves": [
+      "Qxg7"
+     ],
+     "squares": [
+      "g7",
+      "c5"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "e5"
+      },
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "c5"
+      }
+     ]
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says a classic game had a similar concept, and he is hoping Black allows a queen sacrifice.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "story-history"
+    }
+   ]
+  },
+  {
+   "i": 127,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Playing a setup you know well is sensible when your opponent does not know it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "He says he keeps the spirit of the elephant in his choice.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He says he does not play the advanced French and does not know this opponent, who may play the French.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

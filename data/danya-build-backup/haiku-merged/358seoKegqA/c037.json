@@ -1,0 +1,105 @@
+{
+ "moments": [
+  {
+   "i": 168,
+   "ideas": [
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "Bishop f5 used to be the usual choice, and after Nf3 White keeps a modest edge.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The chess.com engine shows about 0.2, a very modest advantage for White.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He likes White's position, which is relatively easy to play.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 169,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Knight to a3 and then c3 chases the knight away.",
+     "moves": [
+      "Na3",
+      "c3"
+     ],
+     "squares": [
+      "a3",
+      "c3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "c5 contests the centre immediately.",
+     "moves": [
+      "c5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He underrated the pawn capture on c6, which he had judged a bad move.",
+     "moves": [],
+     "squares": [
+      "c6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "The e6 move is obvious and very good.",
+     "moves": [
+      "e6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "After c4, the knight drops back to f6 and d5.",
+     "moves": [
+      "c4",
+      "Nf6",
+      "Nd5"
+     ],
+     "squares": [
+      "c4",
+      "f6",
+      "d5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "try",
+     "sub": "re-kinded"
+    }
+   ]
+  }
+ ]
+}

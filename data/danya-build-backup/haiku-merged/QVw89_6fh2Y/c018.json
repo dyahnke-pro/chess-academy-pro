@@ -1,0 +1,65 @@
+{
+ "moments": [
+  {
+   "i": 87,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Ne4 is a cool idea, maybe not immediately, instead of the planned Qa5.",
+     "moves": [
+      "Ne4",
+      "Qa5"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "trade",
+     "about": "try",
+     "text": "After Nxe4 you can trade queens and grab the bishop pair.",
+     "moves": [
+      "Nxe4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black is not winning yet, but has the bishop and an amazing diagonal.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Tactical operations can produce positional advantages, though not always an immediate win.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 88,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "These ideas happen in real games; a 1957 East German Championship game shows one.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "story-history"
+    }
+   ]
+  }
+ ]
+}

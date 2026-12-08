@@ -1,0 +1,37 @@
+{
+ "moments": [
+  {
+   "i": 80,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "general",
+     "text": "The follow-up after Rac8 is more complicated, so the idea needs care.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  },
+  {
+   "i": 81,
+   "ideas": [
+    {
+     "kind": "tactic-missed",
+     "about": "try",
+     "text": "Taking the queen first fails, because Black's queen can go to g5 and attack the White queen on e5.",
+     "moves": [
+      "Qg5+"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [],
+     "checked": "fixed"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,97 @@
+{
+ "moments": [
+  {
+   "i": 155,
+   "ideas": [
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "Fast-forwarding to the critical moment of Vaganian against Polgar, a fascinating game between two GMs.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "In this position Black has sacrificed a rook and is looking for the winning move.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "You have to set up a baiting pattern first.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Nxa3 is not the idea; Na1 is.",
+     "moves": [
+      "Nxa3",
+      "Na1"
+     ],
+     "squares": [
+      "a3",
+      "a1"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Na1 threatens Nb3 checkmate.",
+     "moves": [
+      "Na1",
+      "Nb3"
+     ],
+     "squares": [
+      "a1",
+      "b3"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    }
+   ]
+  },
+  {
+   "i": 156,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Qc7 check or Qc6 wins: White either loses the queen or is mated by Nb3.",
+     "moves": [
+      "Qc7+",
+      "Qc6",
+      "Nb3"
+     ],
+     "squares": [
+      "c7",
+      "c6",
+      "b3"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "endgame-technique",
+     "about": "general",
+     "text": "The bishop and knight mate is a pattern worth knowing.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,147 @@
+{
+ "moments": [
+  {
+   "i": 29,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Says Ne5 may have been better, since Nb6 blocks the b7 pawn.",
+     "moves": [
+      "Nb6",
+      "Ne5"
+     ],
+     "squares": [
+      "b7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Says a6 is now fine for Black, though it does not win the game.",
+     "moves": [
+      "a6"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Says a6 forces White's bishop back to c4.",
+     "moves": [
+      "a6",
+      "Bc4"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says Black could then trade on c4 and wreck White's queenside pawn structure.",
+     "moves": [
+      "Bc4"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says a6 can be prepared by putting a rook on d8 to x-ray the queen.",
+     "moves": [
+      "Rd8",
+      "a6"
+     ],
+     "squares": [
+      "d8"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says this already poses serious problems for White.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 30,
+   "ideas": []
+  },
+  {
+   "i": 31,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says Qg4 is a panic move from White, who senses danger.",
+     "moves": [
+      "Qg4"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says f5 can be met by Qg5, so f5 is not the answer.",
+     "moves": [
+      "f5",
+      "Qg5"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says Black has a couple of other ideas instead of f5.",
+     "moves": [
+      "f5"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Says a move that almost works calls for a sharper idea.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says Qg4 does not directly drop a piece, so it is not an immediate blunder.",
+     "moves": [
+      "Qg4"
+     ],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    },
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "Says he does not know whether the opponent saw that f5 can be met by Qg5.",
+     "moves": [
+      "f5",
+      "Qg5"
+     ],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "other",
+     "sub": "opponent-read"
+    }
+   ]
+  }
+ ]
+}

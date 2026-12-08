@@ -1,0 +1,79 @@
+{
+ "moments": [
+  {
+   "i": 107,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says this was the first game of the fourth speedrun, with the emphasis on openings.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta"
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "He will play e4 with White, the King's Indian with Black, and the accelerated Dragon against d4.",
+     "moves": [
+      "e4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says the opponent played pretty well for his rating.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "opponent-read"
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He calls this first speedrun game a simple one.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 108,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He will lay out recommendations against all the openings the student faces.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta"
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Concrete openings and theory come later, around 800 to 900 rating.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta"
+    }
+   ]
+  },
+  {
+   "i": 109,
+   "ideas": []
+  }
+ ]
+}

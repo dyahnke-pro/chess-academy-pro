@@ -1,0 +1,113 @@
+{
+ "moments": [
+  {
+   "i": 14,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "He expects Black to take the bishop on a6 next.",
+     "moves": [
+      "bxa6"
+     ],
+     "squares": [
+      "a6"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "prediction"
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White is now a full piece down, and trading another pair of minor pieces made it harder.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "A pawn push to e5 does not win the lost piece back.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Black's h6 counterattacks; if the bishop goes to h4, Black's g5 attacks it and unpins the knight, and if it goes to g3 the knight is free.",
+     "moves": [
+      "h6",
+      "g5"
+     ],
+     "squares": [
+      "h6",
+      "g5",
+      "h4",
+      "g3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "After e5 and h6, White has an interesting try to complicate the game, and it works in some situations.",
+     "moves": [
+      "e5",
+      "h6"
+     ],
+     "squares": [
+      "e5",
+      "h6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "He plays e5 to complicate the game.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's h6 does not really ruin Black's pawn structure.",
+     "moves": [
+      "h6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

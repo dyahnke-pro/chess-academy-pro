@@ -1,0 +1,131 @@
+{
+ "moments": [
+  {
+   "i": 50,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Says after c3, a6 comes with tempo and White loses time.",
+     "moves": [
+      "c3",
+      "a6"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Asks why White put the bishop on b5 if Black will play the knight there anyway.",
+     "moves": [
+      "Bb5",
+      "Nd7"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "trade",
+     "about": "try",
+     "text": "Says trading on d7 makes little sense, since White's bishop has moved twice to win a knight moved once.",
+     "moves": [
+      "Bxd7"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says Black is completely fine here and White is not worse.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "trade",
+     "about": "try",
+     "text": "Says trading on d7 would also help Black develop the queenside.",
+     "moves": [
+      "Bxd7"
+     ],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 51,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Says Black is in no danger and is probably the one fighting for the advantage.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "Says players typically take on d4 with the queen here.",
+     "moves": [
+      "Qxd4"
+     ],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "theory-popularity"
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says Black should play a6 now, since delay makes the bishop on b5 more of a problem.",
+     "moves": [
+      "a6"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Says White's e4 and e5 ideas become more unpleasant the longer the bishop stays on b5.",
+     "moves": [
+      "e4",
+      "e5"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says Ba4 is senseless, since b5 pushes the bishop away.",
+     "moves": [
+      "Ba4",
+      "b5"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "piece-square",
+     "about": "try",
+     "text": "Says Black's b5 pushes the bishop away from b5.",
+     "moves": [
+      "b5",
+      "Bb7"
+     ],
+     "squares": [
+      "b7"
+     ],
+     "pieces": [],
+     "checked": "fixed"
+    }
+   ]
+  }
+ ]
+}

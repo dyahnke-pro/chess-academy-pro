@@ -1,0 +1,133 @@
+{
+ "moments": [
+  {
+   "i": 144,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The position is completely winning for White.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "White wins by playing d7 and then Re8.",
+     "moves": [
+      "d7",
+      "Re8"
+     ],
+     "squares": [
+      "d7",
+      "e8"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "He did not see Qxc5 at first.",
+     "moves": [
+      "Qxc5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "self-assessment"
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "His first plan was to take on e5 and then play d6 to win.",
+     "moves": [
+      "d6"
+     ],
+     "squares": [
+      "e5",
+      "d6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's position is in total paralysis.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Black's knight can never move, because that allows checkmate.",
+     "moves": [],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "f6"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 145,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Re1 prepares for the center to open further.",
+     "moves": [
+      "Re1"
+     ],
+     "squares": [
+      "e1"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "king-safety",
+     "about": "board",
+     "text": "Black's king cannot move, because it would drop the d6 pawn.",
+     "moves": [],
+     "squares": [
+      "d6",
+      "d8"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "king-safety",
+     "about": "board",
+     "text": "Once Black took on b5, the king could move, but it would be x-rayed on the f-file.",
+     "moves": [
+      "Bxb5"
+     ],
+     "squares": [
+      "b5",
+      "f8"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "weakness",
+     "about": "try",
+     "text": "If the king moves onto the f-file, it is x-rayed again.",
+     "moves": [],
+     "squares": [
+      "f-file"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

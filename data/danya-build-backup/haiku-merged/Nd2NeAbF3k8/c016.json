@@ -1,0 +1,128 @@
+{
+ "moments": [
+  {
+   "i": 67,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "Nd7 is not particularly common now, and he is unsure of its current evaluation.",
+     "moves": [
+      "Nd7"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He thinks the line might be a draw.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "White can repeat moves with Qg4, which is a repetition option.",
+     "moves": [
+      "Qg4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "The main move he sees here is c4, followed by Nf6, d5, Kd6, and then Qf7 threatening Qe6.",
+     "moves": [
+      "c4",
+      "Nf6",
+      "d5",
+      "Kd6",
+      "Qf7"
+     ],
+     "squares": [
+      "c4",
+      "f6",
+      "d5",
+      "d6",
+      "f7",
+      "e6"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 68,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "The line is crazy, and he leaves it for the viewer to investigate, as it is outside the speedrun's scope.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta"
+    }
+   ]
+  },
+  {
+   "i": 69,
+   "ideas": []
+  },
+  {
+   "i": 70,
+   "ideas": []
+  },
+  {
+   "i": 71,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "After c4, the next step is the e-pawn taking on d6.",
+     "moves": [
+      "c4",
+      "exd6"
+     ],
+     "squares": [
+      "c4",
+      "d6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "c4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 72,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "After exd6, Black can recapture with the c-pawn or the e-pawn, and cxd6 is the more tactical choice.",
+     "moves": [
+      "cxd6",
+      "exd6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

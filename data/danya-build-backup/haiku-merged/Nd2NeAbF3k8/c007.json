@@ -1,0 +1,176 @@
+{
+ "moments": [
+  {
+   "i": 29,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's Nb4 doesn't change anything.",
+     "moves": [
+      "Nb4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "b4"
+      }
+     ]
+    },
+    {
+     "kind": "trade",
+     "about": "board",
+     "text": "Black keeps a pair of pawns on the board.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "We still play Bxb6.",
+     "moves": [
+      "Bxb6"
+     ],
+     "squares": [
+      "b6"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 30,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "After Bxb6, the next move is d6.",
+     "moves": [
+      "Bxb6",
+      "d6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's reply is a little better, since Bf5 is now anchored by the e6 pawn.",
+     "moves": [
+      "Bf5"
+     ],
+     "squares": [
+      "f5",
+      "e6"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "f5"
+      }
+     ]
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White still basically dominates the position.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "His videos where he played a cheater are the most viewed of his speedruns.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta"
+    }
+   ]
+  },
+  {
+   "i": 31,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black panics and shouldn't have taken on d5.",
+     "moves": [
+      "exd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Black is still pretty much okay if he responds correctly.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Recapturing with cxd5 is unnecessary; White can drop the bishop back and be a piece up.",
+     "moves": [
+      "cxd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "b6"
+      }
+     ]
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "If dxc4, Bc4 leaves Black no compensation.",
+     "moves": [
+      "dxc4",
+      "Bc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "He asks where the bishop should go to be safest.",
+     "moves": [],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "b6"
+      }
+     ],
+     "kindWas": "other",
+     "sub": "question-to-viewers"
+    }
+   ]
+  }
+ ]
+}

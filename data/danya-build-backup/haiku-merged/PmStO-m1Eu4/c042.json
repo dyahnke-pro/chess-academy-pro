@@ -1,0 +1,99 @@
+{
+ "moments": [
+  {
+   "i": 133,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Knight to c5 is totally natural, and it would have been the better move.",
+     "moves": [
+      "Nc5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "The move he was afraid of is b4, but the pawn just hangs.",
+     "moves": [
+      "b4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "White has to play e5 and bail out, which probably leads to a draw.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "In this position he would consider agreeing to a draw, because the pieces are about to be traded.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 134,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Black could have played g5 to take the sting out of the knight on c4.",
+     "moves": [
+      "g5"
+     ],
+     "squares": [
+      "g5",
+      "c4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "There are some really cool tactics after knight takes c4.",
+     "moves": [],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "The follow-up to knight takes c4 is an open question for the viewers.",
+     "moves": [],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen",
+     "kindWas": "other",
+     "sub": "question-to-viewers"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,88 @@
+{
+ "moments": [
+  {
+   "i": 52,
+   "ideas": [
+    {
+     "kind": "pawn-break",
+     "about": "try",
+     "text": "c5 and c3 can soften the b4 break.",
+     "moves": [
+      "c5",
+      "c3",
+      "b4"
+     ],
+     "squares": [
+      "c5",
+      "c3",
+      "b4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "general",
+     "text": "He explains what the sacrifice is for.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Two passed pawns are the payoff.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "The sacrifice wins the game in two more moves.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 53,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Ba3 and Nb5 finish the attack.",
+     "moves": [
+      "Ba3",
+      "Nb5"
+     ],
+     "squares": [
+      "a3",
+      "b5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White resigned, and the position was completely lost.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "White's queenside is gone, so the pieces cannot be coordinated.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

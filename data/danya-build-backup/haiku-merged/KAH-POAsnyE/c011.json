@@ -1,0 +1,155 @@
+{
+ "moments": [
+  {
+   "i": 63,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Says Bf2 stops the king from running, and then Qg3 is mate.",
+     "moves": [
+      "Bf2",
+      "Qg3#"
+     ],
+     "squares": [
+      "f2",
+      "g3",
+      "h3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "f2"
+      },
+      {
+       "piece": "K",
+       "color": "w",
+       "square": "h3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 64,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says White still has plenty of resources in this position.",
+     "moves": [
+      "c6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "c6"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 65,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "Calls this the Blackmar-Diemer, with Black's counter in the centre.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "pawn-break",
+     "about": "try",
+     "text": "Says the counter-strike e5 is the refutation of White's setup.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Says if White takes on e5, Black simply takes the queen.",
+     "moves": [
+      "e5",
+      "dxe5"
+     ],
+     "squares": [
+      "e5",
+      "d1"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Says White also sometimes plays f3 straight away in this line.",
+     "moves": [
+      "f3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "other",
+     "sub": "theory-popularity"
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Says Nc6 develops Black's knight quickly and attacks a pawn.",
+     "moves": [
+      "Nc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Says after the queen is won, White is still uncastled.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 66,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says gambit players usually look for sharp positions full of tactics.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says a line that puts White somewhere uncomfortable can be worth a lot.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

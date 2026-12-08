@@ -1,0 +1,128 @@
+{
+ "moments": [
+  {
+   "i": 112,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He says White is now completely winning, with all of White's pieces in play.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "threat-made",
+     "about": "general",
+     "text": "He says White is threatening a knight move, but the sentence is cut off.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 113,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "He says Knight to d7 creates a threat against the rook on f8, and he sees no good way for Black to stop it.",
+     "moves": [
+      "Nd7"
+     ],
+     "squares": [
+      "d7",
+      "f8",
+      "b6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "d7"
+      },
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "f8"
+      },
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "b6"
+      }
+     ],
+     "checked": "fixed"
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "He would rather keep the bishop on the board and take the other rook.",
+     "moves": [
+      "Nxf8"
+     ],
+     "squares": [
+      "f8"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "b5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 114,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says he prepared viewers for this, and that the game is at a relatively high rating.",
+     "moves": [
+      "Qa7"
+     ],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "kindWas": "other",
+     "sub": "meta"
+    }
+   ]
+  },
+  {
+   "i": 115,
+   "ideas": []
+  },
+  {
+   "i": 116,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says he will explain everything in detail after the game and is glad to take questions.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta"
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "He asks viewers to propose an approach to winning the game.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 117,
+   "ideas": []
+  }
+ ]
+}

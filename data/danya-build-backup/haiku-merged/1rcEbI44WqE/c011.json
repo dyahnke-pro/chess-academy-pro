@@ -1,0 +1,204 @@
+{
+ "moments": [
+  {
+   "i": 57,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says the bishop move to f2 adds pressure, and as a follow-up White could double rooks on the e-file.",
+     "moves": [
+      "Bf2"
+     ],
+     "squares": [
+      "f2",
+      "e6"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "f2"
+      }
+     ],
+     "checked": "fixed"
+    }
+   ]
+  },
+  {
+   "i": 58,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Says the position is probably equal, with at most a tiny advantage, and it will be a grind.",
+     "moves": [
+      "Rf6",
+      "Re4"
+     ],
+     "squares": [
+      "f6",
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "f6"
+      },
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "e4"
+      }
+     ],
+     "checked": "fixed"
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Says he thinks he has not lost a game so far in this ten-minute speed run.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "kindWas": "other",
+     "sub": "story-history"
+    }
+   ]
+  },
+  {
+   "i": 59,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says the rooks will double on the e-file, and the king on g3 is a little in the way.",
+     "moves": [
+      "Rbe1"
+     ],
+     "squares": [
+      "e1"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "w",
+       "square": "g3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 60,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says moving the king to h2 lets the bishop on f2 travel along the diagonal.",
+     "moves": [
+      "Kh2",
+      "Bg3"
+     ],
+     "squares": [
+      "h2",
+      "f2",
+      "g3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "f2"
+      }
+     ]
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Says the d4 pawn is not hanging, since it has two defenders.",
+     "moves": [],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "d4"
+      }
+     ]
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Says the bishop on f2 is not really doing anything.",
+     "moves": [
+      "Bf2"
+     ],
+     "squares": [
+      "f2"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "f2"
+      }
+     ],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 61,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says the bishop on g3 will probably go on to g5 next.",
+     "moves": [
+      "Bg3",
+      "Bg5"
+     ],
+     "squares": [
+      "g3",
+      "g5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "g3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 62,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says the bishop goes to e5, offering a trade, to try to chase the rook off f6.",
+     "moves": [
+      "Be5"
+     ],
+     "squares": [
+      "e5",
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "e5"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

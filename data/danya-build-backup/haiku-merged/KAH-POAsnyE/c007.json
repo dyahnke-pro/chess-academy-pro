@@ -1,0 +1,50 @@
+{
+ "moments": [
+  {
+   "i": 39,
+   "ideas": []
+  },
+  {
+   "i": 40,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Says these trades help round off the speedrun idea and leave more time to talk about the game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta"
+    }
+   ]
+  },
+  {
+   "i": 41,
+   "ideas": []
+  },
+  {
+   "i": 42,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Says Black is not commenting on these moves because they are obvious.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta"
+    }
+   ]
+  },
+  {
+   "i": 43,
+   "ideas": []
+  },
+  {
+   "i": 44,
+   "ideas": []
+  }
+ ]
+}

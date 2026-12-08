@@ -1,0 +1,106 @@
+{
+ "moments": [
+  {
+   "i": 65,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "d5 is bait for Black's bishop, but its point is not only to distract it.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "d5 opens the position; after exd5, Black's position is weak and the knight loses its defender.",
+     "moves": [
+      "exd5"
+     ],
+     "squares": [
+      "d5",
+      "f5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After exd5, Rf3 becomes possible, since the bishop had controlled that square before.",
+     "moves": [
+      "Rf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Opening the e-file is also important.",
+     "moves": [],
+     "squares": [
+      "e5"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 66,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "After the knight leaves f5, a Rf3 check could be dangerous.",
+     "moves": [
+      "Rf3"
+     ],
+     "squares": [
+      "f3",
+      "f5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "d5 threatens to take on e6, and after dxc6 the bishop on b7 hangs along the seventh rank.",
+     "moves": [
+      "dxc6"
+     ],
+     "squares": [
+      "e6",
+      "c6",
+      "b7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Ask what happens if the opponent ignores you or plays a random move, to see what threat is really made.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He thinks his opponent may panic at this moment.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "opponent-read"
+    }
+   ]
+  }
+ ]
+}

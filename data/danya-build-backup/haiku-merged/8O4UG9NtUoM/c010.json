@@ -1,0 +1,110 @@
+{
+ "moments": [
+  {
+   "i": 46,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Black's bishop on a3 lines up on the same diagonal as the rook.",
+     "moves": [
+      "Ba3"
+     ],
+     "squares": [
+      "a3",
+      "a1"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "a3"
+      },
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "a1"
+      }
+     ]
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Bb4 forces a bishop trade.",
+     "moves": [
+      "Bb4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Qb1 would be possible, but a little passive.",
+     "moves": [
+      "Qb1"
+     ],
+     "squares": [
+      "b1"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 47,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "When far ahead, giving up a pawn for something important is fine.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Trading off the last pair of minor pieces matters more than the pawn.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 48,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Black's bishop takes on b4 and the trade goes ahead.",
+     "moves": [
+      "Bxb4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 49,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He starts to describe the position as two rooks against one.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "fragment"
+    }
+   ]
+  }
+ ]
+}

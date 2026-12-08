@@ -1,0 +1,123 @@
+{
+ "moments": [
+  {
+   "i": 97,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says the game should be an interesting one.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta"
+    }
+   ]
+  },
+  {
+   "i": 98,
+   "ideas": []
+  },
+  {
+   "i": 99,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He notes the clock has shortened, so time is short.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 100,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He calls the position nerve-wracking.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 101,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He says mistakes were made in the tactical phase, with accuracy falling from 89.4 to 79.7.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He has never faced this bishop line on the e4 side and has only played it as Black.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "story-history"
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He is unsure of the White theory here, though he says d5 has a good reputation.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "theory-popularity"
+    }
+   ]
+  },
+  {
+   "i": 102,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says d5 is reputable but not the only move.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "theory-popularity"
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He says Bb4 is a strong line for Black that slips past even experienced Scotch players.",
+     "moves": [
+      "Bb4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "b4"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,139 @@
+{
+ "moments": [
+  {
+   "i": 189,
+   "ideas": []
+  },
+  {
+   "i": 190,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Black can take the bishop, since his rook is no longer hanging.",
+     "moves": [
+      "Nxf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Black now attacks White's knight as well.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "This is not impressive for White at all.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 191,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Instead, he decided to take the pawn on f7.",
+     "moves": [
+      "Rxf7"
+     ],
+     "squares": [
+      "f7"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 192,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Rxf7 takes the pawn on f7.",
+     "moves": [
+      "Rxf7"
+     ],
+     "squares": [
+      "f7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "White now attacks the knight with two pieces.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He had expected Black's position to collapse.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "self-assessment"
+    }
+   ]
+  },
+  {
+   "i": 193,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Rc6 is an incredibly annoying move for White.",
+     "moves": [
+      "Rc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 194,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A type one undefended piece is defended by no other piece.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "The only type one undefended piece in Black's position is the rook on c7, which is pinned.",
+     "moves": [],
+     "squares": [
+      "c7"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "c7"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

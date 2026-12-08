@@ -1,0 +1,97 @@
+{
+ "moments": [
+  {
+   "i": 149,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "The bishop goes from b5 to a6 to c8 to f5, the craziest path a piece has taken.",
+     "moves": [
+      "Bf5"
+     ],
+     "squares": [
+      "b5",
+      "f5"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen",
+     "kindWas": "other",
+     "sub": "re-kinded"
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Rook to d6 loses, and you can resign here, down a queen for two minor pieces.",
+     "moves": [
+      "Rd6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    }
+   ]
+  },
+  {
+   "i": 150,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Queen to g6 allows White to equalise with a completely inhuman move.",
+     "moves": [
+      "Qg6"
+     ],
+     "squares": [
+      "g6"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Queen to b3 is equal, and the bishop comes out again after bishop takes e4.",
+     "moves": [
+      "Qb3"
+     ],
+     "squares": [
+      "b3",
+      "e4"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "A bigger advantage would have been queen to f6, but nobody can find this in a rapid game.",
+     "moves": [
+      "Qf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "His opponent collapses, and after bishop to c5 he is worse.",
+     "moves": [
+      "Bc5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  }
+ ]
+}

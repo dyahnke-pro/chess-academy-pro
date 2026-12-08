@@ -1,0 +1,214 @@
+{
+ "moments": [
+  {
+   "i": 210,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Bishop to d3 is tempting, but it is only a one-move threat.",
+     "moves": [
+      "Bd3"
+     ],
+     "squares": [
+      "d3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "b5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 211,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Black is threatening Bxf3.",
+     "moves": [
+      "Bxf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "e2"
+      },
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "f3"
+      }
+     ]
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "If the knight on d2 is lured away, Black gets a check on c1 and wins White's queen.",
+     "moves": [],
+     "squares": [
+      "d2",
+      "c1"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "d2"
+      },
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "b1"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black's other rook can come in to c3.",
+     "moves": [
+      "Rc3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "c8"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 212,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black keeps tightening the screws, move after move.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 213,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White is going to start losing all of its pieces.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Taking on f3 with the bishop is the time to collect.",
+     "moves": [
+      "Bxf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "f3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 214,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "He calls the material being gathered here a harvest.",
+     "moves": [
+      "Bxc8"
+     ],
+     "squares": [
+      "c8"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c8"
+      }
+     ],
+     "kindWas": "other",
+     "sub": "analogy-joke"
+    }
+   ]
+  },
+  {
+   "i": 215,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Rxc8 takes the bishop on c8, and it is the faster choice.",
+     "moves": [
+      "Rxc8"
+     ],
+     "squares": [
+      "c8"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "c8"
+      }
+     ]
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Either minor piece could be taken in that position, but taking on c8 is faster.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "A capture on f3 is also possible, but Rc1 fits the idea better.",
+     "moves": [
+      "Rc1"
+     ],
+     "squares": [
+      "f3",
+      "c1"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "c8"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

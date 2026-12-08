@@ -1,0 +1,124 @@
+{
+ "moments": [
+  {
+   "i": 79,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White is not even better here, because Black is solid, and the pressure amounts to nothing if the knight has to move.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Bb4 looked like an idea, but Black has Rb8 creating another pin, and f4 does nothing.",
+     "moves": [
+      "Bb4",
+      "Rb8",
+      "f4"
+     ],
+     "squares": [
+      "b4",
+      "b8",
+      "f4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "He spotted an interesting idea, was skeptical of it at first, played it, and was very happy with it.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 80,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "The knight sacrifice does not win the bishop back, since Black still has the bishop on b6, and d5 looks good from a distance but is a dead end.",
+     "moves": [
+      "Bb6",
+      "d5"
+     ],
+     "squares": [
+      "b6",
+      "d5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "He was proud of his idea straight after the game, and the computer shoots it down, but he still thinks it is a practical idea.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "self-assessment"
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Qb7 is easy to calculate: Black cannot take the queen, since the defender is removed and the game is won, so the king has to move back.",
+     "moves": [
+      "Qb7"
+     ],
+     "squares": [
+      "b7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "The next move, Rb7, threatens checkmate.",
+     "moves": [
+      "Rb7"
+     ],
+     "squares": [
+      "b7"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "b7"
+      }
+     ]
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "f6 and e6 are both weak, so Black cannot easily get the queen out of its territory.",
+     "moves": [],
+     "squares": [
+      "f6",
+      "e6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Qe8 is the natural reply for Black, but taking on f6 reinforces the threat.",
+     "moves": [
+      "Qe8"
+     ],
+     "squares": [
+      "e8",
+      "f6"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

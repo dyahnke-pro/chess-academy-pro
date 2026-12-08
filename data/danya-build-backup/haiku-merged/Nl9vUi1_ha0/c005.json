@@ -1,0 +1,83 @@
+{
+ "moments": [
+  {
+   "i": 25,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Missing the fork on e7 loses the game.",
+     "moves": [
+      "Ne7+"
+     ],
+     "squares": [
+      "e7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Whole board awareness means a move on one side can affect the other side.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "The queen side is easy to overlook, but all three sides of the board are connected.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 26,
+   "ideas": [
+    {
+     "kind": "move-only",
+     "about": "board",
+     "text": "The opponent resigns immediately.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He gives a quick overview of the first GLE system.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta"
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "The king side is intricately connected to the rest of the board.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 27,
+   "ideas": []
+  },
+  {
+   "i": 28,
+   "ideas": []
+  },
+  {
+   "i": 29,
+   "ideas": []
+  }
+ ]
+}

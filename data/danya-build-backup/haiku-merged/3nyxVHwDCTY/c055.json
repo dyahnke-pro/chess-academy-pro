@@ -1,0 +1,120 @@
+{
+ "moments": [
+  {
+   "i": 222,
+   "ideas": []
+  },
+  {
+   "i": 223,
+   "ideas": []
+  },
+  {
+   "i": 224,
+   "ideas": []
+  },
+  {
+   "i": 225,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He recommends analysing this game on your own, since it is not easy.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says Black played the game well, and White had to defend hard.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "He says he worked with both the a-file and the c-file.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  },
+  {
+   "i": 226,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "His recommendation is to play c6 and then Bf5, which he will explain later.",
+     "moves": [
+      "c6",
+      "Bf5"
+     ],
+     "squares": [
+      "c6",
+      "f5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "c8"
+      }
+     ]
+    },
+    {
+     "kind": "history",
+     "about": "board",
+     "text": "Nbd7 is an old-school move.",
+     "moves": [
+      "Nbd7"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "b8"
+      }
+     ]
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "If White knows GM-level theory, White is considered better after e5 in the main line.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "A line at your level can still be worth playing if it carries practical value.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He cites his own blitz results at his level as support.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "story-history"
+    }
+   ]
+  }
+ ]
+}

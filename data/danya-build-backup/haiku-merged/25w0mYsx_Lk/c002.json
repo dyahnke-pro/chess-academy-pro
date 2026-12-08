@@ -1,0 +1,157 @@
+{
+ "moments": [
+  {
+   "i": 12,
+   "ideas": []
+  },
+  {
+   "i": 13,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Something has to be done with the b1 knight so the bishop does not stay passive.",
+     "moves": [],
+     "squares": [
+      "b1",
+      "h4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Nd2 loses the bishop, because Qxd3 follows.",
+     "moves": [
+      "Nd2",
+      "Qxd3"
+     ],
+     "squares": [
+      "d2",
+      "d3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "So the knight goes to a3.",
+     "moves": [
+      "Na3"
+     ],
+     "squares": [
+      "a3"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The knight is heading to c4, which is the ideal square because it attacks.",
+     "moves": [
+      "Nc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The knight on a3 looks bad, but it is only in transit.",
+     "moves": [
+      "Na3"
+     ],
+     "squares": [
+      "a3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "His usual analogy: a knight on a3 is like a passenger in transit at an airport.",
+     "moves": [
+      "Na3"
+     ],
+     "squares": [
+      "a3"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "other",
+     "sub": "analogy-joke"
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The knight is going to c4 next.",
+     "moves": [
+      "Nc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Pressure on a piece that ties the opponent down is valuable, not only a direct attack.",
+     "moves": [
+      "Nc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "White is only very slightly better, and Black has equalised.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Nc4 does not attack the e5 pawn directly, because the queen protects it, but it puts pressure on it.",
+     "moves": [
+      "Nc4"
+     ],
+     "squares": [
+      "c4",
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "c4"
+      }
+     ],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

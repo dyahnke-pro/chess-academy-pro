@@ -1,0 +1,102 @@
+{
+ "moments": [
+  {
+   "i": 92,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "He calls the fianchetto setup with the knight on e7 the Bobinik setup.",
+     "moves": [
+      "Ne7"
+     ],
+     "squares": [
+      "e7"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Fianchetto the bishop and put the knight on e7 so it does not block the long diagonal, then control the dark squares and storm the queenside with pawns.",
+     "moves": [
+      "g6",
+      "Ne7"
+     ],
+     "squares": [
+      "g6",
+      "e7"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "move-only",
+     "about": "general",
+     "text": "In the game, after the bishop check on b5, Black chose knight to d7 and White played d3.",
+     "moves": [
+      "Bb5+",
+      "Nd7",
+      "d3"
+     ],
+     "squares": [
+      "b5",
+      "d7",
+      "d3"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen",
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  },
+  {
+   "i": 93,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Playing d4 is not a move to punish the Sicilian; White's best try is d4, aiming to transpose into a Moscow-style position.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Taking on d4 and then playing a6 is the plan he has in mind.",
+     "moves": [
+      "cxd4",
+      "a6"
+     ],
+     "squares": [
+      "d4",
+      "a6"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "other-game",
+     "about": "try",
+     "text": "After knight to f3 this gives a very similar position to one from the previous speedrun.",
+     "moves": [
+      "Nf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    }
+   ]
+  }
+ ]
+}

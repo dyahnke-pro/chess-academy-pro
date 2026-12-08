@@ -1,0 +1,109 @@
+{
+ "moments": [
+  {
+   "i": 118,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "The f5 square is involved in everything here.",
+     "moves": [],
+     "squares": [
+      "f5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Nf5 check does not work, and Bxf5 is the answer.",
+     "moves": [
+      "Nf5",
+      "Bxf5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "The bishop is overloaded, guarding f5 and b7, so Nxb7 wins the exchange.",
+     "moves": [
+      "Nxb7"
+     ],
+     "squares": [
+      "f5",
+      "b7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He calls this a good example of this kind of thing happening.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta"
+    }
+   ]
+  },
+  {
+   "i": 119,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Ne5 wins the game, he says.",
+     "moves": [
+      "Ne5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Bxg4 attacks the queen and the bishop, and dxc5 follows.",
+     "moves": [
+      "Bxg4",
+      "dxc5"
+     ],
+     "squares": [
+      "g4",
+      "c5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "If Be2, we recapture, and the rook defends the pawn.",
+     "moves": [
+      "Be2"
+     ],
+     "squares": [
+      "e2"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Taking on e5 with the bishop is the easiest of the three captures Black has.",
+     "moves": [],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "moments": [
+  {
+   "i": 80,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says f5 is incorrect even in this position, which he now realises.",
+     "moves": [
+      "f5"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says taking on c4 and then playing f5 after Qg5 is also incorrect.",
+     "moves": [
+      "Bxc4",
+      "f5",
+      "Qg5"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Admits he presented f5 during the game as though it worked.",
+     "moves": [
+      "f5"
+     ],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "self-assessment"
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says the proper punishment is fairly boring and poses a question to viewers.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 81,
+   "ideas": [
+    {
+     "kind": "tactic-missed",
+     "about": "try",
+     "text": "Says he missed that White can block the Qb4 check with a knight and escape.",
+     "moves": [
+      "Qb4+"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Says Black is still probably better after Qxb2.",
+     "moves": [
+      "Qxb2"
+     ],
+     "squares": [
+      "b2"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Says checking on b4 directly is much better than playing f5.",
+     "moves": [
+      "f5",
+      "Qb4+"
+     ],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

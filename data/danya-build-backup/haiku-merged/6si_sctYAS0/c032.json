@@ -1,0 +1,78 @@
+{
+ "moments": [
+  {
+   "i": 115,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Says attacking an imposing pawn chain is a key takeaway, since space matters less than how well the chain is defended.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Says pawns can be used to break through a chain that looks imposing, and doing so often leaves the opponent with weaknesses.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 116,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Says the usual way to attack the jumbled weaknesses is with b3, then a4.",
+     "moves": [
+      "b3",
+      "a4"
+     ],
+     "squares": [
+      "b3",
+      "a4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Says Black on the queenside should keep the rook on a8 protected, so that a6 can support b5.",
+     "moves": [
+      "a6"
+     ],
+     "squares": [
+      "a8",
+      "a6",
+      "b5"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "a8"
+      }
+     ]
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Says he lost a speedrun, but only to cheaters.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "story-history"
+    }
+   ]
+  },
+  {
+   "i": 117,
+   "ideas": []
+  }
+ ]
+}

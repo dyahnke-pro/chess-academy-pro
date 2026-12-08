@@ -1,0 +1,116 @@
+{
+ "moments": [
+  {
+   "i": 19,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "The knight can jump into d5, so White must be careful.",
+     "moves": [],
+     "squares": [
+      "d5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Taking on d7 immediately reminds him of a famous trap, leading to an endgame to evaluate.",
+     "moves": [
+      "Bxd7",
+      "Nxd7"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After Bxd7, Nxc7 is answered by Bxc7.",
+     "moves": [
+      "Bxd7",
+      "Nxc7",
+      "Bxc7"
+     ],
+     "squares": [
+      "d7",
+      "c7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Taking on g7 would be a blunder, because Black's Bxg5 is check.",
+     "moves": [
+      "Bxg5"
+     ],
+     "squares": [
+      "g5",
+      "g7"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After the queens come off, Black's pawn takes the knight and the bishop on d8 is hanging.",
+     "moves": [],
+     "squares": [
+      "d8"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "In the resulting endgame White is much better.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "The bishop has to drop back to h4.",
+     "moves": [
+      "Bh4"
+     ],
+     "squares": [
+      "h4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "This line is lost, he says, but it is an important line to know.",
+     "moves": [
+      "Bxd7+"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

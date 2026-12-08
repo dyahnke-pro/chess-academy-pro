@@ -1,0 +1,115 @@
+{
+ "moments": [
+  {
+   "i": 180,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "c5 is an ingenious resource, which he first called by the wrong word.",
+     "moves": [
+      "c5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If Black plays Rb2 and then Rb4, White wins the pawn while defending and attacking.",
+     "moves": [
+      "Rb2",
+      "Rb4"
+     ],
+     "squares": [
+      "b2",
+      "b4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "The pawn on c5 lets White answer b6 with the same capture.",
+     "moves": [
+      "b6"
+     ],
+     "squares": [
+      "c5",
+      "b6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "A lot of people would play Rb2 there.",
+     "moves": [
+      "Rb2"
+     ],
+     "squares": [
+      "b2"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "other",
+     "sub": "theory-popularity"
+    }
+   ]
+  },
+  {
+   "i": 181,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "White is already aiming to win once the rook reaches a3.",
+     "moves": [
+      "Ra3"
+     ],
+     "squares": [
+      "a3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Rb2 is an inaccuracy, and Rc3 was the intuitive move.",
+     "moves": [
+      "Rb2",
+      "Rc3"
+     ],
+     "squares": [
+      "b2",
+      "c3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black is apparently close to winning here.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "He was planning Kd6 in that line.",
+     "moves": [
+      "Kd6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

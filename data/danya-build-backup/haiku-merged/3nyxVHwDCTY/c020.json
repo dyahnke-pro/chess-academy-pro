@@ -1,0 +1,124 @@
+{
+ "moments": [
+  {
+   "i": 86,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Most people play g6 here, and they try to fianchetto the bishop.",
+     "moves": [
+      "g6"
+     ],
+     "squares": [
+      "g6"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Some people play bishop to h6 to chase the queen away, but he does not like that setup.",
+     "moves": [
+      "Bh6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Black can equalise against those setups, but it gets very tricky.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "A much easier way to neutralise the line is to push e6 and d5 quickly, starting with knight to f6.",
+     "moves": [
+      "Nf6",
+      "e6",
+      "d5"
+     ],
+     "squares": [
+      "f6",
+      "e6",
+      "d5"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    }
+   ]
+  },
+  {
+   "i": 87,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Bishop to e7 is too passive; Black should play d6 and d5 at once to punish White for taking liberties in the opening.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5",
+      "e7"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "The main line is that White takes, Black takes back, and White usually castles queenside, probably covered in Levy's course.",
+     "moves": [
+      "O-O-O"
+     ],
+     "squares": [],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Black defends the pawn with bishop to e6, which also covers the e-file.",
+     "moves": [
+      "Be6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "e6"
+      }
+     ],
+     "fieldCheck": "board mismatch: the pieces entry names a black bishop on e6, but Black has no bishop on this board"
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He notes that strong players have played a topical king move to b1 here.",
+     "moves": [
+      "Kb1"
+     ],
+     "squares": [
+      "b1"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen",
+     "kindWas": "other",
+     "sub": "theory-popularity"
+    }
+   ]
+  }
+ ]
+}

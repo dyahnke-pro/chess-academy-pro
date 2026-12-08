@@ -1,0 +1,62 @@
+{
+ "moments": [
+  {
+   "i": 0,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "This game is not in the database because it was not played on a DGT board.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "story-history"
+    },
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "It was round six of the US Open, the second game of the second day, the last game of that day's 60-minute schedule.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "The opponent is a FIDE master from Cuba rated around 2150 to 2200.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "opponent-read"
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "The opponent was very strong in the 1990s and is still a dangerous, experienced player who played well in this event.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "opponent-read"
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "The opponent's only loss in the event came against the streamer.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "story-history"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,163 @@
+{
+ "moments": [
+  {
+   "i": 111,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "He is going to play an Italian-style setup.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 112,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Ba2 drops the bishop away to start attacking the opponent.",
+     "moves": [
+      "Ba2"
+     ],
+     "squares": [
+      "a2"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Black's h6 alerts him to two promising ideas.",
+     "moves": [
+      "h6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The first idea is the simple manoeuvre Nh4.",
+     "moves": [
+      "Nh4"
+     ],
+     "squares": [
+      "h4"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 113,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Nf5 or Ng6 are the knight options, and Ng6 is more primitive.",
+     "moves": [
+      "Nf5",
+      "Ng6"
+     ],
+     "squares": [
+      "f5",
+      "g6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Bb3, then Qd2, then a sacrifice on h6.",
+     "moves": [
+      "Bb3",
+      "Qd2",
+      "h6"
+     ],
+     "squares": [
+      "b3",
+      "d2",
+      "h6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "The h6 sacrifice is surprisingly effective even against grandmasters.",
+     "moves": [],
+     "squares": [
+      "h6"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 114,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Black's knight on d7 blocks the rook.",
+     "moves": [
+      "Re8"
+     ],
+     "squares": [
+      "d7",
+      "e8"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "d7"
+      }
+     ]
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black has set themselves up for failure.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 115,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Black's pieces are clumped together.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 116,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "White will start at least making threats.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

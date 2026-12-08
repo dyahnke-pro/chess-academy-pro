@@ -1,0 +1,107 @@
+{
+ "moments": [
+  {
+   "i": 124,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Nxe4 cannot be taken, because Bf3 skewers the queen into checkmate with no queen squares.",
+     "moves": [
+      "Nxe4",
+      "Bf3"
+     ],
+     "squares": [
+      "e4",
+      "f3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "piece-square",
+     "about": "general",
+     "text": "With the pawn on a3 Black cannot defend b7 with Qb4; on a2 it could.",
+     "moves": [
+      "Qb4"
+     ],
+     "squares": [
+      "a3",
+      "a2",
+      "b7",
+      "b4"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "kindWas": "other",
+     "sub": "re-kinded"
+    },
+    {
+     "kind": "king-safety",
+     "about": "general",
+     "text": "Making luft is important, because it gives the king squares and controls more.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 125,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Taking the knight would win material, but Qd4 is even stronger.",
+     "moves": [
+      "Qd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Players around 1700 in a simul could be dangerous.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "This is how his opponent lost a simul game.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "h4 opens up the kingside.",
+     "moves": [
+      "h4"
+     ],
+     "squares": [
+      "h4"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "He says he castled here by accident and that a knight move should have been played.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed"
+    }
+   ]
+  }
+ ]
+}

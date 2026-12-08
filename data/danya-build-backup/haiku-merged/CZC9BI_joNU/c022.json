@@ -1,0 +1,101 @@
+{
+ "moments": [
+  {
+   "i": 78,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Rook to d3 is the simple move, and it goes after the weak pawn on d6.",
+     "moves": [
+      "Rd3"
+     ],
+     "squares": [
+      "d3",
+      "d6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Pawns are the best defenders, since the pawn on c4 keeps the bishop glued in place.",
+     "moves": [],
+     "squares": [
+      "c4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "Moving the rook does not hang the pawn, because the knight defends it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Ra3 would stack the rooks.",
+     "moves": [
+      "Ra3"
+     ],
+     "squares": [
+      "a3"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 79,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Rook takes d6, and then Rd7 follows, so the game is basically over.",
+     "moves": [
+      "Rxd6",
+      "Rd7"
+     ],
+     "squares": [
+      "d6",
+      "d7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "H3 attacks the bishop and could win it, so there is no need to rush taking the pawn.",
+     "moves": [
+      "h3"
+     ],
+     "squares": [
+      "h3",
+      "c2"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "He does not really think the opponent wants h4.",
+     "moves": [
+      "h4"
+     ],
+     "squares": [
+      "h4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "other",
+     "sub": "opponent-read"
+    }
+   ]
+  }
+ ]
+}

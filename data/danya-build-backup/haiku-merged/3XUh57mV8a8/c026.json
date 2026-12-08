@@ -1,0 +1,1 @@
+{"moments": [{"i": 128, "ideas": [{"kind": "plan", "about": "board", "text": "The king heads to f3, and the f-pawn goes to f4 to make a passed pawn.", "moves": ["Kf3", "f4"], "squares": ["f3", "f4"], "pieces": []}, {"kind": "weakness", "about": "board", "text": "That plan destroys the g3 pawn.", "moves": [], "squares": ["g3"], "pieces": []}]}, {"i": 129, "ideas": []}]}

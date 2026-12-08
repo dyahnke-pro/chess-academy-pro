@@ -1,0 +1,131 @@
+{
+ "moments": [
+  {
+   "i": 140,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Crashing through on f6 is the idea he starts with.",
+     "moves": [],
+     "squares": [
+      "f6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Queen takes on f6 leads to the same result, he confirms.",
+     "moves": [
+      "Qxf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Queen to f6 works, but it is not that simple.",
+     "moves": [
+      "Qf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "habit",
+     "about": "try",
+     "text": "Do not assume Black has to recapture on f6.",
+     "moves": [],
+     "squares": [
+      "f6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Starting with this move forces Black to take the queen, since checkmate is threatened.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "He asks what White should play instead of taking the rook.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "question-to-viewers"
+    }
+   ]
+  },
+  {
+   "i": 141,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Tactical flexibility: keep checking the other tactical ideas, not just one line.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "A check followed by Bf8 uses the x-ray to deliver checkmate and wins.",
+     "moves": [
+      "Bf8"
+     ],
+     "squares": [
+      "f8"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Rf8 looks tempting but fails.",
+     "moves": [
+      "Rf8"
+     ],
+     "squares": [
+      "f8"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "piece-square",
+     "about": "try",
+     "text": "The bishop recapturing on f8 also defends the pawn on g7.",
+     "moves": [
+      "Bxf8"
+     ],
+     "squares": [
+      "f8",
+      "g7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "The idea is to expose the queen's attack on g7.",
+     "moves": [],
+     "squares": [
+      "g7"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

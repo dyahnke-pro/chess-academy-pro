@@ -1,0 +1,89 @@
+{
+ "moments": [
+  {
+   "i": 147,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Queen to g5 intercepts the queen's path to f6, because Black can defend everything with queen to f6.",
+     "moves": [
+      "Qg5",
+      "Qf6"
+     ],
+     "squares": [
+      "g5",
+      "f6"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Queen to h6 is another piece sacrifice; then the bishop comes back, threatening mate on h7.",
+     "moves": [
+      "Qh6"
+     ],
+     "squares": [
+      "h6",
+      "h7"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "tactic-found",
+     "about": "general",
+     "text": "It is the classic mating sequence.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  },
+  {
+   "i": 148,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After queen to f6, Black holds on; instead White throws the knight onto d6, threatening a fork on e7, so Black has to take the knight.",
+     "moves": [
+      "Qf6",
+      "Nd6"
+     ],
+     "squares": [
+      "f6",
+      "d6",
+      "e7"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After queen to c7, Black is still okay; then queen to g5, g6 and queen to h6 threaten mate on g7.",
+     "moves": [
+      "Qc7",
+      "Qg5",
+      "g6",
+      "Qh6"
+     ],
+     "squares": [
+      "c7",
+      "g5",
+      "g6",
+      "h6",
+      "g7"
+     ],
+     "pieces": [],
+     "boardCheck": "needs-screen"
+    }
+   ]
+  }
+ ]
+}

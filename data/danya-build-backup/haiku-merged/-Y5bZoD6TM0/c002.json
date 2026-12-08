@@ -1,0 +1,147 @@
+{
+ "moments": [
+  {
+   "i": 9,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says Black will eventually play a6 after Nd7.",
+     "moves": [
+      "a6",
+      "Nd7"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says the aim is to grab the bishop pair, since White checking on Bb5 and retreating makes little sense.",
+     "moves": [
+      "Bb5+"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Says there is no big rush to play a6.",
+     "moves": [
+      "a6"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "Says the modern move for White here is castling kingside, not d4.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says a6 is often a good move here.",
+     "moves": [
+      "a6"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Says developing the kingside is often a good idea.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says Nf6 comes first, waiting to see White's plan before playing a6.",
+     "moves": [
+      "Nf6",
+      "a6"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Says Black can delay a6 and develop the whole kingside first.",
+     "moves": [
+      "a6"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says a6 often saves a tempo, because White may take the knight voluntarily.",
+     "moves": [
+      "a6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Names e6 with Be7 as one way to develop the kingside.",
+     "moves": [
+      "e6",
+      "Be7"
+     ],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says g6 with Bg7 is another obvious way to develop the kingside.",
+     "moves": [
+      "g6",
+      "Bg7"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Says these kingside development methods are all interchangeable.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

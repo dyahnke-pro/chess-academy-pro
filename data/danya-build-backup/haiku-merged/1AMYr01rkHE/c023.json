@@ -1,0 +1,100 @@
+{
+ "moments": [
+  {
+   "i": 121,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Warns that attacking a weakness with a pawn may help the opponent get rid of it.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says he played f6 to defend the e5 pawn.",
+     "moves": [
+      "f6"
+     ],
+     "squares": [
+      "f6",
+      "e5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "general",
+     "text": "Says the f6 move weakened his kingside more than he had expected.",
+     "moves": [
+      "f6"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Asks viewers to name the secondary weakness that f6 creates.",
+     "moves": [
+      "f6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "question-to-viewers"
+    }
+   ]
+  },
+  {
+   "i": 122,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Says the weakened e6 square makes d4 easier for White, since the bishop no longer guards it.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [
+      "e6",
+      "d4"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "weakness",
+     "about": "general",
+     "text": "Says f6 also weakens a diagonal, which he had underestimated.",
+     "moves": [
+      "f6"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says White's a5 push gives White two ideas, the first arriving after b5.",
+     "moves": [
+      "a5",
+      "b5"
+     ],
+     "squares": [
+      "a5",
+      "b5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "a5"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

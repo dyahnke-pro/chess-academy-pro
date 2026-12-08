@@ -1,0 +1,88 @@
+{
+ "moments": [
+  {
+   "i": 35,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "If Black takes on g2 with the queen, there is no real harm to White.",
+     "moves": [
+      "Qxg2"
+     ],
+     "squares": [
+      "g2"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Black's queen check on g5 forces an endgame that would be incredibly hard to recover from, and it essentially wins the game.",
+     "moves": [
+      "Qg5+"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "The choice here is a big moment.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 36,
+   "ideas": [
+    {
+     "kind": "move-only",
+     "about": "try",
+     "text": "Black does not go for the queen trade.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  },
+  {
+   "i": 37,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "The reply he writes as 97 is also an excellent move.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "The knight heads to g6 or f5 as a phenomenal defence, probably not even worse than the queen.",
+     "moves": [],
+     "squares": [
+      "g6",
+      "f5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "It lets White develop the knight and avoid the queen trade, which is the most White could ask for.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

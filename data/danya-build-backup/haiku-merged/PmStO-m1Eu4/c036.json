@@ -1,0 +1,179 @@
+{
+ "moments": [
+  {
+   "i": 115,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "The Scheveningen structure is defined by open Sicilians with pawns on e6 and d6.",
+     "moves": [],
+     "squares": [
+      "e6",
+      "d6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "The hedgehog is usually reached by the knight-to-f3 and knight-to-c4 type move order.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 116,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "There are a million different actual openings.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "analogy-joke"
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "The hedgehog is a setup adopted by Black that is characterised by pawns.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 117,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "The hedgehog is defined by four pawns and four minor pieces.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "This is the classic hedgehog setup.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "This exact position has probably been reached many times.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker"
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "The move orders shown are only very approximate ways to set the hedgehog up.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "other",
+     "sub": "theory-popularity"
+    }
+   ]
+  },
+  {
+   "i": 118,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "The placement of the c-pawn greatly changes the nature of the position.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "With the pawn on c4 you get a Maroczy bind formation and a potential knight sacrifice.",
+     "moves": [],
+     "squares": [
+      "c4"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 119,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "One of the most exciting ideas in the hedgehog is to sack a knight on d5 for a long-term attack down the e-file.",
+     "moves": [],
+     "squares": [
+      "d5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "This is much more uncommon with the pawn on c2.",
+     "moves": [],
+     "squares": [
+      "c2"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "theory-popularity"
+    }
+   ]
+  },
+  {
+   "i": 120,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Knight to d7 was the choice.",
+     "moves": [
+      "Nd7"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He will not talk about the alternatives to a4.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta"
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "Castling for White is considered the main line.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

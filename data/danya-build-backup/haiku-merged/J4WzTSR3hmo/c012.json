@@ -1,0 +1,123 @@
+{
+ "moments": [
+  {
+   "i": 42,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "It is much simpler to win when the queens are off the board.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Queen takes c6 is a very nice move that wins the pawn and keeps the trade going.",
+     "moves": [
+      "Qxc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "c6"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 43,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Knight from f3 to d4 could defend the pawn on d5 after the queen trade.",
+     "moves": [
+      "Nd4"
+     ],
+     "squares": [
+      "d4",
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "f3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 44,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "The obvious continuation is to trade pieces.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 45,
+   "ideas": []
+  },
+  {
+   "i": 46,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "The bishop on c1 is still undeveloped, and he asks where it should go.",
+     "moves": [],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c1"
+      }
+     ]
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "The pawn on a7 is undefended, which makes a natural developing move.",
+     "moves": [],
+     "squares": [
+      "a7"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "a7"
+      }
+     ]
+    },
+    {
+     "text": "Queens being off the board does not mean simple principles go out the window, so development still matters.",
+     "kind": "principle",
+     "about": "board",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fieldCheck": "missed idea given as text only",
+     "checked": "added-by-checker",
+     "kindWas": "unknown",
+     "sub": "re-kinded"
+    }
+   ]
+  }
+ ]
+}

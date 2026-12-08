@@ -1,0 +1,89 @@
+{
+ "moments": [
+  {
+   "i": 64,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Says Qa5+ is a check that White answers with b4, pushing the queen aside.",
+     "moves": [
+      "Qa5+",
+      "b4"
+     ],
+     "squares": [
+      "a5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Says after b4, White can take on f6.",
+     "moves": [
+      "b4",
+      "Bxf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Says if White drops the bishop back, the queen returns to d8 and both sides repeat moves.",
+     "moves": [
+      "Bd2",
+      "Qd8"
+     ],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  },
+  {
+   "i": 65,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says the bishop should be planted on b5 first.",
+     "moves": [
+      "Bb5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Says understanding an opening means knowing the specific idea behind a useful move like Rc8.",
+     "moves": [
+      "Rc8"
+     ],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "Says once the knight goes to d5, Bb5 can be played without fearing c4, which controls c4.",
+     "moves": [
+      "Nd5",
+      "Bb5",
+      "c4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": []
+    }
+   ]
+  }
+ ]
+}

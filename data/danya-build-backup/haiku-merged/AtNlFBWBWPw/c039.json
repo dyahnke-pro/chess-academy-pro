@@ -1,0 +1,58 @@
+{
+ "moments": [
+  {
+   "i": 119,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Do not rush; think a little deeper before playing a tempting move.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed"
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Question your assumptions, especially when the position looks like it favours the opponent.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "king-safety",
+     "about": "general",
+     "text": "Castling long is still a question, even with the a-pawn pushed to a4.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 120,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Questioning your assumptions helps you grow as a thinker.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He calls the opponent a good opponent in a very combative game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "other",
+     "sub": "opponent-read"
+    }
+   ]
+  }
+ ]
+}

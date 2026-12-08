@@ -1,0 +1,114 @@
+{
+ "moments": [
+  {
+   "i": 53,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "fxe5 is not a fork of the two bishops, but it attacks a bishop and the undefended rook, a double attack.",
+     "moves": [
+      "fxe5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other-game",
+     "about": "board",
+     "text": "In the game his opponent played Bb7 at this point.",
+     "moves": [
+      "Bb7"
+     ],
+     "squares": [
+      "b7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "exf6 is the final flourish, and after Rg8 Qh5 is mate, which is why his opponent resigned.",
+     "moves": [
+      "exf6",
+      "Rg8",
+      "Qh5"
+     ],
+     "squares": [
+      "f6",
+      "g8",
+      "h5"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 54,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "The computer pointed out f5 as an alternative winning move.",
+     "moves": [
+      "f5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After Qxf5 and the rook move, Qxh3 and then Qxf8 would win everything.",
+     "moves": [
+      "Qxf5",
+      "Qxh3",
+      "Qxf8"
+     ],
+     "squares": [
+      "f5",
+      "h3",
+      "f8"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "try",
+     "text": "The queen cannot be taken immediately because of a discovery, so first the pawn on f7 has to be taken.",
+     "moves": [],
+     "squares": [
+      "f7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "If Black does not play Rg8, White is threatening mate, and Rg8 is Black's only move.",
+     "moves": [
+      "Rg8"
+     ],
+     "squares": [
+      "g8"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He did not see this alternative, and says the game was a title Tuesday game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "self-assessment"
+    }
+   ]
+  }
+ ]
+}

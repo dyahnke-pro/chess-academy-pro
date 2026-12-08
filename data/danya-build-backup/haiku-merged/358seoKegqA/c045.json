@@ -1,0 +1,88 @@
+{
+ "moments": [
+  {
+   "i": 184,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After Ra3 and Rb6, Rxb7 is a check, and that is the point of the line.",
+     "moves": [
+      "Ra3",
+      "Rb6",
+      "Rxb7"
+     ],
+     "squares": [
+      "b7"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "try",
+     "text": "Rd6 fails, since Black plays Rxb3 with check and wins on the spot.",
+     "moves": [
+      "Rd6",
+      "Rxb3"
+     ],
+     "squares": [
+      "d6",
+      "b3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Rxb3 forces a rook trade, and the pawn then rolls down.",
+     "moves": [
+      "Rxb3"
+     ],
+     "squares": [
+      "b3"
+     ],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 185,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Ke6 would be even worse, since Rb6 comes with tempo.",
+     "moves": [
+      "Ke6",
+      "Rb6"
+     ],
+     "squares": [
+      "e6",
+      "b6"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "The move came in about 15 seconds, which is consistent with his play.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "opponent-read"
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He is getting suspicious about a game with so many super-GM moves.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "opponent-read"
+    }
+   ]
+  }
+ ]
+}

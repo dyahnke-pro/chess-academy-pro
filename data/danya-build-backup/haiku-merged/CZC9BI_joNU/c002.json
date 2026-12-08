@@ -1,0 +1,187 @@
+{
+ "moments": [
+  {
+   "i": 12,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "White's queen returns to d1, but the Black queen already sits on c1.",
+     "moves": [
+      "Qd1"
+     ],
+     "squares": [
+      "d1",
+      "c1"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d1"
+      },
+      {
+       "piece": "q",
+       "color": "b",
+       "square": "c1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "ideas": []
+  },
+  {
+   "i": 14,
+   "ideas": [
+    {
+     "kind": "move-only",
+     "about": "board",
+     "text": "White's knight develops to d2 while Black keeps taking material.",
+     "moves": [
+      "Nd2"
+     ],
+     "squares": [
+      "d2"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "d2"
+      }
+     ],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "ideas": [
+    {
+     "kind": "move-only",
+     "about": "board",
+     "text": "Black's queen takes the pawn on d4.",
+     "moves": [
+      "Qxd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "q",
+       "color": "b",
+       "square": "d4"
+      }
+     ],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He finds the queen's run of captures ridiculous.",
+     "moves": [
+      "Qxd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "q",
+       "color": "b",
+       "square": "d4"
+      }
+     ],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Black has already won a knight, a bishop and two pawns.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Developing the knight to f6 is the natural move here.",
+     "moves": [
+      "Nf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "n",
+       "color": "b",
+       "square": "f6"
+      }
+     ]
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black should move the queen to safety while developing the knight.",
+     "moves": [
+      "Nf6"
+     ],
+     "squares": [
+      "d4",
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "q",
+       "color": "b",
+       "square": "d4"
+      },
+      {
+       "piece": "n",
+       "color": "b",
+       "square": "f6"
+      }
+     ],
+     "checked": "added-by-checker"
+    },
+    {
+     "kind": "king-safety",
+     "about": "board",
+     "text": "The opponent finally castles.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [
+      "g1",
+      "f1"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "w",
+       "square": "g1"
+      }
+     ],
+     "checked": "added-by-checker"
+    }
+   ]
+  }
+ ]
+}

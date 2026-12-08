@@ -1,0 +1,99 @@
+{
+ "moments": [
+  {
+   "i": 81,
+   "ideas": []
+  },
+  {
+   "i": 82,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Queen to e4 is checkmate.",
+     "moves": [
+      "Qe4"
+     ],
+     "squares": [
+      "e4",
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "e4"
+      }
+     ]
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Spotting these mates comes from solving puzzles; there is no hidden method.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    }
+   ]
+  },
+  {
+   "i": 83,
+   "ideas": []
+  },
+  {
+   "i": 84,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "That game was simple, and its only interesting moment was the knight capture on e4.",
+     "moves": [
+      "Nxe4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "game-summary"
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "The better idea for White was a knight move that counterattacks, leaving a double-edged position.",
+     "moves": [],
+     "squares": [
+      "c5"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Keeping a knight on c3 in this setup is risky for White.",
+     "moves": [],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "c3"
+      }
+     ]
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He admits he might have played differently in a classical game, and he relied on White missing the idea.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "self-assessment"
+    }
+   ]
+  }
+ ]
+}

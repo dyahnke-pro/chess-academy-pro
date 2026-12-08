@@ -1,0 +1,156 @@
+{
+ "moments": [
+  {
+   "i": 51,
+   "ideas": []
+  },
+  {
+   "i": 52,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The idea now is to bring the queen to f3.",
+     "moves": [
+      "Qf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "i": 53,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Qf3 is a terrifying move to play, but he thinks it may be fine move for move.",
+     "moves": [
+      "Qf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "f3"
+      }
+     ]
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He may be missing a tactical detail that wins the game, but he does not see one.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "This has been a very tough run of the last couple of games in the speedrun.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Many calculated details stand behind this decision; one is what happens if Black plays Bg4.",
+     "moves": [
+      "Bg4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded"
+    }
+   ]
+  },
+  {
+   "i": 54,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "Bh3 looks like it wins the queen, but the knight comes round, takes the bishop and also protects the queen.",
+     "moves": [
+      "Bh3",
+      "Nh3"
+     ],
+     "squares": [
+      "h3",
+      "g1"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "If Black tries perpetual check with Qg5, the king goes to h2 and back to h4, and the same knight can block on h3.",
+     "moves": [
+      "Qg5",
+      "Kh2",
+      "Qh4",
+      "Nh3"
+     ],
+     "squares": [
+      "g5",
+      "h2",
+      "h4",
+      "h3"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "If Black develops the bishop, the queen drops back to g2; he thinks White comes out a piece up.",
+     "moves": [
+      "Qg2"
+     ],
+     "squares": [
+      "g2"
+     ],
+     "pieces": []
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He is not seeing a knockout blow here.",
+     "moves": [],
+     "squares": [],
+     "pieces": []
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "A queen-takes-pawn line is on the board here and needs to be checked.",
+     "moves": [],
+     "squares": [],
+     "pieces": [
+      "queen"
+     ],
+     "checked": "added-by-checker"
+    }
+   ]
+  },
+  {
+   "i": 55,
+   "ideas": []
+  }
+ ]
+}
