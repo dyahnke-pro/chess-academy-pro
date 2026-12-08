@@ -56,8 +56,7 @@ export type PlanIdea =
   | { kind: 'capture-target'; side: Color; capture: string; recapture: string; pawn: string }
   | { kind: 'fianchetto-attack'; side: Color; king: string; bishop: string; close: string | null; develop: string[]; castleLong: boolean; trade: string | null; hPawn: { from: string; to: string; hits: string } | null; gPawn: { support: string; kicks: string | null } | null }
   | { kind: 'central-squares'; side: Color; moves: readonly string[] }
-  | { kind: 'storm-plan'; side: Color; king: string; pushes: readonly string[] }
-  | { kind: 'storm-slow'; side: Color; pawn: string; contact: string; hook: string; pushes: number; piece: string }
+  | { kind: 'storm-slow'; side: Color; pawn: string; contact: string; hook: string; pushes: number; piece: string; storm: { king: string; moves: readonly string[] } | null }
   | { kind: 'majority-push'; side: Color; wing: 'queenside' | 'kingside'; count: number; against: number; pawn: string; support: string | null; push: string }
   | { kind: 'rooks-centre'; side: Color; open: { file: string; move: string } | null; behind: { pawn: string; move: string } | null }
   | { kind: 'develop-next'; side: Color; moves: string[] }
@@ -451,7 +450,22 @@ function stormSlow(c: Chess, fen: string, side: Color, lines: readonly EngineLin
   const dist = Math.abs(rankOf(hook.contact) - rankOf(hook.pawn));
   const homeRank = side === 'w' ? 2 : 7;
   const pushes = rankOf(hook.pawn) === homeRank && dist >= 2 ? dist - 1 : dist;
-  return { kind: 'storm-slow', side, pawn: hook.pawn, contact: hook.contact, hook: hook.hook, pushes, piece: piece.san };
+  return { kind: 'storm-slow', side, pawn: hook.pawn, contact: hook.contact, hook: hook.hook, pushes, piece: piece.san, storm: null };
+}
+
+/** THE STORM THE ENGINE SUPPORTS (his "Black's dream: …g5, …h5, …h4"): the
+ *  other half of `storm-slow`. Kings on opposite wings, the side's best line
+ *  leaves it no worse than a pawn down, and — for the side to move — its good
+ *  first moves do push a storm pawn (`stormNotWanted` false): the storm, as
+ *  moves (`stormMoves`). Silent with no read. */
+function stormSupported(c: Chess, fen: string, side: Color, lines: readonly EngineLine[]): PlanIdea | null {
+  const ls = sortedLines(lines, side);
+  if (ls.length === 0 || lineScore(ls[0], side) < -100) return null;
+  if (c.turn() === side && stormNotWanted(fen, lines, side) !== false) return null;
+  const st = stormMoves(c, side);
+  if (!st) return null;
+  const hook = pawnHook(fen, side);
+  return { kind: 'storm-slow', side, pawn: hook?.pawn ?? st.moves[0], contact: hook?.contact ?? st.moves[0], hook: hook?.hook ?? st.king, pushes: st.moves.length, piece: '', storm: st };
 }
 
 
@@ -489,7 +503,7 @@ function centralSquares(c: Chess, fen: string, side: Color, lines: readonly Engi
   return { kind: 'central-squares', side, moves: cand.map((m) => m.san) };
 }
 
-// ── storm-plan ─────────────────────────────────────────────────────────────
+// ── storm moves (read by storm-slow) ─────────────────────────────────────────────────────────────
 /** Kings on opposite wings, `side` still has its queen and two or more pawns
  *  on the files of the enemy king's wing: the pawn storm those pawns can make,
  *  as moves. Each step pushes the least-advanced storm pawn (a tie goes to the
@@ -497,18 +511,13 @@ function centralSquares(c: Chess, fen: string, side: Color, lines: readonly Engi
  *  onto an occupied square or one an enemy pawn attacks; three moves at most.
  *  Not said for the side to move when its own engine lines skip the storm
  *  (that is `storm-slow`). */
-function stormPlan(c: Chess, fen: string, side: Color, lines: readonly EngineLine[]): PlanIdea | null {
+function stormMoves(c: Chess, side: Color): { king: string; moves: string[] } | null {
   const them = other(side);
   const mine = kingOf(c, side); const theirs = kingOf(c, them);
   if (!mine || !theirs) return null;
   const wing = (s: string): 'k' | 'q' | null => (fileOf(s) >= 5 ? 'k' : fileOf(s) <= 2 ? 'q' : null);
   if (!wing(mine) || !wing(theirs) || wing(mine) === wing(theirs)) return null;
   if (c.findPiece({ type: 'q', color: side }).length === 0) return null;
-  // Only with the engine's support: its best line leaves `side` no worse
-  // than a pawn down, and the side to move's good first moves do not skip it.
-  const ls = sortedLines(lines, side);
-  if (ls.length === 0 || lineScore(ls[0], side) < -100) return null;
-  if (c.turn() === side && stormNotWanted(fen, lines, side) === true) return null;
   const kf = fileOf(theirs);
   const files = [kf - 1, kf, kf + 1].filter((f) => f >= 0 && f < 8);
   const d = side === 'w' ? 1 : -1;
@@ -543,7 +552,7 @@ function stormPlan(c: Chess, fen: string, side: Color, lines: readonly EngineLin
     if (!moved) break;
   }
   if (pushes.length < 2) return null;
-  return { kind: 'storm-plan', side, king: theirs, pushes };
+  return { king: theirs, moves: pushes };
 }
 
 // ── majority-push ──────────────────────────────────────────────────────────
@@ -1760,7 +1769,7 @@ export function planIdeas(input: PlanIdeasInput): PlanIdea[] {
     push(greekGiftSetup(c, side));
     push(minorityAttack(c, input.fen, side));
     push(openFileKing(c, side));
-    push(guard(() => stormPlan(c, input.fen, side, input.lines), null));
+    push(guard(() => stormSupported(c, input.fen, side, input.lines), null));
     push(guard(() => centralSquares(c, input.fen, side, input.lines), null));
     push(guard(() => knightStarved(c, side), null));
     if (input.lines.length) {
@@ -1803,8 +1812,7 @@ export function planIdeaSquares(p: PlanIdea): string[] {
     case 'pawn-target': return [p.pawn, ...p.hitters.flatMap((h) => sqOf(h.move))];
     case 'capture-target': return [p.pawn];
     case 'fianchetto-attack': return [p.king, p.bishop, ...(p.hPawn ? [p.hPawn.hits] : [])];
-    case 'storm-slow': return [p.pawn, p.contact, p.hook];
-    case 'storm-plan': return [...p.pushes, p.king];
+    case 'storm-slow': return p.storm ? [...p.storm.moves, p.storm.king] : [p.pawn, p.contact, p.hook];
     case 'central-squares': return p.moves.map((m) => m.replace(/[^a-h1-8]/g, '').slice(-2));
     case 'majority-push': return [p.pawn, ...sqOf(p.push), ...(p.support ? sqOf(p.support) : [])];
     case 'rooks-centre': return [...(p.open ? sqOf(p.open.move) : []), ...(p.behind ? [p.behind.pawn] : [])];
@@ -1846,7 +1854,7 @@ export function planIdeaSquares(p: PlanIdea): string[] {
  *  off a fact's claim key (`plan-idea:<kind>:…`). */
 const PLAN_IDEA_KIND: Record<PlanIdea['kind'], IdeaKind> = {
   'chain-lever': 'structure', 'pawn-guard': 'guard', 'pawn-target': 'weakness', 'capture-target': 'weakness',
-  'fianchetto-attack': 'attack-king', 'storm-slow': 'attack-king', 'storm-plan': 'attack-king', 'central-squares': 'center', 'majority-push': 'passed-pawn', 'rooks-centre': 'file',
+  'fianchetto-attack': 'attack-king', 'storm-slow': 'attack-king', 'central-squares': 'center', 'majority-push': 'passed-pawn', 'rooks-centre': 'file',
   'develop-next': 'develop', swing: 'attack-king', 'castle-signal': 'king-safety', 'pawn-freed': 'prepare', 'target-shift': 'weakness',
   'base-choice': 'choice', 'material-open': 'plan', 'line-regain': 'win-material',
   route: 'route', 'pawn-offer': 'choice', 'minority-attack': 'structure', 'king-in': 'king-activity', 'rook-behind': 'file', 'open-file-king': 'attack-king', 'grab-or-develop': 'choice',

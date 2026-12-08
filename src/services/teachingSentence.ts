@@ -3017,8 +3017,7 @@ function dotPlan(p: PlanIdea): PlanIdea {
     case 'pawn-target': return { ...p, hitters: p.hitters.map((h) => ({ ...h, move: own(h.move) })) };
     case 'capture-target': return { ...p, capture: own(p.capture), recapture: opp(p.recapture) };
     case 'fianchetto-attack': return { ...p, close: ownN(p.close), develop: p.develop.map(own), trade: ownN(p.trade) };
-    case 'storm-slow': return { ...p, piece: own(p.piece) };
-    case 'storm-plan': return { ...p, pushes: p.pushes.map(own) };
+    case 'storm-slow': return { ...p, piece: p.piece ? own(p.piece) : p.piece, storm: p.storm ? { ...p.storm, moves: p.storm.moves.map(own) } : null };
     case 'central-squares': return { ...p, moves: p.moves.map(own) };
     case 'majority-push': return { ...p, support: ownN(p.support), push: own(p.push) };
     case 'rooks-centre': return { ...p, open: p.open ? { ...p.open, move: own(p.open.move) } : null, behind: p.behind ? { ...p.behind, move: own(p.behind.move) } : null };
@@ -3091,9 +3090,8 @@ export function renderPlanIdea(raw: PlanIdea, student: 'w' | 'b', key: string): 
     }
     case 'central-squares':
       return `${Your} knight${p.moves.length > 1 ? 's have' : ' has'} a central square to go to: ${orList(p.moves)}, where no pawn of ${mine ? 'theirs' : 'yours'} hits ${p.moves.length > 1 ? 'them' : 'it'}. Put the pieces on central squares first.`;
-    case 'storm-plan':
-      return `With the kings on opposite wings, ${mine ? 'your' : 'their'} attacking plan is a pawn storm at ${their} king on ${p.king}: ${andList(p.pushes)}.`;
     case 'storm-slow':
+      if (p.storm) return `With the kings on opposite wings, ${mine ? 'your' : 'their'} attacking plan is a pawn storm at ${their} king on ${p.storm.king}: ${andList(p.storm.moves)}.`;
       return `The kings are on opposite wings, but ${your} pawn storm is slow here: the pawn on ${p.pawn} needs ${NUM[p.pushes] ?? p.pushes} moves to reach ${p.contact} and touch the hook on ${p.hook}. ${mine ? `Attack with pieces instead: ${p.piece} is among the best moves.` : `Their attack comes with pieces instead: ${p.piece} is among their best moves.`}`;
     case 'majority-push':
       return `${Your} ${p.wing} majority, ${NUM[p.count] ?? p.count} pawns against ${NUM[p.against] ?? p.against}, is the plan. ${p.support ? `${p.support} and then ${p.push}` : p.push} ${p.support ? 'push' : 'pushes'} for a passed pawn.`;
