@@ -71,3 +71,15 @@ describe('a move that stands on the square their move wanted', () => {
     expect(d5?.clause).toBe('keeps their pawn off d5, where it would hit your knight on c6');
   });
 });
+
+describe('their pawn roll, met by a pawn (Naroditsky, lLkqjBOGgek)', () => {
+  it('after a3, …a5 stops b4 for free: it would drop the pawn to …axb4', () => {
+    const c = new Chess('r3r1k1/pp1n1ppp/2pq1n2/3p1b2/3P4/2N1PN1P/PP1QBPP1/R4RK1 w - - 3 13'); c.move('a3');
+    const s = moveStops(c.fen(), 'a5', true).find((x) => x.kind === 'push');
+    expect(s?.san).toBe('b4');
+    expect(s?.clause).toContain('…axb4');
+  });
+  it('a lever is not a roll: d4 does not "stop …c5"', () => {
+    expect(moveStops('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1', 'd4', true).some((x) => x.kind === 'push')).toBe(false);
+  });
+});
