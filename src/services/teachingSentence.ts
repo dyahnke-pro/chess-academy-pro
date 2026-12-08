@@ -39,7 +39,7 @@ import { openingInWords } from './openingAnnouncement';
 import type { MistakeCauseKind } from './mistakeCause';
 import type { MisconceptionTagId } from '../data/misconceptionTags';
 import type { PlanIdea, StepDoes } from './planIdeas';
-import type { LineTactic, Strike, StrikeUnit, HitPin, DropRead, XrayRead, GuardedCaptureRead, DropShift } from './lineTactics';
+import type { LineTactic, Strike, StrikeUnit, HitPin, DropRead, XrayRead, GuardedCaptureRead, DropShift, ForkAnswered } from './lineTactics';
 import type { PurposeIdea } from './purposeIdeas';
 import type { TryLine, TryUnit } from './tryLines';
 
@@ -4601,4 +4601,12 @@ export function renderDropShift(x: DropShift, student: 'w' | 'b'): string[] {
     out.push(closeSentence(`After ${mv}, ${by}, so ${own}${d.lever} no longer wins it: after ${oth}${d.defence} ${own}${d.capture} ${oth}${d.takeBack}, ${own}${d.drop} is taken back`));
   }
   return out;
+}
+
+/** A check that only looks like a fork (`forkAnswered`). */
+export function renderForkAnswered(f: ForkAnswered, student: 'w' | 'b'): string {
+  const mv = `${f.mover === 'b' ? '…' : ''}${f.san}`;
+  const ck = `${f.mover === 'b' ? '' : '…'}${f.check}`;
+  const rp = `${f.mover === 'b' ? '…' : ''}${f.reply}`;
+  return closeSentence(`${mv} does not hang ${unitWords(f.piece, student)}: ${ck} hits it with check, but ${rp} answers the check and keeps the ${STRIKE_PIECE[f.piece.piece]} safe`);
 }

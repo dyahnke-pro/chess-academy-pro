@@ -834,3 +834,36 @@ export function dropsShifted(fenBefore: string, san: string): DropShift | null {
   const one = <T extends DropRead>(xs: T[]): T[] => { const s = new Set<string>(); return xs.filter((d) => (s.has(sig(d)) ? false : (s.add(sig(d)), true))); };
   return made.length || closed.length ? { san: m.san, mover: m.color, made: one(made), closed: one(closed) } : null;
 }
+
+/** THE CHECK THAT ONLY LOOKS LIKE A FORK ("Bb5 does not hang a piece: …Qa5+
+ *  is met by Nc3"): after the move, a check of theirs also hits a loose piece
+ *  of the mover, and one reply both answers the check and leaves that piece
+ *  guarded (or out of reach) — so the piece is not lost. */
+export interface ForkAnswered { san: string; mover: Color; check: string; piece: StrikeUnit; reply: string; blocks: boolean }
+export function forkAnswered(fenBefore: string, san: string): ForkAnswered | null {
+  let b: Chess;
+  let m: Move;
+  try { b = new Chess(fenBefore); m = b.move(san); } catch { return null; }
+  if (b.inCheck()) return null;
+  for (const c of b.moves({ verbose: true })) {
+    const b1 = new Chess(b.fen());
+    b1.move(c);
+    if (!b1.inCheck()) continue;
+    const hit = attackedBy(b1, c.to).map((sq) => unitAt(b1, sq) as StrikeUnit)
+      .filter((u) => u.color === m.color && u.piece !== 'k' && u.piece !== 'p' && !guarded(b1, u.square, m.color));
+    if (hit.length === 0) continue;
+    // The checker must not simply be taken (that is no fork at all).
+    if (guarded(b1, c.to, m.color)) continue;
+    const p = hit.sort((x, y) => STRIKE_VALUE[y.piece] - STRIKE_VALUE[x.piece])[0];
+    for (const r of b1.moves({ verbose: true })) {
+      if (r.piece === 'k') continue;
+      const b2 = new Chess(b1.fen());
+      b2.move(r);
+      const at = r.from === p.square ? r.to : p.square;
+      if (b2.attackers(at, other(m.color)).length === 0 || guarded(b2, at, m.color)) {
+        return { san: m.san, mover: m.color, check: c.san, piece: p, reply: r.san, blocks: true };
+      }
+    }
+  }
+  return null;
+}

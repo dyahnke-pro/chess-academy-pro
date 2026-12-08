@@ -4,8 +4,8 @@
 // boards from his games; each case checked against chess.js.
 import { describe, it, expect } from 'vitest';
 import { Chess } from 'chess.js';
-import { strikesInLine, newXrays, guardedCapture, dropsShifted } from './lineTactics';
-import { renderGuardedCapture, renderXray, renderDropShift } from './teachingSentence';
+import { strikesInLine, newXrays, guardedCapture, dropsShifted, forkAnswered } from './lineTactics';
+import { renderGuardedCapture, renderXray, renderDropShift, renderForkAnswered } from './teachingSentence';
 
 const uci = (fen: string, sans: string[]): string[] => { const c = new Chess(fen); return sans.map((s) => { const m = c.move(s); return `${m.from}${m.to}${m.promotion ?? ''}`; }); };
 
@@ -68,5 +68,17 @@ describe('what a move does to the take-back trick', () => {
   });
   it('…Qb6 leaves the trick as it was: nothing new to say', () => {
     expect(dropsShifted(fen, 'Qb6')).toBeNull();
+  });
+});
+
+describe('a check that only looks like a fork', () => {
+  const fen = 'r1bqkbnr/pp3ppp/2n1p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R w KQkq - 2 5';
+  it('Bb5 does not hang the bishop: …Qa5+ is met by Nc3', () => {
+    const f = forkAnswered(fen, 'Bb5');
+    expect(f).toMatchObject({ check: 'Qa5+', reply: 'Nc3', piece: { piece: 'b', square: 'b5' } });
+    expect(renderForkAnswered(f!, 'w')).toBe('Bb5 does not hang your bishop on b5: …Qa5+ hits it with check, but Nc3 answers the check and keeps the bishop safe.');
+  });
+  it('a move with no loose piece to fork says nothing', () => {
+    expect(forkAnswered(fen, 'Bd3')).toBeNull();
   });
 });
