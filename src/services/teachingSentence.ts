@@ -3678,6 +3678,13 @@ export function renderPurposeIdea(x: PurposeIdea, subject: string, mine: boolean
       return `${x.alt} was just as good, and it would also have guarded ${own} ${P(x.guards.piece)} on ${x.guards.square}, which ${other} ${P(x.by.piece)} on ${x.by.square} attacks.`;
     case 'keepsGuard':
       return `${Sub} keeps ${own} ${P(x.guard.piece)} on ${x.guard.square}, where it guards ${own} ${P(x.target.piece)} on ${x.target.square} against ${other} ${andList(x.attackers.map((a) => P(a.piece)))}.`;
+    case 'kickRetreat': {
+      const v = P(x.victim.piece);
+      return rotateStem([
+        `${Sub} hits ${other} ${v} on ${x.victim.square}, but it can drop back to ${orList(x.to)}, aimed at ${own} king on ${x.king}.`,
+        `${Sub} chases ${other} ${v} from ${x.victim.square}, and it has ${orList(x.to)} to go to, aimed at ${own} king on ${x.king}.`,
+      ], stemKeyOf(key));
+    }
     case 'kingOffLine':
       return `After ${x.reply}, ${own} ${P(x.pinned.piece)} on ${x.pinned.square} is pinned to ${own} king on ${x.king}. ${x.kingMove} first takes the king off that ${x.line}.`;
   }
