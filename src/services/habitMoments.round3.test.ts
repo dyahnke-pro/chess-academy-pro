@@ -47,7 +47,8 @@ describe('habitMoments round 3 — on his boards', () => {
     expect(find('Y-a6cV08zDM:10', 'sideline-met')).toMatchObject({ yours: 'd3', yourPct: 15 });
   });
   it('the board decides how much thought: many equal moves, or only one', () => {
-    expect(find('475QvJRimkI:32', 'think-budget')).toMatchObject({ band: 'quick' });
+    // 17.Raf1: five moves hold, but seven captures are on the board — worked out, not quick (b1 2026-12-08).
+    expect(find('475QvJRimkI:32', 'think-budget')).toMatchObject({ band: 'complex' });
     expect(find('Y-a6cV08zDM:27', 'think-budget')).toMatchObject({ band: 'only', moves: ['Nc4', 'd5'] });
     expect(kinds('475QvJRimkI:4')).not.toContain('think-budget'); // the opening's book owns the choice
   });

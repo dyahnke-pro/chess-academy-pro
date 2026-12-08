@@ -73,7 +73,7 @@ export type HabitMoment =
   | { kind: 'toothless'; mine: false; best: string; costCp: number }
   | { kind: 'sideline-met'; mine: false; yours: string; yourPct: number; engineBest: boolean; bookPct: number | null }
   | { kind: 'rim-for-centre'; seat: 'student'; rim: Unit; guards: Unit[] }
-  | { kind: 'think-budget'; mine: boolean; band: 'quick' | 'only'; moves: string[]; gapCp: number; played: boolean }
+  | { kind: 'think-budget'; mine: boolean; band: 'quick' | 'only' | 'complex'; moves: string[]; gapCp: number; played: boolean; captures?: number }
   | { kind: 'dynamic'; mine: boolean; contacts: Array<{ from: string; to: string }> }
   | { kind: 'lost-early'; seat: 'student'; move: number }
   | { kind: 'punish-order'; seat: 'student'; order: string[]; next: string; gapCp: number }
@@ -721,7 +721,14 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
     const best = moverLines[0].cp as number;
     const close = moverLines.filter((x) => best - (x.cp as number) <= 25 && x.san);
     const played = playedCost != null && playedCost <= 25;
-    if (close.length >= 3 && played) out.push({ kind: 'think-budget', mine, band: 'quick', moves: close.map((x) => x.san as string), gapCp: 0, played: true });
+    // Equal scores make a board quick only when it is quiet: with captures on
+    // the board for both sides, "many moves hold" is the engine's view after
+    // the tactics are worked out, and working them out is the long think (his
+    // 475 16.Be3: "a very complicated position, worth a long think").
+    const caps = contactsOf(i.fenBefore, mover);
+    const loaded = caps.length >= COMPLEX_CAPTURES && caps.filter((x) => x.mine).length >= 2 && caps.some((x) => !x.mine);
+    if (close.length >= 3 && played && loaded) out.push({ kind: 'think-budget', mine, band: 'complex', moves: close.map((x) => x.san as string), gapCp: 0, played: true, captures: caps.length });
+    else if (close.length >= 3 && played) out.push({ kind: 'think-budget', mine, band: 'quick', moves: close.map((x) => x.san as string), gapCp: 0, played: true });
     else if (best - (moverLines[1].cp as number) >= 60 && moverLines[0].san && Math.abs(best) < 600) {
       out.push({ kind: 'think-budget', mine, band: 'only', moves: [moverLines[0].san, moverLines[1].san ?? ''].filter(Boolean), gapCp: best - (moverLines[1].cp as number), played: playedLine === i.before[0] });
     }
@@ -957,6 +964,20 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
       const choice = club.m.filter((x) => (x[1] + x[2] + x[3]) / Math.max(1, total) >= 0.1).length >= 3;
       if (!out.some((x) => x.kind === 'club-practice') && isTop && pct >= 30 && total >= 1000 && fullmoveNo <= 10 && choice) out.push({ ...base, band: 'most-played' });
     }
+  }
+  return out;
+}
+
+/** A board is tactically loaded from this many captures on it, both sides. */
+const COMPLEX_CAPTURES = 5;
+
+/** Every capture on `fen` (either side, asked as if to move), with whether it
+ *  is `mover`'s. */
+function contactsOf(fen: string, mover: Color): Array<{ from: string; to: string; mine: boolean }> {
+  const out: Array<{ from: string; to: string; mine: boolean }> = [];
+  for (const side of [mover, other(mover)] as Color[]) {
+    const probe = boardOf(asIfToMove(fen, side));
+    for (const m of probe?.moves({ verbose: true }) ?? []) if (m.captured && m.captured !== 'k' && !out.some((x) => x.from === m.from && x.to === m.to)) out.push({ from: m.from, to: m.to, mine: side === mover });
   }
   return out;
 }
