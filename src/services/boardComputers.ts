@@ -171,7 +171,7 @@ import { trickSidestepped } from './forkTrick';
 import { habitsOf, opponentHabits } from './thinkAloud';
 import { knownAttack } from './attackLibrary';
 import { planIdeas, planIdeaSquares, chainLeversOf } from './planIdeas';
-import { lineTactics, standingHitPins, takeBackDrops } from './lineTactics';
+import { lineTactics, newHitPins, takeBackDrops } from './lineTactics';
 import { purposeIdeas, purposeSquares, type PurposeIdea } from './purposeIdeas';
 import { readTiming, timingClause } from './moveTiming';
 import { detectBluff, bluffClause } from './bluffDetector';
@@ -9222,7 +9222,7 @@ export const BOARD_COMPUTERS = {
         out.push(fact({ key, claims: r.tryFirst ? [key, `try:${r.tryFirst}`] : [key], text, proof: squaresProof(text, squares) ?? NO_PROOF.description, squares, stakes: null,
           seat: s.seat === ctx.student ? 'student' : 'opponent', namesStudentMove: s.seat === ctx.student && r.role !== 'played', thread: LOCAL_THREAD, fen: ctx.fen }));
       }
-      for (const p of standingHitPins(ctx.fen)) {
+      for (const p of newHitPins(ctx.fen, ctx.prior?.fenBefore ?? null)) {
         const key = `hit-pin:${p.pinned.square}-${p.behind.square}`;
         const squares = [p.pinner.square, p.pinned.square, p.behind.square, p.hitBy.square];
         const text = renderHitPin(p, ctx.student);

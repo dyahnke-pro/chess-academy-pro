@@ -469,7 +469,54 @@ const MOTIFS_FIRST: readonly StrikeMotif[] = ['mate', 'greek-gift', 'f7-shot', '
  *  shot after it (his tries are two or three moves long). */
 const MAX_AT = 3;
 
+/** A shot's identity across boards: the striking move, the motif and what it
+ *  hits; a mate is one threat per seat however its line reorders. */
+const shotSig = (s: Strike): string => (s.motif === 'mate' ? `mate:${s.seat}`
+  : `${s.motif}:${s.seat}:${s.path[s.at] ?? ''}:${s.targets.map((u) => u.square).sort().join('-')}`);
+
+/** The shots the board before the move already held, in any line the engine
+ *  read there (either seat): a shot read again on this board is not news. */
+function priorShots(i: LineTacticsInput): Set<string> {
+  const out = new Set<string>();
+  if (!i.prior || !i.priorLines) return out;
+  const pu = uciOf(i.prior.fenBefore, i.prior.san);
+  // A try that got played is this board's story (the trap walked into),
+  // never a repeat: its line counts only when it was the best line.
+  for (const [k, l] of i.priorLines.entries()) {
+    if (k > 0 && l.moves[0] === pu) continue;
+    for (const s of strikesInLine(i.prior.fenBefore, l.moves, l.mate)) {
+      if (MOTIFS_FIRST.includes(s.motif) && s.at <= MAX_AT + 3) out.add(shotSig(s));
+    }
+  }
+  return out;
+}
+
+/** SAID ONLY WHEN NEW OR CHANGED ON THIS BOARD (2026-12-08: "Bxf7+ is the
+ *  stock shot" board after board, the Qd5+ fork read on five boards in a row
+ *  while it was being played). A shot the line holds now (`line`), a try's
+ *  punishment (`try`) and a standing threat (`standing`) are said only when
+ *  the board before the move did not already hold the same shot — the same
+ *  striking move, motif and targets — in its best line or in a try that was
+ *  not the move played. The move played (`played`, `missed`,
+ *  `walks-into`) is always this board's news. */
 export function lineTactics(i: LineTacticsInput): LineTactic[] {
+  const all = lineTacticsAll(i);
+  const before = priorShots(i);
+  if (before.size === 0) return all;
+  return all.filter((r) => r.role === 'played' || r.role === 'missed' || r.role === 'walks-into' || !before.has(shotSig(r.strike)));
+}
+
+/** A hit pin said only when it is new on this board: the board before the
+ *  move (`priorFen`) did not already hold the same pin hit by the same unit. */
+export function newHitPins(fen: string, priorFen: string | null): HitPin[] {
+  const now = standingHitPins(fen);
+  if (!priorFen) return now;
+  const sig = (p: HitPin): string => `${p.pinner.square}${p.pinned.square}${p.behind.square}${p.hitBy.square}`;
+  const was = new Set(standingHitPins(priorFen).map(sig));
+  return now.filter((p) => !was.has(sig(p)));
+}
+
+function lineTacticsAll(i: LineTacticsInput): LineTactic[] {
   const out: LineTactic[] = [];
   let toMove: Color;
   try { toMove = new Chess(i.fen).turn(); } catch { return out; }

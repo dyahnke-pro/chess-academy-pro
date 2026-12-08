@@ -143,3 +143,18 @@ describe('a mate that punishes many tries is one standing line (reviewer, 2026-1
     expect(b.isCheckmate()).toBe(true);
   });
 });
+
+describe('a shot is said only when new or changed on this board', () => {
+  // lLkqjBOGgek move 29…Qxd4+: the board before (…Qxd4+ Qxd4 Ne2+ Kh1 Nxg3+)
+  // already held the knight fork, so the board after it does not say it again.
+  const before = '5rk1/1p4p1/2pq4/7p/p2Ppn2/P5PP/1P1Q2PN/5RK1 b - - 0 29';
+  const after = '5rk1/1p4p1/2p5/7p/p2qpn2/P5PP/1P1Q2PN/5RK1 w - - 0 30';
+  const now = { moves: ['d2d4', 'f4e2', 'g1h1', 'e2g3', 'h1g1', 'g3e2'], cp: 388, mate: null };
+  it('without the board before, the fork in the line is said', () => {
+    expect(lineTactics({ fen: after, prior: null, priorLines: null, lines: [now], tries: null }).some((r) => r.role === 'line' && r.strike.motif === 'fork')).toBe(true);
+  });
+  it('with the same fork in the line before the move, it is not said again', () => {
+    const prior = [{ moves: ['d6d4', 'd2d4', 'f4e2', 'g1h1', 'e2g3', 'h1g1'], cp: -388, mate: null }];
+    expect(lineTactics({ fen: after, prior: { fenBefore: before, san: 'Qxd4+' }, priorLines: prior, lines: [now], tries: null }).some((r) => r.role === 'line')).toBe(false);
+  });
+});
