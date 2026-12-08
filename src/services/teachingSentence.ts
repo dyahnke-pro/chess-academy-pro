@@ -3691,6 +3691,10 @@ export function renderPurposeIdea(x: PurposeIdea, subject: string, mine: boolean
       return `${x.alt} was just as good, and it would also have guarded ${own} ${P(x.guards.piece)} on ${x.guards.square}, which ${other} ${P(x.by.piece)} on ${x.by.square} attacks.`;
     case 'keepsGuard':
       return `${Sub} keeps ${own} ${P(x.guard.piece)} on ${x.guard.square}, where it guards ${own} ${P(x.target.piece)} on ${x.target.square} against ${other} ${andList(x.attackers.map((a) => P(a.piece)))}.`;
+    case 'takesRetreat': {
+      const kick = mine ? `…${x.kick}` : x.kick;
+      return `${Sub} takes ${x.square} from ${own} knight on ${x.knight}: after ${kick} kicks it, its best square is ${orList([...x.left])}, a worse one.`;
+    }
     case 'wrongWing': {
       const castle = mine ? x.castle : `…${x.castle}`;
       const by = x.costCp < 80 ? 'about two-thirds of a pawn' : x.costCp < 120 ? 'about a pawn' : 'more than a pawn';

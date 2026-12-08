@@ -42,3 +42,15 @@ describe('releasesTension', () => {
     expect(run('r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3', 'a6').some((x) => x.kind === 'releasesTension')).toBe(false);
   });
 });
+
+describe('takesRetreat (26ZXZEiudhA 9.c3?, r1 #144: "…d5 after c3 sends the knight to a worse square")', () => {
+  const FEN = 'rnbq2k1/ppp1prb1/3p2pp/8/3PN3/5N1P/PPP2PP1/R1BQK2R w KQ - 0 9';
+  it('c3 takes c3 from the e4 knight: after …d5 its best square is worse', () => {
+    const r = run(FEN, 'c3').find((x) => x.kind === 'takesRetreat');
+    expect(r).toMatchObject({ knight: 'e4', square: 'c3', kick: 'd5' });
+    expect(renderPurposeIdea(r!, 'c3', true, 'k')).toBe('c3 takes c3 from your knight on e4: after …d5 kicks it, its best square is g3 or d2, a worse one.');
+  });
+  it('a move that takes no retreat says nothing (a3)', () => {
+    expect(run(FEN, 'a3').some((x) => x.kind === 'takesRetreat')).toBe(false);
+  });
+});
