@@ -19,7 +19,7 @@ import { MATERIAL_VALUE } from './pieceValues';
 export interface MoveStop {
   /** `square`: a development square taken from their knight. `break`: their
    *  masters' pawn break, which would now lose material. */
-  kind: 'pin' | 'kick' | 'fork' | 'check' | 'square' | 'break' | 'mate' | 'attack' | 'landing' | 'push';
+  kind: 'pin' | 'kick' | 'fork' | 'check' | 'square' | 'break' | 'mate' | 'attack' | 'landing';
   /** Their move it stops, as they would have played it (SAN). */
   san: string;
   /** "would pin your knight on c3 against your queen" — from the mover's seat. */
@@ -248,54 +248,6 @@ export function moveStops(fenBefore: string, san: string, mine: boolean): MoveSt
       if (pawnHits(fenBefore, sq).length > 0 || pawnHits(fenAfter, sq).length === 0) continue;
       const theirs = mine ? 'their' : 'your';
       out.push({ kind: 'square', san: dot(`N${sq}`), would: `takes ${sq} away from ${theirs} knight on ${home}`, clause: `takes ${sq} away from ${theirs} knight on ${home}`, squares: [sq, home] });
-    }
-    out.push(...pushesMet(boardBefore, boardNow, moved, me, mine));
-  }
-  return out;
-}
-
-/** THEIR PAWN ROLL, MET BY A PAWN (his "…a5 is the natural answer to stop
- *  b4", "…a6 makes b4 harmless", "If a3, …a5 makes b4 hard to arrange"): the
- *  pawn just moved now hits a square on the path of one of their pawns — one
- *  or two steps ahead, the path clear — that no pawn of the mover's hit
- *  before, and their pawn is heading for a lever: from that square, or one
- *  step on, it would hit a pawn of the mover's. So the push no longer goes in
- *  for free: it is taken, or traded off. */
-function pushesMet(before: Chess, now: Chess, moved: { from: string; to: string }, me: Color, mine: boolean): MoveStop[] {
-  const them = them0(me);
-  const dir = them === 'w' ? 1 : -1;
-  const out: MoveStop[] = [];
-  const at = (f: number, r: number): Square | null => (f < 0 || f > 7 || r < 1 || r > 8 ? null : (`${'abcdefgh'[f]}${r}` as Square));
-  const myPawnHits = (b: Chess, sq: Square): boolean => b.attackers(sq, me).some((x) => b.get(x)?.type === 'p');
-  const hitsMyPawn = (sq: Square): boolean => {
-    const f = sq.charCodeAt(0) - 97; const r = Number(sq[1]) + dir;
-    return [at(f - 1, r), at(f + 1, r)].some((x) => { const p = x && x !== moved.to ? now.get(x) : null; return !!p && p.type === 'p' && p.color === me; });
-  };
-  const mf = moved.to.charCodeAt(0) - 97; const mr = Number(moved.to[1]);
-  for (const tf of [mf - 1, mf + 1]) {
-    const t = at(tf, mr - (me === 'w' ? -1 : 1)); // the square the moved pawn now hits
-    if (!t || now.get(t) || myPawnHits(before, t) || !myPawnHits(now, t)) continue;
-    // their pawn on the same file, one or two steps behind t, path clear
-    for (const back of [1, 2]) {
-      const p = at(tf, Number(t[1]) - dir * back);
-      if (!p) continue;
-      const pc = now.get(p);
-      if (!pc || pc.type !== 'p' || pc.color !== them) { if (pc) break; continue; }
-      if (back === 2 && Number(p[1]) !== (them === 'w' ? 2 : 7)) break;
-      const next = at(tf, Number(t[1]) + dir);
-      // a roll, not a lever: the push itself hits nothing, the step after it would
-      if (hitsMyPawn(t) || !(next && !now.get(next) && hitsMyPawn(next))) break;
-      const push = them === 'b' ? `…${t}` : t;
-      const take = `${me === 'b' ? '…' : ''}${moved.to[0]}x${t}`;
-      const supported = now.attackers(t, them).some((x) => now.get(x)?.type === 'p');
-      let drops = false;
-      const f = sideToMoveAs(now.fen(), them);
-      if (f) { try { const b = new Chess(f); b.move({ from: p, to: t }); drops = legalSeeGainFor(b.fen(), t, me) > 0; } catch { break; } }
-      if (!drops && !supported) break;
-      const theirs = mine ? 'their' : 'your';
-      const would = !drops ? `would now be met by ${take}, so ${theirs} pawns can't roll forward without a trade` : `would now just drop the pawn to ${take}`;
-      out.push({ kind: 'push', san: push, would, clause: `stops ${push} for free: it ${would}`, squares: [t, p, moved.to] });
-      break;
     }
   }
   return out;
