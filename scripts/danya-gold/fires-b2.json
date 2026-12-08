@@ -142,5 +142,15 @@
   "needs": "opening-positions loaded",
   "computer": "planIdeas",
   "claim": "only changes the move order"
+ },
+ {
+  "video": "26ZXZEiudhA",
+  "id": "26ZXZEiudhA#148",
+  "idea": "...Qd6 also prepares ...e5, dissolving the weakness",
+  "fen": "r1b3k1/ppp1prb1/2nq2pp/3p4/3P1B2/2PN1N1P/PP3PP1/R2QK2R b KQ - 5 12",
+  "computer": "breakPrep",
+  "claim": "This gets the \u2026e5 break ready",
+  "status": "board-doubt",
+  "why": "\u2026e5 loses a pawn on this board as it stands: the legal exchange on e5 is +1 for White (d4, Nd3, Bf4, Nf3 against Qd6, Nc6, Bg7); the engine's best is \u2026Rxf4 (\u22122.97). It was true on the \u2026Qd6 board two plies earlier, where breakPrep backs-square fires."
  }
 ]
