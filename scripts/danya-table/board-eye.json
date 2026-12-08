@@ -436,5 +436,35 @@
    "verdict": "ok",
    "pick": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR"
   }
+ },
+ "AtNlFBWBWPw": {
+  "1637.5": {
+   "verdict": "ok",
+   "pick": "rnq3k1/p5bp/1p2r1p1/3N4/P7/3QBP2/1PP3PP/2KR3R"
+  },
+  "1682.5": {
+   "verdict": "ok",
+   "pick": "rnq3k1/p5bp/1p2r1p1/3N4/P7/3QBP2/1PP3PP/2KR3R"
+  },
+  "1692.5": {
+   "verdict": "ok",
+   "pick": "rnq3k1/p6p/1p2r1p1/3N4/P2b4/3Q1P2/1PP3PP/2KR3R"
+  }
+ },
+ "D7sbbap9lIc": {
+  "547.5": {
+   "verdict": "ok",
+   "pick": "r4rn1/ppp2ppk/3p3p/6P1/2n5/2NqB3/PPP3QP/2KR3R"
+  }
+ },
+ "DqBi8Zt412s": {
+  "352.5": {
+   "verdict": "ok",
+   "pick": "r1b1k1nr/pppp1pQp/6n1/8/1b2qP2/2N5/PPP3PP/R1BK1BNR"
+  },
+  "357.5": {
+   "verdict": "ok",
+   "pick": "r1b1k1nr/pppp1pQp/6n1/8/1b2qP2/2N5/PPP3PP/R1BK1BNR"
+  }
  }
 }

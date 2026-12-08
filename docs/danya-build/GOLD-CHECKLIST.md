@@ -34,18 +34,18 @@ was re-picked with it (`pick2`) and the by-eye verdicts hold only for the pick t
 | 12 | 2cZZQyrF_HU | Haiku merged | 127 | [x] 1 game, 20/20 bank moments placed | [x] 336 frames; 58 ok, 57 fixed, 9 unreadable, 3 other-game | [x] 10/10 (other-game frames: a database game, by eye) | 100.0% (91/91) | 100.0% (24/24; 9 held out, 3 sample excluded) | [x] |
 | 13 | 358seoKegqA | Haiku merged | 357 | [x] 1 game, 26/26 bank moments placed | [x] 623 frames; 122 ok, 221 fixed, 14 unreadable, 0 other-game | [x] 10/10 + 2 changed picks seen | 100.0% (260/260; 6 held out) | 100.0% (83/83; 8 held out) | [x] |
 | 14 | 3XUh57mV8a8 | Haiku merged | 221 | [x] 1 game, 40/105 bank moments placed | [x] 277 frames; 77 ok, 121 fixed, 23 unreadable, 0 other-game | [x] 10/10 + all close picks seen | 100.0% (129/129; 3 held out) | 100.0% (69/69; 20 held out) | [x] |
-| 15 | 3dnTa3IoD9g | Haiku merged | 279 | [x] 1 game, 23/32 bank moments placed | [x] 497 frames; 24 ok, 89 fixed, 166 unreadable, 0 other-game | [x] 10/10 + all close seen; 166 held out: boards of games outside chess.com (other board theme), by eye | 100.0% (34/34) | 100.0% (79/79; 166 held out) | [x] |
+| 15 | 3dnTa3IoD9g | Haiku merged | 279 | [~] the video reviews his OTB US Open rounds 6–7 (not on chess.com); the matched blitz game only shares the opening: its boards are held out | [x] 497 frames; 24 ok, 89 fixed, 166 unreadable, 0 other-game | [x] 10/10 + all close seen; 166 held out: boards of games outside chess.com (other board theme), by eye | 100.0% (34/34) | 100.0% (79/79; 166 held out) | [x] |
 | 16 | 3nyxVHwDCTY | Haiku merged | 488 | [x] 1 game, 64/64 bank moments placed | [ ] | [ ] | | | [ ] |
 | 17 | 475QvJRimkI | gold (5-game benchmark) | 293 | [x] 1 game, 39/39 bank moments placed | [x] 756 frames; 160 ok, 117 fixed, 16 unreadable | [x] 10/10 + all close picks seen (1 changed pick re-checked: right) | 100% (165/165; 3 held out) | 100% (112/112; 13 held out) | [x] |
 | 18 | 6si_sctYAS0 | gold (5-game benchmark) | 168 gold + 248 Haiku | [x] 1 game, 48/82 bank moments placed | [x] 388 frames; 285 ok, 85 fixed, 46 unreadable (26 ties) | [x] 20/20 (gold+Haiku), no close picks | 100% (220/220; 1 held out) | 100% (150/150 incl. analysis lines; 45 held out) | [x] |
 | 19 | 7f2sPY2U204 | Haiku merged | 315 | [x] 1 game, 61/61 bank moments placed | [x] 373 frames; 151 ok, 144 fixed, 3 unreadable, 17 other-game | [x] 9/9 (+1 held) + all close seen; samples = database game, by eye | 100.0% (211/211; 3 held out, 17 sample excluded) | 100.0% (84/84) | [x] |
 | 20 | 8O4UG9NtUoM | Haiku merged | 157 | [x] 1 game, 26/31 bank moments placed | [x] 285 frames; 88 ok, 64 fixed, 3 unreadable, 2 other-game | [x] 10/10 | 100.0% (114/114) | 100.0% (38/38; 3 held out, 2 sample excluded) | [x] |
 | 21 | 91lZ8sfu-XU | Haiku merged | 167 | [x] 1 game, 15/15 bank moments placed | [x] 198 frames; 87 ok, 75 fixed, 5 unreadable, 0 other-game | [x] 10/10 | 100.0% (114/114) | 100.0% (48/48; 5 held out) | [x] |
-| 22 | AtNlFBWBWPw | Haiku merged | 282 | [x] 1 game, 43/47 bank moments placed | [ ] | [ ] | | | [ ] |
-| 23 | CZC9BI_joNU | Haiku merged | 264 | [x] 2 games, 19/32 bank moments placed | [ ] | [ ] | | | [ ] |
-| 195 | D7sbbap9lIc | Haiku merged | 24 | [x] 1 game, 23/23 bank moments placed | [ ] | [ ] | | | [ ] |
+| 22 | AtNlFBWBWPw | Haiku merged | 282 | [x] 1 game, 43/47 bank moments placed | [x] 480 frames; 226 ok, 50 fixed, 6 unreadable, 0 other-game | [x] 9/9 + all close seen | 100.0% (232/232; 6 held out) | 100.0% (44/44) | [x] |
+| 23 | CZC9BI_joNU | Haiku merged | 264 | [x] 2 games, 19/32 bank moments placed | [x] 443 frames; 63 ok, 199 fixed, 2 unreadable, 0 other-game | [x] 10/10 | 100.0% (251/251; 2 held out) | 100.0% (11/11) | [x] |
+| 195 | D7sbbap9lIc | Haiku merged | 195 | [x] 1 game, 23/23 bank moments placed | [x] 266 frames; 86 ok, 88 fixed, 21 unreadable, 0 other-game | [x] 9/9 + all close seen | 100.0% (136/136; 2 held out) | 100.0% (38/38; 19 held out) | [x] |
 | 25 | Dj_hLEdDpAg | Haiku merged | 325 | [x] 1 game, 49/65 bank moments placed | [ ] | [ ] | | | [ ] |
-| 26 | DqBi8Zt412s | Haiku merged | 213 | [x] 1 game, 30/46 bank moments placed | [ ] | [ ] | | | [ ] |
+| 26 | DqBi8Zt412s | Haiku merged | 213 | [x] 1 game, 30/46 bank moments placed | [x] 283 frames; 127 ok, 75 fixed, 11 unreadable, 0 other-game | [x] 10/10 + all close seen | 100.0% (117/117) | 100.0% (85/85; 11 held out) | [x] |
 | 27 | EfHnGTCO1s4 | Haiku merged | 222 | [x] 1 game, 50/99 bank moments placed | [ ] | [ ] | | | [ ] |
 | 28 | HiCeU8tIh0U | Haiku merged | 148 | [ ] noGame | [ ] | [ ] | | | [ ] |
 | 29 | HvrXmUORIcQ | Haiku merged | 172 | [x] 1 game, 55/62 bank moments placed | [ ] | [ ] | | | [ ] |
