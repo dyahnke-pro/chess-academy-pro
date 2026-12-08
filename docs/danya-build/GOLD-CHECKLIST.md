@@ -3,19 +3,30 @@
 Tick a column only with its number. Database sample games are excluded (`other-game`).
 Phase 1 of `PLAN.md`. Accuracy = boards correct / boards checked, play and review separately.
 
+How a board is checked (2026-12-08, board session): `screen-track.py pick` reads one frame every 5 s
+and PICKS the board among the real game's positions (recover-boards) and legal lines 1–2 moves from
+them or from a board already picked — it can never invent a board. A pick needs 63+/64 squares.
+`repin-boards.py` pins each idea to the frame inside its stretch of talk. A pick is "sure" when the
+run of frames on that board has a margin ≥ 2 (another board would need two more exact misreads);
+every closer pick is looked at by eye, plus 10 random ideas a video. An idea that names a move and sits
+one ply from the screen's board via that move keeps the tagger's board (`boardAdjacentVia`).
+Held out (named, not counted): `unreadable` (no candidate reads 63+), `other-game` (a clear board
+far from every candidate: database samples) — excluded from training. Data: danya-build-data
+`data/danya-build-backup/board-check/`.
+
 | # | video | source | ideas | real game found | board check run | spot-check (10) | play acc | review acc | gold |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | -B2wrOqn5sQ | Haiku merged | 476 | [ ] unmatched | [ ] | [ ] | | | [ ] |
 | 2 | -FRuDd_oXz4 | Haiku merged | 373 | [x] 1 game, 38/38 bank moments placed | [ ] | [ ] | | | [ ] |
 | 3 | -Y5bZoD6TM0 | Haiku merged | 381 | [x] 1 game, 55/55 bank moments placed | [ ] | [ ] | | | [ ] |
 | 4 | 0ipLPOAN_m8 | Haiku merged | 455 | [x] 1 game, 74/74 bank moments placed | [ ] | [ ] | | | [ ] |
-| 5 | 1671V8LrEwk | gold (5-game benchmark) | — | [x] 1 game, 39/45 bank moments placed | [ ] | [ ] | | | [ ] |
+| 5 | 1671V8LrEwk | gold (5-game benchmark) | 94 | [x] 1 game, 39/45 bank moments placed | [x] 235 frames; 72 ok, 16 fixed, 2 unreadable, 5 other-game (McNab–Rozentalis sample) | [x] 10/10 + all 2 close picks right | 100% (82/82; 80 margin≥2, 2 close seen by eye) | 100% (5/5; 2 held out unreadable) | [x] |
 | 6 | 1AMYr01rkHE | Haiku merged | 247 | [x] 1 game, 64/68 bank moments placed | [ ] | [ ] | | | [ ] |
 | 7 | 1rcEbI44WqE | Haiku merged | 149 | [x] 1 game, 90/90 bank moments placed | [ ] | [ ] | | | [ ] |
 | 8 | 1tbpB-Qrqds | Haiku merged | 361 | [x] 1 game, 20/20 bank moments placed | [ ] | [ ] | | | [ ] |
 | 9 | 25w0mYsx_Lk | Haiku merged | 160 | [x] 1 game, 23/23 bank moments placed | [ ] | [ ] | | | [ ] |
 | 10 | 26ZXZEiudhA | gold (5-game benchmark) | — | [x] 1 game, 38/41 bank moments placed | [ ] | [ ] | | | [ ] |
-| 11 | 2Mys0GRUgM4 | gold (5-game benchmark) | — | [x] 1 game, 32/33 bank moments placed | [ ] | [ ] | | | [ ] |
+| 11 | 2Mys0GRUgM4 | gold (5-game benchmark) | 122 | [x] 1 game, 32/33 bank moments placed | [x] 253 frames; 85 ok, 25 fixed, 12 unreadable | [x] 10/10 + all 9 close picks right | 100% (99/99; 90 margin≥2, 9 close seen by eye; 9 held out) | 100% (11/11; 3 held out) | [x] |
 | 12 | 2cZZQyrF_HU | Haiku merged | 127 | [x] 1 game, 20/20 bank moments placed | [ ] | [ ] | | | [ ] |
 | 13 | 358seoKegqA | Haiku merged | 357 | [x] 1 game, 26/26 bank moments placed | [ ] | [ ] | | | [ ] |
 | 14 | 3XUh57mV8a8 | Haiku merged | 221 | [x] 1 game, 40/105 bank moments placed | [ ] | [ ] | | | [ ] |
