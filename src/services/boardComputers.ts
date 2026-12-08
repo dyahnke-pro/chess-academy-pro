@@ -7665,7 +7665,7 @@ export const BOARD_COMPUTERS = {
           : m.kind === 'open-centre' ? [m.king] : m.kind === 'king-walk' ? [m.king] : m.kind === 'assets' ? m.passers : m.kind === 'won-ending' ? m.passers : m.kind === 'defender-back' ? m.covers
           : m.kind === 'same-target' ? [m.target.square, ...m.took] : m.kind === 'their-next' ? m.attacked.map((u) => u.square) : m.kind === 'rim-for-centre' ? [m.rim.square, ...m.guards.map((u) => u.square)]
           : m.kind === 'key-issue' && m.threat ? [m.threat.by.square, m.threat.target.square] : m.kind === 'centre-piece' ? m.eyes : m.kind === 'save-or-play' ? [m.pawn] : m.kind === 'two-jobs' ? m.jobs.flatMap((j) => ('unit' in j ? [j.unit.square] : [])) : [];
-        const f = moveIdeaFact(fact, w, { kind: 'method', idea: m.kind === 'threat-bias' ? 'choice' : 'plan', weight: 30, text, squares, extraClaims: [`habit:${m.kind}`] });
+        const f = moveIdeaFact(fact, w, { kind: 'method', idea: m.kind === 'threat-bias' ? 'choice' : 'plan', weight: 30, text, squares, extraClaims: [`habit:${m.kind}`, ...(m.kind === 'centre-piece' ? [`centre-square:${m.square}`] : [])] });
         if (f) out.push(f);
       }
       return out;
@@ -9212,7 +9212,7 @@ export const BOARD_COMPUTERS = {
         const squares = planIdeaSquares(p);
         const key = `plan-idea:${p.kind}:${p.side}:${squares.join('-')}`;
         const text = renderPlanIdea(p, ctx.student, `${ctx.fen}|${key}`);
-        return fact({ key, claims: [key], text, proof: squaresProof(text, squares) ?? NO_PROOF.description, squares, stakes: null,
+        return fact({ key, claims: [key, ...(p.kind === 'central-squares' ? squares.map((s) => `centre-square:${s}`) : [])], text, proof: squaresProof(text, squares) ?? NO_PROOF.description, squares, stakes: null,
           seat: p.side === ctx.student ? 'student' : 'opponent', namesStudentMove: p.side === ctx.student, thread: LOCAL_THREAD, fen: ctx.fen });
       });
     }),
