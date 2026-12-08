@@ -4307,3 +4307,19 @@ export function renderPushStopped(v: { mine: boolean; san: string; push: string;
     ], stemKeyOf(`${v.san}|${v.push}`))
     : `Their ${v.san} stops your ${v.push}: ${tail}.`;
 }
+
+/** THE QUEEN TRADE AND THE EXPOSED KING (`keepQueens`). `mine`: the exposed
+ *  king is the student's. `trade`: the trading move, marked, or null when it
+ *  may not be named. */
+export function renderKeepQueens(v: { mine: boolean; king: string; trade: string | null }): string {
+  const offer = v.trade ? ` ${v.trade} is on the board.` : '';
+  return v.mine
+    ? rotateStem([
+      `Trading queens helps you: your king on ${v.king} is out in the middle, and with the queens off it is no longer a target.${offer}`,
+      `With your king on ${v.king} still in the middle, the queen trade is your friend: it takes their best attacker off the board.${offer}`,
+    ], stemKeyOf(`${v.king}|mine`))
+    : rotateStem([
+      `Keep the queens on: their king on ${v.king} is stuck in the middle, and your queen is your best attacker. An ending may be good too, but go for the king.${offer ? ' Do not rush into the trade.' : ''}`,
+      `Their king on ${v.king} never got castled. Do not trade queens now: the attack on it needs your queen.`,
+    ], stemKeyOf(`${v.king}|theirs`));
+}

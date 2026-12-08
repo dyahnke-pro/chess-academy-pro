@@ -217,6 +217,7 @@ import { passantHold } from './passantHold';
 import { queenMeetsQueen } from './queenMeetsQueen';
 import { mutualTie } from './mutualTie';
 import { pushStopped } from './pushStopped';
+import { keepQueens } from './keepQueens';
 import { complexMoot } from './complexMoot';
 import { rookBlocked, fileOpener } from './fileReads';
 import { breakWaits } from './breakWaits';
@@ -225,7 +226,7 @@ import { simplifyAhead } from './simplifyAhead';
 import { noMateYet } from './noMateYet';
 import { uncontestedBishop } from './uncontestedBishop';
 import { kingQueenLine, developWhenAhead, queenGuardsMinor, bishopsVsKnights, rookVsMinors } from './principleTriggers';
-import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderPawnShutsKing, renderRetreatMade, renderRepeatForTime, renderPassantHold, renderQueenMeetsQueen, renderMutualTie, renderPushStopped, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad, renderSimplifyAhead, renderNoMateYet, renderQueenCornered, renderUncontestedBishop, renderKingQueenLine, renderDevelopWhenAhead, renderQueenGuardsMinor, renderBishopsVsKnights, renderRookVsMinors } from './teachingSentence';
+import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderPawnShutsKing, renderRetreatMade, renderRepeatForTime, renderPassantHold, renderQueenMeetsQueen, renderMutualTie, renderPushStopped, renderKeepQueens, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad, renderSimplifyAhead, renderNoMateYet, renderQueenCornered, renderUncontestedBishop, renderKingQueenLine, renderDevelopWhenAhead, renderQueenGuardsMinor, renderBishopsVsKnights, renderRookVsMinors } from './teachingSentence';
 import { blockade, blockadeLine } from './blockade';
 import { tradeOfferAt, tradeOfferLine } from './tradeOffer';
 import { fileTradeAt, fileTradeLine } from './fileTrade';
@@ -3381,6 +3382,18 @@ export const BOARD_COMPUTERS = {
         const key = `king-target:${ut.king}`;
         out.push(fact({ key, claims: [key, `king-attack:${ut.king}`], text, proof: NO_PROOF.description, squares: [ut.king], stakes: null,
           seat: mine ? 'student' : 'opponent', namesStudentMove: mine, thread: LOCAL_THREAD, fen }));
+      }
+      // THE QUEEN TRADE AND THE EXPOSED KING (his "don't trade queens: go for
+      // mate", "trading queens favours the side under attack").
+      const kq2 = keepQueens(fen);
+      if (kq2) {
+        const mine = kq2.exposed === student;
+        const nameable = kq2.trader !== student || names;
+        const trade = nameable ? (kq2.trader === 'b' ? `…${kq2.trade}` : kq2.trade) : null;
+        const key = `keep-queens:${kq2.king}`;
+        out.push(fact({ key, claims: [key], text: renderKeepQueens({ mine, king: kq2.king, trade }), proof: NO_PROOF.description,
+          squares: [kq2.king], stakes: null,
+          seat: mine ? 'student' : 'opponent', namesStudentMove: !!trade && kq2.trader === student, thread: LOCAL_THREAD, fen }));
       }
       // TIED BOTH WAYS (his "the rook guards b7, but White's queen is equally
       // tied to it"). Either side.
