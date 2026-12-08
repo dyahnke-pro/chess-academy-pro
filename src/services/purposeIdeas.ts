@@ -48,6 +48,9 @@ export type PurposeIdea =
    *  their queen or king, which now stares down it through one or two units
    *  (his "Ng3 strengthens the e-file x-ray"). */
   | { kind: 'clearsLine'; slider: { square: Square; piece: PieceSymbol }; target: { square: Square; piece: PieceSymbol }; between: ReadonlyArray<{ square: Square; piece: PieceSymbol; mine: boolean }> }
+  /** A pawn move that blocks a diagonal of their bishop, safe on its square,
+   *  cutting off several squares (his "f4 shuts in Black's e3 bishop"). */
+  | { kind: 'shutsOut'; bishop: Square; pawn: Square; toward: Square; lost: number; left: number }
   | { kind: 'pressure'; target: { square: Square; piece: PieceSymbol }; attackers: number }
   | { kind: 'twoThreats'; threats: readonly string[] }
   | { kind: 'kickSafe'; piece: PieceSymbol; square: Square; kicks: ReadonlyArray<{ san: string; to: Square; cover: Square }> }
@@ -209,6 +212,47 @@ function aimsKing(before: Chess, after: Chess, m: Move): PurposeIdea | null {
     // A bishop or queen it can simply take is no aim.
     if (after.attackers(m.to, them).length > 0 && after.attackers(m.to, m.color).length === 0) continue;
     return { kind: 'aimsKing', piece: m.piece, pawn: z, king: k };
+  }
+  return null;
+}
+
+/** The squares a bishop on `at` reaches (empty ones, and an enemy unit it
+ *  could take). */
+function bishopScope(board: Chess, at: Square, color: Color): Square[] {
+  const out: Square[] = [];
+  for (const [df, dr] of SLIDE.b ?? []) {
+    let f = fileOf(at) + df; let r = rankOf(at) + dr;
+    while (onBoard(f, r)) {
+      const c = board.get(sq(f, r));
+      if (c) { if (c.color !== color) out.push(sq(f, r)); break; }
+      out.push(sq(f, r));
+      f += df; r += dr;
+    }
+  }
+  return out;
+}
+
+/** THEIR BISHOP SHUT OUT (his "f4 shuts in Black's e3 bishop"): a quiet pawn
+ *  move onto a diagonal of their bishop, the path to it clear, where the
+ *  bishop cannot simply take it; at least three squares beyond the pawn are
+ *  cut off, and the bishop is left with at most five. */
+function shutsOut(after: Chess, m: Move): PurposeIdea | null {
+  if (m.piece !== 'p' || m.captured || m.promotion) return null;
+  const them = other(m.color);
+  if (legalSeeGainFor(after.fen(), m.to, them) > 0) return null;
+  for (const b of after.board().flat()) {
+    if (!b || b.type !== 'b' || b.color !== them) continue;
+    const df = Math.sign(fileOf(m.to) - fileOf(b.square)); const dr = Math.sign(rankOf(m.to) - rankOf(b.square));
+    if (Math.abs(fileOf(m.to) - fileOf(b.square)) !== Math.abs(rankOf(m.to) - rankOf(b.square)) || df === 0) continue;
+    let f = fileOf(b.square) + df; let r = rankOf(b.square) + dr; let clear = true;
+    while (sq(f, r) !== m.to) { if (after.get(sq(f, r))) { clear = false; break; } f += df; r += dr; }
+    if (!clear) continue;
+    const cut: Square[] = [];
+    f += df; r += dr;
+    while (onBoard(f, r)) { const c = after.get(sq(f, r)); if (c) { if (c.color !== them) cut.push(sq(f, r)); break; } cut.push(sq(f, r)); f += df; r += dr; }
+    const left = bishopScope(after, b.square, them).filter((x) => x !== m.to).length;
+    if (cut.length < 2 || left > 5) continue;
+    return { kind: 'shutsOut', bishop: b.square, pawn: m.to, toward: cut[cut.length - 1], lost: cut.length, left };
   }
   return null;
 }
@@ -543,6 +587,7 @@ export function purposeIdeas(i: PurposeInput): PurposeIdea[] {
   push(queenOut(before, after, m));
   push(aimsKing(before, after, m));
   push(clearsLine(after, m));
+  push(shutsOut(after, m));
   push(pressure(before, after, m));
   push(twoThreats(after, m.color, i));
   push(kickSafe(after, m));
@@ -563,6 +608,7 @@ export function purposeSquares(x: PurposeIdea): string[] {
     case 'queenOut': return [x.from];
     case 'aimsKing': return [x.pawn, x.king];
     case 'clearsLine': return [x.slider.square, x.target.square, ...x.between.map((b) => b.square)];
+    case 'shutsOut': return [x.bishop, x.pawn];
     case 'pressure': return [x.target.square];
     case 'twoThreats': return [];
     case 'kickSafe': return [x.square, ...x.kicks.flatMap((k) => [k.to, k.cover])];

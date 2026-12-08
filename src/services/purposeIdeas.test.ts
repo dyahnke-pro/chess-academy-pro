@@ -144,3 +144,10 @@ describe('the alternative of the same worth', () => {
     expect(x && say(x, j.san, j.fenBefore)).toMatch(/^Re1 keeps your queen on d1, where it guards your pawn on d4/);
   });
 });
+
+describe('shutsOut (Naroditsky, 2Mys0GRUgM4: "f4 shuts in Black\'s e3 bishop")', () => {
+  it('29.f4 blocks the e3 bishop off g5 and h6, and the knight on e2 guards the pawn', () => {
+    const x = purposeIdeas({ fenBefore: '1r4k1/7p/6p1/2q5/p1PpP3/Pr1BbP2/KPQ1N1P1/1R5R w - - 0 29', san: 'f4', lines: [], before: [], after: [], passAfter: [] }).find((i) => i.kind === 'shutsOut');
+    expect(x).toMatchObject({ bishop: 'e3', pawn: 'f4', toward: 'h6', left: 4 });
+  });
+});
