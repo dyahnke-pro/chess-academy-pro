@@ -55,6 +55,7 @@ export type PlanIdea =
   | { kind: 'pawn-target'; side: Color; pawn: string; hitters: Array<{ move: string; piece: string }> }
   | { kind: 'capture-target'; side: Color; capture: string; recapture: string; pawn: string }
   | { kind: 'fianchetto-attack'; side: Color; king: string; bishop: string; close: string | null; develop: string[]; castleLong: boolean; trade: string | null; hPawn: { from: string; to: string; hits: string } | null; gPawn: { support: string; kicks: string | null } | null }
+  | { kind: 'storm-plan'; side: Color; king: string; pushes: readonly string[] }
   | { kind: 'storm-slow'; side: Color; pawn: string; contact: string; hook: string; pushes: number; piece: string }
   | { kind: 'majority-push'; side: Color; wing: 'queenside' | 'kingside'; count: number; against: number; pawn: string; support: string | null; push: string }
   | { kind: 'rooks-centre'; side: Color; open: { file: string; move: string } | null; behind: { pawn: string; move: string } | null }
@@ -450,6 +451,60 @@ function stormSlow(c: Chess, fen: string, side: Color, lines: readonly EngineLin
   const homeRank = side === 'w' ? 2 : 7;
   const pushes = rankOf(hook.pawn) === homeRank && dist >= 2 ? dist - 1 : dist;
   return { kind: 'storm-slow', side, pawn: hook.pawn, contact: hook.contact, hook: hook.hook, pushes, piece: piece.san };
+}
+
+
+// ── storm-plan ─────────────────────────────────────────────────────────────
+/** Kings on opposite wings, `side` still has its queen and two or more pawns
+ *  on the files of the enemy king's wing: the pawn storm those pawns can make,
+ *  as moves. Each step pushes the least-advanced storm pawn (a tie goes to the
+ *  pawn nearer the enemy king's file), one or two squares from home, never
+ *  onto an occupied square or one an enemy pawn attacks; three moves at most.
+ *  Not said for the side to move when its own engine lines skip the storm
+ *  (that is `storm-slow`). */
+function stormPlan(c: Chess, fen: string, side: Color, lines: readonly EngineLine[]): PlanIdea | null {
+  const them = other(side);
+  const mine = kingOf(c, side); const theirs = kingOf(c, them);
+  if (!mine || !theirs) return null;
+  const wing = (s: string): 'k' | 'q' | null => (fileOf(s) >= 5 ? 'k' : fileOf(s) <= 2 ? 'q' : null);
+  if (!wing(mine) || !wing(theirs) || wing(mine) === wing(theirs)) return null;
+  if (c.findPiece({ type: 'q', color: side }).length === 0) return null;
+  if (c.turn() === side && lines.length && stormNotWanted(fen, lines, side) === true) return null;
+  const kf = fileOf(theirs);
+  const files = [kf - 1, kf, kf + 1].filter((f) => f >= 0 && f < 8);
+  const d = side === 'w' ? 1 : -1;
+  const home = side === 'w' ? 2 : 7;
+  const pawnsAt: Array<{ f: number; r: number }> = [];
+  for (const f of files) {
+    let found: { f: number; r: number } | null = null;
+    for (let r = 1; r <= 8; r += 1) { const p = c.get(sq(f, r) as Square); if (p && p.type === 'p' && p.color === side && (!found || (side === 'w' ? r > found.r : r < found.r))) found = { f, r }; }
+    if (found) pawnsAt.push(found);
+  }
+  if (pawnsAt.length < 2) return null;
+  const blocked = (f: number, r: number): boolean => {
+    if (r < 1 || r > 8) return true;
+    if (c.get(sq(f, r) as Square)) return true;
+    for (const df of [-1, 1]) { const p = sq(f + df, r + d) ? c.get(sq(f + df, r + d) as Square) : null; if (p && p.type === 'p' && p.color === them) return true; }
+    return false;
+  };
+  const pushes: string[] = [];
+  const pos = pawnsAt.map((p) => ({ ...p }));
+  for (let step = 0; step < 3; step += 1) {
+    const order = pos.map((p, i) => ({ i, adv: (p.r - home) * d, dist: Math.abs(p.f - kf) })).sort((a, b) => a.adv - b.adv || a.dist - b.dist);
+    let moved = false;
+    for (const o of order) {
+      const p = pos[o.i];
+      if (blocked(p.f, p.r + d)) continue;
+      const two = p.r === home && !blocked(p.f, p.r + 2 * d);
+      p.r += two ? 2 * d : d;
+      pushes.push(sq(p.f, p.r));
+      moved = true;
+      break;
+    }
+    if (!moved) break;
+  }
+  if (pushes.length < 2) return null;
+  return { kind: 'storm-plan', side, king: theirs, pushes };
 }
 
 // ── majority-push ──────────────────────────────────────────────────────────
@@ -1666,6 +1721,7 @@ export function planIdeas(input: PlanIdeasInput): PlanIdea[] {
     push(greekGiftSetup(c, side));
     push(minorityAttack(c, input.fen, side));
     push(openFileKing(c, side));
+    push(guard(() => stormPlan(c, input.fen, side, input.lines), null));
     push(guard(() => knightStarved(c, side), null));
     if (input.lines.length) {
       for (const r of route(input.fen, input.lines, side)) out.push(r);
@@ -1708,6 +1764,7 @@ export function planIdeaSquares(p: PlanIdea): string[] {
     case 'capture-target': return [p.pawn];
     case 'fianchetto-attack': return [p.king, p.bishop, ...(p.hPawn ? [p.hPawn.hits] : [])];
     case 'storm-slow': return [p.pawn, p.contact, p.hook];
+    case 'storm-plan': return [...p.pushes, p.king];
     case 'majority-push': return [p.pawn, ...sqOf(p.push), ...(p.support ? sqOf(p.support) : [])];
     case 'rooks-centre': return [...(p.open ? sqOf(p.open.move) : []), ...(p.behind ? [p.behind.pawn] : [])];
     case 'develop-next': return p.moves.flatMap(sqOf);
@@ -1748,7 +1805,7 @@ export function planIdeaSquares(p: PlanIdea): string[] {
  *  off a fact's claim key (`plan-idea:<kind>:…`). */
 const PLAN_IDEA_KIND: Record<PlanIdea['kind'], IdeaKind> = {
   'chain-lever': 'structure', 'pawn-guard': 'guard', 'pawn-target': 'weakness', 'capture-target': 'weakness',
-  'fianchetto-attack': 'attack-king', 'storm-slow': 'attack-king', 'majority-push': 'passed-pawn', 'rooks-centre': 'file',
+  'fianchetto-attack': 'attack-king', 'storm-slow': 'attack-king', 'storm-plan': 'attack-king', 'majority-push': 'passed-pawn', 'rooks-centre': 'file',
   'develop-next': 'develop', swing: 'attack-king', 'castle-signal': 'king-safety', 'pawn-freed': 'prepare', 'target-shift': 'weakness',
   'base-choice': 'choice', 'material-open': 'plan', 'line-regain': 'win-material',
   route: 'route', 'pawn-offer': 'choice', 'minority-attack': 'structure', 'king-in': 'king-activity', 'rook-behind': 'file', 'open-file-king': 'attack-king', 'grab-or-develop': 'choice',
