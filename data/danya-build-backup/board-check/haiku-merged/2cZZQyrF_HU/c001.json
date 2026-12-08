@@ -1,0 +1,243 @@
+{
+ "moments": [
+  {
+   "i": 6,
+   "ideas": []
+  },
+  {
+   "i": 7,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Black takes on d4, and White's knight recaptures.",
+     "moves": [
+      "exd4",
+      "Nxd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/ppp2ppp/2np4/8/3pP3/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 0 5",
+     "boardT": 52.5,
+     "fen": "r1bqkbnr/ppp2ppp/2np4/8/3pP3/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 0 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 7,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "exd4",
+     "t": 55.5
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "After taking on d4, White has an advantage, he says.",
+     "moves": [
+      "Nxd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/ppp2ppp/2np4/8/3NP3/2N5/PPP2PPP/R1BQKB1R b KQkq - 0 5",
+     "boardT": 57.5,
+     "fen": "r1bqkbnr/ppp2ppp/2np4/8/3NP3/2N5/PPP2PPP/R1BQKB1R b KQkq - 0 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "boardAdjacentVia": "Nxd4",
+     "t": 57.2
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Recapturing with the queen is a very common way to play at this level.",
+     "moves": [
+      "Qxd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/ppp2ppp/3p4/8/3QP3/2N5/PPP2PPP/R1B1KB1R b KQkq - 0 6",
+     "boardT": 57.5,
+     "fen": "r1bqkbnr/ppp2ppp/3p4/8/3QP3/2N5/PPP2PPP/R1B1KB1R b KQkq - 0 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Qxd4",
+     "t": 60.0
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black trading everything on d4 still leaves White's queen very well placed.",
+     "moves": [],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/ppp2ppp/3p1n2/8/3QP3/2N5/PPP2PPP/R1B1KB1R w KQkq - 1 7",
+     "boardT": 72.5,
+     "fen": "r1bqkb1r/ppp2ppp/3p1n2/8/3QP3/2N5/PPP2PPP/R1B1KB1R w KQkq - 1 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 71.8
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "c5 is not a real threat; it only weakens Black further.",
+     "moves": [
+      "c5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/ppp2ppp/3p1n2/8/3QP3/2N5/PPP2PPP/R1B1KB1R w KQkq - 1 7",
+     "boardT": 72.5,
+     "fen": "r1bqkb1r/ppp2ppp/3p1n2/8/3QP3/2N5/PPP2PPP/R1B1KB1R w KQkq - 1 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 71.8
+    },
+    {
+     "kind": "weakness",
+     "about": "try",
+     "text": "After c5, the d6 pawn becomes a huge weakness.",
+     "moves": [],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/ppp2ppp/3p1n2/8/3QP3/2N5/PPP2PPP/R1B1KB1R w KQkq - 1 7",
+     "boardT": 72.5,
+     "fen": "r1bqkb1r/ppp2ppp/3p1n2/8/3QP3/2N5/PPP2PPP/R1B1KB1R w KQkq - 1 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 71.8
+    },
+    {
+     "kind": "piece-square",
+     "about": "try",
+     "text": "d5 becomes a potential outpost, probably for the knight.",
+     "moves": [],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/ppp2ppp/3p1n2/8/3QP3/2N5/PPP2PPP/R1B1KB1R w KQkq - 1 7",
+     "boardT": 72.5,
+     "fen": "r1bqkb1r/ppp2ppp/3p1n2/8/3QP3/2N5/PPP2PPP/R1B1KB1R w KQkq - 1 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 71.8
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Don't be afraid of your queen being attacked; it is not inherently dangerous.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/ppp2ppp/3p1n2/8/3QP3/2N5/PPP2PPP/R1B1KB1R w KQkq - 1 7",
+     "boardT": 72.5,
+     "fen": "r1bqkb1r/ppp2ppp/3p1n2/8/3QP3/2N5/PPP2PPP/R1B1KB1R w KQkq - 1 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 71.8
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Bg5 is the natural developing move, he thinks.",
+     "moves": [
+      "Bg5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/ppp2ppp/3p1n2/8/3QP3/2N5/PPP2PPP/R1B1KB1R w KQkq - 1 7",
+     "boardT": 92.5,
+     "fen": "r1bqkb1r/ppp2ppp/3p1n2/8/3QP3/2N5/PPP2PPP/R1B1KB1R w KQkq - 1 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 92.2
+    }
+   ]
+  }
+ ]
+}

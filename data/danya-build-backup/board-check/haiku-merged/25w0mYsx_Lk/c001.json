@@ -1,0 +1,223 @@
+{
+ "moments": [
+  {
+   "i": 6,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Completing development is the plan here.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqk2r/ppp1ppbp/3p1np1/8/3PP3/2PB1N2/PP3PPP/RNBQK2R b KQkq - 3 5",
+     "boardT": 52.5,
+     "fen": "rnbqk2r/ppp1ppbp/3p1np1/8/3PP3/2PB4/PP3PPP/RNBQK1NR w KQkq - 2 5",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 8,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 54.0
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "h3 stops the bishop going to g4.",
+     "moves": [
+      "h3"
+     ],
+     "squares": [
+      "h3",
+      "g4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/ppp1ppbp/2np1np1/8/3PP3/2PB1N2/PP3PPP/RNBQ1RK1 w - - 6 7",
+     "boardT": 52.5,
+     "fen": "rnbqk2r/ppp1ppbp/3p1np1/8/3PP3/2PB4/PP3PPP/RNBQK1NR w KQkq - 2 5",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 8,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 57.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The position is quiet, with nothing exciting about it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1bq1rk1/ppp1ppbp/2np1np1/8/3PP3/2PB1N2/PP3PPP/RNBQ1RK1 w - - 6 7",
+     "boardT": 52.5,
+     "fen": "rnbqk2r/ppp1ppbp/3p1np1/8/3PP3/2PB4/PP3PPP/RNBQK1NR w KQkq - 2 5",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 8,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 57.5
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Bg5 is the more aggressive continuation.",
+     "moves": [
+      "Bg5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/ppp1ppbp/2np1np1/6B1/3PP3/2PB1N2/PP3PPP/RN1Q1RK1 b - - 7 7",
+     "boardT": 62.5,
+     "fen": "r1bq1rk1/ppp1ppbp/2np1np1/6B1/3PP3/2PB1N2/PP3PPP/RN1Q1RK1 b - - 7 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 64.2
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He plays the faster continuation because the opponent is very strong.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "other",
+     "sub": "clock",
+     "fenBank": "r1bq1rk1/ppp1ppbp/2np1np1/6B1/3PP3/2PB1N2/PP3PPP/RN1Q1RK1 b - - 7 7",
+     "boardT": 62.5,
+     "fen": "r1bq1rk1/ppp1ppbp/2np1np1/6B1/3PP3/2PB1N2/PP3PPP/RN1Q1RK1 b - - 7 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 64.2
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "After h6, the bishop has to give up and retreat to h4.",
+     "moves": [
+      "h6",
+      "Bh4"
+     ],
+     "squares": [
+      "g5",
+      "h4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/ppp1ppb1/2np1npp/6B1/3PP3/2PB1N2/PP3PPP/RN1Q1RK1 w - - 0 8",
+     "boardT": 67.5,
+     "fen": "r1bq1rk1/ppp1ppb1/2np1npp/6B1/3PP3/2PB1N2/PP3PPP/RN1Q1RK1 w - - 0 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "h6",
+     "t": 69.2
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "ideas": []
+  },
+  {
+   "i": 11,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Black threatens to take on d4, then push g5 and g4 to dislodge the knight that defends the d-pawn.",
+     "moves": [
+      "exd4",
+      "g5",
+      "g4"
+     ],
+     "squares": [
+      "e5",
+      "d4",
+      "g4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/ppp2pb1/2np1npp/4p3/3PP2B/2PB1N2/PP3PPP/RN1Q1RK1 w - - 0 9",
+     "boardT": 82.5,
+     "fen": "r1bq1rk1/ppp2pb1/2np1npp/4p3/3PP2B/2PB1N2/PP3PPP/RN1Q1RK1 w - - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 82.5
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "We want to take on e5.",
+     "moves": [],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/ppp2pb1/2np1npp/4p3/3PP2B/2PB1N2/PP3PPP/RN1Q1RK1 w - - 0 9",
+     "boardT": 82.5,
+     "fen": "r1bq1rk1/ppp2pb1/2np1npp/4p3/3PP2B/2PB1N2/PP3PPP/RN1Q1RK1 w - - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 82.5
+    }
+   ]
+  }
+ ]
+}

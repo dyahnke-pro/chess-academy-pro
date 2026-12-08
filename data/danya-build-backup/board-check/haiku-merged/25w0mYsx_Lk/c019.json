@@ -1,0 +1,187 @@
+{
+ "moments": [
+  {
+   "i": 77,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "We need Black's queen on an undefended square, so we take the bishop, and Black must walk into the check.",
+     "moves": [],
+     "squares": [
+      "h6",
+      "f7"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "7k/p4qRQ/1p3P1b/4r2P/8/2P5/6P1/6K1 b - - 1 36",
+     "boardT": 1142.5,
+     "fen": "r3qrk1/pbp2pb1/1p3n2/4N1p1/4P3/2PB2B1/PP2Q1PP/R4RK1 b - - 1 17",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1143.5
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "These tactical concepts are not rocket science, but you have to apply them actively.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "7k/p4qRQ/1p3P1b/4r2P/8/2P5/6P1/6K1 b - - 1 36",
+     "boardT": 1142.5,
+     "fen": "r3qrk1/pbp2pb1/1p3n2/4N1p1/4P3/2PB2B1/PP2Q1PP/R4RK1 b - - 1 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1143.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "White gets enough material for the queen.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "7k/p4qRQ/1p3P1b/4r2P/8/2P5/6P1/6K1 b - - 1 36",
+     "boardT": 1142.5,
+     "fen": "r3qrk1/pbp2pb1/1p3n2/4N1p1/4P3/2PB2B1/PP2Q1PP/R4RK1 b - - 1 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1143.5
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Black is either down a piece or has to walk into the check.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "7k/p4qRQ/1p3P1b/4r2P/8/2P5/6P1/6K1 b - - 1 36",
+     "boardT": 1142.5,
+     "fen": "r3qrk1/pbp2pb1/1p3n2/4N1p1/4P3/2PB2B1/PP2Q1PP/R4RK1 b - - 1 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1143.5
+    }
+   ]
+  },
+  {
+   "i": 78,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Nd7 and Nxf7 is the line, and Bc4 pins the rook to the king.",
+     "moves": [
+      "Nd7",
+      "Nxf7",
+      "Bc4"
+     ],
+     "squares": [
+      "d7",
+      "f7",
+      "c4"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "7k/p4qRQ/1p3P1b/4r2P/8/2P5/6P1/6K1 b - - 1 36",
+     "boardT": 1172.5,
+     "fen": "3rqrk1/pbpn2b1/1p4p1/6p1/4P3/2PB2B1/PP2Q1PP/4RRK1 w - - 0 20",
+     "boardKind": "line",
+     "boardBase": "3rqrk1/pbpn1pb1/1p6/4N1p1/4P3/2PB2B1/PP2Q1PP/4RRK1 w - - 4 19",
+     "boardLine": [
+      "Ng6",
+      "fxg6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1175.2
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After Bc4, any other Black move lets White win the queen.",
+     "moves": [
+      "Bc4"
+     ],
+     "squares": [
+      "c4",
+      "f7"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "7k/p4qRQ/1p3P1b/4r2P/8/2P5/6P1/6K1 b - - 1 36",
+     "boardT": 1172.5,
+     "fen": "3rqrk1/pbpn2b1/1p4p1/6p1/4P3/2PB2B1/PP2Q1PP/4RRK1 w - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "3rqrk1/pbpn1pb1/1p6/4N1p1/4P3/2PB2B1/PP2Q1PP/4RRK1 w - - 4 19",
+     "boardLine": [
+      "Ng6",
+      "fxg6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1175.2
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Ng6 does not work, because after fxg6+ there is no follow-up.",
+     "moves": [
+      "Ng6",
+      "fxg6+"
+     ],
+     "squares": [
+      "g6"
+     ],
+     "pieces": [],
+     "fenBank": "7k/p4qRQ/1p3P1b/4r2P/8/2P5/6P1/6K1 b - - 1 36",
+     "boardT": 1172.5,
+     "fen": "3rqrk1/pbpn2b1/1p4p1/6p1/4P3/2PB2B1/PP2Q1PP/4RRK1 w - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "3rqrk1/pbpn1pb1/1p6/4N1p1/4P3/2PB2B1/PP2Q1PP/4RRK1 w - - 4 19",
+     "boardLine": [
+      "Ng6",
+      "fxg6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1175.2
+    }
+   ]
+  }
+ ]
+}

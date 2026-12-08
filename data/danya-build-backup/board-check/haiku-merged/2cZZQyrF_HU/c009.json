@@ -1,0 +1,171 @@
+{
+ "moments": [
+  {
+   "i": 37,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Kb1 would end any king tactics on c1, but Nd5 keeps improving the pieces and he prefers it.",
+     "moves": [
+      "Kb1",
+      "Nd5"
+     ],
+     "squares": [
+      "b1",
+      "d5",
+      "c1"
+     ],
+     "pieces": [],
+     "fenBank": "r2r2k1/pp2qppp/3n4/2Q5/8/2N5/PPP2PPP/2KRR3 b - - 2 16",
+     "boardT": 527.5,
+     "fen": "r2r2k1/pp2qppp/3n4/2Q5/8/2N5/PPP2PPP/2KRR3 b - - 2 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 529.6
+    }
+   ]
+  },
+  {
+   "i": 38,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The queen retreat to f8 alters the position.",
+     "moves": [],
+     "squares": [
+      "f8"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "f8"
+      }
+     ],
+     "fenBank": "r2r1qk1/pp3ppp/3n4/2Q5/8/2N5/PPP2PPP/2KRR3 w - - 3 17",
+     "boardT": 542.5,
+     "fen": "r2r1qk1/pp3ppp/3n4/2QN4/8/8/PPP2PPP/2KRR3 b - - 4 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 541.0
+    }
+   ]
+  },
+  {
+   "i": 39,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "White threatens a check that cuts Black's queen off from the knight on d6.",
+     "moves": [],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [],
+     "fenBank": "r2r1qk1/pp3ppp/3n4/2QN4/8/8/PPP2PPP/2KRR3 b - - 4 17",
+     "boardT": 552.5,
+     "fen": "r2r1qk1/pp3ppp/3n4/2QN4/8/8/PPP2PPP/2KRR3 b - - 4 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 553.6
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Rac8 is the natural reply Black should find next.",
+     "moves": [
+      "Rac8"
+     ],
+     "squares": [
+      "c8"
+     ],
+     "pieces": [],
+     "fenBank": "r2r1qk1/pp3ppp/3n4/2QN4/8/8/PPP2PPP/2KRR3 b - - 4 17",
+     "boardT": 552.5,
+     "fen": "r2r1qk1/pp3ppp/3n4/2QN4/8/8/PPP2PPP/2KRR3 b - - 4 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 553.6
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Black's knight on d6 is a very flimsy piece.",
+     "moves": [],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "d6"
+      }
+     ],
+     "fenBank": "r2r1qk1/pp3ppp/3n4/2QN4/8/8/PPP2PPP/2KRR3 b - - 4 17",
+     "boardT": 552.5,
+     "fen": "r2r1qk1/pp3ppp/3n4/2QN4/8/8/PPP2PPP/2KRR3 b - - 4 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 553.6
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "After the check, White can take the knight on d6.",
+     "moves": [],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r2r1qk1/pp3ppp/3n4/2QN4/8/8/PPP2PPP/2KRR3 b - - 4 17",
+     "boardT": 552.5,
+     "fen": "r2r1qk1/pp3ppp/3n4/2QN4/8/8/PPP2PPP/2KRR3 b - - 4 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 553.6
+    }
+   ]
+  }
+ ]
+}

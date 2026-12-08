@@ -1,0 +1,169 @@
+{
+ "moments": [
+  {
+   "i": 43,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Qf2 is good, because the knight cannot move, so White wins the queen or the knight.",
+     "moves": [
+      "Qf2"
+     ],
+     "squares": [
+      "f2",
+      "f6"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "4r1k1/pbp2qb1/1p3n2/4P1p1/8/2P3B1/PP2Q1PP/4RRK1 w - - 1 23",
+     "boardT": 607.5,
+     "fen": "4r1k1/pbp2qb1/1p3n2/4P1p1/8/2P3B1/PP2Q1PP/4RRK1 w - - 1 23",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 44,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 608.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Black has a move, but it does not really help him.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "4r1k1/pbp2qb1/1p3n2/4P1p1/8/2P3B1/PP2Q1PP/4RRK1 w - - 1 23",
+     "boardT": 607.5,
+     "fen": "4r1k1/pbp2qb1/1p3n2/4P1p1/8/2P3B1/PP2Q1PP/4RRK1 w - - 1 23",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 44,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 608.2
+    }
+   ]
+  },
+  {
+   "i": 44,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Qf2 looks like an unpin, but it adds an attacker, and the knight stays pinned.",
+     "moves": [
+      "Qf2"
+     ],
+     "squares": [
+      "f2",
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "4r1k1/pbp2qb1/1p3n2/4P1p1/8/2P3B1/PP3QPP/4RRK1 b - - 2 23",
+     "boardT": 632.5,
+     "fen": "4r1k1/p1p2qb1/bp3P2/6p1/8/2P3B1/PP3QPP/4RRK1 b - - 0 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 47,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 631.5
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Ba6 is the correct move for Black, and it wins back the material while Black stays down.",
+     "moves": [
+      "Ba6"
+     ],
+     "squares": [
+      "a6"
+     ],
+     "pieces": [],
+     "fenBank": "4r1k1/pbp2qb1/1p3n2/4P1p1/8/2P3B1/PP3QPP/4RRK1 b - - 2 23",
+     "boardT": 627.5,
+     "fen": "4r1k1/pbp2qb1/1p3n2/4P1p1/8/2P3B1/PP3QPP/4RRK1 b - - 2 23",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 45,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 631.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black remains down material, and his king side is shattered.",
+     "moves": [],
+     "squares": [
+      "g8"
+     ],
+     "pieces": [],
+     "fenBank": "4r1k1/pbp2qb1/1p3n2/4P1p1/8/2P3B1/PP3QPP/4RRK1 b - - 2 23",
+     "boardT": 632.5,
+     "fen": "4r1k1/p1p2qb1/bp3P2/6p1/8/2P3B1/PP3QPP/4RRK1 b - - 0 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 47,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 631.5
+    }
+   ]
+  },
+  {
+   "i": 45,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "If White takes on f6, Black's bishop on a6 can take the rook on f1.",
+     "moves": [
+      "Bxf1"
+     ],
+     "squares": [
+      "a6",
+      "f1",
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "a6"
+      }
+     ],
+     "checked": "added-by-checker",
+     "fenBank": "4r1k1/p1p2qb1/bp3n2/4P1p1/8/2P3B1/PP3QPP/4RRK1 w - - 3 24",
+     "boardT": 647.5,
+     "fen": "4r1k1/p1p2qb1/1p3P2/6p1/8/2P3B1/PP3QPP/4RbK1 w - - 0 25",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 48,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 645.4
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,143 @@
+{
+ "moments": [
+  {
+   "i": 73,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If Black gives check with the pin, the key move is Bf2, which attacks the queen, and then White captures the knight.",
+     "moves": [
+      "Bf2"
+     ],
+     "squares": [
+      "f2",
+      "c5"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "7k/p4qRQ/1p3P1b/4r2P/8/2P5/6P1/6K1 b - - 1 36",
+     "boardT": 1017.5,
+     "fen": "r1b1qrk1/p1pn1pb1/1p4pp/4P3/2N1P2B/2PB4/PP4PP/R2Q1RK1 w - - 1 15",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b1qrk1/p1p2pb1/1p3npp/4p3/2N1PP1B/2PB4/PP4PP/R2Q1RK1 w - - 1 14",
+     "boardLine": [
+      "fxe5",
+      "Nd7"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1016.3
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "After Nxe5, Black moves the knight away and wins the pawn, and then Qe2 follows.",
+     "moves": [
+      "Nxe5",
+      "Qe2"
+     ],
+     "squares": [
+      "e5",
+      "e2"
+     ],
+     "pieces": [],
+     "fenBank": "7k/p4qRQ/1p3P1b/4r2P/8/2P5/6P1/6K1 b - - 1 36",
+     "boardT": 1017.5,
+     "fen": "r1b1qrk1/p1pn1pb1/1p4pp/4P3/2N1P2B/2PB4/PP4PP/R2Q1RK1 w - - 1 15",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b1qrk1/p1p2pb1/1p3npp/4p3/2N1PP1B/2PB4/PP4PP/R2Q1RK1 w - - 1 14",
+     "boardLine": [
+      "fxe5",
+      "Nd7"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1016.3
+    }
+   ]
+  },
+  {
+   "i": 74,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Queen to c2 is more active in the centre and lines up the battery with the bishop.",
+     "moves": [
+      "Qc2"
+     ],
+     "squares": [
+      "c2"
+     ],
+     "pieces": [],
+     "fenBank": "7k/p4qRQ/1p3P1b/4r2P/8/2P5/6P1/6K1 b - - 1 36",
+     "boardT": 1052.5,
+     "fen": "r3qrk1/pbp2pb1/1p3n1p/4N1p1/4PP1B/2PB4/PP2Q1PP/R4RK1 w - - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1048.1
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Do not overthink these kinds of moves.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "7k/p4qRQ/1p3P1b/4r2P/8/2P5/6P1/6K1 b - - 1 36",
+     "boardT": 1047.5,
+     "fen": "r3qrk1/pbp2pb1/1p3npp/4N3/4PP1B/2PB4/PPQ3PP/R4RK1 b - - 2 15",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r3qrk1/pbp2pb1/1p3npp/4N3/4PP1B/2PB4/PP4PP/R2Q1RK1 w - - 1 15",
+     "boardLine": [
+      "Qc2"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1048.1
+    },
+    {
+     "kind": "piece-square",
+     "about": "try",
+     "text": "Queen to c2 would control fewer squares.",
+     "moves": [
+      "Qc2"
+     ],
+     "squares": [
+      "c2"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "7k/p4qRQ/1p3P1b/4r2P/8/2P5/6P1/6K1 b - - 1 36",
+     "boardT": 1052.5,
+     "fen": "r3qrk1/pbp2pb1/1p3n1p/4N1p1/4PP1B/2PB4/PP2Q1PP/R4RK1 w - - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1048.1
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,217 @@
+{
+ "moments": [
+  {
+   "i": 37,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "That leads to complications, and there is more to calculate.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3rq1k1/pbpn1rb1/1p6/6p1/4P3/2PB2B1/PP2Q1PP/4RRK1 w - - 0 20",
+     "boardT": 557.5,
+     "fen": "3rq1k1/pbpn1rb1/1p6/6p1/2B1P3/2P3B1/PP2Q1PP/4RRK1 b - - 1 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 39,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 556.2
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Black's rook on f7 is attacked from two places, and Black cannot cover the diagonal the bishop controls.",
+     "moves": [
+      "Rf7"
+     ],
+     "squares": [
+      "f7"
+     ],
+     "pieces": [],
+     "fenBank": "3rq1k1/pbpn1rb1/1p6/6p1/4P3/2PB2B1/PP2Q1PP/4RRK1 w - - 0 20",
+     "boardT": 557.5,
+     "fen": "3rq1k1/pbpn1rb1/1p6/6p1/2B1P3/2P3B1/PP2Q1PP/4RRK1 b - - 1 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 39,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 556.2
+    }
+   ]
+  },
+  {
+   "i": 38,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Bd5 lets Black cover the diagonal that the rook controls.",
+     "moves": [
+      "Bd5"
+     ],
+     "squares": [
+      "d5",
+      "f7"
+     ],
+     "pieces": [],
+     "fenBank": "3rq1k1/pbpn1rb1/1p6/6p1/2B1P3/2P3B1/PP2Q1PP/4RRK1 b - - 1 20",
+     "boardT": 572.5,
+     "fen": "3rq1k1/pbp2Bb1/1p3n2/6p1/4P3/2P3B1/PP2Q1PP/4RRK1 b - - 0 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 571.0
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Nxf7 is the important move, which he saw when he played knight takes f7.",
+     "moves": [
+      "Nxf7"
+     ],
+     "squares": [
+      "f7"
+     ],
+     "pieces": [],
+     "fenBank": "3rq1k1/pbpn1rb1/1p6/6p1/2B1P3/2P3B1/PP2Q1PP/4RRK1 b - - 1 20",
+     "boardT": 572.5,
+     "fen": "3rq1k1/pbp2Bb1/1p3n2/6p1/4P3/2P3B1/PP2Q1PP/4RRK1 b - - 0 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 571.0
+    }
+   ]
+  },
+  {
+   "i": 39,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White gets two pieces for the rook.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "3rq1k1/pbp2rb1/1p3n2/6p1/2B1P3/2P3B1/PP2Q1PP/4RRK1 w - - 2 21",
+     "boardT": 577.5,
+     "fen": "3rq1k1/pbp2Bb1/1p3n2/6p1/4P3/2P3B1/PP2Q1PP/4RRK1 b - - 0 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 579.0
+    }
+   ]
+  },
+  {
+   "i": 40,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Be very careful with combinations that try to win material, because if they backfire, the whole attack collapses.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3rq1k1/pbp2Bb1/1p3n2/6p1/4P3/2P3B1/PP2Q1PP/4RRK1 b - - 0 21",
+     "boardT": 582.5,
+     "fen": "3r2k1/pbp2qb1/1p3n2/6p1/4P3/2P3B1/PP2Q1PP/4RRK1 w - - 0 22",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 42,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 584.8
+    }
+   ]
+  },
+  {
+   "i": 41,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Black's queen walks into another pin on f7.",
+     "moves": [
+      "Qf7"
+     ],
+     "squares": [
+      "f7"
+     ],
+     "pieces": [],
+     "fenBank": "3r2k1/pbp2qb1/1p3n2/6p1/4P3/2P3B1/PP2Q1PP/4RRK1 w - - 0 22",
+     "boardT": 592.5,
+     "fen": "4r1k1/pbp2qb1/1p3n2/4P1p1/8/2P3B1/PP2Q1PP/4RRK1 w - - 1 23",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 44,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 593.5
+    }
+   ]
+  },
+  {
+   "i": 42,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "e5 pins Black's queen.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5",
+      "f7"
+     ],
+     "pieces": [],
+     "fenBank": "3r2k1/pbp2qb1/1p3n2/4P1p1/8/2P3B1/PP2Q1PP/4RRK1 b - - 0 22",
+     "boardT": 597.5,
+     "fen": "4r1k1/pbp2qb1/1p3n2/4P1p1/8/2P3B1/PP2Q1PP/4RRK1 w - - 1 23",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 44,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 597.8
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,205 @@
+{
+ "moments": [
+  {
+   "i": 0,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "Black answers with g6, the Modern defence.",
+     "moves": [
+      "e4",
+      "g6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/pppppp1p/6p1/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+     "boardT": 17.5,
+     "fen": "rnbqkbnr/pppppp1p/6p1/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 2,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 17.5
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "The opponent is pretty good, so he treats this as a serious game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "other",
+     "sub": "opponent-read",
+     "fenBank": "rnbqkbnr/pppppp1p/6p1/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+     "boardT": 17.5,
+     "fen": "rnbqkbnr/pppppp1p/6p1/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 2,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 17.5
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He is going to show a good positional line in the Modern.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta",
+     "fenBank": "rnbqkbnr/pppppp1p/6p1/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+     "boardT": 17.5,
+     "fen": "rnbqkbnr/pppppp1p/6p1/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 2,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "d4",
+     "t": 20.8
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "A good positional line in the Modern is c3.",
+     "moves": [
+      "c3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqk1nr/ppppppbp/6p1/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 1 3",
+     "boardT": 22.5,
+     "fen": "rnbqk1nr/ppppppbp/6p1/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 1 3",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 4,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 24.2
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "ideas": []
+  },
+  {
+   "i": 4,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "c3 means the bishop on g7 bites on granite against the d4 pawn.",
+     "moves": [
+      "c3"
+     ],
+     "squares": [
+      "c3",
+      "d4",
+      "g7"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqk1nr/ppp1ppbp/3p2p1/8/3PP3/2P5/PP3PPP/RNBQKBNR w KQkq - 0 4",
+     "boardT": 37.5,
+     "fen": "rnbqk1nr/ppp1ppbp/3p2p1/8/3PP3/2P5/PP3PPP/RNBQKBNR w KQkq - 0 4",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 6,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 39.5
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Then the bishop can develop into the little gap on d3.",
+     "moves": [
+      "Bd3"
+     ],
+     "squares": [
+      "d3"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqk1nr/ppp1ppbp/3p2p1/8/3PP3/2P5/PP3PPP/RNBQKBNR w KQkq - 0 4",
+     "boardT": 37.5,
+     "fen": "rnbqk1nr/ppp1ppbp/3p2p1/8/3PP3/2P5/PP3PPP/RNBQKBNR w KQkq - 0 4",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 6,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 39.5
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Bd3 defends the e4 pawn, and the pawn chain protects the d-pawn.",
+     "moves": [
+      "Bd3"
+     ],
+     "squares": [
+      "d3",
+      "e4",
+      "d4",
+      "c3"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqk2r/ppp1ppbp/3p1np1/8/3PP3/2PB4/PP3PPP/RNBQK1NR w KQkq - 2 5",
+     "boardT": 47.5,
+     "fen": "rnbqk2r/ppp1ppbp/3p1np1/8/3PP3/2PB4/PP3PPP/RNBQK1NR w KQkq - 2 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 8,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 49.2
+    }
+   ]
+  }
+ ]
+}

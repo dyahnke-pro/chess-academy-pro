@@ -1,0 +1,174 @@
+{
+ "moments": [
+  {
+   "i": 23,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Fulfil a task with the least valuable piece.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3qrk1/pbp2pb1/1p3npp/4N3/4PP1B/2PB4/PP4PP/R2Q1RK1 w - - 1 15",
+     "boardT": 292.5,
+     "fen": "r3qrk1/pbp2pb1/1p3npp/4N3/4PP1B/2PB4/PP4PP/R2Q1RK1 w - - 1 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 294.8
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Black wants Rd8, which would pin the bishop on d3 to the queen on d1.",
+     "moves": [
+      "Rd8"
+     ],
+     "squares": [
+      "d8",
+      "d1"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r3qrk1/pbp2pb1/1p3npp/4N3/4PP1B/2PB4/PP4PP/R2Q1RK1 w - - 1 15",
+     "boardT": 292.5,
+     "fen": "r3qrk1/pbp2pb1/1p3npp/4N3/4PP1B/2PB4/PP4PP/R2Q1RK1 w - - 1 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 294.8
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "The rook move would follow his rule of using the least valuable piece, but he rejects it because Black's Rd8 would pin.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r3qrk1/pbp2pb1/1p3npp/4N3/4PP1B/2PB4/PP4PP/R2Q1RK1 w - - 1 15",
+     "boardT": 292.5,
+     "fen": "r3qrk1/pbp2pb1/1p3npp/4N3/4PP1B/2PB4/PP4PP/R2Q1RK1 w - - 1 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 294.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's Bb7 creates no threat, so White can keep the extra material more easily.",
+     "moves": [
+      "Bb7"
+     ],
+     "squares": [
+      "b7"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r3qrk1/pbp2pb1/1p3npp/4N3/4PP1B/2PB4/PP4PP/R2Q1RK1 w - - 1 15",
+     "boardT": 282.5,
+     "fen": "r1b1qrk1/p1p2pb1/1p3npp/4p3/2N1PP1B/2PB4/PP4PP/R2Q1RK1 w - - 1 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 26,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 294.8
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Qe2 protects the e4 pawn, which is attacked twice and defended once, and it avoids the pin.",
+     "moves": [
+      "Qe2"
+     ],
+     "squares": [
+      "e2",
+      "e4"
+     ],
+     "pieces": [],
+     "fenBank": "r3qrk1/pbp2pb1/1p3npp/4N3/4PP1B/2PB4/PP2Q1PP/R4RK1 b - - 2 15",
+     "boardT": 312.5,
+     "fen": "r3qrk1/pbp2pb1/1p3npp/4N3/4PP1B/2PB4/PP2Q1PP/R4RK1 b - - 2 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Qe2",
+     "t": 319.6
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White is up material, with nicely centralised pieces.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r3qrk1/pbp2pb1/1p3npp/4N3/4PP1B/2PB4/PP2Q1PP/R4RK1 b - - 2 15",
+     "boardT": 317.5,
+     "fen": "r3qrk1/pbp2pb1/1p3npp/4N3/4PP1B/2PB4/PP2Q1PP/R4RK1 b - - 2 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 29,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 319.6
+    },
+    {
+     "kind": "practical",
+     "about": "board",
+     "text": "This position requires calculation.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r3qrk1/pbp2pb1/1p3npp/4N3/4PP1B/2PB4/PP2Q1PP/R4RK1 b - - 2 15",
+     "boardT": 317.5,
+     "fen": "r3qrk1/pbp2pb1/1p3npp/4N3/4PP1B/2PB4/PP2Q1PP/R4RK1 b - - 2 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 29,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 319.6
+    }
+   ]
+  }
+ ]
+}

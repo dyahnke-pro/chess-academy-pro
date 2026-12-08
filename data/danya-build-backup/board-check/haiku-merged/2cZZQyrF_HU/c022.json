@@ -1,0 +1,28 @@
+{
+ "moments": [
+  {
+   "i": 74,
+   "ideas": []
+  },
+  {
+   "i": 75,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A queen can retreat to a strong square, since a queen trade was not an option and the attack evaporates.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r6k/p2N1p1p/1p4pq/4Q3/8/3R4/PPP2PPP/1K2R3 b - - 0 24",
+     "boardT": 1397.5,
+     "fen": "r6k/p2N1p1p/1p4pq/4Q3/8/3R4/PPP2PPP/1K2R3 b - - 0 24",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 32,
+     "t": 1397.8
+    }
+   ]
+  }
+ ]
+}

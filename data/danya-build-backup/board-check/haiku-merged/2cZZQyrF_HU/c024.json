@@ -1,0 +1,49 @@
+{
+ "moments": [
+  {
+   "i": 78,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A knight that is not taking part in the attack is a weakness, since the side lacks spare pieces.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r6k/p2N1p1p/1p4pq/4Q3/8/3R4/PPP2PPP/1K2R3 b - - 0 24",
+     "boardT": 1497.5,
+     "fen": "r6k/p2N1p1p/1p4pq/4Q3/8/3R4/PPP2PPP/1K2R3 b - - 0 24",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 33,
+     "t": 1497.4
+    }
+   ]
+  },
+  {
+   "i": 79,
+   "ideas": [
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "In the game, Nc5 and Nd3 chase the queen, and Ng4 decides the attack.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r6k/p2N1p1p/1p4pq/4Q3/8/3R4/PPP2PPP/1K2R3 b - - 0 24",
+     "boardT": 1547.5,
+     "fen": "r2r1qk1/p4ppp/1p1n4/3N4/8/Q7/PPP2PPP/2KRR3 b - - 1 18",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1530.6
+    }
+   ]
+  }
+ ]
+}

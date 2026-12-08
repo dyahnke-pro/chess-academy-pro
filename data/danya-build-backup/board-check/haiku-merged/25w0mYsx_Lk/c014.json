@@ -1,0 +1,162 @@
+{
+ "moments": [
+  {
+   "i": 60,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "He is bringing more pieces into the attack, though the mate is not yet clear.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5b2/p4q1k/1p3P2/4B1QP/8/2P5/Pr4P1/5RK1 b - - 0 31",
+     "boardT": 847.5,
+     "fen": "7k/p4q2/1p3P1b/4BQ1P/8/2P3R1/r5P1/6K1 b - - 5 34",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 67,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 847.5
+    }
+   ]
+  },
+  {
+   "i": 61,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "With all the rest of the pieces in, the attack will be crushing.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5b2/p4q1k/1p3P2/4B1QP/8/2P5/r5P1/5RK1 w - - 0 32",
+     "boardT": 852.5,
+     "fen": "7k/p4q2/1p3P1b/4BQ1P/8/2P3R1/r5P1/6K1 b - - 5 34",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 67,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 854.0
+    }
+   ]
+  },
+  {
+   "i": 62,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Pattern recognition is what finds the finishing move, and a queen check is not always the strongest.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5b2/p4q1k/1p3P2/4B1QP/8/2P2R2/r5P1/6K1 b - - 1 32",
+     "boardT": 867.5,
+     "fen": "7k/p4q2/1p3P1b/4BQ1P/8/2P3R1/4r1P1/6K1 w - - 6 35",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 68,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 867.0
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Puzzle Rush is where this kind of pattern recognition is trained.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "5b2/p4q1k/1p3P2/4B1QP/8/2P2R2/r5P1/6K1 b - - 1 32",
+     "boardT": 867.5,
+     "fen": "7k/p4q2/1p3P1b/4BQ1P/8/2P3R1/4r1P1/6K1 w - - 6 35",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 68,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 867.0
+    }
+   ]
+  },
+  {
+   "i": 63,
+   "ideas": []
+  },
+  {
+   "i": 64,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Qf5 wins the game, if the calculation holds.",
+     "moves": [
+      "Qf5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [],
+     "fenBank": "8/p4q1k/1p3P1b/4BQ1P/8/2P2R2/r5P1/6K1 b - - 3 33",
+     "boardT": 882.5,
+     "fen": "7k/p4qR1/1p3P1b/4BQ1P/8/2P5/4r1P1/6K1 b - - 7 35",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 69,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 880.0
+    }
+   ]
+  },
+  {
+   "i": 65,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Rg7 is the correct, winning move.",
+     "moves": [
+      "Rg7"
+     ],
+     "squares": [
+      "g7"
+     ],
+     "pieces": [],
+     "fenBank": "7k/p4q2/1p3P1b/4BQ1P/8/2P2R2/r5P1/6K1 w - - 4 34",
+     "boardT": 882.5,
+     "fen": "7k/p4qR1/1p3P1b/4BQ1P/8/2P5/4r1P1/6K1 b - - 7 35",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 69,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 882.9
+    }
+   ]
+  }
+ ]
+}

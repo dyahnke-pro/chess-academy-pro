@@ -1,0 +1,193 @@
+{
+ "moments": [
+  {
+   "i": 27,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "d5 fails too: White can ignore everything and win the knight with the pawn.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "r4rk1/pp1qbppp/3p1n2/2p3B1/2Q1P3/2N5/PPP2PPP/2KR3R w - - 2 12",
+     "boardT": 377.5,
+     "fen": "r4rk1/pp1qbppp/3p1n2/2p1P1B1/2Q5/2N5/PPP2PPP/2KR3R b - - 0 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 23,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 379.9
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The pressure on the d-pawn was set up for exactly this moment.",
+     "moves": [],
+     "squares": [
+      "d1",
+      "d6"
+     ],
+     "pieces": [],
+     "fenBank": "r4rk1/pp1qbppp/3p1n2/2p3B1/2Q1P3/2N5/PPP2PPP/2KR3R w - - 2 12",
+     "boardT": 377.5,
+     "fen": "r4rk1/pp1qbppp/3p1n2/2p1P1B1/2Q5/2N5/PPP2PPP/2KR3R b - - 0 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 23,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 379.9
+    }
+   ]
+  },
+  {
+   "i": 28,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If Black takes the queen, White takes back and is a piece up, because White took a knight and Black took no minor piece.",
+     "moves": [
+      "Qxc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r4rk1/pp1qbppp/3p1n2/2p1P1B1/2Q5/2N5/PPP2PPP/2KR3R b - - 0 12",
+     "boardT": 402.5,
+     "fen": "r3nrk1/pp1qbppp/3p4/2p1P1B1/2Q5/2N5/PPP2PPP/2KR3R w - - 1 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 400.7
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "There are a few approaches here, and the simple one is to release the tension.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/pp1qbppp/3p1n2/2p1P1B1/2Q5/2N5/PPP2PPP/2KR3R b - - 0 12",
+     "boardT": 402.5,
+     "fen": "r3nrk1/pp1qbppp/3p4/2p1P1B1/2Q5/2N5/PPP2PPP/2KR3R w - - 1 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 400.7
+    }
+   ]
+  },
+  {
+   "i": 29,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Releasing the tension and winning material is one clear way to play this.",
+     "moves": [
+      "Bxe7"
+     ],
+     "squares": [
+      "e7"
+     ],
+     "pieces": [],
+     "fenBank": "r3nrk1/pp1qbppp/3p4/2p1P1B1/2Q5/2N5/PPP2PPP/2KR3R w - - 1 13",
+     "boardT": 417.5,
+     "fen": "r3nrk1/pp1qbppp/3p4/2p1P1B1/2Q5/2N5/PPP2PPP/2KR3R w - - 1 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 419.0
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Taking the bishop, then the pawn, then the c5 pawn is the concrete plan.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3nrk1/pp1qbppp/3p4/2p1P1B1/2Q5/2N5/PPP2PPP/2KR3R w - - 1 13",
+     "boardT": 417.5,
+     "fen": "r3nrk1/pp1qbppp/3p4/2p1P1B1/2Q5/2N5/PPP2PPP/2KR3R w - - 1 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 419.0
+    }
+   ]
+  },
+  {
+   "i": 30,
+   "ideas": []
+  },
+  {
+   "i": 31,
+   "ideas": []
+  },
+  {
+   "i": 32,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "exd6 wins a pawn and leaves Black's position flimsy, with a pin.",
+     "moves": [
+      "exd6"
+     ],
+     "squares": [
+      "d6",
+      "e7"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "r3nrk1/pp2qppp/3P4/2p5/2Q5/2N5/PPP2PPP/2KR3R b - - 0 14",
+     "boardT": 437.5,
+     "fen": "r4rk1/pp2qppp/3n4/2Q5/8/2N5/PPP2PPP/2KR3R b - - 0 15",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 29,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 435.2
+    }
+   ]
+  }
+ ]
+}

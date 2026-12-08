@@ -1,0 +1,152 @@
+{
+ "moments": [
+  {
+   "i": 25,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Black's c5 push weakened the centre and d6, which is almost a decisive mistake.",
+     "moves": [
+      "c5"
+     ],
+     "squares": [
+      "c5",
+      "d6"
+     ],
+     "pieces": [],
+     "fenBank": "r4rk1/pp1qbppp/3p1n2/2p3B1/2Q1P3/2N5/PPP2PPP/2KR3R w - - 2 12",
+     "boardT": 327.5,
+     "fen": "r4rk1/pp1qbppp/3p1n2/2p1P1B1/2Q5/2N5/PPP2PPP/2KR3R b - - 0 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 325.8
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Nd5 is the obvious strong move, and Black's position starts to collapse.",
+     "moves": [
+      "Nd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "r4rk1/pp1qbppp/3p1n2/2p3B1/2Q1P3/2N5/PPP2PPP/2KR3R w - - 2 12",
+     "boardT": 327.5,
+     "fen": "r4rk1/pp1qbppp/3p1n2/2p1P1B1/2Q5/2N5/PPP2PPP/2KR3R b - - 0 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 325.8
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Black must play precisely here to avoid losing.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/pp1qbppp/3p1n2/2p3B1/2Q1P3/2N5/PPP2PPP/2KR3R w - - 2 12",
+     "boardT": 327.5,
+     "fen": "r4rk1/pp1qbppp/3p1n2/2p1P1B1/2Q5/2N5/PPP2PPP/2KR3R b - - 0 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 325.8
+    }
+   ]
+  },
+  {
+   "i": 26,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "This is a Philidor reached by transposition.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/pp1qbppp/3p1n2/2p3B1/2Q1P3/2N5/PPP2PPP/2KR3R w - - 2 12",
+     "boardT": 352.5,
+     "fen": "r4rk1/pp1qbppp/3p1n2/2p1P1B1/2Q5/2N5/PPP2PPP/2KR3R b - - 0 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 23,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 352.9
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "The knight move to g4 loses a piece on c7, so it fails.",
+     "moves": [
+      "Ng4"
+     ],
+     "squares": [
+      "g4",
+      "c7"
+     ],
+     "pieces": [],
+     "fenBank": "r4rk1/pp1qbppp/3p1n2/2p3B1/2Q1P3/2N5/PPP2PPP/2KR3R w - - 2 12",
+     "boardT": 352.5,
+     "fen": "r4rk1/pp1qbppp/3p1n2/2p1P1B1/2Q5/2N5/PPP2PPP/2KR3R b - - 0 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 23,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 352.9
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "h6 fails, since the pawn still wins the knight.",
+     "moves": [
+      "h6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [],
+     "fenBank": "r4rk1/pp1qbppp/3p1n2/2p3B1/2Q1P3/2N5/PPP2PPP/2KR3R w - - 2 12",
+     "boardT": 352.5,
+     "fen": "r4rk1/pp1qbppp/3p1n2/2p1P1B1/2Q5/2N5/PPP2PPP/2KR3R b - - 0 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 23,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 352.9
+    }
+   ]
+  }
+ ]
+}

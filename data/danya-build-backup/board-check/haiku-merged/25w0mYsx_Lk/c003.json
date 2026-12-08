@@ -1,0 +1,195 @@
+{
+ "moments": [
+  {
+   "i": 17,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "The bishop on h4 pins the knight on f6 to the queen on e7.",
+     "moves": [
+      "Bh4"
+     ],
+     "squares": [
+      "h4",
+      "f6",
+      "e7"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/p1p1qpb1/1p3npp/4p3/2N1P2B/2PB4/PP3PPP/R2Q1RK1 w - - 0 13",
+     "boardT": 162.5,
+     "fen": "r1b2rk1/p1p1qpb1/1p3npp/4p3/2N1P2B/2PB4/PP3PPP/R2Q1RK1 w - - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 164.2
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Pressure on e5 can dislodge that pawn, so we play f4.",
+     "moves": [
+      "f4"
+     ],
+     "squares": [
+      "e5",
+      "f4"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/p1p1qpb1/1p3npp/4p3/2N1P2B/2PB4/PP3PPP/R2Q1RK1 w - - 0 13",
+     "boardT": 162.5,
+     "fen": "r1b2rk1/p1p1qpb1/1p3npp/4p3/2N1P2B/2PB4/PP3PPP/R2Q1RK1 w - - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 164.2
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "f4 is risky, because it weakens White's king side.",
+     "moves": [
+      "f4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r1b2rk1/p1p1qpb1/1p3npp/4p3/2N1PP1B/2PB4/PP4PP/R2Q1RK1 b - - 0 13",
+     "boardT": 177.5,
+     "fen": "r1b2rk1/p1p1qpb1/1p3npp/4p3/2N1PP1B/2PB4/PP4PP/R2Q1RK1 b - - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 24,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "f4",
+     "t": 194.0
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If Black takes on f4, e5 wins the pinned knight, because it cannot move.",
+     "moves": [
+      "exf4",
+      "e5"
+     ],
+     "squares": [
+      "f4",
+      "e5",
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/p1p1qpb1/1p3npp/4p3/2N1PP1B/2PB4/PP4PP/R2Q1RK1 b - - 0 13",
+     "boardT": 192.5,
+     "fen": "r1b2rk1/p1p1qpb1/1p3npp/4p3/2N1PP1B/2PB4/PP4PP/R2Q1RK1 b - - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 194.0
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If g5, we take the knight, which attacks the queen.",
+     "moves": [
+      "g5"
+     ],
+     "squares": [
+      "g5",
+      "f6",
+      "e7"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/p1p1qpb1/1p3npp/4p3/2N1PP1B/2PB4/PP4PP/R2Q1RK1 b - - 0 13",
+     "boardT": 192.5,
+     "fen": "r1b2rk1/p1p1qpb1/1p3npp/4p3/2N1PP1B/2PB4/PP4PP/R2Q1RK1 b - - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 194.0
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Qc5+ is the check Black may find, and there is a good reply to it.",
+     "moves": [
+      "Qc5+"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/p1p1qpb1/1p3npp/4p3/2N1PP1B/2PB4/PP4PP/R2Q1RK1 b - - 0 13",
+     "boardT": 192.5,
+     "fen": "r1b2rk1/p1p1qpb1/1p3npp/4p3/2N1PP1B/2PB4/PP4PP/R2Q1RK1 b - - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 194.0
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "The reply to Qc5+ is the reason he played f4.",
+     "moves": [
+      "f4",
+      "Qc5+"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1b2rk1/p1p1qpb1/1p3npp/4p3/2N1PP1B/2PB4/PP4PP/R2Q1RK1 b - - 0 13",
+     "boardT": 177.5,
+     "fen": "r1b2rk1/p1p1qpb1/1p3npp/4p3/2N1PP1B/2PB4/PP4PP/R2Q1RK1 b - - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 24,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "f4",
+     "t": 194.0
+    }
+   ]
+  }
+ ]
+}

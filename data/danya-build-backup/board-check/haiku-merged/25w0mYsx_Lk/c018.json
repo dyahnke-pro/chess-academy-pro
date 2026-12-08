@@ -1,0 +1,173 @@
+{
+ "moments": [
+  {
+   "i": 75,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "We cannot take the bishop on g3, because the queen protects it.",
+     "moves": [
+      "Bxg3"
+     ],
+     "squares": [
+      "g3"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "7k/p4qRQ/1p3P1b/4r2P/8/2P5/6P1/6K1 b - - 1 36",
+     "boardT": 1082.5,
+     "fen": "r3qrk1/pbp2p2/1p6/4b1p1/4B3/2P3B1/PP2Q1PP/R4RK1 w - - 0 19",
+     "boardKind": "line",
+     "boardBase": "r3qrk1/pbp2pb1/1p3n2/4N1p1/4P3/2PB2B1/PP2Q1PP/R4RK1 b - - 1 17",
+     "boardLine": [
+      "Nxe4",
+      "Bxe4",
+      "Bxe5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1079.9
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Give up a pawn to mobilise the attack only when the attack is strong enough, and here it is not.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "7k/p4qRQ/1p3P1b/4r2P/8/2P5/6P1/6K1 b - - 1 36",
+     "boardT": 1077.5,
+     "fen": "r3qrk1/pbp2pb1/1p6/4N1p1/4n3/2PB2B1/PP2Q1PP/R4RK1 w - - 0 18",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r3qrk1/pbp2pb1/1p3n2/4N1p1/4P3/2PB2B1/PP2Q1PP/R4RK1 b - - 1 17",
+     "boardLine": [
+      "Nxe4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1079.9
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "White does not have enough pieces for the attack here.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "7k/p4qRQ/1p3P1b/4r2P/8/2P5/6P1/6K1 b - - 1 36",
+     "boardT": 1077.5,
+     "fen": "r3qrk1/pbp2pb1/1p6/4N1p1/4n3/2PB2B1/PP2Q1PP/R4RK1 w - - 0 18",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r3qrk1/pbp2pb1/1p3n2/4N1p1/4P3/2PB2B1/PP2Q1PP/R4RK1 b - - 1 17",
+     "boardLine": [
+      "Nxe4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1079.9
+    }
+   ]
+  },
+  {
+   "i": 76,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Taking the bishop is the obvious move, and it is bad, because the queens stand in a standoff and White's queen is undefended.",
+     "moves": [],
+     "squares": [
+      "h6",
+      "h7"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "7k/p4qRQ/1p3P1b/4r2P/8/2P5/6P1/6K1 b - - 1 36",
+     "boardT": 1112.5,
+     "fen": "r3qrk1/pbp2p2/1p6/4b1p1/4B3/2P3B1/PP2Q1PP/R4RK1 w - - 0 19",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r3qrk1/pbp2pb1/1p3n2/4N1p1/4P3/2PB2B1/PP2Q1PP/R4RK1 b - - 1 17",
+     "boardLine": [
+      "Nxe4",
+      "Bxe4",
+      "Bxe5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1111.7
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Bishop to d4 is check, a discovered check that wins.",
+     "moves": [
+      "Bd4+"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "7k/p4qRQ/1p3P1b/4r2P/8/2P5/6P1/6K1 b - - 1 36",
+     "boardT": 1112.5,
+     "fen": "r3qrk1/pbp2p2/1p6/4b1p1/4B3/2P3B1/PP2Q1PP/R4RK1 w - - 0 19",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r3qrk1/pbp2pb1/1p3n2/4N1p1/4P3/2PB2B1/PP2Q1PP/R4RK1 b - - 1 17",
+     "boardLine": [
+      "Nxe4",
+      "Bxe4",
+      "Bxe5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1111.7
+    },
+    {
+     "kind": "weakness",
+     "about": "general",
+     "text": "Playing f4 created a weakness along this diagonal.",
+     "moves": [
+      "f4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "7k/p4qRQ/1p3P1b/4r2P/8/2P5/6P1/6K1 b - - 1 36",
+     "boardT": 1112.5,
+     "fen": "r3qrk1/pbp2p2/1p6/4b1p1/4B3/2P3B1/PP2Q1PP/R4RK1 w - - 0 19",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r3qrk1/pbp2pb1/1p3n2/4N1p1/4P3/2PB2B1/PP2Q1PP/R4RK1 b - - 1 17",
+     "boardLine": [
+      "Nxe4",
+      "Bxe4",
+      "Bxe5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1111.7
+    }
+   ]
+  }
+ ]
+}

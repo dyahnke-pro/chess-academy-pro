@@ -1,0 +1,103 @@
+{
+ "moments": [
+  {
+   "i": 60,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Bd3 aims at the king once e5 is played, and Black is worse.",
+     "moves": [
+      "Bd3",
+      "e5"
+     ],
+     "squares": [
+      "d3",
+      "e5"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "r6k/p2N1p1p/1p4pq/4Q3/8/3R4/PPP2PPP/1K2R3 b - - 0 24",
+     "boardT": 892.5,
+     "fen": "r1bqk2r/pp2bppp/3p1n2/2p3B1/3QP3/2N5/PPP2PPP/2KR1B1R w kq - 0 9",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 899.9
+    },
+    {
+     "kind": "practical",
+     "about": "board",
+     "text": "Black's position is very cramped, but not structurally unsound.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r6k/p2N1p1p/1p4pq/4Q3/8/3R4/PPP2PPP/1K2R3 b - - 0 24",
+     "boardT": 897.5,
+     "fen": "r2qk2r/pp1Bbppp/3p1n2/2p3B1/3QP3/2N5/PPP2PPP/2KR3R b kq - 0 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 899.9
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black is worse in this position.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r6k/p2N1p1p/1p4pq/4Q3/8/3R4/PPP2PPP/1K2R3 b - - 0 24",
+     "boardT": 897.5,
+     "fen": "r2qk2r/pp1Bbppp/3p1n2/2p3B1/3QP3/2N5/PPP2PPP/2KR3R b kq - 0 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 899.9
+    }
+   ]
+  },
+  {
+   "i": 61,
+   "ideas": [
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "A famous Petrosian game in an English opening shows a similar pattern.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r6k/p2N1p1p/1p4pq/4Q3/8/3R4/PPP2PPP/1K2R3 b - - 0 24",
+     "boardT": 932.5,
+     "fen": "r2qk2r/pp1nbppp/3p4/2p3B1/3QP3/2N5/PPP2PPP/2KR3R w kq - 0 11",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2qk2r/pp1Bbppp/3p1n2/2p3B1/3QP3/2N5/PPP2PPP/2KR3R b kq - 0 10",
+     "boardLine": [
+      "Nxd7"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 933.1
+    }
+   ]
+  }
+ ]
+}

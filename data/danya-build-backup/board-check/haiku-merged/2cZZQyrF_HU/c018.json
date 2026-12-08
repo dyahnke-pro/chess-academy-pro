@@ -1,0 +1,104 @@
+{
+ "moments": [
+  {
+   "i": 66,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Taking the bishop is forced, since otherwise a rook promotes.",
+     "moves": [],
+     "squares": [
+      "g2"
+     ],
+     "pieces": [],
+     "boardCheck": "unreadable",
+     "fenBank": "r6k/p2N1p1p/1p4pq/4Q3/8/3R4/PPP2PPP/1K2R3 b - - 0 24",
+     "boardT": 1097.5,
+     "fen": "r6k/p2N1p1p/1p4pq/4Q3/8/3R4/PPP2PPP/1K2R3 b - - 0 24",
+     "boardWhy": "no-board",
+     "boardTop": 34,
+     "t": 1099.1
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Keep adding patterns to your arsenal, so you start seeing them on the board.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r6k/p2N1p1p/1p4pq/4Q3/8/3R4/PPP2PPP/1K2R3 b - - 0 24",
+     "boardT": 1097.5,
+     "fen": "r6k/p2N1p1p/1p4pq/4Q3/8/3R4/PPP2PPP/1K2R3 b - - 0 24",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 34,
+     "t": 1099.1
+    }
+   ]
+  },
+  {
+   "i": 67,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After Bxc7 cxd4, material is equal, and if Black takes on d8, White takes d4 and is a pawn up.",
+     "moves": [
+      "Bxc7",
+      "cxd4"
+     ],
+     "squares": [
+      "c7",
+      "d4"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "r6k/p2N1p1p/1p4pq/4Q3/8/3R4/PPP2PPP/1K2R3 b - - 0 24",
+     "boardT": 1142.5,
+     "fen": "r2Bk2r/pp1n1ppp/3p4/8/4P3/2p5/PPP2PPP/2KR3R w kq - 0 13",
+     "boardKind": "line",
+     "boardBase": "r2qk2r/pp1Bbppp/3p1n2/2p3B1/3QP3/2N5/PPP2PPP/2KR3R b kq - 0 10",
+     "boardLine": [
+      "Nxd7",
+      "Bxe7",
+      "cxd4",
+      "Bxd8",
+      "dxc3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1132.3
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "The d6 pawn cannot be defended, so it falls next move.",
+     "moves": [],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "r6k/p2N1p1p/1p4pq/4Q3/8/3R4/PPP2PPP/1K2R3 b - - 0 24",
+     "boardT": 1132.5,
+     "fen": "r2qk2r/pp1nBppp/3p4/8/3pP3/2N5/PPP2PPP/2KR3R w kq - 0 12",
+     "boardKind": "line",
+     "boardBase": "r2qk2r/pp1Bbppp/3p1n2/2p3B1/3QP3/2N5/PPP2PPP/2KR3R b kq - 0 10",
+     "boardLine": [
+      "Nxd7",
+      "Bxe7",
+      "cxd4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1132.3
+    }
+   ]
+  }
+ ]
+}

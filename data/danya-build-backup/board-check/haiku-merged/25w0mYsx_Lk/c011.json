@@ -1,0 +1,201 @@
+{
+ "moments": [
+  {
+   "i": 46,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "White does not want to allow the queen trade, because White wants to keep attacking.",
+     "moves": [],
+     "squares": [
+      "f7"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "4r1k1/p1p2qb1/bp3P2/6p1/8/2P3B1/PP3QPP/4RRK1 b - - 0 24",
+     "boardT": 657.5,
+     "fen": "4r1k1/p1p2qb1/1p3P2/6p1/8/2P3B1/PP3QPP/4RbK1 w - - 0 25",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 48,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 659.4
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "A rook has to protect the pawn on f6.",
+     "moves": [],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "4r1k1/p1p2qb1/bp3P2/6p1/8/2P3B1/PP3QPP/4RRK1 b - - 0 24",
+     "boardT": 657.5,
+     "fen": "4r1k1/p1p2qb1/1p3P2/6p1/8/2P3B1/PP3QPP/4RbK1 w - - 0 25",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 48,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 659.4
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Taking the rook would lead to simplification, which he does not want, because he wants to keep attacking.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "4r1k1/p1p2qb1/bp3P2/6p1/8/2P3B1/PP3QPP/4RRK1 b - - 0 24",
+     "boardT": 657.5,
+     "fen": "4r1k1/p1p2qb1/1p3P2/6p1/8/2P3B1/PP3QPP/4RbK1 w - - 0 25",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 48,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 659.4
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Never forget to check for the opponent's threats before moving.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "4r1k1/p1p2qb1/bp3P2/6p1/8/2P3B1/PP3QPP/4RRK1 b - - 0 24",
+     "boardT": 657.5,
+     "fen": "4r1k1/p1p2qb1/1p3P2/6p1/8/2P3B1/PP3QPP/4RbK1 w - - 0 25",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 48,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 659.4
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Black's bishop to c5 would be a threat, so White can cover that square.",
+     "moves": [
+      "Bc5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "4r1k1/p1p2qb1/bp3P2/6p1/8/2P3B1/PP3QPP/4RRK1 b - - 0 24",
+     "boardT": 662.5,
+     "fen": "4rbk1/p1p2q2/1p3P2/6p1/8/2P3B1/PP3QPP/5RK1 w - - 1 26",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 50,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 659.4
+    }
+   ]
+  },
+  {
+   "i": 47,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Defending against a threat need not be passive: you can move the queen away and attack something at the same time.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "4r1k1/p1p2qb1/1p3P2/6p1/8/2P3B1/PP3QPP/4RbK1 w - - 0 25",
+     "boardT": 687.5,
+     "fen": "4rbk1/p1p2q2/1p3P2/5Qp1/8/2P3B1/PP4PP/5RK1 b - - 2 26",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 51,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 687.8
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "The pawn on g5 is the obvious target.",
+     "moves": [],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [],
+     "fenBank": "4r1k1/p1p2qb1/1p3P2/6p1/8/2P3B1/PP3QPP/4RbK1 w - - 0 25",
+     "boardT": 687.5,
+     "fen": "4rbk1/p1p2q2/1p3P2/5Qp1/8/2P3B1/PP4PP/5RK1 b - - 2 26",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 51,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 687.8
+    }
+   ]
+  },
+  {
+   "i": 48,
+   "ideas": []
+  },
+  {
+   "i": 49,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "There are many ways to win this position, and one is to go full crazy and take on c7.",
+     "moves": [
+      "Bxc7"
+     ],
+     "squares": [
+      "c7"
+     ],
+     "pieces": [],
+     "fenBank": "4rbk1/p1p2q2/1p3P2/6p1/8/2P3B1/PP3QPP/5RK1 w - - 1 26",
+     "boardT": 707.5,
+     "fen": "4r1k1/p1p2q2/1p3P1b/5Qp1/8/2P3B1/PP4PP/5RK1 w - - 3 27",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 52,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 709.6
+    }
+   ]
+  }
+ ]
+}

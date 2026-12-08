@@ -1,0 +1,78 @@
+{
+ "moments": [
+  {
+   "i": 70,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "h4 is a classic GM idea, and h6 only forces a trade that helps White open the h-file.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r6k/p2N1p1p/1p4pq/4Q3/8/3R4/PPP2PPP/1K2R3 b - - 0 24",
+     "boardT": 1232.5,
+     "fen": "r3nrk1/pp1qBpp1/3p3p/2p1P3/2Q4P/2N5/PPP2PP1/2KR3R b - - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r3nrk1/pp1qbppp/3p4/2p1P1B1/2Q5/2N5/PPP2PPP/2KR3R w - - 1 13",
+     "boardLine": [
+      "h4",
+      "h6",
+      "Bxe7"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1231.8
+    }
+   ]
+  },
+  {
+   "i": 71,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "When your queen hangs, the opponent can give up its own queen at any moment, so be careful.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r6k/p2N1p1p/1p4pq/4Q3/8/3R4/PPP2PPP/1K2R3 b - - 0 24",
+     "boardT": 1262.5,
+     "fen": "r2r1qk1/p4ppp/1p1n4/2QN4/8/8/PPP2PPP/2KRR3 w - - 0 18",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1265.0
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "general",
+     "text": "Do not miss checks that also win the queen, such as Qxc7 with check.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r6k/p2N1p1p/1p4pq/4Q3/8/3R4/PPP2PPP/1K2R3 b - - 0 24",
+     "boardT": 1262.5,
+     "fen": "r2r1qk1/p4ppp/1p1n4/2QN4/8/8/PPP2PPP/2KRR3 w - - 0 18",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1265.0
+    }
+   ]
+  }
+ ]
+}

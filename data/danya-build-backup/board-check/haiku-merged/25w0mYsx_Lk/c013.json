@@ -1,0 +1,237 @@
+{
+ "moments": [
+  {
+   "i": 54,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Be5 covers the check with the bishop.",
+     "moves": [
+      "Be5"
+     ],
+     "squares": [
+      "e5",
+      "c5"
+     ],
+     "pieces": [],
+     "fenBank": "6k1/p1B2q2/1p3P1b/5Qp1/7P/2P5/PP2r1P1/5RK1 b - - 0 28",
+     "boardT": 772.5,
+     "fen": "5b2/p1B2q1k/1p3P2/6Q1/7P/2P5/PP2r1P1/5RK1 w - - 1 30",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 58,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 786.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "White is three pawns up, so simplifying is fine.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "6k1/p1B2q2/1p3P1b/5Qp1/7P/2P5/PP2r1P1/5RK1 b - - 0 28",
+     "boardT": 787.5,
+     "fen": "5b2/p4q1k/1p3P2/4B1Q1/7P/2P5/PP2r1P1/5RK1 b - - 2 30",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 59,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 786.5
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Up three pawns, an endgame is completely winning, so you need not overcomplicate it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "6k1/p1B2q2/1p3P1b/5Qp1/7P/2P5/PP2r1P1/5RK1 b - - 0 28",
+     "boardT": 787.5,
+     "fen": "5b2/p4q1k/1p3P2/4B1Q1/7P/2P5/PP2r1P1/5RK1 b - - 2 30",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 59,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 786.5
+    }
+   ]
+  },
+  {
+   "i": 55,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Push the pawn up for now with h5.",
+     "moves": [
+      "h5"
+     ],
+     "squares": [
+      "h5"
+     ],
+     "pieces": [],
+     "fenBank": "5bk1/p1B2q2/1p3P2/5Qp1/7P/2P5/PP2r1P1/5RK1 w - - 1 29",
+     "boardT": 802.5,
+     "fen": "5b2/p4q1k/1p3P2/4B1Q1/7P/2P5/Pr4P1/5RK1 w - - 0 31",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 60,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 802.1
+    }
+   ]
+  },
+  {
+   "i": 56,
+   "ideas": []
+  },
+  {
+   "i": 57,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black is taking White's pawns, so White reorients for checkmate and needs more fuel, which means bringing the rook.",
+     "moves": [],
+     "squares": [
+      "h7"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "5b2/p1B2q1k/1p3P2/6Q1/7P/2P5/PP2r1P1/5RK1 w - - 1 30",
+     "boardT": 812.5,
+     "fen": "5b2/p4q1k/1p3P2/4B1QP/8/2P5/r5P1/5RK1 w - - 0 32",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 62,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 813.1
+    }
+   ]
+  },
+  {
+   "i": 58,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Lift the rook to g3, then play queen to g6 and crush him.",
+     "moves": [
+      "Rg3",
+      "Qg6"
+     ],
+     "squares": [
+      "g3",
+      "g6"
+     ],
+     "pieces": [],
+     "fenBank": "5b2/p4q1k/1p3P2/4B1Q1/7P/2P5/PP2r1P1/5RK1 b - - 2 30",
+     "boardT": 827.5,
+     "fen": "5b2/p4q1k/1p3P2/4B1QP/8/2P2R2/r5P1/6K1 b - - 1 32",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 63,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 827.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "White maintains a large margin, though these are not the most accurate moves.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "5b2/p4q1k/1p3P2/4B1Q1/7P/2P5/PP2r1P1/5RK1 b - - 2 30",
+     "boardT": 827.5,
+     "fen": "5b2/p4q1k/1p3P2/4B1QP/8/2P2R2/r5P1/6K1 b - - 1 32",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 63,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 827.2
+    }
+   ]
+  },
+  {
+   "i": 59,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Playing a little safer is sometimes fine, and the move away with check is fine too.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5b2/p4q1k/1p3P2/4B1Q1/7P/2P5/Pr4P1/5RK1 w - - 0 31",
+     "boardT": 842.5,
+     "fen": "7k/p4q2/1p3P1b/4BQ1P/8/2P2R2/r5P1/6K1 w - - 4 34",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 66,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 840.5
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Complete the rook lift to g3.",
+     "moves": [
+      "Rg3"
+     ],
+     "squares": [
+      "g3"
+     ],
+     "pieces": [],
+     "fenBank": "5b2/p4q1k/1p3P2/4B1Q1/7P/2P5/Pr4P1/5RK1 w - - 0 31",
+     "boardT": 842.5,
+     "fen": "7k/p4q2/1p3P1b/4BQ1P/8/2P2R2/r5P1/6K1 w - - 4 34",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 66,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 840.5
+    }
+   ]
+  }
+ ]
+}

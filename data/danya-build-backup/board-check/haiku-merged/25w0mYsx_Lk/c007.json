@@ -1,0 +1,209 @@
+{
+ "moments": [
+  {
+   "i": 30,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Rf5 is a phenomenal move, and it brings the rooks into the game.",
+     "moves": [
+      "Rf5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [],
+     "fenBank": "3rqrk1/pbp2pb1/1p3n2/4N1p1/4P3/2PB2B1/PP2Q1PP/R4RK1 w - - 2 18",
+     "boardT": 417.5,
+     "fen": "3rqrk1/pbp2pb1/1p3n2/4N1p1/4P3/2PB2B1/PP2Q1PP/R4RK1 w - - 2 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 416.6
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Bring all the pieces into the game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3rqrk1/pbp2pb1/1p3n2/4N1p1/4P3/2PB2B1/PP2Q1PP/R4RK1 w - - 2 18",
+     "boardT": 417.5,
+     "fen": "3rqrk1/pbp2pb1/1p3n2/4N1p1/4P3/2PB2B1/PP2Q1PP/R4RK1 w - - 2 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 416.6
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "If the bishop takes on g5, the capturing side wins the knight and protects its own knight in doing so.",
+     "moves": [
+      "Bxg5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "3rqrk1/pbp2pb1/1p3n2/4N1p1/4P3/2PB2B1/PP2Q1PP/R4RK1 w - - 2 18",
+     "boardT": 417.5,
+     "fen": "3rqrk1/pbp2pb1/1p3n2/4N1p1/4P3/2PB2B1/PP2Q1PP/R4RK1 w - - 2 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 416.6
+    }
+   ]
+  },
+  {
+   "i": 31,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "board",
+     "text": "That pawn was not under attack; the point is overprotecting it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3rqrk1/pbp2pb1/1p3n2/4N1p1/4P3/2PB2B1/PP2Q1PP/R4RK1 w - - 2 18",
+     "boardT": 432.5,
+     "fen": "3rqrk1/pbp2pb1/1p3n2/4N1p1/4P3/2PB2B1/PP2Q1PP/R4RK1 w - - 2 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 434.1
+    }
+   ]
+  },
+  {
+   "i": 32,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "White's foundation must be solid before launching an attack: prepare slowly, attack fast.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "3rqrk1/pbp2pb1/1p3n2/4N1p1/4P3/2PB2B1/PP2Q1PP/4RRK1 b - - 3 18",
+     "boardT": 452.5,
+     "fen": "3rqrk1/pbp2pb1/1p3n2/4N1p1/4P3/2PB2B1/PP2Q1PP/4RRK1 b - - 3 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 453.5
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Re1 defends the pawn more than the bishop, which is defended twice anyway.",
+     "moves": [
+      "Re1"
+     ],
+     "squares": [
+      "e1",
+      "e4",
+      "g3"
+     ],
+     "pieces": [],
+     "fenBank": "3rqrk1/pbp2pb1/1p3n2/4N1p1/4P3/2PB2B1/PP2Q1PP/4RRK1 b - - 3 18",
+     "boardT": 452.5,
+     "fen": "3rqrk1/pbp2pb1/1p3n2/4N1p1/4P3/2PB2B1/PP2Q1PP/4RRK1 b - - 3 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 453.5
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The queen can stop babysitting the pawn later.",
+     "moves": [],
+     "squares": [
+      "e2",
+      "e4"
+     ],
+     "pieces": [],
+     "fenBank": "3rqrk1/pbp2pb1/1p3n2/4N1p1/4P3/2PB2B1/PP2Q1PP/4RRK1 b - - 3 18",
+     "boardT": 452.5,
+     "fen": "3rqrk1/pbp2pb1/1p3n2/4N1p1/4P3/2PB2B1/PP2Q1PP/4RRK1 b - - 3 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 453.5
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Re1 harmoniously positions the rook, and it is oriented toward the future, though it may not come in handy.",
+     "moves": [
+      "Re1"
+     ],
+     "squares": [
+      "e1"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "e1"
+      }
+     ],
+     "checked": "added-by-checker",
+     "fenBank": "3rqrk1/pbp2pb1/1p3n2/4N1p1/4P3/2PB2B1/PP2Q1PP/4RRK1 b - - 3 18",
+     "boardT": 452.5,
+     "fen": "3rqrk1/pbp2pb1/1p3n2/4N1p1/4P3/2PB2B1/PP2Q1PP/4RRK1 b - - 3 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 453.5
+    }
+   ]
+  }
+ ]
+}

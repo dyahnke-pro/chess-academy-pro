@@ -1,0 +1,160 @@
+{
+ "moments": [
+  {
+   "i": 71,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "After a committal pawn move, readjust: work out the drawbacks and which squares have been weakened.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "7k/p4qRQ/1p3P1b/4r2P/8/2P5/6P1/6K1 b - - 1 36",
+     "boardT": 952.5,
+     "fen": "r1b2rk1/pppnqpb1/7p/4p1p1/2N1P3/2PB2B1/PP3PPP/R2Q1RK1 w - - 2 14",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/ppp1qpb1/5npp/4p3/2N1P2B/2PB4/PP3PPP/R2Q1RK1 b - - 3 12",
+     "boardLine": [
+      "g5",
+      "Bg3",
+      "Nd7"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 952.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The move g5 weakens the f5 square.",
+     "moves": [
+      "g5"
+     ],
+     "squares": [
+      "g5",
+      "f5"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "7k/p4qRQ/1p3P1b/4r2P/8/2P5/6P1/6K1 b - - 1 36",
+     "boardT": 952.5,
+     "fen": "r1b2rk1/pppnqpb1/7p/4p1p1/2N1P3/2PB2B1/PP3PPP/R2Q1RK1 w - - 2 14",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/ppp1qpb1/5npp/4p3/2N1P2B/2PB4/PP3PPP/R2Q1RK1 b - - 3 12",
+     "boardLine": [
+      "g5",
+      "Bg3",
+      "Nd7"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 952.8
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A knight is the default piece to occupy an outpost, so look for other pieces only when a knight cannot.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "7k/p4qRQ/1p3P1b/4r2P/8/2P5/6P1/6K1 b - - 1 36",
+     "boardT": 952.5,
+     "fen": "r1b2rk1/pppnqpb1/7p/4p1p1/2N1P3/2PB2B1/PP3PPP/R2Q1RK1 w - - 2 14",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/ppp1qpb1/5npp/4p3/2N1P2B/2PB4/PP3PPP/R2Q1RK1 b - - 3 12",
+     "boardLine": [
+      "g5",
+      "Bg3",
+      "Nd7"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 952.8
+    }
+   ]
+  },
+  {
+   "i": 72,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Accessing f5 at once puts a heavy burden on the bishop, taking it out of play.",
+     "moves": [],
+     "squares": [
+      "f5",
+      "h6"
+     ],
+     "pieces": [],
+     "fenBank": "7k/p4qRQ/1p3P1b/4r2P/8/2P5/6P1/6K1 b - - 1 36",
+     "boardT": 987.5,
+     "fen": "r1b2rk1/p1p1qpb1/1p3npp/4p3/2N1P2B/2PB4/PP3PPP/R2Q1RK1 w - - 0 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 984.6
+    },
+    {
+     "kind": "move-purpose",
+     "about": "general",
+     "text": "f4 is the key move.",
+     "moves": [
+      "f4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "7k/p4qRQ/1p3P1b/4r2P/8/2P5/6P1/6K1 b - - 1 36",
+     "boardT": 987.5,
+     "fen": "r1b2rk1/p1p1qpb1/1p3npp/4p3/2N1P2B/2PB4/PP3PPP/R2Q1RK1 w - - 0 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 984.6
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Play is not only about getting things done; threatening to get things done also puts general strain on the opponent's position.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "7k/p4qRQ/1p3P1b/4r2P/8/2P5/6P1/6K1 b - - 1 36",
+     "boardT": 987.5,
+     "fen": "r1b2rk1/p1p1qpb1/1p3npp/4p3/2N1P2B/2PB4/PP3PPP/R2Q1RK1 w - - 0 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 984.6
+    }
+   ]
+  }
+ ]
+}

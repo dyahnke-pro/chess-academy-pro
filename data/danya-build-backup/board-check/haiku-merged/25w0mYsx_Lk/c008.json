@@ -1,0 +1,190 @@
+{
+ "moments": [
+  {
+   "i": 33,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "White could take the knight on d7.",
+     "moves": [
+      "Nxd7"
+     ],
+     "squares": [
+      "e5",
+      "d7"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "3rqrk1/pbp2pb1/1p3n2/4N1p1/4P3/2PB2B1/PP2Q1PP/4RRK1 b - - 3 18",
+     "boardT": 472.5,
+     "fen": "3rqrk1/pbp2pb1/1p3n2/4N1p1/4P3/2PB2B1/PP2Q1PP/4RRK1 b - - 3 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 474.7
+    }
+   ]
+  },
+  {
+   "i": 34,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Taking the knight on d7 would not be a bad idea, but the knight is a significant attacking asset for Black.",
+     "moves": [
+      "Nxd7"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [],
+     "fenBank": "3rqrk1/pbpn1pb1/1p6/4N1p1/4P3/2PB2B1/PP2Q1PP/4RRK1 w - - 4 19",
+     "boardT": 502.5,
+     "fen": "3rqrk1/pbpn1pb1/1p6/4N1p1/4P3/2PB2B1/PP2Q1PP/4RRK1 w - - 4 19",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 36,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 500.3
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "White has a pretty tactic here, and Black's king is very weak.",
+     "moves": [],
+     "squares": [
+      "g8"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "3rqrk1/pbpn1pb1/1p6/4N1p1/4P3/2PB2B1/PP2Q1PP/4RRK1 w - - 4 19",
+     "boardT": 502.5,
+     "fen": "3rqrk1/pbpn1pb1/1p6/4N1p1/4P3/2PB2B1/PP2Q1PP/4RRK1 w - - 4 19",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 36,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 500.3
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "When the opponent's king is weak, look for tactics first, starting with captures.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "3rqrk1/pbpn1pb1/1p6/4N1p1/4P3/2PB2B1/PP2Q1PP/4RRK1 w - - 4 19",
+     "boardT": 502.5,
+     "fen": "3rqrk1/pbpn1pb1/1p6/4N1p1/4P3/2PB2B1/PP2Q1PP/4RRK1 w - - 4 19",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 36,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 500.3
+    }
+   ]
+  },
+  {
+   "i": 35,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Nxf7 is the only capture near the king side, and it opens the attack.",
+     "moves": [
+      "Nxf7"
+     ],
+     "squares": [
+      "f7"
+     ],
+     "pieces": [],
+     "fenBank": "3rqrk1/pbpn1pb1/1p6/4N1p1/4P3/2PB2B1/PP2Q1PP/4RRK1 w - - 4 19",
+     "boardT": 532.5,
+     "fen": "3rqrk1/pbpn1pb1/1p6/4N1p1/4P3/2PB2B1/PP2Q1PP/4RRK1 w - - 4 19",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 36,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 530.4
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The light-squared bishop can go to c4 and attack down the diagonal toward the king.",
+     "moves": [
+      "Bc4"
+     ],
+     "squares": [
+      "c4",
+      "g8"
+     ],
+     "pieces": [],
+     "fenBank": "3rqrk1/pbpn1pb1/1p6/4N1p1/4P3/2PB2B1/PP2Q1PP/4RRK1 w - - 4 19",
+     "boardT": 532.5,
+     "fen": "3rqrk1/pbpn1pb1/1p6/4N1p1/4P3/2PB2B1/PP2Q1PP/4RRK1 w - - 4 19",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 36,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 530.4
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "It is not that simple, which is why taking the rook first is also an option, since Black cannot take with the queen.",
+     "moves": [
+      "Rxf7"
+     ],
+     "squares": [
+      "f7"
+     ],
+     "pieces": [],
+     "fenBank": "3rqrk1/pbpn1pb1/1p6/4N1p1/4P3/2PB2B1/PP2Q1PP/4RRK1 w - - 4 19",
+     "boardT": 532.5,
+     "fen": "3rqrk1/pbpn1pb1/1p6/4N1p1/4P3/2PB2B1/PP2Q1PP/4RRK1 w - - 4 19",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 36,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 530.4
+    }
+   ]
+  },
+  {
+   "i": 36,
+   "ideas": []
+  }
+ ]
+}

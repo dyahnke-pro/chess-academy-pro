@@ -1,0 +1,192 @@
+{
+ "moments": [
+  {
+   "i": 50,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Qf5 is a sexy move, because Black cannot take with the rook.",
+     "moves": [
+      "Qf5"
+     ],
+     "squares": [
+      "f5",
+      "e8"
+     ],
+     "pieces": [],
+     "fenBank": "4rbk1/p1p2q2/1p3P2/5Qp1/8/2P3B1/PP4PP/5RK1 b - - 2 26",
+     "boardT": 727.5,
+     "fen": "4r1k1/p1B2q2/1p3P1b/5Qp1/8/2P5/PP4PP/5RK1 b - - 0 27",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 53,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 729.2
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Bxc7 wins the pawn, and Re2 is Black's infiltration to the second rank.",
+     "moves": [
+      "Bxc7",
+      "Re2"
+     ],
+     "squares": [
+      "c7",
+      "e2"
+     ],
+     "pieces": [],
+     "fenBank": "4rbk1/p1p2q2/1p3P2/5Qp1/8/2P3B1/PP4PP/5RK1 b - - 2 26",
+     "boardT": 722.5,
+     "fen": "4r1k1/p1p2q2/1p3P1b/5Qp1/8/2P3B1/PP4PP/5RK1 w - - 3 27",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 52,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 729.2
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "h4 is another idea, aimed at getting rid of the pawn.",
+     "moves": [
+      "h4"
+     ],
+     "squares": [
+      "h4"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "4rbk1/p1p2q2/1p3P2/5Qp1/8/2P3B1/PP4PP/5RK1 b - - 2 26",
+     "boardT": 727.5,
+     "fen": "4r1k1/p1B2q2/1p3P1b/5Qp1/8/2P5/PP4PP/5RK1 b - - 0 27",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 53,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 729.2
+    }
+   ]
+  },
+  {
+   "i": 51,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A weak king and an undefended piece should set off alarm bells, since a weak king is open to double attacks as well as checkmate.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "4r1k1/p1p2q2/1p3P1b/5Qp1/8/2P3B1/PP4PP/5RK1 w - - 3 27",
+     "boardT": 752.5,
+     "fen": "6k1/p1B2q2/1p3P1b/5Qp1/7P/2P5/PP2r1P1/5RK1 b - - 0 28",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 55,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 754.2
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Qg4 picks off the rook on e8.",
+     "moves": [
+      "Qg4"
+     ],
+     "squares": [
+      "g4",
+      "e8"
+     ],
+     "pieces": [],
+     "fenBank": "4r1k1/p1p2q2/1p3P1b/5Qp1/8/2P3B1/PP4PP/5RK1 w - - 3 27",
+     "boardT": 752.5,
+     "fen": "6k1/p1B2q2/1p3P1b/5Qp1/7P/2P5/PP2r1P1/5RK1 b - - 0 28",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 55,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 754.2
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Queen takes g5 with check, winning another pawn.",
+     "moves": [
+      "Qxg5+"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [],
+     "fenBank": "4r1k1/p1p2q2/1p3P1b/5Qp1/8/2P3B1/PP4PP/5RK1 w - - 3 27",
+     "boardT": 752.5,
+     "fen": "6k1/p1B2q2/1p3P1b/5Qp1/7P/2P5/PP2r1P1/5RK1 b - - 0 28",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 55,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 754.2
+    }
+   ]
+  },
+  {
+   "i": 52,
+   "ideas": []
+  },
+  {
+   "i": 53,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Black wants a queen check on c5, which is not a dangerous check.",
+     "moves": [
+      "Qc5+"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "6k1/p1B2q2/1p3P1b/5Qp1/8/2P5/PP2r1PP/5RK1 w - - 1 28",
+     "boardT": 772.5,
+     "fen": "5b2/p1B2q1k/1p3P2/6Q1/7P/2P5/PP2r1P1/5RK1 w - - 1 30",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 58,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 771.8
+    }
+   ]
+  }
+ ]
+}

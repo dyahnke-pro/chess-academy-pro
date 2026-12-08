@@ -1,0 +1,153 @@
+{
+ "moments": [
+  {
+   "i": 16,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "He suggests a Bb5 check, which Black likely answers with Bd7 and a bishop trade.",
+     "moves": [
+      "Bb5",
+      "Bd7"
+     ],
+     "squares": [
+      "b5",
+      "d7"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pp2bppp/3p1n2/2p3B1/3QP3/2N5/PPP2PPP/2KR1B1R w kq - 0 9",
+     "boardT": 152.5,
+     "fen": "r1bqk2r/pp2bppp/3p1n2/2p3B1/3QP3/2N5/PPP2PPP/2KR1B1R w kq - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 154.8
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Light-squared bishops are good for White from a positional standpoint.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pp2bppp/3p1n2/2p3B1/3QP3/2N5/PPP2PPP/2KR1B1R w kq - 0 9",
+     "boardT": 152.5,
+     "fen": "r1bqk2r/pp2bppp/3p1n2/2p3B1/3QP3/2N5/PPP2PPP/2KR1B1R w kq - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 154.8
+    },
+    {
+     "kind": "weakness",
+     "about": "try",
+     "text": "d5 becomes even weaker.",
+     "moves": [],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pp2bppp/3p1n2/2p3B1/3QP3/2N5/PPP2PPP/2KR1B1R w kq - 0 9",
+     "boardT": 152.5,
+     "fen": "r1bqk2r/pp2bppp/3p1n2/2p3B1/3QP3/2N5/PPP2PPP/2KR1B1R w kq - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 154.8
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "try",
+     "text": "The bishop on e6 somehow controls d5.",
+     "moves": [],
+     "squares": [
+      "e6",
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pp2bppp/3p1n2/2p3B1/3QP3/2N5/PPP2PPP/2KR1B1R w kq - 0 9",
+     "boardT": 177.5,
+     "fen": "r1bqk2r/pp2bppp/3p1n2/2p3B1/3QP3/2N5/PPP2PPP/2KR1B1R w kq - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 179.6
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Once the light-squared bishops are gone, nothing can control d5.",
+     "moves": [],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r1bqk2r/pp2bppp/3p1n2/1Bp3B1/3QP3/2N5/PPP2PPP/2KR3R b kq - 1 9",
+     "boardT": 197.5,
+     "fen": "r1bqk2r/pp2bppp/3p1n2/1Bp3B1/3QP3/2N5/PPP2PPP/2KR3R b kq - 1 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 17,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 195.5
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "White can capture the knight whenever it wants.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pp2bppp/3p1n2/1Bp3B1/3QP3/2N5/PPP2PPP/2KR3R b kq - 1 9",
+     "boardT": 197.5,
+     "fen": "r1bqk2r/pp2bppp/3p1n2/1Bp3B1/3QP3/2N5/PPP2PPP/2KR3R b kq - 1 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 17,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 195.5
+    }
+   ]
+  }
+ ]
+}

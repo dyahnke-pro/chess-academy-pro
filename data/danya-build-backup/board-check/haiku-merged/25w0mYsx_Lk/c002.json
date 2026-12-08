@@ -1,0 +1,284 @@
+{
+ "moments": [
+  {
+   "i": 12,
+   "ideas": []
+  },
+  {
+   "i": 13,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Something has to be done with the b1 knight so the bishop does not stay passive.",
+     "moves": [],
+     "squares": [
+      "b1",
+      "h4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/ppp2pb1/5npp/4p3/4P2B/2PB4/PP3PPP/RN1Q1RK1 w - - 0 11",
+     "boardT": 107.5,
+     "fen": "r1bq1rk1/ppp2pb1/5npp/4p3/4P2B/2PB4/PP3PPP/RN1Q1RK1 w - - 0 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 106.2,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Nd2 loses the bishop, because Qxd3 follows.",
+     "moves": [
+      "Nd2",
+      "Qxd3"
+     ],
+     "squares": [
+      "d2",
+      "d3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/ppp2pb1/5npp/4p3/4P2B/2PB4/PP3PPP/RN1Q1RK1 w - - 0 11",
+     "boardT": 107.5,
+     "fen": "r1bq1rk1/ppp2pb1/5npp/4p3/4P2B/2PB4/PP3PPP/RN1Q1RK1 w - - 0 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 106.2,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "So the knight goes to a3.",
+     "moves": [
+      "Na3"
+     ],
+     "squares": [
+      "a3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/ppp2pb1/5npp/4p3/4P2B/2PB4/PP3PPP/RN1Q1RK1 w - - 0 11",
+     "boardT": 107.5,
+     "fen": "r1bq1rk1/ppp2pb1/5npp/4p3/4P2B/2PB4/PP3PPP/RN1Q1RK1 w - - 0 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 106.2,
+     "boardEye": "ok"
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The knight is heading to c4, which is the ideal square because it attacks.",
+     "moves": [
+      "Nc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/ppp2pb1/5npp/4p3/4P2B/N1PB4/PP3PPP/R2Q1RK1 b - - 1 11",
+     "boardT": 127.5,
+     "fen": "r1bq1rk1/ppp2pb1/5npp/4p3/4P2B/N1PB4/PP3PPP/R2Q1RK1 b - - 1 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 125.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The knight on a3 looks bad, but it is only in transit.",
+     "moves": [
+      "Na3"
+     ],
+     "squares": [
+      "a3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/ppp2pb1/5npp/4p3/4P2B/N1PB4/PP3PPP/R2Q1RK1 b - - 1 11",
+     "boardT": 117.5,
+     "fen": "r1bq1rk1/ppp2pb1/5npp/4p3/4P2B/N1PB4/PP3PPP/R2Q1RK1 b - - 1 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Na3",
+     "t": 125.2
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "His usual analogy: a knight on a3 is like a passenger in transit at an airport.",
+     "moves": [
+      "Na3"
+     ],
+     "squares": [
+      "a3"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "other",
+     "sub": "analogy-joke",
+     "fenBank": "r1bq1rk1/ppp2pb1/5npp/4p3/4P2B/N1PB4/PP3PPP/R2Q1RK1 b - - 1 11",
+     "boardT": 117.5,
+     "fen": "r1bq1rk1/ppp2pb1/5npp/4p3/4P2B/N1PB4/PP3PPP/R2Q1RK1 b - - 1 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Na3",
+     "t": 125.2
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The knight is going to c4 next.",
+     "moves": [
+      "Nc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1b2rk1/ppp1qpb1/5npp/4p3/4P2B/N1PB4/PP3PPP/R2Q1RK1 w - - 2 12",
+     "boardT": 132.5,
+     "fen": "r1b2rk1/ppp1qpb1/5npp/4p3/4P2B/N1PB4/PP3PPP/R2Q1RK1 w - - 2 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 133.0
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Pressure on a piece that ties the opponent down is valuable, not only a direct attack.",
+     "moves": [
+      "Nc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/ppp1qpb1/5npp/4p3/2N1P2B/2PB4/PP3PPP/R2Q1RK1 b - - 3 12",
+     "boardT": 132.5,
+     "fen": "r1b2rk1/ppp1qpb1/5npp/4p3/2N1P2B/2PB4/PP3PPP/R2Q1RK1 b - - 3 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Nc4",
+     "t": 142.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "White is only very slightly better, and Black has equalised.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/ppp1qpb1/5npp/4p3/2N1P2B/2PB4/PP3PPP/R2Q1RK1 b - - 3 12",
+     "boardT": 142.5,
+     "fen": "r1b2rk1/ppp1qpb1/5npp/4p3/2N1P2B/2PB4/PP3PPP/R2Q1RK1 b - - 3 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 23,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 142.2
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Nc4 does not attack the e5 pawn directly, because the queen protects it, but it puts pressure on it.",
+     "moves": [
+      "Nc4"
+     ],
+     "squares": [
+      "c4",
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "c4"
+      }
+     ],
+     "checked": "added-by-checker",
+     "fenBank": "r1b2rk1/ppp1qpb1/5npp/4p3/2N1P2B/2PB4/PP3PPP/R2Q1RK1 b - - 3 12",
+     "boardT": 132.5,
+     "fen": "r1b2rk1/ppp1qpb1/5npp/4p3/2N1P2B/2PB4/PP3PPP/R2Q1RK1 b - - 3 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Nc4",
+     "t": 142.2
+    }
+   ]
+  }
+ ]
+}

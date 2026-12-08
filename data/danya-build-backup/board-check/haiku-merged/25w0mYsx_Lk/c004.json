@@ -1,0 +1,211 @@
+{
+ "moments": [
+  {
+   "i": 19,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "There are three ways to meet a check: take the checking piece, move the king, or block the check.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/p1p1qpb1/1p3npp/4p3/2N1PP1B/2PB4/PP4PP/R2Q1RK1 b - - 0 13",
+     "boardT": 222.5,
+     "fen": "r1b2rk1/p1p1qpb1/1p3npp/4p3/2N1PP1B/2PB4/PP4PP/R2Q1RK1 b - - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 225.0
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Bf2 blocks the check on the diagonal, attacks the queen on c5, and then we win e5.",
+     "moves": [
+      "Bf2"
+     ],
+     "squares": [
+      "f2",
+      "c5",
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/p1p1qpb1/1p3npp/4p3/2N1PP1B/2PB4/PP4PP/R2Q1RK1 b - - 0 13",
+     "boardT": 222.5,
+     "fen": "r1b2rk1/p1p1qpb1/1p3npp/4p3/2N1PP1B/2PB4/PP4PP/R2Q1RK1 b - - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 225.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Bf2 is probably Black's lesser evil, but it is still not a plus for White, and Black loses the central pawn.",
+     "moves": [
+      "Bf2"
+     ],
+     "squares": [
+      "f2",
+      "e5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1b2rk1/p1p1qpb1/1p3npp/4p3/2N1PP1B/2PB4/PP4PP/R2Q1RK1 b - - 0 13",
+     "boardT": 222.5,
+     "fen": "r1b2rk1/p1p1qpb1/1p3npp/4p3/2N1PP1B/2PB4/PP4PP/R2Q1RK1 b - - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 225.0
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A move is not good just because it creates a threat.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1qrk1/p1p2pb1/1p3npp/4p3/2N1PP1B/2PB4/PP4PP/R2Q1RK1 w - - 1 14",
+     "boardT": 252.5,
+     "fen": "r1b1qrk1/p1p2pb1/1p3npp/4p3/2N1PP1B/2PB4/PP4PP/R2Q1RK1 w - - 1 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 251.1
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "fxe5 attacks the knight, but Black simply moves the knight back and opens the rook.",
+     "moves": [
+      "fxe5"
+     ],
+     "squares": [
+      "e5",
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1qrk1/p1p2pb1/1p3npp/4p3/2N1PP1B/2PB4/PP4PP/R2Q1RK1 w - - 1 14",
+     "boardT": 252.5,
+     "fen": "r1b1qrk1/p1p2pb1/1p3npp/4p3/2N1PP1B/2PB4/PP4PP/R2Q1RK1 w - - 1 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 251.1
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's Qe8 is the right move.",
+     "moves": [
+      "Qe8"
+     ],
+     "squares": [
+      "e8"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1b1qrk1/p1p2pb1/1p3npp/4p3/2N1PP1B/2PB4/PP4PP/R2Q1RK1 w - - 1 14",
+     "boardT": 252.5,
+     "fen": "r1b1qrk1/p1p2pb1/1p3npp/4p3/2N1PP1B/2PB4/PP4PP/R2Q1RK1 w - - 1 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 251.1
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black is obviously giving up the e5 pawn here.",
+     "moves": [],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1b1qrk1/p1p2pb1/1p3npp/4p3/2N1PP1B/2PB4/PP4PP/R2Q1RK1 w - - 1 14",
+     "boardT": 252.5,
+     "fen": "r1b1qrk1/p1p2pb1/1p3npp/4p3/2N1PP1B/2PB4/PP4PP/R2Q1RK1 w - - 1 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 251.1
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "A White pawn on e5 would be weak and attacked by three pieces, so White would lose it straight back.",
+     "moves": [],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r1b1qrk1/p1p2pb1/1p3npp/4p3/2N1PP1B/2PB4/PP4PP/R2Q1RK1 w - - 1 14",
+     "boardT": 272.5,
+     "fen": "r1b1qrk1/p1p2pb1/1p3npp/4p3/2N1PP1B/2PB4/PP4PP/R2Q1RK1 w - - 1 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 272.4
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "ideas": []
+  }
+ ]
+}

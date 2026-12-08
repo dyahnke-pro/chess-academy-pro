@@ -1,0 +1,129 @@
+{
+ "moments": [
+  {
+   "i": 47,
+   "ideas": [
+    {
+     "kind": "move-only",
+     "about": "board",
+     "text": "Black keeps the knight.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "r4qk1/p2r1ppp/1p1n4/3N4/8/Q2R4/PPP2PPP/2K1R3 b - - 3 19",
+     "boardT": 702.5,
+     "fen": "r4qk1/p2r1p1p/1p1n1Np1/8/8/Q2R4/PPP2PPP/2K1R3 b - - 1 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 39,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 704.5
+    }
+   ]
+  },
+  {
+   "i": 48,
+   "ideas": [
+    {
+     "kind": "tactic-missed",
+     "about": "board",
+     "text": "Had White played Kb1 earlier, Qh6 would not have been possible.",
+     "moves": [
+      "Kb1",
+      "Qh6"
+     ],
+     "squares": [
+      "b1",
+      "h6"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "r4qk1/p2r1p1p/1p1n2p1/3N4/8/Q2R4/PPP2PPP/2K1R3 w - - 0 20",
+     "boardT": 722.5,
+     "fen": "r6k/p2N1p1p/1p4pq/8/2n5/Q2R4/PPP2PPP/1K2R3 w - - 3 23",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 44,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 720.1
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Black loses the rook after the knight check, and the queen is then exposed.",
+     "moves": [
+      "Nf6+"
+     ],
+     "squares": [
+      "f6",
+      "d7"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "r4qk1/p2r1p1p/1p1n2p1/3N4/8/Q2R4/PPP2PPP/2K1R3 w - - 0 20",
+     "boardT": 722.5,
+     "fen": "r6k/p2N1p1p/1p4pq/8/2n5/Q2R4/PPP2PPP/1K2R3 w - - 3 23",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 44,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 720.1
+    }
+   ]
+  },
+  {
+   "i": 49,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Qc3 would pick off the knight after the check.",
+     "moves": [
+      "Qc3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "r4qk1/p2r1p1p/1p1n1Np1/8/8/Q2R4/PPP2PPP/2K1R3 b - - 1 20",
+     "boardT": 727.5,
+     "fen": "r6k/p2N1p1p/1p4pq/8/2n5/Q2R4/PPP2PPP/1K2R3 w - - 3 23",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 44,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 731.0
+    }
+   ]
+  },
+  {
+   "i": 50,
+   "ideas": []
+  },
+  {
+   "i": 51,
+   "ideas": []
+  },
+  {
+   "i": 52,
+   "ideas": []
+  }
+ ]
+}

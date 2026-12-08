@@ -1,0 +1,71 @@
+{
+ "moments": [
+  {
+   "i": 82,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Rxc7 then Rxc5 and Rxd6 wins, since Black cannot recapture; Nxc7 would leave Black a piece up.",
+     "moves": [
+      "Rxc7",
+      "Rxc5",
+      "Rxd6"
+     ],
+     "squares": [
+      "c7",
+      "c5",
+      "d6"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "r6k/p2N1p1p/1p4pq/4Q3/8/3R4/PPP2PPP/1K2R3 b - - 0 24",
+     "boardT": 1612.5,
+     "fen": "2n3k1/pp2Rppp/8/8/8/8/PPP2PPP/3K4 b - - 0 21",
+     "boardKind": "line",
+     "boardBase": "r2r1qk1/pp3ppp/3n4/2QN4/8/8/PPP2PPP/2KRR3 b - - 4 17",
+     "boardLine": [
+      "Rac8",
+      "Ne7+",
+      "Qxe7",
+      "Qxc8",
+      "Nxc8",
+      "Rxe7",
+      "Rxd1+",
+      "Kxd1"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1630.2
+    }
+   ]
+  },
+  {
+   "i": 83,
+   "ideas": [
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "The game ends with g6 and Nf6.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r6k/p2N1p1p/1p4pq/4Q3/8/3R4/PPP2PPP/1K2R3 b - - 0 24",
+     "boardT": 1662.5,
+     "fen": "r4qk1/p2r1p1p/1p1n1Np1/8/8/Q2R4/PPP2PPP/2K1R3 b - - 1 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 39,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1663.4
+    }
+   ]
+  }
+ ]
+}

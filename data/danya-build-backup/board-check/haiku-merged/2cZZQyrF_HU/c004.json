@@ -1,0 +1,212 @@
+{
+ "moments": [
+  {
+   "i": 19,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "The knight can jump into d5, so White must be careful.",
+     "moves": [],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "r2qk2r/pp1bbppp/3p1n2/1Bp3B1/3QP3/2N5/PPP2PPP/2KR3R w kq - 2 10",
+     "boardT": 207.5,
+     "fen": "r2qk2r/pp1bbppp/3p1n2/1Bp3B1/3QP3/2N5/PPP2PPP/2KR3R w kq - 2 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 213.6
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Taking on d7 immediately reminds him of a famous trap, leading to an endgame to evaluate.",
+     "moves": [
+      "Bxd7",
+      "Nxd7"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "r2qk2r/pp1bbppp/3p1n2/1Bp3B1/3QP3/2N5/PPP2PPP/2KR3R w kq - 2 10",
+     "boardT": 207.5,
+     "fen": "r2qk2r/pp1bbppp/3p1n2/1Bp3B1/3QP3/2N5/PPP2PPP/2KR3R w kq - 2 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 213.6
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After Bxd7, Nxc7 is answered by Bxc7.",
+     "moves": [
+      "Bxd7",
+      "Nxc7",
+      "Bxc7"
+     ],
+     "squares": [
+      "d7",
+      "c7"
+     ],
+     "pieces": [],
+     "fenBank": "r2qk2r/pp1bbppp/3p1n2/1Bp3B1/3QP3/2N5/PPP2PPP/2KR3R w kq - 2 10",
+     "boardT": 207.5,
+     "fen": "r2qk2r/pp1bbppp/3p1n2/1Bp3B1/3QP3/2N5/PPP2PPP/2KR3R w kq - 2 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 213.6
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Taking on g7 would be a blunder, because Black's Bxg5 is check.",
+     "moves": [
+      "Bxg5"
+     ],
+     "squares": [
+      "g5",
+      "g7"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r2qk2r/pp1bbppp/3p1n2/1Bp3B1/3QP3/2N5/PPP2PPP/2KR3R w kq - 2 10",
+     "boardT": 207.5,
+     "fen": "r2qk2r/pp1bbppp/3p1n2/1Bp3B1/3QP3/2N5/PPP2PPP/2KR3R w kq - 2 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 213.6
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After the queens come off, Black's pawn takes the knight and the bishop on d8 is hanging.",
+     "moves": [],
+     "squares": [
+      "d8"
+     ],
+     "pieces": [],
+     "fenBank": "r2qk2r/pp1bbppp/3p1n2/1Bp3B1/3QP3/2N5/PPP2PPP/2KR3R w kq - 2 10",
+     "boardT": 257.5,
+     "fen": "r2qk2r/pp1Bbppp/3p1n2/2p3B1/3QP3/2N5/PPP2PPP/2KR3R b kq - 0 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 242.9
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "In the resulting endgame White is much better.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qk2r/pp1bbppp/3p1n2/1Bp3B1/3QP3/2N5/PPP2PPP/2KR3R w kq - 2 10",
+     "boardT": 257.5,
+     "fen": "r2qk2r/pp1Bbppp/3p1n2/2p3B1/3QP3/2N5/PPP2PPP/2KR3R b kq - 0 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 242.9
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "The bishop has to drop back to h4.",
+     "moves": [
+      "Bh4"
+     ],
+     "squares": [
+      "h4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r2qk2r/pp1bbppp/3p1n2/1Bp3B1/3QP3/2N5/PPP2PPP/2KR3R w kq - 2 10",
+     "boardT": 257.5,
+     "fen": "r2qk2r/pp1Bbppp/3p1n2/2p3B1/3QP3/2N5/PPP2PPP/2KR3R b kq - 0 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 242.9
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "This line is lost, he says, but it is an important line to know.",
+     "moves": [
+      "Bxd7+"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [],
+     "fenBank": "r2qk2r/pp1Bbppp/3p1n2/2p3B1/3QP3/2N5/PPP2PPP/2KR3R b kq - 0 10",
+     "boardT": 257.5,
+     "fen": "r2qk2r/pp1Bbppp/3p1n2/2p3B1/3QP3/2N5/PPP2PPP/2KR3R b kq - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 260.0
+    }
+   ]
+  }
+ ]
+}

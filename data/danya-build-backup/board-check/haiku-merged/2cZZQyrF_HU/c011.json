@@ -1,0 +1,209 @@
+{
+ "moments": [
+  {
+   "i": 43,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Stacking rooks on the d-file maintains pressure on the d6 knight.",
+     "moves": [
+      "Rd3"
+     ],
+     "squares": [
+      "d3",
+      "d6"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "r2r1qk1/p4ppp/1p1n4/2QN4/8/8/PPP2PPP/2KRR3 w - - 0 18",
+     "boardT": 642.5,
+     "fen": "r4qk1/p2r1ppp/1p1n4/3N4/8/Q7/PPP2PPP/2KRR3 w - - 2 19",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 36,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 642.9
+    }
+   ]
+  },
+  {
+   "i": 44,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The rook can lift to g3 for threats, while the rooks double on d1 to trade queens.",
+     "moves": [
+      "Rg3",
+      "Nf6"
+     ],
+     "squares": [
+      "g3",
+      "f6"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "r2r1qk1/p4ppp/1p1n4/3N4/8/Q7/PPP2PPP/2KRR3 b - - 1 18",
+     "boardT": 662.5,
+     "fen": "r4qk1/p2r1ppp/1p1n4/3N4/8/Q2R4/PPP2PPP/2K1R3 b - - 3 19",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 37,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 660.8
+    }
+   ]
+  },
+  {
+   "i": 45,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "This is not a straightforward win, since the opponent defends very well.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4qk1/p2r1ppp/1p1n4/3N4/8/Q7/PPP2PPP/2KRR3 w - - 2 19",
+     "boardT": 672.5,
+     "fen": "r4qk1/p2r1ppp/1p1n4/3N4/8/Q2R4/PPP2PPP/2K1R3 b - - 3 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 37,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 674.3
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Playing the queen move earlier was another option.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4qk1/p2r1ppp/1p1n4/3N4/8/Q7/PPP2PPP/2KRR3 w - - 2 19",
+     "boardT": 672.5,
+     "fen": "r4qk1/p2r1ppp/1p1n4/3N4/8/Q2R4/PPP2PPP/2K1R3 b - - 3 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 37,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 674.3
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White is a pawn up, though the game is not yet a straightforward win.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r4qk1/p2r1ppp/1p1n4/3N4/8/Q7/PPP2PPP/2KRR3 w - - 2 19",
+     "boardT": 672.5,
+     "fen": "r4qk1/p2r1ppp/1p1n4/3N4/8/Q2R4/PPP2PPP/2K1R3 b - - 3 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 37,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 674.3
+    }
+   ]
+  },
+  {
+   "i": 46,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Qb4 was the other square, but Qa3 is protected by a pawn.",
+     "moves": [
+      "Qb4",
+      "Qa3"
+     ],
+     "squares": [
+      "a3",
+      "b4"
+     ],
+     "pieces": [],
+     "fenBank": "r4qk1/p2r1ppp/1p1n4/3N4/8/Q2R4/PPP2PPP/2K1R3 b - - 3 19",
+     "boardT": 687.5,
+     "fen": "r4qk1/p2r1p1p/1p1n2p1/3N4/8/Q2R4/PPP2PPP/2K1R3 w - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 688.7
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "After g6, Nf6+ would fork the king and the rook on d7.",
+     "moves": [
+      "g6",
+      "Nf6+"
+     ],
+     "squares": [
+      "f6",
+      "d7"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r4qk1/p2r1ppp/1p1n4/3N4/8/Q2R4/PPP2PPP/2K1R3 b - - 3 19",
+     "boardT": 682.5,
+     "fen": "r4qk1/p2r1ppp/1p1n4/3N4/8/Q2R4/PPP2PPP/2K1R3 b - - 3 19",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 37,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 688.7
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Long pressure makes an opponent play irrational moves like this one.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4qk1/p2r1ppp/1p1n4/3N4/8/Q2R4/PPP2PPP/2K1R3 b - - 3 19",
+     "boardT": 687.5,
+     "fen": "r4qk1/p2r1p1p/1p1n2p1/3N4/8/Q2R4/PPP2PPP/2K1R3 w - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 688.7
+    }
+   ]
+  }
+ ]
+}

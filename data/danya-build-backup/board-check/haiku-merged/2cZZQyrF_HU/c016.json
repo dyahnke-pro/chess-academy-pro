@@ -1,0 +1,49 @@
+{
+ "moments": [
+  {
+   "i": 62,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Undefended pieces can be very damaging, as a game he is recalling shows.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r6k/p2N1p1p/1p4pq/4Q3/8/3R4/PPP2PPP/1K2R3 b - - 0 24",
+     "boardT": 967.5,
+     "fen": "r6k/p2N1p1p/1p4pq/4Q3/8/3R4/PPP2PPP/1K2R3 b - - 0 24",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 33,
+     "t": 966.3
+    }
+   ]
+  },
+  {
+   "i": 63,
+   "ideas": [
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "In another game, Qb3 wins because the bishop cannot move without allowing a fork on b7.",
+     "moves": [
+      "Qb3"
+     ],
+     "squares": [
+      "b3",
+      "b7"
+     ],
+     "pieces": [],
+     "fenBank": "r6k/p2N1p1p/1p4pq/4Q3/8/3R4/PPP2PPP/1K2R3 b - - 0 24",
+     "boardT": 997.5,
+     "fen": "r6k/p2N1p1p/1p4pq/4Q3/8/3R4/PPP2PPP/1K2R3 b - - 0 24",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 35,
+     "t": 999.5
+    }
+   ]
+  }
+ ]
+}

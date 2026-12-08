@@ -1,0 +1,97 @@
+{
+ "moments": [
+  {
+   "i": 58,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Attacking a piece alone is no reason to move; the threat needs to be unstoppable or part of a plan.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r6k/p2N1p1p/1p4pq/4Q3/8/3R4/PPP2PPP/1K2R3 b - - 0 24",
+     "boardT": 832.5,
+     "fen": "r1bqk2r/pp2bppp/3p1n2/2p3B1/3QP3/2N5/PPP2PPP/2KR1B1R w kq - 0 9",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 833.5
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A threat only counts if it does something else, such as winning material.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r6k/p2N1p1p/1p4pq/4Q3/8/3R4/PPP2PPP/1K2R3 b - - 0 24",
+     "boardT": 832.5,
+     "fen": "r1bqk2r/pp2bppp/3p1n2/2p3B1/3QP3/2N5/PPP2PPP/2KR1B1R w kq - 0 9",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 833.5
+    }
+   ]
+  },
+  {
+   "i": 59,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Keep an eye out for checks along the diagonal toward an uncastled king.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r6k/p2N1p1p/1p4pq/4Q3/8/3R4/PPP2PPP/1K2R3 b - - 0 24",
+     "boardT": 867.5,
+     "fen": "r1bqk2r/pp2bppp/3p1n2/2p3B1/3QP3/2N5/PPP2PPP/2KR1B1R w kq - 0 9",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 866.7
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Bb5 and Qa4 are the kind of checks to watch for on that diagonal.",
+     "moves": [
+      "Bb5",
+      "Qa4"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r6k/p2N1p1p/1p4pq/4Q3/8/3R4/PPP2PPP/1K2R3 b - - 0 24",
+     "boardT": 867.5,
+     "fen": "r1bqk2r/pp2bppp/3p1n2/2p3B1/3QP3/2N5/PPP2PPP/2KR1B1R w kq - 0 9",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 866.7
+    }
+   ]
+  }
+ ]
+}

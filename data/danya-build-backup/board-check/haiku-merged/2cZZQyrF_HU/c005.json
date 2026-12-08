@@ -1,0 +1,149 @@
+{
+ "moments": [
+  {
+   "i": 22,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The queen needs an active square that does not block White's other pieces.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3k2r/pp1qbppp/3p1n2/2p3B1/3QP3/2N5/PPP2PPP/2KR3R w kq - 0 11",
+     "boardT": 272.5,
+     "fen": "r3k2r/pp1qbppp/3p1n2/2p3B1/3QP3/2N5/PPP2PPP/2KR3R w kq - 0 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 270.9
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The rook on d1 should x-ray Black's queen on d7 along the file.",
+     "moves": [],
+     "squares": [
+      "d1",
+      "d7"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "d1"
+      }
+     ],
+     "fenBank": "r3k2r/pp1qbppp/3p1n2/2p3B1/3QP3/2N5/PPP2PPP/2KR3R w kq - 0 11",
+     "boardT": 272.5,
+     "fen": "r3k2r/pp1qbppp/3p1n2/2p3B1/3QP3/2N5/PPP2PPP/2KR3R w kq - 0 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 270.9
+    },
+    {
+     "kind": "piece-square",
+     "about": "try",
+     "text": "A queen on e3 would get in the way of the other pieces.",
+     "moves": [
+      "Qe3"
+     ],
+     "squares": [
+      "e3"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "e3"
+      }
+     ],
+     "fenBank": "r3k2r/pp1qbppp/3p1n2/2p3B1/3QP3/2N5/PPP2PPP/2KR3R w kq - 0 11",
+     "boardT": 272.5,
+     "fen": "r3k2r/pp1qbppp/3p1n2/2p3B1/3QP3/2N5/PPP2PPP/2KR3R w kq - 0 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 270.9
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "Once e3 is ruled out, only one good square is left for the queen.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3k2r/pp1qbppp/3p1n2/2p3B1/3QP3/2N5/PPP2PPP/2KR3R w kq - 0 11",
+     "boardT": 287.5,
+     "fen": "r3k2r/pp1qbppp/3p1n2/2p3B1/3QP3/2N5/PPP2PPP/2KR3R w kq - 0 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 20,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 287.8
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Qc4 presses on Black's position, but b5 is not a real danger since it is defended twice.",
+     "moves": [
+      "Qc4"
+     ],
+     "squares": [
+      "c4",
+      "b5"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "c4"
+      }
+     ],
+     "fenBank": "r3k2r/pp1qbppp/3p1n2/2p3B1/2Q1P3/2N5/PPP2PPP/2KR3R b kq - 1 11",
+     "boardT": 302.5,
+     "fen": "r3k2r/pp1qbppp/3p1n2/2p3B1/2Q1P3/2N5/PPP2PPP/2KR3R b kq - 1 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 304.2
+    }
+   ]
+  }
+ ]
+}

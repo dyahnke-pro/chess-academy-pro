@@ -1,0 +1,70 @@
+{
+ "moments": [
+  {
+   "i": 80,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "general",
+     "text": "The follow-up after Rac8 is more complicated, so the idea needs care.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "r6k/p2N1p1p/1p4pq/4Q3/8/3R4/PPP2PPP/1K2R3 b - - 0 24",
+     "boardT": 1562.5,
+     "fen": "2rr1qk1/pp3ppp/3n4/2QN4/8/8/PPP2PPP/2KRR3 w - - 5 18",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2r1qk1/pp3ppp/3n4/2QN4/8/8/PPP2PPP/2KRR3 b - - 4 17",
+     "boardLine": [
+      "Rac8"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1563.8
+    }
+   ]
+  },
+  {
+   "i": 81,
+   "ideas": [
+    {
+     "kind": "tactic-missed",
+     "about": "try",
+     "text": "Taking the queen first fails, because Black's queen can go to g5 and attack the White queen on e5.",
+     "moves": [
+      "Qg5+"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r6k/p2N1p1p/1p4pq/4Q3/8/3R4/PPP2PPP/1K2R3 b - - 0 24",
+     "boardT": 1607.5,
+     "fen": "2nr2k1/pp2Rppp/8/8/8/8/PPP2PPP/2KR4 b - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2r1qk1/pp3ppp/3n4/2QN4/8/8/PPP2PPP/2KRR3 b - - 4 17",
+     "boardLine": [
+      "Rac8",
+      "Ne7+",
+      "Qxe7",
+      "Qxc8",
+      "Nxc8",
+      "Rxe7"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1597.0
+    }
+   ]
+  }
+ ]
+}

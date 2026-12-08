@@ -1,0 +1,44 @@
+{
+ "moments": [
+  {
+   "i": 64,
+   "ideas": [
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "In another English game, Bb3 wins for White, and it resembles this position.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r6k/p2N1p1p/1p4pq/4Q3/8/3R4/PPP2PPP/1K2R3 b - - 0 24",
+     "boardT": 1032.5,
+     "fen": "r6k/p2N1p1p/1p4pq/4Q3/8/3R4/PPP2PPP/1K2R3 b - - 0 24",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 37,
+     "t": 1032.7
+    }
+   ]
+  },
+  {
+   "i": 65,
+   "ideas": [
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "In another game, after d5 and the g2 capture, Black wins a rook, which shows the same idea.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r6k/p2N1p1p/1p4pq/4Q3/8/3R4/PPP2PPP/1K2R3 b - - 0 24",
+     "boardT": 1067.5,
+     "fen": "r6k/p2N1p1p/1p4pq/4Q3/8/3R4/PPP2PPP/1K2R3 b - - 0 24",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 33,
+     "t": 1065.9
+    }
+   ]
+  }
+ ]
+}

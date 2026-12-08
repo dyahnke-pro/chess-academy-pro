@@ -1,0 +1,43 @@
+{
+ "moments": [
+  {
+   "i": 76,
+   "ideas": []
+  },
+  {
+   "i": 77,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Look at what actually ties a piece down, not the piece that looks strongest.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r6k/p2N1p1p/1p4pq/4Q3/8/3R4/PPP2PPP/1K2R3 b - - 0 24",
+     "boardT": 1472.5,
+     "fen": "r6k/p2N1p1p/1p4pq/4Q3/8/3R4/PPP2PPP/1K2R3 b - - 0 24",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 34,
+     "t": 1464.2
+    },
+    {
+     "kind": "tactic-found",
+     "about": "general",
+     "text": "The rook and pawn tie Black's queen down, and f7 becomes check.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r6k/p2N1p1p/1p4pq/4Q3/8/3R4/PPP2PPP/1K2R3 b - - 0 24",
+     "boardT": 1472.5,
+     "fen": "r6k/p2N1p1p/1p4pq/4Q3/8/3R4/PPP2PPP/1K2R3 b - - 0 24",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 34,
+     "t": 1464.2
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,148 @@
+{
+ "moments": [
+  {
+   "i": 53,
+   "ideas": []
+  },
+  {
+   "i": 54,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Taking with the knight is the classy choice, since it sets up a discovered check.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r6k/p2N1p1p/1p4pq/8/2n5/Q2R4/PPP2PPP/1K2R3 w - - 3 23",
+     "boardT": 752.5,
+     "fen": "r6k/p2N1p1p/1p4pq/4n3/8/2QR4/PPP2PPP/1K2R3 w - - 5 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 46,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 751.0
+    }
+   ]
+  },
+  {
+   "i": 55,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Qc3+ checks the black king on h8 along the long diagonal.",
+     "moves": [
+      "Qc3"
+     ],
+     "squares": [
+      "c3",
+      "h8"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r6k/p2N1p1p/1p4pq/8/2n5/2QR4/PPP2PPP/1K2R3 b - - 4 23",
+     "boardT": 762.5,
+     "fen": "r6k/p2N1p1p/1p4pq/4Q3/8/3R4/PPP2PPP/1K2R3 b - - 0 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 47,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 760.8
+    }
+   ]
+  },
+  {
+   "i": 56,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "general",
+     "text": "d6 is a strange, unnecessary move, and Nf6 was the main line he considered.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "r6k/p2N1p1p/1p4pq/4n3/8/2QR4/PPP2PPP/1K2R3 w - - 5 24",
+     "boardT": 772.5,
+     "fen": "r6k/p2N1p1p/1p4pq/4Q3/8/3R4/PPP2PPP/1K2R3 b - - 0 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 47,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 774.5
+    }
+   ]
+  },
+  {
+   "i": 57,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Bg4 is the consistent move, while exd4 and Nxd4 is passive.",
+     "moves": [
+      "Bg4",
+      "exd4",
+      "Nxd4"
+     ],
+     "squares": [
+      "g4",
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "r6k/p2N1p1p/1p4pq/4Q3/8/3R4/PPP2PPP/1K2R3 b - - 0 24",
+     "boardT": 802.5,
+     "fen": "r1bqk2r/ppp1bppp/3p1n2/6B1/3QP3/2N5/PPP2PPP/2KR1B1R b kq - 4 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 800.3
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Black's earlier c5 created long-term weaknesses, which the streamer calls almost decisive.",
+     "moves": [
+      "c5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r6k/p2N1p1p/1p4pq/4Q3/8/3R4/PPP2PPP/1K2R3 b - - 0 24",
+     "boardT": 802.5,
+     "fen": "r1bqk2r/ppp1bppp/3p1n2/6B1/3QP3/2N5/PPP2PPP/2KR1B1R b kq - 4 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 800.3
+    }
+   ]
+  }
+ ]
+}

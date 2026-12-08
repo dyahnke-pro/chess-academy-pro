@@ -1,0 +1,79 @@
+{
+ "moments": [
+  {
+   "i": 83,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Lifting the rook to g7 has the same concept: check and unseating the king, and then Qh8+ is check again.",
+     "moves": [
+      "Rg7",
+      "Qh8+"
+     ],
+     "squares": [
+      "g7",
+      "h8"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "7k/p4qRQ/1p3P1b/4r2P/8/2P5/6P1/6K1 b - - 1 36",
+     "boardT": 1337.5,
+     "fen": "7k/p4q2/1p3P1b/4BQ1P/8/2P3R1/4r1P1/6K1 w - - 6 35",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 68,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1334.1
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "These are the same pattern, with promotion and pawns on the seventh rank, and you can practise it with puzzles.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "7k/p4qRQ/1p3P1b/4r2P/8/2P5/6P1/6K1 b - - 1 36",
+     "boardT": 1337.5,
+     "fen": "7k/p4q2/1p3P1b/4BQ1P/8/2P3R1/4r1P1/6K1 w - - 6 35",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 68,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1334.1
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's king is busted.",
+     "moves": [],
+     "squares": [
+      "h8"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "7k/p4qRQ/1p3P1b/4r2P/8/2P5/6P1/6K1 b - - 1 36",
+     "boardT": 1337.5,
+     "fen": "7k/p4q2/1p3P1b/4BQ1P/8/2P3R1/4r1P1/6K1 w - - 6 35",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 68,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1334.1
+    }
+   ]
+  }
+ ]
+}

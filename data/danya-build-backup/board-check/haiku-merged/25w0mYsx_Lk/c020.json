@@ -1,0 +1,107 @@
+{
+ "moments": [
+  {
+   "i": 79,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "A queen check on the h-file does not do the job, because the bishop can block it on h6.",
+     "moves": [
+      "Qh8+"
+     ],
+     "squares": [
+      "h6",
+      "h7"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "7k/p4qRQ/1p3P1b/4r2P/8/2P5/6P1/6K1 b - - 1 36",
+     "boardT": 1207.5,
+     "fen": "3rq1k1/pbpn1rb1/1p6/6p1/4P3/2PB2B1/PP2Q1PP/4RRK1 w - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1207.0
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "The known pattern is to sacrifice a piece for a pawn to drive the king to the corner and mate.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "7k/p4qRQ/1p3P1b/4r2P/8/2P5/6P1/6K1 b - - 1 36",
+     "boardT": 1207.5,
+     "fen": "3rq1k1/pbpn1rb1/1p6/6p1/4P3/2PB2B1/PP2Q1PP/4RRK1 w - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1207.0
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "The sacrifice pattern does not work in this position.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "7k/p4qRQ/1p3P1b/4r2P/8/2P5/6P1/6K1 b - - 1 36",
+     "boardT": 1207.5,
+     "fen": "3rq1k1/pbpn1rb1/1p6/6p1/4P3/2PB2B1/PP2Q1PP/4RRK1 w - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1207.0
+    }
+   ]
+  },
+  {
+   "i": 80,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "In that old pattern, Nxg6+ removes the cover, and then queen to h3 threatens mate in the corner.",
+     "moves": [
+      "Nxg6+",
+      "Qh3"
+     ],
+     "squares": [
+      "g6",
+      "h3"
+     ],
+     "pieces": [],
+     "fenBank": "7k/p4qRQ/1p3P1b/4r2P/8/2P5/6P1/6K1 b - - 1 36",
+     "boardT": 1237.5,
+     "fen": "3rq1k1/pbpn1rb1/1p6/6p1/4P3/2PB2B1/PP2Q1PP/4RRK1 w - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1238.8
+    }
+   ]
+  }
+ ]
+}

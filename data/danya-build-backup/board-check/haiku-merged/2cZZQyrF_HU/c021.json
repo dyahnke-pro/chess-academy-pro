@@ -1,0 +1,54 @@
+{
+ "moments": [
+  {
+   "i": 72,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "The queen works best like a war general, directing from behind rather than in the middle of the fight.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r6k/p2N1p1p/1p4pq/4Q3/8/3R4/PPP2PPP/1K2R3 b - - 0 24",
+     "boardT": 1297.5,
+     "fen": "r2r1qk1/p4ppp/1p1n4/3N4/8/Q7/PPP2PPP/2KRR3 b - - 1 18",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1298.2
+    }
+   ]
+  },
+  {
+   "i": 73,
+   "ideas": [
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "In a 2012 win over a 2600 GM, the long-range queen idea decided the game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r6k/p2N1p1p/1p4pq/4Q3/8/3R4/PPP2PPP/1K2R3 b - - 0 24",
+     "boardT": 1327.5,
+     "fen": "r2r1qk1/p4ppp/1p1n4/3N4/8/Q7/PPP2PPP/2KRR3 b - - 1 18",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37697359207",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1331.4
+    }
+   ]
+  }
+ ]
+}
