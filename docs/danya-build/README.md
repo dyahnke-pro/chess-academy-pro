@@ -483,6 +483,14 @@ of 30 matches: ~25 right, so "computed" is inflated by ~15%), `fit-composer.py`.
   `screen-track.py track` on -B2wrOqn5sQ (frames already cut) and grade a sample of the
   rebuilt timeline against the frames by eye; only then the 438.
 
+## OWED: time signatures on imported games (David 2026-12-08: "include time signatures when downloading games from chess.com or lichess … so we can incorporate the time narrations properly")
+Checked in code (2026-12-08):
+- chess.com import (`chesscomService.ts:71`) already reads `[%clk]` into `GameRecord.clockRemainingMs`, and keeps the full PGN (headers include `TimeControl`).
+- Lichess import (`lichessService.ts:83`) asks `/api/games/user/…?max=…&pgnInJson=true` WITHOUT `clocks=true`, so Lichess PGNs carry no `[%clk]` and every Lichess game imports with no clocks. Fix: add `clocks=true` (and keep the `TimeControl` header it already returns).
+- Neither import stores the game's time control as a field: `timeControlId` is set only for Play-with-Coach games (`CoachGamePage.tsx:1798`). Fix: store the base + increment from the PGN `TimeControl` header on every imported game, so the clock reads (timeTroubleDetector `clockReads`, Builder 1) know the base time without re-parsing the PGN.
+- Then the clock reads run on imported games exactly as on the benchmark (per-move clock, time control, both ratings).
+Not started: the builders are on the Danya list. Do it right after the rerun, with a test that a Lichess import carries clocks.
+
 ## Future work (David 2026-12-07: "add 1 and 2 for later work")
 Proof that the computers are general, not fitted to the boards they were built from:
 1. Score every computer and the decider on videos NOT used to build or train them
