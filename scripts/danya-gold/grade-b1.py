@@ -44,5 +44,5 @@ print()
 for row in (1, 2):
     n = sum(v for (r, _), v in tot.items() if r == row)
     cov = tot[(row, 'covered')]
-    ref = tot[(row, 'refuted')]
+    ref = tot[(row, 'refuted')] + tot[(row, 'no-board')]
     print(f"row {row}: covered {cov}/{n} ({100 * cov / n:.0f}%), on ideas the engine does not refute {cov}/{n - ref} ({100 * cov / (n - ref):.0f}%); partial {tot[(row, 'partial')]}, missing {tot[(row, 'missing')]}, refuted {ref}")

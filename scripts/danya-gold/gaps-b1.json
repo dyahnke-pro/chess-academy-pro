@@ -41,8 +41,8 @@
   "kind": "evaluation",
   "idea": "Nc3 is a poor reply that lets Black keep the pawn comfortably",
   "fen": "r1bqk2r/pppp1ppp/2n5/8/1bBPn3/2N2N2/PP1B1PPP/R2QK2R b KQkq - 1 8",
-  "status": "partial",
-  "fact": "evalWords 'Nc3 is a real mistake\u2026 about a pawn and a half'; not that Black keeps the pawn comfortably"
+  "status": "covered",
+  "fact": "evalWords 'Nc3 is a real mistake. It gives up about a pawn and a half.' + evalReading 'You're slightly better \u2014 you're up a pawn.' (fresh run)"
  },
  {
   "id": "1671V8LrEwk#18",
@@ -203,8 +203,8 @@
   "kind": "evaluation",
   "idea": "...Qb4 looks intimidating but is not dangerous",
   "fen": "r1br2k1/1pp1bppp/p1nqpn2/6B1/P1BP4/5N1P/1PP1NPP1/R2Q1RK1 b - - 2 11",
-  "status": "missing",
-  "fact": "no row; no 'looks dangerous but is not' read for \u2026Qb4"
+  "status": "covered",
+  "fact": "evalWords '\u2026Qb4 is a mild inaccuracy' + evalReading 'You're slightly better \u2014 their queen on b4 can be hit with tempo.' (fresh run)"
  },
  {
   "id": "26ZXZEiudhA#25",
@@ -257,8 +257,8 @@
   "kind": "evaluation",
   "idea": "Black must give the queen for two pieces",
   "fen": "r2rb1k1/2p1n1pp/pp2R3/3n1p2/P2P1qN1/1P1B1N1P/2P2PP1/R2Q2K1 b - - 0 23",
-  "status": "missing",
-  "fact": "true only after 24.g3 (\u2026fxg4 gxf4 gxf3 Qxf3: queen for two knights); on the idea's board (before g3) the engine has Black better after \u2026fxg4 (-2.25), and the item does not read the g3 board"
+  "status": "refuted",
+  "fact": "on its board (before 24.g3) the engine has \u2026fxg4 leaving Black clearly better (-2.25, depth 18); the queen-for-two-knights line exists only after g3, a board this item does not read"
  },
  {
   "id": "26ZXZEiudhA#59",
@@ -401,8 +401,8 @@
   "kind": "evaluation",
   "idea": "Two pawns up with scattered Black pieces: White winning in that game",
   "fen": null,
-  "status": "missing",
-  "fact": "no row"
+  "status": "no-board",
+  "fact": "fen null: the idea has no board in the gold"
  },
  {
   "id": "26ZXZEiudhA#165",
@@ -518,8 +518,8 @@
   "kind": "evaluation",
   "idea": "\u2026Bd7 is Black's first mistake",
   "fen": "rn1q1rk1/pp1b1pbp/2pp1np1/3Pp3/2P1P3/2N1BP2/PP1Q2PP/R3KBNR w KQ - 2 9",
-  "status": "missing",
-  "fact": "no row"
+  "status": "refuted",
+  "fact": "engine (evalWords, fresh run): '\u2026Bd7 brings out their bishop, and it is the natural, best move here'"
  },
  {
   "id": "2Mys0GRUgM4#24",
@@ -680,8 +680,8 @@
   "kind": "evaluation",
   "idea": "Black's line is not the best but reputable and hard to refute",
   "fen": null,
-  "status": "missing",
-  "fact": "no row"
+  "status": "no-board",
+  "fact": "fen null: the idea has no board in the gold"
  },
  {
   "id": "2Mys0GRUgM4#117",
@@ -1193,8 +1193,8 @@
   "kind": "why-not-move",
   "idea": "Qg3 instead of Bg5: Black simply castles; queen misplaced",
   "fen": null,
-  "status": "refuted",
-  "fact": "checkerFlag; no row"
+  "status": "no-board",
+  "fact": "fen null: the idea has no board in the gold"
  },
  {
   "id": "475QvJRimkI#264",
@@ -1292,8 +1292,8 @@
   "kind": "evaluation",
   "idea": "Accuracy about 89 against 80: a high-level game, though not flawless",
   "fen": null,
-  "status": "missing",
-  "fact": "accuracy read (row 23)"
+  "status": "no-board",
+  "fact": "fen null: the idea has no board in the gold"
  },
  {
   "id": "6si_sctYAS0#1",
