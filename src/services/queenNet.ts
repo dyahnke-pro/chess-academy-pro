@@ -45,6 +45,16 @@ export function queenSafeSquares(fen: string, square: Square): Square[] | null {
   try { c = new Chess(fen); } catch { return null; }
   const q = c.get(square);
   if (!q || q.type !== 'q') return null;
+  return pieceSafeSquares(fen, square);
+}
+
+/** The squares the piece on `square` can go to without being won there (the
+ *  queen's read, for any piece). Null when its side is in check or no piece. */
+export function pieceSafeSquares(fen: string, square: Square): Square[] | null {
+  let c: Chess;
+  try { c = new Chess(fen); } catch { return null; }
+  const q = c.get(square);
+  if (!q || q.type === 'k') return null;
   const own = sideToMoveAs(fen, q.color);
   if (!own) return null;
   const probe = new Chess(own);
@@ -152,6 +162,28 @@ export function queenCornered(fen: string): QueenCornered[] {
     if (!safe || safe.length === 0 || safe.length > 2) continue;
     const hp = c.get(hitters[0]);
     out.push({ side: x.color, queen: x.square, hitter: hitters[0], hitterPiece: hp?.type ?? 'n', safe });
+  }
+  return out;
+}
+
+/** A PIECE SHORT OF SQUARES (his "gather the data first: the bishop hangs and
+ *  has few squares"): a knight, bishop or rook hit by a pawn or a lesser piece,
+ *  with one or two squares it can go to without being won (none is
+ *  `trappedPiece`'s; a queen is `queenCornered`'s). Either side, the board as
+ *  it stands. */
+export interface PieceCornered { side: Color; square: Square; piece: string; hitter: Square; hitterPiece: string; safe: Square[] }
+export function pieceCornered(fen: string): PieceCornered[] {
+  let c: Chess;
+  try { c = new Chess(fen); } catch { return []; }
+  const out: PieceCornered[] = [];
+  for (const x of c.board().flat()) {
+    if (!x || (x.type !== 'n' && x.type !== 'b' && x.type !== 'r')) continue;
+    const them: Color = x.color === 'w' ? 'b' : 'w';
+    const hitters = c.attackers(x.square, them).filter((s) => { const p = c.get(s); return !!p && MATERIAL_VALUE[p.type] < MATERIAL_VALUE[x.type]; });
+    if (hitters.length === 0) continue;
+    const safe = pieceSafeSquares(fen, x.square);
+    if (!safe || safe.length === 0 || safe.length > 2) continue;
+    out.push({ side: x.color, square: x.square, piece: x.type, hitter: hitters[0], hitterPiece: c.get(hitters[0])?.type ?? 'p', safe });
   }
   return out;
 }

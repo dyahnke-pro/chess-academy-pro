@@ -94,7 +94,7 @@ import { moveStops } from './moveStops';
 import { pieceOutFirst } from './pieceOutFirst';
 import { lineCut, guardCut } from './lineCut';
 import { harmlessPin, harmlessPinLine } from './harmlessPin';
-import { queenNet, queenNetLine, queenCornered } from './queenNet';
+import { queenNet, queenNetLine, queenCornered, pieceCornered } from './queenNet';
 import { bothSaved, bothSavedLine, type ReplyLine } from './bothSaved';
 import { perpetualCheck, perpetualStartedBy, perpetualLine, winningAnyway, windmill, windmillStartedBy, windmillLine } from './repeatingChecks';
 import { minorMatchup } from './minorMatchup';
@@ -229,7 +229,7 @@ import { simplifyAhead } from './simplifyAhead';
 import { noMateYet } from './noMateYet';
 import { uncontestedBishop } from './uncontestedBishop';
 import { kingQueenLine, developWhenAhead, queenGuardsMinor, bishopsVsKnights, rookVsMinors } from './principleTriggers';
-import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderPawnShutsKing, renderRetreatMade, renderRepeatForTime, renderPassantHold, renderQueenMeetsQueen, renderMutualTie, renderPushStopped, renderKeepQueens, renderKeepTheBishop, renderKnightVsKnight, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad, renderSimplifyAhead, renderNoMateYet, renderQueenCornered, renderUncontestedBishop, renderKingQueenLine, renderDevelopWhenAhead, renderQueenGuardsMinor, renderBishopsVsKnights, renderRookVsMinors, renderLineComesTo, renderLineGoesDry, renderPinLine, renderMoveTradesLeave, renderDevelopOverGrab } from './teachingSentence';
+import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderPawnShutsKing, renderRetreatMade, renderRepeatForTime, renderPassantHold, renderQueenMeetsQueen, renderMutualTie, renderPushStopped, renderKeepQueens, renderKeepTheBishop, renderKnightVsKnight, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad, renderSimplifyAhead, renderNoMateYet, renderQueenCornered, renderUncontestedBishop, renderKingQueenLine, renderDevelopWhenAhead, renderQueenGuardsMinor, renderBishopsVsKnights, renderRookVsMinors, renderLineComesTo, renderLineGoesDry, renderPinLine, renderPieceCornered, renderMoveTradesLeave, renderDevelopOverGrab } from './teachingSentence';
 import { pinnedCaptures } from './pinnedCaptures';
 import { renderPinnedCapture } from './teachingSentence';
 import { blockade, blockadeLine } from './blockade';
@@ -3107,6 +3107,15 @@ export const BOARD_COMPUTERS = {
         const text = renderQueenCornered({ mine, queen: q.queen, hitter: q.hitter, hitterPiece: q.hitterPiece, safe: q.safe });
         const key = `queen-cornered:${q.queen}`;
         out.push(fact({ key, claims: [key, `queen-run:${q.queen}`], text, proof: NO_PROOF.description, squares: [q.queen, q.hitter, ...q.safe], stakes: null,
+          seat: mine ? 'opponent' : 'student', namesStudentMove: false, thread: LOCAL_THREAD, fen }));
+      }
+      // A PIECE SHORT OF SQUARES (his "the bishop hangs and has few
+      // squares"): hit by something cheaper, one or two safe squares left.
+      for (const q of pieceCornered(fen)) {
+        const mine = q.side === student;
+        const text = renderPieceCornered({ mine, square: q.square, piece: PIECE_NAMES[q.piece] ?? 'piece', hitter: q.hitter, hitterPiece: PIECE_NAMES[q.hitterPiece] ?? 'piece', safe: q.safe });
+        const key = `piece-cornered:${q.square}`;
+        out.push(fact({ key, claims: [key], text, proof: NO_PROOF.description, squares: [q.square, q.hitter, ...q.safe], stakes: null,
           seat: mine ? 'opponent' : 'student', namesStudentMove: false, thread: LOCAL_THREAD, fen }));
       }
       // THE SIDE NEARLY STUCK: every piece but one (or none) loses material

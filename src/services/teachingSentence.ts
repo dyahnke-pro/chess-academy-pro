@@ -4373,6 +4373,17 @@ export function renderPinLine(v: { mine: boolean; front: { square: string; piece
     : `${pieces} stand on ${line}: a ${v.slider} of yours landing on it would pin the ${v.front.piece} to the ${v.back.piece}. Look for the pin.`;
 }
 
+/** A PIECE SHORT OF SQUARES (`queenNet.pieceCornered`). Pieces as words. */
+export function renderPieceCornered(v: { mine: boolean; square: string; piece: string; hitter: string; hitterPiece: string; safe: readonly string[] }): string {
+  const own = v.mine ? 'Your' : 'Their';
+  const hitBy = `${v.mine ? 'their' : 'your'} ${v.hitterPiece} on ${v.hitter}`;
+  const squares = v.safe.length === 1 ? `only one safe square, ${v.safe[0]}` : `only two safe squares, ${andList([...v.safe])}`;
+  return rotateStem([
+    `${own} ${v.piece} on ${v.square} is hit by ${hitBy} and has ${squares}. Take in both facts before you choose a move.`,
+    `Two facts about ${v.mine ? 'your' : 'their'} ${v.piece} on ${v.square}: ${hitBy} hits it, and it has ${squares}.`,
+  ], stemKeyOf(`${v.square}|${v.safe.join('')}|cornered`));
+}
+
 /** NO MATE YET (`noMateYet`). `mine`: the attacker is the student. Moves come marked. */
 export function renderNoMateYet(v: { mine: boolean; king: string; checks: readonly string[] }): string {
   const checks = andList(v.checks);
