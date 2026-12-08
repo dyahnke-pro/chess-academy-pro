@@ -81,6 +81,12 @@ function readRecapture(fenBefore: string, m: Move, me: 'w' | 'b', theirReply: st
     if (opensFileFor(after, from, me)) {
       plus.push(`it ${pawnsOnFile(after, from, them) ? 'half-opens' : 'opens'} the ${from}-file for your rook`);
     }
+    // …and the same file opened beside your own king is a cost too (his 475
+    // 10.Rxf3 or gxf3: "the recapture is a real decision, not automatic").
+    const king = after.board().flat().find((x) => x && x.type === 'k' && x.color === me);
+    if (pawnsOnFile(after, from, me) === 0 && king && Math.abs(king.square.charCodeAt(0) - from.charCodeAt(0)) <= 1 && Number(king.square[1]) === (me === 'w' ? 1 : 8)) {
+      minus.push(`would open the ${from}-file in front of your king`);
+    }
     if (CENTRE_DIST(to) < CENTRE_DIST(from)) plus.push('it takes back toward the centre');
     else if (CENTRE_DIST(to) > CENTRE_DIST(from)) minus.push('would take back away from the centre');
     if (pawnsOnFile(after, to, me) >= 2) minus.push(`would double your pawns on the ${to}-file`);

@@ -62,7 +62,9 @@ describe('recaptureChoice — a placement alone is not a reason (Review noise wa
     // 1.e4 c5 2.Nf3 Nc6 3.d4 cxd4 4.Nxd4 e5?! … reduced: Black takes back on e5 with knight or d-pawn.
     const fen = 'r1bqkb1r/pp3ppp/2np1n2/4P3/8/2N5/PPP2PPP/R1BQKBNR b KQkq - 0 6';
     const out = recaptureChoice(fen, 'Nxe5', null, false, 0, 'refused');
-    expect(out ?? '').not.toMatch(/lands in the centre/);
+    // The placement speaks only against a cost of the other recapture: here
+    // …dxe5 would open the d-file in front of the king on e8 (b1 2026-12-08).
+    expect(out ?? '').toMatch(/dxe5 would open the d-file in front of your king/);
   });
 });
 
