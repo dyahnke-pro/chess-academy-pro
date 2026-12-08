@@ -3,12 +3,14 @@
 //
 //   rookBlocked — his "Re1 does nothing since the e3 pawn blocks the file": a
 //     rook move onto a file where the mover's own pawn stands ahead of it (not
-//     a passed pawn, which a rook behind it pushes), so the file is shut for it.
+//     a passed pawn, which a rook behind it pushes, and not a pawn that can step
+//     forward safely, which the rook backs up), so the file is shut for it.
 //   fileOpener  — his "h5 to rip open the h-file": a pawn move on a file where
 //     the mover's rook stands behind it with nothing between, the other king
 //     within a file of it, and an enemy pawn on a neighbouring file ahead of
 //     it within two squares — the lever that opens the file toward the king.
 import { Chess, type Color, type Square } from 'chess.js';
+import { asIfToMove, legalSeeGainFor } from './positionReadingService';
 
 const sq = (f: number, r: number): Square => `${String.fromCharCode(97 + f)}${r}` as Square;
 
@@ -27,6 +29,18 @@ function passed(c: Chess, at: Square, side: Color): boolean {
   return true;
 }
 
+/** `side`'s pawn on `from` can step one square forward without the other side
+ *  winning it there (the legal exchange). */
+function pawnCanAdvance(c: Chess, from: Square, side: Color): boolean {
+  const ahead = sq(from.charCodeAt(0) - 97, Number(from[1]) + (side === 'w' ? 1 : -1));
+  if (c.get(ahead)) return false;
+  const f = asIfToMove(c.fen(), side);
+  if (!f) return false;
+  const b = new Chess(f);
+  try { b.move({ from, to: ahead }); } catch { return false; }
+  return legalSeeGainFor(b.fen(), ahead, side === 'w' ? 'b' : 'w') <= 0;
+}
+
 export interface RookBlocked { mover: Color; rook: Square; pawn: Square }
 
 export function rookBlocked(fenBefore: string, san: string): RookBlocked | null {
@@ -41,7 +55,12 @@ export function rookBlocked(fenBefore: string, san: string): RookBlocked | null 
   for (let rr = r + step; rr >= 1 && rr <= 8; rr += step) {
     const p = after.get(sq(f, rr));
     if (!p) continue;
-    if (p.type === 'p' && p.color === side) return passed(after, sq(f, rr), side) ? null : { mover: side, rook: mv.to, pawn: sq(f, rr) };
+    if (p.type === 'p' && p.color === side) {
+      if (passed(after, sq(f, rr), side)) return null;
+      // A pawn that can step forward safely is one the rook backs up (Rb1
+      // behind b2 for b4); blocked is a pawn that cannot advance for free.
+      return pawnCanAdvance(after, sq(f, rr), side) ? null : { mover: side, rook: mv.to, pawn: sq(f, rr) };
+    }
     if (p.color !== side) return null;
   }
   return null;
