@@ -12,14 +12,15 @@
  },
  {
   "video": "26ZXZEiudhA",
-  "id": "26ZXZEiudhA#160",
+  "id": "26ZXZEiudhA#156",
   "idea": "...Rxc3 works because the bishop controls c3",
   "fen": "2r3k1/4p3/5b2/5Pp1/1P6/1KP1RP2/1R5p/7r b - - 1 36",
   "readFen": "2r3k1/4p3/5b2/5Pp1/1P6/1KP1RP2/1R5p/7r b - - 1 36",
   "san": "Rb8",
   "student": "w",
   "computer": "lineTactics",
-  "claim": "uncovers their bishop on f6 onto your rook on b2"
+  "claim": "uncovers their bishop on f6 onto your rook on b2",
+  "idWas": "26ZXZEiudhA#160"
  },
  {
   "video": "26ZXZEiudhA",
@@ -78,19 +79,20 @@
  },
  {
   "video": "26ZXZEiudhA",
-  "id": "26ZXZEiudhA#181",
+  "id": "26ZXZEiudhA#175",
   "idea": "Bf4 would allow a capture netting two pieces for a rook",
   "fen": "r1b3k1/ppp1prb1/2nq2pp/3p4/3P4/2PN1N1P/PP3PP1/R1BQK2R w KQ - 4 12",
   "readFen": "r1b3k1/ppp1prb1/2nq2pp/3p4/3P4/2PN1N1P/PP3PP1/R1BQK2R w KQ - 4 12",
   "san": "O-O",
   "student": "w",
   "computer": "lineTactics",
-  "claim": "If Bf4, \u2026Rxf4 gives up the rook"
+  "claim": "If Bf4, …Rxf4 gives up the rook",
+  "idWas": "26ZXZEiudhA#181"
  },
  {
   "video": "2Mys0GRUgM4",
   "id": "2Mys0GRUgM4#67",
-  "idea": "\u2026Nd6 would walk into a pin",
+  "idea": "…Nd6 would walk into a pin",
   "fen": "2rr2k1/5p1p/1qn2bp1/pN2p3/2P1P3/P4P2/1P1Q2PP/2KR1BNR w - - 3 18",
   "readFen": "2rr2k1/5p1p/1qn2bp1/pN2p3/2P1P3/P4P2/1P1Q2PP/2KR1BNR w - - 3 18",
   "san": "Bd3",
@@ -107,7 +109,7 @@
   "san": "Nc5",
   "student": "w",
   "computer": "lineTactics",
-  "claim": "If \u2026exd4, Bf4 traps their queen on c7"
+  "claim": "If …exd4, Bf4 traps their queen on c7"
  },
  {
   "video": "475QvJRimkI",
@@ -118,18 +120,18 @@
   "san": "Rxf3",
   "student": "w",
   "computer": "lineTactics",
-  "claim": "After gxf3, if \u2026Bd6, f4 \u2026exd4 and e5 forks"
+  "claim": "After gxf3, if …Bd6, f4 …exd4 and e5 forks"
  },
  {
   "video": "2Mys0GRUgM4",
   "id": "2Mys0GRUgM4#61",
-  "idea": "\u2026Bg5+ could cut the king off from the rook, making \u2026Rd8 a pin",
+  "idea": "…Bg5+ could cut the king off from the rook, making …Rd8 a pin",
   "fen": "2r2rk1/3Q1p1p/1qn2bp1/pN2p3/2P1P3/P4P2/1P4PP/2KR1BNR w - - 1 17",
   "readFen": "2rq1rk1/3Q1p1p/2n2bp1/pN2p3/2P1P3/P4P2/1P4PP/2KR1BNR b - - 0 16",
   "san": "Qb6",
   "student": "w",
   "computer": "lineTactics",
-  "claim": "After \u2026Bg5+, Rd2 walks into a pin"
+  "claim": "After …Bg5+, Rd2 walks into a pin"
  },
  {
   "video": "26ZXZEiudhA",
@@ -140,7 +142,7 @@
   "san": "h3",
   "student": "w",
   "computer": "lineTactics",
-  "claim": "h3 stops \u2026Bg4, which would pin your knight on f3"
+  "claim": "h3 stops …Bg4, which would pin your knight on f3"
  },
  {
   "video": "1671V8LrEwk",
@@ -201,7 +203,7 @@
  },
  {
   "video": "26ZXZEiudhA",
-  "id": "26ZXZEiudhA#154",
+  "id": "26ZXZEiudhA#150",
   "idea": "...Nxc5 was key: Qxf4 runs into ...Nd3+ discovering on the queen",
   "fen": "r1b3k1/p1p1p1b1/1pnq2pp/2Np4/3P1r2/2PQ1N1P/PP3PP1/2KR3R w - - 0 14",
   "san": "",
@@ -209,11 +211,12 @@
   "computer": "lineTactics",
   "claim": "...Nxc5 was key: Qxf4 runs into ...Nd3+ discovering on the queen",
   "status": "board-doubt",
-  "why": "the r1 board has no \u2026Nxc5 and no Qxf4 \u2026Nd3+ in reach; the idea is about a board earlier in the game"
+  "why": "the r1 board has no …Nxc5 and no Qxf4 …Nd3+ in reach; the idea is about a board earlier in the game",
+  "idWas": "26ZXZEiudhA#154"
  },
  {
   "video": "475QvJRimkI",
-  "id": "475QvJRimkI#215",
+  "id": "475QvJRimkI#214",
   "idea": "In the Bc4 ...Nc5 Nd6+ Kd8 line, Nxb7 is a crazy resource",
   "fen": "3k2r1/ppq1nR1p/2pNQ1p1/2n5/4P3/2PB4/PP4P1/7K w - - 9 31",
   "san": "",
@@ -221,31 +224,32 @@
   "computer": "lineTactics",
   "claim": "In the Bc4 ...Nc5 Nd6+ Kd8 line, Nxb7 is a crazy resource",
   "status": "depth-dependent",
-  "why": "his line Bc4 \u2026Nc5 Nd6+ \u2026Kd8 Nxb7 is three or more plies inside a try, past the inner boards (two tries, one or two plies in)"
+  "why": "his line Bc4 …Nc5 Nd6+ …Kd8 Nxb7 is three or more plies inside a try, past the inner boards (two tries, one or two plies in)",
+  "idWas": "475QvJRimkI#215"
  },
  {
   "video": "2Mys0GRUgM4",
   "id": "2Mys0GRUgM4#77",
-  "idea": "\u2026Rxb2 Rxb2 \u2026Qxa3+ is a paper tiger; Ra2 ends it",
+  "idea": "…Rxb2 Rxb2 …Qxa3+ is a paper tiger; Ra2 ends it",
   "fen": "3r2k1/5p1p/1r4p1/p1q4P/2PpP3/P2BbP2/1PQ1N1P1/K2R3R b - - 0 25",
   "san": "",
   "student": "w",
   "computer": "lineTactics",
-  "claim": "\u2026Rxb2 Rxb2 \u2026Qxa3+ is a paper tiger; Ra2 ends it",
+  "claim": "…Rxb2 Rxb2 …Qxa3+ is a paper tiger; Ra2 ends it",
   "status": "depth-dependent",
-  "why": "his line \u2026Rxb2 Rxb2 \u2026Qxa3+ Ra2 follows a reply the engine does not choose (it takes with the queen), so no read reaches that board"
+  "why": "his line …Rxb2 Rxb2 …Qxa3+ Ra2 follows a reply the engine does not choose (it takes with the queen), so no read reaches that board"
  },
  {
   "video": "2Mys0GRUgM4",
   "id": "2Mys0GRUgM4#81",
-  "idea": "Black's \u2026Bxa3 mate idea needs another piece, which he lacks",
+  "idea": "Black's …Bxa3 mate idea needs another piece, which he lacks",
   "fen": "1r4k1/7p/6p1/2q5/p1PpPP2/Pr1Bb3/KPQ1N1P1/1R5R b - - 0 29",
   "san": "",
   "student": "w",
   "computer": "lineTactics",
-  "claim": "Black's \u2026Bxa3 mate idea needs another piece, which he lacks",
+  "claim": "Black's …Bxa3 mate idea needs another piece, which he lacks",
   "status": "board-doubt",
-  "why": "no bishop can reach a3 on its board (only \u2026Qxa3+ and \u2026Rxa3+ are legal there); the \u2026Bxa3 idea belongs to another board"
+  "why": "no bishop can reach a3 on its board (only …Qxa3+ and …Rxa3+ are legal there); the …Bxa3 idea belongs to another board"
  },
  {
   "video": "26ZXZEiudhA",
@@ -257,11 +261,11 @@
   "computer": "lineTactics",
   "claim": "He expected ...Bf7 to guard e6 as Black's defence to Re4",
   "status": "board-doubt",
-  "why": "its board already has the rook on e6 (after Rxe6); his \"\u2026Bf7 to guard e6 against Re4\" is about the board before Re4"
+  "why": "its board already has the rook on e6 (after Rxe6); his \"…Bf7 to guard e6 against Re4\" is about the board before Re4"
  },
  {
   "video": "26ZXZEiudhA",
-  "id": "26ZXZEiudhA#150",
+  "id": "26ZXZEiudhA#146",
   "idea": "Ng5 with tempo on the rook would gain White time over e6",
   "fen": "r1bq2k1/ppp1prb1/2n3pp/2Np4/3P4/2P2N1P/PP3PP1/R1BQK2R w KQ - 2 11",
   "san": "",
@@ -269,7 +273,8 @@
   "computer": "lineTactics",
   "claim": "Ng5 with tempo on the rook would gain White time over e6",
   "status": "excluded",
-  "why": "false on its board: Ng5 is taken by \u2026hxg5 (the h6 pawn guards g5), so it gains no tempo"
+  "why": "false on its board: Ng5 is taken by …hxg5 (the h6 pawn guards g5), so it gains no tempo",
+  "idWas": "26ZXZEiudhA#150"
  },
  {
   "video": "475QvJRimkI",
@@ -281,7 +286,7 @@
   "computer": "lineTactics",
   "claim": "Against ...Qb6, Qf2 answers; ...Nxe4 then Bxf7+ hurts the king",
   "status": "depth-dependent",
-  "why": "the \u2026Qb6 Qf2 \u2026Nxe4 Bxf7+ line follows replies the engine does not choose inside the try; the inner boards hold only the Bxf7+ shot after \u2026Nxe4 on other boards"
+  "why": "the …Qb6 Qf2 …Nxe4 Bxf7+ line follows replies the engine does not choose inside the try; the inner boards hold only the Bxf7+ shot after …Nxe4 on other boards"
  },
  {
   "video": "1671V8LrEwk",
@@ -293,7 +298,7 @@
   "computer": "lineTactics",
   "claim": "Had White guarded d4, a check on the e-file would hurt their centred king",
   "status": "board-doubt",
-  "why": "on its board Black has already castled (king on g8): \"their centred king\" and the e-file check belong to the board before \u2026O-O"
+  "why": "on its board Black has already castled (king on g8): \"their centred king\" and the e-file check belong to the board before …O-O"
  },
  {
   "video": "6si_sctYAS0",
