@@ -5,8 +5,8 @@
   "kind": "why-not-move",
   "idea": "For beginners Nf6 risks the Fried Liver unless theory is known",
   "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
-  "status": "missing",
-  "fact": "no fact names the Fried Liver risk of \u2026Nf6 (opening trap knowledge, row 19/25)"
+  "status": "reassigned",
+  "fact": "reassigned to row 19 (lead 2026-12-08)"
  },
  {
   "id": "1671V8LrEwk#9",
@@ -401,8 +401,8 @@
   "kind": "evaluation",
   "idea": "Two pawns up with scattered Black pieces: White winning in that game",
   "fen": null,
-  "status": "no-board",
-  "fact": "fen null: the idea has no board in the gold"
+  "status": "missing",
+  "fact": "no board in the gold yet (being re-pinned by the board session) \u2014 open"
  },
  {
   "id": "26ZXZEiudhA#165",
@@ -491,8 +491,8 @@
   "kind": "why-not-move",
   "idea": "e5 to punish early castling is bad, refuted since a famous Fischer win",
   "fen": "rnbqk2r/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
-  "status": "missing",
-  "fact": "no fact that \u2026e5 against early castling is refuted"
+  "status": "reassigned",
+  "fact": "reassigned to row 19 (lead 2026-12-08)"
  },
  {
   "id": "2Mys0GRUgM4#9",
@@ -500,8 +500,8 @@
   "kind": "evaluation",
   "idea": "S\u00e4misch is most dangerous for an unprepared Black; mating attacks come easily",
   "fen": "rnbq1rk1/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR w KQ - 1 5",
-  "status": "missing",
-  "fact": "no fact (S\u00e4misch danger, opening character)"
+  "status": "reassigned",
+  "fact": "reassigned to row 19 (lead 2026-12-08)"
  },
  {
   "id": "2Mys0GRUgM4#18",
@@ -680,8 +680,8 @@
   "kind": "evaluation",
   "idea": "Black's line is not the best but reputable and hard to refute",
   "fen": null,
-  "status": "no-board",
-  "fact": "fen null: the idea has no board in the gold"
+  "status": "missing",
+  "fact": "no board in the gold yet (being re-pinned by the board session) \u2014 open"
  },
  {
   "id": "2Mys0GRUgM4#117",
@@ -986,8 +986,8 @@
   "kind": "evaluation",
   "idea": "Black's defence under pressure was phenomenal",
   "fen": "4k3/1p1nnNrp/2p1Q1p1/P3P3/2B5/2P5/P5P1/1q3R1K b - - 2 33",
-  "status": "missing",
-  "fact": "opponent read (row 18)"
+  "status": "reassigned",
+  "fact": "reassigned to row 18 (lead 2026-12-08)"
  },
  {
   "id": "475QvJRimkI#156",
@@ -1193,8 +1193,8 @@
   "kind": "why-not-move",
   "idea": "Qg3 instead of Bg5: Black simply castles; queen misplaced",
   "fen": null,
-  "status": "no-board",
-  "fact": "fen null: the idea has no board in the gold"
+  "status": "missing",
+  "fact": "no board in the gold yet (being re-pinned by the board session) \u2014 open"
  },
  {
   "id": "475QvJRimkI#264",
@@ -1292,8 +1292,8 @@
   "kind": "evaluation",
   "idea": "Accuracy about 89 against 80: a high-level game, though not flawless",
   "fen": null,
-  "status": "no-board",
-  "fact": "fen null: the idea has no board in the gold"
+  "status": "missing",
+  "fact": "no board in the gold yet (being re-pinned by the board session) \u2014 open"
  },
  {
   "id": "6si_sctYAS0#1",
@@ -1472,8 +1472,8 @@
   "kind": "evaluation",
   "idea": "This line is very strong for players up to about 2300",
   "fen": "2r2b1r/p1k3pp/1qP1Rn2/6N1/2p2B2/8/2P2PPP/RN1Q2K1 b - - 2 19",
-  "status": "missing",
-  "fact": "practical (row 15)"
+  "status": "reassigned",
+  "fact": "reassigned to row 15 (lead 2026-12-08)"
  },
  {
   "id": "6si_sctYAS0#84",
