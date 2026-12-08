@@ -75,6 +75,7 @@ export type PlanIdea =
   | { kind: 'pawn-offer'; side: Color; offer: string; take: string; takeCost: number; push: string | null; pushCost: number | null; best: string }
   | { kind: 'greek-gift-setup'; side: Color; bishop: string; knight: string; king: string }
   | { kind: 'outpost-trade'; side: Color; move: string; bishop: string; hole: string; knight: string }
+  | { kind: 'tension-gone'; side: Color; pawn: string; kicked: string; piece: string; released: string }
   | { kind: 'if-kicked'; side: Color; their: string; piece: string; from: string; to: string; king: string; also: readonly string[]; played: boolean }
   | { kind: 'target-shift'; side: Color; move: string; pawn: string; was: string[]; shieldsKing: string | null }
   | { kind: 'line-plan'; side: Color; steps: PlanStep[]; best: boolean; improve: boolean }
@@ -986,6 +987,36 @@ function kickedJustNow(prior: { fenBefore: string; san: string }, fen: string): 
   return null;
 }
 
+
+/** THE TENSION GIVEN UP (his "provoking …c4 was the point of Bd3"): the move
+ *  that reached the board is a piece of `side` stepping off a square an
+ *  enemy pawn hits (it was kicked), and that pawn, one square back, would hit
+ *  a pawn of `side` it no longer hits — it passed that square to kick, so the
+ *  pressure on that pawn is gone. */
+function tensionGone(prior: { fenBefore: string; san: string }, fen: string): PlanIdea | null {
+  const c = load(fen); const pb = load(prior.fenBefore);
+  if (!c || !pb) return null;
+  let m: Move;
+  try { m = new Chess(prior.fenBefore).move(prior.san); } catch { return null; }
+  if (m.piece === 'p' || m.piece === 'k' || m.captured) return null;
+  const side = m.color; const them = other(side);
+  const kicker = pb.attackers(m.from as Square, them).find((s2) => pb.get(s2)?.type === 'p');
+  if (!kicker) return null;
+  const dBack = them === 'w' ? -1 : 1;
+  const back = sq(fileOf(kicker), rankOf(kicker) + dBack);
+  if (!back || c.get(back)) return null;
+  for (const df of [-1, 1]) {
+    const hitNow = sq(fileOf(kicker) + df, rankOf(kicker) - dBack);
+    const hitBack = sq(fileOf(kicker) + df, rankOf(kicker));
+    const p = hitBack ? c.get(hitBack) : null;
+    if (!p || p.type !== 'p' || p.color !== side) continue;
+    const now = hitNow ? c.get(hitNow) : null;
+    if (now && now.type === 'p' && now.color === side) continue;
+    return { kind: 'tension-gone', side, pawn: kicker, kicked: m.from, piece: m.piece, released: hitBack! };
+  }
+  return null;
+}
+
 // ── base-choice ────────────────────────────────────────────────────────────
 /** Your pawn at the base of a chain (it guards a pawn of yours diagonally
  *  ahead) hit by a pawn of theirs, with no pawn guarding it, and a one-step
@@ -1870,6 +1901,7 @@ export function planIdeas(input: PlanIdeasInput): PlanIdea[] {
     for (const p of [ifKicked(input.fen, input.lines), baseChoice(c, input.fen, input.lines, input.prior), lineRegain(input.fen, input.lines), pawnOffer(input.fen, input.lines), guard(() => cannotStop(input.fen, input.lines), null), guard(() => regainLater(c, input.fen, input.lines), null), guard(() => bestRetreat(input.fen, input.lines), null), guard(() => recaptureChoice(input.fen, input.lines), null), guard(() => keepPressure(input.fen, input.lines), null), guard(() => developRace(c, input.fen, input.lines), null)]) if (p) out.push(p);
   }
   if (input.prior) { const k = guard(() => kickedJustNow(input.prior!, input.fen), null); if (k) out.push(k); }
+  if (input.prior) { const t = guard(() => tensionGone(input.prior!, input.fen), null); if (t) out.push(t); }
   if (input.prior) { const mo = materialOpen(input.fen, input.lines, input.prior); if (mo) out.push(mo); }
   if (input.prior && input.priorLines?.length) { const g = grabOrDevelop(input.prior, input.priorLines); if (g) out.push(g); }
   if (input.prior && input.priorLines?.length && input.lines.length) { const pm = practicalMove(input.prior, input.fen, input.lines, input.priorLines); if (pm) out.push(pm); }
@@ -1922,6 +1954,7 @@ export function planIdeaSquares(p: PlanIdea): string[] {
     case 'line-regain': return [...sqOf(p.regain)];
     case 'outpost-trade': return [...sqOf(p.move), p.bishop, p.hole];
     case 'if-kicked': return [p.from, p.to, ...p.also, p.king];
+    case 'tension-gone': return [p.pawn, p.kicked, p.released];
     case 'line-plan': return p.steps.flatMap((st) => sqOf(st.move));
     case 'cannot-stop': return sqOf(p.move);
     case 'target-gone': return [p.pawn, p.king];
@@ -1946,7 +1979,7 @@ const PLAN_IDEA_KIND: Record<PlanIdea['kind'], IdeaKind> = {
   'develop-next': 'develop', swing: 'attack-king', 'castle-signal': 'king-safety', 'pawn-freed': 'prepare', 'target-shift': 'weakness',
   'base-choice': 'choice', 'material-open': 'plan', 'line-regain': 'win-material',
   route: 'route', 'pawn-offer': 'choice', 'minority-attack': 'structure', 'king-in': 'king-activity', 'rook-behind': 'file', 'open-file-king': 'attack-king', 'grab-or-develop': 'choice',
-  'greek-gift-setup': 'attack-king', 'outpost-trade': 'outpost', 'if-kicked': 'attack-king',
+  'greek-gift-setup': 'attack-king', 'outpost-trade': 'outpost', 'if-kicked': 'attack-king', 'tension-gone': 'tempo',
   'line-plan': 'plan', 'cannot-stop': 'prepare', 'target-gone': 'king-safety', 'develop-lag': 'develop', 'ending-plan': 'king-activity', 'clear-queening': 'passed-pawn', 'regain-later': 'win-material', 'knight-starved': 'pressure', 'practical-move': 'choice', 'best-retreat': 'choice', 'recapture-choice': 'choice', 'keep-pressure': 'pressure', 'develop-race': 'tempo',
 };
 export function planIdeaKind(key: string): IdeaKind {
