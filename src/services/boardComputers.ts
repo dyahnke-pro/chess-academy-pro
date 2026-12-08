@@ -214,6 +214,7 @@ import { pawnShutsKing } from './pawnShutsKing';
 import { retreatMade } from './retreatMade';
 import { repeatForTime } from './repeatForTime';
 import { passantHold } from './passantHold';
+import { queenMeetsQueen } from './queenMeetsQueen';
 import { complexMoot } from './complexMoot';
 import { rookBlocked, fileOpener } from './fileReads';
 import { breakWaits } from './breakWaits';
@@ -222,7 +223,7 @@ import { simplifyAhead } from './simplifyAhead';
 import { noMateYet } from './noMateYet';
 import { uncontestedBishop } from './uncontestedBishop';
 import { kingQueenLine, developWhenAhead, queenGuardsMinor, bishopsVsKnights, rookVsMinors } from './principleTriggers';
-import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderPawnShutsKing, renderRetreatMade, renderRepeatForTime, renderPassantHold, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad, renderSimplifyAhead, renderNoMateYet, renderQueenCornered, renderUncontestedBishop, renderKingQueenLine, renderDevelopWhenAhead, renderQueenGuardsMinor, renderBishopsVsKnights, renderRookVsMinors } from './teachingSentence';
+import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderPawnShutsKing, renderRetreatMade, renderRepeatForTime, renderPassantHold, renderQueenMeetsQueen, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad, renderSimplifyAhead, renderNoMateYet, renderQueenCornered, renderUncontestedBishop, renderKingQueenLine, renderDevelopWhenAhead, renderQueenGuardsMinor, renderBishopsVsKnights, renderRookVsMinors } from './teachingSentence';
 import { blockade, blockadeLine } from './blockade';
 import { tradeOfferAt, tradeOfferLine } from './tradeOffer';
 import { fileTradeAt, fileTradeLine } from './fileTrade';
@@ -4819,6 +4820,22 @@ export const BOARD_COMPUTERS = {
         const key = `passant-hold:${ph.pawn}:${ph.held}`;
         out.push(fact({ key, claims: [key], text, proof: NO_PROOF.description, squares: [ph.pawn, ph.held, ph.double], stakes: null,
           seat: mine ? 'student' : 'opponent', namesStudentMove: mine, thread: LOCAL_THREAD, fen: fenAfter }));
+      }
+      // MEET THEIR QUEEN WITH YOURS (his "Qb3 is harmless: answer …Qb6"): the
+      // queen raid answered by a queen move that guards and offers the trade.
+      const qq = queenMeetsQueen(fenBefore, san);
+      if (qq) {
+        const mine = qq.raider !== student;
+        let raidSan = san;
+        try { raidSan = new Chess(fenBefore).move(san).san; } catch { /* keep */ }
+        const mark = (x: string, side: 'w' | 'b'): string => (side === 'b' ? `…${x}` : x);
+        const kind = new Chess(fenAfter).get(qq.target);
+        const unit = `${kind ? PIECE_WORD_QQ[kind.type] : 'piece'} on ${qq.target}`;
+        const text = renderQueenMeetsQueen({ mine, raid: mark(raidSan, qq.raider), unit,
+          answer: mark(qq.answer, qq.raider === 'w' ? 'b' : 'w') });
+        const key = `queen-meets-queen:${qq.queen}:${qq.to}`;
+        out.push(fact({ key, claims: [key], text, proof: NO_PROOF.description, squares: [qq.queen, qq.target, qq.to], stakes: null,
+          seat: mine ? 'student' : 'opponent', namesStudentMove: !mine, thread: LOCAL_THREAD, fen: fenAfter }));
       }
       // THE HARMLESS CHECK: the move checks, and a knight or bishop blocks it
       // safely with nothing left loose (his "…Qe4+ is a paper tiger").
@@ -9926,3 +9943,5 @@ export function causalChainRead(f: CoachFact): { stance: string; arrows: Array<{
     chainKey: rest.join('~'),
   };
 }
+
+const PIECE_WORD_QQ: Record<'p' | 'n' | 'b' | 'r' | 'q' | 'k', string> = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };

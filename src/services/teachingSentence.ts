@@ -4269,3 +4269,16 @@ export function renderPassantHold(v: { mine: boolean; san: string; held: string;
   }
   return `Their ${v.san} holds your pawn on ${v.held}: ${v.step} runs into it, and ${v.double} is met by ${v.capture} en passant.`;
 }
+
+/** MEET THEIR QUEEN WITH YOURS (`queenMeetsQueen`). `mine`: the student's
+ *  queen answers. `unit`: "pawn on b7". Moves come marked (Black's with the
+ *  ellipsis). */
+export function renderQueenMeetsQueen(v: { mine: boolean; raid: string; unit: string; answer: string }): string {
+  if (v.mine) {
+    return rotateStem([
+      `Their ${v.raid} hits your ${v.unit}, but it is no danger: ${v.answer} guards it and offers the queen trade.`,
+      `Their ${v.raid} goes after your ${v.unit}. Meet the queen with yours: ${v.answer} covers it and faces their queen.`,
+    ], stemKeyOf(`${v.raid}|${v.answer}`));
+  }
+  return `Your ${v.raid} hits their ${v.unit}, but they have ${v.answer}: it guards it and offers the queen trade.`;
+}
