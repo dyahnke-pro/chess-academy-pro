@@ -384,7 +384,8 @@ export function pinComing(fen: string, only?: Square): PinComing | null {
           const made = pinStrain(a.fen(), x.san).find((d) => d.pinner === x.to);
           if (made) here.set(x.san, { m: { san: x.san, from: x.from, to: x.to }, d: made });
         }
-        common = common === null ? here : new Map([...common].filter(([k]) => here.has(k)));
+        const prev = common as typeof here | null;
+        common = prev === null ? here : new Map(Array.from(prev.entries()).filter(([k]) => here.has(k)));
         if (common.size === 0) break;
       }
       if (!common || common.size === 0) continue;

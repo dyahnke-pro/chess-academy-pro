@@ -1021,7 +1021,7 @@ export function shotsStopped(fenBefore: string, san: string, passLines: readonly
     }
     if (!how || how === 'moved') continue;
     // The move itself does the stopping: its piece covers, guards or blocks.
-    if ((how === 'covered' || how === 'guarded') && by && by.square !== m.to) continue;
+    if (((how as string) === 'covered' || (how as string) === 'guarded') && by && by.square !== m.to) continue;
     out.push({ san: m.san, mover: m.color, shot: y.san, kind: shot.kind, targets: shot.targets, behind: shot.behind, how, by });
   }
   return out;
