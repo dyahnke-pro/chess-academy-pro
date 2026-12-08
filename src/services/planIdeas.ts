@@ -458,7 +458,16 @@ function stormSlow(c: Chess, fen: string, side: Color, lines: readonly EngineLin
  *  leaves it no worse than a pawn down, and — for the side to move — its good
  *  first moves do push a storm pawn (`stormNotWanted` false): the storm, as
  *  moves (`stormMoves`). Silent with no read. */
-function stormSupported(c: Chess, fen: string, side: Color, lines: readonly EngineLine[]): PlanIdea | null {
+function stormSupported(c: Chess, fen: string, side: Color, lines: readonly EngineLine[], prior: { fenBefore: string; san: string } | null): PlanIdea | null {
+  // NEW ON THIS BOARD: the move that reached it castled or moved a king (the
+  // wings just became opposite), or pushed a pawn on the storm's files.
+  if (!prior) return null;
+  let pm: Move;
+  try { pm = new Chess(prior.fenBefore).move(prior.san); } catch { return null; }
+  const tk = kingOf(c, other(side));
+  if (!tk) return null;
+  const stormFile = pm.piece === 'p' && pm.color === side && Math.abs(fileOf(pm.from) - fileOf(tk)) <= 1;
+  if (pm.piece !== 'k' && !stormFile) return null;
   const ls = sortedLines(lines, side);
   if (ls.length === 0 || lineScore(ls[0], side) < -100) return null;
   if (c.turn() === side && stormNotWanted(fen, lines, side) !== false) return null;
@@ -477,22 +486,37 @@ const CENTRE_SQ = ['d4', 'e4', 'd5', 'e5'];
  *  enemy pawn hits them and the exchange there loses nothing, and the
  *  engine's good lines (within GOOD_CP of the best) play one of those jumps
  *  in their first four plies: "put the pieces on central squares". */
-function centralSquares(c: Chess, fen: string, side: Color, lines: readonly EngineLine[]): PlanIdea | null {
-  if (lines.length === 0) return null;
+function centralCandidates(c: Chess, fen: string, side: Color, kicked: ReadonlySet<string>): Move[] {
   const ring = new Set([...CENTRE_SQ, ...(side === 'w' ? ['c5', 'f5'] : ['c4', 'f4'])]);
   const wm = withMover(fen, side); const b = c.turn() === side ? c : (wm ? load(wm) : null);
-  if (!b) return null;
+  if (!b) return [];
   const them = other(side);
   const cand: Move[] = [];
   for (const m of b.moves({ verbose: true })) {
-    if (m.piece !== 'n' || m.captured || ring.has(m.from) || !ring.has(m.to)) continue;
+    if (m.piece !== 'n' || m.captured || (ring.has(m.from) && !kicked.has(m.from)) || !ring.has(m.to)) continue;
     const t = load(b.fen()); if (!t) continue;
     t.move({ from: m.from, to: m.to });
     if (t.attackers(m.to as Square, them).some((s) => t.get(s)?.type === 'p')) continue;
-    const hit = t.attackers(m.to as Square, them).length;
-    if (hit > 0 && t.attackers(m.to as Square, side).length === 0) continue;
+    if (t.attackers(m.to as Square, them).length > 0 && t.attackers(m.to as Square, side).length === 0) continue;
     cand.push(m);
   }
+  return cand;
+}
+
+/** NEW ON THIS BOARD (the positional rule, 2026-12-08): said only when the
+ *  move that reached the board kicked one of `side`'s knights, or made a
+ *  central jump that was not there before it. */
+function centralSquares(c: Chess, fen: string, side: Color, lines: readonly EngineLine[], prior: { fenBefore: string; san: string } | null): PlanIdea | null {
+  if (lines.length === 0 || !prior) return null;
+  const pb = load(prior.fenBefore);
+  if (!pb) return null;
+  let pm: Move;
+  try { pm = new Chess(prior.fenBefore).move(prior.san); } catch { return null; }
+  const kicked = new Set<string>();
+  for (const v of c.board().flat()) if (v && v.color === side && v.type === 'n' && c.attackers(v.square, other(side)).includes(pm.to) && !pb.attackers(v.square, other(side)).includes(pm.from)) kicked.add(v.square);
+  const cand0 = centralCandidates(c, fen, side, kicked);
+  const was = new Set(centralCandidates(pb, prior.fenBefore, side, new Set()).map((m) => `${m.from}${m.to}`));
+  const cand = kicked.size ? cand0 : cand0.filter((m) => !was.has(`${m.from}${m.to}`));
   if (cand.length === 0) return null;
   const ls = sortedLines(lines, c.turn());
   const top = lineScore(ls[0], c.turn());
@@ -1804,8 +1828,8 @@ export function planIdeas(input: PlanIdeasInput): PlanIdea[] {
     push(greekGiftSetup(c, side));
     push(minorityAttack(c, input.fen, side));
     push(openFileKing(c, side));
-    push(guard(() => stormSupported(c, input.fen, side, input.lines), null));
-    push(guard(() => centralSquares(c, input.fen, side, input.lines), null));
+    push(guard(() => stormSupported(c, input.fen, side, input.lines, input.prior), null));
+    push(guard(() => centralSquares(c, input.fen, side, input.lines, input.prior), null));
     push(guard(() => knightStarved(c, side), null));
     if (input.lines.length) {
       for (const r of route(input.fen, input.lines, side)) out.push(r);
