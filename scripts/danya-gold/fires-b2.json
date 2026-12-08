@@ -86,18 +86,6 @@
  },
  {
   "video": "26ZXZEiudhA",
-  "idea": "...Qd6 also prepares ...e5, dissolving the weakness",
-  "fen": "r1b3k1/ppp1prb1/2nq2pp/3p4/3P1B2/2PN1N1P/PP3PP1/R2QK2R b KQ - 5 12",
-  "into": {
-   "fenBefore": "r1b1q1k1/ppp1prb1/2n3pp/3p4/3P1B2/2PN1N1P/PP3PP1/R2QK2R b KQ - 4 11",
-   "san": "Qd6"
-  },
-  "computer": "breakPrep",
-  "claim": "This gets the \u2026e5 break ready",
-  "id": "26ZXZEiudhA#148"
- },
- {
-  "video": "26ZXZEiudhA",
   "idea": "...d5 after c3 sends the knight to a worse square",
   "fen": "rnbq2k1/ppp1prb1/3p2pp/8/3PN3/5N1P/PPP2PP1/R1BQK2R w KQ - 0 9",
   "san": "c3",
