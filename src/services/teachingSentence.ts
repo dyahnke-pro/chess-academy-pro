@@ -35,6 +35,7 @@ import { closeSentence } from '../utils/thinkPause';
 import { evalBandWords, type EvalBand } from './evalBand';
 import type { HabitMoment, HabitJob, OpeningClass, Unit } from './habitMoments';
 import { STUDY_SHELF } from './habitMoments';
+import type { ClockRead } from './clockReads';
 import { openingInWords } from './openingAnnouncement';
 import type { MistakeCauseKind } from './mistakeCause';
 import type { MisconceptionTagId } from '../data/misconceptionTags';
@@ -3977,6 +3978,7 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
       return m.band === 'quick'
         ? `${andList(m.moves)} all keep about the same score here, so this board does not need a long think: once the idea is clear, check it once and commit.`
         : `This board deserves your time: only ${m.moves[0]} keeps the score, and the next best${m.moves[1] ? `, ${m.moves[1]},` : ''} gives up ${habitCpWords(m.gapCp)}.`;
+    case 'clock': return renderClockRead(m.read);
     case 'won-not-simple': {
       const who = m.mine ? 'you' : 'they';
       return `The engine calls this won for ${m.mine ? 'you' : 'them'}, but only ${m.only} keeps it there: after ${m.next} ${who} would be ${habitCpWords(m.bestCp - m.nextCp)} worse off and no longer clearly winning. Practically it is far from simple.`;
@@ -4386,6 +4388,29 @@ export function renderPieceCornered(v: { mine: boolean; square: string; piece: s
     `${own} ${v.piece} on ${v.square} is hit by ${hitBy} and has ${squares}. Take in both facts before you choose a move.`,
     `Two facts about ${v.mine ? 'your' : 'their'} ${v.piece} on ${v.square}: ${hitBy} hits it, and it has ${squares}.`,
   ], stemKeyOf(`${v.square}|${v.safe.join('')}|cornered`));
+}
+
+/** A long think by this move reads as leaving the book. */
+const OUT_OF_BOOK_MOVE = 12;
+
+/** THE CLOCK AND THE OPPONENT (`clockReads`), from the student's seat. */
+export function renderClockRead(r: ClockRead): string {
+  const t = (sec: number): string => (sec >= 120 ? `${Math.round(sec / 60)} minutes` : `${sec} seconds`);
+  switch (r.kind) {
+    case 'clock-low': return r.mine
+      ? `You are low on the clock, ${t(r.leftSec)} left: pick the simplest safe move and play fast; once the idea is clear, commit.`
+      : `They are down to ${t(r.leftSec)} on their clock against your ${t(r.otherSec)}: keep the position complicated and make them find moves.`;
+    case 'clock-they-fast': return `They play fast: about ${t(r.theirAvgSec)} a move to your ${t(r.yourAvgSec)}, and you have ${t(r.yourLeftSec)} left to their ${t(r.theirLeftSec)}. Speed up so you don't fall behind on the clock.`;
+    case 'clock-both-burning': return `Both of you are spending lots of time: by move ${r.move} White has ${t(r.whiteSec)} and Black ${t(r.blackSec)} of the ${t(r.baseSec)}. This may end in a time scramble: once the idea is clear, commit to the move.`;
+    case 'clock-they-burned': return r.move <= OUT_OF_BOOK_MOVE
+      ? `They spent ${t(r.spentSec)} on that move: a long think this early usually means they are out of their preparation.`
+      : `They spent ${t(r.spentSec)} on that move and have ${t(r.theirLeftSec)} left to your ${t(r.yourLeftSec)}. Making them burn the clock is a gain in itself.`;
+    case 'clock-instant': return r.behindSec >= 60
+      ? `They answered at once, and you are ${t(r.behindSec)} behind on the clock: they play fast, so speed up so you don't fall behind.`
+      : `They answered at once, in ${t(r.spentSec)}: an instant reply here usually means they know the line.`;
+    case 'clock-fast-short': return `They are short of time, ${t(r.theirLeftSec)} left, and moving fast, their last moves taking about ${t(r.theirAvgSec)}: fast moves under time pressure are where slips come from. Keep asking questions.`;
+    case 'rating-gap': return `They are rated ${r.theirs - r.yours} points above you: against a much stronger opponent, play your real main repertoire, the lines you know, not a sideline.`;
+  }
 }
 
 /** NO MATE YET (`noMateYet`). `mine`: the attacker is the student. Moves come marked. */

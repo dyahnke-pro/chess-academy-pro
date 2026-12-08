@@ -33,6 +33,7 @@ import { plyOfFen } from '../utils/plyOfFen';
 import type { IntentReads } from './moveIntent';
 import { weighCandidateUcis } from './weighedMoves';
 import { foldScore } from './humanReply';
+import type { GameClock } from './clockReads';
 
 const DIR = process.env.DANYA_BENCHMARK_DIR ?? 'data/danya-build-benchmark';
 const RUN = process.env.DANYA_BENCHMARK === '1' && existsSync(`${DIR}/items.json`);
@@ -134,6 +135,27 @@ const tryReads: Map<string, TryRead> = ((): Map<string, TryRead> => {
   }
   return out;
 })();
+// THE GAME'S CLOCKS AND RATINGS (row 15): clocks.json holds each benchmark
+// game's per-move clock and ratings; a board found in a game is read with the
+// game's fields exactly as the app's GameRecord carries them (`GameClock`).
+type ClockGame = { whiteElo: number | null; blackElo: number | null; timeControl: string | null; moves: Array<{ ply: number; fen: string; clock: number | null }> };
+const clockGames: ClockGame[] = ((): ClockGame[] => {
+  const f = `${DIR}/clocks.json`;
+  if (!existsSync(f)) return [];
+  const d = JSON.parse(readFileSync(f, 'utf8')) as Record<string, ClockGame[]>;
+  return Object.values(d).flat();
+})();
+function clockOf(fenBefore: string): GameClock | null {
+  for (const g of clockGames) {
+    const at = g.moves.find((m) => key(m.fen) === key(fenBefore));
+    if (!at) continue;
+    const ms = g.moves.filter((m) => m.ply >= 1).sort((a, b) => a.ply - b.ply).map((m) => (m.clock == null ? NaN : Math.round(m.clock * 1000)));
+    if (ms.some((x) => Number.isNaN(x))) return { clockRemainingMs: [], timeControl: g.timeControl, whiteElo: g.whiteElo, blackElo: g.blackElo, ply: at.ply };
+    return { clockRemainingMs: ms, timeControl: g.timeControl, whiteElo: g.whiteElo, blackElo: g.blackElo, ply: at.ply };
+  }
+  return null;
+}
+
 function weighOf(fenBefore: string, san: string): IntentReads['weigh'] {
   const t = tryReads.get(key(fenBefore));
   if (!t) return undefined;
@@ -177,7 +199,7 @@ function readMove(m: BenchMove, student: 'w' | 'b', reads: Map<string, EngineRea
   for (const reg of ['live', 'review'] as const) {
     const w = writerFor(reg === 'live' ? 'lesson' : 'review');
     const shown = { register: reg, namesPlayedMove: true, poolDepth: true, theory: true, story: true, namesOpening: true,
-      fenBefore, san: m.san, prev: routed ? prev : NO_PREV_CAPTURE, moverIsStudent: own, line,
+      fenBefore, san: m.san, clock: clockOf(fenBefore), prev: routed ? prev : NO_PREV_CAPTURE, moverIsStudent: own, line,
       history: routed ? history : [], theirLast: routed ? theirLast : null, reads: ir, costCp } as const;
     const input = { ...shown, tense: (reg === 'live' ? 'now' : w.tense), plainThreatsSeen: false, moveReads: w.moveReads, soundPlies: null, unpricedCredit: w.unpricedCredit } as const;
     const voice = newLessonVoice();

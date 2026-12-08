@@ -29,6 +29,7 @@
 //     capture elsewhere wins more.
 //
 // PURE: chess.js and the shared board readers.
+import { clockReads, type ClockRead, type GameClock } from './clockReads';
 import { Chess, type Color, type PieceSymbol, type Square } from 'chess.js';
 import { materialBalance, MATERIAL_VALUE } from './pieceValues';
 import { legalSeeGainFor } from './positionReadingService';
@@ -74,6 +75,7 @@ export type HabitMoment =
   | { kind: 'sideline-met'; mine: false; yours: string; yourPct: number; engineBest: boolean; bookPct: number | null }
   | { kind: 'rim-for-centre'; seat: 'student'; rim: Unit; guards: Unit[] }
   | { kind: 'think-budget'; mine: boolean; band: 'quick' | 'only' | 'complex'; moves: string[]; gapCp: number; played: boolean; captures?: number }
+  | { kind: 'clock'; read: ClockRead }
   | { kind: 'won-not-simple'; mine: boolean; only: string; next: string; bestCp: number; nextCp: number }
   | { kind: 'dynamic'; mine: boolean; contacts: Array<{ from: string; to: string }> }
   | { kind: 'lost-early'; seat: 'student'; move: number }
@@ -242,6 +244,9 @@ export interface HabitInput {
   /** Every legal reply after the move, read (the replier's view), when the
    *  surface has them (a lesson's `everyAfter`); else null. */
   every?: ReadonlyArray<{ uci: string; cp: number }> | null;
+  /** The game's clocks and ratings (`GameRecord` fields), when the surface
+   *  has the game; null where it has none (a lesson line, a study). */
+  clock?: GameClock | null;
 }
 
 /** ≥ this lead (pawns) is material won. */
@@ -734,6 +739,10 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
       out.push({ kind: 'think-budget', mine, band: 'only', moves: [moverLines[0].san, moverLines[1].san ?? ''].filter(Boolean), gapCp: best - (moverLines[1].cp as number), played: playedLine === i.before[0] });
     }
   }
+
+  // THE CLOCK AND THE OPPONENT (his clock and practical remarks), read off
+  // the game record when the surface has one.
+  if (i.clock) for (const read of clockReads(i.clock, i.student)) out.push({ kind: 'clock', read });
 
   // WON ON THE ENGINE, NOT SIMPLE IN PRACTICE (his 475 "engine says lost, but
   // practically it is far from simple"): the side to move is winning (three
