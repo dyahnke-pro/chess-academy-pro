@@ -158,8 +158,8 @@
   "kind": "evaluation",
   "idea": "The main Bxd2+ Nbxd2 d5 line leads to a dry, colourless position",
   "fen": "r1bqk2r/pppp1ppp/2n2n2/8/1bBPP3/5N2/PP1B1PPP/RN1QK2R b KQkq - 2 7",
-  "status": "missing",
-  "fact": "no line verdict: Bxd2+ Nbxd2 d5 \u2192 simplified level ('dry') position"
+  "status": "covered",
+  "fact": "evalWords/lineGoesDry (named \u2026Bxd2+): 'After you play Bxd2+ and, two moves later, you play Nxd5, the trades leave a dry, level position: the material is even and the engine sees no edge for either side.'"
  },
  {
   "id": "1671V8LrEwk#89",
@@ -258,7 +258,7 @@
   "idea": "Black must give the queen for two pieces",
   "fen": "r2rb1k1/2p1n1pp/pp2R3/3n1p2/P2P1qN1/1P1B1N1P/2P2PP1/R2Q2K1 b - - 0 23",
   "status": "missing",
-  "fact": "lineComesTo did not fire (queen for two pieces)"
+  "fact": "true only after 24.g3 (\u2026fxg4 gxf4 gxf3 Qxf3: queen for two knights); on the idea's board (before g3) the engine has Black better after \u2026fxg4 (-2.25), and the item does not read the g3 board"
  },
  {
   "id": "26ZXZEiudhA#59",
@@ -338,8 +338,8 @@
   "kind": "evaluation",
   "idea": "After ...Nc3, White turned the edge into a whole extra knight",
   "fen": "r2rb1k1/2p1n1pp/pp2pp2/3n4/P2P1qN1/1P1B1N1P/2P2PP1/R2QR1K1 w - - 2 22",
-  "status": "missing",
-  "fact": "lineComesTo did not fire (edge \u2192 extra knight)"
+  "status": "covered",
+  "fact": "evalWords/lineComesTo (after \u2026Nc3): 'The best line, you play gxf4 and, three moves later, they play Nxf4, leaves you a piece up.'"
  },
  {
   "id": "26ZXZEiudhA#104",
