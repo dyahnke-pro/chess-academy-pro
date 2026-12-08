@@ -1,0 +1,195 @@
+{
+ "moments": [
+  {
+   "i": 65,
+   "ideas": []
+  },
+  {
+   "i": 66,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "With the queen settled on c7, White starts picking off Black's pawns one after another.",
+     "moves": [
+      "Qc7"
+     ],
+     "squares": [
+      "c7",
+      "a7",
+      "b7",
+      "f7",
+      "g7"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "c7"
+      }
+     ],
+     "fenBank": "6nk/ppQ2pp1/7r/8/8/2NP4/PP1K3P/8 b - - 2 32",
+     "boardT": 632.5,
+     "fen": "2Q4k/ppp2pp1/3p3n/4r3/8/2NP4/PP1K3P/8 b - - 1 29",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 57,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 634.5
+    }
+   ]
+  },
+  {
+   "i": 67,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The order of the pawn captures does not matter.",
+     "moves": [],
+     "squares": [
+      "b5",
+      "a7",
+      "f7",
+      "g7"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "c7"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "6nk/p1Q2pp1/7r/1p6/8/2NP4/PP1K3P/8 w - - 0 33",
+     "boardT": 637.5,
+     "fen": "2Q4k/ppp2pp1/3p3n/4r3/8/2NP4/PP1K3P/8 b - - 1 29",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 57,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 638.0
+    }
+   ]
+  },
+  {
+   "i": 68,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Every remaining pawn is fair game now, so he simply keeps collecting them.",
+     "moves": [
+      "Nxb5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "b5"
+      }
+     ],
+     "fenBank": "6nk/p1Q2pp1/7r/1N6/8/3P4/PP1K3P/8 b - - 0 33",
+     "boardT": 637.5,
+     "fen": "2Q4k/ppp2pp1/3p3n/4r3/8/2NP4/PP1K3P/8 b - - 1 29",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 57,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 639.5
+    }
+   ]
+  },
+  {
+   "i": 69,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "He is looking for the next capture that also keeps the h2 pawn guarded.",
+     "moves": [],
+     "squares": [
+      "h2",
+      "a6"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "c7"
+      },
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "h6"
+      }
+     ],
+     "fenBank": "6nk/2Q2pp1/p6r/1N6/8/3P4/PP1K3P/8 w - - 0 34",
+     "boardT": 647.5,
+     "fen": "6nk/pp3pp1/3Q4/7r/8/2NP4/PP1K3P/8 b - - 0 31",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 61,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 644.5
+    }
+   ]
+  },
+  {
+   "i": 70,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "He says to go back to c7 and start taking more of the pawns.",
+     "moves": [],
+     "squares": [
+      "c7",
+      "a6",
+      "f7",
+      "g7"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "c7"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "6nk/2Q2pp1/p2N3r/8/8/3P4/PP1K3P/8 b - - 1 34",
+     "boardT": 652.5,
+     "fen": "6nk/ppQ2pp1/7r/8/8/2NP4/PP1K3P/8 b - - 2 32",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 63,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 650.1
+    }
+   ]
+  }
+ ]
+}

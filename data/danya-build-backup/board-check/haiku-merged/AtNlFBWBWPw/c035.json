@@ -1,0 +1,174 @@
+{
+ "moments": [
+  {
+   "i": 111,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Bh6 is a classical way to keep the bishop, but Black struck in the centre with e5 instead.",
+     "moves": [
+      "Bh6",
+      "e5"
+     ],
+     "squares": [
+      "h6",
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "3r4/p4k1p/1p4p1/8/P2N1P2/2P5/1P1K2PP/7R b - - 0 30",
+     "boardT": 2107.5,
+     "fen": "rnbq1rk1/pp3pbp/2pp1np1/4p3/P2PP3/2N1BP2/1PPQ2PP/R3KBNR w KQ - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2104.7
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "f4 looks tempting, but it attacks the knight and lets Black fork the knight and bishop.",
+     "moves": [
+      "f4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "fenBank": "3r4/p4k1p/1p4p1/8/P2N1P2/2P5/1P1K2PP/7R b - - 0 30",
+     "boardT": 2102.5,
+     "fen": "rnbqr1kb/pp2pp1p/2pp1npB/8/P2PP3/2N2P2/1PPQ2PP/R3KBNR w KQ - 5 9",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbq1rk1/pp2ppbp/2pp1np1/8/P2PP3/2N1BP2/1PPQ2PP/R3KBNR b KQ - 2 7",
+     "boardLine": [
+      "Re8",
+      "Bh6",
+      "Bh8"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2104.7
+    },
+    {
+     "kind": "piece-square",
+     "about": "try",
+     "text": "After Bh6 the bishop can slide back, since the square on f8 is now empty.",
+     "moves": [
+      "Bh6"
+     ],
+     "squares": [
+      "h6",
+      "f8"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "3r4/p4k1p/1p4p1/8/P2N1P2/2P5/1P1K2PP/7R b - - 0 30",
+     "boardT": 2107.5,
+     "fen": "rnbq1rk1/pp3pbp/2pp1np1/4p3/P2PP3/2N1BP2/1PPQ2PP/R3KBNR w KQ - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2104.7
+    }
+   ]
+  },
+  {
+   "i": 112,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Black's d4 push looks like it forks the knight and the bishop, and it really does.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "p",
+       "color": "w",
+       "square": "d4"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "3r4/p4k1p/1p4p1/8/P2N1P2/2P5/1P1K2PP/7R b - - 0 30",
+     "boardT": 2132.5,
+     "fen": "rnbq2k1/pp3rbp/6p1/2ppn3/P7/1NN1BP2/1PPQ2PP/2KR1B1R b - - 1 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 2132.9
+    },
+    {
+     "kind": "pawn-break",
+     "about": "board",
+     "text": "Black's pawn on d4 gets isolated after White takes on c5.",
+     "moves": [
+      "c4"
+     ],
+     "squares": [
+      "c4",
+      "d4"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "3r4/p4k1p/1p4p1/8/P2N1P2/2P5/1P1K2PP/7R b - - 0 30",
+     "boardT": 2132.5,
+     "fen": "rnbq2k1/pp3rbp/6p1/2ppn3/P7/1NN1BP2/1PPQ2PP/2KR1B1R b - - 1 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 2132.9
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He says the lonely piece on d8 is the detail that won him the game.",
+     "moves": [],
+     "squares": [
+      "d8"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "3r4/p4k1p/1p4p1/8/P2N1P2/2P5/1P1K2PP/7R b - - 0 30",
+     "boardT": 2132.5,
+     "fen": "rnbq2k1/pp3rbp/6p1/2ppn3/P7/1NN1BP2/1PPQ2PP/2KR1B1R b - - 1 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 2132.9
+    }
+   ]
+  }
+ ]
+}

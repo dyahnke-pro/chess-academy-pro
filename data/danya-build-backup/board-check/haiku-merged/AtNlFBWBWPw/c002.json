@@ -1,0 +1,242 @@
+{
+ "moments": [
+  {
+   "i": 6,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Nc3 develops a piece and helps protect the central pawns.",
+     "moves": [
+      "Nc3"
+     ],
+     "squares": [
+      "c3",
+      "d4",
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "c3"
+      }
+     ],
+     "fenBank": "rnbqk1nr/ppppppbp/6p1/8/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 2 3",
+     "boardT": 147.5,
+     "fen": "rnbqk1nr/ppppppbp/6p1/8/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 2 3",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 5,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 147.2
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "He asks what the point of the modern defence is when Black plays this way.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqk1nr/ppppppbp/6p1/8/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 2 3",
+     "boardT": 147.5,
+     "fen": "rnbqk1nr/ppppppbp/6p1/8/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 2 3",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 5,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 147.2
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black will use pieces to pressure White's centre.",
+     "moves": [
+      "d6"
+     ],
+     "squares": [
+      "d4",
+      "e4"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqk1nr/ppp1ppbp/3p2p1/8/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+     "boardT": 167.5,
+     "fen": "rnbqk1nr/ppp1ppbp/3p2p1/8/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 6,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 165.5
+    },
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "Hypermodern openings were developed in the 1920s as chess thinking shifted.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqk1nr/ppp1ppbp/3p2p1/8/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+     "boardT": 167.5,
+     "fen": "rnbqk1nr/ppp1ppbp/3p2p1/8/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 6,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 165.5
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Controlling the centre with pawns is not the only thing that matters.",
+     "moves": [],
+     "squares": [
+      "d4",
+      "e4"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqk1nr/ppp1ppbp/3p2p1/8/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+     "boardT": 167.5,
+     "fen": "rnbqk1nr/ppp1ppbp/3p2p1/8/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 6,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 165.5
+    },
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "Letting the opponent take the centre would have been unthinkable 150 years ago.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqk1nr/ppp1ppbp/3p2p1/8/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+     "boardT": 167.5,
+     "fen": "rnbqk1nr/ppp1ppbp/3p2p1/8/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 6,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 165.5
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Give the opponent the centre, then attack it from a distance with your pieces.",
+     "moves": [],
+     "squares": [
+      "d4",
+      "e4"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqk1nr/ppp1ppbp/3p2p1/8/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+     "boardT": 192.5,
+     "fen": "rnbqk1nr/ppp1ppbp/3p2p1/8/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 6,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 190.5
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Develop pieces with an eye to protecting the central pawns.",
+     "moves": [],
+     "squares": [
+      "d4",
+      "e4"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqk1nr/ppp1ppbp/3p2p1/8/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+     "boardT": 192.5,
+     "fen": "rnbqk1nr/ppp1ppbp/3p2p1/8/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 6,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 190.5
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Be3 reinforces the pawn on d4.",
+     "moves": [
+      "Be3"
+     ],
+     "squares": [
+      "e3",
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "e3"
+      }
+     ],
+     "fenBank": "rnbqk1nr/ppp1ppbp/3p2p1/8/3PP3/2N1B3/PPP2PPP/R2QKBNR b KQkq - 1 4",
+     "boardT": 202.5,
+     "fen": "rnbqk1nr/ppp1ppbp/3p2p1/8/3PP3/2N1B3/PPP2PPP/R2QKBNR b KQkq - 1 4",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 6,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Be3",
+     "t": 206.5
+    }
+   ]
+  }
+ ]
+}

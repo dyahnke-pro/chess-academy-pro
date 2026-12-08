@@ -1,0 +1,243 @@
+{
+ "moments": [
+  {
+   "i": 16,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "f3 seems to break some key principles, but it is known as a weakening move.",
+     "moves": [
+      "f3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "f3"
+      }
+     ],
+     "fenBank": "rnbq1rk1/pp2ppbp/2pp1np1/8/P2PP3/2N1BP2/1PP3PP/R2QKBNR w KQ - 1 7",
+     "boardT": 322.5,
+     "fen": "rnbq1rk1/pp2ppbp/2pp1np1/8/P2PP3/2N1BP2/1PP3PP/R2QKBNR w KQ - 1 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 321.5
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "f3 takes the g4 square away from the knight.",
+     "moves": [
+      "f3"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/pp2ppbp/2pp1np1/8/P2PP3/2N1BP2/1PP3PP/R2QKBNR w KQ - 1 7",
+     "boardT": 322.5,
+     "fen": "rnbq1rk1/pp2ppbp/2pp1np1/8/P2PP3/2N1BP2/1PP3PP/R2QKBNR w KQ - 1 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 321.5
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "The attack on Black's king has two elements, and the first is the bishop on g7.",
+     "moves": [],
+     "squares": [
+      "g7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "g7"
+      }
+     ],
+     "fenBank": "rnbq1rk1/pp2ppbp/2pp1np1/8/P2PP3/2N1BP2/1PP3PP/R2QKBNR w KQ - 1 7",
+     "boardT": 322.5,
+     "fen": "rnbq1rk1/pp2ppbp/2pp1np1/8/P2PP3/2N1BP2/1PP3PP/R2QKBNR w KQ - 1 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 321.5
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He says the opponent has castled and is playing fast.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "rnbq1rk1/pp2ppbp/2pp1np1/8/P2PP3/2N1BP2/1PP3PP/R2QKBNR w KQ - 1 7",
+     "boardT": 322.5,
+     "fen": "rnbq1rk1/pp2ppbp/2pp1np1/8/P2PP3/2N1BP2/1PP3PP/R2QKBNR w KQ - 1 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 321.5
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Trading the bishop on g7 is needed to reach the king, and he will show a typical method.",
+     "moves": [],
+     "squares": [
+      "g7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "g7"
+      }
+     ],
+     "fenBank": "rnbq1rk1/pp2ppbp/2pp1np1/8/P2PP3/2N1BP2/1PP3PP/R2QKBNR w KQ - 1 7",
+     "boardT": 342.5,
+     "fen": "rnbq1rk1/pp2ppbp/2pp1np1/8/P2PP3/2N1BP2/1PP3PP/R2QKBNR w KQ - 1 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 341.5
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Queen to d2 is the first step, followed by bringing the bishop to h6.",
+     "moves": [
+      "Qd2",
+      "Bh6"
+     ],
+     "squares": [
+      "d2",
+      "h6"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d2"
+      }
+     ],
+     "fenBank": "rnbq1rk1/pp2ppbp/2pp1np1/8/P2PP3/2N1BP2/1PPQ2PP/R3KBNR b KQ - 2 7",
+     "boardT": 357.5,
+     "fen": "rnbq1rk1/pp2ppbp/2pp1np1/8/P2PP3/2N1BP2/1PPQ2PP/R3KBNR b KQ - 2 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 359.8
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If Black drops the bishop back, White wins the exchange, which is not desirable for Black.",
+     "moves": [
+      "Bh6"
+     ],
+     "squares": [
+      "h6",
+      "g7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "g7"
+      }
+     ],
+     "fenBank": "rnbq1rk1/pp2ppbp/2pp1np1/8/P2PP3/2N1BP2/1PPQ2PP/R3KBNR b KQ - 2 7",
+     "boardT": 357.5,
+     "fen": "rnbq1rk1/pp2ppbp/2pp1np1/8/P2PP3/2N1BP2/1PPQ2PP/R3KBNR b KQ - 2 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 359.8
+    },
+    {
+     "kind": "trade",
+     "about": "try",
+     "text": "Otherwise one bishop takes the other, and the queen takes the place of White's bishop as an attacker.",
+     "moves": [],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d2"
+      }
+     ],
+     "fenBank": "rnbq1rk1/pp2ppbp/2pp1np1/8/P2PP3/2N1BP2/1PPQ2PP/R3KBNR b KQ - 2 7",
+     "boardT": 357.5,
+     "fen": "rnbq1rk1/pp2ppbp/2pp1np1/8/P2PP3/2N1BP2/1PPQ2PP/R3KBNR b KQ - 2 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 359.8
+    }
+   ]
+  }
+ ]
+}

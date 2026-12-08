@@ -1,0 +1,255 @@
+{
+ "moments": [
+  {
+   "i": 30,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Bb5 is fancy but lacks tempo, unlike Bd3 which attacks the queen.",
+     "moves": [
+      "Bb5",
+      "Bd3"
+     ],
+     "squares": [
+      "b5",
+      "d3"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1k1nr/pp3p1p/2p3n1/8/3pqP2/2QB1N2/PPP3PP/R1BK3R w kq - 0 12",
+     "boardT": 557.5,
+     "fen": "r1b1k1nr/pp3p1p/2p3n1/8/3pqP2/2QB1N2/PPP3PP/R1BK3R w kq - 0 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 557.6
+    },
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "d4 is a super strong defensive move, and the only way Black stays alive.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1k1nr/pp3p1p/2p3n1/8/3pqP2/2QB1N2/PPP3PP/R1BK3R w kq - 0 12",
+     "boardT": 547.5,
+     "fen": "r1b1k1nr/pp3p1p/2p3n1/3p4/4qP2/2Q2N2/PPP3PP/R1BK1B1R w kq - 0 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 557.6
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He admits he missed d4 earlier.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "self-assessment",
+     "fenBank": "r1b1k1nr/pp3p1p/2p3n1/8/3pqP2/2QB1N2/PPP3PP/R1BK3R w kq - 0 12",
+     "boardT": 547.5,
+     "fen": "r1b1k1nr/pp3p1p/2p3n1/3p4/4qP2/2Q2N2/PPP3PP/R1BK1B1R w kq - 0 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 557.6
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black is still in very big trouble.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1k1nr/pp3p1p/2p3n1/8/3pqP2/2QB1N2/PPP3PP/R1BK3R w kq - 0 12",
+     "boardT": 557.5,
+     "fen": "r1b1k1nr/pp3p1p/2p3n1/8/3pqP2/2QB1N2/PPP3PP/R1BK3R w kq - 0 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 557.6
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "After Nxd4, Black plays Bg4 and gets pieces out quickly.",
+     "moves": [
+      "Nxd4",
+      "Bg4"
+     ],
+     "squares": [
+      "d4",
+      "g4"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "r1b1k1nr/pp3p1p/2p3n1/8/3pqP2/2QB1N2/PPP3PP/R1BK3R w kq - 0 12",
+     "boardT": 557.5,
+     "fen": "r1b1k1nr/pp3p1p/2p3n1/8/3pqP2/2QB1N2/PPP3PP/R1BK3R w kq - 0 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 557.6
+    }
+   ]
+  },
+  {
+   "i": 31,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Bxc4 gives a better endgame.",
+     "moves": [
+      "Bxc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1k1nr/pp3p1p/2p3n1/8/3pqP2/2QB1N2/PPP3PP/R1BK3R w kq - 0 12",
+     "boardT": 577.5,
+     "fen": "r1b1k1nr/pp3p1p/2p3n1/8/3pqP2/2QB1N2/PPP3PP/R1BK3R w kq - 0 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 22,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 576.8
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Qxb4 leads to an endgame.",
+     "moves": [
+      "Qxb4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1k1nr/pp3p1p/2p3n1/8/3pqP2/2QB1N2/PPP3PP/R1BK3R w kq - 0 12",
+     "boardT": 577.5,
+     "fen": "r1b1k1nr/pp3p1p/2p3n1/8/3pqP2/2QB1N2/PPP3PP/R1BK3R w kq - 0 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 22,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 576.8
+    },
+    {
+     "kind": "trade",
+     "about": "try",
+     "text": "Moving the queen loses touch with the rook, but keeps a huge initiative.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1k1nr/pp3p1p/2p3n1/8/3pqP2/2QB1N2/PPP3PP/R1BK3R w kq - 0 12",
+     "boardT": 577.5,
+     "fen": "r1b1k1nr/pp3p1p/2p3n1/8/3pqP2/2QB1N2/PPP3PP/R1BK3R w kq - 0 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 22,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 576.8
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Consider where Black will put his queen before choosing.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1k1nr/pp3p1p/2p3n1/8/3pqP2/2QB1N2/PPP3PP/R1BK3R w kq - 0 12",
+     "boardT": 577.5,
+     "fen": "r1b1k1nr/pp3p1p/2p3n1/8/3pqP2/2QB1N2/PPP3PP/R1BK3R w kq - 0 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 22,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 576.8
+    }
+   ]
+  },
+  {
+   "i": 32,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Bringing the queen up to c5 is one of the better options.",
+     "moves": [
+      "Qc5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1k1nr/pp3p1p/2p3n1/8/3pqP2/2QB1N2/PPP3PP/R1BK3R w kq - 0 12",
+     "boardT": 597.5,
+     "fen": "r1b1k1nr/pp3p1p/2p3n1/8/3pqP2/2QB1N2/PPP3PP/R1BK3R w kq - 0 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 595.9
+    }
+   ]
+  }
+ ]
+}

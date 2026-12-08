@@ -1,0 +1,205 @@
+{
+ "moments": [
+  {
+   "i": 113,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "The knight on e4 exploits the pin against the queen and brings the knight back into play.",
+     "moves": [
+      "Ne4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "n",
+       "color": "w",
+       "square": "e4"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "3r4/p4k1p/1p4p1/8/P2N1P2/2P5/1P1K2PP/7R b - - 0 30",
+     "boardT": 2147.5,
+     "fen": "rnbq2k1/pp3rbp/6p1/2ppn3/P7/1NN1BP2/1PPQ2PP/2KR1B1R b - - 1 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 2161.0
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Taking on d5 was available, but Be6 is the key defender and must go first.",
+     "moves": [
+      "Nxd5"
+     ],
+     "squares": [
+      "d5",
+      "e6"
+     ],
+     "pieces": [],
+     "fenBank": "3r4/p4k1p/1p4p1/8/P2N1P2/2P5/1P1K2PP/7R b - - 0 30",
+     "boardT": 2162.5,
+     "fen": "rn1q2k1/p4rbp/1p2b1p1/3pn3/P1p1N3/2N1BP2/1PPQ2PP/2KR1B1R w - - 2 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 2161.0
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If Black takes the knight on d3, Be4 follows.",
+     "moves": [
+      "Nd3",
+      "Be4"
+     ],
+     "squares": [
+      "d3",
+      "e4"
+     ],
+     "pieces": [],
+     "fenBank": "3r4/p4k1p/1p4p1/8/P2N1P2/2P5/1P1K2PP/7R b - - 0 30",
+     "boardT": 2162.5,
+     "fen": "rn1q2k1/p4rbp/1p2b1p1/3pn3/P1p1N3/2N1BP2/1PPQ2PP/2KR1B1R w - - 2 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 2161.0
+    }
+   ]
+  },
+  {
+   "i": 114,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "A skewer wins the second rook after the queen trade.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r4/p4k1p/1p4p1/8/P2N1P2/2P5/1P1K2PP/7R b - - 0 30",
+     "boardT": 2192.5,
+     "fen": "r5k1/p5bp/1pn1r1p1/3B4/P1p5/4BP2/1PPR2PP/2K4R b - - 2 23",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rn1q2k1/p5bp/1p2r1p1/3N4/P1p5/3BBP2/1PPQ2PP/2KR3R b - - 0 20",
+     "boardLine": [
+      "Qxd5",
+      "Be4",
+      "Qxd2+",
+      "Rxd2",
+      "Nc6",
+      "Bd5"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 2189.1
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Black's undeveloped queenside leaves the rook trapped.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r4/p4k1p/1p4p1/8/P2N1P2/2P5/1P1K2PP/7R b - - 0 30",
+     "boardT": 2192.5,
+     "fen": "r5k1/p5bp/1pn1r1p1/3B4/P1p5/4BP2/1PPR2PP/2K4R b - - 2 23",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rn1q2k1/p5bp/1p2r1p1/3N4/P1p5/3BBP2/1PPQ2PP/2KR3R b - - 0 20",
+     "boardLine": [
+      "Qxd5",
+      "Be4",
+      "Qxd2+",
+      "Rxd2",
+      "Nc6",
+      "Bd5"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 2189.1
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Look for tactics when you sense the opponent's position is about to collapse.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r4/p4k1p/1p4p1/8/P2N1P2/2P5/1P1K2PP/7R b - - 0 30",
+     "boardT": 2192.5,
+     "fen": "r5k1/p5bp/1pn1r1p1/3B4/P1p5/4BP2/1PPR2PP/2K4R b - - 2 23",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rn1q2k1/p5bp/1p2r1p1/3N4/P1p5/3BBP2/1PPQ2PP/2KR3R b - - 0 20",
+     "boardLine": [
+      "Qxd5",
+      "Be4",
+      "Qxd2+",
+      "Rxd2",
+      "Nc6",
+      "Bd5"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 2189.1
+    },
+    {
+     "kind": "weakness",
+     "about": "general",
+     "text": "He says Black's position has so many holes in it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "3r4/p4k1p/1p4p1/8/P2N1P2/2P5/1P1K2PP/7R b - - 0 30",
+     "boardT": 2192.5,
+     "fen": "r5k1/p5bp/1pn1r1p1/3B4/P1p5/4BP2/1PPR2PP/2K4R b - - 2 23",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rn1q2k1/p5bp/1p2r1p1/3N4/P1p5/3BBP2/1PPQ2PP/2KR3R b - - 0 20",
+     "boardLine": [
+      "Qxd5",
+      "Be4",
+      "Qxd2+",
+      "Rxd2",
+      "Nc6",
+      "Bd5"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 2189.1
+    }
+   ]
+  }
+ ]
+}

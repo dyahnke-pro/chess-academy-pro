@@ -1,0 +1,191 @@
+{
+ "moments": [
+  {
+   "i": 36,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Offering trades would make the winning process easier, and he asks for a solid move.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3r1k1/pp3ppp/2n2b2/2pp1b2/8/2P2N2/P4PPP/2R1R1K1 w - - 3 19",
+     "boardT": 292.5,
+     "fen": "r4rk1/pp3ppp/2n2b2/2pp1b2/8/2P2N2/P4PPP/2R1R1K1 b - - 2 18",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12381989283",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 294.7
+    }
+   ]
+  },
+  {
+   "i": 37,
+   "ideas": []
+  },
+  {
+   "i": 38,
+   "ideas": [
+    {
+     "kind": "trade",
+     "about": "board",
+     "text": "Black checks with the rook on e1, and he likes the idea of trading rooks.",
+     "moves": [
+      "Rxe1+"
+     ],
+     "squares": [
+      "e1"
+     ],
+     "pieces": [
+      {
+       "piece": "r",
+       "color": "b",
+       "square": "e1"
+      }
+     ],
+     "fenBank": "r5k1/pp3ppp/2n2b2/2pp1b2/8/2P2N1P/P4PP1/2R1r1K1 w - - 0 20",
+     "boardT": 302.5,
+     "fen": "r3r1k1/pp3ppp/2n2b2/2pp1b2/8/2P2N2/P4PPP/2R1R1K1 w - - 3 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12381989283",
+     "boardPly": 36,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 300.2
+    }
+   ]
+  },
+  {
+   "i": 39,
+   "ideas": []
+  },
+  {
+   "i": 40,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Black takes the pawn on c3 with the bishop.",
+     "moves": [
+      "Bxc3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [
+      {
+       "piece": "b",
+       "color": "b",
+       "square": "c3"
+      }
+     ],
+     "fenBank": "r5k1/pp3ppp/2n5/2pp1b2/8/2b2N1P/P4PP1/4R1K1 w - - 0 21",
+     "boardT": 307.5,
+     "fen": "r3r1k1/pp3ppp/2n2b2/2pp1b2/8/2P2N2/P4PPP/2R1R1K1 w - - 3 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12381989283",
+     "boardPly": 36,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 312.2
+    },
+    {
+     "kind": "king-safety",
+     "about": "board",
+     "text": "The rook on a8 is a back-rank threat he wants White to check for.",
+     "moves": [],
+     "squares": [
+      "a8"
+     ],
+     "pieces": [
+      {
+       "piece": "r",
+       "color": "b",
+       "square": "a8"
+      }
+     ],
+     "fenBank": "r5k1/pp3ppp/2n5/2pp1b2/8/2b2N1P/P4PP1/4R1K1 w - - 0 21",
+     "boardT": 312.5,
+     "fen": "r5k1/pp3ppp/2n5/2pp1b2/8/2b2N1P/P4PP1/4R1K1 w - - 0 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "12381989283",
+     "boardPly": 40,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 312.2
+    },
+    {
+     "kind": "king-safety",
+     "about": "board",
+     "text": "He would make luft too, but says it is not needed as long as the rook on a8 is seen.",
+     "moves": [],
+     "squares": [
+      "a8"
+     ],
+     "pieces": [
+      {
+       "piece": "r",
+       "color": "b",
+       "square": "a8"
+      }
+     ],
+     "checked": "added-by-checker",
+     "fenBank": "r5k1/pp3ppp/2n5/2pp1b2/8/2b2N1P/P4PP1/4R1K1 w - - 0 21",
+     "boardT": 312.5,
+     "fen": "r5k1/pp3ppp/2n5/2pp1b2/8/2b2N1P/P4PP1/4R1K1 w - - 0 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "12381989283",
+     "boardPly": 40,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 312.2
+    },
+    {
+     "kind": "habit",
+     "about": "board",
+     "text": "Check the back rank carefully, or the king gets checkmated.",
+     "moves": [],
+     "squares": [
+      "a8"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r5k1/pp3ppp/2n5/2pp1b2/8/2b2N1P/P4PP1/4R1K1 w - - 0 21",
+     "boardT": 312.5,
+     "fen": "r5k1/pp3ppp/2n5/2pp1b2/8/2b2N1P/P4PP1/4R1K1 w - - 0 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "12381989283",
+     "boardPly": 40,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 312.2
+    }
+   ]
+  },
+  {
+   "i": 41,
+   "ideas": []
+  }
+ ]
+}

@@ -1,0 +1,214 @@
+{
+ "moments": [
+  {
+   "i": 54,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "general",
+     "text": "Taking the knight instead of the queen would also have been fine, so the choice did not matter much.",
+     "moves": [
+      "Nxf3+"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [],
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 537.5,
+     "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12381989283",
+     "boardPly": 1,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 530.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He says the material lead is so big it does not matter what comes next.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 537.5,
+     "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12381989283",
+     "boardPly": 1,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 530.5
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "He names the Bowdler attack as the line he wants to play next.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 537.5,
+     "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12381989283",
+     "boardPly": 1,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 530.5
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "Knight to c6 is the Nimzovich move, which he says is played often.",
+     "moves": [
+      "Nc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [],
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 537.5,
+     "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12381989283",
+     "boardPly": 1,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 530.5
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "He wanted to extricate the queen early so it would not get tangled up.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 537.5,
+     "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12381989283",
+     "boardPly": 1,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 530.5
+    }
+   ]
+  },
+  {
+   "i": 55,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "This opening often transposes into other openings, though it has its own theory.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 567.5,
+     "fen": "r1bqkbnr/pppppppp/2n5/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 1 2",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 2,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 567.3
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "White can play d4 as the more independent move, and Black often answers e5 or d5.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 567.5,
+     "fen": "r1bqkbnr/pppppppp/2n5/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 1 2",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 2,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 567.3
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "He suggests a simpler move that encourages a transposition into a Ruy Lopez.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 567.5,
+     "fen": "r1bqkbnr/pppppppp/2n5/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 1 2",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 2,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 567.3
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "He calls the d4 approach the traditional Nimzovich opening.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 567.5,
+     "fen": "r1bqkbnr/pppppppp/2n5/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 1 2",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 2,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 567.3
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,216 @@
+{
+ "moments": [
+  {
+   "i": 37,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Be6 loses the game for Black.",
+     "moves": [
+      "Be6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [],
+     "fenBank": "r3k1nr/pp3p1p/2p1b1n1/2Qq4/3p1P2/3B1N2/PPP3PP/R1BKR3 w kq - 4 14",
+     "boardT": 672.5,
+     "fen": "r3k1nr/pp3p1p/2p1b1n1/2Qq4/3p1P2/3B1N2/PPP3PP/R1BKR3 w kq - 4 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 673.2
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The f4 pawn can push to f5, but not before the queen trade.",
+     "moves": [
+      "f5"
+     ],
+     "squares": [
+      "f4",
+      "f5"
+     ],
+     "pieces": [],
+     "fenBank": "r3k1nr/pp3p1p/2p1b1n1/2Qq4/3p1P2/3B1N2/PPP3PP/R1BKR3 w kq - 4 14",
+     "boardT": 672.5,
+     "fen": "r3k1nr/pp3p1p/2p1b1n1/2Qq4/3p1P2/3B1N2/PPP3PP/R1BKR3 w kq - 4 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 673.2
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "First take the queen.",
+     "moves": [
+      "Qxd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "r3k1nr/pp3p1p/2p1b1n1/2Qq4/3p1P2/3B1N2/PPP3PP/R1BKR3 w kq - 4 14",
+     "boardT": 672.5,
+     "fen": "r3k1nr/pp3p1p/2p1b1n1/2Qq4/3p1P2/3B1N2/PPP3PP/R1BKR3 w kq - 4 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 673.2
+    }
+   ]
+  },
+  {
+   "i": 38,
+   "ideas": []
+  },
+  {
+   "i": 39,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "f5 wins a piece here.",
+     "moves": [
+      "f5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [],
+     "fenBank": "r3k1nr/pp3p1p/2p1b1n1/3q1P2/3p4/3B1N2/PPP3PP/R1BKR3 w kq - 1 16",
+     "boardT": 677.5,
+     "fen": "r3k1nr/pp3p1p/2p1b1n1/3Q4/3p1P2/3B1N2/PPP3PP/R1BKR3 b kq - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 680.6
+    }
+   ]
+  },
+  {
+   "i": 40,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says the game is over.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3k1nr/pp3p1p/4b1n1/3p4/3p1P2/3B1N2/PPP3PP/R1BKR3 w kq - 0 15",
+     "boardT": 682.5,
+     "fen": "r3k1nr/pp3p1p/4b1n1/3p1P2/3p4/3B1N2/PPP3PP/R1BKR3 b kq - 0 15",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 29,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 683.0
+    }
+   ]
+  },
+  {
+   "i": 41,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black defended well but cannot hold the initiative.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3k1nr/pp3p1p/4b1n1/3p1P2/3p4/3B1N2/PPP3PP/R1BKR3 b kq - 0 15",
+     "boardT": 692.5,
+     "fen": "r3k1nr/pp3p1p/4b1n1/3p1P2/3p4/3B1N2/PPP3PP/R1BKR3 b kq - 0 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 29,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 691.8
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "The opponent found many good defensive resources.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "opponent-read",
+     "fenBank": "r3k1nr/pp3p1p/4b1n1/3p1P2/3p4/3B1N2/PPP3PP/R1BKR3 b kq - 0 15",
+     "boardT": 692.5,
+     "fen": "r3k1nr/pp3p1p/4b1n1/3p1P2/3p4/3B1N2/PPP3PP/R1BKR3 b kq - 0 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 29,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 691.8
+    }
+   ]
+  },
+  {
+   "i": 42,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "After Nf4, Black collapses.",
+     "moves": [
+      "Nf4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "fenBank": "r3k1nr/pp3p1p/4b3/3p1P2/3p1n2/3B1N2/PPP3PP/R1BKR3 w kq - 1 16",
+     "boardT": 702.5,
+     "fen": "r3k1nr/pp3p1p/4b3/3p1P2/3p1B2/3B1N2/PPP3PP/R2KR3 b kq - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 701.0
+    }
+   ]
+  }
+ ]
+}

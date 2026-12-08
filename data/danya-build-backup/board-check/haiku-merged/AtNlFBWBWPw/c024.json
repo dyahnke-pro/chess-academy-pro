@@ -1,0 +1,306 @@
+{
+ "moments": [
+  {
+   "i": 69,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Trading queens would have made this an endgame, which might have been even better.",
+     "moves": [
+      "Qxd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d2"
+      }
+     ],
+     "fenBank": "rn1q2k1/p5bp/1p2r1p1/3pn3/P1p5/2N1BP2/1PPQ2PP/2KR1B1R w - - 0 19",
+     "boardT": 1452.5,
+     "fen": "rn1q2k1/p5bp/1p2r1p1/3Nn3/P1p5/4BP2/1PPQ2PP/2KR1B1R b - - 0 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 37,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1443.4
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He simply prefers to keep the queens on the board.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rn1q2k1/p5bp/1p2r1p1/3pn3/P1p5/2N1BP2/1PPQ2PP/2KR1B1R w - - 0 19",
+     "boardT": 1452.5,
+     "fen": "rn1q2k1/p5bp/1p2r1p1/3Nn3/P1p5/4BP2/1PPQ2PP/2KR1B1R b - - 0 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 37,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1443.4
+    }
+   ]
+  },
+  {
+   "i": 70,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "The knight takes on d5.",
+     "moves": [
+      "Nxd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "d5"
+      }
+     ],
+     "fenBank": "rn1q2k1/p5bp/1p2r1p1/3Nn3/P1p5/4BP2/1PPQ2PP/2KR1B1R b - - 0 19",
+     "boardT": 1452.5,
+     "fen": "rn1q2k1/p5bp/1p2r1p1/3Nn3/P1p5/4BP2/1PPQ2PP/2KR1B1R b - - 0 19",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 37,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1453.8
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "On the board this line can be more instructive for some players.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rn1q2k1/p5bp/1p2r1p1/3Nn3/P1p5/4BP2/1PPQ2PP/2KR1B1R b - - 0 19",
+     "boardT": 1452.5,
+     "fen": "rn1q2k1/p5bp/1p2r1p1/3Nn3/P1p5/4BP2/1PPQ2PP/2KR1B1R b - - 0 19",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 37,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1453.8
+    }
+   ]
+  },
+  {
+   "i": 71,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Black's knight check on d3 looks imposing, but it is not intimidating.",
+     "moves": [
+      "Nd3+"
+     ],
+     "squares": [
+      "d3",
+      "c1"
+     ],
+     "pieces": [
+      {
+       "piece": "n",
+       "color": "b",
+       "square": "d3"
+      },
+      {
+       "piece": "K",
+       "color": "w",
+       "square": "c1"
+      }
+     ],
+     "fenBank": "rn1q2k1/p5bp/1p2r1p1/3N4/P1p5/3nBP2/1PPQ2PP/2KR1B1R w - - 1 20",
+     "boardT": 1477.5,
+     "fen": "rn1q2k1/p5bp/1p2r1p1/3N4/P1p5/3nBP2/1PPQ2PP/2KR1B1R w - - 1 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 37,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Nd3",
+     "t": 1466.0
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "He calls this an interception tactic, a name he suspects has a proper one.",
+     "moves": [
+      "Nd3+"
+     ],
+     "squares": [
+      "d3"
+     ],
+     "pieces": [],
+     "fenBank": "rn1q2k1/p5bp/1p2r1p1/3N4/P1p5/3nBP2/1PPQ2PP/2KR1B1R w - - 1 20",
+     "boardT": 1477.5,
+     "fen": "rn1q2k1/p5bp/1p2r1p1/3N4/P1p5/3nBP2/1PPQ2PP/2KR1B1R w - - 1 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 37,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Nd3",
+     "t": 1466.0
+    }
+   ]
+  },
+  {
+   "i": 72,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black's knight on d3 comes between White's queen and rook and the knight on d5.",
+     "moves": [],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "d5"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "rn1q2k1/p5bp/1p2r1p1/3Nn3/P1p5/4BP2/1PPQ2PP/2KR1B1R b - - 0 19",
+     "boardT": 1477.5,
+     "fen": "rn1q2k1/p5bp/1p2r1p1/3Nn3/P1p5/4BP2/1PPQ2PP/2KR1B1R b - - 0 19",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 37,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1478.5
+    }
+   ]
+  },
+  {
+   "i": 73,
+   "ideas": [
+    {
+     "kind": "trade",
+     "about": "board",
+     "text": "Black's check forces a trade of pieces, which does not really help Black.",
+     "moves": [
+      "Nd3+"
+     ],
+     "squares": [
+      "d3"
+     ],
+     "pieces": [],
+     "fenBank": "rn1q2k1/p5bp/1p2r1p1/3N4/P1p5/3nBP2/1PPQ2PP/2KR1B1R w - - 1 20",
+     "boardT": 1487.5,
+     "fen": "rn1q2k1/p5bp/1p2r1p1/3N4/P1p5/3nBP2/1PPQ2PP/2KR1B1R w - - 1 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 38,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1487.6
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "White will not recapture with the pawn; the bishop takes on d3 instead.",
+     "moves": [
+      "Bxd3"
+     ],
+     "squares": [
+      "d3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "e3"
+      }
+     ],
+     "fenBank": "rn1q2k1/p5bp/1p2r1p1/3N4/P1p5/3nBP2/1PPQ2PP/2KR1B1R w - - 1 20",
+     "boardT": 1487.5,
+     "fen": "rn1q2k1/p5bp/1p2r1p1/3N4/P1p5/3nBP2/1PPQ2PP/2KR1B1R w - - 1 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 38,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1487.6
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "The check on d3 stops White defending the knight on d5, so Black can take it with the queen.",
+     "moves": [
+      "Qxd5"
+     ],
+     "squares": [
+      "d3",
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "d5"
+      }
+     ],
+     "checked": "added-by-checker",
+     "fenBank": "rn1q2k1/p5bp/1p2r1p1/3N4/P1p5/3nBP2/1PPQ2PP/2KR1B1R w - - 1 20",
+     "boardT": 1487.5,
+     "fen": "rn1q2k1/p5bp/1p2r1p1/3N4/P1p5/3nBP2/1PPQ2PP/2KR1B1R w - - 1 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 38,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1487.6
+    }
+   ]
+  }
+ ]
+}

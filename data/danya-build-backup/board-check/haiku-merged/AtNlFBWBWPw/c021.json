@@ -1,0 +1,149 @@
+{
+ "moments": [
+  {
+   "i": 59,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Ng5 sets up a fork, but it does not win the bishop or the rook, since Black can move the rook to protect the bishop.",
+     "moves": [
+      "Ng5"
+     ],
+     "squares": [
+      "g5",
+      "e6",
+      "f7"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "g5"
+      },
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "e6"
+      },
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "f7"
+      }
+     ],
+     "fenBank": "rn1q2k1/p4rbp/1p2b1p1/3pn1N1/P1p5/2N1BP2/1PPQ2PP/2KR1B1R b - - 3 17",
+     "boardT": 1292.5,
+     "fen": "rn1q2k1/p4rbp/1p2b1p1/3pn1N1/P1p5/2N1BP2/1PPQ2PP/2KR1B1R b - - 3 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1290.2
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Trading the knight for the bishop on e6 reduces Black's control of d5.",
+     "moves": [
+      "Nxe6"
+     ],
+     "squares": [
+      "e6",
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "rn1q2k1/p4rbp/1p2b1p1/3pn1N1/P1p5/2N1BP2/1PPQ2PP/2KR1B1R b - - 3 17",
+     "boardT": 1292.5,
+     "fen": "rn1q2k1/p4rbp/1p2b1p1/3pn1N1/P1p5/2N1BP2/1PPQ2PP/2KR1B1R b - - 3 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1290.2
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Once the d5 pawn falls, a bishop on c4 would be a problem for Black, because Black would have no light-squared bishop to answer it.",
+     "moves": [],
+     "squares": [
+      "c4",
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "rn1q2k1/p4rbp/1p2b1p1/3pn1N1/P1p5/2N1BP2/1PPQ2PP/2KR1B1R b - - 3 17",
+     "boardT": 1292.5,
+     "fen": "rn1q2k1/p4rbp/1p2b1p1/3pn1N1/P1p5/2N1BP2/1PPQ2PP/2KR1B1R b - - 3 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1290.2
+    }
+   ]
+  },
+  {
+   "i": 60,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Chess demands planning for continuations that may never happen, while still watching the present position.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rn1q2k1/p4rbp/1p2b1p1/3pn1N1/P1p5/2N1BP2/1PPQ2PP/2KR1B1R b - - 3 17",
+     "boardT": 1317.5,
+     "fen": "rn1q2k1/p4rbp/1p2b1p1/3pn1N1/P1p5/2N1BP2/1PPQ2PP/2KR1B1R b - - 3 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 33,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1316.4
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Chess means preparing for continuations that may come later, even when you cannot know exactly how they will happen.",
+     "moves": [
+      "Bc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "rn1q2k1/p4rbp/1p2b1p1/3pn1N1/P1p5/2N1BP2/1PPQ2PP/2KR1B1R b - - 3 17",
+     "boardT": 1317.5,
+     "fen": "rn1q2k1/p4rbp/1p2b1p1/3pn1N1/P1p5/2N1BP2/1PPQ2PP/2KR1B1R b - - 3 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 33,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1316.4
+    }
+   ]
+  }
+ ]
+}

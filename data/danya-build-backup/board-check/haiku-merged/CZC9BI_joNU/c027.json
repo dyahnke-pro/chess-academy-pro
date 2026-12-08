@@ -1,0 +1,191 @@
+{
+ "moments": [
+  {
+   "i": 98,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Bishop to d3 is the next idea he suggests.",
+     "moves": [
+      "Bd3"
+     ],
+     "squares": [
+      "d3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk1nr/ppp1ppbp/2np2p1/8/3PP3/2P2N2/PP3PPP/RNBQKB1R w KQkq - 0 5",
+     "boardT": 1707.5,
+     "fen": "r1bqk1nr/ppp1ppbp/2np2p1/8/3PP3/2P2N2/PP3PPP/RNBQKB1R w KQkq - 0 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 9,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "boardAdjacentVia": "Bd3",
+     "t": 1707.0
+    }
+   ]
+  },
+  {
+   "i": 99,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Bishop to d3 protects the centre pawns, and the development is sound.",
+     "moves": [
+      "Bd3"
+     ],
+     "squares": [
+      "d3",
+      "e4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk1nr/ppp1ppbp/2np2p1/8/3PP3/2PB1N2/PP3PPP/RNBQK2R b KQkq - 1 5",
+     "boardT": 1707.5,
+     "fen": "r1bqk1nr/ppp1ppbp/2np2p1/8/3PP3/2PB1N2/PP3PPP/RNBQK2R b KQkq - 1 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 9,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1709.8
+    }
+   ]
+  },
+  {
+   "i": 100,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "He calls the development straightforward.",
+     "moves": [
+      "Nf6",
+      "Bg5",
+      "O-O"
+     ],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r1bq1rk1/ppp1ppbp/2np1np1/6B1/3PP3/2PB1N2/PP3PPP/RN1Q1RK1 b - - 5 7",
+     "boardT": 1712.5,
+     "fen": "r1bq1rk1/ppp1ppbp/2np1np1/6B1/3PP3/2PB1N2/PP3PPP/RN1Q1RK1 b - - 5 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1712.1
+    }
+   ]
+  },
+  {
+   "i": 101,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Bishop to g5 is one idea, and bishop to f4 comes after it.",
+     "moves": [
+      "Bg5",
+      "Bf4"
+     ],
+     "squares": [
+      "g5",
+      "f4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/ppp1ppbp/2np1np1/8/3PP3/2PB1N2/PP3PPP/RNBQK2R w KQkq - 2 6",
+     "boardT": 1717.5,
+     "fen": "r1bq1rk1/ppp1ppbp/2np1np1/8/3PPB2/2PB1N2/PP3PPP/RN1Q1RK1 b - - 5 7",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bq1rk1/ppp1ppbp/2np1np1/8/3PP3/2PB1N2/PP3PPP/RNBQ1RK1 w - - 4 7",
+     "boardLine": [
+      "Bf4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1713.6
+    }
+   ]
+  },
+  {
+   "i": 102,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "A bishop on f4 walks into e5 with tempo, so it is not a good square.",
+     "moves": [
+      "Bf4",
+      "e5"
+     ],
+     "squares": [
+      "f4",
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/ppp1ppbp/2np1np1/8/3PP3/2PB1N2/PP3PPP/RNBQ1RK1 b kq - 3 6",
+     "boardT": 1712.5,
+     "fen": "r1bq1rk1/ppp1ppbp/2np1np1/6B1/3PP3/2PB1N2/PP3PPP/RN1Q1RK1 b - - 5 7",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1717.2
+    }
+   ]
+  },
+  {
+   "i": 103,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "He says a bishop to g4 would be a good way to go.",
+     "moves": [
+      "Bg4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r2q1rk1/ppp1ppbp/2np1np1/8/3PPBb1/2PB1N2/PP3PPP/RN1Q1RK1 b - - 7 8",
+     "boardT": 1717.5,
+     "fen": "r2q1rk1/ppp1ppbp/2np1np1/8/3PPBb1/2PB1N2/PP3PPP/RN1Q1RK1 b - - 7 8",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "r1bq1rk1/ppp1ppbp/2np1np1/8/3PP3/2PB1N2/PP3PPP/RNBQ1RK1 w - - 4 7",
+     "boardLine": [
+      "Bf4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Bg4",
+     "t": 1721.7
+    }
+   ]
+  }
+ ]
+}

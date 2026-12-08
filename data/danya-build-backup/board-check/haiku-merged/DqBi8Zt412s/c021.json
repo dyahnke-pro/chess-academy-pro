@@ -1,0 +1,213 @@
+{
+ "moments": [
+  {
+   "i": 72,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Priorities decide here, not a pawn grab.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pppp1ppp/5n2/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR b KQkq - 5 6",
+     "boardT": 1267.5,
+     "fen": "r1b2rk1/ppQpnp1p/6n1/8/4qP2/8/PPP3PP/R1BK1BNR w - - 1 11",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b1k1nr/pppp1p1p/6n1/8/4qP2/2Q5/PPP3PP/R1BK1BNR b kq - 0 9",
+     "boardLine": [
+      "N8e7",
+      "Qxc7",
+      "O-O"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1265.7
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "He would not grab the pawn, since the knight on d5 would come with tempo.",
+     "moves": [
+      "Nd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pppp1ppp/5n2/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR b KQkq - 5 6",
+     "boardT": 1267.5,
+     "fen": "r1b2rk1/ppQpnp1p/6n1/8/4qP2/8/PPP3PP/R1BK1BNR w - - 1 11",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b1k1nr/pppp1p1p/6n1/8/4qP2/2Q5/PPP3PP/R1BK1BNR b kq - 0 9",
+     "boardLine": [
+      "N8e7",
+      "Qxc7",
+      "O-O"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1265.7
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "White would prioritize development here.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pppp1ppp/5n2/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR b KQkq - 5 6",
+     "boardT": 1267.5,
+     "fen": "r1b2rk1/ppQpnp1p/6n1/8/4qP2/8/PPP3PP/R1BK1BNR w - - 1 11",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b1k1nr/pppp1p1p/6n1/8/4qP2/2Q5/PPP3PP/R1BK1BNR b kq - 0 9",
+     "boardLine": [
+      "N8e7",
+      "Qxc7",
+      "O-O"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1265.7
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "When the king is in this much danger, take what you can get.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pppp1ppp/5n2/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR b KQkq - 5 6",
+     "boardT": 1267.5,
+     "fen": "r1b2rk1/ppQpnp1p/6n1/8/4qP2/8/PPP3PP/R1BK1BNR w - - 1 11",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b1k1nr/pppp1p1p/6n1/8/4qP2/2Q5/PPP3PP/R1BK1BNR b kq - 0 9",
+     "boardLine": [
+      "N8e7",
+      "Qxc7",
+      "O-O"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1265.7
+    }
+   ]
+  },
+  {
+   "i": 73,
+   "ideas": [
+    {
+     "kind": "king-safety",
+     "about": "general",
+     "text": "King safety is relative, judged by the concrete position, not a global standard.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pppp1ppp/5n2/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR b KQkq - 5 6",
+     "boardT": 1297.5,
+     "fen": "r1b2rk1/ppppnp1p/6n1/8/4qP2/2Q2N2/PPP3PP/R1BK1B1R w - - 3 11",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b1k1nr/pppp1p1p/6n1/8/4qP2/2Q5/PPP3PP/R1BK1BNR b kq - 0 9",
+     "boardLine": [
+      "N8e7",
+      "Nf3",
+      "O-O"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1298.9
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "d4 is a very nice move.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pppp1ppp/5n2/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR b KQkq - 5 6",
+     "boardT": 1312.5,
+     "fen": "r1b1k1nr/pp3p1p/2p3n1/3p4/4qP2/2QB1N2/PPP3PP/R1BK3R b kq - 1 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1298.9
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "After the queen moves back, Re1 or taking on g6 both work.",
+     "moves": [
+      "Re1"
+     ],
+     "squares": [
+      "e1",
+      "g6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pppp1ppp/5n2/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR b KQkq - 5 6",
+     "boardT": 1312.5,
+     "fen": "r1b1k1nr/pp3p1p/2p3n1/3p4/4qP2/2QB1N2/PPP3PP/R1BK3R b kq - 1 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1298.9
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Be6 and f5 give a choice of ways to win material.",
+     "moves": [
+      "Be6",
+      "f5"
+     ],
+     "squares": [
+      "e6",
+      "f5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pppp1ppp/5n2/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR b KQkq - 5 6",
+     "boardT": 1312.5,
+     "fen": "r1b1k1nr/pp3p1p/2p3n1/3p4/4qP2/2QB1N2/PPP3PP/R1BK3R b kq - 1 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1298.9
+    }
+   ]
+  }
+ ]
+}

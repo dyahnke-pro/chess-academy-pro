@@ -1,0 +1,211 @@
+{
+ "moments": [
+  {
+   "i": 102,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Two pieces for a rook is an imbalance, not simple equal material, and each imbalance must be judged case by case.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+     "boardT": 1152.5,
+     "fen": "r2q1rn1/ppp2ppk/3pb2p/4n3/4P1P1/2N1BP2/PPP1B1QP/2KR3R b - - 4 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1135.5
+    },
+    {
+     "kind": "endgame-technique",
+     "about": "general",
+     "text": "In endgames the rook often dominates two minor pieces, because it can switch sides and pick off weak pawns.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+     "boardT": 1152.5,
+     "fen": "r2q1rn1/ppp2ppk/3pb2p/4n3/4P1P1/2N1BP2/PPP1B1QP/2KR3R b - - 4 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1135.5
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "In middlegame attacks the minor pieces are excellent attackers, while the rook is a poor defender.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+     "boardT": 1152.5,
+     "fen": "r2q1rn1/ppp2ppk/3pb2p/4n3/4P1P1/2N1BP2/PPP1B1QP/2KR3R b - - 4 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1135.5
+    }
+   ]
+  },
+  {
+   "i": 103,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Bishop to b2 is the chosen move, because it prepares f4 and the pawns then roll up the board.",
+     "moves": [
+      "Bb2",
+      "f4"
+     ],
+     "squares": [
+      "b2",
+      "f4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c1"
+      }
+     ],
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+     "boardT": 1172.5,
+     "fen": "r4rn1/ppp2ppk/3pb1qp/4n1P1/4PP2/2N1B3/PPP1B1QP/2KR3R b - - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1170.8
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "King to b1 is a possible move at some point, but it is not needed right away.",
+     "moves": [
+      "Kb1"
+     ],
+     "squares": [
+      "b1"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+     "boardT": 1172.5,
+     "fen": "r4rn1/ppp2ppk/3pb1qp/4n1P1/4PP2/2N1B3/PPP1B1QP/2KR3R b - - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1170.8
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Black's queen on f6 throws more oil on the fire by allowing g5 with tempo.",
+     "moves": [
+      "Qf6",
+      "g5"
+     ],
+     "squares": [
+      "f6",
+      "g5"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d1"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+     "boardT": 1172.5,
+     "fen": "r4rn1/ppp2ppk/3pb1qp/4n1P1/4PP2/2N1B3/PPP1B1QP/2KR3R b - - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1170.8
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Bg5 followed by f4 still wins, even if Black tries hxg5.",
+     "moves": [
+      "Bg5",
+      "f4",
+      "hxg5"
+     ],
+     "squares": [
+      "g5",
+      "f4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+     "boardT": 1167.5,
+     "fen": "r2q1rn1/ppp2ppk/3pb2p/4n3/4P1P1/2N1BP2/PPP1B1QP/2KR3R b - - 4 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1170.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black still has one attempt in this position, which he says he saw.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+     "boardT": 1172.5,
+     "fen": "r4rn1/ppp2ppk/3pb1qp/4n1P1/4PP2/2N1B3/PPP1B1QP/2KR3R b - - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1170.8
+    }
+   ]
+  }
+ ]
+}

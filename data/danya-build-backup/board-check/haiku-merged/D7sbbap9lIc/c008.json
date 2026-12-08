@@ -1,0 +1,122 @@
+{
+ "moments": [
+  {
+   "i": 41,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Qg2 is a very findable move for anyone who thinks well about these positions.",
+     "moves": [
+      "Qg2"
+     ],
+     "squares": [
+      "g2"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "g2"
+      }
+     ],
+     "fenBank": "r4rn1/ppp2ppk/3p3p/6P1/2n5/2NqB3/PPP3QP/2KR3R w - - 0 20",
+     "boardT": 537.5,
+     "fen": "r4rn1/ppp2ppk/3p3p/5qP1/2n5/2NBB3/PPP3QP/2KR3R b - - 1 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 37,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 537.0
+    }
+   ]
+  },
+  {
+   "i": 42,
+   "ideas": []
+  },
+  {
+   "i": 43,
+   "ideas": []
+  },
+  {
+   "i": 44,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "He asks what should take the knight on e3 and says a pawn can take it.",
+     "moves": [
+      "Nxe3"
+     ],
+     "squares": [
+      "e3"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "e3"
+      }
+     ],
+     "fenBank": "r4rn1/ppp2ppk/3p3p/6P1/4Q3/2NPn3/PP5P/2KR3R b - - 1 21",
+     "boardT": 542.5,
+     "fen": "r4rn1/ppp2ppk/3p3p/5qP1/2n5/2NBB3/PPP3QP/2KR3R b - - 1 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 37,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 544.8
+    }
+   ]
+  },
+  {
+   "i": 45,
+   "ideas": []
+  },
+  {
+   "i": 46,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "After the knight takes on e3, the queen can recapture there.",
+     "moves": [
+      "Qxe3"
+     ],
+     "squares": [
+      "e3"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "e3"
+      }
+     ],
+     "fenBank": "r4rnk/ppp2pp1/3p3p/6P1/8/2NPQ3/PP5P/2KR3R b - - 0 22",
+     "boardT": 547.5,
+     "fen": "r4rn1/ppp2ppk/3p3p/6P1/2n5/2NqB3/PPP3QP/2KR3R w - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 38,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 548.7,
+     "boardEye": "ok"
+    }
+   ]
+  }
+ ]
+}

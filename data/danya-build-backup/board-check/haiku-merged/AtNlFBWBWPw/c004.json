@@ -1,0 +1,198 @@
+{
+ "moments": [
+  {
+   "i": 13,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Black's Nf6 develops the knight.",
+     "moves": [
+      "Nf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "f6"
+      }
+     ],
+     "fenBank": "rnbqk2r/pp2ppbp/2pp1np1/8/P2PP3/2N1B3/1PP2PPP/R2QKBNR w KQkq - 1 6",
+     "boardT": 252.5,
+     "fen": "rnbqk2r/pp2ppbp/2pp1np1/8/P2PP3/2N1B3/1PP2PPP/R2QKBNR w KQkq - 1 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 9,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Nf6",
+     "t": 267.1
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "In this kind of position White usually castles queenside to attack Black's king, which castles kingside, so both kings are attacked on opposite sides.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqk2r/pp2ppbp/2pp1np1/8/P2PP3/2N1B3/1PP2PPP/R2QKBNR w KQkq - 1 6",
+     "boardT": 267.5,
+     "fen": "rnbqk2r/pp2ppbp/2pp1np1/8/P2PP3/2N1B3/1PP2PPP/R2QKBNR w KQkq - 1 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 267.1
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "He will look at the elements of an attack if Black castles.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqk2r/pp2ppbp/2pp1np1/8/P2PP3/2N1B3/1PP2PPP/R2QKBNR w KQkq - 1 6",
+     "boardT": 267.5,
+     "fen": "rnbqk2r/pp2ppbp/2pp1np1/8/P2PP3/2N1B3/1PP2PPP/R2QKBNR w KQkq - 1 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 267.1
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "The knight could jump to g4 and dislodge White's bishop on e3.",
+     "moves": [
+      "Ng4"
+     ],
+     "squares": [
+      "g4",
+      "e3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "e3"
+      }
+     ],
+     "fenBank": "rnbqk2r/pp2ppbp/2pp1np1/8/P2PP3/2N1B3/1PP2PPP/R2QKBNR w KQkq - 1 6",
+     "boardT": 292.5,
+     "fen": "rnbqk2r/pp2ppbp/2pp1np1/8/P2PP3/2N1B3/1PP2PPP/R2QKBNR w KQkq - 1 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 293.4
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "h3 would stop Ng4, but he wants a move that also reinforces the centre.",
+     "moves": [
+      "h3"
+     ],
+     "squares": [
+      "h3",
+      "g4"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqk2r/pp2ppbp/2pp1np1/8/P2PP3/2N1B3/1PP2PPP/R2QKBNR w KQkq - 1 6",
+     "boardT": 292.5,
+     "fen": "rnbqk2r/pp2ppbp/2pp1np1/8/P2PP3/2N1B3/1PP2PPP/R2QKBNR w KQkq - 1 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 293.4
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "He plays f3.",
+     "moves": [
+      "f3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "f3"
+      }
+     ],
+     "fenBank": "rnbqk2r/pp2ppbp/2pp1np1/8/P2PP3/2N1BP2/1PP3PP/R2QKBNR b KQkq - 0 6",
+     "boardT": 307.5,
+     "fen": "rnbqk2r/pp2ppbp/2pp1np1/8/P2PP3/2N1BP2/1PP3PP/R2QKBNR b KQkq - 0 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 309.0
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He will explain why after the game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta",
+     "fenBank": "rnbqk2r/pp2ppbp/2pp1np1/8/P2PP3/2N1BP2/1PP3PP/R2QKBNR b KQkq - 0 6",
+     "boardT": 307.5,
+     "fen": "rnbqk2r/pp2ppbp/2pp1np1/8/P2PP3/2N1BP2/1PP3PP/R2QKBNR b KQkq - 0 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 309.0
+    }
+   ]
+  }
+ ]
+}

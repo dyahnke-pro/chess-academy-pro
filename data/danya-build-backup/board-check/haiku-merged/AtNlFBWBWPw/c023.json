@@ -1,0 +1,332 @@
+{
+ "moments": [
+  {
+   "i": 63,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Black's position is on the verge of complete collapse, especially once the d5 pawn is taken.",
+     "moves": [],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "rn1q2k1/p4rbp/1p2b1p1/3pn1N1/P1p5/2N1BP2/1PPQ2PP/2KR1B1R b - - 3 17",
+     "boardT": 1397.5,
+     "fen": "rn1q2k1/p4rbp/1p2b1p1/3pn1N1/P1p5/2N1BP2/1PPQ2PP/2KR1B1R b - - 3 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1395.3
+    },
+    {
+     "kind": "weakness",
+     "about": "general",
+     "text": "Black will struggle to coordinate the remaining pieces in time to stop the coming assault.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rn1q2k1/p4rbp/1p2b1p1/3pn1N1/P1p5/2N1BP2/1PPQ2PP/2KR1B1R b - - 3 17",
+     "boardT": 1397.5,
+     "fen": "rn1q2k1/p4rbp/1p2b1p1/3pn1N1/P1p5/2N1BP2/1PPQ2PP/2KR1B1R b - - 3 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1395.3
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Black's long time on the clock is a sign that he is struggling.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rn1q2k1/p4rbp/1p2b1p1/3pn1N1/P1p5/2N1BP2/1PPQ2PP/2KR1B1R b - - 3 17",
+     "boardT": 1397.5,
+     "fen": "rn1q2k1/p4rbp/1p2b1p1/3pn1N1/P1p5/2N1BP2/1PPQ2PP/2KR1B1R b - - 3 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1395.3
+    }
+   ]
+  },
+  {
+   "i": 64,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "Black's rook on e7 now protects the bishop on e6.",
+     "moves": [
+      "Re7"
+     ],
+     "squares": [
+      "e7",
+      "e6"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "e7"
+      },
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "e6"
+      }
+     ],
+     "fenBank": "rn1q2k1/p3r1bp/1p2b1p1/3pn1N1/P1p5/2N1BP2/1PPQ2PP/2KR1B1R w - - 4 18",
+     "boardT": 1407.5,
+     "fen": "rn1q2k1/p3r1bp/1p2b1p1/3pn1N1/P1p5/2N1BP2/1PPQ2PP/2KR1B1R w - - 4 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Re7",
+     "t": 1409.5
+    }
+   ]
+  },
+  {
+   "i": 65,
+   "ideas": [
+    {
+     "kind": "trade",
+     "about": "board",
+     "text": "White's knight takes the bishop on e6, and Black is expected to recapture.",
+     "moves": [
+      "Nxe6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "e6"
+      }
+     ],
+     "fenBank": "rn1q2k1/p3r1bp/1p2N1p1/3pn3/P1p5/2N1BP2/1PPQ2PP/2KR1B1R b - - 0 18",
+     "boardT": 1412.5,
+     "fen": "rn1q2k1/p3r1bp/1p2N1p1/3pn3/P1p5/2N1BP2/1PPQ2PP/2KR1B1R b - - 0 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1412.0
+    }
+   ]
+  },
+  {
+   "i": 66,
+   "ideas": [
+    {
+     "kind": "trade",
+     "about": "board",
+     "text": "Black recaptures on e6 with the rook, so White's knight is lost.",
+     "moves": [
+      "Rxe6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "e6"
+      }
+     ],
+     "fenBank": "rn1q2k1/p5bp/1p2r1p1/3pn3/P1p5/2N1BP2/1PPQ2PP/2KR1B1R w - - 0 19",
+     "boardT": 1412.5,
+     "fen": "rn1q2k1/p5bp/1p2r1p1/3pn3/P1p5/2N1BP2/1PPQ2PP/2KR1B1R w - - 0 19",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Rxe6",
+     "t": 1414.2
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "White answers by taking on d5 next.",
+     "moves": [
+      "Nxd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "rn1q2k1/p5bp/1p2r1p1/3pn3/P1p5/2N1BP2/1PPQ2PP/2KR1B1R w - - 0 19",
+     "boardT": 1412.5,
+     "fen": "rn1q2k1/p3r1bp/1p2N1p1/3pn3/P1p5/2N1BP2/1PPQ2PP/2KR1B1R b - - 0 18",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1414.2
+    }
+   ]
+  },
+  {
+   "i": 67,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "The knight takes on d5 quickly, while Black is still thinking.",
+     "moves": [
+      "Nxd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "d5"
+      }
+     ],
+     "fenBank": "rn1q2k1/p5bp/1p2r1p1/3Nn3/P1p5/4BP2/1PPQ2PP/2KR1B1R b - - 0 19",
+     "boardT": 1412.5,
+     "fen": "rn1q2k1/p3r1bp/1p2N1p1/3pn3/P1p5/2N1BP2/1PPQ2PP/2KR1B1R b - - 0 18",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1417.0
+    }
+   ]
+  },
+  {
+   "i": 68,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Taking on d5 with the queen was also possible, and it would have forced a queen trade.",
+     "moves": [
+      "Qxd5"
+     ],
+     "squares": [
+      "d5",
+      "d8"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d2"
+      }
+     ],
+     "fenBank": "rn1q2k1/p5bp/1p2r1p1/3pn3/P1p5/2N1BP2/1PPQ2PP/2KR1B1R w - - 0 19",
+     "boardT": 1427.5,
+     "fen": "rn1q2k1/p5bp/1p2r1p1/3pn3/P1p5/2N1BP2/1PPQ2PP/2KR1B1R w - - 0 19",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 36,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1427.1
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A position without queens is not always an endgame, but this one would count as one.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rn1q2k1/p5bp/1p2r1p1/3pn3/P1p5/2N1BP2/1PPQ2PP/2KR1B1R w - - 0 19",
+     "boardT": 1427.5,
+     "fen": "rn1q2k1/p5bp/1p2r1p1/3pn3/P1p5/2N1BP2/1PPQ2PP/2KR1B1R w - - 0 19",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 36,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1427.1
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Qxd5 attacks both Black rooks, so Black has to trade queens.",
+     "moves": [
+      "Qxd5"
+     ],
+     "squares": [
+      "d5",
+      "e6",
+      "a8"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d2"
+      }
+     ],
+     "checked": "added-by-checker",
+     "fenBank": "rn1q2k1/p5bp/1p2r1p1/3pn3/P1p5/2N1BP2/1PPQ2PP/2KR1B1R w - - 0 19",
+     "boardT": 1427.5,
+     "fen": "rn1q2k1/p5bp/1p2r1p1/3pn3/P1p5/2N1BP2/1PPQ2PP/2KR1B1R w - - 0 19",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 36,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1427.1
+    }
+   ]
+  }
+ ]
+}

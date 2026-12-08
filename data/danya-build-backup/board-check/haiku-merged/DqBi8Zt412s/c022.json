@@ -1,0 +1,285 @@
+{
+ "moments": [
+  {
+   "i": 74,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "If Black plays Qe7, Re1 comes in.",
+     "moves": [
+      "Qe7",
+      "Re1"
+     ],
+     "squares": [
+      "e7",
+      "e1"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pppp1ppp/5n2/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR b KQkq - 5 6",
+     "boardT": 1327.5,
+     "fen": "r1b1k1nr/pp3p1p/2p3n1/2Q5/3pqP2/3B1N2/PPP3PP/R1BK3R b kq - 1 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1332.1
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "Be6 is Black's try to cover up the pressure.",
+     "moves": [
+      "Be6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pppp1ppp/5n2/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR b KQkq - 5 6",
+     "boardT": 1327.5,
+     "fen": "r1b1k1nr/pp3p1p/2p3n1/2Q5/3pqP2/3B1N2/PPP3PP/R1BK3R b kq - 1 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1332.1
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Qxd4 creates all this pressure again, the simplest path.",
+     "moves": [
+      "Qxd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pppp1ppp/5n2/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR b KQkq - 5 6",
+     "boardT": 1327.5,
+     "fen": "r1b1k1nr/pp3p1p/2p3n1/2Q5/3pqP2/3B1N2/PPP3PP/R1BK3R b kq - 1 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1332.1
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Taking the queen does not quite win a piece.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pppp1ppp/5n2/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR b KQkq - 5 6",
+     "boardT": 1327.5,
+     "fen": "r1b1k1nr/pp3p1p/2p3n1/2Q5/3pqP2/3B1N2/PPP3PP/R1BK3R b kq - 1 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1332.1
+    }
+   ]
+  },
+  {
+   "i": 75,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "f5 can be met by the bishop, so Black stays alive.",
+     "moves": [
+      "f5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pppp1ppp/5n2/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR b KQkq - 5 6",
+     "boardT": 1357.5,
+     "fen": "r3k1nr/pp2qp1p/2p1b1n1/8/3Q1P2/3B1N2/PPP3PP/R1BKR3 b kq - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b1k1nr/pp3p1p/2p3n1/2Q5/3pqP2/3B1N2/PPP3PP/R1BK3R b kq - 1 12",
+     "boardLine": [
+      "Qe7",
+      "Re1",
+      "Be6",
+      "Qxd4"
+     ],
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1365.2
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Ng6, taking on c7, is Black's correct move.",
+     "moves": [
+      "Ng6",
+      "Nxc7"
+     ],
+     "squares": [
+      "g6",
+      "c7"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pppp1ppp/5n2/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR b KQkq - 5 6",
+     "boardT": 1357.5,
+     "fen": "r3k1nr/pp2qp1p/2p1b1n1/8/3Q1P2/3B1N2/PPP3PP/R1BKR3 b kq - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b1k1nr/pp3p1p/2p3n1/2Q5/3pqP2/3B1N2/PPP3PP/R1BK3R b kq - 1 12",
+     "boardLine": [
+      "Qe7",
+      "Re1",
+      "Be6",
+      "Qxd4"
+     ],
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1365.2
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "f6 is not playable here.",
+     "moves": [
+      "f6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pppp1ppp/5n2/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR b KQkq - 5 6",
+     "boardT": 1357.5,
+     "fen": "r3k1nr/pp2qp1p/2p1b1n1/8/3Q1P2/3B1N2/PPP3PP/R1BKR3 b kq - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b1k1nr/pp3p1p/2p3n1/2Q5/3pqP2/3B1N2/PPP3PP/R1BK3R b kq - 1 12",
+     "boardLine": [
+      "Qe7",
+      "Re1",
+      "Be6",
+      "Qxd4"
+     ],
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1365.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Nxd4 gives an amazing endgame, up material, with Black's pieces in ruins.",
+     "moves": [
+      "Nxd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pppp1ppp/5n2/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR b KQkq - 5 6",
+     "boardT": 1347.5,
+     "fen": "r3k1nr/pp2qp1p/2p1b1n1/2Q5/3p1P2/3B1N2/PPP3PP/R1BKR3 w kq - 4 14",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b1k1nr/pp3p1p/2p3n1/2Q5/3pqP2/3B1N2/PPP3PP/R1BK3R b kq - 1 12",
+     "boardLine": [
+      "Qe7",
+      "Re1",
+      "Be6"
+     ],
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1365.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Qd5 and Re1 check may be Black's most resilient option.",
+     "moves": [
+      "Qd5",
+      "Re1+"
+     ],
+     "squares": [
+      "d5",
+      "e1"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pppp1ppp/5n2/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR b KQkq - 5 6",
+     "boardT": 1357.5,
+     "fen": "r3k1nr/pp2qp1p/2p1b1n1/8/3Q1P2/3B1N2/PPP3PP/R1BKR3 b kq - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b1k1nr/pp3p1p/2p3n1/2Q5/3pqP2/3B1N2/PPP3PP/R1BK3R b kq - 1 12",
+     "boardLine": [
+      "Qe7",
+      "Re1",
+      "Be6",
+      "Qxd4"
+     ],
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1365.2
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "If Black plays Ne7, the situation changes.",
+     "moves": [
+      "Ne7"
+     ],
+     "squares": [
+      "e7"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pppp1ppp/5n2/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR b KQkq - 5 6",
+     "boardT": 1357.5,
+     "fen": "r3k1nr/pp2qp1p/2p1b1n1/8/3Q1P2/3B1N2/PPP3PP/R1BKR3 b kq - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b1k1nr/pp3p1p/2p3n1/2Q5/3pqP2/3B1N2/PPP3PP/R1BK3R b kq - 1 12",
+     "boardLine": [
+      "Qe7",
+      "Re1",
+      "Be6",
+      "Qxd4"
+     ],
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1365.2
+    }
+   ]
+  }
+ ]
+}

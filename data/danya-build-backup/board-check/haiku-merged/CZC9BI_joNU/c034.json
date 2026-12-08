@@ -1,0 +1,189 @@
+{
+ "moments": [
+  {
+   "i": 138,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "c4 glues the bishop in place.",
+     "moves": [
+      "c4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1r1k/3n2bp/P2p1pp1/2p1p3/3PP3/2PBPNN1/1P4PP/R2QR1K1 w - - 0 17",
+     "boardT": 2092.5,
+     "fen": "rnb2r1k/6bp/Pq1p1pp1/1Bp1p3/Q2PP3/2P1PNN1/1P4PP/R3R1K1 w - - 4 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 36,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 2102.2
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Target the cause of a problem, not only its symptoms.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1r1k/3n2bp/P2p1pp1/2p1p3/3PP3/2PBPNN1/1P4PP/R2QR1K1 w - - 0 17",
+     "boardT": 2102.5,
+     "fen": "1rb2r1k/6bp/1q1p1pp1/1B2p3/Q1P1P3/4pNN1/1P4PP/R3R1K1 w - - 0 22",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 42,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 2102.2
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "He does not like the x-ray the queen exerts, and wants to deal with it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "q",
+       "color": "b",
+       "square": "b6"
+      }
+     ],
+     "checked": "added-by-checker",
+     "fenBank": "r1bq1r1k/3n2bp/P2p1pp1/2p1p3/3PP3/2PBPNN1/1P4PP/R2QR1K1 w - - 0 17",
+     "boardT": 2102.5,
+     "fen": "1rb2r1k/6bp/1q1p1pp1/1B2p3/Q1P1P3/4pNN1/1P4PP/R3R1K1 w - - 0 22",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 42,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 2102.2
+    }
+   ]
+  },
+  {
+   "i": 139,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Ask yourself whether you can target the cause instead of the symptoms.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1r1k/3n2bp/P2p1pp1/2p1p3/3PP3/2PBPNN1/1P4PP/R2QR1K1 w - - 0 17",
+     "boardT": 2127.5,
+     "fen": "1rb2r1k/6bp/1q1p1pp1/1B2p3/Q1P1P3/4pNN1/1P4PP/R3R2K b - - 1 22",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "1rb2r1k/6bp/1q1p1pp1/1B2p3/Q1P1P3/4pNN1/1P4PP/R3R1K1 w - - 0 22",
+     "boardLine": [
+      "Kh1"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2126.5
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "try",
+     "text": "Black had one last chance to complicate the game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1r1k/3n2bp/P2p1pp1/2p1p3/3PP3/2PBPNN1/1P4PP/R2QR1K1 w - - 0 17",
+     "boardT": 2127.5,
+     "fen": "1rb2r1k/6bp/1q1p1pp1/1B2p3/Q1P1P3/4pNN1/1P4PP/R3R2K b - - 1 22",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "1rb2r1k/6bp/1q1p1pp1/1B2p3/Q1P1P3/4pNN1/1P4PP/R3R1K1 w - - 0 22",
+     "boardLine": [
+      "Kh1"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2126.5
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Kh1 is the tylenol move that only targets the symptoms.",
+     "moves": [
+      "Kh1"
+     ],
+     "squares": [
+      "h1"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1bq1r1k/3n2bp/P2p1pp1/2p1p3/3PP3/2PBPNN1/1P4PP/R2QR1K1 w - - 0 17",
+     "boardT": 2122.5,
+     "fen": "1rb2r1k/6bp/1q1p1pp1/1B2p3/Q1P1P3/4pNN1/1P4PP/R3R1K1 w - - 0 22",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 42,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2126.5
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "The cause to target is the queen on b6 and its control over that pawn.",
+     "moves": [],
+     "squares": [
+      "b6"
+     ],
+     "pieces": [
+      {
+       "piece": "q",
+       "color": "b",
+       "square": "b6"
+      }
+     ],
+     "checked": "added-by-checker",
+     "fenBank": "r1bq1r1k/3n2bp/P2p1pp1/2p1p3/3PP3/2PBPNN1/1P4PP/R2QR1K1 w - - 0 17",
+     "boardT": 2127.5,
+     "fen": "1rb2r1k/6bp/1q1p1pp1/1B2p3/Q1P1P3/4pNN1/1P4PP/R3R2K b - - 1 22",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "1rb2r1k/6bp/1q1p1pp1/1B2p3/Q1P1P3/4pNN1/1P4PP/R3R1K1 w - - 0 22",
+     "boardLine": [
+      "Kh1"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2126.5
+    }
+   ]
+  },
+  {
+   "i": 140,
+   "ideas": []
+  }
+ ]
+}

@@ -1,0 +1,285 @@
+{
+ "moments": [
+  {
+   "i": 12,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "White's queen returns to d1, but the Black queen already sits on c1.",
+     "moves": [
+      "Qd1"
+     ],
+     "squares": [
+      "d1",
+      "c1"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d1"
+      },
+      {
+       "piece": "q",
+       "color": "b",
+       "square": "c1"
+      }
+     ],
+     "fenBank": "r1b1kbnr/pp3ppp/2npp3/2p5/2BPP3/8/PPP2PPP/RNqQK2R b KQkq - 1 7",
+     "boardT": 117.5,
+     "fen": "r1b1kbnr/pp3ppp/2npp3/2p5/2BPP3/8/PPP2PPP/RNqQK2R b KQkq - 1 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "12381989283",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "boardAdjacentVia": "Qd1",
+     "t": 119.1
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "ideas": []
+  },
+  {
+   "i": 14,
+   "ideas": [
+    {
+     "kind": "move-only",
+     "about": "board",
+     "text": "White's knight develops to d2 while Black keeps taking material.",
+     "moves": [
+      "Nd2"
+     ],
+     "squares": [
+      "d2"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "d2"
+      }
+     ],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "r1b1kbnr/pp3ppp/2npp3/2p5/2BPP3/8/PqPN1PPP/R2QK2R b KQkq - 1 8",
+     "boardT": 127.5,
+     "fen": "r1b1kbnr/pp3ppp/2npp3/2p5/2BPP3/8/PqPN1PPP/R2QK2R b KQkq - 1 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "12381989283",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Nd2",
+     "t": 125.6
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "ideas": [
+    {
+     "kind": "move-only",
+     "about": "board",
+     "text": "Black's queen takes the pawn on d4.",
+     "moves": [
+      "Qxd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "q",
+       "color": "b",
+       "square": "d4"
+      }
+     ],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "r1b1kbnr/pp3ppp/2npp3/2p5/2BqP3/8/P1PN1PPP/R2QK2R w KQkq - 0 9",
+     "boardT": 127.5,
+     "fen": "r1b1kbnr/pp3ppp/2npp3/2p5/2BPP3/8/PqP2PPP/RN1QK2R w KQkq - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12381989283",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 129.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He finds the queen's run of captures ridiculous.",
+     "moves": [
+      "Qxd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "q",
+       "color": "b",
+       "square": "d4"
+      }
+     ],
+     "checked": "added-by-checker",
+     "fenBank": "r1b1kbnr/pp3ppp/2npp3/2p5/2BqP3/8/P1PN1PPP/R2QK2R w KQkq - 0 9",
+     "boardT": 127.5,
+     "fen": "r1b1kbnr/pp3ppp/2npp3/2p5/2BPP3/8/PqP2PPP/RN1QK2R w KQkq - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12381989283",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 129.8
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Black has already won a knight, a bishop and two pawns.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1kbnr/pp3ppp/2npp3/2p5/2BqP3/8/P1PN1PPP/R2Q1RK1 b kq - 1 9",
+     "boardT": 132.5,
+     "fen": "r1b1kbnr/pp3ppp/2npp3/2p5/2BqP3/8/P1PN1PPP/R2QK2R w KQkq - 0 9",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12381989283",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 133.8
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Developing the knight to f6 is the natural move here.",
+     "moves": [
+      "Nf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "n",
+       "color": "b",
+       "square": "f6"
+      }
+     ],
+     "fenBank": "r1b1kb1r/pp3ppp/2nppn2/2p5/2BqP3/8/P1PN1PPP/R2Q1RK1 w kq - 2 10",
+     "boardT": 137.5,
+     "fen": "r1b1kbnr/pp3ppp/2npp3/2p5/2BqP3/8/P1PN1PPP/R2QK2R w KQkq - 0 9",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12381989283",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 143.4
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black should move the queen to safety while developing the knight.",
+     "moves": [
+      "Nf6"
+     ],
+     "squares": [
+      "d4",
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "q",
+       "color": "b",
+       "square": "d4"
+      },
+      {
+       "piece": "n",
+       "color": "b",
+       "square": "f6"
+      }
+     ],
+     "checked": "added-by-checker",
+     "fenBank": "r1b1kb1r/pp3ppp/2nppn2/2p5/2BqP3/8/P1PN1PPP/R2Q1RK1 w kq - 2 10",
+     "boardT": 137.5,
+     "fen": "r1b1kbnr/pp3ppp/2npp3/2p5/2BqP3/8/P1PN1PPP/R2QK2R w KQkq - 0 9",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12381989283",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 143.4
+    },
+    {
+     "kind": "king-safety",
+     "about": "board",
+     "text": "The opponent finally castles.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [
+      "g1",
+      "f1"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "w",
+       "square": "g1"
+      }
+     ],
+     "checked": "added-by-checker",
+     "fenBank": "r1b1kb1r/pp3ppp/2nppn2/2p5/2BqP3/8/P1PN1PPP/R2Q1RK1 w kq - 2 10",
+     "boardT": 137.5,
+     "fen": "r1b1kbnr/pp3ppp/2npp3/2p5/2BqP3/8/P1PN1PPP/R2QK2R w KQkq - 0 9",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12381989283",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 143.4
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+{
+ "moments": [
+  {
+   "i": 50,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "As the position stands, Black has no resources to defend the d5 pawn against the attack.",
+     "moves": [],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "p",
+       "color": "b",
+       "square": "d5"
+      }
+     ],
+     "fenBank": "rnbq2k1/pp3rbp/6p1/2Npn3/P1p5/2N1BP2/1PPQ2PP/2KR1B1R b - - 1 15",
+     "boardT": 1102.5,
+     "fen": "rnbq2k1/pp3rbp/6p1/2Npn3/P1p5/2N1BP2/1PPQ2PP/2KR1B1R b - - 1 15",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 62,
+     "t": 1102.0
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "The king-side ideas may be moot, since the d5 pawn will likely fall and play goes to the centre.",
+     "moves": [],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq2k1/pp3rbp/6p1/2Npn3/P1p5/2N1BP2/1PPQ2PP/2KR1B1R b - - 1 15",
+     "boardT": 1102.5,
+     "fen": "rnbq2k1/pp3rbp/6p1/2Npn3/P1p5/2N1BP2/1PPQ2PP/2KR1B1R b - - 1 15",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 62,
+     "t": 1102.0
+    }
+   ]
+  },
+  {
+   "i": 51,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Opening files is a key way to start an attack, because rooks and the queen need open lines.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq2k1/pp3rbp/6p1/2Npn3/P1p5/2N1BP2/1PPQ2PP/2KR1B1R b - - 1 15",
+     "boardT": 1127.5,
+     "fen": "rnbq2k1/pp3rbp/6p1/2Npn3/P1p5/2N1BP2/1PPQ2PP/2KR1B1R b - - 1 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 29,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1125.8
+    }
+   ]
+  },
+  {
+   "i": 52,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "An attack without an open file is possible, through binding pieces or a well-placed queen, but it is much harder.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq2k1/pp3rbp/6p1/2Npn3/P1p5/2N1BP2/1PPQ2PP/2KR1B1R b - - 1 15",
+     "boardT": 1147.5,
+     "fen": "rnbq2k1/pp3rbp/6p1/2Npn3/P1p5/2N1BP2/1PPQ2PP/2KR1B1R b - - 1 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 29,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1149.6
+    }
+   ]
+  }
+ ]
+}

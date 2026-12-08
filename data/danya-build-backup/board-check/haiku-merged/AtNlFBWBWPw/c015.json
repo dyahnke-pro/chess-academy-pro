@@ -1,0 +1,130 @@
+{
+ "moments": [
+  {
+   "i": 44,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "If Black does not play d4, White captures on d5, and the opened d-file becomes a problem for Black.",
+     "moves": [],
+     "squares": [
+      "d5",
+      "d8"
+     ],
+     "pieces": [
+      {
+       "piece": "p",
+       "color": "b",
+       "square": "d5"
+      }
+     ],
+     "fenBank": "rnbq2k1/pp3rbp/6p1/2ppn3/P7/1NN1BP2/1PPQ2PP/2KR1B1R b - - 1 14",
+     "boardT": 942.5,
+     "fen": "rnbq2k1/pp3rbp/6p1/2ppn3/P7/1NN1BP2/1PPQ2PP/2KR1B1R b - - 1 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 27,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 942.3
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "White has developed most of the pieces, so White has a clear lead in development.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq2k1/pp3rbp/6p1/2ppn3/P7/1NN1BP2/1PPQ2PP/2KR1B1R b - - 1 14",
+     "boardT": 942.5,
+     "fen": "rnbq2k1/pp3rbp/6p1/2ppn3/P7/1NN1BP2/1PPQ2PP/2KR1B1R b - - 1 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 27,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 942.3
+    },
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "He says the opponent is definitely considering d4.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "other",
+     "sub": "prediction",
+     "fenBank": "rnbq2k1/pp3rbp/6p1/2ppn3/P7/1NN1BP2/1PPQ2PP/2KR1B1R b - - 1 14",
+     "boardT": 942.5,
+     "fen": "rnbq2k1/pp3rbp/6p1/2ppn3/P7/1NN1BP2/1PPQ2PP/2KR1B1R b - - 1 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 27,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 942.3
+    }
+   ]
+  },
+  {
+   "i": 45,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "An open centre is hard to hold when one side has not developed any pieces on that wing.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq2k1/pp3rbp/6p1/2ppn3/P7/1NN1BP2/1PPQ2PP/2KR1B1R b - - 1 14",
+     "boardT": 972.5,
+     "fen": "rnbq2k1/pp3rbp/6p1/2ppn3/P7/1NN1BP2/1PPQ2PP/2KR1B1R b - - 1 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 970.4
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "The opponent's queenside pieces are still on their starting squares, and he is looking for a workaround.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq2k1/pp3rbp/6p1/2ppn3/P7/1NN1BP2/1PPQ2PP/2KR1B1R b - - 1 14",
+     "boardT": 972.5,
+     "fen": "rnbq2k1/pp3rbp/6p1/2ppn3/P7/1NN1BP2/1PPQ2PP/2KR1B1R b - - 1 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 970.4
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,136 @@
+{
+ "moments": [
+  {
+   "i": 94,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Nf4 is not good: Black takes the rook and attacks the queen at once.",
+     "moves": [
+      "Nf4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "fenBank": "rn4k1/p6p/1p2q1p1/3N4/P2Q4/5P2/1PPRr1PP/2K4R w - - 3 25",
+     "boardT": 1812.5,
+     "fen": "rn4k1/p6p/1p2q1p1/3N4/P2Q4/5P2/1PPRr1PP/2K4R w - - 3 25",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 48,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1812.2
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "With a knight this centralised, one should look for forks.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "rn4k1/p6p/1p2q1p1/3N4/P2Q4/5P2/1PPRr1PP/2K4R w - - 3 25",
+     "boardT": 1812.5,
+     "fen": "rn4k1/p6p/1p2q1p1/3N4/P2Q4/5P2/1PPRr1PP/2K4R w - - 3 25",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 48,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1812.2
+    }
+   ]
+  },
+  {
+   "i": 95,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Nc7 is the better fork, hitting the queen and the rook together.",
+     "moves": [
+      "Nc7"
+     ],
+     "squares": [
+      "c7"
+     ],
+     "pieces": [
+      {
+       "piece": "n",
+       "color": "w",
+       "square": "c7"
+      }
+     ],
+     "fenBank": "rn4k1/p1N4p/1p2q1p1/8/P2Q4/5P2/1PPRr1PP/2K4R b - - 4 25",
+     "boardT": 1822.5,
+     "fen": "rn4k1/p1N4p/1p2q1p1/8/P2Q4/5P2/1PPRr1PP/2K4R b - - 4 25",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 48,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Nc7",
+     "t": 1832.7
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "If Black takes the rook, White takes back and the fork stays.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "rn4k1/p1N4p/1p2q1p1/8/P2Q4/5P2/1PPRr1PP/2K4R b - - 4 25",
+     "boardT": 1832.5,
+     "fen": "rn4k1/p1N4p/1p2q1p1/8/P2Q4/5P2/1PPRr1PP/2K4R b - - 4 25",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 49,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1832.7
+    }
+   ]
+  },
+  {
+   "i": 96,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Our rook returns to attack the queen, and the knight still attacks the rook.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rn4k1/p1N4p/1p2q1p1/8/P2Q4/5P2/1PPRr1PP/2K4R b - - 4 25",
+     "boardT": 1847.5,
+     "fen": "rn4k1/p1N4p/1p2q1p1/8/P2Q4/5P2/1PPRr1PP/2K4R b - - 4 25",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 49,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1849.6
+    }
+   ]
+  }
+ ]
+}

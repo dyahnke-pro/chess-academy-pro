@@ -1,0 +1,342 @@
+{
+ "moments": [
+  {
+   "i": 18,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "f3 is not the only move worth considering here.",
+     "moves": [
+      "f3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1r2/pppp1ppk/2n2n1p/8/4P3/2N1B3/PPPQ1PPP/2KR1B1R b - - 3 10",
+     "boardT": 197.5,
+     "fen": "r1bq1r2/ppp2ppk/2np1n1p/8/4P3/2N1B3/PPPQ1PPP/2KR1B1R w - - 0 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 195.8
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "f3 stops the knight from reaching g4.",
+     "moves": [
+      "f3",
+      "Ng4"
+     ],
+     "squares": [
+      "f3",
+      "g4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "f6"
+      }
+     ],
+     "fenBank": "r1bq1r2/ppp2ppk/2np1n1p/8/4P3/2N1B3/PPPQ1PPP/2KR1B1R w - - 0 11",
+     "boardT": 207.5,
+     "fen": "r1bq1r2/ppp2ppk/2np1n1p/8/4P3/2N1B3/PPPQ1PPP/2KR1B1R w - - 0 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 206.2
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "f3 reinforces the e4 pawn.",
+     "moves": [
+      "f3"
+     ],
+     "squares": [
+      "f3",
+      "e4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1r2/ppp2ppk/2np1n1p/8/4P3/2N1B3/PPPQ1PPP/2KR1B1R w - - 0 11",
+     "boardT": 207.5,
+     "fen": "r1bq1r2/ppp2ppk/2np1n1p/8/4P3/2N1B3/PPPQ1PPP/2KR1B1R w - - 0 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 206.2
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "f3 prepares the g4 pawn push.",
+     "moves": [
+      "f3",
+      "g4"
+     ],
+     "squares": [
+      "f3",
+      "g4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1r2/ppp2ppk/2np1n1p/8/4P3/2N1B3/PPPQ1PPP/2KR1B1R w - - 0 11",
+     "boardT": 207.5,
+     "fen": "r1bq1r2/ppp2ppk/2np1n1p/8/4P3/2N1B3/PPPQ1PPP/2KR1B1R w - - 0 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 206.2
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "h3 is worse than f3, because h3 does not support the e4 pawn.",
+     "moves": [
+      "h3",
+      "f3"
+     ],
+     "squares": [
+      "h3",
+      "f3",
+      "e4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1r2/ppp2ppk/2np1n1p/8/4P3/2N1B3/PPPQ1PPP/2KR1B1R w - - 0 11",
+     "boardT": 207.5,
+     "fen": "r1bq1r2/ppp2ppk/2np1n1p/8/4P3/2N1B3/PPPQ1PPP/2KR1B1R w - - 0 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 206.2
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "f3 is almost automatic here.",
+     "moves": [
+      "f3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1r2/ppp2ppk/2np1n1p/8/4P3/2N1B3/PPPQ1PPP/2KR1B1R w - - 0 11",
+     "boardT": 207.5,
+     "fen": "r1bq1r2/ppp2ppk/2np1n1p/8/4P3/2N1B3/PPPQ1PPP/2KR1B1R w - - 0 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 206.2
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "This setup is known as the English Attack setup in the Sicilian.",
+     "moves": [
+      "f3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1r2/ppp2ppk/2np1n1p/8/4P3/2N1BP2/PPPQ2PP/2KR1B1R b - - 0 11",
+     "boardT": 212.5,
+     "fen": "r1bq1r2/ppp2ppk/2np1n1p/8/4P3/2N1BP2/PPPQ2PP/2KR1B1R b - - 0 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "f3",
+     "t": 217.5
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The plan in this setup is f3 followed by g4.",
+     "moves": [
+      "f3",
+      "g4"
+     ],
+     "squares": [
+      "f3",
+      "g4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1r2/ppp2ppk/2np1n1p/8/4P3/2N1BP2/PPPQ2PP/2KR1B1R b - - 0 11",
+     "boardT": 212.5,
+     "fen": "r1bq1r2/ppp2ppk/2np1n1p/8/4P3/2N1BP2/PPPQ2PP/2KR1B1R b - - 0 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "f3",
+     "t": 217.5
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "h4 is an improving move White could consider, but it is unnecessary now.",
+     "moves": [
+      "h4"
+     ],
+     "squares": [
+      "h4"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r2q1r2/ppp2ppk/2npbn1p/8/4P3/2N1BP2/PPPQ2PP/2KR1B1R w - - 1 12",
+     "boardT": 232.5,
+     "fen": "r2q1r2/ppp2ppk/2npbn1p/8/4P3/2N1BP2/PPPQ2PP/2KR1B1R w - - 1 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 232.8
+    },
+    {
+     "kind": "king-safety",
+     "about": "try",
+     "text": "Kb1 is a good idea in many of these positions and is harmless in itself.",
+     "moves": [
+      "Kb1"
+     ],
+     "squares": [
+      "b1"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "w",
+       "square": "c1"
+      }
+     ],
+     "fenBank": "r2q1r2/ppp2ppk/2npbn1p/8/4P3/2N1BP2/PPPQ2PP/2KR1B1R w - - 1 12",
+     "boardT": 232.5,
+     "fen": "r2q1r2/ppp2ppk/2npbn1p/8/4P3/2N1BP2/PPPQ2PP/2KR1B1R w - - 1 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 232.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black has little going for him on the queenside.",
+     "moves": [],
+     "squares": [
+      "a7",
+      "b7",
+      "c7"
+     ],
+     "pieces": [],
+     "fenBank": "r2q1r2/ppp2ppk/2npbn1p/8/4P3/2N1BP2/PPPQ2PP/2KR1B1R w - - 1 12",
+     "boardT": 232.5,
+     "fen": "r2q1r2/ppp2ppk/2npbn1p/8/4P3/2N1BP2/PPPQ2PP/2KR1B1R w - - 1 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 232.8
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "g4 starts the attack.",
+     "moves": [
+      "g4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [],
+     "fenBank": "r2q1r2/ppp2ppk/2npbn1p/8/4P1P1/2N1BP2/PPPQ3P/2KR1B1R b - - 0 12",
+     "boardT": 247.5,
+     "fen": "r2q1r2/ppp2ppk/2npbn1p/8/4P1P1/2N1BP2/PPPQ3P/2KR1B1R b - - 0 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 247.5
+    }
+   ]
+  }
+ ]
+}

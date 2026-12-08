@@ -1,0 +1,77 @@
+{
+ "moments": [
+  {
+   "i": 122,
+   "ideas": []
+  },
+  {
+   "i": 123,
+   "ideas": []
+  },
+  {
+   "i": 124,
+   "ideas": []
+  },
+  {
+   "i": 125,
+   "ideas": []
+  },
+  {
+   "i": 126,
+   "ideas": []
+  },
+  {
+   "i": 127,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Bh4 invites g5, and then the bishop gets trapped, so Bb3 is the choice.",
+     "moves": [
+      "Bh4",
+      "g5",
+      "Bb3"
+     ],
+     "squares": [
+      "h4",
+      "g5",
+      "b3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/2pn2bp/p1np1pp1/1p2p3/3PP3/2PBBNN1/PP3PPP/R2QR1K1 b - - 1 12",
+     "boardT": 1927.5,
+     "fen": "r1bq1rk1/2pnp1bp/p1np1pp1/1p4B1/3PP3/2PB1N2/PP3PPP/R2QRNK1 w - - 0 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1936.8
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "He gives one piece of advice about choosing the square for a rook.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/2pn2bp/p1np1pp1/1p2p3/3PP3/2PBBNN1/PP3PPP/R2QR1K1 b - - 1 12",
+     "boardT": 1942.5,
+     "fen": "r1bq1rk1/2pnp1bp/p1np1pp1/1p6/3PP3/2PBBN2/PP3PPP/R2QRNK1 b - - 1 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1936.8
+    }
+   ]
+  }
+ ]
+}

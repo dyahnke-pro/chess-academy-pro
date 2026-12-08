@@ -1,0 +1,237 @@
+{
+ "moments": [
+  {
+   "i": 132,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Every move has drawbacks, and c5 weakens the light-square complex around it.",
+     "moves": [
+      "c5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/2pn2bp/p2p1pp1/1p2p3/P1nPP3/2PBBNN1/1P3PPP/R2QR1K1 w - - 1 14",
+     "boardT": 2022.5,
+     "fen": "r1bq1r1k/2pn2bp/P2p1pp1/4p3/3PP3/2PBPNN1/1P4PP/R2QR1K1 b - - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2019.0
+    }
+   ]
+  },
+  {
+   "i": 133,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Bc4 looks natural, but Nb6 attacks the bishop.",
+     "moves": [
+      "Bc4",
+      "Nb6"
+     ],
+     "squares": [
+      "c4",
+      "b6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/2pn2bp/p2p1pp1/1P2p3/2nPP3/2PBBNN1/1P3PPP/R2QR1K1 b - - 0 14",
+     "boardT": 2032.5,
+     "fen": "r1bq1r1k/3n2bp/P2p1pp1/2p1p3/3PP3/2PBPNN1/1P4PP/R2QR1K1 w - - 0 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 2040.0
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Bb5 is another way to reach the same idea, with Qa4 also available.",
+     "moves": [
+      "Bb5",
+      "Qa4"
+     ],
+     "squares": [
+      "b5",
+      "a4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/2pn2bp/p2p1pp1/1P2p3/2nPP3/2PBBNN1/1P3PPP/R2QR1K1 b - - 0 14",
+     "boardT": 2037.5,
+     "fen": "r1bq1r1k/6bp/Pn1p1pp1/2p1p3/2BPP3/2P1PNN1/1P4PP/R2QR1K1 w - - 2 18",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bq1r1k/3n2bp/P2p1pp1/2p1p3/3PP3/2PBPNN1/1P4PP/R2QR1K1 w - - 0 17",
+     "boardLine": [
+      "Bc4",
+      "Nb6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 2040.0
+    }
+   ]
+  },
+  {
+   "i": 134,
+   "ideas": []
+  },
+  {
+   "i": 135,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The queen move to b6 was not the best, since he missed a tactic.",
+     "moves": [
+      "Qb6"
+     ],
+     "squares": [
+      "b6"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1bq1rk1/2pn2bp/p2p1pp1/1P2p3/3PP3/2PBPNN1/1P4PP/R2QR1K1 b - - 0 15",
+     "boardT": 2052.5,
+     "fen": "r1bq1r1k/3n2bp/P2p1pp1/1Bp1p3/3PP3/2P1PNN1/1P4PP/R2QR1K1 b - - 1 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2055.1
+    }
+   ]
+  },
+  {
+   "i": 136,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "board",
+     "text": "The logic behind the queen move is still instructive, even though it was not best.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1bq1r1k/2pn2bp/p2p1pp1/1P2p3/3PP3/2PBPNN1/1P4PP/R2QR1K1 w - - 1 16",
+     "boardT": 2057.5,
+     "fen": "r1b2r1k/3n2bp/Pq1p1pp1/1Bp1p3/Q2PP3/2P1PNN1/1P4PP/R3R1K1 b - - 3 18",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2059.6
+    }
+   ]
+  },
+  {
+   "i": 137,
+   "ideas": [
+    {
+     "kind": "tactic-missed",
+     "about": "try",
+     "text": "Black missed Na6, which would have been the golden move.",
+     "moves": [
+      "Na6"
+     ],
+     "squares": [
+      "a6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1r1k/2pn2bp/P2p1pp1/4p3/3PP3/2PBPNN1/1P4PP/R2QR1K1 b - - 0 16",
+     "boardT": 2062.5,
+     "fen": "rnb2r1k/P5bp/1q1p1pp1/1Bp1p3/Q2PP3/2P1PNN1/1P4PP/R3R1K1 b - - 0 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 37,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 2075.2
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Taking on a6 is not needed, since the bishop is lost either way; Qa5 is an option.",
+     "moves": [
+      "Qa5"
+     ],
+     "squares": [
+      "a6",
+      "a5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1r1k/2pn2bp/P2p1pp1/4p3/3PP3/2PBPNN1/1P4PP/R2QR1K1 b - - 0 16",
+     "boardT": 2072.5,
+     "fen": "r1b2r1k/P5bp/nq1p1pp1/1Bp1p3/Q2PP3/2P1PNN1/1P4PP/R3R1K1 w - - 1 20",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnb2r1k/P5bp/1q1p1pp1/1Bp1p3/Q2PP3/2P1PNN1/1P4PP/R3R1K1 b - - 0 19",
+     "boardLine": [
+      "Na6"
+     ],
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 2075.2
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "Knight to d2 and c4 is a sort of Benoni setup.",
+     "moves": [
+      "Nd2",
+      "Nc4"
+     ],
+     "squares": [
+      "d2",
+      "c4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1r1k/2pn2bp/P2p1pp1/4p3/3PP3/2PBPNN1/1P4PP/R2QR1K1 b - - 0 16",
+     "boardT": 2072.5,
+     "fen": "r1b2r1k/P5bp/nq1p1pp1/1Bp1p3/Q2PP3/2P1PNN1/1P4PP/R3R1K1 w - - 1 20",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnb2r1k/P5bp/1q1p1pp1/1Bp1p3/Q2PP3/2P1PNN1/1P4PP/R3R1K1 b - - 0 19",
+     "boardLine": [
+      "Na6"
+     ],
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 2075.2
+    }
+   ]
+  }
+ ]
+}

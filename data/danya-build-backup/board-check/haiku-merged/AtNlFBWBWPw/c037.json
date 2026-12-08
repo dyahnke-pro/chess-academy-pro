@@ -1,0 +1,179 @@
+{
+ "moments": [
+  {
+   "i": 115,
+   "ideas": [
+    {
+     "kind": "trade",
+     "about": "board",
+     "text": "Trading the bishop gets the rook out, and then a fork wins a lot of material.",
+     "moves": [
+      "Bxd3"
+     ],
+     "squares": [
+      "d3"
+     ],
+     "pieces": [],
+     "fenBank": "3r4/p4k1p/1p4p1/8/P2N1P2/2P5/1P1K2PP/7R b - - 0 30",
+     "boardT": 2212.5,
+     "fen": "rn4k1/p1N4p/1p2q1p1/8/P2Q4/5P2/1PPRr1PP/2K4R b - - 4 25",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 49,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2217.2
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Rd1 attacks the queen and the rook together.",
+     "moves": [
+      "Rd1"
+     ],
+     "squares": [
+      "d1"
+     ],
+     "pieces": [
+      {
+       "piece": "r",
+       "color": "w",
+       "square": "h1"
+      }
+     ],
+     "fenBank": "3r4/p4k1p/1p4p1/8/P2N1P2/2P5/1P1K2PP/7R b - - 0 30",
+     "boardT": 2212.5,
+     "fen": "rn4k1/p1N4p/1p2q1p1/8/P2Q4/5P2/1PPRr1PP/2K4R b - - 4 25",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 49,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2217.2
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "If Black plays Qa2 aiming at mate on a1, taking the rook opens an escape square for the king.",
+     "moves": [
+      "Qa2",
+      "Rxa2"
+     ],
+     "squares": [
+      "a2",
+      "a1"
+     ],
+     "pieces": [],
+     "fenBank": "3r4/p4k1p/1p4p1/8/P2N1P2/2P5/1P1K2PP/7R b - - 0 30",
+     "boardT": 2212.5,
+     "fen": "rn4k1/p1N4p/1p2q1p1/8/P2Q4/5P2/1PPRr1PP/2K4R b - - 4 25",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 49,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2217.2
+    }
+   ]
+  },
+  {
+   "i": 116,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Re8 is a direct threat, and checkmate is also possible.",
+     "moves": [
+      "Re8"
+     ],
+     "squares": [
+      "e8"
+     ],
+     "pieces": [],
+     "fenBank": "3r4/p4k1p/1p4p1/8/P2N1P2/2P5/1P1K2PP/7R b - - 0 30",
+     "boardT": 2247.5,
+     "fen": "3r4/p4k1p/1p4p1/8/P2N1P2/2P5/1P1K2PP/7R b - - 0 30",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 59,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2245.3
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "The main plan is to create a passed pawn.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r4/p4k1p/1p4p1/8/P2N1P2/2P5/1P1K2PP/7R b - - 0 30",
+     "boardT": 2247.5,
+     "fen": "3r4/p4k1p/1p4p1/8/P2N1P2/2P5/1P1K2PP/7R b - - 0 30",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 59,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2245.3
+    },
+    {
+     "kind": "endgame-technique",
+     "about": "general",
+     "text": "The essentials are to create the passed pawn, then use the king and knight to support it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r4/p4k1p/1p4p1/8/P2N1P2/2P5/1P1K2PP/7R b - - 0 30",
+     "boardT": 2247.5,
+     "fen": "3r4/p4k1p/1p4p1/8/P2N1P2/2P5/1P1K2PP/7R b - - 0 30",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 59,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2245.3
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "After the liquidation White is up a knight and two pawns in the endgame.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "3r4/p4k1p/1p4p1/8/P2N1P2/2P5/1P1K2PP/7R b - - 0 30",
+     "boardT": 2247.5,
+     "fen": "3r4/p4k1p/1p4p1/8/P2N1P2/2P5/1P1K2PP/7R b - - 0 30",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 59,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2245.3
+    }
+   ]
+  }
+ ]
+}

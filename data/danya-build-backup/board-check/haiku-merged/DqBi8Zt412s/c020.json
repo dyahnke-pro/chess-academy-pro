@@ -1,0 +1,189 @@
+{
+ "moments": [
+  {
+   "i": 70,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "With Black nowhere near castling, a rook on e1 is scarier.",
+     "moves": [
+      "Re1"
+     ],
+     "squares": [
+      "e1"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pppp1ppp/5n2/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR b KQkq - 5 6",
+     "boardT": 1197.5,
+     "fen": "r1b1k1nr/pppp1pQp/6n1/8/1b2qP2/2N5/PPP3PP/R1BK1BNR b kq - 1 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1199.4
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "King d1 is a somewhat weakening move, but these considerations justify it.",
+     "moves": [
+      "Kd1"
+     ],
+     "squares": [
+      "d1"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pppp1ppp/5n2/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR b KQkq - 5 6",
+     "boardT": 1202.5,
+     "fen": "r1b1k1nr/pppp1pQp/6n1/8/1b2qP2/2N5/PPP3PP/R1B1KBNR w KQkq - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1199.4
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black made the decisive mistake with c6.",
+     "moves": [
+      "c6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pppp1ppp/5n2/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR b KQkq - 5 6",
+     "boardT": 1197.5,
+     "fen": "r1b1k1nr/pppp1pQp/6n1/8/1b2qP2/2N5/PPP3PP/R1BK1BNR b kq - 1 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1199.4
+    }
+   ]
+  },
+  {
+   "i": 71,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Ne7 would have prepared quick castling, which was the better move.",
+     "moves": [
+      "Ne7"
+     ],
+     "squares": [
+      "e7"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pppp1ppp/5n2/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR b KQkq - 5 6",
+     "boardT": 1237.5,
+     "fen": "r1b1k2r/ppppnp1p/6n1/8/4qP2/2Q5/PPP3PP/R1BK1BNR w kq - 1 10",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b1k1nr/pppp1p1p/6n1/8/4qP2/2Q5/PPP3PP/R1BK1BNR b kq - 0 9",
+     "boardLine": [
+      "N8e7"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1232.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "White is better here after Nf3, Black castles, and Bd3 gives two bishops.",
+     "moves": [
+      "Nf3",
+      "O-O",
+      "Bd3"
+     ],
+     "squares": [
+      "f3",
+      "d3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pppp1ppp/5n2/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR b KQkq - 5 6",
+     "boardT": 1237.5,
+     "fen": "r1b1k2r/ppppnp1p/6n1/8/4qP2/2Q5/PPP3PP/R1BK1BNR w kq - 1 10",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b1k1nr/pppp1p1p/6n1/8/4qP2/2Q5/PPP3PP/R1BK1BNR b kq - 0 9",
+     "boardLine": [
+      "N8e7"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1232.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Black's king is still very weak, but the queen stays intact.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pppp1ppp/5n2/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR b KQkq - 5 6",
+     "boardT": 1237.5,
+     "fen": "r1b1k2r/ppppnp1p/6n1/8/4qP2/2Q5/PPP3PP/R1BK1BNR w kq - 1 10",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b1k1nr/pppp1p1p/6n1/8/4qP2/2Q5/PPP3PP/R1BK1BNR b kq - 0 9",
+     "boardLine": [
+      "N8e7"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1232.5
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "c6 is short-sighted, since he fears a pawn being taken.",
+     "moves": [
+      "c6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pppp1ppp/5n2/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR b KQkq - 5 6",
+     "boardT": 1237.5,
+     "fen": "r1b1k2r/ppppnp1p/6n1/8/4qP2/2Q5/PPP3PP/R1BK1BNR w kq - 1 10",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b1k1nr/pppp1p1p/6n1/8/4qP2/2Q5/PPP3PP/R1BK1BNR b kq - 0 9",
+     "boardLine": [
+      "N8e7"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1232.5
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,144 @@
+{
+ "moments": [
+  {
+   "i": 83,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Players with a large material edge often struggle to convert it, and he has watched this happen many times.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3Q2nk/6p1/p7/3P2N1/8/2K5/PP6/7r w - - 1 41",
+     "boardT": 727.5,
+     "fen": "3Q2nk/6p1/p7/6N1/8/2KP4/PP3r2/8 b - - 4 38",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 75,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 729.1
+    }
+   ]
+  },
+  {
+   "i": 84,
+   "ideas": [
+    {
+     "kind": "endgame-technique",
+     "about": "general",
+     "text": "The simplest winning method in positions like this is to push the passed pawn.",
+     "moves": [
+      "d6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "d6"
+      }
+     ],
+     "fenBank": "3Q2nk/6p1/p2P4/6N1/8/2K5/PP6/7r b - - 0 41",
+     "boardT": 732.5,
+     "fen": "3Q2nk/6p1/p7/6N1/8/2KP4/PP3r2/8 b - - 4 38",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 75,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 734.0
+    }
+   ]
+  },
+  {
+   "i": 85,
+   "ideas": []
+  },
+  {
+   "i": 86,
+   "ideas": [
+    {
+     "kind": "endgame-technique",
+     "about": "board",
+     "text": "Pushing the pawn to make a second queen is useful, but he must not forget the queen already on the board.",
+     "moves": [
+      "d7"
+     ],
+     "squares": [
+      "d7",
+      "d8"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "d7"
+      },
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d8"
+      }
+     ],
+     "fenBank": "3Q2nk/3P2p1/8/p5N1/8/2K5/PP6/7r b - - 0 42",
+     "boardT": 742.5,
+     "fen": "3Q2nk/3P2p1/8/p5N1/8/2K5/PP6/7r b - - 0 42",
+     "boardCheck": "unreadable",
+     "boardWhy": "tie",
+     "boardTop": 63,
+     "t": 741.5
+    }
+   ]
+  },
+  {
+   "i": 87,
+   "ideas": []
+  },
+  {
+   "i": 88,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "The queen on d8 is there to cover the promotion, so the pawn can push safely.",
+     "moves": [
+      "Qd8"
+     ],
+     "squares": [
+      "d8",
+      "d7"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d8"
+      }
+     ],
+     "fenBank": "3Q2nk/3P2p1/8/p5N1/8/8/PP1K4/2r5 b - - 2 43",
+     "boardT": 747.5,
+     "fen": "3Q2nk/6p1/p7/3P2Nr/8/2K5/PP6/8 b - - 0 40",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 79,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 749.0
+    }
+   ]
+  }
+ ]
+}

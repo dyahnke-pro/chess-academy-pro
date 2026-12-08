@@ -1,0 +1,209 @@
+{
+ "moments": [
+  {
+   "i": 62,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Ng6, then Qxg7, is the line White goes for.",
+     "moves": [
+      "Ng6",
+      "Qxg7"
+     ],
+     "squares": [
+      "g6",
+      "g7"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r1bqk2r/pppp1ppp/5n2/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR b KQkq - 5 6",
+     "boardT": 932.5,
+     "fen": "r1b1k1nr/ppppqpQp/6n1/8/1b2PP2/2N5/PPP3PP/R1B1KBNR b KQkq - 0 7",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 933.9
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Qxc4 check is the next move, and the key one.",
+     "moves": [
+      "Qxc4+"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pppp1ppp/5n2/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR b KQkq - 5 6",
+     "boardT": 937.5,
+     "fen": "r1b1k1nr/pppp1pQp/6n1/8/1b2qP2/2N5/PPP3PP/R1B1KBNR w KQkq - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 933.9
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Complicated positions do not need to be overcomplicated.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pppp1ppp/5n2/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR b KQkq - 5 6",
+     "boardT": 932.5,
+     "fen": "r1b1k1nr/ppppqpQp/6n1/8/1b2PP2/2N5/PPP3PP/R1B1KBNR b KQkq - 0 7",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 933.9
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Players at this level often struggle to give up castling rights voluntarily.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pppp1ppp/5n2/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR b KQkq - 5 6",
+     "boardT": 932.5,
+     "fen": "r1b1k1nr/ppppqpQp/6n1/8/1b2PP2/2N5/PPP3PP/R1B1KBNR b KQkq - 0 7",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 933.9
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A non-castling king move in the opening is often played with a heavy heart.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pppp1ppp/5n2/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR b KQkq - 5 6",
+     "boardT": 932.5,
+     "fen": "r1b1k1nr/ppppqpQp/6n1/8/1b2PP2/2N5/PPP3PP/R1B1KBNR b KQkq - 0 7",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 933.9
+    }
+   ]
+  },
+  {
+   "i": 63,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "The better you get, the more you must break principles for concrete play.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pppp1ppp/5n2/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR b KQkq - 5 6",
+     "boardT": 967.5,
+     "fen": "r1b1k1nr/pppp1pQp/6n1/8/1b2qP2/2N5/PPP3PP/R1B1KBNR w KQkq - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 967.1
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Kf1 is the alternative king move to consider.",
+     "moves": [
+      "Kf1"
+     ],
+     "squares": [
+      "f1"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pppp1ppp/5n2/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR b KQkq - 5 6",
+     "boardT": 967.5,
+     "fen": "r1b1k1nr/pppp1pQp/6n1/8/1b2qP2/2N5/PPP3PP/R1B1KBNR w KQkq - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 967.1
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "Karpov against Kamsky in 1993 is one of his favourite games on this topic.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pppp1ppp/5n2/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR b KQkq - 5 6",
+     "boardT": 967.5,
+     "fen": "r1b1k1nr/pppp1pQp/6n1/8/1b2qP2/2N5/PPP3PP/R1B1KBNR w KQkq - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 967.1
+    },
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "Karpov's novelty in the Caro-Kann took the chess world by storm.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pppp1ppp/5n2/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR b KQkq - 5 6",
+     "boardT": 967.5,
+     "fen": "r1b1k1nr/pppp1pQp/6n1/8/1b2qP2/2N5/PPP3PP/R1B1KBNR w KQkq - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 967.1
+    }
+   ]
+  }
+ ]
+}

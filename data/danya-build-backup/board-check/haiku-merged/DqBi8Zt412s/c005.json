@@ -1,0 +1,193 @@
+{
+ "moments": [
+  {
+   "i": 17,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Qxg7 is extremely risky, but he is willing to play it.",
+     "moves": [
+      "Qxg7"
+     ],
+     "squares": [
+      "g7"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1k1nr/ppppqpQp/6n1/8/1b2PP2/2N5/PPP3PP/R1B1KBNR b KQkq - 0 7",
+     "boardT": 307.5,
+     "fen": "r1b1k1nr/ppppqpQp/6n1/8/1b2PP2/2N5/PPP3PP/R1B1KBNR b KQkq - 0 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Qxg7",
+     "t": 316.2
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Most players would block with Be2, but moving the king is an exception here.",
+     "moves": [
+      "Be2"
+     ],
+     "squares": [
+      "e2"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1k1nr/pppp1pQp/6n1/8/1b2qP2/2N5/PPP3PP/R1B1KBNR w KQkq - 0 8",
+     "boardT": 327.5,
+     "fen": "r1b1k1nr/pppp1pQp/6n1/8/1b2qP2/2N5/PPP3PP/R1B1KBNR w KQkq - 0 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 329.9
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Moving the king in the opening is generally unthinkable.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1k1nr/pppp1pQp/6n1/8/1b2qP2/2N5/PPP3PP/R1B1KBNR w KQkq - 0 8",
+     "boardT": 327.5,
+     "fen": "r1b1k1nr/pppp1pQp/6n1/8/1b2qP2/2N5/PPP3PP/R1B1KBNR w KQkq - 0 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 329.9
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Blocking with the knight leaves the bishop hard to develop.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1k1nr/pppp1pQp/6n1/8/1b2qP2/2N5/PPP3PP/R1B1KBNR w KQkq - 0 8",
+     "boardT": 327.5,
+     "fen": "r1b1k1nr/pppp1pQp/6n1/8/1b2qP2/2N5/PPP3PP/R1B1KBNR w KQkq - 0 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 329.9
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "The c2 pawn is hanging, and he does not want to give it away.",
+     "moves": [],
+     "squares": [
+      "c2"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1k1nr/pppp1pQp/6n1/8/1b2qP2/2N5/PPP3PP/R1B1KBNR w KQkq - 0 8",
+     "boardT": 327.5,
+     "fen": "r1b1k1nr/pppp1pQp/6n1/8/1b2qP2/2N5/PPP3PP/R1B1KBNR w KQkq - 0 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 329.9
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Blocking first sets off a cascade of problems.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1k1nr/pppp1pQp/6n1/8/1b2qP2/2N5/PPP3PP/R1B1KBNR w KQkq - 0 8",
+     "boardT": 327.5,
+     "fen": "r1b1k1nr/pppp1pQp/6n1/8/1b2qP2/2N5/PPP3PP/R1B1KBNR w KQkq - 0 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 329.9
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Says the queen is pinned, which is kind of annoying for White as well.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r1b1k1nr/pppp1pQp/6n1/8/1b2qP2/2N5/PPP3PP/R1B1KBNR w KQkq - 0 8",
+     "boardT": 352.5,
+     "fen": "r1b1k1nr/pppp1pQp/6n1/8/1b2qP2/2N5/PPP3PP/R1BK1BNR b kq - 1 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 15,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 343.6,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "He likes the move, even though it breaks the usual rule.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1k1nr/pppp1pQp/6n1/8/1b2qP2/2N5/PPP3PP/R1B1KBNR w KQkq - 0 8",
+     "boardT": 352.5,
+     "fen": "r1b1k1nr/pppp1pQp/6n1/8/1b2qP2/2N5/PPP3PP/R1BK1BNR b kq - 1 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 15,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 343.6,
+     "boardEye": "ok"
+    }
+   ]
+  }
+ ]
+}

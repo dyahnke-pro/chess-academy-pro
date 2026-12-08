@@ -1,0 +1,187 @@
+{
+ "moments": [
+  {
+   "i": 104,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "H3 lets the bishop take on f3, and then e5 comes with tempo, so he avoids inviting that.",
+     "moves": [
+      "h3",
+      "Bxf3",
+      "e5"
+     ],
+     "squares": [
+      "h3",
+      "f3",
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/ppp1ppbp/2np1np1/8/3PP3/2PB1N2/PP3PPP/RNBQ1RK1 w - - 4 7",
+     "boardT": 1732.5,
+     "fen": "r1bq1rk1/ppp1ppbp/2np1np1/8/3PPB2/2PB1N2/PP3PPP/RN1Q1RK1 b - - 5 7",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bq1rk1/ppp1ppbp/2np1np1/8/3PP3/2PB1N2/PP3PPP/RNBQ1RK1 w - - 4 7",
+     "boardLine": [
+      "Bf4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1728.7
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "The bishop should go where it does not give the opponent a free tempo.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/ppp1ppbp/2np1np1/8/3PP3/2PB1N2/PP3PPP/RNBQ1RK1 w - - 4 7",
+     "boardT": 1727.5,
+     "fen": "r2q1rk1/ppp1ppbp/2np1np1/8/3PPB2/2PB1b1P/PP3PP1/RN1Q1RK1 w - - 0 9",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bq1rk1/ppp1ppbp/2np1np1/8/3PP3/2PB1N2/PP3PPP/RNBQ1RK1 w - - 4 7",
+     "boardLine": [
+      "Bf4",
+      "Bg4",
+      "h3",
+      "Bxf3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1728.7
+    }
+   ]
+  },
+  {
+   "i": 105,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "He is considering bishop to g5 next.",
+     "moves": [
+      "Bg5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/ppp1ppbp/2np1np1/8/3PP3/2PB1N2/PP3PPP/RNBQ1RK1 b - - 9 9",
+     "boardT": 1732.5,
+     "fen": "r1bq1rk1/ppp1ppbp/2np1np1/8/3PPB2/2PB1N2/PP3PPP/RN1Q1RK1 b - - 5 7",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bq1rk1/ppp1ppbp/2np1np1/8/3PP3/2PB1N2/PP3PPP/RNBQ1RK1 w - - 4 7",
+     "boardLine": [
+      "Bf4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1734.5
+    }
+   ]
+  },
+  {
+   "i": 106,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Bishop to g5 is the opposite of what he wants: it discourages Black's ideas rather than inviting them.",
+     "moves": [
+      "Bg5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/ppp1ppbp/2np1np1/6B1/3PP3/2PB1N2/PP3PPP/RN1Q1RK1 b - - 5 7",
+     "boardT": 1737.5,
+     "fen": "r1bq1rk1/ppp1ppbp/2np1np1/6B1/3PP3/2PB1N2/PP3PPP/RN1Q1RK1 b - - 5 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1737.2
+    }
+   ]
+  },
+  {
+   "i": 107,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "A pin opens up after e5, he says.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/ppp2pbp/2np1np1/4p1B1/3PP3/2PB1N2/PP3PPP/RN1Q1RK1 w - - 0 8",
+     "boardT": 1742.5,
+     "fen": "r1bq1rk1/ppp2pbp/2np1np1/4p1B1/3PP3/2PB1N2/PP3PPP/RN1Q1RK1 w - - 0 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "boardAdjacentVia": "e5",
+     "t": 1740.8
+    }
+   ]
+  },
+  {
+   "i": 108,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "H6 is the next move he suggests.",
+     "moves": [
+      "h6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/ppp1ppbp/2np1np1/6B1/3PP3/2PB1N2/PP3PPP/RN1Q1RK1 b - - 5 7",
+     "boardT": 1742.5,
+     "fen": "r1bq1rk1/ppp1ppbp/2np1np1/6B1/3PP3/2PB1N2/PP3PPP/RN1Q1RK1 b - - 5 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1743.2
+    }
+   ]
+  },
+  {
+   "i": 109,
+   "ideas": []
+  }
+ ]
+}

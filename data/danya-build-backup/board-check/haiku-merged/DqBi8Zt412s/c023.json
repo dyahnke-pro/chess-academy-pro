@@ -1,0 +1,103 @@
+{
+ "moments": [
+  {
+   "i": 76,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "try",
+     "text": "The knight is a sitting duck.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pppp1ppp/5n2/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR b KQkq - 5 6",
+     "boardT": 1407.5,
+     "fen": "r3k1nr/pp3p1p/4b1n1/3p1P2/3p4/3B1N2/PPP3PP/R1BKR3 b kq - 0 15",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 29,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1398.4
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Take his queen, then play f5 and f6 to win.",
+     "moves": [
+      "f5",
+      "f6"
+     ],
+     "squares": [
+      "f5",
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pppp1ppp/5n2/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR b KQkq - 5 6",
+     "boardT": 1407.5,
+     "fen": "r3k1nr/pp3p1p/4b1n1/3p1P2/3p4/3B1N2/PPP3PP/R1BKR3 b kq - 0 15",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 29,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1398.4
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "The whole idea revolves around e-file pressure.",
+     "moves": [],
+     "squares": [
+      "e-file"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pppp1ppp/5n2/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR b KQkq - 5 6",
+     "boardT": 1407.5,
+     "fen": "r3k1nr/pp3p1p/4b1n1/3p1P2/3p4/3B1N2/PPP3PP/R1BKR3 b kq - 0 15",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 29,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1398.4
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Bb6 and then f5 end it.",
+     "moves": [
+      "Bb6",
+      "f5"
+     ],
+     "squares": [
+      "b6",
+      "f5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pppp1ppp/5n2/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR b KQkq - 5 6",
+     "boardT": 1407.5,
+     "fen": "r3k1nr/pp3p1p/4b1n1/3p1P2/3p4/3B1N2/PPP3PP/R1BKR3 b kq - 0 15",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 29,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1398.4
+    }
+   ]
+  }
+ ]
+}

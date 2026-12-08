@@ -1,0 +1,198 @@
+{
+ "moments": [
+  {
+   "i": 79,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Moving the knight from d5 unveils the queen on d3, which attacks Black's queen on d8.",
+     "moves": [],
+     "squares": [
+      "d3",
+      "d5",
+      "d8"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d3"
+      },
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "d5"
+      },
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "d8"
+      }
+     ],
+     "fenBank": "rn1q2k1/p5bp/1p2r1p1/3N4/P7/3QBP2/1PP3PP/2KR3R b - - 0 21",
+     "boardT": 1572.5,
+     "fen": "rn1q2k1/p5bp/1p2r1p1/3N4/P7/3QBP2/1PP3PP/2KR3R b - - 0 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1573.5
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "try",
+     "text": "The knight check on f6 looks strong, but Black can take the knight with the queen while escaping.",
+     "moves": [
+      "Nf6+"
+     ],
+     "squares": [
+      "f6",
+      "d8"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "d5"
+      },
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "d8"
+      }
+     ],
+     "fenBank": "rn1q2k1/p5bp/1p2r1p1/3N4/P7/3QBP2/1PP3PP/2KR3R b - - 0 21",
+     "boardT": 1572.5,
+     "fen": "rn1q2k1/p5bp/1p2r1p1/3N4/P7/3QBP2/1PP3PP/2KR3R b - - 0 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1573.5
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After the knight moves with the discovered attack, Black must meet the check and White then takes the queen.",
+     "moves": [],
+     "squares": [
+      "d8"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d3"
+      }
+     ],
+     "checked": "added-by-checker",
+     "fenBank": "rn1q2k1/p5bp/1p2r1p1/3N4/P7/3QBP2/1PP3PP/2KR3R b - - 0 21",
+     "boardT": 1572.5,
+     "fen": "rn1q2k1/p5bp/1p2r1p1/3N4/P7/3QBP2/1PP3PP/2KR3R b - - 0 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1573.5
+    }
+   ]
+  },
+  {
+   "i": 80,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "He says White has to be very careful about discovery.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "rn1q2k1/p5bp/1p2r1p1/3N4/P7/3QBP2/1PP3PP/2KR3R b - - 0 21",
+     "boardT": 1597.5,
+     "fen": "rn1q2k1/p5bp/1p2r1p1/3N4/P7/3QBP2/1PP3PP/2KR3R b - - 0 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1597.6
+    }
+   ]
+  },
+  {
+   "i": 81,
+   "ideas": []
+  },
+  {
+   "i": 82,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "White is two pawns up.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "rnq3k1/p5bp/1p2r1p1/3N4/P7/3pBP2/1PP3PP/2KR3R w - - 0 23",
+     "boardT": 1607.5,
+     "fen": "rn1q2k1/p5bp/1p2r1p1/3N4/P7/3QBP2/1PP3PP/2KR3R b - - 0 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 41,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1618.6
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "The aim is to attack the king, and the bishop on g7 is the gatekeeper on the kingside, so it must go.",
+     "moves": [],
+     "squares": [
+      "g7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "g7"
+      }
+     ],
+     "fenBank": "rnq3k1/p5bp/1p2r1p1/3N4/P7/3pBP2/1PP3PP/2KR3R w - - 0 23",
+     "boardT": 1607.5,
+     "fen": "rn1q2k1/p5bp/1p2r1p1/3N4/P7/3QBP2/1PP3PP/2KR3R b - - 0 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 41,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1618.6
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,223 @@
+{
+ "moments": [
+  {
+   "i": 10,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Always ask what your opponent wants, especially in an unfamiliar position.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqk1nr/pp2ppbp/2pp2p1/8/3PP3/2N1B3/PPP2PPP/R2QKBNR w KQkq - 0 5",
+     "boardT": 217.5,
+     "fen": "rnbqk1nr/pp2ppbp/2pp2p1/8/3PP3/2N1B3/PPP2PPP/R2QKBNR w KQkq - 0 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 8,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 218.1
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "Bringing the queen out with c6 is not a dangerous idea for Black.",
+     "moves": [
+      "c6"
+     ],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "d8"
+      }
+     ],
+     "fenBank": "rnbqk1nr/pp2ppbp/2pp2p1/8/3PP3/2N1B3/PPP2PPP/R2QKBNR w KQkq - 0 5",
+     "boardT": 207.5,
+     "fen": "rnbqk1nr/pp2ppbp/2pp2p1/8/3PP3/2N1B3/PPP2PPP/R2QKBNR w KQkq - 0 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 7,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "c6",
+     "t": 218.1
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Black's b5 expansion on the queenside is the more annoying idea.",
+     "moves": [
+      "b5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqk1nr/pp2ppbp/2pp2p1/8/3PP3/2N1B3/PPP2PPP/R2QKBNR w KQkq - 0 5",
+     "boardT": 217.5,
+     "fen": "rnbqk1nr/pp2ppbp/2pp2p1/8/3PP3/2N1B3/PPP2PPP/R2QKBNR w KQkq - 0 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 8,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 218.1
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "White does not want to let Black occupy space on the queenside.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqk1nr/pp2ppbp/2pp2p1/8/3PP3/2N1B3/PPP2PPP/R2QKBNR w KQkq - 0 5",
+     "boardT": 217.5,
+     "fen": "rnbqk1nr/pp2ppbp/2pp2p1/8/3PP3/2N1B3/PPP2PPP/R2QKBNR w KQkq - 0 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 8,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 218.1
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Black could push the pawn to b4 after expanding on the queenside.",
+     "moves": [
+      "b4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqk1nr/pp2ppbp/2pp2p1/8/3PP3/2N1B3/PPP2PPP/R2QKBNR w KQkq - 0 5",
+     "boardT": 232.5,
+     "fen": "rnbqk1nr/pp2ppbp/2pp2p1/8/3PP3/2N1B3/PPP2PPP/R2QKBNR w KQkq - 0 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 8,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 234.4
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "He asks how White can prevent that expansion.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqk1nr/pp2ppbp/2pp2p1/8/3PP3/2N1B3/PPP2PPP/R2QKBNR w KQkq - 0 5",
+     "boardT": 232.5,
+     "fen": "rnbqk1nr/pp2ppbp/2pp2p1/8/3PP3/2N1B3/PPP2PPP/R2QKBNR w KQkq - 0 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 8,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 234.4
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "a4 is the corner pawn push that stops b5 from working.",
+     "moves": [
+      "a4",
+      "b5"
+     ],
+     "squares": [
+      "a4",
+      "b5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "a4"
+      }
+     ],
+     "fenBank": "rnbqk1nr/pp2ppbp/2pp2p1/8/P2PP3/2N1B3/1PP2PPP/R2QKBNR b KQkq - 0 5",
+     "boardT": 247.5,
+     "fen": "rnbqk1nr/pp2ppbp/2pp2p1/8/P2PP3/2N1B3/1PP2PPP/R2QKBNR b KQkq - 0 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 9,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 248.2
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If Black plays b5, White takes with the pawn, Black recaptures, and White recaptures with bishop or knight.",
+     "moves": [
+      "b5",
+      "axb5",
+      "cxb5",
+      "Bxb5",
+      "Nxb5"
+     ],
+     "squares": [
+      "b5",
+      "a4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "a4"
+      }
+     ],
+     "fenBank": "rnbqk1nr/pp2ppbp/2pp2p1/8/P2PP3/2N1B3/1PP2PPP/R2QKBNR b KQkq - 0 5",
+     "boardT": 247.5,
+     "fen": "rnbqk1nr/pp2ppbp/2pp2p1/8/P2PP3/2N1B3/1PP2PPP/R2QKBNR b KQkq - 0 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 9,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 248.2
+    }
+   ]
+  }
+ ]
+}

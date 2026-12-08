@@ -1,0 +1,288 @@
+{
+ "moments": [
+  {
+   "i": 24,
+   "ideas": [
+    {
+     "kind": "move-only",
+     "about": "board",
+     "text": "Black's queen takes the pawn on e4, a variation of the idea he described.",
+     "moves": [
+      "Qxe4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "q",
+       "color": "b",
+       "square": "e4"
+      }
+     ],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "r1b2rk1/pp2bppp/2nppn2/2p5/2B1q3/5N2/P1P1QPPP/R3R1K1 w - - 0 13",
+     "boardT": 222.5,
+     "fen": "r1b2rk1/pp2bppp/2nppn2/2p5/2B1q3/5N2/P1P1QPPP/R3R1K1 w - - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "12381989283",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "boardAdjacentVia": "Qxe4",
+     "t": 224.7
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "ideas": [
+    {
+     "kind": "trade",
+     "about": "board",
+     "text": "White's queen recaptures on e4.",
+     "moves": [
+      "Qxe4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "e4"
+      }
+     ],
+     "fenBank": "r1b2rk1/pp2bppp/2nppn2/2p5/2B1Q3/5N2/P1P2PPP/R3R1K1 b - - 0 13",
+     "boardT": 227.5,
+     "fen": "r1b2rk1/pp2bppp/2nppn2/2p5/2BqP3/5N2/P1P1QPPP/R3R1K1 b - - 7 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12381989283",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 226.8
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black plans to win back material with the move d5.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/pp2bppp/2nppn2/2p5/2B1Q3/5N2/P1P2PPP/R3R1K1 b - - 0 13",
+     "boardT": 227.5,
+     "fen": "r1b2rk1/pp2bppp/2nppn2/2p5/2BqP3/5N2/P1P1QPPP/R3R1K1 b - - 7 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12381989283",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 226.8
+    }
+   ]
+  },
+  {
+   "i": 26,
+   "ideas": [
+    {
+     "kind": "trade",
+     "about": "board",
+     "text": "Black's knight takes on e4, winning the piece back with interest.",
+     "moves": [
+      "Nxe4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "n",
+       "color": "b",
+       "square": "e4"
+      }
+     ],
+     "fenBank": "r1b2rk1/pp2bppp/2npp3/2p5/2B1n3/5N2/P1P2PPP/R3R1K1 w - - 0 14",
+     "boardT": 227.5,
+     "fen": "r1b2rk1/pp2bppp/2nppn2/2p5/2BqP3/5N2/P1P1QPPP/R3R1K1 b - - 7 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12381989283",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 229.4
+    }
+   ]
+  },
+  {
+   "i": 27,
+   "ideas": [
+    {
+     "kind": "trade",
+     "about": "board",
+     "text": "White's rook recaptures on e4.",
+     "moves": [
+      "Rxe4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "e4"
+      }
+     ],
+     "fenBank": "r1b2rk1/pp2bppp/2npp3/2p5/2B1R3/5N2/P1P2PPP/R5K1 b - - 0 14",
+     "boardT": 232.5,
+     "fen": "r1b2rk1/pp2bppp/2nppn2/2p5/2B1q3/5N2/P1P1QPPP/R3R1K1 w - - 0 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12381989283",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 231.9
+    }
+   ]
+  },
+  {
+   "i": 28,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Black's d5 attacks the bishop on c4, which is left hanging.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5",
+      "c4"
+     ],
+     "pieces": [
+      {
+       "piece": "p",
+       "color": "b",
+       "square": "d5"
+      },
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c4"
+      }
+     ],
+     "fenBank": "r1b2rk1/pp2bppp/2n1p3/2pp4/2B1R3/5N2/P1P2PPP/R5K1 w - - 0 15",
+     "boardT": 237.5,
+     "fen": "r1b2rk1/pp2bppp/2npp3/2p5/2B1n3/5N2/P1P2PPP/R3R1K1 w - - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12381989283",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 237.4
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "The whole plan of this line is to trade pieces.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/pp2bppp/2n1p3/2pp4/2B1R3/5N2/P1P2PPP/R5K1 w - - 0 15",
+     "boardT": 237.5,
+     "fen": "r1b2rk1/pp2bppp/2npp3/2p5/2B1n3/5N2/P1P2PPP/R3R1K1 w - - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12381989283",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 237.4
+    }
+   ]
+  },
+  {
+   "i": 29,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "White's bishop takes on d5.",
+     "moves": [
+      "Bxd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "d5"
+      }
+     ],
+     "fenBank": "r1b2rk1/pp2bppp/2n1p3/2pB4/4R3/5N2/P1P2PPP/R5K1 b - - 0 15",
+     "boardT": 242.5,
+     "fen": "r1b2rk1/pp2bppp/2n1p3/2pB4/4R3/5N2/P1P2PPP/R5K1 b - - 0 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "12381989283",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "boardAdjacentVia": "Bxd5",
+     "t": 243.1
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Black is up two pieces.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/pp2bppp/2n1p3/2pB4/4R3/5N2/P1P2PPP/R5K1 b - - 0 15",
+     "boardT": 242.5,
+     "fen": "r1b2rk1/pp2bppp/2n1p3/2pp4/2B1R3/5N2/P1P2PPP/R5K1 w - - 0 15",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12381989283",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 243.1
+    }
+   ]
+  }
+ ]
+}

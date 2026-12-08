@@ -1,0 +1,336 @@
+{
+ "moments": [
+  {
+   "i": 77,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Once the win is in sight, you stop worrying about a few pawns and go straight for the win.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "6nk/2Q3p1/p7/6N1/8/2KP4/PP3r2/8 w - - 3 38",
+     "boardT": 677.5,
+     "fen": "6nk/2Q2pp1/p2N4/8/8/2KP4/PP5r/8 b - - 1 35",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 69,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 677.5
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "If Black moves the f7 pawn, a knight check on f7 wins the rook.",
+     "moves": [
+      "Nxf7+"
+     ],
+     "squares": [
+      "f7",
+      "f2"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "d6"
+      },
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "f2"
+      }
+     ],
+     "fenBank": "6nk/2Q3p1/p7/6N1/8/2KP4/PP3r2/8 w - - 3 38",
+     "boardT": 677.5,
+     "fen": "6nk/2Q2pp1/p2N4/8/8/2KP4/PP5r/8 b - - 1 35",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 69,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 677.5
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Giving up h2 is acceptable, since after Kc3 the f7 pawn is indefensible.",
+     "moves": [
+      "Nd6",
+      "Kc3"
+     ],
+     "squares": [
+      "h2"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "d6"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "6nk/2Q3p1/p7/6N1/8/2KP4/PP3r2/8 w - - 3 38",
+     "boardT": 667.5,
+     "fen": "6nk/2Q2pp1/p6r/1N6/8/3P4/PP1K3P/8 w - - 0 34",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 66,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 677.5
+    }
+   ]
+  },
+  {
+   "i": 78,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "The game has dragged on, so he is looking for the cleanest way to convert the advantage.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3Q2nk/6p1/p7/6N1/8/2KP4/PP3r2/8 b - - 4 38",
+     "boardT": 697.5,
+     "fen": "6nk/2Q3p1/p7/6N1/8/2KP4/PP3r2/8 w - - 3 38",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 74,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 696.8
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Ng5 check makes the most sense to him, just getting the king out.",
+     "moves": [
+      "Ng5+"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "3Q2nk/6p1/p7/6N1/8/2KP4/PP3r2/8 b - - 4 38",
+     "boardT": 687.5,
+     "fen": "6n1/2Q2Npk/p7/8/8/2KP4/PP3r2/8 w - - 1 37",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 72,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 696.8
+    }
+   ]
+  },
+  {
+   "i": 79,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Qg3 is rejected because it does not achieve much here.",
+     "moves": [
+      "Qg3"
+     ],
+     "squares": [
+      "g3"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d8"
+      }
+     ],
+     "fenBank": "3Q2nk/6p1/p7/6N1/8/2KP4/PP5r/8 w - - 5 39",
+     "boardT": 707.5,
+     "fen": "6nk/2Q3p1/p7/6N1/8/2KP4/PP3r2/8 w - - 3 38",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 74,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 706.7
+    }
+   ]
+  },
+  {
+   "i": 80,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Queen to d8 is the move he chooses, because it makes the point cleanly.",
+     "moves": [
+      "Qd8"
+     ],
+     "squares": [
+      "d8",
+      "g8"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d8"
+      }
+     ],
+     "fenBank": "3Q2nk/6p1/p7/6N1/3P4/2K5/PP5r/8 b - - 0 39",
+     "boardT": 712.5,
+     "fen": "6nk/2Q3p1/p7/6N1/8/2KP4/PP3r2/8 w - - 3 38",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 74,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 712.1
+    }
+   ]
+  },
+  {
+   "i": 81,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The queen, the knight and the advancing pawn leave Black's pieces almost unable to move.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [
+      "d8",
+      "g5",
+      "h5"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d8"
+      },
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "g5"
+      },
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "h5"
+      }
+     ],
+     "fenBank": "3Q2nk/6p1/p7/6Nr/3P4/2K5/PP6/8 w - - 1 40",
+     "boardT": 717.5,
+     "fen": "3Q2nk/6p1/p7/6N1/8/2KP4/PP3r2/8 b - - 4 38",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 75,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 717.4
+    }
+   ]
+  },
+  {
+   "i": 82,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "Black's knight on g8 cannot move, and the queen also covers the knight on g5.",
+     "moves": [
+      "Qd8"
+     ],
+     "squares": [
+      "g8",
+      "g5",
+      "d8"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "g8"
+      },
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "g5"
+      },
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d8"
+      }
+     ],
+     "fenBank": "3Q2nk/6p1/p7/3P2Nr/8/2K5/PP6/8 b - - 0 40",
+     "boardT": 722.5,
+     "fen": "3Q2nk/6p1/p7/6N1/8/2KP4/PP3r2/8 b - - 4 38",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 75,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 723.2
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "In positions like this, players forget to use their pawns, and he has seen that happen many times.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "3Q2nk/6p1/p7/3P2Nr/8/2K5/PP6/8 b - - 0 40",
+     "boardT": 722.5,
+     "fen": "3Q2nk/6p1/p7/6N1/8/2KP4/PP3r2/8 b - - 4 38",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 75,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 723.2
+    }
+   ]
+  }
+ ]
+}

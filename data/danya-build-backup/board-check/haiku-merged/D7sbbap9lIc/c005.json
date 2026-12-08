@@ -1,0 +1,361 @@
+{
+ "moments": [
+  {
+   "i": 26,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Bishop to g4 is possible, but then White has two minor pieces against a rook.",
+     "moves": [
+      "Bg4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [],
+     "fenBank": "r2q1r2/ppp2ppk/3pbn1p/4n3/4P1P1/2N1BP2/PPP3QP/2KR1B1R b - - 2 13",
+     "boardT": 317.5,
+     "fen": "r2q1r2/ppp2ppk/3pbn1p/4n3/4P1P1/2N1BP2/PPP3QP/2KR1B1R b - - 2 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 316.9
+    }
+   ]
+  },
+  {
+   "i": 27,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Two pieces against a rook will prevail in this case; he will explain after the game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2q1rn1/ppp2ppk/3pb2p/4n3/4P1P1/2N1BP2/PPP3QP/2KR1B1R w - - 3 14",
+     "boardT": 342.5,
+     "fen": "r2q1rn1/ppp2ppk/3pb2p/4n3/4P1P1/2N1BP2/PPP3QP/2KR1B1R w - - 3 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 340.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's Ng8 is very passive.",
+     "moves": [
+      "Ng8"
+     ],
+     "squares": [
+      "g8"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "g8"
+      }
+     ],
+     "fenBank": "r2q1rn1/ppp2ppk/3pb2p/4n3/4P1P1/2N1BP2/PPP3QP/2KR1B1R w - - 3 14",
+     "boardT": 342.5,
+     "fen": "r2q1rn1/ppp2ppk/3pb2p/4n3/4P1P1/2N1BP2/PPP3QP/2KR1B1R w - - 3 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 340.0
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "g5 is the planned move, but Black might answer it with h5.",
+     "moves": [
+      "g5",
+      "h5"
+     ],
+     "squares": [
+      "g5",
+      "h5"
+     ],
+     "pieces": [],
+     "fenBank": "r2q1rn1/ppp2ppk/3pb2p/4n3/4P1P1/2N1BP2/PPP3QP/2KR1B1R w - - 3 14",
+     "boardT": 342.5,
+     "fen": "r2q1rn1/ppp2ppk/3pb2p/4n3/4P1P1/2N1BP2/PPP3QP/2KR1B1R w - - 3 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 340.0
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Be patient and complete development first, with Be2.",
+     "moves": [
+      "Be2"
+     ],
+     "squares": [
+      "e2"
+     ],
+     "pieces": [],
+     "fenBank": "r2q1rn1/ppp2ppk/3pb2p/4n3/4P1P1/2N1BP2/PPP3QP/2KR1B1R w - - 3 14",
+     "boardT": 342.5,
+     "fen": "r2q1rn1/ppp2ppk/3pb2p/4n3/4P1P1/2N1BP2/PPP3QP/2KR1B1R w - - 3 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 340.0
+    }
+   ]
+  },
+  {
+   "i": 28,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Be2 prepares f4.",
+     "moves": [
+      "Be2",
+      "f4"
+     ],
+     "squares": [
+      "e2",
+      "f4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "e2"
+      }
+     ],
+     "fenBank": "r2q1rn1/ppp2ppk/3pb2p/4n3/4P1P1/2N1BP2/PPP1B1QP/2KR3R b - - 4 14",
+     "boardT": 352.5,
+     "fen": "r2q1rn1/ppp2ppk/3pb2p/4n3/4P1P1/2N1BP2/PPP1B1QP/2KR3R b - - 4 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Be2",
+     "t": 363.4
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "He does not play g5 right away, although it is available.",
+     "moves": [
+      "g5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [],
+     "fenBank": "r2q1rn1/ppp2ppk/3pb2p/4n3/4P1P1/2N1BP2/PPP1B1QP/2KR3R b - - 4 14",
+     "boardT": 362.5,
+     "fen": "r2q1rn1/ppp2ppk/3pb2p/4n3/4P1P1/2N1BP2/PPP1B1QP/2KR3R b - - 4 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 363.4
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's passive play lets White improve fully before attacking.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2q1rn1/ppp2ppk/3pb2p/4n3/4P1P1/2N1BP2/PPP1B1QP/2KR3R b - - 4 14",
+     "boardT": 362.5,
+     "fen": "r2q1rn1/ppp2ppk/3pb2p/4n3/4P1P1/2N1BP2/PPP1B1QP/2KR3R b - - 4 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 363.4
+    }
+   ]
+  },
+  {
+   "i": 29,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "It is time to step on the gas, and there are a couple of ways to do it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rn1/ppp2ppk/3pbq1p/4n3/4P1P1/2N1BP2/PPP1B1QP/2KR3R w - - 5 15",
+     "boardT": 377.5,
+     "fen": "r4rn1/ppp2ppk/3pbq1p/4n3/4P1P1/2N1BP2/PPP1B1QP/2KR3R w - - 5 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 379.4
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "g5 makes a lot more sense now.",
+     "moves": [
+      "g5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [],
+     "fenBank": "r4rn1/ppp2ppk/3pbq1p/4n3/4P1P1/2N1BP2/PPP1B1QP/2KR3R w - - 5 15",
+     "boardT": 377.5,
+     "fen": "r4rn1/ppp2ppk/3pbq1p/4n3/4P1P1/2N1BP2/PPP1B1QP/2KR3R w - - 5 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 379.4
+    }
+   ]
+  },
+  {
+   "i": 30,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "g5 hits the queen on f6.",
+     "moves": [
+      "g5"
+     ],
+     "squares": [
+      "g5",
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "f6"
+      }
+     ],
+     "fenBank": "r4rn1/ppp2ppk/3pbq1p/4n1P1/4P3/2N1BP2/PPP1B1QP/2KR3R b - - 0 15",
+     "boardT": 387.5,
+     "fen": "r4rn1/ppp2ppk/3pbq1p/4n1P1/4P3/2N1BP2/PPP1B1QP/2KR3R b - - 0 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "g5",
+     "t": 391.6
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "After g5 he can follow up with f4.",
+     "moves": [
+      "f4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "fenBank": "r4rn1/ppp2ppk/3pbq1p/4n1P1/4P3/2N1BP2/PPP1B1QP/2KR3R b - - 0 15",
+     "boardT": 392.5,
+     "fen": "r4rn1/ppp2ppk/3pbq1p/4n1P1/4P3/2N1BP2/PPP1B1QP/2KR3R b - - 0 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 29,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 391.6
+    },
+    {
+     "kind": "trade",
+     "about": "try",
+     "text": "If Black takes hxg5, the bishop on e3 recaptures on g5.",
+     "moves": [
+      "hxg5",
+      "Bxg5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "e3"
+      }
+     ],
+     "fenBank": "r4rn1/ppp2ppk/3pbq1p/4n1P1/4P3/2N1BP2/PPP1B1QP/2KR3R b - - 0 15",
+     "boardT": 392.5,
+     "fen": "r4rn1/ppp2ppk/3pbq1p/4n1P1/4P3/2N1BP2/PPP1B1QP/2KR3R b - - 0 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 29,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 391.6
+    }
+   ]
+  }
+ ]
+}

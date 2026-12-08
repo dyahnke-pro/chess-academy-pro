@@ -1,0 +1,208 @@
+{
+ "moments": [
+  {
+   "i": 70,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black is up two pawns, which he says is the result of playing f6.",
+     "moves": [
+      "f6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 1122.5,
+     "fen": "r1bq1r1k/3n2bp/P2p1pp1/2p1p3/3PP3/2PBPNN1/1P4PP/R2QR1K1 w - - 0 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1120.2
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "You never play f6, and he says the two-pawn lead is the result of playing f6.",
+     "moves": [
+      "f6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 1122.5,
+     "fen": "r1bq1r1k/3n2bp/P2p1pp1/2p1p3/3PP3/2PBPNN1/1P4PP/R2QR1K1 w - - 0 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1120.2
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Taking with the f-pawn on e3 is a positional move, not a crazy tactical one.",
+     "moves": [
+      "fxe3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 1122.5,
+     "fen": "r1bq1r1k/3n2bp/P2p1pp1/2p1p3/3PP3/2PBPNN1/1P4PP/R2QR1K1 w - - 0 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1120.2
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Black threatens to win another pawn.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 1122.5,
+     "fen": "r1bq1r1k/3n2bp/P2p1pp1/2p1p3/3PP3/2PBPNN1/1P4PP/R2QR1K1 w - - 0 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1120.2
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If the opponent plays a5, b4 answers it, so there was nothing he could have done.",
+     "moves": [
+      "a5",
+      "b4"
+     ],
+     "squares": [
+      "a5",
+      "b4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 1122.5,
+     "fen": "r1bq1r1k/3n2bp/P2p1pp1/2p1p3/3PP3/2PBPNN1/1P4PP/R2QR1K1 w - - 0 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1120.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's centre remains as solid as ever.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 1122.5,
+     "fen": "r1bq1r1k/3n2bp/P2p1pp1/2p1p3/3PP3/2PBPNN1/1P4PP/R2QR1K1 w - - 0 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1120.2
+    }
+   ]
+  },
+  {
+   "i": 71,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Locking the centre with d5 is reasonable, though it leaves Black's own pieces very passive.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 1157.5,
+     "fen": "r1bq1r1k/3n2bp/P2p1pp1/2p1p3/3PP3/2PBPNN1/1P4PP/R2QR1K1 w - - 0 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1157.1
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "D5 blocks Black's own pieces behind Black's own pawns.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 1157.5,
+     "fen": "r1bq1r1k/3n2bp/P2p1pp1/2p1p3/3PP3/2PBPNN1/1P4PP/R2QR1K1 w - - 0 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1157.1
+    }
+   ]
+  }
+ ]
+}

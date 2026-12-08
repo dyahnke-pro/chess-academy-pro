@@ -1,0 +1,187 @@
+{
+ "moments": [
+  {
+   "i": 52,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "general",
+     "text": "An earlier knight on g5 is undefended except by the queen, which can be kicked away.",
+     "moves": [
+      "Ng5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [],
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 457.5,
+     "fen": "r1bqkbnr/pp3p1p/2npp1p1/2p3NQ/2B1P3/8/PPPP1PPP/RNB1K2R w KQkq - 0 6",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkbnr/pp3ppp/2npp3/2p3N1/2B1P3/8/PPPP1PPP/RNBQK2R w KQkq - 0 5",
+     "boardLine": [
+      "Qh5",
+      "g6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 456.8
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "A pawn push to g6 would fork or pin the queen and cut it off from the knight.",
+     "moves": [
+      "g6"
+     ],
+     "squares": [
+      "g6"
+     ],
+     "pieces": [],
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 472.5,
+     "fen": "r1bqkbnr/pp3ppp/2npp3/2p3N1/2B1P3/8/PPPP1PPP/RNBQK2R w KQkq - 0 5",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12381989283",
+     "boardPly": 8,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 456.8
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If the queen goes to g4, a pawn push to g5 is a fork.",
+     "moves": [
+      "g5"
+     ],
+     "squares": [
+      "g4",
+      "g5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 477.5,
+     "fen": "r1b1kbnr/pp3ppp/2npp3/2p5/2BPP3/8/PqP2PPP/RN1QK2R w KQkq - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12381989283",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 456.8
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "If the queen goes to h4, Black plays Be7 and then h6.",
+     "moves": [
+      "Be7",
+      "h6"
+     ],
+     "squares": [
+      "h4",
+      "h6"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 457.5,
+     "fen": "r1bqkbnr/pp3p1p/2npp1p1/2p3NQ/2B1P3/8/PPPP1PPP/RNB1K2R w KQkq - 0 6",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkbnr/pp3ppp/2npp3/2p3N1/2B1P3/8/PPPP1PPP/RNBQK2R w KQkq - 0 5",
+     "boardLine": [
+      "Qh5",
+      "g6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 456.8
+    }
+   ]
+  },
+  {
+   "i": 53,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He says the win is simple, since taking the pawns is enough.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 492.5,
+     "fen": "rnbqkbnr/pp2pppp/3p4/2p5/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 1 3",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12381989283",
+     "boardPly": 5,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 493.6
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "He names this line the Bishop c4 Sicilian, which is usually played with d3 followed by c3.",
+     "moves": [
+      "Bc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 492.5,
+     "fen": "rnbqkbnr/pp2pppp/3p4/2p5/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 1 3",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12381989283",
+     "boardPly": 5,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 493.6
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "He says this line is called the Udacity Sicilian.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 492.5,
+     "fen": "rnbqkbnr/pp2pppp/3p4/2p5/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 1 3",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12381989283",
+     "boardPly": 5,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 493.6
+    }
+   ]
+  }
+ ]
+}

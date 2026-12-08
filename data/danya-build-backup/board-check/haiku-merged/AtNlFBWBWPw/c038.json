@@ -1,0 +1,182 @@
+{
+ "moments": [
+  {
+   "i": 117,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Keep the knight protected while the passed pawn advances.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r4/p4k1p/1p4p1/8/P2N1P2/2P5/1P1K2PP/7R b - - 0 30",
+     "boardT": 2272.5,
+     "fen": "3r4/p4k1p/1p4p1/8/P2N1P2/2P5/1P1K2PP/7R b - - 0 30",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 59,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2273.5
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "The rook supervises the passed pawn all the way to promotion.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r4/p4k1p/1p4p1/8/P2N1P2/2P5/1P1K2PP/7R b - - 0 30",
+     "boardT": 2272.5,
+     "fen": "3r4/p4k1p/1p4p1/8/P2N1P2/2P5/1P1K2PP/7R b - - 0 30",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 59,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2273.5
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "A second passed pawn can be created on the other side of the board.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r4/p4k1p/1p4p1/8/P2N1P2/2P5/1P1K2PP/7R b - - 0 30",
+     "boardT": 2272.5,
+     "fen": "3r4/p4k1p/1p4p1/8/P2N1P2/2P5/1P1K2PP/7R b - - 0 30",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 59,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2273.5
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Forcing a rook trade would be in White's favour.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "3r4/p4k1p/1p4p1/8/P2N1P2/2P5/1P1K2PP/7R b - - 0 30",
+     "boardT": 2272.5,
+     "fen": "3r4/p4k1p/1p4p1/8/P2N1P2/2P5/1P1K2PP/7R b - - 0 30",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 59,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2273.5
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Key takeaway: do not dismiss openings like the Modern, since they are legitimate.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "3r4/p4k1p/1p4p1/8/P2N1P2/2P5/1P1K2PP/7R b - - 0 30",
+     "boardT": 2272.5,
+     "fen": "3r4/p4k1p/1p4p1/8/P2N1P2/2P5/1P1K2PP/7R b - - 0 30",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 59,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2273.5
+    }
+   ]
+  },
+  {
+   "i": 118,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "A beginner should first learn to occupy the centre before branching into openings like the Modern.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r4/p4k1p/1p4p1/8/P2N1P2/2P5/1P1K2PP/7R b - - 0 30",
+     "boardT": 2302.5,
+     "fen": "rnbqkbnr/ppp1pppp/3p4/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+     "boardLine": [
+      "d6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 2301.6
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "The Pirc is the sister opening of the Modern, built on the same d6 idea.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r4/p4k1p/1p4p1/8/P2N1P2/2P5/1P1K2PP/7R b - - 0 30",
+     "boardT": 2302.5,
+     "fen": "rnbqkbnr/ppp1pppp/3p4/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+     "boardLine": [
+      "d6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 2301.6
+    },
+    {
+     "kind": "move-purpose",
+     "about": "general",
+     "text": "Develop the pieces with the knights toward the centre.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r4/p4k1p/1p4p1/8/P2N1P2/2P5/1P1K2PP/7R b - - 0 30",
+     "boardT": 2302.5,
+     "fen": "rnbqkbnr/ppp1pppp/3p4/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+     "boardLine": [
+      "d6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 2301.6
+    }
+   ]
+  }
+ ]
+}

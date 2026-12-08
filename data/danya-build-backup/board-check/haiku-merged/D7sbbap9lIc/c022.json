@@ -1,0 +1,153 @@
+{
+ "moments": [
+  {
+   "i": 104,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "If Black moves the knight, f5 wins immediately.",
+     "moves": [
+      "f5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+     "boardT": 1207.5,
+     "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 61,
+     "t": 1206.2
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After Black's f6, taking on f6 with the bishop blunders the queen; the strong reply is h4.",
+     "moves": [
+      "f6",
+      "Bxf6",
+      "h4"
+     ],
+     "squares": [
+      "f6",
+      "h4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "g5"
+      }
+     ],
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+     "boardT": 1207.5,
+     "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 61,
+     "t": 1206.2
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "A bishop on g5 is a common theme, and students should see the tactics it creates.",
+     "moves": [],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "g5"
+      }
+     ],
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+     "boardT": 1207.5,
+     "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 61,
+     "t": 1206.2
+    }
+   ]
+  },
+  {
+   "i": 105,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "This is the fishing pole pattern: after h4, capturing on g5 leaves Black busted once the knight goes to h6.",
+     "moves": [
+      "h4",
+      "hxg5",
+      "Nh6"
+     ],
+     "squares": [
+      "h4",
+      "g5",
+      "h6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "h4"
+      }
+     ],
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+     "boardT": 1242.5,
+     "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 58,
+     "t": 1241.6
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Bh5 traps the queen, and sideways bishop moves like this are easy to miss.",
+     "moves": [
+      "Bh5"
+     ],
+     "squares": [
+      "h5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "f1"
+      }
+     ],
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+     "boardT": 1242.5,
+     "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 58,
+     "t": 1241.6
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Always check your opponent's sideways bishop moves, since they are easy to overlook.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+     "boardT": 1242.5,
+     "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 58,
+     "t": 1241.6
+    }
+   ]
+  }
+ ]
+}

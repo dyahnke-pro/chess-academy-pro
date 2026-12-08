@@ -1,0 +1,183 @@
+{
+ "moments": [
+  {
+   "i": 110,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Dropping the bishop to h4 is his simple recommendation in this line.",
+     "moves": [
+      "Bh4"
+     ],
+     "squares": [
+      "h4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/ppp1ppb1/2np1npp/8/3PP2B/2PB1N2/PP3PPP/RN1Q1RK1 b - - 1 8",
+     "boardT": 1752.5,
+     "fen": "r1bq1rk1/ppp1ppb1/2np1n1p/6p1/3PP3/2PB1NB1/PP3PPP/RN1Q1RK1 b - - 1 9",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bq1rk1/ppp1ppb1/2np1npp/8/3PP2B/2PB1N2/PP3PPP/RN1Q1RK1 b - - 1 8",
+     "boardLine": [
+      "g5",
+      "Bg3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1748.8
+    }
+   ]
+  },
+  {
+   "i": 111,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "He says Bg3 happens, and then Black can go on.",
+     "moves": [
+      "g5",
+      "Bg3"
+     ],
+     "squares": [
+      "g5",
+      "g3"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r1bq1rk1/ppp1ppb1/2np1n1p/6p1/3PP3/2PB1NB1/PP3PPP/RN1Q1RK1 b - - 1 9",
+     "boardT": 1752.5,
+     "fen": "r1bq1rk1/ppp1ppb1/2np1n1p/6p1/3PP3/2PB1NB1/PP3PPP/RN1Q1RK1 b - - 1 9",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "r1bq1rk1/ppp1ppb1/2np1npp/8/3PP2B/2PB1N2/PP3PPP/RN1Q1RK1 b - - 1 8",
+     "boardLine": [
+      "g5",
+      "Bg3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1752.2
+    }
+   ]
+  },
+  {
+   "i": 112,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Black's king is weakened by Nh5, and that is a price White is willing to pay.",
+     "moves": [
+      "Nh5"
+     ],
+     "squares": [
+      "h5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/ppp1ppb1/2np3p/6pn/3PP3/2PB1NB1/PP3PPP/RN1Q1RK1 w - - 2 10",
+     "boardT": 1762.5,
+     "fen": "r1bq1rk1/ppp1ppb1/2np1npp/8/3PP2B/2PB1N2/PP3PPP/RN1Q1RK1 b - - 1 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1757.8
+    }
+   ]
+  },
+  {
+   "i": 113,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Castling queenside is possible for Black in this position.",
+     "moves": [
+      "O-O-O"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/ppp1ppb1/2np1npp/8/3PP2B/2PB1N2/PP3PPP/RN1Q1RK1 b - - 1 8",
+     "boardT": 1762.5,
+     "fen": "r1bq1rk1/ppp1ppb1/2np1npp/8/3PP2B/2PB1N2/PP3PPP/RN1Q1RK1 b - - 1 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7541521455",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1763.2
+    }
+   ]
+  },
+  {
+   "i": 114,
+   "ideas": []
+  },
+  {
+   "i": 115,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He likes this setup a lot.",
+     "moves": [
+      "a6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/1pp1ppbp/p1np1np1/6B1/3PP3/2PB1N2/PP3PPP/RN1Q1RK1 w - - 0 8",
+     "boardT": 1767.5,
+     "fen": "r1bq1rk1/1pp1ppbp/p1np1np1/6B1/3PP3/2PB1N2/PP1N1PPP/R2Q1RK1 b - - 1 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1766.8
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Knight to d2 is the next move he suggests.",
+     "moves": [
+      "Nbd2"
+     ],
+     "squares": [
+      "d2"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/1pp1ppbp/p1np1np1/6B1/3PP3/2PB1N2/PP3PPP/RN1Q1RK1 w - - 0 8",
+     "boardT": 1767.5,
+     "fen": "r1bq1rk1/1pp1ppbp/p1np1np1/6B1/3PP3/2PB1N2/PP3PPP/RN1Q1RK1 w - - 0 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "boardAdjacentVia": "Nbd2",
+     "t": 1766.8
+    }
+   ]
+  }
+ ]
+}

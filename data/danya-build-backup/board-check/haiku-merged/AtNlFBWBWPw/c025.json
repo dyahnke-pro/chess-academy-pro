@@ -1,0 +1,353 @@
+{
+ "moments": [
+  {
+   "i": 74,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "The bishop captures on d3 to remove the piece defending the knight's position.",
+     "moves": [
+      "Bxd3"
+     ],
+     "squares": [
+      "d3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "e3"
+      }
+     ],
+     "fenBank": "rn1q2k1/p5bp/1p2r1p1/3N4/P1p5/3nBP2/1PPQ2PP/2KR1B1R w - - 1 20",
+     "boardT": 1502.5,
+     "fen": "rn1q2k1/p5bp/1p2r1p1/3N4/P1p5/3nBP2/1PPQ2PP/2KR1B1R w - - 1 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1500.9
+    }
+   ]
+  },
+  {
+   "i": 75,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "Black can capture the bishop on d3.",
+     "moves": [
+      "cxd3"
+     ],
+     "squares": [
+      "d3",
+      "c4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "d3"
+      },
+      {
+       "piece": "p",
+       "color": "b",
+       "square": "c4"
+      }
+     ],
+     "fenBank": "rn1q2k1/p5bp/1p2r1p1/3N4/P1p5/3BBP2/1PPQ2PP/2KR3R b - - 0 20",
+     "boardT": 1507.5,
+     "fen": "rn1q2k1/p5bp/1p2r1p1/3N4/P1p5/3BBP2/1PPQ2PP/2KR3R b - - 0 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 39,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1509.0
+    }
+   ]
+  },
+  {
+   "i": 76,
+   "ideas": [
+    {
+     "kind": "trade",
+     "about": "board",
+     "text": "Black takes on d3 with the c-pawn, and White is ready to take back.",
+     "moves": [
+      "cxd3"
+     ],
+     "squares": [
+      "d3"
+     ],
+     "pieces": [
+      {
+       "piece": "p",
+       "color": "b",
+       "square": "d3"
+      }
+     ],
+     "fenBank": "rn1q2k1/p5bp/1p2r1p1/3N4/P7/3pBP2/1PPQ2PP/2KR3R w - - 0 21",
+     "boardT": 1512.5,
+     "fen": "rn1q2k1/p5bp/1p2r1p1/3N4/P7/3QBP2/1PP3PP/2KR3R b - - 0 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 41,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1511.8
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "White now takes back on d3.",
+     "moves": [
+      "Qxd3"
+     ],
+     "squares": [
+      "d3",
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d2"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "rn1q2k1/p5bp/1p2r1p1/3N4/P7/3pBP2/1PPQ2PP/2KR3R w - - 0 21",
+     "boardT": 1512.5,
+     "fen": "rn1q2k1/p5bp/1p2r1p1/3N4/P7/3pBP2/1PPQ2PP/2KR3R w - - 0 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 41,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "boardAdjacentVia": "Qxd3",
+     "t": 1511.8
+    }
+   ]
+  },
+  {
+   "i": 77,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Taking back on d3 reinforces the defence of the knight and wins a second pawn.",
+     "moves": [
+      "Qxd3"
+     ],
+     "squares": [
+      "d3",
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "d5"
+      }
+     ],
+     "fenBank": "rn1q2k1/p5bp/1p2r1p1/3N4/P7/3QBP2/1PP3PP/2KR3R b - - 0 21",
+     "boardT": 1527.5,
+     "fen": "rn1q2k1/p5bp/1p2r1p1/3N4/P7/3QBP2/1PP3PP/2KR3R b - - 0 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1525.3
+    },
+    {
+     "kind": "trade",
+     "about": "general",
+     "text": "The cost is that White has given up the light-squared bishop, which had plans for c4.",
+     "moves": [],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "e3"
+      }
+     ],
+     "fenBank": "rn1q2k1/p5bp/1p2r1p1/3N4/P7/3QBP2/1PP3PP/2KR3R b - - 0 21",
+     "boardT": 1527.5,
+     "fen": "rn1q2k1/p5bp/1p2r1p1/3N4/P7/3QBP2/1PP3PP/2KR3R b - - 0 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1525.3
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "In chess you have to stay flexible, because anything can happen, and be ready to embrace it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rn1q2k1/p5bp/1p2r1p1/3N4/P7/3QBP2/1PP3PP/2KR3R b - - 0 21",
+     "boardT": 1527.5,
+     "fen": "rn1q2k1/p5bp/1p2r1p1/3N4/P7/3QBP2/1PP3PP/2KR3R b - - 0 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1525.3
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says White is two pawns up, with beautiful control of the centre.",
+     "moves": [],
+     "squares": [
+      "d4",
+      "e4",
+      "d5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "rn1q2k1/p5bp/1p2r1p1/3N4/P7/3QBP2/1PP3PP/2KR3R b - - 0 21",
+     "boardT": 1527.5,
+     "fen": "rn1q2k1/p5bp/1p2r1p1/3N4/P7/3QBP2/1PP3PP/2KR3R b - - 0 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1525.3
+    }
+   ]
+  },
+  {
+   "i": 78,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "general",
+     "text": "A discovered check or discovered attack is the first tactic he thinks of.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rn1q2k1/p5bp/1p2r1p1/3N4/P7/3QBP2/1PP3PP/2KR3R b - - 0 21",
+     "boardT": 1547.5,
+     "fen": "rn1q2k1/p5bp/1p2r1p1/3N4/P7/3QBP2/1PP3PP/2KR3R b - - 0 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1549.4
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A discovered attack is when you move a piece away and expose an attack behind it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rn1q2k1/p5bp/1p2r1p1/3N4/P7/3QBP2/1PP3PP/2KR3R b - - 0 21",
+     "boardT": 1547.5,
+     "fen": "rn1q2k1/p5bp/1p2r1p1/3N4/P7/3QBP2/1PP3PP/2KR3R b - - 0 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1549.4
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The knight on d5 is waiting to move on to other squares, with many tactics around it.",
+     "moves": [],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "d5"
+      }
+     ],
+     "fenBank": "rn1q2k1/p5bp/1p2r1p1/3N4/P7/3QBP2/1PP3PP/2KR3R b - - 0 21",
+     "boardT": 1547.5,
+     "fen": "rn1q2k1/p5bp/1p2r1p1/3N4/P7/3QBP2/1PP3PP/2KR3R b - - 0 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1549.4
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says the streamer will see how the opponent handles these tactics.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "other",
+     "sub": "meta",
+     "fenBank": "rn1q2k1/p5bp/1p2r1p1/3N4/P7/3QBP2/1PP3PP/2KR3R b - - 0 21",
+     "boardT": 1547.5,
+     "fen": "rn1q2k1/p5bp/1p2r1p1/3N4/P7/3QBP2/1PP3PP/2KR3R b - - 0 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1549.4
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,184 @@
+{
+ "moments": [
+  {
+   "i": 141,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "He asks how Black can defend the pawn tactically, and f5 looks right.",
+     "moves": [
+      "f5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "question-to-viewers",
+     "fenBank": "r1bq1r1k/3n2bp/P2p1pp1/1Bp1p3/3PP3/2P1PNN1/1P4PP/R2QR1K1 b - - 1 17",
+     "boardT": 2167.5,
+     "fen": "1rb2r1k/R5bp/3p1pp1/1B2p3/2P1P3/4pNN1/1P4PP/4R1K1 b - - 0 23",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 45,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2167.2
+    }
+   ]
+  },
+  {
+   "i": 142,
+   "ideas": []
+  },
+  {
+   "i": 143,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Ng5 aims the knight at f7.",
+     "moves": [
+      "Ng5"
+     ],
+     "squares": [
+      "g5",
+      "f7"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2r1k/3n2bp/Pq1p1pp1/1Bp1p3/Q2PP3/2P1PNN1/1P4PP/R3R1K1 b - - 3 18",
+     "boardT": 2182.5,
+     "fen": "1rb2r1k/R5bp/3p2p1/1B2pp2/2P1P3/4pNN1/1P4PP/4R1K1 w - - 0 24",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "1rb2r1k/R5bp/3p1pp1/1B2p3/2P1P3/4pNN1/1P4PP/4R1K1 b - - 0 23",
+     "boardLine": [
+      "f5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 2183.3
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If the f-pawn goes to f4, it forks the rook and the knight.",
+     "moves": [
+      "f4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1b2r1k/3n2bp/Pq1p1pp1/1Bp1p3/Q2PP3/2P1PNN1/1P4PP/R3R1K1 b - - 3 18",
+     "boardT": 2182.5,
+     "fen": "1rb2r1k/R5bp/3p2p1/1B2pp2/2P1P3/4pNN1/1P4PP/4R1K1 w - - 0 24",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "1rb2r1k/R5bp/3p1pp1/1B2p3/2P1P3/4pNN1/1P4PP/4R1K1 b - - 0 23",
+     "boardLine": [
+      "f5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 2183.3
+    },
+    {
+     "kind": "principle",
+     "about": "board",
+     "text": "The side he plays is not afraid of the knight trick, since its pieces give perfect support.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1b2r1k/3n2bp/Pq1p1pp1/1Bp1p3/Q2PP3/2P1PNN1/1P4PP/R3R1K1 b - - 3 18",
+     "boardT": 2182.5,
+     "fen": "1rb2r1k/R5bp/3p2p1/1B2pp2/2P1P3/4pNN1/1P4PP/4R1K1 w - - 0 24",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "1rb2r1k/R5bp/3p1pp1/1B2p3/2P1P3/4pNN1/1P4PP/4R1K1 b - - 0 23",
+     "boardLine": [
+      "f5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 2183.3
+    }
+   ]
+  },
+  {
+   "i": 144,
+   "ideas": []
+  },
+  {
+   "i": 145,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "f3 will never happen because of the g-pawn.",
+     "moves": [
+      "f3"
+     ],
+     "squares": [
+      "f3",
+      "g6"
+     ],
+     "pieces": [],
+     "fenBank": "rnb2r1k/P5bp/1q1p1pp1/1Bp1p3/Q2PP3/2P1PNN1/1P4PP/R3R1K1 b - - 0 19",
+     "boardT": 2197.5,
+     "fen": "1rb2r1k/R5bp/3p2p1/1B2p1N1/2P1Pp2/4p3/1P2N1PP/4R1K1 b - - 1 25",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "1rb2r1k/R5bp/3p1pp1/1B2p3/2P1P3/4pNN1/1P4PP/4R1K1 b - - 0 23",
+     "boardLine": [
+      "f5",
+      "Ng5",
+      "f4",
+      "Ne2"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2218.3
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "White is winning here.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnb2r1k/P5bp/1q1p1pp1/1Bp1p3/Q2PP3/2P1PNN1/1P4PP/R3R1K1 b - - 0 19",
+     "boardT": 2207.5,
+     "fen": "1r3r1k/R5bp/3p2p1/1B2pp2/2P1P1b1/3R1NN1/1P4PP/6K1 b - - 1 25",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 49,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2218.3
+    }
+   ]
+  },
+  {
+   "i": 146,
+   "ideas": []
+  }
+ ]
+}

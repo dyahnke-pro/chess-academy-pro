@@ -1,0 +1,175 @@
+{
+ "moments": [
+  {
+   "i": 47,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "He calls Qe4 a check and decides to play it.",
+     "moves": [
+      "Qe4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "e3"
+      }
+     ],
+     "fenBank": "4rrnk/ppp2pp1/3p3p/6P1/8/2NPQ3/PP5P/2KR3R w - - 1 23",
+     "boardT": 552.5,
+     "fen": "r4rn1/ppp2ppk/3p3p/6P1/2n5/2NPB3/PP4QP/2KR3R b - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 39,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 550.5
+    }
+   ]
+  },
+  {
+   "i": 48,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "The queen can give check and pick off a knight again.",
+     "moves": [],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "h3"
+      }
+     ],
+     "fenBank": "4rrnk/ppp2pp1/3p3p/6P1/8/2NP3Q/PP5P/2KR3R b - - 2 23",
+     "boardT": 557.5,
+     "fen": "r4rn1/ppp2ppk/3p3p/6P1/4Q3/2NPn3/PP5P/2KR3R b - - 1 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 556.6
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Don't play automatic moves; question each one.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "4rrnk/ppp2pp1/3p3p/6P1/8/2NP3Q/PP5P/2KR3R b - - 2 23",
+     "boardT": 557.5,
+     "fen": "r4rn1/ppp2ppk/3p3p/6P1/4Q3/2NPn3/PP5P/2KR3R b - - 1 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 556.6
+    }
+   ]
+  },
+  {
+   "i": 49,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Don't assume a piece cannot capture; check whether it can.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5rnk/ppp2pp1/3p3p/4r1P1/8/2NP3Q/PP5P/2KR3R w - - 3 24",
+     "boardT": 562.5,
+     "fen": "4rrnk/ppp2pp1/3p3p/6P1/8/2NPQ3/PP5P/2KR3R w - - 1 23",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 44,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 563.8
+    }
+   ]
+  },
+  {
+   "i": 50,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Ask yourself what happens if you play the move; that is how you notice tactical detail.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5rnk/ppp2pp1/3p3p/4r1P1/8/2NP3Q/PP5P/2KR2R1 b - - 4 24",
+     "boardT": 567.5,
+     "fen": "4rrnk/ppp2pp1/3p3p/6P1/8/2NP3Q/PP5P/2KR3R b - - 2 23",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 45,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 569.5
+    }
+   ]
+  },
+  {
+   "i": 51,
+   "ideas": []
+  },
+  {
+   "i": 52,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White is a full queen up.",
+     "moves": [],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "h3"
+      }
+     ],
+     "fenBank": "4r1nk/ppp2pp1/3p3p/4r1P1/8/2NP3Q/PP5P/2K1R1R1 b - - 6 25",
+     "boardT": 577.5,
+     "fen": "5rnk/ppp2pp1/3p3p/4r1P1/8/2NP3Q/PP5P/2KR3R w - - 3 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 46,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 576.6
+    }
+   ]
+  }
+ ]
+}

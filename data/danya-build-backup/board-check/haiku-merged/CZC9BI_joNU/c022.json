@@ -1,0 +1,185 @@
+{
+ "moments": [
+  {
+   "i": 78,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Rook to d3 is the simple move, and it goes after the weak pawn on d6.",
+     "moves": [
+      "Rd3"
+     ],
+     "squares": [
+      "d3",
+      "d6"
+     ],
+     "pieces": [],
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 1417.5,
+     "fen": "1r3r1k/R5bp/3p2p1/1B2pp2/2P1P1b1/3R1NN1/1P4PP/6K1 b - - 1 25",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 49,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1415.1
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Pawns are the best defenders, since the pawn on c4 keeps the bishop glued in place.",
+     "moves": [],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 1417.5,
+     "fen": "1r3r1k/R5bp/3p2p1/1B2pp2/2P1P1b1/3R1NN1/1P4PP/6K1 b - - 1 25",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 49,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1415.1
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "Moving the rook does not hang the pawn, because the knight defends it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 1417.5,
+     "fen": "1r3r1k/R5bp/3p2p1/1B2pp2/2P1P1b1/3R1NN1/1P4PP/6K1 b - - 1 25",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 49,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1415.1
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Ra3 would stack the rooks.",
+     "moves": [
+      "Ra3"
+     ],
+     "squares": [
+      "a3"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 1417.5,
+     "fen": "1r3r1k/R5bp/3p2p1/1B2pp2/2P1P1b1/3R1NN1/1P4PP/6K1 b - - 1 25",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 49,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1415.1
+    }
+   ]
+  },
+  {
+   "i": 79,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Rook takes d6, and then Rd7 follows, so the game is basically over.",
+     "moves": [
+      "Rxd6",
+      "Rd7"
+     ],
+     "squares": [
+      "d6",
+      "d7"
+     ],
+     "pieces": [],
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 1452.5,
+     "fen": "1r3r1k/R5b1/3p2p1/1B2pp1p/2P1P1b1/3R1NN1/1P4PP/6K1 w - - 0 26",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 50,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1452.0
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "H3 attacks the bishop and could win it, so there is no need to rush taking the pawn.",
+     "moves": [
+      "h3"
+     ],
+     "squares": [
+      "h3",
+      "c2"
+     ],
+     "pieces": [],
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 1452.5,
+     "fen": "1r3r1k/R5b1/3p2p1/1B2pp1p/2P1P1b1/3R1NN1/1P4PP/6K1 w - - 0 26",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 50,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1452.0
+    },
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "He does not really think the opponent wants h4.",
+     "moves": [
+      "h4"
+     ],
+     "squares": [
+      "h4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "other",
+     "sub": "opponent-read",
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 1452.5,
+     "fen": "1r3r1k/R5b1/3p2p1/1B2pp1p/2P1P1b1/3R1NN1/1P4PP/6K1 w - - 0 26",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 50,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1452.0
+    }
+   ]
+  }
+ ]
+}

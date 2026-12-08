@@ -1,0 +1,172 @@
+{
+ "moments": [
+  {
+   "i": 42,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Clearing the path for the d-pawn is Black's winning plan.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "p",
+       "color": "b",
+       "square": "d4"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "r5k1/pp3ppp/2n5/2p2b2/3p4/2b2N1P/P4PP1/3R2K1 w - - 0 22",
+     "boardT": 327.5,
+     "fen": "r5k1/pp3ppp/2n5/2pp1b2/8/2b2N1P/P4PP1/4R1K1 w - - 0 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12381989283",
+     "boardPly": 40,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 325.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He calls the game over once the d-pawn has its path.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r5k1/pp3ppp/2n5/2p2b2/3p4/2b2N1P/P4PP1/3R2K1 w - - 0 22",
+     "boardT": 327.5,
+     "fen": "r5k1/pp3ppp/2n5/2pp1b2/8/2b2N1P/P4PP1/4R1K1 w - - 0 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12381989283",
+     "boardPly": 40,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 325.2
+    }
+   ]
+  },
+  {
+   "i": 43,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "He says there is a good way to pave the way for the d-pawn, and asks where Black's bishop should go.",
+     "moves": [
+      "g4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "g4"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "r5k1/pp3ppp/2n5/2p2b2/3p2P1/2b2N1P/P4P2/3R2K1 b - - 0 22",
+     "boardT": 332.5,
+     "fen": "r5k1/pp3ppp/2n5/2pp1b2/8/2b2N1P/P4PP1/4R1K1 w - - 0 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12381989283",
+     "boardPly": 40,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 334.9
+    }
+   ]
+  },
+  {
+   "i": 44,
+   "ideas": []
+  },
+  {
+   "i": 45,
+   "ideas": []
+  },
+  {
+   "i": 46,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "The bishop on c2 is the piece he is describing.",
+     "moves": [],
+     "squares": [
+      "c2"
+     ],
+     "pieces": [
+      {
+       "piece": "b",
+       "color": "b",
+       "square": "c2"
+      }
+     ],
+     "fenBank": "r5k1/pp3ppp/2n5/2p5/6P1/2bp1N1P/P1b2P2/2R3K1 w - - 0 24",
+     "boardT": 352.5,
+     "fen": "r5k1/pp3ppp/2n5/2p2b2/3p2P1/2b2N1P/P4P2/3R2K1 b - - 0 22",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12381989283",
+     "boardPly": 43,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 350.5
+    }
+   ]
+  },
+  {
+   "i": 47,
+   "ideas": [
+    {
+     "kind": "pawn-break",
+     "about": "board",
+     "text": "The push to d3 is an idea he says viewers have seen before.",
+     "moves": [
+      "d3"
+     ],
+     "squares": [
+      "d3"
+     ],
+     "pieces": [
+      {
+       "piece": "p",
+       "color": "b",
+       "square": "d3"
+      }
+     ],
+     "fenBank": "r5k1/pp3ppp/2n5/2p5/6PP/2bp1N2/P1b2P2/2R3K1 b - - 0 24",
+     "boardT": 352.5,
+     "fen": "r5k1/pp3ppp/2n5/2p2b2/3p2P1/2b2N1P/P4P2/3R2K1 b - - 0 22",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12381989283",
+     "boardPly": 43,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 356.8
+    }
+   ]
+  }
+ ]
+}

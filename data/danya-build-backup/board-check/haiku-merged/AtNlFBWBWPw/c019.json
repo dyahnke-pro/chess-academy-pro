@@ -1,0 +1,175 @@
+{
+ "moments": [
+  {
+   "i": 53,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Black's b6 attacks the knight on c5, so the knight has to move.",
+     "moves": [
+      "b6"
+     ],
+     "squares": [
+      "b6",
+      "c5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "c5"
+      },
+      {
+       "piece": "p",
+       "color": "b",
+       "square": "b6"
+      }
+     ],
+     "fenBank": "rnbq2k1/p4rbp/1p4p1/2Npn3/P1p5/2N1BP2/1PPQ2PP/2KR1B1R w - - 0 16",
+     "boardT": 1162.5,
+     "fen": "rnbq2k1/p4rbp/1p4p1/2Npn3/P1p5/2N1BP2/1PPQ2PP/2KR1B1R w - - 0 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1163.0
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The knight will slide to e4, as planned.",
+     "moves": [
+      "Ne4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "c5"
+      }
+     ],
+     "fenBank": "rnbq2k1/p4rbp/1p4p1/2Npn3/P1p5/2N1BP2/1PPQ2PP/2KR1B1R w - - 0 16",
+     "boardT": 1162.5,
+     "fen": "rnbq2k1/p4rbp/1p4p1/2Npn3/P1p5/2N1BP2/1PPQ2PP/2KR1B1R w - - 0 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1163.0
+    }
+   ]
+  },
+  {
+   "i": 54,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "To open a file against Black's king, the typical method is to push the h-pawn and capture on g6.",
+     "moves": [],
+     "squares": [
+      "h5",
+      "g6",
+      "h1"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "h1"
+      }
+     ],
+     "fenBank": "rnbq2k1/p4rbp/1p4p1/3pn3/P1p1N3/2N1BP2/1PPQ2PP/2KR1B1R b - - 1 16",
+     "boardT": 1177.5,
+     "fen": "rnbq2k1/p4rbp/1p4p1/3pn3/P1p1N3/2N1BP2/1PPQ2PP/2KR1B1R b - - 1 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1177.1
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black's bishop on g7 is often traded off by putting White's bishop on h6.",
+     "moves": [
+      "Bh6"
+     ],
+     "squares": [
+      "h6",
+      "g7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "e3"
+      }
+     ],
+     "fenBank": "rnbq2k1/p4rbp/1p4p1/3pn3/P1p1N3/2N1BP2/1PPQ2PP/2KR1B1R b - - 1 16",
+     "boardT": 1177.5,
+     "fen": "rnbq2k1/p4rbp/1p4p1/3pn3/P1p1N3/2N1BP2/1PPQ2PP/2KR1B1R b - - 1 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1177.1
+    }
+   ]
+  },
+  {
+   "i": 55,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Once the bishop on g7 is gone and the h-file is open, the queen can combine with the rook on h1 and threaten.",
+     "moves": [],
+     "squares": [
+      "h1",
+      "h7"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "h1"
+      }
+     ],
+     "fenBank": "rnbq2k1/p4rbp/1p4p1/3pn3/P1p1N3/2N1BP2/1PPQ2PP/2KR1B1R b - - 1 16",
+     "boardT": 1202.5,
+     "fen": "rnbq2k1/p4rbp/1p4p1/3pn3/P1p1N3/2N1BP2/1PPQ2PP/2KR1B1R b - - 1 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1202.4
+    }
+   ]
+  }
+ ]
+}

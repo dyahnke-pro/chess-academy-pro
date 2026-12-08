@@ -1,0 +1,284 @@
+{
+ "moments": [
+  {
+   "i": 128,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Use the pieces you already know where they belong to work out where the others go, like sudoku.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/2pn2bp/p2p1pp1/np2p3/3PP3/2PBBNN1/PP3PPP/R2QR1K1 w - - 2 13",
+     "boardT": 1957.5,
+     "fen": "r1bq1rk1/2pnp1bp/p1np1pp1/1p6/3PP3/2PBBN2/PP3PPP/R2QRNK1 b - - 1 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1955.1
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "e5, Ng3, then Na5 and now a4 follow in this sequence.",
+     "moves": [
+      "Ng3",
+      "Na5",
+      "a4"
+     ],
+     "squares": [
+      "g3",
+      "a5",
+      "a4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/2pn2bp/p2p1pp1/np2p3/3PP3/2PBBNN1/PP3PPP/R2QR1K1 w - - 2 13",
+     "boardT": 1957.5,
+     "fen": "r1bq1rk1/2pnp1bp/p1np1pp1/1p6/3PP3/2PBBN2/PP3PPP/R2QRNK1 b - - 1 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1955.1
+    }
+   ]
+  },
+  {
+   "i": 129,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "a4 strikes at the pawn on b5, right where it hurts.",
+     "moves": [
+      "a4"
+     ],
+     "squares": [
+      "a4",
+      "b5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/2pn2bp/p2p1pp1/np2p3/3PP3/2PBBNN1/PP3PPP/R2QR1K1 w - - 2 13",
+     "boardT": 1972.5,
+     "fen": "r1bq1rk1/2pn2bp/p1np1pp1/1p2p3/3PP3/2PBBNN1/PP3PPP/R2QR1K1 b - - 1 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1972.0
+    }
+   ]
+  },
+  {
+   "i": 130,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "The a4 pawn sticks out, and Black will regret allowing it.",
+     "moves": [
+      "a4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/2pn2bp/p2p1pp1/np2p3/P2PP3/2PBBNN1/1P3PPP/R2QR1K1 b - - 0 13",
+     "boardT": 1982.5,
+     "fen": "r1bq1rk1/2pn2bp/p2p1pp1/np2p3/P2PP3/2PBBNN1/1P3PPP/R2QR1K1 b - - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1984.7
+    }
+   ]
+  },
+  {
+   "i": 131,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "b4 wins the knight simply.",
+     "moves": [
+      "b4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/2pn2bp/p2p1pp1/1p2p3/P1nPP3/2PBBNN1/1P3PPP/R2QR1K1 w - - 1 14",
+     "boardT": 1997.5,
+     "fen": "r1bq1rk1/3n2bp/p2p1pp1/np2p3/3PP3/2PBBNN1/1P3PPP/R2QR1K1 w - - 0 15",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bq1rk1/2pn2bp/p2p1pp1/np2p3/P2PP3/2PBBNN1/1P3PPP/R2QR1K1 b - - 0 13",
+     "boardLine": [
+      "c6",
+      "axb5",
+      "cxb5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1999.0
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After Nc4, axb5 wins the knight, and then another pawn.",
+     "moves": [
+      "axb5"
+     ],
+     "squares": [
+      "b5",
+      "c4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/2pn2bp/p2p1pp1/1p2p3/P1nPP3/2PBBNN1/1P3PPP/R2QR1K1 w - - 1 14",
+     "boardT": 2002.5,
+     "fen": "r1bq1rk1/2pn2bp/p2p1pp1/np2p3/P2PP3/2PBBNN1/1P3PPP/R2QR1K1 b - - 0 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1999.0
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After cxb5, b4 wins the pawn.",
+     "moves": [
+      "cxb5",
+      "b4"
+     ],
+     "squares": [
+      "b5",
+      "b4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1bq1rk1/2pn2bp/p2p1pp1/1p2p3/P1nPP3/2PBBNN1/1P3PPP/R2QR1K1 w - - 1 14",
+     "boardT": 1997.5,
+     "fen": "r1bq1rk1/3n2bp/p2p1pp1/np2p3/3PP3/2PBBNN1/1P3PPP/R2QR1K1 w - - 0 15",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bq1rk1/2pn2bp/p2p1pp1/np2p3/P2PP3/2PBBNN1/1P3PPP/R2QR1K1 b - - 0 13",
+     "boardLine": [
+      "c6",
+      "axb5",
+      "cxb5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1999.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "This is just bad for Black.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1bq1rk1/2pn2bp/p2p1pp1/1p2p3/P1nPP3/2PBBNN1/1P3PPP/R2QR1K1 w - - 1 14",
+     "boardT": 1997.5,
+     "fen": "r1bq1rk1/3n2bp/p2p1pp1/np2p3/3PP3/2PBBNN1/1P3PPP/R2QR1K1 w - - 0 15",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bq1rk1/2pn2bp/p2p1pp1/np2p3/P2PP3/2PBBNN1/1P3PPP/R2QR1K1 b - - 0 13",
+     "boardLine": [
+      "c6",
+      "axb5",
+      "cxb5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1999.0
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Black's better try is Bb7, which loses the pawn.",
+     "moves": [
+      "Bb7"
+     ],
+     "squares": [
+      "b7"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1bq1rk1/2pn2bp/p2p1pp1/1p2p3/P1nPP3/2PBBNN1/1P3PPP/R2QR1K1 w - - 1 14",
+     "boardT": 1997.5,
+     "fen": "r1bq1rk1/3n2bp/p2p1pp1/np2p3/3PP3/2PBBNN1/1P3PPP/R2QR1K1 w - - 0 15",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bq1rk1/2pn2bp/p2p1pp1/np2p3/P2PP3/2PBBNN1/1P3PPP/R2QR1K1 b - - 0 13",
+     "boardLine": [
+      "c6",
+      "axb5",
+      "cxb5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1999.0
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Look for the drawbacks of every move, since his mind is tuned to do this automatically.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1bq1rk1/2pn2bp/p2p1pp1/1p2p3/P1nPP3/2PBBNN1/1P3PPP/R2QR1K1 w - - 1 14",
+     "boardT": 1997.5,
+     "fen": "r1bq1rk1/3n2bp/p2p1pp1/np2p3/3PP3/2PBBNN1/1P3PPP/R2QR1K1 w - - 0 15",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bq1rk1/2pn2bp/p2p1pp1/np2p3/P2PP3/2PBBNN1/1P3PPP/R2QR1K1 b - - 0 13",
+     "boardLine": [
+      "c6",
+      "axb5",
+      "cxb5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1999.0
+    }
+   ]
+  }
+ ]
+}

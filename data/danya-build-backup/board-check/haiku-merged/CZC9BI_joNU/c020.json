@@ -1,0 +1,117 @@
+{
+ "moments": [
+  {
+   "i": 74,
+   "ideas": [
+    {
+     "kind": "tactic-missed",
+     "about": "try",
+     "text": "Knight to a6 is an idea he missed, which wins back the bishop and a passed pawn.",
+     "moves": [
+      "Na6",
+      "Bxa6",
+      "Rxa7"
+     ],
+     "squares": [
+      "a6",
+      "a7"
+     ],
+     "pieces": [],
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 1267.5,
+     "fen": "rnb2r1k/P5bp/1q1p1pp1/1B2p3/Q2pP3/2P1PNN1/1P4PP/R3R1K1 w - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1267.7
+    }
+   ]
+  },
+  {
+   "i": 75,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Taking on b8 with the pawn wins a piece, but then our bishop is left hanging.",
+     "moves": [
+      "axb8=Q",
+      "Rxb8"
+     ],
+     "squares": [
+      "b8",
+      "c3"
+     ],
+     "pieces": [],
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 1302.5,
+     "fen": "1rb2r1k/6bp/1q1p1pp1/1B2p3/Q2pP3/2P1PNN1/1P4PP/R3R1K1 w - - 0 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 40,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1304.5
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "the streamer needs to glue the pawns together, preferably while tying down the rook and queen.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 1302.5,
+     "fen": "1rb2r1k/6bp/1q1p1pp1/1B2p3/Q2pP3/2P1PNN1/1P4PP/R3R1K1 w - - 0 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 40,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1304.5
+    },
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "He thinks the opponent does not see Na6, so taking on b8 may get away with it.",
+     "moves": [
+      "Na6",
+      "axb8=Q"
+     ],
+     "squares": [
+      "a6",
+      "b8"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "other",
+     "sub": "opponent-read",
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 1302.5,
+     "fen": "1rb2r1k/6bp/1q1p1pp1/1B2p3/Q2pP3/2P1PNN1/1P4PP/R3R1K1 w - - 0 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 40,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1304.5
+    }
+   ]
+  }
+ ]
+}

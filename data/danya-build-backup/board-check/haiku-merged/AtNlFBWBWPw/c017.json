@@ -1,0 +1,216 @@
+{
+ "moments": [
+  {
+   "i": 48,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "The knight on c5 keeps the pressure on the weak d5 pawn.",
+     "moves": [
+      "Nc5"
+     ],
+     "squares": [
+      "c5",
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "c5"
+      },
+      {
+       "piece": "p",
+       "color": "b",
+       "square": "d5"
+      }
+     ],
+     "fenBank": "rnbq2k1/pp3rbp/6p1/2Npn3/P1p5/2N1BP2/1PPQ2PP/2KR1B1R b - - 1 15",
+     "boardT": 1052.5,
+     "fen": "rnbq2k1/pp3rbp/6p1/2Npn3/P1p5/2N1BP2/1PPQ2PP/2KR1B1R b - - 1 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 29,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1054.4
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "Black can chase the knight away with b6, but that does not settle the matter.",
+     "moves": [
+      "b6"
+     ],
+     "squares": [
+      "b6",
+      "c5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq2k1/pp3rbp/6p1/2Npn3/P1p5/2N1BP2/1PPQ2PP/2KR1B1R b - - 1 15",
+     "boardT": 1052.5,
+     "fen": "rnbq2k1/pp3rbp/6p1/2Npn3/P1p5/2N1BP2/1PPQ2PP/2KR1B1R b - - 1 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 29,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1054.4
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The knight could later centralise on e4, a square the d5 pawn seems to defend.",
+     "moves": [
+      "Ne4"
+     ],
+     "squares": [
+      "e4",
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "c3"
+      }
+     ],
+     "fenBank": "rnbq2k1/pp3rbp/6p1/2Npn3/P1p5/2N1BP2/1PPQ2PP/2KR1B1R b - - 1 15",
+     "boardT": 1052.5,
+     "fen": "rnbq2k1/pp3rbp/6p1/2Npn3/P1p5/2N1BP2/1PPQ2PP/2KR1B1R b - - 1 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 29,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1054.4
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "He says the d5 pawn is pinned and cannot move.",
+     "moves": [],
+     "squares": [
+      "d5",
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "d5"
+      }
+     ],
+     "checked": "added-by-checker",
+     "fenBank": "rnbq2k1/pp3rbp/6p1/2Npn3/P1p5/2N1BP2/1PPQ2PP/2KR1B1R b - - 1 15",
+     "boardT": 1052.5,
+     "fen": "rnbq2k1/pp3rbp/6p1/2Npn3/P1p5/2N1BP2/1PPQ2PP/2KR1B1R b - - 1 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 29,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1054.4
+    }
+   ]
+  },
+  {
+   "i": 49,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "general",
+     "text": "Black's undeveloped queenside makes the attack on d5 hard to meet.",
+     "moves": [],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "p",
+       "color": "b",
+       "square": "d5"
+      }
+     ],
+     "fenBank": "rnbq2k1/pp3rbp/6p1/2Npn3/P1p5/2N1BP2/1PPQ2PP/2KR1B1R b - - 1 15",
+     "boardT": 1077.5,
+     "fen": "rnbq2k1/pp3rbp/6p1/2Npn3/P1p5/2N1BP2/1PPQ2PP/2KR1B1R b - - 1 15",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 62,
+     "t": 1078.2
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "Had Black developed the queenside, with the bishop on f5, the attack on d5 would be much easier for Black to deal with.",
+     "moves": [],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "rnbq2k1/pp3rbp/6p1/2Npn3/P1p5/2N1BP2/1PPQ2PP/2KR1B1R b - - 1 15",
+     "boardT": 1077.5,
+     "fen": "rnbq2k1/pp3rbp/6p1/2Npn3/P1p5/2N1BP2/1PPQ2PP/2KR1B1R b - - 1 15",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 62,
+     "t": 1078.2
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He guesses Black will reply b6, perhaps because Black is trying something different.",
+     "moves": [
+      "b6"
+     ],
+     "squares": [
+      "b6"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "prediction",
+     "fenBank": "rnbq2k1/pp3rbp/6p1/2Npn3/P1p5/2N1BP2/1PPQ2PP/2KR1B1R b - - 1 15",
+     "boardT": 1077.5,
+     "fen": "rnbq2k1/pp3rbp/6p1/2Npn3/P1p5/2N1BP2/1PPQ2PP/2KR1B1R b - - 1 15",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 62,
+     "t": 1078.2
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "He expects White to eliminate the d5 pawn.",
+     "moves": [],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "rnbq2k1/pp3rbp/6p1/2Npn3/P1p5/2N1BP2/1PPQ2PP/2KR1B1R b - - 1 15",
+     "boardT": 1077.5,
+     "fen": "rnbq2k1/pp3rbp/6p1/2Npn3/P1p5/2N1BP2/1PPQ2PP/2KR1B1R b - - 1 15",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 62,
+     "t": 1078.2
+    }
+   ]
+  }
+ ]
+}

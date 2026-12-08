@@ -1,0 +1,243 @@
+{
+ "moments": [
+  {
+   "i": 22,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "The queen keeps contact with the rook, which is the important part.",
+     "moves": [
+      "Qxc3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1k1nr/pppp1p1p/6n1/8/4qP2/2Q5/PPP3PP/R1BK1BNR b kq - 0 9",
+     "boardT": 402.5,
+     "fen": "r1b1k1nr/pppp1p1p/6n1/8/4qP2/2Q5/PPP3PP/R1BK1BNR b kq - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 17,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 404.4
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Get the knight and bishop out quickly so the rook reaches e1.",
+     "moves": [],
+     "squares": [
+      "e1"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1k1nr/pppp1p1p/6n1/8/4qP2/2Q5/PPP3PP/R1BK1BNR b kq - 0 9",
+     "boardT": 402.5,
+     "fen": "r1b1k1nr/pppp1p1p/6n1/8/4qP2/2Q5/PPP3PP/R1BK1BNR b kq - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 17,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 404.4
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Which piece to develop first depends on Black's queen move, Qc7.",
+     "moves": [
+      "Qc7"
+     ],
+     "squares": [
+      "c7"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1k1nr/pppp1p1p/6n1/8/4qP2/2Q5/PPP3PP/R1BK1BNR b kq - 0 9",
+     "boardT": 402.5,
+     "fen": "r1b1k1nr/pppp1p1p/6n1/8/4qP2/2Q5/PPP3PP/R1BK1BNR b kq - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 17,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 404.4
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "He would hesitate to grab pawns with the queen.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1k1nr/pppp1p1p/6n1/8/4qP2/2Q5/PPP3PP/R1BK1BNR b kq - 0 9",
+     "boardT": 402.5,
+     "fen": "r1b1k1nr/pppp1p1p/6n1/8/4qP2/2Q5/PPP3PP/R1BK1BNR b kq - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 17,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 404.4
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Black's best move is Ne7, a very strong developing move.",
+     "moves": [
+      "Ne7"
+     ],
+     "squares": [
+      "e7"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1k1nr/pppp1p1p/6n1/8/4qP2/2Q5/PPP3PP/R1BK1BNR b kq - 0 9",
+     "boardT": 427.5,
+     "fen": "r1b1k1nr/pppp1p1p/6n1/8/4qP2/2Q5/PPP3PP/R1BK1BNR b kq - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 17,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 426.1
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black is totally fine here, but the position is hard to play.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1k1nr/pppp1p1p/6n1/8/4qP2/2Q5/PPP3PP/R1BK1BNR b kq - 0 9",
+     "boardT": 427.5,
+     "fen": "r1b1k1nr/pppp1p1p/6n1/8/4qP2/2Q5/PPP3PP/R1BK1BNR b kq - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 17,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 426.1
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "c6 is a mistake, because Black misjudges the danger.",
+     "moves": [
+      "c6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1k1nr/pp1p1p1p/2p3n1/8/4qP2/2Q5/PPP3PP/R1BK1BNR w kq - 0 10",
+     "boardT": 447.5,
+     "fen": "r1b1k1nr/pp1p1p1p/2p3n1/8/4qP2/2Q5/PPP3PP/R1BK1BNR w kq - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 18,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 449.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black does not see how close the rook is to e1.",
+     "moves": [],
+     "squares": [
+      "e1"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1k1nr/pp1p1p1p/2p3n1/8/4qP2/2Q5/PPP3PP/R1BK1BNR w kq - 0 10",
+     "boardT": 447.5,
+     "fen": "r1b1k1nr/pp1p1p1p/2p3n1/8/4qP2/2Q5/PPP3PP/R1BK1BNR w kq - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 18,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 449.0
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Do not play a move just because it comes with tempo; check the specifics.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1k1nr/pp1p1p1p/2p3n1/8/4qP2/2Q5/PPP3PP/R1BK1BNR w kq - 0 10",
+     "boardT": 447.5,
+     "fen": "r1b1k1nr/pp1p1p1p/2p3n1/8/4qP2/2Q5/PPP3PP/R1BK1BNR w kq - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 18,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 449.0
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Bd3 would be bad, because it hangs the pawn.",
+     "moves": [
+      "Bd3"
+     ],
+     "squares": [
+      "d3"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1k1nr/pp1p1p1p/2p3n1/8/4qP2/2Q5/PPP3PP/R1BK1BNR w kq - 0 10",
+     "boardT": 447.5,
+     "fen": "r1b1k1nr/pp1p1p1p/2p3n1/8/4qP2/2Q5/PPP3PP/R1BK1BNR w kq - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 18,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 449.0
+    }
+   ]
+  }
+ ]
+}

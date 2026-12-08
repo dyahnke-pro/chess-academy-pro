@@ -1,0 +1,155 @@
+{
+ "moments": [
+  {
+   "i": 37,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "The pawn on a4 is protected, so Black's queen to a5 does not threaten to take it.",
+     "moves": [
+      "Qa5"
+     ],
+     "squares": [
+      "a4",
+      "a5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "a4"
+      }
+     ],
+     "fenBank": "rnbq2k1/pp3rbp/2p3p1/3pn3/P2N4/2N1BP2/1PPQ2PP/2KR1B1R b - - 1 13",
+     "boardT": 767.5,
+     "fen": "rnbq2k1/pp3rbp/2p3p1/3pn3/P2N4/2N1BP2/1PPQ2PP/2KR1B1R b - - 1 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 768.0
+    },
+    {
+     "kind": "king-safety",
+     "about": "try",
+     "text": "If the pawn is lost anyway, the king can slide over to b1.",
+     "moves": [
+      "Kb1"
+     ],
+     "squares": [
+      "b1"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "w",
+       "square": "c1"
+      }
+     ],
+     "fenBank": "rnbq2k1/pp3rbp/2p3p1/3pn3/P2N4/2N1BP2/1PPQ2PP/2KR1B1R b - - 1 13",
+     "boardT": 767.5,
+     "fen": "rnbq2k1/pp3rbp/2p3p1/3pn3/P2N4/2N1BP2/1PPQ2PP/2KR1B1R b - - 1 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 768.0
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "Even without the a4 pawn, Black would have no immediate checkmating ideas.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq2k1/pp3rbp/2p3p1/3pn3/P2N4/2N1BP2/1PPQ2PP/2KR1B1R b - - 1 13",
+     "boardT": 767.5,
+     "fen": "rnbq2k1/pp3rbp/2p3p1/3pn3/P2N4/2N1BP2/1PPQ2PP/2KR1B1R b - - 1 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 768.0
+    }
+   ]
+  },
+  {
+   "i": 38,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Knee-jerk assumptions about a position, such as ruling out castling because of a pawn, hold players back.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq2k1/pp3rbp/2p3p1/3pn3/P2N4/2N1BP2/1PPQ2PP/2KR1B1R b - - 1 13",
+     "boardT": 792.5,
+     "fen": "rnbq2k1/pp3rbp/2p3p1/3pn3/P2N4/2N1BP2/1PPQ2PP/2KR1B1R b - - 1 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 792.2
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "The more experience you gain, the more you should question your first assumptions about a position.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq2k1/pp3rbp/2p3p1/3pn3/P2N4/2N1BP2/1PPQ2PP/2KR1B1R b - - 1 13",
+     "boardT": 792.5,
+     "fen": "rnbq2k1/pp3rbp/2p3p1/3pn3/P2N4/2N1BP2/1PPQ2PP/2KR1B1R b - - 1 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 792.2
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Questioning those assumptions lets you form your own vision of the game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq2k1/pp3rbp/2p3p1/3pn3/P2N4/2N1BP2/1PPQ2PP/2KR1B1R b - - 1 13",
+     "boardT": 792.5,
+     "fen": "rnbq2k1/pp3rbp/2p3p1/3pn3/P2N4/2N1BP2/1PPQ2PP/2KR1B1R b - - 1 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 792.2
+    }
+   ]
+  }
+ ]
+}

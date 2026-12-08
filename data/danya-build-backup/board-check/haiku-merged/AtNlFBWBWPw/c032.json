@@ -1,0 +1,205 @@
+{
+ "moments": [
+  {
+   "i": 101,
+   "ideas": [
+    {
+     "kind": "endgame-technique",
+     "about": "general",
+     "text": "Up a knight and two pawns, the rest is easy, but endgame wins are where players slip.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r5k1/p6p/1p4p1/8/P2N4/5P2/1PPRr1PP/2K4R b - - 0 27",
+     "boardT": 1917.5,
+     "fen": "r5k1/p6p/1p4p1/8/P2N4/5P2/1PPRr1PP/2K4R b - - 0 27",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 53,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1918.5
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He admits he always misses wins in the endgame himself.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r5k1/p6p/1p4p1/8/P2N4/5P2/1PPRr1PP/2K4R b - - 0 27",
+     "boardT": 1917.5,
+     "fen": "r5k1/p6p/1p4p1/8/P2N4/5P2/1PPRr1PP/2K4R b - - 0 27",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 53,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1918.5
+    }
+   ]
+  },
+  {
+   "i": 102,
+   "ideas": []
+  },
+  {
+   "i": 103,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "general",
+     "text": "Players in this spot often do not know how to convert the advantage.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r5k1/p6p/1p4p1/8/P2N4/5P2/1PPK2PP/7R b - - 0 28",
+     "boardT": 1932.5,
+     "fen": "r5k1/p6p/1p4p1/8/P2N4/5P2/1PPK2PP/7R b - - 0 28",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 55,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1931.9
+    }
+   ]
+  },
+  {
+   "i": 104,
+   "ideas": []
+  },
+  {
+   "i": 105,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "c3 protects the knight on d4 so it can be established there.",
+     "moves": [
+      "c3"
+     ],
+     "squares": [
+      "c3",
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "n",
+       "color": "w",
+       "square": "d4"
+      }
+     ],
+     "fenBank": "3r2k1/p6p/1p4p1/8/P2N4/2P2P2/1P1K2PP/7R b - - 0 29",
+     "boardT": 1937.5,
+     "fen": "3r2k1/p6p/1p4p1/8/P2N4/2P2P2/1P1K2PP/7R b - - 0 29",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 56,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "c3",
+     "t": 1944.2
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Up this much material there are two main ways to win, and the simplest comes first.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r2k1/p6p/1p4p1/8/P2N4/2P2P2/1P1K2PP/7R b - - 0 29",
+     "boardT": 1942.5,
+     "fen": "3r2k1/p6p/1p4p1/8/P2N4/2P2P2/1P1K2PP/7R b - - 0 29",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 57,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1944.2
+    }
+   ]
+  },
+  {
+   "i": 106,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A passed pawn has no enemy pawns ahead of it on its file; pieces can still stop it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r4/p4k1p/1p4p1/8/P2N4/2P2P2/1P1K2PP/7R w - - 1 30",
+     "boardT": 1962.5,
+     "fen": "3r4/p4k1p/1p4p1/8/P2N4/2P2P2/1P1K2PP/7R w - - 1 30",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 58,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1964.6
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "White has a queenside majority, three pawns against two, to create a passer.",
+     "moves": [],
+     "squares": [
+      "a4",
+      "b2",
+      "c2"
+     ],
+     "pieces": [
+      {
+       "piece": "p",
+       "color": "w",
+       "square": "a4"
+      },
+      {
+       "piece": "p",
+       "color": "w",
+       "square": "b2"
+      },
+      {
+       "piece": "p",
+       "color": "w",
+       "square": "c2"
+      }
+     ],
+     "fenBank": "3r4/p4k1p/1p4p1/8/P2N4/2P2P2/1P1K2PP/7R w - - 1 30",
+     "boardT": 1962.5,
+     "fen": "3r4/p4k1p/1p4p1/8/P2N4/2P2P2/1P1K2PP/7R w - - 1 30",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 58,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1964.6
+    }
+   ]
+  }
+ ]
+}

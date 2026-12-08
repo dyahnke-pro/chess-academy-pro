@@ -1,0 +1,313 @@
+{
+ "moments": [
+  {
+   "i": 18,
+   "ideas": []
+  },
+  {
+   "i": 19,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Black develops the bishop to e7, keeping the development going.",
+     "moves": [
+      "Be7"
+     ],
+     "squares": [
+      "e7"
+     ],
+     "pieces": [
+      {
+       "piece": "b",
+       "color": "b",
+       "square": "e7"
+      }
+     ],
+     "fenBank": "r1b1k2r/pp2bppp/2nppn2/2p5/2BqP3/8/P1PNQPPP/R4RK1 w kq - 4 11",
+     "boardT": 157.5,
+     "fen": "r1b1kb1r/pp3ppp/2nppn2/2p5/2BqP3/8/P1PN1PPP/R2Q1RK1 w kq - 2 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12381989283",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 166.0
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "White's opening play is uncharacteristic for a player at that rating.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1k2r/pp2bppp/2nppn2/2p5/2BqP3/8/P1PNQPPP/R4RK1 w kq - 4 11",
+     "boardT": 167.5,
+     "fen": "r1b1k2r/pp2bppp/2nppn2/2p5/2BqP3/8/P1PNQPPP/R4RK1 w kq - 4 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "12381989283",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 166.0
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "When the opponent goes wrong early, there is no need to reinvent the wheel; keep developing.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1b1k2r/pp2bppp/2nppn2/2p5/2BqP3/8/P1PNQPPP/R4RK1 w kq - 4 11",
+     "boardT": 167.5,
+     "fen": "r1b1k2r/pp2bppp/2nppn2/2p5/2BqP3/8/P1PNQPPP/R4RK1 w kq - 4 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "12381989283",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 166.0
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "The rook comes to e1, the natural developing move.",
+     "moves": [
+      "Rfe1"
+     ],
+     "squares": [
+      "e1"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "f1"
+      }
+     ],
+     "fieldCheck": "adds 'the natural developing move', which he never says; his words are 'and then we're going to probably'. The pieces entry also puts the rook on f1, but after Rfe1 it stands on e1",
+     "fenBank": "r1b1k2r/pp2bppp/2nppn2/2p5/2BqP3/8/P1PNQPPP/R3R1K1 b kq - 5 11",
+     "boardT": 177.5,
+     "fen": "r1b1k2r/pp2bppp/2nppn2/2p5/2BqP3/8/P1PNQPPP/R3R1K1 b kq - 5 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "12381989283",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "boardAdjacentVia": "Rfe1",
+     "t": 178.3
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Black is up two pieces and two pawns, and only development is left.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [
+      "g8",
+      "f8"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/pp2bppp/2nppn2/2p5/2BqP3/8/P1PNQPPP/R3R1K1 w - - 6 12",
+     "boardT": 182.5,
+     "fen": "r1b1k2r/pp2bppp/2nppn2/2p5/2BqP3/8/P1PNQPPP/R4RK1 w kq - 4 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12381989283",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 181.6
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Opening the centre favours the side that is ahead in material.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/pp2bppp/2nppn2/2p5/2BqP3/8/P1PNQPPP/R3R1K1 w - - 6 12",
+     "boardT": 182.5,
+     "fen": "r1b1k2r/pp2bppp/2nppn2/2p5/2BqP3/8/P1PNQPPP/R4RK1 w kq - 4 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12381989283",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 181.6
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "He says the knight move to f3 is what the opponent was preparing.",
+     "moves": [
+      "Nf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "f3"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "r1b2rk1/pp2bppp/2nppn2/2p5/2BqP3/5N2/P1P1QPPP/R3R1K1 b - - 7 12",
+     "boardT": 187.5,
+     "fen": "r1b2rk1/pp2bppp/2nppn2/2p5/2BqP3/5N2/P1P1QPPP/R3R1K1 b - - 7 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "12381989283",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Nf3",
+     "t": 193.9
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "A bishop on c4 in the Sicilian calls for alert pattern recognition.",
+     "moves": [],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c4"
+      }
+     ],
+     "fenBank": "r1b2rk1/pp2bppp/2nppn2/2p5/2BqP3/5N2/P1P1QPPP/R3R1K1 b - - 7 12",
+     "boardT": 192.5,
+     "fen": "r1b2rk1/pp2bppp/2nppn2/2p5/2BqP3/5N2/P1P1QPPP/R3R1K1 b - - 7 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "12381989283",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 193.9
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "He refers to earlier lessons where he showed Charlie similar lines with a bishop on c4.",
+     "moves": [],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1b2rk1/pp2bppp/2nppn2/2p5/2BqP3/5N2/P1P1QPPP/R3R1K1 b - - 7 12",
+     "boardT": 192.5,
+     "fen": "r1b2rk1/pp2bppp/2nppn2/2p5/2BqP3/5N2/P1P1QPPP/R3R1K1 b - - 7 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "12381989283",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 193.9
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Constantly look for ideas that put a piece on e4, often through a sacrifice on c4.",
+     "moves": [],
+     "squares": [
+      "e4",
+      "c4"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/pp2bppp/2nppn2/2p5/2BqP3/5N2/P1P1QPPP/R3R1K1 b - - 7 12",
+     "boardT": 212.5,
+     "fen": "r1b2rk1/pp2bppp/2nppn2/2p5/2BqP3/5N2/P1P1QPPP/R3R1K1 b - - 7 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "12381989283",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 213.6
+    },
+    {
+     "kind": "tactic-found",
+     "about": "general",
+     "text": "The usual idea for getting a piece to e4 is the sacrifice Nxc4.",
+     "moves": [
+      "Nxc4"
+     ],
+     "squares": [
+      "c4",
+      "e4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1b2rk1/pp2bppp/2nppn2/2p5/2BqP3/5N2/P1P1QPPP/R3R1K1 b - - 7 12",
+     "boardT": 212.5,
+     "fen": "r1b2rk1/pp2bppp/2nppn2/2p5/2BqP3/5N2/P1P1QPPP/R3R1K1 b - - 7 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "12381989283",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 213.6
+    }
+   ]
+  }
+ ]
+}

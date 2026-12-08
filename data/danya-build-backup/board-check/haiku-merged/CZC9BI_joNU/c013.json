@@ -1,0 +1,160 @@
+{
+ "moments": [
+  {
+   "i": 60,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Bishop to e3 is not needed, because the c3 pawn already supports d4.",
+     "moves": [
+      "Be3"
+     ],
+     "squares": [
+      "e3",
+      "c3",
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 752.5,
+     "fen": "r1bq1rk1/ppp1ppbp/2np1np1/8/3PP3/2PB1N2/PP3PPP/RNBQ1RK1 w - - 4 7",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 12,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 751.6
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Bishop to f4 looks good for a second, but it falls right into the move e5.",
+     "moves": [
+      "Bf4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 752.5,
+     "fen": "r1bq1rk1/ppp1ppbp/2np1np1/8/3PP3/2PB1N2/PP3PPP/RNBQ1RK1 w - - 4 7",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 12,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 751.6
+    }
+   ]
+  },
+  {
+   "i": 61,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Black's e5 push would gain a tempo on the bishop, which he does not want to encourage.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 787.5,
+     "fen": "r1bq1rk1/1pp1ppbp/p1np1np1/6B1/3PP3/2PB1N2/PP3PPP/RN1Q1RK1 w - - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 788.5
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Knight to d2 gets the last piece out, and b5 is no real threat.",
+     "moves": [
+      "Nd2"
+     ],
+     "squares": [
+      "d2"
+     ],
+     "pieces": [],
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 787.5,
+     "fen": "r1bq1rk1/1pp1ppbp/p1np1np1/6B1/3PP3/2PB1N2/PP3PPP/RN1Q1RK1 w - - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 788.5
+    },
+    {
+     "kind": "weakness",
+     "about": "try",
+     "text": "If Black plays b5, it weakens Black's own position a little.",
+     "moves": [
+      "b5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 787.5,
+     "fen": "r1bq1rk1/1pp1ppbp/p1np1np1/6B1/3PP3/2PB1N2/PP3PPP/RN1Q1RK1 w - - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 788.5
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "The next step is to keep improving the position by bringing more pieces into the game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 787.5,
+     "fen": "r1bq1rk1/1pp1ppbp/p1np1np1/6B1/3PP3/2PB1N2/PP3PPP/RN1Q1RK1 w - - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 788.5
+    }
+   ]
+  }
+ ]
+}

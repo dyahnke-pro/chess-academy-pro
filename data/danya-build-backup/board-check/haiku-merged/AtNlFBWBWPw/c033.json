@@ -1,0 +1,114 @@
+{
+ "moments": [
+  {
+   "i": 107,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Create a passed pawn on one file, then use the extra piece to escort it to promotion.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r4/p4k1p/1p4p1/8/P2N1P2/2P5/1P1K2PP/7R b - - 0 30",
+     "boardT": 1992.5,
+     "fen": "3r4/p4k1p/1p4p1/8/P2N1P2/2P5/1P1K2PP/7R b - - 0 30",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 59,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1992.3
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "In an endgame, keep all your pieces active, including the extra one.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r4/p4k1p/1p4p1/8/P2N1P2/2P5/1P1K2PP/7R b - - 0 30",
+     "boardT": 1992.5,
+     "fen": "3r4/p4k1p/1p4p1/8/P2N1P2/2P5/1P1K2PP/7R b - - 0 30",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 59,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1992.3
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He says Black's position is completely losing and would resign.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r4/p4k1p/1p4p1/8/P2N1P2/2P5/1P1K2PP/7R b - - 0 30",
+     "boardT": 1992.5,
+     "fen": "3r4/p4k1p/1p4p1/8/P2N1P2/2P5/1P1K2PP/7R b - - 0 30",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 59,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1992.3
+    }
+   ]
+  },
+  {
+   "i": 108,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "The Modern is an opening that lets White take the centre and then undermines it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r4/p4k1p/1p4p1/8/P2N1P2/2P5/1P1K2PP/7R b - - 0 30",
+     "boardT": 2022.5,
+     "fen": "rnbqk1nr/ppp1ppbp/3p2p1/8/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 6,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 2020.4
+    },
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "The Modern was laughed at about 150 years ago.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r4/p4k1p/1p4p1/8/P2N1P2/2P5/1P1K2PP/7R b - - 0 30",
+     "boardT": 2022.5,
+     "fen": "rnbqk1nr/ppp1ppbp/3p2p1/8/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 6,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 2020.4
+    }
+   ]
+  }
+ ]
+}

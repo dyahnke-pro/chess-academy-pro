@@ -1,0 +1,227 @@
+{
+ "moments": [
+  {
+   "i": 68,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "A4 followed by a capture on b5 wins the pawn, and the attack then collapses.",
+     "moves": [
+      "a4",
+      "axb5"
+     ],
+     "squares": [
+      "a4",
+      "b5"
+     ],
+     "pieces": [],
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 1042.5,
+     "fen": "r1bq1rk1/2pn2bp/p2p1pp1/1p2p3/P1nPP3/2PBBNN1/1P3PPP/R2QR1K1 w - - 1 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1046.5
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "When an opponent plays f6, make a mental note of the weakness that move creates.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 1042.5,
+     "fen": "r1bq1rk1/2pn2bp/p2p1pp1/1p2p3/P1nPP3/2PBBNN1/1P3PPP/R2QR1K1 w - - 1 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1046.5
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "After a4 the opponent would panic and play Nc4.",
+     "moves": [
+      "a4",
+      "Nc4"
+     ],
+     "squares": [
+      "a4",
+      "c4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 1042.5,
+     "fen": "r1bq1rk1/2pn2bp/p2p1pp1/1p2p3/P1nPP3/2PBBNN1/1P3PPP/R2QR1K1 w - - 1 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1046.5
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "He asks what happens after Nxb2, which he thinks the opponent has in mind.",
+     "moves": [
+      "Nxb2"
+     ],
+     "squares": [
+      "b2"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 1042.5,
+     "fen": "r1bq1rk1/2pn2bp/p2p1pp1/1p2p3/P1nPP3/2PBBNN1/1P3PPP/R2QR1K1 w - - 1 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1046.5
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "The rooks face each other in a standoff.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 1042.5,
+     "fen": "r1bq1rk1/2pn2bp/p2p1pp1/1p2p3/P1nPP3/2PBBNN1/1P3PPP/R2QR1K1 w - - 1 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1046.5
+    }
+   ]
+  },
+  {
+   "i": 69,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "A check on b3 is there to spot, and it is easy to see if you are primed for it.",
+     "moves": [],
+     "squares": [
+      "b3"
+     ],
+     "pieces": [],
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 1082.5,
+     "fen": "r1bq1r1k/2pn2bp/P2p1pp1/4p3/3PP3/2PBPNN1/1P4PP/R2QR1K1 b - - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1083.4
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Black's best reply here is to take on e3.",
+     "moves": [
+      "Nxe3"
+     ],
+     "squares": [
+      "e3"
+     ],
+     "pieces": [],
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 1067.5,
+     "fen": "r1bq1rk1/2pn2bp/p2p1pp1/1P2p3/2nPP3/2PBBNN1/1P3PPP/R2QR1K1 b - - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1083.4
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Recapturing with the f-pawn opens the f-file for an attack on the king.",
+     "moves": [
+      "fxe3"
+     ],
+     "squares": [
+      "f3",
+      "e3"
+     ],
+     "pieces": [],
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 1072.5,
+     "fen": "r1bq1rk1/2pn2bp/p2p1pp1/1P2p3/3PP3/2PBnNN1/1P3PPP/R2QR1K1 w - - 0 15",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1083.4
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He calls the opponent good and competent.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 1082.5,
+     "fen": "r1bq1r1k/2pn2bp/P2p1pp1/4p3/3PP3/2PBPNN1/1P4PP/R2QR1K1 b - - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1083.4
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,157 @@
+{
+ "moments": [
+  {
+   "i": 66,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Queen to d2 and bishop to h6 later would soften up Black's king.",
+     "moves": [
+      "Qd2",
+      "Bh6"
+     ],
+     "squares": [
+      "d2",
+      "h6"
+     ],
+     "pieces": [],
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 972.5,
+     "fen": "r1bq1rk1/2pn2bp/p2p1pp1/np2p3/3PP3/2PBBNN1/PP3PPP/R2QR1K1 w - - 2 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 972.8
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "This is a typical, solid setup he wants to showcase, though not the most ambitious plan.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 972.5,
+     "fen": "r1bq1rk1/2pn2bp/p2p1pp1/np2p3/3PP3/2PBBNN1/PP3PPP/R2QR1K1 w - - 2 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 972.8
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "There are many ways to add heat to the position, on the king side or the queen side.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 972.5,
+     "fen": "r1bq1rk1/2pn2bp/p2p1pp1/np2p3/3PP3/2PBBNN1/PP3PPP/R2QR1K1 w - - 2 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 972.8
+    }
+   ]
+  },
+  {
+   "i": 67,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "A4 threatens to capture a pawn on b5 and opens a file for the rook.",
+     "moves": [
+      "a4"
+     ],
+     "squares": [
+      "a4",
+      "b5"
+     ],
+     "pieces": [],
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 997.5,
+     "fen": "r1bq1rk1/2pn2bp/p2p1pp1/np2p3/3PP3/2PBBNN1/PP3PPP/R2QR1K1 w - - 2 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1009.7
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "A4 is a risk-free way to put pressure on the b5 pawn.",
+     "moves": [
+      "a4"
+     ],
+     "squares": [
+      "a4",
+      "b5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 997.5,
+     "fen": "r1bq1rk1/2pn2bp/p2p1pp1/np2p3/3PP3/2PBBNN1/PP3PPP/R2QR1K1 w - - 2 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1009.7
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "He says this pressure idea on a b5 pawn is familiar from the Ruy Lopez.",
+     "moves": [],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 1007.5,
+     "fen": "r1bq1rk1/2pn2bp/p2p1pp1/np2p3/P2PP3/2PBBNN1/1P3PPP/R2QR1K1 b - - 0 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 25,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1009.7
+    }
+   ]
+  }
+ ]
+}

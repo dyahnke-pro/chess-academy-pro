@@ -1,0 +1,290 @@
+{
+ "moments": [
+  {
+   "i": 6,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Ng5 creates a danger to the f7 pawn, since d6 has already been played.",
+     "moves": [
+      "Ng5"
+     ],
+     "squares": [
+      "g5",
+      "f7"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "g5"
+      },
+      {
+       "piece": "p",
+       "color": "b",
+       "square": "f7"
+      }
+     ],
+     "fenBank": "r1bqkbnr/pp2pppp/2np4/2p3N1/2B1P3/8/PPPP1PPP/RNBQK2R b KQkq - 3 4",
+     "boardT": 67.5,
+     "fen": "r1bqkbnr/pp2pppp/2np4/2p3N1/2B1P3/8/PPPP1PPP/RNBQK2R b KQkq - 3 4",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "12381989283",
+     "boardPly": 6,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Ng5",
+     "t": 68.8
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "The move e6 makes sense now, because it opens the queen's line to the knight on g5.",
+     "moves": [
+      "e6"
+     ],
+     "squares": [
+      "e6",
+      "e7",
+      "g5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "g5"
+      },
+      {
+       "piece": "q",
+       "color": "b",
+       "square": "d8"
+      }
+     ],
+     "fenBank": "r1bqkbnr/pp3ppp/2npp3/2p3N1/2B1P3/8/PPPP1PPP/RNBQK2R w KQkq - 0 5",
+     "boardT": 72.5,
+     "fen": "r1bqkbnr/pp3ppp/2npp3/2p3N1/2B1P3/8/PPPP1PPP/RNBQK2R w KQkq - 0 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "12381989283",
+     "boardPly": 7,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "e6",
+     "t": 74.5
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "try",
+     "text": "He thinks the opponent is the type to play Qh5 and then Qf3, and he does not often see 1400s play like this.",
+     "moves": [
+      "Qf3"
+     ],
+     "squares": [
+      "f3",
+      "h5"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d1"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "r1bqkbnr/pp3ppp/2npp3/2p3N1/2B1P3/5Q2/PPPP1PPP/RNB1K2R b KQkq - 1 5",
+     "boardT": 77.5,
+     "fen": "r1bqkbnr/pp3ppp/2npp3/2p3N1/2B1P3/5Q2/PPPP1PPP/RNB1K2R b KQkq - 1 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "12381989283",
+     "boardPly": 8,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Qf3",
+     "t": 89.8
+    },
+    {
+     "kind": "habit",
+     "about": "board",
+     "text": "Look carefully before trusting the opponent's queen move; trusting it too easily is the classic error.",
+     "moves": [
+      "Qf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1bqkbnr/pp3ppp/2npp3/2p3N1/2B1P3/5Q2/PPPP1PPP/RNB1K2R b KQkq - 1 5",
+     "boardT": 77.5,
+     "fen": "r1bqkbnr/pp3ppp/2npp3/2p3N1/2B1P3/5Q2/PPPP1PPP/RNB1K2R b KQkq - 1 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "12381989283",
+     "boardPly": 8,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Qf3",
+     "t": 89.8
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Black's queen takes the knight on g5, winning a piece.",
+     "moves": [
+      "Qxg5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [
+      {
+       "piece": "q",
+       "color": "b",
+       "square": "g5"
+      }
+     ],
+     "fenBank": "r1b1kbnr/pp3ppp/2npp3/2p3q1/2B1P3/5Q2/PPPP1PPP/RNB1K2R w KQkq - 0 6",
+     "boardT": 102.5,
+     "fen": "r1b1kbnr/pp3ppp/2npp3/2p3q1/2B1P3/5Q2/PPPP1PPP/RNB1K2R w KQkq - 0 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "12381989283",
+     "boardPly": 9,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Qxg5",
+     "t": 103.9
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "ideas": [
+    {
+     "kind": "tactic-missed",
+     "about": "board",
+     "text": "A piece is left hanging, and it was never defended.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1kbnr/pp3ppp/2npp3/2p3q1/2BPP3/5Q2/PPP2PPP/RNB1K2R b KQkq - 0 6",
+     "boardT": 107.5,
+     "fen": "r1b1kbnr/pp3ppp/2npp3/2p3q1/2BPP3/5Q2/PPP2PPP/RNB1K2R b KQkq - 0 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "12381989283",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "d4",
+     "t": 108.7
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Black's queen takes the bishop on c1 with check.",
+     "moves": [
+      "Qxc1+"
+     ],
+     "squares": [
+      "c1",
+      "e1"
+     ],
+     "pieces": [
+      {
+       "piece": "q",
+       "color": "b",
+       "square": "c1"
+      },
+      {
+       "piece": "K",
+       "color": "w",
+       "square": "e1"
+      }
+     ],
+     "fenBank": "r1b1kbnr/pp3ppp/2npp3/2p5/2BPP3/5Q2/PPP2PPP/RNq1K2R w KQkq - 0 7",
+     "boardT": 112.5,
+     "fen": "r1b1kbnr/pp3ppp/2npp3/2p5/2BPP3/5Q2/PPP2PPP/RNq1K2R w KQkq - 0 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "12381989283",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Qxc1",
+     "t": 115.5
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "He asks whether the queen should move back and decides it stays where it is.",
+     "moves": [],
+     "squares": [
+      "d1"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "f3"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "r1b1kbnr/pp3ppp/2npp3/2p5/2BPP3/5Q2/PPP2PPP/RNq1K2R w KQkq - 0 7",
+     "boardT": 117.5,
+     "fen": "r1b1kbnr/pp3ppp/2npp3/2p5/2BPP3/5Q2/PPP2PPP/RNq1K2R w KQkq - 0 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "12381989283",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 115.5
+    }
+   ]
+  }
+ ]
+}

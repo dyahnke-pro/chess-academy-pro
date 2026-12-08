@@ -1,0 +1,230 @@
+{
+ "moments": [
+  {
+   "i": 72,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Bishop to c4 is a strong move, but it walks into a knight on b6 with tempo.",
+     "moves": [
+      "Bc4",
+      "Nb6"
+     ],
+     "squares": [
+      "c4",
+      "b6"
+     ],
+     "pieces": [],
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 1192.5,
+     "fen": "r1bq1r1k/3n2bp/P2p1pp1/1Bp1p3/3PP3/2P1PNN1/1P4PP/R2QR1K1 b - - 1 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1194.0
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Bishop to b5 is the move he likes, because it stays out of the knight's reach.",
+     "moves": [
+      "Bb5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [],
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 1182.5,
+     "fen": "r1bq1r1k/3n2bp/P2p1pp1/2p1p3/3PP3/2PBPNN1/1P4PP/R2QR1K1 w - - 0 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1194.0
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Rook to f1 is a good way to reposition the rook.",
+     "moves": [
+      "Rf1"
+     ],
+     "squares": [
+      "f1"
+     ],
+     "pieces": [],
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 1192.5,
+     "fen": "r1bq1r1k/3n2bp/P2p1pp1/1Bp1p3/3PP3/2P1PNN1/1P4PP/R2QR1K1 b - - 1 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1194.0
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "B4 is one of the candidate moves he lists.",
+     "moves": [
+      "b4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 1192.5,
+     "fen": "r1bq1r1k/3n2bp/P2p1pp1/1Bp1p3/3PP3/2P1PNN1/1P4PP/R2QR1K1 b - - 1 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1194.0
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Closing the centre now would undo what the earlier play was for.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 1192.5,
+     "fen": "r1bq1r1k/3n2bp/P2p1pp1/1Bp1p3/3PP3/2P1PNN1/1P4PP/R2QR1K1 b - - 1 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1194.0
+    }
+   ]
+  },
+  {
+   "i": 73,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Bishop to b5 builds a battery with the queen, and a7 then traps a knight on b8.",
+     "moves": [
+      "Bb5",
+      "Qa4",
+      "a7"
+     ],
+     "squares": [
+      "b5",
+      "a4",
+      "a7",
+      "b8"
+     ],
+     "pieces": [],
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 1232.5,
+     "fen": "rnb2r1k/P5bp/1q1p1pp1/1Bp1p3/Q2PP3/2P1PNN1/1P4PP/R3R1K1 b - - 0 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 37,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1230.8
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "try",
+     "text": "The opponent has a clever idea, which he says he missed at first.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 1232.5,
+     "fen": "rnb2r1k/P5bp/1q1p1pp1/1Bp1p3/Q2PP3/2P1PNN1/1P4PP/R3R1K1 b - - 0 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 37,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1230.8
+    },
+    {
+     "kind": "practical",
+     "about": "try",
+     "text": "Black plays Bb5 now because time is short.",
+     "moves": [
+      "Bb5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 1232.5,
+     "fen": "rnb2r1k/P5bp/1q1p1pp1/1Bp1p3/Q2PP3/2P1PNN1/1P4PP/R3R1K1 b - - 0 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 37,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1230.8
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Some moves are hard to quantify, but they add pressure on the opponent.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 1232.5,
+     "fen": "rnb2r1k/P5bp/1q1p1pp1/1Bp1p3/Q2PP3/2P1PNN1/1P4PP/R3R1K1 b - - 0 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 37,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1230.8
+    }
+   ]
+  }
+ ]
+}

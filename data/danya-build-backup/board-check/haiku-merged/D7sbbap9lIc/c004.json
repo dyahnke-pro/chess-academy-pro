@@ -1,0 +1,291 @@
+{
+ "moments": [
+  {
+   "i": 23,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's Ne5 is a very good move.",
+     "moves": [
+      "Ne5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "e5"
+      }
+     ],
+     "fenBank": "r2q1r2/ppp2ppk/3pbn1p/4n3/4P1P1/2N1BP2/PPPQ3P/2KR1B1R w - - 1 13",
+     "boardT": 247.5,
+     "fen": "r2q1r2/ppp2ppk/3pbn1p/4n3/4P1P1/2N1BP2/PPPQ3P/2KR1B1R w - - 1 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Ne5",
+     "t": 259.4
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "When attacking, think outside the box rather than making straightforward moves that squander the attack.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2q1r2/ppp2ppk/3pbn1p/4n3/4P1P1/2N1BP2/PPPQ3P/2KR1B1R w - - 1 13",
+     "boardT": 257.5,
+     "fen": "r2q1r2/ppp2ppk/3pbn1p/4n3/4P1P1/2N1BP2/PPPQ3P/2KR1B1R w - - 1 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 259.4
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "If f3 falls, the whole kingside pawn structure collapses.",
+     "moves": [],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "f3"
+      }
+     ],
+     "fenBank": "r2q1r2/ppp2ppk/3pbn1p/4n3/4P1P1/2N1BP2/PPPQ3P/2KR1B1R w - - 1 13",
+     "boardT": 257.5,
+     "fen": "r2q1r2/ppp2ppk/3pbn1p/4n3/4P1P1/2N1BP2/PPPQ3P/2KR1B1R w - - 1 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 259.4
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The f3 pawn can be defended in several different ways.",
+     "moves": [],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [],
+     "fenBank": "r2q1r2/ppp2ppk/3pbn1p/4n3/4P1P1/2N1BP2/PPPQ3P/2KR1B1R w - - 1 13",
+     "boardT": 257.5,
+     "fen": "r2q1r2/ppp2ppk/3pbn1p/4n3/4P1P1/2N1BP2/PPPQ3P/2KR1B1R w - - 1 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 259.4
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Find a way to defend f3 that also helps the attack.",
+     "moves": [],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [],
+     "fenBank": "r2q1r2/ppp2ppk/3pbn1p/4n3/4P1P1/2N1BP2/PPPQ3P/2KR1B1R w - - 1 13",
+     "boardT": 277.5,
+     "fen": "r2q1r2/ppp2ppk/3pbn1p/4n3/4P1P1/2N1BP2/PPPQ3P/2KR1B1R w - - 1 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 279.2
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Qg2 is an excellent move.",
+     "moves": [
+      "Qg2"
+     ],
+     "squares": [
+      "g2"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "g2"
+      }
+     ],
+     "fenBank": "r2q1r2/ppp2ppk/3pbn1p/4n3/4P1P1/2N1BP2/PPP3QP/2KR1B1R b - - 2 13",
+     "boardT": 287.5,
+     "fen": "r2q1r2/ppp2ppk/3pbn1p/4n3/4P1P1/2N1BP2/PPP3QP/2KR1B1R b - - 2 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Qg2",
+     "t": 298.4
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "After g5, the queen on the g-file works with the rook and pressures g7.",
+     "moves": [
+      "g5"
+     ],
+     "squares": [
+      "g5",
+      "g7"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "g2"
+      }
+     ],
+     "fenBank": "r2q1r2/ppp2ppk/3pbn1p/4n3/4P1P1/2N1BP2/PPP3QP/2KR1B1R b - - 2 13",
+     "boardT": 297.5,
+     "fen": "r2q1r2/ppp2ppk/3pbn1p/4n3/4P1P1/2N1BP2/PPP3QP/2KR1B1R b - - 2 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 298.4
+    },
+    {
+     "kind": "principle",
+     "about": "board",
+     "text": "Usually you use the least valuable piece, but here the queen is wanted anyway.",
+     "moves": [
+      "Qg2"
+     ],
+     "squares": [
+      "g2"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "g2"
+      }
+     ],
+     "fenBank": "r2q1r2/ppp2ppk/3pbn1p/4n3/4P1P1/2N1BP2/PPP3QP/2KR1B1R b - - 2 13",
+     "boardT": 287.5,
+     "fen": "r2q1r2/ppp2ppk/3pbn1p/4n3/4P1P1/2N1BP2/PPP3QP/2KR1B1R b - - 2 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Qg2",
+     "t": 298.4
+    },
+    {
+     "kind": "trade",
+     "about": "try",
+     "text": "Black can take on f3 with the knight, and the queen recaptures there.",
+     "moves": [
+      "Nxf3",
+      "Qxf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "e5"
+      }
+     ],
+     "fenBank": "r2q1r2/ppp2ppk/3pbn1p/4n3/4P1P1/2N1BP2/PPP3QP/2KR1B1R b - - 2 13",
+     "boardT": 297.5,
+     "fen": "r2q1r2/ppp2ppk/3pbn1p/4n3/4P1P1/2N1BP2/PPP3QP/2KR1B1R b - - 2 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 298.4
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "After Qg2, g5 comes with tremendous effect.",
+     "moves": [
+      "g5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r2q1r2/ppp2ppk/3pbn1p/4n3/4P1P1/2N1BP2/PPP3QP/2KR1B1R b - - 2 13",
+     "boardT": 297.5,
+     "fen": "r2q1r2/ppp2ppk/3pbn1p/4n3/4P1P1/2N1BP2/PPP3QP/2KR1B1R b - - 2 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 298.4
+    }
+   ]
+  }
+ ]
+}

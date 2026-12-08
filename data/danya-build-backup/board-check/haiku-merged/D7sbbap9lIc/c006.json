@@ -1,0 +1,259 @@
+{
+ "moments": [
+  {
+   "i": 31,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's Qg6 leads to trouble for Black.",
+     "moves": [
+      "Qg6"
+     ],
+     "squares": [
+      "g6"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "g6"
+      }
+     ],
+     "fenBank": "r4rn1/ppp2ppk/3pb1qp/4n1P1/4P3/2N1BP2/PPP1B1QP/2KR3R w - - 1 16",
+     "boardT": 402.5,
+     "fen": "r4rn1/ppp2ppk/3pb1qp/4n1P1/4P3/2N1BP2/PPP1B1QP/2KR3R w - - 1 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 29,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Qg6",
+     "t": 403.1
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "He says the squares around here are unforkable.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "r4rn1/ppp2ppk/3pb1qp/4n1P1/4P3/2N1BP2/PPP1B1QP/2KR3R w - - 1 16",
+     "boardT": 402.5,
+     "fen": "r4rn1/ppp2ppk/3pbq1p/4n1P1/4P3/2N1BP2/PPP1B1QP/2KR3R b - - 0 15",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 29,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 403.1
+    }
+   ]
+  },
+  {
+   "i": 32,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "f4 very likely wins at least a piece, and possibly the queen.",
+     "moves": [
+      "f4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "fenBank": "r4rn1/ppp2ppk/3pb1qp/4n1P1/4PP2/2N1B3/PPP1B1QP/2KR3R b - - 0 16",
+     "boardT": 412.5,
+     "fen": "r4rn1/ppp2ppk/3pb1qp/4n1P1/4PP2/2N1B3/PPP1B1QP/2KR3R b - - 0 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "f4",
+     "t": 413.8
+    }
+   ]
+  },
+  {
+   "i": 33,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Many players would be tempted to take on c4, which needs real care.",
+     "moves": [
+      "Bxc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "c4"
+      }
+     ],
+     "fenBank": "r4rn1/ppp2ppk/3pb1qp/6P1/2n1PP2/2N1B3/PPP1B1QP/2KR3R w - - 1 17",
+     "boardT": 427.5,
+     "fen": "r4rn1/ppp2ppk/3pb1qp/6P1/2n1PP2/2N1B3/PPP1B1QP/2KR3R w - - 1 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 428.9
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "The first question to ask is whether you can play the planned move anyway, despite the threat.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rn1/ppp2ppk/3pb1qp/6P1/2n1PP2/2N1B3/PPP1B1QP/2KR3R w - - 1 17",
+     "boardT": 427.5,
+     "fen": "r4rn1/ppp2ppk/3pb1qp/6P1/2n1PP2/2N1B3/PPP1B1QP/2KR3R w - - 1 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 428.9
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "He credits this question to a player named Sam, who teaches students to ask it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rn1/ppp2ppk/3pb1qp/6P1/2n1PP2/2N1B3/PPP1B1QP/2KR3R w - - 1 17",
+     "boardT": 427.5,
+     "fen": "r4rn1/ppp2ppk/3pb1qp/6P1/2n1PP2/2N1B3/PPP1B1QP/2KR3R w - - 1 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 428.9
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "f4 was played in order to enable f5.",
+     "moves": [
+      "f4",
+      "f5"
+     ],
+     "squares": [
+      "f4",
+      "f5"
+     ],
+     "pieces": [],
+     "fenBank": "r4rn1/ppp2ppk/3pb1qp/6P1/2n1PP2/2N1B3/PPP1B1QP/2KR3R w - - 1 17",
+     "boardT": 427.5,
+     "fen": "r4rn1/ppp2ppk/3pb1qp/6P1/2n1PP2/2N1B3/PPP1B1QP/2KR3R w - - 1 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 428.9
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Do not automatically get scared of a threat.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rn1/ppp2ppk/3pb1qp/6P1/2n1PP2/2N1B3/PPP1B1QP/2KR3R w - - 1 17",
+     "boardT": 427.5,
+     "fen": "r4rn1/ppp2ppk/3pb1qp/6P1/2n1PP2/2N1B3/PPP1B1QP/2KR3R w - - 1 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 428.9
+    }
+   ]
+  },
+  {
+   "i": 34,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "A Black knight taking the bishop on e3 and hitting the queen looks scary, but it is not a real worry.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r4rn1/ppp2ppk/3pb1qp/6P1/2n1PP2/2N1B3/PPP1B1QP/2KR3R w - - 1 17",
+     "boardT": 442.5,
+     "fen": "r4rn1/ppp2ppk/3pb1qp/4n1P1/4P3/2N1BP2/PPP1B1QP/2KR3R w - - 1 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 449.0
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Taking Black's queen would give check, so the threat is answered.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rn1/ppp2ppk/3pb1qp/6P1/2n1PP2/2N1B3/PPP1B1QP/2KR3R w - - 1 17",
+     "boardT": 442.5,
+     "fen": "r4rn1/ppp2ppk/3pb1qp/4n1P1/4P3/2N1BP2/PPP1B1QP/2KR3R w - - 1 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 449.0
+    }
+   ]
+  }
+ ]
+}

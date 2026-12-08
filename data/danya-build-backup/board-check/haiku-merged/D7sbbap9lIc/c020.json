@@ -1,0 +1,166 @@
+{
+ "moments": [
+  {
+   "i": 100,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Two bishops are generally much better than a rook, and in this position White is completely winning.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+     "boardT": 1072.5,
+     "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 55,
+     "t": 1064.8
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "After a neutral move like c6, Rg1 threatens mate, and a bishop coming out threatens a discovered check.",
+     "moves": [
+      "c6",
+      "Rg1"
+     ],
+     "squares": [
+      "g1",
+      "c6"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "h1"
+      }
+     ],
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+     "boardT": 1072.5,
+     "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 55,
+     "t": 1064.8
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "In a position like this there are several good approaches, so there is no single correct plan.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+     "boardT": 1072.5,
+     "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 55,
+     "t": 1064.8
+    }
+   ]
+  },
+  {
+   "i": 101,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The knight on c3 is not doing its job, so bringing it into the game with Ng3 and Nf5 is one approach.",
+     "moves": [
+      "Ng3",
+      "Nf5"
+     ],
+     "squares": [
+      "c3",
+      "g3",
+      "f5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "c3"
+      }
+     ],
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+     "boardT": 1102.5,
+     "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 52,
+     "t": 1100.1
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Queen to h3 prepares various sacrifices, a more superficial but attacking approach.",
+     "moves": [
+      "Qh3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d1"
+      }
+     ],
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+     "boardT": 1102.5,
+     "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 52,
+     "t": 1100.1
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Bd4 is an excellent move that threatens nothing directly, but it lets the knight come in through e2.",
+     "moves": [
+      "Bd4",
+      "Ne2"
+     ],
+     "squares": [
+      "d4",
+      "e2"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "f1"
+      }
+     ],
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+     "boardT": 1102.5,
+     "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 52,
+     "t": 1100.1
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Black has nothing going for him and no real plan.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+     "boardT": 1102.5,
+     "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 52,
+     "t": 1100.1
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,169 @@
+{
+ "moments": [
+  {
+   "i": 76,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Pawn to c4 is a glue move that solidifies the structure.",
+     "moves": [
+      "c4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 1342.5,
+     "fen": "1rb2r1k/Q5bp/1q1p1pp1/1B2p3/2P1P3/4pNN1/1P4PP/R3R1K1 b - - 1 22",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 43,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1341.4
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Attacking the queen directly solves the problem better than passively moving the king aside.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 1342.5,
+     "fen": "1rb2r1k/Q5bp/1q1p1pp1/1B2p3/2P1P3/4pNN1/1P4PP/R3R1K1 b - - 1 22",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 43,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1341.4
+    }
+   ]
+  },
+  {
+   "i": 77,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Taking this pawn leaves Black a full piece up with total domination over the opponent's pieces.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 1377.5,
+     "fen": "1r3r1k/R5bp/3p2p1/1B2pp2/2P1P1b1/4RNN1/1P4PP/6K1 w - - 0 25",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 48,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1378.3
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "A push to f4 would fork the rook and the knight.",
+     "moves": [
+      "f4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 1377.5,
+     "fen": "1r3r1k/R5bp/3p2p1/1B2pp2/2P1P1b1/4RNN1/1P4PP/6K1 w - - 0 25",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 48,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1378.3
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A fork can be defended by moving one of the pieces involved, though moving the knight looks passive.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 1377.5,
+     "fen": "1r3r1k/R5bp/3p2p1/1B2pp2/2P1P1b1/4RNN1/1P4PP/6K1 w - - 0 25",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 48,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1378.3
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He calls the opponent resilient and a good player, and says the game has not been easy.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 1377.5,
+     "fen": "1r3r1k/R5bp/3p2p1/1B2pp2/2P1P1b1/4RNN1/1P4PP/6K1 w - - 0 25",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 48,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1378.3
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Do not relax when a fork threat is on the board.",
+     "moves": [
+      "f4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 1377.5,
+     "fen": "1r3r1k/R5bp/3p2p1/1B2pp2/2P1P1b1/4RNN1/1P4PP/6K1 w - - 0 25",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 48,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1378.3
+    }
+   ]
+  }
+ ]
+}

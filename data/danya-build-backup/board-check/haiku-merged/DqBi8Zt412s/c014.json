@@ -1,0 +1,249 @@
+{
+ "moments": [
+  {
+   "i": 55,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "bxc3 damages White's pawn structure.",
+     "moves": [
+      "bxc3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk1nr/pppp1ppp/8/4n3/4P3/2P2N2/P1P2PPP/R1BQKB1R b KQkq - 0 9",
+     "boardT": 807.5,
+     "fen": "r1bqk1nr/pppp1ppp/8/4n3/4P3/2P2N2/P1P2PPP/R1BQKB1R b KQkq - 0 6",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "r1bqk1nr/pppp1ppp/8/4n3/1b2P3/2N5/PPP2PPP/R1BQKBNR w KQkq - 2 5",
+     "boardLine": [
+      "Nf3",
+      "Bxc3+",
+      "bxc3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 809.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Two bishops give White a nice position, a more positional option.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqk1nr/pppp1ppp/8/4n3/4P3/2P2N2/P1P2PPP/R1BQKB1R b KQkq - 0 9",
+     "boardT": 807.5,
+     "fen": "r1bqk1nr/pppp1ppp/8/4n3/4P3/2P2N2/P1P2PPP/R1BQKB1R b KQkq - 0 6",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "r1bqk1nr/pppp1ppp/8/4n3/1b2P3/2N5/PPP2PPP/R1BQKBNR w KQkq - 2 5",
+     "boardLine": [
+      "Nf3",
+      "Bxc3+",
+      "bxc3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 809.0
+    }
+   ]
+  },
+  {
+   "i": 56,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Bd2 is fine; it is not very active, but nothing is wrong with it.",
+     "moves": [
+      "Bd2"
+     ],
+     "squares": [
+      "d2"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk1nr/pppp1ppp/8/4n3/1b2P3/2N5/PPP2PPP/R1BQKBNR b KQkq - 7 7",
+     "boardT": 812.5,
+     "fen": "r1bqk1nr/pppp1ppp/8/4n3/1b2P3/2N5/PPP2PPP/R1BQKBNR w KQkq - 2 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 8,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 816.8
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Queen to d4 is the follow-up.",
+     "moves": [
+      "Qd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk1nr/pppp1ppp/8/4n3/1b2P3/2N5/PPP2PPP/R1BQKBNR b KQkq - 7 7",
+     "boardT": 812.5,
+     "fen": "r1bqk1nr/pppp1ppp/8/4n3/1b2P3/2N5/PPP2PPP/R1BQKBNR w KQkq - 2 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 8,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 816.8
+    }
+   ]
+  },
+  {
+   "i": 57,
+   "ideas": []
+  },
+  {
+   "i": 58,
+   "ideas": [
+    {
+     "kind": "tactic-missed",
+     "about": "try",
+     "text": "This line does not win the rook.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqk1nr/pppp1ppp/8/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR w KQkq - 10 9",
+     "boardT": 827.5,
+     "fen": "r1bqk1nr/pppp1pQp/2n5/8/1b2P3/2N5/PPP2PPP/R1B1KBNR b KQkq - 0 6",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqk1nr/pppp1ppp/8/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR b KQkq - 3 5",
+     "boardLine": [
+      "Nc6",
+      "Qxg7"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 834.8
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "Black has the resource Qf6, leading to a queen trade.",
+     "moves": [
+      "Qf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk1nr/pppp1ppp/8/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR w KQkq - 10 9",
+     "boardT": 827.5,
+     "fen": "r1bqk1nr/pppp1pQp/2n5/8/1b2P3/2N5/PPP2PPP/R1B1KBNR b KQkq - 0 6",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqk1nr/pppp1ppp/8/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR b KQkq - 3 5",
+     "boardLine": [
+      "Nc6",
+      "Qxg7"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 834.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "After the queen trade, Black is not terrible, but White will take it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqk1nr/pppp1ppp/8/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR w KQkq - 10 9",
+     "boardT": 827.5,
+     "fen": "r1bqk1nr/pppp1pQp/2n5/8/1b2P3/2N5/PPP2PPP/R1B1KBNR b KQkq - 0 6",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqk1nr/pppp1ppp/8/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR b KQkq - 3 5",
+     "boardLine": [
+      "Nc6",
+      "Qxg7"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 834.8
+    }
+   ]
+  },
+  {
+   "i": 59,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "This line is a big win for White as well.",
+     "moves": [
+      "Qxc3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk1nr/pppp1ppp/8/4n3/4P3/2Q5/PPP2PPP/R1B1KBNR b KQkq - 0 10",
+     "boardT": 852.5,
+     "fen": "r1b1k1nr/ppppqppp/8/4n3/1b1QPP2/2N5/PPP3PP/R1B1KBNR b KQkq - 0 6",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 849.5
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Black plays Qe7.",
+     "moves": [
+      "Qe7"
+     ],
+     "squares": [
+      "e7"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk1nr/pppp1ppp/8/4n3/4P3/2Q5/PPP2PPP/R1B1KBNR b KQkq - 0 10",
+     "boardT": 852.5,
+     "fen": "r1b1k1nr/ppppqppp/8/4n3/1b1QPP2/2N5/PPP3PP/R1B1KBNR b KQkq - 0 6",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 849.5
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,192 @@
+{
+ "moments": [
+  {
+   "i": 98,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Bishop back to f4 followed by f3 chases the knight away and wins back the tempo lost on the bishop.",
+     "moves": [
+      "Bf4",
+      "f3"
+     ],
+     "squares": [
+      "f4",
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "f1"
+      }
+     ],
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+     "boardT": 1002.5,
+     "fen": "r1bq1r2/ppp2ppk/2np1n1p/8/4P3/2N1BP2/PPPQ2PP/2KR1B1R b - - 0 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 994.0
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Sometimes a knight jump is scary and sometimes it is not, so you should not automatically try to prevent it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+     "boardT": 992.5,
+     "fen": "r1bq1r2/ppp2ppk/2np3p/8/4PBn1/2N2P2/PPPQ2PP/2KR1B1R b - - 2 12",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bq1r2/ppp2ppk/2np1n1p/8/4P3/2N1BP2/PPPQ2PP/2KR1B1R b - - 0 11",
+     "boardLine": [
+      "Ng4",
+      "Bf4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 994.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Black's queenside counterattack is the right general idea, but White is so much faster that it comes too late.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+     "boardT": 992.5,
+     "fen": "r1bq1r2/ppp2ppk/2np3p/8/4PBn1/2N2P2/PPPQ2PP/2KR1B1R b - - 2 12",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bq1r2/ppp2ppk/2np1n1p/8/4P3/2N1BP2/PPPQ2PP/2KR1B1R b - - 0 11",
+     "boardLine": [
+      "Ng4",
+      "Bf4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 994.0
+    }
+   ]
+  },
+  {
+   "i": 99,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Black's b5 push is far too slow, because Black has not started anything on the queenside.",
+     "moves": [
+      "b5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+     "boardT": 1027.5,
+     "fen": "r2q1r2/ppp2ppk/3pbn1p/4n3/4P1P1/2N1BP2/PPPQ3P/2KR1B1R w - - 1 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1029.4
+    },
+    {
+     "kind": "move-purpose",
+     "about": "general",
+     "text": "Queen to g2 was the nicest move of the game: it protects a pawn and prepares g5.",
+     "moves": [
+      "Qg2"
+     ],
+     "squares": [
+      "g2",
+      "g5"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d1"
+      }
+     ],
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+     "boardT": 1027.5,
+     "fen": "r2q1r2/ppp2ppk/3pbn1p/4n3/4P1P1/2N1BP2/PPPQ3P/2KR1B1R w - - 1 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1029.4
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Players often misjudge sharp middlegame lines such as a knight capture on f3.",
+     "moves": [
+      "Nxf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+     "boardT": 1027.5,
+     "fen": "r2q1r2/ppp2ppk/3pbn1p/4n3/4P1P1/2N1BP2/PPPQ3P/2KR1B1R w - - 1 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1029.4
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "White is basically checkmating Black, while Black has not started anything on the queenside.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+     "boardT": 1027.5,
+     "fen": "r2q1r2/ppp2ppk/3pbn1p/4n3/4P1P1/2N1BP2/PPPQ3P/2KR1B1R w - - 1 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1029.4
+    }
+   ]
+  }
+ ]
+}

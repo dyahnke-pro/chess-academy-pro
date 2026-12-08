@@ -1,0 +1,53 @@
+{
+ "moments": [
+  {
+   "i": 71,
+   "ideas": []
+  },
+  {
+   "i": 72,
+   "ideas": []
+  },
+  {
+   "i": 73,
+   "ideas": []
+  },
+  {
+   "i": 74,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He is keen to wrap the game up now.",
+     "moves": [
+      "Nxf7+"
+     ],
+     "squares": [
+      "f7"
+     ],
+     "pieces": [],
+     "fenBank": "6nk/2Q2Np1/p7/8/8/2KP4/PP3r2/8 b - - 0 36",
+     "boardT": 662.5,
+     "fen": "6nk/2Q2pp1/p6r/1N6/8/3P4/PP1K3P/8 w - - 0 34",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 66,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 663.0
+    }
+   ]
+  },
+  {
+   "i": 75,
+   "ideas": []
+  },
+  {
+   "i": 76,
+   "ideas": []
+  }
+ ]
+}

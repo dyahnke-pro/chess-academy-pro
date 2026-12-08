@@ -1,0 +1,267 @@
+{
+ "moments": [
+  {
+   "i": 91,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "The rook from d1 goes to d2 to get out of the attack on e2.",
+     "moves": [
+      "Rd2"
+     ],
+     "squares": [
+      "d2",
+      "e2"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "h1"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "rnq3k1/p6p/1p4p1/3N4/P2Q4/5P2/1PPRr1PP/2K4R b - - 2 24",
+     "boardT": 1747.5,
+     "fen": "rnq3k1/p6p/1p4p1/3N4/P2Q4/5P2/1PPRr1PP/2K4R b - - 2 24",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 47,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1748.3
+    },
+    {
+     "kind": "trade",
+     "about": "try",
+     "text": "A rook trade is welcome; otherwise the rook must move back, which gives White time for the attack.",
+     "moves": [],
+     "squares": [
+      "e2",
+      "d2"
+     ],
+     "pieces": [],
+     "fenBank": "rnq3k1/p6p/1p4p1/3N4/P2Q4/5P2/1PPRr1PP/2K4R b - - 2 24",
+     "boardT": 1747.5,
+     "fen": "rnq3k1/p6p/1p4p1/3N4/P2Q4/5P2/1PPRr1PP/2K4R b - - 2 24",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 47,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1748.3
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "A knight fork on e7 would hit the king and the queen, but it fails if played right after Black takes on d2.",
+     "moves": [
+      "Ne7+"
+     ],
+     "squares": [
+      "e7",
+      "g8",
+      "c8",
+      "d2"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "d5"
+      },
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "c8"
+      }
+     ],
+     "fenBank": "rnq3k1/p6p/1p4p1/3N4/P2Q4/5P2/1PPRr1PP/2K4R b - - 2 24",
+     "boardT": 1747.5,
+     "fen": "rnq3k1/p6p/1p4p1/3N4/P2Q4/5P2/1PPRr1PP/2K4R b - - 2 24",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 47,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1748.3
+    }
+   ]
+  },
+  {
+   "i": 92,
+   "ideas": [
+    {
+     "kind": "trade",
+     "about": "board",
+     "text": "Taking the rook on d2 would leave Black a rook up.",
+     "moves": [
+      "Rxd2"
+     ],
+     "squares": [
+      "d2"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "e2"
+      }
+     ],
+     "fenBank": "rnq3k1/p6p/1p4p1/3N4/P2Q4/5P2/1PPRr1PP/2K4R b - - 2 24",
+     "boardT": 1767.5,
+     "fen": "rnq3k1/p6p/1p4p1/3N4/P2Q4/5P2/1PPRr1PP/2K4R b - - 2 24",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 47,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1766.6
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If Black's rook takes on d2, it can then take White's queen on d4.",
+     "moves": [
+      "Rxd2"
+     ],
+     "squares": [
+      "d2",
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "e2"
+      }
+     ],
+     "checked": "added-by-checker",
+     "fenBank": "rnq3k1/p6p/1p4p1/3N4/P2Q4/5P2/1PPRr1PP/2K4R b - - 2 24",
+     "boardT": 1767.5,
+     "fen": "rnq3k1/p6p/1p4p1/3N4/P2Q4/5P2/1PPRr1PP/2K4R b - - 2 24",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 47,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1766.6
+    }
+   ]
+  },
+  {
+   "i": 93,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Black's queen on e6 supports the rook on e2.",
+     "moves": [
+      "Qe6"
+     ],
+     "squares": [
+      "e6",
+      "e2"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "e6"
+      }
+     ],
+     "fenBank": "rn4k1/p6p/1p2q1p1/3N4/P2Q4/5P2/1PPRr1PP/2K4R w - - 3 25",
+     "boardT": 1787.5,
+     "fen": "rn4k1/p6p/1p2q1p1/3N4/P2Q4/5P2/1PPRr1PP/2K4R w - - 3 25",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 48,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1787.9
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Intermediate moves can backfire, so be careful before making them.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rn4k1/p6p/1p2q1p1/3N4/P2Q4/5P2/1PPRr1PP/2K4R w - - 3 25",
+     "boardT": 1787.5,
+     "fen": "rn4k1/p6p/1p2q1p1/3N4/P2Q4/5P2/1PPRr1PP/2K4R w - - 3 25",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 48,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1787.9
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "If White wins a significant chunk of material, the streamer basically do not even have to calculate.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "rn4k1/p6p/1p2q1p1/3N4/P2Q4/5P2/1PPRr1PP/2K4R w - - 3 25",
+     "boardT": 1787.5,
+     "fen": "rn4k1/p6p/1p2q1p1/3N4/P2Q4/5P2/1PPRr1PP/2K4R w - - 3 25",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 48,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1787.9
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says Black's position is wide open.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "rn4k1/p6p/1p2q1p1/3N4/P2Q4/5P2/1PPRr1PP/2K4R w - - 3 25",
+     "boardT": 1787.5,
+     "fen": "rn4k1/p6p/1p2q1p1/3N4/P2Q4/5P2/1PPRr1PP/2K4R w - - 3 25",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 48,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1787.9
+    }
+   ]
+  }
+ ]
+}

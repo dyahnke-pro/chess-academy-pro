@@ -1,0 +1,154 @@
+{
+ "moments": [
+  {
+   "i": 53,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "He declines to comment on this exchange.",
+     "moves": [
+      "Rxe1+"
+     ],
+     "squares": [
+      "e1"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "fragment",
+     "fenBank": "4r1nk/ppp2pp1/3p3p/6P1/8/2NP3Q/PP5P/2K1r1R1 w - - 0 26",
+     "boardT": 577.5,
+     "fen": "5rnk/ppp2pp1/3p3p/4r1P1/8/2NP3Q/PP5P/2KR3R w - - 3 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 46,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 579.3
+    }
+   ]
+  },
+  {
+   "i": 54,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "He suggests moving the rook to g1.",
+     "moves": [
+      "Rg1"
+     ],
+     "squares": [
+      "g1"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "e1"
+      }
+     ],
+     "fenBank": "4r1nk/ppp2pp1/3p3p/6P1/8/2NP3Q/PP5P/2K1R3 b - - 0 26",
+     "boardT": 582.5,
+     "fen": "5rnk/ppp2pp1/3p3p/4r1P1/8/2NP3Q/PP5P/2KR2R1 b - - 4 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 47,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 581.0
+    }
+   ]
+  },
+  {
+   "i": 55,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Activate the rook first, then try to mate down the g-file.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "6nk/ppp2pp1/3p3p/6P1/8/2NP3Q/PP5P/2K1r3 w - - 0 27",
+     "boardT": 582.5,
+     "fen": "5rnk/ppp2pp1/3p3p/4r1P1/8/2NP3Q/PP5P/2KR2R1 b - - 4 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 47,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 583.0
+    }
+   ]
+  },
+  {
+   "i": 56,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The other rook can come to f1 and the knight can come to e4.",
+     "moves": [],
+     "squares": [
+      "f1",
+      "e4"
+     ],
+     "pieces": [],
+     "fenBank": "6nk/ppp2pp1/3p3p/6P1/8/2NP3Q/PP1K3P/4r3 b - - 1 27",
+     "boardT": 587.5,
+     "fen": "5rnk/ppp2pp1/3p3p/4r1P1/8/2NP3Q/PP5P/2KR2R1 b - - 4 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 47,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 587.5
+    }
+   ]
+  },
+  {
+   "i": 57,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says the opponent should not give up.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "opponent-read",
+     "fenBank": "6nk/ppp2pp1/3p3p/4r1P1/8/2NP3Q/PP1K3P/8 w - - 2 28",
+     "boardT": 592.5,
+     "fen": "4r1nk/ppp2pp1/3p3p/4r1P1/8/2NP3Q/PP5P/2K1R1R1 b - - 6 25",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 49,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 593.0
+    }
+   ]
+  },
+  {
+   "i": 58,
+   "ideas": []
+  }
+ ]
+}

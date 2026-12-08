@@ -1,0 +1,272 @@
+{
+ "moments": [
+  {
+   "i": 49,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "e5 is incredibly nasty, because the knight has no squares.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5",
+      "g6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "g6"
+      }
+     ],
+     "fenBank": "r1bqkb1r/pppp1ppp/5nn1/4P3/5P2/2N5/PPP3PP/R1BQKBNR b KQkq - 0 6",
+     "boardT": 772.5,
+     "fen": "r1bqkb1r/pppp1ppp/5nn1/4P3/5P2/2N5/PPP3PP/R1BQKBNR b KQkq - 0 6",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "r1bqkbnr/pppp1ppp/8/4n3/4P3/2N5/PPP2PPP/R1BQKBNR b KQkq - 1 4",
+     "boardLine": [
+      "Nf6",
+      "f4",
+      "Ng6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "e5",
+     "t": 776.8
+    }
+   ]
+  },
+  {
+   "i": 50,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Black's knight drops back to g8.",
+     "moves": [
+      "Ng8"
+     ],
+     "squares": [
+      "g8"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pppp1ppp/6n1/4P3/5P2/2N5/PPP3PP/R1BQKBNR w KQkq - 1 7",
+     "boardT": 777.5,
+     "fen": "r1bqkbnr/pppp1ppp/6n1/4P3/5P2/2N5/PPP3PP/R1BQKBNR w KQkq - 1 7",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "r1bqkbnr/pppp1ppp/8/4n3/4P3/2N5/PPP2PPP/R1BQKBNR b KQkq - 1 4",
+     "boardLine": [
+      "Nf6",
+      "f4",
+      "Ng6",
+      "e5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Ng8",
+     "t": 779.5
+    }
+   ]
+  },
+  {
+   "i": 51,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White has a huge development advantage and a massive center.",
+     "moves": [
+      "Nf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pppp1ppp/6n1/4P3/5P2/2N2N2/PPP3PP/R1BQKB1R b KQkq - 2 7",
+     "boardT": 787.5,
+     "fen": "r1bqkbnr/pppp1ppp/6n1/4P3/5P2/2N2N2/PPP3PP/R1BQKB1R b KQkq - 2 7",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "r1bqkbnr/pppp1ppp/8/4n3/4P3/2N5/PPP2PPP/R1BQKBNR b KQkq - 1 4",
+     "boardLine": [
+      "Nf6",
+      "f4",
+      "Ng6",
+      "e5",
+      "Ng8",
+      "Nf3"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 787.0
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Bc4 and castling will blow Black off the board.",
+     "moves": [
+      "Bc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pppp1ppp/6n1/4P3/5P2/2N2N2/PPP3PP/R1BQKB1R b KQkq - 2 7",
+     "boardT": 787.5,
+     "fen": "r1bqkbnr/pppp1ppp/6n1/4P3/5P2/2N2N2/PPP3PP/R1BQKB1R b KQkq - 2 7",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "r1bqkbnr/pppp1ppp/8/4n3/4P3/2N5/PPP2PPP/R1BQKBNR b KQkq - 1 4",
+     "boardLine": [
+      "Nf6",
+      "f4",
+      "Ng6",
+      "e5",
+      "Ng8",
+      "Nf3"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 787.0
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "He had a similar game early in this speedrun.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pppp1ppp/6n1/4P3/5P2/2N2N2/PPP3PP/R1BQKB1R b KQkq - 2 7",
+     "boardT": 787.5,
+     "fen": "r1bqkbnr/pppp1ppp/6n1/4P3/5P2/2N2N2/PPP3PP/R1BQKB1R b KQkq - 2 7",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "r1bqkbnr/pppp1ppp/8/4n3/4P3/2N5/PPP2PPP/R1BQKBNR b KQkq - 1 4",
+     "boardLine": [
+      "Nf6",
+      "f4",
+      "Ng6",
+      "e5",
+      "Ng8",
+      "Nf3"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 787.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Bb4 is definitely a good move.",
+     "moves": [
+      "Bb4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pppp1ppp/6n1/4P3/5P2/2N2N2/PPP3PP/R1BQKB1R b KQkq - 2 7",
+     "boardT": 787.5,
+     "fen": "r1bqkbnr/pppp1ppp/6n1/4P3/5P2/2N2N2/PPP3PP/R1BQKB1R b KQkq - 2 7",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "r1bqkbnr/pppp1ppp/8/4n3/4P3/2N5/PPP2PPP/R1BQKBNR b KQkq - 1 4",
+     "boardLine": [
+      "Nf6",
+      "f4",
+      "Ng6",
+      "e5",
+      "Ng8",
+      "Nf3"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 787.0
+    }
+   ]
+  },
+  {
+   "i": 52,
+   "ideas": []
+  },
+  {
+   "i": 53,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The Qd4 idea is probably not objectively the best.",
+     "moves": [
+      "Qd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk1nr/pppp1ppp/8/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR w KQkq - 6 7",
+     "boardT": 802.5,
+     "fen": "r1bqk1nr/pppp1ppp/8/4n3/1b2P3/2N2N2/PPP2PPP/R1BQKB1R b KQkq - 3 5",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqk1nr/pppp1ppp/8/4n3/1b2P3/2N5/PPP2PPP/R1BQKBNR w KQkq - 2 5",
+     "boardLine": [
+      "Nf3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 797.2
+    }
+   ]
+  },
+  {
+   "i": 54,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Nf3 is also very much possible.",
+     "moves": [
+      "Nf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk1nr/pppp1ppp/8/4n3/1b2P3/2N5/PPP2PPP/R1BQKBNR b KQkq - 7 7",
+     "boardT": 802.5,
+     "fen": "r1bqk1nr/pppp1ppp/8/4n3/1b2P3/2N5/PPP2PPP/R1BQKBNR b KQkq - 7 7",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "r1bqk1nr/pppp1ppp/8/4n3/1b2P3/2N5/PPP2PPP/R1BQKBNR w KQkq - 2 5",
+     "boardLine": [
+      "Nf3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Nf3",
+     "t": 802.5
+    }
+   ]
+  }
+ ]
+}

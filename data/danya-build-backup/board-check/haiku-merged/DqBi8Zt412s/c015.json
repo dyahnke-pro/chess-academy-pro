@@ -1,0 +1,232 @@
+{
+ "moments": [
+  {
+   "i": 60,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Ng6 is the only move, in his eyes.",
+     "moves": [
+      "Ng6"
+     ],
+     "squares": [
+      "g6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pppp1ppp/5n2/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR b KQkq - 5 6",
+     "boardT": 852.5,
+     "fen": "r1b1k1nr/ppppqppp/8/4n3/1b1QPP2/2N5/PPP3PP/R1B1KBNR b KQkq - 0 6",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 867.6
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Kd1 is now a mistake, because circumstances have changed.",
+     "moves": [
+      "Kd1"
+     ],
+     "squares": [
+      "d1"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pppp1ppp/5n2/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR b KQkq - 5 6",
+     "boardT": 867.5,
+     "fen": "r1b1k1nr/pppp1pQp/2n5/8/1b2qP2/2N5/PPP3PP/R1B1KBNR w KQkq - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b1k1nr/ppppqppp/8/4n3/1b1QPP2/2N5/PPP3PP/R1B1KBNR b KQkq - 0 6",
+     "boardLine": [
+      "Nc6",
+      "Qxg7",
+      "Qxe4+"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 867.6
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The priority now is to win, since Black gave up Qf6.",
+     "moves": [
+      "Qf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pppp1ppp/5n2/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR b KQkq - 5 6",
+     "boardT": 862.5,
+     "fen": "r1b1k1nr/ppppqpQp/2n5/8/1b2PP2/2N5/PPP3PP/R1B1KBNR b KQkq - 0 7",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b1k1nr/ppppqppp/8/4n3/1b1QPP2/2N5/PPP3PP/R1B1KBNR b KQkq - 0 6",
+     "boardLine": [
+      "Nc6",
+      "Qxg7"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 867.6
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Players with sharp tactical vision spot Black's saving resource.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pppp1ppp/5n2/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR b KQkq - 5 6",
+     "boardT": 867.5,
+     "fen": "r1b1k1nr/pppp1pQp/2n5/8/1b2qP2/2N5/PPP3PP/R1B1KBNR w KQkq - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b1k1nr/ppppqppp/8/4n3/1b1QPP2/2N5/PPP3PP/R1B1KBNR b KQkq - 0 6",
+     "boardLine": [
+      "Nc6",
+      "Qxg7",
+      "Qxe4+"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 867.6
+    }
+   ]
+  },
+  {
+   "i": 61,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "The king on d1 is very vulnerable to checks.",
+     "moves": [],
+     "squares": [
+      "d1"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "w",
+       "square": "d1"
+      }
+     ],
+     "fenBank": "r1bqk2r/pppp1ppp/5n2/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR b KQkq - 5 6",
+     "boardT": 897.5,
+     "fen": "r1b1k1nr/pppp1pQp/2n5/8/1b2qP2/2N5/PPP3PP/R1BK1BNR b kq - 1 8",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b1k1nr/ppppqppp/8/4n3/1b1QPP2/2N5/PPP3PP/R1B1KBNR b KQkq - 0 6",
+     "boardLine": [
+      "Nc6",
+      "Qxg7",
+      "Qxe4+",
+      "Kd1"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 900.8
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Qd4 is a threat, forcing a queen trade.",
+     "moves": [
+      "Qd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pppp1ppp/5n2/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR b KQkq - 5 6",
+     "boardT": 897.5,
+     "fen": "r1b1k1nr/pppp1pQp/2n5/8/1b2qP2/2N5/PPP3PP/R1BK1BNR b kq - 1 8",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b1k1nr/ppppqppp/8/4n3/1b1QPP2/2N5/PPP3PP/R1B1KBNR b KQkq - 0 6",
+     "boardLine": [
+      "Nc6",
+      "Qxg7",
+      "Qxe4+",
+      "Kd1"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 900.8
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Tell yourself the threat first, then ask whether you can cover that square.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pppp1ppp/5n2/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR b KQkq - 5 6",
+     "boardT": 897.5,
+     "fen": "r1b1k1nr/pppp1pQp/2n5/8/1b2qP2/2N5/PPP3PP/R1BK1BNR b kq - 1 8",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b1k1nr/ppppqppp/8/4n3/1b1QPP2/2N5/PPP3PP/R1B1KBNR b KQkq - 0 6",
+     "boardLine": [
+      "Nc6",
+      "Qxg7",
+      "Qxe4+",
+      "Kd1"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 900.8
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Ne2 covers the square while blocking the check, and the rook is lost.",
+     "moves": [
+      "Ne2"
+     ],
+     "squares": [
+      "e2"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pppp1ppp/5n2/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR b KQkq - 5 6",
+     "boardT": 882.5,
+     "fen": "r1b1k1nr/pppp1pQp/2n5/8/1b2qP2/2N5/PPP3PP/R1B1KBNR w KQkq - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b1k1nr/ppppqppp/8/4n3/1b1QPP2/2N5/PPP3PP/R1B1KBNR b KQkq - 0 6",
+     "boardLine": [
+      "Nc6",
+      "Qxg7",
+      "Qxe4+"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 900.8
+    }
+   ]
+  }
+ ]
+}

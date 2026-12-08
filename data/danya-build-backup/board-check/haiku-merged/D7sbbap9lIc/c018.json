@@ -1,0 +1,223 @@
+{
+ "moments": [
+  {
+   "i": 96,
+   "ideas": [
+    {
+     "kind": "king-safety",
+     "about": "general",
+     "text": "Black's h6 weakens the kingside, and the king move to h7 adds another unnecessary weakness.",
+     "moves": [
+      "h6",
+      "Kh7"
+     ],
+     "squares": [
+      "h6",
+      "h7"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+     "boardT": 927.5,
+     "fen": "r1bq1rk1/pppp1ppp/2n2n2/8/4P3/2N1B3/PPP2PPP/R2QKB1R b KQ - 2 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 923.3
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "If Black grabs on d5, a discovered attack on h7 follows.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5",
+      "h7"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+     "boardT": 922.5,
+     "fen": "r1bq1rk1/pppp1pp1/2n2n1p/8/4P3/2N1B3/PPP2PPP/R2QKB1R w KQ - 0 9",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 923.3
+    },
+    {
+     "kind": "threat-made",
+     "about": "general",
+     "text": "Black's fear of Bxh6 is misplaced, because White has no other pieces ready on the kingside.",
+     "moves": [
+      "Bxh6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+     "boardT": 922.5,
+     "fen": "r1bq1rk1/pppp1pp1/2n2n1p/8/4P3/2N1B3/PPP2PPP/R2QKB1R w KQ - 0 9",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 923.3
+    },
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "He does not know what the opponent is trying to prevent, probably Bg5.",
+     "moves": [
+      "Bg5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "other",
+     "sub": "opponent-read",
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+     "boardT": 922.5,
+     "fen": "r1bq1rk1/pppp1pp1/2n2n1p/8/4P3/2N1B3/PPP2PPP/R2QKB1R w KQ - 0 9",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 923.3
+    }
+   ]
+  },
+  {
+   "i": 97,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Bd3 is a very good move he did not notice at the time, because it prepares a discovered check.",
+     "moves": [
+      "Bd3"
+     ],
+     "squares": [
+      "d3",
+      "h7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "f1"
+      }
+     ],
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+     "boardT": 962.5,
+     "fen": "r1bq1r2/pppp1ppk/2n2n1p/8/4P3/2N1B3/PPPQ1PPP/2KR1B1R b - - 3 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 958.7
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "He kept to the overall plan of the position rather than play the sharper Bd3.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+     "boardT": 957.5,
+     "fen": "r1bq1r2/pppp1ppk/2n2n1p/8/4P3/2NBB3/PPPQ1PPP/R3K2R b KQ - 3 10",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bq1r2/pppp1ppk/2n2n1p/8/4P3/2N1B3/PPPQ1PPP/R3KB1R w KQ - 2 10",
+     "boardLine": [
+      "Bd3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 958.7
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "The knight move to g4 is not always scary, and players fear it too often.",
+     "moves": [
+      "Ng4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+     "boardT": 957.5,
+     "fen": "r1bq1r2/pppp1ppk/2n2n1p/8/4P3/2NBB3/PPPQ1PPP/R3K2R b KQ - 3 10",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bq1r2/pppp1ppk/2n2n1p/8/4P3/2N1B3/PPPQ1PPP/R3KB1R w KQ - 2 10",
+     "boardLine": [
+      "Bd3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 958.7
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black should simply develop with d6 and Bb6 instead of wasting time.",
+     "moves": [
+      "d6",
+      "Bb6"
+     ],
+     "squares": [
+      "d6",
+      "b6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+     "boardT": 957.5,
+     "fen": "r1bq1r2/pppp1ppk/2n2n1p/8/4P3/2NBB3/PPPQ1PPP/R3K2R b KQ - 3 10",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bq1r2/pppp1ppk/2n2n1p/8/4P3/2N1B3/PPPQ1PPP/R3KB1R w KQ - 2 10",
+     "boardLine": [
+      "Bd3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 958.7
+    }
+   ]
+  }
+ ]
+}

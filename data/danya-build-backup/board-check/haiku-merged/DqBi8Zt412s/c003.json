@@ -1,0 +1,233 @@
+{
+ "moments": [
+  {
+   "i": 9,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Qd4 is often a poor move in these positions, because of Qe7.",
+     "moves": [
+      "Qd4",
+      "Qe7"
+     ],
+     "squares": [
+      "d4",
+      "e7"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk1nr/pppp1ppp/8/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR b KQkq - 3 5",
+     "boardT": 207.5,
+     "fen": "r1bqk1nr/pppp1ppp/8/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR b KQkq - 3 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 9,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 206.8
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Breaking the develop-quickly rule can be right to exploit a temporary flaw.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqk1nr/pppp1ppp/8/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR b KQkq - 3 5",
+     "boardT": 207.5,
+     "fen": "r1bqk1nr/pppp1ppp/8/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR b KQkq - 3 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 9,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 206.8
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "The g7 pawn is vulnerable here.",
+     "moves": [],
+     "squares": [
+      "g7"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1k1nr/ppppqppp/8/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR w KQkq - 4 6",
+     "boardT": 222.5,
+     "fen": "r1b1k1nr/ppppqppp/8/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR w KQkq - 4 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 224.8
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Says White's knight cannot move, because it is pinned.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1k1nr/ppppqppp/8/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR w KQkq - 4 6",
+     "boardT": 222.5,
+     "fen": "r1b1k1nr/ppppqppp/8/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR w KQkq - 4 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 224.8
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "f4 can chase the knight away from e5.",
+     "moves": [
+      "f4"
+     ],
+     "squares": [
+      "f4",
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1k1nr/ppppqppp/8/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR w KQkq - 4 6",
+     "boardT": 222.5,
+     "fen": "r1b1k1nr/ppppqppp/8/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR w KQkq - 4 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 224.8
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Bf4 would not be as effective.",
+     "moves": [
+      "Bf4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1k1nr/ppppqppp/8/4n3/1b1QPP2/2N5/PPP3PP/R1B1KBNR b KQkq - 0 6",
+     "boardT": 232.5,
+     "fen": "r1b1k1nr/ppppqppp/8/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR w KQkq - 4 6",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 231.0
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Bd6 would blunder the bishop.",
+     "moves": [
+      "Bd6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1k1nr/ppppqppp/8/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR w KQkq - 4 6",
+     "boardT": 237.5,
+     "fen": "r1b1k1nr/ppppqppp/8/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR w KQkq - 4 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 236.2
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "f6 would be fine for Black in this line.",
+     "moves": [
+      "f6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1k1nr/ppppqppp/8/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR w KQkq - 4 6",
+     "boardT": 237.5,
+     "fen": "r1b1k1nr/ppppqppp/8/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR w KQkq - 4 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 236.2
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "f4 forces Black to respond.",
+     "moves": [
+      "f4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1k1nr/ppppqppp/8/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR w KQkq - 4 6",
+     "boardT": 237.5,
+     "fen": "r1b1k1nr/ppppqppp/8/4n3/1b1QP3/2N5/PPP2PPP/R1B1KBNR w KQkq - 4 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14517984661",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 236.2
+    }
+   ]
+  }
+ ]
+}

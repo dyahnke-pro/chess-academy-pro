@@ -1,0 +1,203 @@
+{
+ "moments": [
+  {
+   "i": 64,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Knight to f1 heads toward g3, gathering pieces on the king side.",
+     "moves": [
+      "Nf1",
+      "Ng3"
+     ],
+     "squares": [
+      "f1",
+      "g3"
+     ],
+     "pieces": [],
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 887.5,
+     "fen": "r1bq1rk1/2pnppbp/p1np2p1/1p4B1/3PP3/2PB1N2/PP1N1PPP/R2QR1K1 w - - 2 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 899.1
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Bishop to h4 is one candidate for the bishop, while keeping it on its diagonal is another.",
+     "moves": [
+      "Bh4"
+     ],
+     "squares": [
+      "h4"
+     ],
+     "pieces": [],
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 897.5,
+     "fen": "r1bq1rk1/2pnp1bp/p1np1pp1/1p4B1/3PP3/2PB1N2/PP3PPP/R2QRNK1 w - - 0 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 899.1
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Knight to f1 looks very ugly, but he likes the move anyway.",
+     "moves": [
+      "Nf1"
+     ],
+     "squares": [
+      "f1"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 887.5,
+     "fen": "r1bq1rk1/2pnppbp/p1np2p1/1p4B1/3PP3/2PB1N2/PP1N1PPP/R2QR1K1 w - - 2 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 899.1
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "He compares the knight regrouping to the same idea in the Ruy Lopez.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 897.5,
+     "fen": "r1bq1rk1/2pnp1bp/p1np1pp1/1p4B1/3PP3/2PB1N2/PP3PPP/R2QRNK1 w - - 0 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 899.1
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "He says the opponent's knights are sort of dangling.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 897.5,
+     "fen": "r1bq1rk1/2pnp1bp/p1np1pp1/1p4B1/3PP3/2PB1N2/PP3PPP/R2QRNK1 w - - 0 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 899.1
+    }
+   ]
+  },
+  {
+   "i": 65,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Bishop to h4 could fall into a trap on g5, so it is the wrong square.",
+     "moves": [
+      "Bh4"
+     ],
+     "squares": [
+      "h4",
+      "g5"
+     ],
+     "pieces": [],
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 937.5,
+     "fen": "r1bq1rk1/2pnp1bp/p1np1pp1/1p4B1/3PP3/2PB1N2/PP3PPP/R2QRNK1 w - - 0 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 935.9
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Bishop back to e3 is simply a good square, not needed for defence.",
+     "moves": [
+      "Be3"
+     ],
+     "squares": [
+      "e3"
+     ],
+     "pieces": [],
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 937.5,
+     "fen": "r1bq1rk1/2pnp1bp/p1np1pp1/1p4B1/3PP3/2PB1N2/PP3PPP/R2QRNK1 w - - 0 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 935.9
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Think about where the bishop should go given where the other pieces are heading.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 937.5,
+     "fen": "r1bq1rk1/2pnp1bp/p1np1pp1/1p4B1/3PP3/2PB1N2/PP3PPP/R2QRNK1 w - - 0 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 935.9
+    }
+   ]
+  }
+ ]
+}

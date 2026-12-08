@@ -1,0 +1,129 @@
+{
+ "moments": [
+  {
+   "i": 59,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "If White slips further, the queen is lost and the game with it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "h3"
+      }
+     ],
+     "fenBank": "7k/ppp2pp1/3p3n/4r3/8/2NP3Q/PP1K3P/8 w - - 0 29",
+     "boardT": 607.5,
+     "fen": "6nk/ppp2pp1/3p3p/6P1/8/2NP3Q/PP1K3P/4r3 b - - 1 27",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 53,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 607.0
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The position is now about converting the advantage.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "7k/ppp2pp1/3p3n/4r3/8/2NP3Q/PP1K3P/8 w - - 0 29",
+     "boardT": 607.5,
+     "fen": "6nk/ppp2pp1/3p3p/6P1/8/2NP3Q/PP1K3P/4r3 b - - 1 27",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 53,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 607.0
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "The g-pawn takes on h6.",
+     "moves": [
+      "gxh6"
+     ],
+     "squares": [
+      "g5",
+      "h6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "g5"
+      }
+     ],
+     "fenBank": "7k/ppp2pp1/3p3n/4r3/8/2NP3Q/PP1K3P/8 w - - 0 29",
+     "boardT": 607.5,
+     "fen": "6nk/ppp2pp1/3p3p/6P1/8/2NP3Q/PP1K3P/4r3 b - - 1 27",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 53,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 607.0
+    }
+   ]
+  },
+  {
+   "i": 60,
+   "ideas": []
+  },
+  {
+   "i": 61,
+   "ideas": []
+  },
+  {
+   "i": 62,
+   "ideas": []
+  },
+  {
+   "i": 63,
+   "ideas": []
+  },
+  {
+   "i": 64,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "He is worried he will move the queen by accident.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta",
+     "fenBank": "6nk/pp3pp1/3Q4/7r/8/2NP4/PP1K3P/8 b - - 0 31",
+     "boardT": 627.5,
+     "fen": "7k/ppp2pp1/3p3n/4r3/8/2NP3Q/PP1K3P/8 w - - 0 29",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37606752653",
+     "boardPly": 56,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 628.5
+    }
+   ]
+  }
+ ]
+}

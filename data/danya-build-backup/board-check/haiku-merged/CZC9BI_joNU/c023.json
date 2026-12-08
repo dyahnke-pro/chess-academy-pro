@@ -1,0 +1,180 @@
+{
+ "moments": [
+  {
+   "i": 80,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Knight takes on h4, and the same knight then heads to g6 to crush.",
+     "moves": [
+      "Nxh4",
+      "Ng6"
+     ],
+     "squares": [
+      "h4",
+      "g6"
+     ],
+     "pieces": [],
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 1487.5,
+     "fen": "1r3r1k/R5b1/3R2N1/1B2p3/2P1p1b1/6N1/1P4PP/6K1 b - - 0 28",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 55,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1488.8
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "A rook on g6 would fork his two bishops.",
+     "moves": [
+      "Rg6"
+     ],
+     "squares": [
+      "g6",
+      "c2",
+      "c3"
+     ],
+     "pieces": [],
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 1492.5,
+     "fen": "1r3Nk1/R5b1/3R4/1B2p3/2P1p1b1/6N1/1P4PP/6K1 b - - 0 29",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 57,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1488.8
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "It was important to establish that the knight covers that square.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 1487.5,
+     "fen": "1r3r1k/R5b1/3R2N1/1B2p3/2P1p1b1/6N1/1P4PP/6K1 b - - 0 28",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 55,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1488.8
+    }
+   ]
+  },
+  {
+   "i": 81,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Knight takes on e4 is the simplest route, but a rook on g6 is the stronger fork.",
+     "moves": [
+      "Nxe4",
+      "Rg6"
+     ],
+     "squares": [
+      "e4",
+      "g6"
+     ],
+     "pieces": [],
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 1527.5,
+     "fen": "1r3k2/R5b1/6R1/1B2p3/2P1p1b1/6N1/1P4PP/6K1 b - - 1 30",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 59,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1525.7
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Undefended pieces decide this position, and a rook on g6 forks the bishops.",
+     "moves": [
+      "Rg6"
+     ],
+     "squares": [
+      "g6"
+     ],
+     "pieces": [],
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 1517.5,
+     "fen": "1r3k2/R5b1/3R4/1B2p3/2P1p1b1/6N1/1P4PP/6K1 w - - 0 30",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 58,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1525.7
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Always look for tactical observations to get a leg up on the opponent.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 1527.5,
+     "fen": "1r3k2/R5b1/6R1/1B2p3/2P1p1b1/6N1/1P4PP/6K1 b - - 1 30",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 59,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1525.7
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Either rook can take a bishop here.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r5k1/pp3ppp/8/2p4P/6P1/2bp1n2/P1b2P2/2R3K1 w - - 0 26",
+     "boardT": 1527.5,
+     "fen": "1r3k2/R5b1/6R1/1B2p3/2P1p1b1/6N1/1P4PP/6K1 b - - 1 30",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 59,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1525.7
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,162 @@
+{
+ "moments": [
+  {
+   "i": 97,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Black's Nc6 makes a lot of noise.",
+     "moves": [
+      "Nc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r5k1/p1N4p/1pn1q1p1/8/P2Q4/5P2/1PPRr1PP/2K4R w - - 5 26",
+     "boardT": 1867.5,
+     "fen": "r5k1/p1N4p/1pn1q1p1/8/P2Q4/5P2/1PPRr1PP/2K4R w - - 5 26",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 50,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1866.0
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Queens are powerful but easy to attack, and a queen forced to move can become a liability.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r5k1/p1N4p/1pn1q1p1/8/P2Q4/5P2/1PPRr1PP/2K4R w - - 5 26",
+     "boardT": 1867.5,
+     "fen": "r5k1/p1N4p/1pn1q1p1/8/P2Q4/5P2/1PPRr1PP/2K4R w - - 5 26",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 50,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1866.0
+    }
+   ]
+  },
+  {
+   "i": 98,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "That is a creative move: Black counter-attacks instead of defending.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "r5k1/p1N4p/1pn1q1p1/8/P2Q4/5P2/1PPRr1PP/2K4R w - - 5 26",
+     "boardT": 1882.5,
+     "fen": "r5k1/p1N4p/1pn1q1p1/8/P2Q4/5P2/1PPRr1PP/2K4R w - - 5 26",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 50,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1882.2
+    }
+   ]
+  },
+  {
+   "i": 99,
+   "ideas": [
+    {
+     "kind": "trade",
+     "about": "board",
+     "text": "Taking the queen keeps the material edge, up a knight and two pawns.",
+     "moves": [
+      "Nxe6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [],
+     "fenBank": "r5k1/p6p/1pn1N1p1/8/P2Q4/5P2/1PPRr1PP/2K4R b - - 0 26",
+     "boardT": 1897.5,
+     "fen": "r5k1/p6p/1pn1N1p1/8/P2Q4/5P2/1PPRr1PP/2K4R b - - 0 26",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 51,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1898.7
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Black recaptures the queen, White takes his knight, and White ends up another knight up.",
+     "moves": [
+      "Nxe6",
+      "Nxe6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r5k1/p6p/1pn1N1p1/8/P2Q4/5P2/1PPRr1PP/2K4R b - - 0 26",
+     "boardT": 1897.5,
+     "fen": "r5k1/p6p/1pn1N1p1/8/P2Q4/5P2/1PPRr1PP/2K4R b - - 0 26",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 51,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1898.7
+    }
+   ]
+  },
+  {
+   "i": 100,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "We are going to be up material from here.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r5k1/p6p/1p2N1p1/8/P2n4/5P2/1PPRr1PP/2K4R w - - 0 27",
+     "boardT": 1907.5,
+     "fen": "r5k1/p6p/1pn1N1p1/8/P2Q4/5P2/1PPRr1PP/2K4R b - - 0 26",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 51,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1907.6
+    }
+   ]
+  }
+ ]
+}

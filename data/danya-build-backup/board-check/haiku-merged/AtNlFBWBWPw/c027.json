@@ -1,0 +1,270 @@
+{
+ "moments": [
+  {
+   "i": 83,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Bh6 is no longer possible as a plan, since the queen has left d2.",
+     "moves": [
+      "Bh6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [],
+     "fenBank": "rnq3k1/p5bp/1p2r1p1/3N4/P7/3pBP2/1PP3PP/2KR3R w - - 0 23",
+     "boardT": 1637.5,
+     "fen": "rnq3k1/p5bp/1p2r1p1/3N4/P7/3QBP2/1PP3PP/2KR3R w - - 1 22",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 42,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 1635.8,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Removing the bishop on g7 opens the way to a series of checks.",
+     "moves": [],
+     "squares": [
+      "g7"
+     ],
+     "pieces": [],
+     "fenBank": "rnq3k1/p5bp/1p2r1p1/3N4/P7/3pBP2/1PP3PP/2KR3R w - - 0 23",
+     "boardT": 1637.5,
+     "fen": "rnq3k1/p5bp/1p2r1p1/3N4/P7/3QBP2/1PP3PP/2KR3R w - - 1 22",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 42,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 1635.8,
+     "boardEye": "ok"
+    }
+   ]
+  },
+  {
+   "i": 84,
+   "ideas": []
+  },
+  {
+   "i": 85,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Interposing on d4 contests Black's bishop on g7, Black's strongest piece and only active one.",
+     "moves": [
+      "Bd4"
+     ],
+     "squares": [
+      "d4",
+      "g7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "g7"
+      }
+     ],
+     "fenBank": "rnq3k1/p5bp/1p2r1p1/3N4/P2B4/3p1P2/1PP3PP/2KR3R b - - 1 23",
+     "boardT": 1657.5,
+     "fen": "rnq3k1/p5bp/1p2r1p1/3N4/P2B4/3Q1P2/1PP3PP/2KR3R b - - 2 22",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 43,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1657.8
+    },
+    {
+     "kind": "decision-weight",
+     "about": "general",
+     "text": "Without that bishop, Black's king is exposed to the knight, the queen and perhaps a rook.",
+     "moves": [],
+     "squares": [
+      "g8"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "b",
+       "square": "g8"
+      }
+     ],
+     "fenBank": "rnq3k1/p5bp/1p2r1p1/3N4/P2B4/3p1P2/1PP3PP/2KR3R b - - 1 23",
+     "boardT": 1657.5,
+     "fen": "rnq3k1/p5bp/1p2r1p1/3N4/P2B4/3Q1P2/1PP3PP/2KR3R b - - 2 22",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 43,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1657.8
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Interposing on d4 is a good idea even if the bishops are not traded.",
+     "moves": [
+      "Bd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "rnq3k1/p5bp/1p2r1p1/3N4/P2B4/3p1P2/1PP3PP/2KR3R b - - 1 23",
+     "boardT": 1657.5,
+     "fen": "rnq3k1/p5bp/1p2r1p1/3N4/P2B4/3Q1P2/1PP3PP/2KR3R b - - 2 22",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 43,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1657.8
+    }
+   ]
+  },
+  {
+   "i": 86,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "When unsure what to do, find the pieces that are doing nothing and bring them into the game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnq3k1/p5bp/1p2r1p1/3N4/P7/3pBP2/1PP3PP/2KR3R b - - 5 25",
+     "boardT": 1682.5,
+     "fen": "rnq3k1/p5bp/1p2r1p1/3N4/P7/3QBP2/1PP3PP/2KR3R w - - 1 22",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 42,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 2,
+     "t": 1680.8,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The rook on h1 could have come into play, with h4 a little slow but workable.",
+     "moves": [
+      "h4"
+     ],
+     "squares": [
+      "h1",
+      "h4"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "h1"
+      }
+     ],
+     "fenBank": "rnq3k1/p5bp/1p2r1p1/3N4/P7/3pBP2/1PP3PP/2KR3R b - - 5 25",
+     "boardT": 1682.5,
+     "fen": "rnq3k1/p5bp/1p2r1p1/3N4/P7/3QBP2/1PP3PP/2KR3R w - - 1 22",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 42,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 2,
+     "t": 1680.8,
+     "boardEye": "ok"
+    }
+   ]
+  },
+  {
+   "i": 87,
+   "ideas": [
+    {
+     "kind": "trade",
+     "about": "board",
+     "text": "Black takes on d4, and the bishops come off the board.",
+     "moves": [
+      "Bxd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "g7"
+      }
+     ],
+     "fenBank": "rnq3k1/p6p/1p2r1p1/3N4/P2b4/3Q1P2/1PP3PP/2KR3R w - - 0 23",
+     "boardT": 1692.5,
+     "fen": "rnq3k1/p6p/1p2r1p1/3N4/P2b4/3Q1P2/1PP3PP/2KR3R w - - 0 23",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 44,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 1691.5,
+     "boardEye": "ok"
+    }
+   ]
+  },
+  {
+   "i": 88,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "White still has a long list of moves to work through.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnq3k1/p6p/1p2r1p1/3N4/P2b4/3p1P2/1PP3PP/2KR3R w - - 0 27",
+     "boardT": 1692.5,
+     "fen": "rnq3k1/p6p/1p2r1p1/3N4/P2b4/3Q1P2/1PP3PP/2KR3R w - - 0 23",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5755032846",
+     "boardPly": 44,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 1692.6,
+     "boardEye": "ok"
+    }
+   ]
+  }
+ ]
+}

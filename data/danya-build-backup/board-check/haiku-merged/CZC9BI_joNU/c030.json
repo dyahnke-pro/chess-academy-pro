@@ -1,0 +1,264 @@
+{
+ "moments": [
+  {
+   "i": 116,
+   "ideas": []
+  },
+  {
+   "i": 117,
+   "ideas": []
+  },
+  {
+   "i": 118,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "a4 is played to stop the b-pawn advancing to b5.",
+     "moves": [
+      "a4"
+     ],
+     "squares": [
+      "a4",
+      "b5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/1pp1ppbp/p1np1np1/6B1/P2PP3/2PB1N2/1P3PPP/RN1Q1RK1 b - - 0 8",
+     "boardT": 1782.5,
+     "fen": "r1bq1rk1/2p1ppbp/p1np1np1/1p4B1/3PP3/2PB1N2/PP1N1PPP/R2Q1RK1 w - - 0 9",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1776.9
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Not every so-called threat has to be stopped.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/1pp1ppbp/p1np1np1/6B1/P2PP3/2PB1N2/1P3PPP/RN1Q1RK1 b - - 0 8",
+     "boardT": 1777.5,
+     "fen": "r1bq1rk1/1pp1ppbp/p1np1np1/6B1/P2PP3/2PB1N2/1P3PPP/RN1Q1RK1 b - - 0 8",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "r1bq1rk1/1pp1ppbp/p1np1np1/6B1/3PP3/2PB1N2/PP3PPP/RN1Q1RK1 w - - 0 8",
+     "boardLine": [
+      "a4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1776.9
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Many players automatically play a4 to stop b5 in such positions.",
+     "moves": [
+      "a4"
+     ],
+     "squares": [
+      "a4",
+      "b5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1bq1rk1/1pp1ppbp/p1np1np1/6B1/P2PP3/2PB1N2/1P3PPP/RN1Q1RK1 b - - 0 8",
+     "boardT": 1782.5,
+     "fen": "r1bq1rk1/2p1ppbp/p1np1np1/1p4B1/3PP3/2PB1N2/PP1N1PPP/R2Q1RK1 w - - 0 9",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1776.9
+    }
+   ]
+  },
+  {
+   "i": 119,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "try",
+     "text": "Black's b5 is a positional mistake.",
+     "moves": [
+      "b5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/2p1ppbp/p1np1np1/1p4B1/3PP3/2PB1N2/PP1N1PPP/R2Q1RK1 w - - 0 9",
+     "boardT": 1787.5,
+     "fen": "r1bq1rk1/2p1ppbp/p1np1np1/1p4B1/3PP3/2PB1N2/PP1N1PPP/R2Q1RK1 w - - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1792.7
+    },
+    {
+     "kind": "decision-weight",
+     "about": "general",
+     "text": "A sacrifice on g5 is worth considering in such positions, though maybe premature.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "r1bq1rk1/2p1ppbp/p1np1np1/1p4B1/3PP3/2PB1N2/PP1N1PPP/R2Q1RK1 w - - 0 9",
+     "boardT": 1787.5,
+     "fen": "r1bq1rk1/2p1ppbp/p1np1np1/1p4B1/3PP3/2PB1N2/PP1N1PPP/R2Q1RK1 w - - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1792.7
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "He does not think White has enough for e5 yet.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1bq1rk1/2p1ppbp/p1np1np1/1p4B1/3PP3/2PB1N2/PP1N1PPP/R2Q1RK1 w - - 0 9",
+     "boardT": 1787.5,
+     "fen": "r1bq1rk1/2p1ppbp/p1np1np1/1p4B1/3PP3/2PB1N2/PP1N1PPP/R2Q1RK1 w - - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1792.7
+    }
+   ]
+  },
+  {
+   "i": 120,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Prophylaxis is great, but only when it is necessary.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/2p1ppbp/p1np1np1/1p4B1/3PP3/2PB1N2/PP1N1PPP/R2QR1K1 b - - 1 9",
+     "boardT": 1827.5,
+     "fen": "r1bq1rk1/2pnppbp/p1np2p1/1p4B1/3PP3/2PB1N2/PP3PPP/R2QRNK1 b - - 3 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1828.5
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "After a4, Black will have to deal with a weakness later.",
+     "moves": [
+      "a4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/2p1ppbp/p1np1np1/1p4B1/3PP3/2PB1N2/PP1N1PPP/R2QR1K1 b - - 1 9",
+     "boardT": 1827.5,
+     "fen": "r1bq1rk1/2pnppbp/p1np2p1/1p4B1/3PP3/2PB1N2/PP3PPP/R2QRNK1 b - - 3 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1828.5
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "The bishop goes to e3 as part of transferring pieces.",
+     "moves": [
+      "Be3"
+     ],
+     "squares": [
+      "e3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/2p1ppbp/p1np1np1/1p4B1/3PP3/2PB1N2/PP1N1PPP/R2QR1K1 b - - 1 9",
+     "boardT": 1827.5,
+     "fen": "r1bq1rk1/2pnppbp/p1np2p1/1p4B1/3PP3/2PB1N2/PP3PPP/R2QRNK1 b - - 3 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1828.5
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A move Black plays alone does not mean much by itself.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1bq1rk1/2p1ppbp/p1np1np1/1p4B1/3PP3/2PB1N2/PP1N1PPP/R2QR1K1 b - - 1 9",
+     "boardT": 1827.5,
+     "fen": "r1bq1rk1/2pnppbp/p1np2p1/1p4B1/3PP3/2PB1N2/PP3PPP/R2QRNK1 b - - 3 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "12382575369",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1828.5
+    }
+   ]
+  },
+  {
+   "i": 121,
+   "ideas": []
+  }
+ ]
+}
