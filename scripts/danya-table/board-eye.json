@@ -131,8 +131,8 @@
    "pick": "rnbqkbnr/pp2pppp/3p4/2p5/3PP3/5N2/PPP2PPP/RNBQKB1R"
   },
   "2742.5": {
-   "verdict": "ok",
-   "pick": "3r3r/p7/1k3Q2/3B4/2p3p1/2N3P1/PPP5/6K1"
+   "verdict": "wrong",
+   "pick": "3r3r/p7/1k6/3B4/2p3Q1/2N3P1/PPP5/6K1"
   }
  },
  "0ipLPOAN_m8": {
@@ -143,6 +143,62 @@
   "1342.5": {
    "verdict": "ok",
    "pick": "r2q1rk1/4ppb1/3p2pp/1bpP4/1p2P1P1/7P/PP1QNPB1/R3R1K1"
+  },
+  "177.5": {
+   "verdict": "unsure",
+   "pick": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1"
+  },
+  "1872.5": {
+   "verdict": "ok",
+   "pick": "r1bq1rk1/3np1bp/2p3pB/p2p3n/Np1P4/5P2/PPPQ2P1/1K1R1BNR"
+  },
+  "1997.5": {
+   "verdict": "ok",
+   "pick": "r1bq1rn1/3np2Q/2p1k1p1/p2p2P1/Np1P4/5P2/PPP5/1K1R1BNR"
+  },
+  "2027.5": {
+   "verdict": "ok",
+   "pick": "r1bq1rn1/3np2Q/2p1k1p1/p2p2P1/Np1P4/5P2/PPP5/1K1R1BNR"
+  },
+  "2062.5": {
+   "verdict": "ok",
+   "pick": "r1bq1rn1/3n4/2pk2p1/p2pp1P1/Np1P4/5P2/PPP4Q/1K2RBNR"
+  },
+  "2122.5": {
+   "verdict": "ok",
+   "pick": "r1bq1rn1/3np2Q/2pk2p1/p2p2P1/Np1P4/5P2/PPP5/1K2RBNR"
+  },
+  "2642.5": {
+   "verdict": "unsure",
+   "pick": "rnbqk2r/ppppppbp/5np1/8/2P5/2NP2P1/PP2PP1P/R1BQKBNR"
+  },
+  "2972.5": {
+   "verdict": "ok",
+   "pick": "2r3k1/p3ppbp/1p4p1/3p4/3P4/2rNPPP1/P3K2P/2R2R2"
+  },
+  "2977.5": {
+   "verdict": "ok",
+   "pick": "2r3k1/p3ppbp/1p4p1/3p4/3P4/2rNPPP1/P3K2P/2R2R2"
+  },
+  "3067.5": {
+   "verdict": "ok",
+   "pick": "6k1/p6p/1p2p1p1/3p4/3P2P1/3NP3/rb2K2P/5R2"
+  },
+  "3097.5": {
+   "verdict": "ok",
+   "pick": "4R3/5k1p/1p4p1/3p4/3P2P1/p2KP3/1r5P/8"
+  },
+  "3142.5": {
+   "verdict": "ok",
+   "pick": "R7/5k1p/6p1/1p1p4/3P2P1/pr2P3/4K2P/8"
+  },
+  "3197.5": {
+   "verdict": "ok",
+   "pick": "8/R6p/6p1/3k2P1/1p1P3P/r7/p1K5/8"
+  },
+  "3207.5": {
+   "verdict": "ok",
+   "pick": "8/7p/6p1/3k2P1/3P3P/p7/p1K5/8"
   }
  },
  "1AMYr01rkHE": {
@@ -157,6 +213,10 @@
   "512.5": {
    "verdict": "ok",
    "pick": "6k1/8/p3q1p1/Pb2p2p/4Pb2/1p1pBP1n/1P1N2P1/R3Q2K"
+  },
+  "592.5": {
+   "verdict": "ok",
+   "pick": "8/8/p7/PR2p1k1/3nPp1p/1p1p1P2/1P1N1KP1/8"
   }
  },
  "1rcEbI44WqE": {

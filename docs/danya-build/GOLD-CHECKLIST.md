@@ -22,11 +22,11 @@ was re-picked with it (`pick2`) and the by-eye verdicts hold only for the pick t
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | -B2wrOqn5sQ | Haiku merged | 476 | [x] by hand: PogChamps 3 commentary, RainnWilson vs TurboFisto (Moistcr1tikal), 2 games (chess.com 7930996683, 7932323877) | [x] 803 frames; 22 ok, 441 fixed, 13 unreadable (his commentary of their game: the bank had no board) | [x] 10/10 | 100% (38/38) | 100% (425/425; 13 held out) | [x] |
 | 2 | -FRuDd_oXz4 | Haiku merged | 373 | [x] 1 game, 38/38 bank moments placed | [x] 525 frames; 134 ok, 225 fixed, 14 unreadable (game 2 vs Calum_Miller is not in the chess.com archive: held out) | [x] 10/10 + 1 close | 100% (167/167; 0 held out) | 100% (192/192; 14 held out) | [x] |
-| 3 | -Y5bZoD6TM0 | Haiku merged | 381 | [x] 1 game, 55/55 bank moments placed | [ ] | [ ] | | | [ ] |
-| 4 | 0ipLPOAN_m8 | Haiku merged | 455 | [x] 1 game, 74/74 bank moments placed | [ ] | [ ] | | | [ ] |
+| 3 | -Y5bZoD6TM0 | Haiku merged | 381 | [x] 1 game, 55/55 bank moments placed | [x] 597 frames; 137 ok, 150 fixed, 90 unreadable, 4 other-game | [x] 10/10 + 3 close (1 wrong, held) | 100.0% (96/96) | 100.0% (191/191; 90 held out, 4 sample excluded) | [x] |
+| 4 | 0ipLPOAN_m8 | Haiku merged | 455 | [x] 1 game, 74/74 bank moments placed | [x] 683 frames; 176 ok, 153 fixed, 126 unreadable, 0 other-game | [x] 10/10 + 18 close (2 unsure, held) | 100.0% (298/298; 67 held out) | 100.0% (31/31; 59 held out) | [x] |
 | 5 | 1671V8LrEwk | gold (5-game benchmark) | 94 | [x] 1 game, 39/45 bank moments placed | [x] 235 frames (final reader); 67 ok, 20 fixed, 2 unreadable, 5 other-game (McNab–Rozentalis sample) | [x] 10/10 + all close picks seen | 100% (82/82; 0 held out) | 100% (5/5; 2 held out, 5 sample excluded) | [x] |
-| 6 | 1AMYr01rkHE | Haiku merged | 247 | [x] 1 game, 64/68 bank moments placed | [ ] | [ ] | | | [ ] |
-| 7 | 1rcEbI44WqE | Haiku merged | 149 | [x] 1 game, 90/90 bank moments placed | [ ] | [ ] | | | [ ] |
+| 6 | 1AMYr01rkHE | Haiku merged | 247 | [x] 1 game, 64/68 bank moments placed | [x] 354 frames; 91 ok, 151 fixed, 5 unreadable, 0 other-game | [x] 10/10 + all close picks seen | 100.0% (106/106; 5 held out) | 100.0% (136/136) | [x] |
+| 7 | 1rcEbI44WqE | Haiku merged | 149 | [x] 1 game, 90/90 bank moments placed | [x] 243 frames; 126 ok, 23 fixed, 0 unreadable, 0 other-game | [x] 10/10 + 1 close | 100.0% (143/143) | 100.0% (6/6) | [x] |
 | 8 | 1tbpB-Qrqds | Haiku merged | 361 | [x] 1 game, 20/20 bank moments placed | [ ] | [ ] | | | [ ] |
 | 9 | 25w0mYsx_Lk | Haiku merged | 160 | [x] 1 game, 23/23 bank moments placed | [ ] | [ ] | | | [ ] |
 | 10 | 26ZXZEiudhA | gold (5-game benchmark) | 192 | [x] 1 game, 38/41 bank moments placed | [x] 381 frames; 99 ok, 83 fixed, 7 unreadable, 3 other-game | [x] 10/10 + all close picks seen | 100% (133/133; 3 held out) | 100% (49/49; 4 held out, 3 sample excluded) | [x] |
