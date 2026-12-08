@@ -35,7 +35,7 @@ export function queenMeetsQueen(fenBefore: string, san: string): QueenMeetsQueen
   if (!raidFen) return null;
   const raid = new Chess(raidFen);
   for (const m of raid.moves({ square: mv.to, verbose: true })) {
-    if (!m.captured || m.captured === 'k') continue;
+    if (!m.captured || m.captured === 'k' || m.captured === 'q') continue;
     if (legalSeeGainFor(after, m.to, raider) > 0) targets.push(m.to);
   }
   if (targets.length !== 1) return null;

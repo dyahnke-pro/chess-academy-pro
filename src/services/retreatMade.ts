@@ -38,6 +38,9 @@ export function retreatMade(fenBefore: string, san: string): RetreatMade | null 
   const back = me === 'w' ? '1' : '8';
   const bishops = c.board().flat().filter((p): p is NonNullable<typeof p> => !!p && p.type === 'b' && p.color === me && p.square[1] !== back);
   for (const b of bishops) {
+    // A way BACK: the square is nearer the mover's own back rank.
+    const back1 = (sq: string): number => (me === 'w' ? Number(sq[1]) : 9 - Number(sq[1]));
+    if (back1(mv.from) >= back1(b.square)) continue;
     if (bishopSteps(fenBefore, me, b.square).has(mv.from)) continue;
     if (!bishopSteps(after, me, b.square).has(mv.from)) continue;
     // Safe on the square it would step back to.

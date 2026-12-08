@@ -11,7 +11,8 @@
 //
 // chess.js only. The move is a pawn's non-capture onto its fourth rank (rank 5
 // for White, rank 4 for Black). On a neighbouring file the enemy pawn stands
-// on its home rank with the two squares in front of it empty.
+// on its home rank with the two squares in front of it empty. Wing pawns
+// only (a, b, g, h files).
 import { Chess, type Color, type Square } from 'chess.js';
 
 export interface PassantHold { mover: Color; pawn: Square; held: Square; step: Square; double: Square; capture: string }
@@ -26,6 +27,9 @@ export function passantHold(fenBefore: string, san: string): PassantHold | null 
   const enemy: Color = me === 'w' ? 'b' : 'w';
   const fourth = me === 'w' ? 5 : 4;
   if (Number(mv.to[1]) !== fourth) return null;
+  // A wing pawn: a centre push beside a home pawn is a space move, and the
+  // en passant hold there is not the point of it.
+  if (!'abgh'.includes(mv.to[0])) return null;
   const home = enemy === 'w' ? 2 : 7;
   const stepRank = enemy === 'w' ? 3 : 6;
   const f = mv.to.charCodeAt(0);
