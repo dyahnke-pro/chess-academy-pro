@@ -32,7 +32,8 @@ it.runIf(process.env.B2_FIRE === '1')('fire rates', { timeout: 3_600_000 }, () =
     if (only === 'capture') { try { if (moveStops(r.fen, san, true).some((s) => s.kind === 'capture')) hit('moveStops.capture'); } catch { /* skip */ } continue; }
     try {
       const ps = purposeIdeas({ fenBefore: r.fen, san, lines: [], before: an, after: [], passAfter: [] });
-      for (const k of ['room', 'wrongWing', 'releasesTension'] as const) if (ps.some((p) => p.kind === k)) hit(`purpose.${k}`);
+      for (const k of ['room', 'wrongWing', 'releasesTension', 'takesRetreat'] as const) if (ps.some((p) => p.kind === k)) hit(`purpose.${k}`);
+      if (ps.length) hit('purpose.ANY');
     } catch { /* skip */ }
     try { if (moveStops(r.fen, san, true).some((s) => s.kind === 'capture')) hit('moveStops.capture'); } catch { /* skip */ }
     try { if (breakPrep(r.fen, san, [])?.reason === 'backs-square') hit('breakPrep.backs-square'); } catch { /* skip */ }
@@ -41,13 +42,19 @@ it.runIf(process.env.B2_FIRE === '1')('fire rates', { timeout: 3_600_000 }, () =
       if (lines.slice(1, 4).some((x) => { const m = c.moves({ verbose: true }).find((y) => y.from + y.to === x.uci[0].slice(0, 4)); const h = m ? handsSquareReason(r.fen, m) : null; return h?.kind === 'hands-square' && h.piece === 'rook'; })) hit('whyNot.hands-square-rook');
     } catch { /* skip */ }
     try {
-      void el;
       const la = byKey.get(key(fenAfter)) ?? [];
       if (la.length) withAfter += 1;
       const pk = planIdeas({ fen: fenAfter, prior: { fenBefore: r.fen, san }, lines: la });
       if (pk.some((p) => p.kind === 'storm-slow' && !!p.storm)) hit('plan.storm-supported(after-read boards)');
       if (pk.some((p) => p.kind === 'central-squares')) hit('plan.central-squares(after-read boards)');
       if (pk.some((p) => p.kind === 'if-kicked' && p.played)) hit('plan.if-kicked-played');
+      if (pk.some((p) => p.kind === 'tension-gone')) hit('plan.tension-gone');
+      if (pk.some((p) => p.kind === 'move-order')) hit('plan.move-order(no book loaded)');
+      const pb = planIdeas({ fen: r.fen, prior: null, lines: el });
+      if (pb.some((p) => p.kind === 'storm-slow' && !!p.storm?.hope)) hit('plan.storm-hope');
+      if (pb.some((p) => p.kind === 'develop-next' && !!p.then)) hit('plan.develop-next-target');
+      if (pb.some((p) => p.kind === 'if-kicked' && !p.played)) hit('plan.if-kicked-try');
+      if (pb.length) hit('plan.ANY(all planIdeas kinds)');
     } catch { /* skip */ }
   }
   console.log('BOARDS', boards, 'WITH_AFTER_READ', withAfter);
