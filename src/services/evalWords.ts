@@ -362,16 +362,15 @@ function kindsOf(c: Chess): [number, number, number, number] {
 }
 const pointsOf = (d: readonly number[]): number => d[0] * 9 + d[1] * 5 + d[2] * 3 + d[3];
 
-const PIECE_POINTS: Record<string, number> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 100 };
-/** A capture the side to move has that wins a PIECE outright: the target is
- *  worth more than the capturer, or nothing of its owner guards it. Pawns are
- *  not counted — a loose pawn in a long line is not the trade still running. */
-function capturePending(c: Chess): boolean {
-  const them: Side = c.turn() === 'w' ? 'b' : 'w';
-  for (const m of c.moves({ verbose: true })) {
-    if (!m.captured || m.captured === 'p' || m.flags.includes('e')) continue;
-    if (PIECE_POINTS[m.captured] > PIECE_POINTS[m.piece]) return true;
-    if (!c.isAttacked(m.to as Square, them)) return true;
+/** The engine's line takes a PIECE (not a pawn) in its next moves: the trade
+ *  is still running through a zwischenzug ("Nge5, …Nd5, then Rxd1"), so two
+ *  quiet plies do not settle it. `c` is left as it was. */
+function pieceTakenNext(c: Chess, next: readonly string[]): boolean {
+  const probe = new Chess(c.fen());
+  for (const u of next) {
+    let m;
+    try { m = probe.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); } catch { return false; }
+    if (m.captured && m.captured !== 'p') return true;
   }
   return false;
 }
@@ -412,7 +411,7 @@ export function lineComesTo(fen: string, top: EvalLine | undefined, lastTo: stri
   const first = sideOf(fen);
   const now = kindsOf(c);
   const sans: string[] = [];
-  let last = 0; let caps = 0; let quiet = 0; let fenEnd = fen; let settled = false;
+  let last = 0; let caps = 0; let quiet = 0; let fenEnd = fen;
   for (let i = 0; i < Math.min(top.moves.length, COMES_TO_PLIES); i += 1) {
     const u = top.moves[i];
     let m;
@@ -425,9 +424,9 @@ export function lineComesTo(fen: string, top: EvalLine | undefined, lastTo: stri
     // Settled: two quiet plies AND nothing left hanging — a zwischenzug
     // ("Ne5, …Nd5, then Rxd1") keeps the trade open until the loose piece
     // is taken (his "turned the edge into a whole extra knight").
-    if (quiet >= 2 && last > 0 && !capturePending(c)) { settled = true; break; }
+    if (quiet >= 2 && last > 0 && !pieceTakenNext(c, top.moves.slice(i + 1, i + 3))) break;
   }
-  if (!settled || last < 2 || caps < 2 || quiet < 1) return null;
+  if (last < 2 || caps < 2 || quiet < 1) return null;
   const end = kindsOf(new Chess(fenEnd));
   const edgeNow = pointsOf(now);
   const edgeEnd = pointsOf(end);
@@ -486,7 +485,7 @@ export function lineGoesDry(fenBefore: string, san: string, after: EvalLine | un
     if (m.captured || m.promotion) { last = sans.length; caps += 1; quiet = 0; fenEnd = c.fen(); continue; }
     if (c.inCheck()) { quiet = 0; continue; }
     quiet += 1;
-    if (quiet >= 2 && !capturePending(c)) { settled = true; break; }
+    if (quiet >= 2 && !pieceTakenNext(c, after.moves.slice(i + 1, i + 3))) { settled = true; break; }
   }
   if (!settled || caps < 3) return null;
   const end = new Chess(fenEnd);

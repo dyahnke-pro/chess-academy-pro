@@ -24,7 +24,7 @@ describe('lineGoesDry — trades that change nothing but the piece count', () =>
     expect(ld).not.toBeNull();
     expect(ld!.sans).toEqual(['Bxd2+', 'Nbxd2', 'd5', 'exd5', 'Nxd5']);
     const text = renderLineGoesDry({ sans: ld!.sans, first: 'you', fenStart: fen });
-    expect(text).toMatch(/dry, level|nothing is left to play for/);
+    expect(text).toMatch(/dry/);
   });
   it('not when the engine sees an edge', () => {
     expect(lineGoesDry(fen, 'Bxd2+', { evaluation: 90, mate: null, moves: ['b1d2', 'd7d5', 'e4d5', 'f6d5', 'd1b3', 'c6a5', 'b3a4', 'a5c6'] })).toBeNull();

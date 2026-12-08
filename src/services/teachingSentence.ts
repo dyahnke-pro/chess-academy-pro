@@ -4331,8 +4331,8 @@ export function renderLineGoesDry(v: { sans: readonly string[]; first: LineSeat;
   const line = lineShape(v.sans, v.first, v.fenStart, null);
   const k = stemKeyOf(`${v.fenStart}|${v.sans.join(' ')}|dry`);
   return rotateStem([
-    `${line[0].toUpperCase()}${line.slice(1)} trades down to a dry, level position: the material stays even and the engine sees no edge for either side.`,
-    `After ${line}, pieces come off and nothing is left to play for: material even, the engine dead level.`,
+    `After ${line}, the trades leave a dry, level position: the material is even and the engine sees no edge for either side.`,
+    `Once ${line}, pieces are off, the material is even and the engine calls it dead level: a dry position.`,
   ], k);
 }
 
