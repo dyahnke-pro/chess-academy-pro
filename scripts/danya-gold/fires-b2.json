@@ -201,5 +201,27 @@
   "student": "w",
   "computer": "moveStops",
   "claim": "stops Bg5, which would pin their knight on f6 against their queen"
+ },
+ {
+  "video": "475QvJRimkI",
+  "id": "475QvJRimkI#184",
+  "idea": "Black chose ...Rde8 over ...Be7, which loosens central control",
+  "fen": "2k1rr2/ppqn1ppp/2pb1n2/4p1B1/2NPP3/2PB1R2/PP4PP/R3Q1K1 w - - 9 15",
+  "san": "Rde8",
+  "computer": "purposeIdeas",
+  "claim": "",
+  "status": "depth-dependent",
+  "why": "\u2026Be7 is not in the five engine lines on the board before \u2026Rde8 (h6 145, Rfe8 148, Rde8 160, Kb8 174, Rh8 184), so it has no price. On the board, \u2026Be7 leaves e5 with the same number of guards (Bd6 leaves, and Qc7 guards e5 through d6). No computer can say 'loosens central control' truthfully from this board. It needs a deeper multipv read that includes \u2026Be7."
+ },
+ {
+  "video": "475QvJRimkI",
+  "id": "475QvJRimkI#248",
+  "idea": "The Rxf6 and Nd6+ idea essentially won the game",
+  "fen": "2k1r3/ppqnn2p/2p1Qpp1/4b3/2N1P3/2PB1R2/PP4P1/5R1K w - - 2 24",
+  "san": "Re8",
+  "computer": "",
+  "claim": "",
+  "status": "excluded",
+  "why": "In the corrected r1 data (2af95b8d) this index is the tactic-found recap 'Rxf6 and Nd6+ won the game', not the pawn-defence move-purpose I was assigned. It is a tactic-family idea, outside B2's move-purpose and plan scope."
  }
 ]

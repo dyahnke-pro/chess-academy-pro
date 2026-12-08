@@ -1975,7 +1975,14 @@ export function planIdeas(input: PlanIdeasInput): PlanIdea[] {
   if (input.prior) {
     for (const p of [guard(() => targetGone(input.prior!, input.fen), null), castleSignal(input.prior, input.fen), pawnFreed(input.prior, input.fen), targetShift(input.prior, input.fen)]) if (p) out.push(p);
   }
-  return input.prior ? out.filter((p) => EVENT_KINDS.has(p.kind) || planIsNew(p, input.prior!, input.fen)) : out;
+  if (!input.prior) return out;
+  // What stood before the move: the plans on the board before it, read off its
+  // own engine lines (the surface's priorLines). A standing plan that was
+  // already there is not new, whichever squares it touches.
+  const was = input.priorLines && input.priorLines.length > 0
+    ? planIdeas({ fen: input.prior.fenBefore, prior: null, lines: input.priorLines }).filter((p) => !EVENT_KINDS.has(p.kind))
+    : [];
+  return out.filter((p) => EVENT_KINDS.has(p.kind) || (planIsNew(p, input.prior!, input.fen) && !was.some((w) => samePlan(w, p))));
 }
 
 /** Kinds read off the move that reached the board, or gated as new already:
@@ -2001,7 +2008,24 @@ function planIsNew(p: PlanIdea, prior: { fenBefore: string; san: string }, fen: 
     if (b.attackers(s, m.color).includes(m.from as Square)) touched.add(s);
   }
   if (m.isKingsideCastle() || m.isQueensideCastle()) return true;
-  return planIdeaSquares(p).some((s) => touched.has(s));
+  // A line plan is new when its FIRST step answers the move: it moves the
+  // piece the move hit or freed, or lands where the move changed things.
+  const sqs = p.kind === 'line-plan' ? (p.steps[0] ? [p.steps[0].move] : []).flatMap((san) => (san.match(/[a-h][1-8]/g) ?? [])) : planIdeaSquares(p);
+  return sqs.some((s) => touched.has(s));
+}
+/** Two readings of one standing plan: same kind and side, and — for a line
+ *  plan — the same first step (check and capture marks aside), otherwise the
+ *  same squares. */
+function samePlan(a: PlanIdea, b: PlanIdea): boolean {
+  if (a.kind !== b.kind) return false;
+  const sideOf = (p: PlanIdea): unknown => ('side' in p ? p.side : null);
+  if (sideOf(a) !== sideOf(b)) return false;
+  if (a.kind === 'line-plan' && b.kind === 'line-plan') {
+    const first = (p: typeof a): string => (p.steps[0]?.move ?? '').replace(/[+#x]/g, '');
+    return first(a) === first(b);
+  }
+  const k = (p: PlanIdea): string => [...new Set(planIdeaSquares(p))].sort().join(',');
+  return k(a) === k(b);
 }
 const SQUARES: readonly Square[] = Array.from({ length: 64 }, (_, i) => `${'abcdefgh'[i % 8]}${Math.floor(i / 8) + 1}` as Square);
 

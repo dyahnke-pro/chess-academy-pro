@@ -29,6 +29,17 @@ it.runIf(process.env.B2_FIRE === '1')('fire rates', { timeout: 3_600_000 }, () =
     let san: string; let fenAfter: string; let mv;
     try { const c = new Chess(r.fen); const u = lines[0].uci[0]; mv = c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); san = mv.san; fenAfter = c.fen(); } catch { continue; }
     const only = process.env.B2_ONLY;
+    if (only === 'plankinds') {
+      const la = byKey.get(key(fenAfter)) ?? [];
+      if (!la.length) { continue; }
+      withAfter += 1;
+      try {
+        const pk = planIdeas({ fen: fenAfter, prior: { fenBefore: r.fen, san }, lines: la, priorLines: el });
+        for (const k of new Set(pk.map((p) => p.kind))) hit(`kind.${k}`);
+        if (pk.length) hit('plan.ANY');
+      } catch { /* skip */ }
+      continue;
+    }
     if (only === 'kicktry') { try { if (planIdeas({ fen: r.fen, prior: null, lines: el }).some((p) => p.kind === 'if-kicked' && !p.played)) hit('plan.if-kicked-try'); } catch { /* skip */ } continue; }
     if (only === 'capture') { try { if (moveStops(r.fen, san, true).some((s) => s.kind === 'capture')) hit('moveStops.capture'); } catch { /* skip */ } continue; }
     try {
@@ -59,5 +70,6 @@ it.runIf(process.env.B2_FIRE === '1')('fire rates', { timeout: 3_600_000 }, () =
     } catch { /* skip */ }
   }
   console.log('BOARDS', boards, 'WITH_AFTER_READ', withAfter);
-  for (const [k, v] of Object.entries(n)) console.log('FIRE', k, v, `${(100 * v / boards).toFixed(1)}%`);
+  const den = process.env.B2_ONLY === 'plankinds' ? withAfter : boards;
+  for (const [k, v] of Object.entries(n).sort((a, b) => b[1] - a[1])) console.log('FIRE', k, v, `${(100 * v / den).toFixed(1)}%`);
 });
