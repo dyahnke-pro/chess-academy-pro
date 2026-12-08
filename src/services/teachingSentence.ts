@@ -4257,3 +4257,15 @@ export function renderRepeatForTime(v: { mine: boolean; check: string; back: str
     ], stemKeyOf(`${v.check}|${v.back}`))
     : `They can play ${v.check} and come back with ${v.back} to gain time on the clock; they are winning, so expect them to play on after it.`;
 }
+
+/** THE PAWN THAT HOLDS A HOME PAWN BY EN PASSANT (`passantHold`). `mine`: the
+ *  student pushed. Moves come marked (Black's with the ellipsis). */
+export function renderPassantHold(v: { mine: boolean; san: string; held: string; step: string; double: string; capture: string }): string {
+  if (v.mine) {
+    return rotateStem([
+      `${v.san} holds their pawn on ${v.held}: ${v.step} runs into your pawn, and ${v.double} is met by ${v.capture} en passant.`,
+      `After ${v.san} their ${v.held} pawn cannot get going: a single step is taken, and the double step to ${v.double} is taken en passant with ${v.capture}.`,
+    ], stemKeyOf(`${v.san}|${v.held}`));
+  }
+  return `Their ${v.san} holds your pawn on ${v.held}: ${v.step} runs into it, and ${v.double} is met by ${v.capture} en passant.`;
+}

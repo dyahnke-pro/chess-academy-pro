@@ -213,6 +213,7 @@ import { harmlessCheck } from './harmlessCheck';
 import { pawnShutsKing } from './pawnShutsKing';
 import { retreatMade } from './retreatMade';
 import { repeatForTime } from './repeatForTime';
+import { passantHold } from './passantHold';
 import { complexMoot } from './complexMoot';
 import { rookBlocked, fileOpener } from './fileReads';
 import { breakWaits } from './breakWaits';
@@ -221,7 +222,7 @@ import { simplifyAhead } from './simplifyAhead';
 import { noMateYet } from './noMateYet';
 import { uncontestedBishop } from './uncontestedBishop';
 import { kingQueenLine, developWhenAhead, queenGuardsMinor, bishopsVsKnights, rookVsMinors } from './principleTriggers';
-import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderPawnShutsKing, renderRetreatMade, renderRepeatForTime, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad, renderSimplifyAhead, renderNoMateYet, renderQueenCornered, renderUncontestedBishop, renderKingQueenLine, renderDevelopWhenAhead, renderQueenGuardsMinor, renderBishopsVsKnights, renderRookVsMinors } from './teachingSentence';
+import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderPawnShutsKing, renderRetreatMade, renderRepeatForTime, renderPassantHold, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad, renderSimplifyAhead, renderNoMateYet, renderQueenCornered, renderUncontestedBishop, renderKingQueenLine, renderDevelopWhenAhead, renderQueenGuardsMinor, renderBishopsVsKnights, renderRookVsMinors } from './teachingSentence';
 import { blockade, blockadeLine } from './blockade';
 import { tradeOfferAt, tradeOfferLine } from './tradeOffer';
 import { fileTradeAt, fileTradeLine } from './fileTrade';
@@ -4803,6 +4804,20 @@ export const BOARD_COMPUTERS = {
         const text = renderRepeatForTime({ mine, check: mark(rt.check), back: mark(rt.back) });
         const key = `repeat-for-time:${rt.side}:${rt.from}${rt.to}`;
         out.push(fact({ key, claims: [key, `repeating-checks:${rt.side}`], text, proof: NO_PROOF.description, squares: [rt.from, rt.to], stakes: null,
+          seat: mine ? 'student' : 'opponent', namesStudentMove: mine, thread: LOCAL_THREAD, fen: fenAfter }));
+      }
+      // THE PAWN THAT HOLDS A HOME PAWN BY EN PASSANT (his "later …a4 can meet
+      // b4 with en passant").
+      const ph = passantHold(fenBefore, san);
+      if (ph) {
+        const mine = ph.mover === student;
+        let moveSan = san;
+        try { moveSan = new Chess(fenBefore).move(san).san; } catch { /* keep */ }
+        const mark = (x: string, side: 'w' | 'b'): string => (side === 'b' ? `…${x}` : x);
+        const text = renderPassantHold({ mine, san: mark(moveSan, ph.mover), held: ph.held, step: ph.step,
+          double: ph.double, capture: mark(ph.capture, ph.mover) });
+        const key = `passant-hold:${ph.pawn}:${ph.held}`;
+        out.push(fact({ key, claims: [key], text, proof: NO_PROOF.description, squares: [ph.pawn, ph.held, ph.double], stakes: null,
           seat: mine ? 'student' : 'opponent', namesStudentMove: mine, thread: LOCAL_THREAD, fen: fenAfter }));
       }
       // THE HARMLESS CHECK: the move checks, and a knight or bishop blocks it
