@@ -1,0 +1,737 @@
+[
+{
+"id": "1671V8LrEwk#12",
+"kind": "pawn-break",
+"idea": "Alternatively the tempo allows the central strike d5",
+"board": "r1bqk2r/pppp1ppp/2n2n2/8/1bBPP3/5N2/PP3PPP/RNBQK2R w KQkq - 1 7",
+"about": "try"
+},
+{
+"id": "1671V8LrEwk#17",
+"kind": "trade",
+"idea": "Nc3 offers Black a favourable trade",
+"board": "r1bqk2r/pppp1ppp/2n5/8/1bBPn3/2N2N2/PP1B1PPP/R2QK2R b KQkq - 1 8",
+"about": "board"
+},
+{
+"id": "1671V8LrEwk#46",
+"kind": "weakness",
+"idea": "With the king on e8 that loose knight would be a real danger",
+"board": "r4rk1/p1p2ppp/1pn1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 w - - 0 17",
+"about": "try"
+},
+{
+"id": "1671V8LrEwk#60",
+"kind": "decision-weight",
+"idea": "h6 also fine; in slower play Rfe8 to grab the open file first",
+"board": "r4rk1/p4ppp/1pp5/n2p4/8/P1q2N2/5PPP/1Q2RBK1 w - - 0 22",
+"about": "try"
+},
+{
+"id": "1671V8LrEwk#67",
+"kind": "weakness",
+"idea": "g6 weakens dark squares, irrelevant without an enemy dark bishop",
+"board": "4r1k1/p4p1p/1pp3p1/n2p4/P7/2q2N1P/5PP1/1Q3BK1 w - - 0 26",
+"about": "board"
+},
+{
+"id": "26ZXZEiudhA#121",
+"kind": "weakness",
+"idea": "If White plays a4 himself, he weakens his queenside for us",
+"board": "r5k1/2p1p1b1/1pnq2pp/p2p1b2/3P1r2/1NP2N1P/PP1Q1PP1/2KR3R w - - 0 16",
+"about": "try"
+},
+{
+"id": "26ZXZEiudhA#140",
+"kind": "endgame-technique",
+"idea": "Ignore his threats; the h-pawn runs too fast to be stopped",
+"board": "2r3k1/3Rp3/1p3b1p/5Pp1/7r/1PP1RP1P/1K6/8 w - - 2 30",
+"about": "board"
+},
+{
+"id": "26ZXZEiudhA#171",
+"kind": "piece-square",
+"idea": "White Nc5 is good since it can swing back to d3",
+"board": "rnbq2k1/ppp1prb1/6pp/3p4/3PN3/2P2N1P/PP3PP1/R1BQK2R w KQ - 0 10",
+"about": "board"
+},
+{
+"id": "26ZXZEiudhA#33",
+"kind": "pawn-break",
+"idea": "Re1 discourages the ...e5 break",
+"board": "r1br2k1/1pp1Bppp/p1n1p3/3n4/PqBP4/1P3N1P/2P1NPP1/R2Q1RK1 b - - 0 13",
+"about": "board"
+},
+{
+"id": "26ZXZEiudhA#45",
+"kind": "decision-weight",
+"idea": "Which knight goes to e5 depends on Black's reply",
+"board": "r2r2k1/2pb1ppp/ppn1p2q/3n4/P1BP4/1P1N1N1P/2P2PP1/R2QR1K1 b - - 1 18",
+"about": "board"
+},
+{
+"id": "26ZXZEiudhA#70",
+"kind": "decision-weight",
+"idea": "Retreating moves like Ne2 can be perfectly good; avoid superficial judgement",
+"board": "r1b2rk1/1pp1bppp/p1nqpn2/6B1/P1BP4/2N2N1P/1PP2PP1/R2Q1RK1 b - - 0 10",
+"about": "board"
+},
+{
+"id": "26ZXZEiudhA#82",
+"kind": "trade",
+"idea": "No need for Nxd7: White's knight is good, Black's bishop bad",
+"board": "r2r2k1/1ppb1ppp/p1n1p2q/2Nn4/P1BP4/1P3N1P/2P2PP1/R2QR1K1 b - - 7 17",
+"about": "board"
+},
+{
+"id": "2Mys0GRUgM4#26",
+"kind": "pawn-break",
+"idea": "\u2026b5 starts a queenside attack on the white king",
+"board": "rn1q1rk1/pp1b1pbp/2pp1np1/3Pp3/2P1P3/2N1BP2/PP1Q2PP/R3KBNR w KQ - 2 9",
+"about": "board"
+},
+{
+"id": "2Mys0GRUgM4#29",
+"kind": "weakness",
+"idea": "dxc6 leaves the d6 pawn exposed and weak",
+"board": "rn1q1rk1/p2b1pbp/2Pp1np1/1p2p3/2P1P3/2N1BP2/PP1Q2PP/2KR1BNR b - - 0 10",
+"about": "board"
+},
+{
+"id": "2Mys0GRUgM4#38",
+"kind": "weakness",
+"idea": "The d6 pawn is hit three times: rook, queen and knight",
+"board": "r2q1rk1/p2b1pbp/2np1np1/1p2p3/2P1P3/2N1BP2/PP1Q2PP/2KR1BNR w - - 0 11",
+"about": "board"
+},
+{
+"id": "2Mys0GRUgM4#42",
+"kind": "trade",
+"idea": "If the d7 bishop moves, trade queens: great when two pawns up",
+"board": "r2q1rk1/3b1pbp/2nQ1np1/pN2p3/2P1P3/4BP2/PP4PP/2KR1BNR b - - 0 12",
+"about": "try"
+},
+{
+"id": "2Mys0GRUgM4#48",
+"kind": "king-safety",
+"idea": "The king is safe on c1; Black can't use it",
+"board": "r2q1rk1/3b1pbp/3Q1np1/pN2p3/1nP1P3/P3BP2/1P4PP/2KR1BNR b - - 0 13",
+"about": "board"
+},
+{
+"id": "2Mys0GRUgM4#68",
+"kind": "threat-answered",
+"idea": "If \u2026Nd4, simply take the knight; c4 is well defended",
+"board": "2rr2k1/5p1p/1qn2bp1/pN2p3/2P1P3/P4P2/1PQ3PP/2KR1BNR b - - 4 18",
+"about": "try"
+},
+{
+"id": "2Mys0GRUgM4#76",
+"kind": "pawn-break",
+"idea": "h5 to rip open the h-file",
+"board": "1r1r2k1/5p1p/6p1/p1q5/2PpP2P/P2BbP2/1PQ1N1P1/K2R3R b - - 0 24",
+"about": "board"
+},
+{
+"id": "2Mys0GRUgM4#79",
+"kind": "piece-square",
+"idea": "f4 shuts in Black's e3 bishop",
+"board": "1r4k1/7p/6p1/2q5/p1PpPP2/Pr1Bb3/KPQ1N1P1/1R5R b - - 0 29",
+"about": "board"
+},
+{
+"id": "2Mys0GRUgM4#81",
+"kind": "threat-answered",
+"idea": "Black's \u2026Bxa3 mate idea needs another piece, which he lacks",
+"board": "1r4k1/7p/6p1/2q5/p1PpPP2/Pr1Bb3/KPQ1N1P1/1R5R b - - 0 29",
+"about": "try"
+},
+{
+"id": "2Mys0GRUgM4#92",
+"kind": "king-safety",
+"idea": "King's escape path is e8-d8-c7; cut it off",
+"board": "1r3k2/3q4/8/3BP3/p1Pp4/Pr2b3/KPQ1N3/1R5R w - - 5 36",
+"about": "board"
+},
+{
+"id": "475QvJRimkI#106",
+"kind": "piece-square",
+"idea": "h3 is a good queen square: out of the other pieces' way",
+"board": "2k1rr2/ppqn1ppp/2pb1n2/4p1B1/2NPP3/2PB1RQ1/PP4PP/R5K1 b - - 8 15",
+"about": "try"
+},
+{
+"id": "475QvJRimkI#113",
+"kind": "decision-weight",
+"idea": "A fairly simple position: the choice between plans is clear",
+"board": "r2qk2r/pp1n1ppp/2pb1n2/4p1B1/2BPP3/2P2R2/PP4PP/RN2Q1K1 b kq - 0 11",
+"about": "board"
+},
+{
+"id": "475QvJRimkI#140",
+"kind": "piece-square",
+"idea": "The d7 knight cannot move: Nd6+ would then win at once",
+"board": "4kr2/ppqnnN1p/2p1Q1p1/8/4P3/2PB1R2/PP4P1/7K b - - 4 28",
+"about": "board"
+},
+{
+"id": "475QvJRimkI#176",
+"kind": "piece-square",
+"idea": "But White's c4 bishop became a monster, totally uncontested",
+"board": "r2qk2r/pp1n1ppp/2pb1n2/4p3/2BPP3/2P2R2/PP4PP/RNB1Q1K1 w kq - 1 11",
+"about": "board"
+},
+{
+"id": "475QvJRimkI#18",
+"kind": "threat-answered",
+"idea": "Qe1 takes the sting out of ...exd4",
+"board": "r2qkb1r/pp1n1ppp/2p2n2/4p2b/2BPP3/2P2N2/PP4PP/RNBQ1RK1 w kq - 1 9",
+"about": "board"
+},
+{
+"id": "475QvJRimkI#194",
+"kind": "king-safety",
+"idea": "...Kb8 was needed at some point after castling long",
+"board": "2k1rrn1/Bp1N4/2p2pp1/4q2p/4P3/2PB1R1Q/PP4PP/5RK1 b - - 0 23",
+"about": "board"
+},
+{
+"id": "475QvJRimkI#204",
+"kind": "decision-weight",
+"idea": "Qxh7 was a viable alternative to Qe6",
+"board": "2kq1r2/p3n1Q1/2p2p2/1p2n1p1/4P3/2P4R/PP2B1P1/5R1K b - - 1 27",
+"about": "try"
+},
+{
+"id": "475QvJRimkI#23",
+"kind": "piece-square",
+"idea": "Keep the bishop on the a2-g8 diagonal to pressure f7",
+"board": "r2qkb1r/pp1n1ppp/2p2n2/4p3/2BPP1b1/5N2/PPP3PP/RNBQ1RK1 w kq - 6 8",
+"about": "board"
+},
+{
+"id": "475QvJRimkI#232",
+"kind": "decision-weight",
+"idea": "...Qc7 on move 11 was not ideal; simplest was castling short",
+"board": "r2q1rk1/pp1n1pp1/2pb1np1/4p3/2BPP3/2P2N2/PP4PP/R1B1Q1K1 w - - 4 15",
+"about": "board"
+},
+{
+"id": "475QvJRimkI#243",
+"kind": "king-safety",
+"idea": "King safe on the queenside, but the kingside goes up in flames",
+"board": "r3k2r/ppqn1ppp/2pb1n2/4p1B1/2BPP3/2P2R2/PP4PP/RN2Q1K1 w kq - 1 12",
+"about": "board"
+},
+{
+"id": "475QvJRimkI#269",
+"kind": "trade",
+"idea": "Bf4 is annoying for Black because it does not concede d5",
+"board": "r2qkb1r/pp1n1ppp/2p2n2/4p3/2BPP3/2P2P2/PP5P/RNB1QRK1 b kq - 0 10",
+"about": "try"
+},
+{
+"id": "475QvJRimkI#47",
+"kind": "trade",
+"idea": "Nd2 allows ...exd4 cxd4 ...Bxh2+ but the pawn is worth it",
+"board": "r3k2r/ppqn1ppp/2pb1n2/4p1B1/2BPP3/2P2R2/PP4PP/RN2Q1K1 w kq - 1 12",
+"about": "try"
+},
+{
+"id": "475QvJRimkI#87",
+"kind": "threat-answered",
+"idea": "Bd3 anticipates ...Re8 after long castling, keeping e4 guarded",
+"board": "r3kr2/ppqn1ppp/2pb1n2/4p1B1/3PP3/2PB1R2/PP1N2PP/R3Q1K1 b q - 4 13",
+"about": "try"
+},
+{
+"id": "6si_sctYAS0#102",
+"kind": "weakness",
+"idea": "Retake d4, support the knight with c3, leaving Black a bad c8 bishop",
+"board": "r1bqk2r/pp3pp1/1bn1p1p1/3pP3/3p4/1N3N1P/PPP2PP1/R1BQR1K1 b kq - 0 13",
+"about": "try"
+},
+{
+"id": "6si_sctYAS0#133",
+"kind": "weakness",
+"idea": "What counts is how well a chain is defended, not the space it takes",
+"board": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
+"about": "board"
+},
+{
+"id": "6si_sctYAS0#18",
+"kind": "decision-weight",
+"idea": "With a closed centre, moving a piece twice costs little",
+"board": "r1bqkbnr/pp3ppp/2n1p3/3pP3/2pP4/5N2/PPP1BPPP/RNBQK2R b KQkq - 1 6",
+"about": "board"
+},
+{
+"id": "6si_sctYAS0#31",
+"kind": "decision-weight",
+"idea": "a4 must come before Black guards a8, e.g. with Bb7",
+"board": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
+"about": "try"
+},
+{
+"id": "6si_sctYAS0#46",
+"kind": "king-safety",
+"idea": "Castle first to avoid annoying checks on b4",
+"board": "r3kbnr/p4ppp/1qn1p3/4P3/2pP4/5N2/2P2PPP/RNBQK2R w KQkq - 0 12",
+"about": "board"
+},
+{
+"id": "6si_sctYAS0#90",
+"kind": "piece-square",
+"idea": "The e5 pawn clamps Black, splitting queenside from kingside",
+"board": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/3B1N2/PPP2PPP/RNBQK2R b KQkq - 1 5",
+"about": "board"
+},
+{
+"id": "6si_sctYAS0#99",
+"kind": "threat-answered",
+"idea": "Or a knight on g6 stops Bxh7",
+"board": "r1bqk1nr/pp3ppp/2n1p3/2bpP3/3p4/3B1N2/PPPN1PPP/R1BQ1RK1 b kq - 5 7",
+"about": "try"
+},
+{
+"id": "KNwKz9Ssi8c#112",
+"kind": "decision-weight",
+"idea": "...Nbd7 is an important move in this line",
+"board": "r1b1kb1r/1p1n1ppp/p3pn2/2pq4/2NP4/2P2N2/PP3PPP/R1BQKB1R w KQkq - 2 8",
+"about": "board"
+},
+{
+"id": "KNwKz9Ssi8c#115",
+"kind": "weakness",
+"idea": "A black queen on d5 is exposed here",
+"board": "r3k2r/pp1bbppp/n3pn2/1B1q4/3N4/2P2N2/PP2QPPP/R1B1K2R b KQkq - 4 10",
+"about": "try"
+},
+{
+"id": "KNwKz9Ssi8c#122",
+"kind": "piece-square",
+"idea": "Black's c5 pawn controls the centre; c3 takes the knight's best square",
+"board": "rnbqkbnr/pp1ppppp/8/2p5/4P3/2P5/PP1P1PPP/RNBQKBNR b KQkq - 0 2",
+"about": "board"
+},
+{
+"id": "KNwKz9Ssi8c#125",
+"kind": "weakness",
+"idea": "The d5 queen is exposed and White can harass it",
+"board": "rnb1kbnr/pp2pppp/8/2pq4/8/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 4",
+"about": "board"
+},
+{
+"id": "KNwKz9Ssi8c#149",
+"kind": "piece-square",
+"idea": "Then White's bishops go d3 and g5; Black's c8 bishop stays locked in",
+"board": "rnb1kb1r/pp3ppp/4pn2/1N1q4/3p4/2P2N2/PP3PPP/R1BQKB1R b KQkq - 1 7",
+"about": "try"
+},
+{
+"id": "KNwKz9Ssi8c#156",
+"kind": "threat-answered",
+"idea": "...Qe4+ is a paper tiger: block with a bishop or move the king",
+"board": "rnb1k2r/pp3ppp/3bpn2/1N1q4/2Bp4/2P2N2/PP3PPP/R1BQK2R b KQkq - 3 8",
+"about": "board"
+},
+{
+"id": "KNwKz9Ssi8c#166",
+"kind": "trade",
+"idea": "Don't trade queens: the ending is better, but go for mate",
+"board": "rnb4r/pp2kppp/3bpn2/1N6/2Bpq3/2P1BN2/PP3PPP/R2QK2R w KQ - 6 10",
+"about": "board"
+},
+{
+"id": "KNwKz9Ssi8c#203",
+"kind": "piece-square",
+"idea": "Black's remaining bishop stays stuck behind the pawn chain",
+"board": "rnb1k2r/pp3ppp/3bpn2/1N1q4/3p4/2P2N2/PP3PPP/R1BQKB1R w KQkq - 2 8",
+"about": "try"
+},
+{
+"id": "KNwKz9Ssi8c#206",
+"kind": "decision-weight",
+"idea": "Stage two: less glamorous, reap rewards with simple moves",
+"board": "rnb1k2r/pp3ppp/3bpn2/1N6/2Bpq3/2P1BN2/PP3PPP/R2QK2R b KQkq - 5 9",
+"about": "board"
+},
+{
+"id": "KNwKz9Ssi8c#210",
+"kind": "threat-answered",
+"idea": "Queen must go to g6 or g4; then White takes e5 with check",
+"board": "rnbr4/pp2kppp/4pn2/8/2BNq3/2P1B3/PP3PPP/R2QR1K1 b - - 4 13",
+"about": "try"
+},
+{
+"id": "KNwKz9Ssi8c#23",
+"kind": "trade",
+"idea": "If ...Nc5 to trade, Ne3 forces queens off with a slight White edge",
+"board": "r1b1kb1r/1p1n1ppp/p4n2/3qpN2/2N5/2P5/PP2BPPP/R1BQK2R b KQkq - 1 10",
+"about": "try"
+},
+{
+"id": "KNwKz9Ssi8c#24",
+"kind": "piece-square",
+"idea": "White's plus comes from the improved knight on c4",
+"board": "r1b1kb1r/1p3ppp/p4n2/2n1p3/2N5/2P5/PP2BPPP/R1BNK2R b KQkq - 0 12",
+"about": "try"
+},
+{
+"id": "KNwKz9Ssi8c#46",
+"kind": "piece-square",
+"idea": "The d5 queen is exposed; after castling a rook on d1 hits it",
+"board": "r3k2r/pp1bbppp/n3pn2/1B1q4/3N4/2P2N2/PP2QPPP/R1B1K2R b KQkq - 4 10",
+"about": "try"
+},
+{
+"id": "KNwKz9Ssi8c#48",
+"kind": "king-safety",
+"idea": "Covering c7 with ...Kd8 is a huge concession; White takes d4 and develops",
+"board": "r4rk1/pp1bbppp/n3pn2/1B1q4/3N4/2P2N2/PP2QPPP/R1B2RK1 b - - 6 13",
+"about": "try"
+},
+{
+"id": "KNwKz9Ssi8c#7",
+"kind": "threat-answered",
+"idea": "...Nbd7 covers b6 while developing a piece; an important move",
+"board": "r1b1kb1r/1p1n1ppp/p3pn2/2pq4/2NP4/2P2N2/PP3PPP/R1BQKB1R w KQkq - 2 8",
+"about": "board"
+},
+{
+"id": "KNwKz9Ssi8c#74",
+"kind": "threat-answered",
+"idea": "The Bxf7+ threat forces Black to spend a tempo on ...Nh6",
+"board": "rnb1k2r/pp2ppbp/6pn/8/2Bpq3/N1P1BN2/PP3PPP/R2QK2R w KQkq - 4 9",
+"about": "board"
+},
+{
+"id": "KNwKz9Ssi8c#79",
+"kind": "king-safety",
+"idea": "Black's king is in a hopeless state and cannot be defended",
+"board": "rnb4r/pp3ppp/3kpn2/8/2BNq3/2P1B3/PP3PPP/R2QK2R b KQ - 0 11",
+"about": "board"
+},
+{
+"id": "KNwKz9Ssi8c#86",
+"kind": "trade",
+"idea": "Trading queens favours the side under attack, here Black",
+"board": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8",
+"about": "general"
+},
+{
+"id": "Y-a6cV08zDM#136",
+"kind": "threat-answered",
+"idea": "Na4 lets Black barely survive Bc5",
+"board": "r1b2k1r/pp2q1p1/2p2bB1/2Bp2p1/8/2P5/Pn2QPPP/RN2K2R b KQ - 1 18",
+"about": "try"
+},
+{
+"id": "Y-a6cV08zDM#146",
+"kind": "decision-weight",
+"idea": "A piece and two pawns up, simplify rather than risk it",
+"board": "r1b2k1r/pp2q1p1/2p2bB1/3pn1p1/8/2PpBQ2/PP3PPP/RN3RK1 w - - 2 17",
+"about": "board"
+},
+{
+"id": "Y-a6cV08zDM#38",
+"kind": "king-safety",
+"idea": "Before such moves, scan for checks and mating sequences",
+"board": "r1bq1k1r/pp1pbBp1/2p2n1p/n4QN1/4P3/2Pp4/PP3PPP/RNB1K2R w KQ - 0 11",
+"about": "board"
+},
+{
+"id": "Y-a6cV08zDM#4",
+"kind": "decision-weight",
+"idea": "Against an unfamiliar sharp line, a quiet move accepting slight passivity avoids getting crushed",
+"board": "r1bqkbnr/pppp1ppp/2n5/8/2BpP3/5N2/PPP2PPP/RNBQK2R b KQkq - 1 4",
+"about": "board"
+},
+{
+"id": "Y-a6cV08zDM#47",
+"kind": "king-safety",
+"idea": "Look for something concrete since White's king is uncastled",
+"board": "r1bq1k1r/pp1p2p1/2p2bB1/n4Qp1/8/2Pp4/PP3PPP/RNB1K2R b KQ - 1 13",
+"about": "board"
+},
+{
+"id": "Y-a6cV08zDM#48",
+"kind": "king-safety",
+"idea": "Qe7+ targets the uncastled king",
+"board": "r1b2k1r/pp1pq1p1/2p2bB1/n4Qp1/8/2Pp4/PP3PPP/RNB1K2R w KQ - 2 14",
+"about": "board"
+},
+{
+"id": "Y-a6cV08zDM#76",
+"kind": "decision-weight",
+"idea": "Bg4 has a drawback, but Black has a follow-up",
+"board": "r4k1r/pp4p1/2p2b2/3p4/6b1/2P1pN2/PP4PP/R4RK1 w - - 2 24",
+"about": "board"
+},
+{
+"id": "lLkqjBOGgek#10",
+"kind": "trade",
+"idea": "Trade favors Black: the e7 bishop has no good post",
+"board": "rnbqk1nr/pp2bppp/2p5/3p4/3P4/2N2N2/PP2PPPP/R1BQKB1R w KQkq - 0 6",
+"about": "board"
+},
+{
+"id": "lLkqjBOGgek#102",
+"kind": "piece-square",
+"idea": "The patient d5 knight now leads the attack",
+"board": "5rk1/1p4p1/2pqr3/7p/p2Ppn2/P6P/1PRQ1PPN/5RK1 w - - 0 27",
+"about": "board"
+},
+{
+"id": "lLkqjBOGgek#105",
+"kind": "decision-weight",
+"idea": "Do not rush ...Rg6; look for a prettier sequence",
+"board": "5rk1/1p4p1/2pqr3/7p/p2Ppn2/P1R4P/1P1Q1PPN/5RK1 b - - 1 27",
+"about": "board"
+},
+{
+"id": "lLkqjBOGgek#119",
+"kind": "endgame-technique",
+"idea": "Prefer keeping pawns; ...h4 also keeps White's king off g3",
+"board": "8/6p1/2p1k3/1p6/p2np1Pp/P3N2P/1P3K2/8 w - - 0 39",
+"about": "board"
+},
+{
+"id": "lLkqjBOGgek#12",
+"kind": "decision-weight",
+"idea": "Moving one piece repeatedly is fine because the center is closed",
+"board": "rnbqk1nr/pp3ppp/2pb4/3p4/3P1B2/2N2N2/PP2PPPP/R2QKB1R w KQkq - 2 7",
+"about": "board"
+},
+{
+"id": "lLkqjBOGgek#125",
+"kind": "endgame-technique",
+"idea": "At some point stop caring about pawns; one will queen",
+"board": "8/6p1/2p5/1p2k3/p3p1Pp/P3Nn1P/1P1K4/8 w - - 4 41",
+"about": "board"
+},
+{
+"id": "lLkqjBOGgek#126",
+"kind": "endgame-technique",
+"idea": "Let White take pawns; a Black pawn will promote",
+"board": "8/8/2p5/1p2kNp1/p3p1Pp/P1K4P/1P6/6n1 w - - 0 43",
+"about": "board"
+},
+{
+"id": "lLkqjBOGgek#129",
+"kind": "endgame-technique",
+"idea": "Don't premove here; stalemate is close",
+"board": "8/8/8/6p1/KP2pkP1/P7/5n1p/8 b - - 0 50",
+"about": "board"
+},
+{
+"id": "lLkqjBOGgek#138",
+"kind": "threat-answered",
+"idea": "After ...Bf5, Qb3 is harmless; answer ...Qb6",
+"board": "rnbqk1nr/pp3ppp/2pb4/3p4/3P1B2/2N1P3/PP3PPP/R2QKBNR w KQkq - 1 11",
+"about": "try"
+},
+{
+"id": "lLkqjBOGgek#14",
+"kind": "pawn-break",
+"idea": "White will not push e4 soon with the king still central",
+"board": "rnbqk1nr/pp3ppp/2pb4/3p4/3P1B2/2N2N2/PP2PPPP/R2QKB1R w KQkq - 2 7",
+"about": "board"
+},
+{
+"id": "lLkqjBOGgek#147",
+"kind": "piece-square",
+"idea": "With ...Nf6 the bishop belongs on e7, not d6",
+"board": "rn2k2r/pp2nppp/2pq4/3p1b2/3P4/2NBPN2/PP3PPP/R2QK2R b KQkq - 4 10",
+"about": "try"
+},
+{
+"id": "lLkqjBOGgek#152",
+"kind": "threat-answered",
+"idea": "Against Qb3, ...Rab8: White's queen is as tied as Black's rook",
+"board": "r4rk1/pp1n1ppp/2pb1n2/3p1b2/3P4/2N1PN1P/PP2BPP1/R2Q1KR1 w - - 9 20",
+"about": "try"
+},
+{
+"id": "lLkqjBOGgek#155",
+"kind": "threat-answered",
+"idea": "Against Qa4 ideas, ...a6 makes b4 harmless",
+"board": "r4rk1/p2n1ppp/3q1n2/2pp1b2/8/1QN1PN1P/PP2BPP1/2RR2K1 b - - 1 15",
+"about": "try"
+},
+{
+"id": "lLkqjBOGgek#18",
+"kind": "trade",
+"idea": "This line often leaves two knights each after bishops trade",
+"board": "rnb1k1nr/pp3ppp/2pq4/3p4/3P4/2N1PN2/PP3PPP/R2QKB1R b KQkq - 0 8",
+"about": "board"
+},
+{
+"id": "lLkqjBOGgek#195",
+"kind": "trade",
+"idea": "The trade on g4 brings Black's knight back into the game",
+"board": "r5k1/1p3ppp/2pqr3/p2n4/3Pp1N1/P3P2P/1PRQ1PP1/R5K1 b - - 0 20",
+"about": "board"
+},
+{
+"id": "lLkqjBOGgek#203",
+"kind": "endgame-technique",
+"idea": "To finish clinically, start with ...b5",
+"board": "8/1p4p1/2p1k3/7p/p2np3/P3N2P/1P3KP1/8 b - - 5 37",
+"about": "board"
+},
+{
+"id": "lLkqjBOGgek#206",
+"kind": "decision-weight",
+"idea": "Capturing with the bishop keeps the structure and is fine",
+"board": "r5k1/pp1n1ppp/2pq2r1/5b2/3Pp3/4P1NP/PP1QBPP1/R3R1K1 b - - 5 17",
+"about": "try"
+},
+{
+"id": "lLkqjBOGgek#223",
+"kind": "decision-weight",
+"idea": "If White went for a4, Black ignores it: everything is on the kingside",
+"board": "r5k1/1p4pp/2pqr3/3n1p2/p2Pp3/P3P2P/1PRQ1PP1/2R2NK1 b - - 1 23",
+"about": "try"
+},
+{
+"id": "lLkqjBOGgek#226",
+"kind": "decision-weight",
+"idea": "g3 giving one pawn might have been more resilient than the lost ending",
+"board": "5rk1/1p4p1/2pq2r1/7p/p2Ppn2/P1R4P/1P1Q1PPN/5RK1 w - - 2 28",
+"about": "try"
+},
+{
+"id": "lLkqjBOGgek#235",
+"kind": "endgame-technique",
+"idea": "Technique: park a pawn on e2 and relax two pawns up",
+"board": "6k1/1p4p1/2p5/7p/p2np3/P5NP/1P4P1/7K b - - 1 35",
+"about": "try"
+},
+{
+"id": "lLkqjBOGgek#236",
+"kind": "endgame-technique",
+"idea": "Careful: White's king reaches c4 fast; ...b5 still wins but calculate",
+"board": "6k1/1p6/2p3p1/7p/p7/P6P/1P2nKP1/8 w - - 0 43",
+"about": "try"
+},
+{
+"id": "lLkqjBOGgek#237",
+"kind": "threat-answered",
+"idea": "After ...Bf5, Qb3 is no danger: simply ...Qb6",
+"board": "rnbqk1nr/pp3ppp/2pb4/3p4/3P1B2/2N1P3/PP3PPP/R2QKBNR w KQkq - 1 11",
+"about": "board"
+},
+{
+"id": "lLkqjBOGgek#27",
+"kind": "threat-answered",
+"idea": "Against Qb3, ...Rb8 defends b7 without trouble",
+"board": "rn2k1nr/pp3p1p/2pq4/3p1b2/3P4/2N1PN2/PP2BPPP/R2QK2R w KQkq - 3 12",
+"about": "try"
+},
+{
+"id": "lLkqjBOGgek#32",
+"kind": "piece-square",
+"idea": "...h6 gives the f5 bishop a retreat against Nh4",
+"board": "r3k2r/pp1n1ppp/2pq1n2/3p1b2/3P4/2N1PN2/PP2BPPP/R2Q1RK1 w kq - 5 11",
+"about": "try"
+},
+{
+"id": "lLkqjBOGgek#40",
+"kind": "trade",
+"idea": "Against Nh4, prefer ...Be6 keeping the bishop over ...Bg6",
+"board": "r3r1k1/pp1n1ppp/2pq1n2/3p1b2/3P4/2N1PN1P/PP1QBPP1/R4RK1 w - - 3 13",
+"about": "try"
+},
+{
+"id": "lLkqjBOGgek#41",
+"kind": "piece-square",
+"idea": "After Nh4 Be6 the h4 knight stands awkwardly",
+"board": "r3r1k1/pp1n1ppp/2pq1n2/3p1b2/3P4/2N1PN1P/PP1QBPP1/R4RK1 w - - 3 13",
+"about": "try"
+},
+{
+"id": "lLkqjBOGgek#42",
+"kind": "threat-answered",
+"idea": "If a3, ...a5 makes b4 hard to arrange",
+"board": "r3r1k1/pp1n1ppp/2pq1n2/3p1b2/3P4/2N1PN1P/PP1QBPP1/R4RK1 w - - 3 13",
+"about": "try"
+},
+{
+"id": "lLkqjBOGgek#46",
+"kind": "piece-square",
+"idea": "Re1 does nothing since the e3 pawn blocks the file",
+"board": "r3r1k1/pp1n1ppp/2pq1n2/3p1b2/3P4/2N1PN1P/PP1QBPP1/R3R1K1 b - - 4 13",
+"about": "board"
+},
+{
+"id": "lLkqjBOGgek#60",
+"kind": "trade",
+"idea": "Bxd5 trade would favor Black, leaving White a passive knight",
+"board": "r3r1k1/pp1n1ppp/2pq4/5b2/3Pp3/4P2P/PP1QBPPN/R3R1K1 b - - 1 15",
+"about": "try"
+},
+{
+"id": "lLkqjBOGgek#61",
+"kind": "piece-square",
+"idea": "The f5 bishop is good and may sacrifice itself on h3 later",
+"board": "r3r1k1/pp3ppp/2pq1n2/5b2/3Pp3/4P2P/PP1QBPPN/R3R1K1 w - - 2 16",
+"about": "board"
+},
+{
+"id": "lLkqjBOGgek#67",
+"kind": "threat-answered",
+"idea": "...a5 is the natural answer to stop b4",
+"board": "r3r1k1/pp3ppp/2pq4/3n1b2/3Pp3/4P2P/PP1QBPPN/R1R3K1 w - - 4 17",
+"about": "board"
+},
+{
+"id": "lLkqjBOGgek#71",
+"kind": "threat-answered",
+"idea": "No rush for ...a4: b4 axb4 axb4 drops the a1 rook",
+"board": "r5k1/1p3ppp/2pqr3/p2n1b2/3Pp3/P3P2P/1PRQBPPN/R5K1 w - - 2 19",
+"about": "try"
+},
+{
+"id": "lLkqjBOGgek#73",
+"kind": "pawn-break",
+"idea": "Later ...a4 can meet b4 with en passant",
+"board": "r5k1/1p3ppp/2pqr3/p2n1b2/3Pp3/P3P2P/1PRQBPPN/R5K1 w - - 2 19",
+"about": "try"
+},
+{
+"id": "lLkqjBOGgek#74",
+"kind": "threat-answered",
+"idea": "If Rc5 hits a5, Black answers ...a4",
+"board": "r5k1/1p3ppp/2pqr3/p2n1b2/3Pp1B1/P3P2P/1PRQ1PPN/R5K1 b - - 3 19",
+"about": "try"
+},
+{
+"id": "lLkqjBOGgek#76",
+"kind": "piece-square",
+"idea": "In the knight ending Black's knight is far better than White's",
+"board": "r5k1/1p3ppp/2pqr3/p2n4/3Pp1N1/P3P2P/1PRQ1PP1/R5K1 b - - 0 20",
+"about": "board"
+},
+{
+"id": "lLkqjBOGgek#91",
+"kind": "decision-weight",
+"idea": "No rule exists for when a pawn is worth caring about",
+"board": "r5k1/1p4pp/2pqr3/3n1p2/p2Pp3/P3P2P/1PRQ1PP1/R4NK1 w - - 0 23",
+"about": "board"
+},
+{
+"id": "lLkqjBOGgek#95",
+"kind": "pawn-break",
+"idea": "If g3, Black may push ...f4 anyway as a sacrifice",
+"board": "5rk1/1p4pp/2pqr3/3n1p2/p2Pp3/P3P2P/1PRQ1PP1/2R2NK1 w - - 2 24",
+"about": "try"
+},
+{
+"id": "lLkqjBOGgek#96",
+"kind": "king-safety",
+"idea": "g3 would badly weaken White's king",
+"board": "5rk1/1p4pp/2pqr3/3n1p2/p2Pp3/P3P2P/1PRQ1PP1/2R2NK1 w - - 2 24",
+"about": "try"
+}
+]
