@@ -967,7 +967,10 @@ export function shotsStopped(fenBefore: string, san: string, passLines: readonly
   // REAL STAKES: the shot is a threat only when passing would cost the mover
   // a pawn or more against the board's own best line.
   const top = passLines[0];
-  if (!top || (ownLines[0] && seatScore(top, them) - seatScore(ownLines[0], them) < STOP_STAKES_CP)) return [];
+  if (!top) return [];
+  // A fork stopped needs passing to cost STOP_STAKES_CP; a pin to the king or
+  // queen is its own stake (the pinned piece is tied down).
+  const passCosts = !ownLines[0] || seatScore(top, them) - seatScore(ownLines[0], them) >= STOP_STAKES_CP;
   for (const l of passLines.slice(0, 1)) {
     const u = l.moves[0];
     if (!u || seen.has(u)) continue;
@@ -983,6 +986,7 @@ export function shotsStopped(fenBefore: string, san: string, passLines: readonly
     // to win two points or mate.
     if (shot.kind === 'pin' && !(shot.behind && (shot.behind.piece === 'k' || shot.behind.piece === 'q'))) continue;
     if (shot.kind === 'fork') {
+      if (!passCosts) continue;
       const wl = walk(pass.fen(), l.moves);
       const gainThem = wl ? balance(wl.boards[Math.min(wl.boards.length - 1, 5)], them) - balance(wl.boards[0], them) : 0;
       if (!(l.mate !== null && l.mate !== undefined && (l.mate > 0) === (them === 'w')) && gainThem < 2) continue;
