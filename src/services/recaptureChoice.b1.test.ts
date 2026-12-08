@@ -1,6 +1,6 @@
 // The recapture is a real decision (475QvJRimkI 10.Rxf3 / gxf3).
 import { it, expect } from 'vitest';
-import { recaptureChoice } from './evalWords';
+import { recaptureChoice } from './tradeJudgement';
 import { renderRecaptureChoice } from './teachingSentence';
 
 const fen = 'r2qkb1r/pp1n1ppp/2p2n2/4p3/2BPP3/2P2b2/PP4PP/RNB1QRK1 w kq - 0 10';
