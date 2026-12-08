@@ -1,0 +1,485 @@
+[
+ {
+  "id": "1671V8LrEwk#0",
+  "idea": "This opening is the Italian Game",
+  "kind": "opening-name",
+  "verdict": "covered",
+  "fact": {
+   "computer": "tryLines",
+   "text": "Bc4 would be the Italian Game.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "1671V8LrEwk#7",
+  "idea": "d4 is the classical old main line",
+  "kind": "opening-name",
+  "verdict": "partial",
+  "fact": {
+   "computer": "openingTheoryFacts",
+   "text": "Their d4 is one of the main moves here, beside d3.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": "says main move; needs the era: d4 is the old classical main line (masters' share by period), d3 the modern one"
+ },
+ {
+  "id": "1671V8LrEwk#74",
+  "idea": "Nxe4 is a full alternative to Bxd2+",
+  "kind": "opening-name",
+  "verdict": "covered",
+  "fact": {
+   "computer": "openingTheoryFacts",
+   "text": "You go Nxe4, which is one of the main moves here, beside …Bxd2+.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "1671V8LrEwk#82",
+  "idea": "Nxe4 here is little known even among Italian players",
+  "kind": "history",
+  "verdict": "missing",
+  "fact": null,
+  "needs": "popularity of Nxe4 at club level: rare in the games database even among Italian players (club share of the move)"
+ },
+ {
+  "id": "26ZXZEiudhA#0",
+  "idea": "The opponent is playing the Scandinavian Defense",
+  "kind": "opening-name",
+  "verdict": "covered",
+  "fact": {
+   "computer": "openingAnnouncementForGame",
+   "text": "It's the Mieses-Kotroc Variation of the Scandinavian Defense.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "26ZXZEiudhA#1",
+  "idea": "The ...Qd6 line is a sound, recently popular Scandinavian branch",
+  "kind": "opening-name",
+  "verdict": "covered",
+  "fact": {
+   "computer": "openingTheoryFacts",
+   "text": "Their …Qd6 line has grown popular with masters: about a fifth of their games here chose it through 2005, about two in five since 2016.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "26ZXZEiudhA#69",
+  "idea": "...Qd6 Scandinavian has become popular lately",
+  "kind": "opening-name",
+  "verdict": "covered",
+  "fact": {
+   "computer": "openingTheoryFacts",
+   "text": "Their …Qd6 line has grown popular with masters: about a fifth of their games here chose it through 2005, about two in five since 2016.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "26ZXZEiudhA#78",
+  "idea": "The ...Qd6 Scandinavian now even has a dedicated book",
+  "kind": "history",
+  "verdict": "missing",
+  "fact": null,
+  "needs": "literature record: the …Qd6 Scandinavian now has a dedicated book (no source in the app)"
+ },
+ {
+  "id": "26ZXZEiudhA#182",
+  "idea": "He opens 1.e4 for this game",
+  "kind": "opening-name",
+  "verdict": "covered",
+  "fact": {
+   "computer": "openingTheoryFacts",
+   "text": "You played e4 — it is the main move here.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "26ZXZEiudhA#191",
+  "idea": "The Pirc move order often transposes into this Bd3 setup",
+  "kind": "opening-name",
+  "verdict": "missing",
+  "fact": null,
+  "needs": "transposition read: this Bd3 position also arises from the Pirc move order (same FEN reached via another named opening)"
+ },
+ {
+  "id": "2Mys0GRUgM4#1",
+  "idea": "c4 is the main line; London and Trompowsky are alternatives",
+  "kind": "opening-name",
+  "verdict": "partial",
+  "fact": {
+   "computer": "habitMoments",
+   "text": "c4 is the main road: 72% of master games here go this way, so it is the solid, well-trodden line to learn first.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": "says c4 is main; needs the alternatives named as openings: Bf4 = London, Bg5 = Trompowsky"
+ },
+ {
+  "id": "2Mys0GRUgM4#2",
+  "idea": "…g6 points to either the King's Indian or the Grünfeld",
+  "kind": "opening-name",
+  "verdict": "covered",
+  "fact": {
+   "computer": "openingAnnouncementForGame",
+   "text": "After g6 the game heads for the King's Indian Defense or the Grünfeld Defense.",
+   "move": "ahead g6",
+   "factId": "openingNamed:opening-name:Indian Defense: West Indian Defense"
+  },
+  "needs": null
+ },
+ {
+  "id": "2Mys0GRUgM4#4",
+  "idea": "With …Bg7 it is a King's Indian",
+  "kind": "opening-name",
+  "verdict": "covered",
+  "fact": {
+   "computer": "habitMoments",
+   "text": "This is their King's Indian Defense, an attacking and dynamic opening: they play it for the initiative, so expect their pieces to come at your king and keep yours safe first.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "2Mys0GRUgM4#8",
+  "idea": "Recommends the Sämisch (f3) setup for club players: clear, easy ideas",
+  "kind": "opening-name",
+  "verdict": "partial",
+  "fact": {
+   "computer": "openingAnnouncementForGame",
+   "text": "f3 sets up the Sämisch Variation of the King's Indian Defense.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": "names the Sämisch; needs the recommendation: clear, easy ideas, a good choice for club players"
+ },
+ {
+  "id": "2Mys0GRUgM4#14",
+  "idea": "…e5 is the old main line",
+  "kind": "opening-name",
+  "verdict": "partial",
+  "fact": {
+   "computer": "openingTheoryFacts",
+   "text": "Their e5 is one of the main moves here, beside …c5.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": "says a main move; needs the era: …e5 is the old main line"
+ },
+ {
+  "id": "2Mys0GRUgM4#111",
+  "idea": "He used to play this Black setup himself: knight out, ...b5, ...Qa5",
+  "kind": "history",
+  "verdict": "noBoard",
+  "fact": null,
+  "needs": null
+ },
+ {
+  "id": "2Mys0GRUgM4#112",
+  "idea": "Against ...Nf6, options are the London or Trompowsky; he picks the main line",
+  "kind": "opening-name",
+  "verdict": "partial",
+  "fact": {
+   "computer": "habitMoments",
+   "text": "c4 is the main road: 72% of master games here go this way, so it is the solid, well-trodden line to learn first.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": "says c4 is main; needs London / Trompowsky named as the alternatives against …Nf6"
+ },
+ {
+  "id": "475QvJRimkI#0",
+  "idea": "Black answers 1.e4 with the Caro-Kann",
+  "kind": "opening-name",
+  "verdict": "covered",
+  "fact": {
+   "computer": "openingAnnouncementForGame",
+   "text": "This game is the Caro-Kann Defense.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "475QvJRimkI#1",
+  "idea": "White chooses the Fantasy Variation with f3",
+  "kind": "opening-name",
+  "verdict": "covered",
+  "fact": {
+   "computer": "openingAnnouncementForGame",
+   "text": "It's the Fantasy Variation of the Caro-Kann Defense.",
+   "move": "ahead f3",
+   "factId": "openingNamed:opening-name:Caro-Kann Defense: Maróczy Variation"
+  },
+  "needs": null
+ },
+ {
+  "id": "475QvJRimkI#2",
+  "idea": "...e5 is one of the most respected answers to the Fantasy",
+  "kind": "opening-name",
+  "verdict": "covered",
+  "fact": {
+   "computer": "habitMoments",
+   "text": "e5 is the main road: 100% of master games here go this way, so it is the solid, well-trodden line to learn first.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "475QvJRimkI#5",
+  "idea": "...Bg4 is a book-recommended, very solid line",
+  "kind": "opening-name",
+  "verdict": "covered",
+  "fact": {
+   "computer": "habitMoments",
+   "text": "Bg4 is the main road: 61% of master games here go this way, so it is the solid, well-trodden line to learn first.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "475QvJRimkI#6",
+  "idea": "Bc4 is the main reply in this line",
+  "kind": "opening-name",
+  "verdict": "covered",
+  "fact": {
+   "computer": "openingTheoryFacts",
+   "text": "The usual reply is Bc4. It brings your bishop out.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "475QvJRimkI#13",
+  "idea": "c3 is the book move in this position",
+  "kind": "opening-name",
+  "verdict": "covered",
+  "fact": {
+   "computer": "openingTheoryFacts",
+   "text": "You played c3 — it is the main move here.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "475QvJRimkI#158",
+  "idea": "...e6 is the most popular reply to the Fantasy these days",
+  "kind": "history",
+  "verdict": "partial",
+  "fact": {
+   "computer": "openingTheoryFacts",
+   "text": "Masters also play …e6 here, which clears e7, so their dark-squared bishop can come to b4 next.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": "says masters play …e6; needs the trend: …e6 is now the most popular reply to the Fantasy"
+ },
+ {
+  "id": "475QvJRimkI#160",
+  "idea": "After ...e6 the main line is Nc3 ...Bb4",
+  "kind": "history",
+  "verdict": "covered",
+  "fact": {
+   "computer": "openingTheoryFacts",
+   "text": "The usual reply is …Bb4. It brings their bishop out.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "475QvJRimkI#161",
+  "idea": "Fashionable Bd3 gambits a pawn: Black grabs e4 and d4",
+  "kind": "history",
+  "verdict": "missing",
+  "fact": null,
+  "needs": "after …e6 Nc3 …Bb4, the fashionable Bd3 gambit: White gives a pawn, Black takes on e4 and d4 (trend + the gambit line)"
+ },
+ {
+  "id": "475QvJRimkI#163",
+  "idea": "...Qb6 is also fashionable, and ...g6 is a solid line",
+  "kind": "history",
+  "verdict": "missing",
+  "fact": null,
+  "needs": "trend/character of the alternatives: …Qb6 also fashionable, …g6 a solid line (popularity by period, opening character)"
+ },
+ {
+  "id": "475QvJRimkI#168",
+  "idea": "Most players meet ...Bg4 with Bc4",
+  "kind": "history",
+  "verdict": "covered",
+  "fact": {
+   "computer": "habitMoments",
+   "text": "Bc4 is the main road: 61% of master games here go this way, so it is the solid, well-trodden line to learn first.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "475QvJRimkI#227",
+  "idea": "Theory: ...Bd6; if Nh4, ...Bg6 stops Nf5 and opens the h-file",
+  "kind": "history",
+  "verdict": "partial",
+  "fact": {
+   "computer": "tryLines",
+   "text": "After …Bd6 Nh4: In the best line, Nf5 swings your knight to the kingside, toward their king.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": "shows Nh4-f5 hitting the bishop; needs the answer: …Bg6 takes f5 from the knight and, after Nxg6 hxg6, opens the h-file"
+ },
+ {
+  "id": "475QvJRimkI#266",
+  "idea": "...e6 is the most popular reply now, giving a French-like structure",
+  "kind": "opening-name",
+  "verdict": "partial",
+  "fact": {
+   "computer": "openingTheoryFacts",
+   "text": "Masters also play …e6 here, which clears e7, so their dark-squared bishop can come to b4 next.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": "says masters play …e6; needs 'most popular now' and the structure equivalence: a French-like pawn structure"
+ },
+ {
+  "id": "475QvJRimkI#284",
+  "idea": "White has many different ways to meet the ...Bg4 line",
+  "kind": "opening-name",
+  "verdict": "missing",
+  "fact": null,
+  "needs": "crossroads read on this board: White has many master moves here (Bc4, Nbd2, Be2, ...) each with its share"
+ },
+ {
+  "id": "6si_sctYAS0#0",
+  "idea": "Black chose the French Defense",
+  "kind": "opening-name",
+  "verdict": "covered",
+  "fact": {
+   "computer": "tryLines",
+   "text": "…e6 would be the French Defense.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "6si_sctYAS0#2",
+  "idea": "He usually meets the French with Nd2 (Tarrasch); here a different line",
+  "kind": "opening-name",
+  "verdict": "partial",
+  "fact": {
+   "computer": "tryLines",
+   "text": "Nd2 would be the French Defense: Tarrasch Variation.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": "names the Tarrasch; needs his own repertoire record (usually Nd2 here) — row 26"
+ },
+ {
+  "id": "6si_sctYAS0#3",
+  "idea": "This is the Nimzowitsch French, which begins as the Advance",
+  "kind": "opening-name",
+  "verdict": "covered",
+  "fact": {
+   "computer": "tryLines",
+   "text": "Nf3 would be the French Defense: Advance Variation, Nimzowitsch System.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "6si_sctYAS0#4",
+  "idea": "e5 is the Advance variation",
+  "kind": "opening-name",
+  "verdict": "covered",
+  "fact": {
+   "computer": "openingAnnouncementForGame",
+   "text": "It's the Advance Variation of the French Defense.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "6si_sctYAS0#82",
+  "idea": "Nf3 departs from standard Advance theory",
+  "kind": "opening-name",
+  "verdict": "covered",
+  "fact": {
+   "computer": "openingTheoryFacts",
+   "text": "You go Nf3, which is a sideline — masters rarely play it, and c3 is the main move.",
+   "move": "next Nf3",
+   "factId": "openingTheory:book-standing~theory~40~0~c3~"
+  },
+  "needs": null
+ },
+ {
+  "id": "6si_sctYAS0#83",
+  "idea": "Nf3 is old; Nimzowitsch made it his weapon, hence the name",
+  "kind": "opening-name",
+  "verdict": "partial",
+  "fact": {
+   "computer": "tryLines",
+   "text": "Nf3 would be the French Defense: Advance Variation, Nimzowitsch System.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": "names the system; needs the history: an old move that Nimzowitsch made his weapon"
+ },
+ {
+  "id": "6si_sctYAS0#141",
+  "idea": "The Advance French is fully viable and popular even at top level",
+  "kind": "history",
+  "verdict": "missing",
+  "fact": null,
+  "needs": "master share of the Advance at top level now (viable and popular by period)"
+ },
+ {
+  "id": "6si_sctYAS0#144",
+  "idea": "Nimzowitsch's My System introduced overprotection and prophylaxis to chess vocabulary",
+  "kind": "history",
+  "verdict": "missing",
+  "fact": null,
+  "needs": "story bank: Nimzowitsch's My System introduced overprotection and prophylaxis (the move itself overprotects d4, which moveJob says)"
+ },
+ {
+  "id": "6si_sctYAS0#145",
+  "idea": "Nf3 here was first played in 1826; Nimzowitsch adopted it later",
+  "kind": "history",
+  "verdict": "missing",
+  "fact": null,
+  "needs": "games database: earliest game with this move (1826) and who adopted it later"
+ },
+ {
+  "id": "6si_sctYAS0#159",
+  "idea": "Nimzowitsch first realized the best reply to ...cxd4 is not Nxd4",
+  "kind": "history",
+  "verdict": "partial",
+  "fact": {
+   "computer": "whyNotMove",
+   "text": "Qxd4 runs into …Ne7 and then …Nbc6, which hits your queen on d4, so they gain a tempo. The engine still rates it best, a little ahead of Nxd4.",
+   "move": "into cxd4",
+   "factId": "whyNotMove:tempting:d1d4"
+  },
+  "needs": "the chess claim is there (Qxd4 rated above Nxd4); needs the history: Nimzowitsch first found it"
+ }
+]
