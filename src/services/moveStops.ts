@@ -19,7 +19,7 @@ import { MATERIAL_VALUE } from './pieceValues';
 export interface MoveStop {
   /** `square`: a development square taken from their knight. `break`: their
    *  masters' pawn break, which would now lose material. */
-  kind: 'pin' | 'kick' | 'fork' | 'check' | 'square' | 'break' | 'mate' | 'attack' | 'landing';
+  kind: 'pin' | 'kick' | 'fork' | 'check' | 'square' | 'break' | 'mate' | 'attack' | 'landing' | 'capture';
   /** Their move it stops, as they would have played it (SAN). */
   san: string;
   /** "would pin your knight on c3 against your queen" — from the mover's seat. */
@@ -228,6 +228,32 @@ export function moveStops(fenBefore: string, san: string, mine: boolean): MoveSt
         const lander = `${theirs} ${NAME[x.piece] ?? 'piece'} on ${x.from}`;
         const would = landingWords(was, mine);
         out.push({ kind: 'landing', san: dot(x.san), would: `would put ${lander} on ${x.to}, where it ${would}`, clause: `takes ${x.to} from ${lander}, where it ${would}`, squares: [x.to, x.from, ...(typeof was.hit === 'object' ? [was.hit.square] : was.hit === 'king' ? [was.king] : [])] });
+      }
+    }
+  }
+  // THEIR CAPTURE, STOPPED WITHOUT TOUCHING THE TARGET (his "Bb5 is
+  // prophylaxis against …fxe5"): a capture of theirs that wins material
+  // before the move (the legal exchange) and wins nothing after it, where the
+  // move neither moved the target nor attacks its square: it pinned, blocked
+  // or tied a piece of the exchange instead.
+  {
+    const fb = sideToMoveAs(fenBefore, them0(me));
+    const fa = sideToMoveAs(fenAfter, them0(me));
+    if (fb && fa && !boardIsCheck(fenAfter)) {
+      const seenSq = new Set<string>();
+      const V: Record<string, number> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 99 };
+      const caps = new Chess(fb).moves({ verbose: true }).filter((y) => y.captured).sort((a, b) => V[a.piece] - V[b.piece]);
+      for (const x of caps) {
+        if (x.to === moved.from || x.to === moved.to || seenSq.has(x.to)) continue;
+        if (out.some((o) => o.san === dot(x.san))) continue;
+        if (legalSeeGainFor(fenBefore, x.to as Square, them0(me)) < 1) continue;
+        const nb = new Chess(fa);
+        if (nb.attackers(x.to as Square, me).includes(moved.to as Square)) continue;
+        if (legalSeeGainFor(fenAfter, x.to as Square, them0(me)) >= 1) continue;
+        seenSq.add(x.to);
+        const victim = new Chess(fenBefore).get(x.to as Square);
+        const would = `would win ${own} ${NAME[victim?.type ?? ''] ?? 'piece'} on ${x.to}`;
+        out.push({ kind: 'capture', san: dot(x.san), would, clause: `stops ${dot(x.san)}, which ${would}`, squares: [x.to, x.from] });
       }
     }
   }

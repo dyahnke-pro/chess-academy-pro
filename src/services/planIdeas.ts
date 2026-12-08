@@ -469,7 +469,11 @@ function stormPlan(c: Chess, fen: string, side: Color, lines: readonly EngineLin
   const wing = (s: string): 'k' | 'q' | null => (fileOf(s) >= 5 ? 'k' : fileOf(s) <= 2 ? 'q' : null);
   if (!wing(mine) || !wing(theirs) || wing(mine) === wing(theirs)) return null;
   if (c.findPiece({ type: 'q', color: side }).length === 0) return null;
-  if (c.turn() === side && lines.length && stormNotWanted(fen, lines, side) === true) return null;
+  // Only with the engine's support: its best line leaves `side` no worse
+  // than a pawn down, and the side to move's good first moves do not skip it.
+  const ls = sortedLines(lines, side);
+  if (ls.length === 0 || lineScore(ls[0], side) < -100) return null;
+  if (c.turn() === side && stormNotWanted(fen, lines, side) === true) return null;
   const kf = fileOf(theirs);
   const files = [kf - 1, kf, kf + 1].filter((f) => f >= 0 && f < 8);
   const d = side === 'w' ? 1 : -1;
