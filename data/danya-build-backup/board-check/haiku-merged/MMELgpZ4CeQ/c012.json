@@ -1,0 +1,148 @@
+{
+ "moments": [
+  {
+   "i": 62,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "try",
+     "text": "Bh5 is the obvious idea, and Nh3 is the best move here for a King's Indian player.",
+     "moves": [
+      "Bh5",
+      "Nh3"
+     ],
+     "squares": [
+      "h5",
+      "h3"
+     ],
+     "pieces": [],
+     "boardCheck": "unreadable",
+     "fenBank": "r1bq1rk1/pppp1ppp/5n2/2b1n3/4P3/2N3P1/PPPP1PBP/R1BQK2R w KQ - 0 7",
+     "boardT": 622.5,
+     "fen": "r1bq1rk1/pppp1ppp/5n2/2b1n3/4P3/2N3P1/PPPP1PBP/R1BQK2R w KQ - 0 7",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 55,
+     "t": 607.7
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "A very similar sequence comes up in many King's Indian lines.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "theory-popularity",
+     "fenBank": "r1bq1rk1/pppp1ppp/5n2/2b1n3/4P3/2N3P1/PPPP1PBP/R1BQK2R w KQ - 0 7",
+     "boardT": 622.5,
+     "fen": "r1bq1rk1/pppp1ppp/5n2/2b1n3/4P3/2N3P1/PPPP1PBP/R1BQK2R w KQ - 0 7",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 55,
+     "t": 607.7
+    },
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "In similar lines Black's most popular move is Ng4, followed by Bg5 and f6.",
+     "moves": [
+      "Ng4",
+      "Bg5",
+      "f6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pppp1ppp/5n2/2b1n3/4P3/2N3P1/PPPP1PBP/R1BQK2R w KQ - 0 7",
+     "boardT": 622.5,
+     "fen": "r1bq1rk1/pppp1ppp/5n2/2b1n3/4P3/2N3P1/PPPP1PBP/R1BQK2R w KQ - 0 7",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 55,
+     "t": 607.7
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "The Gorish system is a named mainline King's Indian line, and Nf3, castling and Bb2 come up in a similar way there.",
+     "moves": [
+      "Nf3",
+      "O-O",
+      "Bb2"
+     ],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1bq1rk1/pppp1ppp/5n2/2b1n3/4P3/2N3P1/PPPP1PBP/R1BQK2R w KQ - 0 7",
+     "boardT": 622.5,
+     "fen": "r1bq1rk1/pppp1ppp/5n2/2b1n3/4P3/2N3P1/PPPP1PBP/R1BQK2R w KQ - 0 7",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 55,
+     "t": 607.7
+    }
+   ]
+  },
+  {
+   "i": 63,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Knight to h6 is the route back into play, via f7, which makes room for the kingside pawns.",
+     "moves": [
+      "Nh6"
+     ],
+     "squares": [
+      "h6",
+      "f7"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pppp1ppp/5n2/2b1n3/4P3/2N3P1/PPPP1PBP/R1BQK2R w KQ - 0 7",
+     "boardT": 637.5,
+     "fen": "r1bq1rk1/pppp1ppp/5n2/2b1n3/4P3/2N3P1/PPPP1PBP/R1BQK2R w KQ - 0 7",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 49,
+     "t": 639.1
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "With Nh3 the plan is g4 and f4.",
+     "moves": [
+      "Nh3",
+      "g4",
+      "f4"
+     ],
+     "squares": [
+      "g4",
+      "f4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pppp1ppp/5n2/2b1n3/4P3/2N3P1/PPPP1PBP/R1BQK2R w KQ - 0 7",
+     "boardT": 637.5,
+     "fen": "r1bq1rk1/pppp1ppp/5n2/2b1n3/4P3/2N3P1/PPPP1PBP/R1BQK2R w KQ - 0 7",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 49,
+     "t": 639.1
+    },
+    {
+     "kind": "weakness",
+     "about": "general",
+     "text": "The black bishop is very misplaced.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pppp1ppp/5n2/2b1n3/4P3/2N3P1/PPPP1PBP/R1BQK2R w KQ - 0 7",
+     "boardT": 637.5,
+     "fen": "r1bq1rk1/pppp1ppp/5n2/2b1n3/4P3/2N3P1/PPPP1PBP/R1BQK2R w KQ - 0 7",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 49,
+     "t": 639.1
+    }
+   ]
+  }
+ ]
+}

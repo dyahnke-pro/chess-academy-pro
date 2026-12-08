@@ -1,0 +1,167 @@
+{
+ "moments": [
+  {
+   "i": 52,
+   "ideas": [
+    {
+     "kind": "pawn-break",
+     "about": "try",
+     "text": "c5 and c3 can soften the b4 break.",
+     "moves": [
+      "c5",
+      "c3",
+      "b4"
+     ],
+     "squares": [
+      "c5",
+      "c3",
+      "b4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardT": 772.5,
+     "fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 32,
+     "t": 774.9
+    },
+    {
+     "kind": "move-purpose",
+     "about": "general",
+     "text": "He explains what the sacrifice is for.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardT": 772.5,
+     "fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 32,
+     "t": 774.9
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Two passed pawns are the payoff.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardT": 772.5,
+     "fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 32,
+     "t": 774.9
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "The sacrifice wins the game in two more moves.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardT": 772.5,
+     "fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 32,
+     "t": 774.9
+    }
+   ]
+  },
+  {
+   "i": 53,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Ba3 and Nb5 finish the attack.",
+     "moves": [
+      "Ba3",
+      "Nb5"
+     ],
+     "squares": [
+      "a3",
+      "b5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardT": 822.5,
+     "fen": "r1bqr1k1/1pn2ppp/n1pb4/3pp1P1/pP5P/P2PP3/1BPNQPB1/2KR2NR w - - 1 15",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqr1k1/1pn2ppp/2pb4/p1npp1P1/7P/PP1PP3/1BPNQPB1/R3K1NR w KQ - 1 13",
+     "boardLine": [
+      "O-O-O",
+      "a4",
+      "b4",
+      "N5a6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 805.9
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White resigned, and the position was completely lost.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardT": 822.5,
+     "fen": "r1bqr1k1/1pn2ppp/n1pb4/3pp1P1/pP5P/P2PP3/1BPNQPB1/2KR2NR w - - 1 15",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqr1k1/1pn2ppp/2pb4/p1npp1P1/7P/PP1PP3/1BPNQPB1/R3K1NR w KQ - 1 13",
+     "boardLine": [
+      "O-O-O",
+      "a4",
+      "b4",
+      "N5a6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 805.9
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "White's queenside is gone, so the pieces cannot be coordinated.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardT": 822.5,
+     "fen": "r1bqr1k1/1pn2ppp/n1pb4/3pp1P1/pP5P/P2PP3/1BPNQPB1/2KR2NR w - - 1 15",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqr1k1/1pn2ppp/2pb4/p1npp1P1/7P/PP1PP3/1BPNQPB1/R3K1NR w KQ - 1 13",
+     "boardLine": [
+      "O-O-O",
+      "a4",
+      "b4",
+      "N5a6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 805.9
+    }
+   ]
+  }
+ ]
+}

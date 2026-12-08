@@ -1,0 +1,250 @@
+{
+ "moments": [
+  {
+   "i": 21,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says one should not overthink this, since the technique here is what matters.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4b1r/pppkpppp/3n1n2/8/4pB2/5P1N/PPP3PP/2KR3R b - - 1 11",
+     "boardT": 257.5,
+     "fen": "r4b1r/pppkpppp/3n1n2/8/4pB2/5P1N/PPP3PP/2KR3R b - - 1 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "9034014655",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 257.2
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Black now takes on f3, since White's knight has left g1.",
+     "moves": [
+      "exf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "f3"
+      }
+     ],
+     "fenBank": "r4b1r/pppkpppp/3n1n2/8/5B2/5p1N/PPP3PP/2KR3R w - - 0 12",
+     "boardT": 257.5,
+     "fen": "r4b1r/pppkpppp/3n1n2/8/5B2/5p1N/PPP3PP/2KR3R w - - 0 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "9034014655",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "exf3",
+     "t": 260.2
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Proposes h6 as the classy, clinical move.",
+     "moves": [
+      "h6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [],
+     "fenBank": "r4b1r/pppkpppp/3n1n2/8/5B2/5P1N/PPP4P/2KR3R b - - 0 12",
+     "boardT": 272.5,
+     "fen": "r4b1r/pppkpppp/3n1n2/8/5B2/5P1N/PPP4P/2KR3R b - - 0 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "9034014655",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 270.2
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Asks where the knight on h3 is going, probably to g5.",
+     "moves": [
+      "Ng5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "h3"
+      }
+     ],
+     "fenBank": "r4b1r/pppkpppp/3n1n2/8/5B2/5P1N/PPP4P/2KR3R b - - 0 12",
+     "boardT": 272.5,
+     "fen": "r4b1r/pppkpppp/3n1n2/8/5B2/5P1N/PPP4P/2KR3R b - - 0 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "9034014655",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 270.2
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "h6 stops the knight from going to g5.",
+     "moves": [
+      "h6"
+     ],
+     "squares": [
+      "h6",
+      "g5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "h6"
+      }
+     ],
+     "fenBank": "r4b1r/pppkppp1/3n1n1p/8/5B2/5P1N/PPP4P/2KR3R w - - 0 13",
+     "boardT": 277.5,
+     "fen": "r4b1r/pppkppp1/3n1n1p/8/5B2/5P1N/PPP4P/2KR3R w - - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "9034014655",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "h6",
+     "t": 280.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says h6 is not necessary, but clinical.",
+     "moves": [
+      "h6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [],
+     "fenBank": "r4b1r/pppkppp1/3n1n1p/8/5B2/5P1N/PPP4P/2KR3R w - - 0 13",
+     "boardT": 277.5,
+     "fen": "r4b1r/pppkppp1/3n1n1p/8/5B2/5P1N/PPP4P/2KR3R w - - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "9034014655",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "h6",
+     "t": 280.8
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "ideas": []
+  },
+  {
+   "i": 26,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says e6 lets Black keep developing the bishop on f8.",
+     "moves": [
+      "e6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "f8"
+      }
+     ],
+     "fenBank": "r4b1r/pppk1pp1/3npn1p/8/5B2/5P1N/PPP4P/2KRR3 w - - 0 14",
+     "boardT": 282.5,
+     "fen": "r4b1r/pppk1pp1/3npn1p/8/5B2/5P1N/PPP4P/2KRR3 w - - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "9034014655",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "e6",
+     "t": 287.0
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Says g5 would also have been possible here.",
+     "moves": [
+      "g5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [],
+     "fenBank": "r4b1r/pppk1pp1/3npn1p/8/5B2/5P1N/PPP4P/2KRR3 w - - 0 14",
+     "boardT": 287.5,
+     "fen": "r4b1r/pppk1pp1/3npn1p/8/5B2/5P1N/PPP4P/2KRR3 w - - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "9034014655",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 287.0
+    }
+   ]
+  }
+ ]
+}

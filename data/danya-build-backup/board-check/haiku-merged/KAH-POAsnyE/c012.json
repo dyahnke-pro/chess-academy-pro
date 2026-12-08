@@ -1,0 +1,227 @@
+{
+ "moments": [
+  {
+   "i": 67,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Says Bf5 looks great: it develops and defends the e4 pawn.",
+     "moves": [
+      "Bf5"
+     ],
+     "squares": [
+      "f5",
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "f5"
+      }
+     ],
+     "fenBank": "2k5/ppp5/2P1p3/1P3p2/P7/5PqK/5b2/8 w - - 1 36",
+     "boardT": 557.5,
+     "fen": "rn1qkb1r/ppp1pppp/5n2/5b2/3Pp3/2N2P2/PPP3PP/R1BQKBNR w KQkq - 1 5",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkb1r/ppp1pppp/5n2/8/3Pp3/2N2P2/PPP3PP/R1BQKBNR b KQkq - 0 4",
+     "boardLine": [
+      "Bf5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 559.9
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Says pieces developed without pawn support can get trampled by pawns.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2k5/ppp5/2P1p3/1P3p2/P7/5PqK/5b2/8 w - - 1 36",
+     "boardT": 557.5,
+     "fen": "rn1qkb1r/ppp1pppp/5n2/5b2/3Pp3/2N2P2/PPP3PP/R1BQKBNR w KQkq - 1 5",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkb1r/ppp1pppp/5n2/8/3Pp3/2N2P2/PPP3PP/R1BQKBNR b KQkq - 0 4",
+     "boardLine": [
+      "Bf5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 559.9
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says f3 is the right way to play at this point.",
+     "moves": [
+      "f3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "2k5/ppp5/2P1p3/1P3p2/P7/5PqK/5b2/8 w - - 1 36",
+     "boardT": 557.5,
+     "fen": "rn1qkb1r/ppp1pppp/5n2/5b2/3Pp3/2N2P2/PPP3PP/R1BQKBNR w KQkq - 1 5",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkb1r/ppp1pppp/5n2/8/3Pp3/2N2P2/PPP3PP/R1BQKBNR b KQkq - 0 4",
+     "boardLine": [
+      "Bf5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 559.9
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "Refers back to a point he made in an earlier game about developing pieces.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "2k5/ppp5/2P1p3/1P3p2/P7/5PqK/5b2/8 w - - 1 36",
+     "boardT": 557.5,
+     "fen": "rn1qkb1r/ppp1pppp/5n2/5b2/3Pp3/2N2P2/PPP3PP/R1BQKBNR w KQkq - 1 5",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkb1r/ppp1pppp/5n2/8/3Pp3/2N2P2/PPP3PP/R1BQKBNR b KQkq - 0 4",
+     "boardLine": [
+      "Bf5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 559.9
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says White has an idea that wins the e4 pawn by trampling the pieces, which looks crazy.",
+     "moves": [],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "2k5/ppp5/2P1p3/1P3p2/P7/5PqK/5b2/8 w - - 1 36",
+     "boardT": 557.5,
+     "fen": "rn1qkb1r/ppp1pppp/5n2/5b2/3Pp3/2N2P2/PPP3PP/R1BQKBNR w KQkq - 1 5",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkb1r/ppp1pppp/5n2/8/3Pp3/2N2P2/PPP3PP/R1BQKBNR b KQkq - 0 4",
+     "boardLine": [
+      "Bf5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 559.9
+    }
+   ]
+  },
+  {
+   "i": 68,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Says giving up the pawn with g4 and g5 is not that weakening.",
+     "moves": [
+      "g4",
+      "g5"
+     ],
+     "squares": [
+      "g4",
+      "g5"
+     ],
+     "pieces": [],
+     "fenBank": "2k5/ppp5/2P1p3/1P3p2/P7/5PqK/5b2/8 w - - 1 36",
+     "boardT": 577.5,
+     "fen": "rn1qkb1r/ppp1pppp/5n2/5b2/3Pp3/2N2P2/PPP3PP/R1BQKBNR w KQkq - 1 5",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkb1r/ppp1pppp/5n2/8/3Pp3/2N2P2/PPP3PP/R1BQKBNR b KQkq - 0 4",
+     "boardLine": [
+      "Bf5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 599.6
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Says White can still develop the pieces and castle after losing the pawn.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2k5/ppp5/2P1p3/1P3p2/P7/5PqK/5b2/8 w - - 1 36",
+     "boardT": 597.5,
+     "fen": "rn1qkb1r/ppp1pppp/6b1/3n2P1/3PN3/5P2/PPP4P/R1BQKBNR b KQkq - 0 7",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkb1r/ppp1pppp/5n2/8/3Pp3/2N2P2/PPP3PP/R1BQKBNR b KQkq - 0 4",
+     "boardLine": [
+      "Bf5",
+      "g4",
+      "Bg6",
+      "g5",
+      "Nd5",
+      "Nxe4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 599.6
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says Black is still better here, though there is no reason to allow this.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "2k5/ppp5/2P1p3/1P3p2/P7/5PqK/5b2/8 w - - 1 36",
+     "boardT": 597.5,
+     "fen": "rn1qkb1r/ppp1pppp/6b1/3n2P1/3PN3/5P2/PPP4P/R1BQKBNR b KQkq - 0 7",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkb1r/ppp1pppp/5n2/8/3Pp3/2N2P2/PPP3PP/R1BQKBNR b KQkq - 0 4",
+     "boardLine": [
+      "Bf5",
+      "g4",
+      "Bg6",
+      "g5",
+      "Nd5",
+      "Nxe4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 599.6
+    }
+   ]
+  }
+ ]
+}

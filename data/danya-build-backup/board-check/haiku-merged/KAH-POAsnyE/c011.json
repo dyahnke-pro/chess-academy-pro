@@ -1,0 +1,306 @@
+{
+ "moments": [
+  {
+   "i": 63,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Says Bf2 stops the king from running, and then Qg3 is mate.",
+     "moves": [
+      "Bf2",
+      "Qg3#"
+     ],
+     "squares": [
+      "f2",
+      "g3",
+      "h3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "f2"
+      },
+      {
+       "piece": "K",
+       "color": "w",
+       "square": "h3"
+      }
+     ],
+     "fenBank": "2k5/ppp5/4p3/1PP2p2/P7/5P1K/5b2/6q1 w - - 1 35",
+     "boardT": 457.5,
+     "fen": "2k5/ppp5/4p3/1PP2p2/P7/5P1K/5b2/6q1 w - - 1 35",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "9034014655",
+     "boardPly": 68,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 457.5
+    }
+   ]
+  },
+  {
+   "i": 64,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says White still has plenty of resources in this position.",
+     "moves": [
+      "c6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "c6"
+      }
+     ],
+     "fenBank": "2k5/ppp5/2P1p3/1P3p2/P7/5P1K/5b2/6q1 b - - 0 35",
+     "boardT": 457.5,
+     "fen": "2k5/ppp5/2P1p3/1P3p2/P7/5P1K/5b2/6q1 b - - 0 35",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "9034014655",
+     "boardPly": 68,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "boardAdjacentVia": "c6",
+     "t": 460.0
+    }
+   ]
+  },
+  {
+   "i": 65,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "Calls this the Blackmar-Diemer, with Black's counter in the centre.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2k5/ppp5/2P1p3/1P3p2/P7/5PqK/5b2/8 w - - 1 36",
+     "boardT": 482.5,
+     "fen": "rnbqkbnr/ppp2ppp/8/4p3/3Pp3/5P2/PPP3PP/RNBQKBNR w KQkq - 0 4",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/ppp1pppp/8/8/3Pp3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3",
+     "boardLine": [
+      "f3",
+      "e5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 480.5
+    },
+    {
+     "kind": "pawn-break",
+     "about": "try",
+     "text": "Says the counter-strike e5 is the refutation of White's setup.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "2k5/ppp5/2P1p3/1P3p2/P7/5PqK/5b2/8 w - - 1 36",
+     "boardT": 477.5,
+     "fen": "rnbqkbnr/ppp1pppp/8/8/3Pp3/5P2/PPP3PP/RNBQKBNR b KQkq - 0 3",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/ppp1pppp/8/8/3Pp3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3",
+     "boardLine": [
+      "f3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 480.5
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Says if White takes on e5, Black simply takes the queen.",
+     "moves": [
+      "e5",
+      "dxe5"
+     ],
+     "squares": [
+      "e5",
+      "d1"
+     ],
+     "pieces": [],
+     "fenBank": "2k5/ppp5/2P1p3/1P3p2/P7/5PqK/5b2/8 w - - 1 36",
+     "boardT": 477.5,
+     "fen": "rnbqkbnr/ppp1pppp/8/8/3Pp3/5P2/PPP3PP/RNBQKBNR b KQkq - 0 3",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/ppp1pppp/8/8/3Pp3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3",
+     "boardLine": [
+      "f3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 480.5
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Says White also sometimes plays f3 straight away in this line.",
+     "moves": [
+      "f3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "other",
+     "sub": "theory-popularity",
+     "fenBank": "2k5/ppp5/2P1p3/1P3p2/P7/5PqK/5b2/8 w - - 1 36",
+     "boardT": 482.5,
+     "fen": "rnbqkbnr/ppp2ppp/8/4p3/3Pp3/5P2/PPP3PP/RNBQKBNR w KQkq - 0 4",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/ppp1pppp/8/8/3Pp3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3",
+     "boardLine": [
+      "f3",
+      "e5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 480.5
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Says Nc6 develops Black's knight quickly and attacks a pawn.",
+     "moves": [
+      "Nc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "2k5/ppp5/2P1p3/1P3p2/P7/5PqK/5b2/8 w - - 1 36",
+     "boardT": 482.5,
+     "fen": "rnbqkbnr/ppp2ppp/8/4p3/3Pp3/5P2/PPP3PP/RNBQKBNR w KQkq - 0 4",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/ppp1pppp/8/8/3Pp3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3",
+     "boardLine": [
+      "f3",
+      "e5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 480.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Says after the queen is won, White is still uncastled.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "2k5/ppp5/2P1p3/1P3p2/P7/5PqK/5b2/8 w - - 1 36",
+     "boardT": 482.5,
+     "fen": "rnbqkbnr/ppp2ppp/8/4p3/3Pp3/5P2/PPP3PP/RNBQKBNR w KQkq - 0 4",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/ppp1pppp/8/8/3Pp3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3",
+     "boardLine": [
+      "f3",
+      "e5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 480.5
+    }
+   ]
+  },
+  {
+   "i": 66,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says gambit players usually look for sharp positions full of tactics.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2k5/ppp5/2P1p3/1P3p2/P7/5PqK/5b2/8 w - - 1 36",
+     "boardT": 522.5,
+     "fen": "r1b1kbnr/ppp2ppp/2n5/4P3/4p3/5P2/PPP3PP/RNBK1BNR w kq - 1 6",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/ppp1pppp/8/8/3Pp3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3",
+     "boardLine": [
+      "f3",
+      "e5",
+      "dxe5",
+      "Qxd1+",
+      "Kxd1",
+      "Nc6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 520.2
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says a line that puts White somewhere uncomfortable can be worth a lot.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2k5/ppp5/2P1p3/1P3p2/P7/5PqK/5b2/8 w - - 1 36",
+     "boardT": 522.5,
+     "fen": "r1b1kbnr/ppp2ppp/2n5/4P3/4p3/5P2/PPP3PP/RNBK1BNR w kq - 1 6",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/ppp1pppp/8/8/3Pp3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3",
+     "boardLine": [
+      "f3",
+      "e5",
+      "dxe5",
+      "Qxd1+",
+      "Kxd1",
+      "Nc6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 520.2
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,270 @@
+{
+ "moments": [
+  {
+   "i": 106,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says White is slightly better, with better central control.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 992.5,
+     "fen": "rn1qkb1r/ppp1pppp/8/3n1b2/3P4/8/PPP1BPPP/RNBQK1NR w KQkq - 1 6",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rn1qkb1r/pppbpppp/5n2/3P4/8/8/PPPPBPPP/RNBQK1NR b KQkq - 4 4",
+     "boardLine": [
+      "Nxd5",
+      "d4",
+      "Bf5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 994.9
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "This is the simplest line to study the theory more carefully.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "theory-popularity",
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 992.5,
+     "fen": "rn1qkb1r/ppp1pppp/8/3n1b2/3P4/8/PPP1BPPP/RNBQK1NR w KQkq - 1 6",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rn1qkb1r/pppbpppp/5n2/3P4/8/8/PPPPBPPP/RNBQK1NR b KQkq - 4 4",
+     "boardLine": [
+      "Nxd5",
+      "d4",
+      "Bf5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 994.9
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "He compares it to a Catalan main line, where Black checks and then returns to e7.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 992.5,
+     "fen": "rn1qkb1r/ppp1pppp/8/3n1b2/3P4/8/PPP1BPPP/RNBQK1NR w KQkq - 1 6",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rn1qkb1r/pppbpppp/5n2/3P4/8/8/PPPPBPPP/RNBQK1NR b KQkq - 4 4",
+     "boardLine": [
+      "Nxd5",
+      "d4",
+      "Bf5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 994.9
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Black checks, forcing Bd2, which is awkward, and then returns to e7.",
+     "moves": [
+      "Bd2",
+      "Be7"
+     ],
+     "squares": [
+      "d2",
+      "e7"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 992.5,
+     "fen": "rn1qkb1r/ppp1pppp/8/3n1b2/3P4/8/PPP1BPPP/RNBQK1NR w KQkq - 1 6",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rn1qkb1r/pppbpppp/5n2/3P4/8/8/PPPPBPPP/RNBQK1NR b KQkq - 4 4",
+     "boardLine": [
+      "Nxd5",
+      "d4",
+      "Bf5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 994.9
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "White often plays Bd2 to f4.",
+     "moves": [
+      "Bd2",
+      "Bf4"
+     ],
+     "squares": [
+      "d2",
+      "f4"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 992.5,
+     "fen": "rn1qkb1r/ppp1pppp/8/3n1b2/3P4/8/PPP1BPPP/RNBQK1NR w KQkq - 1 6",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rn1qkb1r/pppbpppp/5n2/3P4/8/8/PPPPBPPP/RNBQK1NR b KQkq - 4 4",
+     "boardLine": [
+      "Nxd5",
+      "d4",
+      "Bf5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 994.9
+    }
+   ]
+  },
+  {
+   "i": 107,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Clearing d2 for the knight is a common idea across many openings.",
+     "moves": [],
+     "squares": [
+      "d2"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1032.5,
+     "fen": "rn1qkb1r/ppp2ppp/4bn2/8/8/8/PPPPBPPP/RNBQK1NR w KQkq - 0 6",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1030.7
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "He doubts that e6 is a good move.",
+     "moves": [
+      "e6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1032.5,
+     "fen": "rn1qkb1r/ppp2ppp/4bn2/8/8/8/PPPPBPPP/RNBQK1NR w KQkq - 0 6",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1030.7
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "After d4, he thinks Black makes another inaccuracy.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1032.5,
+     "fen": "rn1qkb1r/ppp2ppp/4bn2/8/8/8/PPPPBPPP/RNBQK1NR w KQkq - 0 6",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1030.7
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black has to challenge the centre immediately with c5, his only serious move.",
+     "moves": [
+      "c5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1032.5,
+     "fen": "rn1qkb1r/ppp2ppp/4bn2/8/8/8/PPPPBPPP/RNBQK1NR w KQkq - 0 6",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1030.7
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "White can skip taking the pawn and play Nf3 after Nc6.",
+     "moves": [
+      "Nf3",
+      "Nc6"
+     ],
+     "squares": [
+      "f3",
+      "c6"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1032.5,
+     "fen": "rn1qkb1r/ppp2ppp/4bn2/8/8/8/PPPPBPPP/RNBQK1NR w KQkq - 0 6",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1030.7
+    }
+   ]
+  }
+ ]
+}

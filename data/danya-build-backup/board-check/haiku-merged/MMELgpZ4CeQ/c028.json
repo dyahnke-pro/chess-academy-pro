@@ -1,0 +1,167 @@
+{
+ "moments": [
+  {
+   "i": 125,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "The queen is pinned, and Rxe5+ followed by a king to d7 leads to a second follow-up that wins; Bf5 is very good.",
+     "moves": [
+      "Rxe5+",
+      "Kd7",
+      "Bf5"
+     ],
+     "squares": [
+      "e5",
+      "d7",
+      "f5"
+     ],
+     "pieces": [],
+     "fenBank": "r2q3r/4k1b1/5nBp/1PpPp1pP/p7/P7/1P3QP1/2KRR3 w - - 0 25",
+     "boardT": 1617.5,
+     "fen": "r6r/4k1b1/3q1nBp/1PQPR1pP/p7/P7/1P4P1/2KR4 b - - 0 26",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 51,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1618.6
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "This is forcing calculation, and it is symbolic that the light squares win the game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2q3r/4k1b1/5nBp/1PpPp1pP/p7/P7/1P3QP1/2KRR3 w - - 0 25",
+     "boardT": 1617.5,
+     "fen": "r6r/4k1b1/3q1nBp/1PQPR1pP/p7/P7/1P4P1/2KR4 b - - 0 26",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 51,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1618.6
+    }
+   ]
+  },
+  {
+   "i": 126,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The bishop on g6 was deployed for exactly this attack.",
+     "moves": [
+      "Bg6"
+     ],
+     "squares": [
+      "g6"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "g6"
+      }
+     ],
+     "fenBank": "r2q3r/4k1b1/5nBp/1PQPp1pP/p7/P7/1P4P1/2KRR3 b - - 0 25",
+     "boardT": 1642.5,
+     "fen": "r6r/4k1b1/3q1nBp/1PQPR1pP/p7/P7/1P4P1/2KR4 b - - 0 26",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 51,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1643.9
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Taking on c5 with a rook also wins, so the sacrifice is not the only path.",
+     "moves": [],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "r2q3r/4k1b1/5nBp/1PQPp1pP/p7/P7/1P4P1/2KRR3 b - - 0 25",
+     "boardT": 1642.5,
+     "fen": "r6r/4k1b1/3q1nBp/1PQPR1pP/p7/P7/1P4P1/2KR4 b - - 0 26",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 51,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1643.9
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Qxc5+ is the least intuitive of White's checks, and it is the most winning one.",
+     "moves": [
+      "Qxc5+"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r2q3r/4k1b1/5nBp/1PQPp1pP/p7/P7/1P4P1/2KRR3 b - - 0 25",
+     "boardT": 1647.5,
+     "fen": "r2q3r/4k1b1/5nBp/1PQPp1pP/p7/P7/1P4P1/2KRR3 b - - 0 25",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 48,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Qxc5",
+     "t": 1643.9
+    }
+   ]
+  },
+  {
+   "i": 127,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "The sacrifice on e5 works only because of one particular resource.",
+     "moves": [],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "r6r/4k1b1/3q1nBp/1PQPp1pP/p7/P7/1P4P1/2KRR3 w - - 1 26",
+     "boardT": 1657.5,
+     "fen": "r2q3r/4k1b1/3p1nBp/1PpPN1pP/p7/P7/1P3QP1/2KRR3 b - - 0 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 47,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1655.7
+    }
+   ]
+  }
+ ]
+}

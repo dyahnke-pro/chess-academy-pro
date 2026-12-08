@@ -1,0 +1,223 @@
+{
+ "moments": [
+  {
+   "i": 114,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Bxb5 would give White a complete grip on the light squares, so there is no need to rush it.",
+     "moves": [
+      "Bxb5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "r1bq3r/3nk1b1/1p1p1n1p/1N1Pp1pP/p1P5/P2BBN2/1P3QP1/2KR3R w - - 0 20",
+     "boardT": 1482.5,
+     "fen": "r2q3r/3nk1b1/bp1p1nBp/1N1Pp1pP/p1P5/P3BN2/1P3QP1/2KRR3 b - - 3 21",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1496.1
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Black is defending very well, but steady pressure should make something give.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq3r/3nk1b1/1p1p1n1p/1N1Pp1pP/p1P5/P2BBN2/1P3QP1/2KR3R w - - 0 20",
+     "boardT": 1497.5,
+     "fen": "r2q3r/3nk1b1/1p1p1nBp/1P1Pp1pP/p7/P3BN2/1P3QP1/2KRR3 b - - 0 22",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 43,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1496.1
+    }
+   ]
+  },
+  {
+   "i": 115,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "The knight arriving on c5 changes the picture, because it bears on Black's centre.",
+     "moves": [
+      "Nc5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "c5"
+      }
+     ],
+     "boardCheck": "fixed",
+     "fenBank": "r1bq3r/3nk1b1/1p1p1nBp/1N1Pp1pP/p1P5/P3BN2/1P3QP1/2KR3R b - - 1 20",
+     "boardT": 1512.5,
+     "fen": "r2q3r/4k1b1/1p1p1nBp/1PnPp1pP/p7/P3BN2/1P3QP1/2KRR3 w - - 1 23",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 44,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1513.5
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "That is why the rook went to e1, and direct sacrifices now need to be watched.",
+     "moves": [
+      "Re1"
+     ],
+     "squares": [
+      "e1"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "r1bq3r/3nk1b1/1p1p1nBp/1N1Pp1pP/p1P5/P3BN2/1P3QP1/2KR3R b - - 1 20",
+     "boardT": 1512.5,
+     "fen": "r2q3r/4k1b1/1p1p1nBp/1PnPp1pP/p7/P3BN2/1P3QP1/2KRR3 w - - 1 23",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 44,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1513.5
+    }
+   ]
+  },
+  {
+   "i": 116,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "general",
+     "text": "The question is which sequence makes Black's centre explode.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2q3r/3nk1b1/bp1p1nBp/1N1Pp1pP/p1P5/P3BN2/1P3QP1/2KR3R w - - 2 21",
+     "boardT": 1522.5,
+     "fen": "r2q3r/4k1b1/1p1p1nBp/1PnPp1pP/p7/P3BN2/1P3QP1/2KRR3 w - - 1 23",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 44,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1522.3
+    }
+   ]
+  },
+  {
+   "i": 117,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Knight takes on c5 has to be watched when he plays the other move.",
+     "moves": [],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "r2q3r/3nk1b1/bp1p1nBp/1N1Pp1pP/p1P5/P3BN2/1P3QP1/2KRR3 b - - 3 21",
+     "boardT": 1527.5,
+     "fen": "r2q3r/4k1b1/1p1p1nBp/1PnPp1pP/p7/P3BN2/1P3QP1/2KRR3 w - - 1 23",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 44,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1528.1
+    }
+   ]
+  },
+  {
+   "i": 118,
+   "ideas": []
+  },
+  {
+   "i": 119,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Bxc5 first deals with a possible in-between move, then Nxe5 is the decisive blow.",
+     "moves": [
+      "Bxc5",
+      "Nxe5"
+     ],
+     "squares": [
+      "c5",
+      "e5"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "r2q3r/3nk1b1/1p1p1nBp/1P1Pp1pP/p7/P3BN2/1P3QP1/2KRR3 b - - 0 22",
+     "boardT": 1532.5,
+     "fen": "r2q3r/4k1b1/1p1p1nBp/1PnPp1pP/p7/P3BN2/1P3QP1/2KRR3 w - - 1 23",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 44,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1538.8
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "After dxe5 it is worth pausing before the next move.",
+     "moves": [
+      "dxe5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "r2q3r/3nk1b1/1p1p1nBp/1P1Pp1pP/p7/P3BN2/1P3QP1/2KRR3 b - - 0 22",
+     "boardT": 1542.5,
+     "fen": "r2q3r/4k1b1/3p1nBp/1PpPN1pP/p7/P7/1P3QP1/2KRR3 b - - 0 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 47,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1538.8
+    }
+   ]
+  }
+ ]
+}

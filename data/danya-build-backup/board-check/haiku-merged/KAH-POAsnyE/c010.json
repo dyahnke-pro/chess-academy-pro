@@ -1,0 +1,198 @@
+{
+ "moments": [
+  {
+   "i": 57,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says checking with Be3 first is slightly more precise than other move orders.",
+     "moves": [
+      "Be3+"
+     ],
+     "squares": [
+      "e3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "e3"
+      }
+     ],
+     "fenBank": "2k5/ppp5/4p3/1PP2p2/P7/4bPpp/8/6K1 w - - 2 32",
+     "boardT": 442.5,
+     "fen": "2k5/ppp5/4p3/1PP2p2/P7/4bPpp/8/6K1 w - - 2 32",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "9034014655",
+     "boardPly": 62,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 444.2
+    }
+   ]
+  },
+  {
+   "i": 58,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says after the king steps to h1, the next step is to push to g1.",
+     "moves": [
+      "g2+"
+     ],
+     "squares": [
+      "g2",
+      "g1"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "g2"
+      }
+     ],
+     "fenBank": "2k5/ppp5/4p3/1PP2p2/P7/4bP1p/6p1/7K w - - 0 33",
+     "boardT": 447.5,
+     "fen": "2k5/ppp5/4p3/1PP2p2/P7/4bP1p/6p1/7K w - - 0 33",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "9034014655",
+     "boardPly": 64,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 448.2
+    }
+   ]
+  },
+  {
+   "i": 59,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says the answer is simply to promote on g1, as a queen.",
+     "moves": [
+      "g1=Q"
+     ],
+     "squares": [
+      "g1"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "g2"
+      }
+     ],
+     "fenBank": "2k5/ppp5/4p3/1PP2p2/P7/4bP1p/6pK/8 b - - 1 33",
+     "boardT": 447.5,
+     "fen": "2k5/ppp5/4p3/1PP2p2/P7/4bP1p/6p1/7K w - - 0 33",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "9034014655",
+     "boardPly": 64,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 450.0
+    }
+   ]
+  },
+  {
+   "i": 60,
+   "ideas": []
+  },
+  {
+   "i": 61,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Says there is a fastest mate available here.",
+     "moves": [
+      "g1=Q+"
+     ],
+     "squares": [
+      "g1",
+      "h2"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "g1"
+      },
+      {
+       "piece": "K",
+       "color": "w",
+       "square": "h2"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "2k5/ppp5/4p3/1PP2p2/P7/4bP1p/7K/6q1 w - - 0 34",
+     "boardT": 452.5,
+     "fen": "2k5/ppp5/4p3/1PP2p2/P7/4bP1K/8/6q1 b - - 0 34",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "9034014655",
+     "boardPly": 67,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 451.6,
+     "boardEye": "ok"
+    }
+   ]
+  },
+  {
+   "i": 62,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Says Black has to see which square is the mating square here.",
+     "moves": [
+      "Kxh3"
+     ],
+     "squares": [
+      "h3",
+      "g3"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "w",
+       "square": "h3"
+      },
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "g1"
+      }
+     ],
+     "fenBank": "2k5/ppp5/4p3/1PP2p2/P7/4bP1K/8/6q1 b - - 0 34",
+     "boardT": 457.5,
+     "fen": "2k5/ppp5/4p3/1PP2p2/P7/5P1K/5b2/6q1 w - - 1 35",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "9034014655",
+     "boardPly": 68,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 454.0
+    }
+   ]
+  }
+ ]
+}

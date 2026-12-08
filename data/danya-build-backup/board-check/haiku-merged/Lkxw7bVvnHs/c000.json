@@ -1,0 +1,234 @@
+{
+ "moments": [
+  {
+   "i": 0,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "As White, the streamer opens with e4.",
+     "moves": [
+      "e4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "e4"
+      }
+     ],
+     "fenBank": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+     "boardT": 12.5,
+     "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424213351",
+     "boardPly": 1,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 11.2
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "Black's c5 allows an open Sicilian, and the main line is the option.",
+     "moves": [
+      "c5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "c5"
+      }
+     ],
+     "fenBank": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+     "boardT": 12.5,
+     "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424213351",
+     "boardPly": 1,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "c5",
+     "t": 17.6
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "The streamer can aim for the main line of the open Sicilian.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+     "boardT": 17.5,
+     "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424213351",
+     "boardPly": 2,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 17.6
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "d4 is the Smith-Morra Gambit.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "d4"
+      }
+     ],
+     "fenBank": "rnbqkbnr/pp1ppppp/8/2p5/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+     "boardT": 22.5,
+     "fen": "rnbqkbnr/pp1ppppp/8/2p5/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424213351",
+     "boardPly": 2,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "d4",
+     "t": 28.5
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "The Smith-Morra is the original line for players who want something very tactical.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/pp1ppppp/8/2p5/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+     "boardT": 27.5,
+     "fen": "rnbqkbnr/pp1ppppp/8/2p5/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424213351",
+     "boardPly": 3,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 28.5
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "ideas": []
+  },
+  {
+   "i": 4,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "White's c3 is the Smith-Morra setup.",
+     "moves": [
+      "c3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "c3"
+      }
+     ],
+     "fenBank": "rnbqkbnr/pp1ppppp/8/8/3pP3/2P5/PP3PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 37.5,
+     "fen": "rnbqkbnr/pp1ppppp/8/2p5/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "11424213351",
+     "boardPly": 3,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 39.8
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "The streamer names this line the Smith-Morra.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/pp1ppppp/8/8/3pP3/2P5/PP3PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 37.5,
+     "fen": "rnbqkbnr/pp1ppppp/8/2p5/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "11424213351",
+     "boardPly": 3,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 39.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He calls the Smith-Morra a lovely opening.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/pp1ppppp/8/8/3pP3/2P5/PP3PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 37.5,
+     "fen": "rnbqkbnr/pp1ppppp/8/2p5/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "11424213351",
+     "boardPly": 3,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 39.8
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "ideas": []
+  }
+ ]
+}

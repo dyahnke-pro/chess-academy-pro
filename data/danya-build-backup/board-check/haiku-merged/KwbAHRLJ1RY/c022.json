@@ -1,0 +1,312 @@
+{
+ "moments": [
+  {
+   "i": 88,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Rook to b2 is no good, because the pawn would be blocked again on b3.",
+     "moves": [
+      "Rb2"
+     ],
+     "squares": [
+      "b2",
+      "b3"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "b4"
+      }
+     ],
+     "fenBank": "8/3r2pp/3pk3/1p1Rp3/1r2P3/5PKP/6P1/2R5 b - - 1 33",
+     "boardT": 1562.5,
+     "fen": "8/3r2pp/3pk3/1p1Rp3/1r2P3/5PKP/6P1/2R5 b - - 1 33",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 65,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1563.3
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black needs a tactic to get the rook off the b-file so the pawn can run.",
+     "moves": [],
+     "squares": [
+      "b4",
+      "b5"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "b4"
+      },
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "b5"
+      }
+     ],
+     "fenBank": "8/3r2pp/3pk3/1p1Rp3/1r2P3/5PKP/6P1/2R5 b - - 1 33",
+     "boardT": 1562.5,
+     "fen": "8/3r2pp/3pk3/1p1Rp3/1r2P3/5PKP/6P1/2R5 b - - 1 33",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 65,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1563.3
+    }
+   ]
+  },
+  {
+   "i": 89,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Rook to b7 fails, because White answers Rc6 and hits the d6 pawn, forcing the rook back.",
+     "moves": [
+      "Rb7",
+      "Rc6"
+     ],
+     "squares": [
+      "b7",
+      "c6",
+      "d6"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "c1"
+      }
+     ],
+     "fenBank": "8/3r2pp/3pk3/1p1Rp3/1r2P3/5PKP/6P1/2R5 b - - 1 33",
+     "boardT": 1587.5,
+     "fen": "8/3r2pp/3pk3/1p1Rp3/1r2P3/5PKP/6P1/2R5 b - - 1 33",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 65,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1587.2
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Rook to c4 is another idea, but it leads to a draw.",
+     "moves": [
+      "Rc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "b4"
+      }
+     ],
+     "fenBank": "8/3r2pp/3pk3/1p1Rp3/1r2P3/5PKP/6P1/2R5 b - - 1 33",
+     "boardT": 1587.5,
+     "fen": "8/3r2pp/3pk3/1p1Rp3/1r2P3/5PKP/6P1/2R5 b - - 1 33",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 65,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1587.2
+    }
+   ]
+  },
+  {
+   "i": 90,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "That line leads to a draw, because White plays Rb1.",
+     "moves": [
+      "Rb1"
+     ],
+     "squares": [
+      "b1"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "c1"
+      }
+     ],
+     "fenBank": "8/3r2pp/3pk3/1p1Rp3/2r1P3/5PKP/6P1/2R5 w - - 2 34",
+     "boardT": 1602.5,
+     "fen": "8/3r2pp/3pk3/1p1Rp3/1r2P3/5PKP/6P1/2R5 b - - 1 33",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 65,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1602.3
+    }
+   ]
+  },
+  {
+   "i": 91,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Rook to b2 is the more straightforward idea.",
+     "moves": [
+      "Rb2"
+     ],
+     "squares": [
+      "b2"
+     ],
+     "pieces": [],
+     "fenBank": "8/3r2pp/3pk3/1p1Rp3/2r1P3/5PKP/6P1/1R6 b - - 3 34",
+     "boardT": 1607.5,
+     "fen": "8/3r2pp/3pk3/1p1Rp3/1r2P3/5PKP/6P1/2R5 b - - 1 33",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 65,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1606.7
+    }
+   ]
+  },
+  {
+   "i": 92,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The position looks drawn, and White finds the right defence with Rb1.",
+     "moves": [
+      "Rb1"
+     ],
+     "squares": [
+      "b1"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "b1"
+      }
+     ],
+     "fenBank": "8/3r2pp/3pk3/3Rp3/1pr1P3/5PKP/6P1/1R6 w - - 0 35",
+     "boardT": 1607.5,
+     "fen": "8/3r2pp/3pk3/1p1Rp3/1r2P3/5PKP/6P1/2R5 b - - 1 33",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 65,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1611.1
+    }
+   ]
+  },
+  {
+   "i": 93,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "White's rook on b5 threatens to win the pawn on b4.",
+     "moves": [
+      "Rb5",
+      "Rxb4"
+     ],
+     "squares": [
+      "b5",
+      "b4"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "b5"
+      },
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "b4"
+      }
+     ],
+     "fenBank": "8/3r2pp/3pk3/1R2p3/1pr1P3/5PKP/6P1/1R6 b - - 1 35",
+     "boardT": 1617.5,
+     "fen": "8/3r2pp/3pk3/1R2p3/1pr1P3/5PKP/6P1/1R6 b - - 1 35",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 68,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Rb5",
+     "t": 1617.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The pawn on b4 looks free, but he says it is not.",
+     "moves": [],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "b4"
+      }
+     ],
+     "fenBank": "8/3r2pp/3pk3/1R2p3/1pr1P3/5PKP/6P1/1R6 b - - 1 35",
+     "boardT": 1617.5,
+     "fen": "8/3r2pp/3pk3/3Rp3/1pr1P3/5PKP/6P1/1R6 w - - 0 35",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 68,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1617.5
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,180 @@
+{
+ "moments": [
+  {
+   "i": 78,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A queen is by far the fastest piece with which to deliver checkmate.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/B2NR1p1/6kp/1P1p1p2/8/P7/2P2PPP/1R4K1 w - - 0 30",
+     "boardT": 1322.5,
+     "fen": "8/B2NRpp1/3p2kp/8/1P6/P7/2P2PPP/1R4K1 b - - 0 28",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 55,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1324.6
+    }
+   ]
+  },
+  {
+   "i": 79,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Rooks can deliver mate too, but he prefers the queen's speed.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/B2NR1p1/1P4kp/3p1p2/8/P7/2P2PPP/1R4K1 b - - 0 30",
+     "boardT": 1327.5,
+     "fen": "8/B2NRpp1/3p2kp/8/1P6/P7/2P2PPP/1R4K1 b - - 0 28",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 55,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1327.4
+    }
+   ]
+  },
+  {
+   "i": 80,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Mating with the queen is even faster than mating with the rooks.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/B2NR1p1/1P4kp/5p2/3p4/P7/2P2PPP/1R4K1 w - - 0 31",
+     "boardT": 1327.5,
+     "fen": "8/B2NRpp1/3p2kp/8/1P6/P7/2P2PPP/1R4K1 b - - 0 28",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 55,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1328.8
+    }
+   ]
+  },
+  {
+   "i": 81,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A type one undefended piece is not protected by any other piece or pawn.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/BP1NR1p1/6kp/5p2/3p4/P7/2P2PPP/1R4K1 b - - 0 31",
+     "boardT": 1337.5,
+     "fen": "8/B2NRpp1/6kp/1P1p4/8/P7/2P2PPP/1R4K1 b - - 0 29",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 57,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1339.2
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A piece protected by even one pawn counts as fully defended.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/BP1NR1p1/6kp/5p2/3p4/P7/2P2PPP/1R4K1 b - - 0 31",
+     "boardT": 1337.5,
+     "fen": "8/B2NRpp1/6kp/1P1p4/8/P7/2P2PPP/1R4K1 b - - 0 29",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 57,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1339.2
+    }
+   ]
+  },
+  {
+   "i": 82,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A bishop defended only by the king counts as a type two undefended piece.",
+     "moves": [],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "a7"
+      }
+     ],
+     "fenBank": "8/BP1NR1p1/6kp/8/3p1p2/P7/2P2PPP/1R4K1 w - - 0 32",
+     "boardT": 1352.5,
+     "fen": "8/B2NR1p1/1P4kp/3p1p2/8/P7/2P2PPP/1R4K1 b - - 0 30",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 59,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1350.1
+    }
+   ]
+  },
+  {
+   "i": 83,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Type two undefended pieces are often overlooked by players.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "1Q6/B2NR1p1/6kp/8/3p1p2/P7/2P2PPP/1R4K1 b - - 0 32",
+     "boardT": 1352.5,
+     "fen": "8/B2NR1p1/1P4kp/3p1p2/8/P7/2P2PPP/1R4K1 b - - 0 30",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 59,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1354.0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,378 @@
+{
+ "moments": [
+  {
+   "i": 40,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Nxd5 is one option, the knight recapturing on d5.",
+     "moves": [
+      "Nxd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "c3"
+      }
+     ],
+     "fenBank": "r2q1rk1/1p2bppp/n7/p2pPb2/8/P1N2N2/1P2BBPP/R2Q1RK1 w - - 0 17",
+     "boardT": 662.5,
+     "fen": "r2q1rk1/1p2bppp/n7/p2pPb2/8/P1N2N2/1P2BBPP/R2Q1RK1 w - - 0 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 669.2
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Qxd5 centralizes the queen and offers a queen trade; he quite likes it.",
+     "moves": [
+      "Qxd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "r2q1rk1/1p2bppp/n7/p2pPb2/8/P1N2N2/1P2BBPP/R2Q1RK1 w - - 0 17",
+     "boardT": 672.5,
+     "fen": "r2q1rk1/1p2bppp/n7/p2pPb2/8/P1N2N2/1P2BBPP/R2Q1RK1 w - - 0 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Qxd5",
+     "t": 669.2
+    },
+    {
+     "kind": "piece-square",
+     "about": "try",
+     "text": "Qxd5 also connects the rooks, and the knight could later target b5.",
+     "moves": [
+      "Qxd5"
+     ],
+     "squares": [
+      "d5",
+      "b5"
+     ],
+     "pieces": [],
+     "fenBank": "r2q1rk1/1p2bppp/n7/p2pPb2/8/P1N2N2/1P2BBPP/R2Q1RK1 w - - 0 17",
+     "boardT": 672.5,
+     "fen": "r2q1rk1/1p2bppp/n7/p2pPb2/8/P1N2N2/1P2BBPP/R2Q1RK1 w - - 0 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Qxd5",
+     "t": 669.2
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Keep things open and simple.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2q1rk1/1p2bppp/n7/p2pPb2/8/P1N2N2/1P2BBPP/R2Q1RK1 w - - 0 17",
+     "boardT": 672.5,
+     "fen": "r2q1rk1/1p2bppp/n7/p2QPb2/8/P1N2N2/1P2BBPP/R4RK1 b - - 0 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 669.2
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Nd5 would have been perfectly fine too.",
+     "moves": [
+      "Nd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "r2q1rk1/1p2bppp/n7/p2pPb2/8/P1N2N2/1P2BBPP/R2Q1RK1 w - - 0 17",
+     "boardT": 662.5,
+     "fen": "r2q1rk1/1p2bppp/n7/p2pPb2/8/P1N2N2/1P2BBPP/R2Q1RK1 w - - 0 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 669.2
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Do not overthink low-level decisions; spend no more than 10-15 seconds on them.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2q1rk1/1p2bppp/n7/p2pPb2/8/P1N2N2/1P2BBPP/R2Q1RK1 w - - 0 17",
+     "boardT": 672.5,
+     "fen": "r2q1rk1/1p2bppp/n7/p2QPb2/8/P1N2N2/1P2BBPP/R4RK1 b - - 0 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 669.2
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "The choice of recapture hardly matters here.",
+     "moves": [
+      "Nxd5",
+      "Qxd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r2q1rk1/1p2bppp/n7/p2pPb2/8/P1N2N2/1P2BBPP/R2Q1RK1 w - - 0 17",
+     "boardT": 662.5,
+     "fen": "r2q1rk1/1p2bppp/n7/p2pPb2/8/P1N2N2/1P2BBPP/R2Q1RK1 w - - 0 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 669.2
+    }
+   ]
+  },
+  {
+   "i": 41,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "The difference between the two recaptures is marginal.",
+     "moves": [
+      "Qxd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "r4rk1/1p2bppp/n7/p2qPb2/8/P1N2N2/1P2BBPP/R4RK1 w - - 0 18",
+     "boardT": 682.5,
+     "fen": "r4rk1/1p2bppp/n7/p2qPb2/8/P1N2N2/1P2BBPP/R4RK1 w - - 0 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 33,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "boardAdjacentVia": "Qxd5",
+     "t": 683.5
+    }
+   ]
+  },
+  {
+   "i": 42,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Such a choice is not worth the extra time in a rapid game.",
+     "moves": [
+      "Nxd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "r4rk1/1p2bppp/n7/p2NPb2/8/P4N2/1P2BBPP/R4RK1 b - - 0 18",
+     "boardT": 687.5,
+     "fen": "r4rk1/1p2bppp/n7/p2NPb2/8/P4N2/1P2BBPP/R4RK1 b - - 0 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 687.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White is now a full piece up.",
+     "moves": [
+      "Nxd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "r4rk1/1p2bppp/n7/p2NPb2/8/P4N2/1P2BBPP/R4RK1 b - - 0 18",
+     "boardT": 687.5,
+     "fen": "r4rk1/1p2bppp/n7/p2NPb2/8/P4N2/1P2BBPP/R4RK1 b - - 0 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 687.8
+    }
+   ]
+  },
+  {
+   "i": 43,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "In a position like this, the most clinical way to convert is to activate every piece and centralize the rook.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2b1rk1/1p3ppp/n7/p2NPb2/8/P4N2/1P2BBPP/R4RK1 w - - 1 19",
+     "boardT": 702.5,
+     "fen": "r2b1rk1/1p3ppp/n7/p2NPb2/8/P4N2/1P2BBPP/R4RK1 w - - 1 19",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 36,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 700.5
+    }
+   ]
+  },
+  {
+   "i": 44,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Rac1, and the other rook goes to d1, with both rooks on open files.",
+     "moves": [
+      "Rac1",
+      "Rfd1"
+     ],
+     "squares": [
+      "c1",
+      "d1"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "c1"
+      }
+     ],
+     "fenBank": "r2b1rk1/1p3ppp/n7/p2NPb2/8/P4N2/1P2BBPP/2R2RK1 b - - 2 19",
+     "boardT": 707.5,
+     "fen": "r2b1rk1/1p3ppp/n7/p2NPb2/8/P4N2/1P2BBPP/2R2RK1 b - - 2 19",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 36,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Rac1",
+     "t": 717.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black is totally paralyzed, and not a single piece can move.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2b1rk1/1p3ppp/n7/p2NPb2/8/P4N2/1P2BBPP/2R2RK1 b - - 2 19",
+     "boardT": 717.5,
+     "fen": "r2b1rk1/1p3ppp/n7/p2NPb2/8/P4N2/1P2BBPP/2R2RK1 b - - 2 19",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 37,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 717.5
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Black will probably play Be6 or Be4, but Rfd1 still follows.",
+     "moves": [
+      "Be6",
+      "Be4",
+      "Rfd1"
+     ],
+     "squares": [
+      "e6",
+      "e4",
+      "d1"
+     ],
+     "pieces": [],
+     "fenBank": "r2b1rk1/1p3ppp/n7/p2NPb2/8/P4N2/1P2BBPP/2R2RK1 b - - 2 19",
+     "boardT": 717.5,
+     "fen": "r2b1rk1/1p3ppp/n7/p2NPb2/8/P4N2/1P2BBPP/2R2RK1 b - - 2 19",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 37,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 717.5
+    }
+   ]
+  },
+  {
+   "i": 45,
+   "ideas": []
+  }
+ ]
+}

@@ -1,0 +1,253 @@
+{
+ "moments": [
+  {
+   "i": 144,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The position is completely winning for White.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2k3r/6b1/3Q1n1p/1P1PRBpP/p7/P7/1P4P1/2KR4 b - - 0 28",
+     "boardT": 2057.5,
+     "fen": "r2q3r/4k1b1/5nBp/1PpPp1pP/p7/P7/1P3QP1/2KRR3 w - - 0 25",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 48,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2059.9
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "White wins by playing d7 and then Re8.",
+     "moves": [
+      "d7",
+      "Re8"
+     ],
+     "squares": [
+      "d7",
+      "e8"
+     ],
+     "pieces": [],
+     "fenBank": "r2k3r/6b1/3Q1n1p/1P1PRBpP/p7/P7/1P4P1/2KR4 b - - 0 28",
+     "boardT": 2057.5,
+     "fen": "r2q3r/4k1b1/5nBp/1PpPp1pP/p7/P7/1P3QP1/2KRR3 w - - 0 25",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 48,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2059.9
+    },
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "He did not see Qxc5 at first.",
+     "moves": [
+      "Qxc5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "self-assessment",
+     "fenBank": "r2k3r/6b1/3Q1n1p/1P1PRBpP/p7/P7/1P4P1/2KR4 b - - 0 28",
+     "boardT": 2057.5,
+     "fen": "r2q3r/4k1b1/5nBp/1PpPp1pP/p7/P7/1P3QP1/2KRR3 w - - 0 25",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 48,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2059.9
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "His first plan was to take on e5 and then play d6 to win.",
+     "moves": [
+      "d6"
+     ],
+     "squares": [
+      "e5",
+      "d6"
+     ],
+     "pieces": [],
+     "fenBank": "r2k3r/6b1/3Q1n1p/1P1PRBpP/p7/P7/1P4P1/2KR4 b - - 0 28",
+     "boardT": 2057.5,
+     "fen": "r2q3r/4k1b1/5nBp/1PpPp1pP/p7/P7/1P3QP1/2KRR3 w - - 0 25",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 48,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2059.9
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's position is in total paralysis.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2k3r/6b1/3Q1n1p/1P1PRBpP/p7/P7/1P4P1/2KR4 b - - 0 28",
+     "boardT": 2057.5,
+     "fen": "r2q3r/4k1b1/5nBp/1PpPp1pP/p7/P7/1P3QP1/2KRR3 w - - 0 25",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 48,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2059.9
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Black's knight can never move, because that allows checkmate.",
+     "moves": [],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "f6"
+      }
+     ],
+     "fenBank": "r2k3r/6b1/3Q1n1p/1P1PRBpP/p7/P7/1P4P1/2KR4 b - - 0 28",
+     "boardT": 2057.5,
+     "fen": "r2q3r/4k1b1/5nBp/1PpPp1pP/p7/P7/1P3QP1/2KRR3 w - - 0 25",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 48,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2059.9
+    }
+   ]
+  },
+  {
+   "i": 145,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Re1 prepares for the center to open further.",
+     "moves": [
+      "Re1"
+     ],
+     "squares": [
+      "e1"
+     ],
+     "pieces": [],
+     "fenBank": "r2k3r/6b1/3Q1n1p/1P1PRBpP/p7/P7/1P4P1/2KR4 b - - 0 28",
+     "boardT": 2102.5,
+     "fen": "r2q3r/3nk1b1/1p1p1nBp/1P1Pp1pP/p7/P3BN2/1P3QP1/2KRR3 b - - 0 22",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 43,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2090.9
+    },
+    {
+     "kind": "king-safety",
+     "about": "board",
+     "text": "Black's king cannot move, because it would drop the d6 pawn.",
+     "moves": [],
+     "squares": [
+      "d6",
+      "d8"
+     ],
+     "pieces": [],
+     "fenBank": "r2k3r/6b1/3Q1n1p/1P1PRBpP/p7/P7/1P4P1/2KR4 b - - 0 28",
+     "boardT": 2102.5,
+     "fen": "r2q3r/3nk1b1/1p1p1nBp/1P1Pp1pP/p7/P3BN2/1P3QP1/2KRR3 b - - 0 22",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 43,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2090.9
+    },
+    {
+     "kind": "king-safety",
+     "about": "board",
+     "text": "Once Black took on b5, the king could move, but it would be x-rayed on the f-file.",
+     "moves": [
+      "Bxb5"
+     ],
+     "squares": [
+      "b5",
+      "f8"
+     ],
+     "pieces": [],
+     "fenBank": "r2k3r/6b1/3Q1n1p/1P1PRBpP/p7/P7/1P4P1/2KR4 b - - 0 28",
+     "boardT": 2102.5,
+     "fen": "r2q3r/3nk1b1/1p1p1nBp/1P1Pp1pP/p7/P3BN2/1P3QP1/2KRR3 b - - 0 22",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 43,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2090.9
+    },
+    {
+     "kind": "weakness",
+     "about": "try",
+     "text": "If the king moves onto the f-file, it is x-rayed again.",
+     "moves": [],
+     "squares": [
+      "f-file"
+     ],
+     "pieces": [],
+     "fenBank": "r2k3r/6b1/3Q1n1p/1P1PRBpP/p7/P7/1P4P1/2KR4 b - - 0 28",
+     "boardT": 2102.5,
+     "fen": "r2q3r/3nk1b1/1p1p1nBp/1P1Pp1pP/p7/P3BN2/1P3QP1/2KRR3 b - - 0 22",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 43,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2090.9
+    }
+   ]
+  }
+ ]
+}

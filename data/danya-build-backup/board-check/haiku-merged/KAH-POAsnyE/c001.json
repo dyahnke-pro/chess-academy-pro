@@ -1,0 +1,290 @@
+{
+ "moments": [
+  {
+   "i": 5,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Says taking on f3 is not the best practical choice, though it is the computer's top move.",
+     "moves": [
+      "exf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/8/3Pp3/2N2P2/PPP3PP/R1BQKBNR b KQkq - 0 4",
+     "boardT": 77.5,
+     "fen": "rnbqkb1r/ppp1pppp/5n2/8/3Pp3/2N2P2/PPP3PP/R1BQKBNR b KQkq - 0 4",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "9034014655",
+     "boardPly": 7,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 76.9
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says White does not have enough compensation for the pawn.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/8/3Pp3/2N2P2/PPP3PP/R1BQKBNR b KQkq - 0 4",
+     "boardT": 77.5,
+     "fen": "rnbqkb1r/ppp1pppp/5n2/8/3Pp3/2N2P2/PPP3PP/R1BQKBNR b KQkq - 0 4",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "9034014655",
+     "boardPly": 7,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 76.9
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "To disarm a gambit, give up material in the centre to gain a development lead.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/8/3Pp3/2N2P2/PPP3PP/R1BQKBNR b KQkq - 0 4",
+     "boardT": 77.5,
+     "fen": "rnbqkb1r/ppp1pppp/5n2/8/3Pp3/2N2P2/PPP3PP/R1BQKBNR b KQkq - 0 4",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "9034014655",
+     "boardPly": 7,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 76.9
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says Black does not need to react to the f3 pawn.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/8/3Pp3/2N2P2/PPP3PP/R1BQKBNR b KQkq - 0 4",
+     "boardT": 102.5,
+     "fen": "rnbqkb1r/ppp1pppp/5n2/8/3Pp3/2N2P2/PPP3PP/R1BQKBNR b KQkq - 0 4",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "9034014655",
+     "boardPly": 7,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 102.6
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says Bf5 looks good but is not as good as it appears.",
+     "moves": [
+      "Bf5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "c8"
+      }
+     ],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/8/3Pp3/2N2P2/PPP3PP/R1BQKBNR b KQkq - 0 4",
+     "boardT": 102.5,
+     "fen": "rnbqkb1r/ppp1pppp/5n2/8/3Pp3/2N2P2/PPP3PP/R1BQKBNR b KQkq - 0 4",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "9034014655",
+     "boardPly": 7,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 102.6
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Asks viewers which development move they would offer.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/8/3Pp3/2N2P2/PPP3PP/R1BQKBNR b KQkq - 0 4",
+     "boardT": 102.5,
+     "fen": "rnbqkb1r/ppp1pppp/5n2/8/3Pp3/2N2P2/PPP3PP/R1BQKBNR b KQkq - 0 4",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "9034014655",
+     "boardPly": 7,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 102.6
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says he will propose a different development move after mentioning Bf5.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/8/3Pp3/2N2P2/PPP3PP/R1BQKBNR b KQkq - 0 4",
+     "boardT": 102.5,
+     "fen": "rnbqkb1r/ppp1pppp/5n2/8/3Pp3/2N2P2/PPP3PP/R1BQKBNR b KQkq - 0 4",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "9034014655",
+     "boardPly": 7,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 102.6
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Nc6 counter-attacks the pawn on d4.",
+     "moves": [
+      "Nc6"
+     ],
+     "squares": [
+      "c6",
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "c6"
+      }
+     ],
+     "fenBank": "r1bqkb1r/ppp1pppp/2n2n2/8/3Pp3/2N2P2/PPP3PP/R1BQKBNR w KQkq - 1 5",
+     "boardT": 122.5,
+     "fen": "r1bqkb1r/ppp1pppp/2n2n2/8/3Pp3/2N2P2/PPP3PP/R1BQKBNR w KQkq - 1 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "9034014655",
+     "boardPly": 8,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 121.5
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Says White's d5 would force the knight to move, to e5.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5",
+      "c6",
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/ppp1pppp/2n2n2/8/3Pp3/2N2P2/PPP3PP/R1BQKBNR w KQkq - 1 5",
+     "boardT": 122.5,
+     "fen": "r1bqkb1r/ppp1pppp/2n2n2/8/3Pp3/2N2P2/PPP3PP/R1BQKBNR w KQkq - 1 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "9034014655",
+     "boardPly": 8,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 121.5
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Says Bf4 insists on giving up the pawn, which is not a good move.",
+     "moves": [
+      "Bf4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "f4"
+      }
+     ],
+     "fenBank": "r1bqkb1r/ppp1pppp/2n2n2/8/3PpB2/2N2P2/PPP3PP/R2QKBNR b KQkq - 2 5",
+     "boardT": 132.5,
+     "fen": "r1bqkb1r/ppp1pppp/2n2n2/8/3PpB2/2N2P2/PPP3PP/R2QKBNR b KQkq - 2 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "9034014655",
+     "boardPly": 9,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 133.2
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says the pawn on d4 can now be taken.",
+     "moves": [
+      "Nxd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/ppp1pppp/2n2n2/8/3PpB2/2N2P2/PPP3PP/R2QKBNR b KQkq - 2 5",
+     "boardT": 132.5,
+     "fen": "r1bqkb1r/ppp1pppp/2n2n2/8/3PpB2/2N2P2/PPP3PP/R2QKBNR b KQkq - 2 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "9034014655",
+     "boardPly": 9,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 133.2
+    }
+   ]
+  }
+ ]
+}

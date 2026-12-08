@@ -1,0 +1,96 @@
+{
+ "moments": [
+  {
+   "i": 55,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Chess principles are general guides that are often violated, so beginners should mostly follow them.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "1r6/p2kbpp1/3p1n1p/2rP4/3N4/P1N1B3/1PP2PPP/1R3RK1 w - - 6 20",
+     "boardT": 1057.5,
+     "fen": "1r6/p2kbpp1/3p1n1p/2rP4/3N4/P1N1B3/1PP2PPP/1R3RK1 w - - 6 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1054.6
+    }
+   ]
+  },
+  {
+   "i": 56,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Rook on c5 is a free rook: the bishop on e3 stares at it through the knight on d4.",
+     "moves": [
+      "Rc5"
+     ],
+     "squares": [
+      "e3",
+      "d4",
+      "c5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "e3"
+      },
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "d4"
+      },
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "c5"
+      }
+     ],
+     "fenBank": "1r6/p2kbpp1/3p1n1p/2rP4/3N4/P1N1B3/1PP2PPP/1R3RK1 w - - 6 20",
+     "boardT": 1077.5,
+     "fen": "1r6/p2kbpp1/3p1n1p/2rP4/3N4/P1N1B3/1PP2PPP/1R3RK1 w - - 6 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1079.3
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "An x-ray is one piece staring at an enemy piece through a blocker, and it ties into discovered attacks.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "1r6/p2kbpp1/3p1n1p/2rP4/3N4/P1N1B3/1PP2PPP/1R3RK1 w - - 6 20",
+     "boardT": 1077.5,
+     "fen": "1r6/p2kbpp1/3p1n1p/2rP4/3N4/P1N1B3/1PP2PPP/1R3RK1 w - - 6 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1079.3
+    }
+   ]
+  }
+ ]
+}

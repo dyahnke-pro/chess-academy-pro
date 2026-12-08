@@ -13,17 +13,17 @@
      "squares": [],
      "pieces": [],
      "fenBank": "r1bqkbnr/pp1ppppp/2n5/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
-     "boardT": 92.5,
-     "fen": "r1bqkbnr/pp1p1ppp/2n1p3/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+     "boardT": 87.5,
+     "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
      "boardCheck": "fixed",
      "boardKind": "game",
      "boardGame": "141142871253",
-     "boardPly": 6,
-     "boardTop": 64,
+     "boardPly": 1,
+     "boardTop": 63,
      "boardMargin": 2,
      "boardRunMargin": 2,
-     "boardsInSpan": 1,
-     "t": 90.8
+     "boardsInSpan": 3,
+     "t": 75.8
     },
     {
      "kind": "other",
@@ -35,17 +35,17 @@
      "kindWas": "other",
      "sub": "story-history",
      "fenBank": "r1bqkbnr/pp1ppppp/2n5/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
-     "boardT": 92.5,
-     "fen": "r1bqkbnr/pp1p1ppp/2n1p3/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+     "boardT": 87.5,
+     "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
      "boardCheck": "fixed",
      "boardKind": "game",
      "boardGame": "141142871253",
-     "boardPly": 6,
-     "boardTop": 64,
+     "boardPly": 1,
+     "boardTop": 63,
      "boardMargin": 2,
      "boardRunMargin": 2,
-     "boardsInSpan": 1,
-     "t": 90.8
+     "boardsInSpan": 3,
+     "t": 75.8
     }
    ]
   },

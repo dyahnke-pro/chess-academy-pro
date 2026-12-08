@@ -1,0 +1,182 @@
+{
+ "moments": [
+  {
+   "i": 63,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He says the game was topsy-turvy, though he thinks the job is done.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "4q1k1/1b4pp/3pB3/p1pP4/P1P2B2/7P/1b3PP1/R2Q2K1 b - - 1 27",
+     "boardT": 3242.5,
+     "fen": "rnbqk1nr/ppp1ppbp/6p1/3P4/3P4/2N5/PPP2PPP/R1BQKBNR b KQkq - 0 4",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "84393523157",
+     "boardPly": 7,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 21,
+     "t": 3239.8
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He says this opponent is not the same in bullet as in blitz.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "4q1k1/1b4pp/3pB3/p1pP4/P1P2B2/7P/1b3PP1/R2Q2K1 b - - 1 27",
+     "boardT": 3242.5,
+     "fen": "rnbqk1nr/ppp1ppbp/6p1/3P4/3P4/2N5/PPP2PPP/R1BQKBNR b KQkq - 0 4",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "84393523157",
+     "boardPly": 7,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 21,
+     "t": 3239.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says he grabbed a pawn, which allows counterplay.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "4q1k1/1b4pp/3pB3/p1pP4/P1P2B2/7P/1b3PP1/R2Q2K1 b - - 1 27",
+     "boardT": 3242.5,
+     "fen": "rnbqk1nr/ppp1ppbp/6p1/3P4/3P4/2N5/PPP2PPP/R1BQKBNR b KQkq - 0 4",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "84393523157",
+     "boardPly": 7,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 21,
+     "t": 3239.8
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "He cannot find a move that brings all his pieces into the game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "4q1k1/1b4pp/3pB3/p1pP4/P1P2B2/7P/1b3PP1/R2Q2K1 b - - 1 27",
+     "boardT": 3242.5,
+     "fen": "rnbqk1nr/ppp1ppbp/6p1/3P4/3P4/2N5/PPP2PPP/R1BQKBNR b KQkq - 0 4",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "84393523157",
+     "boardPly": 7,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 21,
+     "t": 3239.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He says the opponent's winning pace is off the charts.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "4q1k1/1b4pp/3pB3/p1pP4/P1P2B2/7P/1b3PP1/R2Q2K1 b - - 1 27",
+     "boardT": 3242.5,
+     "fen": "rnbqk1nr/ppp1ppbp/6p1/3P4/3P4/2N5/PPP2PPP/R1BQKBNR b KQkq - 0 4",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "84393523157",
+     "boardPly": 7,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 21,
+     "t": 3239.8
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "He says the opponent had a very unpleasant move with Nc4.",
+     "moves": [
+      "Nc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "fenBank": "4q1k1/1b4pp/3pB3/p1pP4/P1P2B2/7P/1b3PP1/R2Q2K1 b - - 1 27",
+     "boardT": 3247.5,
+     "fen": "r1bq1rk1/1pp1ppbp/1n3np1/p2P4/P2P1N2/1BN5/1PP2PPP/R1BQK2R b KQ - 0 9",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "84393523157",
+     "boardPly": 17,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 21,
+     "t": 3239.8
+    }
+   ]
+  },
+  {
+   "i": 64,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He says it would have been annoying if the opponent had used a minute on the clock there.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "4q1k1/1b4pp/3pB3/p1pP4/P1P2B2/7P/1b3PP1/R2Q2K1 b - - 1 27",
+     "boardT": 3357.5,
+     "fen": "2qr1rk1/1pb1n1p1/2n2p2/1Q2p2p/1B2P1bP/P5N1/4BPPN/3R1RK1 b - - 4 26",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "84393548963",
+     "boardPly": 51,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 19,
+     "t": 3359.6
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He says someone plays a move like Bxd8 in these spots, about once per tournament.",
+     "moves": [
+      "Bxd8"
+     ],
+     "squares": [
+      "d8"
+     ],
+     "pieces": [],
+     "fenBank": "4q1k1/1b4pp/3pB3/p1pP4/P1P2B2/7P/1b3PP1/R2Q2K1 b - - 1 27",
+     "boardT": 3357.5,
+     "fen": "2qr1rk1/1pb1n1p1/2n2p2/1Q2p2p/1B2P1bP/P5N1/4BPPN/3R1RK1 b - - 4 26",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "84393548963",
+     "boardPly": 51,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 19,
+     "t": 3359.6
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,143 @@
+{
+ "moments": [
+  {
+   "i": 33,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Says Kc6 would also be fine.",
+     "moves": [
+      "Kc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [],
+     "fenBank": "2kr3r/ppp1bpp1/3np2p/8/4RB2/5P2/PPP4P/2KR4 w - - 1 18",
+     "boardT": 312.5,
+     "fen": "3r3r/pppkbpp1/3np2p/8/4nB2/5P2/PPP1R2P/2KR4 w - - 0 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "9034014655",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 320.5
+    },
+    {
+     "kind": "endgame-technique",
+     "about": "general",
+     "text": "Says being a piece up means the king need not go to the centre, so standard endgame rules matter less.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2kr3r/ppp1bpp1/3np2p/8/4RB2/5P2/PPP4P/2KR4 w - - 1 18",
+     "boardT": 322.5,
+     "fen": "2kr3r/ppp1bpp1/3np2p/8/4RB2/5P2/PPP4P/2KR4 w - - 1 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "9034014655",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 320.5
+    }
+   ]
+  },
+  {
+   "i": 34,
+   "ideas": []
+  },
+  {
+   "i": 35,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Says his speedrun rating had sat at about 2370, and he was going to push on to 2500.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "kindWas": "other",
+     "sub": "story-history",
+     "fenBank": "2k4r/ppp1bpp1/3rp2p/8/4R3/5P2/PPP4P/2KR4 w - - 0 19",
+     "boardT": 332.5,
+     "fen": "2k4r/ppp1bpp1/3rp2p/8/4R3/5P2/PPP4P/2KR4 w - - 0 19",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "9034014655",
+     "boardPly": 36,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 333.2
+    }
+   ]
+  },
+  {
+   "i": 36,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Says Black is running into many cheaters in the five-minute pool at that level.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta",
+     "fenBank": "2k4r/ppp1bpp1/3rp2p/8/3R4/5P2/PPP4P/2KR4 b - - 1 19",
+     "boardT": 342.5,
+     "fen": "2k4r/ppp1bpp1/3rp2p/8/3R4/5P2/PPP4P/2KR4 b - - 1 19",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "9034014655",
+     "boardPly": 37,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 340.5
+    }
+   ]
+  },
+  {
+   "i": 37,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Feels Black has played enough high-level games to satisfy the higher-rated viewers.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta",
+     "fenBank": "2kr4/ppp1bpp1/3rp2p/8/3R4/5P2/PPP4P/2KR4 w - - 2 20",
+     "boardT": 347.5,
+     "fen": "2kr4/ppp1bpp1/3rp2p/8/3R4/5P2/PPP4P/2KR4 w - - 2 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "9034014655",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 346.5
+    }
+   ]
+  },
+  {
+   "i": 38,
+   "ideas": []
+  }
+ ]
+}

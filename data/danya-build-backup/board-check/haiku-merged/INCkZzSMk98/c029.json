@@ -1,0 +1,177 @@
+{
+ "moments": [
+  {
+   "i": 126,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Rxc6 leads to complications, and the f-file opens for Black's knight on f4.",
+     "moves": [
+      "Rxc6",
+      "Nf4"
+     ],
+     "squares": [
+      "c6",
+      "f4"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1707.5,
+     "fen": "5rk1/ppp2ppp/6rq/6Nn/3P2Q1/2P5/PP3PB1/R3R1K1 w - - 11 29",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "5rk1/ppp2ppp/4rn1q/8/3PN3/2P3Q1/PP3PB1/R3R1K1 w - - 7 27",
+     "boardLine": [
+      "Ng5",
+      "Nh5",
+      "Qg4",
+      "Rg6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1711.3
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "He decided to trade, to avoid those complications.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1707.5,
+     "fen": "5rk1/ppp2ppp/6rq/6Nn/3P2Q1/2P5/PP3PB1/R3R1K1 w - - 11 29",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "5rk1/ppp2ppp/4rn1q/8/3PN3/2P3Q1/PP3PB1/R3R1K1 w - - 7 27",
+     "boardLine": [
+      "Ng5",
+      "Nh5",
+      "Qg4",
+      "Rg6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1711.3
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Rb3 is a key defensive move, identifying the rook on g6 as the source of the attack.",
+     "moves": [
+      "Rb3"
+     ],
+     "squares": [
+      "b3",
+      "g6"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1707.5,
+     "fen": "5rk1/ppp2ppp/6rq/6Nn/3P2Q1/2P5/PP3PB1/R3R1K1 w - - 11 29",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "5rk1/ppp2ppp/4rn1q/8/3PN3/2P3Q1/PP3PB1/R3R1K1 w - - 7 27",
+     "boardLine": [
+      "Ng5",
+      "Nh5",
+      "Qg4",
+      "Rg6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1711.3
+    }
+   ]
+  },
+  {
+   "i": 127,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If White ignores it and plays c5, then Qf3 loses for White.",
+     "moves": [
+      "c5",
+      "Qf3"
+     ],
+     "squares": [
+      "c5",
+      "f3"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1747.5,
+     "fen": "5rk1/pRQ2ppp/6r1/8/2PP4/8/4qPB1/5RK1 w - - 1 33",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 64,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 1747.2
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If the queen drops back to h2, Black wins the rook; he asks about Qg4 instead.",
+     "moves": [
+      "Qh2",
+      "Qg4"
+     ],
+     "squares": [
+      "h2",
+      "g4"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1747.5,
+     "fen": "5rk1/pRQ2ppp/6r1/8/2PP4/8/4qPB1/5RK1 w - - 1 33",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 64,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 1747.2
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Rb8 is tempting, because you want to trade on f8.",
+     "moves": [
+      "Rb8"
+     ],
+     "squares": [
+      "b8",
+      "f8"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1747.5,
+     "fen": "5rk1/pRQ2ppp/6r1/8/2PP4/8/4qPB1/5RK1 w - - 1 33",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 64,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 1747.2
+    }
+   ]
+  }
+ ]
+}

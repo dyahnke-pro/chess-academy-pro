@@ -1,0 +1,215 @@
+{
+ "moments": [
+  {
+   "i": 25,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Queen to e2 stacks a second piece on the e-file, a battery pressing the bishop.",
+     "moves": [
+      "Qe2",
+      "Re1"
+     ],
+     "squares": [
+      "e2",
+      "e1",
+      "e7"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d1"
+      },
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "f1"
+      }
+     ],
+     "fenBank": "r1bqkb1r/p1p2pp1/1p1p1n1p/3P4/1n6/2NB1N2/PPP2PPP/R1BQ1RK1 w kq - 1 9",
+     "boardT": 487.5,
+     "fen": "r1bqkb1r/p1p2pp1/1p1p1n1p/3P4/1n6/2NB1N2/PPP2PPP/R1BQ1RK1 w kq - 1 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 489.1
+    }
+   ]
+  },
+  {
+   "i": 26,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Bishop to b5 with check avoids a trade, and the light-squared bishop is valuable.",
+     "moves": [
+      "Bb5+"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "b5"
+      }
+     ],
+     "fenBank": "r1bqkb1r/p1p2pp1/1p1p1n1p/1B1P4/1n6/2N2N2/PPP2PPP/R1BQ1RK1 b kq - 2 9",
+     "boardT": 502.5,
+     "fen": "r1bqkb1r/p1p2pp1/1p1p1n1p/1B1P4/1n6/2N2N2/PPP2PPP/R1BQ1RK1 b kq - 2 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Bb5",
+     "t": 510.0
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "The light squares weakened by b6 are where his light-squared bishop pressures.",
+     "moves": [
+      "b6"
+     ],
+     "squares": [
+      "b6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "b6"
+      }
+     ],
+     "fenBank": "r1bqkb1r/p1p2pp1/1p1p1n1p/1B1P4/1n6/2N2N2/PPP2PPP/R1BQ1RK1 b kq - 2 9",
+     "boardT": 507.5,
+     "fen": "r1bqkb1r/p1p2pp1/1p1p1n1p/1B1P4/1n6/2N2N2/PPP2PPP/R1BQ1RK1 b kq - 2 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 17,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 510.0
+    }
+   ]
+  },
+  {
+   "i": 27,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Black's b6 creates holes all over the queenside, so the light bishop is worth keeping.",
+     "moves": [
+      "b6"
+     ],
+     "squares": [
+      "b6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "b6"
+      }
+     ],
+     "fenBank": "r2qkb1r/p1pb1pp1/1p1p1n1p/1B1P4/1n6/2N2N2/PPP2PPP/R1BQ1RK1 w kq - 3 10",
+     "boardT": 532.5,
+     "fen": "r2qkb1r/p1pb1pp1/1p1p1n1p/1B1P4/1n6/2N2N2/PPP2PPP/R1BQ1RK1 w kq - 3 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 532.0
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "He realises that a piece can be won by force with a sequence starting with a capture on d7.",
+     "moves": [
+      "Bxd7+"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "b5"
+      }
+     ],
+     "fenBank": "r2qkb1r/p1pb1pp1/1p1p1n1p/1B1P4/1n6/2N2N2/PPP2PPP/R1BQ1RK1 w kq - 3 10",
+     "boardT": 532.5,
+     "fen": "r2qkb1r/p1pb1pp1/1p1p1n1p/1B1P4/1n6/2N2N2/PPP2PPP/R1BQ1RK1 w kq - 3 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 532.0
+    }
+   ]
+  },
+  {
+   "i": 28,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "try",
+     "text": "He says Black's best reply is king takes d7, which almost nobody under 2000 finds.",
+     "moves": [
+      "Bxd7+",
+      "Kxd7"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "d7"
+      }
+     ],
+     "fenBank": "r2qkb1r/p1pB1pp1/1p1p1n1p/3P4/1n6/2N2N2/PPP2PPP/R1BQ1RK1 b kq - 0 10",
+     "boardT": 542.5,
+     "fen": "r2qkb1r/p1pB1pp1/1p1p1n1p/3P4/1n6/2N2N2/PPP2PPP/R1BQ1RK1 b kq - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Bxd7",
+     "t": 549.8
+    }
+   ]
+  }
+ ]
+}

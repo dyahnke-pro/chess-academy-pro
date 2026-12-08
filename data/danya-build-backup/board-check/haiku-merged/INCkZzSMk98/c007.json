@@ -1,0 +1,421 @@
+{
+ "moments": [
+  {
+   "i": 41,
+   "ideas": []
+  },
+  {
+   "i": 42,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "He checks whether the knight on e7 is hanging, and decides it is not.",
+     "moves": [
+      "Ne7"
+     ],
+     "squares": [
+      "e7"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "e7"
+      }
+     ],
+     "fenBank": "5rk1/ppp1nppp/3b1r2/8/3PN2q/2P5/PP2QPB1/R3R1K1 b - - 5 22",
+     "boardT": 462.5,
+     "fen": "5rk1/ppp1nppp/3N2r1/8/3P3q/2P5/PP2QPB1/R3R1K1 b - - 0 23",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 45,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 464.9
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "He sees a great response for White to Black's move.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5rk1/ppp1nppp/3b1r2/8/3PN2q/2P5/PP2QPB1/R3R1K1 b - - 5 22",
+     "boardT": 462.5,
+     "fen": "5rk1/ppp1nppp/3N2r1/8/3P3q/2P5/PP2QPB1/R3R1K1 b - - 0 23",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 45,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 464.9
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Black has a great move here as well.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "5rk1/ppp1nppp/3b1r2/8/3PN2q/2P5/PP2QPB1/R3R1K1 b - - 5 22",
+     "boardT": 462.5,
+     "fen": "5rk1/ppp1nppp/3N2r1/8/3P3q/2P5/PP2QPB1/R3R1K1 b - - 0 23",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 45,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 464.9
+    }
+   ]
+  },
+  {
+   "i": 43,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If Black takes, White takes back, and again if Black takes the rook.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5rk1/ppp1nppp/3b2r1/8/3PN2q/2P5/PP2QPB1/R3R1K1 w - - 6 23",
+     "boardT": 472.5,
+     "fen": "5rk1/ppp1nppp/3N2r1/8/3P3q/2P5/PP2QPB1/R3R1K1 b - - 0 23",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 45,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 472.5
+    }
+   ]
+  },
+  {
+   "i": 44,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Knight back to e4 saves the knight.",
+     "moves": [
+      "Ne4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "d6"
+      }
+     ],
+     "fenBank": "5rk1/ppp1nppp/3N2r1/8/3P3q/2P5/PP2QPB1/R3R1K1 b - - 0 23",
+     "boardT": 482.5,
+     "fen": "5rk1/ppp1nppp/3Nr3/8/3P3q/2P5/PP2QPB1/R3R1K1 w - - 1 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 46,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 485.9
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If Black plays f5, White has an only move that wins the game.",
+     "moves": [
+      "f5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [],
+     "fenBank": "5rk1/ppp1nppp/3N2r1/8/3P3q/2P5/PP2QPB1/R3R1K1 b - - 0 23",
+     "boardT": 487.5,
+     "fen": "5rk1/ppp1nppp/4r3/8/3PN2q/2P5/PP2QPB1/R3R1K1 b - - 2 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 47,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 485.9
+    }
+   ]
+  },
+  {
+   "i": 45,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "The opponent keeps pressing relentlessly.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5rk1/ppp1nppp/3Nr3/8/3P3q/2P5/PP2QPB1/R3R1K1 w - - 1 24",
+     "boardT": 502.5,
+     "fen": "5rk1/ppp2ppp/4r3/3n4/3PN2q/2P2Q2/PP3PB1/R3R1K1 b - - 4 25",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 49,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 503.8
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Queen to f3 gets out of the pin.",
+     "moves": [
+      "Qf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "e2"
+      }
+     ],
+     "fenBank": "5rk1/ppp1nppp/3Nr3/8/3P3q/2P5/PP2QPB1/R3R1K1 w - - 1 24",
+     "boardT": 497.5,
+     "fen": "5rk1/ppp1nppp/4r3/8/3PN2q/2P5/PP2QPB1/R3R1K1 b - - 2 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 47,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 503.8
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Knight to f6 is his next idea.",
+     "moves": [
+      "Nf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "5rk1/ppp1nppp/3Nr3/8/3P3q/2P5/PP2QPB1/R3R1K1 w - - 1 24",
+     "boardT": 502.5,
+     "fen": "5rk1/ppp2ppp/4r3/3n4/3PN2q/2P2Q2/PP3PB1/R3R1K1 b - - 4 25",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 49,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 503.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's move lets White take with check.",
+     "moves": [
+      "Re6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "e6"
+      }
+     ],
+     "fenBank": "5rk1/ppp1nppp/3Nr3/8/3P3q/2P5/PP2QPB1/R3R1K1 w - - 1 24",
+     "boardT": 502.5,
+     "fen": "5rk1/ppp2ppp/4r3/3n4/3PN2q/2P2Q2/PP3PB1/R3R1K1 b - - 4 25",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 49,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 503.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says the game is over now.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5rk1/ppp1nppp/3Nr3/8/3P3q/2P5/PP2QPB1/R3R1K1 w - - 1 24",
+     "boardT": 502.5,
+     "fen": "5rk1/ppp2ppp/4r3/3n4/3PN2q/2P2Q2/PP3PB1/R3R1K1 b - - 4 25",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 49,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 503.8
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Queen to g3 is also possible.",
+     "moves": [
+      "Qg3"
+     ],
+     "squares": [
+      "g3"
+     ],
+     "pieces": [],
+     "fenBank": "5rk1/ppp1nppp/3Nr3/8/3P3q/2P5/PP2QPB1/R3R1K1 w - - 1 24",
+     "boardT": 502.5,
+     "fen": "5rk1/ppp2ppp/4r3/3n4/3PN2q/2P2Q2/PP3PB1/R3R1K1 b - - 4 25",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 49,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 503.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's last move, Re6, is a terrible move.",
+     "moves": [
+      "Re6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "e6"
+      }
+     ],
+     "checked": "added-by-checker",
+     "fenBank": "5rk1/ppp1nppp/3Nr3/8/3P3q/2P5/PP2QPB1/R3R1K1 w - - 1 24",
+     "boardT": 502.5,
+     "fen": "5rk1/ppp2ppp/4r3/3n4/3PN2q/2P2Q2/PP3PB1/R3R1K1 b - - 4 25",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 49,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 503.8
+    }
+   ]
+  },
+  {
+   "i": 46,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The plan is to force a queen trade.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5rk1/ppp1nppp/4r3/8/3PN2q/2P5/PP2QPB1/R3R1K1 b - - 2 24",
+     "boardT": 517.5,
+     "fen": "5rk1/ppp2ppp/4rn2/8/3PN2q/2P3Q1/PP3PB1/R3R1K1 b - - 6 26",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 51,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 518.0
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Queen to g3 might be even more accurate for the queen trade.",
+     "moves": [
+      "Qg3"
+     ],
+     "squares": [
+      "g3"
+     ],
+     "pieces": [],
+     "fenBank": "5rk1/ppp1nppp/4r3/8/3PN2q/2P5/PP2QPB1/R3R1K1 b - - 2 24",
+     "boardT": 517.5,
+     "fen": "5rk1/ppp2ppp/4rn2/8/3PN2q/2P3Q1/PP3PB1/R3R1K1 b - - 6 26",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 51,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 518.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "If the queens come off, the game is actually over.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5rk1/ppp1nppp/4r3/8/3PN2q/2P5/PP2QPB1/R3R1K1 b - - 2 24",
+     "boardT": 517.5,
+     "fen": "5rk1/ppp2ppp/4rn2/8/3PN2q/2P3Q1/PP3PB1/R3R1K1 b - - 6 26",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 51,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 518.0
+    }
+   ]
+  }
+ ]
+}

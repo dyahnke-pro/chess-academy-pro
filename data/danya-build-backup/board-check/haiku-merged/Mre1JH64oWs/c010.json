@@ -1,0 +1,197 @@
+{
+ "moments": [
+  {
+   "i": 46,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A good centre lets you move your forces between the two sides of the board.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardT": 587.5,
+     "fen": "r1bqr1k1/1pn2ppp/2pb4/p1npp1P1/7P/PP1PP3/1BPNQPB1/2KR2NR b - - 2 13",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqr1k1/1pn2ppp/2pb4/p1npp1P1/7P/PP1PP3/1BPNQPB1/R3K1NR w KQ - 1 13",
+     "boardLine": [
+      "O-O-O"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 589.4
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Black has solid fundamentals and active pieces.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardT": 587.5,
+     "fen": "r1bqr1k1/1pn2ppp/2pb4/p1npp1P1/7P/PP1PP3/1BPNQPB1/2KR2NR b - - 2 13",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqr1k1/1pn2ppp/2pb4/p1npp1P1/7P/PP1PP3/1BPNQPB1/R3K1NR w KQ - 1 13",
+     "boardLine": [
+      "O-O-O"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 589.4
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Qe7 gives a target to attack the a3 pawn.",
+     "moves": [
+      "Qe7"
+     ],
+     "squares": [
+      "e7",
+      "a3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardT": 587.5,
+     "fen": "r1bqr1k1/1pn2ppp/2pb4/p1npp1P1/7P/PP1PP3/1BPNQPB1/2KR2NR b - - 2 13",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqr1k1/1pn2ppp/2pb4/p1npp1P1/7P/PP1PP3/1BPNQPB1/R3K1NR w KQ - 1 13",
+     "boardLine": [
+      "O-O-O"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 589.4
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Moving the knight off c5 would open the queen's diagonal toward a3, and a4 could follow.",
+     "moves": [
+      "Qe7"
+     ],
+     "squares": [
+      "c5",
+      "a3"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "c5"
+      }
+     ],
+     "checked": "added-by-checker",
+     "fenBank": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardT": 587.5,
+     "fen": "r1bqr1k1/1pn2ppp/2pb4/p1npp1P1/7P/PP1PP3/1BPNQPB1/2KR2NR b - - 2 13",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqr1k1/1pn2ppp/2pb4/p1npp1P1/7P/PP1PP3/1BPNQPB1/R3K1NR w KQ - 1 13",
+     "boardLine": [
+      "O-O-O"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 589.4
+    }
+   ]
+  },
+  {
+   "i": 47,
+   "ideas": [
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "He did something similar in a previous speedrun game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardT": 622.5,
+     "fen": "r1bqr1k1/1pn2ppp/2pb4/2npp1P1/pP5P/P2PP3/1BPNQPB1/2KR2NR b - - 1 14",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqr1k1/1pn2ppp/2pb4/p1npp1P1/7P/PP1PP3/1BPNQPB1/R3K1NR w KQ - 1 13",
+     "boardLine": [
+      "b4",
+      "a4",
+      "O-O-O"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 620.3
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "a4 and then b4 can lead to a creative tactical idea.",
+     "moves": [
+      "a4",
+      "b4"
+     ],
+     "squares": [
+      "a4",
+      "b4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardT": 612.5,
+     "fen": "r1bqr1k1/1pn2ppp/2pb4/p1npp1P1/3P3P/PP2P3/1BPNQPB1/R3K1NR b KQ - 0 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "40721376233",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 620.3
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Nb3 is too early to sacrifice the knight.",
+     "moves": [
+      "Nb3"
+     ],
+     "squares": [
+      "b3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardT": 622.5,
+     "fen": "r1bqr1k1/1pn2ppp/2pb4/2npp1P1/pP5P/P2PP3/1BPNQPB1/2KR2NR b - - 1 14",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqr1k1/1pn2ppp/2pb4/p1npp1P1/7P/PP1PP3/1BPNQPB1/R3K1NR w KQ - 1 13",
+     "boardLine": [
+      "b4",
+      "a4",
+      "O-O-O"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 620.3
+    }
+   ]
+  }
+ ]
+}

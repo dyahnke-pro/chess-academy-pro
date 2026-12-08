@@ -1,0 +1,186 @@
+{
+ "moments": [
+  {
+   "i": 99,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says the flashy move is worse than Qe5, which is better.",
+     "moves": [
+      "Qe5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqk2r/pp3ppp/2pb4/2n3B1/2B5/2N5/PPP1QPPP/2KR2NR b - - 3 10",
+     "boardT": 1362.5,
+     "fen": "rn1qkb1r/pp3ppp/2pPb3/2n5/2B5/2N1B3/PPP1QPPP/R3K1NR b KQkq - 2 8",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkb1r/pp3ppp/2pP4/2n5/2B5/2N5/PPP1QPPP/R1B1K1NR b KQkq - 0 7",
+     "boardLine": [
+      "Be6",
+      "Be3"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1355.9
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Says Be3 and castling would give an overwhelming initiative.",
+     "moves": [
+      "Be3",
+      "O-O-O"
+     ],
+     "squares": [
+      "e3",
+      "c1"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqk2r/pp3ppp/2pb4/2n3B1/2B5/2N5/PPP1QPPP/2KR2NR b - - 3 10",
+     "boardT": 1342.5,
+     "fen": "rnbqk2r/pppp1Bpp/8/2b1P3/4n3/8/PPP2PPP/RNBQK1NR b KQkq - 0 5",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkb1r/pppp1ppp/8/4P3/2B1n3/8/PPP2PPP/RNBQK1NR b KQkq - 1 4",
+     "boardLine": [
+      "Bc5",
+      "Bxf7+"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1355.9
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says Black should have covered d5 with the bishop.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqk2r/pp3ppp/2pb4/2n3B1/2B5/2N5/PPP1QPPP/2KR2NR b - - 3 10",
+     "boardT": 1362.5,
+     "fen": "rn1qkb1r/pp3ppp/2pPb3/2n5/2B5/2N1B3/PPP1QPPP/R3K1NR b KQkq - 2 8",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkb1r/pp3ppp/2pP4/2n5/2B5/2N5/PPP1QPPP/R1B1K1NR b KQkq - 0 7",
+     "boardLine": [
+      "Be6",
+      "Be3"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1355.9
+    }
+   ]
+  },
+  {
+   "i": 100,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Says Ne4 attacks the bishop, which wins the bishop and the game.",
+     "moves": [
+      "Ne4"
+     ],
+     "squares": [
+      "e4",
+      "d6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "c3"
+      }
+     ],
+     "fenBank": "rnbqk2r/pp3ppp/2pb4/2n3B1/2B5/2N5/PPP1QPPP/2KR2NR b - - 3 10",
+     "boardT": 1392.5,
+     "fen": "rnbq3r/pp1k1ppp/2pbn3/8/2B5/2N1B3/PPP1QPPP/2KR2NR w - - 2 10",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbq3r/pp1k1ppp/2pb4/2n5/2B5/2N1B3/PPP1QPPP/2KR2NR b - - 1 9",
+     "boardLine": [
+      "Ne6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1391.3
+    },
+    {
+     "kind": "habit",
+     "about": "board",
+     "text": "Says the pin on the bishop is the key; find the pieces that can attack it.",
+     "moves": [],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "d6"
+      }
+     ],
+     "fenBank": "rnbqk2r/pp3ppp/2pb4/2n3B1/2B5/2N5/PPP1QPPP/2KR2NR b - - 3 10",
+     "boardT": 1392.5,
+     "fen": "rnbq3r/pp1k1ppp/2pbn3/8/2B5/2N1B3/PPP1QPPP/2KR2NR w - - 2 10",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbq3r/pp1k1ppp/2pb4/2n5/2B5/2N1B3/PPP1QPPP/2KR2NR b - - 1 9",
+     "boardLine": [
+      "Ne6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1391.3
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Says Bc5 is the right principle, but it blunts the bishop.",
+     "moves": [
+      "Bc5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqk2r/pp3ppp/2pb4/2n3B1/2B5/2N5/PPP1QPPP/2KR2NR b - - 3 10",
+     "boardT": 1392.5,
+     "fen": "rnbq3r/pp1k1ppp/2pbn3/8/2B5/2N1B3/PPP1QPPP/2KR2NR w - - 2 10",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbq3r/pp1k1ppp/2pb4/2n5/2B5/2N1B3/PPP1QPPP/2KR2NR b - - 1 9",
+     "boardLine": [
+      "Ne6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1391.3
+    }
+   ]
+  }
+ ]
+}

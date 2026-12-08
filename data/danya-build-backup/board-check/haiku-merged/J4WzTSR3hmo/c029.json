@@ -1,0 +1,121 @@
+{
+ "moments": [
+  {
+   "i": 103,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He says Black has zero prospects, with the e-file closed and the bishop on e7 trapped.",
+     "moves": [],
+     "squares": [
+      "e7"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "8/B2N2R1/7p/7k/3p2Q1/P7/2P2PPP/1R4K1 b - - 2 36",
+     "boardT": 1757.5,
+     "fen": "r2qkb1r/p1pb1pp1/1p1p1n1p/1B1Pn3/8/2N2N2/PPP2PPP/R1BQ1RK1 w kq - 3 10",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/p1p2pp1/1pnp1n1p/3P4/8/2NB1N2/PPP2PPP/R1BQ1RK1 b kq - 0 8",
+     "boardLine": [
+      "Ne5",
+      "Bb5+",
+      "Bd7"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1756.8
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Knight to d7 and then c6 would be game over, since c6 is a weakness.",
+     "moves": [
+      "Nbd7",
+      "Nc6"
+     ],
+     "squares": [
+      "d7",
+      "c6"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "8/B2N2R1/7p/7k/3p2Q1/P7/2P2PPP/1R4K1 b - - 2 36",
+     "boardT": 1767.5,
+     "fen": "rnbqk2r/p1p1bpp1/1p1p1n1p/3P4/8/2NB1N2/PPP1QPPP/R1B1R1K1 b kq - 4 10",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/p1p2pp1/1pnp1n1p/3P4/8/2NB1N2/PPP2PPP/R1BQ1RK1 b kq - 0 8",
+     "boardLine": [
+      "Nb8",
+      "Re1+",
+      "Be7",
+      "Qe2"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1756.8
+    }
+   ]
+  },
+  {
+   "i": 104,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Knight to e5 is really the only feasible move, and the position is still terrible.",
+     "moves": [
+      "Ne5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "8/B2N2R1/7p/7k/3p2Q1/P7/2P2PPP/1R4K1 b - - 2 36",
+     "boardT": 1792.5,
+     "fen": "r1bqkb1r/p1p2pp1/1pnp1n1p/3P4/8/2NB1N2/PPP2PPP/R1BQ1RK1 b kq - 0 8",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 1787.2
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "A3 and queen to e2 threaten a fork, which is why Black must take on d7.",
+     "moves": [
+      "a3",
+      "Qe2"
+     ],
+     "squares": [
+      "a3",
+      "e2"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "8/B2N2R1/7p/7k/3p2Q1/P7/2P2PPP/1R4K1 b - - 2 36",
+     "boardT": 1792.5,
+     "fen": "r1bqkb1r/p1p2pp1/1pnp1n1p/3P4/8/2NB1N2/PPP2PPP/R1BQ1RK1 b kq - 0 8",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 1787.2
+    }
+   ]
+  }
+ ]
+}

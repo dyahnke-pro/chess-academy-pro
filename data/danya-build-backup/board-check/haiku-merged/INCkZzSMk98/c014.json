@@ -1,0 +1,198 @@
+{
+ "moments": [
+  {
+   "i": 82,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "The easy move here is queen to a square he does not finish naming.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5rk1/p1P2pp1/q6p/8/8/6QB/5P2/2R3K1 b - - 2 42",
+     "boardT": 797.5,
+     "fen": "2R5/p5pk/7p/5r2/8/6Q1/5P2/6K1 w - - 1 46",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 90,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 799.7
+    }
+   ]
+  },
+  {
+   "i": 83,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Bd3 is a forcing move.",
+     "moves": [
+      "Bd3"
+     ],
+     "squares": [
+      "d3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "h3"
+      }
+     ],
+     "boardCheck": "fixed",
+     "fenBank": "5rk1/p1P3p1/q6p/5p2/8/6QB/5P2/2R3K1 w - - 0 43",
+     "boardT": 807.5,
+     "fen": "2R5/p5pk/7p/5r2/8/3Q4/5P2/6K1 b - - 2 46",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 91,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 806.8
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If Black plays g6, the seventh rank opens and allows a ladder mate.",
+     "moves": [
+      "g6"
+     ],
+     "squares": [
+      "g6"
+     ],
+     "pieces": [],
+     "fenBank": "5rk1/p1P3p1/q6p/5p2/8/6QB/5P2/2R3K1 w - - 0 43",
+     "boardT": 807.5,
+     "fen": "2R5/p5pk/7p/5r2/8/3Q4/5P2/6K1 b - - 2 46",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 91,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 806.8
+    }
+   ]
+  },
+  {
+   "i": 84,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "There are several ways to win here.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5rk1/p1P3p1/q6p/5B2/8/6Q1/5P2/2R3K1 b - - 0 43",
+     "boardT": 817.5,
+     "fen": "5R2/p5p1/6kp/5r2/8/3Q4/5P2/6K1 b - - 4 47",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 93,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 815.3
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Because of the pin, the rook is mobile, so Rf8.",
+     "moves": [
+      "Rf8"
+     ],
+     "squares": [
+      "f8"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "5rk1/p1P3p1/q6p/5B2/8/6Q1/5P2/2R3K1 b - - 0 43",
+     "boardT": 812.5,
+     "fen": "2R5/p5p1/6kp/5r2/8/3Q4/5P2/6K1 w - - 3 47",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 92,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 815.3
+    }
+   ]
+  },
+  {
+   "i": 85,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says it is easy and calls it good game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "6k1/p1P3p1/q6p/5r2/8/6Q1/5P2/2R3K1 w - - 0 44",
+     "boardT": 817.5,
+     "fen": "5R2/p5p1/6kp/5r2/8/3Q4/5P2/6K1 b - - 4 47",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 93,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 819.4
+    }
+   ]
+  },
+  {
+   "i": 86,
+   "ideas": [
+    {
+     "kind": "move-only",
+     "about": "board",
+     "text": "He notes that Black takes the new queen.",
+     "moves": [
+      "Qxc8"
+     ],
+     "squares": [
+      "c8"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "2Q3k1/p5p1/q6p/5r2/8/6Q1/5P2/2R3K1 b - - 0 44",
+     "boardT": 822.5,
+     "fen": "5R2/p5p1/6k1/5r1p/8/3Q4/5P2/6K1 w - - 0 48",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 94,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 821.8,
+     "boardEye": "ok"
+    }
+   ]
+  },
+  {
+   "i": 87,
+   "ideas": []
+  }
+ ]
+}

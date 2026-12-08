@@ -1,0 +1,195 @@
+{
+ "moments": [
+  {
+   "i": 100,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "This kind of position is hard to teach, because there are so many good attacking moves on every turn.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta",
+     "fenBank": "r1bqk1nr/1p4b1/1n1ppp1p/3P2pP/p4P2/P1N1BN2/1PPQ2P1/2KR1B1R b kq - 0 14",
+     "boardT": 1227.5,
+     "fen": "r1bqk1nr/1p4b1/1n1ppp1p/3P2pP/p4P2/P1N1BN2/1PPQ2P1/2KR1B1R b kq - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 27,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1240.5
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "The knight on b6 is very weak, so attacking it is the natural target.",
+     "moves": [],
+     "squares": [
+      "b6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "b6"
+      }
+     ],
+     "fenBank": "r1bqk1nr/1p4b1/1n1ppp1p/3P2pP/p4P2/P1N1BN2/1PPQ2P1/2KR1B1R b kq - 0 14",
+     "boardT": 1227.5,
+     "fen": "r1bqk1nr/1p4b1/1n1ppp1p/3P2pP/p4P2/P1N1BN2/1PPQ2P1/2KR1B1R b kq - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 27,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1240.5
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Deflecting the queen would be nice, but it is not possible here.",
+     "moves": [],
+     "squares": [
+      "d8"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk1nr/1p4b1/1n1ppp1p/3P2pP/p4P2/P1N1BN2/1PPQ2P1/2KR1B1R b kq - 0 14",
+     "boardT": 1227.5,
+     "fen": "r1bqk1nr/1p4b1/1n1ppp1p/3P2pP/p4P2/P1N1BN2/1PPQ2P1/2KR1B1R b kq - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 27,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1240.5
+    }
+   ]
+  },
+  {
+   "i": 101,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Forcing the knight back to d7 cramps Black's development and shuts down the bishop.",
+     "moves": [
+      "Nd7"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk1nr/1p4b1/1n1p1p1p/3Pp1pP/p4P2/P1N1BN2/1PPQ2P1/2KR1B1R w kq - 0 15",
+     "boardT": 1272.5,
+     "fen": "r1bqk1nr/1p4b1/1n1p1p1p/3Pp1pP/p4P2/P1N1BN2/1PP2QP1/2KR1B1R b kq - 1 15",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 29,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1264.4
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Bishop to d3 and bishop to g6 are possible maneuvers.",
+     "moves": [
+      "Bd3",
+      "Bg6"
+     ],
+     "squares": [
+      "d3",
+      "g6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk1nr/1p4b1/1n1p1p1p/3Pp1pP/p4P2/P1N1BN2/1PPQ2P1/2KR1B1R w kq - 0 15",
+     "boardT": 1272.5,
+     "fen": "r1bqk1nr/1p4b1/1n1p1p1p/3Pp1pP/p4P2/P1N1BN2/1PP2QP1/2KR1B1R b kq - 1 15",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 29,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1264.4
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Black's attack on the f4 pawn leaves it hanging, so Qf2 is a candidate defence.",
+     "moves": [
+      "Qf2"
+     ],
+     "squares": [
+      "f4",
+      "f2"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk1nr/1p4b1/1n1p1p1p/3Pp1pP/p4P2/P1N1BN2/1PPQ2P1/2KR1B1R w kq - 0 15",
+     "boardT": 1272.5,
+     "fen": "r1bqk1nr/1p4b1/1n1p1p1p/3Pp1pP/p4P2/P1N1BN2/1PPQ2P1/2KR1B1R w kq - 0 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 29,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Qf2",
+     "t": 1264.4
+    }
+   ]
+  },
+  {
+   "i": 102,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Once the knight is induced back, the d6 pawn becomes an easy target.",
+     "moves": [],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "d6"
+      }
+     ],
+     "fenBank": "r1bqk1nr/1p4b1/1n1p1p1p/3Pp1pP/p4P2/P1N1BN2/1PPQ2P1/2KR1B1R w kq - 0 15",
+     "boardT": 1287.5,
+     "fen": "r1bqk1nr/1p4b1/1n1p1p1p/3Pp1pP/p4P2/P1N1BN2/1PP2QP1/2KR1B1R b kq - 1 15",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 29,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1286.2
+    }
+   ]
+  }
+ ]
+}

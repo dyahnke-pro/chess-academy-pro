@@ -1,0 +1,244 @@
+{
+ "moments": [
+  {
+   "i": 110,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Nxd4, and if Qxd4, a discovered check wins the queen, a common trick.",
+     "moves": [
+      "Nxd4",
+      "Qxd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1147.5,
+     "fen": "r2q1rk1/ppp2ppp/2nbbn2/8/3P4/5N2/PPP1BPPP/RNBQ1RK1 w - - 5 9",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1138.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White is still better, but he calls the line totally unnecessary.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1147.5,
+     "fen": "r2q1rk1/ppp2ppp/2nbbn2/8/3P4/5N2/PPP1BPPP/RNBQ1RK1 w - - 5 9",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1138.2
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Taking on b7 is possible, but the centre is gone and the knight is strong.",
+     "moves": [],
+     "squares": [
+      "b7"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1147.5,
+     "fen": "r2q1rk1/ppp2ppp/2nbbn2/8/3P4/5N2/PPP1BPPP/RNBQ1RK1 w - - 5 9",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1138.2
+    },
+    {
+     "kind": "decision-weight",
+     "about": "general",
+     "text": "C3 is more prudent in such positions, and developing the bishop first had no particular reason.",
+     "moves": [
+      "c3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1147.5,
+     "fen": "r2q1rk1/ppp2ppp/2nbbn2/8/3P4/5N2/PPP1BPPP/RNBQ1RK1 w - - 5 9",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1138.2
+    }
+   ]
+  },
+  {
+   "i": 111,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Playing h6 stops Bg5.",
+     "moves": [
+      "h6",
+      "Bg5"
+     ],
+     "squares": [
+      "h6",
+      "g5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1177.5,
+     "fen": "r2q1rk1/ppp2ppp/2nb1n2/6B1/3P2b1/5N2/PPP1BPPP/RN1Q1RK1 w - - 7 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1174.0
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Be3 looks passive, and the bishop might walk into Ng4.",
+     "moves": [
+      "Be3",
+      "Ng4"
+     ],
+     "squares": [
+      "e3",
+      "g4"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1172.5,
+     "fen": "r2q1rk1/ppp2pp1/2nbbn1p/8/3P4/2P2N2/PP2BPPP/RNBQ1RK1 w - - 0 10",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2q1rk1/ppp2ppp/2nbbn2/8/3P4/5N2/PPP1BPPP/RNBQ1RK1 w - - 5 9",
+     "boardLine": [
+      "c3",
+      "h6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1174.0
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Bg4 threatens captures and necessitates c3.",
+     "moves": [
+      "Bg4",
+      "c3"
+     ],
+     "squares": [
+      "g4",
+      "c3"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1172.5,
+     "fen": "r2q1rk1/ppp2pp1/2nbbn1p/8/3P4/2P2N2/PP2BPPP/RNBQ1RK1 w - - 0 10",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2q1rk1/ppp2ppp/2nbbn2/8/3P4/5N2/PPP1BPPP/RNBQ1RK1 w - - 5 9",
+     "boardLine": [
+      "c3",
+      "h6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1174.0
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "He doubts h3 first, since it creates a hook.",
+     "moves": [
+      "h3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1172.5,
+     "fen": "r2q1rk1/ppp2pp1/2nbbn1p/8/3P4/2P2N2/PP2BPPP/RNBQ1RK1 w - - 0 10",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2q1rk1/ppp2ppp/2nbbn2/8/3P4/5N2/PPP1BPPP/RNBQ1RK1 w - - 5 9",
+     "boardLine": [
+      "c3",
+      "h6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1174.0
+    },
+    {
+     "kind": "piece-square",
+     "about": "try",
+     "text": "F4 is covered and D2 is a terrible square for the bishop, so E3 is passive and risks Ng4.",
+     "moves": [],
+     "squares": [
+      "f4",
+      "d2",
+      "e3"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1172.5,
+     "fen": "r2q1rk1/ppp2pp1/2nbbn1p/8/3P4/2P2N2/PP2BPPP/RNBQ1RK1 w - - 0 10",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2q1rk1/ppp2ppp/2nbbn2/8/3P4/5N2/PPP1BPPP/RNBQ1RK1 w - - 5 9",
+     "boardLine": [
+      "c3",
+      "h6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1174.0
+    }
+   ]
+  }
+ ]
+}

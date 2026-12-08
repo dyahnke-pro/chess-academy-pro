@@ -1,0 +1,179 @@
+{
+ "moments": [
+  {
+   "i": 48,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black wants to remove White's queenside pawns, using minor pieces to break up the pawn shell.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardT": 652.5,
+     "fen": "r1bqr1k1/1pn2ppp/n1pb4/3pp1P1/pP5P/P2PP3/1BPNQPB1/2KR2NR w - - 2 15",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqr1k1/1pn2ppp/2pb4/p1npp1P1/7P/PP1PP3/1BPNQPB1/R3K1NR w KQ - 1 13",
+     "boardLine": [
+      "b4",
+      "a4",
+      "O-O-O",
+      "N5a6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 651.2
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Na6 with b4 and a3 are the ideas he has in mind.",
+     "moves": [
+      "Na6",
+      "b4",
+      "a3"
+     ],
+     "squares": [
+      "a6",
+      "b4",
+      "a3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardT": 652.5,
+     "fen": "r1bqr1k1/1pn2ppp/n1pb4/3pp1P1/pP5P/P2PP3/1BPNQPB1/2KR2NR w - - 2 15",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqr1k1/1pn2ppp/2pb4/p1npp1P1/7P/PP1PP3/1BPNQPB1/R3K1NR w KQ - 1 13",
+     "boardLine": [
+      "b4",
+      "a4",
+      "O-O-O",
+      "N5a6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 651.2
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The other knight can come to b5 and the queen can drop into a5, with Black's pieces clustered on that side.",
+     "moves": [],
+     "squares": [
+      "b5",
+      "a5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardT": 652.5,
+     "fen": "r1bqr1k1/1pn2ppp/n1pb4/3pp1P1/pP5P/P2PP3/1BPNQPB1/2KR2NR w - - 2 15",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqr1k1/1pn2ppp/2pb4/p1npp1P1/7P/PP1PP3/1BPNQPB1/R3K1NR w KQ - 1 13",
+     "boardLine": [
+      "b4",
+      "a4",
+      "O-O-O",
+      "N5a6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 651.2
+    },
+    {
+     "kind": "trade",
+     "about": "try",
+     "text": "The plan gives Black two pawns for the piece.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardT": 652.5,
+     "fen": "r1bqr1k1/1pn2ppp/n1pb4/3pp1P1/pP5P/P2PP3/1BPNQPB1/2KR2NR w - - 2 15",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqr1k1/1pn2ppp/2pb4/p1npp1P1/7P/PP1PP3/1BPNQPB1/R3K1NR w KQ - 1 13",
+     "boardLine": [
+      "b4",
+      "a4",
+      "O-O-O",
+      "N5a6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 651.2
+    }
+   ]
+  },
+  {
+   "i": 49,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "a4 with a knight sacrifice is the pattern he is looking for.",
+     "moves": [
+      "a4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardT": 682.5,
+     "fen": "r1bqr1k1/1pn2ppp/2pb4/2npp1P1/pP5P/P2PP3/1BPNQPB1/2KR2NR b - - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqr1k1/1pn2ppp/2pb4/p1npp1P1/7P/PP1PP3/1BPNQPB1/R3K1NR w KQ - 1 13",
+     "boardLine": [
+      "O-O-O",
+      "a4",
+      "b4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 682.2
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "He mentions a game between two French players as the example he wants.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardT": 682.5,
+     "fen": "r1bqr1k1/1pn2ppp/2pb4/2npp1P1/pP5P/P2PP3/1BPNQPB1/2KR2NR b - - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqr1k1/1pn2ppp/2pb4/p1npp1P1/7P/PP1PP3/1BPNQPB1/R3K1NR w KQ - 1 13",
+     "boardLine": [
+      "O-O-O",
+      "a4",
+      "b4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 682.2
+    }
+   ]
+  }
+ ]
+}

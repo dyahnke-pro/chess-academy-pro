@@ -1,0 +1,293 @@
+{
+ "moments": [
+  {
+   "i": 29,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "g4 is playable, but Black can answer with Nxg4.",
+     "moves": [
+      "g4",
+      "Nxg4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "h5"
+      }
+     ],
+     "boardCheck": "fixed",
+     "fenBank": "rn1qkb1r/pp3Q1p/6p1/3BP2n/8/7P/PP3PP1/R1B2RK1 b kq - 0 13",
+     "boardT": 452.5,
+     "fen": "rn1qkb1r/pp3ppp/4p3/3pP2n/2B5/2N2Q1P/PP3PP1/R1B2RK1 w kq - 0 11",
+     "boardKind": "game",
+     "boardGame": "11424213351",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 455.4
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black is holding on because the bishop defends a lot at once.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rn1qkb1r/pp3Q1p/6p1/3BP2n/8/7P/PP3PP1/R1B2RK1 b kq - 0 13",
+     "boardT": 452.5,
+     "fen": "rn1qkb1r/pp3ppp/4p3/3pP2n/2B5/2N2Q1P/PP3PP1/R1B2RK1 w kq - 0 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "11424213351",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 455.4
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After Nh5 and h3, it is basically all over for Black.",
+     "moves": [
+      "h3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": [],
+     "fenBank": "rn1qkb1r/pp3Q1p/6p1/3BP2n/8/7P/PP3PP1/R1B2RK1 b kq - 0 13",
+     "boardT": 452.5,
+     "fen": "rn1qkb1r/pp3ppp/4p3/3pP2n/2B5/2N2Q1P/PP3PP1/R1B2RK1 w kq - 0 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "11424213351",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 455.4
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "After Bf5 and g4, two pieces are hanging.",
+     "moves": [
+      "Bf5",
+      "g4"
+     ],
+     "squares": [
+      "f5",
+      "g4"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "rn1qkb1r/pp3Q1p/6p1/3BP2n/8/7P/PP3PP1/R1B2RK1 b kq - 0 13",
+     "boardT": 452.5,
+     "fen": "rn1qkb1r/pp3ppp/4p3/3pP2n/2B5/2N2Q1P/PP3PP1/R1B2RK1 w kq - 0 11",
+     "boardKind": "game",
+     "boardGame": "11424213351",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 455.4
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "A checking move that also picks up a knight is even better.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rn1qkb1r/pp3Q1p/6p1/3BP2n/8/7P/PP3PP1/R1B2RK1 b kq - 0 13",
+     "boardT": 452.5,
+     "fen": "rn1qkb1r/pp3ppp/4p3/3pP2n/2B5/2N2Q1P/PP3PP1/R1B2RK1 w kq - 0 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "11424213351",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 455.4
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "This needs no calculation, because the threats are obvious.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rn1qkb1r/pp3Q1p/6p1/3BP2n/8/7P/PP3PP1/R1B2RK1 b kq - 0 13",
+     "boardT": 452.5,
+     "fen": "rn1qkb1r/pp3ppp/4p3/3pP2n/2B5/2N2Q1P/PP3PP1/R1B2RK1 w kq - 0 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "11424213351",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 455.4
+    }
+   ]
+  },
+  {
+   "i": 30,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "The game is over after the threats.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rn1qkb1r/pp3Q1p/6p1/3BP2n/8/7P/PP3PP1/R1B2RK1 b kq - 0 13",
+     "boardT": 492.5,
+     "fen": "rn1qkb1r/pp3ppp/4pn2/1B1pP3/6b1/2N2N2/PP3PPP/R1BQ1RK1 b kq - 1 9",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rn1qkb1r/pp3ppp/3ppn2/4P3/2B3b1/2N2N2/PP3PPP/R1BQ1RK1 b kq - 0 8",
+     "boardLine": [
+      "d5",
+      "Bb5+"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 492.5
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "After e5, d5 counterattacks the bishop.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "d5"
+      }
+     ],
+     "boardCheck": "fixed",
+     "fenBank": "rn1qkb1r/pp3Q1p/6p1/3BP2n/8/7P/PP3PP1/R1B2RK1 b kq - 0 13",
+     "boardT": 492.5,
+     "fen": "rn1qkb1r/pp3ppp/4pn2/1B1pP3/6b1/2N2N2/PP3PPP/R1BQ1RK1 b kq - 1 9",
+     "boardKind": "line",
+     "boardBase": "rn1qkb1r/pp3ppp/3ppn2/4P3/2B3b1/2N2N2/PP3PPP/R1BQ1RK1 b kq - 0 8",
+     "boardLine": [
+      "d5",
+      "Bb5+"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 492.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "d5 is a reasonable move for Black, not a dumb one.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "rn1qkb1r/pp3Q1p/6p1/3BP2n/8/7P/PP3PP1/R1B2RK1 b kq - 0 13",
+     "boardT": 492.5,
+     "fen": "rn1qkb1r/pp3ppp/4pn2/1B1pP3/6b1/2N2N2/PP3PPP/R1BQ1RK1 b kq - 1 9",
+     "boardKind": "line",
+     "boardBase": "rn1qkb1r/pp3ppp/3ppn2/4P3/2B3b1/2N2N2/PP3PPP/R1BQ1RK1 b kq - 0 8",
+     "boardLine": [
+      "d5",
+      "Bb5+"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 492.5
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "try",
+     "text": "Bb5 check looks like it wins a piece, but Black's hanging knight can move back and block.",
+     "moves": [
+      "Bb5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c4"
+      }
+     ],
+     "boardCheck": "fixed",
+     "fenBank": "rn1qkb1r/pp3Q1p/6p1/3BP2n/8/7P/PP3PP1/R1B2RK1 b kq - 0 13",
+     "boardT": 487.5,
+     "fen": "rn1qkb1r/pp3ppp/4pn2/3pP3/2B3b1/2N2N2/PP3PPP/R1BQ1RK1 w kq - 0 9",
+     "boardKind": "line",
+     "boardBase": "rn1qkb1r/pp3ppp/3ppn2/4P3/2B3b1/2N2N2/PP3PPP/R1BQ1RK1 b kq - 0 8",
+     "boardLine": [
+      "d5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 492.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black is good here.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rn1qkb1r/pp3Q1p/6p1/3BP2n/8/7P/PP3PP1/R1B2RK1 b kq - 0 13",
+     "boardT": 492.5,
+     "fen": "rn1qkb1r/pp3ppp/4pn2/1B1pP3/6b1/2N2N2/PP3PPP/R1BQ1RK1 b kq - 1 9",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rn1qkb1r/pp3ppp/3ppn2/4P3/2B3b1/2N2N2/PP3PPP/R1BQ1RK1 b kq - 0 8",
+     "boardLine": [
+      "d5",
+      "Bb5+"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 492.5
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,160 @@
+{
+ "moments": [
+  {
+   "i": 30,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "He says he must play more actively before defending the pawn.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 1592.5,
+     "fen": "2bq3k/8/5pp1/3P1n1p/p2pN3/7P/BPP2QPK/8 b - - 1 35",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81971398077",
+     "boardPly": 69,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 18,
+     "t": 1591.9
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He says to play for the clock, since each of the opponent's moves costs them about five seconds.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 1592.5,
+     "fen": "2bq3k/8/5pp1/3P1n1p/p2pN3/7P/BPP2QPK/8 b - - 1 35",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81971398077",
+     "boardPly": 69,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 18,
+     "t": 1591.9
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He expects the opponent will not make it on time.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 1592.5,
+     "fen": "2bq3k/8/5pp1/3P1n1p/p2pN3/7P/BPP2QPK/8 b - - 1 35",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81971398077",
+     "boardPly": 69,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 18,
+     "t": 1591.9
+    }
+   ]
+  },
+  {
+   "i": 31,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "He considers f4, then f3, and asks whether he can get away with it.",
+     "moves": [
+      "f4",
+      "f3"
+     ],
+     "squares": [
+      "f4",
+      "f3"
+     ],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 1687.5,
+     "fen": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81971443317",
+     "boardPly": 2,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 16,
+     "t": 1684.6
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "He says a mate is easy here, though not close in the time scramble.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 1687.5,
+     "fen": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81971443317",
+     "boardPly": 2,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 16,
+     "t": 1684.6
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "He says this line wins for White and ends the game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 1687.5,
+     "fen": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81971443317",
+     "boardPly": 2,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 16,
+     "t": 1684.6
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He says the opponent is down a full rook and 20 seconds, but will not resign.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 1687.5,
+     "fen": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81971443317",
+     "boardPly": 2,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 16,
+     "t": 1684.6
+    }
+   ]
+  }
+ ]
+}

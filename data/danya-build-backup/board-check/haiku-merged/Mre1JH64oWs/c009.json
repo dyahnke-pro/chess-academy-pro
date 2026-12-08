@@ -1,0 +1,178 @@
+{
+ "moments": [
+  {
+   "i": 44,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Keep playing your normal moves instead of panicking at a kingside pawn push.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardT": 527.5,
+     "fen": "r1bqr1k1/1pnn1ppp/2pb4/p2pp1P1/7P/PP1PP3/1BPNQPB1/R3K1NR b KQ - 0 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "40721376233",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 527.6
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Panic moves like g6 on the king side are how you get checkmated.",
+     "moves": [
+      "g6"
+     ],
+     "squares": [
+      "g6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardT": 527.5,
+     "fen": "r1bqr1k1/1pnn1ppp/2pb4/p2pp1P1/7P/PP1PP3/1BPNQPB1/R3K1NR b KQ - 0 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "40721376233",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 527.6
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "So we ignore the attack and play Nc5.",
+     "moves": [
+      "Nc5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardT": 527.5,
+     "fen": "r1bqr1k1/1pnn1ppp/2pb4/p2pp1P1/7P/PP1PP3/1BPNQPB1/R3K1NR b KQ - 0 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "40721376233",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 527.6
+    }
+   ]
+  },
+  {
+   "i": 45,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Bg4 is the preparation he has in mind; d4 is similar.",
+     "moves": [
+      "Bg4",
+      "d4"
+     ],
+     "squares": [
+      "g4",
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardT": 557.5,
+     "fen": "r1bqr1k1/1pn2ppp/2pb4/p1npp1P1/7P/PP1PP3/1BPNQPB1/R3K1NR w KQ - 1 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "40721376233",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 558.5
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "b4 would let the knight slip into a4, which is nasty for White.",
+     "moves": [
+      "b4",
+      "Na4"
+     ],
+     "squares": [
+      "b4",
+      "a4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardT": 557.5,
+     "fen": "r1bqr1k1/1pn2ppp/2pb4/p1npp1P1/7P/PP1PP3/1BPNQPB1/R3K1NR w KQ - 1 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "40721376233",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 558.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White is almost out of useful moves and it is very hard to play one.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardT": 557.5,
+     "fen": "r1bqr1k1/1pn2ppp/2pb4/p1npp1P1/7P/PP1PP3/1BPNQPB1/R3K1NR w KQ - 1 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "40721376233",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 558.5
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Maybe White should have castled queenside.",
+     "moves": [
+      "O-O-O"
+     ],
+     "squares": [
+      "c1"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardT": 557.5,
+     "fen": "r1bqr1k1/1pn2ppp/2pb4/p1npp1P1/7P/PP1PP3/1BPNQPB1/R3K1NR w KQ - 1 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "40721376233",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 558.5
+    }
+   ]
+  }
+ ]
+}

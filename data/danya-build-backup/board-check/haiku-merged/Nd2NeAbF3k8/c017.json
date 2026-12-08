@@ -1,0 +1,167 @@
+{
+ "moments": [
+  {
+   "i": 73,
+   "ideas": [
+    {
+     "kind": "pawn-break",
+     "about": "board",
+     "text": "After cxd6, the pawn structure is balanced: White gets a queenside majority and Black gets a central majority.",
+     "moves": [
+      "cxd6"
+     ],
+     "squares": [
+      "d6",
+      "c4",
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/pp2pppp/1n1p4/8/2PP4/8/PP3PPP/RNBQKBNR w KQkq - 0 6",
+     "boardT": 1112.5,
+     "fen": "rnbqkb1r/pp2pppp/1n1p4/8/2PP4/8/PP3PPP/RNBQKBNR w KQkq - 0 6",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "rnbqkb1r/ppp1pppp/1n1p4/4P3/2PP4/8/PP3PPP/RNBQKBNR w KQkq - 1 5",
+     "boardLine": [
+      "exd6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "cxd6",
+     "t": 1118.8
+    }
+   ]
+  },
+  {
+   "i": 74,
+   "ideas": []
+  },
+  {
+   "i": 75,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "exd6 keeps the pawn structure balanced and speeds up the development of the bishop, but it is a little more passive.",
+     "moves": [
+      "exd6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp2ppp/1n1p4/8/2PP4/8/PP3PPP/RNBQKBNR w KQkq - 0 6",
+     "boardT": 1132.5,
+     "fen": "rnbqkb1r/ppp2ppp/1n1p4/8/2PP4/8/PP3PPP/RNBQKBNR w KQkq - 0 6",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "rnbqkb1r/ppp1pppp/1n1p4/4P3/2PP4/8/PP3PPP/RNBQKBNR w KQkq - 1 5",
+     "boardLine": [
+      "exd6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "exd6",
+     "t": 1127.5
+    }
+   ]
+  },
+  {
+   "i": 76,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Viewers can find videos online that give an overview of this line.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta",
+     "fenBank": "rnbqkb1r/ppp1pppp/1n1P4/8/2PP4/8/PP3PPP/RNBQKBNR b KQkq - 0 5",
+     "boardT": 1137.5,
+     "fen": "rnbqkb1r/ppp1pppp/1n1P4/8/2PP4/8/PP3PPP/RNBQKBNR b KQkq - 0 5",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "rnbqkb1r/ppp1pppp/1n1p4/4P3/2PP4/8/PP3PPP/RNBQKBNR w KQkq - 1 5",
+     "boardLine": [
+      "exd6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1135.8
+    }
+   ]
+  },
+  {
+   "i": 77,
+   "ideas": []
+  },
+  {
+   "i": 78,
+   "ideas": [
+    {
+     "kind": "pawn-break",
+     "about": "board",
+     "text": "f4 is the principled move here.",
+     "moves": [
+      "f4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "f4"
+      }
+     ],
+     "fenBank": "rnbqkb1r/ppp1pppp/1n1p4/4P3/2PP1P2/8/PP4PP/RNBQKBNR b KQkq - 0 5",
+     "boardT": 1147.5,
+     "fen": "r1bqkb1r/ppp1pppp/1nn5/4P3/2PP4/8/PP4PP/RNBQKBNR w KQkq - 1 7",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1143.2
+    },
+    {
+     "kind": "pawn-break",
+     "about": "try",
+     "text": "After dxe5, fxe5 follows.",
+     "moves": [
+      "dxe5",
+      "fxe5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/1n1p4/4P3/2PP1P2/8/PP4PP/RNBQKBNR b KQkq - 0 5",
+     "boardT": 1147.5,
+     "fen": "r1bqkb1r/ppp1pppp/1nn5/4P3/2PP4/8/PP4PP/RNBQKBNR w KQkq - 1 7",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1143.2
+    }
+   ]
+  }
+ ]
+}

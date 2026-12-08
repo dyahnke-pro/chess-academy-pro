@@ -1,0 +1,255 @@
+{
+ "moments": [
+  {
+   "i": 23,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Re6 goes to the e-file to pressure White's bishop on e2.",
+     "moves": [
+      "Re6"
+     ],
+     "squares": [
+      "e6",
+      "e2"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "e6"
+      },
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "e2"
+      }
+     ],
+     "fenBank": "5rk1/pppq1ppp/2nbrn2/6B1/3P2b1/2P2N2/PP1NBPPP/R2QR1K1 w - - 5 13",
+     "boardT": 252.5,
+     "fen": "5rk1/pppq1ppp/2nbrn2/6B1/3P2b1/2P2N2/PP1NBPPP/R2QR1K1 w - - 5 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Re6",
+     "t": 270.5
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "The bishop on g4 is quite annoying for White.",
+     "moves": [
+      "Bg4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "g4"
+      }
+     ],
+     "fenBank": "5rk1/pppq1ppp/2nbrn2/6B1/3P2b1/2P2N2/PP1NBPPP/R2QR1K1 w - - 5 13",
+     "boardT": 277.5,
+     "fen": "5rk1/pppq1ppp/2nbrn2/6B1/3P2b1/2P2N2/PP1NBPPP/R2QR1K1 w - - 5 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 270.5
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "He sees a possible tactic for White but has to calculate it, and doubts it now.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5rk1/pppq1ppp/2nbrn2/6B1/3P2b1/2P2N2/PP1NBPPP/R2QR1K1 w - - 5 13",
+     "boardT": 277.5,
+     "fen": "5rk1/pppq1ppp/2nbrn2/6B1/3P2b1/2P2N2/PP1NBPPP/R2QR1K1 w - - 5 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 270.5
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "White takes on f6 now with the bishop.",
+     "moves": [
+      "Bxf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "f6"
+      }
+     ],
+     "fenBank": "5rk1/pppq1ppp/2nbrB2/8/3P2b1/2P2N2/PP1NBPPP/R2QR1K1 b - - 0 13",
+     "boardT": 287.5,
+     "fen": "5rk1/pppq1ppp/2nbrB2/8/3P2b1/2P2N2/PP1NBPPP/R2QR1K1 b - - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 289.2
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "White hopes Black recaptures with the rook on f6.",
+     "moves": [
+      "Rxf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "5rk1/pppq1ppp/2nbrB2/8/3P2b1/2P2N2/PP1NBPPP/R2QR1K1 b - - 0 13",
+     "boardT": 287.5,
+     "fen": "5rk1/pppq1ppp/2nbrB2/8/3P2b1/2P2N2/PP1NBPPP/R2QR1K1 b - - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 289.2
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "He asks whether viewers see an idea here that might win the game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5rk1/pppq1ppp/2nb1r2/8/3P2b1/2P2N2/PP1NBPPP/R2QR1K1 w - - 0 14",
+     "boardT": 297.5,
+     "fen": "5rk1/pppq1ppp/2nb1r2/8/3P2b1/2P2N2/PP1NBPPP/R2QR1K1 w - - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 300.8
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "When two bishops stand facing each other, be aware of one particular move.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5rk1/pppq1ppp/2nb1r2/8/3P2b1/2P2N2/PP1NBPPP/R2QR1K1 w - - 0 14",
+     "boardT": 297.5,
+     "fen": "5rk1/pppq1ppp/2nb1r2/8/3P2b1/2P2N2/PP1NBPPP/R2QR1K1 w - - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 300.8
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "The idea is quite common, and some viewers already know it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "5rk1/pppq1ppp/2nb1r2/8/3P2b1/2P2N2/PP1NBPPP/R2QR1K1 w - - 0 14",
+     "boardT": 297.5,
+     "fen": "5rk1/pppq1ppp/2nb1r2/8/3P2b1/2P2N2/PP1NBPPP/R2QR1K1 w - - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 300.8
+    }
+   ]
+  },
+  {
+   "i": 26,
+   "ideas": []
+  },
+  {
+   "i": 27,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He calls the move played there bad.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5rk1/pppq1ppp/2nbrB2/8/3P2b1/2P2N2/PP1NBPPP/R2QR1K1 b - - 0 13",
+     "boardT": 317.5,
+     "fen": "5rk1/pppq1ppp/2nb1r2/8/3P2b1/2P2N2/PP1NBPPP/R2QR1K1 w - - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 318.0
+    }
+   ]
+  },
+  {
+   "i": 28,
+   "ideas": []
+  }
+ ]
+}

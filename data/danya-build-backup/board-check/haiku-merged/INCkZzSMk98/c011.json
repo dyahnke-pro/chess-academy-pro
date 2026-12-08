@@ -1,0 +1,246 @@
+{
+ "moments": [
+  {
+   "i": 64,
+   "ideas": [
+    {
+     "kind": "endgame-technique",
+     "about": "board",
+     "text": "The rook behind the pawn, as in an endgame, is the setup; then push.",
+     "moves": [
+      "Rb3"
+     ],
+     "squares": [
+      "b3",
+      "c4"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "b3"
+      },
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "c4"
+      }
+     ],
+     "fenBank": "5rk1/p1Q2ppp/6r1/8/2PP4/1R6/4qPB1/5RK1 b - - 2 33",
+     "boardT": 727.5,
+     "fen": "5rk1/p4pp1/7p/2P5/8/2Q5/1q3PB1/2R3K1 b - - 2 38",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 75,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 725.1
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Queen to c3 or queen to e3 are both options, but it does not matter much.",
+     "moves": [
+      "Qc3",
+      "Qe3"
+     ],
+     "squares": [
+      "c3",
+      "e3"
+     ],
+     "pieces": [],
+     "fenBank": "5rk1/p1Q2ppp/6r1/8/2PP4/1R6/4qPB1/5RK1 b - - 2 33",
+     "boardT": 727.5,
+     "fen": "5rk1/p4pp1/7p/2P5/8/2Q5/1q3PB1/2R3K1 b - - 2 38",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 75,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 725.1
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The key is pushing the c-pawn to c7.",
+     "moves": [],
+     "squares": [
+      "c7"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "c4"
+      }
+     ],
+     "fenBank": "5rk1/p1Q2ppp/6r1/8/2PP4/1R6/4qPB1/5RK1 b - - 2 33",
+     "boardT": 727.5,
+     "fen": "5rk1/p4pp1/7p/2P5/8/2Q5/1q3PB1/2R3K1 b - - 2 38",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 75,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 725.1
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black will likely put a rook on c8, and White will chase it.",
+     "moves": [],
+     "squares": [
+      "c8"
+     ],
+     "pieces": [],
+     "fenBank": "5rk1/p1Q2ppp/6r1/8/2PP4/1R6/4qPB1/5RK1 b - - 2 33",
+     "boardT": 727.5,
+     "fen": "5rk1/p4pp1/7p/2P5/8/2Q5/1q3PB1/2R3K1 b - - 2 38",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 75,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 725.1
+    }
+   ]
+  },
+  {
+   "i": 65,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The rook should move away.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5rk1/p1Q2ppp/6r1/8/2PPq3/1R6/5PB1/5RK1 w - - 3 34",
+     "boardT": 737.5,
+     "fen": "1q3rk1/p4pp1/2P4p/8/8/2Q5/5PB1/2R3K1 b - - 0 39",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 77,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 736.0
+    }
+   ]
+  },
+  {
+   "i": 66,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Alternatively, the queen can be moved away.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5rk1/p1Q2ppp/6r1/8/2PPq3/6R1/5PB1/5RK1 b - - 4 34",
+     "boardT": 737.5,
+     "fen": "1q3rk1/p4pp1/2P4p/8/8/2Q5/5PB1/2R3K1 b - - 0 39",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 77,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 738.0
+    }
+   ]
+  },
+  {
+   "i": 67,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "If Black blockades the pawn, there are two methods to deal with it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5rk1/p1Q2ppp/8/8/2PPq3/6r1/5PB1/5RK1 w - - 0 35",
+     "boardT": 742.5,
+     "fen": "5rk1/p1q2pp1/2P4p/8/8/2Q5/5PB1/2R3K1 w - - 1 40",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 78,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 740.8
+    }
+   ]
+  },
+  {
+   "i": 68,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "board",
+     "text": "White has to decide what to do here, and quickly.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5rk1/p4ppp/8/8/2PPq3/6Q1/5PB1/5RK1 b - - 0 35",
+     "boardT": 742.5,
+     "fen": "5rk1/p1q2pp1/2P4p/8/8/2Q5/5PB1/2R3K1 w - - 1 40",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 78,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 743.0
+    }
+   ]
+  },
+  {
+   "i": 69,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He wants to keep some time on the clock.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5rk1/p4ppp/8/8/2Pq4/6Q1/5PB1/5RK1 w - - 0 36",
+     "boardT": 742.5,
+     "fen": "5rk1/p1q2pp1/2P4p/8/8/2Q5/5PB1/2R3K1 w - - 1 40",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 78,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 744.6
+    }
+   ]
+  }
+ ]
+}

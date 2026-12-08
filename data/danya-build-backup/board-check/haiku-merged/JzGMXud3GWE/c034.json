@@ -1,0 +1,54 @@
+{
+ "moments": [
+  {
+   "i": 80,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Says he is doing more than fine, though he questions how well he is playing.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 6222.5,
+     "fen": "4r3/pp2PP1k/3rn2p/8/8/8/PP2R1PP/5R1K b - - 0 35",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81975750069",
+     "boardPly": 69,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 16,
+     "t": 6224.5
+    }
+   ]
+  },
+  {
+   "i": 81,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says he sees no tactics in this position.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 6322.5,
+     "fen": "1rR2bk1/qP3p1p/5p2/p3P1p1/8/5Q2/P5PP/5R1K w - - 0 32",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81976171379",
+     "boardPly": 62,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 14,
+     "t": 6317.2
+    }
+   ]
+  }
+ ]
+}

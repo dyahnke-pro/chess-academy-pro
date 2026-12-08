@@ -1,0 +1,286 @@
+{
+ "moments": [
+  {
+   "i": 24,
+   "ideas": []
+  },
+  {
+   "i": 25,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Bxd4 opens the e-file, which plays right into Black's hands.",
+     "moves": [
+      "Bxd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqr1k1/1pn2ppp/2pb4/p1np2P1/3B3P/PP2P3/2PNQPB1/R3K1NR b KQ - 0 14",
+     "boardT": 217.5,
+     "fen": "r1bqr1k1/1pn2ppp/2pb4/p1np2P1/3B3P/PP2P3/2PNQPB1/R3K1NR b KQ - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "40721376233",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Bxd4",
+     "t": 229.9
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Black's rook on e8 has an x-ray against White's queen on e2.",
+     "moves": [],
+     "squares": [
+      "e8",
+      "e2"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "e8"
+      },
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "e2"
+      }
+     ],
+     "fenBank": "r1bqr1k1/1pn2ppp/2pb4/p1np2P1/3B3P/PP2P3/2PNQPB1/R3K1NR b KQ - 0 14",
+     "boardT": 227.5,
+     "fen": "r1bqr1k1/1pn2ppp/2pb4/p1np2P1/3B3P/PP2P3/2PNQPB1/R3K1NR b KQ - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "40721376233",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 229.9
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Exploiting an x-ray well often means a knight landing on a square this pawn used to guard.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r1bqr1k1/1pn2ppp/2pb4/p1np2P1/3B3P/PP2P3/2PNQPB1/R3K1NR b KQ - 0 14",
+     "boardT": 227.5,
+     "fen": "r1bqr1k1/1pn2ppp/2pb4/p1np2P1/3B3P/PP2P3/2PNQPB1/R3K1NR b KQ - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "40721376233",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 229.9
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Nb5 is one of several knight moves that does this.",
+     "moves": [
+      "Nb5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqr1k1/1pn2ppp/2pb4/p1np2P1/3B3P/PP2P3/2PNQPB1/R3K1NR b KQ - 0 14",
+     "boardT": 227.5,
+     "fen": "r1bqr1k1/1pn2ppp/2pb4/p1np2P1/3B3P/PP2P3/2PNQPB1/R3K1NR b KQ - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "40721376233",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 229.9
+    }
+   ]
+  },
+  {
+   "i": 26,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "The knight from c7 goes to e6.",
+     "moves": [
+      "N7e6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "e6"
+      }
+     ],
+     "fenBank": "r1bqr1k1/1p3ppp/2pbn3/p1np2P1/3B3P/PP2P3/2PNQPB1/R3K1NR w KQ - 1 15",
+     "boardT": 242.5,
+     "fen": "r1bqr1k1/1p3ppp/2pbn3/p1np2P1/3B3P/PP2P3/2PNQPB1/R3K1NR w KQ - 1 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "40721376233",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 243.0
+    }
+   ]
+  },
+  {
+   "i": 27,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The knight should get over to f4.",
+     "moves": [
+      "Nf4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqr1k1/1p3ppp/2pbn3/p1np2P1/7P/PP2P3/1BPNQPB1/R3K1NR b KQ - 2 15",
+     "boardT": 247.5,
+     "fen": "r1bqr1k1/1p3ppp/2pbn3/p1np2P1/7P/PP2P3/1BPNQPB1/R3K1NR b KQ - 2 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "40721376233",
+     "boardPly": 29,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 245.9
+    }
+   ]
+  },
+  {
+   "i": 28,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "f4 is prime real estate for the knight.",
+     "moves": [
+      "Nf4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "f4"
+      }
+     ],
+     "fenBank": "r1bqr1k1/1p3ppp/2pb4/p1np2P1/5n1P/PP2P3/1BPNQPB1/R3K1NR w KQ - 3 16",
+     "boardT": 247.5,
+     "fen": "r1bqr1k1/1p3ppp/2pb4/p1np2P1/5n1P/PP2P3/1BPNQPB1/R3K1NR w KQ - 3 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "40721376233",
+     "boardPly": 29,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Nf4",
+     "t": 252.7
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He will explain later why he is not worried about the king-side attack.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta",
+     "fenBank": "r1bqr1k1/1p3ppp/2pb4/p1np2P1/5n1P/PP2P3/1BPNQPB1/R3K1NR w KQ - 3 16",
+     "boardT": 252.5,
+     "fen": "r1bqr1k1/1p3ppp/2pb4/p1np2P1/5n1P/PP2P3/1BPNQPB1/R3K1NR w KQ - 3 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "40721376233",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 252.7
+    }
+   ]
+  },
+  {
+   "i": 29,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A knight on f4 usually leads to further tactics.",
+     "moves": [],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqr1k1/1p3ppp/2pb4/p1np2P1/5n1P/PP2PQ2/1BPN1PB1/R3K1NR b KQ - 4 16",
+     "boardT": 267.5,
+     "fen": "r1bqr1k1/1p3ppp/2pb4/p1np2P1/5n1P/PP2PQ2/1BPN1PB1/R3K1NR b KQ - 4 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "40721376233",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 266.0
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Look carefully for the undefended pieces to find the tactic.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqr1k1/1p3ppp/2pb4/p1np2P1/5n1P/PP2PQ2/1BPN1PB1/R3K1NR b KQ - 4 16",
+     "boardT": 267.5,
+     "fen": "r1bqr1k1/1p3ppp/2pb4/p1np2P1/5n1P/PP2PQ2/1BPN1PB1/R3K1NR b KQ - 4 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "40721376233",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 266.0
+    }
+   ]
+  }
+ ]
+}

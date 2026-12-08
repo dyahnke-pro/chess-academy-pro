@@ -1,0 +1,49 @@
+{
+ "moments": [
+  {
+   "i": 16,
+   "ideas": []
+  },
+  {
+   "i": 17,
+   "ideas": []
+  },
+  {
+   "i": 18,
+   "ideas": []
+  },
+  {
+   "i": 19,
+   "ideas": []
+  },
+  {
+   "i": 20,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He hopes the opponent will resign.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qk2r/pbpn1pQ1/1p2p3/4P2p/4pB2/2N1P3/PPP2PPP/R4RK1 b kq - 0 12",
+     "boardT": 1152.5,
+     "fen": "r2qk2r/pbpn1pQ1/1p2p3/4P2p/4pB2/2N1P3/PPP2PPP/R4RK1 b kq - 0 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "81970879215",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1155.0
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "ideas": []
+  }
+ ]
+}

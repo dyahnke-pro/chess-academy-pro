@@ -1,0 +1,221 @@
+{
+ "moments": [
+  {
+   "i": 97,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Says after Bf2 check, Black's pieces are all hanging and mate is threatened.",
+     "moves": [
+      "Bf2+"
+     ],
+     "squares": [
+      "f2",
+      "e8"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "f2"
+      }
+     ],
+     "fenBank": "rnbqk2r/pp3ppp/2pb4/2n3B1/2B5/2N5/PPP1QPPP/2KR2NR b - - 3 10",
+     "boardT": 1287.5,
+     "fen": "rnbqk2r/pppp1ppp/8/3QP3/2B1n3/8/PPP2bPP/RNB1K1NR w KQkq - 0 6",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkb1r/pppp1ppp/8/4P3/2B1n3/8/PPP2PPP/RNBQK1NR b KQkq - 1 4",
+     "boardLine": [
+      "Bc5",
+      "Qd5",
+      "Bxf2+"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1285.0
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Says do not react reflexively to a threat; a calm look beats a knee-jerk defence.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqk2r/pp3ppp/2pb4/2n3B1/2B5/2N5/PPP1QPPP/2KR2NR b - - 3 10",
+     "boardT": 1287.5,
+     "fen": "rnbqk2r/pppp1ppp/8/3QP3/2B1n3/8/PPP2bPP/RNB1K1NR w KQkq - 0 6",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkb1r/pppp1ppp/8/4P3/2B1n3/8/PPP2PPP/RNBQK1NR b KQkq - 1 4",
+     "boardLine": [
+      "Bc5",
+      "Qd5",
+      "Bxf2+"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1285.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says Black is going to lose a piece here.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "rnbqk2r/pp3ppp/2pb4/2n3B1/2B5/2N5/PPP1QPPP/2KR2NR b - - 3 10",
+     "boardT": 1287.5,
+     "fen": "rnbqk2r/pppp1ppp/8/3QP3/2B1n3/8/PPP2bPP/RNB1K1NR w KQkq - 0 6",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkb1r/pppp1ppp/8/4P3/2B1n3/8/PPP2PPP/RNBQK1NR b KQkq - 1 4",
+     "boardLine": [
+      "Bc5",
+      "Qd5",
+      "Bxf2+"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1285.0
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says a beginner would reflexively defend f2 with Nh3 or Be3.",
+     "moves": [
+      "Nh3",
+      "Be3"
+     ],
+     "squares": [
+      "h3",
+      "e3",
+      "f2"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "rnbqk2r/pp3ppp/2pb4/2n3B1/2B5/2N5/PPP1QPPP/2KR2NR b - - 3 10",
+     "boardT": 1297.5,
+     "fen": "rnbqkb1r/pp1p1ppp/2p5/4P3/2B1n3/8/PPP2PPP/RNBQK1NR w KQkq - 0 5",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "9035157235",
+     "boardPly": 8,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1285.0
+    }
+   ]
+  },
+  {
+   "i": 98,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says after Qf3 and d5, the knight takes d6 and Black is completely fine.",
+     "moves": [
+      "Qf3",
+      "d5",
+      "Nxd6"
+     ],
+     "squares": [
+      "f3",
+      "d5",
+      "d6"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqk2r/pp3ppp/2pb4/2n3B1/2B5/2N5/PPP1QPPP/2KR2NR b - - 3 10",
+     "boardT": 1332.5,
+     "fen": "rnbqkb1r/pp1p1ppp/2p5/4P3/2B1n3/8/PPP2PPP/RNBQK1NR w KQkq - 0 5",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "9035157235",
+     "boardPly": 8,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1320.4
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Says Qd5 wins a piece, while Bf7 only wins a pawn.",
+     "moves": [
+      "Qd5",
+      "Bf7"
+     ],
+     "squares": [
+      "d5",
+      "f7"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqk2r/pp3ppp/2pb4/2n3B1/2B5/2N5/PPP1QPPP/2KR2NR b - - 3 10",
+     "boardT": 1332.5,
+     "fen": "rnbqkb1r/pp1p1ppp/2p5/4P3/2B1n3/8/PPP2PPP/RNBQK1NR w KQkq - 0 5",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "9035157235",
+     "boardPly": 8,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1320.4
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Says look at the bigger picture of the opponent's moves before answering.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqk2r/pp3ppp/2pb4/2n3B1/2B5/2N5/PPP1QPPP/2KR2NR b - - 3 10",
+     "boardT": 1332.5,
+     "fen": "rnbqkb1r/pp1p1ppp/2p5/4P3/2B1n3/8/PPP2PPP/RNBQK1NR w KQkq - 0 5",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "9035157235",
+     "boardPly": 8,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1320.4
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says under time pressure nobody can really manage that calm look at the opponent's threats.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "rnbqk2r/pp3ppp/2pb4/2n3B1/2B5/2N5/PPP1QPPP/2KR2NR b - - 3 10",
+     "boardT": 1332.5,
+     "fen": "rnbqkb1r/pp1p1ppp/2p5/4P3/2B1n3/8/PPP2PPP/RNBQK1NR w KQkq - 0 5",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "9035157235",
+     "boardPly": 8,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1320.4
+    }
+   ]
+  }
+ ]
+}

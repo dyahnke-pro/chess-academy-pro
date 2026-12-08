@@ -1,0 +1,115 @@
+{
+ "moments": [
+  {
+   "i": 31,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Taking the queen is available, and the g6 pawn just adds to the pressure.",
+     "moves": [
+      "g6"
+     ],
+     "squares": [
+      "g6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "g6"
+      }
+     ],
+     "fenBank": "rn1qkb1r/pp3Q1p/6p1/3BP2n/8/7P/PP3PP1/R1B2RK1 b kq - 0 13",
+     "boardT": 527.5,
+     "fen": "rn1qkb1r/pp3ppp/3ppn2/4P3/2B3b1/2N2N2/PP3PPP/R1BQ1RK1 b kq - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "11424213351",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 529.7
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "A bishop from c1 to g5 would set up a discovery.",
+     "moves": [
+      "Bg5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "d5"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "rn1qkb1r/pp3Q1p/6p1/3BP2n/8/7P/PP3PP1/R1B2RK1 b kq - 0 13",
+     "boardT": 527.5,
+     "fen": "rn1qkb1r/pp3ppp/3ppn2/4P3/2B3b1/2N2N2/PP3PPP/R1BQ1RK1 b kq - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "11424213351",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 529.7
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "These are the kinds of moves you should consider.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rn1qkb1r/pp3Q1p/6p1/3BP2n/8/7P/PP3PP1/R1B2RK1 b kq - 0 13",
+     "boardT": 527.5,
+     "fen": "rn1qkb1r/pp3ppp/3ppn2/4P3/2B3b1/2N2N2/PP3PPP/R1BQ1RK1 b kq - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "11424213351",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 529.7
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Says the same plan would have worked anyway, so the idea is quite similar.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "rn1qkb1r/pp3Q1p/6p1/3BP2n/8/7P/PP3PP1/R1B2RK1 b kq - 0 13",
+     "boardT": 527.5,
+     "fen": "rn1qkb1r/pp3ppp/3ppn2/4P3/2B3b1/2N2N2/PP3PPP/R1BQ1RK1 b kq - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "11424213351",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 529.7
+    }
+   ]
+  },
+  {
+   "i": 32,
+   "ideas": []
+  }
+ ]
+}

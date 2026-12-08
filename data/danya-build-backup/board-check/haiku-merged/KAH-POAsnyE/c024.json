@@ -1,0 +1,38 @@
+{
+ "moments": [
+  {
+   "i": 101,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Says a useful question to ask is what squares a piece is controlling.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "rnbqk2r/pp3ppp/2pb4/2n3B1/2B5/2N5/PPP1QPPP/2KR2NR b - - 3 10",
+     "boardT": 1407.5,
+     "fen": "rnbq3r/pp1k1ppp/2pbn3/2B5/2B5/2N5/PPP1QPPP/2KR2NR b - - 3 10",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbq3r/pp1k1ppp/2pb4/2n5/2B5/2N1B3/PPP1QPPP/2KR2NR b - - 1 9",
+     "boardLine": [
+      "Ne6",
+      "Bc5"
+     ],
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 1426.8,
+     "boardEye": "ok"
+    }
+   ]
+  },
+  {
+   "i": 102,
+   "ideas": []
+  }
+ ]
+}

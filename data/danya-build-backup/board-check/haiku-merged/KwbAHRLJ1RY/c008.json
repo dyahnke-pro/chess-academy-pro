@@ -1,0 +1,406 @@
+{
+ "moments": [
+  {
+   "i": 32,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Black simply takes back with the f-pawn, fxe5.",
+     "moves": [
+      "fxe5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "e5"
+      }
+     ],
+     "fenBank": "r2qk2r/1pp1n1pp/p1pb4/4p2b/4P3/2P2N1P/PP1N1PP1/R1BQ1RK1 w kq - 0 11",
+     "boardT": 517.5,
+     "fen": "r2qk2r/1pp1n1pp/p1pb4/4p2b/4P3/2P2N1P/PP1N1PP1/R1BQ1RK1 w kq - 0 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "fxe5",
+     "t": 525.2
+    },
+    {
+     "kind": "opening-name",
+     "about": "try",
+     "text": "Qb3 is the theoretical move, he thinks, though he is not certain.",
+     "moves": [
+      "Qb3"
+     ],
+     "squares": [
+      "b3"
+     ],
+     "pieces": [],
+     "fenBank": "r2qk2r/1pp1n1pp/p1pb4/4p2b/4P3/2P2N1P/PP1N1PP1/R1BQ1RK1 w kq - 0 11",
+     "boardT": 527.5,
+     "fen": "r2qk2r/1pp1n1pp/p1pb4/4p2b/4P3/2P2N1P/PP1N1PP1/R1BQ1RK1 w kq - 0 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 525.2
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says he does not know the theory in this position.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "self-assessment",
+     "fenBank": "r2qk2r/1pp1n1pp/p1pb4/4p2b/4P3/2P2N1P/PP1N1PP1/R1BQ1RK1 w kq - 0 11",
+     "boardT": 527.5,
+     "fen": "r2qk2r/1pp1n1pp/p1pb4/4p2b/4P3/2P2N1P/PP1N1PP1/R1BQ1RK1 w kq - 0 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 525.2
+    }
+   ]
+  },
+  {
+   "i": 33,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Nc4 is also very good for White.",
+     "moves": [
+      "Nc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "c4"
+      }
+     ],
+     "fenBank": "r2qk2r/1pp1n1pp/p1pb4/4p2b/2N1P3/2P2N1P/PP3PP1/R1BQ1RK1 b kq - 1 11",
+     "boardT": 542.5,
+     "fen": "r2qk2r/1pp1n1pp/p1pb4/4p2b/2N1P3/2P2N1P/PP3PP1/R1BQ1RK1 b kq - 1 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 542.0
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "He decides there is no real problem, and Black should simply castle.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qk2r/1pp1n1pp/p1pb4/4p2b/2N1P3/2P2N1P/PP3PP1/R1BQ1RK1 b kq - 1 11",
+     "boardT": 542.5,
+     "fen": "r2qk2r/1pp1n1pp/p1pb4/4p2b/2N1P3/2P2N1P/PP3PP1/R1BQ1RK1 b kq - 1 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 542.0
+    }
+   ]
+  },
+  {
+   "i": 34,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Black castles, O-O.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [
+      "g8"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "b",
+       "square": "g8"
+      }
+     ],
+     "fenBank": "r2q1rk1/1pp1n1pp/p1pb4/4p2b/2N1P3/2P2N1P/PP3PP1/R1BQ1RK1 w - - 2 12",
+     "boardT": 562.5,
+     "fen": "r2q1rk1/1pp1n1pp/p1pb4/4p2b/2N1P3/2P2N1P/PP3PP1/R1BQ1RK1 w - - 2 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 22,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 563.0
+    },
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "The bishop on d6 is not hanging, because the c7 pawn guards it.",
+     "moves": [],
+     "squares": [
+      "d6",
+      "c7"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "c7"
+      },
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "d6"
+      }
+     ],
+     "fenBank": "r2q1rk1/1pp1n1pp/p1pb4/4p2b/2N1P3/2P2N1P/PP3PP1/R1BQ1RK1 w - - 2 12",
+     "boardT": 562.5,
+     "fen": "r2q1rk1/1pp1n1pp/p1pb4/4p2b/2N1P3/2P2N1P/PP3PP1/R1BQ1RK1 w - - 2 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 22,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 563.0
+    },
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "He thinks Black is still following main line theory.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2q1rk1/1pp1n1pp/p1pb4/4p2b/2N1P3/2P2N1P/PP3PP1/R1BQ1RK1 w - - 2 12",
+     "boardT": 562.5,
+     "fen": "r2q1rk1/1pp1n1pp/p1pb4/4p2b/2N1P3/2P2N1P/PP3PP1/R1BQ1RK1 w - - 2 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 22,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 563.0
+    }
+   ]
+  },
+  {
+   "i": 35,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Qb3 is a very powerful move.",
+     "moves": [
+      "Qb3"
+     ],
+     "squares": [
+      "b3"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "b3"
+      }
+     ],
+     "fenBank": "r2q1rk1/1pp1n1pp/p1pb4/4p2b/2N1P3/1QP2N1P/PP3PP1/R1B2RK1 b - - 3 12",
+     "boardT": 572.5,
+     "fen": "r2q1rk1/1pp1n1pp/p1pb4/4p2b/2N1P3/1QP2N1P/PP3PP1/R1B2RK1 b - - 3 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Qb3",
+     "t": 587.6
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Qb3 sets up an x-ray against Black's king.",
+     "moves": [
+      "Qb3"
+     ],
+     "squares": [
+      "b3",
+      "g8"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "b3"
+      },
+      {
+       "piece": "K",
+       "color": "b",
+       "square": "g8"
+      }
+     ],
+     "fenBank": "r2q1rk1/1pp1n1pp/p1pb4/4p2b/2N1P3/1QP2N1P/PP3PP1/R1B2RK1 b - - 3 12",
+     "boardT": 572.5,
+     "fen": "r2q1rk1/1pp1n1pp/p1pb4/4p2b/2N1P3/1QP2N1P/PP3PP1/R1B2RK1 b - - 3 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Qb3",
+     "t": 587.6
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Qb3 unpins the knight on f3, so that knight can move without losing the queen.",
+     "moves": [
+      "Qb3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "f3"
+      }
+     ],
+     "fenBank": "r2q1rk1/1pp1n1pp/p1pb4/4p2b/2N1P3/1QP2N1P/PP3PP1/R1B2RK1 b - - 3 12",
+     "boardT": 572.5,
+     "fen": "r2q1rk1/1pp1n1pp/p1pb4/4p2b/2N1P3/1QP2N1P/PP3PP1/R1B2RK1 b - - 3 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Qb3",
+     "t": 587.6
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black's top priority is to get rid of this x-ray.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2q1rk1/1pp1n1pp/p1pb4/4p2b/2N1P3/1QP2N1P/PP3PP1/R1B2RK1 b - - 3 12",
+     "boardT": 587.5,
+     "fen": "r2q1rk1/1pp1n1pp/p1pb4/4p2b/2N1P3/1QP2N1P/PP3PP1/R1B2RK1 b - - 3 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 587.6
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "An x-ray can lead to a discovered check in many cases.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2q1rk1/1pp1n1pp/p1pb4/4p2b/2N1P3/1QP2N1P/PP3PP1/R1B2RK1 b - - 3 12",
+     "boardT": 587.5,
+     "fen": "r2q1rk1/1pp1n1pp/p1pb4/4p2b/2N1P3/1QP2N1P/PP3PP1/R1B2RK1 b - - 3 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 587.6
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "White is threatening to take on d6 with the knight, which would be a devastating check.",
+     "moves": [
+      "Nxd6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "c4"
+      }
+     ],
+     "fenBank": "r2q1rk1/1pp1n1pp/p1pb4/4p2b/2N1P3/1QP2N1P/PP3PP1/R1B2RK1 b - - 3 12",
+     "boardT": 587.5,
+     "fen": "r2q1rk1/1pp1n1pp/p1pb4/4p2b/2N1P3/1QP2N1P/PP3PP1/R1B2RK1 b - - 3 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 587.6
+    }
+   ]
+  }
+ ]
+}

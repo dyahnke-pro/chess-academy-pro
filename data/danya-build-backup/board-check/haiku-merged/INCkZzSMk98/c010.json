@@ -1,0 +1,368 @@
+{
+ "moments": [
+  {
+   "i": 59,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says the position is tactical.",
+     "moves": [
+      "Qxa2"
+     ],
+     "squares": [
+      "a2"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "a2"
+      }
+     ],
+     "fenBank": "5rk1/ppQ2ppp/5r2/8/3P4/2P5/q4PB1/1R3RK1 w - - 0 31",
+     "boardT": 657.5,
+     "fen": "5rk1/pRQ2ppp/6r1/8/2PP4/8/q4PB1/5RK1 b - - 0 32",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 63,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 657.5
+    }
+   ]
+  },
+  {
+   "i": 60,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Rxb7 threatens Rb8 next.",
+     "moves": [
+      "Rxb7",
+      "Rb8"
+     ],
+     "squares": [
+      "b7",
+      "b8"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "b7"
+      }
+     ],
+     "fenBank": "5rk1/pRQ2ppp/5r2/8/3P4/2P5/q4PB1/5RK1 b - - 0 31",
+     "boardT": 662.5,
+     "fen": "5rk1/pRQ2ppp/6r1/8/2PP4/8/4qPB1/5RK1 w - - 1 33",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 64,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 661.1
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Rb8 would be very strong.",
+     "moves": [
+      "Rb8"
+     ],
+     "squares": [
+      "b8"
+     ],
+     "pieces": [],
+     "fenBank": "5rk1/pRQ2ppp/5r2/8/3P4/2P5/q4PB1/5RK1 b - - 0 31",
+     "boardT": 662.5,
+     "fen": "5rk1/pRQ2ppp/6r1/8/2PP4/8/4qPB1/5RK1 w - - 1 33",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 64,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 661.1
+    }
+   ]
+  },
+  {
+   "i": 61,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Black could take on g2.",
+     "moves": [
+      "Rxg2"
+     ],
+     "squares": [
+      "g2"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "g6"
+      }
+     ],
+     "fenBank": "5rk1/pRQ2ppp/6r1/8/3P4/2P5/q4PB1/5RK1 w - - 1 32",
+     "boardT": 672.5,
+     "fen": "5rk1/pRQ2ppp/6r1/8/2PP4/8/4qPB1/5RK1 w - - 1 33",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 64,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 671.8
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "He should have played a different move on the previous turn.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5rk1/pRQ2ppp/6r1/8/3P4/2P5/q4PB1/5RK1 w - - 1 32",
+     "boardT": 672.5,
+     "fen": "5rk1/pRQ2ppp/6r1/8/2PP4/8/4qPB1/5RK1 w - - 1 33",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 64,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 671.8
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Before moving, ask what Black's idea is.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5rk1/pRQ2ppp/6r1/8/3P4/2P5/q4PB1/5RK1 w - - 1 32",
+     "boardT": 672.5,
+     "fen": "5rk1/pRQ2ppp/6r1/8/2PP4/8/4qPB1/5RK1 w - - 1 33",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 64,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 671.8
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Black has ideas like Qg4 and Qe4.",
+     "moves": [
+      "Qg4",
+      "Qe4"
+     ],
+     "squares": [
+      "g4",
+      "e4"
+     ],
+     "pieces": [],
+     "fenBank": "5rk1/pRQ2ppp/6r1/8/3P4/2P5/q4PB1/5RK1 w - - 1 32",
+     "boardT": 672.5,
+     "fen": "5rk1/pRQ2ppp/6r1/8/2PP4/8/4qPB1/5RK1 w - - 1 33",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 64,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 671.8
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "White should play prophylactically here.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "5rk1/pRQ2ppp/6r1/8/3P4/2P5/q4PB1/5RK1 w - - 1 32",
+     "boardT": 672.5,
+     "fen": "5rk1/pRQ2ppp/6r1/8/2PP4/8/4qPB1/5RK1 w - - 1 33",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 64,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 671.8
+    }
+   ]
+  },
+  {
+   "i": 62,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The rook on g6 is unbelievably annoying.",
+     "moves": [
+      "Rg6"
+     ],
+     "squares": [
+      "g6"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "g6"
+      }
+     ],
+     "fenBank": "5rk1/pRQ2ppp/6r1/8/2PP4/8/q4PB1/5RK1 b - - 0 32",
+     "boardT": 682.5,
+     "fen": "5rk1/pRQ2ppp/6r1/8/2PP4/8/4qPB1/5RK1 w - - 1 33",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 64,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 683.2
+    }
+   ]
+  },
+  {
+   "i": 63,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The rook on b7 goes to b3 and then to g3 to eliminate the pest on g6.",
+     "moves": [
+      "Rb3",
+      "Rg3"
+     ],
+     "squares": [
+      "b3",
+      "g3",
+      "g6"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "f1"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "5rk1/pRQ2ppp/6r1/8/2PP4/8/4qPB1/5RK1 w - - 1 33",
+     "boardT": 702.5,
+     "fen": "5rk1/p1Q2ppp/6r1/8/2PPq3/6R1/5PB1/5RK1 b - - 4 34",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 67,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 701.0
+    },
+    {
+     "kind": "practical",
+     "about": "board",
+     "text": "Conversion will take a while, so he has to play fast.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5rk1/pRQ2ppp/6r1/8/2PP4/8/4qPB1/5RK1 w - - 1 33",
+     "boardT": 702.5,
+     "fen": "5rk1/p1Q2ppp/6r1/8/2PPq3/6R1/5PB1/5RK1 b - - 4 34",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 67,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 701.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "After Rg3 White is free of the immediate problems.",
+     "moves": [
+      "Rg3"
+     ],
+     "squares": [
+      "g3"
+     ],
+     "pieces": [],
+     "fenBank": "5rk1/pRQ2ppp/6r1/8/2PP4/8/4qPB1/5RK1 w - - 1 33",
+     "boardT": 702.5,
+     "fen": "5rk1/p1Q2ppp/6r1/8/2PPq3/6R1/5PB1/5RK1 b - - 4 34",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 67,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 701.0
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The task is to convert by pushing the c-pawn forward.",
+     "moves": [],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "c4"
+      }
+     ],
+     "fenBank": "5rk1/pRQ2ppp/6r1/8/2PP4/8/4qPB1/5RK1 w - - 1 33",
+     "boardT": 702.5,
+     "fen": "5rk1/p1Q2ppp/6r1/8/2PPq3/6R1/5PB1/5RK1 b - - 4 34",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 67,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 701.0
+    }
+   ]
+  }
+ ]
+}

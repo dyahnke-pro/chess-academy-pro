@@ -1,0 +1,101 @@
+{
+ "moments": [
+  {
+   "i": 99,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "The accuracy came out at 95, which is very high.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "cheat-analysis",
+     "fenBank": "8/2r3pp/3pk3/4p3/1R2P3/5PKP/6P1/8 w - - 1 38",
+     "boardT": 1717.5,
+     "fen": "8/2r3pp/3pk3/4p3/1R2P3/5PKP/6P1/8 w - - 1 38",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 11,
+     "t": 1718.8
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He is suspicious because 1200s rarely play this well, but suspicion is not an accusation.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "cheat-analysis",
+     "fenBank": "8/2r3pp/3pk3/4p3/1R2P3/5PKP/6P1/8 w - - 1 38",
+     "boardT": 1717.5,
+     "fen": "8/2r3pp/3pk3/4p3/1R2P3/5PKP/6P1/8 w - - 1 38",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 11,
+     "t": 1718.8
+    }
+   ]
+  },
+  {
+   "i": 100,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Cheating claims need clear evidence, such as comparing the game with engine analysis.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "cheat-analysis",
+     "fenBank": "8/2r3pp/3pk3/4p3/1R2P3/5PKP/6P1/8 w - - 1 38",
+     "boardT": 1757.5,
+     "fen": "8/2r3pp/3pk3/4p3/1R2P3/5PKP/6P1/8 w - - 1 38",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 36,
+     "t": 1755.9
+    },
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "The game was an exchange Ruy Lopez.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/2r3pp/3pk3/4p3/1R2P3/5PKP/6P1/8 w - - 1 38",
+     "boardT": 1757.5,
+     "fen": "8/2r3pp/3pk3/4p3/1R2P3/5PKP/6P1/8 w - - 1 38",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 36,
+     "t": 1755.9
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If White plays Nxe5, Black's queen on d4 forks the pieces.",
+     "moves": [
+      "Nxe5",
+      "Qd4"
+     ],
+     "squares": [
+      "e5",
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "8/2r3pp/3pk3/4p3/1R2P3/5PKP/6P1/8 w - - 1 38",
+     "boardT": 1757.5,
+     "fen": "8/2r3pp/3pk3/4p3/1R2P3/5PKP/6P1/8 w - - 1 38",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 36,
+     "t": 1755.9
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "moments": [
+  {
+   "i": 89,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Players who avoid theory and then switch openings go through growing pains, but they are rewarded once they get through them.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rn1qr2k/ppp1bpp1/4pn1p/3p1b2/3P4/2N2NP1/PPP1PPBP/R1BQR1K1 w - - 8 10",
+     "boardT": 1452.5,
+     "fen": "r2q1rk1/p1p2ppb/2p1p2p/8/3P3P/8/PPP2P1P/R1BQR1K1 w - - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2q1rk1/ppp2ppb/2n1p2p/8/3PB2P/8/PPP2P1P/R1BQR1K1 w - - 1 13",
+     "boardLine": [
+      "Bxc6",
+      "bxc6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1452.1
+    },
+    {
+     "kind": "weakness",
+     "about": "general",
+     "text": "He admits his own games skip the experience of playing bad positions and recovering, and that is a gap he does not cover.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rn1qr2k/ppp1bpp1/4pn1p/3p1b2/3P4/2N2NP1/PPP1PPBP/R1BQR1K1 w - - 8 10",
+     "boardT": 1452.5,
+     "fen": "r2q1rk1/p1p2ppb/2p1p2p/8/3P3P/8/PPP2P1P/R1BQR1K1 w - - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2q1rk1/ppp2ppb/2n1p2p/8/3PB2P/8/PPP2P1P/R1BQR1K1 w - - 1 13",
+     "boardLine": [
+      "Bxc6",
+      "bxc6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1452.1
+    }
+   ]
+  },
+  {
+   "i": 90,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "He may add lessons on getting out of bad positions in future.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rn1qr2k/ppp1bpp1/4pn1p/3p1b2/3P4/2N2NP1/PPP1PPBP/R1BQR1K1 w - - 8 10",
+     "boardT": 1482.5,
+     "fen": "r2q1rk1/p1p2ppb/2p1p2p/8/3P3P/8/PPP2P1P/R1BQR1K1 w - - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2q1rk1/ppp2ppb/2n1p2p/8/3PB2P/8/PPP2P1P/R1BQR1K1 w - - 1 13",
+     "boardLine": [
+      "Bxc6",
+      "bxc6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1484.0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,148 @@
+{
+ "moments": [
+  {
+   "i": 47,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Bishop to e3 attacks the a7 pawn and gains a tempo, better than Bf4 which runs into a solid defence.",
+     "moves": [
+      "Be3"
+     ],
+     "squares": [
+      "e3",
+      "a7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "e3"
+      }
+     ],
+     "fenBank": "2r4r/p2kbpp1/3p1n1p/3P4/8/P1N1BN2/1PP2PPP/R4RK1 b - - 1 17",
+     "boardT": 887.5,
+     "fen": "2r4r/p2kbpp1/3p1n1p/3P4/8/P1N1BN2/1PP2PPP/R4RK1 b - - 1 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 32,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Be3",
+     "t": 887.8
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Patience matters when converting even a large material advantage.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2r4r/p2kbpp1/3p1n1p/3P4/8/P1N1BN2/1PP2PPP/R4RK1 b - - 1 17",
+     "boardT": 887.5,
+     "fen": "2r4r/p2kbpp1/3p1n1p/3P4/8/P1N2N2/1PP2PPP/R1B2RK1 w - - 0 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 32,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 887.8
+    }
+   ]
+  },
+  {
+   "i": 48,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Converting a material edge takes gradual accumulation of advantages, not a quick mate.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "7r/p1rkbpp1/3p1n1p/3P4/8/P1N1BN2/1PP2PPP/R4RK1 w - - 2 18",
+     "boardT": 912.5,
+     "fen": "7r/p1rkbpp1/3p1n1p/3P4/8/P1N1BN2/1PP2PPP/R4RK1 w - - 2 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 910.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Knight to b5 is impulsive: it gives up c2 and lets Black get active.",
+     "moves": [
+      "Nb5"
+     ],
+     "squares": [
+      "b5",
+      "c2"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "c3"
+      }
+     ],
+     "fenBank": "7r/p1rkbpp1/3p1n1p/3P4/8/P1N1BN2/1PP2PPP/R4RK1 w - - 2 18",
+     "boardT": 912.5,
+     "fen": "7r/p1rkbpp1/3p1n1p/3P4/8/P1N1BN2/1PP2PPP/R4RK1 w - - 2 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 910.5
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Rook to c1 protects the pawn, the sensible alternative he mentions.",
+     "moves": [
+      "Rac1"
+     ],
+     "squares": [
+      "c1",
+      "c2"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "a1"
+      }
+     ],
+     "fenBank": "7r/p1rkbpp1/3p1n1p/3P4/8/P1N1BN2/1PP2PPP/R4RK1 w - - 2 18",
+     "boardT": 912.5,
+     "fen": "7r/p1rkbpp1/3p1n1p/3P4/8/P1N1BN2/1PP2PPP/R4RK1 w - - 2 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 910.5
+    }
+   ]
+  }
+ ]
+}

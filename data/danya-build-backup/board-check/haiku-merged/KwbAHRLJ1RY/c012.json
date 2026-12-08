@@ -1,0 +1,186 @@
+{
+ "moments": [
+  {
+   "i": 47,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Qc7 is the move he would play here.",
+     "moves": [
+      "Qc7"
+     ],
+     "squares": [
+      "c7"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "c7"
+      }
+     ],
+     "fenBank": "r5k1/2q1nrpp/p1ppQ3/1p2p3/4P3/2P4P/PP3PP1/R1B2RK1 w - - 2 17",
+     "boardT": 832.5,
+     "fen": "r5k1/2q1nrpp/p1ppQ3/1p2p3/4P3/2P4P/PP3PP1/R1B2RK1 w - - 2 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 834.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He does not love Black's position and thinks he did something wrong.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r5k1/2q1nrpp/p1ppQ3/1p2p3/4P3/2P4P/PP3PP1/R1B2RK1 w - - 2 17",
+     "boardT": 832.5,
+     "fen": "r5k1/2q1nrpp/p1ppQ3/1p2p3/4P3/2P4P/PP3PP1/R1B2RK1 w - - 2 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 834.0
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "If White plays Rd1 and induces Rd8, White may later push a4 to open a second front.",
+     "moves": [
+      "Rd1",
+      "Rd8",
+      "a4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": [],
+     "fenBank": "r5k1/2q1nrpp/p1ppQ3/1p2p3/4P3/2P4P/PP3PP1/R1B2RK1 w - - 2 17",
+     "boardT": 832.5,
+     "fen": "r5k1/2q1nrpp/p1ppQ3/1p2p3/4P3/2P4P/PP3PP1/R1B2RK1 w - - 2 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 834.0
+    }
+   ]
+  },
+  {
+   "i": 48,
+   "ideas": []
+  },
+  {
+   "i": 49,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He finds it plausible that White knew this theory.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "opponent-read",
+     "fenBank": "3r2k1/2q1nrpp/p1ppQ3/1p2p3/4P3/2P4P/PP3PP1/R1BR2K1 w - - 4 18",
+     "boardT": 862.5,
+     "fen": "3r2k1/2q1nrpp/p1ppQ3/1p2p3/4P3/2P4P/PP3PP1/R1BR2K1 w - - 4 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 864.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "a4 is a very strong move.",
+     "moves": [
+      "a4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": [],
+     "fenBank": "3r2k1/2q1nrpp/p1ppQ3/1p2p3/4P3/2P4P/PP3PP1/R1BR2K1 w - - 4 18",
+     "boardT": 862.5,
+     "fen": "3r2k1/2q1nrpp/p1ppQ3/1p2p3/4P3/2P4P/PP3PP1/R1BR2K1 w - - 4 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 864.2
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "a4 opens the a-file, because Black's rook has left that file.",
+     "moves": [
+      "a4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": [],
+     "fenBank": "3r2k1/2q1nrpp/p1ppQ3/1p2p3/4P3/2P4P/PP3PP1/R1BR2K1 w - - 4 18",
+     "boardT": 862.5,
+     "fen": "3r2k1/2q1nrpp/p1ppQ3/1p2p3/4P3/2P4P/PP3PP1/R1BR2K1 w - - 4 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 864.2
+    },
+    {
+     "kind": "weakness",
+     "about": "try",
+     "text": "If White trades on b5, White's rook gets an uncontested open a-file.",
+     "moves": [],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [],
+     "fenBank": "3r2k1/2q1nrpp/p1ppQ3/1p2p3/4P3/2P4P/PP3PP1/R1BR2K1 w - - 4 18",
+     "boardT": 862.5,
+     "fen": "3r2k1/2q1nrpp/p1ppQ3/1p2p3/4P3/2P4P/PP3PP1/R1BR2K1 w - - 4 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 864.2
+    }
+   ]
+  }
+ ]
+}

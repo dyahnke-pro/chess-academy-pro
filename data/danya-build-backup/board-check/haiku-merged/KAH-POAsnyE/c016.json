@@ -1,0 +1,198 @@
+{
+ "moments": [
+  {
+   "i": 79,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "Says the knight on e4 looks intimidating but can be attacked several ways.",
+     "moves": [
+      "Nxe4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "e4"
+      }
+     ],
+     "fenBank": "rnbqkb1r/pppp1ppp/8/4P3/4n3/8/PPP2PPP/RNBQKBNR w KQkq - 0 4",
+     "boardT": 882.5,
+     "fen": "rnbqkb1r/pppp1ppp/8/4P3/4n3/8/PPP2PPP/RNBQKBNR w KQkq - 0 4",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "9035157235",
+     "boardPly": 6,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 883.5
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says Bd3 would allow d5, but Qe2 would not.",
+     "moves": [
+      "Bd3",
+      "d5",
+      "Qe2"
+     ],
+     "squares": [
+      "d3",
+      "d5",
+      "e2"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/pppp1ppp/8/4P3/4n3/8/PPP2PPP/RNBQKBNR w KQkq - 0 4",
+     "boardT": 882.5,
+     "fen": "rnbqkb1r/pppp1ppp/8/4P3/4n3/8/PPP2PPP/RNBQKBNR w KQkq - 0 4",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "9035157235",
+     "boardPly": 6,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 883.5
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Says Bc4 is the move he really likes here.",
+     "moves": [
+      "Bc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/pppp1ppp/8/4P3/4n3/8/PPP2PPP/RNBQKBNR w KQkq - 0 4",
+     "boardT": 882.5,
+     "fen": "rnbqkb1r/pppp1ppp/8/4P3/4n3/8/PPP2PPP/RNBQKBNR w KQkq - 0 4",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "9035157235",
+     "boardPly": 6,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 883.5
+    }
+   ]
+  },
+  {
+   "i": 80,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says Bc4 stops d5 and aims at f7.",
+     "moves": [
+      "Bc4"
+     ],
+     "squares": [
+      "c4",
+      "f7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c4"
+      }
+     ],
+     "fenBank": "rnbqkb1r/pppp1ppp/8/4P3/2B1n3/8/PPP2PPP/RNBQK1NR b KQkq - 1 4",
+     "boardT": 912.5,
+     "fen": "rnbqkb1r/pppp1ppp/8/4P3/2B1n3/8/PPP2PPP/RNBQK1NR b KQkq - 1 4",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "9035157235",
+     "boardPly": 6,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Bc4",
+     "t": 916.3
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Says Bc4 threatens Qd5, which would hit the knight.",
+     "moves": [
+      "Qd5"
+     ],
+     "squares": [
+      "d5",
+      "e4"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/pppp1ppp/8/4P3/2B1n3/8/PPP2PPP/RNBQK1NR b KQkq - 1 4",
+     "boardT": 912.5,
+     "fen": "rnbqkb1r/pppp1ppp/8/4P3/4n3/8/PPP2PPP/RNBQKBNR w KQkq - 0 4",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "9035157235",
+     "boardPly": 6,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 916.3
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says Bc4 will be a crusher unless Black reacts very precisely.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/pppp1ppp/8/4P3/2B1n3/8/PPP2PPP/RNBQK1NR b KQkq - 1 4",
+     "boardT": 912.5,
+     "fen": "rnbqkb1r/pppp1ppp/8/4P3/4n3/8/PPP2PPP/RNBQKBNR w KQkq - 0 4",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "9035157235",
+     "boardPly": 6,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 916.3
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Says he would normally play Qd5 here, but wants to be more flexible.",
+     "moves": [
+      "Qd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "rnbqkb1r/pppp1ppp/8/4P3/2B1n3/8/PPP2PPP/RNBQK1NR b KQkq - 1 4",
+     "boardT": 912.5,
+     "fen": "rnbqkb1r/pppp1ppp/8/4P3/4n3/8/PPP2PPP/RNBQKBNR w KQkq - 0 4",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "9035157235",
+     "boardPly": 6,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 916.3
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,337 @@
+{
+ "moments": [
+  {
+   "i": 18,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "a5 discourages White from castling queenside.",
+     "moves": [
+      "a5"
+     ],
+     "squares": [
+      "a5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqr1k1/1pn2ppp/2pb1n2/p2pp3/6P1/PP1PP2P/1BPNQPB1/R3K1NR w KQ - 0 11",
+     "boardT": 182.5,
+     "fen": "r1bqr1k1/1pn2ppp/2pb1n2/p2pp1P1/8/PP1PP2P/1BPNQPB1/R3K1NR b KQ - 0 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "40721376233",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 181.4
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If White castles queenside, Black's knight on c7 would be lost.",
+     "moves": [
+      "O-O-O"
+     ],
+     "squares": [
+      "c7"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "c7"
+      }
+     ],
+     "fenBank": "r1bqr1k1/1pn2ppp/2pb1n2/p2pp3/6P1/PP1PP2P/1BPNQPB1/R3K1NR w KQ - 0 11",
+     "boardT": 182.5,
+     "fen": "r1bqr1k1/1pn2ppp/2pb1n2/p2pp1P1/8/PP1PP2P/1BPNQPB1/R3K1NR b KQ - 0 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "40721376233",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 181.4
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "The knight route to d7 was avoided because of g5.",
+     "moves": [
+      "Nd7",
+      "g5"
+     ],
+     "squares": [
+      "d7",
+      "g5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqr1k1/1pn2ppp/2pb1n2/p2pp1P1/8/PP1PP2P/1BPNQPB1/R3K1NR b KQ - 0 11",
+     "boardT": 182.5,
+     "fen": "r1bqr1k1/1pn2ppp/2pb1n2/p2pp1P1/8/PP1PP2P/1BPNQPB1/R3K1NR b KQ - 0 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "40721376233",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 185.1
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "White is not threatening anything, so Nd7 is fine.",
+     "moves": [
+      "Nd7"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqr1k1/1pnn1ppp/2pb4/p2pp1P1/8/PP1PP2P/1BPNQPB1/R3K1NR w KQ - 1 12",
+     "boardT": 187.5,
+     "fen": "r1bqr1k1/1pnn1ppp/2pb4/p2pp1P1/8/PP1PP2P/1BPNQPB1/R3K1NR w KQ - 1 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "40721376233",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 188.0
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "He is not worried about the attack with h4 and h5.",
+     "moves": [
+      "h4"
+     ],
+     "squares": [
+      "h4",
+      "h5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqr1k1/1pnn1ppp/2pb4/p2pp1P1/7P/PP1PP3/1BPNQPB1/R3K1NR b KQ - 0 12",
+     "boardT": 197.5,
+     "fen": "r1bqr1k1/1pnn1ppp/2pb4/p2pp1P1/7P/PP1PP3/1BPNQPB1/R3K1NR b KQ - 0 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "40721376233",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 198.3
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "The knights should not stay where they are, and the bishop is blocked.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqr1k1/1pnn1ppp/2pb4/p2pp1P1/7P/PP1PP3/1BPNQPB1/R3K1NR b KQ - 0 12",
+     "boardT": 197.5,
+     "fen": "r1bqr1k1/1pnn1ppp/2pb4/p2pp1P1/7P/PP1PP3/1BPNQPB1/R3K1NR b KQ - 0 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "40721376233",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 198.3
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "If White plays Nf3, he wants to answer with Bg4.",
+     "moves": [
+      "Nf3",
+      "Bg4"
+     ],
+     "squares": [
+      "f3",
+      "g4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqr1k1/1pnn1ppp/2pb4/p2pp1P1/7P/PP1PP3/1BPNQPB1/R3K1NR b KQ - 0 12",
+     "boardT": 197.5,
+     "fen": "r1bqr1k1/1pnn1ppp/2pb4/p2pp1P1/7P/PP1PP3/1BPNQPB1/R3K1NR b KQ - 0 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "40721376233",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 198.3
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Next he will move the knight to c5.",
+     "moves": [
+      "Nc5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqr1k1/1pnn1ppp/2pb4/p2pp1P1/7P/PP1PP3/1BPNQPB1/R3K1NR b KQ - 0 12",
+     "boardT": 197.5,
+     "fen": "r1bqr1k1/1pnn1ppp/2pb4/p2pp1P1/7P/PP1PP3/1BPNQPB1/R3K1NR b KQ - 0 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "40721376233",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 198.3
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "c5 is a nice central square for the knight.",
+     "moves": [
+      "Nc5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "c5"
+      }
+     ],
+     "fenBank": "r1bqr1k1/1pn2ppp/2pb4/p1npp1P1/7P/PP1PP3/1BPNQPB1/R3K1NR w KQ - 1 13",
+     "boardT": 207.5,
+     "fen": "r1bqr1k1/1pn2ppp/2pb4/p1npp1P1/7P/PP1PP3/1BPNQPB1/R3K1NR w KQ - 1 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "40721376233",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 209.7
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "b4 is not scary, because the knight can run to a4.",
+     "moves": [
+      "b4",
+      "Na4"
+     ],
+     "squares": [
+      "b4",
+      "a4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqr1k1/1pn2ppp/2pb4/p1npp1P1/7P/PP1PP3/1BPNQPB1/R3K1NR w KQ - 1 13",
+     "boardT": 207.5,
+     "fen": "r1bqr1k1/1pn2ppp/2pb4/p1npp1P1/7P/PP1PP3/1BPNQPB1/R3K1NR w KQ - 1 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "40721376233",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 209.7
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "d4 is not scary either.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqr1k1/1pn2ppp/2pb4/p1npp1P1/7P/PP1PP3/1BPNQPB1/R3K1NR w KQ - 1 13",
+     "boardT": 207.5,
+     "fen": "r1bqr1k1/1pn2ppp/2pb4/p1npp1P1/7P/PP1PP3/1BPNQPB1/R3K1NR w KQ - 1 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "40721376233",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 209.7
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "d4 is a really bad move for White.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqr1k1/1pn2ppp/2pb4/p1npp1P1/3P3P/PP2P3/1BPNQPB1/R3K1NR b KQ - 0 13",
+     "boardT": 212.5,
+     "fen": "r1bqr1k1/1pn2ppp/2pb4/p1npp1P1/3P3P/PP2P3/1BPNQPB1/R3K1NR b KQ - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "40721376233",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 214.1
+    }
+   ]
+  }
+ ]
+}

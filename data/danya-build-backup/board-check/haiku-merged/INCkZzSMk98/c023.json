@@ -1,0 +1,194 @@
+{
+ "moments": [
+  {
+   "i": 114,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "try",
+     "text": "Control of f5 lets White play Qh5 or Qf3 and put a knight on f5.",
+     "moves": [
+      "Qh5",
+      "Qf3",
+      "Nf5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1282.5,
+     "fen": "r4r1k/pppq1p1p/2nb1p2/8/3P3N/2P2Q2/PP3PPP/RN3RK1 b - - 2 14",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r4rk1/pppq1ppp/2nb1n2/6B1/3P2b1/2P2N2/PP2BPPP/RN1Q1RK1 w - - 1 11",
+     "boardLine": [
+      "Bxf6",
+      "gxf6",
+      "Nh4",
+      "Bxe2",
+      "Qxe2",
+      "Kh8",
+      "Qf3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1281.5
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "Getting rid of Black's light-squared bishop reduces the attack down the g-file.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1282.5,
+     "fen": "r4r1k/pppq1p1p/2nb1p2/8/3P3N/2P2Q2/PP3PPP/RN3RK1 b - - 2 14",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r4rk1/pppq1ppp/2nb1n2/6B1/3P2b1/2P2N2/PP2BPPP/RN1Q1RK1 w - - 1 11",
+     "boardLine": [
+      "Bxf6",
+      "gxf6",
+      "Nh4",
+      "Bxe2",
+      "Qxe2",
+      "Kh8",
+      "Qf3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1281.5
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says he can find real-life examples of this idea.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "story-history",
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1282.5,
+     "fen": "r4r1k/pppq1p1p/2nb1p2/8/3P3N/2P2Q2/PP3PPP/RN3RK1 b - - 2 14",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r4rk1/pppq1ppp/2nb1n2/6B1/3P2b1/2P2N2/PP2BPPP/RN1Q1RK1 w - - 1 11",
+     "boardLine": [
+      "Bxf6",
+      "gxf6",
+      "Nh4",
+      "Bxe2",
+      "Qxe2",
+      "Kh8",
+      "Qf3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1281.5
+    }
+   ]
+  },
+  {
+   "i": 115,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Bh3 becomes important, so Nh4 is a super good move.",
+     "moves": [
+      "Bh3",
+      "Nh4"
+     ],
+     "squares": [
+      "h3",
+      "h4"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1317.5,
+     "fen": "4rrk1/pppq1p1p/2nb1p2/8/3P2b1/2P2N2/PP1NBPPP/R2Q1RK1 w - - 0 13",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "4rrk1/pppq1ppp/2nb1n2/6B1/3P2b1/2P2N2/PP1NBPPP/R2Q1RK1 w - - 3 12",
+     "boardLine": [
+      "Bxf6",
+      "gxf6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1317.3
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "If Black returns the bishop, d5 is wrong because the bishop takes; Bd3 and Qh5 is the plan.",
+     "moves": [
+      "d5",
+      "Bd3",
+      "Qh5"
+     ],
+     "squares": [
+      "d5",
+      "d3",
+      "h5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1317.5,
+     "fen": "4rrk1/pppq1p1p/2nb1p2/8/3P2b1/2P2N2/PP1NBPPP/R2Q1RK1 w - - 0 13",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "4rrk1/pppq1ppp/2nb1n2/6B1/3P2b1/2P2N2/PP1NBPPP/R2Q1RK1 w - - 3 12",
+     "boardLine": [
+      "Bxf6",
+      "gxf6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1317.3
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "He missed this, played Nd2, and that left the bishop on e2 hanging.",
+     "moves": [
+      "Nd2"
+     ],
+     "squares": [
+      "d2",
+      "e2"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1317.5,
+     "fen": "4rrk1/pppq1p1p/2nb1p2/8/3P2b1/2P2N2/PP1NBPPP/R2Q1RK1 w - - 0 13",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "4rrk1/pppq1ppp/2nb1n2/6B1/3P2b1/2P2N2/PP1NBPPP/R2Q1RK1 w - - 3 12",
+     "boardLine": [
+      "Bxf6",
+      "gxf6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1317.3
+    }
+   ]
+  }
+ ]
+}

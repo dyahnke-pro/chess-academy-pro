@@ -1,0 +1,228 @@
+{
+ "moments": [
+  {
+   "i": 76,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says the game is going to be won.",
+     "moves": [
+      "c6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "c6"
+      }
+     ],
+     "fenBank": "1q3rk1/p4pp1/2P4p/8/8/2Q5/5PB1/2R3K1 b - - 0 39",
+     "boardT": 772.5,
+     "fen": "5rk1/p1P3p1/q6p/5p2/8/6QB/5P2/2R3K1 w - - 0 43",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 84,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 772.7
+    }
+   ]
+  },
+  {
+   "i": 77,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Rook to b1 then rook to b8 is possible, but not the most efficient.",
+     "moves": [
+      "Rb1",
+      "Rb8"
+     ],
+     "squares": [
+      "b1",
+      "b8"
+     ],
+     "pieces": [],
+     "fenBank": "5rk1/p1q2pp1/2P4p/8/8/2Q5/5PB1/2R3K1 w - - 1 40",
+     "boardT": 777.5,
+     "fen": "5rk1/p1P3p1/q6p/5p2/8/6QB/5P2/2R3K1 w - - 0 43",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 84,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 779.1
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Taking on f5 is the most efficient option.",
+     "moves": [
+      "Bxf5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "5rk1/p1q2pp1/2P4p/8/8/2Q5/5PB1/2R3K1 w - - 1 40",
+     "boardT": 777.5,
+     "fen": "5rk1/p1P3p1/q6p/5p2/8/6QB/5P2/2R3K1 w - - 0 43",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 84,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 779.1
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After a rook move to f5, c8 promotes to a queen.",
+     "moves": [
+      "Rf5",
+      "c8=Q"
+     ],
+     "squares": [
+      "f5",
+      "c8"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "c6"
+      }
+     ],
+     "fenBank": "5rk1/p1q2pp1/2P4p/8/8/2Q5/5PB1/2R3K1 w - - 1 40",
+     "boardT": 782.5,
+     "fen": "5rk1/p1P3p1/q6p/5B2/8/6Q1/5P2/2R3K1 b - - 0 43",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 85,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 779.1
+    }
+   ]
+  },
+  {
+   "i": 78,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "It is easy enough, but he must not blunder by accident.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5rk1/p1q2pp1/2P4p/8/8/6Q1/5PB1/2R3K1 b - - 2 40",
+     "boardT": 787.5,
+     "fen": "2Q3k1/p5p1/q6p/5r2/8/6Q1/5P2/2R3K1 b - - 0 44",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 87,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 786.2
+    }
+   ]
+  },
+  {
+   "i": 79,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says it is over.",
+     "moves": [
+      "Qb6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5rk1/p4pp1/1qP4p/8/8/6Q1/5PB1/2R3K1 w - - 3 41",
+     "boardT": 787.5,
+     "fen": "2Q3k1/p5p1/q6p/5r2/8/6Q1/5P2/2R3K1 b - - 0 44",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 87,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 790.0
+    }
+   ]
+  },
+  {
+   "i": 80,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "The most efficient move is to identify the key idea.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5rk1/p1P2pp1/1q5p/8/8/6Q1/5PB1/2R3K1 b - - 0 41",
+     "boardT": 797.5,
+     "fen": "2R5/p5pk/7p/5r2/8/6Q1/5P2/6K1 w - - 1 46",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 90,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 792.9
+    }
+   ]
+  },
+  {
+   "i": 81,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "He notes that the two pieces are on the same diagonal.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5rk1/p1P2pp1/q6p/8/8/6Q1/5PB1/2R3K1 w - - 1 42",
+     "boardT": 797.5,
+     "fen": "2R5/p5pk/7p/5r2/8/6Q1/5P2/6K1 w - - 1 46",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 90,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 796.7
+    }
+   ]
+  }
+ ]
+}

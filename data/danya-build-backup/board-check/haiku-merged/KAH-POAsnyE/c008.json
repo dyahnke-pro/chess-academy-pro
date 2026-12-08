@@ -1,0 +1,206 @@
+{
+ "moments": [
+  {
+   "i": 45,
+   "ideas": []
+  },
+  {
+   "i": 46,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says Black will simply push the h-pawn.",
+     "moves": [
+      "h4"
+     ],
+     "squares": [
+      "h4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "h4"
+      }
+     ],
+     "fenBank": "2k5/ppp2pp1/4p3/8/1PP4p/5P2/P6b/3K4 w - - 0 25",
+     "boardT": 367.5,
+     "fen": "2k5/ppp2pp1/4p3/7p/1PP5/5P2/P6b/2K5 w - - 0 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "9034014655",
+     "boardPly": 46,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 371.0
+    }
+   ]
+  },
+  {
+   "i": 47,
+   "ideas": []
+  },
+  {
+   "i": 48,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Asks what the fastest method is with the bishop.",
+     "moves": [
+      "Bf4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "f4"
+      }
+     ],
+     "fenBank": "2k5/ppp2pp1/4p3/8/1PP2b2/5P1p/P7/5K2 w - - 2 27",
+     "boardT": 377.5,
+     "fen": "2k5/ppp2pp1/4p3/8/1PP2b2/5P1p/P7/5K2 w - - 2 27",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "9034014655",
+     "boardPly": 52,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 378.0
+    }
+   ]
+  },
+  {
+   "i": 49,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Asks viewers to suggest a plan for winning from here.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2k5/ppp2pp1/4p3/8/1PP2b2/5P1p/P4K2/8 b - - 3 27",
+     "boardT": 397.5,
+     "fen": "2k5/ppp2pp1/4p3/8/1PP2b2/5P1p/P4K2/8 b - - 3 27",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "9034014655",
+     "boardPly": 53,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 396.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says Black is well ahead in material.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2k5/ppp2pp1/4p3/8/1PP2b2/5P1p/P4K2/8 b - - 3 27",
+     "boardT": 397.5,
+     "fen": "2k5/ppp2pp1/4p3/8/1PP2b2/5P1p/P4K2/8 b - - 3 27",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "9034014655",
+     "boardPly": 53,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 396.0
+    },
+    {
+     "kind": "endgame-technique",
+     "about": "general",
+     "text": "Says Black does not need the king, and the bishop and pawn are not quite enough to tackle the king.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2k5/ppp2pp1/4p3/8/1PP2b2/5P1p/P4K2/8 b - - 3 27",
+     "boardT": 397.5,
+     "fen": "2k5/ppp2pp1/4p3/8/1PP2b2/5P1p/P4K2/8 b - - 3 27",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "9034014655",
+     "boardPly": 53,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 396.0
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says the bishop can go to e3, and if White plays Kg3, Black can simply make another passed pawn.",
+     "moves": [
+      "Be3",
+      "Kg3"
+     ],
+     "squares": [
+      "e3",
+      "g3"
+     ],
+     "pieces": [],
+     "fenBank": "2k5/ppp2pp1/4p3/8/1PP2b2/5P1p/P4K2/8 b - - 3 27",
+     "boardT": 397.5,
+     "fen": "2k5/ppp2pp1/4p3/8/1PP2b2/5P1p/P4K2/8 b - - 3 27",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "9034014655",
+     "boardPly": 53,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 396.0
+    }
+   ]
+  },
+  {
+   "i": 50,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Plans f5, g5 and g4 to create two connected passed pawns.",
+     "moves": [
+      "f5",
+      "g5",
+      "g4"
+     ],
+     "squares": [
+      "f5",
+      "g5",
+      "g4"
+     ],
+     "pieces": [],
+     "fenBank": "2k5/ppp3p1/4p3/5p2/1PP2b2/5P1p/P4K2/8 w - - 0 28",
+     "boardT": 412.5,
+     "fen": "2k5/ppp3p1/4p3/5p2/1PP2b2/5P1p/P4K2/8 w - - 0 28",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "9034014655",
+     "boardPly": 54,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 415.0
+    }
+   ]
+  }
+ ]
+}

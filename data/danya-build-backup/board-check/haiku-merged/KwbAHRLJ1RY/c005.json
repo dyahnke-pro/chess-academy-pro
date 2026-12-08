@@ -1,0 +1,256 @@
+{
+ "moments": [
+  {
+   "i": 19,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "board",
+     "text": "Black lost a developed piece in the exchange, so keeping the centre closed matters.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/1pp3pp/p1p2p2/4p3/3PP3/5N2/PPP2PPP/RNBQ1RK1 b kq - 0 6",
+     "boardT": 327.5,
+     "fen": "r1bqkbnr/1pp3pp/p1p2p2/4p3/3PP3/5N2/PPP2PPP/RNBQ1RK1 b kq - 0 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 327.6
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Trading queens makes it less likely that the opponent can checkmate you.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/1pp3pp/p1p2p2/4p3/3PP3/5N2/PPP2PPP/RNBQ1RK1 b kq - 0 6",
+     "boardT": 327.5,
+     "fen": "r1bqkbnr/1pp3pp/p1p2p2/4p3/3PP3/5N2/PPP2PPP/RNBQ1RK1 b kq - 0 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 327.6
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The next move he plans is bishop to g4, which he mentioned a move earlier.",
+     "moves": [
+      "Bg4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "c8"
+      }
+     ],
+     "fenBank": "r1bqkbnr/1pp3pp/p1p2p2/4p3/3PP3/5N2/PPP2PPP/RNBQ1RK1 b kq - 0 6",
+     "boardT": 327.5,
+     "fen": "r1bqkbnr/1pp3pp/p1p2p2/4p3/3PP3/5N2/PPP2PPP/RNBQ1RK1 b kq - 0 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 327.6
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Bg4 pins the knight on f3.",
+     "moves": [
+      "Bg4"
+     ],
+     "squares": [
+      "g4",
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "g4"
+      }
+     ],
+     "fenBank": "r2qkbnr/1pp3pp/p1p2p2/4p3/3PP1b1/5N2/PPP2PPP/RNBQ1RK1 w kq - 1 7",
+     "boardT": 347.5,
+     "fen": "r2qkbnr/1pp3pp/p1p2p2/4p3/3PP1b1/5N2/PPP2PPP/RNBQ1RK1 w kq - 1 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 348.8
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "He begins to define a pin: a piece pinned in front of a more valuable piece.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qkbnr/1pp3pp/p1p2p2/4p3/3PP1b1/5N2/PPP2PPP/RNBQ1RK1 w kq - 1 7",
+     "boardT": 347.5,
+     "fen": "r2qkbnr/1pp3pp/p1p2p2/4p3/3PP1b1/5N2/PPP2PPP/RNBQ1RK1 w kq - 1 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 348.8
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Nf3 cannot move, because a more valuable piece stands behind it.",
+     "moves": [],
+     "squares": [
+      "f3",
+      "d1"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "f3"
+      },
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d1"
+      }
+     ],
+     "fenBank": "r2qkbnr/1pp3pp/p1p2p2/4p3/3PP1b1/2P2N2/PP3PPP/RNBQ1RK1 b kq - 0 7",
+     "boardT": 362.5,
+     "fen": "r2qkbnr/1pp3pp/p1p2p2/4p3/3PP1b1/2P2N2/PP3PPP/RNBQ1RK1 b kq - 0 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 360.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White's c3 is also a good move.",
+     "moves": [
+      "c3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "c3"
+      }
+     ],
+     "fenBank": "r2qkbnr/1pp3pp/p1p2p2/4p3/3PP1b1/2P2N2/PP3PPP/RNBQ1RK1 b kq - 0 7",
+     "boardT": 367.5,
+     "fen": "r2qkbnr/1pp3pp/p1p2p2/4p3/3PP1b1/2P2N2/PP3PPP/RNBQ1RK1 b kq - 0 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "c3",
+     "t": 360.8
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "ideas": [
+    {
+     "kind": "trade",
+     "about": "try",
+     "text": "If White had taken on e5, Black would have traded queens and then recaptured.",
+     "moves": [
+      "dxe5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkbnr/1pp3pp/p1p2p2/4p3/3PP1b1/5N2/PPP2PPP/RNBQ1RK1 w kq - 1 7",
+     "boardT": 367.5,
+     "fen": "r2qkbnr/1pp3pp/p1p2p2/4p3/3PP1b1/5N2/PPP2PPP/RNBQ1RK1 w kq - 1 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 370.0
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He promises to talk about the endgame that arises after c3.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta",
+     "fenBank": "r2qkbnr/1pp3pp/p1p2p2/4p3/3PP1b1/5N2/PPP2PPP/RNBQ1RK1 w kq - 1 7",
+     "boardT": 367.5,
+     "fen": "r2qkbnr/1pp3pp/p1p2p2/4p3/3PP1b1/5N2/PPP2PPP/RNBQ1RK1 w kq - 1 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 370.0
+    }
+   ]
+  }
+ ]
+}

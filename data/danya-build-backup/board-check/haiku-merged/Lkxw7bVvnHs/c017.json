@@ -1,0 +1,176 @@
+{
+ "moments": [
+  {
+   "i": 75,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Swinging the queen over to e4 opens many possibilities.",
+     "moves": [
+      "Qe4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "h4"
+      }
+     ],
+     "fenBank": "5r2/p1Q3pk/7p/5p2/7q/4B1R1/PPn2PKP/3r4 b - - 0 22",
+     "boardT": 1212.5,
+     "fen": "5r2/p1Q3pk/7p/5p2/7q/4B1R1/PPn2PKP/3r4 b - - 0 22",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424814773",
+     "boardPly": 43,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1214.6
+    }
+   ]
+  },
+  {
+   "i": 76,
+   "ideas": []
+  },
+  {
+   "i": 77,
+   "ideas": []
+  },
+  {
+   "i": 78,
+   "ideas": []
+  },
+  {
+   "i": 79,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Two of Black's pieces look hanging after the king move.",
+     "moves": [],
+     "squares": [
+      "f3",
+      "d1"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "f3"
+      },
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "d1"
+      }
+     ],
+     "fenBank": "5r2/p1Q3pk/7p/5p2/7q/4BnR1/PP2KP1P/3r4 b - - 4 24",
+     "boardT": 1237.5,
+     "fen": "5r2/p1Q3pk/7p/5p2/7q/4BnR1/PP2KP1P/3r4 b - - 4 24",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424814773",
+     "boardPly": 47,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1235.5
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "If you see the follow-up, there is a checkmate a couple of moves away.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5r2/p1Q3pk/7p/5p2/7q/4BnR1/PP2KP1P/3r4 b - - 4 24",
+     "boardT": 1237.5,
+     "fen": "5r2/p1Q3pk/7p/5p2/7q/4BnR1/PP2KP1P/3r4 b - - 4 24",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424814773",
+     "boardPly": 47,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1235.5
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Queen to c4 looks like it might work, but it is not the answer.",
+     "moves": [
+      "Qc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "fenBank": "5r2/p1Q3pk/7p/5p2/7q/4BnR1/PP2KP1P/3r4 b - - 4 24",
+     "boardT": 1237.5,
+     "fen": "5r2/p1Q3pk/7p/5p2/7q/4BnR1/PP2KP1P/3r4 b - - 4 24",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424814773",
+     "boardPly": 47,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1235.5
+    }
+   ]
+  },
+  {
+   "i": 80,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Rook to e1 starts the combination; if White takes the knight, queen to e4 is the follow-up.",
+     "moves": [
+      "Kxf3",
+      "Qe4"
+     ],
+     "squares": [
+      "e1",
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "e1"
+      },
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "h4"
+      }
+     ],
+     "fenBank": "5r2/p1Q3pk/7p/5p2/7q/4BnR1/PP2KP1P/4r3 w - - 5 25",
+     "boardT": 1247.5,
+     "fen": "5r2/p1Q3pk/7p/5p2/7q/4BnR1/PP2KP1P/4r3 w - - 5 25",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424814773",
+     "boardPly": 48,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1246.2
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,228 @@
+{
+ "moments": [
+  {
+   "i": 31,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A loose piece next to an exposed king invites a double attack or a fork.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3kb1r/p1pq1pp1/np1p1n1p/3P4/8/P1N2N2/1PP2PPP/R1BQ1RK1 w kq - 1 12",
+     "boardT": 622.5,
+     "fen": "r3kb1r/p1pq1pp1/np1p1n1p/3P4/8/P1N2N2/1PP2PPP/R1BQ1RK1 w kq - 1 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 622.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's Na6 is weak and the king is exposed on that side.",
+     "moves": [
+      "Na6"
+     ],
+     "squares": [
+      "a6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "a6"
+      }
+     ],
+     "fenBank": "r3kb1r/p1pq1pp1/np1p1n1p/3P4/8/P1N2N2/1PP2PPP/R1BQ1RK1 w kq - 1 12",
+     "boardT": 622.5,
+     "fen": "r3kb1r/p1pq1pp1/np1p1n1p/3P4/8/P1N2N2/1PP2PPP/R1BQ1RK1 w kq - 1 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 622.8
+    }
+   ]
+  },
+  {
+   "i": 32,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "A ready-made fork exists with queen to e2 check, so the e-file is not needed.",
+     "moves": [
+      "Qe2+"
+     ],
+     "squares": [
+      "e2",
+      "a6"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "e2"
+      }
+     ],
+     "fenBank": "r3kb1r/p1pq1pp1/np1p1n1p/3P4/8/P1N2N2/1PP1QPPP/R1B2RK1 b kq - 2 12",
+     "boardT": 632.5,
+     "fen": "r3kb1r/p1pq1pp1/np1p1n1p/3P4/8/P1N2N2/1PP1QPPP/R1B2RK1 b kq - 2 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 22,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Qe2",
+     "t": 639.5
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The plan is simply to win the knight on a6 and be a full piece up.",
+     "moves": [
+      "Qxa6"
+     ],
+     "squares": [
+      "a6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "a6"
+      }
+     ],
+     "fenBank": "r3kb1r/p1pq1pp1/np1p1n1p/3P4/8/P1N2N2/1PP1QPPP/R1B2RK1 b kq - 2 12",
+     "boardT": 637.5,
+     "fen": "r3kb1r/p1pq1pp1/np1p1n1p/3P4/8/P1N2N2/1PP1QPPP/R1B2RK1 b kq - 2 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 639.5
+    }
+   ]
+  },
+  {
+   "i": 33,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Stopping Black from castling reveals two checks on the e-file: rook to e1 and queen to e2.",
+     "moves": [
+      "Re1",
+      "Qe2"
+     ],
+     "squares": [
+      "e1",
+      "e2",
+      "e8"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "f1"
+      },
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d1"
+      }
+     ],
+     "fenBank": "r2qkb1r/p1pb1pp1/1p1p1n1p/1B1P4/1n6/2N2N2/PPP2PPP/R1BQ1RK1 w kq - 3 10",
+     "boardT": 652.5,
+     "fen": "r2qkb1r/p1pb1pp1/1p1p1n1p/1B1P4/1n6/2N2N2/PPP2PPP/R1BQ1RK1 w kq - 3 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 18,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 651.8
+    }
+   ]
+  },
+  {
+   "i": 34,
+   "ideas": []
+  },
+  {
+   "i": 35,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Queen takes a6 wins the knight, which was vulnerable, and makes him a full piece up.",
+     "moves": [
+      "Qxa6"
+     ],
+     "squares": [
+      "a6"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "a6"
+      }
+     ],
+     "fenBank": "r3k2r/p1pqbpp1/Qp1p1n1p/3P4/8/P1N2N2/1PP2PPP/R1B2RK1 b kq - 0 13",
+     "boardT": 667.5,
+     "fen": "r3k2r/p1pqbpp1/Qp1p1n1p/3P4/8/P1N2N2/1PP2PPP/R1B2RK1 b kq - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 667.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "The downside of winning the piece is that Black gets to castle.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3k2r/p1pqbpp1/Qp1p1n1p/3P4/8/P1N2N2/1PP2PPP/R1B2RK1 b kq - 0 13",
+     "boardT": 667.5,
+     "fen": "r3k2r/p1pqbpp1/Qp1p1n1p/3P4/8/P1N2N2/1PP2PPP/R1B2RK1 b kq - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 667.0
+    }
+   ]
+  }
+ ]
+}

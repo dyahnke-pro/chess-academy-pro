@@ -1,0 +1,158 @@
+{
+ "moments": [
+  {
+   "i": 57,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "The knight on d4 can move out of the way, a discovered attack on the rook on c5.",
+     "moves": [
+      "Nc6"
+     ],
+     "squares": [
+      "d4",
+      "c5",
+      "e3"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "d4"
+      },
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "e3"
+      }
+     ],
+     "fenBank": "1r6/p2kbpp1/3p1n1p/2rP4/3N4/P1N1B3/1PP2PPP/1R3RK1 w - - 6 20",
+     "boardT": 1102.5,
+     "fen": "1r6/p2kbpp1/3p1n1p/2rP4/3N4/P1N1B3/1PP2PPP/1R3RK1 w - - 6 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1104.0
+    }
+   ]
+  },
+  {
+   "i": 58,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Knight to c6 creates its own threat on the rook on b8, on top of the discovered attack.",
+     "moves": [
+      "Nc6"
+     ],
+     "squares": [
+      "c6",
+      "b8",
+      "c5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "d4"
+      }
+     ],
+     "fenBank": "1r6/p2kbpp1/2Np1n1p/2rP4/8/P1N1B3/1PP2PPP/1R3RK1 b - - 7 20",
+     "boardT": 1127.5,
+     "fen": "1r6/p2kbpp1/2Np1n1p/2rP4/8/P1N1B3/1PP2PPP/1R3RK1 b - - 7 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Nc6",
+     "t": 1128.1
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "The knight belongs on c6, so the move follows from where it already wants to go.",
+     "moves": [
+      "Nc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [],
+     "fenBank": "1r6/p2kbpp1/2Np1n1p/2rP4/8/P1N1B3/1PP2PPP/1R3RK1 b - - 7 20",
+     "boardT": 1127.5,
+     "fen": "1r6/p2kbpp1/2Np1n1p/2rP4/8/P1N1B3/1PP2PPP/1R3RK1 b - - 7 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Nc6",
+     "t": 1128.1
+    }
+   ]
+  },
+  {
+   "i": 59,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Newer players should look for x-rays between their pieces and the opponent's valuable pieces.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "1r6/p2kbpp1/2Np1n1p/2rP4/8/P1N1B3/1PP2PPP/1R3RK1 b - - 7 20",
+     "boardT": 1152.5,
+     "fen": "1r6/p2kbpp1/2Np1n1p/2rP4/8/P1N1B3/1PP2PPP/1R3RK1 b - - 7 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 39,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1151.6
+    },
+    {
+     "text": "This move can be reached by pure logic, but with experience it shows up at once as pattern recognition.",
+     "kind": "habit",
+     "about": "board",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fieldCheck": "missed idea given as text only",
+     "checked": "added-by-checker",
+     "kindWas": "unknown",
+     "sub": "re-kinded",
+     "fenBank": "1r6/p2kbpp1/2Np1n1p/2rP4/8/P1N1B3/1PP2PPP/1R3RK1 b - - 7 20",
+     "boardT": 1152.5,
+     "fen": "1r6/p2kbpp1/2Np1n1p/2rP4/8/P1N1B3/1PP2PPP/1R3RK1 b - - 7 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 39,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1151.6
+    }
+   ]
+  }
+ ]
+}

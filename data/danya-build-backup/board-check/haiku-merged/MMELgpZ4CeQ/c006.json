@@ -1,0 +1,318 @@
+{
+ "moments": [
+  {
+   "i": 29,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Ng5 is very awkward, since the knight then has to go back to f3.",
+     "moves": [
+      "Ng5",
+      "Nf3"
+     ],
+     "squares": [
+      "g5",
+      "f3"
+     ],
+     "pieces": [],
+     "fenBank": "2kr3r/ppp2p1p/2npqN2/2b1p3/4P3/3P1NPb/PPP2PBP/R2Q1RK1 w - - 1 16",
+     "boardT": 352.5,
+     "fen": "2kr3r/ppp2p1p/2npqN2/2b1p3/4P3/3P1NPb/PPP2PBP/R2Q1RK1 w - - 1 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "125397508029",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 355.2
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After Bxh3 Qxh3 and Ng5, the queen is nearly trapped with only h6 open.",
+     "moves": [
+      "Bxh3",
+      "Qxh3",
+      "Ng5",
+      "Qh6"
+     ],
+     "squares": [
+      "h3",
+      "g5",
+      "h6"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "e6"
+      }
+     ],
+     "fenBank": "2kr3r/ppp2p1p/2npqN2/2b1p3/4P3/3P1NPb/PPP2PBP/R2Q1RK1 w - - 1 16",
+     "boardT": 352.5,
+     "fen": "2kr3r/ppp2p1p/2npqN2/2b1p3/4P3/3P1NPb/PPP2PBP/R2Q1RK1 w - - 1 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "125397508029",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 355.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "He does not see a clear-cut follow-up for White.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2kr3r/ppp2p1p/2npqN2/2b1p3/4P3/3P1NPb/PPP2PBP/R2Q1RK1 w - - 1 16",
+     "boardT": 352.5,
+     "fen": "2kr3r/ppp2p1p/2npqN2/2b1p3/4P3/3P1NPb/PPP2PBP/R2Q1RK1 w - - 1 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "125397508029",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 355.2
+    }
+   ]
+  },
+  {
+   "i": 30,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Both of White's knights are hanging.",
+     "moves": [],
+     "squares": [
+      "f3",
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "f3"
+      },
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "f6"
+      }
+     ],
+     "fenBank": "2kr3r/ppp2p1p/2npqN2/2b1p3/4P3/3P1NPb/PPP2PBP/R2Q1RK1 w - - 1 16",
+     "boardT": 382.5,
+     "fen": "2kr3r/ppp2p1p/2npqN2/2b1p3/4P3/3P1NPb/PPP2PBP/R2Q1RK1 w - - 1 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "125397508029",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 380.8
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "A knight capture on f7 is not really effective there.",
+     "moves": [],
+     "squares": [
+      "f7"
+     ],
+     "pieces": [],
+     "fenBank": "2kr3r/ppp2p1p/2npqN2/2b1p3/4P3/3P1NPb/PPP2PBP/R2Q1RK1 w - - 1 16",
+     "boardT": 382.5,
+     "fen": "2kr3r/ppp2p1p/2npqN2/2b1p3/4P3/3P1NPb/PPP2PBP/R2Q1RK1 w - - 1 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "125397508029",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 380.8
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "A check on g4 exists but looks too complicated.",
+     "moves": [],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [],
+     "fenBank": "2kr3r/ppp2p1p/2npqN2/2b1p3/4P3/3P1NPb/PPP2PBP/R2Q1RK1 w - - 1 16",
+     "boardT": 382.5,
+     "fen": "2kr3r/ppp2p1p/2npqN2/2b1p3/4P3/3P1NPb/PPP2PBP/R2Q1RK1 w - - 1 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "125397508029",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 380.8
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "A simple move is powerful; if a line looks messy, consider avoiding it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2kr3r/ppp2p1p/2npqN2/2b1p3/4P3/3P1NPb/PPP2PBP/R2Q1RK1 w - - 1 16",
+     "boardT": 382.5,
+     "fen": "2kr3r/ppp2p1p/2npqN2/2b1p3/4P3/3P1NPb/PPP2PBP/R2Q1RK1 w - - 1 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "125397508029",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 380.8
+    }
+   ]
+  },
+  {
+   "i": 31,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "A very simple alternative is to play the knight back to d5.",
+     "moves": [
+      "Nd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "d5"
+      }
+     ],
+     "fenBank": "2kr3r/ppp2p1p/2npq3/2bNp3/4P3/3P1NPb/PPP2PBP/R2Q1RK1 b - - 2 16",
+     "boardT": 392.5,
+     "fen": "2kr3r/ppp2p1p/2npq3/2bNp3/4P3/3P1NPb/PPP2PBP/R2Q1RK1 b - - 2 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "125397508029",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Nd5",
+     "t": 395.2
+    }
+   ]
+  },
+  {
+   "i": 32,
+   "ideas": [
+    {
+     "kind": "tactic-missed",
+     "about": "board",
+     "text": "Black ignores the threats White has been creating.",
+     "moves": [
+      "h5"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2kr3r/ppp2p2/2npq3/2bNp2p/4P3/3P1NPb/PPP2PBP/R2Q1RK1 w - - 0 17",
+     "boardT": 397.5,
+     "fen": "2kr3r/ppp2p2/2npq3/2bNp2p/4P3/3P1NPb/PPP2PBP/R2Q1RK1 w - - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "125397508029",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 399.5
+    }
+   ]
+  },
+  {
+   "i": 33,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Ng5 worked like a charm, and Black resigns.",
+     "moves": [
+      "Ng5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "g5"
+      }
+     ],
+     "fenBank": "2kr3r/ppp2p2/2npq3/2bNp1Np/4P3/3P2Pb/PPP2PBP/R2Q1RK1 b - - 1 17",
+     "boardT": 412.5,
+     "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/4P3/2N2NP1/PPPP1PBP/R1BQK2R b KQkq - 2 5",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125397508029",
+     "boardPly": 9,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 407.2
+    }
+   ]
+  },
+  {
+   "i": 34,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says he has never analyzed this line.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "self-assessment",
+     "fenBank": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/4P3/2N2NP1/PPPP1PBP/R1BQK2R b KQkq - 2 5",
+     "boardT": 412.5,
+     "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/4P3/2N2NP1/PPPP1PBP/R1BQK2R b KQkq - 2 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "125397508029",
+     "boardPly": 9,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 413.2
+    }
+   ]
+  }
+ ]
+}

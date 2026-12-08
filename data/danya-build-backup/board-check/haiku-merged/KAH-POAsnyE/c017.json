@@ -1,0 +1,219 @@
+{
+ "moments": [
+  {
+   "i": 81,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says c6 is a very good move; it prepares d5 and stops Qd5.",
+     "moves": [
+      "c6",
+      "d5"
+     ],
+     "squares": [
+      "c6",
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "c6"
+      }
+     ],
+     "fenBank": "rnbqkb1r/pp1p1ppp/2p5/4P3/2B1n3/8/PPP2PPP/RNBQK1NR w KQkq - 0 5",
+     "boardT": 942.5,
+     "fen": "rnbqkb1r/pp1p1ppp/2p5/4P3/2B1n3/8/PPP2PPP/RNBQK1NR w KQkq - 0 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "9035157235",
+     "boardPly": 8,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 944.4
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Says attacking the knight with Qe2 is a really good idea.",
+     "moves": [
+      "Qe2"
+     ],
+     "squares": [
+      "e2",
+      "e4"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/pp1p1ppp/2p5/4P3/2B1n3/8/PPP2PPP/RNBQK1NR w KQkq - 0 5",
+     "boardT": 942.5,
+     "fen": "rnbqkb1r/pp1p1ppp/2p5/4P3/2B1n3/8/PPP2PPP/RNBQK1NR w KQkq - 0 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "9035157235",
+     "boardPly": 8,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 944.4
+    }
+   ]
+  },
+  {
+   "i": 82,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says taking on d6 gains little, and the e5 pawn is valuable where it clamps Black.",
+     "moves": [
+      "exd6"
+     ],
+     "squares": [
+      "e5",
+      "d6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "e5"
+      }
+     ],
+     "fenBank": "rnbqkb1r/pp1p1ppp/2p5/4P3/2B1n3/8/PPP2PPP/RNBQK1NR w KQkq - 0 5",
+     "boardT": 962.5,
+     "fen": "rnbqkb1r/pp1p1ppp/2p5/4P3/2B1n3/8/PPP2PPP/RNBQK1NR w KQkq - 0 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "9035157235",
+     "boardPly": 8,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 971.3
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Says he does not want to trade the e5 pawn, since it clamps Black's position.",
+     "moves": [
+      "exd6"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "rnbqkb1r/pp1p1ppp/2p5/4P3/2B1n3/8/PPP2PPP/RNBQK1NR w KQkq - 0 5",
+     "boardT": 962.5,
+     "fen": "rnbqkb1r/pp1p1ppp/2p5/4P3/2B1n3/8/PPP2PPP/RNBQK1NR w KQkq - 0 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "9035157235",
+     "boardPly": 8,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 971.3
+    }
+   ]
+  },
+  {
+   "i": 83,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says White will play Qe2 and then Nc5, asking how Qe2 stops d5.",
+     "moves": [
+      "Qe2",
+      "Nc5"
+     ],
+     "squares": [
+      "e2",
+      "c5"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "e2"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "rnbqkb1r/pp1p1ppp/2p5/4P3/2B1n3/8/PPP1QPPP/RNB1K1NR b KQkq - 1 5",
+     "boardT": 992.5,
+     "fen": "rnbqkb1r/pp1p1ppp/2p5/4P3/2B1n3/8/PPP1QPPP/RNB1K1NR b KQkq - 1 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "9035157235",
+     "boardPly": 9,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 992.7,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says Qe2 and Qf3 differ in what happens after d5.",
+     "moves": [
+      "Qf3",
+      "d5"
+     ],
+     "squares": [
+      "f3",
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/pp1p1ppp/2p5/4P3/2B1n3/8/PPP1QPPP/RNB1K1NR b KQkq - 1 5",
+     "boardT": 992.5,
+     "fen": "rnbqkb1r/pp1p1ppp/2p5/4P3/2B1n3/8/PPP1QPPP/RNB1K1NR b KQkq - 1 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "9035157235",
+     "boardPly": 9,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 992.7,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says he does not think Black will play d5 in reply.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "rnbqkb1r/pp1p1ppp/2p5/4P3/2B1n3/8/PPP1QPPP/RNB1K1NR b KQkq - 1 5",
+     "boardT": 992.5,
+     "fen": "rnbqkb1r/pp1p1ppp/2p5/4P3/2B1n3/8/PPP1QPPP/RNB1K1NR b KQkq - 1 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "9035157235",
+     "boardPly": 9,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 992.7,
+     "boardEye": "ok"
+    }
+   ]
+  }
+ ]
+}

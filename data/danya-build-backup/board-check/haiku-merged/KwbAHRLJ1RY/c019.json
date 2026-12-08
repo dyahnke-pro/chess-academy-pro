@@ -1,0 +1,290 @@
+{
+ "moments": [
+  {
+   "i": 76,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black plans Nc6, with the rook on a6, to chase the bishop from b4.",
+     "moves": [
+      "Nc6"
+     ],
+     "squares": [
+      "c6",
+      "b4",
+      "a6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "e7"
+      },
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "a6"
+      },
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "b4"
+      }
+     ],
+     "fenBank": "8/3rn1pp/r2pk3/1p2p3/1B2P3/1P3P1P/6P1/2RR2K1 w - - 1 28",
+     "boardT": 1337.5,
+     "fen": "8/3rn1pp/r2pk3/1p2p3/1B2P3/1P3P1P/6P1/2RR2K1 w - - 1 28",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 54,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1336.8
+    }
+   ]
+  },
+  {
+   "i": 77,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "White's king move to h2 surprises him, though he thinks Black is playing well.",
+     "moves": [
+      "Kh2"
+     ],
+     "squares": [
+      "h2"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "w",
+       "square": "h2"
+      }
+     ],
+     "kindWas": "other",
+     "sub": "opponent-read",
+     "fenBank": "8/3rn1pp/r2pk3/1p2p3/1B2P3/1P3P1P/6PK/2RR4 b - - 2 28",
+     "boardT": 1342.5,
+     "fen": "8/3rn1pp/r2pk3/1p2p3/1B2P3/1P3P1P/6PK/2RR4 b - - 2 28",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 54,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Kh2",
+     "t": 1343.4
+    }
+   ]
+  },
+  {
+   "i": 78,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White's h3 and Kh2 look harmless to him, so he keeps to his own plan.",
+     "moves": [
+      "h3",
+      "Kh2"
+     ],
+     "squares": [
+      "h2",
+      "h3"
+     ],
+     "pieces": [],
+     "fenBank": "8/3r2pp/r1npk3/1p2p3/1B2P3/1P3P1P/6PK/2RR4 w - - 3 29",
+     "boardT": 1352.5,
+     "fen": "8/3rn1pp/r2pk3/1p2p3/1B2P3/1P3P1P/6PK/2RR4 b - - 2 28",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 55,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1352.8
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black keeps to the plan of chasing the bishop with the knight.",
+     "moves": [
+      "Nc6"
+     ],
+     "squares": [
+      "c6",
+      "b4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "c6"
+      },
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "b4"
+      }
+     ],
+     "fenBank": "8/3r2pp/r1npk3/1p2p3/1B2P3/1P3P1P/6PK/2RR4 w - - 3 29",
+     "boardT": 1352.5,
+     "fen": "8/3r2pp/r1npk3/1p2p3/1B2P3/1P3P1P/6PK/2RR4 w - - 3 29",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 55,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "boardAdjacentVia": "Nc6",
+     "t": 1352.8
+    }
+   ]
+  },
+  {
+   "i": 79,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black should attack White's b3 pawn at once.",
+     "moves": [],
+     "squares": [
+      "b3"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "b3"
+      }
+     ],
+     "fenBank": "8/3r2pp/r1npk3/1p2p3/4P3/1PB2P1P/6PK/2RR4 b - - 4 29",
+     "boardT": 1372.5,
+     "fen": "8/3r2pp/r1npk3/1p2p3/4P3/1PB2P1P/6PK/2RR4 b - - 4 29",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 57,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1373.3
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "White's bishop may drop back to b2.",
+     "moves": [
+      "Bb2"
+     ],
+     "squares": [
+      "b2"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c3"
+      }
+     ],
+     "fenBank": "8/3r2pp/r1npk3/1p2p3/4P3/1PB2P1P/6PK/2RR4 b - - 4 29",
+     "boardT": 1372.5,
+     "fen": "8/3r2pp/r1npk3/1p2p3/4P3/1PB2P1P/6PK/2RR4 b - - 4 29",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 57,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1373.3
+    }
+   ]
+  },
+  {
+   "i": 80,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Ra3 goes after the b3 pawn.",
+     "moves": [
+      "Ra3"
+     ],
+     "squares": [
+      "a3",
+      "b3"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "a3"
+      }
+     ],
+     "fenBank": "8/3r2pp/2npk3/1p2p3/4P3/rPB2P1P/6PK/2RR4 w - - 5 30",
+     "boardT": 1387.5,
+     "fen": "8/3r2pp/2npk3/1p2p3/4P3/rPB2P1P/6PK/2RR4 w - - 5 30",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 57,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Ra3",
+     "t": 1401.4
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Bb2 hits both the rook and the knight, but Black's rook takes the pawn.",
+     "moves": [
+      "Bb2",
+      "Rxb3"
+     ],
+     "squares": [
+      "b2",
+      "a3",
+      "c6"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c3"
+      }
+     ],
+     "fenBank": "8/3r2pp/2npk3/1p2p3/4P3/rPB2P1P/6PK/2RR4 w - - 5 30",
+     "boardT": 1402.5,
+     "fen": "8/3r2pp/2npk3/1p2p3/4P3/rPB2P1P/6PK/2RR4 w - - 5 30",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 58,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1401.4
+    }
+   ]
+  }
+ ]
+}

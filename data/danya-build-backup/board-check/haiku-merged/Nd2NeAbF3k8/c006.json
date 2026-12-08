@@ -1,0 +1,295 @@
+{
+ "moments": [
+  {
+   "i": 26,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "The knight on b6 has lost some support, now defended by the c-pawn only.",
+     "moves": [
+      "a5"
+     ],
+     "squares": [
+      "b6",
+      "c7"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "b6"
+      }
+     ],
+     "fenBank": "r2q1rk1/1pp1bppp/1nn1p3/p3Pb2/2PP4/2N1BN2/PP2B1PP/R2Q1RK1 w - - 0 12",
+     "boardT": 402.5,
+     "fen": "r2q1rk1/1pp1bppp/1nn1p3/p3Pb2/2PP4/2N1BN2/PP2B1PP/R2Q1RK1 w - - 0 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 402.8
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Bishop takes knight could force Black to give up the center, giving the d-pawn a path forward.",
+     "moves": [
+      "Bxb6"
+     ],
+     "squares": [
+      "e3",
+      "b6",
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "r2q1rk1/1pp1bppp/1nn1p3/p3Pb2/2PP4/2N1BN2/PP2B1PP/R2Q1RK1 w - - 0 12",
+     "boardT": 402.5,
+     "fen": "r2q1rk1/1pp1bppp/1nn1p3/p3Pb2/2PP4/2N1BN2/PP2B1PP/R2Q1RK1 w - - 0 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 402.8
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Viewers should already be noticing patterns like this one.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2q1rk1/1pp1bppp/1nn1p3/p3Pb2/2PP4/2N1BN2/PP2B1PP/R2Q1RK1 w - - 0 12",
+     "boardT": 402.5,
+     "fen": "r2q1rk1/1pp1bppp/1nn1p3/p3Pb2/2PP4/2N1BN2/PP2B1PP/R2Q1RK1 w - - 0 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 402.8
+    }
+   ]
+  },
+  {
+   "i": 27,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Think about the correct approach after Nb4, before playing Bxb6.",
+     "moves": [
+      "Nb4",
+      "Bxb6"
+     ],
+     "squares": [
+      "b4",
+      "b6"
+     ],
+     "pieces": [],
+     "fenBank": "r2q1rk1/1pp1bppp/1nn1p3/p2PPb2/2P5/2N1BN2/PP2B1PP/R2Q1RK1 b - - 0 12",
+     "boardT": 427.5,
+     "fen": "r2q1rk1/1pp1bppp/1nn1p3/p2PPb2/2P5/2N1BN2/PP2B1PP/R2Q1RK1 b - - 0 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 425.5
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After Bxb6 cxb6 and d6, the bishop is almost trapped.",
+     "moves": [
+      "Bxb6",
+      "cxb6",
+      "d6"
+     ],
+     "squares": [
+      "b6",
+      "d6"
+     ],
+     "pieces": [],
+     "fenBank": "r2q1rk1/1pp1bppp/1nn1p3/p2PPb2/2P5/2N1BN2/PP2B1PP/R2Q1RK1 b - - 0 12",
+     "boardT": 427.5,
+     "fen": "r2q1rk1/1pp1bppp/1nn1p3/p2PPb2/2P5/2N1BN2/PP2B1PP/R2Q1RK1 b - - 0 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 425.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "That d-pawn is going to be a total monster.",
+     "moves": [
+      "d6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [],
+     "fenBank": "r2q1rk1/1pp1bppp/1nn1p3/p2PPb2/2P5/2N1BN2/PP2B1PP/R2Q1RK1 b - - 0 12",
+     "boardT": 427.5,
+     "fen": "r2q1rk1/1pp1bppp/1nn1p3/p2PPb2/2P5/2N1BN2/PP2B1PP/R2Q1RK1 b - - 0 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 425.5
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He knows this type of idea well, so it was easier for him to spot.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2q1rk1/1pp1bppp/1nn1p3/p2PPb2/2P5/2N1BN2/PP2B1PP/R2Q1RK1 b - - 0 12",
+     "boardT": 427.5,
+     "fen": "r2q1rk1/1pp1bppp/1nn1p3/p2PPb2/2P5/2N1BN2/PP2B1PP/R2Q1RK1 b - - 0 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 425.5
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Playing d5 before trading is what the streamer is doing.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r2q1rk1/1pp1bppp/1nn1p3/p2PPb2/2P5/2N1BN2/PP2B1PP/R2Q1RK1 b - - 0 12",
+     "boardT": 412.5,
+     "fen": "r2q1rk1/1pp1bppp/1nn1p3/p2PPb2/2P5/2N1BN2/PP2B1PP/R2Q1RK1 b - - 0 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 22,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "d5",
+     "t": 425.5
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He asks viewers whether White could play d6 before trading.",
+     "moves": [
+      "d6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "question-to-viewers",
+     "fenBank": "r2q1rk1/1pp1bppp/1nn1p3/p2PPb2/2P5/2N1BN2/PP2B1PP/R2Q1RK1 b - - 0 12",
+     "boardT": 427.5,
+     "fen": "r2q1rk1/1pp1bppp/1nn1p3/p2PPb2/2P5/2N1BN2/PP2B1PP/R2Q1RK1 b - - 0 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 425.5
+    }
+   ]
+  },
+  {
+   "i": 28,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "D6 first is wrong, because Black simply takes the pawn.",
+     "moves": [
+      "d6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [],
+     "fenBank": "r2q1rk1/1pp1bppp/1nn1p3/p2PPb2/2P5/2N1BN2/PP2B1PP/R2Q1RK1 b - - 0 12",
+     "boardT": 452.5,
+     "fen": "r2q1rk1/1pp1bppp/1nn1p3/p2PPb2/2P5/2N1BN2/PP2B1PP/R2Q1RK1 b - - 0 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 23,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 450.5
+    },
+    {
+     "kind": "move-only",
+     "about": "try",
+     "text": "Black's move is Nb4.",
+     "moves": [
+      "Nb4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "r2q1rk1/1pp1bppp/1nn1p3/p2PPb2/2P5/2N1BN2/PP2B1PP/R2Q1RK1 b - - 0 12",
+     "boardT": 452.5,
+     "fen": "r2q1rk1/1pp1bppp/1nn1p3/p2PPb2/2P5/2N1BN2/PP2B1PP/R2Q1RK1 b - - 0 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 23,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 450.5
+    }
+   ]
+  }
+ ]
+}

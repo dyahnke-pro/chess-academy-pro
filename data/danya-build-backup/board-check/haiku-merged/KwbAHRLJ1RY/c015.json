@@ -1,0 +1,131 @@
+{
+ "moments": [
+  {
+   "i": 60,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Rfd8 defends the d6 pawn with the rook.",
+     "moves": [
+      "Rfd8"
+     ],
+     "squares": [
+      "d8",
+      "d6"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "d8"
+      }
+     ],
+     "fenBank": "3r2k1/3rn1pp/p1pp4/1p2p3/P3P3/BPP4P/5PP1/R2R2K1 w - - 3 22",
+     "boardT": 1047.5,
+     "fen": "3r2k1/3rn1pp/p1pp4/1p2p3/P3P3/BPP4P/5PP1/R2R2K1 w - - 3 22",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Rfd8",
+     "t": 1053.9
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black's next moves bring the king all the way to e6.",
+     "moves": [],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "b",
+       "square": "g8"
+      }
+     ],
+     "fenBank": "3r2k1/3rn1pp/p1pp4/1p2p3/P3P3/BPP4P/5PP1/R2R2K1 w - - 3 22",
+     "boardT": 1052.5,
+     "fen": "3r2k1/3rn1pp/p1pp4/1p2p3/P3P3/BPP4P/5PP1/R2R2K1 w - - 3 22",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 42,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1053.9
+    }
+   ]
+  },
+  {
+   "i": 61,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Taking on c4 would open the b-file for White's rook, so the pawn stays on b5.",
+     "moves": [
+      "bxc4"
+     ],
+     "squares": [
+      "b5",
+      "c4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "b5"
+      }
+     ],
+     "fenBank": "3r2k1/3rn1pp/p1pp4/1p2p3/P1P1P3/BP5P/5PP1/R2R2K1 b - - 0 22",
+     "boardT": 1072.5,
+     "fen": "3r2k1/3rn1pp/p1pp4/1p2p3/P1P1P3/BP5P/5PP1/R2R2K1 b - - 0 22",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 43,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1073.2
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "After the trade, Rb1 and Rb6 become a nasty idea for White.",
+     "moves": [
+      "Rb1",
+      "Rb6"
+     ],
+     "squares": [
+      "b1",
+      "b6"
+     ],
+     "pieces": [],
+     "fenBank": "3r2k1/3rn1pp/p1pp4/1p2p3/P1P1P3/BP5P/5PP1/R2R2K1 b - - 0 22",
+     "boardT": 1072.5,
+     "fen": "3r2k1/3rn1pp/p1pp4/1p2p3/P1P1P3/BP5P/5PP1/R2R2K1 b - - 0 22",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 43,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1073.2
+    }
+   ]
+  }
+ ]
+}

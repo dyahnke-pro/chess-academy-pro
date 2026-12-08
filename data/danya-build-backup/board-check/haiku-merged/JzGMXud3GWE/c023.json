@@ -1,0 +1,259 @@
+{
+ "moments": [
+  {
+   "i": 58,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "He says a rook move from e4 to f4 was probably wrong.",
+     "moves": [
+      "Rf4"
+     ],
+     "squares": [
+      "e4",
+      "f4"
+     ],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 4162.5,
+     "fen": "2b4k/8/p3p2p/1p1pPp2/1P6/2q5/P1B1RR2/5K2 w - - 0 45",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81973857989",
+     "boardPly": 88,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 16,
+     "t": 4186.2
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "board",
+     "text": "He missed a move the opponent just played, but says he still wins.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 4187.5,
+     "fen": "8/3b3k/p3p2p/1p1pPp2/1P5K/5q2/P5RR/8 w - - 8 53",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81973857989",
+     "boardPly": 104,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 16,
+     "t": 4186.2
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He thinks the opponent is trying to confuse him.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 4187.5,
+     "fen": "8/3b3k/p3p2p/1p1pPp2/1P5K/5q2/P5RR/8 w - - 8 53",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81973857989",
+     "boardPly": 104,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 16,
+     "t": 4186.2
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "He says 'car' started winning games in about three seconds each, so he has to do the same.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 4187.5,
+     "fen": "8/3b3k/p3p2p/1p1pPp2/1P5K/5q2/P5RR/8 w - - 8 53",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81973857989",
+     "boardPly": 104,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 16,
+     "t": 4186.2
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He calls this opponent very dangerous.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 4187.5,
+     "fen": "8/3b3k/p3p2p/1p1pPp2/1P5K/5q2/P5RR/8 w - - 8 53",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81973857989",
+     "boardPly": 104,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 16,
+     "t": 4186.2
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "He says a5 to a4 wins now.",
+     "moves": [
+      "a4"
+     ],
+     "squares": [
+      "a5",
+      "a4"
+     ],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 4187.5,
+     "fen": "8/3b3k/p3p2p/1p1pPp2/1P5K/5q2/P5RR/8 w - - 8 53",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81973857989",
+     "boardPly": 104,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 16,
+     "t": 4186.2
+    }
+   ]
+  },
+  {
+   "i": 59,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "He did not mean to capture with the bishop, a mistake he says is still fine.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 4277.5,
+     "fen": "3b2k1/5p2/p6p/6p1/3q1p2/7P/P1Q2PP1/6K1 w - - 1 38",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81973900779",
+     "boardPly": 74,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 18,
+     "t": 4278.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "He says it is still winning because of a3.",
+     "moves": [
+      "a3"
+     ],
+     "squares": [
+      "a3"
+     ],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 4277.5,
+     "fen": "3b2k1/5p2/p6p/6p1/3q1p2/7P/P1Q2PP1/6K1 w - - 1 38",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81973900779",
+     "boardPly": 74,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 18,
+     "t": 4278.8
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He says he plays very poorly in the opening.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 4277.5,
+     "fen": "3b2k1/5p2/p6p/6p1/3q1p2/7P/P1Q2PP1/6K1 w - - 1 38",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81973900779",
+     "boardPly": 74,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 18,
+     "t": 4278.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "He calls c6 strong.",
+     "moves": [
+      "c6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 4307.5,
+     "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": null,
+     "boardPly": 0,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 18,
+     "t": 4278.8
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "He mentions Qf1 and Rc2 as options he has.",
+     "moves": [
+      "Qf1",
+      "Rc2"
+     ],
+     "squares": [
+      "f1",
+      "c2"
+     ],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 4282.5,
+     "fen": "8/5pk1/Qb5p/6p1/3q1p2/7P/P4PP1/6K1 w - - 1 40",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81973900779",
+     "boardPly": 78,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 18,
+     "t": 4278.8
+    }
+   ]
+  }
+ ]
+}

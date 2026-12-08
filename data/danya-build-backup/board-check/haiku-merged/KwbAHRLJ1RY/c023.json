@@ -1,0 +1,164 @@
+{
+ "moments": [
+  {
+   "i": 94,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He calls it a dead drawn endgame, though he will try to win it if White lets his guard down.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/r5pp/3pk3/1R2p3/1pr1P3/5PKP/6P1/1R6 w - - 2 36",
+     "boardT": 1627.5,
+     "fen": "8/r5pp/3pk3/1R2p3/1pr1P3/5PKP/6P1/1R6 w - - 2 36",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 70,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1627.2
+    }
+   ]
+  },
+  {
+   "i": 95,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He is unsure whether the position leaves Black anything good.",
+     "moves": [
+      "Rb4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "b4"
+      }
+     ],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "8/r5pp/3pk3/4p3/1Rr1P3/5PKP/6P1/1R6 b - - 0 36",
+     "boardT": 1637.5,
+     "fen": "8/r5pp/3pk3/1R2p3/1pr1P3/5PKP/6P1/1R6 w - - 2 36",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 70,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1635.1
+    }
+   ]
+  },
+  {
+   "i": 96,
+   "ideas": []
+  },
+  {
+   "i": 97,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "It is a draw, with four pawns on each side, so nobody needs to panic.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/r5pp/3pk3/4p3/1R2P3/5PKP/6P1/8 b - - 0 37",
+     "boardT": 1647.5,
+     "fen": "8/r5pp/3pk3/4p3/1R2P3/5PKP/6P1/8 b - - 0 37",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 73,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1649.7
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He plans to analyse the game with an engine before judging whether the opponent is suspicious.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "cheat-analysis",
+     "fenBank": "8/r5pp/3pk3/4p3/1R2P3/5PKP/6P1/8 b - - 0 37",
+     "boardT": 1647.5,
+     "fen": "8/r5pp/3pk3/4p3/1R2P3/5PKP/6P1/8 b - - 0 37",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 73,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1649.7
+    }
+   ]
+  },
+  {
+   "i": 98,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's pawn structure is a bit disjointed, which slightly favours White.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/2r3pp/3pk3/4p3/1R2P3/5PKP/6P1/8 w - - 1 38",
+     "boardT": 1682.5,
+     "fen": "8/2r3pp/3pk3/4p3/1R2P3/5PKP/6P1/8 w - - 1 38",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 74,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1681.7
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "A draw is offered and accepted, and he checks the opponent's game history.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "cheat-analysis",
+     "fenBank": "8/2r3pp/3pk3/4p3/1R2P3/5PKP/6P1/8 w - - 1 38",
+     "boardT": 1682.5,
+     "fen": "8/2r3pp/3pk3/4p3/1R2P3/5PKP/6P1/8 w - - 1 38",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 74,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1681.7
+    }
+   ]
+  }
+ ]
+}

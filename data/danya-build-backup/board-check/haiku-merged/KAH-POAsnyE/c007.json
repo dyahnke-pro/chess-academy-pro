@@ -1,0 +1,74 @@
+{
+ "moments": [
+  {
+   "i": 39,
+   "ideas": []
+  },
+  {
+   "i": 40,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Says these trades help round off the speedrun idea and leave more time to talk about the game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta",
+     "fenBank": "2k5/ppp2pp1/3bp2p/8/8/5P2/PPP4P/2K5 w - - 0 22",
+     "boardT": 357.5,
+     "fen": "2k5/ppp2pp1/3bp2p/8/8/5P2/PPP4P/2K5 w - - 0 22",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "9034014655",
+     "boardPly": 42,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 356.5
+    }
+   ]
+  },
+  {
+   "i": 41,
+   "ideas": []
+  },
+  {
+   "i": 42,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Says Black is not commenting on these moves because they are obvious.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta",
+     "fenBank": "2k5/ppp2pp1/4p2p/8/1P6/5P2/P1P4b/2K5 w - - 0 23",
+     "boardT": 362.5,
+     "fen": "2k5/ppp2pp1/4p2p/8/1P6/5P2/P1P4b/2K5 w - - 0 23",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "9034014655",
+     "boardPly": 44,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 362.2
+    }
+   ]
+  },
+  {
+   "i": 43,
+   "ideas": []
+  },
+  {
+   "i": 44,
+   "ideas": []
+  }
+ ]
+}

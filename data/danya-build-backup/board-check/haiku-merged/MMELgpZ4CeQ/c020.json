@@ -1,0 +1,225 @@
+{
+ "moments": [
+  {
+   "i": 93,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "White is not afraid of g4.",
+     "moves": [
+      "g4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk1nr/1p1n2b1/2pppp1p/p5pP/3PPP2/2N1BN2/PPPQ2P1/2KR1B1R b kq - 1 11",
+     "boardT": 1107.5,
+     "fen": "r1bqk1nr/1p1n2b1/2pppp1p/6pP/p2PPP2/2N1BN2/PPPQ2P1/2KR1B1R w kq - 0 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 22,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 1110.2,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "piece-square",
+     "about": "try",
+     "text": "After g4 the knight has an easy route to g6, an excellent outpost.",
+     "moves": [],
+     "squares": [
+      "g6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "f3"
+      }
+     ],
+     "fenBank": "r1bqk1nr/1p1n2b1/2pppp1p/p5pP/3PPP2/2N1BN2/PPPQ2P1/2KR1B1R b kq - 1 11",
+     "boardT": 1107.5,
+     "fen": "r1bqk1nr/1p1n2b1/2pppp1p/6pP/p2PPP2/2N1BN2/PPPQ2P1/2KR1B1R w kq - 0 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 22,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 1110.2,
+     "boardEye": "ok"
+    }
+   ]
+  },
+  {
+   "i": 94,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Play a3 now to shut down any Black pawn counterplay on the queenside.",
+     "moves": [
+      "a3"
+     ],
+     "squares": [
+      "a3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk1nr/1p1n2b1/2pppp1p/6pP/p2PPP2/2N1BN2/PPPQ2P1/2KR1B1R w kq - 0 12",
+     "boardT": 1117.5,
+     "fen": "r1bqk1nr/1p1n2b1/2pppp1p/6pP/p2PPP2/2N1BN2/PPPQ2P1/2KR1B1R w kq - 0 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 23,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "a3",
+     "t": 1117.7
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "a3 is a good tempo investment.",
+     "moves": [
+      "a3"
+     ],
+     "squares": [
+      "a3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk1nr/1p1n2b1/2pppp1p/6pP/p2PPP2/2N1BN2/PPPQ2P1/2KR1B1R w kq - 0 12",
+     "boardT": 1117.5,
+     "fen": "r1bqk1nr/1p1n2b1/2pppp1p/6pP/p2PPP2/2N1BN2/PPPQ2P1/2KR1B1R w kq - 0 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 23,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "a3",
+     "t": 1117.7
+    }
+   ]
+  },
+  {
+   "i": 95,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "There is no need to hurry with b6.",
+     "moves": [
+      "b6"
+     ],
+     "squares": [
+      "b6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk1nr/1p1n2b1/2pppp1p/6pP/p2PPP2/P1N1BN2/1PPQ2P1/2KR1B1R b kq - 0 12",
+     "boardT": 1127.5,
+     "fen": "r1bqk1nr/1p4b1/1npppp1p/6pP/p2PPP2/P1N1BN2/1PPQ2P1/2KR1B1R w kq - 1 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 24,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 1125.5,
+     "boardEye": "ok"
+    }
+   ]
+  },
+  {
+   "i": 96,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Bd3 could complete development first, but he is not sure that is the moment.",
+     "moves": [
+      "Bd3"
+     ],
+     "squares": [
+      "d3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk1nr/1p4b1/1npppp1p/6pP/p2PPP2/P1N1BN2/1PPQ2P1/2KR1B1R w kq - 1 13",
+     "boardT": 1142.5,
+     "fen": "r1bqk1nr/1p4b1/1npppp1p/6pP/p2PPP2/P1N1BN2/1PPQ2P1/2KR1B1R w kq - 1 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 24,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 1144.6,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "He thinks it is time to strike now rather than wait.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqk1nr/1p4b1/1npppp1p/6pP/p2PPP2/P1N1BN2/1PPQ2P1/2KR1B1R w kq - 1 13",
+     "boardT": 1142.5,
+     "fen": "r1bqk1nr/1p4b1/1npppp1p/6pP/p2PPP2/P1N1BN2/1PPQ2P1/2KR1B1R w kq - 1 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 24,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 1144.6,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "If White gives Black another tempo, Black can play Ne7 and then castle kingside.",
+     "moves": [
+      "Ne7",
+      "O-O"
+     ],
+     "squares": [
+      "e7"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk1nr/1p4b1/1npppp1p/6pP/p2PPP2/P1N1BN2/1PPQ2P1/2KR1B1R w kq - 1 13",
+     "boardT": 1142.5,
+     "fen": "r1bqk1nr/1p4b1/1npppp1p/6pP/p2PPP2/P1N1BN2/1PPQ2P1/2KR1B1R w kq - 1 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 24,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 1144.6,
+     "boardEye": "ok"
+    }
+   ]
+  }
+ ]
+}

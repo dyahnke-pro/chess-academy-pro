@@ -1,0 +1,114 @@
+{
+ "moments": [
+  {
+   "i": 84,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says he was losing in this game, but is no longer.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 6597.5,
+     "fen": "2rr2k1/pp4bp/4bpp1/3n4/P1P1p3/7P/1P1BBPP1/2R1NRK1 b - - 0 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81976283233",
+     "boardPly": 41,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 19,
+     "t": 6595.1
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Says he has been playing terribly in this game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 6597.5,
+     "fen": "2rr2k1/pp4bp/4bpp1/3n4/P1P1p3/7P/1P1BBPP1/2R1NRK1 b - - 0 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81976283233",
+     "boardPly": 41,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 19,
+     "t": 6595.1
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says his opponent is not a bad player.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 6597.5,
+     "fen": "2rr2k1/pp4bp/4bpp1/3n4/P1P1p3/7P/1P1BBPP1/2R1NRK1 b - - 0 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81976283233",
+     "boardPly": 41,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 19,
+     "t": 6595.1
+    }
+   ]
+  },
+  {
+   "i": 85,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says he is going to win this game, though not the way he wanted.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 6692.5,
+     "fen": "rnbq1r2/ppk1p1Q1/2p5/3p2N1/8/2NBP3/PPP3P1/R3K3 b Q - 0 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81976318093",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 17,
+     "t": 6687.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says the opponent has equalized.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 6692.5,
+     "fen": "rnbq1r2/ppk1p1Q1/2p5/3p2N1/8/2NBP3/PPP3P1/R3K3 b Q - 0 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81976318093",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 17,
+     "t": 6687.8
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "moments": [
+  {
+   "i": 87,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "A player rated 1200 to 1800 often ends up in bad positions because they do not know enough theory.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rn1qr2k/ppp1bpp1/4pn1p/3p1b2/3P4/2N2NP1/PPP1PPBP/R1BQR1K1 w - - 8 10",
+     "boardT": 1387.5,
+     "fen": "r2q1rk1/p1p2ppb/2p1p2p/8/3P3P/8/PPP2P1P/R1BQR1K1 w - - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2q1rk1/ppp2ppb/2n1p2p/8/3PB2P/8/PPP2P1P/R1BQR1K1 w - - 1 13",
+     "boardLine": [
+      "Bxc6",
+      "bxc6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1388.2
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "In the King's Indian, the speedrunner plays theory moves and so avoids the bad positions a lower-rated player meets.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rn1qr2k/ppp1bpp1/4pn1p/3p1b2/3P4/2N2NP1/PPP1PPBP/R1BQR1K1 w - - 8 10",
+     "boardT": 1387.5,
+     "fen": "r2q1rk1/p1p2ppb/2p1p2p/8/3P3P/8/PPP2P1P/R1BQR1K1 w - - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2q1rk1/ppp2ppb/2n1p2p/8/3PB2P/8/PPP2P1P/R1BQR1K1 w - - 1 13",
+     "boardLine": [
+      "Bxc6",
+      "bxc6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1388.2
+    }
+   ]
+  },
+  {
+   "i": 88,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "If you put in the work on theory, you get good positions in most games.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rn1qr2k/ppp1bpp1/4pn1p/3p1b2/3P4/2N2NP1/PPP1PPBP/R1BQR1K1 w - - 8 10",
+     "boardT": 1422.5,
+     "fen": "r2q1rk1/p1p2ppb/2p1p2p/8/3P3P/8/PPP2P1P/R1BQR1K1 w - - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2q1rk1/ppp2ppb/2n1p2p/8/3PB2P/8/PPP2P1P/R1BQR1K1 w - - 1 13",
+     "boardLine": [
+      "Bxc6",
+      "bxc6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1420.2
+    }
+   ]
+  }
+ ]
+}

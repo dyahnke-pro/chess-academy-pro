@@ -1,0 +1,115 @@
+{
+ "moments": [
+  {
+   "i": 99,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He says Black is totally paralysed and cannot castle in this position.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/B2N2R1/7p/7k/3p2Q1/P7/2P2PPP/1R4K1 b - - 2 36",
+     "boardT": 1632.5,
+     "fen": "r1bqkb1r/p1p2pp1/1pnp1n1p/3P4/8/2NB1N2/PPP2PPP/R1BQ1RK1 b kq - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1634.8
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The knight from d4 can jump to c6, using the pin on the knight.",
+     "moves": [
+      "Nc6"
+     ],
+     "squares": [
+      "d4",
+      "c6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "d4"
+      }
+     ],
+     "boardCheck": "fixed",
+     "fenBank": "8/B2N2R1/7p/7k/3p2Q1/P7/2P2PPP/1R4K1 b - - 2 36",
+     "boardT": 1637.5,
+     "fen": "r1bqkb1r/p1p1npp1/1p1p1n1p/3P4/8/2NB1N2/PPP2PPP/R1BQ1RK1 w kq - 1 9",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/p1p2pp1/1pnp1n1p/3P4/8/2NB1N2/PPP2PPP/R1BQ1RK1 b kq - 0 8",
+     "boardLine": [
+      "Ne7"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1634.8
+    }
+   ]
+  },
+  {
+   "i": 100,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Knight to e5 is his instinct, giving up the pawn to focus on kingside development.",
+     "moves": [
+      "Ne5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "8/B2N2R1/7p/7k/3p2Q1/P7/2P2PPP/1R4K1 b - - 2 36",
+     "boardT": 1677.5,
+     "fen": "r1bqkb1r/p1p2pp1/1p1p1n1p/3Pn3/8/2NB1N2/PPP2PPP/R1BQ1RK1 w kq - 1 9",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/p1p2pp1/1pnp1n1p/3P4/8/2NB1N2/PPP2PPP/R1BQ1RK1 b kq - 0 8",
+     "boardLine": [
+      "Ne5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1665.2
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Two attacks on the same piece can be hard to defend, so the professional approach is to keep the king alive.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/B2N2R1/7p/7k/3p2Q1/P7/2P2PPP/1R4K1 b - - 2 36",
+     "boardT": 1677.5,
+     "fen": "r1bqkb1r/p1p2pp1/1p1p1n1p/3Pn3/8/2NB1N2/PPP2PPP/R1BQ1RK1 w kq - 1 9",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/p1p2pp1/1pnp1n1p/3P4/8/2NB1N2/PPP2PPP/R1BQ1RK1 b kq - 0 8",
+     "boardLine": [
+      "Ne5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1665.2
+    }
+   ]
+  }
+ ]
+}

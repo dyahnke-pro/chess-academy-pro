@@ -1,0 +1,53 @@
+{
+ "moments": [
+  {
+   "i": 148,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Spotting the final combination is one of the skills a game like this demands.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2k3r/6b1/3Q1n1p/1P1PRBpP/p7/P7/1P4P1/2KR4 b - - 0 28",
+     "boardT": 2187.5,
+     "fen": "r2q3r/4k1b1/1p1p1nBp/1PBPp1pP/p7/P4N2/1P3QP1/2KRR3 b - - 0 23",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 45,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2183.6
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Keep playing games like this; these skills come with experience.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2k3r/6b1/3Q1n1p/1P1PRBpP/p7/P7/1P4P1/2KR4 b - - 0 28",
+     "boardT": 2187.5,
+     "fen": "r2q3r/4k1b1/1p1p1nBp/1PBPp1pP/p7/P4N2/1P3QP1/2KRR3 b - - 0 23",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 45,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2183.6
+    }
+   ]
+  },
+  {
+   "i": 149,
+   "ideas": []
+  }
+ ]
+}

@@ -1,0 +1,206 @@
+{
+ "moments": [
+  {
+   "i": 95,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says Bg5 check is the move to play, because it wins.",
+     "moves": [
+      "Bg5+"
+     ],
+     "squares": [
+      "g5",
+      "e8"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "g5"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "rnbqk2r/pp3ppp/2pb4/2n3B1/2B5/2N5/PPP1QPPP/2KR2NR b - - 3 10",
+     "boardT": 1212.5,
+     "fen": "rnbqk2r/pp3ppp/2pb4/2n3B1/2B5/2N5/PPP1QPPP/2KR2NR b - - 3 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "9035157235",
+     "boardPly": 18,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Bg5",
+     "t": 1214.0
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Says before a discovered check, look at every possible discovered check.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqk2r/pp3ppp/2pb4/2n3B1/2B5/2N5/PPP1QPPP/2KR2NR b - - 3 10",
+     "boardT": 1212.5,
+     "fen": "rnbqk2r/pp3ppp/2pb4/2n5/2B5/2N1B3/PPP1QPPP/2KR2NR w - - 2 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "9035157235",
+     "boardPly": 18,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1214.0
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says the Danish has been very successful, because people struggle with it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqk2r/pp3ppp/2pb4/2n3B1/2B5/2N5/PPP1QPPP/2KR2NR b - - 3 10",
+     "boardT": 1212.5,
+     "fen": "rnbqk2r/pp3ppp/2pb4/2n5/2B5/2N1B3/PPP1QPPP/2KR2NR w - - 2 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "9035157235",
+     "boardPly": 18,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1214.0
+    },
+    {
+     "kind": "habit",
+     "about": "board",
+     "text": "Says many players would take on c5 automatically, but he stops to ask what is best.",
+     "moves": [
+      "Bxc5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "rnbqk2r/pp3ppp/2pb4/2n3B1/2B5/2N5/PPP1QPPP/2KR2NR b - - 3 10",
+     "boardT": 1212.5,
+     "fen": "rnbqk2r/pp3ppp/2pb4/2n5/2B5/2N1B3/PPP1QPPP/2KR2NR w - - 2 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "9035157235",
+     "boardPly": 18,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1214.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Says the move leads to resignation.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "rnbqk2r/pp3ppp/2pb4/2n3B1/2B5/2N5/PPP1QPPP/2KR2NR b - - 3 10",
+     "boardT": 1212.5,
+     "fen": "rnbqk2r/pp3ppp/2pb4/2n5/2B5/2N1B3/PPP1QPPP/2KR2NR w - - 2 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "9035157235",
+     "boardPly": 18,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1214.0
+    }
+   ]
+  },
+  {
+   "i": 96,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says Black is already in very big trouble, maybe.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqk2r/pp3ppp/2pb4/2n3B1/2B5/2N5/PPP1QPPP/2KR2NR b - - 3 10",
+     "boardT": 1257.5,
+     "fen": "rnbqk2r/pppp1ppp/8/2b1P3/2B1n3/8/PPP2PPP/RNBQK1NR w KQkq - 2 5",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkb1r/pppp1ppp/8/4P3/2B1n3/8/PPP2PPP/RNBQK1NR b KQkq - 1 4",
+     "boardLine": [
+      "Bc5"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1249.5
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says Bc5 instead raises whether White can play Qd5.",
+     "moves": [
+      "Bc5",
+      "Qd5"
+     ],
+     "squares": [
+      "c5",
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqk2r/pp3ppp/2pb4/2n3B1/2B5/2N5/PPP1QPPP/2KR2NR b - - 3 10",
+     "boardT": 1257.5,
+     "fen": "rnbqk2r/pppp1ppp/8/2b1P3/2B1n3/8/PPP2PPP/RNBQK1NR w KQkq - 2 5",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkb1r/pppp1ppp/8/4P3/2B1n3/8/PPP2PPP/RNBQK1NR b KQkq - 1 4",
+     "boardLine": [
+      "Bc5"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1249.5
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says the Danish is a really fun opening to play.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "rnbqk2r/pp3ppp/2pb4/2n3B1/2B5/2N5/PPP1QPPP/2KR2NR b - - 3 10",
+     "boardT": 1257.5,
+     "fen": "rnbqk2r/pppp1ppp/8/2b1P3/2B1n3/8/PPP2PPP/RNBQK1NR w KQkq - 2 5",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkb1r/pppp1ppp/8/4P3/2B1n3/8/PPP2PPP/RNBQK1NR b KQkq - 1 4",
+     "boardLine": [
+      "Bc5"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1249.5
+    }
+   ]
+  }
+ ]
+}

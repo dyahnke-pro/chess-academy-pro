@@ -1,0 +1,152 @@
+{
+ "moments": [
+  {
+   "i": 108,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "King to e7 is the best practical try for Black, though he doubts anyone will find it.",
+     "moves": [
+      "Ke7"
+     ],
+     "squares": [
+      "e7"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk1nr/1p1n2b1/3p3p/1N1Pp1pP/p7/P3BN2/1PP2QP1/2KR1B1R b kq - 1 17",
+     "boardT": 1382.5,
+     "fen": "r1bqk1nr/1p1n2b1/2pppp1p/p5pP/3PPP2/2N1BN2/PPPQ2P1/2KR1B1R b kq - 1 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 21,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1377.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's position is falling apart, and these setups need patient, correct responses.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqk1nr/1p1n2b1/3p3p/1N1Pp1pP/p7/P3BN2/1PP2QP1/2KR1B1R b kq - 1 17",
+     "boardT": 1382.5,
+     "fen": "r1bqk1nr/1p1n2b1/2pppp1p/p5pP/3PPP2/2N1BN2/PPPQ2P1/2KR1B1R b kq - 1 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 21,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1377.8
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Against these setups, finish development first, then shut down the opponent's play.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqk1nr/1p1n2b1/3p3p/1N1Pp1pP/p7/P3BN2/1PP2QP1/2KR1B1R b kq - 1 17",
+     "boardT": 1382.5,
+     "fen": "r1bqk1nr/1p1n2b1/2pppp1p/p5pP/3PPP2/2N1BN2/PPPQ2P1/2KR1B1R b kq - 1 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 21,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1377.8
+    }
+   ]
+  },
+  {
+   "i": 109,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Now is the perfect time to complete development with the bishop to d3.",
+     "moves": [
+      "Bd3"
+     ],
+     "squares": [
+      "d3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk1nr/1p1n2b1/3p3p/1N1Pp1pP/p7/P3BN2/1PP2QP1/2KR1B1R b kq - 1 17",
+     "boardT": 1412.5,
+     "fen": "r1bq2nr/1p1nk1b1/3p3p/1N1Pp1pP/p7/P3BN2/1PP2QP1/2KR1B1R w - - 2 18",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1408.6
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "The knight sacrifice on g5 looks tempting, but it is not as convincing as it seems.",
+     "moves": [
+      "Nxg5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk1nr/1p1n2b1/3p3p/1N1Pp1pP/p7/P3BN2/1PP2QP1/2KR1B1R b kq - 1 17",
+     "boardT": 1407.5,
+     "fen": "r1bq2nr/1p1nk1b1/3p3p/1N1Pp1pP/p7/P2BBN2/1PP2QP1/2KR3R b - - 3 18",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1408.6
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "With development complete, the rooks gain access to open files, such as Rhf1 or Rhe1.",
+     "moves": [
+      "Rhf1",
+      "Rhe1"
+     ],
+     "squares": [
+      "f1",
+      "e1"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk1nr/1p1n2b1/3p3p/1N1Pp1pP/p7/P3BN2/1PP2QP1/2KR1B1R b kq - 1 17",
+     "boardT": 1407.5,
+     "fen": "r1bq2nr/1p1nk1b1/3p3p/1N1Pp1pP/p7/P2BBN2/1PP2QP1/2KR3R b - - 3 18",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1408.6
+    }
+   ]
+  }
+ ]
+}

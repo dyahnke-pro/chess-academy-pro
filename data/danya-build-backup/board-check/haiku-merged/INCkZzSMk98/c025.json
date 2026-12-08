@@ -1,0 +1,197 @@
+{
+ "moments": [
+  {
+   "i": 118,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "The f5 square is involved in everything here.",
+     "moves": [],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1422.5,
+     "fen": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 33,
+     "t": 1424.8
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Nf5 check does not work, and Bxf5 is the answer.",
+     "moves": [
+      "Nf5",
+      "Bxf5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1422.5,
+     "fen": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 33,
+     "t": 1424.8
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "The bishop is overloaded, guarding f5 and b7, so Nxb7 wins the exchange.",
+     "moves": [
+      "Nxb7"
+     ],
+     "squares": [
+      "f5",
+      "b7"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1422.5,
+     "fen": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 33,
+     "t": 1424.8
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He calls this a good example of this kind of thing happening.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta",
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1422.5,
+     "fen": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 33,
+     "t": 1424.8
+    }
+   ]
+  },
+  {
+   "i": 119,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Ne5 wins the game, he says.",
+     "moves": [
+      "Ne5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1452.5,
+     "fen": "5rk1/pppq1ppp/2nb1r2/8/3P2b1/2P2N2/PP1NBPPP/R2QR1K1 w - - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1460.6
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Bxg4 attacks the queen and the bishop, and dxc5 follows.",
+     "moves": [
+      "Bxg4",
+      "dxc5"
+     ],
+     "squares": [
+      "g4",
+      "c5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1477.5,
+     "fen": "5rk1/pppq1ppp/3b1r2/4P3/6b1/2P5/PP1NBPPP/R2QR1K1 b - - 0 15",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "5rk1/pppq1ppp/2nb1r2/8/3P2b1/2P2N2/PP1NBPPP/R2QR1K1 w - - 0 14",
+     "boardLine": [
+      "Ne5",
+      "Nxe5",
+      "dxe5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1460.6
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "If Be2, we recapture, and the rook defends the pawn.",
+     "moves": [
+      "Be2"
+     ],
+     "squares": [
+      "e2"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1467.5,
+     "fen": "5rk1/pppq1ppp/2n2r2/4b3/3P2B1/2P5/PP1N1PPP/R2QR1K1 b - - 0 15",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "5rk1/pppq1ppp/2nb1r2/8/3P2b1/2P2N2/PP1NBPPP/R2QR1K1 w - - 0 14",
+     "boardLine": [
+      "Ne5",
+      "Bxe5",
+      "Bxg4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1460.6
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Taking on e5 with the bishop is the easiest of the three captures Black has.",
+     "moves": [],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1467.5,
+     "fen": "5rk1/pppq1ppp/2n2r2/4b3/3P2B1/2P5/PP1N1PPP/R2QR1K1 b - - 0 15",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "5rk1/pppq1ppp/2nb1r2/8/3P2b1/2P2N2/PP1NBPPP/R2QR1K1 w - - 0 14",
+     "boardLine": [
+      "Ne5",
+      "Bxe5",
+      "Bxg4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1460.6
+    }
+   ]
+  }
+ ]
+}

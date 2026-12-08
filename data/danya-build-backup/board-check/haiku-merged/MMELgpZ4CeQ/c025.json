@@ -1,0 +1,140 @@
+{
+ "moments": [
+  {
+   "i": 110,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Shutting the game down cleanly is not easy, and there is no hurry; the position can be played positionally.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq2nr/1p1nk1b1/3p3p/1N1Pp1pP/p7/P3BN2/1PP2QP1/2KR1B1R w - - 2 18",
+     "boardT": 1432.5,
+     "fen": "r1bq3r/1p1nk1b1/3p1n1p/1N1Pp1pP/p7/P2BBN2/1PP2QP1/2KR3R w - - 4 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 36,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1432.2
+    }
+   ]
+  },
+  {
+   "i": 111,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "C4 solidifies the d5 pawn and makes sure everything is defended.",
+     "moves": [
+      "c4"
+     ],
+     "squares": [
+      "c4",
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq2nr/1p1nk1b1/3p3p/1N1Pp1pP/p7/P2BBN2/1PP2QP1/2KR3R b - - 3 18",
+     "boardT": 1447.5,
+     "fen": "r1bq3r/3nk1b1/1p1p1n1p/1N1Pp1pP/p1P5/P2BBN2/1P3QP1/2KR3R w - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1444.0
+    }
+   ]
+  },
+  {
+   "i": 112,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Simple developing moves bring pieces into play until a winning tactic appears.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq3r/1p1nk1b1/3p1n1p/1N1Pp1pP/p7/P2BBN2/1PP2QP1/2KR3R w - - 4 19",
+     "boardT": 1462.5,
+     "fen": "r1bq3r/3nk1b1/1p1p1n1p/1N1Pp1pP/p1P5/P2BBN2/1P3QP1/2KR3R w - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1462.7
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The bishop on g6 is a nice outpost worth occupying.",
+     "moves": [
+      "Bg6"
+     ],
+     "squares": [
+      "g6"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "g6"
+      }
+     ],
+     "fenBank": "r1bq3r/1p1nk1b1/3p1n1p/1N1Pp1pP/p7/P2BBN2/1PP2QP1/2KR3R w - - 4 19",
+     "boardT": 1462.5,
+     "fen": "r1bq3r/3nk1b1/1p1p1n1p/1N1Pp1pP/p1P5/P2BBN2/1P3QP1/2KR3R w - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1462.7
+    }
+   ]
+  },
+  {
+   "i": 113,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Next, the rook comes into the centre.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r1bq3r/1p1nk1b1/3p1n1p/1N1Pp1pP/p1P5/P2BBN2/1P3QP1/2KR3R b - - 0 19",
+     "boardT": 1482.5,
+     "fen": "r2q3r/3nk1b1/bp1p1nBp/1N1Pp1pP/p1P5/P3BN2/1P3QP1/2KRR3 b - - 3 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1480.7
+    }
+   ]
+  }
+ ]
+}

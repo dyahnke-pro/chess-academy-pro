@@ -1,0 +1,397 @@
+{
+ "moments": [
+  {
+   "i": 47,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "That was close, and White is up a piece with no compensation for Black.",
+     "moves": [
+      "Nd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "d5"
+      }
+     ],
+     "fenBank": "5rk1/ppp2ppp/4r3/3n4/3PN2q/2P5/PP2QPB1/R3R1K1 w - - 3 25",
+     "boardT": 527.5,
+     "fen": "5rk1/ppp2ppp/4rn2/8/3PN2q/2P3Q1/PP3PB1/R3R1K1 b - - 6 26",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 51,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 527.8
+    }
+   ]
+  },
+  {
+   "i": 48,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The attack has evaporated and White is good.",
+     "moves": [
+      "Qf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "f3"
+      }
+     ],
+     "fenBank": "5rk1/ppp2ppp/4r3/3n4/3PN2q/2P2Q2/PP3PB1/R3R1K1 b - - 4 25",
+     "boardT": 537.5,
+     "fen": "5rk1/ppp2ppp/4rn1q/8/3PN3/2P3Q1/PP3PB1/R3R1K1 w - - 7 27",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 52,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 538.8
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "The tactic he had in mind was very nice, but it did not happen.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5rk1/ppp2ppp/4r3/3n4/3PN2q/2P2Q2/PP3PB1/R3R1K1 b - - 4 25",
+     "boardT": 537.5,
+     "fen": "5rk1/ppp2ppp/4rn1q/8/3PN3/2P3Q1/PP3PB1/R3R1K1 w - - 7 27",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 52,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 538.8
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Knight to g5 lets White play aggressively.",
+     "moves": [
+      "Ng5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "e4"
+      }
+     ],
+     "fenBank": "5rk1/ppp2ppp/4r3/3n4/3PN2q/2P2Q2/PP3PB1/R3R1K1 b - - 4 25",
+     "boardT": 537.5,
+     "fen": "5rk1/ppp2ppp/4rn1q/8/3PN3/2P3Q1/PP3PB1/R3R1K1 w - - 7 27",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 52,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 538.8
+    }
+   ]
+  },
+  {
+   "i": 49,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The plan is to try to go for the kill.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5rk1/ppp2ppp/4rn2/8/3PN2q/2P2Q2/PP3PB1/R3R1K1 w - - 5 26",
+     "boardT": 552.5,
+     "fen": "5rk1/ppp2ppp/4rn1q/8/3PN3/2P3Q1/PP3PB1/R3R1K1 w - - 7 27",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 52,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 553.5
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "When you are a piece up, you do not always want to simplify and bail out.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5rk1/ppp2ppp/4rn2/8/3PN2q/2P2Q2/PP3PB1/R3R1K1 w - - 5 26",
+     "boardT": 552.5,
+     "fen": "5rk1/ppp2ppp/4rn1q/8/3PN3/2P3Q1/PP3PB1/R3R1K1 w - - 7 27",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 52,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 553.5
+    }
+   ]
+  },
+  {
+   "i": 50,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Knight to g5 may let Black answer with Nh5 and then Rg6, which is a little annoying.",
+     "moves": [
+      "Ng5",
+      "Nh5",
+      "Rg6"
+     ],
+     "squares": [
+      "g5",
+      "h5",
+      "g6"
+     ],
+     "pieces": [],
+     "fenBank": "5rk1/ppp2ppp/4rn2/8/3PN2q/2P3Q1/PP3PB1/R3R1K1 b - - 6 26",
+     "boardT": 562.5,
+     "fen": "5rk1/ppp2ppp/4rn1q/8/3PN3/2P3Q1/PP3PB1/R3R1K1 w - - 7 27",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 52,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 567.5
+    }
+   ]
+  },
+  {
+   "i": 51,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Knight to g5 is what worried him after the game.",
+     "moves": [
+      "Ng5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [],
+     "fenBank": "5rk1/ppp2ppp/4rn1q/8/3PN3/2P3Q1/PP3PB1/R3R1K1 w - - 7 27",
+     "boardT": 592.5,
+     "fen": "5rk1/ppQ2ppp/5r1q/8/3P4/2P5/PP3PB1/R3R1K1 b - - 0 28",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 55,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 588.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He is not worried about anything down the g-file.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5rk1/ppp2ppp/4rn1q/8/3PN3/2P3Q1/PP3PB1/R3R1K1 w - - 7 27",
+     "boardT": 592.5,
+     "fen": "5rk1/ppQ2ppp/5r1q/8/3P4/2P5/PP3PB1/R3R1K1 b - - 0 28",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 55,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 588.2
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Taking the pawn on c7 with the queen is a free option he wants to play.",
+     "moves": [
+      "Nxc7"
+     ],
+     "squares": [
+      "c7"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "5rk1/ppp2ppp/4rn1q/8/3PN3/2P3Q1/PP3PB1/R3R1K1 w - - 7 27",
+     "boardT": 592.5,
+     "fen": "5rk1/ppQ2ppp/5r1q/8/3P4/2P5/PP3PB1/R3R1K1 b - - 0 28",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 55,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 588.2
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "When up a piece, be careful about grabbing material, unless something can be taken for free.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5rk1/ppp2ppp/4rn1q/8/3PN3/2P3Q1/PP3PB1/R3R1K1 w - - 7 27",
+     "boardT": 592.5,
+     "fen": "5rk1/ppQ2ppp/5r1q/8/3P4/2P5/PP3PB1/R3R1K1 b - - 0 28",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 55,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 588.2
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "He admits he also missed the free capture.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5rk1/ppp2ppp/4rn1q/8/3PN3/2P3Q1/PP3PB1/R3R1K1 w - - 7 27",
+     "boardT": 592.5,
+     "fen": "5rk1/ppQ2ppp/5r1q/8/3P4/2P5/PP3PB1/R3R1K1 b - - 0 28",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 55,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 588.2
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "White has a choice here between Knight G5 and taking the pawn on c7.",
+     "moves": [
+      "Ng5"
+     ],
+     "squares": [
+      "g5",
+      "c7"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "5rk1/ppp2ppp/4rn1q/8/3PN3/2P3Q1/PP3PB1/R3R1K1 w - - 7 27",
+     "boardT": 592.5,
+     "fen": "5rk1/ppQ2ppp/5r1q/8/3P4/2P5/PP3PB1/R3R1K1 b - - 0 28",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 55,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 588.2
+    }
+   ]
+  },
+  {
+   "i": 52,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Taking on f6 is not dangerous at all.",
+     "moves": [
+      "Nxf6+"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "f6"
+      }
+     ],
+     "fenBank": "5rk1/ppp2ppp/4rN1q/8/3P4/2P3Q1/PP3PB1/R3R1K1 b - - 0 27",
+     "boardT": 607.5,
+     "fen": "5rk1/ppQ2ppp/5r2/8/3P4/2P5/PP1q1PB1/R3R1K1 w - - 1 29",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 56,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 606.2
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "White can just defend the pawn.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5rk1/ppp2ppp/4rN1q/8/3P4/2P3Q1/PP3PB1/R3R1K1 b - - 0 27",
+     "boardT": 607.5,
+     "fen": "5rk1/ppQ2ppp/5r2/8/3P4/2P5/PP1q1PB1/R3R1K1 w - - 1 29",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 56,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 606.2
+    }
+   ]
+  }
+ ]
+}

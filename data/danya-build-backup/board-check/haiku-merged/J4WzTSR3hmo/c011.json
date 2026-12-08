@@ -1,0 +1,150 @@
+{
+ "moments": [
+  {
+   "i": 39,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Queen takes b5 is his simple choice, not what he would play in a classical game.",
+     "moves": [
+      "Qxb5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "b5"
+      }
+     ],
+     "fenBank": "r3k2r/p1pqbpp1/3p1n1p/1Q1P4/8/P1N2N2/1PP2PPP/R1B2RK1 b kq - 0 14",
+     "boardT": 752.5,
+     "fen": "r3k2r/p1pqbpp1/3p1n1p/1Q1P4/8/P1N2N2/1PP2PPP/R1B2RK1 b kq - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 756.6
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Keeping queens on is a faster way to win, but this game is about laying groundwork.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3k2r/p1pqbpp1/3p1n1p/1Q1P4/8/P1N2N2/1PP2PPP/R1B2RK1 b kq - 0 14",
+     "boardT": 752.5,
+     "fen": "r3k2r/p1pqbpp1/3p1n1p/1Q1P4/8/P1N2N2/1PP2PPP/R1B2RK1 b kq - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 756.6
+    }
+   ]
+  },
+  {
+   "i": 40,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He calls Black's c6 a terrible move, since the square is attacked twice and defended once.",
+     "moves": [
+      "c6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "c6"
+      }
+     ],
+     "fenBank": "r3k2r/p2qbpp1/2pp1n1p/1Q1P4/8/P1N2N2/1PP2PPP/R1B2RK1 w kq - 0 15",
+     "boardT": 767.5,
+     "fen": "r3k2r/p2qbpp1/2pp1n1p/1Q1P4/8/P1N2N2/1PP2PPP/R1B2RK1 w kq - 0 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "c6",
+     "t": 775.9
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A square attacked twice and defended once is a clear target.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3k2r/p2qbpp1/2pp1n1p/1Q1P4/8/P1N2N2/1PP2PPP/R1B2RK1 w kq - 0 15",
+     "boardT": 777.5,
+     "fen": "r3k2r/p2qbpp1/2pp1n1p/1Q1P4/8/P1N2N2/1PP2PPP/R1B2RK1 w kq - 0 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 775.9
+    }
+   ]
+  },
+  {
+   "i": 41,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "He would take on c6 with the d-pawn, the move he would play.",
+     "moves": [
+      "dxc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "d5"
+      }
+     ],
+     "fenBank": "r3k2r/p2qbpp1/2pp1n1p/1Q1P4/8/P1N2N2/1PP2PPP/R1B2RK1 w kq - 0 15",
+     "boardT": 792.5,
+     "fen": "r3k2r/p2qbpp1/2pp1n1p/1Q1P4/8/P1N2N2/1PP2PPP/R1B2RK1 w kq - 0 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 794.2
+    }
+   ]
+  }
+ ]
+}

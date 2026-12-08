@@ -1,0 +1,196 @@
+{
+ "moments": [
+  {
+   "i": 67,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "Nd7 is not particularly common now, and he is unsure of its current evaluation.",
+     "moves": [
+      "Nd7"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pppnpppp/8/3nN3/3P4/8/PPP2PPP/RNBQKB1R w KQkq - 1 6",
+     "boardT": 1062.5,
+     "fen": "r1bqkb1r/pppnpppp/8/3nN3/3P4/8/PPP2PPP/RNBQKB1R w KQkq - 1 6",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 58,
+     "t": 1061.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He thinks the line might be a draw.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pppnpppp/8/3nN3/3P4/8/PPP2PPP/RNBQKB1R w KQkq - 1 6",
+     "boardT": 1062.5,
+     "fen": "r1bqkb1r/pppnpppp/8/3nN3/3P4/8/PPP2PPP/RNBQKB1R w KQkq - 1 6",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 58,
+     "t": 1061.5
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "White can repeat moves with Qg4, which is a repetition option.",
+     "moves": [
+      "Qg4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pppnpppp/8/3nN3/3P4/8/PPP2PPP/RNBQKB1R w KQkq - 1 6",
+     "boardT": 1062.5,
+     "fen": "r1bqkb1r/pppnpppp/8/3nN3/3P4/8/PPP2PPP/RNBQKB1R w KQkq - 1 6",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 58,
+     "t": 1061.5
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "The main move he sees here is c4, followed by Nf6, d5, Kd6, and then Qf7 threatening Qe6.",
+     "moves": [
+      "c4",
+      "Nf6",
+      "d5",
+      "Kd6",
+      "Qf7"
+     ],
+     "squares": [
+      "c4",
+      "f6",
+      "d5",
+      "d6",
+      "f7",
+      "e6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pppnpppp/8/3nN3/3P4/8/PPP2PPP/RNBQKB1R w KQkq - 1 6",
+     "boardT": 1062.5,
+     "fen": "r1bqkb1r/pppnpppp/8/3nN3/3P4/8/PPP2PPP/RNBQKB1R w KQkq - 1 6",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 58,
+     "t": 1061.5
+    }
+   ]
+  },
+  {
+   "i": 68,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "The line is crazy, and he leaves it for the viewer to investigate, as it is outside the speedrun's scope.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta",
+     "fenBank": "r1bqkb1r/pppnpppp/8/3nN3/3P4/8/PPP2PPP/RNBQKB1R w KQkq - 1 6",
+     "boardT": 1102.5,
+     "fen": "rnbqkb1r/ppp1pppp/3p4/3nP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkb1r/ppp1pppp/3p4/3nP3/3P4/8/PPP2PPP/RNBQKBNR w KQkq - 0 4",
+     "boardLine": [
+      "Nf3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1087.5
+    }
+   ]
+  },
+  {
+   "i": 69,
+   "ideas": []
+  },
+  {
+   "i": 70,
+   "ideas": []
+  },
+  {
+   "i": 71,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "After c4, the next step is the e-pawn taking on d6.",
+     "moves": [
+      "c4",
+      "exd6"
+     ],
+     "squares": [
+      "c4",
+      "d6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "c4"
+      }
+     ],
+     "fenBank": "rnbqkb1r/ppp1pppp/1n1p4/4P3/2PP4/8/PP3PPP/RNBQKBNR w KQkq - 1 5",
+     "boardT": 1107.5,
+     "fen": "rnbqkb1r/ppp1pppp/1n1p4/4P3/2PP4/8/PP3PPP/RNBQKBNR w KQkq - 1 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 8,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1108.0
+    }
+   ]
+  },
+  {
+   "i": 72,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "After exd6, Black can recapture with the c-pawn or the e-pawn, and cxd6 is the more tactical choice.",
+     "moves": [
+      "cxd6",
+      "exd6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/1n1P4/8/2PP4/8/PP3PPP/RNBQKBNR b KQkq - 0 5",
+     "boardT": 1112.5,
+     "fen": "rnbqkb1r/ppp1pppp/1n1P4/8/2PP4/8/PP3PPP/RNBQKBNR b KQkq - 0 5",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "rnbqkb1r/ppp1pppp/1n1p4/4P3/2PP4/8/PP3PPP/RNBQKBNR w KQkq - 1 5",
+     "boardLine": [
+      "exd6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1111.8
+    }
+   ]
+  }
+ ]
+}

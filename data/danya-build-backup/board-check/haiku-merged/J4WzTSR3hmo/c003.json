@@ -1,0 +1,118 @@
+{
+ "moments": [
+  {
+   "i": 13,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "He says the answer is to keep developing our pieces.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/ppp2ppp/2nppn2/8/3PP3/2NB1N2/PPP2PPP/R1BQK2R b KQkq - 3 5",
+     "boardT": 232.5,
+     "fen": "r1bqkb1r/ppp2pp1/2nppn1p/8/3PP3/2NB1N2/PPP2PPP/R1BQK2R w KQkq - 0 6",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 232.0
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Castling kingside is one of the standard developing moves here.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [
+      "g1",
+      "f1"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "w",
+       "square": "g1"
+      }
+     ],
+     "fenBank": "r1bqkb1r/ppp2pp1/2nppn1p/8/3PP3/2NB1N2/PPP2PPP/R1BQ1RK1 b kq - 1 6",
+     "boardT": 257.5,
+     "fen": "r1bqkb1r/p1p2pp1/1pnppn1p/8/3PP3/2NB1N2/PPP2PPP/R1BQ1RK1 w kq - 0 7",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 256.0
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Black's f8 bishop has not come out, and he wants to punish that slow development.",
+     "moves": [],
+     "squares": [
+      "f8"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "f8"
+      }
+     ],
+     "fenBank": "r1bqkb1r/ppp2pp1/2nppn1p/8/3PP3/2NB1N2/PPP2PPP/R1BQ1RK1 b kq - 1 6",
+     "boardT": 257.5,
+     "fen": "r1bqkb1r/p1p2pp1/1pnppn1p/8/3PP3/2NB1N2/PPP2PPP/R1BQ1RK1 w kq - 0 7",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 256.0
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Punishing slow development means opening the centre, which opens files and paths to the king.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/ppp2pp1/2nppn1p/8/3PP3/2NB1N2/PPP2PPP/R1BQ1RK1 b kq - 1 6",
+     "boardT": 282.5,
+     "fen": "r1bqkb1r/p1p2pp1/1pnppn1p/8/3PP3/2NB1N2/PPP2PPP/R1BQ1RK1 w kq - 0 7",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 281.9
+    }
+   ]
+  }
+ ]
+}

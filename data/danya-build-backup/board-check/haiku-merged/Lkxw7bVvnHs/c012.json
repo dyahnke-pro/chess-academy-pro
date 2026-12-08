@@ -1,0 +1,270 @@
+{
+ "moments": [
+  {
+   "i": 51,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "This line now has issues for White.",
+     "moves": [
+      "Nxe4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "e4"
+      }
+     ],
+     "fenBank": "rn1q1rk1/ppp1bppb/4p2p/3p4/3Pn2N/2N3P1/PPP2PBP/R1BQR1K1 w - - 0 10",
+     "boardT": 792.5,
+     "fen": "rn1q1rk1/ppp1bppb/4p2p/3p4/3Pn2N/2N3P1/PPP2PBP/R1BQR1K1 w - - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424814773",
+     "boardPly": 17,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Nxe4",
+     "t": 795.5
+    }
+   ]
+  },
+  {
+   "i": 52,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black is up a pawn after taking on h4.",
+     "moves": [
+      "Bxh4"
+     ],
+     "squares": [
+      "h4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "h4"
+      }
+     ],
+     "fenBank": "rn1q1rk1/ppp2ppb/4p2p/3p4/3PN2b/6P1/PPP2PBP/R1BQR1K1 w - - 0 11",
+     "boardT": 802.5,
+     "fen": "rn1q1rk1/ppp2ppb/4p2p/3p4/3PN2b/6P1/PPP2PBP/R1BQR1K1 w - - 0 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424814773",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 801.8
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "If White is clever, the knight goes to c5.",
+     "moves": [
+      "Nc5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "rn1q1rk1/ppp2ppb/4p2p/3p4/3PN2b/6P1/PPP2PBP/R1BQR1K1 w - - 0 11",
+     "boardT": 802.5,
+     "fen": "rn1q1rk1/ppp2ppb/4p2p/3p4/3PN2b/6P1/PPP2PBP/R1BQR1K1 w - - 0 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424814773",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 801.8
+    }
+   ]
+  },
+  {
+   "i": 53,
+   "ideas": []
+  },
+  {
+   "i": 54,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Black has ruined White's pawn structure.",
+     "moves": [
+      "dxe4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "e4"
+      }
+     ],
+     "fenBank": "rn1q1rk1/ppp2ppb/4p2p/8/3Pp2P/8/PPP2PBP/R1BQR1K1 w - - 0 12",
+     "boardT": 812.5,
+     "fen": "rn1q1rk1/ppp2ppb/4p2p/8/3Pp2P/8/PPP2PBP/R1BQR1K1 w - - 0 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424814773",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 812.0
+    }
+   ]
+  },
+  {
+   "i": 55,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Taking here loses, because Bxb7 wins the exchange.",
+     "moves": [
+      "Bxb7"
+     ],
+     "squares": [
+      "b7"
+     ],
+     "pieces": [],
+     "fenBank": "rn1q1rk1/ppp2ppb/4p2p/8/3PB2P/8/PPP2P1P/R1BQR1K1 b - - 0 12",
+     "boardT": 827.5,
+     "fen": "rn1q1rk1/ppp2ppb/4p2p/8/3PB2P/8/PPP2P1P/R1BQR1K1 b - - 0 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424814773",
+     "boardPly": 23,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 826.9
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "A sacrifice is worth considering, but it is not how Black plays; he plays meat and potatoes.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rn1q1rk1/ppp2ppb/4p2p/8/3PB2P/8/PPP2P1P/R1BQR1K1 b - - 0 12",
+     "boardT": 827.5,
+     "fen": "rn1q1rk1/ppp2ppb/4p2p/8/3PB2P/8/PPP2P1P/R1BQR1K1 b - - 0 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424814773",
+     "boardPly": 23,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 826.9
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "A rook on e4 could lift to g4, which is unpleasant.",
+     "moves": [],
+     "squares": [
+      "e4",
+      "g4"
+     ],
+     "pieces": [],
+     "fenBank": "rn1q1rk1/ppp2ppb/4p2p/8/3PB2P/8/PPP2P1P/R1BQR1K1 b - - 0 12",
+     "boardT": 827.5,
+     "fen": "rn1q1rk1/ppp2ppb/4p2p/8/3PB2P/8/PPP2P1P/R1BQR1K1 b - - 0 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424814773",
+     "boardPly": 23,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 826.9
+    },
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "The bishop is not really under threat, and the king can take back.",
+     "moves": [],
+     "squares": [
+      "h7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "h7"
+      }
+     ],
+     "fenBank": "rn1q1rk1/ppp2ppb/4p2p/8/3PB2P/8/PPP2P1P/R1BQR1K1 b - - 0 12",
+     "boardT": 827.5,
+     "fen": "rn1q1rk1/ppp2ppb/4p2p/8/3PB2P/8/PPP2P1P/R1BQR1K1 b - - 0 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424814773",
+     "boardPly": 23,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 826.9
+    }
+   ]
+  },
+  {
+   "i": 56,
+   "ideas": [
+    {
+     "kind": "tactic-missed",
+     "about": "try",
+     "text": "b6 blunders the rook, because White takes the knight on c6.",
+     "moves": [
+      "b6"
+     ],
+     "squares": [
+      "b6",
+      "c6"
+     ],
+     "pieces": [],
+     "boardCheck": "ok",
+     "fenBank": "rn1q1rk1/ppp2ppb/4p2p/8/3PB2P/8/PPP2P1P/R1BQR1K1 b - - 0 12",
+     "boardT": 847.5,
+     "fen": "rn1q1rk1/ppp2ppb/4p2p/8/3PB2P/8/PPP2P1P/R1BQR1K1 b - - 0 12",
+     "boardKind": "game",
+     "boardGame": "11424814773",
+     "boardPly": 23,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 847.6
+    }
+   ]
+  }
+ ]
+}

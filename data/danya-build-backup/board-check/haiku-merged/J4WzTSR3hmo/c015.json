@@ -1,0 +1,193 @@
+{
+ "moments": [
+  {
+   "i": 52,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Pushing the b-pawn to b4 would be a blunder here.",
+     "moves": [
+      "b4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "b2"
+      }
+     ],
+     "fenBank": "1r6/p1rkbpp1/3p1n1p/3P4/3N4/P1N1B3/1PP2PPP/R4RK1 w - - 4 19",
+     "boardT": 992.5,
+     "fen": "1r6/p1rkbpp1/3p1n1p/3P4/3N4/P1N1B3/1PP2PPP/R4RK1 w - - 4 19",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 36,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 990.9
+    }
+   ]
+  },
+  {
+   "i": 53,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Rook to b1 is a necessity to guard the pawn for now, not a permanent setup.",
+     "moves": [
+      "Rab1"
+     ],
+     "squares": [
+      "b1",
+      "b2"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "b1"
+      }
+     ],
+     "fenBank": "1r6/p1rkbpp1/3p1n1p/3P4/3N4/P1N1B3/1PP2PPP/1R3RK1 b - - 5 19",
+     "boardT": 1007.5,
+     "fen": "1r6/p1rkbpp1/3p1n1p/3P4/3N4/P1N1B3/1PP2PPP/1R3RK1 b - - 5 19",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 36,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Rab1",
+     "t": 1010.2
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "After Nb5, Black's rook can slide to b7 and hit the knight.",
+     "moves": [
+      "Nb5",
+      "Rb7"
+     ],
+     "squares": [
+      "b5",
+      "b7"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "c7"
+      },
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "c3"
+      }
+     ],
+     "fenBank": "1r6/p1rkbpp1/3p1n1p/3P4/3N4/P1N1B3/1PP2PPP/1R3RK1 b - - 5 19",
+     "boardT": 1012.5,
+     "fen": "1r6/p1rkbpp1/3p1n1p/3P4/3N4/P1N1B3/1PP2PPP/1R3RK1 b - - 5 19",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 37,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1010.2
+    },
+    {
+     "text": "The pawn on b2 defends the knight on c3, which is why the rook has to guard that pawn for now.",
+     "kind": "piece-square",
+     "about": "board",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fieldCheck": "missed idea given as text only",
+     "checked": "added-by-checker",
+     "kindWas": "unknown",
+     "sub": "re-kinded",
+     "fenBank": "1r6/p1rkbpp1/3p1n1p/3P4/3N4/P1N1B3/1PP2PPP/1R3RK1 b - - 5 19",
+     "boardT": 1012.5,
+     "fen": "1r6/p1rkbpp1/3p1n1p/3P4/3N4/P1N1B3/1PP2PPP/1R3RK1 b - - 5 19",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 37,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1010.2
+    }
+   ]
+  },
+  {
+   "i": 54,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Knight to c6 next would protect the pawn and attack the rook on b8.",
+     "moves": [
+      "Nc6"
+     ],
+     "squares": [
+      "c6",
+      "b8"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "d4"
+      }
+     ],
+     "fenBank": "1r6/p1rkbpp1/3p1n1p/3P4/3N4/P1N1B3/1PP2PPP/1R3RK1 b - - 5 19",
+     "boardT": 1022.5,
+     "fen": "1r6/p1rkbpp1/3p1n1p/3P4/3N4/P1N1B3/1PP2PPP/1R3RK1 b - - 5 19",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 37,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1031.6
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Breaking basic principles does not matter much while he is a piece up.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "1r6/p1rkbpp1/3p1n1p/3P4/3N4/P1N1B3/1PP2PPP/1R3RK1 b - - 5 19",
+     "boardT": 1022.5,
+     "fen": "1r6/p1rkbpp1/3p1n1p/3P4/3N4/P1N1B3/1PP2PPP/1R3RK1 b - - 5 19",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 37,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1031.6
+    }
+   ]
+  }
+ ]
+}

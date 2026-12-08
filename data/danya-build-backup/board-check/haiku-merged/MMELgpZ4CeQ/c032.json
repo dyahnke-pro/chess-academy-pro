@@ -1,0 +1,374 @@
+{
+ "moments": [
+  {
+   "i": 138,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "There was no hurry for the a3 reply to Black's a4.",
+     "moves": [
+      "a4",
+      "a3"
+     ],
+     "squares": [
+      "a4",
+      "a3"
+     ],
+     "pieces": [],
+     "fenBank": "r2k3r/6b1/3Q1n1p/1P1PRBpP/p7/P7/1P4P1/2KR4 b - - 0 28",
+     "boardT": 1867.5,
+     "fen": "r1bqk1nr/1p1n2b1/2pppp1p/p5pP/3PPP2/2N1BN2/PPPQ2P1/2KR1B1R b kq - 1 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 21,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1874.4
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's knight to b6 came when almost all of White's pieces were already developed.",
+     "moves": [
+      "Nb6"
+     ],
+     "squares": [
+      "b6"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r2k3r/6b1/3Q1n1p/1P1PRBpP/p7/P7/1P4P1/2KR4 b - - 0 28",
+     "boardT": 1867.5,
+     "fen": "r1bqk1nr/1p1n2b1/2pppp1p/p5pP/3PPP2/2N1BN2/PPPQ2P1/2KR1B1R b kq - 1 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 21,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1874.4
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The d5 push works like a charm for White.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "r2k3r/6b1/3Q1n1p/1P1PRBpP/p7/P7/1P4P1/2KR4 b - - 0 28",
+     "boardT": 1867.5,
+     "fen": "r1bqk1nr/1p1n2b1/2pppp1p/p5pP/3PPP2/2N1BN2/PPPQ2P1/2KR1B1R b kq - 1 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 21,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1874.4
+    },
+    {
+     "kind": "trade",
+     "about": "board",
+     "text": "The sequence cxd5, exd5, then e5 follows.",
+     "moves": [
+      "cxd5",
+      "exd5",
+      "e5"
+     ],
+     "squares": [
+      "d5",
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "r2k3r/6b1/3Q1n1p/1P1PRBpP/p7/P7/1P4P1/2KR4 b - - 0 28",
+     "boardT": 1867.5,
+     "fen": "r1bqk1nr/1p1n2b1/2pppp1p/p5pP/3PPP2/2N1BN2/PPPQ2P1/2KR1B1R b kq - 1 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 21,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1874.4
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Do not analyze games like this with the computer; its top move is unfindable.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2k3r/6b1/3Q1n1p/1P1PRBpP/p7/P7/1P4P1/2KR4 b - - 0 28",
+     "boardT": 1867.5,
+     "fen": "r1bqk1nr/1p1n2b1/2pppp1p/p5pP/3PPP2/2N1BN2/PPPQ2P1/2KR1B1R b kq - 1 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 21,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1874.4
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "The computer's top move is Ne4, which looks unfindable.",
+     "moves": [
+      "Ne4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [],
+     "fenBank": "r2k3r/6b1/3Q1n1p/1P1PRBpP/p7/P7/1P4P1/2KR4 b - - 0 28",
+     "boardT": 1857.5,
+     "fen": "r1bqk2r/1p1n1pb1/2p2n1p/p3p2P/4P2R/2N1B3/PPPQ2P1/2KR1BN1 b kq - 3 14",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqk1nr/1p1n1pb1/2ppp2p/p5pP/3PPP2/2N1B3/PPPQ2P1/2KR1BNR b kq - 0 10",
+     "boardLine": [
+      "gxf4",
+      "Bxf4",
+      "e5",
+      "dxe5",
+      "dxe5",
+      "Be3",
+      "Ngf6",
+      "Rh4"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1874.4
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He asks viewers to work out the idea behind Ne4.",
+     "moves": [
+      "Ne4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "question-to-viewers",
+     "fenBank": "r2k3r/6b1/3Q1n1p/1P1PRBpP/p7/P7/1P4P1/2KR4 b - - 0 28",
+     "boardT": 1857.5,
+     "fen": "r1bqk2r/1p1n1pb1/2p2n1p/p3p2P/4P2R/2N1B3/PPPQ2P1/2KR1BN1 b kq - 3 14",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqk1nr/1p1n1pb1/2ppp2p/p5pP/3PPP2/2N1B3/PPPQ2P1/2KR1BNR b kq - 0 10",
+     "boardLine": [
+      "gxf4",
+      "Bxf4",
+      "e5",
+      "dxe5",
+      "dxe5",
+      "Be3",
+      "Ngf6",
+      "Rh4"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1874.4
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Once Ne4 is played, the follow-up is very findable.",
+     "moves": [
+      "Ne4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [],
+     "fenBank": "r2k3r/6b1/3Q1n1p/1P1PRBpP/p7/P7/1P4P1/2KR4 b - - 0 28",
+     "boardT": 1857.5,
+     "fen": "r1bqk2r/1p1n1pb1/2p2n1p/p3p2P/4P2R/2N1B3/PPPQ2P1/2KR1BN1 b kq - 3 14",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqk1nr/1p1n1pb1/2ppp2p/p5pP/3PPP2/2N1B3/PPPQ2P1/2KR1BNR b kq - 0 10",
+     "boardLine": [
+      "gxf4",
+      "Bxf4",
+      "e5",
+      "dxe5",
+      "dxe5",
+      "Be3",
+      "Ngf6",
+      "Rh4"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1874.4
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "In the computer line, Black answers Ne4 with gxf4.",
+     "moves": [
+      "Ne4",
+      "gxf4"
+     ],
+     "squares": [
+      "e4",
+      "f4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "r2k3r/6b1/3Q1n1p/1P1PRBpP/p7/P7/1P4P1/2KR4 b - - 0 28",
+     "boardT": 1857.5,
+     "fen": "r1bqk2r/1p1n1pb1/2p2n1p/p3p2P/4P2R/2N1B3/PPPQ2P1/2KR1BN1 b kq - 3 14",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqk1nr/1p1n1pb1/2ppp2p/p5pP/3PPP2/2N1B3/PPPQ2P1/2KR1BNR b kq - 0 10",
+     "boardLine": [
+      "gxf4",
+      "Bxf4",
+      "e5",
+      "dxe5",
+      "dxe5",
+      "Be3",
+      "Ngf6",
+      "Rh4"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1874.4
+    }
+   ]
+  },
+  {
+   "i": 139,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Qb4 attacks d6, which he calls a fork on b6 and d6.",
+     "moves": [
+      "Qb4"
+     ],
+     "squares": [
+      "b4",
+      "d6",
+      "b6"
+     ],
+     "pieces": [],
+     "fenBank": "r2k3r/6b1/3Q1n1p/1P1PRBpP/p7/P7/1P4P1/2KR4 b - - 0 28",
+     "boardT": 1907.5,
+     "fen": "r2k3r/6b1/3Q1n1p/1P1PRBpP/p7/P7/1P4P1/2KR4 b - - 0 28",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 61,
+     "t": 1905.3
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After fxe3, Nd6+ makes everything collapse for Black.",
+     "moves": [
+      "fxe3",
+      "Nd6+"
+     ],
+     "squares": [
+      "e3",
+      "d6"
+     ],
+     "pieces": [],
+     "fenBank": "r2k3r/6b1/3Q1n1p/1P1PRBpP/p7/P7/1P4P1/2KR4 b - - 0 28",
+     "boardT": 1907.5,
+     "fen": "r2k3r/6b1/3Q1n1p/1P1PRBpP/p7/P7/1P4P1/2KR4 b - - 0 28",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 61,
+     "t": 1905.3
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If the king steps to f8, White wins a bunch of minor pieces.",
+     "moves": [
+      "Kf8"
+     ],
+     "squares": [
+      "f8"
+     ],
+     "pieces": [],
+     "fenBank": "r2k3r/6b1/3Q1n1p/1P1PRBpP/p7/P7/1P4P1/2KR4 b - - 0 28",
+     "boardT": 1907.5,
+     "fen": "r2k3r/6b1/3Q1n1p/1P1PRBpP/p7/P7/1P4P1/2KR4 b - - 0 28",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 61,
+     "t": 1905.3
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "After Kd7 he would not be fully confident in White's play.",
+     "moves": [
+      "Kd7"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [],
+     "fenBank": "r2k3r/6b1/3Q1n1p/1P1PRBpP/p7/P7/1P4P1/2KR4 b - - 0 28",
+     "boardT": 1907.5,
+     "fen": "r2k3r/6b1/3Q1n1p/1P1PRBpP/p7/P7/1P4P1/2KR4 b - - 0 28",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 61,
+     "t": 1905.3
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "The computer's Nf7 is a slightly weird move.",
+     "moves": [
+      "Nf7"
+     ],
+     "squares": [
+      "f7"
+     ],
+     "pieces": [],
+     "fenBank": "r2k3r/6b1/3Q1n1p/1P1PRBpP/p7/P7/1P4P1/2KR4 b - - 0 28",
+     "boardT": 1907.5,
+     "fen": "r2k3r/6b1/3Q1n1p/1P1PRBpP/p7/P7/1P4P1/2KR4 b - - 0 28",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 61,
+     "t": 1905.3
+    }
+   ]
+  }
+ ]
+}

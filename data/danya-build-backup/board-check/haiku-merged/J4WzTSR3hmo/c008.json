@@ -1,0 +1,129 @@
+{
+ "moments": [
+  {
+   "i": 29,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "After queen takes d7 he saw the open e-file and the loose knight on b4.",
+     "moves": [
+      "Qxd7"
+     ],
+     "squares": [
+      "d7",
+      "b4"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "d7"
+      },
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "b4"
+      }
+     ],
+     "fenBank": "r3kb1r/p1pq1pp1/1p1p1n1p/3P4/1n6/2N2N2/PPP2PPP/R1BQ1RK1 w kq - 0 11",
+     "boardT": 552.5,
+     "fen": "r3kb1r/p1pq1pp1/1p1p1n1p/3P4/1n6/2N2N2/PPP2PPP/R1BQ1RK1 w kq - 0 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 19,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Qxd7",
+     "t": 568.8
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Minor pieces sitting on your side are vulnerable to pawn attacks, so push them away.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3kb1r/p1pq1pp1/1p1p1n1p/3P4/1n6/2N2N2/PPP2PPP/R1BQ1RK1 w kq - 0 11",
+     "boardT": 567.5,
+     "fen": "r3kb1r/p1pq1pp1/1p1p1n1p/3P4/1n6/2N2N2/PPP2PPP/R1BQ1RK1 w kq - 0 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 568.8
+    }
+   ]
+  },
+  {
+   "i": 30,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "A3 should be played whatever the follow-up, since the knight must retreat to a6.",
+     "moves": [
+      "a3",
+      "Na6"
+     ],
+     "squares": [
+      "a3",
+      "b4",
+      "a6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "a3"
+      },
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "b4"
+      }
+     ],
+     "fenBank": "r3kb1r/p1pq1pp1/1p1p1n1p/3P4/1n6/P1N2N2/1PP2PPP/R1BQ1RK1 b kq - 0 11",
+     "boardT": 587.5,
+     "fen": "r3kb1r/p1pq1pp1/1p1p1n1p/3P4/1n6/P1N2N2/1PP2PPP/R1BQ1RK1 b kq - 0 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 597.2
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Loose pieces that no pawn defends drop off, the LPDO rule he repeats from past speedruns.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3kb1r/p1pq1pp1/1p1p1n1p/3P4/1n6/P1N2N2/1PP2PPP/R1BQ1RK1 b kq - 0 11",
+     "boardT": 587.5,
+     "fen": "r3kb1r/p1pq1pp1/1p1p1n1p/3P4/1n6/P1N2N2/1PP2PPP/R1BQ1RK1 b kq - 0 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 597.2
+    }
+   ]
+  }
+ ]
+}

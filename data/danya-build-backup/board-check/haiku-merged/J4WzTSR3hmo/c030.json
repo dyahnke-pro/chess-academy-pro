@@ -1,0 +1,240 @@
+{
+ "moments": [
+  {
+   "i": 105,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Restriction is a simple concept a beginner can learn: control the squares a knight can use.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/B2N2R1/7p/7k/3p2Q1/P7/2P2PPP/1R4K1 b - - 2 36",
+     "boardT": 1817.5,
+     "fen": "r2q1b1r/p1pk1pp1/np1p1n1p/3P4/8/P1N2N2/1PP2PPP/R1BQ1RK1 w - - 1 12",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2qkb1r/p1pB1pp1/1p1p1n1p/3P4/1n6/2N2N2/PPP2PPP/R1BQ1RK1 b kq - 0 10",
+     "boardLine": [
+      "Kxd7",
+      "a3",
+      "Na6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1817.8
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "A knight with one free square is restricted, and b8 is fully restricted.",
+     "moves": [],
+     "squares": [
+      "b8"
+     ],
+     "pieces": [],
+     "fenBank": "8/B2N2R1/7p/7k/3p2Q1/P7/2P2PPP/1R4K1 b - - 2 36",
+     "boardT": 1817.5,
+     "fen": "r2q1b1r/p1pk1pp1/np1p1n1p/3P4/8/P1N2N2/1PP2PPP/R1BQ1RK1 w - - 1 12",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2qkb1r/p1pB1pp1/1p1p1n1p/3P4/1n6/2N2N2/PPP2PPP/R1BQ1RK1 b kq - 0 10",
+     "boardLine": [
+      "Kxd7",
+      "a3",
+      "Na6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1817.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He calls this a horrendous position, objectively losing.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/B2N2R1/7p/7k/3p2Q1/P7/2P2PPP/1R4K1 b - - 2 36",
+     "boardT": 1817.5,
+     "fen": "r2q1b1r/p1pk1pp1/np1p1n1p/3P4/8/P1N2N2/1PP2PPP/R1BQ1RK1 w - - 1 12",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2qkb1r/p1pB1pp1/1p1p1n1p/3P4/1n6/2N2N2/PPP2PPP/R1BQ1RK1 b kq - 0 10",
+     "boardLine": [
+      "Kxd7",
+      "a3",
+      "Na6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1817.8
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "After Qd7, a3 picks up the knight and ends the game.",
+     "moves": [
+      "Qd7",
+      "a3"
+     ],
+     "squares": [
+      "d7",
+      "a3"
+     ],
+     "pieces": [],
+     "fenBank": "8/B2N2R1/7p/7k/3p2Q1/P7/2P2PPP/1R4K1 b - - 2 36",
+     "boardT": 1817.5,
+     "fen": "r2q1b1r/p1pk1pp1/np1p1n1p/3P4/8/P1N2N2/1PP2PPP/R1BQ1RK1 w - - 1 12",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2qkb1r/p1pB1pp1/1p1p1n1p/3P4/1n6/2N2N2/PPP2PPP/R1BQ1RK1 b kq - 0 10",
+     "boardLine": [
+      "Kxd7",
+      "a3",
+      "Na6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1817.8
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "To find the important squares, look at the one square the enemy knight can still move to.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "8/B2N2R1/7p/7k/3p2Q1/P7/2P2PPP/1R4K1 b - - 2 36",
+     "boardT": 1817.5,
+     "fen": "r2q1b1r/p1pk1pp1/np1p1n1p/3P4/8/P1N2N2/1PP2PPP/R1BQ1RK1 w - - 1 12",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2qkb1r/p1pB1pp1/1p1p1n1p/3P4/1n6/2N2N2/PPP2PPP/R1BQ1RK1 b kq - 0 10",
+     "boardLine": [
+      "Kxd7",
+      "a3",
+      "Na6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1817.8
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "With the knight restricted, White can keep developing.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "8/B2N2R1/7p/7k/3p2Q1/P7/2P2PPP/1R4K1 b - - 2 36",
+     "boardT": 1817.5,
+     "fen": "r2q1b1r/p1pk1pp1/np1p1n1p/3P4/8/P1N2N2/1PP2PPP/R1BQ1RK1 w - - 1 12",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2qkb1r/p1pB1pp1/1p1p1n1p/3P4/1n6/2N2N2/PPP2PPP/R1BQ1RK1 b kq - 0 10",
+     "boardLine": [
+      "Kxd7",
+      "a3",
+      "Na6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1817.8
+    }
+   ]
+  },
+  {
+   "i": 106,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Nd4 is a nice move that centralizes the knight.",
+     "moves": [
+      "Nd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "8/B2N2R1/7p/7k/3p2Q1/P7/2P2PPP/1R4K1 b - - 2 36",
+     "boardT": 1852.5,
+     "fen": "r3kb1r/p1pq1pp1/1p1p1n1p/3P4/1n6/P1N2N2/1PP2PPP/R1BQ1RK1 b kq - 0 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1848.2
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Rb1 does not look pretty but does a lot: it defends the pawn and keeps it from being given away.",
+     "moves": [
+      "Rb1"
+     ],
+     "squares": [
+      "b1"
+     ],
+     "pieces": [],
+     "fenBank": "8/B2N2R1/7p/7k/3p2Q1/P7/2P2PPP/1R4K1 b - - 2 36",
+     "boardT": 1852.5,
+     "fen": "r3kb1r/p1pq1pp1/1p1p1n1p/3P4/1n6/P1N2N2/1PP2PPP/R1BQ1RK1 b kq - 0 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1848.2
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Nc6 wins both rooks and the pawn, and promoting to a queen converts easily.",
+     "moves": [
+      "Nc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [],
+     "fenBank": "8/B2N2R1/7p/7k/3p2Q1/P7/2P2PPP/1R4K1 b - - 2 36",
+     "boardT": 1852.5,
+     "fen": "r3kb1r/p1pq1pp1/1p1p1n1p/3P4/1n6/P1N2N2/1PP2PPP/R1BQ1RK1 b kq - 0 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1848.2
+    }
+   ]
+  }
+ ]
+}

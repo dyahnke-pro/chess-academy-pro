@@ -1,0 +1,140 @@
+{
+ "moments": [
+  {
+   "i": 4,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He says he has to be careful, because he has to recognise a trap.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppppp1pp/8/5p2/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+     "boardT": 402.5,
+     "fen": "r4rk1/pp2ppbp/2n1b1p1/8/4B3/2P1BN2/PP3PPP/3RK2R w K - 1 15",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "84390012291",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 17,
+     "t": 403.0
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "He says he will play h5 to open some files.",
+     "moves": [
+      "h5"
+     ],
+     "squares": [
+      "h5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppppp1pp/8/5p2/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+     "boardT": 402.5,
+     "fen": "r4rk1/pp2ppbp/2n1b1p1/8/4B3/2P1BN2/PP3PPP/3RK2R w K - 1 15",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "84390012291",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 17,
+     "t": 403.0
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He notes there are about 26 seconds on the clock.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppppp1pp/8/5p2/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+     "boardT": 402.5,
+     "fen": "r4rk1/pp2ppbp/2n1b1p1/8/4B3/2P1BN2/PP3PPP/3RK2R w K - 1 15",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "84390012291",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 17,
+     "t": 403.0
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "He says his only job here is not to get mated.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppppp1pp/8/5p2/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+     "boardT": 492.5,
+     "fen": "8/1p1r1p2/p5k1/5pB1/2Pr3p/4R3/1PB2PK1/8 w - - 1 57",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "84390012291",
+     "boardPly": 112,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 19,
+     "t": 492.5
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "He says a mate on f3 is the way he could lose this game.",
+     "moves": [],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppppp1pp/8/5p2/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+     "boardT": 492.5,
+     "fen": "8/1p1r1p2/p5k1/5pB1/2Pr3p/4R3/1PB2PK1/8 w - - 1 57",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "84390012291",
+     "boardPly": 112,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 19,
+     "t": 492.5
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "He says a certain move is the right one here, but he is unsure how to follow it up.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppppp1pp/8/5p2/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+     "boardT": 492.5,
+     "fen": "8/1p1r1p2/p5k1/5pB1/2Pr3p/4R3/1PB2PK1/8 w - - 1 57",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "84390012291",
+     "boardPly": 112,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 19,
+     "t": 492.5
+    }
+   ]
+  }
+ ]
+}

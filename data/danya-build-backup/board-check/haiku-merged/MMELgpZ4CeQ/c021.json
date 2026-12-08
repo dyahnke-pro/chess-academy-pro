@@ -1,0 +1,194 @@
+{
+ "moments": [
+  {
+   "i": 97,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "D5 is the strike square, because three pawns and pieces already control it.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk1nr/1p4b1/1npppp1p/6pP/p2PPP2/P1N1BN2/1PPQ2P1/2KR1B1R w kq - 1 13",
+     "boardT": 1182.5,
+     "fen": "r1bqk1nr/1p4b1/1npppp1p/6pP/p2PPP2/P1N1BN2/1PPQ2P1/2KR1B1R w kq - 1 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 25,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "d5",
+     "t": 1175.3
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "E5 is the other central break, but he prefers d5.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk1nr/1p4b1/1npppp1p/6pP/p2PPP2/P1N1BN2/1PPQ2P1/2KR1B1R w kq - 1 13",
+     "boardT": 1182.5,
+     "fen": "r1bqk1nr/1p4b1/1npppp1p/3P2pP/p3PP2/P1N1BN2/1PPQ2P1/2KR1B1R b kq - 0 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 25,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1175.3
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The d5 push also makes contact with the knight on b6.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5",
+      "b6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "b6"
+      }
+     ],
+     "fenBank": "r1bqk1nr/1p4b1/1npppp1p/6pP/p2PPP2/P1N1BN2/1PPQ2P1/2KR1B1R w kq - 1 13",
+     "boardT": 1182.5,
+     "fen": "r1bqk1nr/1p4b1/1npppp1p/6pP/p2PPP2/P1N1BN2/1PPQ2P1/2KR1B1R w kq - 1 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 25,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "d5",
+     "t": 1175.3
+    }
+   ]
+  },
+  {
+   "i": 98,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's queen is tied up on d8 and the game is essentially lost for Black.",
+     "moves": [],
+     "squares": [
+      "d8"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "d8"
+      }
+     ],
+     "fenBank": "r1bqk1nr/1p4b1/1npppp1p/3P2pP/p3PP2/P1N1BN2/1PPQ2P1/2KR1B1R b kq - 0 13",
+     "boardT": 1202.5,
+     "fen": "r1bqk1nr/1p4b1/1npppp1p/3P2pP/p3PP2/P1N1BN2/1PPQ2P1/2KR1B1R b kq - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 25,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1201.7
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "No deep calculation is needed here; development decides it, and Black has almost nothing developed.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqk1nr/1p4b1/1npppp1p/3P2pP/p3PP2/P1N1BN2/1PPQ2P1/2KR1B1R b kq - 0 13",
+     "boardT": 1202.5,
+     "fen": "r1bqk1nr/1p4b1/1npppp1p/3P2pP/p3PP2/P1N1BN2/1PPQ2P1/2KR1B1R b kq - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 25,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1201.7
+    }
+   ]
+  },
+  {
+   "i": 99,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "A check on b5 is unnecessary, since it goes nowhere; he just takes.",
+     "moves": [],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk1nr/1p4b1/1n1ppp1p/3p2pP/p3PP2/P1N1BN2/1PPQ2P1/2KR1B1R w kq - 0 14",
+     "boardT": 1222.5,
+     "fen": "r1bqk1nr/1p4b1/1n1ppp1p/3P2pP/p4P2/P1N1BN2/1PPQ2P1/2KR1B1R b kq - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 27,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1220.1
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "He is anticipating e5 next, although many other ideas are available.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk1nr/1p4b1/1n1ppp1p/3p2pP/p3PP2/P1N1BN2/1PPQ2P1/2KR1B1R w kq - 0 14",
+     "boardT": 1222.5,
+     "fen": "r1bqk1nr/1p4b1/1n1ppp1p/3P2pP/p4P2/P1N1BN2/1PPQ2P1/2KR1B1R b kq - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 27,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1220.1
+    }
+   ]
+  }
+ ]
+}

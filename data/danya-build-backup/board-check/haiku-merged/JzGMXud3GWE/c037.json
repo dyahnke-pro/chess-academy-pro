@@ -1,0 +1,114 @@
+{
+ "moments": [
+  {
+   "i": 86,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says he is still in good shape and winning this game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 6782.5,
+     "fen": "r2q1rk1/ppp1bppp/1n2p3/n4b2/3P1B2/1BN2N2/PPP2PPP/R2QR1K1 w - - 6 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81976743913",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 18,
+     "t": 6780.4
+    },
+    {
+     "kind": "trade",
+     "about": "board",
+     "text": "Says trading pieces is fine for him here.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 6782.5,
+     "fen": "r2q1rk1/ppp1bppp/1n2p3/n4b2/3P1B2/1BN2N2/PPP2PPP/R2QR1K1 w - - 6 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81976743913",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 18,
+     "t": 6780.4
+    }
+   ]
+  },
+  {
+   "i": 87,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says he is still winning.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 6872.5,
+     "fen": "6b1/3r2p1/6k1/3r2p1/3b1B2/3N1P1P/3R2PK/4R3 b - - 0 48",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81976743913",
+     "boardPly": 95,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 17,
+     "t": 6873.1
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says the opponent is down the exchange but will not resign.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 6872.5,
+     "fen": "6b1/3r2p1/6k1/3r2p1/3b1B2/3N1P1P/3R2PK/4R3 b - - 0 48",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81976743913",
+     "boardPly": 95,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 17,
+     "t": 6873.1
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Says he has to win another game, and then another after that.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 6872.5,
+     "fen": "6b1/3r2p1/6k1/3r2p1/3b1B2/3N1P1P/3R2PK/4R3 b - - 0 48",
+     "boardKind": "game",
+     "boardGame": "81976743913",
+     "boardPly": 95,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 17,
+     "t": 6873.1
+    }
+   ]
+  }
+ ]
+}

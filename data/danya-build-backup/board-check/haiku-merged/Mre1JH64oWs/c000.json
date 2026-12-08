@@ -1,0 +1,220 @@
+{
+ "moments": [
+  {
+   "i": 0,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White's e3 is not a bad move in itself.",
+     "moves": [
+      "e3"
+     ],
+     "squares": [
+      "e3"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppp1pppp/8/3p4/8/4P3/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+     "boardT": 22.5,
+     "fen": "rnbqkbnr/ppp1pppp/8/3p4/8/3PP3/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "40721376233",
+     "boardPly": 3,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 21.2
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "His usual answer to e3 is d5.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppp1pppp/8/3p4/8/4P3/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+     "boardT": 22.5,
+     "fen": "rnbqkbnr/ppp1pppp/8/3p4/8/3PP3/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "40721376233",
+     "boardPly": 3,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 21.2
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He is rated 1688 and wants to pass 1700 against a 1699 opponent.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta",
+     "fenBank": "rnbqkbnr/ppp1pppp/8/3p4/8/4P3/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+     "boardT": 22.5,
+     "fen": "rnbqkbnr/ppp1pppp/8/3p4/8/3PP3/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "40721376233",
+     "boardPly": 3,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 21.2
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "This setup will probably turn into a hippo.",
+     "moves": [
+      "d3"
+     ],
+     "squares": [
+      "d3"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppp1pppp/8/3p4/8/3PP3/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+     "boardT": 22.5,
+     "fen": "rnbqkbnr/ppp1pppp/8/3p4/8/3PP3/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "40721376233",
+     "boardPly": 3,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 23.8
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "ideas": []
+  },
+  {
+   "i": 3,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "Nd2 looks like a reverse hippo.",
+     "moves": [
+      "Nd2"
+     ],
+     "squares": [
+      "d2"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppp2ppp/8/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR b KQkq - 1 3",
+     "boardT": 32.5,
+     "fen": "rnbqkbnr/ppp2ppp/8/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR b KQkq - 1 3",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "40721376233",
+     "boardPly": 5,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 31.2
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He will not go through his preferred setup again here.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta",
+     "fenBank": "rnbqkbnr/ppp2ppp/8/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR b KQkq - 1 3",
+     "boardT": 32.5,
+     "fen": "rnbqkbnr/ppp2ppp/8/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR b KQkq - 1 3",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "40721376233",
+     "boardPly": 5,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 31.2
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "ideas": []
+  },
+  {
+   "i": 5,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Against these openings his setup is the pawn on c6 with the bishop on d6, played immediately or in either order.",
+     "moves": [
+      "c6",
+      "Bd6"
+     ],
+     "squares": [
+      "c6",
+      "d6"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp2ppp/5n2/3pp3/8/3PP2P/PPPN1PP1/R1BQKBNR b KQkq - 0 4",
+     "boardT": 47.5,
+     "fen": "rnbqkb1r/ppp2ppp/5n2/3pp3/8/3PP2P/PPPN1PP1/R1BQKBNR b KQkq - 0 4",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "40721376233",
+     "boardPly": 7,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 49.2
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He asks viewers to name the defining feature of that setup.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "question-to-viewers",
+     "fenBank": "rnbqkb1r/ppp2ppp/5n2/3pp3/8/3PP2P/PPPN1PP1/R1BQKBNR b KQkq - 0 4",
+     "boardT": 47.5,
+     "fen": "rnbqkb1r/ppp2ppp/5n2/3pp3/8/3PP2P/PPPN1PP1/R1BQKBNR b KQkq - 0 4",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "40721376233",
+     "boardPly": 7,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 49.2
+    }
+   ]
+  }
+ ]
+}

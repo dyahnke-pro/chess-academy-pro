@@ -1,0 +1,207 @@
+{
+ "moments": [
+  {
+   "i": 22,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says the position is good for him but not amazing.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppppp1pp/8/5p2/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+     "boardT": 2007.5,
+     "fen": "k1r1b2r/pp3pR1/1q2p2p/2npN2P/3N2P1/PPP5/1K2QP2/2R5 w - - 3 32",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "84391728013",
+     "boardPly": 62,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 15,
+     "t": 2014.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He asks whether the knight move to g6 was a blunder and says it was not.",
+     "moves": [
+      "Ng6"
+     ],
+     "squares": [
+      "g6"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppppp1pp/8/5p2/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+     "boardT": 2007.5,
+     "fen": "k1r1b2r/pp3pR1/1q2p2p/2npN2P/3N2P1/PPP5/1K2QP2/2R5 w - - 3 32",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "84391728013",
+     "boardPly": 62,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 15,
+     "t": 2014.8
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He thinks the opponent is calculating too, but says he let the pieces reach good squares.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppppp1pp/8/5p2/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+     "boardT": 2007.5,
+     "fen": "k1r1b2r/pp3pR1/1q2p2p/2npN2P/3N2P1/PPP5/1K2QP2/2R5 w - - 3 32",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "84391728013",
+     "boardPly": 62,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 15,
+     "t": 2014.8
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "He says the opponent will play Bg5 and win.",
+     "moves": [
+      "Bg5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppppp1pp/8/5p2/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+     "boardT": 2032.5,
+     "fen": "r2qkb1r/3bpp1p/p4np1/1ppP4/8/1QPP1N2/PP3PPP/RNB1K2R b KQkq - 0 9",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "84391751519",
+     "boardPly": 17,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 15,
+     "t": 2014.8
+    },
+    {
+     "kind": "king-safety",
+     "about": "general",
+     "text": "He says the position is double-edged and he has to castle and win.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppppp1pp/8/5p2/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+     "boardT": 2007.5,
+     "fen": "k1r1b2r/pp3pR1/1q2p2p/2npN2P/3N2P1/PPP5/1K2QP2/2R5 w - - 3 32",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "84391728013",
+     "boardPly": 62,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 15,
+     "t": 2014.8
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "He says he is setting up a mate with h4 and a rook move.",
+     "moves": [
+      "h4"
+     ],
+     "squares": [
+      "h4"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppppp1pp/8/5p2/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+     "boardT": 2097.5,
+     "fen": "2r5/Q4pk1/p5pp/1p1q4/4b3/7P/P1N2PP1/2R3K1 w - - 1 32",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "84391751519",
+     "boardPly": 62,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 15,
+     "t": 2104.4
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He says that was a huge win.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppppp1pp/8/5p2/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+     "boardT": 2097.5,
+     "fen": "2r5/Q4pk1/p5pp/1p1q4/4b3/7P/P1N2PP1/2R3K1 w - - 1 32",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "84391751519",
+     "boardPly": 62,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 15,
+     "t": 2104.4
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He says he can take a little time, because people see so much.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "rnbqkbnr/ppppp1pp/8/5p2/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+     "boardT": 2097.5,
+     "fen": "2r5/Q4pk1/p5pp/1p1q4/4b3/7P/P1N2PP1/2R3K1 w - - 1 32",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "84391751519",
+     "boardPly": 62,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 15,
+     "t": 2104.4
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says he is not playing well, though he had to take the chance here.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppppp1pp/8/5p2/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+     "boardT": 2097.5,
+     "fen": "2r5/Q4pk1/p5pp/1p1q4/4b3/7P/P1N2PP1/2R3K1 w - - 1 32",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "84391751519",
+     "boardPly": 62,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 15,
+     "t": 2104.4
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,197 @@
+{
+ "moments": [
+  {
+   "i": 81,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If White's rook takes the knight, Black can take the bishop on b2 and come out a pawn up.",
+     "moves": [
+      "Rxc6",
+      "Bxb2"
+     ],
+     "squares": [
+      "c6",
+      "b2"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "c1"
+      }
+     ],
+     "fenBank": "8/3r2pp/2npk3/1p2p3/1P2P3/r1B2P1P/6PK/2RR4 b - - 0 30",
+     "boardT": 1432.5,
+     "fen": "8/3r2pp/2npk3/1p2p3/1P2P3/r1B2P1P/6PK/2RR4 b - - 0 30",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 59,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1434.4
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black keeps hunting the pawn on b3.",
+     "moves": [],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "b4"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "8/3r2pp/2npk3/1p2p3/1P2P3/r1B2P1P/6PK/2RR4 b - - 0 30",
+     "boardT": 1432.5,
+     "fen": "8/3r2pp/2npk3/1p2p3/1P2P3/r1B2P1P/6PK/2RR4 b - - 0 30",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 59,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1434.4
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "In endgames there are often two ways to do the same thing, such as rook a4 or rook b3.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/3r2pp/2npk3/1p2p3/1P2P3/r1B2P1P/6PK/2RR4 b - - 0 30",
+     "boardT": 1432.5,
+     "fen": "8/3r2pp/2npk3/1p2p3/1P2P3/r1B2P1P/6PK/2RR4 b - - 0 30",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 59,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1434.4
+    }
+   ]
+  },
+  {
+   "i": 82,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Rook d5 attacks the b5 pawn, and Nxb4 then loses to Rxb5 pinning the knight to the rook on b3.",
+     "moves": [
+      "Rd5",
+      "Nxb4",
+      "Rxb5"
+     ],
+     "squares": [
+      "d5",
+      "b5",
+      "b4",
+      "b3"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "d1"
+      }
+     ],
+     "fenBank": "8/3r2pp/2npk3/1p2p3/1P2P3/1rB2P1P/6PK/2RR4 w - - 1 31",
+     "boardT": 1462.5,
+     "fen": "8/3r2pp/2npk3/1p2p3/1P2P3/1rB2P1P/6PK/2RR4 w - - 1 31",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 60,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1471.2
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Rook to b7 would defend the b5 pawn, but it leaves the d6 pawn without a defender.",
+     "moves": [
+      "Rb7"
+     ],
+     "squares": [
+      "b7",
+      "b5",
+      "d6"
+     ],
+     "pieces": [],
+     "fenBank": "8/3r2pp/2npk3/1p2p3/1P2P3/1rB2P1P/6PK/2RR4 w - - 1 31",
+     "boardT": 1462.5,
+     "fen": "8/3r2pp/2npk3/1p2p3/1P2P3/1rB2P1P/6PK/2RR4 w - - 1 31",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 60,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1471.2
+    }
+   ]
+  },
+  {
+   "i": 83,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "The white rook cannot leave c1, because the bishop on c3 would hang.",
+     "moves": [
+      "Rc1"
+     ],
+     "squares": [
+      "c1",
+      "c3"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "c1"
+      },
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c3"
+      }
+     ],
+     "fenBank": "8/3r2pp/2npk3/1p2p3/1P2P3/1rB2PKP/6P1/2RR4 b - - 2 31",
+     "boardT": 1492.5,
+     "fen": "8/3r2pp/2npk3/1p2p3/1P2P3/1rB2P1P/6PK/2RR4 w - - 1 31",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 60,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1494.3
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,178 @@
+{
+ "moments": [
+  {
+   "i": 71,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Says White threatens to castle and that causes concrete problems.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [
+      "g1",
+      "f1"
+     ],
+     "pieces": [],
+     "fenBank": "2k5/ppp5/2P1p3/1P3p2/P7/5PqK/5b2/8 w - - 1 36",
+     "boardT": 717.5,
+     "fen": "r1bk1b1r/ppp1pppp/5n2/1B6/4pB2/5P2/PPP3PP/R3K1NR b KQ - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bk1b1r/ppp1pppp/5n2/1n6/4pB2/5P2/PPP3PP/R3KBNR w KQ - 0 8",
+     "boardLine": [
+      "Bxb5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 718.7
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Says c6 is the way to deal with it, then Bd7 or Ke8 follows.",
+     "moves": [
+      "c6",
+      "Bd7",
+      "Ke8"
+     ],
+     "squares": [
+      "c6",
+      "d7",
+      "e8"
+     ],
+     "pieces": [],
+     "fenBank": "2k5/ppp5/2P1p3/1P3p2/P7/5PqK/5b2/8 w - - 1 36",
+     "boardT": 717.5,
+     "fen": "r1bk1b1r/ppp1pppp/5n2/1B6/4pB2/5P2/PPP3PP/R3K1NR b KQ - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bk1b1r/ppp1pppp/5n2/1n6/4pB2/5P2/PPP3PP/R3KBNR w KQ - 0 8",
+     "boardLine": [
+      "Bxb5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 718.7
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says Black is up two pawns and in great shape.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2k5/ppp5/2P1p3/1P3p2/P7/5PqK/5b2/8 w - - 1 36",
+     "boardT": 717.5,
+     "fen": "r1bk1b1r/ppp1pppp/5n2/1B6/4pB2/5P2/PPP3PP/R3K1NR b KQ - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bk1b1r/ppp1pppp/5n2/1n6/4pB2/5P2/PPP3PP/R3KBNR w KQ - 0 8",
+     "boardLine": [
+      "Bxb5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 718.7
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Says a grandmaster down two pawns in an endgame is basically finished, though not yet over.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "2k5/ppp5/2P1p3/1P3p2/P7/5PqK/5b2/8 w - - 1 36",
+     "boardT": 717.5,
+     "fen": "r1bk1b1r/ppp1pppp/5n2/1B6/4pB2/5P2/PPP3PP/R3K1NR b KQ - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bk1b1r/ppp1pppp/5n2/1n6/4pB2/5P2/PPP3PP/R3KBNR w KQ - 0 8",
+     "boardLine": [
+      "Bxb5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 718.7
+    }
+   ]
+  },
+  {
+   "i": 72,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says the game is effectively over after White's blunder of the knight.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2k5/ppp5/2P1p3/1P3p2/P7/5PqK/5b2/8 w - - 1 36",
+     "boardT": 757.5,
+     "fen": "r1bk1b1r/ppp1pppp/3n1n2/1B6/4pB2/5P2/PPP3PP/2KR2NR b - - 3 9",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "9034014655",
+     "boardPly": 17,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 758.4
+    },
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "Says Black must stop the knight from reaching g5.",
+     "moves": [],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [],
+     "fenBank": "2k5/ppp5/2P1p3/1P3p2/P7/5PqK/5b2/8 w - - 1 36",
+     "boardT": 757.5,
+     "fen": "r1bk1b1r/ppp1pppp/3n1n2/1B6/4pB2/5P2/PPP3PP/2KR2NR b - - 3 9",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "9034014655",
+     "boardPly": 17,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 758.4
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Says the plan is to bring the rook in, move the king away and trade down.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2k5/ppp5/2P1p3/1P3p2/P7/5PqK/5b2/8 w - - 1 36",
+     "boardT": 757.5,
+     "fen": "r1bk1b1r/ppp1pppp/3n1n2/1B6/4pB2/5P2/PPP3PP/2KR2NR b - - 3 9",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "9034014655",
+     "boardPly": 17,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 758.4
+    }
+   ]
+  }
+ ]
+}

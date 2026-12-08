@@ -1,0 +1,176 @@
+{
+ "moments": [
+  {
+   "i": 30,
+   "ideas": [
+    {
+     "kind": "king-safety",
+     "about": "general",
+     "text": "He says he should have stopped the attack on the kingside, which was not precise enough.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppppp1pp/8/5p2/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+     "boardT": 2737.5,
+     "fen": "r3k2r/pp1b1pp1/2n1p2p/2qpP3/5Q2/2PB1N2/P1P2PPP/R3R1K1 b kq - 3 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "84392953117",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 15,
+     "t": 2731.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He says he should have won, since he was ahead on time and had a good position.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppppp1pp/8/5p2/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+     "boardT": 2737.5,
+     "fen": "r3k2r/pp1b1pp1/2n1p2p/2qpP3/5Q2/2PB1N2/P1P2PPP/R3R1K1 b kq - 3 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "84392953117",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 15,
+     "t": 2731.2
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "He calls his own move stupid.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppppp1pp/8/5p2/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+     "boardT": 2737.5,
+     "fen": "r3k2r/pp1b1pp1/2n1p2p/2qpP3/5Q2/2PB1N2/P1P2PPP/R3R1K1 b kq - 3 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "84392953117",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 15,
+     "t": 2731.2
+    },
+    {
+     "kind": "king-safety",
+     "about": "try",
+     "text": "He says the opponent is about to castle quickly.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppppp1pp/8/5p2/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+     "boardT": 2737.5,
+     "fen": "r3k2r/pp1b1pp1/2n1p2p/2qpP3/5Q2/2PB1N2/P1P2PPP/R3R1K1 b kq - 3 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "84392953117",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 15,
+     "t": 2731.2
+    }
+   ]
+  },
+  {
+   "i": 31,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "He says g5 is his best chance here.",
+     "moves": [
+      "g5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppppp1pp/8/5p2/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+     "boardT": 2792.5,
+     "fen": "5k2/p2b1p2/1p2p2p/3pP2P/3N1PP1/P1rPR3/6K1/8 w - - 1 40",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "84392953117",
+     "boardPly": 78,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 16,
+     "t": 2820.7
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says the opponent is pushing and winning, and is playing perfectly.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppppp1pp/8/5p2/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+     "boardT": 2817.5,
+     "fen": "4b3/8/1p2P1kp/p2p4/3N1p2/2rP4/6K1/4R3 w - - 0 49",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "84392953117",
+     "boardPly": 96,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 16,
+     "t": 2820.7
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He says he needs to flag the opponent here.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppppp1pp/8/5p2/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+     "boardT": 2817.5,
+     "fen": "4b3/8/1p2P1kp/p2p4/3N1p2/2rP4/6K1/4R3 w - - 0 49",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "84392953117",
+     "boardPly": 96,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 16,
+     "t": 2820.7
+    }
+   ]
+  },
+  {
+   "i": 32,
+   "ideas": []
+  },
+  {
+   "i": 33,
+   "ideas": []
+  },
+  {
+   "i": 34,
+   "ideas": []
+  },
+  {
+   "i": 35,
+   "ideas": []
+  }
+ ]
+}

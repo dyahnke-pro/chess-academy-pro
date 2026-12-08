@@ -1,0 +1,66 @@
+{
+ "moments": [
+  {
+   "i": 85,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "After e4, White runs out of a plan, while Black still has c5 available.",
+     "moves": [
+      "e4"
+     ],
+     "squares": [
+      "e4",
+      "c5"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "rn1qr2k/ppp1bpp1/4pn1p/3p1b2/3P4/2N2NP1/PPP1PPBP/R1BQR1K1 w - - 8 10",
+     "boardT": 1317.5,
+     "fen": "rn1qk2r/ppp1bpp1/4pn1p/3p1b2/3P4/2N2NP1/PPP1PPBP/R1BQR1K1 b kq - 3 7",
+     "boardKind": "game",
+     "boardGame": "11424814773",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1324.4
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "Black's bishop on f5 will keep working through the light squares, which White cannot control.",
+     "moves": [],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "f5"
+      }
+     ],
+     "fenBank": "rn1qr2k/ppp1bpp1/4pn1p/3p1b2/3P4/2N2NP1/PPP1PPBP/R1BQR1K1 w - - 8 10",
+     "boardT": 1322.5,
+     "fen": "r2q1rk1/ppp2ppb/2n1p2p/8/3PB2P/8/PPP2P1P/R1BQR1K1 w - - 1 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "11424814773",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1324.4
+    }
+   ]
+  },
+  {
+   "i": 86,
+   "ideas": []
+  }
+ ]
+}

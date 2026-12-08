@@ -1,0 +1,171 @@
+{
+ "moments": [
+  {
+   "i": 14,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Black's Be6 does not change White's plan, so White castles.",
+     "moves": [
+      "O-O",
+      "Be6"
+     ],
+     "squares": [
+      "g1"
+     ],
+     "pieces": [],
+     "fenBank": "r2qk2r/ppp2ppp/2npbn2/2b1p3/4P3/2NP1NP1/PPP2PBP/R1BQ1RK1 b kq - 2 7",
+     "boardT": 162.5,
+     "fen": "r3k2r/pppq1ppp/2npbn2/2b1p3/4P3/2NP1NP1/PPP2PBP/R1BQ1RK1 w kq - 3 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125397508029",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 161.2
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "ideas": [
+    {
+     "kind": "history",
+     "about": "board",
+     "text": "The Qd7 system is not very common at top level.",
+     "moves": [
+      "Qd7"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "d7"
+      }
+     ],
+     "fenBank": "r3k2r/pppq1ppp/2npbn2/2b1p3/4P3/2NP1NP1/PPP2PBP/R1BQ1RK1 w kq - 3 8",
+     "boardT": 172.5,
+     "fen": "r1bqk2r/ppp2ppp/2np1n2/2b1p3/4P3/2NP1NP1/PPP2PBP/R1BQK2R b KQkq - 0 6",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125397508029",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 166.2
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "ideas": []
+  },
+  {
+   "i": 17,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Usually both sides castle kingside, and the game becomes a more positional battle.",
+     "moves": [
+      "Bc8"
+     ],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "r1bqk2r/ppp2ppp/2np1n2/2b1p3/4P3/2NP1NP1/PPP2PBP/R1BQR2K w kq - 7 10",
+     "boardT": 172.5,
+     "fen": "r1bqk2r/ppp2ppp/2np1n2/2b1p3/4P3/2NP1NP1/PPP2PBP/R1BQK2R b KQkq - 0 6",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125397508029",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 174.0
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "A Bh3 plan with the h-pawn run and queenside castling looks scary, but it can be fought.",
+     "moves": [
+      "Bh3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": [],
+     "fenBank": "r3k2r/pppq1ppp/2npbn2/2b1p3/4P3/2NP1NP1/PPP2PBP/R1BQ1RK1 w kq - 11 12",
+     "boardT": 192.5,
+     "fen": "r3k2r/pppq1ppp/2npbn2/2b1p3/4P3/2NP1NP1/PPP2PBP/R1BQ1RK1 w kq - 3 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "125397508029",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 191.3
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Black's position has more flaws and holes than it first seems.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3k2r/pppq1ppp/2npbn2/2b1p3/4P3/2NP1NP1/PPP2PBP/R1BQ1RK1 w kq - 11 12",
+     "boardT": 192.5,
+     "fen": "r3k2r/pppq1ppp/2npbn2/2b1p3/4P3/2NP1NP1/PPP2PBP/R1BQ1RK1 w kq - 3 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "125397508029",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 191.3
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "White has a couple of ways to fight this system.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3k2r/pppq1ppp/2npbn2/2b1p3/4P3/2NP1NP1/PPP2PBP/R1BQ1RK1 w kq - 11 12",
+     "boardT": 192.5,
+     "fen": "r3k2r/pppq1ppp/2npbn2/2b1p3/4P3/2NP1NP1/PPP2PBP/R1BQ1RK1 w kq - 3 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "125397508029",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 191.3
+    }
+   ]
+  }
+ ]
+}

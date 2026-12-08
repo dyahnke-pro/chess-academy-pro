@@ -1,0 +1,88 @@
+{
+ "moments": [
+  {
+   "i": 107,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Some of White's moves were at grandmaster level, such as Qe6 and Rd1.",
+     "moves": [
+      "Qe6",
+      "Rd1"
+     ],
+     "squares": [
+      "e6",
+      "d1"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "cheat-analysis",
+     "fenBank": "8/2r3pp/3pk3/4p3/1R2P3/5PKP/6P1/8 w - - 1 38",
+     "boardT": 2017.5,
+     "fen": "8/2r3pp/3pk3/4p3/1R2P3/5PKP/6P1/8 w - - 1 38",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 38,
+     "t": 2015.8
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Evidence that would hold up in court is not there, which is why anti-cheating methods exist.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "cheat-analysis",
+     "fenBank": "8/2r3pp/3pk3/4p3/1R2P3/5PKP/6P1/8 w - - 1 38",
+     "boardT": 2017.5,
+     "fen": "8/2r3pp/3pk3/4p3/1R2P3/5PKP/6P1/8 w - - 1 38",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 38,
+     "t": 2015.8
+    }
+   ]
+  },
+  {
+   "i": 108,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Being reported does not mean being convicted, since chess.com treats all reports the same.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "cheat-analysis",
+     "fenBank": "8/2r3pp/3pk3/4p3/1R2P3/5PKP/6P1/8 w - - 1 38",
+     "boardT": 2052.5,
+     "fen": "8/2r3pp/3pk3/4p3/1R2P3/5PKP/6P1/8 w - - 1 38",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 39,
+     "t": 2052.9
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He gives a 95 per cent belief that the opponent cheated, or that he is extremely underrated.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "cheat-analysis",
+     "fenBank": "8/2r3pp/3pk3/4p3/1R2P3/5PKP/6P1/8 w - - 1 38",
+     "boardT": 2052.5,
+     "fen": "8/2r3pp/3pk3/4p3/1R2P3/5PKP/6P1/8 w - - 1 38",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 39,
+     "t": 2052.9
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,179 @@
+{
+ "moments": [
+  {
+   "i": 28,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He says he is up a full piece, and the opponent has no pawn for it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 1407.5,
+     "fen": "rnbqkb1r/ppp2ppp/4pn2/6B1/3Pp3/2N5/PPP2PPP/R2QKBNR w KQkq - 0 5",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81971355667",
+     "boardPly": 8,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 18,
+     "t": 1406.6
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "He calls the move c4 another stupid move, though he considers it.",
+     "moves": [
+      "c4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 1412.5,
+     "fen": "r1bqkb1r/ppp2pp1/4pN1p/8/3P4/5N2/PPP2PPP/R2QKB1R b KQkq - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81971355667",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 18,
+     "t": 1406.6
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He asks whether he is giving everything up, but still says he is completely winning.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 1407.5,
+     "fen": "rnbqkb1r/ppp2ppp/4pn2/6B1/3Pp3/2N5/PPP2PPP/R2QKBNR w KQkq - 0 5",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81971355667",
+     "boardPly": 8,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 18,
+     "t": 1406.6
+    }
+   ]
+  },
+  {
+   "i": 29,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He says he was so winning that the game was already a win for him.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 1497.5,
+     "fen": "6R1/p1k5/4p2p/4P3/1P5P/2rp2P1/5PK1/8 b - - 1 41",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "8/p1k5/4p1Rp/4P3/1P5P/2rp2P1/5PK1/8 w - - 0 41",
+     "boardLine": [
+      "Rg8"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 17,
+     "t": 1499.3
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "If the opponent plays a rook to d1, he has a rook answer on e1.",
+     "moves": [
+      "Rd1",
+      "Re1"
+     ],
+     "squares": [
+      "d1",
+      "e1"
+     ],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 1482.5,
+     "fen": "1kbq4/pp3pp1/4p2p/4P3/1P5P/2P1RB2/3r1PP1/5QK1 w - - 3 31",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81971355667",
+     "boardPly": 60,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 17,
+     "t": 1499.3
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "He decides he needs to play more actively.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 1497.5,
+     "fen": "6R1/p1k5/4p2p/4P3/1P5P/2rp2P1/5PK1/8 b - - 1 41",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "8/p1k5/4p1Rp/4P3/1P5P/2rp2P1/5PK1/8 w - - 0 41",
+     "boardLine": [
+      "Rg8"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 17,
+     "t": 1499.3
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "He notices Black's bishop on b7 after first thinking otherwise.",
+     "moves": [],
+     "squares": [
+      "b7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "b7"
+      }
+     ],
+     "checked": "added-by-checker",
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 1497.5,
+     "fen": "6R1/p1k5/4p2p/4P3/1P5P/2rp2P1/5PK1/8 b - - 1 41",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "8/p1k5/4p1Rp/4P3/1P5P/2rp2P1/5PK1/8 w - - 0 41",
+     "boardLine": [
+      "Rg8"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 17,
+     "t": 1499.3
+    }
+   ]
+  }
+ ]
+}

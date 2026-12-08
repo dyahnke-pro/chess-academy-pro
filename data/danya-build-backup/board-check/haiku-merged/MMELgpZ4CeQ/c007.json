@@ -1,0 +1,182 @@
+{
+ "moments": [
+  {
+   "i": 35,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "He cannot guarantee that he reacted correctly to Be6.",
+     "moves": [
+      "Be6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "self-assessment",
+     "fenBank": "r2qk2r/ppp2ppp/2npbn2/2b1p3/4P3/2NP1NP1/PPP2PBP/R1BQK2R w KQkq - 1 7",
+     "boardT": 417.5,
+     "fen": "r2qk2r/ppp2ppp/2npbn2/2b1p3/4P3/2NP1NP1/PPP2PBP/R1BQK2R w KQkq - 1 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "125397508029",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 416.0
+    }
+   ]
+  },
+  {
+   "i": 36,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He will check this with an engine because he is not sure of his reaction.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qk2r/ppp2ppp/2npbn2/2b1p3/4P3/2NP1NP1/PPP2PBP/R1BQ1RK1 b kq - 2 7",
+     "boardT": 417.5,
+     "fen": "r2qk2r/ppp2ppp/2npbn2/2b1p3/4P3/2NP1NP1/PPP2PBP/R1BQK2R w KQkq - 1 7",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125397508029",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 419.5
+    }
+   ]
+  },
+  {
+   "i": 37,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "The Gleck is not an opening for a long middlegame; quick miniatures come when Black does not react well.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pppp1ppp/2n2n2/4p3/4P3/2N2NP1/PPPP1P1P/R1BQKB1R b KQkq - 0 4",
+     "boardT": 442.5,
+     "fen": "r3k2r/pppq1ppp/2npbn2/2b1p1B1/4P3/2NP1NP1/PPP2PBP/R2Q1RK1 b kq - 4 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125397508029",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 439.2
+    }
+   ]
+  },
+  {
+   "i": 38,
+   "ideas": []
+  },
+  {
+   "i": 39,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Black's castling is actually a mistake.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [
+      "g8"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pppp1ppp/2n2n2/2b1p3/4P3/2N2NP1/PPPP1PBP/R1BQK2R w KQ - 3 6",
+     "boardT": 477.5,
+     "fen": "r1bq1rk1/pppp1ppp/2n2n2/2b1N3/4P3/2N3P1/PPPP1PBP/R1BQK2R b KQ - 0 6",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/4P3/2N2NP1/PPPP1PBP/R1BQK2R b KQkq - 2 5",
+     "boardLine": [
+      "O-O",
+      "Nxe5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 469.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black makes common-sense developing moves but is just much worse.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pppp1ppp/2n2n2/2b1p3/4P3/2N2NP1/PPPP1PBP/R1BQK2R w KQ - 3 6",
+     "boardT": 477.5,
+     "fen": "r1bq1rk1/pppp1ppp/2n2n2/2b1N3/4P3/2N3P1/PPPP1PBP/R1BQK2R b KQ - 0 6",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/4P3/2N2NP1/PPPP1PBP/R1BQK2R b KQkq - 2 5",
+     "boardLine": [
+      "O-O",
+      "Nxe5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 469.0
+    }
+   ]
+  },
+  {
+   "i": 40,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "After Nxe5, the center fork trick works perfectly here.",
+     "moves": [
+      "Nxe5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "e5"
+      }
+     ],
+     "fenBank": "r1bq1rk1/pppp1ppp/2n2n2/2b1N3/4P3/2N3P1/PPPP1PBP/R1BQK2R b KQ - 0 6",
+     "boardT": 477.5,
+     "fen": "r1bq1rk1/pppp1ppp/2n2n2/2b1N3/4P3/2N3P1/PPPP1PBP/R1BQK2R b KQ - 0 6",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/4P3/2N2NP1/PPPP1PBP/R1BQK2R b KQkq - 2 5",
+     "boardLine": [
+      "O-O",
+      "Nxe5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 479.5
+    }
+   ]
+  }
+ ]
+}

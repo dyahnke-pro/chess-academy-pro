@@ -1,0 +1,128 @@
+{
+ "moments": [
+  {
+   "i": 128,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "try",
+     "text": "A knight sacrifice on e5 can be judged without seeing far past dxe5; it is clearly winning.",
+     "moves": [
+      "Ne5",
+      "dxe5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "r6r/4k1b1/3q1nBp/1PQPR1pP/p7/P7/1P4P1/2KR4 b - - 0 26",
+     "boardT": 1672.5,
+     "fen": "r6r/3k2b1/3q1n1p/1PQPRBpP/p7/P7/1P4P1/2KR4 b - - 2 27",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 53,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1671.5
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Attacking games like this are messy, and almost none of his moves were computer-best.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r6r/4k1b1/3q1nBp/1PQPR1pP/p7/P7/1P4P1/2KR4 b - - 0 26",
+     "boardT": 1672.5,
+     "fen": "r6r/3k2b1/3q1n1p/1PQPRBpP/p7/P7/1P4P1/2KR4 b - - 2 27",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 53,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1671.5
+    }
+   ]
+  },
+  {
+   "i": 129,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Perfect computer moves are almost impossible when many strong moves exist each turn, so the general reasoning matters more.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r6r/4k1b1/3q1nBp/1PQPR1pP/p7/P7/1P4P1/2KR4 b - - 0 26",
+     "boardT": 1687.5,
+     "fen": "r6r/3k2b1/3q1n1p/1PQPRBpP/p7/P7/1P4P1/2KR4 b - - 2 27",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 53,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1696.1
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Appreciate the general grounding behind each move rather than chasing exact computer choices.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r6r/4k1b1/3q1nBp/1PQPR1pP/p7/P7/1P4P1/2KR4 b - - 0 26",
+     "boardT": 1687.5,
+     "fen": "r6r/3k2b1/3q1n1p/1PQPRBpP/p7/P7/1P4P1/2KR4 b - - 2 27",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 53,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1696.1
+    }
+   ]
+  },
+  {
+   "i": 130,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "The takeaway is the approach to attacking, more than the specific tactical details.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r6r/4k1b1/3q1nBp/1PQPR1pP/p7/P7/1P4P1/2KR4 b - - 0 26",
+     "boardT": 1722.5,
+     "fen": "r1bqk1nr/1p1n2b1/2pppp1p/p5pP/3PPP2/2N1BN2/PPPQ2P1/2KR1B1R b kq - 1 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 21,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1720.7
+    }
+   ]
+  },
+  {
+   "i": 131,
+   "ideas": []
+  }
+ ]
+}

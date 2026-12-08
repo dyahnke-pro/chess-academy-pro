@@ -1,0 +1,319 @@
+{
+ "moments": [
+  {
+   "i": 55,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Black recaptures with the rook, Rxd7.",
+     "moves": [
+      "Rxd7"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "d8"
+      }
+     ],
+     "fenBank": "6k1/3rnrpp/p1pp4/1p2p3/4P3/1PP4P/P4PP1/R1BR2K1 w - - 0 20",
+     "boardT": 967.5,
+     "fen": "6k1/3rnrpp/p1pp4/1p2p3/4P3/1PP4P/P4PP1/R1BR2K1 w - - 0 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 968.0
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Ba3 or a4 would be particularly annoying in this endgame.",
+     "moves": [
+      "Ba3",
+      "a4"
+     ],
+     "squares": [
+      "a3",
+      "a4"
+     ],
+     "pieces": [],
+     "fenBank": "6k1/3rnrpp/p1pp4/1p2p3/4P3/1PP4P/P4PP1/R1BR2K1 w - - 0 20",
+     "boardT": 967.5,
+     "fen": "6k1/3rnrpp/p1pp4/1p2p3/4P3/1PP4P/P4PP1/R1BR2K1 w - - 0 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 968.0
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Black's pawns are kind of weak now that the game is an endgame.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "6k1/3rnrpp/p1pp4/1p2p3/4P3/1PP4P/P4PP1/R1BR2K1 w - - 0 20",
+     "boardT": 967.5,
+     "fen": "6k1/3rnrpp/p1pp4/1p2p3/4P3/1PP4P/P4PP1/R1BR2K1 w - - 0 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 968.0
+    }
+   ]
+  },
+  {
+   "i": 56,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "a4 prepares to take on b5, which gives White's rook a wide open a-file.",
+     "moves": [
+      "a4"
+     ],
+     "squares": [
+      "a4",
+      "b5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "a4"
+      }
+     ],
+     "fenBank": "6k1/3rnrpp/p1pp4/1p2p3/P3P3/1PP4P/5PP1/R1BR2K1 b - - 0 20",
+     "boardT": 977.5,
+     "fen": "6k1/3rnrpp/p1pp4/1p2p3/P3P3/1PP4P/5PP1/R1BR2K1 b - - 0 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "a4",
+     "t": 989.3
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "The rook could then move to a6 or a8 and press Black's pawns.",
+     "moves": [
+      "Ra6",
+      "Ra8"
+     ],
+     "squares": [
+      "a6",
+      "a8"
+     ],
+     "pieces": [],
+     "fenBank": "6k1/3rnrpp/p1pp4/1p2p3/P3P3/1PP4P/5PP1/R1BR2K1 b - - 0 20",
+     "boardT": 987.5,
+     "fen": "6k1/3rnrpp/p1pp4/1p2p3/P3P3/1PP4P/5PP1/R1BR2K1 b - - 0 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 39,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 989.3
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Taking the a4 pawn makes matters worse, since the rook recaptures and leaves a weak a6 pawn.",
+     "moves": [
+      "bxa4",
+      "Rxa4"
+     ],
+     "squares": [
+      "a4",
+      "a6"
+     ],
+     "pieces": [],
+     "fenBank": "6k1/3rnrpp/p1pp4/1p2p3/P3P3/1PP4P/5PP1/R1BR2K1 b - - 0 20",
+     "boardT": 987.5,
+     "fen": "6k1/3rnrpp/p1pp4/1p2p3/P3P3/1PP4P/5PP1/R1BR2K1 b - - 0 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 39,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 989.3
+    }
+   ]
+  },
+  {
+   "i": 57,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black cannot defend against a4 directly.",
+     "moves": [
+      "a4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": [],
+     "fenBank": "6k1/3rnrpp/p1pp4/1p2p3/P3P3/1PP4P/5PP1/R1BR2K1 b - - 0 20",
+     "boardT": 1012.5,
+     "fen": "6k1/3rnrpp/p1pp4/1p2p3/P3P3/1PP4P/5PP1/R1BR2K1 b - - 0 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 39,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1014.0
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black should make a neutral move to improve the position, such as Rf8.",
+     "moves": [
+      "Rf8"
+     ],
+     "squares": [
+      "f8"
+     ],
+     "pieces": [],
+     "fenBank": "6k1/3rnrpp/p1pp4/1p2p3/P3P3/1PP4P/5PP1/R1BR2K1 b - - 0 20",
+     "boardT": 1012.5,
+     "fen": "6k1/3rnrpp/p1pp4/1p2p3/P3P3/1PP4P/5PP1/R1BR2K1 b - - 0 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 39,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1014.0
+    }
+   ]
+  },
+  {
+   "i": 58,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Rf8 prevents White's rook from reaching a8, guarding against it in advance.",
+     "moves": [
+      "Rf8"
+     ],
+     "squares": [
+      "f8",
+      "a8"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "f8"
+      }
+     ],
+     "fenBank": "5rk1/3rn1pp/p1pp4/1p2p3/P3P3/1PP4P/5PP1/R1BR2K1 w - - 1 21",
+     "boardT": 1032.5,
+     "fen": "5rk1/3rn1pp/p1pp4/1p2p3/P3P3/1PP4P/5PP1/R1BR2K1 w - - 1 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 40,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1032.8
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The move covers a couple of crucial squares.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5rk1/3rn1pp/p1pp4/1p2p3/P3P3/1PP4P/5PP1/R1BR2K1 w - - 1 21",
+     "boardT": 1032.5,
+     "fen": "5rk1/3rn1pp/p1pp4/1p2p3/P3P3/1PP4P/5PP1/R1BR2K1 w - - 1 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 40,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1032.8
+    }
+   ]
+  },
+  {
+   "i": 59,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Ba3 is not the move he expected, but it makes sense.",
+     "moves": [
+      "Ba3"
+     ],
+     "squares": [
+      "a3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "a3"
+      }
+     ],
+     "fenBank": "5rk1/3rn1pp/p1pp4/1p2p3/P3P3/BPP4P/5PP1/R2R2K1 b - - 2 21",
+     "boardT": 1037.5,
+     "fen": "5rk1/3rn1pp/p1pp4/1p2p3/P3P3/BPP4P/5PP1/R2R2K1 b - - 2 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 40,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Ba3",
+     "t": 1043.7
+    }
+   ]
+  }
+ ]
+}

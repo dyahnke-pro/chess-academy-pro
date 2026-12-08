@@ -1,0 +1,126 @@
+{
+ "moments": [
+  {
+   "i": 53,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Nxe4 is a simple tactic, and White's position collapses.",
+     "moves": [
+      "Nxe4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "e4"
+      }
+     ],
+     "fenBank": "r1bq1rk1/pppp1ppp/8/8/4nP2/2P3P1/P1P3BP/R1BQK2R w KQ - 0 11",
+     "boardT": 532.5,
+     "fen": "r1bq1rk1/pppp1ppp/8/8/4nP2/2P3P1/P1P3BP/R1BQK2R w KQ - 0 11",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 62,
+     "t": 530.2
+    }
+   ]
+  },
+  {
+   "i": 54,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The priority here is to castle.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [
+      "g1"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pppp1ppp/5n2/4b3/4P3/2N3P1/PPP2PBP/R1BQK2R w KQ - 0 9",
+     "boardT": 532.5,
+     "fen": "r1bq1rk1/pppp1ppp/5n2/4b3/4P3/2N3P1/PPP2PBP/R1BQK2R w KQ - 0 9",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 62,
+     "t": 533.2
+    }
+   ]
+  },
+  {
+   "i": 55,
+   "ideas": []
+  },
+  {
+   "i": 56,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He is not as worried about Bxc3.",
+     "moves": [
+      "Bxc3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "c3"
+      }
+     ],
+     "fenBank": "r1bq1rk1/pppp1ppp/5n2/8/4P3/2b3P1/PPP2PBP/R1BQ1RK1 w - - 0 10",
+     "boardT": 537.5,
+     "fen": "r1bq1rk1/pppp1ppp/5n2/8/4P3/2b3P1/PPP2PBP/R1BQ1RK1 w - - 0 10",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 59,
+     "t": 535.5
+    }
+   ]
+  },
+  {
+   "i": 57,
+   "ideas": []
+  },
+  {
+   "i": 58,
+   "ideas": [
+    {
+     "kind": "king-safety",
+     "about": "board",
+     "text": "This is a very different situation, because Black's king is already castled.",
+     "moves": [
+      "Re8"
+     ],
+     "squares": [
+      "g8"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "b",
+       "square": "g8"
+      }
+     ],
+     "fenBank": "r1bqr1k1/pppp1ppp/5n2/8/4P3/2P3P1/P1P2PBP/R1BQ1RK1 w - - 1 11",
+     "boardT": 537.5,
+     "fen": "r1bqr1k1/pppp1ppp/5n2/8/4P3/2P3P1/P1P2PBP/R1BQ1RK1 w - - 1 11",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 59,
+     "t": 538.8
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,385 @@
+{
+ "moments": [
+  {
+   "i": 12,
+   "ideas": [
+    {
+     "kind": "king-safety",
+     "about": "board",
+     "text": "Castling now lets White complete development safely.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [
+      "g1",
+      "f1"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "w",
+       "square": "g1"
+      },
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "f1"
+      }
+     ],
+     "fenBank": "rn1qkbnr/pp3ppp/3pp3/8/2B1P1b1/2N2N2/PP3PPP/R1BQ1RK1 b kq - 1 7",
+     "boardT": 97.5,
+     "fen": "rn1qkbnr/pp3ppp/3pp3/8/2B1P1b1/2N2N2/PP3PPP/R1BQ1RK1 b kq - 1 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424213351",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "boardAdjacentVia": "O-O",
+     "t": 108.3
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "With the king safe, you can focus on attacking, since a king in the centre stays on your mind.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rn1qkbnr/pp3ppp/3pp3/8/2B1P1b1/2N2N2/PP3PPP/R1BQ1RK1 b kq - 1 7",
+     "boardT": 107.5,
+     "fen": "rn1qkbnr/pp3ppp/3pp3/8/2B1P1b1/2N2N2/PP3PPP/R1BQ1RK1 b kq - 1 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424213351",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 108.3
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "He thinks Nf3 was a mistake.",
+     "moves": [
+      "Nf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "f3"
+      }
+     ],
+     "fenBank": "rn1qkbnr/pp3ppp/3pp3/8/2B1P1b1/2N2N2/PP3PPP/R1BQ1RK1 b kq - 1 7",
+     "boardT": 107.5,
+     "fen": "rn1qkbnr/pp3ppp/3pp3/8/2B1P1b1/2N2N2/PP3PPP/R1BQ1RK1 b kq - 1 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424213351",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 108.3
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "He feels Black should not be able to get the bishop to g4 this way.",
+     "moves": [
+      "Bg4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "g4"
+      }
+     ],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "rn1qkbnr/pp3ppp/3pp3/8/2B1P1b1/2N2N2/PP3PPP/R1BQ1RK1 b kq - 1 7",
+     "boardT": 107.5,
+     "fen": "rn1qkbnr/pp3ppp/3pp3/8/2B1P1b1/2N2N2/PP3PPP/R1BQ1RK1 b kq - 1 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424213351",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 108.3
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Says White should not change the plan too much.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "rn1qkbnr/pp3ppp/3pp3/8/2B1P1b1/2N2N2/PP3PPP/R1BQ1RK1 b kq - 1 7",
+     "boardT": 107.5,
+     "fen": "rn1qkbnr/pp3ppp/3pp3/8/2B1P1b1/2N2N2/PP3PPP/R1BQ1RK1 b kq - 1 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424213351",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 108.3
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's Nf6 gives White a good try in this line.",
+     "moves": [
+      "Nf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "f6"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "rn1qkb1r/pp3ppp/3ppn2/8/2B1P1b1/2N2N2/PP3PPP/R1BQ1RK1 w kq - 2 8",
+     "boardT": 127.5,
+     "fen": "rn1qkb1r/pp3ppp/3ppn2/8/2B1P1b1/2N2N2/PP3PPP/R1BQ1RK1 w kq - 2 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424213351",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Nf6",
+     "t": 134.4
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Bc4 is what you are supposed to start with, he says.",
+     "moves": [
+      "Bc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c4"
+      }
+     ],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "rn1qkb1r/pp3ppp/3ppn2/8/2B1P1b1/2N2N2/PP3PPP/R1BQ1RK1 w kq - 2 8",
+     "boardT": 132.5,
+     "fen": "rn1qkb1r/pp3ppp/3ppn2/8/2B1P1b1/2N2N2/PP3PPP/R1BQ1RK1 w kq - 2 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424213351",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 134.4
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "In a gambit, the compensation has a limited shelf life.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rn1qkb1r/pp3ppp/3ppn2/8/2B1P1b1/2N2N2/PP3PPP/R1BQ1RK1 w kq - 2 8",
+     "boardT": 132.5,
+     "fen": "rn1qkb1r/pp3ppp/3ppn2/8/2B1P1b1/2N2N2/PP3PPP/R1BQ1RK1 w kq - 2 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424213351",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 134.4
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "If Black plays Be7 and castles, White runs out of compensation.",
+     "moves": [
+      "Be7",
+      "O-O"
+     ],
+     "squares": [
+      "e7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "e7"
+      }
+     ],
+     "fenBank": "rn1qkb1r/pp3ppp/3ppn2/8/2B1P1b1/2N2N2/PP3PPP/R1BQ1RK1 w kq - 2 8",
+     "boardT": 132.5,
+     "fen": "rn1qkb1r/pp3ppp/3ppn2/8/2B1P1b1/2N2N2/PP3PPP/R1BQ1RK1 w kq - 2 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424213351",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 134.4
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Says White will still make something of this.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "rn1qkb1r/pp3ppp/3ppn2/8/2B1P1b1/2N2N2/PP3PPP/R1BQ1RK1 w kq - 2 8",
+     "boardT": 132.5,
+     "fen": "rn1qkb1r/pp3ppp/3ppn2/8/2B1P1b1/2N2N2/PP3PPP/R1BQ1RK1 w kq - 2 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424213351",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 134.4
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "e5 comes very naturally here.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "e5"
+      }
+     ],
+     "fenBank": "rn1qkb1r/pp3ppp/3ppn2/4P3/2B3b1/2N2N2/PP3PPP/R1BQ1RK1 b kq - 0 8",
+     "boardT": 152.5,
+     "fen": "rn1qkb1r/pp3ppp/3ppn2/4P3/2B3b1/2N2N2/PP3PPP/R1BQ1RK1 b kq - 0 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424213351",
+     "boardPly": 14,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "e5",
+     "t": 163.1
+    },
+    {
+     "kind": "practical",
+     "about": "board",
+     "text": "The push needs some calculation, but White will play it quickly.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "rn1qkb1r/pp3ppp/3ppn2/4P3/2B3b1/2N2N2/PP3PPP/R1BQ1RK1 b kq - 0 8",
+     "boardT": 152.5,
+     "fen": "rn1qkb1r/pp3ppp/3ppn2/4P3/2B3b1/2N2N2/PP3PPP/R1BQ1RK1 b kq - 0 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424213351",
+     "boardPly": 14,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "e5",
+     "t": 163.1
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "The obvious objection is that Black can take on e5 with the d-pawn.",
+     "moves": [
+      "dxe5"
+     ],
+     "squares": [
+      "e5",
+      "d6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "d6"
+      }
+     ],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "rn1qkb1r/pp3ppp/3ppn2/4P3/2B3b1/2N2N2/PP3PPP/R1BQ1RK1 b kq - 0 8",
+     "boardT": 162.5,
+     "fen": "rn1qkb1r/pp3ppp/3ppn2/4P3/2B3b1/2N2N2/PP3PPP/R1BQ1RK1 b kq - 0 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424213351",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 163.1
+    }
+   ]
+  }
+ ]
+}

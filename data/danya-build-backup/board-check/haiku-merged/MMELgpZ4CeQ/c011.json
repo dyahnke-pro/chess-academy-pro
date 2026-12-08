@@ -1,0 +1,250 @@
+{
+ "moments": [
+  {
+   "i": 59,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Black's Re8 means White can now play Re1.",
+     "moves": [
+      "Re1",
+      "Re8"
+     ],
+     "squares": [
+      "e1",
+      "e8"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "e1"
+      }
+     ],
+     "fenBank": "r1bqr1k1/pppp1ppp/5n2/8/4P3/2P3P1/P1P2PBP/R1BQR1K1 b - - 2 11",
+     "boardT": 557.5,
+     "fen": "r1bqk2r/ppp2ppp/2np1n2/2b1p3/4P3/2NP1NP1/PPP2PBP/R1BQK2R b KQkq - 0 6",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125397508029",
+     "boardPly": 11,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 548.8
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "White is not too afraid of slightly damaging the queenside pawn structure.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqr1k1/pppp1ppp/5n2/8/4P3/2P3P1/P1P2PBP/R1BQR1K1 b - - 2 11",
+     "boardT": 557.5,
+     "fen": "r1bqk2r/ppp2ppp/2np1n2/2b1p3/4P3/2NP1NP1/PPP2PBP/R1BQK2R b KQkq - 0 6",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125397508029",
+     "boardPly": 11,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 548.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White has the bishop pair and a good centre, so White is slightly better.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqr1k1/pppp1ppp/5n2/8/4P3/2P3P1/P1P2PBP/R1BQR1K1 b - - 2 11",
+     "boardT": 557.5,
+     "fen": "r1bqk2r/ppp2ppp/2np1n2/2b1p3/4P3/2NP1NP1/PPP2PBP/R1BQK2R b KQkq - 0 6",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125397508029",
+     "boardPly": 11,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 548.8
+    }
+   ]
+  },
+  {
+   "i": 60,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "In the game where White played d3, Black's bishop move to b6 was already not a great move.",
+     "moves": [
+      "d3",
+      "Be6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r1bq1rk1/pppp1ppp/5n2/8/4P3/2b3P1/PPP2PBP/R1BQ1RK1 w - - 0 10",
+     "boardT": 557.5,
+     "fen": "r1bqk2r/ppp2ppp/2np1n2/2b1p3/4P3/2NP1NP1/PPP2PBP/R1BQK2R b KQkq - 0 6",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125397508029",
+     "boardPly": 11,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 559.0
+    }
+   ]
+  },
+  {
+   "i": 61,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The computer suggests Na4 straight away here.",
+     "moves": [
+      "Na4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "c3"
+      }
+     ],
+     "fenBank": "r1bq1rk1/pppp1ppp/5n2/2b1n3/4P3/2N3P1/PPPP1PBP/R1BQK2R w KQ - 0 7",
+     "boardT": 567.5,
+     "fen": "r2qk2r/ppp2ppp/2npbn2/2b1p3/N3P3/3P1NP1/PPP2PBP/R1BQK2R b KQkq - 2 7",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2qk2r/ppp2ppp/2npbn2/2b1p3/4P3/2NP1NP1/PPP2PBP/R1BQK2R w KQkq - 1 7",
+     "boardLine": [
+      "Na4"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 576.2
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "If Black plays Qd7, the computer suggests Ng5.",
+     "moves": [
+      "Qd7",
+      "Ng5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "r1bq1rk1/pppp1ppp/5n2/2b1n3/4P3/2N3P1/PPPP1PBP/R1BQK2R w KQ - 0 7",
+     "boardT": 567.5,
+     "fen": "r2qk2r/ppp2ppp/2npbn2/2b1p3/N3P3/3P1NP1/PPP2PBP/R1BQK2R b KQkq - 2 7",
+     "boardKind": "line",
+     "boardBase": "r2qk2r/ppp2ppp/2npbn2/2b1p3/4P3/2NP1NP1/PPP2PBP/R1BQK2R w KQkq - 1 7",
+     "boardLine": [
+      "Na4"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 576.2
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After Ng5 and Bg4, White snags the bishop on c5 and hits the queen.",
+     "moves": [
+      "Ng5",
+      "Bg4"
+     ],
+     "squares": [
+      "c5",
+      "d7"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "r1bq1rk1/pppp1ppp/5n2/2b1n3/4P3/2N3P1/PPPP1PBP/R1BQK2R w KQ - 0 7",
+     "boardT": 567.5,
+     "fen": "r2qk2r/ppp2ppp/2npbn2/2b1p3/N3P3/3P1NP1/PPP2PBP/R1BQK2R b KQkq - 2 7",
+     "boardKind": "line",
+     "boardBase": "r2qk2r/ppp2ppp/2npbn2/2b1p3/4P3/2NP1NP1/PPP2PBP/R1BQK2R w KQkq - 1 7",
+     "boardLine": [
+      "Na4"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 576.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Computers really like the bishop pair in general.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pppp1ppp/5n2/2b1n3/4P3/2N3P1/PPPP1PBP/R1BQK2R w KQ - 0 7",
+     "boardT": 567.5,
+     "fen": "r2qk2r/ppp2ppp/2npbn2/2b1p3/N3P3/3P1NP1/PPP2PBP/R1BQK2R b KQkq - 2 7",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2qk2r/ppp2ppp/2npbn2/2b1p3/4P3/2NP1NP1/PPP2PBP/R1BQK2R w KQkq - 1 7",
+     "boardLine": [
+      "Na4"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 576.2
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "He would play f3 now.",
+     "moves": [
+      "f3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pppp1ppp/5n2/2b1n3/4P3/2N3P1/PPPP1PBP/R1BQK2R w KQ - 0 7",
+     "boardT": 567.5,
+     "fen": "r2qk2r/ppp2ppp/2npbn2/2b1p3/N3P3/3P1NP1/PPP2PBP/R1BQK2R b KQkq - 2 7",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2qk2r/ppp2ppp/2npbn2/2b1p3/4P3/2NP1NP1/PPP2PBP/R1BQK2R w KQkq - 1 7",
+     "boardLine": [
+      "Na4"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 576.2
+    }
+   ]
+  }
+ ]
+}

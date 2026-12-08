@@ -1,0 +1,189 @@
+{
+ "moments": [
+  {
+   "i": 132,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Nc4 is one example of simply keeping the extra pawn.",
+     "moves": [
+      "Nc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1917.5,
+     "fen": "5rk1/pppq1ppp/2nbrn2/6B1/3P2b1/2P2N1P/PP1NBPP1/R2QR1K1 b - - 0 13",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "5rk1/pppq1ppp/2nbrn2/6B1/3P2b1/2P2N2/PP1NBPPP/R2QR1K1 w - - 5 13",
+     "boardLine": [
+      "h3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1926.3
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The position is about plus two for White, because of central control and the extra pawn.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1927.5,
+     "fen": "5rk1/pppq1ppp/2nbrn2/6Bb/2NP4/2P2N1P/PP2BPP1/R2QR1K1 b - - 2 14",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "5rk1/pppq1ppp/2nbrn2/6B1/3P2b1/2P2N2/PP1NBPPP/R2QR1K1 w - - 5 13",
+     "boardLine": [
+      "h3",
+      "Bh5",
+      "Nc4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1926.3
+    },
+    {
+     "kind": "opening-name",
+     "about": "try",
+     "text": "The Bb5 check is a specific opening takeaway from this game.",
+     "moves": [
+      "Bb5+"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1932.5,
+     "fen": "rn1qkb1r/pppbpppp/5n2/3P4/8/8/PPPPBPPP/RNBQK1NR b KQkq - 4 4",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 7,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1926.3
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Control of the centre is not just about who controls more of it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1927.5,
+     "fen": "5rk1/pppq1ppp/2nbrn2/6Bb/2NP4/2P2N1P/PP2BPP1/R2QR1K1 b - - 2 14",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "5rk1/pppq1ppp/2nbrn2/6B1/3P2b1/2P2N2/PP1NBPPP/R2QR1K1 w - - 5 13",
+     "boardLine": [
+      "h3",
+      "Bh5",
+      "Nc4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1926.3
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "In a situation like this, building a pawn chain is a very good way to restrict the opponent.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1927.5,
+     "fen": "5rk1/pppq1ppp/2nbrn2/6Bb/2NP4/2P2N1P/PP2BPP1/R2QR1K1 b - - 2 14",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "5rk1/pppq1ppp/2nbrn2/6B1/3P2b1/2P2N2/PP1NBPPP/R2QR1K1 w - - 5 13",
+     "boardLine": [
+      "h3",
+      "Bh5",
+      "Nc4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1926.3
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Nh4 is a very instructive move, and interesting ideas come with it.",
+     "moves": [
+      "Nh4"
+     ],
+     "squares": [
+      "h4"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1927.5,
+     "fen": "5rk1/pppq1ppp/2nbrn2/6Bb/2NP4/2P2N1P/PP2BPP1/R2QR1K1 b - - 2 14",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "5rk1/pppq1ppp/2nbrn2/6B1/3P2b1/2P2N2/PP1NBPPP/R2QR1K1 w - - 5 13",
+     "boardLine": [
+      "h3",
+      "Bh5",
+      "Nc4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1926.3
+    }
+   ]
+  },
+  {
+   "i": 133,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Nh4 in such positions can try to control the f5 square.",
+     "moves": [
+      "Nh4"
+     ],
+     "squares": [
+      "h4",
+      "f5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1962.5,
+     "fen": "r2q1rk1/ppp2ppp/2nb1n2/6B1/3P2b1/2P2N2/PP2BPPP/RN1Q1RK1 b - - 0 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1962.1
+    }
+   ]
+  }
+ ]
+}

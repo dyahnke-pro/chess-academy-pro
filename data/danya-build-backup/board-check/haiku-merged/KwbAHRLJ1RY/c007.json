@@ -1,0 +1,340 @@
+{
+ "moments": [
+  {
+   "i": 27,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Beginners often feel tempted to trade pieces whenever they can.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qk2r/1pp1n1pp/p1pb1p2/4p3/3PP1b1/2P2N1P/PP1N1PP1/R1BQ1RK1 b kq - 0 9",
+     "boardT": 462.5,
+     "fen": "r2qk2r/1pp1n1pp/p1pb1p2/4p3/3PP1b1/2P2N1P/PP1N1PP1/R1BQ1RK1 b kq - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 17,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 462.8
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Taking the knight on f3 with the bishop is not necessary.",
+     "moves": [
+      "Bxf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "g4"
+      }
+     ],
+     "fenBank": "r2qk2r/1pp1n1pp/p1pb1p2/4p3/3PP1b1/2P2N1P/PP1N1PP1/R1BQ1RK1 b kq - 0 9",
+     "boardT": 462.5,
+     "fen": "r2qk2r/1pp1n1pp/p1pb1p2/4p3/3PP1b1/2P2N1P/PP1N1PP1/R1BQ1RK1 b kq - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 17,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 462.8
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "The bishop on g4 pins White's knight on f3 to the queen, so it is valuable.",
+     "moves": [],
+     "squares": [
+      "g4",
+      "f3",
+      "d1"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "g4"
+      },
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "f3"
+      }
+     ],
+     "fenBank": "r2qk2r/1pp1n1pp/p1pb1p2/4p3/3PP1b1/2P2N1P/PP1N1PP1/R1BQ1RK1 b kq - 0 9",
+     "boardT": 462.5,
+     "fen": "r2qk2r/1pp1n1pp/p1pb1p2/4p3/3PP1b1/2P2N1P/PP1N1PP1/R1BQ1RK1 b kq - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 17,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 462.8
+    },
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "He wonders at which point White will deviate from theory with h3.",
+     "moves": [
+      "h3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "theory-popularity",
+     "fenBank": "r2qk2r/1pp1n1pp/p1pb1p2/4p3/3PP1b1/2P2N1P/PP1N1PP1/R1BQ1RK1 b kq - 0 9",
+     "boardT": 447.5,
+     "fen": "r2qk2r/1pp1n1pp/p1pb1p2/4p3/3PP1b1/2P2N1P/PP1N1PP1/R1BQ1RK1 b kq - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "h3",
+     "t": 462.8
+    }
+   ]
+  },
+  {
+   "i": 28,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Bh5 keeps the pin against the knight.",
+     "moves": [
+      "Bh5"
+     ],
+     "squares": [
+      "h5",
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "h5"
+      }
+     ],
+     "fenBank": "r2qk2r/1pp1n1pp/p1pb1p2/4p2b/3PP3/2P2N1P/PP1N1PP1/R1BQ1RK1 w kq - 1 10",
+     "boardT": 487.5,
+     "fen": "r2qk2r/1pp1n1pp/p1pb1p2/4p2b/3PP3/2P2N1P/PP1N1PP1/R1BQ1RK1 w kq - 1 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 488.2
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Retreating moves are not bad in themselves; they can be good or bad depending on the case.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qk2r/1pp1n1pp/p1pb1p2/4p2b/3PP3/2P2N1P/PP1N1PP1/R1BQ1RK1 w kq - 1 10",
+     "boardT": 487.5,
+     "fen": "r2qk2r/1pp1n1pp/p1pb1p2/4p2b/3PP3/2P2N1P/PP1N1PP1/R1BQ1RK1 w kq - 1 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 488.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Bh5 is perfectly acceptable here.",
+     "moves": [
+      "Bh5"
+     ],
+     "squares": [
+      "h5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "h5"
+      }
+     ],
+     "fenBank": "r2qk2r/1pp1n1pp/p1pb1p2/4p2b/3PP3/2P2N1P/PP1N1PP1/R1BQ1RK1 w kq - 1 10",
+     "boardT": 487.5,
+     "fen": "r2qk2r/1pp1n1pp/p1pb1p2/4p2b/3PP3/2P2N1P/PP1N1PP1/R1BQ1RK1 w kq - 1 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 488.2
+    },
+    {
+     "kind": "practical",
+     "about": "try",
+     "text": "A beginner may worry about White chasing the bishop with a pawn, such as g4.",
+     "moves": [
+      "g4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "r2qk2r/1pp1n1pp/p1pb1p2/4p2b/3PP3/2P2N1P/PP1N1PP1/R1BQ1RK1 w kq - 1 10",
+     "boardT": 487.5,
+     "fen": "r2qk2r/1pp1n1pp/p1pb1p2/4p2b/3PP3/2P2N1P/PP1N1PP1/R1BQ1RK1 w kq - 1 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 488.2
+    }
+   ]
+  },
+  {
+   "i": 29,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "White could chase the bishop with the pawn push g4.",
+     "moves": [
+      "g4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [],
+     "fenBank": "r2qk2r/1pp1n1pp/p1pb1p2/4P2b/4P3/2P2N1P/PP1N1PP1/R1BQ1RK1 b kq - 0 10",
+     "boardT": 502.5,
+     "fen": "r2qk2r/1pp1n1pp/p1pb1p2/4p2b/3PP3/2P2N1P/PP1N1PP1/R1BQ1RK1 w kq - 1 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 501.8
+    }
+   ]
+  },
+  {
+   "i": 30,
+   "ideas": [
+    {
+     "kind": "king-safety",
+     "about": "general",
+     "text": "Pushing pawns in front of your own king exposes the king and makes those pawns easier to attack.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qk2r/1pp1n1pp/p1pb1p2/4p2b/3PP3/2P2N1P/PP1N1PP1/R1BQ1RK1 w kq - 1 10",
+     "boardT": 507.5,
+     "fen": "r2qk2r/1pp1n1pp/p1pb1p2/4p2b/3PP3/2P2N1P/PP1N1PP1/R1BQ1RK1 w kq - 1 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 509.5
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "The push g4 would be a mistake for that reason.",
+     "moves": [
+      "g4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [],
+     "fenBank": "r2qk2r/1pp1n1pp/p1pb1p2/4p2b/3PP3/2P2N1P/PP1N1PP1/R1BQ1RK1 w kq - 1 10",
+     "boardT": 507.5,
+     "fen": "r2qk2r/1pp1n1pp/p1pb1p2/4p2b/3PP3/2P2N1P/PP1N1PP1/R1BQ1RK1 w kq - 1 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 509.5
+    }
+   ]
+  },
+  {
+   "i": 31,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White's dxe5 plays into Black's hands.",
+     "moves": [
+      "dxe5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "r2qk2r/1pp1n1pp/p1pb1p2/4P2b/4P3/2P2N1P/PP1N1PP1/R1BQ1RK1 b kq - 0 10",
+     "boardT": 517.5,
+     "fen": "r2qk2r/1pp1n1pp/p1pb1p2/4P2b/4P3/2P2N1P/PP1N1PP1/R1BQ1RK1 b kq - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 517.5
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,409 @@
+{
+ "moments": [
+  {
+   "i": 39,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Bf5 is the move he means, perhaps the only one.",
+     "moves": [
+      "Bf5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "f5"
+      }
+     ],
+     "fenBank": "rn1qkb1r/ppp1pppp/5n2/3p1b2/3P4/5NP1/PPP1PPBP/RNBQK2R b KQkq - 2 4",
+     "boardT": 657.5,
+     "fen": "rn1qkb1r/ppp1pppp/5n2/3p1b2/3P4/5NP1/PPP1PP1P/RNBQKB1R w KQkq - 1 4",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "11424814773",
+     "boardPly": 6,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 659.2
+    }
+   ]
+  },
+  {
+   "i": 40,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "e6 is played now, so the bishop on f5 sits outside the pawn chain.",
+     "moves": [
+      "e6"
+     ],
+     "squares": [
+      "e6",
+      "f5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "e6"
+      },
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "f5"
+      }
+     ],
+     "fenBank": "rn1qkb1r/ppp2ppp/4pn2/3p1b2/3P4/5NP1/PPP1PPBP/RNBQK2R w KQkq - 0 5",
+     "boardT": 662.5,
+     "fen": "rn1qkb1r/ppp2ppp/4pn2/3p1b2/3P4/5NP1/PPP1PPBP/RNBQK2R w KQkq - 0 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424814773",
+     "boardPly": 8,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 662.2
+    }
+   ]
+  },
+  {
+   "i": 41,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "This setup is like the London system.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [
+      "g1"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "w",
+       "square": "g1"
+      }
+     ],
+     "fenBank": "rn1qkb1r/ppp2ppp/4pn2/3p1b2/3P4/5NP1/PPP1PPBP/RNBQ1RK1 b kq - 1 5",
+     "boardT": 662.5,
+     "fen": "rn1qkb1r/ppp2ppp/4pn2/3p1b2/3P4/5NP1/PPP1PPBP/RNBQ1RK1 b kq - 1 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424814773",
+     "boardPly": 8,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "O-O",
+     "t": 672.2
+    },
+    {
+     "kind": "king-safety",
+     "about": "general",
+     "text": "Often the London player plays h6 to give the bishop luft on h7.",
+     "moves": [],
+     "squares": [
+      "h7"
+     ],
+     "pieces": [],
+     "fenBank": "rn1qkb1r/ppp2ppp/4pn2/3p1b2/3P4/5NP1/PPP1PPBP/RNBQ1RK1 b kq - 1 5",
+     "boardT": 672.5,
+     "fen": "rn1qkb1r/ppp2ppp/4pn2/3p1b2/3P4/5NP1/PPP1PPBP/RNBQ1RK1 b kq - 1 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424814773",
+     "boardPly": 9,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 672.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says the setup is an ideal one.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "rn1qkb1r/ppp2ppp/4pn2/3p1b2/3P4/5NP1/PPP1PPBP/RNBQ1RK1 b kq - 1 5",
+     "boardT": 672.5,
+     "fen": "rn1qkb1r/ppp2ppp/4pn2/3p1b2/3P4/5NP1/PPP1PPBP/RNBQ1RK1 b kq - 1 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424814773",
+     "boardPly": 9,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 672.2
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says Black should play h6 now.",
+     "moves": [
+      "h6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "rn1qkb1r/ppp2ppp/4pn2/3p1b2/3P4/5NP1/PPP1PPBP/RNBQ1RK1 b kq - 1 5",
+     "boardT": 672.5,
+     "fen": "rn1qkb1r/ppp2ppp/4pn2/3p1b2/3P4/5NP1/PPP1PPBP/RNBQ1RK1 b kq - 1 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424814773",
+     "boardPly": 9,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 672.2
+    }
+   ]
+  },
+  {
+   "i": 42,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Black's h6 has just been played.",
+     "moves": [
+      "h6"
+     ],
+     "squares": [
+      "h6",
+      "h7"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "h6"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "rn1qkb1r/ppp2pp1/4pn1p/3p1b2/3P4/5NP1/PPP1PPBP/RNBQ1RK1 w kq - 0 6",
+     "boardT": 687.5,
+     "fen": "rn1qkb1r/ppp2pp1/4pn1p/3p1b2/3P4/2N2NP1/PPP1PPBP/R1BQ1RK1 b kq - 1 6",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "11424814773",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 683.2
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "Moves like Nh4 must be made harmless.",
+     "moves": [
+      "Nh4"
+     ],
+     "squares": [
+      "h4"
+     ],
+     "pieces": [],
+     "fenBank": "rn1qkb1r/ppp2pp1/4pn1p/3p1b2/3P4/5NP1/PPP1PPBP/RNBQ1RK1 w kq - 0 6",
+     "boardT": 687.5,
+     "fen": "rn1qkb1r/ppp2pp1/4pn1p/3p1b2/3P4/2N2NP1/PPP1PPBP/R1BQ1RK1 b kq - 1 6",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "11424814773",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 683.2
+    }
+   ]
+  },
+  {
+   "i": 43,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Nc3 is a classic inaccuracy at this level, because it blocks the c-pawn from c4.",
+     "moves": [
+      "Nc3"
+     ],
+     "squares": [
+      "c3",
+      "c4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "c3"
+      }
+     ],
+     "fenBank": "rn1qkb1r/ppp2pp1/4pn1p/3p1b2/3P4/2N2NP1/PPP1PPBP/R1BQ1RK1 b kq - 1 6",
+     "boardT": 697.5,
+     "fen": "rn1qkb1r/ppp2pp1/4pn1p/3p1b2/3P4/2N2NP1/PPP1PPBP/R1BQ1RK1 b kq - 1 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424814773",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 695.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Black's centre will be as solid as it gets.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rn1qkb1r/ppp2pp1/4pn1p/3p1b2/3P4/2N2NP1/PPP1PPBP/R1BQ1RK1 b kq - 1 6",
+     "boardT": 697.5,
+     "fen": "rn1qkb1r/ppp2pp1/4pn1p/3p1b2/3P4/2N2NP1/PPP1PPBP/R1BQ1RK1 b kq - 1 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424814773",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 695.8
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black can play c5 if Black wants.",
+     "moves": [
+      "c5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "rn1qkb1r/ppp2pp1/4pn1p/3p1b2/3P4/2N2NP1/PPP1PPBP/R1BQ1RK1 b kq - 1 6",
+     "boardT": 697.5,
+     "fen": "rn1qkb1r/ppp2pp1/4pn1p/3p1b2/3P4/2N2NP1/PPP1PPBP/R1BQ1RK1 b kq - 1 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424814773",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 695.8
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He does not expect the opponent to play c5.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "prediction",
+     "fenBank": "rn1qkb1r/ppp2pp1/4pn1p/3p1b2/3P4/2N2NP1/PPP1PPBP/R1BQ1RK1 b kq - 1 6",
+     "boardT": 697.5,
+     "fen": "rn1qkb1r/ppp2pp1/4pn1p/3p1b2/3P4/2N2NP1/PPP1PPBP/R1BQ1RK1 b kq - 1 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424814773",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 695.8
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Complete development with Bd6, and Bb7 is fine.",
+     "moves": [
+      "Bd6",
+      "Bb7"
+     ],
+     "squares": [
+      "d6",
+      "b7"
+     ],
+     "pieces": [],
+     "fenBank": "rn1qkb1r/ppp2pp1/4pn1p/3p1b2/3P4/2N2NP1/PPP1PPBP/R1BQ1RK1 b kq - 1 6",
+     "boardT": 697.5,
+     "fen": "rn1qkb1r/ppp2pp1/4pn1p/3p1b2/3P4/2N2NP1/PPP1PPBP/R1BQ1RK1 b kq - 1 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424814773",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 695.8
+    }
+   ]
+  },
+  {
+   "i": 44,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Bb7 might be the move.",
+     "moves": [
+      "Bb7"
+     ],
+     "squares": [
+      "b7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "e7"
+      }
+     ],
+     "fenBank": "rn1qk2r/ppp1bpp1/4pn1p/3p1b2/3P4/2N2NP1/PPP1PPBP/R1BQ1RK1 w kq - 2 7",
+     "boardT": 707.5,
+     "fen": "rn1qk2r/ppp1bpp1/4pn1p/3p1b2/3P4/2N2NP1/PPP1PPBP/R1BQR1K1 b kq - 3 7",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "11424814773",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 706.5
+    }
+   ]
+  }
+ ]
+}

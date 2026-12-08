@@ -1,0 +1,85 @@
+{
+ "moments": [
+  {
+   "i": 101,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Bg6 is another reason to trade off Black's queen, because the e5 pawn is under pressure and could be lost.",
+     "moves": [
+      "Bg6"
+     ],
+     "squares": [
+      "g6",
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "r2q1kr1/1p2bppp/1Bp1p3/p2PPb2/1nP5/2N2N2/PP2K1PP/R2Q1BR1 w - - 0 16",
+     "boardT": 1557.5,
+     "fen": "r2q1rk1/1pp1bppp/1B2p3/p2PPb2/1nP5/2N2N2/PP2B1PP/R2Q1RK1 b - - 0 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1541.2
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "try",
+     "text": "Nc2 is not a threat in the strictest sense, but it could happen if White plays Qd4.",
+     "moves": [
+      "Nc2",
+      "Qd4"
+     ],
+     "squares": [
+      "c2",
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "r2q1kr1/1p2bppp/1Bp1p3/p2PPb2/1nP5/2N2N2/PP2K1PP/R2Q1BR1 w - - 0 16",
+     "boardT": 1557.5,
+     "fen": "r2q1rk1/1pp1bppp/1B2p3/p2PPb2/1nP5/2N2N2/PP2B1PP/R2Q1RK1 b - - 0 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1541.2
+    }
+   ]
+  },
+  {
+   "i": 102,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "The game is effectively decided: White won the pawn, traded queens and got the pieces into play, so the rest was easy.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2q1kr1/1pp1bppp/1nn1p3/p2PPb2/2P5/2N1BN2/PP2K1PP/R2Q1BR1 b - - 0 14",
+     "boardT": 1567.5,
+     "fen": "r2b1rk1/1p3ppp/n7/p2NP3/4b3/P4N2/1P2BBPP/2RR2K1 b - - 4 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 39,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1569.5
+    }
+   ]
+  }
+ ]
+}

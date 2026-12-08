@@ -1,0 +1,204 @@
+{
+ "moments": [
+  {
+   "i": 124,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Re6 pins the queen.",
+     "moves": [
+      "Re6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1632.5,
+     "fen": "5rk1/ppp1nppp/3b2r1/8/3PN2q/2P5/PP2QPB1/R3R1K1 w - - 6 23",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 44,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1639.7
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After Nd6, nothing works for Black; if f5, Qc4 pins the rook and wins.",
+     "moves": [
+      "Nd6",
+      "f5",
+      "Qc4"
+     ],
+     "squares": [
+      "d6",
+      "f5",
+      "c4"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1632.5,
+     "fen": "5rk1/ppp1nppp/3b2r1/8/3PN2q/2P5/PP2QPB1/R3R1K1 w - - 6 23",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 44,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1639.7
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Black forgot the importance of the e-file.",
+     "moves": [],
+     "squares": [
+      "e7"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1642.5,
+     "fen": "5rk1/ppp1nppp/3Nr3/8/3P3q/2P5/PP2QPB1/R3R1K1 w - - 1 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 46,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1639.7
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He does not see a forced win for Black here.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1642.5,
+     "fen": "5rk1/ppp1nppp/3Nr3/8/3P3q/2P5/PP2QPB1/R3R1K1 w - - 1 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 46,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1639.7
+    }
+   ]
+  },
+  {
+   "i": 125,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says White may be in better shape than it appeared.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1677.5,
+     "fen": "5rk1/ppp2ppp/2nb1r2/8/3P3q/2P5/PP1NQPB1/R3R1K1 b - - 3 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1675.5
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Ng5 to force a rook trade, but Nh5 attacks the queen.",
+     "moves": [
+      "Ng5",
+      "Nh5"
+     ],
+     "squares": [
+      "g5",
+      "h5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1682.5,
+     "fen": "5rk1/ppp1nppp/4r3/8/3PN2q/2P5/PP2QPB1/R3R1K1 b - - 2 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 47,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1675.5
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After Nh5, Black has Rg6 and the knight is in trouble.",
+     "moves": [
+      "Rg6"
+     ],
+     "squares": [
+      "g6"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1677.5,
+     "fen": "5rk1/ppp2ppp/2nb1r2/8/3P3q/2P5/PP1NQPB1/R3R1K1 b - - 3 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1675.5
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Playing f4 allows a knight to take on f4.",
+     "moves": [
+      "f4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1677.5,
+     "fen": "5rk1/ppp2ppp/2nb1r2/8/3P3q/2P5/PP1NQPB1/R3R1K1 b - - 3 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1675.5
+    }
+   ]
+  }
+ ]
+}

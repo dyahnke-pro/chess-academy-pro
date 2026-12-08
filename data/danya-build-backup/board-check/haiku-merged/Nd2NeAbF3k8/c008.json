@@ -1,0 +1,224 @@
+{
+ "moments": [
+  {
+   "i": 32,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "The most solid square is f2, out of the way of ideas like Nc2.",
+     "moves": [
+      "Bf2",
+      "Nc2"
+     ],
+     "squares": [
+      "f2",
+      "c2"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "b6"
+      }
+     ],
+     "fenBank": "r2q1rk1/1pp1bppp/1B6/p2pPb2/1nP5/2N2N2/PP2B1PP/R2Q1RK1 w - - 0 14",
+     "boardT": 542.5,
+     "fen": "r2q1rk1/1pp1bppp/1B6/p2pPb2/1nP5/2N2N2/PP2B1PP/R2Q1RK1 w - - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 26,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 540.1
+    }
+   ]
+  },
+  {
+   "i": 33,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Bf2 is nicely protected.",
+     "moves": [
+      "Bf2"
+     ],
+     "squares": [
+      "f2"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "f2"
+      }
+     ],
+     "fenBank": "r2q1rk1/1pp1bppp/8/p2pPb2/1nP5/2N2N2/PP2BBPP/R2Q1RK1 b - - 1 14",
+     "boardT": 547.5,
+     "fen": "r2q1rk1/1pp1bppp/8/p2pPb2/1nP5/2N2N2/PP2BBPP/R2Q1RK1 b - - 1 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "boardAdjacentVia": "Bf2",
+     "t": 559.8
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "We do not need to worry about the file being closed.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2q1rk1/1pp1bppp/8/p2pPb2/1nP5/2N2N2/PP2BBPP/R2Q1RK1 b - - 1 14",
+     "boardT": 547.5,
+     "fen": "r2q1rk1/1pp1bppp/1B6/p2pPb2/1nP5/2N2N2/PP2B1PP/R2Q1RK1 w - - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 559.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White is already up a piece.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2q1rk1/1pp1bppp/8/p2pPb2/1nP5/2N2N2/PP2BBPP/R2Q1RK1 b - - 1 14",
+     "boardT": 547.5,
+     "fen": "r2q1rk1/1pp1bppp/1B6/p2pPb2/1nP5/2N2N2/PP2B1PP/R2Q1RK1 w - - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 559.8
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "When up a piece, do not worry about preserving every advantage of the position; he sees this as a common mistake.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2q1rk1/1pp1bppp/8/p2pPb2/1nP5/2N2N2/PP2BBPP/R2Q1RK1 b - - 1 14",
+     "boardT": 547.5,
+     "fen": "r2q1rk1/1pp1bppp/1B6/p2pPb2/1nP5/2N2N2/PP2B1PP/R2Q1RK1 w - - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 559.8
+    }
+   ]
+  },
+  {
+   "i": 34,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Be3 could be justified to keep the f-file open, but Nc2 immediately forks.",
+     "moves": [
+      "Be3",
+      "Nc2"
+     ],
+     "squares": [
+      "e3",
+      "c2",
+      "f-file"
+     ],
+     "pieces": [],
+     "fenBank": "r2q1rk1/1pp1bppp/1B6/p2pPb2/1nP5/2N2N2/PP2B1PP/R2Q1RK1 w - - 0 14",
+     "boardT": 582.5,
+     "fen": "r2q1rk1/1pp1bppp/1B6/p2pPb2/1nP5/2N2N2/PP2B1PP/R2Q1RK1 w - - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 26,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 584.8
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Nd4 is unnecessarily tactical, in fact a blunder.",
+     "moves": [
+      "Nd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "r2q1rk1/1pp1bppp/1B6/p2pPb2/1nP5/2N2N2/PP2B1PP/R2Q1RK1 w - - 0 14",
+     "boardT": 582.5,
+     "fen": "r2q1rk1/1pp1bppp/1B6/p2pPb2/1nP5/2N2N2/PP2B1PP/R2Q1RK1 w - - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 26,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 584.8
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "If Nd4 counterattacks the bishop and Black drops it back, the bishop on b6 gets trapped.",
+     "moves": [
+      "Nd4"
+     ],
+     "squares": [
+      "d4",
+      "b6"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "b6"
+      }
+     ],
+     "fenBank": "r2q1rk1/1pp1bppp/1B6/p2pPb2/1nP5/2N2N2/PP2B1PP/R2Q1RK1 w - - 0 14",
+     "boardT": 582.5,
+     "fen": "r2q1rk1/1pp1bppp/1B6/p2pPb2/1nP5/2N2N2/PP2B1PP/R2Q1RK1 w - - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 26,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 584.8
+    }
+   ]
+  }
+ ]
+}

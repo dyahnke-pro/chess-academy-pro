@@ -1,0 +1,308 @@
+{
+ "moments": [
+  {
+   "i": 15,
+   "ideas": [
+    {
+     "kind": "tactic-missed",
+     "about": "board",
+     "text": "Says White missed that Black can move the knight and answer the check at once.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bk1b1r/ppp1pppp/5n2/1n6/4pB2/5P2/PPP3PP/2KR1BNR b - - 1 8",
+     "boardT": 207.5,
+     "fen": "r1bk1b1r/ppp1pppp/5n2/1n6/4pB2/5P2/PPP3PP/2KR1BNR b - - 1 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "9034014655",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 205.5
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Calls this a common mistake that players make.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bk1b1r/ppp1pppp/5n2/1n6/4pB2/5P2/PPP3PP/2KR1BNR b - - 1 8",
+     "boardT": 207.5,
+     "fen": "r1bk1b1r/ppp1pppp/5n2/1n6/4pB2/5P2/PPP3PP/2KR1BNR b - - 1 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "9034014655",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 205.5
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Nd6 moves the knight and defends against the check at the same time.",
+     "moves": [
+      "Nd6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "d6"
+      }
+     ],
+     "fenBank": "r1bk1b1r/ppp1pppp/3n1n2/8/4pB2/5P2/PPP3PP/2KR1BNR w - - 2 9",
+     "boardT": 217.5,
+     "fen": "r1bk1b1r/ppp1pppp/3n1n2/8/4pB2/5P2/PPP3PP/2KR1BNR w - - 2 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "9034014655",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 216.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says that is basically the game, with Black up two pawns and a piece.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bk1b1r/ppp1pppp/3n1n2/8/4pB2/5P2/PPP3PP/2KR1BNR w - - 2 9",
+     "boardT": 217.5,
+     "fen": "r1bk1b1r/ppp1pppp/3n1n2/8/4pB2/5P2/PPP3PP/2KR1BNR w - - 2 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "9034014655",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 216.2
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says he will not take the bishop on b5, since that loses the bishop its use.",
+     "moves": [
+      "Nxb5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bk1b1r/ppp1pppp/3n1n2/1B6/4pB2/5P2/PPP3PP/2KR2NR b - - 3 9",
+     "boardT": 237.5,
+     "fen": "r2k1b1r/pppbpppp/3n1n2/1B6/4pB2/5P2/PPP3PP/2KR2NR w - - 4 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "9034014655",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 229.0
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Says Black needs to focus on developing pieces, as always.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bk1b1r/ppp1pppp/3n1n2/1B6/4pB2/5P2/PPP3PP/2KR2NR b - - 3 9",
+     "boardT": 227.5,
+     "fen": "r1bk1b1r/ppp1pppp/3n1n2/1B6/4pB2/5P2/PPP3PP/2KR2NR b - - 3 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "9034014655",
+     "boardPly": 17,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 229.0
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Says development still matters even when the position is an endgame.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1bk1b1r/ppp1pppp/3n1n2/1B6/4pB2/5P2/PPP3PP/2KR2NR b - - 3 9",
+     "boardT": 227.5,
+     "fen": "r1bk1b1r/ppp1pppp/3n1n2/1B6/4pB2/5P2/PPP3PP/2KR2NR b - - 3 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "9034014655",
+     "boardPly": 17,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 229.0
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Bd7 offers the trade of bishops again.",
+     "moves": [
+      "Bd7"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "d7"
+      }
+     ],
+     "fenBank": "r2k1b1r/pppbpppp/3n1n2/1B6/4pB2/5P2/PPP3PP/2KR2NR w - - 4 10",
+     "boardT": 242.5,
+     "fen": "r2k1b1r/pppbpppp/3n1n2/1B6/4pB2/5P2/PPP3PP/2KR2NR w - - 4 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "9034014655",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 242.8
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "When up material, look for a clear path to simplification.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2k1b1r/pppbpppp/3n1n2/1B6/4pB2/5P2/PPP3PP/2KR2NR w - - 4 10",
+     "boardT": 242.5,
+     "fen": "r2k1b1r/pppbpppp/3n1n2/1B6/4pB2/5P2/PPP3PP/2KR2NR w - - 4 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "9034014655",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 242.8
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "When up material, you should go forward and trade.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2k1b1r/pppBpppp/3n1n2/8/4pB2/5P2/PPP3PP/2KR2NR b - - 0 10",
+     "boardT": 247.5,
+     "fen": "r2k1b1r/pppbpppp/3n1n2/1B6/4pB2/5P2/PPP3PP/2KR2NR w - - 4 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "9034014655",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 249.5
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says the king takes on d7 next.",
+     "moves": [
+      "Kxd7"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [],
+     "fenBank": "r2k1b1r/pppBpppp/3n1n2/8/4pB2/5P2/PPP3PP/2KR2NR b - - 0 10",
+     "boardT": 247.5,
+     "fen": "r2k1b1r/pppbpppp/3n1n2/1B6/4pB2/5P2/PPP3PP/2KR2NR w - - 4 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "9034014655",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 249.5
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Plans e6 next, and then a bishop to b7.",
+     "moves": [
+      "e6"
+     ],
+     "squares": [
+      "e6",
+      "b7"
+     ],
+     "pieces": [],
+     "fenBank": "r4b1r/pppkpppp/3n1n2/8/4pB2/5P2/PPP3PP/2KR2NR w - - 0 11",
+     "boardT": 252.5,
+     "fen": "r4b1r/pppkpppp/3n1n2/8/4pB2/5P2/PPP3PP/2KR2NR w - - 0 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "9034014655",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 253.2
+    }
+   ]
+  }
+ ]
+}

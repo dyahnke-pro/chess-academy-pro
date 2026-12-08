@@ -1,0 +1,140 @@
+{
+ "moments": [
+  {
+   "i": 70,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "He says he made a stupid move and should have kept the bishop.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 5297.5,
+     "fen": "8/7b/8/2k3P1/5K2/5P2/8/4q3 b - - 0 54",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81975021039",
+     "boardPly": 107,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 15,
+     "t": 5298.0
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "He suggests bishop to b5 and then bishop to d3 would win for him.",
+     "moves": [
+      "Bb5",
+      "Bd3"
+     ],
+     "squares": [
+      "b5",
+      "d3"
+     ],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 5277.5,
+     "fen": "8/P1k5/2b4p/2K3pP/5p2/3BpP2/6P1/8 b - - 0 41",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81975021039",
+     "boardPly": 81,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 15,
+     "t": 5298.0
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "board",
+     "text": "He says he could go back, but his planned idea does not work.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 5297.5,
+     "fen": "8/7b/8/2k3P1/5K2/5P2/8/4q3 b - - 0 54",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81975021039",
+     "boardPly": 107,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 15,
+     "t": 5298.0
+    }
+   ]
+  },
+  {
+   "i": 71,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "He says one bad move, even a small one, is all it takes to throw away a won game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 5392.5,
+     "fen": "r1bq1rk1/p2nppbp/1p3np1/2pp4/3P1B2/2PB1N1P/PP1N1PP1/R2QR1K1 w - - 0 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81975093183",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 18,
+     "t": 5390.6
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "general",
+     "text": "He admits he got nervous while winning and then blundered.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 5392.5,
+     "fen": "r1bq1rk1/p2nppbp/1p3np1/2pp4/3P1B2/2PB1N1P/PP1N1PP1/R2QR1K1 w - - 0 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81975093183",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 18,
+     "t": 5390.6
+    },
+    {
+     "kind": "trade",
+     "about": "general",
+     "text": "He says he does not want to trade queens against this opponent.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 5392.5,
+     "fen": "r1bq1rk1/p2nppbp/1p3np1/2pp4/3P1B2/2PB1N1P/PP1N1PP1/R2QR1K1 w - - 0 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81975093183",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 18,
+     "t": 5390.6
+    }
+   ]
+  }
+ ]
+}

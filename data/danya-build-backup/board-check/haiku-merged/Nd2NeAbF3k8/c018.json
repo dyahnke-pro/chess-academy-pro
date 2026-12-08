@@ -1,0 +1,299 @@
+{
+ "moments": [
+  {
+   "i": 79,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Black's next steps are to develop the knight to c6, then the bishop.",
+     "moves": [
+      "Nc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/1n6/4P3/2PP4/8/PP4PP/RNBQKBNR b KQkq - 0 6",
+     "boardT": 1147.5,
+     "fen": "rnbqkb1r/ppp1pppp/1n6/4P3/2PP4/8/PP4PP/RNBQKBNR b KQkq - 0 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Nc6",
+     "t": 1145.8
+    }
+   ]
+  },
+  {
+   "i": 80,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "Be3 is the main move here.",
+     "moves": [
+      "Be3"
+     ],
+     "squares": [
+      "e3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "e3"
+      }
+     ],
+     "fenBank": "r1bqkb1r/ppp1pppp/1nn5/4P3/2PP4/4B3/PP4PP/RN1QKBNR b KQkq - 2 7",
+     "boardT": 1147.5,
+     "fen": "r1bqkb1r/ppp1pppp/1nn5/4P3/2PP4/4B3/PP4PP/RN1QKBNR b KQkq - 2 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "boardAdjacentVia": "Be3",
+     "t": 1147.0
+    }
+   ]
+  },
+  {
+   "i": 81,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "The line goes again with Nf3 as the knight move.",
+     "moves": [
+      "Nf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/ppp1pppp/1nn5/4P3/2PP4/8/PP4PP/RNBQKBNR w KQkq - 1 7",
+     "boardT": 1147.5,
+     "fen": "r1bqkb1r/ppp1pppp/1nn5/4P3/2PP4/8/PP4PP/RNBQKBNR w KQkq - 1 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1148.5
+    }
+   ]
+  },
+  {
+   "i": 82,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "Black's bishop on g4 comes out, and the next step is White's bishop move.",
+     "moves": [
+      "Bg4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "g4"
+      }
+     ],
+     "fenBank": "r2qkb1r/ppp1pppp/1nn5/4P3/2PP2b1/5N2/PP4PP/RNBQKB1R w KQkq - 3 8",
+     "boardT": 1147.5,
+     "fen": "r1bqkb1r/ppp1pppp/1nn5/4P3/2PP4/8/PP4PP/RNBQKBNR w KQkq - 1 7",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1150.2
+    }
+   ]
+  },
+  {
+   "i": 83,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Be3 is possible, and he does not think it loses.",
+     "moves": [
+      "Be3"
+     ],
+     "squares": [
+      "e3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "e3"
+      }
+     ],
+     "fenBank": "r2qkb1r/ppp1pppp/1nn5/4P3/2PP2b1/4BN2/PP4PP/RN1QKB1R b KQkq - 4 8",
+     "boardT": 1157.5,
+     "fen": "r2qkb1r/ppp1pppp/1nn5/4P3/2PP2b1/4BN2/PP4PP/RN1QKB1R w KQkq - 5 9",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "r2qkb1r/ppp1pppp/1nn5/4Pb2/2PP4/4B3/PP4PP/RN1QKBNR w KQkq - 3 8",
+     "boardLine": [
+      "Nf3",
+      "Bg4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1160.0
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Black's bishop on g4 can take the knight on f3.",
+     "moves": [
+      "Bxf3"
+     ],
+     "squares": [
+      "g4",
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "g4"
+      },
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "f3"
+      }
+     ],
+     "fenBank": "r2qkb1r/ppp1pppp/1nn5/4P3/2PP2b1/4BN2/PP4PP/RN1QKB1R b KQkq - 4 8",
+     "boardT": 1157.5,
+     "fen": "r2qkb1r/ppp1pppp/1nn5/4P3/2PP2b1/4BN2/PP4PP/RN1QKB1R w KQkq - 5 9",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "r2qkb1r/ppp1pppp/1nn5/4Pb2/2PP4/4B3/PP4PP/RN1QKBNR w KQkq - 3 8",
+     "boardLine": [
+      "Nf3",
+      "Bg4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1160.0
+    }
+   ]
+  },
+  {
+   "i": 84,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "e6 is hard to handle, because at any point Black could take the knight and force White to recapture with the pawn, ruining the structure.",
+     "moves": [
+      "e6"
+     ],
+     "squares": [
+      "e6",
+      "f3"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkb1r/ppp2ppp/1nn1p3/4P3/2PP2b1/4BN2/PP4PP/RN1QKB1R w KQkq - 0 9",
+     "boardT": 1167.5,
+     "fen": "r2qkb1r/ppp2ppp/1nn1p3/4P3/2PP2b1/4BN2/PP4PP/RN1QKB1R w KQkq - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "r2qkb1r/ppp1pppp/1nn5/4Pb2/2PP4/4B3/PP4PP/RN1QKBNR w KQkq - 3 8",
+     "boardLine": [
+      "Nf3",
+      "Bg4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "e6",
+     "t": 1177.0
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "The White centre comes under a lot of pressure, so this is unnecessary.",
+     "moves": [],
+     "squares": [
+      "e5",
+      "d4",
+      "c4"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkb1r/ppp2ppp/1nn1p3/4P3/2PP2b1/4BN2/PP4PP/RN1QKB1R w KQkq - 0 9",
+     "boardT": 1167.5,
+     "fen": "r2qkb1r/ppp1pppp/1nn5/4P3/2PP2b1/4BN2/PP4PP/RN1QKB1R w KQkq - 5 9",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2qkb1r/ppp1pppp/1nn5/4Pb2/2PP4/4B3/PP4PP/RN1QKBNR w KQkq - 3 8",
+     "boardLine": [
+      "Nf3",
+      "Bg4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1177.0
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "White can play Be3 first instead.",
+     "moves": [
+      "Be3"
+     ],
+     "squares": [
+      "e3"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkb1r/ppp2ppp/1nn1p3/4P3/2PP2b1/4BN2/PP4PP/RN1QKB1R w KQkq - 0 9",
+     "boardT": 1167.5,
+     "fen": "r2qkb1r/ppp1pppp/1nn5/4P3/2PP2b1/4BN2/PP4PP/RN1QKB1R w KQkq - 5 9",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2qkb1r/ppp1pppp/1nn5/4Pb2/2PP4/4B3/PP4PP/RN1QKBNR w KQkq - 3 8",
+     "boardLine": [
+      "Nf3",
+      "Bg4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1177.0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,94 @@
+{
+ "moments": [
+  {
+   "i": 66,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "He wants to keep the tension on the board as long as possible, which suits endgames against this player.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 4927.5,
+     "fen": "6k1/1p1R3p/5pp1/4b3/1B2p1P1/pP2P1P1/r4P2/6K1 w - - 0 29",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81974525113",
+     "boardPly": 56,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 18,
+     "t": 4927.4
+    }
+   ]
+  },
+  {
+   "i": 67,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He says the endgame is not better for him and he has no clear way forward.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 5022.5,
+     "fen": "r2b1k1r/1b1P1p2/p3p3/1p2P2p/n4Bp1/4N3/qPBQ1PPP/3RR1K1 b - - 2 23",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81974948365",
+     "boardPly": 45,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 19,
+     "t": 5020.0
+    },
+    {
+     "kind": "endgame-technique",
+     "about": "general",
+     "text": "He says he should avoid taking the pawn for as long as possible.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 5022.5,
+     "fen": "r2b1k1r/1b1P1p2/p3p3/1p2P2p/n4Bp1/4N3/qPBQ1PPP/3RR1K1 b - - 2 23",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81974948365",
+     "boardPly": 45,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 19,
+     "t": 5020.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says the opponent is actually losing in the final position.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 5022.5,
+     "fen": "r2b1k1r/1b1P1p2/p3p3/1p2P2p/n4Bp1/4N3/qPBQ1PPP/3RR1K1 b - - 2 23",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81974948365",
+     "boardPly": 45,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 19,
+     "t": 5020.0
+    }
+   ]
+  }
+ ]
+}

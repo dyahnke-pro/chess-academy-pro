@@ -1,0 +1,305 @@
+{
+ "moments": [
+  {
+   "i": 65,
+   "ideas": []
+  },
+  {
+   "i": 66,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Rg3 is a good move for sure.",
+     "moves": [
+      "Rg3"
+     ],
+     "squares": [
+      "g3"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "g3"
+      }
+     ],
+     "fenBank": "r4r2/ppp3pk/7p/5p2/3n3q/6R1/PPP2P1P/R1BQ2K1 b - - 1 17",
+     "boardT": 1057.5,
+     "fen": "r4r2/ppp3pk/7p/5p2/3n3q/6R1/PPP2P1P/R1BQ2K1 b - - 1 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424814773",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Rg3",
+     "t": 1066.2
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Black does not have to do anything fancy here.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4r2/ppp3pk/7p/5p2/3n3q/6R1/PPP2P1P/R1BQ2K1 b - - 1 17",
+     "boardT": 1067.5,
+     "fen": "r4r2/ppp3pk/7p/5p2/3n3q/6R1/PPP2P1P/R1BQ2K1 b - - 1 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424814773",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1066.2
+    }
+   ]
+  },
+  {
+   "i": 67,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Rad8 brings the rook into the game and creates an x-ray against the queen.",
+     "moves": [
+      "Rad8"
+     ],
+     "squares": [
+      "d8",
+      "h4"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "d8"
+      },
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "h4"
+      }
+     ],
+     "fenBank": "3r1r2/ppp3pk/7p/5p2/3n3q/6R1/PPP2P1P/R1BQ2K1 w - - 2 18",
+     "boardT": 1097.5,
+     "fen": "3r1r2/ppp3pk/7p/5p2/3n3q/6R1/PPP2P1P/R1BQ2K1 w - - 2 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424814773",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1096.5
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "try",
+     "text": "The f4 idea would have won the knight and pinned something, but it does not work.",
+     "moves": [
+      "f4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "fenBank": "3r1r2/ppp3pk/7p/5p2/3n3q/6R1/PPP2P1P/R1BQ2K1 w - - 2 18",
+     "boardT": 1097.5,
+     "fen": "3r1r2/ppp3pk/7p/5p2/3n3q/6R1/PPP2P1P/R1BQ2K1 w - - 2 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424814773",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1096.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "This is bad for White, of course.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r1r2/ppp3pk/7p/5p2/3n3q/6R1/PPP2P1P/R1BQ2K1 w - - 2 18",
+     "boardT": 1097.5,
+     "fen": "3r1r2/ppp3pk/7p/5p2/3n3q/6R1/PPP2P1P/R1BQ2K1 w - - 2 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424814773",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1096.5
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Be careful with checks, because the queen can take the checking piece.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r1r2/ppp3pk/7p/5p2/3n3q/6R1/PPP2P1P/R1BQ2K1 w - - 2 18",
+     "boardT": 1097.5,
+     "fen": "3r1r2/ppp3pk/7p/5p2/3n3q/6R1/PPP2P1P/R1BQ2K1 w - - 2 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424814773",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1096.5
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Ask what your move actually threatens before you settle on it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "3r1r2/ppp3pk/7p/5p2/3n3q/6R1/PPP2P1P/R1BQ2K1 w - - 2 18",
+     "boardT": 1097.5,
+     "fen": "3r1r2/ppp3pk/7p/5p2/3n3q/6R1/PPP2P1P/R1BQ2K1 w - - 2 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424814773",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1096.5
+    }
+   ]
+  },
+  {
+   "i": 68,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "f4 is possible, but the point is the discovery.",
+     "moves": [
+      "f4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "fenBank": "3r1r2/ppp3pk/7p/5p2/3n3q/4B1R1/PPP2P1P/R2Q2K1 b - - 3 18",
+     "boardT": 1137.5,
+     "fen": "3r1r2/ppp3pk/7p/5p2/3n3q/4B1R1/PPP2P1P/R2Q2K1 b - - 3 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424814773",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1136.5
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Nb3 attacks the rook in the corner.",
+     "moves": [
+      "Nb3"
+     ],
+     "squares": [
+      "b3",
+      "a1"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "b3"
+      },
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "a1"
+      }
+     ],
+     "fenBank": "3r1r2/ppp3pk/7p/5p2/3n3q/4B1R1/PPP2P1P/R2Q2K1 b - - 3 18",
+     "boardT": 1137.5,
+     "fen": "3r1r2/ppp3pk/7p/5p2/3n3q/4B1R1/PPP2P1P/R2Q2K1 b - - 3 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424814773",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1136.5
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "After f4, Rg4 is a bit iffy, because it attacks the queen.",
+     "moves": [
+      "f4",
+      "Rg4"
+     ],
+     "squares": [
+      "g4",
+      "h4"
+     ],
+     "pieces": [],
+     "fenBank": "3r1r2/ppp3pk/7p/5p2/3n3q/4B1R1/PPP2P1P/R2Q2K1 b - - 3 18",
+     "boardT": 1137.5,
+     "fen": "3r1r2/ppp3pk/7p/5p2/3n3q/4B1R1/PPP2P1P/R2Q2K1 b - - 3 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424814773",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1136.5
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "There is no compelling reason not to play Nb3.",
+     "moves": [
+      "Nb3"
+     ],
+     "squares": [
+      "b3"
+     ],
+     "pieces": [],
+     "fenBank": "3r1r2/ppp3pk/7p/5p2/3n3q/4B1R1/PPP2P1P/R2Q2K1 b - - 3 18",
+     "boardT": 1137.5,
+     "fen": "3r1r2/ppp3pk/7p/5p2/3n3q/4B1R1/PPP2P1P/R2Q2K1 b - - 3 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424814773",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1136.5
+    }
+   ]
+  }
+ ]
+}

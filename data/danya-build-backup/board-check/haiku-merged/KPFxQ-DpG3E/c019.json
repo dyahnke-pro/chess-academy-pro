@@ -1,0 +1,71 @@
+{
+ "moments": [
+  {
+   "i": 54,
+   "ideas": []
+  },
+  {
+   "i": 55,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He notes the clock reads 52.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "4r1k1/1b2q1pp/3p1b2/p1pP1B2/P1P1nB2/7P/1P3PP1/R2QR1K1 b - - 1 24",
+     "boardT": 2937.5,
+     "fen": "4r1k1/1b2q1pp/3p1b2/p1pP1B2/P1P1nB2/7P/1P3PP1/R2QR1K1 b - - 1 24",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "84393003325",
+     "boardPly": 47,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2936.5
+    }
+   ]
+  },
+  {
+   "i": 56,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He says there are minutes left, and almost half the clock remains.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "4r1k1/1b3qpp/3p1b2/p1pP1B2/P1P1nB2/7P/1P3PP1/R2QR1K1 w - - 2 25",
+     "boardT": 2937.5,
+     "fen": "4r1k1/1b2q1pp/3p1b2/p1pP1B2/P1P1nB2/7P/1P3PP1/R2QR1K1 b - - 1 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "84393003325",
+     "boardPly": 47,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2938.6
+    }
+   ]
+  },
+  {
+   "i": 57,
+   "ideas": []
+  },
+  {
+   "i": 58,
+   "ideas": []
+  },
+  {
+   "i": 59,
+   "ideas": []
+  }
+ ]
+}

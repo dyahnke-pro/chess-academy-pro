@@ -1,0 +1,248 @@
+{
+ "moments": [
+  {
+   "i": 64,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "If Black castles queenside, White can castle kingside, then play Bb3, Nf2, and prepare f4.",
+     "moves": [
+      "O-O",
+      "Bb3",
+      "Nf2",
+      "f4"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pppp1ppp/5n2/2b1n3/4P3/2N3P1/PPPP1PBP/R1BQK2R w KQ - 0 7",
+     "boardT": 657.5,
+     "fen": "r3k2r/pppq1ppp/2npbn2/2b1p1N1/N3P3/3P2P1/PPP2PBP/R1BQK2R b KQkq - 4 8",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2qk2r/ppp2ppp/2npbn2/2b1p3/4P3/2NP1NP1/PPP2PBP/R1BQK2R w KQkq - 1 7",
+     "boardLine": [
+      "Na4",
+      "Qd7",
+      "Ng5"
+     ],
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 670.6,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "Black's Nxc4 idea, aimed at a double pin, is answered by g4.",
+     "moves": [
+      "Nxc4",
+      "g4"
+     ],
+     "squares": [
+      "c4",
+      "g4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pppp1ppp/5n2/2b1n3/4P3/2N3P1/PPPP1PBP/R1BQK2R w KQ - 0 7",
+     "boardT": 657.5,
+     "fen": "r3k2r/pppq1ppp/2npbn2/2b1p1N1/N3P3/3P2P1/PPP2PBP/R1BQK2R b KQkq - 4 8",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2qk2r/ppp2ppp/2npbn2/2b1p3/4P3/2NP1NP1/PPP2PBP/R1BQK2R w KQkq - 1 7",
+     "boardLine": [
+      "Na4",
+      "Qd7",
+      "Ng5"
+     ],
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 670.6,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "g4 highlights how misplaced the bishop is.",
+     "moves": [
+      "g4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pppp1ppp/5n2/2b1n3/4P3/2N3P1/PPPP1PBP/R1BQK2R w KQ - 0 7",
+     "boardT": 657.5,
+     "fen": "r3k2r/pppq1ppp/2npbn2/2b1p1N1/N3P3/3P2P1/PPP2PBP/R1BQK2R b KQkq - 4 8",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2qk2r/ppp2ppp/2npbn2/2b1p3/4P3/2NP1NP1/PPP2PBP/R1BQK2R w KQkq - 1 7",
+     "boardLine": [
+      "Na4",
+      "Qd7",
+      "Ng5"
+     ],
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 670.6,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "It is good to know that Na4 is available straight away.",
+     "moves": [
+      "Na4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pppp1ppp/5n2/2b1n3/4P3/2N3P1/PPPP1PBP/R1BQK2R w KQ - 0 7",
+     "boardT": 657.5,
+     "fen": "r3k2r/pppq1ppp/2npbn2/2b1p1N1/N3P3/3P2P1/PPP2PBP/R1BQK2R b KQkq - 4 8",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2qk2r/ppp2ppp/2npbn2/2b1p3/4P3/2NP1NP1/PPP2PBP/R1BQK2R w KQkq - 1 7",
+     "boardLine": [
+      "Na4",
+      "Qd7",
+      "Ng5"
+     ],
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 670.6,
+     "boardEye": "ok"
+    }
+   ]
+  },
+  {
+   "i": 65,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Bg5 is the best move for White.",
+     "moves": [
+      "Bg5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pppp1ppp/5n2/2b1n3/4P3/2N3P1/PPPP1PBP/R1BQK2R w KQ - 0 7",
+     "boardT": 702.5,
+     "fen": "r2qk2r/ppp2ppp/2npbn2/2b1p3/4P3/2NP1NP1/PPP2PBP/R1BQ1RK1 b kq - 2 7",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125397508029",
+     "boardPly": 13,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 702.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "After Bh3 the evaluation is about plus three for White, so this natural move is a decisive mistake.",
+     "moves": [
+      "Bh3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pppp1ppp/5n2/2b1n3/4P3/2N3P1/PPPP1PBP/R1BQK2R w KQ - 0 7",
+     "boardT": 702.5,
+     "fen": "r2qk2r/ppp2ppp/2npbn2/2b1p3/4P3/2NP1NP1/PPP2PBP/R1BQ1RK1 b kq - 2 7",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125397508029",
+     "boardPly": 13,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 702.0
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Black cannot allow Bxf6, because it is positionally suicidal.",
+     "moves": [
+      "Bxf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pppp1ppp/5n2/2b1n3/4P3/2N3P1/PPPP1PBP/R1BQK2R w KQ - 0 7",
+     "boardT": 707.5,
+     "fen": "r3k2r/pppq1ppp/2npbn2/2b1p1B1/4P3/2NP1NP1/PPP2PBP/R2Q1RK1 b kq - 4 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125397508029",
+     "boardPly": 15,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 702.0
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Black actually has to move the knight.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pppp1ppp/5n2/2b1n3/4P3/2N3P1/PPPP1PBP/R1BQK2R w KQ - 0 7",
+     "boardT": 702.5,
+     "fen": "r2qk2r/ppp2ppp/2npbn2/2b1p3/4P3/2NP1NP1/PPP2PBP/R1BQ1RK1 b kq - 2 7",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125397508029",
+     "boardPly": 13,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 702.0
+    },
+    {
+     "kind": "weakness",
+     "about": "try",
+     "text": "After queenside castling, Black's pawn structure does not allow Black to attack on the king's side.",
+     "moves": [
+      "O-O-O"
+     ],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r1bq1rk1/pppp1ppp/5n2/2b1n3/4P3/2N3P1/PPPP1PBP/R1BQK2R w KQ - 0 7",
+     "boardT": 707.5,
+     "fen": "r3k2r/pppq1ppp/2npbn2/2b1p1B1/4P3/2NP1NP1/PPP2PBP/R2Q1RK1 b kq - 4 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125397508029",
+     "boardPly": 15,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 702.0
+    }
+   ]
+  }
+ ]
+}

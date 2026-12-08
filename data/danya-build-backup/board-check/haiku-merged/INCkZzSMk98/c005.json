@@ -1,0 +1,326 @@
+{
+ "moments": [
+  {
+   "i": 29,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He will show this part after the game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta",
+     "fenBank": "5rk1/pppq1ppp/2nb3r/8/3P2b1/2P2N1P/PP1N1PP1/R2QRBK1 b - - 0 15",
+     "boardT": 337.5,
+     "fen": "5rk1/pppq1ppp/2nb3r/7b/3P4/2P2N1P/PP1N1PP1/R2QRBK1 w - - 1 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 333.5
+    }
+   ]
+  },
+  {
+   "i": 30,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White is still a pawn up, but the king side is in a little danger.",
+     "moves": [
+      "Bh5"
+     ],
+     "squares": [
+      "h5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "h5"
+      }
+     ],
+     "fenBank": "5rk1/pppq1ppp/2nb3r/7b/3P4/2P2N1P/PP1N1PP1/R2QRBK1 w - - 1 16",
+     "boardT": 342.5,
+     "fen": "5rk1/pppq1ppp/2nb3r/7b/3P4/2P2N1P/PP1N1PP1/R2QRBK1 w - - 1 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 342.5
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Black's bishop on h5 creates a pin he wants to get rid of.",
+     "moves": [
+      "Bh5"
+     ],
+     "squares": [
+      "h5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "h5"
+      }
+     ],
+     "fenBank": "5rk1/pppq1ppp/2nb3r/7b/3P4/2P2N1P/PP1N1PP1/R2QRBK1 w - - 1 16",
+     "boardT": 342.5,
+     "fen": "5rk1/pppq1ppp/2nb3r/7b/3P4/2P2N1P/PP1N1PP1/R2QRBK1 w - - 1 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 342.5
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "He wants to play g4 to get rid of the pin.",
+     "moves": [
+      "g4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [],
+     "fenBank": "5rk1/pppq1ppp/2nb3r/7b/3P4/2P2N1P/PP1N1PP1/R2QRBK1 w - - 1 16",
+     "boardT": 342.5,
+     "fen": "5rk1/pppq1ppp/2nb3r/7b/3P4/2P2N1P/PP1N1PP1/R2QRBK1 w - - 1 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 342.5
+    }
+   ]
+  },
+  {
+   "i": 31,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "g4 is played to get rid of the pin.",
+     "moves": [
+      "g4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "g4"
+      }
+     ],
+     "fenBank": "5rk1/pppq1ppp/2nb3r/7b/3P2P1/2P2N1P/PP1N1P2/R2QRBK1 b - - 0 16",
+     "boardT": 347.5,
+     "fen": "5rk1/pppq1ppp/2nb3r/7b/3P2P1/2P2N1P/PP1N1P2/R2QRBK1 b - - 0 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 30,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "g4",
+     "t": 350.0
+    }
+   ]
+  },
+  {
+   "i": 32,
+   "ideas": [
+    {
+     "kind": "tactic-missed",
+     "about": "board",
+     "text": "He had forgotten that Black can take on g4, which he calls a blunder.",
+     "moves": [
+      "Bxg4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "g4"
+      }
+     ],
+     "fenBank": "5rk1/pppq1ppp/2nb3r/8/3P2b1/2P2N1P/PP1N1P2/R2QRBK1 w - - 0 17",
+     "boardT": 367.5,
+     "fen": "5rk1/ppp2ppp/2nb3r/8/3P2q1/2P2N2/PP1N1PB1/R2QR1K1 b - - 1 18",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 359.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "This is really bad for White.",
+     "moves": [
+      "Bxg4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [],
+     "fenBank": "5rk1/pppq1ppp/2nb3r/8/3P2b1/2P2N1P/PP1N1P2/R2QRBK1 w - - 0 17",
+     "boardT": 367.5,
+     "fen": "5rk1/ppp2ppp/2nb3r/8/3P2q1/2P2N2/PP1N1PB1/R2QR1K1 b - - 1 18",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 359.2
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "After a mistake, he got discombobulated and kept slipping.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5rk1/pppq1ppp/2nb3r/8/3P2b1/2P2N1P/PP1N1P2/R2QRBK1 w - - 0 17",
+     "boardT": 367.5,
+     "fen": "5rk1/ppp2ppp/2nb3r/8/3P2q1/2P2N2/PP1N1PB1/R2QR1K1 b - - 1 18",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 359.2
+    }
+   ]
+  },
+  {
+   "i": 33,
+   "ideas": [
+    {
+     "kind": "tactic-missed",
+     "about": "board",
+     "text": "He forgot that Black has the queen move to g4 with check.",
+     "moves": [
+      "Qxg4+"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "g4"
+      }
+     ],
+     "fenBank": "5rk1/ppp2ppp/2nb3r/8/3P2q1/2P2N2/PP1N1PB1/R2QR1K1 b - - 1 18",
+     "boardT": 367.5,
+     "fen": "5rk1/ppp2ppp/2nb3r/8/3P2q1/2P2N2/PP1N1PB1/R2QR1K1 b - - 1 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 369.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He now has to try to pull out of a lost position.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5rk1/ppp2ppp/2nb3r/8/3P2q1/2P2N2/PP1N1PB1/R2QR1K1 b - - 1 18",
+     "boardT": 367.5,
+     "fen": "5rk1/ppp2ppp/2nb3r/8/3P2q1/2P2N2/PP1N1PB1/R2QR1K1 b - - 1 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 369.5
+    }
+   ]
+  },
+  {
+   "i": 34,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He calls this just pathetic.",
+     "moves": [
+      "Rg6"
+     ],
+     "squares": [
+      "g6"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "g6"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "5rk1/ppp2ppp/2nb2r1/8/3P2q1/2P2N2/PP1N1PB1/R2QR1K1 w - - 2 19",
+     "boardT": 372.5,
+     "fen": "5rk1/ppp2ppp/2nb2r1/8/3P2q1/2P2N2/PP1N1PB1/R2QR1K1 w - - 2 19",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 36,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 374.0
+    }
+   ]
+  }
+ ]
+}

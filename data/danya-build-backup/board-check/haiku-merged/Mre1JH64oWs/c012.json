@@ -1,0 +1,146 @@
+{
+ "moments": [
+  {
+   "i": 50,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Queen to b6 opens up lines for Black.",
+     "moves": [
+      "Qb6"
+     ],
+     "squares": [
+      "b6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardT": 712.5,
+     "fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 32,
+     "t": 713.1
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "a5 is the follow-up.",
+     "moves": [
+      "a5"
+     ],
+     "squares": [
+      "a5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardT": 712.5,
+     "fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 32,
+     "t": 713.1
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "White believes a3 stops a4, but it does not.",
+     "moves": [
+      "a3",
+      "a4"
+     ],
+     "squares": [
+      "a3",
+      "a4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardT": 712.5,
+     "fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 32,
+     "t": 713.1
+    }
+   ]
+  },
+  {
+   "i": 51,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Nxb3 is too early.",
+     "moves": [
+      "Nxb3"
+     ],
+     "squares": [
+      "b3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardT": 742.5,
+     "fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 25,
+     "t": 744.0
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A queen in the attack does not mean the attack works by itself.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardT": 742.5,
+     "fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 25,
+     "t": 744.0
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The a4 push is the idea he keeps returning to.",
+     "moves": [
+      "a4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardT": 742.5,
+     "fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 25,
+     "t": 744.0
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black does not sacrifice on b4 right away, but does so a couple of moves later.",
+     "moves": [
+      "b4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardT": 742.5,
+     "fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 25,
+     "t": 744.0
+    }
+   ]
+  }
+ ]
+}

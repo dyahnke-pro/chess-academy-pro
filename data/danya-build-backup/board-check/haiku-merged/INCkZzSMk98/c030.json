@@ -1,0 +1,227 @@
+{
+ "moments": [
+  {
+   "i": 128,
+   "ideas": [
+    {
+     "kind": "tactic-missed",
+     "about": "try",
+     "text": "Rxg2 with check and then Qg4 with check does not work, because the king escapes the checks.",
+     "moves": [
+      "Rxg2+",
+      "Qg4+"
+     ],
+     "squares": [
+      "g2",
+      "g4"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1767.5,
+     "fen": "5rk1/pRQ2ppp/6r1/8/3P4/2P5/q4PB1/5RK1 w - - 1 32",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 62,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1783.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "White is still winning because of the passed pawns, but Black is up a pawn and the king is close, so be careful.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1767.5,
+     "fen": "5rk1/pRQ2ppp/6r1/8/3P4/2P5/q4PB1/5RK1 w - - 1 32",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 62,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1783.0
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "try",
+     "text": "A rook on g3 refutes the idea.",
+     "moves": [
+      "Rg3"
+     ],
+     "squares": [
+      "g3"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1767.5,
+     "fen": "5rk1/pRQ2ppp/6r1/8/3P4/2P5/q4PB1/5RK1 w - - 1 32",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 62,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1783.0
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "He calls Qc6 a blunder.",
+     "moves": [
+      "Qc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1767.5,
+     "fen": "5rk1/pRQ2ppp/6r1/8/3P4/2P5/q4PB1/5RK1 w - - 1 32",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 62,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1783.0
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Queen G3 would be overloaded, since it also has to guard a second piece, so Black can take it.",
+     "moves": [
+      "Qg3"
+     ],
+     "squares": [
+      "g3"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1767.5,
+     "fen": "5rk1/pRQ2ppp/6r1/8/3P4/2P5/q4PB1/5RK1 w - - 1 32",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 62,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1783.0
+    }
+   ]
+  },
+  {
+   "i": 129,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Qh2 is tempting but too passive: it gives up pawns and does not solve the underlying issue.",
+     "moves": [
+      "Qh2"
+     ],
+     "squares": [
+      "h2"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1822.5,
+     "fen": "5rk1/p1Q2ppp/6r1/8/2PPq3/1R6/5PB1/5RK1 w - - 3 34",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 66,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1818.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Giving up one pawn while keeping the other passer leaves Black busted.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1817.5,
+     "fen": "5rk1/pR3ppp/6r1/8/2PP4/8/4qPBQ/5RK1 b - - 2 33",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "5rk1/pRQ2ppp/6r1/8/2PP4/8/4qPB1/5RK1 w - - 1 33",
+     "boardLine": [
+      "Qh2"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1818.8
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "If Black had played Qc5, White would have shifted the queen to e3.",
+     "moves": [
+      "Qc5",
+      "Qe3"
+     ],
+     "squares": [
+      "c5",
+      "e3"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1822.5,
+     "fen": "5rk1/p1Q2ppp/6r1/8/2PPq3/1R6/5PB1/5RK1 w - - 3 34",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 66,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1818.8
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "When a queen blockades a pawn, the threat of a queen trade can force the queen out.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1817.5,
+     "fen": "5rk1/pR3ppp/6r1/8/2PP4/8/4qPBQ/5RK1 b - - 2 33",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "5rk1/pRQ2ppp/6r1/8/2PP4/8/4qPB1/5RK1 w - - 1 33",
+     "boardLine": [
+      "Qh2"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1818.8
+    }
+   ]
+  }
+ ]
+}

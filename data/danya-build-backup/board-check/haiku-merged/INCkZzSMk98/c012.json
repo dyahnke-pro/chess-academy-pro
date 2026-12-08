@@ -1,0 +1,310 @@
+{
+ "moments": [
+  {
+   "i": 70,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "board",
+     "text": "He asks what White should play here, on the clock.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5rk1/p4ppp/8/8/2Pq4/6Q1/5PB1/2R3K1 b - - 1 36",
+     "boardT": 752.5,
+     "fen": "5rk1/p1q2pp1/2P4p/8/8/6Q1/5PB1/2R3K1 b - - 2 40",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 79,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 750.5
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Queen to g3 is very good.",
+     "moves": [
+      "Qg3"
+     ],
+     "squares": [
+      "g3"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "g3"
+      }
+     ],
+     "fenBank": "5rk1/p4ppp/8/8/2Pq4/6Q1/5PB1/2R3K1 b - - 1 36",
+     "boardT": 752.5,
+     "fen": "5rk1/p1q2pp1/2P4p/8/8/6Q1/5PB1/2R3K1 b - - 2 40",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 79,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 750.5
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "If the queen blockades, offer a queen trade to force her out.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5rk1/p4ppp/8/8/2Pq4/6Q1/5PB1/2R3K1 b - - 1 36",
+     "boardT": 752.5,
+     "fen": "5rk1/p1q2pp1/2P4p/8/8/6Q1/5PB1/2R3K1 b - - 2 40",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 79,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 750.5
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "If Black blocks the rook, White uses the light squares.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5rk1/p4ppp/8/8/2Pq4/6Q1/5PB1/2R3K1 b - - 1 36",
+     "boardT": 752.5,
+     "fen": "5rk1/p1q2pp1/2P4p/8/8/6Q1/5PB1/2R3K1 b - - 2 40",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 79,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 750.5
+    }
+   ]
+  },
+  {
+   "i": 71,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "He starts to suggest a bishop move.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5rk1/p4pp1/7p/8/2Pq4/6Q1/5PB1/2R3K1 w - - 0 37",
+     "boardT": 757.5,
+     "fen": "5rk1/p1P2pp1/1q5p/8/8/6Q1/5PB1/2R3K1 b - - 0 41",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 81,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 756.2
+    }
+   ]
+  },
+  {
+   "i": 72,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Chasing the rook away is very straightforward.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5rk1/p4pp1/7p/2P5/3q4/6Q1/5PB1/2R3K1 b - - 0 37",
+     "boardT": 757.5,
+     "fen": "5rk1/p1P2pp1/1q5p/8/8/6Q1/5PB1/2R3K1 b - - 0 41",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 81,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 758.3
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Bishop to h3 is the way to do it.",
+     "moves": [
+      "Bh3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "g2"
+      }
+     ],
+     "fenBank": "5rk1/p4pp1/7p/2P5/3q4/6Q1/5PB1/2R3K1 b - - 0 37",
+     "boardT": 757.5,
+     "fen": "5rk1/p1P2pp1/1q5p/8/8/6Q1/5PB1/2R3K1 b - - 0 41",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 81,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 758.3
+    }
+   ]
+  },
+  {
+   "i": 73,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "He expects Black to put a rook on c8, and is pretty sure of it.",
+     "moves": [],
+     "squares": [
+      "c8"
+     ],
+     "pieces": [],
+     "fenBank": "5rk1/p4pp1/7p/2P5/8/6Q1/1q3PB1/2R3K1 w - - 1 38",
+     "boardT": 762.5,
+     "fen": "5rk1/p1P2pp1/1q5p/8/8/6Q1/5PB1/2R3K1 b - - 0 41",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 81,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 762.0
+    }
+   ]
+  },
+  {
+   "i": 74,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Queen to c3 is the same thing, it does not matter.",
+     "moves": [
+      "Qc3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "c3"
+      }
+     ],
+     "fenBank": "5rk1/p4pp1/7p/2P5/8/2Q5/1q3PB1/2R3K1 b - - 2 38",
+     "boardT": 767.5,
+     "fen": "5rk1/p1P2pp1/q6p/8/8/6QB/5P2/2R3K1 b - - 2 42",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 83,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 766.7
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Bishop to h3 is still the plan.",
+     "moves": [
+      "Bh3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": [],
+     "fenBank": "5rk1/p4pp1/7p/2P5/8/2Q5/1q3PB1/2R3K1 b - - 2 38",
+     "boardT": 762.5,
+     "fen": "5rk1/p1P2pp1/1q5p/8/8/6Q1/5PB1/2R3K1 b - - 0 41",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 81,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 766.7
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Make sure the rook is not hanging before moving.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5rk1/p4pp1/7p/2P5/8/2Q5/1q3PB1/2R3K1 b - - 2 38",
+     "boardT": 767.5,
+     "fen": "5rk1/p1P2pp1/q6p/8/8/6QB/5P2/2R3K1 b - - 2 42",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 83,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 766.7
+    }
+   ]
+  },
+  {
+   "i": 75,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White is good here.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "1q3rk1/p4pp1/7p/2P5/8/2Q5/5PB1/2R3K1 w - - 3 39",
+     "boardT": 767.5,
+     "fen": "5rk1/p1P2pp1/q6p/8/8/6QB/5P2/2R3K1 b - - 2 42",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 83,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 769.8
+    }
+   ]
+  }
+ ]
+}

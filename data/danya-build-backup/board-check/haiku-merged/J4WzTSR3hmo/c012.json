@@ -1,0 +1,207 @@
+{
+ "moments": [
+  {
+   "i": 42,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "It is much simpler to win when the queens are off the board.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3k2r/p2qbpp1/2Qp1n1p/3P4/8/P1N2N2/1PP2PPP/R1B2RK1 b kq - 0 15",
+     "boardT": 817.5,
+     "fen": "r3k2r/p2qbpp1/2Qp1n1p/3P4/8/P1N2N2/1PP2PPP/R1B2RK1 b kq - 0 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 29,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 816.0
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Queen takes c6 is a very nice move that wins the pawn and keeps the trade going.",
+     "moves": [
+      "Qxc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "c6"
+      }
+     ],
+     "fenBank": "r3k2r/p2qbpp1/2Qp1n1p/3P4/8/P1N2N2/1PP2PPP/R1B2RK1 b kq - 0 15",
+     "boardT": 817.5,
+     "fen": "r3k2r/p2qbpp1/2Qp1n1p/3P4/8/P1N2N2/1PP2PPP/R1B2RK1 b kq - 0 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 29,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 816.0
+    }
+   ]
+  },
+  {
+   "i": 43,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Knight from f3 to d4 could defend the pawn on d5 after the queen trade.",
+     "moves": [
+      "Nd4"
+     ],
+     "squares": [
+      "d4",
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "f3"
+      }
+     ],
+     "fenBank": "r3k2r/p2qbpp1/2Qp1n1p/3P4/8/P1N2N2/1PP2PPP/R1B2RK1 b kq - 0 15",
+     "boardT": 842.5,
+     "fen": "r3k2r/p2qbpp1/2Qp1n1p/3P4/8/P1N2N2/1PP2PPP/R1B2RK1 b kq - 0 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 29,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 841.3
+    }
+   ]
+  },
+  {
+   "i": 44,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "The obvious continuation is to trade pieces.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2r1k2r/p2qbpp1/2Qp1n1p/3P4/8/P1N2N2/1PP2PPP/R1B2RK1 w k - 1 16",
+     "boardT": 857.5,
+     "fen": "2r4r/p2kbpp1/3p1n1p/3P4/8/P1N2N2/1PP2PPP/R1B2RK1 w - - 0 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 855.3
+    }
+   ]
+  },
+  {
+   "i": 45,
+   "ideas": []
+  },
+  {
+   "i": 46,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "The bishop on c1 is still undeveloped, and he asks where it should go.",
+     "moves": [],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c1"
+      }
+     ],
+     "fenBank": "2r4r/p2kbpp1/3p1n1p/3P4/8/P1N2N2/1PP2PPP/R1B2RK1 w - - 0 17",
+     "boardT": 867.5,
+     "fen": "2r4r/p2kbpp1/3p1n1p/3P4/8/P1N2N2/1PP2PPP/R1B2RK1 w - - 0 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 867.8
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "The pawn on a7 is undefended, which makes a natural developing move.",
+     "moves": [],
+     "squares": [
+      "a7"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "a7"
+      }
+     ],
+     "fenBank": "2r4r/p2kbpp1/3p1n1p/3P4/8/P1N2N2/1PP2PPP/R1B2RK1 w - - 0 17",
+     "boardT": 867.5,
+     "fen": "2r4r/p2kbpp1/3p1n1p/3P4/8/P1N2N2/1PP2PPP/R1B2RK1 w - - 0 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 867.8
+    },
+    {
+     "text": "Queens being off the board does not mean simple principles go out the window, so development still matters.",
+     "kind": "principle",
+     "about": "board",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fieldCheck": "missed idea given as text only",
+     "checked": "added-by-checker",
+     "kindWas": "unknown",
+     "sub": "re-kinded",
+     "fenBank": "2r4r/p2kbpp1/3p1n1p/3P4/8/P1N2N2/1PP2PPP/R1B2RK1 w - - 0 17",
+     "boardT": 867.5,
+     "fen": "2r4r/p2kbpp1/3p1n1p/3P4/8/P1N2N2/1PP2PPP/R1B2RK1 w - - 0 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 867.8
+    }
+   ]
+  }
+ ]
+}

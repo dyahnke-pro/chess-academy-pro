@@ -1,0 +1,280 @@
+{
+ "moments": [
+  {
+   "i": 44,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "The c-pawn takes on d6 to improve Black's pawn structure.",
+     "moves": [
+      "cxd6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "c6"
+      }
+     ],
+     "fenBank": "r2q2k1/4nrpp/p1pp4/1p2p3/4P3/1QP4P/PP3PP1/R1B2RK1 w - - 0 16",
+     "boardT": 757.5,
+     "fen": "r2q2k1/4nrpp/p1pp4/1p2p3/4P3/1QP4P/PP3PP1/R1B2RK1 w - - 0 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 29,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "cxd6",
+     "t": 757.9
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "The e5 pawn stands alone, with no pawns beside it.",
+     "moves": [],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "e5"
+      }
+     ],
+     "fenBank": "r2q2k1/4nrpp/p1pp4/1p2p3/4P3/1QP4P/PP3PP1/R1B2RK1 w - - 0 16",
+     "boardT": 757.5,
+     "fen": "r2q2k1/2p1nrpp/p1pN4/1p2p3/4P3/1QP4P/PP3PP1/R1B2RK1 b - - 0 15",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 29,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 757.9
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Avoid isolated pawns when you can.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2q2k1/4nrpp/p1pp4/1p2p3/4P3/1QP4P/PP3PP1/R1B2RK1 w - - 0 16",
+     "boardT": 757.5,
+     "fen": "r2q2k1/2p1nrpp/p1pN4/1p2p3/4P3/1QP4P/PP3PP1/R1B2RK1 b - - 0 15",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 29,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 757.9
+    },
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "Recapturing on d6 connects the pawns and protects the e5 pawn well.",
+     "moves": [
+      "cxd6"
+     ],
+     "squares": [
+      "e5",
+      "d6"
+     ],
+     "pieces": [],
+     "fenBank": "r2q2k1/4nrpp/p1pp4/1p2p3/4P3/1QP4P/PP3PP1/R1B2RK1 w - - 0 16",
+     "boardT": 757.5,
+     "fen": "r2q2k1/4nrpp/p1pp4/1p2p3/4P3/1QP4P/PP3PP1/R1B2RK1 w - - 0 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 29,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "cxd6",
+     "t": 757.9
+    },
+    {
+     "kind": "history",
+     "about": "board",
+     "text": "He thinks this is probably common theory.",
+     "moves": [
+      "cxd6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2q2k1/4nrpp/p1pp4/1p2p3/4P3/1QP4P/PP3PP1/R1B2RK1 w - - 0 16",
+     "boardT": 757.5,
+     "fen": "r2q2k1/4nrpp/p1pp4/1p2p3/4P3/1QP4P/PP3PP1/R1B2RK1 w - - 0 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 29,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "cxd6",
+     "t": 757.9
+    }
+   ]
+  },
+  {
+   "i": 45,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "He would be concerned about White playing a4.",
+     "moves": [
+      "a4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": [],
+     "fenBank": "r2q2k1/4nrpp/p1pp4/1p2p3/4P3/1QP4P/PP3PP1/R1B2RK1 w - - 0 16",
+     "boardT": 777.5,
+     "fen": "r2q2k1/4nrpp/p1pp4/1p2p3/4P3/1QP4P/PP3PP1/R1B2RK1 w - - 0 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 775.1
+    }
+   ]
+  },
+  {
+   "i": 46,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Qe6 is a pretty dangerous move that gets right into Black's position.",
+     "moves": [
+      "Qe6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "e6"
+      }
+     ],
+     "fenBank": "r2q2k1/4nrpp/p1ppQ3/1p2p3/4P3/2P4P/PP3PP1/R1B2RK1 b - - 1 16",
+     "boardT": 782.5,
+     "fen": "r2q2k1/4nrpp/p1ppQ3/1p2p3/4P3/2P4P/PP3PP1/R1B2RK1 b - - 1 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Qe6",
+     "t": 802.9
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "He expects White to follow with Rd1, aiming at the d6 pawn.",
+     "moves": [
+      "Rd1"
+     ],
+     "squares": [
+      "d1",
+      "d6"
+     ],
+     "pieces": [],
+     "fenBank": "r2q2k1/4nrpp/p1ppQ3/1p2p3/4P3/2P4P/PP3PP1/R1B2RK1 b - - 1 16",
+     "boardT": 802.5,
+     "fen": "r2q2k1/4nrpp/p1ppQ3/1p2p3/4P3/2P4P/PP3PP1/R1B2RK1 b - - 1 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 802.9
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black should activate the a8 rook at once and prepare to bring it to d8 to protect d6.",
+     "moves": [
+      "Rd8"
+     ],
+     "squares": [
+      "a8",
+      "d8",
+      "d6"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "a8"
+      }
+     ],
+     "fenBank": "r2q2k1/4nrpp/p1ppQ3/1p2p3/4P3/2P4P/PP3PP1/R1B2RK1 b - - 1 16",
+     "boardT": 822.5,
+     "fen": "r5k1/2q1nrpp/p1ppQ3/1p2p3/4P3/2P4P/PP3PP1/R1B2RK1 w - - 2 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 802.9
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "He says the rook on a8 has to be activated at once.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r2q2k1/4nrpp/p1ppQ3/1p2p3/4P3/2P4P/PP3PP1/R1B2RK1 b - - 1 16",
+     "boardT": 802.5,
+     "fen": "r2q2k1/4nrpp/p1ppQ3/1p2p3/4P3/2P4P/PP3PP1/R1B2RK1 b - - 1 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 802.9
+    }
+   ]
+  }
+ ]
+}

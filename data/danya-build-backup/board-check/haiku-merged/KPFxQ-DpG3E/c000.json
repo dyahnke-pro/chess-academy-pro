@@ -1,0 +1,88 @@
+{
+ "moments": [
+  {
+   "i": 0,
+   "ideas": []
+  },
+  {
+   "i": 1,
+   "ideas": [
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "He lost to a 1700 in round one, then won an 1800 game with 41 seconds left.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppppp1pp/8/5p2/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+     "boardT": 132.5,
+     "fen": "r2qr1k1/ppp2pbn/3p2p1/8/2PPP2p/1PN2P1b/PB5P/R2QRNK1 b - - 1 20",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2qr1k1/ppp2pbn/3p2p1/3N3p/2PPP3/1P3P1b/PB5P/R2QRNK1 b - - 4 19",
+     "boardLine": [
+      "h4",
+      "Nc3"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 13,
+     "t": 134.3
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He compares his rating progression to a Fibonacci sequence, stepping up one level at a time.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "analogy-joke",
+     "fenBank": "rnbqkbnr/ppppp1pp/8/5p2/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+     "boardT": 132.5,
+     "fen": "r2qr1k1/ppp2pbn/3p2p1/8/2PPP2p/1PN2P1b/PB5P/R2QRNK1 b - - 1 20",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2qr1k1/ppp2pbn/3p2p1/3N3p/2PPP3/1P3P1b/PB5P/R2QRNK1 b - - 4 19",
+     "boardLine": [
+      "h4",
+      "Nc3"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 13,
+     "t": 134.3
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "He wants to play Nf6 but says he is not really sure about it.",
+     "moves": [
+      "Nf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppppp1pp/8/5p2/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+     "boardT": 132.5,
+     "fen": "r2qr1k1/ppp2pbn/3p2p1/8/2PPP2p/1PN2P1b/PB5P/R2QRNK1 b - - 1 20",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2qr1k1/ppp2pbn/3p2p1/3N3p/2PPP3/1P3P1b/PB5P/R2QRNK1 b - - 4 19",
+     "boardLine": [
+      "h4",
+      "Nc3"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 13,
+     "t": 134.3
+    }
+   ]
+  }
+ ]
+}

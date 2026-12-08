@@ -1,0 +1,190 @@
+{
+ "moments": [
+  {
+   "i": 80,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He does not fully understand what Black's h6 is doing.",
+     "moves": [
+      "h6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pp1n1pp1/2ppp2p/8/3PP3/2N1BP2/PPP3PP/R2QKBNR w KQkq - 0 6",
+     "boardT": 927.5,
+     "fen": "r1bqkbnr/pp1n1pp1/2ppp2p/8/3PP3/2N1BP2/PPP3PP/R2QKBNR w KQkq - 0 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 928.8
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Tailor your response to the specific line your opponent is playing; do not play the same way against everything.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pp1n1pp1/2ppp2p/8/3PP3/2N1BP2/PPP3PP/R2QKBNR w KQkq - 0 6",
+     "boardT": 927.5,
+     "fen": "r1bqkbnr/pp1n1pp1/2ppp2p/8/3PP3/2N1BP2/PPP3PP/R2QKBNR w KQkq - 0 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 928.8
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Do not expect to win in five moves; be patient and develop your pieces.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pp1n1pp1/2ppp2p/8/3PP3/2N1BP2/PPP3PP/R2QKBNR w KQkq - 0 6",
+     "boardT": 927.5,
+     "fen": "r1bqkbnr/pp1n1pp1/2ppp2p/8/3PP3/2N1BP2/PPP3PP/R2QKBNR w KQkq - 0 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 928.8
+    }
+   ]
+  },
+  {
+   "i": 81,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "The goal is a chance to launch a fairly easy attack against the king.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pp1n1pp1/2ppp2p/8/3PP3/2N1BP2/PPP3PP/R2QKBNR w KQkq - 0 6",
+     "boardT": 957.5,
+     "fen": "r1bqkbnr/pp1n1pp1/2ppp2p/8/3PP3/2N1BP2/PPP3PP/R2QKBNR w KQkq - 0 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 955.5
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "F3 dictates the setup, so he would not castle kingside yet.",
+     "moves": [
+      "f3",
+      "O-O"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pp1n1pp1/2ppp2p/8/3PP3/2N1BP2/PPP3PP/R2QKBNR w KQkq - 0 6",
+     "boardT": 957.5,
+     "fen": "r1bqkbnr/pp1n1pp1/2ppp2p/8/3PP3/2N1BP2/PPP3PP/R2QKBNR w KQkq - 0 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 955.5
+    },
+    {
+     "kind": "king-safety",
+     "about": "board",
+     "text": "Castling queenside is the proper way to continue here.",
+     "moves": [
+      "O-O-O"
+     ],
+     "squares": [
+      "c1"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pp1n1pp1/2ppp2p/8/3PP3/2N1BP2/PPP3PP/R2QKBNR w KQkq - 0 6",
+     "boardT": 957.5,
+     "fen": "r1bqkbnr/pp1n1pp1/2ppp2p/8/3PP3/2N1BP2/PPP3PP/R2QKBNR w KQkq - 0 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 955.5
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Development is not always a race.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pp1n1pp1/2ppp2p/8/3PP3/2N1BP2/PPP3PP/R2QKBNR w KQkq - 0 6",
+     "boardT": 957.5,
+     "fen": "r1bqkbnr/pp1n1pp1/2ppp2p/8/3PP3/2N1BP2/PPP3PP/R2QKBNR w KQkq - 0 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 955.5
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Newer players might play Bc4 or Bd3 here, which he does not favour.",
+     "moves": [
+      "Bc4",
+      "Bd3"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pp1n1pp1/2ppp2p/8/3PP3/2N1BP2/PPP3PP/R2QKBNR w KQkq - 0 6",
+     "boardT": 957.5,
+     "fen": "r1bqkbnr/pp1n1pp1/2ppp2p/8/3PP3/2N1BP2/PPP3PP/R2QKBNR w KQkq - 0 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 955.5
+    }
+   ]
+  }
+ ]
+}

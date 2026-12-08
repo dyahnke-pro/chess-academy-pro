@@ -1,0 +1,124 @@
+{
+ "moments": [
+  {
+   "i": 90,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Once the last defender of a piece is removed, that piece is left completely undefended.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "8/B2N2R1/7p/7k/3p1Q2/P7/2P2PPP/1R4K1 w - - 1 36",
+     "boardT": 1377.5,
+     "fen": "1Q6/B2NR1p1/6kp/8/3p1p2/P7/2P2PPP/1R4K1 b - - 0 32",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 63,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1375.2
+    }
+   ]
+  },
+  {
+   "i": 91,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He explains that this detail is groundwork for later, against stronger players.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/B2N2R1/7p/7k/3p2Q1/P7/2P2PPP/1R4K1 b - - 2 36",
+     "boardT": 1392.5,
+     "fen": "8/B2NR1p1/7p/4Q1k1/3p1p2/P7/2P2PPP/1R4K1 b - - 2 33",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 65,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1390.8
+    }
+   ]
+  },
+  {
+   "i": 92,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "He identifies the French defence, with e6 supporting d5, as a cousin of the Caro-Kann.",
+     "moves": [
+      "e6",
+      "d5"
+     ],
+     "squares": [
+      "e6",
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "e6"
+      }
+     ],
+     "fenBank": "8/B2N2R1/7p/7k/3p2Q1/P7/2P2PPP/1R4K1 b - - 2 36",
+     "boardT": 1432.5,
+     "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 1,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1421.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Knight to c6 already departs from theory, and he calls it not a great move.",
+     "moves": [
+      "Nc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "c6"
+      }
+     ],
+     "fenBank": "8/B2N2R1/7p/7k/3p2Q1/P7/2P2PPP/1R4K1 b - - 2 36",
+     "boardT": 1427.5,
+     "fen": "rnbqkbnr/ppp2ppp/3pp3/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/pppp1ppp/4p3/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+     "boardLine": [
+      "d6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1421.2
+    }
+   ]
+  }
+ ]
+}

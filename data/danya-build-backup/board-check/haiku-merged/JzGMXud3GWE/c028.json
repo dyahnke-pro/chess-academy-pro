@@ -1,0 +1,117 @@
+{
+ "moments": [
+  {
+   "i": 68,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says he is now completely winning, but he could not find the conversion earlier.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 5112.5,
+     "fen": "r1br2k1/2bnqpp1/p3pn1p/1p6/1P2N2B/PB3N2/2P1QPPP/R2R2K1 w - - 2 18",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81974981491",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 14,
+     "t": 5112.7
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "He checks that his piece is not hanging before he moves.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 5112.5,
+     "fen": "r1br2k1/2bnqpp1/p3pn1p/1p6/1P2N2B/PB3N2/2P1QPPP/R2R2K1 w - - 2 18",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81974981491",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 14,
+     "t": 5112.7
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He says he will not lose another game until the end of the event.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 5112.5,
+     "fen": "r1br2k1/2bnqpp1/p3pn1p/1p6/1P2N2B/PB3N2/2P1QPPP/R2R2K1 w - - 2 18",
+     "boardKind": "game",
+     "boardGame": "81974981491",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 14,
+     "t": 5112.7
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "general",
+     "text": "He says the earlier position was already bad for him.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 5112.5,
+     "fen": "r1br2k1/2bnqpp1/p3pn1p/1p6/1P2N2B/PB3N2/2P1QPPP/R2R2K1 w - - 2 18",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81974981491",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 14,
+     "t": 5112.7
+    }
+   ]
+  },
+  {
+   "i": 69,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He says these games always go into an endgame.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 5202.5,
+     "fen": "r1b4r/1p2kppp/p3p3/2n5/2N5/5B2/PPP2PPP/3R1RK1 w - - 7 17",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r6r/1p1bkppp/p3p3/2n5/8/5B2/PPPN1PPP/3R1RK1 w - - 5 16",
+     "boardLine": [
+      "Nc4",
+      "Bc8"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 19,
+     "t": 5205.3
+    }
+   ]
+  }
+ ]
+}

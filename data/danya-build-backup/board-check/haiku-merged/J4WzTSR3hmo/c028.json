@@ -1,0 +1,121 @@
+{
+ "moments": [
+  {
+   "i": 101,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Bishop to b7 gives up a pawn to get a castle, then slides to d6 to attack the rook.",
+     "moves": [
+      "Bb7",
+      "O-O",
+      "Bd6"
+     ],
+     "squares": [
+      "b7",
+      "d6"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "8/B2N2R1/7p/7k/3p2Q1/P7/2P2PPP/1R4K1 b - - 2 36",
+     "boardT": 1707.5,
+     "fen": "r1bqk2r/p1p1bpp1/1p1p1n1p/3Pn3/8/2NB1N2/PPP2PPP/R1BQR1K1 w kq - 3 10",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/p1p2pp1/1pnp1n1p/3P4/8/2NB1N2/PPP2PPP/R1BQ1RK1 b kq - 0 8",
+     "boardLine": [
+      "Ne5",
+      "Re1",
+      "Be7"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1695.8
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Chess is about priorities, and giving a pawn can be right when it buys a castle.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/B2N2R1/7p/7k/3p2Q1/P7/2P2PPP/1R4K1 b - - 2 36",
+     "boardT": 1707.5,
+     "fen": "r1bqk2r/p1p1bpp1/1p1p1n1p/3Pn3/8/2NB1N2/PPP2PPP/R1BQR1K1 w kq - 3 10",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/p1p2pp1/1pnp1n1p/3P4/8/2NB1N2/PPP2PPP/R1BQ1RK1 b kq - 0 8",
+     "boardLine": [
+      "Ne5",
+      "Re1",
+      "Be7"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1695.8
+    }
+   ]
+  },
+  {
+   "i": 102,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Bishop to b5 with check is not scary, because Bd7 answers it.",
+     "moves": [
+      "Bb5+",
+      "Bd7"
+     ],
+     "squares": [
+      "b5",
+      "d7"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "8/B2N2R1/7p/7k/3p2Q1/P7/2P2PPP/1R4K1 b - - 2 36",
+     "boardT": 1727.5,
+     "fen": "r1bqkb1r/p1p2pp1/1p1p1n1p/3Pn3/8/2NB1N2/PPP2PPP/R1BQR1K1 b kq - 2 9",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/p1p2pp1/1pnp1n1p/3P4/8/2NB1N2/PPP2PPP/R1BQ1RK1 b kq - 0 8",
+     "boardLine": [
+      "Ne5",
+      "Re1"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1726.2
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A temporary defensive move is like a cabinet against a door: it buys time to escape.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/B2N2R1/7p/7k/3p2Q1/P7/2P2PPP/1R4K1 b - - 2 36",
+     "boardT": 1727.5,
+     "fen": "r1bqkb1r/p1p2pp1/1p1p1n1p/3Pn3/8/2NB1N2/PPP2PPP/R1BQR1K1 b kq - 2 9",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/p1p2pp1/1pnp1n1p/3P4/8/2NB1N2/PPP2PPP/R1BQ1RK1 b kq - 0 8",
+     "boardLine": [
+      "Ne5",
+      "Re1"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1726.2
+    }
+   ]
+  }
+ ]
+}

@@ -15,17 +15,17 @@
    "ok": 21
   },
   "onBoard": 34,
-  "sure": 33,
-  "close1": 1,
+  "sure": 28,
+  "close1": 6,
   "close0": 0,
-  "closeSeenOk": 1,
+  "closeSeenOk": 6,
   "acc": 1.0,
-  "sureShare": 0.9706,
+  "sureShare": 0.8235,
   "kinds": {
    "game": 33,
    "line": 1
   },
-  "movesLegalScreen": 9,
+  "movesLegalScreen": 10,
   "movesLegalBank": 7,
   "withMoves": 20
  },

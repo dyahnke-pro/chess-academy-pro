@@ -1,0 +1,202 @@
+{
+ "moments": [
+  {
+   "i": 112,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Bxh3 allows some shenanigans, but g4 is not scary.",
+     "moves": [
+      "Bxh3",
+      "g4"
+     ],
+     "squares": [
+      "h3",
+      "g4"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1207.5,
+     "fen": "r4rk1/pppq1p1p/2nb1p2/8/3P2b1/2P2N2/PP2BPPP/RN1Q1RK1 w - - 0 12",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r4rk1/pppq1ppp/2nb1n2/6B1/3P2b1/2P2N2/PP2BPPP/RN1Q1RK1 w - - 1 11",
+     "boardLine": [
+      "Bxf6",
+      "gxf6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1209.8
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "He feared Kh8 and Rg8, attacking down the g-file.",
+     "moves": [
+      "Kh8",
+      "Rg8"
+     ],
+     "squares": [
+      "h8",
+      "g8"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1207.5,
+     "fen": "r4rk1/pppq1p1p/2nb1p2/8/3P2b1/2P2N2/PP2BPPP/RN1Q1RK1 w - - 0 12",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r4rk1/pppq1ppp/2nb1n2/6B1/3P2b1/2P2N2/PP2BPPP/RN1Q1RK1 w - - 1 11",
+     "boardLine": [
+      "Bxf6",
+      "gxf6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1209.8
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "Giving away the dark-squared bishop gives Black uncontested control of the dark squares.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1207.5,
+     "fen": "r4rk1/pppq1p1p/2nb1p2/8/3P2b1/2P2N2/PP2BPPP/RN1Q1RK1 w - - 0 12",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r4rk1/pppq1ppp/2nb1n2/6B1/3P2b1/2P2N2/PP2BPPP/RN1Q1RK1 w - - 1 11",
+     "boardLine": [
+      "Bxf6",
+      "gxf6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1209.8
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "A pawn move attacking f6, possibly g4, might have been better.",
+     "moves": [],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1207.5,
+     "fen": "r4rk1/pppq1p1p/2nb1p2/8/3P2b1/2P2N2/PP2BPPP/RN1Q1RK1 w - - 0 12",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r4rk1/pppq1ppp/2nb1n2/6B1/3P2b1/2P2N2/PP2BPPP/RN1Q1RK1 w - - 1 11",
+     "boardLine": [
+      "Bxf6",
+      "gxf6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1209.8
+    }
+   ]
+  },
+  {
+   "i": 113,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Nh4 is an interesting move he missed, and he calls it very instructive.",
+     "moves": [
+      "Nh4"
+     ],
+     "squares": [
+      "h4"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1247.5,
+     "fen": "r4rk1/pppq1p1p/2nb1p2/8/3P2bN/2P5/PP2BPPP/RN1Q1RK1 b - - 1 12",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r4rk1/pppq1ppp/2nb1n2/6B1/3P2b1/2P2N2/PP2BPPP/RN1Q1RK1 w - - 1 11",
+     "boardLine": [
+      "Bxf6",
+      "gxf6",
+      "Nh4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1245.6
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Nh4 offers a bishop trade in a particular way, and he asks why that helps White.",
+     "moves": [
+      "Nh4"
+     ],
+     "squares": [
+      "h4"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1247.5,
+     "fen": "r4rk1/pppq1p1p/2nb1p2/8/3P2bN/2P5/PP2BPPP/RN1Q1RK1 b - - 1 12",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r4rk1/pppq1ppp/2nb1n2/6B1/3P2b1/2P2N2/PP2BPPP/RN1Q1RK1 w - - 1 11",
+     "boardLine": [
+      "Bxf6",
+      "gxf6",
+      "Nh4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1245.6
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Think in reverse: why put the knight on h4?",
+     "moves": [],
+     "squares": [
+      "h4"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1247.5,
+     "fen": "r4rk1/pppq1p1p/2nb1p2/8/3P2bN/2P5/PP2BPPP/RN1Q1RK1 b - - 1 12",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r4rk1/pppq1ppp/2nb1n2/6B1/3P2b1/2P2N2/PP2BPPP/RN1Q1RK1 w - - 1 11",
+     "boardLine": [
+      "Bxf6",
+      "gxf6",
+      "Nh4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1245.6
+    }
+   ]
+  }
+ ]
+}

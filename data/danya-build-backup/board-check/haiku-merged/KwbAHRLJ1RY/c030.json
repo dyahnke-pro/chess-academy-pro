@@ -1,0 +1,151 @@
+{
+ "moments": [
+  {
+   "i": 111,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Says the opponent's opening play shut Black down, leaving few winning chances.",
+     "moves": [
+      "e5",
+      "e4"
+     ],
+     "squares": [
+      "e4",
+      "e5"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "8/2r3pp/3pk3/4p3/1R2P3/5PKP/6P1/8 w - - 1 38",
+     "boardT": 2162.5,
+     "fen": "8/2r3pp/3pk3/4p3/1R2P3/5PKP/6P1/8 w - - 1 38",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 48,
+     "t": 2164.3
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "Says he will look at the opponent's other games, especially the loss.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/2r3pp/3pk3/4p3/1R2P3/5PKP/6P1/8 w - - 1 38",
+     "boardT": 2162.5,
+     "fen": "8/2r3pp/3pk3/4p3/1R2P3/5PKP/6P1/8 w - - 1 38",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 48,
+     "t": 2164.3
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "The opponent played Black in the other game he is looking at, which he calls weird.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "8/2r3pp/3pk3/4p3/1R2P3/5PKP/6P1/8 w - - 1 38",
+     "boardT": 2162.5,
+     "fen": "8/2r3pp/3pk3/4p3/1R2P3/5PKP/6P1/8 w - - 1 38",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 48,
+     "t": 2164.3
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Calls the opponent very good.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "8/2r3pp/3pk3/4p3/1R2P3/5PKP/6P1/8 w - - 1 38",
+     "boardT": 2162.5,
+     "fen": "8/2r3pp/3pk3/4p3/1R2P3/5PKP/6P1/8 w - - 1 38",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 48,
+     "t": 2164.3
+    }
+   ]
+  },
+  {
+   "i": 112,
+   "ideas": [
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "Says the rook was hanging on c3 earlier, and the opponent keeps blundering pieces.",
+     "moves": [
+      "Bxc3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [],
+     "boardCheck": "unreadable",
+     "fenBank": "8/2r3pp/3pk3/4p3/1R2P3/5PKP/6P1/8 w - - 1 38",
+     "boardT": 2202.5,
+     "fen": "8/2r3pp/3pk3/4p3/1R2P3/5PKP/6P1/8 w - - 1 38",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 50,
+     "t": 2201.4
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Says the game was still a good one, with plenty to analyse.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/2r3pp/3pk3/4p3/1R2P3/5PKP/6P1/8 w - - 1 38",
+     "boardT": 2202.5,
+     "fen": "8/2r3pp/3pk3/4p3/1R2P3/5PKP/6P1/8 w - - 1 38",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 50,
+     "t": 2201.4
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Says the opponent keeps dropping pieces.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "8/2r3pp/3pk3/4p3/1R2P3/5PKP/6P1/8 w - - 1 38",
+     "boardT": 2202.5,
+     "fen": "8/2r3pp/3pk3/4p3/1R2P3/5PKP/6P1/8 w - - 1 38",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 50,
+     "t": 2201.4
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Guesses the opponent's strength is around 2300 to 2400, assuming fair play.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "other",
+     "sub": "cheat-analysis",
+     "fenBank": "8/2r3pp/3pk3/4p3/1R2P3/5PKP/6P1/8 w - - 1 38",
+     "boardT": 2202.5,
+     "fen": "8/2r3pp/3pk3/4p3/1R2P3/5PKP/6P1/8 w - - 1 38",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 50,
+     "t": 2201.4
+    }
+   ]
+  }
+ ]
+}

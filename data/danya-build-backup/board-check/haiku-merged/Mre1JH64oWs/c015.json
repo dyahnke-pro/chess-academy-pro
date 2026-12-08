@@ -1,0 +1,178 @@
+{
+ "moments": [
+  {
+   "i": 56,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "A deflection sacrifice, a pin, then a fork on f2.",
+     "moves": [],
+     "squares": [
+      "f2"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardT": 902.5,
+     "fen": "r2qr1k1/1p3ppp/2pb4/p1np2P1/6QP/PP2P3/1BPN1nB1/R2K2NR w - - 0 19",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2qr1k1/1p3ppp/2pb4/p1np2P1/6bP/PP1nPQ2/1BPN1PB1/R2K2NR w - - 7 18",
+     "boardLine": [
+      "Qxg4",
+      "Nxf2+"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 898.6
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "The queen must reach a square from which it can be forked.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardT": 902.5,
+     "fen": "r2qr1k1/1p3ppp/2pb4/p1np2P1/6QP/PP2P3/1BPN1nB1/R2K2NR w - - 0 19",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2qr1k1/1p3ppp/2pb4/p1np2P1/6bP/PP1nPQ2/1BPN1PB1/R2K2NR w - - 7 18",
+     "boardLine": [
+      "Qxg4",
+      "Nxf2+"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 898.6
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Taking on f2 at once fails, because the queen defends that square.",
+     "moves": [],
+     "squares": [
+      "f2"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardT": 902.5,
+     "fen": "r2qr1k1/1p3ppp/2pb4/p1np2P1/6QP/PP2P3/1BPN1nB1/R2K2NR w - - 0 19",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2qr1k1/1p3ppp/2pb4/p1np2P1/6bP/PP1nPQ2/1BPN1PB1/R2K2NR w - - 7 18",
+     "boardLine": [
+      "Qxg4",
+      "Nxf2+"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 898.6
+    }
+   ]
+  },
+  {
+   "i": 57,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "The game was instructive.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardT": 927.5,
+     "fen": "r2qr1k1/1p3ppp/2pb4/p1np1bP1/7P/PP1nPQ2/1BPN1PB1/R2K2NR w - - 7 18",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqr1k1/1p3ppp/2pb4/p1np2P1/7P/PP1nPQ2/1BPN1PB1/R2K2NR b - - 6 17",
+     "boardLine": [
+      "Bf5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 929.5
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "White cannot take the knight with a pawn because the queen hangs.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardT": 927.5,
+     "fen": "r2qr1k1/1p3ppp/2pb4/p1np1bP1/7P/PP1nPQ2/1BPN1PB1/R2K2NR w - - 7 18",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqr1k1/1p3ppp/2pb4/p1np2P1/7P/PP1nPQ2/1BPN1PB1/R2K2NR b - - 6 17",
+     "boardLine": [
+      "Bf5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 929.5
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Recapturing with the fork wins.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardT": 927.5,
+     "fen": "r2qr1k1/1p3ppp/2pb4/p1np1bP1/7P/PP1nPQ2/1BPN1PB1/R2K2NR w - - 7 18",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqr1k1/1p3ppp/2pb4/p1np2P1/7P/PP1nPQ2/1BPN1PB1/R2K2NR b - - 6 17",
+     "boardLine": [
+      "Bf5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 929.5
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He wants to reach 1700.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta",
+     "fenBank": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardT": 927.5,
+     "fen": "r2qr1k1/1p3ppp/2pb4/p1np1bP1/7P/PP1nPQ2/1BPN1PB1/R2K2NR w - - 7 18",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqr1k1/1p3ppp/2pb4/p1np2P1/7P/PP1nPQ2/1BPN1PB1/R2K2NR b - - 6 17",
+     "boardLine": [
+      "Bf5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 929.5
+    }
+   ]
+  }
+ ]
+}

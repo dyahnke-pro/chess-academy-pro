@@ -1,0 +1,101 @@
+{
+ "moments": [
+  {
+   "i": 60,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "He thinks he can play for counterplay here.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 4372.5,
+     "fen": "rnbqkb1r/pp2pppp/5n2/2pp4/3PPB2/2N5/PPP2PPP/R2QKBNR b KQkq - 0 4",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81974343693",
+     "boardPly": 7,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 19,
+     "t": 4371.5
+    }
+   ]
+  },
+  {
+   "i": 61,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "He thinks queen to h4 is an idea worth considering.",
+     "moves": [
+      "Qh4"
+     ],
+     "squares": [
+      "h4"
+     ],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 4462.5,
+     "fen": "r2qkb1r/ppp2ppp/2n5/3n1b2/2B5/5N2/PPP2PPP/R1BQ1RK1 w kq - 0 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81974373419",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 16,
+     "t": 4464.1
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He says that if he keeps playing like this he will lose.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 4462.5,
+     "fen": "r2qkb1r/ppp2ppp/2n5/3n1b2/2B5/5N2/PPP2PPP/R1BQ1RK1 w kq - 0 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81974373419",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 16,
+     "t": 4464.1
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "He wants to open the position by capturing on d6.",
+     "moves": [],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 4462.5,
+     "fen": "r2qkb1r/ppp2ppp/2n5/3n1b2/2B5/5N2/PPP2PPP/R1BQ1RK1 w kq - 0 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81974373419",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 16,
+     "t": 4464.1
+    }
+   ]
+  }
+ ]
+}

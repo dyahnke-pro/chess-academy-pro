@@ -1,0 +1,291 @@
+{
+ "moments": [
+  {
+   "i": 97,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "A queen check on e3 would fork the king and the e5 pawn.",
+     "moves": [
+      "Qe3+"
+     ],
+     "squares": [
+      "e3",
+      "e2",
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "r2q1kr1/1p2bppp/1Bp1p3/p2PPb2/1nP5/2N2N2/PP2K1PP/R2Q1BR1 w - - 0 16",
+     "boardT": 1397.5,
+     "fen": "r4rk1/1p3ppp/1p1Pp3/p3Pbq1/1nP5/2N5/PP2B1PP/R2Q1RK1 w - - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2q1rk1/1pp1bppp/1B2p3/p2PPb2/1nP5/2N2N2/PP2B1PP/R2Q1RK1 b - - 0 13",
+     "boardLine": [
+      "cxb6",
+      "d6",
+      "Bg5",
+      "Nxg5",
+      "Qxg5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1398.6
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Defending by moving the king to h1 does not stop the second threat.",
+     "moves": [
+      "Kh1"
+     ],
+     "squares": [
+      "h1"
+     ],
+     "pieces": [],
+     "fenBank": "r2q1kr1/1p2bppp/1Bp1p3/p2PPb2/1nP5/2N2N2/PP2K1PP/R2Q1BR1 w - - 0 16",
+     "boardT": 1397.5,
+     "fen": "r4rk1/1p3ppp/1p1Pp3/p3Pbq1/1nP5/2N5/PP2B1PP/R2Q1RK1 w - - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2q1rk1/1pp1bppp/1B2p3/p2PPb2/1nP5/2N2N2/PP2B1PP/R2Q1RK1 b - - 0 13",
+     "boardLine": [
+      "cxb6",
+      "d6",
+      "Bg5",
+      "Nxg5",
+      "Qxg5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1398.6
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "board",
+     "text": "The queen and rook sit on a forkable line, and the knight on b4 is dangerous.",
+     "moves": [],
+     "squares": [
+      "b4",
+      "d1",
+      "a1"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "b4"
+      }
+     ],
+     "fenBank": "r2q1kr1/1p2bppp/1Bp1p3/p2PPb2/1nP5/2N2N2/PP2K1PP/R2Q1BR1 w - - 0 16",
+     "boardT": 1397.5,
+     "fen": "r4rk1/1p3ppp/1p1Pp3/p3Pbq1/1nP5/2N5/PP2B1PP/R2Q1RK1 w - - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2q1rk1/1pp1bppp/1B2p3/p2PPb2/1nP5/2N2N2/PP2B1PP/R2Q1RK1 b - - 0 13",
+     "boardLine": [
+      "cxb6",
+      "d6",
+      "Bg5",
+      "Nxg5",
+      "Qxg5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1398.6
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "The knight can go to c2, then c1 for the rook, and swing to e3 for a devastating fork.",
+     "moves": [
+      "Nc2",
+      "Ne3"
+     ],
+     "squares": [
+      "c2",
+      "e3"
+     ],
+     "pieces": [],
+     "fenBank": "r2q1kr1/1p2bppp/1Bp1p3/p2PPb2/1nP5/2N2N2/PP2K1PP/R2Q1BR1 w - - 0 16",
+     "boardT": 1397.5,
+     "fen": "r4rk1/1p3ppp/1p1Pp3/p3Pbq1/1nP5/2N5/PP2B1PP/R2Q1RK1 w - - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2q1rk1/1pp1bppp/1B2p3/p2PPb2/1nP5/2N2N2/PP2B1PP/R2Q1RK1 b - - 0 13",
+     "boardLine": [
+      "cxb6",
+      "d6",
+      "Bg5",
+      "Nxg5",
+      "Qxg5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1398.6
+    }
+   ]
+  },
+  {
+   "i": 98,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "Qc1 defends against the knight on c2 and also covers e3.",
+     "moves": [
+      "Qc1"
+     ],
+     "squares": [
+      "c1",
+      "c2",
+      "e3"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "c1"
+      }
+     ],
+     "fenBank": "r2q1kr1/1p2bppp/1Bp1p3/p2PPb2/1nP5/2N2N2/PP2K1PP/R2Q1BR1 w - - 0 16",
+     "boardT": 1432.5,
+     "fen": "r4rk1/1p3ppp/1p1Pp3/p3Pbq1/1nP5/2N5/PP2B1PP/R2Q1RK1 w - - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2q1rk1/1pp1bppp/1B2p3/p2PPb2/1nP5/2N2N2/PP2B1PP/R2Q1RK1 b - - 0 13",
+     "boardLine": [
+      "cxb6",
+      "d6",
+      "Bg5",
+      "Nxg5",
+      "Qxg5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1434.2
+    },
+    {
+     "kind": "threat-made",
+     "about": "general",
+     "text": "Checkmate is also threatened, so White would lose the queen.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2q1kr1/1p2bppp/1Bp1p3/p2PPb2/1nP5/2N2N2/PP2K1PP/R2Q1BR1 w - - 0 16",
+     "boardT": 1432.5,
+     "fen": "r4rk1/1p3ppp/1p1Pp3/p3Pbq1/1nP5/2N5/PP2B1PP/R2Q1RK1 w - - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2q1rk1/1pp1bppp/1B2p3/p2PPb2/1nP5/2N2N2/PP2B1PP/R2Q1RK1 b - - 0 13",
+     "boardLine": [
+      "cxb6",
+      "d6",
+      "Bg5",
+      "Nxg5",
+      "Qxg5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1434.2
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "In an endgame, a passed pawn gains value after a queen trade, especially a protected passer.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2q1kr1/1p2bppp/1Bp1p3/p2PPb2/1nP5/2N2N2/PP2K1PP/R2Q1BR1 w - - 0 16",
+     "boardT": 1432.5,
+     "fen": "r4rk1/1p3ppp/1p1Pp3/p3Pbq1/1nP5/2N5/PP2B1PP/R2Q1RK1 w - - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2q1rk1/1pp1bppp/1B2p3/p2PPb2/1nP5/2N2N2/PP2B1PP/R2Q1RK1 b - - 0 13",
+     "boardLine": [
+      "cxb6",
+      "d6",
+      "Bg5",
+      "Nxg5",
+      "Qxg5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1434.2
+    },
+    {
+     "kind": "pawn-break",
+     "about": "try",
+     "text": "If Black tries Nc6 to win a pawn, that matters for the passed pawn plan.",
+     "moves": [
+      "Nc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [],
+     "fenBank": "r2q1kr1/1p2bppp/1Bp1p3/p2PPb2/1nP5/2N2N2/PP2K1PP/R2Q1BR1 w - - 0 16",
+     "boardT": 1432.5,
+     "fen": "r4rk1/1p3ppp/1p1Pp3/p3Pbq1/1nP5/2N5/PP2B1PP/R2Q1RK1 w - - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2q1rk1/1pp1bppp/1B2p3/p2PPb2/1nP5/2N2N2/PP2B1PP/R2Q1RK1 b - - 0 13",
+     "boardLine": [
+      "cxb6",
+      "d6",
+      "Bg5",
+      "Nxg5",
+      "Qxg5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1434.2
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Look for one move that defends against all the threats at once.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r2q1kr1/1p2bppp/1Bp1p3/p2PPb2/1nP5/2N2N2/PP2K1PP/R2Q1BR1 w - - 0 16",
+     "boardT": 1432.5,
+     "fen": "r4rk1/1p3ppp/1p1Pp3/p3Pbq1/1nP5/2N5/PP2B1PP/R2Q1RK1 w - - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2q1rk1/1pp1bppp/1B2p3/p2PPb2/1nP5/2N2N2/PP2B1PP/R2Q1RK1 b - - 0 13",
+     "boardLine": [
+      "cxb6",
+      "d6",
+      "Bg5",
+      "Nxg5",
+      "Qxg5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1434.2
+    }
+   ]
+  }
+ ]
+}

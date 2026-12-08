@@ -1,0 +1,114 @@
+{
+ "moments": [
+  {
+   "i": 74,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says his opponent just blundered, which helps the streamer.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 5667.5,
+     "fen": "3rr1k1/p3qp1p/1p3bp1/2p5/2P5/4BQ1P/6P1/4RRK1 b - - 0 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81975562397",
+     "boardPly": 47,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 18,
+     "t": 5668.6
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "Points viewers to his own video on refuting this Magnus vs Naka line.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 5667.5,
+     "fen": "3rr1k1/p3qp1p/1p3bp1/2p5/2P5/4BQ1P/6P1/4RRK1 b - - 0 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81975562397",
+     "boardPly": 47,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 18,
+     "t": 5668.6
+    }
+   ]
+  },
+  {
+   "i": 75,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Fears he may have to let the opponent promote before going after him.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 5762.5,
+     "fen": "4r3/1pp1r1k1/3p2p1/5p2/5P2/3PP1R1/6P1/6K1 w - - 2 40",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81975582243",
+     "boardPly": 78,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 19,
+     "t": 5761.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says he is up a queen.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 5762.5,
+     "fen": "4r3/1pp1r1k1/3p2p1/5p2/5P2/3PP1R1/6P1/6K1 w - - 2 40",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81975582243",
+     "boardPly": 78,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 19,
+     "t": 5761.2
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Says he lost focus for a moment and is choking the tournament away.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 5762.5,
+     "fen": "4r3/1pp1r1k1/3p2p1/5p2/5P2/3PP1R1/6P1/6K1 w - - 2 40",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81975582243",
+     "boardPly": 78,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 19,
+     "t": 5761.2
+    }
+   ]
+  }
+ ]
+}

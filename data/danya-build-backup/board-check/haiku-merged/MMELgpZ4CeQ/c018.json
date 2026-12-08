@@ -1,0 +1,223 @@
+{
+ "moments": [
+  {
+   "i": 82,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Bc4 is very awkward, because it walks right into moves like b5.",
+     "moves": [
+      "Bc4",
+      "b5"
+     ],
+     "squares": [
+      "c4",
+      "b5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pp1n1pp1/2ppp2p/8/3PP3/2N1BP2/PPP3PP/R2QKBNR w KQkq - 0 6",
+     "boardT": 982.5,
+     "fen": "r1bqkbnr/pp1n1pp1/2ppp2p/8/3PP3/2N1BP2/PPP3PP/R2QKBNR w KQkq - 0 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 982.3
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Ne2 is a move he would consider.",
+     "moves": [
+      "Ne2"
+     ],
+     "squares": [
+      "e2"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pp1n1pp1/2ppp2p/8/3PP3/2N1BP2/PPP3PP/R2QKBNR w KQkq - 0 6",
+     "boardT": 982.5,
+     "fen": "r1bqkbnr/pp1n1pp1/2ppp2p/8/3PP3/2N1BP2/PPP3PP/R2QKBNR w KQkq - 0 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 982.3
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "It is better to finish queenside development with Qd2 and get the king to the queenside.",
+     "moves": [
+      "Qd2"
+     ],
+     "squares": [
+      "d2"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pp1n1pp1/2ppp2p/8/3PP3/2N1BP2/PPP3PP/R2QKBNR w KQkq - 0 6",
+     "boardT": 982.5,
+     "fen": "r1bqkbnr/pp1n1pp1/2ppp2p/8/3PP3/2N1BP2/PPP3PP/R2QKBNR w KQkq - 0 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 982.3
+    }
+   ]
+  },
+  {
+   "i": 83,
+   "ideas": []
+  },
+  {
+   "i": 84,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Next he worries about the kingside pieces.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pp1n1p2/2ppp1pp/8/3PP3/2N1BP2/PPPQ2PP/R3KBNR w KQkq - 0 7",
+     "boardT": 997.5,
+     "fen": "r1bqk1nr/pp1n1pb1/2ppp1pp/8/3PP3/2N1BP2/PPPQ2PP/2KR1BNR w kq - 2 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 14,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 998.0,
+     "boardEye": "ok"
+    }
+   ]
+  },
+  {
+   "i": 85,
+   "ideas": []
+  },
+  {
+   "i": 86,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Pushing f4 and then Nf3 is possible, but he wants to keep the pawn structure intact.",
+     "moves": [
+      "f4",
+      "Nf3"
+     ],
+     "squares": [
+      "f4",
+      "f3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk1nr/pp1n1pb1/2ppp1pp/8/3PP3/2N1BP2/PPPQ2PP/2KR1BNR w kq - 2 8",
+     "boardT": 1022.5,
+     "fen": "r1bqk1nr/pp1n1pb1/2ppp1pp/8/3PP2P/2N1BP2/PPPQ2P1/2KR1BNR b kq - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 15,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1013.0
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "He keeps delaying the development of the kingside pieces, since they need not come out yet.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqk1nr/pp1n1pb1/2ppp1pp/8/3PP3/2N1BP2/PPPQ2PP/2KR1BNR w kq - 2 8",
+     "boardT": 1022.5,
+     "fen": "r1bqk1nr/pp1n1pb1/2ppp1pp/8/3PP2P/2N1BP2/PPPQ2P1/2KR1BNR b kq - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 15,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1013.0
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Against any fianchetto setup, the instinct should be to play h4.",
+     "moves": [
+      "h4"
+     ],
+     "squares": [
+      "h4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk1nr/pp1n1pb1/2ppp1pp/8/3PP3/2N1BP2/PPPQ2PP/2KR1BNR w kq - 2 8",
+     "boardT": 1022.5,
+     "fen": "r1bqk1nr/pp1n1pb1/2ppp1pp/8/3PP3/2N1BP2/PPPQ2PP/2KR1BNR w kq - 2 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 15,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "h4",
+     "t": 1013.0
+    }
+   ]
+  },
+  {
+   "i": 87,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "h4 is largely a positional move.",
+     "moves": [
+      "h4"
+     ],
+     "squares": [
+      "h4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk1nr/pp1n1pb1/2ppp1pp/8/3PP2P/2N1BP2/PPPQ2P1/2KR1BNR b kq - 0 8",
+     "boardT": 1027.5,
+     "fen": "r1bqk1nr/1p1n1pb1/2ppp1pp/p7/3PP2P/2N1BP2/PPPQ2P1/2KR1BNR w kq - 0 9",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 16,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 1029.0,
+     "boardEye": "ok"
+    }
+   ]
+  }
+ ]
+}

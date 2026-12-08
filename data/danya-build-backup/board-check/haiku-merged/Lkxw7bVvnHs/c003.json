@@ -1,0 +1,331 @@
+{
+ "moments": [
+  {
+   "i": 15,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Nh5 is a poor move with many problems.",
+     "moves": [
+      "Nh5"
+     ],
+     "squares": [
+      "h5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "h5"
+      }
+     ],
+     "fenBank": "rn1qkb1r/pp3ppp/3pp3/4P2n/2B3b1/2N2N2/PP3PPP/R1BQ1RK1 w kq - 1 9",
+     "boardT": 182.5,
+     "fen": "rn1qkb1r/pp3ppp/3pp3/4P2n/2B3b1/2N2N2/PP3PPP/R1BQ1RK1 w kq - 1 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424213351",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Nh5",
+     "t": 187.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's Nh5 gives White what White wants.",
+     "moves": [
+      "Nh5"
+     ],
+     "squares": [
+      "h5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "h5"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "rn1qkb1r/pp3ppp/3pp3/4P2n/2B3b1/2N2N2/PP3PPP/R1BQ1RK1 w kq - 1 9",
+     "boardT": 182.5,
+     "fen": "rn1qkb1r/pp3ppp/3pp3/4P2n/2B3b1/2N2N2/PP3PPP/R1BQ1RK1 w kq - 1 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424213351",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Nh5",
+     "t": 187.5
+    },
+    {
+     "kind": "trade",
+     "about": "try",
+     "text": "Trading queens would be bad for White, who has sacrificed material.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rn1qkb1r/pp3ppp/3pp3/4P2n/2B3b1/2N2N2/PP3PPP/R1BQ1RK1 w kq - 1 9",
+     "boardT": 187.5,
+     "fen": "rn1qkb1r/pp3ppp/3pp3/4P2n/2B3b1/2N2N2/PP3PPP/R1BQ1RK1 w kq - 1 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424213351",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 187.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Otherwise White has to give up two pawns.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rn1qkb1r/pp3ppp/3pp3/4P2n/2B3b1/2N2N2/PP3PPP/R1BQ1RK1 w kq - 1 9",
+     "boardT": 187.5,
+     "fen": "rn1qkb1r/pp3ppp/3pp3/4P2n/2B3b1/2N2N2/PP3PPP/R1BQ1RK1 w kq - 1 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424213351",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 187.5
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Says White has a very simple move available here.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "rn1qkb1r/pp3ppp/3pp3/4P2n/2B3b1/2N2N2/PP3PPP/R1BQ1RK1 w kq - 1 9",
+     "boardT": 187.5,
+     "fen": "rn1qkb1r/pp3ppp/3pp3/4P2n/2B3b1/2N2N2/PP3PPP/R1BQ1RK1 w kq - 1 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424213351",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 187.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Says the line Black avoided would have been good for White.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "rn1qkb1r/pp3ppp/3pp3/4P2n/2B3b1/2N2N2/PP3PPP/R1BQ1RK1 w kq - 1 9",
+     "boardT": 187.5,
+     "fen": "rn1qkb1r/pp3ppp/3pp3/4P2n/2B3b1/2N2N2/PP3PPP/R1BQ1RK1 w kq - 1 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424213351",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 187.5
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "ideas": []
+  },
+  {
+   "i": 17,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "h3 is very strong.",
+     "moves": [
+      "h3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "h3"
+      }
+     ],
+     "fenBank": "rn1qkb1r/pp3ppp/3pp3/4P2n/2B3b1/2N2N1P/PP3PP1/R1BQ1RK1 b kq - 0 9",
+     "boardT": 222.5,
+     "fen": "rn1qkb1r/pp3ppp/3pp3/4P2n/2B3b1/2N2N1P/PP3PP1/R1BQ1RK1 b kq - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424213351",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "h3",
+     "t": 222.2
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "h3 attacks the bishop on g4, which has nowhere to go.",
+     "moves": [
+      "h3"
+     ],
+     "squares": [
+      "h3",
+      "g4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "h3"
+      },
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "g4"
+      }
+     ],
+     "fenBank": "rn1qkb1r/pp3ppp/3pp3/4P2n/2B3b1/2N2N1P/PP3PP1/R1BQ1RK1 b kq - 0 9",
+     "boardT": 222.5,
+     "fen": "rn1qkb1r/pp3ppp/3pp3/4P2n/2B3b1/2N2N1P/PP3PP1/R1BQ1RK1 b kq - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424213351",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "h3",
+     "t": 222.2
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "ideas": [
+    {
+     "kind": "move-only",
+     "about": "board",
+     "text": "Black takes on f3 with the bishop.",
+     "moves": [
+      "Bxf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "f3"
+      }
+     ],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "rn1qkb1r/pp3ppp/3pp3/4P2n/2B5/2N2b1P/PP3PP1/R1BQ1RK1 w kq - 0 10",
+     "boardT": 227.5,
+     "fen": "rn1qkb1r/pp3ppp/3pp3/4P2n/2B5/2N2b1P/PP3PP1/R1BQ1RK1 w kq - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424213351",
+     "boardPly": 17,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "boardAdjacentVia": "Bxf3",
+     "t": 228.5
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Recapturing with the queen on f3 is the answer.",
+     "moves": [
+      "Qxf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "f3"
+      }
+     ],
+     "fenBank": "rn1qkb1r/pp3ppp/3pp3/4P2n/2B5/2N2Q1P/PP3PP1/R1B2RK1 b kq - 0 10",
+     "boardT": 232.5,
+     "fen": "rn1qkb1r/pp3ppp/3pp3/4P2n/2B3b1/2N2N1P/PP3PP1/R1BQ1RK1 b kq - 0 9",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "11424213351",
+     "boardPly": 17,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 234.3
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If Black goes to f5, g4 is another simple fork that just wins the queen.",
+     "moves": [
+      "g4"
+     ],
+     "squares": [
+      "g4",
+      "f5"
+     ],
+     "pieces": [],
+     "fenBank": "rn1qkb1r/pp3ppp/3pp3/4P2n/2B5/2N2Q1P/PP3PP1/R1B2RK1 b kq - 0 10",
+     "boardT": 232.5,
+     "fen": "rn1qkb1r/pp3ppp/3pp3/4P2n/2B3b1/2N2N1P/PP3PP1/R1BQ1RK1 b kq - 0 9",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "11424213351",
+     "boardPly": 17,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 234.3
+    }
+   ]
+  }
+ ]
+}

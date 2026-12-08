@@ -1,0 +1,189 @@
+{
+ "moments": [
+  {
+   "i": 68,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The opponent plays at grandmaster level, but his moves are findable rather than always the top choice.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r4/3rnkpp/3p4/1p2p3/4P3/BP5P/5PP1/R2R2K1 w - - 0 25",
+     "boardT": 1192.5,
+     "fen": "3r4/3rnkpp/3p4/1p2p3/4P3/BP5P/5PP1/R2R2K1 w - - 0 25",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 48,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1193.6
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "The b5 pawn stays in the line of fire of the rook, and that does not matter after the trade.",
+     "moves": [],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "b5"
+      }
+     ],
+     "fenBank": "3r4/3rnkpp/3p4/1p2p3/4P3/BP5P/5PP1/R2R2K1 w - - 0 25",
+     "boardT": 1192.5,
+     "fen": "3r4/3rnkpp/3p4/1p2p3/4P3/BP5P/5PP1/R2R2K1 w - - 0 25",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 48,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1193.6
+    }
+   ]
+  },
+  {
+   "i": 69,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "If White plays Bb4, Black has a reply ready.",
+     "moves": [
+      "Bb4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "a3"
+      }
+     ],
+     "fenBank": "3r4/3rnkpp/3p4/1p2p3/4P3/BP5P/5PP1/R2R2K1 w - - 0 25",
+     "boardT": 1217.5,
+     "fen": "3r4/3rnkpp/3p4/1p2p3/4P3/BP5P/5PP1/R2R2K1 w - - 0 25",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 48,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1216.7
+    }
+   ]
+  },
+  {
+   "i": 70,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The knight swings out to c6 to chase the bishop away.",
+     "moves": [
+      "Nc6"
+     ],
+     "squares": [
+      "c6",
+      "b4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "e7"
+      },
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "a3"
+      }
+     ],
+     "fenBank": "3r4/3rnkpp/3p4/1p2p3/4P3/BP5P/5PP1/2RR2K1 b - - 1 25",
+     "boardT": 1232.5,
+     "fen": "3r4/3rnkpp/3p4/1p2p3/4P3/BP5P/5PP1/2RR2K1 b - - 1 25",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 49,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1230.6
+    }
+   ]
+  },
+  {
+   "i": 71,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black centralises the king on e6.",
+     "moves": [
+      "Ke6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "b",
+       "square": "e6"
+      }
+     ],
+     "fenBank": "3r4/3rn1pp/3pk3/1p2p3/4P3/BP5P/5PP1/2RR2K1 w - - 2 26",
+     "boardT": 1232.5,
+     "fen": "3r4/3rn1pp/3pk3/1p2p3/4P3/BP5P/5PP1/2RR2K1 w - - 2 26",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 49,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Ke6",
+     "t": 1240.1
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "In an endgame with queens off, the king must be active.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r4/3rn1pp/3pk3/1p2p3/4P3/BP5P/5PP1/2RR2K1 w - - 2 26",
+     "boardT": 1242.5,
+     "fen": "3r4/3rn1pp/3pk3/1p2p3/4P3/BP5P/5PP1/2RR2K1 w - - 2 26",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 50,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1240.1
+    }
+   ]
+  }
+ ]
+}

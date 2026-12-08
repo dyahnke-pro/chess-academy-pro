@@ -1,0 +1,184 @@
+{
+ "moments": [
+  {
+   "i": 24,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says he was dead lost on the board, though the win stopped the opponent's streak.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppppp1pp/8/5p2/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+     "boardT": 2192.5,
+     "fen": "4r1k1/p4pp1/p6p/2qQ4/2P5/5NbP/PP1R1RP1/6K1 b - - 4 29",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "84391787673",
+     "boardPly": 57,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 12,
+     "t": 2193.9
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "He says the opponent could fork him on f6.",
+     "moves": [],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppppp1pp/8/5p2/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+     "boardT": 2192.5,
+     "fen": "4r1k1/p4pp1/p6p/2qQ4/2P5/5NbP/PP1R1RP1/6K1 b - - 4 29",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "84391787673",
+     "boardPly": 57,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 12,
+     "t": 2193.9
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "He says he found the b6 move, which was very fortunate for him.",
+     "moves": [
+      "b6"
+     ],
+     "squares": [
+      "b6"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppppp1pp/8/5p2/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+     "boardT": 2192.5,
+     "fen": "4r1k1/p4pp1/p6p/2qQ4/2P5/5NbP/PP1R1RP1/6K1 b - - 4 29",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "84391787673",
+     "boardPly": 57,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 12,
+     "t": 2193.9
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He says that was a great game and he played it very well.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppppp1pp/8/5p2/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+     "boardT": 2192.5,
+     "fen": "4r1k1/p4pp1/p6p/2qQ4/2P5/5NbP/PP1R1RP1/6K1 b - - 4 29",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "84391787673",
+     "boardPly": 57,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 12,
+     "t": 2193.9
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He says he keeps getting only top players as opponents, which he finds frustrating.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppppp1pp/8/5p2/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+     "boardT": 2277.5,
+     "fen": "r1bq1rk1/2pn1ppp/p3pn2/1p1p4/3P1P2/3B1N2/PPP1NPPP/R2Q1RK1 w - - 0 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "84391842991",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 13,
+     "t": 2283.4
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "He is unsure whether taking with the queen would win.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppppp1pp/8/5p2/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+     "boardT": 2277.5,
+     "fen": "r1bq1rk1/2pn1ppp/p3pn2/1p1p4/3P1P2/3B1N2/PPP1NPPP/R2Q1RK1 w - - 0 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "84391842991",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 13,
+     "t": 2283.4
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "He says he has to calculate, and that taking the bishop on g3 is the answer.",
+     "moves": [
+      "Bxg3"
+     ],
+     "squares": [
+      "g3"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppppp1pp/8/5p2/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+     "boardT": 2277.5,
+     "fen": "r1bq1rk1/2pn1ppp/p3pn2/1p1p4/3P1P2/3B1N2/PPP1NPPP/R2Q1RK1 w - - 0 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "84391842991",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 13,
+     "t": 2283.4
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "He says he has to stay calm and calculate instead of panicking.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppppp1pp/8/5p2/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+     "boardT": 2277.5,
+     "fen": "r1bq1rk1/2pn1ppp/p3pn2/1p1p4/3P1P2/3B1N2/PPP1NPPP/R2Q1RK1 w - - 0 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "84391842991",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 13,
+     "t": 2283.4
+    }
+   ]
+  }
+ ]
+}

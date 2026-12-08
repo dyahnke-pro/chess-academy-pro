@@ -1,0 +1,209 @@
+{
+ "moments": [
+  {
+   "i": 95,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "c6 was the wrong move; cxb6 keeps Black in the game.",
+     "moves": [
+      "c6",
+      "cxb6"
+     ],
+     "squares": [
+      "c6",
+      "b6"
+     ],
+     "pieces": [],
+     "fenBank": "r2q1kr1/1p2bppp/1Bp1p3/p2PPb2/1nP5/2N2N2/PP2K1PP/R2Q1BR1 w - - 0 16",
+     "boardT": 1307.5,
+     "fen": "r2q1rk1/1pp1bppp/1B2p3/p2PPb2/1nP5/2N2N2/PP2B1PP/R2Q1RK1 b - - 0 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1327.3
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black can then play d6 and put the bishop on g5, and White's best is to take that bishop.",
+     "moves": [
+      "d6",
+      "Bg5"
+     ],
+     "squares": [
+      "d6",
+      "g5"
+     ],
+     "pieces": [],
+     "fenBank": "r2q1kr1/1p2bppp/1Bp1p3/p2PPb2/1nP5/2N2N2/PP2K1PP/R2Q1BR1 w - - 0 16",
+     "boardT": 1312.5,
+     "fen": "r2q1rk1/1p2bppp/1p2p3/p2PPb2/1nP5/2N2N2/PP2B1PP/R2Q1RK1 w - - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2q1rk1/1pp1bppp/1B2p3/p2PPb2/1nP5/2N2N2/PP2B1PP/R2Q1RK1 b - - 0 13",
+     "boardLine": [
+      "cxb6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1327.3
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "The move he is looking for here is positional, not a tactic.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2q1kr1/1p2bppp/1Bp1p3/p2PPb2/1nP5/2N2N2/PP2K1PP/R2Q1BR1 w - - 0 16",
+     "boardT": 1327.5,
+     "fen": "r4rk1/1p3ppp/1p1Pp3/p3Pbq1/1nP5/2N5/PP2B1PP/R2Q1RK1 w - - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2q1rk1/1pp1bppp/1B2p3/p2PPb2/1nP5/2N2N2/PP2B1PP/R2Q1RK1 b - - 0 13",
+     "boardLine": [
+      "cxb6",
+      "d6",
+      "Bg5",
+      "Nxg5",
+      "Qxg5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1327.3
+    }
+   ]
+  },
+  {
+   "i": 96,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "The move he is pointing to is Qc1, which he says he checked with the engine.",
+     "moves": [
+      "Qc1"
+     ],
+     "squares": [
+      "c1"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d1"
+      }
+     ],
+     "fenBank": "r2q1kr1/1p2bppp/1Bp1p3/p2PPb2/1nP5/2N2N2/PP2K1PP/R2Q1BR1 w - - 0 16",
+     "boardT": 1362.5,
+     "fen": "r4rk1/1p3ppp/1p1Pp3/p3Pbq1/1nP5/2N5/PP2B1PP/R2Q1RK1 w - - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2q1rk1/1pp1bppp/1B2p3/p2PPb2/1nP5/2N2N2/PP2B1PP/R2Q1RK1 b - - 0 13",
+     "boardLine": [
+      "cxb6",
+      "d6",
+      "Bg5",
+      "Nxg5",
+      "Qxg5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1363.0
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "The first step is to identify the threat, and not to rush that process.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2q1kr1/1p2bppp/1Bp1p3/p2PPb2/1nP5/2N2N2/PP2K1PP/R2Q1BR1 w - - 0 16",
+     "boardT": 1362.5,
+     "fen": "r4rk1/1p3ppp/1p1Pp3/p3Pbq1/1nP5/2N5/PP2B1PP/R2Q1RK1 w - - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2q1rk1/1pp1bppp/1B2p3/p2PPb2/1nP5/2N2N2/PP2B1PP/R2Q1RK1 b - - 0 13",
+     "boardLine": [
+      "cxb6",
+      "d6",
+      "Bg5",
+      "Nxg5",
+      "Qxg5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1363.0
+    },
+    {
+     "kind": "threat-made",
+     "about": "general",
+     "text": "Identifying the threat may reveal more than one threat in a position.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2q1kr1/1p2bppp/1Bp1p3/p2PPb2/1nP5/2N2N2/PP2K1PP/R2Q1BR1 w - - 0 16",
+     "boardT": 1362.5,
+     "fen": "r4rk1/1p3ppp/1p1Pp3/p3Pbq1/1nP5/2N5/PP2B1PP/R2Q1RK1 w - - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2q1rk1/1pp1bppp/1B2p3/p2PPb2/1nP5/2N2N2/PP2B1PP/R2Q1RK1 b - - 0 13",
+     "boardLine": [
+      "cxb6",
+      "d6",
+      "Bg5",
+      "Nxg5",
+      "Qxg5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1363.0
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "The threat is not always the one that first appears, so identifying it takes care.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r2q1kr1/1p2bppp/1Bp1p3/p2PPb2/1nP5/2N2N2/PP2K1PP/R2Q1BR1 w - - 0 16",
+     "boardT": 1362.5,
+     "fen": "r4rk1/1p3ppp/1p1Pp3/p3Pbq1/1nP5/2N5/PP2B1PP/R2Q1RK1 w - - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2q1rk1/1pp1bppp/1B2p3/p2PPb2/1nP5/2N2N2/PP2B1PP/R2Q1RK1 b - - 0 13",
+     "boardLine": [
+      "cxb6",
+      "d6",
+      "Bg5",
+      "Nxg5",
+      "Qxg5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1363.0
+    }
+   ]
+  }
+ ]
+}

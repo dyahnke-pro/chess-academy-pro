@@ -1,0 +1,215 @@
+{
+ "moments": [
+  {
+   "i": 132,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "His own F3 choice: normally he answers Black's d6 with Nc3 instead.",
+     "moves": [
+      "f3",
+      "Nc3"
+     ],
+     "squares": [
+      "f3",
+      "c3"
+     ],
+     "pieces": [],
+     "fenBank": "r6r/3k2b1/3q1n1p/1PQPRBpP/p7/P7/1P4P1/2KR4 b - - 2 27",
+     "boardT": 1742.5,
+     "fen": "r1bqk1nr/1p1n2b1/2pppp1p/p5pP/3PPP2/2N1BN2/PPPQ2P1/2KR1B1R b kq - 1 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 21,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1741.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Nothing is wrong with F3 in this position.",
+     "moves": [
+      "f3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [],
+     "fenBank": "r6r/3k2b1/3q1n1p/1PQPRBpP/p7/P7/1P4P1/2KR4 b - - 2 27",
+     "boardT": 1742.5,
+     "fen": "r1bqk1nr/1p1n2b1/2pppp1p/p5pP/3PPP2/2N1BN2/PPPQ2P1/2KR1B1R b kq - 1 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 21,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1741.8
+    }
+   ]
+  },
+  {
+   "i": 133,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black should probably move the king out of the check.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r6r/3k2b1/3q1n1p/1PQPRBpP/p7/P7/1P4P1/2KR4 b - - 2 27",
+     "boardT": 1757.5,
+     "fen": "rnbqkbnr/pp2pppp/2pp4/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 4,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1757.3
+    }
+   ]
+  },
+  {
+   "i": 134,
+   "ideas": []
+  },
+  {
+   "i": 135,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Black's best was probably Nf6 followed by g6.",
+     "moves": [
+      "Nf6",
+      "g6"
+     ],
+     "squares": [
+      "f6",
+      "g6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "f6"
+      }
+     ],
+     "fenBank": "r2k3r/6b1/3Q1n1p/1P1PRBpP/p7/P7/1P4P1/2KR4 b - - 0 28",
+     "boardT": 1777.5,
+     "fen": "r1bqkbnr/pp1n1pp1/2ppp2p/8/3PP3/2N1BP2/PPP3PP/R2QKBNR w KQkq - 0 6",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1781.7
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's h6 was an ultra-passive and weird setup move.",
+     "moves": [
+      "h6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "h6"
+      }
+     ],
+     "fenBank": "r2k3r/6b1/3Q1n1p/1P1PRBpP/p7/P7/1P4P1/2KR4 b - - 0 28",
+     "boardT": 1777.5,
+     "fen": "r1bqkbnr/pp1n1pp1/2ppp2p/8/3PP3/2N1BP2/PPP3PP/R2QKBNR w KQkq - 0 6",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1781.7
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Key lesson: h4, push to h5, then provoke g5 and play f4.",
+     "moves": [
+      "h4",
+      "h5",
+      "g5",
+      "f4"
+     ],
+     "squares": [
+      "h4",
+      "h5",
+      "g5",
+      "f4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "h5"
+      }
+     ],
+     "fenBank": "r2k3r/6b1/3Q1n1p/1P1PRBpP/p7/P7/1P4P1/2KR4 b - - 0 28",
+     "boardT": 1777.5,
+     "fen": "r1bqkbnr/pp1n1pp1/2ppp2p/8/3PP3/2N1BP2/PPP3PP/R2QKBNR w KQkq - 0 6",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1781.7
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's f6 pawn push is probably the losing move.",
+     "moves": [
+      "f6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "r2k3r/6b1/3Q1n1p/1P1PRBpP/p7/P7/1P4P1/2KR4 b - - 0 28",
+     "boardT": 1777.5,
+     "fen": "r1bqkbnr/pp1n1pp1/2ppp2p/8/3PP3/2N1BP2/PPP3PP/R2QKBNR w KQkq - 0 6",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1781.7
+    }
+   ]
+  }
+ ]
+}

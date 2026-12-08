@@ -1,0 +1,275 @@
+{
+ "moments": [
+  {
+   "i": 62,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black wants a healthy waiting move and then the king to e6.",
+     "moves": [],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "b",
+       "square": "g8"
+      }
+     ],
+     "fenBank": "3r2k1/3rn1pp/p1pp4/1p2p3/P1P1P3/BP5P/5PP1/R2R2K1 b - - 0 22",
+     "boardT": 1102.5,
+     "fen": "3r2k1/3rn1pp/p1pp4/1p2p3/P1P1P3/BP5P/5PP1/R2R2K1 b - - 0 22",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 43,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1100.1
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Taking on c4 is debatable, since White's rook reaches b1 after the trade.",
+     "moves": [
+      "bxc4",
+      "Rb1"
+     ],
+     "squares": [
+      "c4",
+      "b1"
+     ],
+     "pieces": [],
+     "fenBank": "3r2k1/3rn1pp/p1pp4/1p2p3/P1P1P3/BP5P/5PP1/R2R2K1 b - - 0 22",
+     "boardT": 1102.5,
+     "fen": "3r2k1/3rn1pp/p1pp4/1p2p3/P1P1P3/BP5P/5PP1/R2R2K1 b - - 0 22",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 43,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1100.1
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He thinks White's c4 is a tremendous move.",
+     "moves": [
+      "c4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "c4"
+      }
+     ],
+     "checked": "added-by-checker",
+     "fenBank": "3r2k1/3rn1pp/p1pp4/1p2p3/P1P1P3/BP5P/5PP1/R2R2K1 b - - 0 22",
+     "boardT": 1102.5,
+     "fen": "3r2k1/3rn1pp/p1pp4/1p2p3/P1P1P3/BP5P/5PP1/R2R2K1 b - - 0 22",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 43,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1100.1
+    }
+   ]
+  },
+  {
+   "i": 63,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "White's rook arriving on b6 looks fine for him.",
+     "moves": [
+      "Rb6"
+     ],
+     "squares": [
+      "b6"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "a1"
+      }
+     ],
+     "fenBank": "3r2k1/3rn1pp/p1pp4/1p2p3/P1P1P3/BP5P/5PP1/R2R2K1 b - - 0 22",
+     "boardT": 1127.5,
+     "fen": "3r2k1/3rn1pp/p1pp4/1p2p3/P1P1P3/BP5P/5PP1/R2R2K1 b - - 0 22",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 43,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1127.0
+    }
+   ]
+  },
+  {
+   "i": 64,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black's king goes to f7 and the position stays under control.",
+     "moves": [
+      "Kf7"
+     ],
+     "squares": [
+      "f7"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "b",
+       "square": "f7"
+      }
+     ],
+     "fenBank": "3r4/3rnkpp/p1pp4/1p2p3/P1P1P3/BP5P/5PP1/R2R2K1 w - - 1 23",
+     "boardT": 1157.5,
+     "fen": "3r4/3rnkpp/p1pp4/1p2p3/P1P1P3/BP5P/5PP1/R2R2K1 w - - 1 23",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 44,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1156.2
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "The trade on b5 is the main worry for Black.",
+     "moves": [],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [],
+     "fenBank": "3r4/3rnkpp/p1pp4/1p2p3/P1P1P3/BP5P/5PP1/R2R2K1 w - - 1 23",
+     "boardT": 1157.5,
+     "fen": "3r4/3rnkpp/p1pp4/1p2p3/P1P1P3/BP5P/5PP1/R2R2K1 w - - 1 23",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 44,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1156.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black is fine and not in mortal danger of losing.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r4/3rnkpp/p1pp4/1p2p3/P1P1P3/BP5P/5PP1/R2R2K1 w - - 1 23",
+     "boardT": 1157.5,
+     "fen": "3r4/3rnkpp/p1pp4/1p2p3/P1P1P3/BP5P/5PP1/R2R2K1 w - - 1 23",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 44,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1156.2
+    }
+   ]
+  },
+  {
+   "i": 65,
+   "ideas": []
+  },
+  {
+   "i": 66,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Recapturing toward the centre is the choice, and the c-pawn recapture is what he avoids.",
+     "moves": [
+      "cxb5"
+     ],
+     "squares": [
+      "c6",
+      "b5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "c6"
+      }
+     ],
+     "fenBank": "3r4/3rnkpp/2pp4/1p2p3/2P1P3/BP5P/5PP1/R2R2K1 w - - 0 24",
+     "boardT": 1177.5,
+     "fen": "3r4/3rnkpp/2pp4/1p2p3/2P1P3/BP5P/5PP1/R2R2K1 w - - 0 24",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 46,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1177.5
+    }
+   ]
+  },
+  {
+   "i": 67,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "He flags a6 as the square that matters on the a-file.",
+     "moves": [],
+     "squares": [
+      "a6"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "3r4/3rnkpp/2pp4/1P2p3/4P3/BP5P/5PP1/R2R2K1 b - - 0 24",
+     "boardT": 1182.5,
+     "fen": "3r4/3rnkpp/p1pp4/1P2p3/2P1P3/BP5P/5PP1/R2R2K1 b - - 0 23",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 45,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1181.5
+    }
+   ]
+  }
+ ]
+}

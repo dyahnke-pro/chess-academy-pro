@@ -1,0 +1,201 @@
+{
+ "moments": [
+  {
+   "i": 22,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "In bullet brawl much depends on when people resign and on the small amounts of time they save.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/pbpn1pQ1/1p2p3/4P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 4 14",
+     "boardT": 1162.5,
+     "fen": "r1q1kr2/pbpn1pQ1/1p2p3/4P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 4 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "81970879215",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1163.0
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "ideas": []
+  },
+  {
+   "i": 24,
+   "ideas": []
+  },
+  {
+   "i": 25,
+   "ideas": []
+  },
+  {
+   "i": 26,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "He says he used to play this line but no longer does, and he dislikes e6.",
+     "moves": [
+      "e6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 1182.5,
+     "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81970178313",
+     "boardPly": 1,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 18,
+     "t": 1221.3
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Bullet opponents throw all their preparation at you, so he must play his own real game against them.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 1222.5,
+     "fen": "2r1r1k1/1p1bbpp1/3p3p/1N2n3/P3n3/7P/1PPQB1P1/R4R1K w - - 0 22",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81970900185",
+     "boardPly": 42,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 18,
+     "t": 1221.3
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He says he is not dead yet.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 1222.5,
+     "fen": "2r1r1k1/1p1bbpp1/3p3p/1N2n3/P3n3/7P/1PPQB1P1/R4R1K w - - 0 22",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81970900185",
+     "boardPly": 42,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 18,
+     "t": 1221.3
+    }
+   ]
+  },
+  {
+   "i": 27,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "He calls a trick dumb, but expects it to make the opponent nervous.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 1312.5,
+     "fen": "rnbqkb1r/pp1p1ppp/5n2/2pp4/4P3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 5",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81970947317",
+     "boardPly": 8,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 13,
+     "t": 1314.0
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He hopes the opponent makes a mistake, and says the opponent already has.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 1312.5,
+     "fen": "rnbqkb1r/pp1p1ppp/5n2/2pp4/4P3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 5",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81970947317",
+     "boardPly": 8,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 13,
+     "t": 1314.0
+    },
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "He thinks the opponent wants to play h4.",
+     "moves": [
+      "h4"
+     ],
+     "squares": [
+      "h4"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "prediction",
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 1312.5,
+     "fen": "rnbqkb1r/pp1p1ppp/5n2/2pp4/4P3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 5",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81970947317",
+     "boardPly": 8,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 13,
+     "t": 1314.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He says the opponent is down a queen and the win is on the spot.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 1312.5,
+     "fen": "rnbqkb1r/pp1p1ppp/5n2/2pp4/4P3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 5",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81970947317",
+     "boardPly": 8,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 13,
+     "t": 1314.0
+    }
+   ]
+  }
+ ]
+}

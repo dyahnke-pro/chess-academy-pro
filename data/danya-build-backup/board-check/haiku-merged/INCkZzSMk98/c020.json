@@ -1,0 +1,228 @@
+{
+ "moments": [
+  {
+   "i": 108,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "White can play c3 or Be3.",
+     "moves": [
+      "c3",
+      "Be3"
+     ],
+     "squares": [
+      "c3",
+      "e3"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1077.5,
+     "fen": "rn1qkb1r/ppp2ppp/4bn2/8/3P4/8/PPP1BPPP/RNBQK1NR b KQkq - 0 6",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1066.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says Black has insufficient compensation for the pawn.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1067.5,
+     "fen": "r2qkb1r/pp3ppp/2n1bn2/8/3P4/5N2/PP2BPPP/RNBQK2R b KQkq - 0 9",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rn1qkb1r/ppp2ppp/4bn2/8/3P4/8/PPP1BPPP/RNBQK1NR b KQkq - 0 6",
+     "boardLine": [
+      "c5",
+      "Nf3",
+      "Nc6",
+      "c3",
+      "cxd4",
+      "cxd4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1066.5
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "He would probably play c3, which gives an isolated queen's pawn.",
+     "moves": [
+      "c3"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1077.5,
+     "fen": "rn1qkb1r/ppp2ppp/4bn2/8/3P4/8/PPP1BPPP/RNBQK1NR b KQkq - 0 6",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1066.5
+    },
+    {
+     "kind": "decision-weight",
+     "about": "general",
+     "text": "He will check with the engine, and says Black does not play c5.",
+     "moves": [
+      "c5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1077.5,
+     "fen": "rn1qkb1r/ppp2ppp/4bn2/8/3P4/8/PPP1BPPP/RNBQK1NR b KQkq - 0 6",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1066.5
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "White develops with Bd6 and Nf3.",
+     "moves": [
+      "Bd6",
+      "Nf3"
+     ],
+     "squares": [
+      "d6",
+      "f3"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1067.5,
+     "fen": "r2qkb1r/pp3ppp/2n1bn2/8/3P4/5N2/PP2BPPP/RNBQK2R b KQkq - 0 9",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rn1qkb1r/ppp2ppp/4bn2/8/3P4/8/PPP1BPPP/RNBQK1NR b KQkq - 0 6",
+     "boardLine": [
+      "c5",
+      "Nf3",
+      "Nc6",
+      "c3",
+      "cxd4",
+      "cxd4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1066.5
+    }
+   ]
+  },
+  {
+   "i": 109,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "c4 is tempting because it threatens a fork.",
+     "moves": [
+      "c4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1082.5,
+     "fen": "rn1qk2r/ppp2ppp/3bbn2/8/3P4/5N2/PPP1BPPP/RNBQK2R b KQkq - 2 7",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1102.3
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "After Nc3, Black has a small tactic that is annoying, but White keeps the pawn edge.",
+     "moves": [
+      "Nc3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1102.5,
+     "fen": "r2q1rk1/ppp2ppp/2nb1n2/8/2PP2b1/5N2/PP2BPPP/RNBQ1RK1 w - - 1 10",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2q1rk1/ppp2ppp/2nbbn2/8/3P4/5N2/PPP1BPPP/RNBQ1RK1 w - - 5 9",
+     "boardLine": [
+      "c4",
+      "Bg4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1102.3
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Taking on f3 comes first, since Black can take with the knight.",
+     "moves": [
+      "Nxf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1102.5,
+     "fen": "r2q1rk1/ppp2ppp/2nb1n2/8/2PP2b1/5N2/PP2BPPP/RNBQ1RK1 w - - 1 10",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2q1rk1/ppp2ppp/2nbbn2/8/3P4/5N2/PPP1BPPP/RNBQ1RK1 w - - 5 9",
+     "boardLine": [
+      "c4",
+      "Bg4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1102.3
+    }
+   ]
+  }
+ ]
+}

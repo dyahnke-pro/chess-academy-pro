@@ -1,0 +1,133 @@
+{
+ "moments": [
+  {
+   "i": 84,
+   "ideas": []
+  },
+  {
+   "i": 85,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Players often overlook a piece because they assume it is defended.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/B2NR1p1/7p/4Q1k1/3p1p2/P7/2P2PPP/1R4K1 b - - 2 33",
+     "boardT": 1362.5,
+     "fen": "8/BP1NR1p1/6kp/5p2/3p4/P7/2P2PPP/1R4K1 b - - 0 31",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 61,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1362.2
+    }
+   ]
+  },
+  {
+   "i": 86,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A piece with only one defender can still be in trouble.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/B2NR1p1/7p/4Q3/3p1pk1/P7/2P2PPP/1R4K1 w - - 3 34",
+     "boardT": 1367.5,
+     "fen": "8/BP1NR1p1/6kp/5p2/3p4/P7/2P2PPP/1R4K1 b - - 0 31",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 61,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1366.2
+    }
+   ]
+  },
+  {
+   "i": 87,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A lone defender can be dislodged, attacked, deflected or distracted.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/B2N2R1/7p/4Q3/3p1pk1/P7/2P2PPP/1R4K1 b - - 0 34",
+     "boardT": 1367.5,
+     "fen": "8/BP1NR1p1/6kp/5p2/3p4/P7/2P2PPP/1R4K1 b - - 0 31",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 61,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1369.6
+    }
+   ]
+  },
+  {
+   "i": 88,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A type two undefended piece can become fully undefended once its defender is removed.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/B2N2R1/7p/4Q3/3p1p1k/P7/2P2PPP/1R4K1 w - - 1 35",
+     "boardT": 1372.5,
+     "fen": "8/BP1NR1p1/6kp/5p2/3p4/P7/2P2PPP/1R4K1 b - - 0 31",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 61,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1372.0
+    }
+   ]
+  },
+  {
+   "i": 89,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Removing the lone defender turns the piece into a fully undefended piece.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/B2N2R1/7p/8/3p1Q1k/P7/2P2PPP/1R4K1 b - - 0 35",
+     "boardT": 1372.5,
+     "fen": "8/BP1NR1p1/6kp/5p2/3p4/P7/2P2PPP/1R4K1 b - - 0 31",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 61,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1373.6
+    }
+   ]
+  }
+ ]
+}

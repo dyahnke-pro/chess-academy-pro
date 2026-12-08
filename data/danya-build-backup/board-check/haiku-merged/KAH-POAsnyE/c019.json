@@ -1,0 +1,144 @@
+{
+ "moments": [
+  {
+   "i": 88,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says Black's d5 was impatient, though Black might still want to win the pawn back.",
+     "moves": [
+      "d5",
+      "exd6+"
+     ],
+     "squares": [
+      "d5",
+      "d6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "d6"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "rnbqkb1r/pp3ppp/2pP4/2n5/2B5/2N5/PPP1QPPP/R1B1K1NR b KQkq - 0 7",
+     "boardT": 1087.5,
+     "fen": "rnbqkb1r/pp1p1ppp/2p5/2n1P3/2B5/2N5/PPP1QPPP/R1B1K1NR b KQkq - 3 6",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "9035157235",
+     "boardPly": 11,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 2,
+     "t": 1092.5,
+     "boardEye": "ok"
+    }
+   ]
+  },
+  {
+   "i": 89,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says Bf4 walks into Qe8, offering a queen trade that he wants to avoid.",
+     "moves": [
+      "Bf4",
+      "Qe8"
+     ],
+     "squares": [
+      "f4",
+      "e8"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1b1r/pp1k1ppp/2pP4/2n5/2B5/2N5/PPP1QPPP/R1B1K1NR w KQ - 1 8",
+     "boardT": 1107.5,
+     "fen": "rnbq1b1r/pp1k1ppp/2pP4/2n5/2B5/2N5/PPP1QPPP/R1B1K1NR w KQ - 1 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "9035157235",
+     "boardPly": 14,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1108.6
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says Kd7 is a little extreme, but the plan does not change.",
+     "moves": [
+      "Kd7"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1b1r/pp1k1ppp/2pP4/2n5/2B5/2N5/PPP1QPPP/R1B1K1NR w KQ - 1 8",
+     "boardT": 1107.5,
+     "fen": "rnbq1b1r/pp1k1ppp/2pP4/2n5/2B5/2N5/PPP1QPPP/R1B1K1NR w KQ - 1 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "9035157235",
+     "boardPly": 14,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1108.6
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says Black will win the pawn back, but at a great price.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "rnbq1b1r/pp1k1ppp/2pP4/2n5/2B5/2N5/PPP1QPPP/R1B1K1NR w KQ - 1 8",
+     "boardT": 1107.5,
+     "fen": "rnbq1b1r/pp1k1ppp/2pP4/2n5/2B5/2N5/PPP1QPPP/R1B1K1NR w KQ - 1 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "9035157235",
+     "boardPly": 14,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1108.6
+    }
+   ]
+  },
+  {
+   "i": 90,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "general",
+     "text": "Says a queen trade would hold White back, so instead he will avoid clinging to it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq1b1r/pp1k1ppp/2pP4/2n5/2B5/2N5/PPP1QPPP/R1B1K1NR w KQ - 1 8",
+     "boardT": 1132.5,
+     "fen": "rnbq1b1r/pp1k1ppp/2pP4/2n5/2B5/2N5/PPP1QPPP/R1B1K1NR w KQ - 1 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "9035157235",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1130.2
+    }
+   ]
+  }
+ ]
+}

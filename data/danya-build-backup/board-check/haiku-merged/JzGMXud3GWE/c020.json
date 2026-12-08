@@ -1,0 +1,202 @@
+{
+ "moments": [
+  {
+   "i": 52,
+   "ideas": [
+    {
+     "kind": "tactic-missed",
+     "about": "general",
+     "text": "He says he has blundered like this against this opponent before.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 3627.5,
+     "fen": "r1bq1rk1/ppp2pbp/5np1/4p3/2B1P3/2N4P/PPP2PP1/R1BQ1RK1 b - - 1 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81973310385",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 19,
+     "t": 3630.3
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "He sees a resource here, but worries he is going to lose.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 3627.5,
+     "fen": "r1bq1rk1/ppp2pbp/5np1/4p3/2B1P3/2N4P/PPP2PP1/R1BQ1RK1 b - - 1 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81973310385",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 19,
+     "t": 3630.3
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "He is a little worried about a bishop move to g4.",
+     "moves": [
+      "Bg4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 3627.5,
+     "fen": "r1bq1rk1/ppp2pbp/5np1/4p3/2B1P3/2N4P/PPP2PP1/R1BQ1RK1 b - - 1 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81973310385",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 19,
+     "t": 3630.3
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "He thinks he can get away with a move, but does not like it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 3627.5,
+     "fen": "r1bq1rk1/ppp2pbp/5np1/4p3/2B1P3/2N4P/PPP2PP1/R1BQ1RK1 b - - 1 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81973310385",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 19,
+     "t": 3630.3
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says suddenly he has chances.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 3627.5,
+     "fen": "r1bq1rk1/ppp2pbp/5np1/4p3/2B1P3/2N4P/PPP2PP1/R1BQ1RK1 b - - 1 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81973310385",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 19,
+     "t": 3630.3
+    }
+   ]
+  },
+  {
+   "i": 53,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He says the opponent deserved the game, and there was nothing he could do.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 3722.5,
+     "fen": "2r4r/pp3pbk/4pnp1/3pB1RB/5P1P/1P1PP3/P2K1P2/6R1 b - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81973336829",
+     "boardPly": 39,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 17,
+     "t": 3722.9
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He must win continuously and build another 15 or 20 games in a row.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 3722.5,
+     "fen": "2r4r/pp3pbk/4pnp1/3pB1RB/5P1P/1P1PP3/P2K1P2/6R1 b - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81973336829",
+     "boardPly": 39,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 17,
+     "t": 3722.9
+    },
+    {
+     "kind": "why-not-move",
+     "about": "general",
+     "text": "He says that move is bad, and he must do something against that system.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 3722.5,
+     "fen": "2r4r/pp3pbk/4pnp1/3pB1RB/5P1P/1P1PP3/P2K1P2/6R1 b - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81973336829",
+     "boardPly": 39,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 17,
+     "t": 3722.9
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Bishop g6 may be the move, but he does not want to experiment; he thinks it is very strong.",
+     "moves": [
+      "Bg6"
+     ],
+     "squares": [
+      "g6"
+     ],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 3722.5,
+     "fen": "2r4r/pp3pbk/4pnp1/3pB1RB/5P1P/1P1PP3/P2K1P2/6R1 b - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81973336829",
+     "boardPly": 39,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 17,
+     "t": 3722.9
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,227 @@
+{
+ "moments": [
+  {
+   "i": 14,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He says he will get a terrible position and lose if he does not simplify.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppppp1pp/8/5p2/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+     "boardT": 1302.5,
+     "fen": "8/6p1/3k4/5p2/P2P1PPP/2p1r3/2K5/3B4 b - - 0 43",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "84390697533",
+     "boardPly": 85,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 18,
+     "t": 1298.4
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "He wants to get his knight back, trade pieces off, and simplify the game.",
+     "moves": [
+      "Ng4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppppp1pp/8/5p2/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+     "boardT": 1327.5,
+     "fen": "r4rk1/pp1b1ppp/2n1pn2/2qp4/3N1P2/3B4/PPPQNPPP/R4RK1 b - - 5 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "84390733351",
+     "boardPly": 23,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 18,
+     "t": 1298.4
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "general",
+     "text": "He says he has already blundered in this game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppppp1pp/8/5p2/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+     "boardT": 1302.5,
+     "fen": "8/6p1/3k4/5p2/P2P1PPP/2p1r3/2K5/3B4 b - - 0 43",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "84390697533",
+     "boardPly": 85,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 18,
+     "t": 1298.4
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He says this opponent is too strong in middlegames and plays flawlessly.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppppp1pp/8/5p2/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+     "boardT": 1302.5,
+     "fen": "8/6p1/3k4/5p2/P2P1PPP/2p1r3/2K5/3B4 b - - 0 43",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "84390697533",
+     "boardPly": 85,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 18,
+     "t": 1298.4
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "He wants to try to trick the opponent with Bb5.",
+     "moves": [
+      "Bb5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppppp1pp/8/5p2/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+     "boardT": 1277.5,
+     "fen": "3r2k1/2p3p1/2B2r2/p4p1p/5P2/P3P1PP/4K3/2R5 w - - 1 29",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "84390697533",
+     "boardPly": 56,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 18,
+     "t": 1298.4
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "He says playing c6 would be not very pleasant for him, and not an advantage.",
+     "moves": [
+      "c6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "rnbqkbnr/ppppp1pp/8/5p2/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+     "boardT": 1312.5,
+     "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": null,
+     "boardPly": 0,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 18,
+     "t": 1298.4
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "ideas": [
+    {
+     "kind": "tactic-missed",
+     "about": "board",
+     "text": "He says the opponent blundered a queen, the worst move of the game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppppp1pp/8/5p2/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+     "boardT": 1387.5,
+     "fen": "rnbq1rk1/pppn1pbp/3p2p1/4p3/3P1B2/2P1PN1P/PP1N1PP1/R2QKB1R w KQ - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "84391136545",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 12,
+     "t": 1388.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says he is one tempo ahead in time now.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppppp1pp/8/5p2/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+     "boardT": 1387.5,
+     "fen": "rnbq1rk1/pppn1pbp/3p2p1/4p3/3P1B2/2P1PN1P/PP1N1PP1/R2QKB1R w KQ - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "84391136545",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 12,
+     "t": 1388.0
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He says he has to play for the clock all game long.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppppp1pp/8/5p2/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+     "boardT": 1387.5,
+     "fen": "rnbq1rk1/pppn1pbp/3p2p1/4p3/3P1B2/2P1PN1P/PP1N1PP1/R2QKB1R w KQ - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "84391136545",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 12,
+     "t": 1388.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says he has won a piece and has confirmed it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppppp1pp/8/5p2/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+     "boardT": 1387.5,
+     "fen": "rnbq1rk1/pppn1pbp/3p2p1/4p3/3P1B2/2P1PN1P/PP1N1PP1/R2QKB1R w KQ - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "84391136545",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 12,
+     "t": 1388.0
+    }
+   ]
+  }
+ ]
+}

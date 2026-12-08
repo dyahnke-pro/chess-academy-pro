@@ -1,0 +1,145 @@
+{
+ "moments": [
+  {
+   "i": 97,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Whether to play a move at once or prepare it first is one of the biggest questions in chess.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/B2N2R1/7p/7k/3p2Q1/P7/2P2PPP/1R4K1 b - - 2 36",
+     "boardT": 1572.5,
+     "fen": "r1bq1rk1/ppp1bppp/2nppn2/8/3PP3/2NB1N2/PPP2PPP/R1BQ1RK1 w - - 6 7",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/ppp2ppp/2nppn2/8/3PP3/2NB1N2/PPP2PPP/R1BQK2R b KQkq - 3 5",
+     "boardLine": [
+      "Be7",
+      "O-O",
+      "O-O"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1573.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He calls Black's h6 a subpar move, and b6 possibly the decisive mistake.",
+     "moves": [
+      "h6",
+      "b6"
+     ],
+     "squares": [
+      "h6",
+      "b6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "h6"
+      },
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "b6"
+      }
+     ],
+     "boardCheck": "fixed",
+     "fenBank": "8/B2N2R1/7p/7k/3p2Q1/P7/2P2PPP/1R4K1 b - - 2 36",
+     "boardT": 1572.5,
+     "fen": "r1bq1rk1/ppp1bppp/2nppn2/8/3PP3/2NB1N2/PPP2PPP/R1BQ1RK1 w - - 6 7",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/ppp2ppp/2nppn2/8/3PP3/2NB1N2/PPP2PPP/R1BQK2R b KQkq - 3 5",
+     "boardLine": [
+      "Be7",
+      "O-O",
+      "O-O"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1573.8
+    },
+    {
+     "kind": "habit",
+     "about": "try",
+     "text": "The right approach for Black was to finish kingside development at once.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/B2N2R1/7p/7k/3p2Q1/P7/2P2PPP/1R4K1 b - - 2 36",
+     "boardT": 1572.5,
+     "fen": "r1bq1rk1/ppp1bppp/2nppn2/8/3PP3/2NB1N2/PPP2PPP/R1BQ1RK1 w - - 6 7",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/ppp2ppp/2nppn2/8/3PP3/2NB1N2/PPP2PPP/R1BQK2R b KQkq - 3 5",
+     "boardLine": [
+      "Be7",
+      "O-O",
+      "O-O"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1573.8
+    }
+   ]
+  },
+  {
+   "i": 98,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says the position is crushing for Black, since the knight is effectively lost.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "8/B2N2R1/7p/7k/3p2Q1/P7/2P2PPP/1R4K1 b - - 2 36",
+     "boardT": 1602.5,
+     "fen": "r1bqkb1r/p1p2pp1/1pnppn1p/3P4/4P3/2NB1N2/PPP2PPP/R1BQ1RK1 b kq - 0 7",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1604.2
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He asks viewers where the knight should go to salvage it, and says most answers are wrong.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "kindWas": "other",
+     "sub": "question-to-viewers",
+     "fenBank": "8/B2N2R1/7p/7k/3p2Q1/P7/2P2PPP/1R4K1 b - - 2 36",
+     "boardT": 1602.5,
+     "fen": "r1bqkb1r/p1p2pp1/1pnppn1p/3P4/4P3/2NB1N2/PPP2PPP/R1BQ1RK1 b kq - 0 7",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1604.2
+    }
+   ]
+  }
+ ]
+}

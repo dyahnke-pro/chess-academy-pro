@@ -1,0 +1,44 @@
+{
+ "moments": [
+  {
+   "i": 48,
+   "ideas": []
+  },
+  {
+   "i": 49,
+   "ideas": []
+  },
+  {
+   "i": 50,
+   "ideas": []
+  },
+  {
+   "i": 51,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He says he needs a chance to win fast.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qr1k1/1bp3pp/1p1p1b2/pNnP4/P1PNnBB1/7P/1P3PP1/R2QR1K1 w - - 1 20",
+     "boardT": 2927.5,
+     "fen": "r2qr1k1/1bp3pp/1p1p1b2/pNnP4/P1PNnBB1/7P/1P3PP1/R2QR1K1 w - - 1 20",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 61,
+     "t": 2926.0
+    }
+   ]
+  },
+  {
+   "i": 52,
+   "ideas": []
+  },
+  {
+   "i": 53,
+   "ideas": []
+  }
+ ]
+}

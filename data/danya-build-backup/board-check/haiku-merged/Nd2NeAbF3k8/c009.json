@@ -1,0 +1,311 @@
+{
+ "moments": [
+  {
+   "i": 35,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Bf2 keeps things very solid, though he is not sure retreating is always right.",
+     "moves": [
+      "Bf2"
+     ],
+     "squares": [
+      "f2"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "f2"
+      }
+     ],
+     "fenBank": "r2q1rk1/1pp1bppp/8/p2pPb2/1nP5/2N2N2/PP2BBPP/R2Q1RK1 b - - 1 14",
+     "boardT": 597.5,
+     "fen": "r2q1rk1/1pp1bppp/8/p2pPb2/1nP5/2N2N2/PP2BBPP/R2Q1RK1 b - - 1 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Bf2",
+     "t": 611.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The game is basically over, since Black is down a piece.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2q1rk1/1pp1bppp/8/p2pPb2/1nP5/2N2N2/PP2BBPP/R2Q1RK1 b - - 1 14",
+     "boardT": 612.5,
+     "fen": "r2q1rk1/1pp1bppp/8/p2pPb2/1nP5/2N2N2/PP2BBPP/R2Q1RK1 b - - 1 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 611.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White's pieces are well coordinated and nicely placed in the center.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2q1rk1/1pp1bppp/8/p2pPb2/1nP5/2N2N2/PP2BBPP/R2Q1RK1 b - - 1 14",
+     "boardT": 612.5,
+     "fen": "r2q1rk1/1pp1bppp/8/p2pPb2/1nP5/2N2N2/PP2BBPP/R2Q1RK1 b - - 1 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 611.0
+    },
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "The knight on b4 is not dangerous.",
+     "moves": [],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "b4"
+      }
+     ],
+     "fenBank": "r2q1rk1/1pp1bppp/8/p2pPb2/1nP5/2N2N2/PP2BBPP/R2Q1RK1 b - - 1 14",
+     "boardT": 612.5,
+     "fen": "r2q1rk1/1pp1bppp/8/p2pPb2/1nP5/2N2N2/PP2BBPP/R2Q1RK1 b - - 1 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 611.0
+    }
+   ]
+  },
+  {
+   "i": 36,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "C6 could always kick the knight away from b4.",
+     "moves": [
+      "c6"
+     ],
+     "squares": [
+      "c6",
+      "b4"
+     ],
+     "pieces": [],
+     "fenBank": "r2q1rk1/1p2bppp/2p5/p2pPb2/1nP5/2N2N2/PP2BBPP/R2Q1RK1 w - - 0 15",
+     "boardT": 632.5,
+     "fen": "r2q1rk1/1p2bppp/2p5/p2pPb2/1nP5/2N2N2/PP2BBPP/R2Q1RK1 w - - 0 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 633.0
+    },
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "He asks viewers whether a3 followed by Nc2 is dangerous for White.",
+     "moves": [
+      "a3",
+      "Nc2"
+     ],
+     "squares": [
+      "c2"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "question-to-viewers",
+     "fenBank": "r2q1rk1/1p2bppp/2p5/p2pPb2/1nP5/2N2N2/PP2BBPP/R2Q1RK1 w - - 0 15",
+     "boardT": 632.5,
+     "fen": "r2q1rk1/1p2bppp/2p5/p2pPb2/1nP5/2N2N2/PP2BBPP/R2Q1RK1 w - - 0 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 633.0
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Should White play Rc1 first, or Nd4 first?",
+     "moves": [
+      "Rc1",
+      "Nd4"
+     ],
+     "squares": [
+      "c1",
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "r2q1rk1/1p2bppp/2p5/p2pPb2/1nP5/2N2N2/PP2BBPP/R2Q1RK1 w - - 0 15",
+     "boardT": 632.5,
+     "fen": "r2q1rk1/1p2bppp/2p5/p2pPb2/1nP5/2N2N2/PP2BBPP/R2Q1RK1 w - - 0 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 633.0
+    }
+   ]
+  },
+  {
+   "i": 37,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "Allowing Nc2 is fine, because after Rc1 White can simply take the knight.",
+     "moves": [
+      "Nc2",
+      "Rc1"
+     ],
+     "squares": [
+      "c2",
+      "c1"
+     ],
+     "pieces": [],
+     "fenBank": "r2q1rk1/1p2bppp/2p5/p2pPb2/1nP5/P1N2N2/1P2BBPP/R2Q1RK1 b - - 0 15",
+     "boardT": 642.5,
+     "fen": "r2q1rk1/1p2bppp/2p5/p2pPb2/1nP5/2N2N2/PP2BBPP/R2Q1RK1 w - - 0 15",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 28,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 645.2
+    }
+   ]
+  },
+  {
+   "i": 38,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "With the knight now on a6, he says White can play the next move.",
+     "moves": [
+      "Na6"
+     ],
+     "squares": [
+      "a6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "a6"
+      }
+     ],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "r2q1rk1/1p2bppp/n1p5/p2pPb2/2P5/P1N2N2/1P2BBPP/R2Q1RK1 w - - 1 16",
+     "boardT": 647.5,
+     "fen": "r2q1rk1/1p2bppp/n1p5/p2pPb2/2P5/P1N2N2/1P2BBPP/R2Q1RK1 w - - 1 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 648.0
+    }
+   ]
+  },
+  {
+   "i": 39,
+   "ideas": [
+    {
+     "kind": "trade",
+     "about": "try",
+     "text": "After cxd5, the knight takes on d5 next.",
+     "moves": [
+      "cxd5",
+      "Nxd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "r2q1rk1/1p2bppp/n1p5/p2PPb2/8/P1N2N2/1P2BBPP/R2Q1RK1 b - - 0 16",
+     "boardT": 652.5,
+     "fen": "r2q1rk1/1p2bppp/n1p5/p2PPb2/8/P1N2N2/1P2BBPP/R2Q1RK1 b - - 0 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 652.2
+    },
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "He anticipates that Black might resign.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "prediction",
+     "fenBank": "r2q1rk1/1p2bppp/n1p5/p2PPb2/8/P1N2N2/1P2BBPP/R2Q1RK1 b - - 0 16",
+     "boardT": 652.5,
+     "fen": "r2q1rk1/1p2bppp/n1p5/p2PPb2/8/P1N2N2/1P2BBPP/R2Q1RK1 b - - 0 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 652.2
+    }
+   ]
+  }
+ ]
+}

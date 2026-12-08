@@ -1,0 +1,178 @@
+{
+ "moments": [
+  {
+   "i": 60,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Spotting an x-ray between your rook and an enemy queen is a precursor to simple tactics.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "1r6/p2kbpp1/2Np1n1p/3r4/8/P1N1B3/1PP2PPP/1R3RK1 w - - 0 21",
+     "boardT": 1167.5,
+     "fen": "1r6/p2kbpp1/3p1n1p/2rP4/3N4/P1N1B3/1PP2PPP/1R3RK1 w - - 6 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1168.1
+    }
+   ]
+  },
+  {
+   "i": 61,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "It is not hard to notice a rook taking on d5 once you already know to look for it.",
+     "moves": [
+      "Nxb8+"
+     ],
+     "squares": [
+      "b8"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "b8"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "1N6/p2kbpp1/3p1n1p/3r4/8/P1N1B3/1PP2PPP/1R3RK1 b - - 0 21",
+     "boardT": 1177.5,
+     "fen": "1r6/p2kbpp1/2Np1n1p/2rP4/8/P1N1B3/1PP2PPP/1R3RK1 b - - 7 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 39,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1179.2
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Even beginners can notice more by running through a checklist of forcing ideas.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "1N6/p2kbpp1/3p1n1p/3r4/8/P1N1B3/1PP2PPP/1R3RK1 b - - 0 21",
+     "boardT": 1177.5,
+     "fen": "1r6/p2kbpp1/2Np1n1p/2rP4/8/P1N1B3/1PP2PPP/1R3RK1 b - - 7 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 39,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1179.2
+    }
+   ]
+  },
+  {
+   "i": 62,
+   "ideas": []
+  },
+  {
+   "i": 63,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "There is an order of operations to follow when several captures are available.",
+     "moves": [
+      "Nxd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "d5"
+      }
+     ],
+     "fenBank": "1N6/p3bpp1/3pkn1p/3N4/8/P3B3/1PP2PPP/1R3RK1 b - - 0 22",
+     "boardT": 1187.5,
+     "fen": "1r6/p2kbpp1/2Np1n1p/3r4/8/P1N1B3/1PP2PPP/1R3RK1 w - - 0 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 40,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1189.0
+    }
+   ]
+  },
+  {
+   "i": 64,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Taking the other rook with check is better than Nxd5, since it is a free rook.",
+     "moves": [
+      "Nxd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "1N6/p3bpp1/3p1n1p/3k4/8/P3B3/1PP2PPP/1R3RK1 w - - 0 23",
+     "boardT": 1187.5,
+     "fen": "1r6/p2kbpp1/2Np1n1p/3r4/8/P1N1B3/1PP2PPP/1R3RK1 w - - 0 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 40,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1194.3
+    }
+   ]
+  },
+  {
+   "i": 65,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Openings matter even at low ratings, so he will teach concepts and how to punish bad openings.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "1N6/B3bpp1/3p1n1p/3k4/8/P7/1PP2PPP/1R3RK1 b - - 0 23",
+     "boardT": 1212.5,
+     "fen": "1N6/p3bpp1/3p1n1p/3k4/8/P3B3/1PP2PPP/1R3RK1 w - - 0 23",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 44,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1205.9
+    }
+   ]
+  }
+ ]
+}

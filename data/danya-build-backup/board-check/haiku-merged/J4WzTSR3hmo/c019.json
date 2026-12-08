@@ -1,0 +1,198 @@
+{
+ "moments": [
+  {
+   "i": 66,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Taking the a7 pawn is a free pawn, with no reason to refuse it.",
+     "moves": [
+      "Bxa7"
+     ],
+     "squares": [
+      "a7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "a7"
+      }
+     ],
+     "fenBank": "1N6/B3bpp1/3pkn1p/8/8/P7/1PP2PPP/1R3RK1 w - - 1 24",
+     "boardT": 1217.5,
+     "fen": "1N6/p3bpp1/3p1n1p/3k4/8/P3B3/1PP2PPP/1R3RK1 w - - 0 23",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 44,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1219.1
+    }
+   ]
+  },
+  {
+   "i": 67,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "With a huge material edge, push pawns to queen rather than hunting mate with two rooks.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "1N6/B3bpp1/3pkn1p/8/8/P7/1PP2PPP/1R2R1K1 b - - 2 24",
+     "boardT": 1232.5,
+     "fen": "1N6/B3bpp1/3p1n1p/3k4/8/P7/1PP2PPP/1R3RK1 b - - 0 23",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 45,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1234.3
+    }
+   ]
+  },
+  {
+   "i": 68,
+   "ideas": []
+  },
+  {
+   "i": 69,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Rook takes e4 with check is a skewer pattern against the exposed king.",
+     "moves": [
+      "Rxe4+"
+     ],
+     "squares": [
+      "e4",
+      "e6"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "e4"
+      }
+     ],
+     "fenBank": "1N6/B3bpp1/3pk2p/8/4R3/P7/1PP2PPP/1R4K1 b - - 0 25",
+     "boardT": 1247.5,
+     "fen": "1N6/B3bpp1/3pkn1p/8/8/P7/1PP2PPP/1R3RK1 w - - 1 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 46,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1249.5
+    },
+    {
+     "text": "The knight on b8 covers d7, the square the king would run to, so the skewer on the e-file is easy to follow up.",
+     "kind": "tactic-found",
+     "about": "board",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fieldCheck": "missed idea given as text only",
+     "checked": "added-by-checker",
+     "kindWas": "unknown",
+     "sub": "re-kinded",
+     "fenBank": "1N6/B3bpp1/3pk2p/8/4R3/P7/1PP2PPP/1R4K1 b - - 0 25",
+     "boardT": 1247.5,
+     "fen": "1N6/B3bpp1/3pkn1p/8/8/P7/1PP2PPP/1R3RK1 w - - 1 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 46,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1249.5
+    }
+   ]
+  },
+  {
+   "i": 70,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Being far ahead does not mean ignoring free pieces, and the opponent keeps giving pieces away.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "1N6/B3bpp1/3p1k1p/8/4R3/P7/1PP2PPP/1R4K1 w - - 1 26",
+     "boardT": 1262.5,
+     "fen": "1N6/B3bpp1/3pkn1p/8/8/P7/1PP2PPP/1R2R1K1 b - - 2 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 47,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1262.8
+    }
+   ]
+  },
+  {
+   "i": 71,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "A king that defends a piece is a construction to notice early and often.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/B2Nbpp1/3p1k1p/8/4R3/P7/1PP2PPP/1R4K1 b - - 2 26",
+     "boardT": 1277.5,
+     "fen": "1N6/B3bpp1/3p1k1p/8/4R3/P7/1PP2PPP/1R4K1 w - - 1 26",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 50,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1277.2
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "He asks the viewer to find two moves that win the bishop.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/B2Nbpp1/3p1k1p/8/4R3/P7/1PP2PPP/1R4K1 b - - 2 26",
+     "boardT": 1277.5,
+     "fen": "1N6/B3bpp1/3p1k1p/8/4R3/P7/1PP2PPP/1R4K1 w - - 1 26",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 50,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1277.2
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,276 @@
+{
+ "moments": [
+  {
+   "i": 142,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "After Ke7 he did not see a forced win.",
+     "moves": [
+      "Ke7"
+     ],
+     "squares": [
+      "e7"
+     ],
+     "pieces": [],
+     "fenBank": "r2k3r/6b1/3Q1n1p/1P1PRBpP/p7/P7/1P4P1/2KR4 b - - 0 28",
+     "boardT": 1997.5,
+     "fen": "r1bqk1nr/1p1n2b1/3p3p/1N1Pp1pP/p7/P3BN2/1PP2QP1/2KR1B1R b kq - 1 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 33,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1998.1
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Nxg5 is not convincing, since Black just blocks the check with the bishop.",
+     "moves": [
+      "Nxg5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [],
+     "fenBank": "r2k3r/6b1/3Q1n1p/1P1PRBpP/p7/P7/1P4P1/2KR4 b - - 0 28",
+     "boardT": 1997.5,
+     "fen": "r1bqk1nr/1p1n2b1/3p3p/1N1Pp1pP/p7/P3BN2/1PP2QP1/2KR1B1R b kq - 1 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 33,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1998.1
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Do not sacrifice a piece unless you are confident it wins.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2k3r/6b1/3Q1n1p/1P1PRBpP/p7/P7/1P4P1/2KR4 b - - 0 28",
+     "boardT": 1997.5,
+     "fen": "r1bqk1nr/1p1n2b1/3p3p/1N1Pp1pP/p7/P3BN2/1PP2QP1/2KR1B1R b kq - 1 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 33,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1998.1
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Bd3 is a developing move, played patiently.",
+     "moves": [
+      "Bd3"
+     ],
+     "squares": [
+      "d3"
+     ],
+     "pieces": [],
+     "fenBank": "r2k3r/6b1/3Q1n1p/1P1PRBpP/p7/P7/1P4P1/2KR4 b - - 0 28",
+     "boardT": 1997.5,
+     "fen": "r1bqk1nr/1p1n2b1/3p3p/1N1Pp1pP/p7/P3BN2/1PP2QP1/2KR1B1R b kq - 1 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 33,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1998.1
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "C4 is a move to protect the pawn.",
+     "moves": [
+      "c4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "fenBank": "r2k3r/6b1/3Q1n1p/1P1PRBpP/p7/P7/1P4P1/2KR4 b - - 0 28",
+     "boardT": 1997.5,
+     "fen": "r1bqk1nr/1p1n2b1/3p3p/1N1Pp1pP/p7/P3BN2/1PP2QP1/2KR1B1R b kq - 1 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 33,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1998.1
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "If Black plays e4, Re1 answers it, and the e-file opening exposes Black.",
+     "moves": [
+      "e4",
+      "Re1"
+     ],
+     "squares": [
+      "e4",
+      "e1"
+     ],
+     "pieces": [],
+     "fenBank": "r2k3r/6b1/3Q1n1p/1P1PRBpP/p7/P7/1P4P1/2KR4 b - - 0 28",
+     "boardT": 1997.5,
+     "fen": "r1bqk1nr/1p1n2b1/3p3p/1N1Pp1pP/p7/P3BN2/1PP2QP1/2KR1B1R b kq - 1 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 33,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1998.1
+    }
+   ]
+  },
+  {
+   "i": 143,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "If the king moves, Black's position is busted.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2k3r/6b1/3Q1n1p/1P1PRBpP/p7/P7/1P4P1/2KR4 b - - 0 28",
+     "boardT": 2027.5,
+     "fen": "r2k3r/6b1/3Q1n1p/1P1PRBpP/p7/P7/1P4P1/2KR4 b - - 0 28",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 62,
+     "t": 2029.0
+    },
+    {
+     "kind": "piece-square",
+     "about": "try",
+     "text": "If the king moves, White gets the d4 square and access to e6.",
+     "moves": [],
+     "squares": [
+      "d4",
+      "e6"
+     ],
+     "pieces": [],
+     "fenBank": "r2k3r/6b1/3Q1n1p/1P1PRBpP/p7/P7/1P4P1/2KR4 b - - 0 28",
+     "boardT": 2027.5,
+     "fen": "r2k3r/6b1/3Q1n1p/1P1PRBpP/p7/P7/1P4P1/2KR4 b - - 0 28",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 62,
+     "t": 2029.0
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "E4 should not be feared here.",
+     "moves": [
+      "e4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [],
+     "fenBank": "r2k3r/6b1/3Q1n1p/1P1PRBpP/p7/P7/1P4P1/2KR4 b - - 0 28",
+     "boardT": 2027.5,
+     "fen": "r2k3r/6b1/3Q1n1p/1P1PRBpP/p7/P7/1P4P1/2KR4 b - - 0 28",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 62,
+     "t": 2029.0
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Even after dropping a piece, opening the e-file is probably good for White.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2k3r/6b1/3Q1n1p/1P1PRBpP/p7/P7/1P4P1/2KR4 b - - 0 28",
+     "boardT": 2027.5,
+     "fen": "r2k3r/6b1/3Q1n1p/1P1PRBpP/p7/P7/1P4P1/2KR4 b - - 0 28",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 62,
+     "t": 2029.0
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Bg6 and Ba6 are patient moves that build the attack without sacrifices.",
+     "moves": [
+      "Bg6",
+      "Ba6"
+     ],
+     "squares": [
+      "g6",
+      "a6"
+     ],
+     "pieces": [],
+     "fenBank": "r2k3r/6b1/3Q1n1p/1P1PRBpP/p7/P7/1P4P1/2KR4 b - - 0 28",
+     "boardT": 2027.5,
+     "fen": "r2k3r/6b1/3Q1n1p/1P1PRBpP/p7/P7/1P4P1/2KR4 b - - 0 28",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 62,
+     "t": 2029.0
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Tactics tend to appear on their own, so you wait for your chance.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2k3r/6b1/3Q1n1p/1P1PRBpP/p7/P7/1P4P1/2KR4 b - - 0 28",
+     "boardT": 2027.5,
+     "fen": "r2k3r/6b1/3Q1n1p/1P1PRBpP/p7/P7/1P4P1/2KR4 b - - 0 28",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 62,
+     "t": 2029.0
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "The chance came when the bishop took a knight and then something took on e5.",
+     "moves": [],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "r2k3r/6b1/3Q1n1p/1P1PRBpP/p7/P7/1P4P1/2KR4 b - - 0 28",
+     "boardT": 2027.5,
+     "fen": "r2k3r/6b1/3Q1n1p/1P1PRBpP/p7/P7/1P4P1/2KR4 b - - 0 28",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 62,
+     "t": 2029.0
+    }
+   ]
+  }
+ ]
+}

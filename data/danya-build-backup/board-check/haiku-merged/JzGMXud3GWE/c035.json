@@ -1,0 +1,73 @@
+{
+ "moments": [
+  {
+   "i": 82,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says the position is bad for him, so he has to defend calmly.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 6407.5,
+     "fen": "3q2k1/1p1r1p2/p1p3pp/3n4/8/2P2N1P/PP2RPP1/2Q3K1 b - - 1 39",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81976205349",
+     "boardPly": 77,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 18,
+     "t": 6409.8
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Advises waiting out the opponent's good moves while defending calmly.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 6407.5,
+     "fen": "3q2k1/1p1r1p2/p1p3pp/3n4/8/2P2N1P/PP2RPP1/2Q3K1 b - - 1 39",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81976205349",
+     "boardPly": 77,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 18,
+     "t": 6409.8
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Expects the nervous opponent to blunder if he holds on.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 6407.5,
+     "fen": "3q2k1/1p1r1p2/p1p3pp/3n4/8/2P2N1P/PP2RPP1/2Q3K1 b - - 1 39",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81976205349",
+     "boardPly": 77,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 18,
+     "t": 6409.8
+    }
+   ]
+  },
+  {
+   "i": 83,
+   "ideas": []
+  }
+ ]
+}

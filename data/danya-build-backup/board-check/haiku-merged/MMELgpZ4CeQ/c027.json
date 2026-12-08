@@ -1,0 +1,142 @@
+{
+ "moments": [
+  {
+   "i": 120,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "There is a way to win on the spot, and many players botch these games by letting them drag on.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2q3r/4k1b1/1p1p1nBp/1PnPp1pP/p7/P3BN2/1P3QP1/2KRR3 w - - 1 23",
+     "boardT": 1557.5,
+     "fen": "r2q3r/4k1b1/5nBp/1PpPp1pP/p7/P7/1P3QP1/2KRR3 w - - 0 25",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 48,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1555.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Grabbing the e5 pawn still wins, since the king can run to g8, but there is a cleaner way to remove all counterplay.",
+     "moves": [
+      "Nxe5"
+     ],
+     "squares": [
+      "e5",
+      "g8"
+     ],
+     "pieces": [],
+     "fenBank": "r2q3r/4k1b1/1p1p1nBp/1PnPp1pP/p7/P3BN2/1P3QP1/2KRR3 w - - 1 23",
+     "boardT": 1557.5,
+     "fen": "r2q3r/4k1b1/5nBp/1PpPp1pP/p7/P7/1P3QP1/2KRR3 w - - 0 25",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 48,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1555.2
+    }
+   ]
+  },
+  {
+   "i": 121,
+   "ideas": []
+  },
+  {
+   "i": 122,
+   "ideas": []
+  },
+  {
+   "i": 123,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He asks whether all the checks have been considered.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "question-to-viewers",
+     "fenBank": "r2q3r/4k1b1/3p1nBp/1PpPp1pP/p7/P4N2/1P3QP1/2KRR3 w - - 0 24",
+     "boardT": 1582.5,
+     "fen": "r2q3r/4k1b1/5nBp/1PpPp1pP/p7/P7/1P3QP1/2KRR3 w - - 0 25",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 48,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1583.3
+    }
+   ]
+  },
+  {
+   "i": 124,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Qxc5+ is the least intuitive of the checks, and it is the most winning one.",
+     "moves": [
+      "Qxc5+"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "r2q3r/4k1b1/3p1nBp/1PpPN1pP/p7/P7/1P3QP1/2KRR3 b - - 0 24",
+     "boardT": 1582.5,
+     "fen": "r2q3r/4k1b1/5nBp/1PpPp1pP/p7/P7/1P3QP1/2KRR3 w - - 0 25",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 48,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1593.3
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "If Black plays Qd6, you have to spot the correct follow-up.",
+     "moves": [
+      "Qd6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [],
+     "fenBank": "r2q3r/4k1b1/3p1nBp/1PpPN1pP/p7/P7/1P3QP1/2KRR3 b - - 0 24",
+     "boardT": 1582.5,
+     "fen": "r2q3r/4k1b1/5nBp/1PpPp1pP/p7/P7/1P3QP1/2KRR3 w - - 0 25",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 48,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1593.3
+    }
+   ]
+  }
+ ]
+}

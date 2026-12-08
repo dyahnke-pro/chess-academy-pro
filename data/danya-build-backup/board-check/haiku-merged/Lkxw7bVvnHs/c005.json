@@ -1,0 +1,214 @@
+{
+ "moments": [
+  {
+   "i": 25,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Qxf7 is checkmate.",
+     "moves": [
+      "Qxf7"
+     ],
+     "squares": [
+      "f7"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "f7"
+      }
+     ],
+     "fenBank": "rn1qkb1r/pp3Q1p/6p1/3BP2n/8/7P/PP3PP1/R1B2RK1 b kq - 0 13",
+     "boardT": 297.5,
+     "fen": "rn1qkb1r/pp3ppp/8/3BP2n/8/5Q1P/PP3PP1/R1B2RK1 b kq - 0 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "11424213351",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 306.9
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "The game is pretty straightforward for this gambit.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rn1qkb1r/pp3Q1p/6p1/3BP2n/8/7P/PP3PP1/R1B2RK1 b kq - 0 13",
+     "boardT": 307.5,
+     "fen": "rn1qkb1r/pp3Q1p/6p1/3BP2n/8/7P/PP3PP1/R1B2RK1 b kq - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424213351",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 306.9
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "If Black wants to avoid the craziness, Nf6 is a very good move.",
+     "moves": [
+      "Nf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "f6"
+      }
+     ],
+     "fenBank": "rn1qkb1r/pp3Q1p/6p1/3BP2n/8/7P/PP3PP1/R1B2RK1 b kq - 0 13",
+     "boardT": 297.5,
+     "fen": "rn1qkb1r/pp3ppp/8/3BP2n/8/5Q1P/PP3PP1/R1B2RK1 b kq - 0 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "11424213351",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 306.9
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "Nf6 forces the transition into the Alapin after e5 and Nd5.",
+     "moves": [
+      "Nf6",
+      "e5",
+      "Nd5"
+     ],
+     "squares": [
+      "f6",
+      "e5",
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "rn1qkb1r/pp3Q1p/6p1/3BP2n/8/7P/PP3PP1/R1B2RK1 b kq - 0 13",
+     "boardT": 297.5,
+     "fen": "rn1qkb1r/pp3ppp/8/3BP2n/8/5Q1P/PP3PP1/R1B2RK1 b kq - 0 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "11424213351",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 306.9
+    }
+   ]
+  },
+  {
+   "i": 26,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "He thinks Nf3 was wrong, or that he went wrong somewhere.",
+     "moves": [
+      "Nf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "f3"
+      }
+     ],
+     "fenBank": "rn1qkb1r/pp3Q1p/6p1/3BP2n/8/7P/PP3PP1/R1B2RK1 b kq - 0 13",
+     "boardT": 342.5,
+     "fen": "rnbqkbnr/pp2pppp/3p4/8/4P3/2N5/PP3PPP/R1BQKBNR w KQkq - 0 5",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "11424213351",
+     "boardPly": 8,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 344.0
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "He thinks Bc4 is the move that stops Black's bishop from coming out.",
+     "moves": [
+      "Bc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c4"
+      }
+     ],
+     "fenBank": "rn1qkb1r/pp3Q1p/6p1/3BP2n/8/7P/PP3PP1/R1B2RK1 b kq - 0 13",
+     "boardT": 342.5,
+     "fen": "rnbqkbnr/pp2pppp/3p4/8/4P3/2N5/PP3PPP/R1BQKBNR w KQkq - 0 5",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "11424213351",
+     "boardPly": 8,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 344.0
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If Black goes Nc6, White has a very typical tactic on f7.",
+     "moves": [
+      "Nc6",
+      "Qxf7"
+     ],
+     "squares": [
+      "c6",
+      "f7"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "c6"
+      }
+     ],
+     "fenBank": "rn1qkb1r/pp3Q1p/6p1/3BP2n/8/7P/PP3PP1/R1B2RK1 b kq - 0 13",
+     "boardT": 342.5,
+     "fen": "rnbqkbnr/pp2pppp/3p4/8/4P3/2N5/PP3PPP/R1BQKBNR w KQkq - 0 5",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "11424213351",
+     "boardPly": 8,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 344.0
+    }
+   ]
+  }
+ ]
+}

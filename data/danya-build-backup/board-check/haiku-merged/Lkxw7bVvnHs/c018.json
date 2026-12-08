@@ -1,0 +1,171 @@
+{
+ "moments": [
+  {
+   "i": 81,
+   "ideas": []
+  },
+  {
+   "i": 82,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Queen to e4 is checkmate.",
+     "moves": [
+      "Qe4"
+     ],
+     "squares": [
+      "e4",
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "e4"
+      }
+     ],
+     "fenBank": "5r2/p1Q3pk/7p/5p2/4q3/4BKR1/PP3P1P/4r3 w - - 1 26",
+     "boardT": 1247.5,
+     "fen": "5r2/p1Q3pk/7p/5p2/7q/4BnR1/PP2KP1P/4r3 w - - 5 25",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "11424814773",
+     "boardPly": 48,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1257.0
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Spotting these mates comes from solving puzzles; there is no hidden method.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5r2/p1Q3pk/7p/5p2/4q3/4BKR1/PP3P1P/4r3 w - - 1 26",
+     "boardT": 1257.5,
+     "fen": "5r2/p1Q3pk/7p/5p2/4q3/4BKR1/PP3P1P/4r3 w - - 1 26",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424814773",
+     "boardPly": 50,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1257.0
+    }
+   ]
+  },
+  {
+   "i": 83,
+   "ideas": []
+  },
+  {
+   "i": 84,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "That game was simple, and its only interesting moment was the knight capture on e4.",
+     "moves": [
+      "Nxe4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "game-summary",
+     "fenBank": "rn1qr2k/ppp1bpp1/4pn1p/3p1b2/3P4/2N2NP1/PPP1PPBP/R1BQR1K1 w - - 8 10",
+     "boardT": 1282.5,
+     "fen": "rn1q1rk1/ppp1bppb/4p2p/3p4/3Pn2N/2N3P1/PPP2PBP/R1BQR1K1 w - - 0 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "11424814773",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1292.5
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "The better idea for White was a knight move that counterattacks, leaving a double-edged position.",
+     "moves": [],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "fenBank": "rn1qr2k/ppp1bpp1/4pn1p/3p1b2/3P4/2N2NP1/PPP1PPBP/R1BQR1K1 w - - 8 10",
+     "boardT": 1282.5,
+     "fen": "rn1q1rk1/ppp1bppb/4p2p/3p4/3Pn2N/2N3P1/PPP2PBP/R1BQR1K1 w - - 0 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "11424814773",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1292.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Keeping a knight on c3 in this setup is risky for White.",
+     "moves": [],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "c3"
+      }
+     ],
+     "fenBank": "rn1qr2k/ppp1bpp1/4pn1p/3p1b2/3P4/2N2NP1/PPP1PPBP/R1BQR1K1 w - - 8 10",
+     "boardT": 1282.5,
+     "fen": "rn1q1rk1/ppp1bppb/4p2p/3p4/3Pn2N/2N3P1/PPP2PBP/R1BQR1K1 w - - 0 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "11424814773",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1292.5
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He admits he might have played differently in a classical game, and he relied on White missing the idea.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "self-assessment",
+     "fenBank": "rn1qr2k/ppp1bpp1/4pn1p/3p1b2/3P4/2N2NP1/PPP1PPBP/R1BQR1K1 w - - 8 10",
+     "boardT": 1282.5,
+     "fen": "rn1q1rk1/ppp1bppb/4p2p/3p4/3Pn2N/2N3P1/PPP2PBP/R1BQR1K1 w - - 0 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "11424814773",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1292.5
+    }
+   ]
+  }
+ ]
+}

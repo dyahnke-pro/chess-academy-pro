@@ -1,0 +1,188 @@
+{
+ "moments": [
+  {
+   "i": 116,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Bf6 looks dumb because Qxf6 answers it.",
+     "moves": [
+      "Bf6",
+      "Qxf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1347.5,
+     "fen": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 34,
+     "t": 1353.1
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Bf6 forces gxf6, which is not the end of the world for Black.",
+     "moves": [
+      "Bf6",
+      "gxf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1347.5,
+     "fen": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 34,
+     "t": 1353.1
+    },
+    {
+     "kind": "tactic-found",
+     "about": "general",
+     "text": "A clever sacrifice that ties the queen to d6 is c5.",
+     "moves": [
+      "c5"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1347.5,
+     "fen": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 34,
+     "t": 1353.1
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Now it is time for Nh4, and Black declines the trade.",
+     "moves": [
+      "Nh4"
+     ],
+     "squares": [
+      "h4"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1347.5,
+     "fen": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 34,
+     "t": 1353.1
+    }
+   ]
+  },
+  {
+   "i": 117,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Nf5 becomes a huge problem for Black, though he is not sure this is good.",
+     "moves": [
+      "Nf5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1402.5,
+     "fen": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 33,
+     "t": 1388.9
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Bd3, and then Qh5 is a massive threat.",
+     "moves": [
+      "Bd3",
+      "Qh5"
+     ],
+     "squares": [
+      "d3",
+      "h5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1402.5,
+     "fen": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 33,
+     "t": 1388.9
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Bh7+ and Qc2+ win the pawn back.",
+     "moves": [
+      "Bh7+",
+      "Qc2+"
+     ],
+     "squares": [
+      "h7",
+      "c2"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1402.5,
+     "fen": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 33,
+     "t": 1388.9
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says Black's position is terrible.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1402.5,
+     "fen": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 33,
+     "t": 1388.9
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says Black blunders again with the rook move to h8.",
+     "moves": [
+      "Rh8"
+     ],
+     "squares": [
+      "h8"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1402.5,
+     "fen": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 33,
+     "t": 1388.9
+    }
+   ]
+  }
+ ]
+}

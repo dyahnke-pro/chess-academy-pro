@@ -1,0 +1,311 @@
+{
+ "moments": [
+  {
+   "i": 49,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Both recaptures are obviously winning; neither is winning while the other is not.",
+     "moves": [
+      "Bxf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [],
+     "fenBank": "r2br1k1/1p3ppp/n7/pB1NP3/8/P4b2/1P3BPP/2RR2K1 w - - 0 22",
+     "boardT": 792.5,
+     "fen": "r2br1k1/1p3ppp/n7/pB1NP3/8/P4b2/1P3BPP/2RR2K1 w - - 0 22",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 42,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 794.8
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "If you take the bishop on f3, the rook under attack can take on instead.",
+     "moves": [
+      "Bxf3"
+     ],
+     "squares": [
+      "f3",
+      "e8"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "e8"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "r2br1k1/1p3ppp/n7/pB1NP3/8/P4b2/1P3BPP/2RR2K1 w - - 0 22",
+     "boardT": 792.5,
+     "fen": "r2br1k1/1p3ppp/n7/pB1NP3/8/P4b2/1P3BPP/2RR2K1 w - - 0 22",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 42,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 794.8
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If we take the rook, they take the bishop, and we retake with our rook, we are still up a piece.",
+     "moves": [
+      "Bxe8"
+     ],
+     "squares": [
+      "e8"
+     ],
+     "pieces": [],
+     "fenBank": "r2br1k1/1p3ppp/n7/pB1NP3/8/P4b2/1P3BPP/2RR2K1 w - - 0 22",
+     "boardT": 792.5,
+     "fen": "r2br1k1/1p3ppp/n7/pB1NP3/8/P4b2/1P3BPP/2RR2K1 w - - 0 22",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 42,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 794.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Our pieces are still coordinated.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2br1k1/1p3ppp/n7/pB1NP3/8/P4b2/1P3BPP/2RR2K1 w - - 0 22",
+     "boardT": 792.5,
+     "fen": "r2br1k1/1p3ppp/n7/pB1NP3/8/P4b2/1P3BPP/2RR2K1 w - - 0 22",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 42,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 794.8
+    }
+   ]
+  },
+  {
+   "i": 50,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "We are able to preserve the pawn on e5.",
+     "moves": [],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "e5"
+      }
+     ],
+     "fenBank": "r2br1k1/1p3ppp/n7/pB1NP3/8/P4b2/1P3BPP/2RR2K1 w - - 0 22",
+     "boardT": 812.5,
+     "fen": "r2br1k1/1p3ppp/n7/pB1NP3/8/P4b2/1P3BPP/2RR2K1 w - - 0 22",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 42,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 812.2
+    }
+   ]
+  },
+  {
+   "i": 51,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The bishop on e8 may look a little awkward, which may put people off this line.",
+     "moves": [
+      "Bxe8"
+     ],
+     "squares": [
+      "e8"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "e8"
+      }
+     ],
+     "fenBank": "r2bB1k1/1p3ppp/n7/p2NP3/8/P4b2/1P3BPP/2RR2K1 b - - 0 22",
+     "boardT": 822.5,
+     "fen": "r2bB1k1/1p3ppp/n7/p2NP3/8/P4b2/1P3BPP/2RR2K1 b - - 0 22",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 43,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 824.0
+    }
+   ]
+  },
+  {
+   "i": 52,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "Black attacks the bishop on e8, but a threat is not scary just because it is a threat.",
+     "moves": [
+      "Kf8"
+     ],
+     "squares": [
+      "e8",
+      "f8"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "e8"
+      }
+     ],
+     "fenBank": "r2bBk2/1p3ppp/n7/p2NP3/8/P7/1P3BPP/3R2K1 w - - 1 24",
+     "boardT": 832.5,
+     "fen": "r2bBk2/1p3ppp/n7/p2NP3/8/P7/1P3BPP/3R2K1 w - - 1 24",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 46,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 830.8
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Do not be scared of threats just because they are threats.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2bBk2/1p3ppp/n7/p2NP3/8/P7/1P3BPP/3R2K1 w - - 1 24",
+     "boardT": 832.5,
+     "fen": "r2bBk2/1p3ppp/n7/p2NP3/8/P7/1P3BPP/3R2K1 w - - 1 24",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 46,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 830.8
+    }
+   ]
+  },
+  {
+   "i": 53,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Threats are scary only if you cannot stop them or they achieve something.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2b1k2/1p1B1ppp/n7/p2NP3/8/P7/1P3BPP/3R2K1 b - - 2 24",
+     "boardT": 847.5,
+     "fen": "r2b1k2/1p1B1ppp/n7/p2NP3/8/P7/1P3BPP/3R2K1 b - - 2 24",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 47,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 846.2
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "A piece on a slightly vulnerable square does not mean rejecting the line, if concrete calculation shows it cannot be won.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2b1k2/1p1B1ppp/n7/p2NP3/8/P7/1P3BPP/3R2K1 b - - 2 24",
+     "boardT": 847.5,
+     "fen": "r2b1k2/1p1B1ppp/n7/p2NP3/8/P7/1P3BPP/3R2K1 b - - 2 24",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 47,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 846.2
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Bd7 prevents Rc8 and keeps the rook from going there.",
+     "moves": [
+      "Bd7",
+      "Rc8"
+     ],
+     "squares": [
+      "d7",
+      "c8"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "d7"
+      }
+     ],
+     "fenBank": "r2b1k2/1p1B1ppp/n7/p2NP3/8/P7/1P3BPP/3R2K1 b - - 2 24",
+     "boardT": 832.5,
+     "fen": "r2b1k2/1p1B1ppp/n7/p2NP3/8/P7/1P3BPP/3R2K1 b - - 2 24",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 46,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Bd7",
+     "t": 846.2
+    }
+   ]
+  }
+ ]
+}

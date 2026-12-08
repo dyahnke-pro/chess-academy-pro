@@ -1,0 +1,162 @@
+{
+ "moments": [
+  {
+   "i": 40,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "A pawn push to h4 and g5 does not mean White is about to checkmate.",
+     "moves": [
+      "g5",
+      "h4"
+     ],
+     "squares": [
+      "g5",
+      "h4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardT": 402.5,
+     "fen": "r1bqr1k1/1pnn1ppp/2pb4/p2pp1P1/7P/PP1PP3/1BPNQPB1/R3K1NR b KQ - 0 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "40721376233",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 403.9
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Beginners think that one kingside pawn push means they are already mated; that is not so.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardT": 402.5,
+     "fen": "r1bqr1k1/1pnn1ppp/2pb4/p2pp1P1/7P/PP1PP3/1BPNQPB1/R3K1NR b KQ - 0 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "40721376233",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 403.9
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "There is a long time before White converts the attack.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardT": 402.5,
+     "fen": "r1bqr1k1/1pnn1ppp/2pb4/p2pp1P1/7P/PP1PP3/1BPNQPB1/R3K1NR b KQ - 0 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "40721376233",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 403.9
+    }
+   ]
+  },
+  {
+   "i": 41,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black can keep moving the knights back and forth, from f8 to d7.",
+     "moves": [
+      "Nf8",
+      "Nd7"
+     ],
+     "squares": [
+      "f8",
+      "d7"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardT": 422.5,
+     "fen": "r1bqr1k1/1pnn1ppp/2pb4/p2pp1P1/7P/PP1PP3/1BPNQPB1/R3K1NR b KQ - 0 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "40721376233",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 434.8
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "White cannot play h5 yet, so the g-pawn has to be defended.",
+     "moves": [
+      "h5"
+     ],
+     "squares": [
+      "h5",
+      "g5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardT": 437.5,
+     "fen": "r1bqrnk1/1pn2ppp/2pb4/p2pp1P1/7P/PP1PPN2/1BPNQPB1/R3K2R b KQ - 2 13",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqr1k1/1pnn1ppp/2pb4/p2pp1P1/7P/PP1PP3/1BPNQPB1/R3K1NR b KQ - 0 12",
+     "boardLine": [
+      "Nf8",
+      "Ngf3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 434.8
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Bg4 would throw a wrench into White's attack, because e4 becomes a threat.",
+     "moves": [
+      "Bg4"
+     ],
+     "squares": [
+      "g4",
+      "e4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardT": 437.5,
+     "fen": "r1bqrnk1/1pn2ppp/2pb4/p2pp1P1/7P/PP1PPN2/1BPNQPB1/R3K2R b KQ - 2 13",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqr1k1/1pnn1ppp/2pb4/p2pp1P1/7P/PP1PP3/1BPNQPB1/R3K1NR b KQ - 0 12",
+     "boardLine": [
+      "Nf8",
+      "Ngf3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 434.8
+    }
+   ]
+  }
+ ]
+}

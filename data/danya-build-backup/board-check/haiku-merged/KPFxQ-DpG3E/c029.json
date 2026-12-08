@@ -1,0 +1,118 @@
+{
+ "moments": [
+  {
+   "i": 79,
+   "ideas": [
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "He says Jasmine does not matter in the last second run.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "4q1k1/1b4pp/3pB3/p1pP4/P1P2B2/7P/1b3PP1/R2Q2K1 b - - 1 27",
+     "boardT": 5152.5,
+     "fen": "r1b1r1k1/2q2pb1/3pn1pp/1pp5/1P1NP2P/P5P1/1BQ2PB1/2RR2K1 b - - 0 22",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "84395351965",
+     "boardPly": 43,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 19,
+     "t": 5155.7
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He says he is too slow in this game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "4q1k1/1b4pp/3pB3/p1pP4/P1P2B2/7P/1b3PP1/R2Q2K1 b - - 1 27",
+     "boardT": 5152.5,
+     "fen": "r1b1r1k1/2q2pb1/3pn1pp/1pp5/1P1NP2P/P5P1/1BQ2PB1/2RR2K1 b - - 0 22",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "84395351965",
+     "boardPly": 43,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 19,
+     "t": 5155.7
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "He says Ronald finished fifth.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "4q1k1/1b4pp/3pB3/p1pP4/P1P2B2/7P/1b3PP1/R2Q2K1 b - - 1 27",
+     "boardT": 5152.5,
+     "fen": "r1b1r1k1/2q2pb1/3pn1pp/1pp5/1P1NP2P/P5P1/1BQ2PB1/2RR2K1 b - - 0 22",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "84395351965",
+     "boardPly": 43,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 19,
+     "t": 5155.7
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "He is surprised Nihal did not do better, since Nihal scored 24 out of 29 and his bullet is unbelievable.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "4q1k1/1b4pp/3pB3/p1pP4/P1P2B2/7P/1b3PP1/R2Q2K1 b - - 1 27",
+     "boardT": 5152.5,
+     "fen": "r1b1r1k1/2q2pb1/3pn1pp/1pp5/1P1NP2P/P5P1/1BQ2PB1/2RR2K1 b - - 0 22",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "84395351965",
+     "boardPly": 43,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 19,
+     "t": 5155.7
+    }
+   ]
+  },
+  {
+   "i": 80,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He says players rated 2500 are very dangerous.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "4q1k1/1b4pp/3pB3/p1pP4/P1P2B2/7P/1b3PP1/R2Q2K1 b - - 1 27",
+     "boardT": 5287.5,
+     "fen": "2kr3r/pp2bppp/1np1q3/4p3/4P2P/5P2/PPPBQ1P1/1K1R2NR w - - 2 15",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "84395400869",
+     "boardPly": 28,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 24,
+     "t": 5275.4
+    }
+   ]
+  },
+  {
+   "i": 81,
+   "ideas": []
+  }
+ ]
+}

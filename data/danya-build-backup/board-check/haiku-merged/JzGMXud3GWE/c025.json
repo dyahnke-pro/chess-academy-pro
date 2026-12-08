@@ -1,0 +1,138 @@
+{
+ "moments": [
+  {
+   "i": 62,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He wants to finish this opponent off quickly, since the game is effectively decided.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 4552.5,
+     "fen": "8/8/1p5p/2p2kpP/6r1/5K2/1P6/8 b - - 1 53",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81974373419",
+     "boardPly": 105,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 18,
+     "t": 4556.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He says he is playing poorly but it is enough to win.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 4552.5,
+     "fen": "8/8/1p5p/2p2kpP/6r1/5K2/1P6/8 b - - 1 53",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81974373419",
+     "boardPly": 105,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 18,
+     "t": 4556.8
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "try",
+     "text": "He almost played a queen move to c6 that would have been a serious mistake.",
+     "moves": [
+      "Qc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 4567.5,
+     "fen": "r1b1k2r/pp1n1ppp/1q2p3/3pP3/3Q1P2/2N5/PPP3PP/2KR1B1R b kq - 2 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81974413237",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 18,
+     "t": 4556.8
+    }
+   ]
+  },
+  {
+   "i": 63,
+   "ideas": [
+    {
+     "kind": "king-safety",
+     "about": "general",
+     "text": "He wants to castle quickly to get his king safe.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 4652.5,
+     "fen": "7R/8/8/K7/3k3P/7r/8/8 w - - 2 52",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81974413237",
+     "boardPly": 102,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 18,
+     "t": 4649.4
+    },
+    {
+     "kind": "trade",
+     "about": "general",
+     "text": "He wants to trade some pieces to simplify the game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 4652.5,
+     "fen": "7R/8/8/K7/3k3P/7r/8/8 w - - 2 52",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81974413237",
+     "boardPly": 102,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 18,
+     "t": 4649.4
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "general",
+     "text": "He admits he missed a fork of his own, though he says it is fine.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 4652.5,
+     "fen": "7R/8/8/K7/3k3P/7r/8/8 w - - 2 52",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81974413237",
+     "boardPly": 102,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 18,
+     "t": 4649.4
+    }
+   ]
+  }
+ ]
+}

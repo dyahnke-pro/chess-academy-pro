@@ -1,0 +1,333 @@
+{
+ "moments": [
+  {
+   "i": 45,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "White is not really threatening e4: Black has defended it three times and White attacks it only twice.",
+     "moves": [
+      "e4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "e4"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "rn1qk2r/ppp1bpp1/4pn1p/3p1b2/3P4/2N2NP1/PPP1PPBP/R1BQR1K1 b kq - 3 7",
+     "boardT": 717.5,
+     "fen": "rn1q1rk1/ppp1bpp1/4pn1p/3p1b2/3P4/2N2NP1/PPP1PPBP/R1BQR1K1 w - - 4 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "11424814773",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 712.8
+    },
+    {
+     "kind": "king-safety",
+     "about": "board",
+     "text": "Says castling is the next step for Black.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [
+      "g8"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "rn1qk2r/ppp1bpp1/4pn1p/3p1b2/3P4/2N2NP1/PPP1PPBP/R1BQR1K1 b kq - 3 7",
+     "boardT": 707.5,
+     "fen": "rn1qk2r/ppp1bpp1/4pn1p/3p1b2/3P4/2N2NP1/PPP1PPBP/R1BQR1K1 b kq - 3 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424814773",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 712.8
+    }
+   ]
+  },
+  {
+   "i": 46,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "c5 is the next idea, if White gives the chance.",
+     "moves": [
+      "c5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "fenBank": "rn1q1rk1/ppp1bpp1/4pn1p/3p1b2/3P4/2N2NP1/PPP1PPBP/R1BQR1K1 w - - 4 8",
+     "boardT": 722.5,
+     "fen": "rn1q1rk1/ppp1bpp1/4pn1p/3p1b2/3P3N/2N3P1/PPP1PPBP/R1BQR1K1 b - - 5 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "11424814773",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 720.2
+    }
+   ]
+  },
+  {
+   "i": 47,
+   "ideas": []
+  },
+  {
+   "i": 48,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "h6 was played exactly so the bishop could go to h7.",
+     "moves": [
+      "h6",
+      "Bh7"
+     ],
+     "squares": [
+      "h6",
+      "h7"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "h6"
+      },
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "h7"
+      }
+     ],
+     "fenBank": "rn1q1rk1/ppp1bppb/4pn1p/3p4/3P3N/2N3P1/PPP1PPBP/R1BQR1K1 w - - 6 9",
+     "boardT": 727.5,
+     "fen": "rn1q1rk1/ppp1bppb/4pn1p/3p4/3P3N/2N3P1/PPP1PPBP/R1BQR1K1 w - - 6 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424814773",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 728.0
+    }
+   ]
+  },
+  {
+   "i": 49,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "e4 is a legitimate idea, but it will not serve White too well in this position.",
+     "moves": [
+      "e4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "e4"
+      }
+     ],
+     "fenBank": "rn1q1rk1/ppp1bppb/4pn1p/3p4/3PP2N/2N3P1/PPP2PBP/R1BQR1K1 b - - 0 9",
+     "boardT": 727.5,
+     "fen": "rn1q1rk1/ppp1bppb/4pn1p/3p4/3PP2N/2N3P1/PPP2PBP/R1BQR1K1 b - - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424814773",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "e4",
+     "t": 745.9
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "e4 opens up the centre.",
+     "moves": [
+      "e4"
+     ],
+     "squares": [
+      "e4",
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "rn1q1rk1/ppp1bppb/4pn1p/3p4/3PP2N/2N3P1/PPP2PBP/R1BQR1K1 b - - 0 9",
+     "boardT": 727.5,
+     "fen": "rn1q1rk1/ppp1bppb/4pn1p/3p4/3PP2N/2N3P1/PPP2PBP/R1BQR1K1 b - - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424814773",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "e4",
+     "t": 745.9
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Black has many appealing options, and the simplest is to take everything on e4.",
+     "moves": [],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [],
+     "fenBank": "rn1q1rk1/ppp1bppb/4pn1p/3p4/3PP2N/2N3P1/PPP2PBP/R1BQR1K1 b - - 0 9",
+     "boardT": 747.5,
+     "fen": "rn1q1rk1/ppp1bppb/4pn1p/3p4/3PP2N/2N3P1/PPP2PBP/R1BQR1K1 b - - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424814773",
+     "boardPly": 17,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 745.9
+    },
+    {
+     "kind": "weakness",
+     "about": "try",
+     "text": "Once the bishop is gone, White's king is a little weak.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rn1q1rk1/ppp1bppb/4pn1p/3p4/3PP2N/2N3P1/PPP2PBP/R1BQR1K1 b - - 0 9",
+     "boardT": 747.5,
+     "fen": "rn1q1rk1/ppp1bppb/4pn1p/3p4/3PP2N/2N3P1/PPP2PBP/R1BQR1K1 b - - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424814773",
+     "boardPly": 17,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 745.9
+    }
+   ]
+  },
+  {
+   "i": 50,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "The knight on h4 is vulnerable, and its capture would ruin White's pawn structure.",
+     "moves": [
+      "Bxh4"
+     ],
+     "squares": [
+      "h4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "h4"
+      }
+     ],
+     "fenBank": "rn1q1rk1/ppp1bppb/4pn1p/3p4/3PP2N/2N3P1/PPP2PBP/R1BQR1K1 b - - 0 9",
+     "boardT": 777.5,
+     "fen": "rn1q1rk1/ppp1bppb/4pn1p/3p4/3PP2N/2N3P1/PPP2PBP/R1BQR1K1 b - - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424814773",
+     "boardPly": 17,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 777.6
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Bxh4 has to be considered.",
+     "moves": [
+      "Bxh4"
+     ],
+     "squares": [
+      "h4"
+     ],
+     "pieces": [],
+     "fenBank": "rn1q1rk1/ppp1bppb/4pn1p/3p4/3PP2N/2N3P1/PPP2PBP/R1BQR1K1 b - - 0 9",
+     "boardT": 777.5,
+     "fen": "rn1q1rk1/ppp1bppb/4pn1p/3p4/3PP2N/2N3P1/PPP2PBP/R1BQR1K1 b - - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424814773",
+     "boardPly": 17,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 777.6
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Black's knight taking on e4 is the clever idea.",
+     "moves": [
+      "Nxe4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "f6"
+      }
+     ],
+     "fenBank": "rn1q1rk1/ppp1bppb/4pn1p/3p4/3PP2N/2N3P1/PPP2PBP/R1BQR1K1 b - - 0 9",
+     "boardT": 777.5,
+     "fen": "rn1q1rk1/ppp1bppb/4pn1p/3p4/3PP2N/2N3P1/PPP2PBP/R1BQR1K1 b - - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424814773",
+     "boardPly": 17,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 777.6
+    }
+   ]
+  }
+ ]
+}

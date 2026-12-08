@@ -1,0 +1,202 @@
+{
+ "moments": [
+  {
+   "i": 28,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "He says the capture here does not work, and he wants to go back three moves.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppppp1pp/8/5p2/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+     "boardT": 2547.5,
+     "fen": "rnbqkb1r/ppp2ppp/3pp3/3nP3/3P4/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 5",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "84392388205",
+     "boardPly": 8,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 14,
+     "t": 2552.1
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says the knight on c3 has no good move.",
+     "moves": [
+      "Nc3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppppp1pp/8/5p2/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+     "boardT": 2547.5,
+     "fen": "rnbqkb1r/ppp2ppp/3pp3/3nP3/3P4/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 5",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "84392388205",
+     "boardPly": 8,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 14,
+     "t": 2552.1
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "He says Abby Kaplan loves playing h4 systems, which are easy to attack against.",
+     "moves": [
+      "h4"
+     ],
+     "squares": [
+      "h4"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppppp1pp/8/5p2/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+     "boardT": 2547.5,
+     "fen": "rnbqkb1r/ppp2ppp/3pp3/3nP3/3P4/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 5",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "84392388205",
+     "boardPly": 8,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 14,
+     "t": 2552.1
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He says he dislikes systems that are easy to attack, but this young player has good instincts.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppppp1pp/8/5p2/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+     "boardT": 2547.5,
+     "fen": "rnbqkb1r/ppp2ppp/3pp3/3nP3/3P4/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 5",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "84392388205",
+     "boardPly": 8,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 14,
+     "t": 2552.1
+    }
+   ]
+  },
+  {
+   "i": 29,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says he is up a queen for now.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppppp1pp/8/5p2/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+     "boardT": 2637.5,
+     "fen": "3rr1k1/1p3pp1/2p1p1qp/p1PpPn2/1P6/P3P3/1BQ2PPP/R4RK1 w - - 0 23",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "84392525155",
+     "boardPly": 44,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 16,
+     "t": 2641.6
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "He says Jasmine is starting to attack.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppppp1pp/8/5p2/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+     "boardT": 2637.5,
+     "fen": "3rr1k1/1p3pp1/2p1p1qp/p1PpPn2/1P6/P3P3/1BQ2PPP/R4RK1 w - - 0 23",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "84392525155",
+     "boardPly": 44,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 16,
+     "t": 2641.6
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "general",
+     "text": "He says he blundered and almost lost the position.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppppp1pp/8/5p2/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+     "boardT": 2637.5,
+     "fen": "3rr1k1/1p3pp1/2p1p1qp/p1PpPn2/1P6/P3P3/1BQ2PPP/R4RK1 w - - 0 23",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "84392525155",
+     "boardPly": 44,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 16,
+     "t": 2641.6
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "He says Nihal is a player he can never beat in tournaments.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppppp1pp/8/5p2/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+     "boardT": 2637.5,
+     "fen": "3rr1k1/1p3pp1/2p1p1qp/p1PpPn2/1P6/P3P3/1BQ2PPP/R4RK1 w - - 0 23",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "84392525155",
+     "boardPly": 44,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 16,
+     "t": 2641.6
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says he had a great position.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppppp1pp/8/5p2/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+     "boardT": 2637.5,
+     "fen": "3rr1k1/1p3pp1/2p1p1qp/p1PpPn2/1P6/P3P3/1BQ2PPP/R4RK1 w - - 0 23",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "84392525155",
+     "boardPly": 44,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 16,
+     "t": 2641.6
+    }
+   ]
+  }
+ ]
+}

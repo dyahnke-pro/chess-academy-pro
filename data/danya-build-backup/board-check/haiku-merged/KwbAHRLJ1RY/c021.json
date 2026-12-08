@@ -1,0 +1,297 @@
+{
+ "moments": [
+  {
+   "i": 84,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The knight move to b4 looks strange, and White may be missing the threat.",
+     "moves": [
+      "Nb4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "b4"
+      }
+     ],
+     "fenBank": "8/3r2pp/3pk3/1p2p3/1n2P3/1rB2PKP/6P1/2RR4 w - - 0 32",
+     "boardT": 1502.5,
+     "fen": "8/3r2pp/3pk3/1p2p3/1n2P3/1rB2PKP/6P1/2RR4 w - - 0 32",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 61,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Nb4",
+     "t": 1504.8
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "White can simply take the knight on b4 with the bishop.",
+     "moves": [
+      "Bxb4"
+     ],
+     "squares": [
+      "c3",
+      "b4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c3"
+      }
+     ],
+     "fenBank": "8/3r2pp/3pk3/1p2p3/1n2P3/1rB2PKP/6P1/2RR4 w - - 0 32",
+     "boardT": 1507.5,
+     "fen": "8/3r2pp/3pk3/1p2p3/1n2P3/1rB2PKP/6P1/2RR4 w - - 0 32",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 62,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1504.8
+    }
+   ]
+  },
+  {
+   "i": 85,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "After the bishop takes, he calls the game a draw.",
+     "moves": [
+      "Bxb4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "b4"
+      }
+     ],
+     "fenBank": "8/3r2pp/3pk3/1p2p3/1B2P3/1r3PKP/6P1/2RR4 b - - 0 32",
+     "boardT": 1512.5,
+     "fen": "8/3r2pp/3pk3/1p2p3/1B2P3/1r3PKP/6P1/2RR4 b - - 0 32",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 62,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "boardAdjacentVia": "Bxb4",
+     "t": 1510.3
+    }
+   ]
+  },
+  {
+   "i": 86,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Even a pawn up, Black's weaknesses mean the game should still end in a draw.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/3r2pp/3pk3/1p2p3/1r2P3/5PKP/6P1/2RR4 w - - 0 33",
+     "boardT": 1517.5,
+     "fen": "8/3r2pp/3pk3/1p2p3/1r2P3/5PKP/6P1/2RR4 w - - 0 33",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 64,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1519.2
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black may be able to grind the opponent down, given the last few moves.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/3r2pp/3pk3/1p2p3/1r2P3/5PKP/6P1/2RR4 w - - 0 33",
+     "boardT": 1517.5,
+     "fen": "8/3r2pp/3pk3/1p2p3/1r2P3/5PKP/6P1/2RR4 w - - 0 33",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 64,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1519.2
+    }
+   ]
+  },
+  {
+   "i": 87,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He plans to check the game with an engine after it ends.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta",
+     "fenBank": "8/3r2pp/3pk3/1p1Rp3/1r2P3/5PKP/6P1/2R5 b - - 1 33",
+     "boardT": 1537.5,
+     "fen": "8/3r2pp/3pk3/1p1Rp3/1r2P3/5PKP/6P1/2R5 b - - 1 33",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 65,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1539.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "If White is careful, he should be able to make the draw without problems.",
+     "moves": [
+      "Rd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "d5"
+      }
+     ],
+     "fenBank": "8/3r2pp/3pk3/1p1Rp3/1r2P3/5PKP/6P1/2R5 b - - 1 33",
+     "boardT": 1527.5,
+     "fen": "8/3r2pp/3pk3/1p1Rp3/1r2P3/5PKP/6P1/2R5 b - - 1 33",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 64,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Rd5",
+     "t": 1539.5
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The passed pawn needs to push, but Black's own rook on b4 blocks it.",
+     "moves": [],
+     "squares": [
+      "b4",
+      "b5"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "b4"
+      },
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "b5"
+      }
+     ],
+     "fenBank": "8/3r2pp/3pk3/1p1Rp3/1r2P3/5PKP/6P1/2R5 b - - 1 33",
+     "boardT": 1537.5,
+     "fen": "8/3r2pp/3pk3/1p1Rp3/1r2P3/5PKP/6P1/2R5 b - - 1 33",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 65,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1539.5
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "If the rook goes to b2, it stands in the way of the pawn once that pawn advances to b3.",
+     "moves": [
+      "Rb2"
+     ],
+     "squares": [
+      "b2",
+      "b3"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "b4"
+      }
+     ],
+     "checked": "added-by-checker",
+     "fenBank": "8/3r2pp/3pk3/1p1Rp3/1r2P3/5PKP/6P1/2R5 b - - 1 33",
+     "boardT": 1537.5,
+     "fen": "8/3r2pp/3pk3/1p1Rp3/1r2P3/5PKP/6P1/2R5 b - - 1 33",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 65,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1539.5
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Black needs tactics to move the rook out of the pawn's way.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "8/3r2pp/3pk3/1p1Rp3/1r2P3/5PKP/6P1/2R5 b - - 1 33",
+     "boardT": 1537.5,
+     "fen": "8/3r2pp/3pk3/1p1Rp3/1r2P3/5PKP/6P1/2R5 b - - 1 33",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "35884145475",
+     "boardPly": 65,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1539.5
+    }
+   ]
+  }
+ ]
+}

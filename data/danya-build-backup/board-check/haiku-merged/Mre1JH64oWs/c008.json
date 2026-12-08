@@ -1,0 +1,173 @@
+{
+ "moments": [
+  {
+   "i": 42,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After h5 and g6, Black can simply take on g6.",
+     "moves": [
+      "h5",
+      "g6"
+     ],
+     "squares": [
+      "g6",
+      "h5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardT": 467.5,
+     "fen": "r1bqrnk1/1pn3p1/2pb2Pp/p2pp3/8/PP1PPN2/1BPNQPB1/R3K2R w KQ - 0 17",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqr1k1/1pnn1ppp/2pb4/p2pp1P1/7P/PP1PP3/1BPNQPB1/R3K1NR b KQ - 0 12",
+     "boardLine": [
+      "Nf8",
+      "Ngf3",
+      "Nd7",
+      "h5",
+      "Nf8",
+      "g6",
+      "fxg6",
+      "hxg6",
+      "h6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 465.7
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Even after h6, White is nowhere close to a checkmate.",
+     "moves": [
+      "h6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardT": 457.5,
+     "fen": "r1bqrnk1/1pn3pp/2pb2P1/p2pp3/8/PP1PPN2/1BPNQPB1/R3K2R b KQ - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqr1k1/1pnn1ppp/2pb4/p2pp1P1/7P/PP1PP3/1BPNQPB1/R3K1NR b KQ - 0 12",
+     "boardLine": [
+      "Nf8",
+      "Ngf3",
+      "Nd7",
+      "h5",
+      "Nf8",
+      "g6",
+      "fxg6",
+      "hxg6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 465.7
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "White's pieces are not coordinated, so White has no good pieces for an attack.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardT": 467.5,
+     "fen": "r1bqrnk1/1pn3p1/2pb2Pp/p2pp3/8/PP1PPN2/1BPNQPB1/R3K2R w KQ - 0 17",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqr1k1/1pnn1ppp/2pb4/p2pp1P1/7P/PP1PP3/1BPNQPB1/R3K1NR b KQ - 0 12",
+     "boardLine": [
+      "Nf8",
+      "Ngf3",
+      "Nd7",
+      "h5",
+      "Nf8",
+      "g6",
+      "fxg6",
+      "hxg6",
+      "h6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 465.7
+    }
+   ]
+  },
+  {
+   "i": 43,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Do not fear attacks that seem to come out of nowhere.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardT": 497.5,
+     "fen": "r1bqr1k1/1pnn1ppp/2pb4/p2pp1P1/7P/PP1PP3/1BPNQPB1/R3K1NR b KQ - 0 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "40721376233",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 496.6
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "An attack has to be set up properly, with good piece coordination on the side being attacked.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardT": 497.5,
+     "fen": "r1bqr1k1/1pnn1ppp/2pb4/p2pp1P1/7P/PP1PP3/1BPNQPB1/R3K1NR b KQ - 0 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "40721376233",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 496.6
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "At 1700 to 1800, you have to start calling people's bluff.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardT": 497.5,
+     "fen": "r1bqr1k1/1pnn1ppp/2pb4/p2pp1P1/7P/PP1PP3/1BPNQPB1/R3K1NR b KQ - 0 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "40721376233",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 496.6
+    }
+   ]
+  }
+ ]
+}

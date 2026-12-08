@@ -1,0 +1,168 @@
+{
+ "moments": [
+  {
+   "i": 146,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Bring your pieces into the center, especially when the opponent's king is there.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2k3r/6b1/3Q1n1p/1P1PRBpP/p7/P7/1P4P1/2KR4 b - - 0 28",
+     "boardT": 2122.5,
+     "fen": "r2q3r/3nk1b1/bp1p1nBp/1N1P2pP/p1P1p3/P3BN2/1P3QP1/2KRR3 w - - 0 22",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2q3r/3nk1b1/bp1p1nBp/1N1Pp1pP/p1P5/P3BN2/1P3QP1/2KRR3 b - - 3 21",
+     "boardLine": [
+      "e4"
+     ],
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 2,
+     "t": 2121.8,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "A move like Re1 has no specific aim; it assembles pieces on solid attacking squares.",
+     "moves": [
+      "Re1"
+     ],
+     "squares": [
+      "e1"
+     ],
+     "pieces": [],
+     "fenBank": "r2k3r/6b1/3Q1n1p/1P1PRBpP/p7/P7/1P4P1/2KR4 b - - 0 28",
+     "boardT": 2122.5,
+     "fen": "r2q3r/3nk1b1/bp1p1nBp/1N1P2pP/p1P1p3/P3BN2/1P3QP1/2KRR3 w - - 0 22",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2q3r/3nk1b1/bp1p1nBp/1N1Pp1pP/p1P5/P3BN2/1P3QP1/2KRR3 b - - 3 21",
+     "boardLine": [
+      "e4"
+     ],
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 2,
+     "t": 2121.8,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "piece-square",
+     "about": "try",
+     "text": "Nfd4 becomes available, giving access to the outposts.",
+     "moves": [
+      "Nfd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "r2k3r/6b1/3Q1n1p/1P1PRBpP/p7/P7/1P4P1/2KR4 b - - 0 28",
+     "boardT": 2122.5,
+     "fen": "r2q3r/3nk1b1/bp1p1nBp/1N1P2pP/p1P1p3/P3BN2/1P3QP1/2KRR3 w - - 0 22",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2q3r/3nk1b1/bp1p1nBp/1N1Pp1pP/p1P5/P3BN2/1P3QP1/2KRR3 b - - 3 21",
+     "boardLine": [
+      "e4"
+     ],
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 2,
+     "t": 2121.8,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "He had also considered that Black might play e4 at some point.",
+     "moves": [
+      "e4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r2k3r/6b1/3Q1n1p/1P1PRBpP/p7/P7/1P4P1/2KR4 b - - 0 28",
+     "boardT": 2107.5,
+     "fen": "r2q1k1r/3n2b1/1p1p1nBp/1P1Pp1pP/p7/P3BN2/1P3QP1/2KRR3 w - - 1 23",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2q3r/3nk1b1/1p1p1nBp/1P1Pp1pP/p7/P3BN2/1P3QP1/2KRR3 b - - 0 22",
+     "boardLine": [
+      "Kf8"
+     ],
+     "boardTop": 64,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 2,
+     "t": 2121.8,
+     "boardEye": "ok"
+    }
+   ]
+  },
+  {
+   "i": 147,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "After Bf4 check, he thinks Black is completely lost.",
+     "moves": [
+      "Bf4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "fenBank": "r2k3r/6b1/3Q1n1p/1P1PRBpP/p7/P7/1P4P1/2KR4 b - - 0 28",
+     "boardT": 2152.5,
+     "fen": "r2k3r/6b1/3Q1n1p/1P1PRBpP/p7/P7/1P4P1/2KR4 b - - 0 28",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 61,
+     "t": 2152.7
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "A failed attack is a great chance to learn attacking technique.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2k3r/6b1/3Q1n1p/1P1PRBpP/p7/P7/1P4P1/2KR4 b - - 0 28",
+     "boardT": 2152.5,
+     "fen": "r2k3r/6b1/3Q1n1p/1P1PRBpP/p7/P7/1P4P1/2KR4 b - - 0 28",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 61,
+     "t": 2152.7
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Attacking skill is a mix: sensing when to open the center, patience, and tactical vision.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2k3r/6b1/3Q1n1p/1P1PRBpP/p7/P7/1P4P1/2KR4 b - - 0 28",
+     "boardT": 2152.5,
+     "fen": "r2k3r/6b1/3Q1n1p/1P1PRBpP/p7/P7/1P4P1/2KR4 b - - 0 28",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 61,
+     "t": 2152.7
+    }
+   ]
+  }
+ ]
+}

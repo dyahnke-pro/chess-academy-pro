@@ -1,0 +1,204 @@
+{
+ "moments": [
+  {
+   "i": 122,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says White is still up a pawn.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1562.5,
+     "fen": "3r2k1/ppp2ppp/8/8/8/2P5/PP1q1PPP/R3Q1K1 w - - 0 21",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "5rk1/pppq1ppp/2nb1r2/8/3P2b1/2P2N2/PP1NBPPP/R2QR1K1 w - - 0 14",
+     "boardLine": [
+      "Ne5",
+      "Nxe5",
+      "dxe5",
+      "Bxe2",
+      "Rxe2",
+      "Bxe5",
+      "Rxe5",
+      "Rd6",
+      "Re2",
+      "Rd8",
+      "Qe1",
+      "Rxd2",
+      "Rxd2",
+      "Qxd2"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1568.0
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "He says he missed Rg6, and now the bishop cannot be defended.",
+     "moves": [
+      "Rg6"
+     ],
+     "squares": [
+      "g6"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1577.5,
+     "fen": "5rk1/pppq1ppp/2nb3r/7b/3P4/2P2N1P/PP1N1PP1/R2QRBK1 w - - 1 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1568.0
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "He calls this a careless move made out of frustration.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1562.5,
+     "fen": "3r2k1/ppp2ppp/8/8/8/2P5/PP1q1PPP/R3Q1K1 w - - 0 21",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "5rk1/pppq1ppp/2nb1r2/8/3P2b1/2P2N2/PP1NBPPP/R2QR1K1 w - - 0 14",
+     "boardLine": [
+      "Ne5",
+      "Nxe5",
+      "dxe5",
+      "Bxe2",
+      "Rxe2",
+      "Bxe5",
+      "Rxe5",
+      "Rd6",
+      "Re2",
+      "Rd8",
+      "Qe1",
+      "Rxd2",
+      "Rxd2",
+      "Qxd2"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1568.0
+    }
+   ]
+  },
+  {
+   "i": 123,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Without Nh4 White is mated, since Qg2 would be mate.",
+     "moves": [
+      "Nh4",
+      "Qg2"
+     ],
+     "squares": [
+      "h4",
+      "g2"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1602.5,
+     "fen": "5rk1/ppp2ppp/2nb2r1/8/3P2q1/2P2N2/PP1N1PB1/R2QR1K1 w - - 2 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 36,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 1603.9
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Ng5 is possible, but Qxg5 answers it.",
+     "moves": [
+      "Ng5",
+      "Qxg5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1602.5,
+     "fen": "5rk1/ppp2ppp/2nb2r1/8/3P2q1/2P2N2/PP1N1PB1/R2QR1K1 w - - 2 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 36,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 1603.9
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Qf3 is met by the knight on d2 dropping.",
+     "moves": [
+      "Qf3"
+     ],
+     "squares": [
+      "f3",
+      "d2"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1602.5,
+     "fen": "5rk1/ppp2ppp/2nb2r1/8/3P2q1/2P2N2/PP1N1PB1/R2QR1K1 w - - 2 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 36,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 1603.9
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He says it is hard to win this, and Black blunders a piece later.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/2P5/8/PP1P1PPP/RNBQKBNR b KQkq - 0 3",
+     "boardT": 1602.5,
+     "fen": "5rk1/ppp2ppp/2nb2r1/8/3P2q1/2P2N2/PP1N1PB1/R2QR1K1 w - - 2 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 36,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 1603.9
+    }
+   ]
+  }
+ ]
+}

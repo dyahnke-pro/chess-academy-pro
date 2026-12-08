@@ -1,0 +1,120 @@
+{
+ "moments": [
+  {
+   "i": 2,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says Black looks winning here.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppppp1pp/8/5p2/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+     "boardT": 227.5,
+     "fen": "6k1/1b2q1pp/1p3p2/p2p4/3N1P2/2PQ1P2/PP4PP/5K2 b - - 0 27",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "84389933739",
+     "boardPly": 53,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 16,
+     "t": 223.9
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He says he has to play a little better than in his first two games, though not by much.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppppp1pp/8/5p2/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+     "boardT": 227.5,
+     "fen": "6k1/1b2q1pp/1p3p2/p2p4/3N1P2/2PQ1P2/PP4PP/5K2 b - - 0 27",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "84389933739",
+     "boardPly": 53,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 16,
+     "t": 223.9
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He expects his next opponents to be rated 1900 and then 2500.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppppp1pp/8/5p2/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+     "boardT": 227.5,
+     "fen": "6k1/1b2q1pp/1p3p2/p2p4/3N1P2/2PQ1P2/PP4PP/5K2 b - - 0 27",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "84389933739",
+     "boardPly": 53,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 16,
+     "t": 223.9
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "He plans to push h4 and then g5 to create a passed pawn on the kingside.",
+     "moves": [
+      "h4",
+      "g5"
+     ],
+     "squares": [
+      "h4",
+      "g5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppppp1pp/8/5p2/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+     "boardT": 282.5,
+     "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": null,
+     "boardPly": 0,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 13,
+     "t": 313.4
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says White is winning, though converting will take some time.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppppp1pp/8/5p2/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+     "boardT": 312.5,
+     "fen": "rn2k2r/pppn1pp1/3Bp1bp/3p4/3P2Pq/2N1PP2/PPP2N2/R2QKB1R b KQkq - 1 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "84389974081",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 13,
+     "t": 313.4
+    }
+   ]
+  }
+ ]
+}

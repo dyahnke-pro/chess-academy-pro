@@ -1,0 +1,214 @@
+{
+ "moments": [
+  {
+   "i": 103,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The simplest method is a knight to e4 or to b5, though not immediately.",
+     "moves": [
+      "Ne4",
+      "Nb5"
+     ],
+     "squares": [
+      "e4",
+      "b5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk1nr/1p4b1/1n1p1p1p/3Pp1pP/p4P2/P1N1BN2/1PP2QP1/2KR1B1R b kq - 1 15",
+     "boardT": 1307.5,
+     "fen": "r1bqk1nr/1p1n2b1/3p1p1p/3Pp1pP/p4P2/P1N1BN2/1PP2QP1/2KR1B1R w kq - 2 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1305.7
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "First he wants a useful waiting move, so the knight jump can wait.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqk1nr/1p4b1/1n1p1p1p/3Pp1pP/p4P2/P1N1BN2/1PP2QP1/2KR1B1R b kq - 1 15",
+     "boardT": 1307.5,
+     "fen": "r1bqk1nr/1p1n2b1/3p1p1p/3Pp1pP/p4P2/P1N1BN2/1PP2QP1/2KR1B1R w kq - 2 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1305.7
+    }
+   ]
+  },
+  {
+   "i": 104,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "The f-pawn capture on g5 is the detail to play, not a knight capture on e5.",
+     "moves": [
+      "fxg5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r1bqk1nr/1p1n2b1/3p1p1p/3Pp1pP/p4P2/P1N1BN2/1PP2QP1/2KR1B1R w kq - 2 16",
+     "boardT": 1322.5,
+     "fen": "r1bqk1nr/1p1n2b1/3p1p1p/3Pp1pP/p4P2/P1N1BN2/1PP2QP1/2KR1B1R w kq - 2 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 30,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1324.2
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The final invasion is the knight to b5.",
+     "moves": [
+      "Nb5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk1nr/1p1n2b1/3p1p1p/3Pp1pP/p4P2/P1N1BN2/1PP2QP1/2KR1B1R w kq - 2 16",
+     "boardT": 1322.5,
+     "fen": "r1bqk1nr/1p1n2b1/3p1p1p/3Pp1pP/p4P2/P1N1BN2/1PP2QP1/2KR1B1R w kq - 2 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 30,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1324.2
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Black has many weak squares and weak pawns, so the position collapses on its own.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqk1nr/1p1n2b1/3p1p1p/3Pp1pP/p4P2/P1N1BN2/1PP2QP1/2KR1B1R w kq - 2 16",
+     "boardT": 1322.5,
+     "fen": "r1bqk1nr/1p1n2b1/3p1p1p/3Pp1pP/p4P2/P1N1BN2/1PP2QP1/2KR1B1R w kq - 2 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 30,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1324.2
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If the queen moves, a fork appears; if the knight guards the d-pawn, Bb6 is a common idea.",
+     "moves": [
+      "Bb6"
+     ],
+     "squares": [
+      "b6",
+      "d6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk1nr/1p1n2b1/3p1p1p/3Pp1pP/p4P2/P1N1BN2/1PP2QP1/2KR1B1R w kq - 2 16",
+     "boardT": 1322.5,
+     "fen": "r1bqk1nr/1p1n2b1/3p1p1p/3Pp1pP/p4P2/P1N1BN2/1PP2QP1/2KR1B1R w kq - 2 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 30,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1324.2
+    }
+   ]
+  },
+  {
+   "i": 105,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "The point is to set up a fork on c7.",
+     "moves": [],
+     "squares": [
+      "c7"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk1nr/1p1n2b1/3p1p1p/3Pp1pP/p4P2/P1N1BN2/1PP2QP1/2KR1B1R w kq - 2 16",
+     "boardT": 1342.5,
+     "fen": "r1bqk1nr/1p1n2b1/3p3p/1N1Pp1pP/p7/P3BN2/1PP2QP1/2KR1B1R b kq - 1 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1343.8
+    }
+   ]
+  },
+  {
+   "i": 106,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Black has nothing else, and king to e7 is not a serious defence.",
+     "moves": [
+      "Ke7"
+     ],
+     "squares": [
+      "e7"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk1nr/1p1n2b1/3p1p1p/3Pp1PP/p7/P1N1BN2/1PP2QP1/2KR1B1R b kq - 0 16",
+     "boardT": 1357.5,
+     "fen": "r1bqk1nr/1p1n2b1/3p3p/1N1Pp1pP/p7/P3BN2/1PP2QP1/2KR1B1R b kq - 1 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1355.2
+    }
+   ]
+  },
+  {
+   "i": 107,
+   "ideas": []
+  }
+ ]
+}

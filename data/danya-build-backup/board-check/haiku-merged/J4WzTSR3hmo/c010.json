@@ -1,0 +1,99 @@
+{
+ "moments": [
+  {
+   "i": 36,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Winning the piece was worth it, and the usual way to convert is to simplify.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3k2r/p1pqbpp1/Q2p1n1p/1p1P4/8/P1N2N2/1PP2PPP/R1B2RK1 w kq - 0 14",
+     "boardT": 687.5,
+     "fen": "r3k2r/p1pqbpp1/Q2p1n1p/1p1P4/8/P1N2N2/1PP2PPP/R1B2RK1 w kq - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 685.6
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Trading pieces makes a material advantage more tangible.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3k2r/p1pqbpp1/Q2p1n1p/1p1P4/8/P1N2N2/1PP2PPP/R1B2RK1 w kq - 0 14",
+     "boardT": 687.5,
+     "fen": "r3k2r/p1pqbpp1/Q2p1n1p/1p1P4/8/P1N2N2/1PP2PPP/R1B2RK1 w kq - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 685.6
+    }
+   ]
+  },
+  {
+   "i": 37,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "He compares simplifying to a player being sent off: fewer pieces make the extra one matter more.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3k2r/p1pqbpp1/Q2p1n1p/1p1P4/8/P1N2N2/1PP2PPP/R1B2RK1 w kq - 0 14",
+     "boardT": 707.5,
+     "fen": "r3k2r/p1pqbpp1/Q2p1n1p/1p1P4/8/P1N2N2/1PP2PPP/R1B2RK1 w kq - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 710.0
+    }
+   ]
+  },
+  {
+   "i": 38,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "If he wanted to simplify further, he could trade the queens.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3k2r/p1pqbpp1/Q2p1n1p/1p1P4/8/P1N2N2/1PP2PPP/R1B2RK1 w kq - 0 14",
+     "boardT": 732.5,
+     "fen": "r3k2r/p1pqbpp1/Q2p1n1p/1p1P4/8/P1N2N2/1PP2PPP/R1B2RK1 w kq - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 734.3
+    }
+   ]
+  }
+ ]
+}

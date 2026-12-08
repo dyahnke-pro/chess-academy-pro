@@ -1,0 +1,219 @@
+{
+ "moments": [
+  {
+   "i": 66,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "White can plant a knight on h4 and reach the beautiful square f5.",
+     "moves": [
+      "Nh4",
+      "Nf5"
+     ],
+     "squares": [
+      "h4",
+      "f5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pppp1ppp/5n2/2b1n3/4P3/2N3P1/PPPP1PBP/R1BQK2R w KQ - 0 7",
+     "boardT": 732.5,
+     "fen": "2kr3r/pppq1p1p/2npbp2/2b1p3/4P3/2NP1NP1/PPP2PBP/R2Q1RK1 w - - 0 10",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r3k2r/pppq1ppp/2npbn2/2b1p1B1/4P3/2NP1NP1/PPP2PBP/R2Q1RK1 b kq - 4 8",
+     "boardLine": [
+      "O-O-O",
+      "Bxf6",
+      "gxf6"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 733.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Bh3 is even worse; after Nd5 there is no way to defend this pawn, which he calls a forced win.",
+     "moves": [
+      "Bh3",
+      "Nd5"
+     ],
+     "squares": [
+      "h3",
+      "d5"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r1bq1rk1/pppp1ppp/5n2/2b1n3/4P3/2N3P1/PPPP1PBP/R1BQK2R w KQ - 0 7",
+     "boardT": 732.5,
+     "fen": "2kr3r/pppq1p1p/2npbp2/2b1p3/4P3/2NP1NP1/PPP2PBP/R2Q1RK1 w - - 0 10",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r3k2r/pppq1ppp/2npbn2/2b1p1B1/4P3/2NP1NP1/PPP2PBP/R2Q1RK1 b kq - 4 8",
+     "boardLine": [
+      "O-O-O",
+      "Bxf6",
+      "gxf6"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 733.5
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "In his own game Nxf6 and Qe6 were followed by Nd5, probably the suboptimal move but perfectly fine.",
+     "moves": [
+      "Nxf6",
+      "Qe6",
+      "Nd5"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pppp1ppp/5n2/2b1n3/4P3/2N3P1/PPPP1PBP/R1BQK2R w KQ - 0 7",
+     "boardT": 747.5,
+     "fen": "r3k2r/pppq1p1p/2np1p2/2bNp3/4P3/3P1NPb/PPP2PBP/R2Q1RK1 b kq - 1 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125397508029",
+     "boardPly": 19,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 733.5
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "In that game Black lost on the spot with h5.",
+     "moves": [
+      "h5"
+     ],
+     "squares": [
+      "h5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pppp1ppp/5n2/2b1n3/4P3/2N3P1/PPPP1PBP/R1BQK2R w KQ - 0 7",
+     "boardT": 732.5,
+     "fen": "2kr3r/pppq1p1p/2npbp2/2b1p3/4P3/2NP1NP1/PPP2PBP/R2Q1RK1 w - - 0 10",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r3k2r/pppq1ppp/2npbn2/2b1p1B1/4P3/2NP1NP1/PPP2PBP/R2Q1RK1 b kq - 4 8",
+     "boardLine": [
+      "O-O-O",
+      "Bxf6",
+      "gxf6"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 733.5
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "For Black he would have kept the bishop pair.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pppp1ppp/5n2/2b1n3/4P3/2N3P1/PPPP1PBP/R1BQK2R w KQ - 0 7",
+     "boardT": 732.5,
+     "fen": "2kr3r/pppq1p1p/2npbp2/2b1p3/4P3/2NP1NP1/PPP2PBP/R2Q1RK1 w - - 0 10",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r3k2r/pppq1ppp/2npbn2/2b1p1B1/4P3/2NP1NP1/PPP2PBP/R2Q1RK1 b kq - 4 8",
+     "boardLine": [
+      "O-O-O",
+      "Bxf6",
+      "gxf6"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 733.5
+    }
+   ]
+  },
+  {
+   "i": 67,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "He asks what typical sequence lets White start a rapid pawn storm on the queenside once the knight leaves c3.",
+     "moves": [],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r1bq1rk1/pppp1ppp/5n2/2b1n3/4P3/2N3P1/PPPP1PBP/R1BQK2R w KQ - 0 7",
+     "boardT": 757.5,
+     "fen": "2kr3r/ppp2p1p/2npq3/2bNp3/4P3/3P1NPb/PPP2PBP/R2Q1RK1 b - - 2 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125397508029",
+     "boardPly": 23,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 764.9
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "C4 is bad, because it weakens d4 and gives Black the outpost.",
+     "moves": [
+      "c4"
+     ],
+     "squares": [
+      "c4",
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pppp1ppp/5n2/2b1n3/4P3/2N3P1/PPPP1PBP/R1BQK2R w KQ - 0 7",
+     "boardT": 757.5,
+     "fen": "2kr3r/ppp2p1p/2npq3/2bNp3/4P3/3P1NPb/PPP2PBP/R2Q1RK1 b - - 2 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125397508029",
+     "boardPly": 23,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 764.9
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "You do not need another defender on the knight.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pppp1ppp/5n2/2b1n3/4P3/2N3P1/PPPP1PBP/R1BQK2R w KQ - 0 7",
+     "boardT": 757.5,
+     "fen": "2kr3r/ppp2p1p/2npq3/2bNp3/4P3/3P1NPb/PPP2PBP/R2Q1RK1 b - - 2 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125397508029",
+     "boardPly": 23,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 764.9
+    }
+   ]
+  }
+ ]
+}

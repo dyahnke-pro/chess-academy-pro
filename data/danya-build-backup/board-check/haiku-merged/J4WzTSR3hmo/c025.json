@@ -1,0 +1,127 @@
+{
+ "moments": [
+  {
+   "i": 95,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The bishop on d3 is set up so that e5 later opens its diagonal.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5",
+      "d3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "d3"
+      }
+     ],
+     "boardCheck": "fixed",
+     "fenBank": "8/B2N2R1/7p/7k/3p2Q1/P7/2P2PPP/1R4K1 b - - 2 36",
+     "boardT": 1517.5,
+     "fen": "r1bqkb1r/ppp2ppp/2nppn2/8/3PP3/2NB1N2/PPP2PPP/R1BQK2R b KQkq - 3 5",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 9,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1512.8
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Choosing between d5 and e5 is a hard decision, and he gives his reason for e5.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/B2N2R1/7p/7k/3p2Q1/P7/2P2PPP/1R4K1 b - - 2 36",
+     "boardT": 1517.5,
+     "fen": "r1bqkb1r/ppp2ppp/2nppn2/8/3PP3/2NB1N2/PPP2PPP/R1BQK2R b KQkq - 3 5",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 9,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1512.8
+    }
+   ]
+  },
+  {
+   "i": 96,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Bishop and queen together on e4 form a main attacking thread against h7.",
+     "moves": [
+      "Qe4"
+     ],
+     "squares": [
+      "d3",
+      "e4",
+      "h7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "d3"
+      }
+     ],
+     "boardCheck": "fixed",
+     "fenBank": "8/B2N2R1/7p/7k/3p2Q1/P7/2P2PPP/1R4K1 b - - 2 36",
+     "boardT": 1537.5,
+     "fen": "r1bq1rk1/ppp1bppp/2nppn2/4P3/3P4/2NB1N2/PPP2PPP/R1BQ1RK1 b - - 0 7",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/ppp2ppp/2nppn2/8/3PP3/2NB1N2/PPP2PPP/R1BQK2R b KQkq - 3 5",
+     "boardLine": [
+      "Be7",
+      "O-O",
+      "O-O",
+      "e5"
+     ],
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1543.2
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A pawn pushed in front of the king creates weaknesses that other pieces can occupy.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/B2N2R1/7p/7k/3p2Q1/P7/2P2PPP/1R4K1 b - - 2 36",
+     "boardT": 1537.5,
+     "fen": "r1bq1rk1/ppp1bppp/2nppn2/4P3/3P4/2NB1N2/PPP2PPP/R1BQ1RK1 b - - 0 7",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/ppp2ppp/2nppn2/8/3PP3/2NB1N2/PPP2PPP/R1BQK2R b KQkq - 3 5",
+     "boardLine": [
+      "Be7",
+      "O-O",
+      "O-O",
+      "e5"
+     ],
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1543.2
+    }
+   ]
+  }
+ ]
+}

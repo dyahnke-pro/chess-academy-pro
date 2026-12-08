@@ -1,0 +1,96 @@
+{
+ "moments": [
+  {
+   "i": 103,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Checking whether a player matches the engine's top two or three moves is the test for suspicion.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "cheat-analysis",
+     "fenBank": "8/2r3pp/3pk3/4p3/1R2P3/5PKP/6P1/8 w - - 1 38",
+     "boardT": 1867.5,
+     "fen": "8/2r3pp/3pk3/4p3/1R2P3/5PKP/6P1/8 w - - 1 38",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 37,
+     "t": 1867.3
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Several of White's moves, such as h3 and Nc4, were the engine's top choices.",
+     "moves": [
+      "h3",
+      "Nc4"
+     ],
+     "squares": [
+      "h3",
+      "c4"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "cheat-analysis",
+     "fenBank": "8/2r3pp/3pk3/4p3/1R2P3/5PKP/6P1/8 w - - 1 38",
+     "boardT": 1867.5,
+     "fen": "8/2r3pp/3pk3/4p3/1R2P3/5PKP/6P1/8 w - - 1 38",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 37,
+     "t": 1867.3
+    }
+   ]
+  },
+  {
+   "i": 104,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Qe6 was only the engine's third choice, a good move but not the best.",
+     "moves": [
+      "Qe6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "cheat-analysis",
+     "fenBank": "8/2r3pp/3pk3/4p3/1R2P3/5PKP/6P1/8 w - - 1 38",
+     "boardT": 1902.5,
+     "fen": "8/2r3pp/3pk3/4p3/1R2P3/5PKP/6P1/8 w - - 1 38",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 38,
+     "t": 1904.4
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Playing h3 was an inaccuracy, not an engine move.",
+     "moves": [
+      "h3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "cheat-analysis",
+     "fenBank": "8/2r3pp/3pk3/4p3/1R2P3/5PKP/6P1/8 w - - 1 38",
+     "boardT": 1902.5,
+     "fen": "8/2r3pp/3pk3/4p3/1R2P3/5PKP/6P1/8 w - - 1 38",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 38,
+     "t": 1904.4
+    }
+   ]
+  }
+ ]
+}

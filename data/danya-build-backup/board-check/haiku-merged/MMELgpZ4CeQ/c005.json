@@ -1,0 +1,384 @@
+{
+ "moments": [
+  {
+   "i": 23,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Bxf6 completely hamstrings Black.",
+     "moves": [
+      "Bxf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "f6"
+      }
+     ],
+     "fenBank": "r3k2r/pppq1ppp/2np1B2/2b1p3/4P3/2NP1NPb/PPP2PBP/R2Q1RK1 b kq - 0 13",
+     "boardT": 277.5,
+     "fen": "r3k2r/pppq1ppp/2np1B2/2b1p3/4P3/2NP1NPb/PPP2PBP/R2Q1RK1 b kq - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "125397508029",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Bxf6",
+     "t": 282.5
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "After gxf6 Black is borderline losing.",
+     "moves": [
+      "gxf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "r3k2r/pppq1p1p/2np1p2/2b1p3/4P3/2NP1NPb/PPP2PBP/R2Q1RK1 w kq - 0 14",
+     "boardT": 282.5,
+     "fen": "r3k2r/pppq1p1p/2np1p2/2b1p3/4P3/2NP1NPb/PPP2PBP/R2Q1RK1 w kq - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "125397508029",
+     "boardPly": 17,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "gxf6",
+     "t": 291.5
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Black's kingside pawn play is cut down, and things get much worse for Black.",
+     "moves": [
+      "gxf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "r3k2r/pppq1p1p/2np1p2/2b1p3/4P3/2NP1NPb/PPP2PBP/R2Q1RK1 w kq - 0 14",
+     "boardT": 282.5,
+     "fen": "r3k2r/pppq1p1p/2np1p2/2b1p3/4P3/2NP1NPb/PPP2PBP/R2Q1RK1 w kq - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "125397508029",
+     "boardPly": 17,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "gxf6",
+     "t": 291.5
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "He tells the viewer to notice that the king and queen have very few squares.",
+     "moves": [],
+     "squares": [
+      "e8",
+      "d7"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "b",
+       "square": "e8"
+      },
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "d7"
+      }
+     ],
+     "fenBank": "r3k2r/pppq1p1p/2np1p2/2b1p3/4P3/2NP1NPb/PPP2PBP/R2Q1RK1 w kq - 0 14",
+     "boardT": 292.5,
+     "fen": "r3k2r/pppq1p1p/2np1p2/2b1p3/4P3/2NP1NPb/PPP2PBP/R2Q1RK1 w kq - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "125397508029",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 291.5
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The next move, Nd5, is automatic.",
+     "moves": [
+      "Nd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "r3k2r/pppq1p1p/2np1p2/2b1p3/4P3/2NP1NPb/PPP2PBP/R2Q1RK1 w kq - 0 14",
+     "boardT": 292.5,
+     "fen": "r3k2r/pppq1p1p/2np1p2/2b1p3/4P3/2NP1NPb/PPP2PBP/R2Q1RK1 w kq - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "125397508029",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 291.5
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Nd5 comes next, and he says things change suddenly.",
+     "moves": [
+      "Nd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "d5"
+      }
+     ],
+     "fenBank": "r3k2r/pppq1p1p/2np1p2/2bNp3/4P3/3P1NPb/PPP2PBP/R2Q1RK1 b kq - 1 14",
+     "boardT": 297.5,
+     "fen": "r3k2r/pppq1p1p/2np1p2/2bNp3/4P3/3P1NPb/PPP2PBP/R2Q1RK1 b kq - 1 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "125397508029",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 299.5
+    }
+   ]
+  },
+  {
+   "i": 26,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black is in huge trouble after O-O-O.",
+     "moves": [
+      "O-O-O"
+     ],
+     "squares": [
+      "c8",
+      "d8"
+     ],
+     "pieces": [],
+     "fenBank": "2kr3r/pppq1p1p/2np1p2/2bNp3/4P3/3P1NPb/PPP2PBP/R2Q1RK1 w - - 2 15",
+     "boardT": 307.5,
+     "fen": "2kr3r/pppq1p1p/2np1p2/2bNp3/4P3/3P1NPb/PPP2PBP/R2Q1RK1 w - - 2 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "125397508029",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 307.2
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "The opponent moves instantly, but speed does not make his moves any better.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2kr3r/pppq1p1p/2np1p2/2bNp3/4P3/3P1NPb/PPP2PBP/R2Q1RK1 w - - 2 15",
+     "boardT": 307.5,
+     "fen": "2kr3r/pppq1p1p/2np1p2/2bNp3/4P3/3P1NPb/PPP2PBP/R2Q1RK1 w - - 2 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "125397508029",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 307.2
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Taking on h3 or taking on f6 is rejected as making no sense.",
+     "moves": [
+      "Bxh3",
+      "Nxf6"
+     ],
+     "squares": [
+      "h3",
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "2kr3r/pppq1p1p/2np1p2/2bNp3/4P3/3P1NPb/PPP2PBP/R2Q1RK1 w - - 2 15",
+     "boardT": 307.5,
+     "fen": "2kr3r/pppq1p1p/2np1p2/2bNp3/4P3/3P1NPb/PPP2PBP/R2Q1RK1 w - - 2 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "125397508029",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 307.2
+    }
+   ]
+  },
+  {
+   "i": 27,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Nxf6 takes a free pawn.",
+     "moves": [
+      "Nxf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "f6"
+      }
+     ],
+     "fenBank": "2kr3r/pppq1p1p/2np1N2/2b1p3/4P3/3P1NPb/PPP2PBP/R2Q1RK1 b - - 0 15",
+     "boardT": 317.5,
+     "fen": "2kr3r/ppp2p1p/2npqN2/2b1p3/4P3/3P1NPb/PPP2PBP/R2Q1RK1 w - - 1 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125397508029",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 315.2
+    }
+   ]
+  },
+  {
+   "i": 28,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Qe6 is the only move for Black.",
+     "moves": [
+      "Qe6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "e6"
+      }
+     ],
+     "fenBank": "2kr3r/ppp2p1p/2npqN2/2b1p3/4P3/3P1NPb/PPP2PBP/R2Q1RK1 w - - 1 16",
+     "boardT": 327.5,
+     "fen": "2kr3r/ppp2p1p/2npqN2/2b1p3/4P3/3P1NPb/PPP2PBP/R2Q1RK1 w - - 1 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "125397508029",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 329.8
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "White must decide between finding a forced win or winning material, or dropping the knight back to d5 to stabilise.",
+     "moves": [
+      "Nd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "2kr3r/ppp2p1p/2npqN2/2b1p3/4P3/3P1NPb/PPP2PBP/R2Q1RK1 w - - 1 16",
+     "boardT": 327.5,
+     "fen": "2kr3r/ppp2p1p/2npqN2/2b1p3/4P3/3P1NPb/PPP2PBP/R2Q1RK1 w - - 1 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "125397508029",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 329.8
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Ng5 is bad, because after Qxf6 the king steps away.",
+     "moves": [
+      "Ng5",
+      "Qxf6"
+     ],
+     "squares": [
+      "g5",
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "2kr3r/ppp2p1p/2npqN2/2b1p3/4P3/3P1NPb/PPP2PBP/R2Q1RK1 w - - 1 16",
+     "boardT": 327.5,
+     "fen": "2kr3r/ppp2p1p/2npqN2/2b1p3/4P3/3P1NPb/PPP2PBP/R2Q1RK1 w - - 1 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "125397508029",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 329.8
+    }
+   ]
+  }
+ ]
+}

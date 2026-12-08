@@ -1,0 +1,422 @@
+{
+ "moments": [
+  {
+   "i": 54,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "The bishop on d7 is a thorn in Black's side now.",
+     "moves": [
+      "Bd7"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "d7"
+      }
+     ],
+     "fenBank": "r2b1k2/1pnB1ppp/8/p2NP3/8/P7/1P3BPP/3R2K1 w - - 3 25",
+     "boardT": 867.5,
+     "fen": "r2b1k2/1pnB1ppp/8/p2NP3/8/P7/1P3BPP/3R2K1 w - - 3 25",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 48,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 867.0
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "We can play very nicely to finish the game from here.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2b1k2/1pnB1ppp/8/p2NP3/8/P7/1P3BPP/3R2K1 w - - 3 25",
+     "boardT": 867.5,
+     "fen": "r2b1k2/1pnB1ppp/8/p2NP3/8/P7/1P3BPP/3R2K1 w - - 3 25",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 48,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 867.0
+    },
+    {
+     "kind": "trade",
+     "about": "general",
+     "text": "Meekly trading the knights is not the best option here.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2b1k2/1pnB1ppp/8/p2NP3/8/P7/1P3BPP/3R2K1 w - - 3 25",
+     "boardT": 867.5,
+     "fen": "r2b1k2/1pnB1ppp/8/p2NP3/8/P7/1P3BPP/3R2K1 w - - 3 25",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 48,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 867.0
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "One proposal is to start with Bc5.",
+     "moves": [
+      "Bc5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "fenBank": "r2b1k2/1pnB1ppp/8/p2NP3/8/P7/1P3BPP/3R2K1 w - - 3 25",
+     "boardT": 867.5,
+     "fen": "r2b1k2/1pnB1ppp/8/p2NP3/8/P7/1P3BPP/3R2K1 w - - 3 25",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 48,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 867.0
+    }
+   ]
+  },
+  {
+   "i": 55,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Bc5 is check and activates the bishop.",
+     "moves": [
+      "Bc5+"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c5"
+      }
+     ],
+     "fenBank": "r2b1k2/1pnB1ppp/8/p1BNP3/8/P7/1P4PP/3R2K1 b - - 4 25",
+     "boardT": 877.5,
+     "fen": "r2b2k1/1pnB1ppp/8/p1BNP3/8/P7/1P4PP/3R2K1 w - - 5 26",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 50,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 877.0
+    }
+   ]
+  },
+  {
+   "i": 56,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Next, put the knight on a good square.",
+     "moves": [
+      "Nb6"
+     ],
+     "squares": [
+      "b6"
+     ],
+     "pieces": [],
+     "fenBank": "r2b2k1/1pnB1ppp/8/p1BNP3/8/P7/1P4PP/3R2K1 w - - 5 26",
+     "boardT": 877.5,
+     "fen": "r2b2k1/1pnB1ppp/8/p1BNP3/8/P7/1P4PP/3R2K1 w - - 5 26",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 50,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 878.5
+    }
+   ]
+  },
+  {
+   "i": 57,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Black's square b6 is weak, and the knight there keeps tightening the pressure.",
+     "moves": [
+      "Nb6"
+     ],
+     "squares": [
+      "b6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "b6"
+      }
+     ],
+     "fenBank": "r2b2k1/1pnB1ppp/1N6/p1B1P3/8/P7/1P4PP/3R2K1 b - - 6 26",
+     "boardT": 877.5,
+     "fen": "r2b2k1/1pnB1ppp/1N6/p1B1P3/8/P7/1P4PP/3R2K1 b - - 6 26",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 50,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Nb6",
+     "t": 890.2
+    },
+    {
+     "kind": "piece-square",
+     "about": "try",
+     "text": "After that, Black's knight can be immobilised by Bd6.",
+     "moves": [
+      "Bd6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c5"
+      }
+     ],
+     "fenBank": "r2b2k1/1pnB1ppp/1N6/p1B1P3/8/P7/1P4PP/3R2K1 b - - 6 26",
+     "boardT": 892.5,
+     "fen": "r2b2k1/1pnB1ppp/1N6/p1B1P3/8/P7/1P4PP/3R2K1 b - - 6 26",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 51,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 890.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "This is an easy conversion, since it is easy to find good moves in such a position.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2b2k1/1pnB1ppp/1N6/p1B1P3/8/P7/1P4PP/3R2K1 b - - 6 26",
+     "boardT": 892.5,
+     "fen": "r2b2k1/1pnB1ppp/1N6/p1B1P3/8/P7/1P4PP/3R2K1 b - - 6 26",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 51,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 890.2
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If Black plays Ra6, White has a really cute move.",
+     "moves": [
+      "Ra6"
+     ],
+     "squares": [
+      "a6"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "r2b2k1/1pnB1ppp/1N6/p1B1P3/8/P7/1P4PP/3R2K1 b - - 6 26",
+     "boardT": 892.5,
+     "fen": "r2b2k1/1pnB1ppp/1N6/p1B1P3/8/P7/1P4PP/3R2K1 b - - 6 26",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 51,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 890.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "After that cute move, Black would be completely paralyzed.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r2b2k1/1pnB1ppp/1N6/p1B1P3/8/P7/1P4PP/3R2K1 b - - 6 26",
+     "boardT": 892.5,
+     "fen": "r2b2k1/1pnB1ppp/1N6/p1B1P3/8/P7/1P4PP/3R2K1 b - - 6 26",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 51,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 890.2
+    }
+   ]
+  },
+  {
+   "i": 58,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Black's rook on a6 x-rays the bishop, and there is a crushing idea here.",
+     "moves": [
+      "Ra6"
+     ],
+     "squares": [
+      "a6",
+      "d8"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "a6"
+      }
+     ],
+     "boardCheck": "ok",
+     "fenBank": "3b2k1/1pnB1ppp/rN6/p1B1P3/8/P7/1P4PP/3R2K1 w - - 7 27",
+     "boardT": 902.5,
+     "fen": "3b2k1/1pnB1ppp/rN6/p1B1P3/8/P7/1P4PP/3R2K1 w - - 7 27",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 52,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 907.5
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Where should the bishop go, e5 is the question.",
+     "moves": [
+      "Be5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "3b2k1/1pnB1ppp/rN6/p1B1P3/8/P7/1P4PP/3R2K1 w - - 7 27",
+     "boardT": 902.5,
+     "fen": "3b2k1/1pnB1ppp/rN6/p1B1P3/8/P7/1P4PP/3R2K1 w - - 7 27",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 52,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 907.5
+    }
+   ]
+  },
+  {
+   "i": 59,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Bb5 attacks the rook on a6.",
+     "moves": [
+      "Bb5"
+     ],
+     "squares": [
+      "b5",
+      "a6"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "b5"
+      },
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "a6"
+      }
+     ],
+     "fenBank": "3b2k1/1pn2ppp/rN6/pBB1P3/8/P7/1P4PP/3R2K1 b - - 8 27",
+     "boardT": 927.5,
+     "fen": "rnbqkb1r/pppppppp/5n2/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 1 2",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 2,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 919.5
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "Black's rook must move, and this is a nice line in an Alekhine-type game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3b2k1/1pn2ppp/rN6/pBB1P3/8/P7/1P4PP/3R2K1 b - - 8 27",
+     "boardT": 922.5,
+     "fen": "3b2k1/1pn2ppp/rN6/pBB1P3/8/P7/1P4PP/3R2K1 b - - 8 27",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "17193734129",
+     "boardPly": 53,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 919.5
+    }
+   ]
+  }
+ ]
+}

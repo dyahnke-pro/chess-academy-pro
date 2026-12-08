@@ -1,0 +1,153 @@
+{
+ "moments": [
+  {
+   "i": 72,
+   "ideas": []
+  },
+  {
+   "i": 73,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A lone defender is unstable, since a check forces the defending king to move.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/B2NRpp1/3p3p/5k2/8/P7/1PP2PPP/1R4K1 b - - 0 27",
+     "boardT": 1287.5,
+     "fen": "1N6/B3bpp1/3p1k1p/8/4R3/P7/1PP2PPP/1R4K1 w - - 1 26",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 50,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1287.5
+    }
+   ]
+  },
+  {
+   "i": 74,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Rook takes e7 is the simplest move, since it cuts the king off from the bishop.",
+     "moves": [],
+     "squares": [
+      "f7",
+      "a7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "a7"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "8/B2NRpp1/3p2kp/8/8/P7/1PP2PPP/1R4K1 w - - 1 28",
+     "boardT": 1297.5,
+     "fen": "1N6/B3bpp1/3p1k1p/8/4R3/P7/1PP2PPP/1R4K1 w - - 1 26",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 50,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1294.0
+    }
+   ]
+  },
+  {
+   "i": 75,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Bishop to d4 is another way to force the king to move and win the bishop.",
+     "moves": [
+      "Bd4+"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "a7"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "8/B2NRpp1/3p2kp/8/1P6/P7/2P2PPP/1R4K1 b - - 0 28",
+     "boardT": 1302.5,
+     "fen": "8/B2Nbpp1/3p1k1p/8/4R3/P7/1PP2PPP/1R4K1 b - - 2 26",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 51,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1302.0
+    }
+   ]
+  },
+  {
+   "i": 76,
+   "ideas": []
+  },
+  {
+   "i": 77,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "An undefended piece is one not protected by any other piece or pawn.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/B2NRpp1/6kp/1P1p4/8/P7/2P2PPP/1R4K1 b - - 0 29",
+     "boardT": 1317.5,
+     "fen": "8/B2NRpp1/3p2kp/8/8/P7/1PP2PPP/1R4K1 w - - 1 28",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 54,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1316.2
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "The simplest route is to push a pawn and create a queen.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/B2NRpp1/6kp/1P1p4/8/P7/2P2PPP/1R4K1 b - - 0 29",
+     "boardT": 1317.5,
+     "fen": "8/B2NRpp1/3p2kp/8/8/P7/1PP2PPP/1R4K1 w - - 1 28",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "61454432179",
+     "boardPly": 54,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1316.2
+    }
+   ]
+  }
+ ]
+}

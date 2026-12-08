@@ -1,0 +1,146 @@
+{
+ "moments": [
+  {
+   "i": 54,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Na6 followed by c5 is the route.",
+     "moves": [
+      "Na6",
+      "c5"
+     ],
+     "squares": [
+      "a6",
+      "c5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardT": 837.5,
+     "fen": "r1bqr1k1/1p3ppp/2pb4/p1np2P1/5n1P/PP2PQ2/1BPN1PB1/R3K1NR b KQ - 4 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "40721376233",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 836.8
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Nf4 is devastating.",
+     "moves": [
+      "Nf4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardT": 832.5,
+     "fen": "r1bqr1k1/1p3ppp/2pbn3/p1np2P1/3B3P/PP2P3/2PNQPB1/R3K1NR w KQ - 1 15",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "40721376233",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 836.8
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "White should take on d3 and go Kf1 instead.",
+     "moves": [
+      "Kf1"
+     ],
+     "squares": [
+      "f1"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardT": 837.5,
+     "fen": "r1bqr1k1/1p3ppp/2pb4/p1np2P1/5n1P/PP2PQ2/1BPN1PB1/R3K1NR b KQ - 4 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "40721376233",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 836.8
+    }
+   ]
+  },
+  {
+   "i": 55,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Bg4 pins the knight and threatens e4.",
+     "moves": [
+      "Bg4",
+      "e4"
+     ],
+     "squares": [
+      "g4",
+      "e4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardT": 867.5,
+     "fen": "r1bqr1k1/1p3ppp/2pb4/p2p2P1/7P/PP2PQ2/1n1NNPB1/R4K1R b - - 1 19",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqr1k1/1p3ppp/2pb4/p1np2P1/7P/PP1nPQ2/1BPN1PB1/R3K1NR w KQ - 5 17",
+     "boardLine": [
+      "cxd3",
+      "Nxd3+",
+      "Kf1",
+      "Nxb2",
+      "Ne2"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 867.7
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "An actionable pin is the kind of pin to look for.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+     "boardT": 867.5,
+     "fen": "r1bqr1k1/1p3ppp/2pb4/p2p2P1/7P/PP2PQ2/1n1NNPB1/R4K1R b - - 1 19",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqr1k1/1p3ppp/2pb4/p1np2P1/7P/PP1nPQ2/1BPN1PB1/R3K1NR w KQ - 5 17",
+     "boardLine": [
+      "cxd3",
+      "Nxd3+",
+      "Kf1",
+      "Nxb2",
+      "Ne2"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 867.7
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,226 @@
+{
+ "moments": [
+  {
+   "i": 57,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Opposite-coloured bishops favour the attacker in the middlegame.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2q1rk1/ppp2ppb/2n1p2p/8/3PB2P/8/PPP2P1P/R1BQR1K1 w - - 1 13",
+     "boardT": 862.5,
+     "fen": "r2q1rk1/ppp2ppb/2n1p2p/8/3PB2P/8/PPP2P1P/R1BQR1K1 w - - 1 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424814773",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 862.5
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Doubled pawns are a small price for getting opposite-coloured bishops.",
+     "moves": [
+      "Nc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "c6"
+      }
+     ],
+     "fenBank": "r2q1rk1/ppp2ppb/2n1p2p/8/3PB2P/8/PPP2P1P/R1BQR1K1 w - - 1 13",
+     "boardT": 862.5,
+     "fen": "r2q1rk1/ppp2ppb/2n1p2p/8/3PB2P/8/PPP2P1P/R1BQR1K1 w - - 1 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424814773",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 862.5
+    }
+   ]
+  },
+  {
+   "i": 58,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "The rook move forks two pawns, which is funny but true.",
+     "moves": [
+      "Re4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "e4"
+      }
+     ],
+     "fenBank": "r2q1r2/ppp2ppk/2n1p2p/8/3P3P/8/PPP2P1P/R1BQR1K1 w - - 0 14",
+     "boardT": 882.5,
+     "fen": "r2q1r2/ppp2ppk/2n1p2p/8/3P3P/8/PPP2P1P/R1BQR1K1 w - - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424814773",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 882.8
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "c6 would do the same thing, but the rook move also develops a piece.",
+     "moves": [],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [],
+     "fenBank": "r2q1r2/ppp2ppk/2n1p2p/8/3P3P/8/PPP2P1P/R1BQR1K1 w - - 0 14",
+     "boardT": 882.5,
+     "fen": "r2q1r2/ppp2ppk/2n1p2p/8/3P3P/8/PPP2P1P/R1BQR1K1 w - - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424814773",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 882.8
+    }
+   ]
+  },
+  {
+   "i": 59,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Re4 is a great move.",
+     "moves": [
+      "Re4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "e4"
+      }
+     ],
+     "fenBank": "r2q1r2/ppp2ppk/2n1p2p/8/3PR2P/8/PPP2P1P/R1BQ2K1 b - - 1 14",
+     "boardT": 897.5,
+     "fen": "r2q1r2/ppp2ppk/2n1p2p/8/3PR2P/8/PPP2P1P/R1BQ2K1 b - - 1 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424814773",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Re4",
+     "t": 913.5
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "White's bishop is not yet developed, so White is under pressure on the kingside.",
+     "moves": [],
+     "squares": [
+      "c1"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c1"
+      }
+     ],
+     "fenBank": "r2q1r2/ppp2ppk/2n1p2p/8/3PR2P/8/PPP2P1P/R1BQ2K1 b - - 1 14",
+     "boardT": 912.5,
+     "fen": "r2q1r2/ppp2ppk/2n1p2p/8/3PR2P/8/PPP2P1P/R1BQ2K1 b - - 1 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424814773",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 913.5
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "There is a small window of opportunity to open the centre and take this pawn at any cost.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2q1r2/ppp2ppk/2n1p2p/8/3PR2P/8/PPP2P1P/R1BQ2K1 b - - 1 14",
+     "boardT": 912.5,
+     "fen": "r2q1r2/ppp2ppk/2n1p2p/8/3PR2P/8/PPP2P1P/R1BQ2K1 b - - 1 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424814773",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 913.5
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "e5 is possible, but f5 is the other idea.",
+     "moves": [
+      "e5",
+      "f5"
+     ],
+     "squares": [
+      "e5",
+      "f5"
+     ],
+     "pieces": [],
+     "fenBank": "r2q1r2/ppp2ppk/2n1p2p/8/3PR2P/8/PPP2P1P/R1BQ2K1 b - - 1 14",
+     "boardT": 912.5,
+     "fen": "r2q1r2/ppp2ppk/2n1p2p/8/3PR2P/8/PPP2P1P/R1BQ2K1 b - - 1 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "11424814773",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 913.5
+    }
+   ]
+  }
+ ]
+}

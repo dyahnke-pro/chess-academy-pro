@@ -1,0 +1,155 @@
+{
+ "moments": [
+  {
+   "i": 27,
+   "ideas": []
+  },
+  {
+   "i": 28,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Plans to bring a rook to d8 next.",
+     "moves": [
+      "Rd8"
+     ],
+     "squares": [
+      "d8"
+     ],
+     "pieces": [],
+     "fenBank": "r6r/pppkbpp1/3npn1p/8/5B2/5P1N/PPP1R2P/2KR4 w - - 2 15",
+     "boardT": 297.5,
+     "fen": "r6r/pppkbpp1/3npn1p/8/5B2/5P1N/PPP1R2P/2KR4 w - - 2 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "9034014655",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 297.8
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says the king will step aside after that.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r6r/pppkbpp1/3npn1p/8/5B2/5P1N/PPP1R2P/2KR4 w - - 2 15",
+     "boardT": 297.5,
+     "fen": "r6r/pppkbpp1/3npn1p/8/5B2/5P1N/PPP1R2P/2KR4 w - - 2 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "9034014655",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 297.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Calls this super straightforward play.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r6r/pppkbpp1/3npn1p/8/5B2/5P1N/PPP1R2P/2KR4 w - - 2 15",
+     "boardT": 297.5,
+     "fen": "r6r/pppkbpp1/3npn1p/8/5B2/5P1N/PPP1R2P/2KR4 w - - 2 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "9034014655",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 297.8
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says Black plays fast because this is something you get with practice.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r6r/pppkbpp1/3npn1p/8/5B2/5P1N/PPP1R2P/2KR4 w - - 2 15",
+     "boardT": 297.5,
+     "fen": "r6r/pppkbpp1/3npn1p/8/5B2/5P1N/PPP1R2P/2KR4 w - - 2 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "9034014655",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 297.8
+    }
+   ]
+  },
+  {
+   "i": 29,
+   "ideas": [
+    {
+     "kind": "endgame-technique",
+     "about": "general",
+     "text": "Says this is the right technique for converting this kind of position.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r3r/pppkbpp1/3npn1p/8/5B2/5P2/PPP1RN1P/2KR4 w - - 4 16",
+     "boardT": 307.5,
+     "fen": "3r3r/pppkbpp1/3npn1p/8/4NB2/5P2/PPP1R2P/2KR4 b - - 5 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "9034014655",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 305.5
+    }
+   ]
+  },
+  {
+   "i": 30,
+   "ideas": []
+  },
+  {
+   "i": 31,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says practice builds the intuition for positions like this.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r3r/pppkbpp1/3np2p/8/4nB2/5P2/PPP1R2P/2KR4 w - - 0 17",
+     "boardT": 312.5,
+     "fen": "3r3r/pppkbpp1/3np2p/8/4nB2/5P2/PPP1R2P/2KR4 w - - 0 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "9034014655",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 311.2
+    }
+   ]
+  },
+  {
+   "i": 32,
+   "ideas": []
+  }
+ ]
+}

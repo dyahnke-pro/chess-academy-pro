@@ -1,0 +1,283 @@
+{
+ "moments": [
+  {
+   "i": 68,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The move is c3, because it kills two birds with one stone.",
+     "moves": [
+      "c3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pppp1ppp/5n2/2b1n3/4P3/2N3P1/PPPP1PBP/R1BQK2R w KQ - 0 7",
+     "boardT": 787.5,
+     "fen": "2kr3r/ppp2p1p/2npq3/2bNp3/4P1b1/3P1NP1/PPP2PBP/R2Q1RK1 w - - 3 13",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "2kr3r/ppp2p1p/2npq3/2bNp3/4P3/3P1NPb/PPP2PBP/R2Q1RK1 b - - 2 12",
+     "boardLine": [
+      "Bg4"
+     ],
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 796.4,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "a3 is the right idea, but c3 is better to cover d4 and prepare b4 and a4.",
+     "moves": [
+      "a3",
+      "c3",
+      "b4",
+      "a4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pppp1ppp/5n2/2b1n3/4P3/2N3P1/PPPP1PBP/R1BQK2R w KQ - 0 7",
+     "boardT": 787.5,
+     "fen": "2kr3r/ppp2p1p/2npq3/2bNp3/4P1b1/3P1NP1/PPP2PBP/R2Q1RK1 w - - 3 13",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "2kr3r/ppp2p1p/2npq3/2bNp3/4P3/3P1NPb/PPP2PBP/R2Q1RK1 b - - 2 12",
+     "boardLine": [
+      "Bg4"
+     ],
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 796.4,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The queen can also join the attack if necessary.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pppp1ppp/5n2/2b1n3/4P3/2N3P1/PPPP1PBP/R1BQK2R w KQ - 0 7",
+     "boardT": 787.5,
+     "fen": "2kr3r/ppp2p1p/2npq3/2bNp3/4P1b1/3P1NP1/PPP2PBP/R2Q1RK1 w - - 3 13",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "2kr3r/ppp2p1p/2npq3/2bNp3/4P3/3P1NPb/PPP2PBP/R2Q1RK1 b - - 2 12",
+     "boardLine": [
+      "Bg4"
+     ],
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 796.4,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "After Kb8, b4 and a4 force Black into a very weakening move such as a5.",
+     "moves": [
+      "Kb8",
+      "b4",
+      "a4",
+      "a5"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pppp1ppp/5n2/2b1n3/4P3/2N3P1/PPPP1PBP/R1BQK2R w KQ - 0 7",
+     "boardT": 787.5,
+     "fen": "2kr3r/ppp2p1p/2npq3/2bNp3/4P1b1/3P1NP1/PPP2PBP/R2Q1RK1 w - - 3 13",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "2kr3r/ppp2p1p/2npq3/2bNp3/4P3/3P1NPb/PPP2PBP/R2Q1RK1 b - - 2 12",
+     "boardLine": [
+      "Bg4"
+     ],
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 796.4,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Queen to b1 is a very cute move: it unpins the knight and creates an x-ray against the king on the b-file.",
+     "moves": [
+      "Qb1"
+     ],
+     "squares": [
+      "b1",
+      "b8"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pppp1ppp/5n2/2b1n3/4P3/2N3P1/PPPP1PBP/R1BQK2R w KQ - 0 7",
+     "boardT": 787.5,
+     "fen": "2kr3r/ppp2p1p/2npq3/2bNp3/4P1b1/3P1NP1/PPP2PBP/R2Q1RK1 w - - 3 13",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "2kr3r/ppp2p1p/2npq3/2bNp3/4P3/3P1NPb/PPP2PBP/R2Q1RK1 b - - 2 12",
+     "boardLine": [
+      "Bg4"
+     ],
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 796.4,
+     "boardEye": "ok"
+    }
+   ]
+  },
+  {
+   "i": 69,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "The situation is dire for Black either way.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pppp1ppp/5n2/2b1n3/4P3/2N3P1/PPPP1PBP/R1BQK2R w KQ - 0 7",
+     "boardT": 837.5,
+     "fen": "2kr3r/ppp2p1p/2npq3/2bNp3/4P3/3P1NPb/PPP2PBP/R2Q1RK1 b - - 2 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125397508029",
+     "boardPly": 23,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 827.8
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Knight to a4 is a very common theme in most positions.",
+     "moves": [
+      "Na4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pppp1ppp/5n2/2b1n3/4P3/2N3P1/PPPP1PBP/R1BQK2R w KQ - 0 7",
+     "boardT": 837.5,
+     "fen": "2kr3r/ppp2p1p/2npq3/2bNp3/4P3/3P1NPb/PPP2PBP/R2Q1RK1 b - - 2 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125397508029",
+     "boardPly": 23,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 827.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Black's best move here is a5.",
+     "moves": [
+      "a5"
+     ],
+     "squares": [
+      "a5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pppp1ppp/5n2/2b1n3/4P3/2N3P1/PPPP1PBP/R1BQK2R w KQ - 0 7",
+     "boardT": 837.5,
+     "fen": "2kr3r/ppp2p1p/2npq3/2bNp3/4P3/3P1NPb/PPP2PBP/R2Q1RK1 b - - 2 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125397508029",
+     "boardPly": 23,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 827.8
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Even if Black castles kingside, his recommendation is still Na4 to collect the bishop pair.",
+     "moves": [
+      "Na4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pppp1ppp/5n2/2b1n3/4P3/2N3P1/PPPP1PBP/R1BQK2R w KQ - 0 7",
+     "boardT": 837.5,
+     "fen": "2kr3r/ppp2p1p/2npq3/2bNp3/4P3/3P1NPb/PPP2PBP/R2Q1RK1 b - - 2 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125397508029",
+     "boardPly": 23,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 827.8
+    }
+   ]
+  },
+  {
+   "i": 70,
+   "ideas": []
+  },
+  {
+   "i": 71,
+   "ideas": []
+  },
+  {
+   "i": 72,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "Black's c6 means the game is a Caro-Kann.",
+     "moves": [
+      "c6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/pp1ppppp/2p5/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+     "boardT": 877.5,
+     "fen": "rnbqkbnr/pp1ppppp/2p5/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "125398139837",
+     "boardPly": 3,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 876.9
+    }
+   ]
+  },
+  {
+   "i": 73,
+   "ideas": []
+  }
+ ]
+}

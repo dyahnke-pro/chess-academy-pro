@@ -1,0 +1,125 @@
+{
+ "moments": [
+  {
+   "i": 88,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "He says a rook trade on f5 leads to mate.",
+     "moves": [],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [],
+     "fenBank": "2R3k1/p5p1/7p/5r2/8/6Q1/5P2/6K1 b - - 0 45",
+     "boardT": 822.5,
+     "fen": "5R2/p5p1/6k1/5r1p/8/3Q4/5P2/6K1 w - - 0 48",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 94,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 824.0,
+     "boardEye": "ok"
+    }
+   ]
+  },
+  {
+   "i": 89,
+   "ideas": []
+  },
+  {
+   "i": 90,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Playing sloppily was instructive, and maybe a good thing.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2R5/p5pk/7p/5r2/8/3Q4/5P2/6K1 b - - 2 46",
+     "boardT": 837.5,
+     "fen": "rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 2,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 834.1
+    }
+   ]
+  },
+  {
+   "i": 91,
+   "ideas": []
+  },
+  {
+   "i": 92,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "He names this line as the Scandinavian.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2R5/p5p1/6kp/5r2/8/3Q4/5P2/6K1 w - - 3 47",
+     "boardT": 842.5,
+     "fen": "rnbqkb1r/ppp1pppp/5n2/3P4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 1 3",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 4,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 840.9
+    }
+   ]
+  },
+  {
+   "i": 93,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He calls the knight on f6 a very solid line.",
+     "moves": [
+      "Nf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "f6"
+      }
+     ],
+     "fenBank": "rnbqkb1r/ppp1pppp/5n2/3P4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 1 3",
+     "boardT": 842.5,
+     "fen": "rnbqkb1r/ppp1pppp/5n2/3P4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 1 3",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "51198047929",
+     "boardPly": 4,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 843.0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,182 @@
+{
+ "moments": [
+  {
+   "i": 36,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He must win every remaining game of the bullet tournament, and win them fast.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 2152.5,
+     "fen": "r1bq1rk1/p3bppp/1pn1pn2/6B1/3P3P/P1NB1N2/1P3PP1/R2QK2R w KQ - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81972005219",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 17,
+     "t": 2147.8
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "try",
+     "text": "He forgot about Bishop takes f3, a capture he had available.",
+     "moves": [
+      "Bxf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 2152.5,
+     "fen": "r1bq1rk1/p3bppp/1pn1pn2/6B1/3P3P/P1NB1N2/1P3PP1/R2QK2R w KQ - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81972005219",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 17,
+     "t": 2147.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He is still completely winning, but it will take a little longer.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 2152.5,
+     "fen": "r1bq1rk1/p3bppp/1pn1pn2/6B1/3P3P/P1NB1N2/1P3PP1/R2QK2R w KQ - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81972005219",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 17,
+     "t": 2147.8
+    }
+   ]
+  },
+  {
+   "i": 37,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "He calls the e4 move a mistake, and says he is not allowed to lose this game.",
+     "moves": [
+      "e4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 2237.5,
+     "fen": "8/p4pk1/4p3/n7/PR2N3/4KP2/6P1/8 w - - 1 44",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81972005219",
+     "boardPly": 86,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 16,
+     "t": 2240.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says this is very good, which means the opponent will not make it on time.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 2237.5,
+     "fen": "8/p4pk1/4p3/n7/PR2N3/4KP2/6P1/8 w - - 1 44",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81972005219",
+     "boardPly": 86,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 16,
+     "t": 2240.5
+    },
+    {
+     "kind": "weakness",
+     "about": "general",
+     "text": "He says converting advantages was his one Achilles heel today, and he is playing badly.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 2237.5,
+     "fen": "8/p4pk1/4p3/n7/PR2N3/4KP2/6P1/8 w - - 1 44",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81972005219",
+     "boardPly": 86,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 16,
+     "t": 2240.5
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He expects to flag the opponent, barely.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 2237.5,
+     "fen": "8/p4pk1/4p3/n7/PR2N3/4KP2/6P1/8 w - - 1 44",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81972005219",
+     "boardPly": 86,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 16,
+     "t": 2240.5
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "He says this opponent beat him before.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1q1kr2/p1p1Qp2/1pb1p3/2n1P1Bp/4p3/2N1P3/PPP2PPP/3R1RK1 b q - 8 16",
+     "boardT": 2237.5,
+     "fen": "8/p4pk1/4p3/n7/PR2N3/4KP2/6P1/8 w - - 1 44",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "81972005219",
+     "boardPly": 86,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 16,
+     "t": 2240.5
+    }
+   ]
+  }
+ ]
+}
