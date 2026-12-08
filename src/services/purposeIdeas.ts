@@ -41,6 +41,13 @@ export type PurposeIdea =
   | { kind: 'lineUp'; piece: PieceSymbol; target: { square: Square; piece: PieceSymbol }; between: ReadonlyArray<{ square: Square; piece: PieceSymbol; mine: boolean }> }
   | { kind: 'unpin'; piece: PieceSymbol; pinner: { square: Square; piece: PieceSymbol }; pinned: { square: Square; piece: PieceSymbol }; took?: boolean }
   | { kind: 'queenOut'; from: Square }
+  /** A bishop or queen now hits the pawn in front of their castled king (his
+   *  "Bd3 aims the bishop at the black king"). */
+  | { kind: 'aimsKing'; piece: PieceSymbol; pawn: Square; king: Square }
+  /** The move leaves the line between a long-range piece of its side and
+   *  their queen or king, which now stares down it through one or two units
+   *  (his "Ng3 strengthens the e-file x-ray"). */
+  | { kind: 'clearsLine'; slider: { square: Square; piece: PieceSymbol }; target: { square: Square; piece: PieceSymbol }; between: ReadonlyArray<{ square: Square; piece: PieceSymbol; mine: boolean }> }
   | { kind: 'pressure'; target: { square: Square; piece: PieceSymbol }; attackers: number }
   | { kind: 'twoThreats'; threats: readonly string[] }
   | { kind: 'kickSafe'; piece: PieceSymbol; square: Square; kicks: ReadonlyArray<{ san: string; to: Square; cover: Square }> }
@@ -187,6 +194,45 @@ function guardsNow(before: Chess, after: Chess, at: Square, color: Color): { squ
     if (!best || MATERIAL_VALUE[c.type] > MATERIAL_VALUE[best.piece]) best = { square: c.square, piece: c.type };
   }
   return best;
+}
+
+// ── aimsKing / clearsLine (Danya gold move-purpose) ──────────────────────
+function aimsKing(before: Chess, after: Chess, m: Move): PurposeIdea | null {
+  if ((m.piece !== 'b' && m.piece !== 'q') || m.captured) return null;
+  const them = other(m.color);
+  const k = kingSquare(after, them);
+  if (!k || !'abcgh'.includes(k[0]) || k[1] !== (them === 'w' ? '1' : '8')) return null;
+  for (const z of kingZone(after, them)) {
+    const c = after.get(z);
+    if (!c || c.type !== 'p' || c.color !== them) continue;
+    if (!after.attackers(z, m.color).includes(m.to) || before.attackers(z, m.color).includes(m.from)) continue;
+    // A bishop or queen it can simply take is no aim.
+    if (after.attackers(m.to, them).length > 0 && after.attackers(m.to, m.color).length === 0) continue;
+    return { kind: 'aimsKing', piece: m.piece, pawn: z, king: k };
+  }
+  return null;
+}
+
+function clearsLine(after: Chess, m: Move): PurposeIdea | null {
+  if (m.piece === 'p' || m.piece === 'k' || m.captured) return null;
+  const them = other(m.color);
+  for (const row of after.board()) for (const c of row) {
+    if (!c || c.color !== m.color || !['r', 'b', 'q'].includes(c.type) || c.square === m.to) continue;
+    for (const t of [kingSquare(after, them), ...after.board().flat().filter((x) => x && x.color === them && x.type === 'q').map((x) => x!.square)]) {
+      if (!t) continue;
+      const line = between(c.square, t);
+      if (!line || !line.includes(m.from) || line.includes(m.to)) continue;
+      const diag = fileOf(c.square) !== fileOf(t) && rankOf(c.square) !== rankOf(t);
+      if (diag ? c.type === 'r' : c.type === 'b') continue;
+      const mid = line.map((s2) => ({ s2, p: after.get(s2) })).filter((x) => !!x.p).map((x) => ({ square: x.s2, piece: x.p!.type, mine: x.p!.color === m.color }));
+      // One or two units between: an x-ray (none is a discovered attack, the tactic computers').
+      if (mid.length < 1 || mid.length > 2) continue;
+      const tp = after.get(t)!;
+      if (tp.type === c.type) continue;
+      return { kind: 'clearsLine', slider: { square: c.square, piece: c.type }, target: { square: t, piece: tp.type }, between: mid };
+    }
+  }
+  return null;
 }
 
 // ── lineUp ────────────────────────────────────────────────────────────────
@@ -495,6 +541,8 @@ export function purposeIdeas(i: PurposeInput): PurposeIdea[] {
   push(lineUp(after, m));
   push(unpin(before, after, m));
   push(queenOut(before, after, m));
+  push(aimsKing(before, after, m));
+  push(clearsLine(after, m));
   push(pressure(before, after, m));
   push(twoThreats(after, m.color, i));
   push(kickSafe(after, m));
@@ -513,6 +561,8 @@ export function purposeSquares(x: PurposeIdea): string[] {
     case 'lineUp': return [x.target.square, ...x.between.map((b) => b.square)];
     case 'unpin': return [x.pinner.square, x.pinned.square];
     case 'queenOut': return [x.from];
+    case 'aimsKing': return [x.pawn, x.king];
+    case 'clearsLine': return [x.slider.square, x.target.square, ...x.between.map((b) => b.square)];
     case 'pressure': return [x.target.square];
     case 'twoThreats': return [];
     case 'kickSafe': return [x.square, ...x.kicks.flatMap((k) => [k.to, k.cover])];

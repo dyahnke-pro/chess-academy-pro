@@ -3641,6 +3641,15 @@ export function renderPurposeIdea(x: PurposeIdea, subject: string, mine: boolean
     case 'unpin':
       if (x.took) return `${Sub} takes ${other} ${P(x.pinner.piece)} on ${x.pinner.square} that pinned ${own} ${P(x.pinned.piece)} on ${x.pinned.square}, so the ${P(x.pinned.piece)} is free to move.`;
       return `${Sub} steps ${own} ${P(x.piece)} out of the pin: ${other} ${P(x.pinner.piece)} on ${x.pinner.square} no longer pins ${own} ${P(x.pinned.piece)} on ${x.pinned.square} to it, so the ${P(x.pinned.piece)} is free to move.`;
+    case 'aimsKing':
+      return rotateStem([
+        `${Sub} points ${own} ${P(x.piece)} at ${other} king on ${x.king}: it now hits the pawn on ${x.pawn} in front of it.`,
+        `${Sub} aims ${own} ${P(x.piece)} at ${other} king: it bears on the pawn on ${x.pawn}, the king's cover on ${x.king}.`,
+      ], stemKeyOf(key));
+    case 'clearsLine': {
+      const mid = andList(x.between.map((b) => `${b.mine ? own : other} ${P(b.piece)} on ${b.square}`));
+      return `${Sub} clears the line for ${own} ${P(x.slider.piece)} on ${x.slider.square}: it now stares at ${other} ${P(x.target.piece)} on ${x.target.square}, with only ${mid} between.`;
+    }
     case 'queenOut':
       return `${Sub} brings ${own} queen off its home square and into play.`;
     case 'pressure':
