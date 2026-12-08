@@ -1,0 +1,982 @@
+[
+{
+"id": "1671V8LrEwk#75",
+"kind": "evaluation",
+"idea": "The main Bxd2+ Nbxd2 d5 line leads to a dry, colourless position",
+"board": "r1bqk2r/pppp1ppp/2n2n2/8/1bBPP3/5N2/PP1B1PPP/RN1QK2R b KQkq - 2 7",
+"about": "board"
+},
+{
+"id": "1671V8LrEwk#89",
+"kind": "evaluation",
+"idea": "Giving up a second pawn ended the game quickly",
+"board": "r1bqk2r/pppp1ppp/2n2n2/8/1bBPP3/5N2/PP1B1PPP/RN1QK2R b KQkq - 2 7",
+"about": "board"
+},
+{
+"id": "26ZXZEiudhA#102",
+"kind": "evaluation",
+"idea": "After ...Nc3, White turned the edge into a whole extra knight",
+"board": "r2rb1k1/2p1n1pp/pp2pp2/3n4/P2P1qN1/1P1B1N1P/2P2PP1/R2QR1K1 w - - 2 22",
+"about": "board"
+},
+{
+"id": "26ZXZEiudhA#108",
+"kind": "evaluation",
+"idea": "Bxf7+ is popular but gives Black the f-file and the bishop pair",
+"board": "rnbq1rk1/ppp1pBbp/3p2p1/8/3Pn3/2N2N1P/PPP2PP1/R1BQK2R b KQ - 0 7",
+"about": "board"
+},
+{
+"id": "26ZXZEiudhA#169",
+"kind": "evaluation",
+"idea": "The Bxf7+ in-between move is common but not good for White",
+"board": "rnbq1rk1/ppp1pBbp/3p2p1/8/3Pn3/2N2N1P/PPP2PP1/R1BQK2R b KQ - 0 7",
+"about": "board"
+},
+{
+"id": "26ZXZEiudhA#20",
+"kind": "evaluation",
+"idea": "...Rd8 was expected and is not a real problem",
+"board": "r1b2rk1/1pp1bppp/p1nqpn2/6B1/2BP4/2N2N1P/PPP2PP1/R2Q1RK1 w - - 4 10",
+"about": "board"
+},
+{
+"id": "26ZXZEiudhA#28",
+"kind": "plan",
+"idea": "If ...Na5, the bishop drops to d3 aiming at the king",
+"board": "r1br2k1/1pp1bppp/p1n1pn2/6B1/PqBP4/1P3N1P/2P1NPP1/R2Q1RK1 b - - 0 12",
+"about": "try"
+},
+{
+"id": "26ZXZEiudhA#39",
+"kind": "plan",
+"idea": "Plan: pile pressure on Black's position",
+"board": "r2r2k1/1ppb1ppp/p1n1p2q/2Nn4/P1BP4/1P3N1P/2P2PP1/R2QR1K1 b - - 7 17",
+"about": "board"
+},
+{
+"id": "26ZXZEiudhA#40",
+"kind": "plan",
+"idea": "Look for central squares the pieces can occupy",
+"board": "r2r2k1/2pb1ppp/ppn1p2q/2Nn4/P1BP4/1P3N1P/2P2PP1/R2QR1K1 w - - 0 18",
+"about": "board"
+},
+{
+"id": "26ZXZEiudhA#43",
+"kind": "plan",
+"idea": "The manoeuvres aim to put every piece on its best central square",
+"board": "r2r2k1/2pb1ppp/ppn1p2q/3n4/P1BP4/1P1N1N1P/2P2PP1/R2QR1K1 b - - 1 18",
+"about": "board"
+},
+{
+"id": "26ZXZEiudhA#53",
+"kind": "plan",
+"idea": "Re4 wins the e6 pawn and then Black's position collapses",
+"board": "r2rb1k1/2p1n1pp/pp2pp1q/3n4/P2P2N1/1P1B1N1P/2P2PP1/R2QR1K1 b - - 1 21",
+"about": "board"
+},
+{
+"id": "26ZXZEiudhA#57",
+"kind": "evaluation",
+"idea": "Black must give the queen for two pieces",
+"board": "r2rb1k1/2p1n1pp/pp2R3/3n1p2/P2P1qN1/1P1B1N1P/2P2PP1/R2Q2K1 b - - 0 23",
+"about": "board"
+},
+{
+"id": "26ZXZEiudhA#59",
+"kind": "evaluation",
+"idea": "...Nc3 defends but at great cost to Black's position",
+"board": "r2rb1k1/2p1n1pp/pp2R3/5p2/P2P1qN1/1PnB1NPP/2P2P2/R2Q2K1 b - - 0 24",
+"about": "board"
+},
+{
+"id": "26ZXZEiudhA#89",
+"kind": "evaluation",
+"idea": "...f6 was Black's decisive mistake",
+"board": "r1br2k1/2p2ppp/Npn1p2q/3n4/P1BP4/1P3N1P/2P2PP1/R2QR1K1 w - - 1 19",
+"about": "board"
+},
+{
+"id": "26ZXZEiudhA#97",
+"kind": "plan",
+"idea": "Had ...f6 come earlier, e6 couldn't be won at once; centralise instead",
+"board": "r2rb1k1/2p1n1pp/pp2Rp2/3n4/P2P1qN1/1P1B1N1P/2P2PP1/R2Q2K1 b - - 0 22",
+"about": "try"
+},
+{
+"id": "26ZXZEiudhA#98",
+"kind": "evaluation",
+"idea": "A ...Nc3 queen trade there would not be bad for White",
+"board": "r2r2k1/2pb1ppp/ppn1p2q/3n4/P1BP4/1P1N1N1P/2P2PP1/R2QR1K1 b - - 1 18",
+"about": "try"
+},
+{
+"id": "2Mys0GRUgM4#105",
+"kind": "plan",
+"idea": "Consolidation took about four precise moves; then convert the extra piece",
+"board": "2rr2k1/5p1p/1qn2bp1/pN2p3/2P1P3/P4P2/1PQ3PP/2KR1BNR b - - 4 18",
+"about": "board"
+},
+{
+"id": "2Mys0GRUgM4#117",
+"kind": "evaluation",
+"idea": "After Nxb5 the game was already over",
+"board": "r2q1rk1/p2b1pbp/2np1np1/1N2p3/2P1P3/4BP2/PP1Q2PP/2KR1BNR b - - 0 11",
+"about": "board"
+},
+{
+"id": "2Mys0GRUgM4#31",
+"kind": "plan-change",
+"idea": "Opening the centre is fine now since Black gave a pawn",
+"board": "rn1q1rk1/p2b1pbp/2Pp1np1/1p2p3/2P1P3/2N1BP2/PP1Q2PP/2KR1BNR b - - 0 10",
+"about": "board"
+},
+{
+"id": "2Mys0GRUgM4#32",
+"kind": "evaluation",
+"idea": "The S\u00e4misch is structurally healthy; opening the centre exposes nothing",
+"board": "r2q1rk1/p2b1pbp/2np1np1/1p2p3/2P1P3/2N1BP2/PP1Q2PP/2KR1BNR w - - 0 11",
+"about": "board"
+},
+{
+"id": "2Mys0GRUgM4#49",
+"kind": "plan",
+"idea": "Once the knight moves, Bg5 is coming",
+"board": "r2q1rk1/3b1pbp/3Q1np1/pN2p3/1nP1P3/P3BP2/1P4PP/2KR1BNR b - - 0 13",
+"about": "try"
+},
+{
+"id": "2Mys0GRUgM4#7",
+"kind": "plan",
+"idea": "Treat it like a normal King's Indian, not as a special case",
+"board": "rnbq1rk1/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR w KQ - 1 5",
+"about": "board"
+},
+{
+"id": "2Mys0GRUgM4#87",
+"kind": "evaluation",
+"idea": "Black's capture only opens the g-file for White",
+"board": "1r4k1/7p/2q3p1/4PP2/p1Pp4/Pr1Bb3/KPQ1N1P1/1R5R b - - 0 31",
+"about": "board"
+},
+{
+"id": "2Mys0GRUgM4#88",
+"kind": "plan",
+"idea": "Take on g6, opening the king; then Qf5 or checks on f7/h7",
+"board": "1r4k1/7p/2q3p1/4PP2/p1Pp4/Pr1Bb3/KPQ1N1P1/1R5R b - - 0 31",
+"about": "board"
+},
+{
+"id": "2Mys0GRUgM4#9",
+"kind": "evaluation",
+"idea": "S\u00e4misch is most dangerous for an unprepared Black; mating attacks come easily",
+"board": "rnbq1rk1/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR w KQ - 1 5",
+"about": "board"
+},
+{
+"id": "2Mys0GRUgM4#97",
+"kind": "evaluation",
+"idea": "After Qxd6 Black's position is already dreadful (two pawns down, tied up)",
+"board": "r2q1rk1/3b1pbp/2nQ1np1/pN2p3/2P1P3/4BP2/PP4PP/2KR1BNR b",
+"about": "board"
+},
+{
+"id": "475QvJRimkI#117",
+"kind": "plan",
+"idea": "Action is in the centre and kingside; the queenside is a dead zone",
+"board": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
+"about": "board"
+},
+{
+"id": "475QvJRimkI#136",
+"kind": "evaluation",
+"idea": "Each winning try meets a defence; Black keeps finding resources",
+"board": "2k1r3/ppqnn2p/2p1QRp1/4b3/2N1P3/2PB4/PP4P1/5R1K b - - 0 24",
+"about": "board"
+},
+{
+"id": "475QvJRimkI#142",
+"kind": "evaluation",
+"idea": "Black is nearly stuck: only the queen can move",
+"board": "4kr2/ppqnnN1p/2p1Q1p1/8/4P3/2PB1R2/PP4P1/7K b - - 4 28",
+"about": "board"
+},
+{
+"id": "475QvJRimkI#143",
+"kind": "plan",
+"idea": "After ...Qb6 there is time to activate the bishop or play b4",
+"board": "4kr2/ppqnnN1p/2p1Q1p1/8/4P3/2PB1R2/PP4P1/7K b - - 4 28",
+"about": "try"
+},
+{
+"id": "475QvJRimkI#153",
+"kind": "evaluation",
+"idea": "Black's defence under pressure was phenomenal",
+"board": "4k3/1p1nnNrp/2p1Q1p1/P3P3/2B5/2P5/P5P1/1q3R1K b - - 2 33",
+"about": "board"
+},
+{
+"id": "475QvJRimkI#165",
+"kind": "evaluation",
+"idea": "Against c3, ...Bxf3 Qxf3 exd4 lines are dangerous for Black",
+"board": "rn1qkbnr/pp3ppp/2p5/4p3/3PP1b1/5N2/PPP3PP/RNBQKB1R w KQkq - 2 6",
+"about": "try"
+},
+{
+"id": "475QvJRimkI#189",
+"kind": "plan",
+"idea": "With time for ...Ng8, ...f6, ...Re7 without new weaknesses, Black holds",
+"board": "2k1rr2/ppqn1ppp/2pb1n2/4p1B1/2NPP3/2PB1RQ1/PP4PP/R5K1 b - - 8 15",
+"about": "try"
+},
+{
+"id": "475QvJRimkI#19",
+"kind": "plan",
+"idea": "Unpinned knight can go Nh4-f5 with the queen swinging to g3",
+"board": "r2qkb1r/pp1n1ppp/2p2n2/4p2b/2BPP3/2P2N2/PP4PP/RNB1QRK1 b kq - 2 9",
+"about": "try"
+},
+{
+"id": "475QvJRimkI#192",
+"kind": "evaluation",
+"idea": "Even winning just a pawn, Black stays tied down",
+"board": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBR1Q/PP4PP/5RK1 b - - 1 18",
+"about": "try"
+},
+{
+"id": "475QvJRimkI#197",
+"kind": "plan",
+"idea": "If Black tucks the king away and plays ...Nc5, he is solid",
+"board": "2k2r2/ppqnn2p/2p2pp1/4b3/2N1P3/2PB1R1Q/PP4P1/5R1K w - - 0 23",
+"about": "try"
+},
+{
+"id": "475QvJRimkI#20",
+"kind": "plan",
+"idea": "Fantasy is an attacking line: aim for a kingside attack",
+"board": "r2qkb1r/pp1n1ppp/2p2n2/4p2b/2BPP3/2P2N2/PP4PP/RNB1QRK1 b kq - 2 9",
+"about": "board"
+},
+{
+"id": "475QvJRimkI#200",
+"kind": "plan",
+"idea": "Black's dream: ...g5, ...h5, ...h4",
+"board": "2k2r2/ppqnn2p/2p2pp1/4b3/2N1P3/2PB1R1Q/PP4P1/5R1K w - - 0 23",
+"about": "try"
+},
+{
+"id": "475QvJRimkI#203",
+"kind": "plan",
+"idea": "If the h-file opens, the queen can go g7 hitting a pawn",
+"board": "2kq1r2/p3n2Q/2p2p2/1p2n1p1/4P3/2P4R/PP2B1P1/5R1K w - - 0 27",
+"about": "try"
+},
+{
+"id": "475QvJRimkI#205",
+"kind": "plan",
+"idea": "After Qe6, if ...Kd8, Rd1 adds massive pressure on d7",
+"board": "2k2r2/ppqnn2p/2p1Qpp1/4b3/2N1P3/2PB1R2/PP4P1/5R1K b - - 1 23",
+"about": "try"
+},
+{
+"id": "475QvJRimkI#226",
+"kind": "evaluation",
+"idea": "...Bxf3 began Black's troubles: the light squares became a hidden enemy",
+"board": "r2qk2r/pp1n1ppp/2pb1n2/4p1B1/2BPP3/2P2R2/PP4PP/RN2Q1K1 b kq - 2 11",
+"about": "board"
+},
+{
+"id": "475QvJRimkI#228",
+"kind": "evaluation",
+"idea": "After ...Bg6, a trade gives Black play against h2; White worse",
+"board": "r2qk2r/pp1n1ppp/2pb1nb1/4p3/2BPP2N/2P5/PP4PP/RNB1QRK1 w kq - 5 11",
+"about": "try"
+},
+{
+"id": "475QvJRimkI#230",
+"kind": "plan",
+"idea": "Better Nd2 before Nf5; after castling take on g6 and Nf3",
+"board": "r4rk1/pp1n1ppp/1qpb1n2/5RB1/2BPP3/8/PP4PP/RN2Q1K1 w - - 1 14",
+"about": "try"
+},
+{
+"id": "475QvJRimkI#231",
+"kind": "evaluation",
+"idea": "White is slightly better in all those lines",
+"board": "r2q1rk1/pp1n1ppp/2pb1nb1/4p3/2BPP2N/2P5/PP1N2PP/R1B1QRK1 w - - 7 12",
+"about": "try"
+},
+{
+"id": "475QvJRimkI#241",
+"kind": "plan",
+"idea": "Long castling was conceptually wrong for Black",
+"board": "r2qk2r/pp1n1ppp/2pb1n2/4p1B1/2BPP3/2P2R2/PP4PP/RN2Q1K1 b kq - 2 11",
+"about": "board"
+},
+{
+"id": "475QvJRimkI#248",
+"kind": "plan",
+"idea": "Next stage: provoke kingside weaknesses and put the queen on h3",
+"board": "2k1rr2/ppqn1ppp/2pb1n2/4p1B1/2NPP3/2PB1RQ1/PP4PP/R5K1 b - - 8 15",
+"about": "board"
+},
+{
+"id": "475QvJRimkI#252",
+"kind": "plan",
+"idea": "The breakthrough came on the f-file and kingside, then the king fell",
+"board": "3kr3/ppqnn2p/2pNQRp1/8/4P3/2PB4/PP4P1/7K b - - 0 26",
+"about": "board"
+},
+{
+"id": "475QvJRimkI#38",
+"kind": "evaluation",
+"idea": "White is better if development is completed safely",
+"board": "r2qk2r/pp1n1ppp/2pb1n2/4p1B1/2BPP3/2P2R2/PP4PP/RN2Q1K1 b kq - 2 11",
+"about": "board"
+},
+{
+"id": "475QvJRimkI#62",
+"kind": "plan-change",
+"idea": "Dynamic position: what was fine last move now is a threat",
+"board": "2k1rr2/ppqn1ppp/2pb1n2/4p1B1/2NPP3/2PB1RQ1/PP4PP/R5K1 b - - 8 15",
+"about": "board"
+},
+{
+"id": "475QvJRimkI#79",
+"kind": "plan",
+"idea": "Pinning pressure on Nd7 strains e5 and f6",
+"board": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBR1Q/PP4PP/5RK1 b - - 1 18",
+"about": "try"
+},
+{
+"id": "475QvJRimkI#83",
+"kind": "plan",
+"idea": "Practical goal: steer Black out of deep preparation",
+"board": "r2qkb1r/pp1n1ppp/2p2n2/4p2b/2BPP3/2P2N2/PP4PP/RNBQ1RK1 w kq - 1 9",
+"about": "board"
+},
+{
+"id": "475QvJRimkI#90",
+"kind": "plan",
+"idea": "Steady pressure creates conditions for a sudden tactic",
+"board": "2k1rrn1/ppq4p/2p2pp1/4p3/2NPP3/2PBBR1Q/PP4PP/5RK1 b - - 6 23",
+"about": "board"
+},
+{
+"id": "6si_sctYAS0#100",
+"kind": "plan",
+"idea": "Then White can regain the pawn",
+"board": "r1bqk2r/pp3ppp/1bn1p1B1/3pP3/3p4/1N3N2/PPP2PPP/R1BQR1K1 b kq - 0 12",
+"about": "try"
+},
+{
+"id": "6si_sctYAS0#117",
+"kind": "plan",
+"idea": "Instead of a4, push the h-pawn to h5/h6 for dark-square holes and to deny Ng6",
+"board": "r2qkbnr/3b1ppp/p1n1p3/1p1pP3/P1pP4/1P3N2/2P1BPPP/RNBQK2R w KQkq - 0 9",
+"about": "try"
+},
+{
+"id": "6si_sctYAS0#121",
+"kind": "plan",
+"idea": "Clearing the queenside leaves c4 weak and files open for Rb1",
+"board": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
+"about": "board"
+},
+{
+"id": "6si_sctYAS0#128",
+"kind": "plan",
+"idea": "After Kg8, Nxe6 then Qe2 wins c4 too",
+"board": "r4bkr/p5pp/1qn1Nn2/8/2pP4/8/2P2PPP/RNBQR1K1 b - - 0 16",
+"about": "try"
+},
+{
+"id": "6si_sctYAS0#131",
+"kind": "plan",
+"idea": "Black might try Nd8 to hold e6; then c3 and Nbd2",
+"board": "r3k2r/p2qb1pp/5n2/8/2Q5/8/2P2PPP/RNB1R1K1 b kq - 0 18",
+"about": "try"
+},
+{
+"id": "6si_sctYAS0#132",
+"kind": "plan",
+"idea": "Attack an imposing queenside chain with b3 and a4",
+"board": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
+"about": "board"
+},
+{
+"id": "6si_sctYAS0#151",
+"kind": "plan-change",
+"idea": "Main lesson: switch plans immediately when the opponent changes the structure",
+"board": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+"about": "general"
+},
+{
+"id": "6si_sctYAS0#17",
+"kind": "plan",
+"idea": "Provoking ...c4 was the point of Bd3",
+"board": "r1bqkbnr/pp3ppp/2n1p3/3pP3/2pP4/5N2/PPP1BPPP/RNBQK2R b KQkq - 1 6",
+"about": "board"
+},
+{
+"id": "6si_sctYAS0#20",
+"kind": "plan",
+"idea": "White can now concentrate on finishing kingside development",
+"board": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/5N2/PPP1BPPP/RNBQK2R w KQkq - 0 7",
+"about": "board"
+},
+{
+"id": "6si_sctYAS0#42",
+"kind": "plan",
+"idea": "Finish development before going after c4",
+"board": "r3kbnr/p4ppp/1qn1p3/4P3/2pP4/5N2/2P2PPP/RNBQK2R w KQkq - 0 12",
+"about": "board"
+},
+{
+"id": "6si_sctYAS0#52",
+"kind": "plan-change",
+"idea": "...f6 changes everything; drop the c3/Nbd2 scheme and stay flexible",
+"board": "r3kbnr/p5pp/1qn1pp2/4P3/2pP4/5N2/2P2PPP/RNBQ1RK1 w kq - 0 13",
+"about": "board"
+},
+{
+"id": "6si_sctYAS0#81",
+"kind": "evaluation",
+"idea": "This line is very strong for players up to about 2300",
+"board": "2r2b1r/p1k3pp/1qP1Rn2/6N1/2p2B2/8/2P2PPP/RN1Q2K1 b - - 2 19",
+"about": "board"
+},
+{
+"id": "6si_sctYAS0#87",
+"kind": "plan",
+"idea": "White must aim for rapid development instead",
+"board": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/8/PPP2PPP/RNBQKBNR w KQkq - 0 4",
+"about": "board"
+},
+{
+"id": "6si_sctYAS0#9",
+"kind": "plan",
+"idea": "White gives up d4 and keeps developing as if no pressure exists",
+"board": "r1bqkbnr/pp3ppp/2n1p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R w KQkq - 2 5",
+"about": "board"
+},
+{
+"id": "6si_sctYAS0#92",
+"kind": "plan",
+"idea": "Speed up kingside development",
+"board": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/3B1N2/PPP2PPP/RNBQK2R b KQkq - 1 5",
+"about": "try"
+},
+{
+"id": "KNwKz9Ssi8c#121",
+"kind": "evaluation",
+"idea": "...d5 gives a Scandinavian with c3 and c5 added, favouring Black",
+"board": "rnbqkbnr/pp1ppppp/8/2p5/4P3/2P5/PP1P1PPP/RNBQKBNR b KQkq - 0 2",
+"about": "board"
+},
+{
+"id": "KNwKz9Ssi8c#127",
+"kind": "plan",
+"idea": "After the queen is chased, d4-d5 often hits a c6 knight hard",
+"board": "rnb1kbnr/pp2pppp/8/2pq4/8/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 4",
+"about": "try"
+},
+{
+"id": "KNwKz9Ssi8c#129",
+"kind": "plan",
+"idea": "Nf3 then wait, hoping Black flinches first with ...cxd4",
+"board": "rnb1kb1r/pp2pppp/5n2/2pq4/3P4/2P5/PP3PPP/RNBQKBNR w KQkq - 1 5",
+"about": "board"
+},
+{
+"id": "KNwKz9Ssi8c#130",
+"kind": "plan",
+"idea": "Where White develops depends on Black's chosen setup",
+"board": "rnb1kb1r/pp2pppp/5n2/2pq4/3P4/2P5/PP3PPP/RNBQKBNR w KQkq - 1 5",
+"about": "board"
+},
+{
+"id": "KNwKz9Ssi8c#142",
+"kind": "evaluation",
+"idea": "Defending b6 often forces the passive ...Qd8, handing White an edge",
+"board": "rnb1kb1r/pp3ppp/4pn2/3q4/3P4/N4N2/PP3PPP/R1BQKB1R b KQkq - 0 7",
+"about": "try"
+},
+{
+"id": "KNwKz9Ssi8c#148",
+"kind": "plan",
+"idea": "Simple route: Nxd6+, take the bishop pair, then regain d4",
+"board": "rnb1k2r/pp3ppp/3bpn2/1N1q4/3p4/2P2N2/PP3PPP/R1BQKB1R w KQkq - 2 8",
+"about": "try"
+},
+{
+"id": "KNwKz9Ssi8c#163",
+"kind": "evaluation",
+"idea": "...Ke7 is a surprise; time to switch gears",
+"board": "rnb1k2r/pp3ppp/3bpn2/1N6/2Bpq3/2P1BN2/PP3PPP/R2QK2R b KQkq - 5 9",
+"about": "board"
+},
+{
+"id": "KNwKz9Ssi8c#164",
+"kind": "plan",
+"idea": "Stage two is less flashy: cash in on the opening simply",
+"board": "rnb1k2r/pp3ppp/3bpn2/1N6/2Bpq3/2P1BN2/PP3PPP/R2QK2R b KQkq - 5 9",
+"about": "board"
+},
+{
+"id": "KNwKz9Ssi8c#17",
+"kind": "evaluation",
+"idea": "After ...Qxg2 Bf3 White has a massive initiative",
+"board": "r1b1kb1r/1p1n1ppp/p3pn2/8/2NN4/2P2B2/PP3PqP/R1BQK2R b KQkq - 1 10",
+"about": "board"
+},
+{
+"id": "KNwKz9Ssi8c#170",
+"kind": "evaluation",
+"idea": "Even Rf1 there keeps a devastating attack",
+"board": "rnb4r/pp3ppp/3kpn2/8/2BNq3/2P1B3/PP3PPP/R2QK2R b KQ - 0 11",
+"about": "try"
+},
+{
+"id": "KNwKz9Ssi8c#176",
+"kind": "evaluation",
+"idea": "...Rd8 is a good defensive move",
+"board": "rnb4r/pp2kppp/4pn2/8/2BNq3/2P1B3/PP3PPP/R2Q1RK1 b - - 2 12",
+"about": "board"
+},
+{
+"id": "KNwKz9Ssi8c#178",
+"kind": "evaluation",
+"idea": "After ...e5 Black has no threat; even a4 would still win",
+"board": "rnbr4/pp2kppp/4pn2/8/2BNq3/2P1B3/PP3PPP/R2QR1K1 b - - 4 13",
+"about": "board"
+},
+{
+"id": "KNwKz9Ssi8c#18",
+"kind": "evaluation",
+"idea": "White gets ample compensation for the g2 pawn",
+"board": "r1b1kb1r/1p1n1ppp/p3pn2/8/2NN4/2P2B2/PP3PqP/R1BQK2R b KQkq - 1 10",
+"about": "try"
+},
+{
+"id": "KNwKz9Ssi8c#190",
+"kind": "evaluation",
+"idea": "...Qxe1+ giving up the queen may be Black's best",
+"board": "rnbr4/pp2kppp/5n2/4p1B1/2BNq3/2P5/PP3PPP/R2QR1K1 b - - 1 14",
+"about": "board"
+},
+{
+"id": "KNwKz9Ssi8c#201",
+"kind": "plan",
+"idea": "Against ...a6, Nc4 hits the weakened b6 square with a fork threat",
+"board": "rnb1kb1r/pp3ppp/4pn2/2pq4/3P4/N1P2N2/PP3PPP/R1BQKB1R b KQkq - 1 6",
+"about": "try"
+},
+{
+"id": "KNwKz9Ssi8c#209",
+"kind": "evaluation",
+"idea": "...e5 was played because Black saw the knight was stuck, but it threatens nothing",
+"board": "rnbr4/pp2kppp/4pn2/8/2BN4/2P5/PP3PPP/R2QR1K1 w - - 0 19",
+"about": "board"
+},
+{
+"id": "KNwKz9Ssi8c#28",
+"kind": "evaluation",
+"idea": "His opponent chose ...cxd4, which the engine also approves",
+"board": "r1b1kb1r/1p3ppp/p4n2/2n1p3/2N5/2P5/PP2BPPP/R1BNK2R b KQkq - 0 12",
+"about": "board"
+},
+{
+"id": "KNwKz9Ssi8c#36",
+"kind": "evaluation",
+"idea": "The only correct reply to Nb5 was ...Na6",
+"board": "r1b1kb1r/pp3ppp/n3pn2/1N1q4/3p4/2P2N2/PP3PPP/R1BQKB1R w KQkq - 6 10",
+"about": "board"
+},
+{
+"id": "KNwKz9Ssi8c#40",
+"kind": "evaluation",
+"idea": "After ...Nc6 Nb5, ...Qd7 is the topical try to equalize; he met it in blitz",
+"board": "r1b1kb1r/pp3ppp/n3pn2/1N1q4/3p4/2P2N2/PP3PPP/R1BQKB1R w KQkq - 6 10",
+"about": "board"
+},
+{
+"id": "KNwKz9Ssi8c#45",
+"kind": "evaluation",
+"idea": "Black ends up slightly cramped; White is more comfortable",
+"board": "r3k2r/pp1bbppp/n3pn2/1B1q4/3N4/2P2N2/PP2QPPP/R1B1K2R b KQkq - 4 10",
+"about": "try"
+},
+{
+"id": "KNwKz9Ssi8c#5",
+"kind": "evaluation",
+"idea": "...a6 is one of the two best replies to Na3",
+"board": "rnb1kb1r/1p3ppp/p3pn2/2pq4/3P4/N1P2N2/PP3PPP/R1BQKB1R w KQkq - 0 7",
+"about": "board"
+},
+{
+"id": "KNwKz9Ssi8c#56",
+"kind": "evaluation",
+"idea": "Black is forced into ...a6, losing a pawn; the endgame should be winning",
+"board": "rnb1k2r/pp3ppp/4pn2/1N2b3/8/2P2N2/PP3PPP/R1B1KB1R w KQkq - 0 10",
+"about": "try"
+},
+{
+"id": "KNwKz9Ssi8c#75",
+"kind": "evaluation",
+"idea": "Modern theory: White is better thanks to development lead and active pieces",
+"board": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P1BN2/PP3PPP/R2QK2R b KQkq - 3 8",
+"about": "board"
+},
+{
+"id": "KNwKz9Ssi8c#84",
+"kind": "plan",
+"idea": "Qf3 then a rook to d1 is a simple plan",
+"board": "rnbr4/pp2kppp/4pnq1/8/2BN4/1QP1B3/PP3PPP/R3R1K1 b - - 6 14",
+"about": "try"
+},
+{
+"id": "KNwKz9Ssi8c#97",
+"kind": "evaluation",
+"idea": "Black ends up down the exchange in that line",
+"board": "rnb3k1/pp3ppp/4pn2/2B2N1q/8/2P5/PP2BPPP/3RR1K1 w - - 1 18",
+"about": "try"
+},
+{
+"id": "Y-a6cV08zDM#102",
+"kind": "evaluation",
+"idea": "Material is level and Black's king stays permanently weak",
+"board": "r1bq1knr/ppp3pp/2np4/8/4P3/2Q2N2/PP3PPP/RNB1K2R b KQ - 0 11",
+"about": "try"
+},
+{
+"id": "Y-a6cV08zDM#103",
+"kind": "evaluation",
+"idea": "With the bishop on e7, c3 is far nastier than with it on c5",
+"board": "r1bqk1nr/ppppbppp/2n5/8/2BpP3/2P2N2/PP3PPP/RNBQK2R w KQkq - 1 6",
+"about": "try"
+},
+{
+"id": "Y-a6cV08zDM#105",
+"kind": "plan",
+"idea": "d3 returns the pawn on own terms, also seen versus the Smith-Morra",
+"board": "r1bqk1nr/ppppbppp/2n5/3Q4/2B1P3/2p2N2/PP3PPP/RNB1K2R b KQkq - 1 7",
+"about": "try"
+},
+{
+"id": "Y-a6cV08zDM#106",
+"kind": "evaluation",
+"idea": "d3 steers the game into more positional channels",
+"board": "rnbqkbnr/pppp1ppp/8/8/4P3/2Pp4/PP3PPP/RNBQKBNR w KQkq - 1 6",
+"about": "try"
+},
+{
+"id": "Y-a6cV08zDM#111",
+"kind": "plan",
+"idea": "If the knight is defended, the f7 bishop retreats safely",
+"board": "r1bq1knr/ppppbBpp/8/n7/4P3/1QPp1N2/PP3PPP/RNB1K2R w KQ - 1 8",
+"about": "try"
+},
+{
+"id": "Y-a6cV08zDM#112",
+"kind": "evaluation",
+"idea": "Otherwise bishop for knight: material level, Black king weak",
+"board": "r1bq1knr/p1ppbBpp/1p6/n7/Q3P3/2Pp1N2/PP3PPP/RNB1K2R b KQ - 1 12",
+"about": "try"
+},
+{
+"id": "Y-a6cV08zDM#115",
+"kind": "evaluation",
+"idea": "White's queen is remarkably well protected here",
+"board": "r1bq1knr/pp2b1pp/2p1B3/n2p1Q2/4P3/2Pp1N2/PP3PPP/RNB1K2R b KQ - 1 11",
+"about": "try"
+},
+{
+"id": "Y-a6cV08zDM#118",
+"kind": "plan",
+"idea": "Better was Bb3, retreating and regrouping all pieces",
+"board": "r1bq1knr/ppppbBpp/8/n7/4P3/1QPp1N2/PP3PPP/RNB1K2R w KQ - 1 8",
+"about": "try"
+},
+{
+"id": "Y-a6cV08zDM#119",
+"kind": "evaluation",
+"idea": "Even then Black keeps strong passed pawns",
+"board": "r1bq1k1r/pp2b1pp/2p2n2/n7/4pQ2/1BPp1N2/PP3PPP/RNB1K2R w KQ - 0 13",
+"about": "try"
+},
+{
+"id": "Y-a6cV08zDM#120",
+"kind": "evaluation",
+"idea": "Qa4 instead of Qd5 was White's way to an edge",
+"board": "r1bq1k1r/pp2b1pp/2p2n2/n2p4/4PQ2/1BPp1N2/PP3PPP/RNB1K2R b KQ - 1 12",
+"about": "try"
+},
+{
+"id": "Y-a6cV08zDM#126",
+"kind": "evaluation",
+"idea": "Qe4 would be a brilliant move, rejecting the tempting alternative",
+"board": "r1bq3r/pp1pk1p1/2p5/n4QB1/8/2Pp4/PP3PPP/RN2K2R b KQ - 0 15",
+"about": "try"
+},
+{
+"id": "Y-a6cV08zDM#130",
+"kind": "evaluation",
+"idea": "Be3 allowed Nc4, putting White in serious trouble",
+"board": "r1b2k1r/pp4p1/2p2b2/n2p2p1/8/2PB4/PP3PPP/RNB1K2R b KQ - 0 17",
+"about": "board"
+},
+{
+"id": "Y-a6cV08zDM#132",
+"kind": "evaluation",
+"idea": "Qxd3 instead was bad but still playable for White",
+"board": "r1b2k1r/pp1pq1p1/2p2bB1/5Qp1/2n5/2PpB3/PP3PPP/RN3RK1 b - - 5 15",
+"about": "try"
+},
+{
+"id": "Y-a6cV08zDM#134",
+"kind": "plan",
+"idea": "Prioritize development over grabbing pawns",
+"board": "r1b2k1r/pp1pq1p1/2p2bB1/6p1/8/2PQB3/Pn3PPP/RN2K2R w KQ - 0 17",
+"about": "try"
+},
+{
+"id": "Y-a6cV08zDM#137",
+"kind": "plan",
+"idea": "Simply d5, developing, is almost always more important",
+"board": "r1b2k1r/pp1pq1p1/2p2bB1/6p1/n7/2P1B3/P3QPPP/RN2K2R w KQ - 2 18",
+"about": "try"
+},
+{
+"id": "Y-a6cV08zDM#143",
+"kind": "plan",
+"idea": "A mate threat can serve as a vehicle for a queen trap",
+"board": "r1b3kr/pp4p1/2p2bQ1/3pq3/3B1p2/2P5/PP4PP/RN3RK1 w - - 0 22",
+"about": "try"
+},
+{
+"id": "Y-a6cV08zDM#183",
+"kind": "evaluation",
+"idea": "Overall the opponent played a very good game",
+"board": "r6r/pp2k1p1/2p2b2/3p4/6N1/2P5/PP4PP/5RK1 w - - 1 27",
+"about": "general"
+},
+{
+"id": "Y-a6cV08zDM#28",
+"kind": "evaluation",
+"idea": "White is still very close to lost",
+"board": "r1bq1knr/pp1pbBpp/2p5/n4Q2/4P3/2Pp1N2/PP3PPP/RNB1K2R b KQ - 1 9",
+"about": "board"
+},
+{
+"id": "Y-a6cV08zDM#39",
+"kind": "evaluation",
+"idea": "No immediate mate exists for White",
+"board": "r1bq1k1r/pp1pbBpp/2p2n2/n4QN1/4P3/2Pp4/PP3PPP/RNB1K2R b KQ - 3 10",
+"about": "board"
+},
+{
+"id": "Y-a6cV08zDM#44",
+"kind": "evaluation",
+"idea": "Black should come out ahead in the tactical skirmish",
+"board": "r1bq1k1r/pp1p1Bp1/2p2b2/n4Qp1/8/2Pp4/PP3PPP/RNB1K2R w KQ - 0 13",
+"about": "board"
+},
+{
+"id": "Y-a6cV08zDM#45",
+"kind": "plan",
+"idea": "Black has breathing room but must strike before White develops",
+"board": "r1bq1k1r/pp1p2p1/2p2bB1/n4Qp1/8/2Pp4/PP3PPP/RNB1K2R b KQ - 1 13",
+"about": "board"
+},
+{
+"id": "Y-a6cV08zDM#51",
+"kind": "evaluation",
+"idea": "That endgame would be roughly equal",
+"board": "r1b2k1r/pp1pq1p1/2p2bB1/n4Qp1/8/2Pp4/PP3PPP/RNB1K2R w KQ - 2 14",
+"about": "try"
+},
+{
+"id": "Y-a6cV08zDM#56",
+"kind": "plan",
+"idea": "d5 then Qxd3 leads to a complex line that works for Black",
+"board": "r1b2k1r/pp1pq1p1/2p2bB1/5Qp1/2n5/2PpB3/PP3PPP/RN3RK1 b - - 5 15",
+"about": "try"
+},
+{
+"id": "Y-a6cV08zDM#63",
+"kind": "evaluation",
+"idea": "Black's first asset: an extra piece",
+"board": "r1b2k1r/pp2q1p1/2p2bn1/3p2p1/8/2PQB3/PP3PPP/RN3RK1 b - - 0 18",
+"about": "board"
+},
+{
+"id": "Y-a6cV08zDM#64",
+"kind": "plan",
+"idea": "Black's second asset: the open h-file",
+"board": "r1b2k1r/pp2q1p1/2p2bn1/3p2p1/8/2PQB3/PP3PPP/RN3RK1 b - - 0 18",
+"about": "board"
+},
+{
+"id": "Y-a6cV08zDM#75",
+"kind": "plan",
+"idea": "Top priority is developing to defend the e3 pawn",
+"board": "r1b2k1r/pp4p1/2p2b2/3p4/8/2P1pN2/PP4PP/R4RK1 b - - 1 23",
+"about": "board"
+},
+{
+"id": "Y-a6cV08zDM#9",
+"kind": "plan",
+"idea": "Be7 lets Black finish developing calmly",
+"board": "r1bqk1nr/ppppbppp/2n5/8/2BpP3/5N2/PPP2PPP/RNBQK2R w KQkq - 2 5",
+"about": "board"
+},
+{
+"id": "Y-a6cV08zDM#92",
+"kind": "evaluation",
+"idea": "The Scotch Gambit is very dangerous for Black, even below GM level",
+"board": "r1bqkb1r/ppp2ppp/2n2n2/3pP3/2Bp4/5N2/PPP2PPP/RNBQK2R w KQkq d6 0 6",
+"about": "try"
+},
+{
+"id": "lLkqjBOGgek#109",
+"kind": "plan",
+"idea": "Positional domination converts into material gain",
+"board": "5rk1/1p4p1/2pq4/7p/p2Ppn2/P5PP/1P1Q2PN/5RK1 b - - 0 29",
+"about": "board"
+},
+{
+"id": "lLkqjBOGgek#128",
+"kind": "plan",
+"idea": "Recapture, reposition the knight, and queen another pawn",
+"board": "8/8/8/1K4p1/p3pkP1/P7/1P5p/7n w - - 0 49",
+"about": "board"
+},
+{
+"id": "lLkqjBOGgek#13",
+"kind": "evaluation",
+"idea": "Solid pawn chain makes Black's slow play affordable",
+"board": "rnbqk1nr/pp3ppp/2pb4/3p4/3P1B2/2N2N2/PP2PPPP/R2QKB1R w KQkq - 2 7",
+"about": "board"
+},
+{
+"id": "lLkqjBOGgek#134",
+"kind": "evaluation",
+"idea": "After the exchange, Nf3 is a bit toothless",
+"board": "rnbqk2r/ppp1bppp/4pn2/3p4/2PP4/2N2N2/PP2PPPP/R1BQKB1R w KQkq - 8 7",
+"about": "board"
+},
+{
+"id": "lLkqjBOGgek#144",
+"kind": "evaluation",
+"idea": "The ...f6 line is maybe slightly better for White",
+"board": "r2q1rk1/pp1nn1pp/2pb1p2/3p1b2/3P3B/2N1PN2/PP1Q1PPP/R3KB1R b KQ - 4 16",
+"about": "try"
+},
+{
+"id": "lLkqjBOGgek#148",
+"kind": "evaluation",
+"idea": "White's Be2 setup is a toothless way to play",
+"board": "rnbqk1nr/pp2bppp/2p5/3p4/3P1B2/2N2N2/PP2PPPP/R2QKB1R w KQkq - 0 10",
+"about": "board"
+},
+{
+"id": "lLkqjBOGgek#151",
+"kind": "plan",
+"idea": "...Ne4 changes the pawn structure",
+"board": "r4rk1/pp1n1ppp/2pq1n2/3p1b2/3P4/2N1PN1P/PP2BPP1/R2Q1RK1 w - - 1 12",
+"about": "board"
+},
+{
+"id": "lLkqjBOGgek#194",
+"kind": "evaluation",
+"idea": "White's queenside play needs the queen back and a4 first: too many moves",
+"board": "1r3rk1/1p1n1ppp/p1pq1n2/3p1b2/QP1P4/2N1PN1P/P3BPP1/R4RK1 w - - 0 14",
+"about": "board"
+},
+{
+"id": "lLkqjBOGgek#212",
+"kind": "evaluation",
+"idea": "It's no real sacrifice: a pawn already, e3 falls, ...Bxh3 threatens",
+"board": "r5k1/1p3ppp/2pq4/p2n1b2/3Pp3/P3P1rP/1PRQBPP1/R5K1 w - - 0 21",
+"about": "try"
+},
+{
+"id": "lLkqjBOGgek#213",
+"kind": "evaluation",
+"idea": "Starting with ...Bxh3 first gives only a perpetual after Kh1",
+"board": "r5k1/1p3ppp/2pq2r1/p2n1b2/3Pp3/P3P1NP/1PRQBPP1/R5K1 b - - 5 20",
+"about": "try"
+},
+{
+"id": "lLkqjBOGgek#214",
+"kind": "plan",
+"idea": "White wants Bf1 to bring defenders; ...Ne3 may still win",
+"board": "r5k1/1p3ppp/2pq4/p2n4/3Pp3/P3P1NP/1PRQBP2/R5K1 b - - 0 23",
+"about": "try"
+},
+{
+"id": "lLkqjBOGgek#22",
+"kind": "evaluation",
+"idea": "White is playing the opening without ambition",
+"board": "rn2k1nr/pp3ppp/2pq4/3p1b2/3P4/2N1PN2/PP3PPP/R2QKB1R w KQkq - 1 9",
+"about": "board"
+},
+{
+"id": "lLkqjBOGgek#23",
+"kind": "plan",
+"idea": "Black keeps the c6-d5 chain rather than ...b6 and ...c5",
+"board": "rn2k1nr/pp3ppp/2pq4/3p1b2/3P4/2N1PN2/PP3PPP/R2QKB1R w KQkq - 1 9",
+"about": "board"
+},
+{
+"id": "lLkqjBOGgek#3",
+"kind": "plan",
+"idea": "If Nf3, ...Nf6 sidesteps some annoying QGD lines",
+"board": "rnbqk1nr/ppp1bppp/4p3/3P4/3P4/2N5/PP2PPPP/R1BQKBNR b KQkq - 0 4",
+"about": "try"
+},
+{
+"id": "lLkqjBOGgek#39",
+"kind": "evaluation",
+"idea": "White is spending time without finding a plan",
+"board": "r3r1k1/pp1n1ppp/2pq1n2/3p1b2/3P4/2N1PN1P/PP1QBPP1/R4RK1 w - - 3 13",
+"about": "board"
+},
+{
+"id": "lLkqjBOGgek#53",
+"kind": "plan",
+"idea": "Black benefits from keeping the center closed",
+"board": "r3r1k1/pp1n1ppp/2pq4/5b2/3Pp3/4P2P/PP1QBPPN/R3R1K1 b - - 1 15",
+"about": "board"
+},
+{
+"id": "lLkqjBOGgek#57",
+"kind": "plan",
+"idea": "Play positionally; no attack until the edge is cemented",
+"board": "r3r1k1/pp3ppp/2pq1n2/5b2/3Pp3/4P2P/PP1QBPPN/R3R1K1 w - - 2 16",
+"about": "board"
+},
+{
+"id": "lLkqjBOGgek#65",
+"kind": "plan",
+"idea": "The d5 knight may later jump to f4",
+"board": "r3r1k1/pp3ppp/2pq4/3n1b2/3Pp3/4P2P/PP1QBPPN/R1R3K1 w - - 4 17",
+"about": "try"
+},
+{
+"id": "lLkqjBOGgek#93",
+"kind": "evaluation",
+"idea": "Rac1 is aimless",
+"board": "r5k1/1p4pp/2pqr3/3n1p2/p2Pp3/P3P2P/1PRQ1PP1/2R2NK1 b - - 1 23",
+"about": "board"
+},
+{
+"id": "lLkqjBOGgek#99",
+"kind": "plan",
+"idea": "Nh2 aims to answer ...f4 with Ng4",
+"board": "5rk1/1p4pp/2pqr3/3n1p2/p2Pp3/P3P2P/1PRQ1PPN/2R3K1 b - - 3 24",
+"about": "board"
+}
+]
