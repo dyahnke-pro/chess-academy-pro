@@ -23,8 +23,8 @@ it('one claim per board: the eval reader says "hardly mattered" on a quiet board
   expect(decisionWeightOf(loaded, lines([[228, 'g5e3'], [217, 'g5d2'], [215, 'a1f1']]), 'Be3')).toBeNull();
   // A quiet board (no captures at all): the eval reader owns it, and the habit has no "quick" band.
   const quiet = 'r1bq1rk1/pp2bppp/2n1pn2/3p4/3P4/2NBPN2/PP3PPP/R2Q1RK1 w - - 0 10';
-  const w = decisionWeightOf(quiet, lines([[30, 'a2a3'], [28, 'h2h3'], [26, 'c3b5']]), 'a3');
-  expect(w?.moves.length).toBe(3);
-  const ms = habitMoments({ fenBefore: quiet, san: 'a3', history: [], student: 'w', before: L([[30, 'a2a3'], [28, 'h2h3'], [26, 'c3b5']]), after: L([[-30, 'c8d7']]) });
+  const five: Array<[number, string]> = [[30, 'a2a3'], [29, 'f1e1'], [28, 'd1e2'], [27, 'c3b5'], [26, 'h2h3']];
+  expect(decisionWeightOf(quiet, lines(five), 'Re1')?.moves.length).toBe(5);
+  const ms = habitMoments({ fenBefore: quiet, san: 'Re1', history: [], student: 'w', before: L(five), after: L([[-29, 'c8d7']]) });
   expect(ms.some((m) => m.kind === 'think-budget')).toBe(false);
 });

@@ -4092,6 +4092,26 @@ export function renderLineTrend(t: { san: string; mine: boolean; oldShare: numbe
     : `${whose} ${t.san} line has gone out of fashion with masters: ${then} of their games here chose it through 2005, ${now} since 2016.`;
 }
 
+/** Several masters' moves the engine keeps within half a pawn of each other
+ *  (`openingTheory.soundMasterRoads`): none of them is a wrong choice. */
+export function renderSoundRoads(t: { moves: readonly string[]; mine: boolean }, key: string): string {
+  const who = t.mine ? 'you' : 'they';
+  return rotateStem([
+    `Masters play ${andList(t.moves)} here, and the engine keeps every one of them within half a pawn: ${who} cannot go wrong among them, it is a matter of taste.`,
+    `${andList(t.moves)} are all sound here — masters play each of them and the engine has them within half a pawn of each other.`,
+  ], stemKeyOf(key));
+}
+
+/** The key decision's sharper road (`openingTheory.forcingReplyOf`): the other
+ *  road lets them answer with a move that hits a unit more times than it is
+ *  guarded; the road chosen gives them no such reply. */
+export function renderFewerTrickyLines(t: { chosen: string; alt: string; reply: string; target: string; targetPiece: string; hits: number; mine: boolean }): string {
+  const your = t.mine ? 'your' : 'their';
+  const them = t.mine ? 'them' : 'you';
+  const hitWord = t.hits === 2 ? 'twice' : `${countWord(t.hits)} times`;
+  return `After ${t.alt}, masters often answer ${t.reply}, hitting ${your} ${t.targetPiece} on ${t.target} ${hitWord} — a sharp line to know by heart. ${t.chosen} gives ${them} no forcing answer like that: fewer tricky lines to learn.`;
+}
+
 /** A move masters play beside the main move — too often to be a sideline,
  *  too rarely to be a main move ("about one game in ten"). */
 export function renderKnownAlternative(t: { share: number; top: string }): { clause: string; sentence: string } {

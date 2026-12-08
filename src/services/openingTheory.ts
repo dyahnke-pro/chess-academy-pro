@@ -8,7 +8,7 @@
 // Gap list A2 (main move), A3 (expected reply), A4 (alternatives with their
 // aims), A5 (results). Pure: the masters' table is read synchronously; no
 // engine, no fetch. G3: every move named is one masters played here.
-import { Chess, type Color } from 'chess.js';
+import { Chess, type Color, type Square } from 'chess.js';
 import { masterMovesCachedSync, type LocalDbMove } from './masterPlayLookup';
 import { moveJob, MINE, THEIRS } from './bookMoveWhy';
 import { keyDecisionLine, withoutCastleTail } from './theoryComposer';
@@ -18,7 +18,7 @@ import { scoreWords } from './explorerTranslate';
 import { rotateStem, stemKeyOf } from '../utils/rotateStem';
 import { andList } from '../utils/andList';
 import { trendCountsSync } from './mastersContinuation';
-import { renderHeavyTheory, renderLineTrend, renderKnownAlternative, renderBookLine } from './teachingSentence';
+import { renderHeavyTheory, renderLineTrend, renderKnownAlternative, renderBookLine, renderSoundRoads, renderFewerTrickyLines } from './teachingSentence';
 import { bookLinesThrough } from './openingDetectionService';
 
 /** Fewer master games than this and the board has no theory to state. */
@@ -160,6 +160,17 @@ export function openingTheoryFacts(fenBefore: string, san: string, mine: boolean
   // its job. The road it names is not said again below.
   const decision = keyDecisionLine({ fen: fenBefore, san, mover, whose: mine ? 'your' : 'their', roads: here.moves.map((m) => ({ san: m.san, pct: m.pct })), sayChosen: false });
   if (decision) out.push({ kind: 'book-alternatives', clause: decision.text.replace(/^The key decision: /, 'is the key decision here. '), sentence: decision.text, squares: [to, ...here.moves.filter((m) => decision.names.includes(m.san) && clean(m.san) !== clean(san)).map((m) => m.to)], names: decision.names });
+  // FEWER TRICKY LINES (his 1671 3…Bc5: "fewer tricky lines, easier to
+  // learn"): on the key decision, the other road lets them answer with a
+  // forcing hit and the road chosen does not.
+  if (decision) {
+    const alt = decision.names.find((n) => clean(n) !== clean(san));
+    const sharp = alt ? forcingReplyOf(fenBefore, alt) : null;
+    if (alt && sharp && !forcingReplyOf(fenBefore, san)) {
+      const them: Color = mover === 'w' ? 'b' : 'w';
+      out.push({ kind: 'book-alternatives', clause: 'keeps the lines simpler than the other road', sentence: renderFewerTrickyLines({ chosen: dotted(clean(san), mover), alt: dotted(clean(alt), mover), reply: dotted(sharp.reply, them), target: sharp.target, targetPiece: PIECE_WORD[sharp.piece] ?? 'piece', hits: sharp.hits, mine }), squares: [sharp.target], names: [san, alt, sharp.reply] });
+    }
+  }
   const ownAim = aimOf(fenBefore, san, mover, mine);
   const aimKey = (a: string): string => a.split(/[,—:]/)[0].trim();
   // 🔴 TWO ALTERNATIVES THAT WANT THE SAME THING ARE ONE SENTENCE (2026-12-03,
@@ -221,6 +232,63 @@ export function openingTheoryFacts(fenBefore: string, san: string, mine: boolean
     out.push({ kind: 'book-reply', clause: `starts the main line: ${line.map((m) => m.said).join(', ')}`, sentence: renderBookLine(line.map((m) => m.said)), squares: line.map((m) => m.to), names: line.map((m) => m.san) });
   }
   return out;
+}
+
+const PIECE_WORD: Record<string, string> = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen' };
+
+/** A FORCING REPLY to `road` on `fen`: a move the masters play after it in at
+ *  least ALT_SHARE of their games that hits a unit of the road's side more
+ *  times than it is guarded, where it was not so before (the reply among the
+ *  hitters). Null where the masters' replies are all quiet. */
+export function forcingReplyOf(fen: string, road: string): { reply: string; target: string; piece: string; hits: number } | null {
+  let after: Chess;
+  let side: Color;
+  try { after = new Chess(fen); side = after.turn(); after.move(road); } catch { return null; }
+  const them: Color = side === 'w' ? 'b' : 'w';
+  const replies = masterMovesCachedSync(after.fen());
+  if (!replies || replies.length === 0) return null;
+  const total = replies.reduce((t, m) => t + m.games, 0);
+  if (total < THEORY_MIN_GAMES) return null;
+  const under = (b: Chess, sq: string): boolean => b.attackers(sq as Square, them).length > b.attackers(sq as Square, side).length;
+  for (const r of [...replies].sort((a, b) => b.games - a.games)) {
+    if ((100 * r.games) / total < ALT_SHARE) continue;
+    const b = new Chess(after.fen());
+    let to: string;
+    try { to = b.move(r.san).to; } catch { continue; }
+    for (const u of b.board().flat()) {
+      if (!u || u.color !== side || u.type === 'k') continue;
+      if (!b.attackers(u.square, them).includes(to as Square)) continue;
+      if (!under(b, u.square) || under(after, u.square)) continue;
+      return { reply: clean(r.san), target: u.square, piece: u.type, hits: b.attackers(u.square, them).length };
+    }
+  }
+  return null;
+}
+
+/** SOUND ROADS (his 2Mys …d6, …e5, …d5 and …c6 "are all fine"): the masters'
+ *  moves here (each at least SOUND_SHARE of their games) that the engine's own
+ *  lines keep within SOUND_CP of the best — at least three of them. By the
+ *  scores, never by a share alone: a popular move the engine marks down is
+ *  not in the set, and a move absent from the engine's lines is not judged. */
+export const SOUND_SHARE = 3;
+export const SOUND_CP = 50;
+export function soundMasterRoads(fen: string, lines: ReadonlyArray<{ evaluation: number; mate: number | null; moves: readonly string[] }>): { moves: string[]; mover: Color } | null {
+  let mover: Color;
+  try { mover = new Chess(fen).turn(); } catch { return null; }
+  const here = readBoard(fen, mover);
+  if (!here || lines.length < 3 || lines.some((l) => l.mate != null)) return null;
+  const sign = mover === 'w' ? 1 : -1;
+  const best = lines[0].evaluation * sign;
+  const sanOfUci = (u: string): string | null => { try { return new Chess(fen).move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }).san; } catch { return null; } };
+  const engine = new Map<string, number>();
+  for (const l of lines) { const s = l.moves[0] ? sanOfUci(l.moves[0]) : null; if (s) engine.set(clean(s), l.evaluation * sign); }
+  const sound = here.moves.filter((m) => m.pct >= SOUND_SHARE && engine.has(clean(m.san)) && best - (engine.get(clean(m.san)) as number) <= SOUND_CP);
+  return sound.length >= 3 ? { moves: sound.map((m) => clean(m.san)), mover } : null;
+}
+
+/** The sentence for `soundMasterRoads`, the moves dotted for their side. */
+export function soundRoadsText(r: { moves: readonly string[]; mover: Color }, mine: boolean, key: string): string {
+  return renderSoundRoads({ moves: r.moves.map((m) => dotted(m, r.mover)), mine }, key);
 }
 
 /** How many plies the masters' main line runs from `fen` while at least

@@ -735,12 +735,14 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
     // 475 16.Be3: "a very complicated position, worth a long think").
     const captures = loadedCaptures(i.fenBefore);
     // WELL AHEAD, MANY MOVES KEEP IT (his "when well ahead, prefer sound moves
-    // over calculation", "many wins exist: pick the simplest"): winning, and
-    // four moves or more stay winning and within a pawn of the best.
+    // over calculation", "many wins exist: pick the simplest"): winning but
+    // four moves or more stay winning and within a pawn of the best. A
+    // decision read: equal options ARE the decision, never cut for a flat eval
+    // (David 2026-12-08); repeats are the say-once ledger's.
     const keeps = moverLines.filter((x) => x.san && (x.cp as number) >= Math.max(WON_CP, best - 100));
     if (close.length >= 3 && played && captures !== null) out.push({ kind: 'think-budget', mine, band: 'complex', moves: close.map((x) => x.san as string), gapCp: 0, played: true, captures });
     else if (best >= WON_CP && best < 5000 && keeps.length >= 4 && played) out.push({ kind: 'think-budget', mine, band: 'won-many', moves: keeps.map((x) => x.san as string), gapCp: 0, played: true });
-    else if (best - (moverLines[1].cp as number) >= 60 && moverLines[0].san && Math.abs(best) < 600) {
+    else if (best - (moverLines[1].cp as number) >= ONLY_GAP_CP && moverLines[0].san && Math.abs(best) < 600) {
       out.push({ kind: 'think-budget', mine, band: 'only', moves: [moverLines[0].san, moverLines[1].san ?? ''].filter(Boolean), gapCp: best - (moverLines[1].cp as number), played: playedLine === i.before[0] });
     }
   }
@@ -993,6 +995,14 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
   }
   return out;
 }
+
+/** THE STAKES OF A LOADED BOARD: the mover has two captures or more and
+ *  every one of the equal moves is quiet — each capture on offer is worse
+ *  than the quiet moves, so the long think is working out why (a forcing
+ *  consequence, not just captures on the board: 409 of 3,702 bench boards on
+ *  captures alone, see b1FireRates). */
+/** "Only one move holds" from this gap to the next best (with the move that holds quiet). */
+const ONLY_GAP_CP = 60;
 
 /** Won on the engine: three pawns or more for the side to move. */
 const WON_CP = 300;

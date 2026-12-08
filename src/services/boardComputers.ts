@@ -90,7 +90,7 @@ import { planSteps, planStepsText, planStepsKey, planStepsHeld } from './planSte
 import { planOf } from './planOf';
 import { masterMovesCachedSync } from './masterPlayLookup';
 import { compensation } from './compensation';
-import { openingTheoryFacts, lineTrendFact, heavyTheoryFacts } from './openingTheory';
+import { openingTheoryFacts, lineTrendFact, heavyTheoryFacts, soundMasterRoads, soundRoadsText } from './openingTheory';
 import { moveStops } from './moveStops';
 import { pieceOutFirst } from './pieceOutFirst';
 import { lineCut, guardCut } from './lineCut';
@@ -3112,7 +3112,9 @@ export const BOARD_COMPUTERS = {
       }
       // A PIECE SHORT OF SQUARES (his "the bishop hangs and has few
       // squares"): hit by something cheaper, one or two safe squares left.
-      for (const q of pieceCornered(fen).filter((x) => x.piece !== 'q')) {
+      // Said to the side whose piece it is, on its move — the threat in front of
+      // the mover (138 of 3,702 bench boards either side to move; 69 here).
+      for (const q of pieceCornered(fen).filter((x) => x.piece !== 'q' && x.side === sideToMove(fen))) {
         const mine = q.side === student;
         const text = renderPieceCornered({ mine, square: q.square, piece: PIECE_NAMES[q.piece] ?? 'piece', hitter: q.hitter, hitterPiece: PIECE_NAMES[q.hitterPiece] ?? 'piece', safe: q.safe });
         const key = `piece-cornered:${q.square}`;
@@ -7501,6 +7503,14 @@ export const BOARD_COMPUTERS = {
         const text = renderDecisionWeight({ moves: weight.moves, played: weight.played, mine, mover }, w.fenBefore);
         const f = moveIdeaFact(fact, w, { kind: 'contrast', idea: 'choice', weight: 44, text, squares: [], extraClaims: ['srr:any-move-fine'] });
         if (f) out.push(f);
+      } else {
+        // In book, the same claim from the masters' side: several of their
+        // moves here are sound by the engine (`openingTheory`, one claim).
+        const roads = soundMasterRoads(w.fenBefore, before);
+        if (roads) {
+          const f = moveIdeaFact(fact, w, { kind: 'contrast', idea: 'choice', weight: 42, text: soundRoadsText(roads, mine, w.fenBefore), squares: [], extraClaims: ['srr:any-move-fine'] });
+          if (f) out.push(f);
+        }
       }
       if (st) {
         const favoursStudent = st.favours === null ? null : st.favours === student;
@@ -7712,7 +7722,7 @@ export const BOARD_COMPUTERS = {
           : m.kind === 'open-centre' ? [m.king] : m.kind === 'king-walk' ? [m.king] : m.kind === 'assets' ? m.passers : m.kind === 'won-ending' ? m.passers : m.kind === 'defender-back' ? m.covers
           : m.kind === 'same-target' ? [m.target.square, ...m.took] : m.kind === 'their-next' ? m.attacked.map((u) => u.square) : m.kind === 'rim-for-centre' ? [m.rim.square, ...m.guards.map((u) => u.square)]
           : m.kind === 'key-issue' && m.threat ? [m.threat.by.square, m.threat.target.square] : m.kind === 'centre-piece' ? m.eyes : m.kind === 'save-or-play' ? [m.pawn] : m.kind === 'two-jobs' ? m.jobs.flatMap((j) => ('unit' in j ? [j.unit.square] : [])) : [];
-        const f = moveIdeaFact(fact, w, { kind: 'method', idea: m.kind === 'threat-bias' ? 'choice' : 'plan', weight: 30, text, squares, extraClaims: [`habit:${m.kind}`] });
+        const f = moveIdeaFact(fact, w, { kind: 'method', idea: m.kind === 'threat-bias' ? 'choice' : 'plan', weight: 30, text, squares, extraClaims: [m.kind === 'clock' ? `habit:clock:${m.read.kind}` : `habit:${m.kind}`] });
         if (f) out.push(f);
       }
       return out;

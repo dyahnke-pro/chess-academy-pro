@@ -84,7 +84,10 @@ function readRecapture(fenBefore: string, m: Move, me: 'w' | 'b', theirReply: st
     // …and the same file opened beside your own king is a cost too (his 475
     // 10.Rxf3 or gxf3: "the recapture is a real decision, not automatic").
     const king = after.board().flat().find((x) => x && x.type === 'k' && x.color === me);
-    if (pawnsOnFile(after, from, me) === 0 && king && Math.abs(king.square.charCodeAt(0) - from.charCodeAt(0)) <= 1 && Number(king.square[1]) === (me === 'w' ? 1 : 8)) {
+    // Real stakes only: their rook or queen can use it — no pawn of theirs on
+    // the file either (161 of 3,702 bench boards on any opened file; 43 here).
+    const theirHeavy = after.board().flat().some((x) => x && x.color === them && (x.type === 'r' || x.type === 'q'));
+    if (pawnsOnFile(after, from, me) === 0 && pawnsOnFile(after, from, them) === 0 && theirHeavy && king && Math.abs(king.square.charCodeAt(0) - from.charCodeAt(0)) <= 1 && Number(king.square[1]) === (me === 'w' ? 1 : 8)) {
       minus.push(`would open the ${from}-file in front of your king`);
     }
     if (CENTRE_DIST(to) < CENTRE_DIST(from)) plus.push('it takes back toward the centre');
