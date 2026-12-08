@@ -4807,3 +4807,46 @@ export function renderBreakthrough(b: { san: string; file: string; wing: string;
       : `from there ${mine ? 'you' : 'they'} stayed ahead and won ${b.then.points >= 5 ? 'more than a rook' : b.then.points >= 3 ? 'a piece' : 'material'}`;
   return `The breakthrough came ${where}, with ${move}: ${after}.`;
 }
+
+// ── Builder 5 (Danya gold 2026-12-08): pin jobs, the pin that comes, the dead
+// wing, the sideline's practical frame. Board facts only, worded from the
+// student's seat (`mine`: the side the fact favours is the student's).
+
+/** 475QvJRimkI#79: a new pin's strained jobs. */
+export function renderPinStrain(t: { mine: boolean; pinner: string; pinnerPiece: string; pinned: string; pinnedPiece: string; behind: string; behindPiece: string; strained: readonly string[] }): string {
+  const own = t.mine ? 'Your' : 'Their';
+  const them = t.mine ? 'their' : 'your';
+  const hitter = t.mine ? 'you' : 'they';
+  const back = t.behindPiece === 'k' ? `${them} king on ${t.behind}` : `${them} ${PIECE_WORD[t.behindPiece]} on ${t.behind}`;
+  const both = t.strained.length === 1 ? 'it' : t.strained.length === 2 ? 'both' : 'all of them';
+  return `${own} ${PIECE_WORD[t.pinnerPiece]} on ${t.pinner} pins ${them} ${PIECE_WORD[t.pinnedPiece]} on ${t.pinned} to ${back}: it can't guard ${andList([...t.strained])}, and ${hitter} hit ${both}.`;
+}
+
+/** 2Mys0GRUgM4#49: once the kicked piece moves, the pin comes. `names`: the
+ *  move to come may be named (it is the holder's next move). */
+export function renderPinComing(t: { mine: boolean; names: boolean; kicked: string; kickedPiece: string; san: string; movingPiece: string; to: string; pinned: string; pinnedPiece: string; behind: string; behindPiece: string; strained: ReadonlyArray<{ square: string; piece: string }> }): string {
+  const them = t.mine ? 'their' : 'your';
+  const holder = t.mine ? 'your' : 'their';
+  const lost = t.strained.map((s) => `the ${PIECE_WORD[s.piece]} on ${s.square}`);
+  const comes = t.names ? `${t.san} is coming` : `${holder} ${PIECE_WORD[t.movingPiece]} can come to ${t.to}`;
+  return `Once ${them} ${PIECE_WORD[t.kickedPiece]} on ${t.kicked} moves, ${comes}: it pins ${them} ${PIECE_WORD[t.pinnedPiece]} on ${t.pinned} to the ${PIECE_WORD[t.behindPiece]} on ${t.behind}, and ${andList(lost)} loses that guard.`;
+}
+
+/** 475QvJRimkI#117: the dead wing, and where the play is. `mine`: the side to
+ *  move (whose targets are named) is the student. */
+export function renderDeadWing(t: { mine: boolean; wing: 'queenside' | 'kingside'; kings: ReadonlyArray<{ square: string; mine: boolean }>; action: readonly string[] }): string {
+  const king = t.kings.length ? ` even with ${andList(t.kings.map((k) => `${k.mine ? 'your' : 'their'} king on ${k.square}`))} there` : '';
+  const zones: string[] = [];
+  if (t.action.some((s) => 'de'.includes(s[0]))) zones.push('in the centre');
+  const other = t.wing === 'queenside' ? 'kingside' : 'queenside';
+  if (t.action.some((s) => (other === 'kingside' ? 'fgh' : 'abc').includes(s[0]))) zones.push(`on the ${other}`);
+  return `The ${t.wing} is closed and quiet${king}: every file is blocked, no pawns touch and nothing there is attacked. The play is ${andList(zones)}, where ${t.mine ? 'your' : 'their'} targets are ${andList([...t.action])}.`;
+}
+
+/** 475QvJRimkI#83: the sideline's practical frame, once a game. */
+export function renderOffMainRoad(t: { mine: boolean; san: string; moveNo: number; pct: number; mainSan: string; games: number }): string {
+  const share = t.pct < 1 ? 'under one in a hundred' : `about ${Math.round(t.pct)}%`;
+  const who = t.mine ? 'Your' : 'Their';
+  const prep = t.mine ? 'their deep preparation runs out about here' : 'your deep preparation runs out about here, and so does theirs';
+  return `${who} ${t.san} on move ${t.moveNo} took the game off the main roads (${share} of master games there, where ${t.mainSan} is the main move). By now only ${t.games} master games reach this board: ${prep}.`;
+}

@@ -359,6 +359,9 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
   // the masters' games at this board. Their move's expected reply is the
   // student's next move: a surface that may not name it holds it.
   push(readBoardAll('openingTheory', { words, history: i.history, student: mine ? sideOf(i.fenBefore) : (sideOf(i.fenBefore) === 'w' ? 'b' : 'w') }), 'openingTheory');
+  // THE SIDELINE'S PRACTICAL FRAME (Builder 5, Danya gold 475QvJRimkI#83):
+  // once a game, where the book thins with the side that chose it to move.
+  push(readBoardAll('offMainRoad', { history: [...i.history, i.san], student: mine ? sideOf(i.fenBefore) : (sideOf(i.fenBefore) === 'w' ? 'b' : 'w') }), 'openingTheory');
 
   // A PIECE OUT BEFORE ITS PAWN SHUTS IT IN (gap B1), and THE ORDER read off
   // the board: the mover's next move in the line, played first, would let them
@@ -1020,6 +1023,11 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
           ...readBoardAll('kingBox', { fenBefore: i.fenBefore, san: i.san, student, namesPlayedMove: i.namesPlayedMove }).map((f) => ({ f, idea: 'king-activity' as IdeaKind, weight: 56 })),
           ...readBoardAll('promotionWithCheck', { fenBefore: i.fenBefore, san: i.san, reply: i.line?.[0] ?? null, student, namesPlayedMove: i.namesPlayedMove }).map((f) => ({ f, idea: 'promote' as IdeaKind, weight: 66 })),
           ...readBoardAll('wingWithoutPieces', { fenBefore: i.fenBefore, san: i.san, student }).map((f) => ({ f, idea: 'plan' as IdeaKind, weight: 52 })),
+          // Builder 5 (Danya gold): the pin the move made and its strained
+          // jobs, the pin that comes once a kicked piece moves, the dead wing.
+          ...readBoardAll('pinStrain', { fenBefore: i.fenBefore, san: i.san, student }).map((f) => ({ f, idea: 'pressure' as IdeaKind, weight: 58 })),
+          ...readBoardAll('pinComing', { fenBefore: i.fenBefore, san: i.san, student, namesMoves: i.namesPlayedMove }).map((f) => ({ f, idea: 'threat' as IdeaKind, weight: 56 })),
+          ...readBoardAll('deadWing', { fenBefore: i.fenBefore, san: i.san, student }).map((f) => ({ f, idea: 'plan' as IdeaKind, weight: 50 })),
         );
         {
           const lines = (i.reads?.before ?? []).map((l) => ({ moves: l.moves, cp: l.evaluation, mate: l.mate ?? null }));

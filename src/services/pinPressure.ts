@@ -242,3 +242,182 @@ export function findPinLines(fen: string): PinLine[] {
   }
   return out;
 }
+
+// ── THE PINNED PIECE'S JOBS (Danya gold 475QvJRimkI#79, 2026-12-08) ──────────
+// A pinned piece still guards on paper, but every guard it gives OFF the pin
+// line costs what stands behind it. So a pin "strains" the units the pinned
+// piece guards that the pin's side already attacks: Qh3 pins the d7 knight to
+// the king on c8, and the knight's guard of e5 (hit by d4 and Nc4) and f6 (hit
+// by Rf3) is gone. A unit the pin's side does not attack is not strained.
+
+export interface PinnedDuties {
+  /** The side that holds the pin. */
+  holder: Color;
+  pinner: Square;
+  pinned: Square;
+  behind: Square;
+  pinnedPiece: PieceSymbol;
+  /** What stands behind: the king (an absolute pin) or a bigger piece. */
+  behindPiece: PieceSymbol;
+  /** The pinned side's units the pinned piece guards, off the pin line, that
+   *  the holder attacks — the jobs the pin takes away. */
+  strained: Array<{ square: Square; piece: PieceSymbol }>;
+}
+
+const lineSquares = (a: Square, b: Square): Set<string> => {
+  const out = new Set<string>([a, b]);
+  const df = Math.sign(b.charCodeAt(0) - a.charCodeAt(0));
+  const dr = Math.sign(Number(b[1]) - Number(a[1]));
+  let f = a.charCodeAt(0) + df;
+  let r = Number(a[1]) + dr;
+  for (let g = 0; g < 8 && `${String.fromCharCode(f)}${r}` !== b; g += 1) {
+    out.add(`${String.fromCharCode(f)}${r}`);
+    f += df; r += dr;
+  }
+  return out;
+};
+
+/** Every pin `holder` holds on `fen` whose pinned piece guards a unit the
+ *  holder attacks (the pinned piece's guard there is a guard it cannot give).
+ *  Either side may be to move; [] when none. */
+export function pinnedDuties(fen: string, holder: Color): PinnedDuties[] {
+  let chess: Chess;
+  try { chess = new Chess(fen); } catch { return []; }
+  const them: Color = holder === 'w' ? 'b' : 'w';
+  // The pin detector and the attack map read the board, not the move: read
+  // it with the pinned side to move so its own legal pins are what count.
+  const asThem = withMover(fen, them) ?? fen;
+  const pins = detectTactics(asThem).tactics.filter((t) => t.type === 'pin' && t.beneficiary === holder);
+  const holderPins = asThem === fen ? pins : [...pins, ...detectTactics(withMover(fen, holder) ?? fen).tactics.filter((t) => t.type === 'pin' && t.beneficiary === holder)];
+  const seen = new Set<string>();
+  const out: PinnedDuties[] = [];
+  for (const pin of holderPins) {
+    const [pinner, pinned, behind] = pin.involvedSquares as Square[];
+    if (seen.has(pinned)) continue;
+    seen.add(pinned);
+    const victim = chess.get(pinned);
+    const back = chess.get(behind);
+    if (!victim || victim.color !== them || victim.type === 'k' || !back || back.color !== them) continue;
+    const onLine = lineSquares(pinner, behind);
+    const strained: PinnedDuties['strained'] = [];
+    for (const row of chess.board()) {
+      for (const u of row) {
+        if (!u || u.color !== them || u.type === 'k' || onLine.has(u.square)) continue;
+        if (!chess.attackers(u.square, them).includes(pinned)) continue;
+        if (chess.attackers(u.square, holder).length === 0) continue;
+        strained.push({ square: u.square, piece: u.type });
+      }
+    }
+    if (strained.length === 0) continue;
+    strained.sort((a, b) => a.square.localeCompare(b.square));
+    out.push({ holder, pinner, pinned, behind, pinnedPiece: victim.type, behindPiece: back.type, strained });
+  }
+  return out;
+}
+
+/** FIRES WHEN NEW (positional): the strained pins the move `san` CREATED — a
+ *  pin on the board after the move that was not there before it. */
+export function pinStrain(fenBefore: string, san: string): PinnedDuties[] {
+  let after: Chess;
+  try { after = new Chess(fenBefore); if (!after.move(san)) return []; } catch { return []; }
+  const holder: Color = after.turn() === 'w' ? 'b' : 'w';
+  const before = new Set(pinnedDuties(fenBefore, holder).map((p) => `${p.pinner}${p.pinned}`));
+  const beforePins = new Set(
+    detectTactics(withMover(fenBefore, holder === 'w' ? 'b' : 'w') ?? fenBefore).tactics
+      .filter((t) => t.type === 'pin' && t.beneficiary === holder).map((t) => `${t.involvedSquares[0]}${t.involvedSquares[1]}`),
+  );
+  return pinnedDuties(after.fen(), holder).filter((p) => !before.has(`${p.pinner}${p.pinned}`) && !beforePins.has(`${p.pinner}${p.pinned}`));
+}
+
+// ── THE PIN THAT COMES ONCE THE PIECE MOVES (Danya gold 2Mys0GRUgM4#49) ──────
+// The side to move has a piece hit by a pawn: it must step away. When every
+// quiet, safe way out leaves the SAME reply for the other side — a quiet move
+// that sets up a pin straining a guarded unit (Bg5 pinning the f6 knight to
+// the queen, the d7 bishop losing its guard) — that move is coming whatever
+// the piece does. Checks and losing retreats are not "the piece moves".
+
+export interface PinComing {
+  /** The side that will play the pin. */
+  holder: Color;
+  /** The piece that must move, and the pawn that hits it. */
+  kicked: Square;
+  kickedPiece: PieceSymbol;
+  by: Square[];
+  /** The quiet, safe retreats read. */
+  retreats: string[];
+  /** The holder's move that comes after each of them. */
+  san: string;
+  from: Square;
+  to: Square;
+  /** The pin and its strained jobs, read after the first retreat. */
+  duties: PinnedDuties;
+}
+
+/** On `fen` (side to move = the one that must move a kicked piece). */
+export function pinComing(fen: string, only?: Square): PinComing | null {
+  let chess: Chess;
+  try { chess = new Chess(fen); } catch { return null; }
+  if (chess.inCheck()) return null;
+  const me = chess.turn();
+  const holder: Color = me === 'w' ? 'b' : 'w';
+  for (const row of chess.board()) {
+    for (const p of row) {
+      if (!p || p.color !== me || p.type === 'p' || p.type === 'k') continue;
+      if (only && p.square !== only) continue;
+      const kickers = chess.attackers(p.square, holder).filter((a) => chess.get(a)?.type === 'p');
+      if (kickers.length === 0) continue;
+      const retreats = chess.moves({ square: p.square, verbose: true }).filter((m) => {
+        if (m.captured || m.san.includes('+') || m.san.includes('#')) return false;
+        const a = new Chess(fen); a.move(m.san);
+        return !winsOnCapture(a.fen(), m.to, holder);
+      });
+      if (retreats.length === 0) continue;
+      let common: Map<string, { m: { san: string; from: Square; to: Square }; d: PinnedDuties }> | null = null;
+      for (const r of retreats) {
+        const a = new Chess(fen); a.move(r.san);
+        const here = new Map<string, { m: { san: string; from: Square; to: Square }; d: PinnedDuties }>();
+        for (const x of a.moves({ verbose: true })) {
+          // Only a slider can pin.
+          if (x.captured || (x.piece !== 'b' && x.piece !== 'r' && x.piece !== 'q')) continue;
+          const b = new Chess(a.fen()); b.move(x.san);
+          if (winsOnCapture(b.fen(), x.to, me)) continue;
+          const made = pinStrain(a.fen(), x.san).find((d) => d.pinner === x.to);
+          if (made) here.set(x.san, { m: { san: x.san, from: x.from, to: x.to }, d: made });
+        }
+        common = common === null ? here : new Map([...common].filter(([k]) => here.has(k)));
+        if (common.size === 0) break;
+      }
+      if (!common || common.size === 0) continue;
+      const [first] = [...common.values()];
+      return {
+        holder, kicked: p.square, kickedPiece: p.type, by: kickers,
+        retreats: retreats.map((r) => r.san), san: first.m.san, from: first.m.from, to: first.m.to, duties: first.d,
+      };
+    }
+  }
+  return null;
+}
+
+/** FIRES WHEN NEW: the pin that comes, only on the board where the move `san`
+ *  was the pawn push that kicked the piece (2Mys0GRUgM4#49: a3, then Bg5). */
+export function pinComingAfter(fenBefore: string, san: string): PinComing | null {
+  let after: Chess;
+  let to: Square;
+  try {
+    after = new Chess(fenBefore);
+    const m = after.move(san);
+    if (!m || m.piece !== 'p') return null;
+    to = m.to;
+  } catch { return null; }
+  // Cheap first: the pushed pawn must hit an enemy piece (not a pawn or king).
+  const ahead = Number(to[1]) + (after.turn() === 'w' ? -1 : 1);
+  const hit = [-1, 1].map((d) => {
+    const f = to.charCodeAt(0) + d;
+    return f >= 97 && f <= 104 && ahead >= 1 && ahead <= 8 ? (`${String.fromCharCode(f)}${ahead}` as Square) : null;
+  }).filter((x): x is Square => { if (!x) return false; const u = after.get(x); return !!u && u.color === after.turn() && u.type !== 'p' && u.type !== 'k'; });
+  for (const sq of hit) {
+    const read = pinComing(after.fen(), sq);
+    if (read && read.by.includes(to)) return read;
+  }
+  return null;
+}
