@@ -264,5 +264,104 @@
   "i": 77,
   "pat": "type one",
   "new": null
+ },
+ {
+  "v": "JzGMXud3GWE",
+  "c": "c000",
+  "i": 1,
+  "pat": "saves this for players like him",
+  "new": null
+ },
+ {
+  "v": "JzGMXud3GWE",
+  "c": "c003",
+  "i": 7,
+  "pat": "feeling this opponent",
+  "new": null
+ },
+ {
+  "v": "JzGMXud3GWE",
+  "c": "c008",
+  "i": 29,
+  "pat": "cannot play like this",
+  "new": null
+ },
+ {
+  "v": "JzGMXud3GWE",
+  "c": "c008",
+  "i": 29,
+  "pat": "must be careful",
+  "new": null
+ },
+ {
+  "v": "JzGMXud3GWE",
+  "c": "c014",
+  "i": 41,
+  "pat": "Terry",
+  "new": null
+ },
+ {
+  "v": "JzGMXud3GWE",
+  "c": "c019",
+  "i": 50,
+  "pat": "Terry",
+  "new": null
+ },
+ {
+  "v": "JzGMXud3GWE",
+  "c": "c019",
+  "i": 51,
+  "pat": "own positions are very good",
+  "new": null
+ },
+ {
+  "v": "Lkxw7bVvnHs",
+  "c": "c005",
+  "i": 26,
+  "pat": "five-minute",
+  "new": null
+ },
+ {
+  "v": "Lkxw7bVvnHs",
+  "c": "c020",
+  "i": 88,
+  "pat": "speedruns",
+  "new": null
+ },
+ {
+  "v": "Nl9vUi1_ha0",
+  "c": "c008",
+  "i": 47,
+  "pat": "Most people in this position play the move he names next",
+  "new": null
+ },
+ {
+  "v": "OE2pJpVVzYw",
+  "c": "c013",
+  "i": 46,
+  "pat": "avid chess player",
+  "new": null
+ },
+ {
+  "v": "PmStO-m1Eu4",
+  "c": "c026",
+  "i": 78,
+  "pat": "is not hanging, because no White piece attacks e7",
+  "new": "Black's bishop on e7 is hanging, because White's bishop controls e7."
+ },
+ {
+  "v": "PmStO-m1Eu4",
+  "c": "c003",
+  "i": 17,
+  "pat": "OTB game",
+  "new": null
+ },
+ {
+  "v": "PmStO-m1Eu4",
+  "c": "c055",
+  "i": 160,
+  "pat": "too little time on the clock to find that combination",
+  "new": null,
+  "keep": true
  }
 ]
