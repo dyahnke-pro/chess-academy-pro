@@ -64,6 +64,7 @@ export type PurposeIdea =
   | { kind: 'handover'; target: { square: Square; piece: PieceSymbol }; by: { square: Square; piece: PieceSymbol }; leaver: { from: Square; to: Square; piece: PieceSymbol } }
   | { kind: 'otherRecapture'; alt: string; guards: { square: Square; piece: PieceSymbol }; by: { square: Square; piece: PieceSymbol } }
   | { kind: 'keepsGuard'; guard: { square: Square; piece: PieceSymbol }; target: { square: Square; piece: PieceSymbol }; attackers: ReadonlyArray<{ square: Square; piece: PieceSymbol }> }
+  | { kind: 'tradesRouter'; knight: Square; route: readonly [Square, Square]; king: Square }
   | { kind: 'guardsRookFile'; rook: Square; enemy: { square: Square; piece: PieceSymbol }; file: string }
   | { kind: 'takesRetreat'; knight: Square; square: Square; kick: string; left: readonly Square[] }
   | { kind: 'wrongWing'; castle: string; costCp: number }
@@ -445,6 +446,32 @@ function roomAim(fenBefore: string, after: Chess, m: Move): PurposeIdea | null {
 
 
 
+
+// ── tradesRouter ──────────────────────────────────────────────────────────
+const KNIGHT_STEPS: ReadonlyArray<readonly [number, number]> = [[1, 2], [2, 1], [-1, 2], [-2, 1], [1, -2], [2, -1], [-1, -2], [-2, -1]];
+/** THE PROPHYLACTIC TRADE (his "Black took on f3 fearing Nh4-f5"): the move
+ *  captures an enemy knight that, on the board before, had a two-jump route
+ *  over empty squares to a square no pawn of the mover's hits, from which it
+ *  would attack a square beside the mover's king it does not attack now. */
+function tradesRouter(before: Chess, m: Move): PurposeIdea | null {
+  if (m.captured !== 'n' || m.piece === 'k') return null;
+  const king = kingSquare(before, m.color);
+  if (!king) return null;
+  const zone = new Set(kingZone(before, m.color));
+  const n = m.to;
+  const hits = (from: Square): Square[] => KNIGHT_STEPS.map(([df, dr]) => [fileOf(from) + df, rankOf(from) + dr] as const).filter(([f, r]) => onBoard(f, r)).map(([f, r]) => sq(f, r));
+  const pawnHit = (s: Square): boolean => before.attackers(s, m.color).some((a) => before.get(a)?.type === 'p');
+  if (hits(n).some((s) => zone.has(s))) return null;
+  for (const a of hits(n)) {
+    if (before.get(a) || pawnHit(a)) continue;
+    for (const b of hits(a)) {
+      if (b === n || before.get(b) || pawnHit(b)) continue;
+      if (hits(b).some((s) => zone.has(s))) return { kind: 'tradesRouter', knight: n, route: [a, b], king };
+    }
+  }
+  return null;
+}
+
 // ── guardsRookFile ────────────────────────────────────────────────────────
 /** THE ROOK GUARDED BEFORE THE FILE OPENS (his "Bb7 would protect a8 so …a6
  *  works"): the moved piece newly guards a rook of the mover on its home
@@ -729,6 +756,7 @@ export function purposeIdeas(i: PurposeInput): PurposeIdea[] {
   push(wrongWing(i.fenBefore, after, m, i));
   push(takesRetreat(before, after, m));
   push(guardsRookFile(before, after, m));
+  push(tradesRouter(before, m));
   push(releasesTension(before, after, m));
   push(kingOffLine(i.fenBefore, after, m, i));
   push(otherRecapture(i.fenBefore, after, m, i));
@@ -751,6 +779,7 @@ export function purposeSquares(x: PurposeIdea): string[] {
     case 'wrongWing': return [];
     case 'takesRetreat': return [x.knight, x.square, ...x.left];
     case 'guardsRookFile': return [x.rook, x.enemy.square];
+    case 'tradesRouter': return [x.knight, ...x.route, x.king];
     case 'releasesTension': return [x.kicked.square, x.released];
     case 'kickSafe': return [x.square, ...x.kicks.flatMap((k) => [k.to, k.cover])];
     case 'handover': return [x.target.square, x.by.square, x.leaver.from, x.leaver.to];

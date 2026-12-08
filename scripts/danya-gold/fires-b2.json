@@ -9,7 +9,9 @@
    "san": "Nc5"
   },
   "computer": "planIdeas",
-  "claim": "central square to go to"
+  "claim": "central square to go to",
+  "readFen": "r2r2k1/1ppb1ppp/p1n1p2q/3n4/P1BPN3/1P3N1P/2P2PP1/R2QR1K1 w - - 6 17",
+  "san": "Nc5"
  },
  {
   "video": "26ZXZEiudhA",
@@ -21,7 +23,9 @@
    "san": "Nd3"
   },
   "computer": "planIdeas",
-  "claim": "central square to go to: Nde5"
+  "claim": "central square to go to: Nde5",
+  "readFen": "r2r2k1/2pb1ppp/ppn1p2q/2Nn4/P1BP4/1P3N1P/2P2PP1/R2QR1K1 w - - 0 18",
+  "san": "Nd3"
  },
  {
   "video": "6si_sctYAS0",
@@ -102,7 +106,9 @@
   },
   "computer": "planIdeas",
   "claim": "drove your bishop back from d3, but it no longer presses on your pawn on d4",
-  "id": "6si_sctYAS0#17"
+  "id": "6si_sctYAS0#17",
+  "readFen": "r1bqkbnr/pp3ppp/2n1p3/3pP3/2pP4/3B1N2/PPP2PPP/RNBQK2R w KQkq - 0 6",
+  "san": "Be2"
  },
  {
   "video": "475QvJRimkI",
@@ -141,7 +147,9 @@
   },
   "needs": "opening-positions loaded",
   "computer": "planIdeas",
-  "claim": "only changes the move order"
+  "claim": "only changes the move order",
+  "readFen": "rnbqk2r/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
+  "san": "O-O"
  },
  {
   "video": "26ZXZEiudhA",
@@ -161,5 +169,16 @@
   "san": "Bb7",
   "computer": "purposeIdeas",
   "claim": "guards their rook on a8, which faces your rook on a1 down the a-file"
+ },
+ {
+  "video": "475QvJRimkI",
+  "id": "475QvJRimkI#173",
+  "idea": "Black took on f3 fearing Nh4-f5 and Bg5 plus Nh4 against f6",
+  "fen": "r2qk2r/pp1nbppp/2p2n2/4p1Bb/2BPP3/2P2N2/PP4PP/RN1Q1RK1 w kq - 3 10",
+  "readFen": "r2qkb1r/pp1n1ppp/2p2n2/4p2b/2BPP3/2P2N2/PP4PP/RNB1QRK1 b kq - 2 9",
+  "san": "Bxf3",
+  "student": "b",
+  "computer": "purposeIdeas",
+  "claim": "removes your knight before it can come h4 and f5"
  }
 ]

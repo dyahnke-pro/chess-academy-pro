@@ -66,3 +66,15 @@ describe('guardsRookFile (6si_sctYAS0 r1#32: "Bb7 there would be played to prote
     expect(run(FEN, 'Bd7').some((x) => x.kind === 'guardsRookFile')).toBe(false);
   });
 });
+
+describe('tradesRouter (475QvJRimkI 9…Bxf3: "Black took on f3 fearing Nh4-f5")', () => {
+  const FEN = 'r2qkb1r/pp1n1ppp/2p2n2/4p2b/2BPP3/2P2N2/PP4PP/RNB1QRK1 b kq - 2 9';
+  it('…Bxf3 removes the knight before Nh4 and Nf5 bring it next to the king', () => {
+    const r = run(FEN, 'Bxf3').find((x) => x.kind === 'tradesRouter');
+    expect(r).toMatchObject({ knight: "f3", king: "e8", route: ["h4", "f5"] });
+    expect(renderPurposeIdea(r!, '…Bxf3', false, 'k')).toMatch(/^…Bxf3 removes your knight before it can come \w\d and \w\d, next to their king on e8\.$/);
+  });
+  it('a capture of a far knight says nothing (1.e4 e5 2.Nf3 Nc6 3.Bb5 Nd4 4.Nxd4)', () => {
+    expect(run('r1bqkbnr/pppp1ppp/8/1B2p3/3nP3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4', 'Nxd4').some((x) => x.kind === 'tradesRouter')).toBe(false);
+  });
+});
