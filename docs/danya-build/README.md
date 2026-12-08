@@ -263,7 +263,8 @@ Also from that video: the colour is unknown more than 10 minutes past a game's e
 2. Full list of computers still needed, grouped by claim, each with his ideas under it -> a checklist David can see, ticked as each is built AND hand-checked on a real board.
 3. Rerun the 5 games; anything still uncovered goes back on the list.
 4. Train the decider and composer AS WE GO, not at the end ("training the decider and the composer as you go").
-5. Then the next 5 games, and repeat until ALL NEEDED COMPUTERS ARE BUILT.
+5. Then the next 5 games, and repeat until ALL NEEDED COMPUTERS ARE BUILT. The next 5 games also test GENERALIZATION: do computers built on the first games fire on his ideas in new games (knowledge) or only on their own boards (memorizing)?
+6. After the next 5 games: TRAIN THE DECIDER AND COMPOSER, "a lot a lot" — "double and triple check the training of these two items, i feel like it will make or break this app" (David 2026-12-08 02:09). Held-out videos only; report precision (what it says is his) and recall (his computed ideas said), per register, with the inflated and the real number.
 
 ## Next
 1. When the 40 videos are tagged and checked: STOP Haiku (David: "I don't want to get
