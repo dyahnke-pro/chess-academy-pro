@@ -2,6 +2,33 @@
 
 > **THE FULL PLAN: `docs/danya-build/PLAN.md`** (gold boards for the first 40 → his idea types → computers + decider one game at a time → the rest of ~400). Live board checklist: `docs/danya-build/GOLD-CHECKLIST.md`.
 
+## 🔴 THE PROGRESS DASHBOARD — every session updates it (David 2026-12-08)
+Page: https://claude.ai/artifact/Uis9YjmYux8EFLKnqZiyDe (slug `e07f248e-a739-456f-ab0a-4714a3ec1465`).
+David reads this, not the chat. Update it the moment a section finishes:
+- The data is the JSON inside `<script id="data">`. Change it with the artifact tool's
+  `edit_version` (get the live version with `get_artifact` first; on a conflict, re-read
+  and retry). Never republish the whole page from an old copy.
+- Always set `updated` (Central time) and your own `now` row (who / task / state:
+  running | waiting | queued | done). Move finished items from `next` to `done`.
+- Board session: only its `now` row, the `gold` rows (check, spot, play, review, gold)
+  and the Phase 1 / Phase 5 items. Lead session: everything else (computers, phases 2–4,
+  next/done for the loop). Tick nothing without its number.
+
+## Sessions and workers now (2026-12-08)
+- **Lead session** (this branch): plan, builders, composer chain, checker, merges.
+- **Board session** (scheduled task "Danya gold boards (Phase 1)", runs on David's Mac):
+  owns Phase 1 and GOLD-CHECKLIST.md. Works on its own copy of the idea files (from the
+  danya-build-data backup); it changes board fields only. The lead merges per idea:
+  kinds from the lead's copy, board fields from the board session's.
+- **Tag sweep agent** (lead's): re-checks the kind of all 10,751 ideas; progress in
+  /home/claude/haiku/sweep-progress.jsonl.
+- Tagging state: every idea has a kind; 179 mis-kinded "other" ideas re-kinded, 416 kept
+  as `other` with a `sub` tag (COMPUTERS-NEEDED.md "Tagging check").
+- Real games: 42 of 45 videos matched on chess.com (-B2wrOqn5sQ, PmStO-m1Eu4 unmatched;
+  HiCeU8tIh0U no game).
+- The loop (5 games → build all missing computers → rerun until 100% → next 5) waits for
+  David's go.
+
 Started 2026-12-06 with David. Branch: `claude/danya-decision-test`. This file is the
 build's memory: every rule David set, where the data lives, what is merged, what is open.
 Update it in the same commit as the work. If something here disagrees with a chat
