@@ -18,6 +18,9 @@ All steps run at the same time; a worker runs only when its next job is in the q
   before a game enters the loop. Runs on David's Mac for frames/screen reads.
 - **Gap judge (1, never builds):** judges which of his ideas our computers already state and
   hands each builder its work list (`scripts/danya-gold/gaps-row<N>.json`). Builders only build.
+  BEFORE a list goes to a builder, every open idea names its OWNER: the existing computer that
+  already makes that kind of claim and must be extended (`new` only when none comes close).
+  The duplicate check is done before building, never after (David 2026-12-08).
 - **Builders (as many as the queue needs; the bottleneck):** each builds the computers the
   lead assigns it, on its own branch; never two on one claim.
 - **Lead (me):** assigns computers, checks every commit for duplicates, merges.
