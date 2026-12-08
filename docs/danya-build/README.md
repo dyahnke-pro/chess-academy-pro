@@ -329,6 +329,17 @@ of 30 matches: ~25 right, so "computed" is inflated by ~15%), `fit-composer.py`.
   the clock, mis-clicks, "I'll explain after the game", another player's game he only
   mentions; the lead's own edits live in `lead.json` and survive every re-merge.
 
+
+## Screen board reader — status (2026-12-07 night)
+- `screen-learn.py` (pooled, theme-blind shape + shade + colour): squares 99.06% over the 40
+  videos with each video's own boards; whole boards 63+/64 only 82%.
+- `evalid` (pick the right position among the chain's candidates): 60–68% clear; about half
+  the "wrong" picks score 64/64 on the NEXT board — the tracker's label is a move early, the
+  reader is right; the real weak spot is close calls (two candidates within a square).
+- NOT at the bar: nothing rebuilt from the screen enters the table. Next: run
+  `screen-track.py track` on -B2wrOqn5sQ (frames already cut) and grade a sample of the
+  rebuilt timeline against the frames by eye; only then the 438.
+
 ## Future work (David 2026-12-07: "add 1 and 2 for later work")
 Proof that the computers are general, not fitted to the boards they were built from:
 1. Score every computer and the decider on videos NOT used to build or train them
