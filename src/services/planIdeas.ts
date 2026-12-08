@@ -38,7 +38,7 @@ import { Chess, type Color, type Move, type Square } from 'chess.js';
 import { withMover } from '../utils/sideToMove';
 import { type EngineLine, lineScore, playLine, sortedLines } from './engineLineRead';
 import { pawnHook } from './moveInsight';
-import { openingAtPosition } from './openingPositions';
+import { openingAtPosition, openingPositionsLoaded } from './openingPositions';
 import type { IdeaKind } from './ideaKind';
 import { materialBalance } from './pieceValues';
 
@@ -1047,20 +1047,21 @@ function kickTry(c: Chess, fen: string): PlanIdea | null {
  *  land on a named book position of the same move count — the same opening
  *  reached by another order. An engine move is preferred for the first move. */
 function moveOrder(c: Chess, fen: string, lines: readonly EngineLine[], prior: { fenBefore: string; san: string } | null): PlanIdea | null {
-  if (!prior || openingAtPosition(fen)) return null;
+  if (!prior || !openingPositionsLoaded() || openingAtPosition(fen)) return null;
   const ply = (Number(fen.split(' ')[5]) - 1) * 2 + (c.turn() === 'b' ? 1 : 0);
   if (ply > 24) return null;
   const engine = new Set(lines.map((l) => l.moves[0]?.slice(0, 4)));
-  const firsts = c.moves({ verbose: true }).sort((a, b) => Number(engine.has(b.from + b.to)) - Number(engine.has(a.from + a.to)));
+  const b = load(fen); if (!b) return null;
+  const firsts = b.moves({ verbose: true }).sort((x, y) => Number(engine.has(y.from + y.to)) - Number(engine.has(x.from + x.to)));
   for (const m of firsts) {
-    const a = load(fen); if (!a) return null;
-    a.move({ from: m.from, to: m.to, promotion: m.promotion });
-    for (const r of a.moves({ verbose: true })) {
-      const b = load(a.fen()); if (!b) return null;
+    b.move({ from: m.from, to: m.to, promotion: m.promotion });
+    for (const r of b.moves({ verbose: true })) {
       b.move({ from: r.from, to: r.to, promotion: r.promotion });
       const hit = openingAtPosition(b.fen());
-      if (hit && hit.plies === ply + 2) return { kind: 'move-order', side: other(c.turn()), first: m.san, reply: r.san, name: hit.name };
+      b.undo();
+      if (hit && hit.plies === ply + 2) { b.undo(); return { kind: 'move-order', side: other(c.turn()), first: m.san, reply: r.san, name: hit.name }; }
     }
+    b.undo();
   }
   return null;
 }
