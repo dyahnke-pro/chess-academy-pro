@@ -47,12 +47,14 @@
   "video": "6si_sctYAS0",
   "id": "6si_sctYAS0#156",
   "idea": "...Bd7 is slightly better than ...Bb7 there because it is more central",
-  "fen": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
-  "san": "Qb6",
-  "role": "next",
+  "fen": "r2qkbnr/p2b1ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R w KQkq - 1 8",
+  "san": "Bd7",
+  "role": "into",
   "computer": "whyNotMove",
   "claim": "more central",
-  "student": "w"
+  "student": "w",
+  "readFen": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
+  "note": "gold-r1 corrected: the board is after ...Bd7; read on the board before it, with ...Bd7 played"
  },
  {
   "video": "6si_sctYAS0",
@@ -124,12 +126,14 @@
   "video": "26ZXZEiudhA",
   "id": "26ZXZEiudhA#188",
   "idea": "Bishop to f6 or d6: both fine, the choice hardly matters",
-  "fen": "r5k1/2p1p3/1p4pp/p2Rbb2/5r2/1NP4P/PP3PP1/2K4R b - - 0 19",
+  "fen": "r5k1/2p1p3/1p4pp/p2qbb2/5r2/1NP4P/PP3PP1/2KR3R w - - 0 19",
   "san": "Bf6",
   "role": "next",
   "computer": "evalWords",
   "claim": "about equally good",
-  "student": "w"
+  "student": "w",
+  "readFen": "r5k1/2p1p3/1p4pp/p2Rbb2/5r2/1NP4P/PP3PP1/2K4R b - - 0 19",
+  "note": "gold-r1 corrected: the board is after ...Qxd5; his choice (Bf6 or Bd6) is the move before, read on that board"
  },
  {
   "video": "2Mys0GRUgM4",
