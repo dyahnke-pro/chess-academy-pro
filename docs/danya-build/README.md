@@ -63,6 +63,13 @@ practical). So the rules are per family, never one blanket rule:
      the tempting capture/check, the natural move at the student's level, a move he or they
      played before) — whether it fails by a lot, by a little, or is just as good. Equal
      options are a decision ("…d6, …e5, …d5 all fine") and are never cut for a flat eval.
+   - Tries are the NOISIEST family, so the cap is on the DECIDER, never a silent computer:
+     measured on the 350 gold boards, he discusses tries on 178 (51%), and on those usually
+     ONE (113 boards one, 45 two, 20 three or more). Every try fact carries WHY it is a
+     candidate (tempting capture/check that fails · close alternative · natural move at
+     the level · played before · equal option). The decider ranks tries by that reason and
+     says the top one, a second only when it is close in value; the count per board is fitted
+     on his data in the refit.
 3. NEW — not the same claim said in the last few moves (all families).
 Technically true is not enough. Each builder reports fire rates on the 3,702 bench boards
 before/after; the composer refit (after the rerun) uses the same three per family.
