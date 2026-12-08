@@ -16,6 +16,8 @@ right board) and spoken, at the 95% bar; boards at 99.6%.
 All steps run at the same time; a worker runs only when its next job is in the queue.
 - **Aligner (1):** cues the next videos AND gets their boards to 99.6% (play + analysis)
   before a game enters the loop. Runs on David's Mac for frames/screen reads.
+- **Gap judge (1, never builds):** judges which of his ideas our computers already state and
+  hands each builder its work list (`scripts/danya-gold/gaps-row<N>.json`). Builders only build.
 - **Builders (as many as the queue needs; the bottleneck):** each builds the computers the
   lead assigns it, on its own branch; never two on one claim.
 - **Lead (me):** assigns computers, checks every commit for duplicates, merges.
