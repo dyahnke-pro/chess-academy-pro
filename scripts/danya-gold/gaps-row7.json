@@ -1,0 +1,510 @@
+[
+ {
+  "id": "1671V8LrEwk#36",
+  "idea": "Be6 is a modest square: not every piece needs a grand role",
+  "kind": "piece-square",
+  "verdict": "covered",
+  "fact": {
+   "computer": "squareReads",
+   "text": "e6 is a quieter square for your bishop than f5, and it does real work: it guards your pawn on d5 and your pawn on f7.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "1671V8LrEwk#37",
+  "idea": "On e6 the bishop guards both d5 and f7",
+  "kind": "piece-square",
+  "verdict": "covered",
+  "fact": {
+   "computer": "squareReads",
+   "text": "e6 is a quieter square for your bishop than f5, and it does real work: it guards your pawn on d5 and your pawn on f7.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "1671V8LrEwk#47",
+  "idea": "The knight can escape to a5 and later reach c4",
+  "kind": "piece-square",
+  "verdict": "covered",
+  "fact": {
+   "computer": "squareReads",
+   "text": "b6 gives your knight on c6 a safe square on a5, guarded by the pawn on b6. The rim is fine there: from a5 the knight eyes b3 and c4, where no pawn of theirs can chase it.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "1671V8LrEwk#52",
+  "idea": "Rim knight is fine: anchored by the b6 pawn and eyeing c4",
+  "kind": "piece-square",
+  "verdict": "covered",
+  "fact": {
+   "computer": "computeMoveFundamentals",
+   "text": "You play Na5 — it eyes their queen on b3 and c4, squares no pawn of theirs can cover.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "1671V8LrEwk#62",
+  "idea": "Use the f8 rook for the e-file so it is not stuck in the corner",
+  "kind": "piece-square",
+  "verdict": "partial",
+  "fact": {
+   "computer": "buildReviewMoveTeachingFact",
+   "text": "You go Rfe8, which takes the open e-file — a highway straight into their position.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": "says Rfe8 takes the file; needs the rook choice: the f8 rook goes, so it is not stuck in the corner behind the king"
+ },
+ {
+  "id": "26ZXZEiudhA#12",
+  "idea": "e7 is the natural square for Black's dark bishop",
+  "kind": "piece-square",
+  "verdict": "covered",
+  "fact": {
+   "computer": "squareReads",
+   "text": "e6 clears e7 for their bishop on f8, which goes there next.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "26ZXZEiudhA#23",
+  "idea": "The e2 knight can reroute to the more active g3",
+  "kind": "piece-square",
+  "verdict": "covered",
+  "fact": {
+   "computer": "squareReads",
+   "text": "From e2 your knight sees nothing in their half yet, but it can go on to g3, where it eyes f5 and h5.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "26ZXZEiudhA#29",
+  "idea": "The b4 queen is stranded in no man's land",
+  "kind": "piece-square",
+  "verdict": "covered",
+  "fact": {
+   "computer": "squareReads",
+   "text": "Their queen on b4 is stranded in no man's land: it hits nothing loose there, and only a5, b6 and d6 are safe for it.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "26ZXZEiudhA#36",
+  "idea": "The knight's best route goes through e4",
+  "kind": "piece-square",
+  "verdict": "covered",
+  "fact": {
+   "computer": "planIdeas",
+   "text": "A good plan for you: Bd3 gets more active, Ne4 hits their queen on f6, brings more force toward their king and centralises on e4, then c3 backs your pawn on d4 and takes b4 from their knight.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "26ZXZEiudhA#46",
+  "idea": "Nfe5 would free the queen to reach the kingside for an attack",
+  "kind": "piece-square",
+  "verdict": "partial",
+  "fact": {
+   "computer": "tryLines",
+   "text": "Nfe5 hits their bishop on d7 and their pawn on f7, and it clears the way for your queen on d1.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": "says Nfe5 clears the way for the queen; needs where it goes: the queen reaches the kingside (h5/f3) for the attack"
+ },
+ {
+  "id": "26ZXZEiudhA#56",
+  "idea": "Re6 covers d6 and the knights cover the queen's other squares",
+  "kind": "piece-square",
+  "verdict": "covered",
+  "fact": {
+   "computer": "queenNet",
+   "text": "Their queen is running short of squares: your rook on e6 covers d6. It has no safe square left.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "26ZXZEiudhA#84",
+  "idea": "Nd3 is a retreat in form only: it reroutes to e5",
+  "kind": "piece-square",
+  "verdict": "partial",
+  "fact": {
+   "computer": "buildReviewMoveTeachingFact",
+   "text": "You go Nd3, which bears down on e5, holding back their e-pawn, and f4, keeping their queen off it.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": "says Nd3 eyes e5; needs the route: a retreat in form only, the knight comes back to e5 next"
+ },
+ {
+  "id": "26ZXZEiudhA#119",
+  "idea": "Keep an eye on the stranded rook; it has e4 and is defended",
+  "kind": "piece-square",
+  "verdict": "missing",
+  "fact": null,
+  "needs": "their rook on f4 is short of squares: its only flight is e4, and e4 is guarded — keep an eye on it (piece-net on a rook)"
+ },
+ {
+  "id": "26ZXZEiudhA#127",
+  "idea": "Put the bishop on f6 to keep the long diagonal",
+  "kind": "piece-square",
+  "verdict": "partial",
+  "fact": {
+   "computer": "buildReviewMoveTeachingFact",
+   "text": "They play Bf6 — it bears down on d4, keeping your rook off it, and backing their e-pawn's push.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": "says Bf6 hits d4; needs: f6 keeps the bishop on the long a1-h8 diagonal"
+ },
+ {
+  "id": "26ZXZEiudhA#159",
+  "idea": "Keeping the dark bishop on the long diagonal won the game",
+  "kind": "piece-square",
+  "verdict": "covered",
+  "fact": {
+   "computer": "alsoGood",
+   "text": "…Bf6 and …Bd6 both hold here, and what separates them is that their bishop does more on f6, with 7 squares from there against 4 on d6.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "26ZXZEiudhA#171",
+  "idea": "White Nc5 is good since it can swing back to d3",
+  "kind": "piece-square",
+  "verdict": "covered",
+  "fact": {
+   "computer": "planIdeas",
+   "text": "Nc5 centralises on c5, then Nd3 drops back: as good as the engine's Ng3.",
+   "move": "next Nc5",
+   "factId": "planIdeas:plan-idea:practical-move:w:c5-d3"
+  },
+  "needs": null
+ },
+ {
+  "id": "2Mys0GRUgM4#21",
+  "idea": "…Bd7 is awkward: it takes d7 away from the b8 knight",
+  "kind": "piece-square",
+  "verdict": "covered",
+  "fact": {
+   "computer": "squareReads",
+   "text": "Bd7 takes d7 from their own knight on b8, which is left with only a6.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "2Mys0GRUgM4#41",
+  "idea": "Take with the queen to paralyse Black with queen and knight",
+  "kind": "piece-square",
+  "verdict": "partial",
+  "fact": {
+   "computer": "tryLines",
+   "text": "After …Be6 cxb5 …a6 Qxd6 …Qc8: their knight on b8 has no square to go to: your pawn on b5 takes c6 and your pawn on c6 takes d7.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": "says the b8 knight is shut in; needs why the queen recaptures: queen + knight on d6 paralyse their queenside"
+ },
+ {
+  "id": "2Mys0GRUgM4#79",
+  "idea": "f4 shuts in Black's e3 bishop",
+  "kind": "piece-square",
+  "verdict": "covered",
+  "fact": {
+   "computer": "pieceCage",
+   "text": "You play f4 — it takes g5 from their bishop on e3, which has only f2 left.",
+   "move": "into f4",
+   "factId": "moveCage:aspect-their-weakness~prevent~62~0~e3,g5,f2~"
+  },
+  "needs": null
+ },
+ {
+  "id": "2Mys0GRUgM4#90",
+  "idea": "Reroute the bishop e4-d5 to open the queen's diagonal",
+  "kind": "piece-square",
+  "verdict": "partial",
+  "fact": {
+   "computer": "boardPlanFacts",
+   "text": "The plan: post a bishop on d5.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": "says post the bishop on d5; needs the reason: the reroute e4-d5 clears the queen's diagonal"
+ },
+ {
+  "id": "475QvJRimkI#23",
+  "idea": "Keep the bishop on the a2-g8 diagonal to pressure f7",
+  "kind": "piece-square",
+  "verdict": "missing",
+  "fact": null,
+  "needs": "keep the c4 bishop on the a2-g8 diagonal (Bb3 when hit), where it keeps pressure on f7"
+ },
+ {
+  "id": "475QvJRimkI#27",
+  "idea": "White light bishop is now unopposed",
+  "kind": "piece-square",
+  "verdict": "covered",
+  "fact": {
+   "computer": "squareReads",
+   "text": "Their light-squared bishop is gone, so your bishop on c4 has no rival on the light squares. It bears on their pawn on f7, beside their king.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "475QvJRimkI#55",
+  "idea": "Bd3 frees c4 for the knight",
+  "kind": "piece-square",
+  "verdict": "partial",
+  "fact": {
+   "computer": "tryLines",
+   "text": "After …Qb6 Bxf6 …Nxf6 Nd2 …O-O Bd3 …Rae8 Nc4, the knight is on c4, where it hits their queen on b6 and their bishop on d6.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": "the line shows Nc4 after Bd3; needs the claim: Bd3 vacates c4 for the knight"
+ },
+ {
+  "id": "475QvJRimkI#56",
+  "idea": "Knight on c4 hits the d6 bishop and e5",
+  "kind": "piece-square",
+  "verdict": "partial",
+  "fact": {
+   "computer": "tryLines",
+   "text": "Nc4 hits their bishop on d6, and it clears the way for your bishop on g5.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": "says it hits the d6 bishop; needs the e5 pawn as its second target"
+ },
+ {
+  "id": "475QvJRimkI#66",
+  "idea": "Bd3 is a defensive piece guarding e4",
+  "kind": "piece-square",
+  "verdict": "covered",
+  "fact": {
+   "computer": "pictureLedger",
+   "text": "What is working for you: the rook on f3, on a file free of its own pawns. Your weak spot they can reach is the pawn on e4, held only by the bishop on d3. Their weak spot you can reach is the pawn on f7.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "475QvJRimkI#70",
+  "idea": "Bishop finished its job on g5, now defend",
+  "kind": "piece-square",
+  "verdict": "partial",
+  "fact": {
+   "computer": "evalWords",
+   "text": "Be3 retreats your bishop, and that is fine: backwards moves can be the best ones.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": "says the retreat is fine; needs the job change: its work on g5 is done, now it defends (on e3)"
+ },
+ {
+  "id": "475QvJRimkI#80",
+  "idea": "...f6 was provoked to restrict the g8 knight",
+  "kind": "piece-square",
+  "verdict": "covered",
+  "fact": {
+   "computer": "squareReads",
+   "text": "f6 takes f6 from their own knight on g8, which is left with only e7 and h6.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "475QvJRimkI#106",
+  "idea": "h3 is a good queen square: out of the other pieces' way",
+  "kind": "piece-square",
+  "verdict": "partial",
+  "fact": {
+   "computer": "tryLines",
+   "text": "After …Be7 Qh3, the queen is on h3, where it hits their knight on d7.",
+   "move": "into Qg3",
+   "factId": "tryLines:try:d6e7:route:h3,d7"
+  },
+  "needs": "says the queen hits d7 from h3; needs the square quality: on h3 it is out of the other pieces' way"
+ },
+ {
+  "id": "475QvJRimkI#140",
+  "idea": "The d7 knight cannot move: Nd6+ would then win at once",
+  "kind": "piece-square",
+  "verdict": "missing",
+  "fact": null,
+  "needs": "their knight on d7 is tied: if it moves, Nd6+ wins at once (it guards the fork square) — a defender-overload read"
+ },
+ {
+  "id": "475QvJRimkI#141",
+  "idea": "Black's e7 knight is pinned and the f8 rook has no prospects",
+  "kind": "piece-square",
+  "verdict": "partial",
+  "fact": {
+   "computer": "purposeIdeas",
+   "text": "…Rf8 steps their rook out of the pin: your queen on e6 no longer pins their knight on e7 to it, so the knight is free to move.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": "says the e7 knight is pinned; needs: their f8 rook has no prospects (no open file, no targets)"
+ },
+ {
+  "id": "475QvJRimkI#176",
+  "idea": "But White's c4 bishop became a monster, totally uncontested",
+  "kind": "piece-square",
+  "verdict": "covered",
+  "fact": {
+   "computer": "detectCentralKingDanger",
+   "text": "Your bishop on c4 has no rival — they have no light-squared bishop — and from there it reaches nine squares.",
+   "move": "into Bd6",
+   "factId": "centralKingDanger:uncontested-bishop:c4"
+  },
+  "needs": null
+ },
+ {
+  "id": "475QvJRimkI#193",
+  "idea": "Two bishops against two knights is very annoying to face",
+  "kind": "piece-square",
+  "verdict": "covered",
+  "fact": {
+   "computer": "boardPlanFacts",
+   "text": "On top of that, work to make your bishop pair count. Here's how: trade pawns to open the board and keep both bishops — on an open board two bishops outgun their knights.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "475QvJRimkI#283",
+  "idea": "Queen on g3 is misplaced unless the d6 bishop is under fire",
+  "kind": "piece-square",
+  "verdict": "noBoard",
+  "fact": null,
+  "needs": null
+ },
+ {
+  "id": "6si_sctYAS0#13",
+  "idea": "d3 is the best square for the bishop, behind the d4 pawn",
+  "kind": "piece-square",
+  "verdict": "missing",
+  "fact": null,
+  "needs": "square quality: d3 is the bishop's best square, behind the d4 pawn, aimed at h7 (the fact only says Bd3 develops and the engine prefers c3)"
+ },
+ {
+  "id": "6si_sctYAS0#44",
+  "idea": "The b1 knight belongs on d2, not c3, to hunt c4",
+  "kind": "piece-square",
+  "verdict": "covered",
+  "fact": {
+   "computer": "boardPlanFacts",
+   "text": "The plan from here is to win their weak pawn on c4. Here's how: bring your knight on f3 to d2, where it hits it. Then it cannot be hit down the file, so bring your pieces at it from the side. Count it: nothing of theirs guards it — the first attacker you bring wins it.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "6si_sctYAS0#90",
+  "idea": "The e5 pawn clamps Black, splitting queenside from kingside",
+  "kind": "piece-square",
+  "verdict": "covered",
+  "fact": {
+   "computer": "squareReads",
+   "text": "Your pawn on e5 takes d6 from their bishop on f8 and f6 from their knight on g8: it clamps their development.",
+   "move": "into Bd3",
+   "factId": "squareReads:judgement~space~46~0~e5,d6,f6~pawn-clamp:e5"
+  },
+  "needs": null
+ },
+ {
+  "id": "6si_sctYAS0#91",
+  "idea": "e5 takes f6 from the knight and d6 from the bishop",
+  "kind": "piece-square",
+  "verdict": "covered",
+  "fact": {
+   "computer": "openingStoryAt",
+   "text": "You chose the Advance Variation: e5 takes d6 and f6 away from their queen on d8, their bishop on f8 and their knight on g8.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "6si_sctYAS0#95",
+  "idea": "The b1 knight goes d2 then b3",
+  "kind": "piece-square",
+  "verdict": "covered",
+  "fact": {
+   "computer": "tryLines",
+   "text": "After …Bd7 Nb3, the knight is on b3, where it hits their bishop on c5 and their pawn on d4. Moving it also frees your bishop on c1.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "6si_sctYAS0#96",
+  "idea": "On b3 the knight stays off the bishops' diagonals and hits d4",
+  "kind": "piece-square",
+  "verdict": "partial",
+  "fact": {
+   "computer": "tryLines",
+   "text": "After Nbd2 …Nge7 Re1 …h6 Nb3, the knight is on b3, where it hits their bishop on c5 and their pawn on d4. Moving it also frees your bishop on c1.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": "says Nb3 hits c5 and d4; needs: on b3 the knight stands off the bishops' diagonals"
+ },
+ {
+  "id": "6si_sctYAS0#123",
+  "idea": "Against ...Nd5 hitting c3, Ne4 eyes d6",
+  "kind": "piece-square",
+  "verdict": "covered",
+  "fact": {
+   "computer": "tryLines",
+   "text": "After …Nd5 Ne4, the knight is on e4, where it eyes d6 and c5, holes no pawn can cover. Moving it also frees your queen on e2.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "6si_sctYAS0#135",
+  "idea": "Typical French maneuver for Black: knight e7 to f5",
+  "kind": "piece-square",
+  "verdict": "covered",
+  "fact": {
+   "computer": "planIdeas",
+   "text": "A good plan for them: …Nge7 develops, …Nf5 brings more force toward your king, gets more active and centralises on f5, then …h6 takes g5 from your knight.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ }
+]
