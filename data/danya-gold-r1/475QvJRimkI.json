@@ -7441,15 +7441,6 @@
    "recap": false,
    "checkerFlag": null,
    "derivedFen": "2k2rn1/ppqnr2p/2p2pp1/2B5/2N1P3/2PB1R1Q/PP4Pb/5R1K b - - 1 21",
-   "path": [
-    "Qh3",
-    "Re7",
-    "dxe5",
-    "Bxe5",
-    "Bc5",
-    "Bxh2+",
-    "Kh1"
-   ],
    "pathFrom": "screen board (ply 34)",
    "boardMissing": "post-game analysis board, not tracked",
    "tOld": 2886.5,
@@ -7458,7 +7449,7 @@
    "screenCheck": "set from screen",
    "fenBank": "2k2r2/ppqnn2p/2p2pp1/4b3/2N1P3/2PB1R1Q/PP4P1/5R1K w - - 0 23",
    "boardT": 2602.5,
-   "boardCheck": "misfit",
+   "boardCheck": "ok",
    "boardKind": "line",
    "boardBase": "2k2r2/ppqnn2p/2p2pp1/4b3/2N1P3/2PB1R1Q/PP4P1/5R1K w - - 0 23",
    "boardLine": [
@@ -7469,8 +7460,18 @@
    "boardMargin": 2,
    "boardRunMargin": 2,
    "boardsInSpan": 1,
-   "pathFenCheck": "misfit",
-   "misfitWhy": "Nc5 fits neither its board nor its own path"
+   "pathFenCheck": "fit",
+   "misfitWas": "Nc5 fits neither its board nor its own path",
+   "pathWas": [
+    "Qh3",
+    "Re7",
+    "dxe5",
+    "Bxe5",
+    "Bc5",
+    "Bxh2+",
+    "Kh1"
+   ],
+   "fitWhy": "a two-move plan: Qh3 pins the d7 knight to the king on c8, so the king tucks away (…Kb8) and then …Nc5 is legal"
   },
   {
    "t": 2617.3,
@@ -8051,9 +8052,9 @@
   {
    "t": 2823.1,
    "tEstimated": true,
-   "fen": "5n2/ppqkn2p/2pN1Qp1/8/4P3/2PB4/PP4P1/7K w - - 1 28",
+   "fen": "3k1n2/ppq1n2p/2pN1Qp1/8/4P3/2PB4/PP4P1/7K b - - 1 28",
    "noteId": null,
-   "san": "Rf8",
+   "san": "Qf6+",
    "idea": "If ...Kd7 there, e5 is overwhelming; Bc4 and e6 lead to mate",
    "kind": "tactic-found",
    "about": "try",
@@ -8082,7 +8083,10 @@
     "Nd6+",
     "Kd8",
     "Rxf6",
-    "Rf8"
+    "Rf8",
+    "Rxf8+",
+    "Nxf8",
+    "Qf6+"
    ],
    "pathFrom": "screen board (ply 34)",
    "boardMissing": "post-game analysis board, not tracked",
@@ -8098,13 +8102,15 @@
    "fenSource": "screen-base",
    "fenBank": "3k1r2/ppqnn2p/2pNQRp1/8/4P3/2PB4/PP4P1/7K w - - 1 27",
    "boardT": 2827.5,
-   "boardCheck": "misfit",
+   "boardCheck": "ok",
    "boardWhy": "unreadable",
    "boardTop": 61,
    "eyeWhy": "Screen has Qf6, Nf8, Kd7 (after ...Kd7); our fen had Qe6 and Rf6",
    "fenWas": "3k1r2/ppqnn2p/2pNQRp1/8/4P3/2PB4/PP4P1/7K w - - 1 27",
-   "pathFenCheck": "misfit",
-   "misfitWhy": "Kd7 fits neither its board nor its own path"
+   "pathFenCheck": "fit",
+   "misfitWas": "Kd7 fits neither its board nor its own path",
+   "fenWas2": "5n2/ppqkn2p/2pN1Qp1/8/4P3/2PB4/PP4P1/7K w - - 1 28",
+   "fitWhy": "the screen showed the board after …Kd7 was already played; the try is decided on the board before it (after Rxf8+ Nxf8 Qf6+)"
   },
   {
    "t": 2883.2,
@@ -9659,9 +9665,9 @@
   {
    "t": 3495.5,
    "tEstimated": true,
-   "fen": "rn1qkb1r/pp3Bpp/2p2n2/4p3/3PP1b1/5N2/PPP3PP/RNBQK2R b KQkq - 0 7",
+   "fen": "rn1qkbnr/pp3ppp/2p5/4p3/2BPP1b1/5N2/PPP3PP/RNBQK2R b KQkq - 3 6",
    "noteId": null,
-   "san": "Nf6",
+   "san": "Bc4",
    "idea": "...Ngf6 first allows Bxf7+ Kxf7 Ng5+ winning the g4 bishop",
    "kind": "tactic-found",
    "about": "try",
@@ -9683,11 +9689,7 @@
     "e5",
     "Nf3",
     "Bg4",
-    "Bc4",
-    "Nf6",
-    "Bxf7+",
-    "Kxf7",
-    "Ng5+"
+    "Bc4"
    ],
    "pathFrom": "start",
    "boardMissing": "post-game analysis board, not tracked",
@@ -9697,7 +9699,7 @@
    "screenCheck": "set from screen",
    "fenBank": "rn1qkbnr/pp3ppp/2p5/4p3/2BPP1b1/5N2/PPP3PP/RNBQK2R b KQkq - 3 6",
    "boardT": 3497.5,
-   "boardCheck": "misfit",
+   "boardCheck": "ok",
    "boardKind": "line",
    "boardBase": "rn1qkbnr/pp3ppp/2p5/4p3/2BPP1b1/5N2/PPP3PP/RNBQK2R b KQkq - 3 6",
    "boardLine": [
@@ -9708,8 +9710,27 @@
    "boardMargin": 2,
    "boardRunMargin": 2,
    "boardsInSpan": 2,
-   "pathFenCheck": "misfit",
-   "misfitWhy": "Ngf6 fits neither its board nor its own path"
+   "pathFenCheck": "fit",
+   "misfitWas": "Ngf6 fits neither its board nor its own path",
+   "fenWas2": "rn1qkb1r/pp3Bpp/2p2n2/4p3/3PP1b1/5N2/PPP3PP/RNBQK2R b KQkq - 0 7",
+   "pathWas": [
+    "e4",
+    "c6",
+    "d4",
+    "d5",
+    "f3",
+    "dxe4",
+    "fxe4",
+    "e5",
+    "Nf3",
+    "Bg4",
+    "Bc4",
+    "Nf6",
+    "Bxf7+",
+    "Kxf7",
+    "Ng5+"
+   ],
+   "fitWhy": "he spells it Ngf6, the move is Nf6 (only one knight reaches f6); the try is decided on the board before it, after Bc4"
   },
   {
    "t": 3508.0,
