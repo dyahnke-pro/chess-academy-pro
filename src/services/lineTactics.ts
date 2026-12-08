@@ -27,6 +27,9 @@
  */
 import { Chess, type Color, type Move, type PieceSymbol, type Square } from 'chess.js';
 import type { EngineLine } from './engineLineRead';
+import { findXrays } from './positionReadingService';
+import { trappedAt, lineTakesPiece } from './trappedPiece';
+import { pieceCornered } from './queenNet';
 
 export const STRIKE_VALUE: Readonly<Record<PieceSymbol, number>> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 100 };
 
@@ -139,23 +142,6 @@ function safeFor(b: Chess, sq: Square, c: Color, value: number): boolean {
   return hitters.every((h) => STRIKE_VALUE[(b.get(h) as { type: PieceSymbol }).type] >= value);
 }
 
-/** The squares the unit on `sq` can go to and stand on (`safeFor`), its
- *  owner to move. A capture of a unit worth as much counts as safe. */
-export function safeSquaresOf(b: Chess, sq: Square): Square[] | null {
-  const u = b.get(sq);
-  if (!u || u.type === 'k' || u.type === 'p') return null;
-  const t = withTurn(b, u.color);
-  if (!t) return null;
-  const out: Square[] = [];
-  for (const m of t.moves({ square: sq, verbose: true })) {
-    if (m.captured && STRIKE_VALUE[m.captured] >= STRIKE_VALUE[u.type]) { out.push(m.to); continue; }
-    const after = new Chess(t.fen());
-    after.move(m);
-    if (safeFor(after, m.to, u.color, STRIKE_VALUE[u.type])) out.push(m.to);
-  }
-  return out;
-}
-
 /** The unit on `sq` is lost where it stands: hit by a cheaper unit, or hit
  *  and not guarded. */
 function lostWhereItStands(b: Chess, sq: Square): boolean {
@@ -164,38 +150,16 @@ function lostWhereItStands(b: Chess, sq: Square): boolean {
   return !safeFor(b, sq, u.color, STRIKE_VALUE[u.type]);
 }
 
-/** A SLIDER BEHIND ITS OWN PIECE (an x-ray): the slider of `by` on a ray
- *  whose first unit is a piece of `by` (not a pawn, not the king) and whose
- *  next unit is the other side's king, or a piece of theirs worth more than
- *  the slider, or one they do not guard. Moving the front piece uncovers it. */
+/** A slider behind its own piece aimed at their king or a piece: the one
+ *  read is `positionReadingService.findXrays` (mode `ready`); this is its
+ *  board-relative shape. */
 export interface XrayRead { slider: StrikeUnit; mask: StrikeUnit; target: StrikeUnit }
-export function xraysBy(b: Chess, by: Color): XrayRead[] {
-  const out: XrayRead[] = [];
-  for (const row of b.board()) {
-    for (const p of row) {
-      if (!p || p.color !== by || !'brq'.includes(p.type)) continue;
-      for (const [df, dr] of raysOf(p.type)) {
-        let sq = step(p.square, df, dr);
-        let mask: StrikeUnit | null = null;
-        while (sq) {
-          const q = b.get(sq);
-          if (q) {
-            if (!mask) {
-              if (q.color !== by || q.type === 'p' || q.type === 'k') break;
-              mask = { piece: q.type, square: sq, color: by };
-            } else {
-              if (q.color !== by && (q.type === 'k' || STRIKE_VALUE[q.type] > STRIKE_VALUE[p.type] || (STRIKE_VALUE[q.type] >= 3 && !guarded(b, sq, q.color)))) {
-                out.push({ slider: { piece: p.type, square: p.square, color: by }, mask, target: { piece: q.type, square: sq, color: q.color } });
-              }
-              break;
-            }
-          }
-          sq = step(sq, df, dr);
-        }
-      }
-    }
-  }
-  return out;
+function xraysBy(b: Chess, by: Color): XrayRead[] {
+  return findXrays(b.fen(), by, { ready: true }).map((x) => ({
+    slider: { piece: x.sliderPiece, square: x.slider, color: by },
+    mask: unitAt(b, x.blocker) as StrikeUnit,
+    target: { piece: x.targetPiece, square: x.target, color: other(by) },
+  }));
 }
 
 /** The x-rays a side holds on the board that the board before (`priorFen`)
@@ -429,36 +393,33 @@ export function strikesInLine(fen: string, uci: readonly string[], mate: number 
         continue;
       }
     }
-    // A TRAPPED PIECE: the move leaves a piece of theirs hit where it stands
-    // and with no safe square to go to, and the line wins it. A rook or queen
-    // the moved unit hits with one or two safe squares left is HUNTED.
+    // A TRAPPED PIECE: the move leaves a piece of theirs that the one
+    // trapped-piece computer (`trappedPiece.trappedAt`) calls trapped, and the
+    // line takes it (`lineTakesPiece`). A queen the moved unit hits with one
+    // or two safe squares left is HUNTED (`queenNet.pieceCornered`).
     if (!check) {
-      let trapped: { u: StrikeUnit; safe: Square[] } | null = null;
+      let trapped: StrikeUnit | null = null;
+      const rest = w.moves.slice(i + 1).map((x) => `${x.from}${x.to}${x.promotion ?? ''}`);
       for (const row of after.board()) {
         for (const p of row) {
           if (!p || p.color === seat || p.type === 'p' || p.type === 'k') continue;
-          if (!lostWhereItStands(after, p.square)) continue;
-          const safe = safeSquaresOf(after, p.square);
-          if (!safe) continue;
-          const hitByMove = attackedBy(after, m.to).includes(p.square);
-          if (safe.length === 0) {
-            const was = before.get(p.square);
-            const wasSafe = !was || was.color !== p.color || was.type !== p.type || !lostWhereItStands(before, p.square) || (safeSquaresOf(before, p.square) ?? []).length > 0;
-            if (wasSafe && gain >= 2 && (!trapped || STRIKE_VALUE[p.type] > STRIKE_VALUE[trapped.u.piece])) trapped = { u: { piece: p.type, square: p.square, color: p.color }, safe };
-          } else if (i === 0 && safe.length <= 2 && hitByMove && p.type === 'q' && STRIKE_VALUE[m.piece] < STRIKE_VALUE[p.type] && !trapped) {
-            out.push({ ...base, motif: 'hunted', sans: sansOf(w, i), path: pathOf(w, i), striker: { piece: m.piece, square: m.to, color: seat },
-              targets: [{ piece: p.type, square: p.square, color: p.color }], behind: null, uncovered: null, wins: null, safe });
-          }
+          if (!trappedAt(after.fen(), p.square) || trappedAt(before.fen(), p.square)) continue;
+          if (!lineTakesPiece(after.fen(), p.square, rest)) continue;
+          if (!trapped || STRIKE_VALUE[p.type] > STRIKE_VALUE[trapped.piece]) trapped = { piece: p.type, square: p.square, color: p.color };
         }
       }
-      // The line has to collect the trapped piece itself.
-      const caught = trapped ? w.moves.slice(i + 1, i + 1 + GAIN_WINDOW).find((x) => x.color === seat && x.captured === trapped!.u.piece) : undefined;
-      if (trapped && caught) {
-        const upto = Math.min(w.moves.length - 1, i + GAIN_WINDOW);
-        const taken: StrikeUnit = { piece: trapped.u.piece, square: caught.to, color: trapped.u.color };
-        out.push({ ...base, motif: 'trapped', sans: sansOf(w, Math.min(upto, i + 2)), path: pathOf(w, Math.min(upto, i + 2)), striker: { piece: m.piece, square: m.to, color: seat },
-          targets: [trapped.u], behind: null, uncovered: null, wins: taken, safe: [] });
+      if (trapped) {
+        const caught = w.moves.slice(i + 1, i + 1 + GAIN_WINDOW).find((x) => x.color === seat && x.captured === trapped!.piece);
+        out.push({ ...base, motif: 'trapped', sans: sansOf(w, Math.min(w.moves.length - 1, i + 2)), path: pathOf(w, Math.min(w.moves.length - 1, i + 2)), striker: { piece: m.piece, square: m.to, color: seat },
+          targets: [trapped], behind: null, uncovered: null, wins: caught ? { piece: trapped.piece, square: caught.to, color: trapped.color } : null, safe: [] });
         continue;
+      }
+      if (i === 0) {
+        const hunted = pieceCornered(after.fen()).find((x) => x.piece === 'q' && x.side !== seat && attackedBy(after, m.to).includes(x.square) && STRIKE_VALUE[m.piece] < STRIKE_VALUE.q);
+        if (hunted) {
+          out.push({ ...base, motif: 'hunted', sans: sansOf(w, i), path: pathOf(w, i), striker: { piece: m.piece, square: m.to, color: seat },
+            targets: [{ piece: 'q', square: hunted.square, color: hunted.side }], behind: null, uncovered: null, wins: null, safe: hunted.safe });
+        }
       }
     }
     // THE X-RAY ANSWERED: the move sets a slider of the mover behind its own
