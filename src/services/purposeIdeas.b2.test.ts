@@ -46,3 +46,28 @@ describe('backsBreak', () => {
     expect(run('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1', 'Nf3').some((x) => x.kind === 'backsBreak')).toBe(false);
   });
 });
+
+const line = (moves: string, evaluation: number) => ({ rank: 1, evaluation, mate: null, moves: moves.split(' ') });
+describe('wrongWing', () => {
+  // 475QvJRimkI 11…: the fan (depth 16) has …O-O at +0.60 and …Qc7 (heading for …O-O-O) at +1.27.
+  const fen = 'r2qk2r/pp1n1ppp/2pb1n2/4p1B1/2BPP3/2P2R2/PP4PP/RN2Q1K1 b kq - 2 11';
+  it('…Qc7 clears d8 for long castling while …O-O is two-thirds of a pawn better', () => {
+    const r = purposeIdeas({ fenBefore: fen, san: 'Qc7', lines: [], before: [line('d8b6 g5f6', 24), line('e8g8 b1d2', 60)], after: [line('b1d2 h7h6', 127)], passAfter: [] }).find((x) => x.kind === 'wrongWing');
+    expect(r).toMatchObject({ kind: 'wrongWing', castle: 'O-O', costCp: 67 });
+    expect(renderPurposeIdea(r!, '…Qc7', false, 'k')).toBe('…Qc7 gets ready to castle long, but the king belongs on the other wing: …O-O is better, by about two-thirds of a pawn.');
+  });
+  it('silent when long castling is as good', () => {
+    expect(purposeIdeas({ fenBefore: fen, san: 'Qc7', lines: [], before: [line('e8g8 b1d2', 60)], after: [line('b1d2 h7h6', 80)], passAfter: [] }).some((x) => x.kind === 'wrongWing')).toBe(false);
+  });
+});
+
+describe('releasesTension', () => {
+  it('…c4 hits the bishop on d3 but lets go of d4 (6si_sctYAS0 5…c4, after Bd3)', () => {
+    const r = run('r1bqkbnr/pp3ppp/2n1p3/2ppP3/3P4/3B1N2/PPP2PPP/RNBQK2R b KQkq - 3 5', 'c4').find((x) => x.kind === 'releasesTension');
+    expect(r).toMatchObject({ kicked: { square: 'd3', piece: 'b' }, released: 'd4' });
+    expect(renderPurposeIdea(r!, '…c4', false, 'k')).toBe('…c4 hits your bishop on d3, but it lets go of your pawn on d4: the tension in the centre is gone.');
+  });
+  it('silent on a kick that keeps the tension (…a6 on Bb5)', () => {
+    expect(run('r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3', 'a6').some((x) => x.kind === 'releasesTension')).toBe(false);
+  });
+});

@@ -3684,6 +3684,13 @@ export function renderPurposeIdea(x: PurposeIdea, subject: string, mine: boolean
       return `${x.alt} was just as good, and it would also have guarded ${own} ${P(x.guards.piece)} on ${x.guards.square}, which ${other} ${P(x.by.piece)} on ${x.by.square} attacks.`;
     case 'keepsGuard':
       return `${Sub} keeps ${own} ${P(x.guard.piece)} on ${x.guard.square}, where it guards ${own} ${P(x.target.piece)} on ${x.target.square} against ${other} ${andList(x.attackers.map((a) => P(a.piece)))}.`;
+    case 'wrongWing': {
+      const castle = mine ? x.castle : `…${x.castle}`;
+      const by = x.costCp < 80 ? 'about two-thirds of a pawn' : x.costCp < 120 ? 'about a pawn' : 'more than a pawn';
+      return `${Sub} gets ready to castle long, but the king belongs on the other wing: ${castle} is better, by ${by}.`;
+    }
+    case 'releasesTension':
+      return `${Sub} hits ${other} ${P(x.kicked.piece)} on ${x.kicked.square}, but it lets go of ${other} pawn on ${x.released}: the tension in the centre is gone.`;
     case 'backsBreak': {
       const push = mine ? x.push : `…${x.push}`;
       return `${Sub} prepares the ${push} break: now ${own} ${P(x.piece)} guards ${x.square}, where the pawn would hit ${other} pawn on ${x.hits.square}.`;
