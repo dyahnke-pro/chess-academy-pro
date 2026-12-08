@@ -52,6 +52,8 @@ import { openingSlip, mastersBook } from './openingSlip';
 import { lastTimeHere } from './lastTimeHere';
 import type { BookDepartureRow } from './bookDepartureWeakness';
 import { PIECE_NAMES } from '../types/tacticTypes';
+import { findPinLines } from './pinPressure';
+import type { GameClock } from './clockReads';
 import { planThreadTurn, type PlanThread, type PlanLineKind } from './planThread';
 import { geometryReads, type GeometryContext } from './tacticGeometry';
 import { studentMoveStructure, theirMoveStructure, boardStructure, linesStructure, type StructureRead } from './structureReads';
@@ -93,7 +95,7 @@ import { moveStops } from './moveStops';
 import { pieceOutFirst } from './pieceOutFirst';
 import { lineCut, guardCut } from './lineCut';
 import { harmlessPin, harmlessPinLine } from './harmlessPin';
-import { queenNet, queenNetLine, queenCornered } from './queenNet';
+import { queenNet, queenNetLine, queenCornered, pieceCornered } from './queenNet';
 import { bothSaved, bothSavedLine, type ReplyLine } from './bothSaved';
 import { perpetualCheck, perpetualStartedBy, perpetualLine, winningAnyway, windmill, windmillStartedBy, windmillLine } from './repeatingChecks';
 import { minorMatchup } from './minorMatchup';
@@ -228,7 +230,7 @@ import { simplifyAhead } from './simplifyAhead';
 import { noMateYet } from './noMateYet';
 import { uncontestedBishop } from './uncontestedBishop';
 import { kingQueenLine, developWhenAhead, queenGuardsMinor, bishopsVsKnights, rookVsMinors } from './principleTriggers';
-import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderPawnShutsKing, renderRetreatMade, renderRepeatForTime, renderPassantHold, renderQueenMeetsQueen, renderMutualTie, renderPushStopped, renderKeepQueens, renderKeepTheBishop, renderKnightVsKnight, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad, renderSimplifyAhead, renderNoMateYet, renderQueenCornered, renderUncontestedBishop, renderKingQueenLine, renderDevelopWhenAhead, renderQueenGuardsMinor, renderBishopsVsKnights, renderRookVsMinors, renderLineComesTo, renderLineGoesDry, renderMoveTradesLeave, renderDevelopOverGrab } from './teachingSentence';
+import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderPawnShutsKing, renderRetreatMade, renderRepeatForTime, renderPassantHold, renderQueenMeetsQueen, renderMutualTie, renderPushStopped, renderKeepQueens, renderKeepTheBishop, renderKnightVsKnight, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad, renderSimplifyAhead, renderNoMateYet, renderQueenCornered, renderUncontestedBishop, renderKingQueenLine, renderDevelopWhenAhead, renderQueenGuardsMinor, renderBishopsVsKnights, renderRookVsMinors, renderLineComesTo, renderLineGoesDry, renderPinLine, renderPieceCornered, renderRecaptureChoice, renderMoveTradesLeave, renderDevelopOverGrab } from './teachingSentence';
 import { pinnedCaptures } from './pinnedCaptures';
 import { renderPinnedCapture } from './teachingSentence';
 import { blockade, blockadeLine } from './blockade';
@@ -367,7 +369,7 @@ import type { FollowLines } from './exchangeLedger';
 import type { IntentReads } from './moveIntent';
 import { moveIntent, intentRule } from './moveIntent';
 import { moveAspects, evalReadingEvidence, signedBand } from './reviewMoveBriefing';
-import { evalWords, pawnsWords, lineComesTo, lineGoesDry, moveTradesLeave, developOverGrab } from './evalWords';
+import { evalWords, pawnsWords, lineComesTo, lineGoesDry, moveTradesLeave, recaptureChoice, developOverGrab } from './evalWords';
 import { squareReads } from './squareReads';
 import { boardJudgements } from './boardJudgements';
 import { renderDevelopmentLag, renderWingAtHome, renderPassiveTurn, renderSoundStructure, renderKingSafe, renderDecisiveThreat, renderWingPressure } from './teachingSentence';
@@ -1322,7 +1324,7 @@ export interface BoardContexts {
    *  the centre opened, the king walking out, the assets to convert, the won
    *  ending's order, the move that wins most. `history`: the moves before it
    *  from the start (empty when unknown); `before`/`after`: the engine reads. */
-  habitMoments: { words: MoveWords; student: Color; history: readonly string[]; before: readonly AnalysisLine[]; after: readonly AnalysisLine[]; every?: ReadonlyArray<{ uci: string; cp: number }> | null };
+  habitMoments: { words: MoveWords; student: Color; history: readonly string[]; before: readonly AnalysisLine[]; after: readonly AnalysisLine[]; every?: ReadonlyArray<{ uci: string; cp: number }> | null; clock?: GameClock | null };
   /** WHAT THE MOVE IS FOR (`purposeIdeas`): the room it clears for the next
    *  move in a line, where the piece heads, the x-ray it lines up, the pin it
    *  steps out of, the queen brought out, the pressure it adds, two threats at
@@ -3108,6 +3110,15 @@ export const BOARD_COMPUTERS = {
         out.push(fact({ key, claims: [key, `queen-run:${q.queen}`], text, proof: NO_PROOF.description, squares: [q.queen, q.hitter, ...q.safe], stakes: null,
           seat: mine ? 'opponent' : 'student', namesStudentMove: false, thread: LOCAL_THREAD, fen }));
       }
+      // A PIECE SHORT OF SQUARES (his "the bishop hangs and has few
+      // squares"): hit by something cheaper, one or two safe squares left.
+      for (const q of pieceCornered(fen).filter((x) => x.piece !== 'q')) {
+        const mine = q.side === student;
+        const text = renderPieceCornered({ mine, square: q.square, piece: PIECE_NAMES[q.piece] ?? 'piece', hitter: q.hitter, hitterPiece: PIECE_NAMES[q.hitterPiece] ?? 'piece', safe: q.safe });
+        const key = `piece-cornered:${q.square}`;
+        out.push(fact({ key, claims: [key], text, proof: NO_PROOF.description, squares: [q.square, q.hitter, ...q.safe], stakes: null,
+          seat: mine ? 'opponent' : 'student', namesStudentMove: false, thread: LOCAL_THREAD, fen }));
+      }
       // THE SIDE NEARLY STUCK: every piece but one (or none) loses material
       // wherever it goes. Both sides; the bind is the other side's asset.
       for (const side of [student, student === 'w' ? 'b' as const : 'w' as const]) {
@@ -3879,7 +3890,22 @@ export const BOARD_COMPUTERS = {
     surfaces: LIVE_READ,
   },
   pinPressure: {
-    read: ({ fen, student }, fact) => safe(() => conceptFact(pinPressureConcept(fen, student), fact, fen)),
+    read: ({ fen, student }, fact) => safe(() => {
+      const out: CoachFact[] = [];
+      const pp = conceptFact(pinPressureConcept(fen, student), fact, fen);
+      if (pp) out.push(pp);
+      // TWO PIECES ON ONE LINE (his "Black's e7 and f8 rooks line up on one
+      // diagonal: look for pins"): the pin before it exists, either seat.
+      for (const l of findPinLines(fen)) {
+        const mine = l.side === student;
+        const slider = l.shape === 'diagonal' ? 'bishop or queen' : 'rook or queen';
+        const text = renderPinLine({ mine, front: { square: l.front.square, piece: PIECE_NAMES[l.front.piece] ?? 'piece' }, back: { square: l.back.square, piece: PIECE_NAMES[l.back.piece] ?? 'piece' }, shape: l.shape, slider });
+        const key = `pin-line:${l.front.square}:${l.back.square}`;
+        out.push(fact({ key, claims: [key], text, proof: NO_PROOF.description, squares: [l.front.square, l.back.square, ...l.pinSquares], stakes: null,
+          seat: mine ? 'opponent' : 'student', namesStudentMove: false, thread: LOCAL_THREAD, fen }));
+      }
+      return out.length ? out : null;
+    }),
     computer: 'pinPressureConcept',
     kind: 'concept',
     phase: ANY,
@@ -7518,6 +7544,15 @@ export const BOARD_COMPUTERS = {
         out.push(placedAs(fact({ key: `goes-dry~eval~40~0~~${claim}`, claims: [claim], text, proof: NO_PROOF.description, squares: [], stakes: null,
           seat: mine ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: w.fenBefore }), 'eval', null));
       }
+      // THE RECAPTURE IS A REAL DECISION (his 475 "not automatic"): two
+      // recaptures of about the same worth, one changing the pawns.
+      const rc = recaptureChoice(w.fenBefore, w.san, before);
+      if (rc) {
+        const text = renderRecaptureChoice({ mine, square: rc.square, pawnSan: rc.pawnSan, pieceSan: rc.pieceSan, opensFile: rc.opensFile, doubledFile: rc.doubledFile, nearKing: rc.nearKing });
+        const claim = `recapture-choice:${rc.square}`;
+        out.push(placedAs(fact({ key: `recapture-choice~eval~48~0~~${claim}`, claims: [claim], text, proof: NO_PROOF.description, squares: [rc.square], stakes: null,
+          seat: mine ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: w.fenBefore }), 'eval', null));
+      }
       // WHAT THE TRADES HAND OVER (his "Bxf7+ gives Black the f-file and the
       // bishop pair"): what the material count does not show.
       const tl = moveTradesLeave(w.fenBefore, w.san, after[0]);
@@ -7674,12 +7709,12 @@ export const BOARD_COMPUTERS = {
   habitMoments: {
     // HIS RULES OF THUMB, TRIGGERED (Danya gold 2026-12-06): computed by
     // `habitMoments` off the board, the game so far and the engine's reads.
-    read: ({ words: w, student, history, before, after, every }, fact) => safe(() => {
+    read: ({ words: w, student, history, before, after, every, clock }, fact) => safe(() => {
       const out: CoachFact[] = [];
       const fenAfter = boardAfter(w.fenBefore, w.san);
       if (!fenAfter) return out;
       const key = `${w.fenBefore}|${w.san}`;
-      for (const m of habitMoments({ fenBefore: w.fenBefore, san: w.san, history, student, before, after, every: every ?? null })) {
+      for (const m of habitMoments({ fenBefore: w.fenBefore, san: w.san, history, student, before, after, every: every ?? null, clock: clock ?? null })) {
         const text = renderHabitMoment(m, w.san.replace(/[!?]+$/, ''), key);
         const squares = m.kind === 'ahead-check' ? m.loose.map((u) => u.square) : m.kind === 'fork-scan' ? m.forks.flatMap((f) => [f.square, ...f.targets.map((t) => t.square)])
           : m.kind === 'threat-bias' ? [m.hit.square] : m.kind === 'centre-locked' ? [m.white, m.black] : m.kind === 'second-move' ? [m.to] : m.kind === 'chain-defence' ? [m.pawn, m.target]

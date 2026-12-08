@@ -29,6 +29,7 @@
 //     capture elsewhere wins more.
 //
 // PURE: chess.js and the shared board readers.
+import { clockReads, type ClockRead, type GameClock } from './clockReads';
 import { Chess, type Color, type PieceSymbol, type Square } from 'chess.js';
 import { materialBalance, MATERIAL_VALUE } from './pieceValues';
 import { legalSeeGainFor } from './positionReadingService';
@@ -73,7 +74,9 @@ export type HabitMoment =
   | { kind: 'toothless'; mine: false; best: string; costCp: number }
   | { kind: 'sideline-met'; mine: false; yours: string; yourPct: number; engineBest: boolean; bookPct: number | null }
   | { kind: 'rim-for-centre'; seat: 'student'; rim: Unit; guards: Unit[] }
-  | { kind: 'think-budget'; mine: boolean; band: 'quick' | 'only'; moves: string[]; gapCp: number; played: boolean }
+  | { kind: 'think-budget'; mine: boolean; band: 'quick' | 'only' | 'complex'; moves: string[]; gapCp: number; played: boolean; captures?: number }
+  | { kind: 'clock'; read: ClockRead }
+  | { kind: 'won-not-simple'; mine: boolean; only: string; next: string; bestCp: number; nextCp: number }
   | { kind: 'dynamic'; mine: boolean; contacts: Array<{ from: string; to: string }> }
   | { kind: 'lost-early'; seat: 'student'; move: number }
   | { kind: 'punish-order'; seat: 'student'; order: string[]; next: string; gapCp: number }
@@ -241,6 +244,9 @@ export interface HabitInput {
   /** Every legal reply after the move, read (the replier's view), when the
    *  surface has them (a lesson's `everyAfter`); else null. */
   every?: ReadonlyArray<{ uci: string; cp: number }> | null;
+  /** The game's clocks and ratings (`GameRecord` fields), when the surface
+   *  has the game; null where it has none (a lesson line, a study). */
+  clock?: GameClock | null;
 }
 
 /** ≥ this lead (pawns) is material won. */
@@ -721,10 +727,32 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
     const best = moverLines[0].cp as number;
     const close = moverLines.filter((x) => best - (x.cp as number) <= 25 && x.san);
     const played = playedCost != null && playedCost <= 25;
-    if (close.length >= 3 && played) out.push({ kind: 'think-budget', mine, band: 'quick', moves: close.map((x) => x.san as string), gapCp: 0, played: true });
+    // Equal scores make a board quick only when it is quiet: with captures on
+    // the board for both sides, "many moves hold" is the engine's view after
+    // the tactics are worked out, and working them out is the long think (his
+    // 475 16.Be3: "a very complicated position, worth a long think").
+    const caps = contactsOf(i.fenBefore, mover);
+    const loaded = caps.length >= COMPLEX_CAPTURES && caps.filter((x) => x.mine).length >= 2 && caps.some((x) => !x.mine);
+    if (close.length >= 3 && played && loaded) out.push({ kind: 'think-budget', mine, band: 'complex', moves: close.map((x) => x.san as string), gapCp: 0, played: true, captures: caps.length });
+    else if (close.length >= 3 && played) out.push({ kind: 'think-budget', mine, band: 'quick', moves: close.map((x) => x.san as string), gapCp: 0, played: true });
     else if (best - (moverLines[1].cp as number) >= 60 && moverLines[0].san && Math.abs(best) < 600) {
       out.push({ kind: 'think-budget', mine, band: 'only', moves: [moverLines[0].san, moverLines[1].san ?? ''].filter(Boolean), gapCp: best - (moverLines[1].cp as number), played: playedLine === i.before[0] });
     }
+  }
+
+  // THE CLOCK AND THE OPPONENT (his clock and practical remarks), read off
+  // the game record when the surface has one.
+  if (i.clock) for (const read of clockReads(i.clock, i.student)) out.push({ kind: 'clock', read });
+
+  // WON ON THE ENGINE, NOT SIMPLE IN PRACTICE (his 475 "engine says lost, but
+  // practically it is far from simple"): the side to move is winning (three
+  // pawns or more, no mate), and only one move keeps it there — the next best
+  // gives a pawn or more back and drops under the winning bar. Either seat.
+  if (fullmoveNo >= 10 && moverLines.length >= 2 && moverLines[0].cp != null && moverLines[1].cp != null && moverLines[0].san && moverLines[1].san) {
+    const b0 = moverLines[0].cp as number; const b1 = moverLines[1].cp as number;
+    // A quiet only-move is the hard one to find; a capture or check is the move anyone looks at first.
+    const quietOnly = !/[x+#]/.test(moverLines[0].san);
+    if (quietOnly && b0 >= WON_CP && b0 < 5000 && b1 < WON_CP && b0 - b1 >= 100) out.push({ kind: 'won-not-simple', mine, only: moverLines[0].san, next: moverLines[1].san, bestCp: b0, nextCp: b1 });
   }
 
   // A DYNAMIC POSITION: pieces in contact, so the threats change every move.
@@ -960,3 +988,20 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
   }
   return out;
 }
+
+/** A board is tactically loaded from this many captures on it, both sides. */
+const COMPLEX_CAPTURES = 5;
+
+/** Every capture on `fen` (either side, asked as if to move), with whether it
+ *  is `mover`'s. */
+function contactsOf(fen: string, mover: Color): Array<{ from: string; to: string; mine: boolean }> {
+  const out: Array<{ from: string; to: string; mine: boolean }> = [];
+  for (const side of [mover, other(mover)] as Color[]) {
+    const probe = boardOf(asIfToMove(fen, side));
+    for (const m of probe?.moves({ verbose: true }) ?? []) if (m.captured && m.captured !== 'k' && !out.some((x) => x.from === m.from && x.to === m.to)) out.push({ from: m.from, to: m.to, mine: side === mover });
+  }
+  return out;
+}
+
+/** Won on the engine: three pawns or more for the side to move. */
+const WON_CP = 300;

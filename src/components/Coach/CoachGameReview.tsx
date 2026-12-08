@@ -1,3 +1,4 @@
+import type { GameClock } from '../../services/clockReads';
 import { intentWithFallback } from '../../services/movePurpose';
 import { EverythingPanel } from './EverythingPanel';
 import { positionOf } from '../../utils/samePosition';
@@ -427,6 +428,10 @@ export function CoachGameReview(props: CoachGameReviewProps): JSX.Element {
         const game = await db.games.get(gid);
         if (!game) return;
         if (!cancelled) setPlatformAccuracy(game.chesscomAccuracy ?? null);
+        // THE CLOCK AND THE RATINGS (clockReads): the record's own fields.
+        if (!cancelled && (game.clockRemainingMs?.length || game.whiteElo != null)) {
+          setGameClock({ clockRemainingMs: game.clockRemainingMs ?? [], timeControl: /\[TimeControl\s+"([^"]+)"\]/.exec(game.pgn ?? '')?.[1] ?? null, whiteElo: game.whiteElo ?? null, blackElo: game.blackElo ?? null });
+        }
         const made = await recordReviewedGame(game, playerRating ?? DEFAULT_STUDENT_RATING);
         if (made > 0) {
           void logAppAudit({
@@ -658,7 +663,8 @@ export function CoachGameReview(props: CoachGameReviewProps): JSX.Element {
   // parallel with the legacy narrativeSummary fetch; if the walk
   // narration succeeds we render the walk UI, otherwise the summary
   // card's paragraph is the graceful fallback.
-  const reviewMoveInputs = useMemo<ReviewMoveInput[]>(() => reviewMoveInputsFrom(moves, startFen), [moves, startFen]);
+  const [gameClock, setGameClock] = useState<Omit<GameClock, 'ply'> | null>(null);
+  const reviewMoveInputs = useMemo<ReviewMoveInput[]>(() => reviewMoveInputsFrom(moves, startFen).map((x) => (gameClock ? { ...x, clock: { ...gameClock, ply: x.ply - 1 } } : x)), [moves, startFen, gameClock]);
 
   // Grounded preview spine (Phase 1c) — the student's flagged moves as
   // structured citations (position + played/suggested squares), computed from

@@ -45,6 +45,16 @@ export function queenSafeSquares(fen: string, square: Square): Square[] | null {
   try { c = new Chess(fen); } catch { return null; }
   const q = c.get(square);
   if (!q || q.type !== 'q') return null;
+  return pieceSafeSquares(fen, square);
+}
+
+/** The squares the piece on `square` can go to without being won there (the
+ *  queen's read, for any piece). Null when its side is in check or no piece. */
+export function pieceSafeSquares(fen: string, square: Square): Square[] | null {
+  let c: Chess;
+  try { c = new Chess(fen); } catch { return null; }
+  const q = c.get(square);
+  if (!q || q.type === 'k') return null;
   const own = sideToMoveAs(fen, q.color);
   if (!own) return null;
   const probe = new Chess(own);
@@ -139,19 +149,28 @@ function cap(s: string): string {
 export interface QueenCornered { side: Color; queen: Square; hitter: Square; hitterPiece: string; safe: Square[] }
 
 export function queenCornered(fen: string): QueenCornered[] {
+  return pieceCornered(fen).filter((p) => p.piece === 'q').map((p) => ({ side: p.side, queen: p.square, hitter: p.hitter, hitterPiece: p.hitterPiece, safe: p.safe }));
+}
+
+/** A PIECE SHORT OF SQUARES (his "gather the data first: the bishop hangs and
+ *  has few squares"): any piece but a pawn or king, hit by something cheaper,
+ *  with one or two squares it can go to without being won (none is
+ *  `trappedPiece`'s). One path for every piece: `queenCornered` is its queen
+ *  rows. Either side, the board as it stands. */
+export interface PieceCornered { side: Color; square: Square; piece: string; hitter: Square; hitterPiece: string; safe: Square[] }
+export function pieceCornered(fen: string): PieceCornered[] {
   let c: Chess;
   try { c = new Chess(fen); } catch { return []; }
-  const out: QueenCornered[] = [];
+  const out: PieceCornered[] = [];
   for (const x of c.board().flat()) {
-    if (!x || x.type !== 'q') continue;
+    if (!x || x.type === 'p' || x.type === 'k') continue;
     const them: Color = x.color === 'w' ? 'b' : 'w';
-    const hitters = c.attackers(x.square, them).filter((s) => { const p = c.get(s); return !!p && p.type !== 'q' && p.type !== 'k'; });
+    // hit by something cheaper (a queen: by anything but a queen or the king)
+    const hitters = c.attackers(x.square, them).filter((s) => { const p = c.get(s); return !!p && p.type !== 'k' && MATERIAL_VALUE[p.type] < MATERIAL_VALUE[x.type]; });
     if (hitters.length === 0) continue;
-    const safe = queenSafeSquares(fen, x.square);
-    // No safe square at all is the trapped-piece read's (`trappedPiece.trappedAt`).
+    const safe = pieceSafeSquares(fen, x.square);
     if (!safe || safe.length === 0 || safe.length > 2) continue;
-    const hp = c.get(hitters[0]);
-    out.push({ side: x.color, queen: x.square, hitter: hitters[0], hitterPiece: hp?.type ?? 'n', safe });
+    out.push({ side: x.color, square: x.square, piece: x.type, hitter: hitters[0], hitterPiece: c.get(hitters[0])?.type ?? 'p', safe });
   }
   return out;
 }

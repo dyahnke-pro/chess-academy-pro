@@ -156,3 +156,86 @@ export const PIN_PRESSURE_WARNING = [
 export function pieceName(t: PieceSymbol): string {
   return PIECE_NAMES[t] ?? 'piece';
 }
+
+// ───────────────── two pieces on one line: look for the pin ─────────────────
+
+export interface PinLine {
+  /** The side whose pieces stand on the line. */
+  side: Color;
+  front: { square: Square; piece: PieceSymbol };
+  back: { square: Square; piece: PieceSymbol };
+  /** 'diagonal' (a bishop's or queen's line) or 'straight' (a rook's or queen's). */
+  shape: 'diagonal' | 'straight';
+  /** The empty squares beyond the front piece, nearest first, where a slider
+   *  of the other side would pin the front piece to the back one. */
+  pinSquares: Square[];
+}
+
+const LINE_VALUE: Record<string, number> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 100 };
+const DIAG = [[1, 1], [1, -1], [-1, 1], [-1, -1]] as const;
+const STRAIGHT = [[1, 0], [-1, 0], [0, 1], [0, -1]] as const;
+const sqOf = (f: number, r: number): Square | null => (f < 0 || f > 7 || r < 0 || r > 7 ? null : `${String.fromCharCode(97 + f)}${r + 1}` as Square);
+
+/**
+ * TWO PIECES ON ONE LINE (his "Black's e7 and f8 rooks line up on one
+ * diagonal: look for pins"): two pieces of one side, nothing between them, on
+ * a line the other side has a slider for — a bishop of that square colour or a
+ * queen for a diagonal, a rook or queen for a file or rank — with the back
+ * piece worth at least the front one (or the king), and empty squares beyond
+ * the front piece where that slider would pin it. Not said when a slider of
+ * the other side already stands on the line (that is the pin itself).
+ */
+export function findPinLines(fen: string): PinLine[] {
+  let c: Chess;
+  try { c = new Chess(fen); } catch { return []; }
+  const out: PinLine[] = [];
+  const at = (s: Square | null) => (s ? c.get(s) : undefined);
+  for (const row of c.board()) for (const x of row) {
+    // the front piece is a rook or queen: a pin on it costs material
+    if (!x || (x.type !== 'r' && x.type !== 'q')) continue;
+    const f0 = x.square.charCodeAt(0) - 97; const r0 = Number(x.square[1]) - 1;
+    const enemy: Color = x.color === 'w' ? 'b' : 'w';
+    for (const [shape, dirs] of [['diagonal', DIAG], ['straight', STRAIGHT]] as const) {
+      const sliders = c.board().flat().filter((p) => p && p.color === enemy && (p.type === 'q' || (shape === 'diagonal' ? p.type === 'b' && ((p.square.charCodeAt(0) + Number(p.square[1])) % 2) === ((x.square.charCodeAt(0) + Number(x.square[1])) % 2) : p.type === 'r')));
+      if (sliders.length === 0) continue;
+      for (const [df, dr] of dirs) {
+        // the back piece: the first piece behind, one of ours
+        let f = f0 + df; let r = r0 + dr; let back: Square | null = null;
+        for (; sqOf(f, r); f += df, r += dr) { const s = sqOf(f, r)!; if (at(s)) { back = s; break; } }
+        const bp = back ? at(back) : undefined;
+        if (!back || !bp || bp.color !== x.color || bp.type === 'p') continue;
+        if (bp.type !== 'k' && LINE_VALUE[bp.type] < LINE_VALUE[x.type]) continue;
+        // beyond the front piece: the empty squares, and no slider of theirs already there
+        const pin: Square[] = [];
+        let blockedBySlider = false;
+        for (let g = f0 - df, q = r0 - dr; sqOf(g, q); g -= df, q -= dr) {
+          const s = sqOf(g, q)!; const p = at(s);
+          if (p) { if (p.color === enemy && sliders.some((y) => y!.square === s)) blockedBySlider = true; break; }
+          pin.push(s);
+        }
+        if (blockedBySlider || pin.length === 0) continue;
+        // a slider of theirs can land on a pin square in one move
+        const asEnemy = withMover(fen, enemy);
+        // The front piece moves along this line itself (a queen; a rook on a
+        // file or rank): it simply takes the pinner unless the pinner is
+        // cheaper and guarded where it lands.
+        const frontRuns = x.type === 'q' || (x.type === 'r' && shape === 'straight');
+        let cheapest = Infinity;
+        try {
+          if (!asEnemy) throw new Error('no board');
+          const e = new Chess(asEnemy);
+          for (const m of e.moves({ verbose: true })) {
+            if (!pin.includes(m.to as Square) || !sliders.some((y) => y!.square === m.from)) continue;
+            if (frontRuns && (LINE_VALUE[m.piece] >= LINE_VALUE[x.type] || e.attackers(m.to as Square, enemy).filter((a) => a !== m.from).length === 0)) continue;
+            cheapest = Math.min(cheapest, LINE_VALUE[m.piece]);
+          }
+        } catch { cheapest = Infinity; }
+        if (cheapest === Infinity) continue;
+        // the pin wins something: a cheaper slider, or a dearer piece (or the king) behind
+        if (!(cheapest < LINE_VALUE[x.type] || bp.type === 'k' || LINE_VALUE[bp.type] > LINE_VALUE[x.type])) continue;
+        out.push({ side: x.color, front: { square: x.square, piece: x.type }, back: { square: back, piece: bp.type }, shape, pinSquares: pin });
+      }
+    }
+  }
+  return out;
+}
