@@ -74,16 +74,24 @@ def mark_runs(rows):
 
 
 def board_for(rows, a, b, te):
-    """The screen's board for a stretch of talk [a, b]: the frames inside it; one board ->
-    that board; several -> the one at the talk's middle (te). None when no frame read."""
+    """The screen's board for a stretch of talk [a, b]: among the frames inside it, the
+    nearest to the talk's middle (te) whose board is SURE (its run has margin >= 2), else
+    one with margin 1 (one extra exact misread needed for another board).  A stretch whose
+    only reads are ties (margin 0: a piece mid-move, an arrow on a square) is held out:
+    returns a row of kind 'tie'.  Returns (row, number of boards seen in the span)."""
     span = [r for r in rows if a - SPAN_PAD <= r['t'] <= b + SPAN_PAD]
     if not span:
         span = sorted(rows, key=lambda r: abs(r['t'] - te))[:1]
     picked = [r for r in span if r['kind'] in ('game', 'line')]
     if picked:
         boards = {placement(r['fen']) for r in picked}
+        for ok in (lambda r: r.get('runMargin', r['margin']) >= 2,
+                   lambda r: r.get('runMargin', r['margin']) >= 1):
+            good = [r for r in picked if ok(r)]
+            if good:
+                return min(good, key=lambda r: abs(r['t'] - te)), len(boards)
         r = min(picked, key=lambda r: abs(r['t'] - te))
-        return r, len(boards)
+        return dict(r, kind='tie'), len(boards)
     kinds = collections.Counter(r['kind'] for r in span)
     r = min(span, key=lambda r: abs(r['t'] - te))
     if kinds.get('other-game'):
@@ -183,14 +191,18 @@ def prev_map(boards_path):
     return prev
 
 
+EYE = os.path.join(here, 'board-eye.json')  # {video: {frame t: ok|wrong|unsure}}, by eye
+
+
 def main(v, tl_path, bank_path, ideas_src, out_dir, boards_path=None):
     prev = prev_map(boards_path)
+    eye = (json.load(open(EYE)).get(v) or {}) if os.path.exists(EYE) else {}
     tl = json.load(open(tl_path))['timeline']
     mark_runs(tl)
     bank = json.load(open(bank_path))
     spans = common.game_spans(bank)
     os.makedirs(out_dir, exist_ok=True)
-    rows = []  # (idea, register, written-to)
+    rows, docs = [], []  # (idea, register); (path, doc) written once the eye verdicts are in
     if os.path.isdir(ideas_src):
         units = units_of(bank)
         odir = os.path.join(out_dir, v); os.makedirs(odir, exist_ok=True)
@@ -211,7 +223,7 @@ def main(v, tl_path, bank_path, ideas_src, out_dir, boards_path=None):
                     stamp(idea, r, nb, u['fen'], r['t'] if r else None)
                     idea['t'] = round(te, 1)
                     rows.append((idea, common.register_of(u['t'], spans)))
-            json.dump(d, open(os.path.join(odir, os.path.basename(p)), 'w'), indent=1)
+            docs.append((os.path.join(odir, os.path.basename(p)), d))
     else:
         d = json.load(open(ideas_src))
         for idea in d['ideas']:
@@ -224,18 +236,28 @@ def main(v, tl_path, bank_path, ideas_src, out_dir, boards_path=None):
             fen_bank = idea.get('fenBank') or idea.get('fen')
             stamp(idea, r, nb, fen_bank, r['t'] if r else None)
             rows.append((idea, idea.get('register') or common.register_of(t, spans)))
-        json.dump(d, open(os.path.join(out_dir, v + '.json'), 'w'), indent=1)
+        docs.append((os.path.join(out_dir, v + '.json'), d))
+    for idea, _ in rows:  # the by-eye verdicts: a frame seen wrong or unsure is held out
+        vv = eye.get('%.1f' % idea['boardT']) if idea.get('boardT') is not None else None
+        if vv:
+            idea['boardEye'] = vv
+            if vv != 'ok' and idea['boardCheck'] in ('ok', 'fixed'):
+                idea['boardCheck'], idea['boardWhy'], idea['fen'] = 'unreadable', 'by eye: ' + vv, idea['fenBank']
+    for path, d in docs:
+        json.dump(d, open(path, 'w'), indent=1)
     rep = {'video': v, 'ideas': len(rows), 'frames': dict(collections.Counter(r['kind'] for r in tl))}
     for reg in ('live', 'review'):
         xs = [i for i, g in rows if g == reg]
         c = collections.Counter(i['boardCheck'] for i in xs)
         on = [i for i in xs if i['boardCheck'] in ('ok', 'fixed')]
         sure = [i for i in on if i.get('boardTop', 0) >= 63 and i.get('boardRunMargin', 0) >= 2]
+        eyed = [i for i in on if i not in sure and i.get('boardEye') == 'ok']
         close1 = [i for i in on if i not in sure and i.get('boardRunMargin', 0) == 1]
         close0 = [i for i in on if i not in sure and i.get('boardRunMargin', 0) == 0]
         mv = [i for i in on if i.get('moves')]
         rep[reg] = {'ideas': len(xs), 'checks': dict(c),
-                    'onBoard': len(on), 'sure': len(sure), 'close1': len(close1), 'close0': len(close0),
+                    'onBoard': len(on), 'sure': len(sure), 'close1': len(close1), 'close0': len(close0), 'closeSeenOk': len(eyed),
+                    'acc': round((len(sure) + len(eyed)) / len(on), 4) if on else None,
                     'sureShare': round(len(sure) / len(on), 4) if on else None,
                     'kinds': dict(collections.Counter(i.get('boardKind') for i in on)),
                     'movesLegalScreen': sum(1 for i in mv if legal_first(i['fen'], i['moves'])),

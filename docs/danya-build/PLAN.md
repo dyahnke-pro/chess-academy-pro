@@ -59,14 +59,14 @@ Tagging, checking and the lead's merge are done for all 40; the board check is n
 - [ ] A video whose live game cannot be found is held out of training until fixed by hand.
 
 ### 1.2 The board reader, made to pick, not read
-- [ ] The screen check reads each idea's frame and PICKS the board among the candidates:
+- [x] The screen check reads each idea's frame and PICKS the board among the candidates (`screen-track.py pick`, 2026-12-08; benchmark 5 all 100% of counted boards, see GOLD-CHECKLIST):
       the real game's positions near that time, plus the analysis lines on the table at
       that moment. A read can never invent a board (no two white queens).
-- [ ] Analysis boards (review lines not played): a candidate counts only if its line starts
+- [x] Analysis boards (review lines not played): a candidate counts only if its line starts
       from a real position of the game and every move is legal.
 - [ ] Measured separately: play boards, review-on-the-game boards, analysis-line boards.
       Each must reach 99.6%; a weak class may not hide inside a good average.
-- [ ] Every idea gets `boardCheck`: `ok` / `fixed` (moved to the right board) /
+- [x] Every idea gets `boardCheck` (`repin-boards.py`): `ok` / `fixed` (moved to the right board) /
       `other-game` (database sample → excluded) / `unreadable` (held out, named).
 
 ### 1.3 Per video, in order (a video counts as gold only when all pass)

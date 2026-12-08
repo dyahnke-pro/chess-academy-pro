@@ -20,20 +20,20 @@ far from every candidate: database samples) — excluded from training. Data: da
 | 2 | -FRuDd_oXz4 | Haiku merged | 373 | [x] 1 game, 38/38 bank moments placed | [ ] | [ ] | | | [ ] |
 | 3 | -Y5bZoD6TM0 | Haiku merged | 381 | [x] 1 game, 55/55 bank moments placed | [ ] | [ ] | | | [ ] |
 | 4 | 0ipLPOAN_m8 | Haiku merged | 455 | [x] 1 game, 74/74 bank moments placed | [ ] | [ ] | | | [ ] |
-| 5 | 1671V8LrEwk | gold (5-game benchmark) | 94 | [x] 1 game, 39/45 bank moments placed | [x] 235 frames; 72 ok, 16 fixed, 2 unreadable, 5 other-game (McNab–Rozentalis sample) | [x] 10/10 + all 2 close picks right | 100% (82/82; 80 margin≥2, 2 close seen by eye) | 100% (5/5; 2 held out unreadable) | [x] |
+| 5 | 1671V8LrEwk | gold (5-game benchmark) | 94 | [x] 1 game, 39/45 bank moments placed | [x] 235 frames; 70 ok, 17 fixed, 2 unreadable, 5 other-game (McNab–Rozentalis sample) | [x] 10/10 + both close picks | 100% (82/82; 0 held out) | 100% (5/5; 2 held out, 5 sample excluded) | [x] |
 | 6 | 1AMYr01rkHE | Haiku merged | 247 | [x] 1 game, 64/68 bank moments placed | [ ] | [ ] | | | [ ] |
 | 7 | 1rcEbI44WqE | Haiku merged | 149 | [x] 1 game, 90/90 bank moments placed | [ ] | [ ] | | | [ ] |
 | 8 | 1tbpB-Qrqds | Haiku merged | 361 | [x] 1 game, 20/20 bank moments placed | [ ] | [ ] | | | [ ] |
 | 9 | 25w0mYsx_Lk | Haiku merged | 160 | [x] 1 game, 23/23 bank moments placed | [ ] | [ ] | | | [ ] |
-| 10 | 26ZXZEiudhA | gold (5-game benchmark) | — | [x] 1 game, 38/41 bank moments placed | [ ] | [ ] | | | [ ] |
-| 11 | 2Mys0GRUgM4 | gold (5-game benchmark) | 122 | [x] 1 game, 32/33 bank moments placed | [x] 253 frames; 85 ok, 25 fixed, 12 unreadable | [x] 10/10 + all 9 close picks right | 100% (99/99; 90 margin≥2, 9 close seen by eye; 9 held out) | 100% (11/11; 3 held out) | [x] |
+| 10 | 26ZXZEiudhA | gold (5-game benchmark) | 192 | [x] 1 game, 38/41 bank moments placed | [x] 381 frames; 91 ok, 84 fixed, 12 unreadable, 5 other-game | [x] 10/10 + 17 close: 4 ok, 1 unsure held, ties held | 100% (128/128; 8 held out) | 100% (47/47; 4 held out, 5 sample excluded) | [x] |
+| 11 | 2Mys0GRUgM4 | gold (5-game benchmark) | 122 | [x] 1 game, 32/33 bank moments placed | [x] 253 frames; 80 ok, 30 fixed, 12 unreadable | [x] 10/10 + all 10 close picks | 100% (99/99; 9 held out) | 100% (11/11; 3 held out) | [x] |
 | 12 | 2cZZQyrF_HU | Haiku merged | 127 | [x] 1 game, 20/20 bank moments placed | [ ] | [ ] | | | [ ] |
 | 13 | 358seoKegqA | Haiku merged | 357 | [x] 1 game, 26/26 bank moments placed | [ ] | [ ] | | | [ ] |
 | 14 | 3XUh57mV8a8 | Haiku merged | 221 | [x] 1 game, 40/105 bank moments placed | [ ] | [ ] | | | [ ] |
 | 15 | 3dnTa3IoD9g | Haiku merged | 279 | [x] 1 game, 23/32 bank moments placed | [ ] | [ ] | | | [ ] |
 | 16 | 3nyxVHwDCTY | Haiku merged | 488 | [x] 1 game, 64/64 bank moments placed | [ ] | [ ] | | | [ ] |
-| 17 | 475QvJRimkI | gold (5-game benchmark) | — | [x] 1 game, 39/39 bank moments placed | [ ] | [ ] | | | [ ] |
-| 18 | 6si_sctYAS0 | gold (5-game benchmark) | 248 | [x] 1 game, 48/82 bank moments placed | [ ] | [ ] | | | [ ] |
+| 17 | 475QvJRimkI | gold (5-game benchmark) | 293 | [x] 1 game, 39/39 bank moments placed | [x] 756 frames; 135 ok, 104 fixed, 52 unreadable, 2 other-game | [x] 10/10 + 17 close: 16 ok, 1 wrong (held) | 100% (139/139; 29 held out) | 100% (100/100; 23 held out, 2 sample excluded) | [x] |
+| 18 | 6si_sctYAS0 | gold (5-game benchmark) | 168 gold + 248 Haiku | [x] 1 game, 48/82 bank moments placed | [x] 388 frames; 288 ok, 97 fixed, 26 unreadable, 5 other-game | [x] 20/20 (gold+Haiku) + 1 close unsure (held) | 100% (211/211; 11 held out) | 100% (174/174 incl. 72 analysis-line boards; 15 held out, 5 sample excluded) | [x] |
 | 19 | 7f2sPY2U204 | Haiku merged | 315 | [x] 1 game, 61/61 bank moments placed | [ ] | [ ] | | | [ ] |
 | 20 | 8O4UG9NtUoM | Haiku merged | 157 | [x] 1 game, 26/31 bank moments placed | [ ] | [ ] | | | [ ] |
 | 21 | 91lZ8sfu-XU | Haiku merged | 167 | [x] 1 game, 15/15 bank moments placed | [ ] | [ ] | | | [ ] |
