@@ -1,0 +1,337 @@
+{
+ "moments": [
+  {
+   "i": 45,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Leaving the pawn on d6 is going to be a pretty big mistake.",
+     "moves": [],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "d6"
+      }
+     ],
+     "fenBank": "2rqrnk1/1b3p2/p2Pp2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 w - - 0 20",
+     "boardT": 652.5,
+     "fen": "2rqrnk1/1b1P1p2/p3p2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 b - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 39,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 654.5
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "There will be an idea that uses the pawn on d6 as a decoy.",
+     "moves": [],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "d6"
+      }
+     ],
+     "fenBank": "2rqrnk1/1b3p2/p2Pp2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 w - - 0 20",
+     "boardT": 652.5,
+     "fen": "2rqrnk1/1b1P1p2/p3p2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 b - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 39,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 654.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The strain on Black's position is just too much.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2rqrnk1/1b3p2/p2Pp2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 w - - 0 20",
+     "boardT": 652.5,
+     "fen": "2rqrnk1/1b1P1p2/p3p2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 b - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 39,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 654.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's pieces are not quite capable of dealing with it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2rqrnk1/1b3p2/p2Pp2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 w - - 0 20",
+     "boardT": 652.5,
+     "fen": "2rqrnk1/1b1P1p2/p3p2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 b - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 39,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 654.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "This is not winning.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2rqrnk1/1b3p2/p2Pp2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 w - - 0 20",
+     "boardT": 652.5,
+     "fen": "2rqrnk1/1b1P1p2/p3p2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 b - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 39,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 654.5
+    }
+   ]
+  },
+  {
+   "i": 46,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "A GM would play Nf3 or Nh3 with the knight on g5.",
+     "moves": [
+      "Nf3",
+      "Nh3"
+     ],
+     "squares": [
+      "f3",
+      "h3",
+      "g5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "g5"
+      }
+     ],
+     "fenBank": "2rqrnk1/1b1P1p2/p3p2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 b - - 0 20",
+     "boardT": 677.5,
+     "fen": "2rqr1k1/1b1n1p2/p3p2Q/1p4n1/3P3P/P1NB4/1P3PP1/2R1R1K1 b - - 0 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 677.4
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "The knight is already lost, so it can ruin White's structure.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2rqrnk1/1b1P1p2/p3p2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 b - - 0 20",
+     "boardT": 677.5,
+     "fen": "2rqr1k1/1b1n1p2/p3p2Q/1p4n1/3P3P/P1NB4/1P3PP1/2R1R1K1 b - - 0 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 677.4
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After Nf3, White takes on f3 and opens the g-file.",
+     "moves": [
+      "Nf3"
+     ],
+     "squares": [
+      "f3",
+      "g2"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "g2"
+      }
+     ],
+     "fenBank": "2rqrnk1/1b1P1p2/p3p2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 b - - 0 20",
+     "boardT": 677.5,
+     "fen": "2rqr1k1/1b1n1p2/p3p2Q/1p4n1/3P3P/P1NB4/1P3PP1/2R1R1K1 b - - 0 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 677.4
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Opening the g-file could get Black checkmated unless Black is very careful.",
+     "moves": [],
+     "squares": [
+      "g2"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "2rqrnk1/1b1P1p2/p3p2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 b - - 0 20",
+     "boardT": 677.5,
+     "fen": "2rqr1k1/1b1n1p2/p3p2Q/1p4n1/3P3P/P1NB4/1P3PP1/2R1R1K1 b - - 0 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 677.4
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Nf8 would not be a bad move for Black either.",
+     "moves": [
+      "Nf8"
+     ],
+     "squares": [
+      "f8"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "2rqrnk1/1b1P1p2/p3p2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 b - - 0 20",
+     "boardT": 677.5,
+     "fen": "2rqr1k1/1b1n1p2/p3p2Q/1p4n1/3P3P/P1NB4/1P3PP1/2R1R1K1 b - - 0 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 677.4
+    },
+    {
+     "kind": "move-only",
+     "about": "board",
+     "text": "The opponent finds a queen move.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "2rqrnk1/1b1P1p2/p3p2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 b - - 0 20",
+     "boardT": 677.5,
+     "fen": "2rqr1k1/1b1n1p2/p3p2Q/1p4n1/3P3P/P1NB4/1P3PP1/2R1R1K1 b - - 0 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 677.4
+    }
+   ]
+  },
+  {
+   "i": 47,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "That line is definitely the best one so far.",
+     "moves": [
+      "d7"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [],
+     "fenBank": "2rqrnk1/1b1P1p2/p3p2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 b - - 0 20",
+     "boardT": 697.5,
+     "fen": "2rqrnk1/1b3p2/p3p2Q/1p4P1/3P4/P1NB4/1P3PP1/2R1R1K1 b - - 0 22",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 43,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 695.7
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "One idea he sees immediately is lifting a knight up.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2rqrnk1/1b1P1p2/p3p2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 b - - 0 20",
+     "boardT": 697.5,
+     "fen": "2rqrnk1/1b3p2/p3p2Q/1p4P1/3P4/P1NB4/1P3PP1/2R1R1K1 b - - 0 22",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 43,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 695.7
+    }
+   ]
+  },
+  {
+   "i": 48,
+   "ideas": []
+  }
+ ]
+}

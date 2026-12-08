@@ -1,0 +1,179 @@
+{
+ "moments": [
+  {
+   "i": 111,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Sometimes it is never too early to give back the extra piece, if you get a very good return.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 1692.5,
+     "fen": "2rqr1k1/1b1nbp1n/p2pp2p/1p2P3/3P4/P1NB1N1P/1P1Q1PP1/2R1R1K1 w - - 1 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1693.2
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A common misconception is that you must hold on to an extra piece just because the opponent sacrificed it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 1692.5,
+     "fen": "2rqr1k1/1b1nbp1n/p2pp2p/1p2P3/3P4/P1NB1N1P/1P1Q1PP1/2R1R1K1 w - - 1 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1693.2
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Nh7 is a mistake: Qxh6 follows, and then the knight goes to f8.",
+     "moves": [
+      "Nh7",
+      "Qxh6",
+      "Nf8"
+     ],
+     "squares": [
+      "h7",
+      "h6",
+      "f8"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 1677.5,
+     "fen": "2rqr1k1/1b1nbp2/p2ppn1p/1p2P3/3P4/P1NB1N1P/1P1Q1PP1/2R1R1K1 b - - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1693.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "The defensive setup is interesting, but does not quite pass muster.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 1692.5,
+     "fen": "2rqr1k1/1b1nbp1n/p2pp2p/1p2P3/3P4/P1NB1N1P/1P1Q1PP1/2R1R1K1 w - - 1 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1693.2
+    }
+   ]
+  },
+  {
+   "i": 112,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After exd6, Black no longer threatens Qg5 or Bg5, so the queen on h6 is safer.",
+     "moves": [
+      "exd6",
+      "Qg5",
+      "Bg5"
+     ],
+     "squares": [
+      "d6",
+      "h6"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 1722.5,
+     "fen": "2rqrnk1/1b3p1n/p2bp2Q/1p6/3P4/P1NB1N1P/1P3PP1/2R1R1K1 w - - 0 19",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "2rqrnk1/1b2bp1n/p2Pp2Q/1p6/3P4/P1NB1N1P/1P3PP1/2R1R1K1 b - - 0 18",
+     "boardLine": [
+      "Bxd6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1726.5
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "One idea is Be4, to accumulate the attacking force.",
+     "moves": [
+      "Be4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 1722.5,
+     "fen": "2rqrnk1/1b3p1n/p2bp2Q/1p6/3P4/P1NB1N1P/1P3PP1/2R1R1K1 w - - 0 19",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "2rqrnk1/1b2bp1n/p2Pp2Q/1p6/3P4/P1NB1N1P/1P3PP1/2R1R1K1 b - - 0 18",
+     "boardLine": [
+      "Bxd6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1726.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "White has two pawns for the piece, so White keeps something even if the attack does not work.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 1722.5,
+     "fen": "2rqrnk1/1b3p1n/p2bp2Q/1p6/3P4/P1NB1N1P/1P3PP1/2R1R1K1 w - - 0 19",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "2rqrnk1/1b2bp1n/p2Pp2Q/1p6/3P4/P1NB1N1P/1P3PP1/2R1R1K1 b - - 0 18",
+     "boardLine": [
+      "Bxd6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1726.5
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,219 @@
+{
+ "moments": [
+  {
+   "i": 117,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Leaving a pawn like this intact is a bad idea, so he should have taken the pawn.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 1892.5,
+     "fen": "2rqrnk1/1b3p1n/p2Pp2Q/1p4b1/3P4/P1NB1N1P/1P3PP1/2R1R1K1 w - - 1 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 36,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1893.2
+    },
+    {
+     "kind": "tactic-found",
+     "about": "general",
+     "text": "The deflection idea is right.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 1892.5,
+     "fen": "2rqrnk1/1b3p1n/p2Pp2Q/1p4b1/3P4/P1NB1N1P/1P3PP1/2R1R1K1 w - - 1 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 36,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1893.2
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "If Black had played Bxf3, White would have taken the bishop first, then taken on f3.",
+     "moves": [
+      "Bxf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 1892.5,
+     "fen": "2rqrnk1/1b3p1n/p2Pp2Q/1p4b1/3P4/P1NB1N1P/1P3PP1/2R1R1K1 w - - 1 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 36,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1893.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "It is too late for Black to give back the extra piece; the opportunity has left the station.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 1892.5,
+     "fen": "2rqrnk1/1b3p1n/p2Pp2Q/1p4b1/3P4/P1NB1N1P/1P3PP1/2R1R1K1 w - - 1 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 36,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1893.2
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Bg5 is the move.",
+     "moves": [
+      "Bg5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 1897.5,
+     "fen": "2rqrnk1/1b2bp1n/p2Pp2Q/1p6/3P4/P1NB1N1P/1P3PP1/2R1R1K1 b - - 0 18",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1893.2
+    }
+   ]
+  },
+  {
+   "i": 118,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "After Ng5, an even nicer idea is d7.",
+     "moves": [
+      "Ng5",
+      "d7"
+     ],
+     "squares": [
+      "g5",
+      "d7"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 1912.5,
+     "fen": "2rqrnk1/1b2bp1n/p2Pp2Q/1p6/3P4/P1NB1N1P/1P3PP1/2R1R1K1 b - - 0 18",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1926.6
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The reverse logic: distract the knight that controls h7, so it moves to d7.",
+     "moves": [
+      "d7"
+     ],
+     "squares": [
+      "h7",
+      "d7"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 1917.5,
+     "fen": "2rqrnk1/1b3p2/p2Pp2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 w - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1926.6
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Hitting the knight removes its ability to come back to h7.",
+     "moves": [],
+     "squares": [
+      "h7"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 1922.5,
+     "fen": "2rqrnk1/1b1P1p2/p3p2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 b - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 39,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1926.6
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Earlier the idea was to distract the knight controlling d7 so that it would move to h7.",
+     "moves": [],
+     "squares": [
+      "d7",
+      "h7"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 1922.5,
+     "fen": "2rqrnk1/1b1P1p2/p3p2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 b - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 39,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1926.6
+    }
+   ]
+  }
+ ]
+}

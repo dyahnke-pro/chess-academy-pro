@@ -1,0 +1,389 @@
+{
+ "moments": [
+  {
+   "i": 53,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "The pawn on d4 does the job the bishop had, securing the fourth square.",
+     "moves": [],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "d4"
+      }
+     ],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "3qrnk1/1br2p2/p3p2Q/1p4P1/3P4/P1NB4/1P3PP1/2R1R1K1 w - - 1 23",
+     "boardT": 802.5,
+     "fen": "3qrnk1/1br2p2/p3p2Q/1p4P1/3P4/P1NB4/1P3PP1/2R1R1K1 w - - 1 23",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 44,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 806.1
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Black is trying Nh7.",
+     "moves": [
+      "Nh7"
+     ],
+     "squares": [
+      "h7"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "f8"
+      }
+     ],
+     "fenBank": "3qrnk1/1br2p2/p3p2Q/1p4P1/3P4/P1NB4/1P3PP1/2R1R1K1 w - - 1 23",
+     "boardT": 802.5,
+     "fen": "3qrnk1/1br2p2/p3p2Q/1p4P1/3P4/P1NB4/1P3PP1/2R1R1K1 w - - 1 23",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 44,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 806.1
+    }
+   ]
+  },
+  {
+   "i": 54,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Black's best is to defend.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3qrnk1/1br2p2/p3p2Q/1p4P1/3PB3/P1N5/1P3PP1/2R1R1K1 b - - 2 23",
+     "boardT": 812.5,
+     "fen": "3qr1k1/2r2p1n/p3p2Q/1p4P1/3PN3/P7/1P3PP1/2R1R1K1 w - - 1 25",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 48,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 813.8
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The move to play is Nf6.",
+     "moves": [
+      "Nf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "3qrnk1/1br2p2/p3p2Q/1p4P1/3PB3/P1N5/1P3PP1/2R1R1K1 b - - 2 23",
+     "boardT": 812.5,
+     "fen": "3qr1k1/2r2p1n/p3p2Q/1p4P1/3PN3/P7/1P3PP1/2R1R1K1 w - - 1 25",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 48,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 813.8
+    }
+   ]
+  },
+  {
+   "i": 55,
+   "ideas": []
+  },
+  {
+   "i": 56,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Nf6 is the move to play.",
+     "moves": [
+      "Nf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "e4"
+      }
+     ],
+     "fenBank": "3qrnk1/2r2p2/p3p2Q/1p4P1/3PN3/P7/1P3PP1/2R1R1K1 b - - 0 24",
+     "boardT": 827.5,
+     "fen": "3qr1k1/2r2p1n/p3pN1Q/1p4P1/3P4/P7/1P3PP1/2R1R1K1 b - - 2 25",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 49,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 834.7
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After Nf6 gxf6, Qg7 is unstoppable.",
+     "moves": [
+      "Nf6",
+      "gxf6",
+      "Qg7"
+     ],
+     "squares": [
+      "f6",
+      "g7"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "h6"
+      }
+     ],
+     "fenBank": "3qrnk1/2r2p2/p3p2Q/1p4P1/3PN3/P7/1P3PP1/2R1R1K1 b - - 0 24",
+     "boardT": 827.5,
+     "fen": "3qr1k1/2r2p1n/p3pN1Q/1p4P1/3P4/P7/1P3PP1/2R1R1K1 b - - 2 25",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 49,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 834.7
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Black can stop it only by giving up the queen.",
+     "moves": [
+      "Qg7"
+     ],
+     "squares": [
+      "g7"
+     ],
+     "pieces": [],
+     "fenBank": "3qrnk1/2r2p2/p3p2Q/1p4P1/3PN3/P7/1P3PP1/2R1R1K1 b - - 0 24",
+     "boardT": 832.5,
+     "fen": "3qr1k1/2r2p2/p3pP1Q/1p6/3P4/P7/1P3PP1/2R1R1K1 b - - 0 26",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 51,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 834.7
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Taking the rook first was also possible, but this is more efficient.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3qrnk1/2r2p2/p3p2Q/1p4P1/3PN3/P7/1P3PP1/2R1R1K1 b - - 0 24",
+     "boardT": 832.5,
+     "fen": "3qr1k1/2r2p2/p3pP1Q/1p6/3P4/P7/1P3PP1/2R1R1K1 b - - 0 26",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 51,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 834.7
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "The classic lobster mate on g7 follows.",
+     "moves": [
+      "Qg7"
+     ],
+     "squares": [
+      "g7"
+     ],
+     "pieces": [],
+     "fenBank": "3qrnk1/2r2p2/p3p2Q/1p4P1/3PN3/P7/1P3PP1/2R1R1K1 b - - 0 24",
+     "boardT": 832.5,
+     "fen": "3qr1k1/2r2p2/p3pP1Q/1p6/3P4/P7/1P3PP1/2R1R1K1 b - - 0 26",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 51,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 834.7
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black defended very well for a long time, and it was close.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3qrnk1/2r2p2/p3p2Q/1p4P1/3PN3/P7/1P3PP1/2R1R1K1 b - - 0 24",
+     "boardT": 832.5,
+     "fen": "3qr1k1/2r2p2/p3pP1Q/1p6/3P4/P7/1P3PP1/2R1R1K1 b - - 0 26",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 51,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 834.7
+    }
+   ]
+  },
+  {
+   "i": 57,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black finds the move, but it doesn't matter.",
+     "moves": [
+      "Nh7"
+     ],
+     "squares": [
+      "h7"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "h7"
+      }
+     ],
+     "fenBank": "3qr1k1/2r2p1n/p3p2Q/1p4P1/3PN3/P7/1P3PP1/2R1R1K1 w - - 1 25",
+     "boardT": 862.5,
+     "fen": "4r1k1/2r2p2/p3pQ2/1p6/3P4/P7/1P3PP1/2R1R1K1 b - - 0 27",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 53,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 860.2
+    }
+   ]
+  },
+  {
+   "i": 52,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "The most immediate of the ideas he mentioned is the strongest.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "2rqrnk1/1b3p2/p3p2Q/1p4P1/3P4/P1NB4/1P3PP1/2R1R1K1 b - - 0 22",
+     "boardT": 782.5,
+     "fen": "3qrnk1/2r2p2/p3p2Q/1p4P1/3PN3/P7/1P3PP1/2R1R1K1 b - - 0 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 47,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 784.7
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Once the knight reaches f6, Black cannot stop the lobster idea and the game is over.",
+     "moves": [
+      "Nf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "2rqrnk1/1b3p2/p3p2Q/1p4P1/3P4/P1NB4/1P3PP1/2R1R1K1 b - - 0 22",
+     "boardT": 782.5,
+     "fen": "3qrnk1/2r2p2/p3p2Q/1p4P1/3PN3/P7/1P3PP1/2R1R1K1 b - - 0 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 47,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 784.7
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "d5 would be less good, since after the capture on d5 the diagonal is blocked.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "2rqrnk1/1b3p2/p3p2Q/1p4P1/3P4/P1NB4/1P3PP1/2R1R1K1 b - - 0 22",
+     "boardT": 782.5,
+     "fen": "3qrnk1/2r2p2/p3p2Q/1p4P1/3PN3/P7/1P3PP1/2R1R1K1 b - - 0 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 47,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 784.7
+    }
+   ]
+  }
+ ]
+}

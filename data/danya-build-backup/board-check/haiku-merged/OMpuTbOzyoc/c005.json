@@ -1,0 +1,436 @@
+{
+ "moments": [
+  {
+   "i": 26,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Rc1 is a very unoriginal move.",
+     "moves": [
+      "Rc1"
+     ],
+     "squares": [
+      "c1"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "c1"
+      }
+     ],
+     "fenBank": "r2q1rk1/1b1nbppp/p2ppn2/1p6/3PPB2/P1NB1N2/1P3PPP/2RQR1K1 b - - 4 12",
+     "boardT": 312.5,
+     "fen": "r2q1rk1/1b1nbppp/p2ppn2/1p6/3PPB2/P1NB1N2/1P3PPP/2RQR1K1 b - - 4 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 314.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Rc1 is a simple and healthy move.",
+     "moves": [
+      "Rc1"
+     ],
+     "squares": [
+      "c1"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "c1"
+      }
+     ],
+     "fenBank": "r2q1rk1/1b1nbppp/p2ppn2/1p6/3PPB2/P1NB1N2/1P3PPP/2RQR1K1 b - - 4 12",
+     "boardT": 312.5,
+     "fen": "r2q1rk1/1b1nbppp/p2ppn2/1p6/3PPB2/P1NB1N2/1P3PPP/2RQR1K1 b - - 4 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 314.2
+    }
+   ]
+  },
+  {
+   "i": 27,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "One more move eliminates the headaches: h3.",
+     "moves": [
+      "h3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": [],
+     "fenBank": "2rq1rk1/1b1nbppp/p2ppn2/1p6/3PPB2/P1NB1N2/1P3PPP/2RQR1K1 w - - 5 13",
+     "boardT": 327.5,
+     "fen": "2rq1rk1/1b1nbppp/p2ppn2/1p6/3PPB2/P1NB1N2/1P3PPP/2RQR1K1 w - - 5 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 24,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 325.3
+    },
+    {
+     "kind": "practical",
+     "about": "try",
+     "text": "h3 is a move to make only if you have the luxury of making it.",
+     "moves": [
+      "h3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": [],
+     "fenBank": "2rq1rk1/1b1nbppp/p2ppn2/1p6/3PPB2/P1NB1N2/1P3PPP/2RQR1K1 w - - 5 13",
+     "boardT": 327.5,
+     "fen": "2rq1rk1/1b1nbppp/p2ppn2/1p6/3PPB2/P1NB1N2/1P3PPP/2RQR1K1 w - - 5 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 24,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 325.3
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "h3 creates some lift.",
+     "moves": [
+      "h3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": [],
+     "fenBank": "2rq1rk1/1b1nbppp/p2ppn2/1p6/3PPB2/P1NB1N2/1P3PPP/2RQR1K1 w - - 5 13",
+     "boardT": 327.5,
+     "fen": "2rq1rk1/1b1nbppp/p2ppn2/1p6/3PPB2/P1NB1N2/1P3PPP/2RQR1K1 w - - 5 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 24,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 325.3
+    },
+    {
+     "kind": "piece-square",
+     "about": "try",
+     "text": "After Nh5, the bishop can drop back to h2 in London style.",
+     "moves": [
+      "Nh5",
+      "Bh2"
+     ],
+     "squares": [
+      "h5",
+      "h2"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "f4"
+      }
+     ],
+     "fenBank": "2rq1rk1/1b1nbppp/p2ppn2/1p6/3PPB2/P1NB1N2/1P3PPP/2RQR1K1 w - - 5 13",
+     "boardT": 327.5,
+     "fen": "2rq1rk1/1b1nbppp/p2ppn2/1p6/3PPB2/P1NB1N2/1P3PPP/2RQR1K1 w - - 5 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 24,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 325.3
+    }
+   ]
+  },
+  {
+   "i": 28,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "h3 is not necessarily forced.",
+     "moves": [
+      "h3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": [],
+     "fenBank": "2rq1rk1/1b1nbppp/p2ppn2/1p6/3PPB2/P1NB1N1P/1P3PP1/2RQR1K1 b - - 0 13",
+     "boardT": 332.5,
+     "fen": "2rq1rk1/1b1nbppp/p2ppn2/1p6/3PPB2/P1NB1N1P/1P3PP1/2RQR1K1 b - - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 24,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "h3",
+     "t": 336.1
+    }
+   ]
+  },
+  {
+   "i": 29,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "h6 is a mistake for Black.",
+     "moves": [
+      "h6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [],
+     "fenBank": "2rq1rk1/1b1nbpp1/p2ppn1p/1p6/3PPB2/P1NB1N1P/1P3PP1/2RQR1K1 w - - 0 14",
+     "boardT": 352.5,
+     "fen": "2rq1rk1/1b1nbpp1/p2ppn1p/1p6/3PPB2/P1NB1N1P/1P3PP1/2RQR1K1 w - - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 353.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black is much more passive than White.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2rq1rk1/1b1nbpp1/p2ppn1p/1p6/3PPB2/P1NB1N1P/1P3PP1/2RQR1K1 w - - 0 14",
+     "boardT": 352.5,
+     "fen": "2rq1rk1/1b1nbpp1/p2ppn1p/1p6/3PPB2/P1NB1N1P/1P3PP1/2RQR1K1 w - - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 353.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White's attacking capabilities here are far greater than Black's.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2rq1rk1/1b1nbpp1/p2ppn1p/1p6/3PPB2/P1NB1N1P/1P3PP1/2RQR1K1 w - - 0 14",
+     "boardT": 352.5,
+     "fen": "2rq1rk1/1b1nbpp1/p2ppn1p/1p6/3PPB2/P1NB1N1P/1P3PP1/2RQR1K1 w - - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 353.5
+    },
+    {
+     "kind": "other-game",
+     "about": "board",
+     "text": "He has played this classic idea many times against other GMs.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2rq1rk1/1b1nbpp1/p2ppn1p/1p6/3PPB2/P1NB1N1P/1P3PP1/2RQR1K1 w - - 0 14",
+     "boardT": 352.5,
+     "fen": "2rq1rk1/1b1nbpp1/p2ppn1p/1p6/3PPB2/P1NB1N1P/1P3PP1/2RQR1K1 w - - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 353.5
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "The bishop on f4 is staring right at the h6 pawn.",
+     "moves": [
+      "Bf4"
+     ],
+     "squares": [
+      "f4",
+      "h6"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "f4"
+      }
+     ],
+     "fenBank": "2rq1rk1/1b1nbpp1/p2ppn1p/1p6/3PPB2/P1NB1N1P/1P3PP1/2RQR1K1 w - - 0 14",
+     "boardT": 352.5,
+     "fen": "2rq1rk1/1b1nbpp1/p2ppn1p/1p6/3PPB2/P1NB1N1P/1P3PP1/2RQR1K1 w - - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 353.5
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "A bishop staring at a pawn should set off a tactical alarm.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2rq1rk1/1b1nbpp1/p2ppn1p/1p6/3PPB2/P1NB1N1P/1P3PP1/2RQR1K1 w - - 0 14",
+     "boardT": 352.5,
+     "fen": "2rq1rk1/1b1nbpp1/p2ppn1p/1p6/3PPB2/P1NB1N1P/1P3PP1/2RQR1K1 w - - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 353.5
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Sacrificing on h6 immediately is premature.",
+     "moves": [
+      "Bxh6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "f4"
+      }
+     ],
+     "fenBank": "2rq1rk1/1b1nbpp1/p2ppn1p/1p6/3PPB2/P1NB1N1P/1P3PP1/2RQR1K1 w - - 0 14",
+     "boardT": 352.5,
+     "fen": "2rq1rk1/1b1nbpp1/p2ppn1p/1p6/3PPB2/P1NB1N1P/1P3PP1/2RQR1K1 w - - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 353.5
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "White can prepare the sacrifice on h6.",
+     "moves": [],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [],
+     "fenBank": "2rq1rk1/1b1nbpp1/p2ppn1p/1p6/3PPB2/P1NB1N1P/1P3PP1/2RQR1K1 w - - 0 14",
+     "boardT": 352.5,
+     "fen": "2rq1rk1/1b1nbpp1/p2ppn1p/1p6/3PPB2/P1NB1N1P/1P3PP1/2RQR1K1 w - - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 353.5
+    }
+   ]
+  },
+  {
+   "i": 30,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "The queen goes to d2.",
+     "moves": [
+      "Qd2"
+     ],
+     "squares": [
+      "d2"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d2"
+      }
+     ],
+     "fenBank": "2rq1rk1/1b1nbpp1/p2ppn1p/1p6/3PPB2/P1NB1N1P/1P1Q1PP1/2R1R1K1 b - - 1 14",
+     "boardT": 367.5,
+     "fen": "2rq1rk1/1b1nbpp1/p2ppn1p/1p6/3PPB2/P1NB1N1P/1P1Q1PP1/2R1R1K1 b - - 1 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Qd2",
+     "t": 370.2
+    }
+   ]
+  }
+ ]
+}

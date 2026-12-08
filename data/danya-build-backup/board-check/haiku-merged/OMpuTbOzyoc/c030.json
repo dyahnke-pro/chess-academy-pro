@@ -1,0 +1,236 @@
+{
+ "moments": [
+  {
+   "i": 119,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "He would have played h4, and the move order matters here.",
+     "moves": [
+      "h4"
+     ],
+     "squares": [
+      "h4"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 1957.5,
+     "fen": "2rqrnk1/1b3p2/p2Pp2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 w - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1959.9
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Distracting the knight no longer works.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 1957.5,
+     "fen": "2rqrnk1/1b3p2/p2Pp2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 w - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1959.9
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Queen takes d7 is possible now, because Black's queen makes it possible.",
+     "moves": [
+      "Qxd7"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 1957.5,
+     "fen": "2rqrnk1/1b3p2/p2Pp2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 w - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1959.9
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "He reviews the concept of type one and type two undefended pieces.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 1957.5,
+     "fen": "2rqrnk1/1b3p2/p2Pp2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 w - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1959.9
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He covered this in his five-minute speedrun and less so in the ten-minute one.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta",
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 1957.5,
+     "fen": "2rqrnk1/1b3p2/p2Pp2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 w - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1959.9
+    }
+   ]
+  },
+  {
+   "i": 120,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A type one undefended piece is not protected by any other piece.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 1992.5,
+     "fen": "2rqrnk1/1b3p2/p2Pp2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 w - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1993.3
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "A bishop on b7 counts as a type one undefended piece.",
+     "moves": [
+      "Bb7"
+     ],
+     "squares": [
+      "b7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "b7"
+      }
+     ],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 1992.5,
+     "fen": "2rqrnk1/1b3p2/p2Pp2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 w - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1993.3
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A type two undefended piece is protected by only one other piece; pawns are treated differently.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 1992.5,
+     "fen": "2rqrnk1/1b3p2/p2Pp2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 w - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1993.3
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A piece protected by a pawn counts as defended.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 1992.5,
+     "fen": "2rqrnk1/1b3p2/p2Pp2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 w - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1993.3
+    },
+    {
+     "kind": "weakness",
+     "about": "try",
+     "text": "A knight on g5 would be a type two undefended piece.",
+     "moves": [],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 1992.5,
+     "fen": "2rqrnk1/1b3p2/p2Pp2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 w - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1993.3
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,288 @@
+{
+ "moments": [
+  {
+   "i": 35,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "As a general rule he tries to play soundly.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2rqr1k1/1b1nbp2/p2ppn1p/1p2P3/3P4/P1NB1N1P/1P1Q1PP1/2R1R1K1 b - - 0 16",
+     "boardT": 457.5,
+     "fen": "2rqr1k1/1b1nbp2/p2ppn1p/1p2P3/3P4/P1NB1N1P/1P1Q1PP1/2R1R1K1 b - - 0 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 31,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 456.7
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Sometimes you can bend the rules a little to show an idea.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2rqr1k1/1b1nbp2/p2ppn1p/1p2P3/3P4/P1NB1N1P/1P1Q1PP1/2R1R1K1 b - - 0 16",
+     "boardT": 457.5,
+     "fen": "2rqr1k1/1b1nbp2/p2ppn1p/1p2P3/3P4/P1NB1N1P/1P1Q1PP1/2R1R1K1 b - - 0 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 31,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 456.7
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "This idea is dubious.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2rqr1k1/1b1nbp2/p2ppn1p/1p2P3/3P4/P1NB1N1P/1P1Q1PP1/2R1R1K1 b - - 0 16",
+     "boardT": 457.5,
+     "fen": "2rqr1k1/1b1nbp2/p2ppn1p/1p2P3/3P4/P1NB1N1P/1P1Q1PP1/2R1R1K1 b - - 0 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 31,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 456.7
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He will show a couple of lines after the game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta",
+     "fenBank": "2rqr1k1/1b1nbp2/p2ppn1p/1p2P3/3P4/P1NB1N1P/1P1Q1PP1/2R1R1K1 b - - 0 16",
+     "boardT": 457.5,
+     "fen": "2rqr1k1/1b1nbp2/p2ppn1p/1p2P3/3P4/P1NB1N1P/1P1Q1PP1/2R1R1K1 b - - 0 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 31,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 456.7
+    }
+   ]
+  },
+  {
+   "i": 36,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Nh7 is not the way to find a good defence.",
+     "moves": [
+      "Nh7"
+     ],
+     "squares": [
+      "h7"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "h7"
+      }
+     ],
+     "fenBank": "2rqr1k1/1b1nbp1n/p2pp2p/1p2P3/3P4/P1NB1N1P/1P1Q1PP1/2R1R1K1 w - - 1 17",
+     "boardT": 467.5,
+     "fen": "2rqr1k1/1b1nbp1n/p2pp2p/1p2P3/3P4/P1NB1N1P/1P1Q1PP1/2R1R1K1 w - - 1 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Nh7",
+     "t": 471.7
+    }
+   ]
+  },
+  {
+   "i": 37,
+   "ideas": []
+  },
+  {
+   "i": 38,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Taking on h7 is a leap of faith, not a bad idea.",
+     "moves": [],
+     "squares": [
+      "h7"
+     ],
+     "pieces": [],
+     "fenBank": "2rqrnk1/1b2bp1n/p2pp2Q/1p2P3/3P4/P1NB1N1P/1P3PP1/2R1R1K1 w - - 1 18",
+     "boardT": 482.5,
+     "fen": "2rqrnk1/1b2bp1n/p2pp2Q/1p2P3/3P4/P1NB1N1P/1P3PP1/2R1R1K1 w - - 1 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 483.6
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black is not going to go quietly.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2rqrnk1/1b2bp1n/p2pp2Q/1p2P3/3P4/P1NB1N1P/1P3PP1/2R1R1K1 w - - 1 18",
+     "boardT": 482.5,
+     "fen": "2rqrnk1/1b2bp1n/p2pp2Q/1p2P3/3P4/P1NB1N1P/1P3PP1/2R1R1K1 w - - 1 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 483.6
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "First identify the sources of danger and where the threats come from.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2rqrnk1/1b2bp1n/p2pp2Q/1p2P3/3P4/P1NB1N1P/1P3PP1/2R1R1K1 w - - 1 18",
+     "boardT": 482.5,
+     "fen": "2rqrnk1/1b2bp1n/p2pp2Q/1p2P3/3P4/P1NB1N1P/1P3PP1/2R1R1K1 w - - 1 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 483.6
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Black's Bg5 is a pretty dangerous idea that involves the queen.",
+     "moves": [
+      "Bg5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "e7"
+      }
+     ],
+     "fenBank": "2rqrnk1/1b2bp1n/p2pp2Q/1p2P3/3P4/P1NB1N1P/1P3PP1/2R1R1K1 w - - 1 18",
+     "boardT": 482.5,
+     "fen": "2rqrnk1/1b2bp1n/p2pp2Q/1p2P3/3P4/P1NB1N1P/1P3PP1/2R1R1K1 w - - 1 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 483.6
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "The way to deal with Black's Bg5 idea is simply to take.",
+     "moves": [
+      "Bg5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "2rqrnk1/1b2bp1n/p2pp2Q/1p2P3/3P4/P1NB1N1P/1P3PP1/2R1R1K1 w - - 1 18",
+     "boardT": 482.5,
+     "fen": "2rqrnk1/1b2bp1n/p2pp2Q/1p2P3/3P4/P1NB1N1P/1P3PP1/2R1R1K1 w - - 1 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 483.6
+    }
+   ]
+  },
+  {
+   "i": 39,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "Taking on d6 is how to deal with the idea.",
+     "moves": [
+      "exd6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "e5"
+      }
+     ],
+     "fenBank": "2rqrnk1/1b2bp1n/p2pp2Q/1p2P3/3P4/P1NB1N1P/1P3PP1/2R1R1K1 w - - 1 18",
+     "boardT": 502.5,
+     "fen": "2rqrnk1/1b2bp1n/p2pp2Q/1p2P3/3P4/P1NB1N1P/1P3PP1/2R1R1K1 w - - 1 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 501.1
+    }
+   ]
+  }
+ ]
+}

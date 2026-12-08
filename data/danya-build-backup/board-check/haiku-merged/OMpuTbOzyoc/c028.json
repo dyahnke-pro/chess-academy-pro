@@ -1,0 +1,172 @@
+{
+ "moments": [
+  {
+   "i": 115,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Bg5 leads to some very cool complications.",
+     "moves": [
+      "Bg5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 1822.5,
+     "fen": "2rqrnk1/1b2bp1n/p2Pp2Q/1p6/3P4/P1NB1N1P/1P3PP1/2R1R1K1 b - - 0 18",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1826.5
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The idea of d7 could come in very handy.",
+     "moves": [
+      "d7"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 1822.5,
+     "fen": "2rqrnk1/1b2bp1n/p2Pp2Q/1p6/3P4/P1NB1N1P/1P3PP1/2R1R1K1 b - - 0 18",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1826.5
+    }
+   ]
+  },
+  {
+   "i": 116,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "d7 could be very strong if the knight on f8 could be eliminated.",
+     "moves": [
+      "d7"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 1872.5,
+     "fen": "2r1rnk1/1b3p1n/p2Pp3/1p4Q1/3P4/P1NB3P/1P3PP1/2R1R1K1 b - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "2rqrnk1/1b3p1n/p2Pp2Q/1p4N1/3P4/P1NB3P/1P3PP1/2R1R1K1 b - - 0 19",
+     "boardLine": [
+      "Qxg5",
+      "Qxg5+"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1859.9
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If you can deal with the threat of checkmate, you play d7 and win one of the rooks.",
+     "moves": [
+      "d7"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 1872.5,
+     "fen": "2r1rnk1/1b3p1n/p2Pp3/1p4Q1/3P4/P1NB3P/1P3PP1/2R1R1K1 b - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "2rqrnk1/1b3p1n/p2Pp2Q/1p4N1/3P4/P1NB3P/1P3PP1/2R1R1K1 b - - 0 19",
+     "boardLine": [
+      "Qxg5",
+      "Qxg5+"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1859.9
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Taking and playing d7 directly fails, since the knight is still on f8.",
+     "moves": [
+      "d7"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 1872.5,
+     "fen": "2r1rnk1/1b3p1n/p2Pp3/1p4Q1/3P4/P1NB3P/1P3PP1/2R1R1K1 b - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "2rqrnk1/1b3p1n/p2Pp2Q/1p4N1/3P4/P1NB3P/1P3PP1/2R1R1K1 b - - 0 19",
+     "boardLine": [
+      "Qxg5",
+      "Qxg5+"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1859.9
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "The intermediate move is Bxh7 with check, then you take, and then play d7.",
+     "moves": [
+      "Bxh7+",
+      "d7"
+     ],
+     "squares": [
+      "h7",
+      "d7"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 1872.5,
+     "fen": "2r1rnk1/1b3p1n/p2Pp3/1p4Q1/3P4/P1NB3P/1P3PP1/2R1R1K1 b - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "2rqrnk1/1b3p1n/p2Pp2Q/1p4N1/3P4/P1NB3P/1P3PP1/2R1R1K1 b - - 0 19",
+     "boardLine": [
+      "Qxg5",
+      "Qxg5+"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1859.9
+    }
+   ]
+  }
+ ]
+}

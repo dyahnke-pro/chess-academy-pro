@@ -1,0 +1,233 @@
+{
+ "moments": [
+  {
+   "i": 107,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A piece is a very valuable bargaining chip, which can be sacrificed when the time is right.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 1557.5,
+     "fen": "2rqr1k1/1b1nbp2/p3pn1p/1p2P3/8/P1NB1N1P/1P1Q1PP1/2R1R1K1 b - - 0 17",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "2rqr1k1/1b1nbp2/p2ppn1p/1p2P3/3P4/P1NB1N1P/1P1Q1PP1/2R1R1K1 b - - 0 16",
+     "boardLine": [
+      "dxe5",
+      "dxe5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1559.8
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "The first way for Black is Bxf3.",
+     "moves": [
+      "Bxf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 1557.5,
+     "fen": "2rqr1k1/1b1nbp2/p3pn1p/1p2P3/8/P1NB1N1P/1P1Q1PP1/2R1R1K1 b - - 0 17",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "2rqr1k1/1b1nbp2/p2ppn1p/1p2P3/3P4/P1NB1N1P/1P1Q1PP1/2R1R1K1 b - - 0 16",
+     "boardLine": [
+      "dxe5",
+      "dxe5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1559.8
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The point is not to hold on to the extra piece. White can play exf6, Bf6 and gxf3, and White is restored.",
+     "moves": [
+      "exf6",
+      "Bf6",
+      "gxf3"
+     ],
+     "squares": [
+      "f6",
+      "f3"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 1557.5,
+     "fen": "2rqr1k1/1b1nbp2/p3pn1p/1p2P3/8/P1NB1N1P/1P1Q1PP1/2R1R1K1 b - - 0 17",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "2rqr1k1/1b1nbp2/p2ppn1p/1p2P3/3P4/P1NB1N1P/1P1Q1PP1/2R1R1K1 b - - 0 16",
+     "boardLine": [
+      "dxe5",
+      "dxe5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1559.8
+    }
+   ]
+  },
+  {
+   "i": 108,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Material is equal, but White's king is the problem.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 1592.5,
+     "fen": "2rqr1k1/3n1p2/p3pb1p/1p6/8/P1NB1P1P/1P1Q1P2/2R1R1K1 b - - 0 19",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "2rqr1k1/1b1nbp2/p2ppn1p/1p2P3/3P4/P1NB1N1P/1P1Q1PP1/2R1R1K1 b - - 0 16",
+     "boardLine": [
+      "dxe5",
+      "dxe5",
+      "Bxf3",
+      "exf6",
+      "Bxf6",
+      "gxf3"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1593.1
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If you are tactically sharp, you will notice the queen standoff, and Black can exploit it to his favour.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 1592.5,
+     "fen": "2rqr1k1/3n1p2/p3pb1p/1p6/8/P1NB1P1P/1P1Q1P2/2R1R1K1 b - - 0 19",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "2rqr1k1/1b1nbp2/p2ppn1p/1p2P3/3P4/P1NB1N1P/1P1Q1PP1/2R1R1K1 b - - 0 16",
+     "boardLine": [
+      "dxe5",
+      "dxe5",
+      "Bxf3",
+      "exf6",
+      "Bxf6",
+      "gxf3"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1593.1
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "The bishop is hanging, and Black threatens a royal fork.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 1592.5,
+     "fen": "2rqr1k1/3n1p2/p3pb1p/1p6/8/P1NB1P1P/1P1Q1P2/2R1R1K1 b - - 0 19",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "2rqr1k1/1b1nbp2/p2ppn1p/1p2P3/3P4/P1NB1N1P/1P1Q1PP1/2R1R1K1 b - - 0 16",
+     "boardLine": [
+      "dxe5",
+      "dxe5",
+      "Bxf3",
+      "exf6",
+      "Bxf6",
+      "gxf3"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1593.1
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "White cannot hold on here.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 1592.5,
+     "fen": "2rqr1k1/3n1p2/p3pb1p/1p6/8/P1NB1P1P/1P1Q1P2/2R1R1K1 b - - 0 19",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "2rqr1k1/1b1nbp2/p2ppn1p/1p2P3/3P4/P1NB1N1P/1P1Q1PP1/2R1R1K1 b - - 0 16",
+     "boardLine": [
+      "dxe5",
+      "dxe5",
+      "Bxf3",
+      "exf6",
+      "Bxf6",
+      "gxf3"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1593.1
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Bg5 creates pins, which he would consider as White.",
+     "moves": [
+      "Bg5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 1592.5,
+     "fen": "2rqr1k1/3n1p2/p3pb1p/1p6/8/P1NB1P1P/1P1Q1P2/2R1R1K1 b - - 0 19",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "2rqr1k1/1b1nbp2/p2ppn1p/1p2P3/3P4/P1NB1N1P/1P1Q1PP1/2R1R1K1 b - - 0 16",
+     "boardLine": [
+      "dxe5",
+      "dxe5",
+      "Bxf3",
+      "exf6",
+      "Bxf6",
+      "gxf3"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1593.1
+    }
+   ]
+  }
+ ]
+}

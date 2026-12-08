@@ -1,0 +1,250 @@
+{
+ "moments": [
+  {
+   "i": 121,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A queen is a poor defender, because it is easy to distract.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 2027.5,
+     "fen": "2r1r1k1/1b1n1p2/p3pq1Q/1p4n1/3P3P/P1NB4/1P3PP1/2R1R1K1 w - - 1 22",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "2rqr1k1/1b1n1p2/p3p2Q/1p4n1/3P3P/P1NB4/1P3PP1/2R1R1K1 b - - 0 21",
+     "boardLine": [
+      "Qf6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2026.6
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Queen takes d7 is not possible, because of Qg5.",
+     "moves": [
+      "Qxd7",
+      "Qg5"
+     ],
+     "squares": [
+      "d7",
+      "g5"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 2017.5,
+     "fen": "2rqrnk1/1b1P1p2/p3p2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 b - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 39,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2026.6
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After the knight goes to h4, the knight is trapped.",
+     "moves": [
+      "Nh4"
+     ],
+     "squares": [
+      "h4"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 2027.5,
+     "fen": "2r1r1k1/1b1n1p2/p3pq1Q/1p4n1/3P3P/P1NB4/1P3PP1/2R1R1K1 w - - 1 22",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "2rqr1k1/1b1n1p2/p3p2Q/1p4n1/3P3P/P1NB4/1P3PP1/2R1R1K1 b - - 0 21",
+     "boardLine": [
+      "Qf6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2026.6
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Qf6 was the last chance for the opponent, in his view.",
+     "moves": [
+      "Qf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 2027.5,
+     "fen": "2r1r1k1/1b1n1p2/p3pq1Q/1p4n1/3P3P/P1NB4/1P3PP1/2R1R1K1 w - - 1 22",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "2rqr1k1/1b1n1p2/p3p2Q/1p4n1/3P3P/P1NB4/1P3PP1/2R1R1K1 b - - 0 21",
+     "boardLine": [
+      "Qf6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2026.6
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White takes on g5 and is up two.",
+     "moves": [],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 2027.5,
+     "fen": "2r1r1k1/1b1n1p2/p3pq1Q/1p4n1/3P3P/P1NB4/1P3PP1/2R1R1K1 w - - 1 22",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "2rqr1k1/1b1n1p2/p3p2Q/1p4n1/3P3P/P1NB4/1P3PP1/2R1R1K1 b - - 0 21",
+     "boardLine": [
+      "Qf6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2026.6
+    }
+   ]
+  },
+  {
+   "i": 122,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "This is technically winning.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 2057.5,
+     "fen": "3qrnk1/2r2p2/p3p2Q/1p4P1/3PN3/P7/1P3PP1/2R1R1K1 b - - 0 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 47,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 2060.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The opponent collapses with Nf8.",
+     "moves": [
+      "Nf8"
+     ],
+     "squares": [
+      "f8"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 2057.5,
+     "fen": "3qrnk1/2r2p2/p3p2Q/1p4P1/3PN3/P7/1P3PP1/2R1R1K1 b - - 0 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 47,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 2060.0
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Bb4 paves the way for the knight to come to f6.",
+     "moves": [
+      "Bb4",
+      "Nf6"
+     ],
+     "squares": [
+      "b4",
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 2057.5,
+     "fen": "3qrnk1/2r2p2/p3p2Q/1p4P1/3PN3/P7/1P3PP1/2R1R1K1 b - - 0 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 47,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 2060.0
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "He asks viewers the fastest path to mate if Black had taken and played rook takes rook.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 2057.5,
+     "fen": "3qrnk1/2r2p2/p3p2Q/1p4P1/3PN3/P7/1P3PP1/2R1R1K1 b - - 0 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 47,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 2060.0
+    },
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "He calls the line funny.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "analogy-joke",
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 2057.5,
+     "fen": "3qrnk1/2r2p2/p3p2Q/1p4P1/3PN3/P7/1P3PP1/2R1R1K1 b - - 0 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 47,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 2060.0
+    }
+   ]
+  }
+ ]
+}

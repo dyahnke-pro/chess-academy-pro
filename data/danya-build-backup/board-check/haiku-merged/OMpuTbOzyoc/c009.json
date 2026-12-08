@@ -1,0 +1,287 @@
+{
+ "moments": [
+  {
+   "i": 43,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "This is hard to explain because there are many concrete lines.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta",
+     "fenBank": "2rqrnk1/1b3p1n/p2Pp2Q/1p4N1/3P4/P1NB3P/1P3PP1/2R1R1K1 b - - 0 19",
+     "boardT": 597.5,
+     "fen": "2rqrnk1/1b3p2/p2Pp2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 w - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 600.0
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "h4 attacks the knight on g5.",
+     "moves": [
+      "h4"
+     ],
+     "squares": [
+      "h4",
+      "g5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "h3"
+      },
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "g5"
+      }
+     ],
+     "fenBank": "2rqrnk1/1b3p1n/p2Pp2Q/1p4N1/3P4/P1NB3P/1P3PP1/2R1R1K1 b - - 0 19",
+     "boardT": 597.5,
+     "fen": "2rqrnk1/1b3p2/p2Pp2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 w - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 600.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "After h4, the knight can only retreat to h7.",
+     "moves": [
+      "h4",
+      "Nh7"
+     ],
+     "squares": [
+      "h7"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "g5"
+      }
+     ],
+     "fenBank": "2rqrnk1/1b3p1n/p2Pp2Q/1p4N1/3P4/P1NB3P/1P3PP1/2R1R1K1 b - - 0 19",
+     "boardT": 597.5,
+     "fen": "2rqrnk1/1b3p2/p2Pp2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 w - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 600.0
+    }
+   ]
+  },
+  {
+   "i": 44,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The knight on f8 covers the h7 square.",
+     "moves": [],
+     "squares": [
+      "f8",
+      "h7"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "f8"
+      }
+     ],
+     "fenBank": "2rqrnk1/1b3p2/p2Pp2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 w - - 0 20",
+     "boardT": 627.5,
+     "fen": "2rqrnk1/1b1P1p2/p3p2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 b - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 39,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 627.0
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If the knight on f8 were distracted, h4 would trap the knight on g5.",
+     "moves": [
+      "h4"
+     ],
+     "squares": [
+      "h4",
+      "g5",
+      "f8"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "g5"
+      }
+     ],
+     "fenBank": "2rqrnk1/1b3p2/p2Pp2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 w - - 0 20",
+     "boardT": 627.5,
+     "fen": "2rqrnk1/1b1P1p2/p3p2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 b - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 39,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 627.0
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After d7, the queen cannot take the pawn.",
+     "moves": [
+      "d7",
+      "Qxd7"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "d8"
+      }
+     ],
+     "fenBank": "2rqrnk1/1b3p2/p2Pp2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 w - - 0 20",
+     "boardT": 612.5,
+     "fen": "2rqrnk1/1b3p2/p2Pp2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 w - - 0 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 627.0
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If Black takes with the knight on d7, White plays h4 or f4.",
+     "moves": [
+      "Nxd7",
+      "h4",
+      "f4"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [],
+     "fenBank": "2rqrnk1/1b3p2/p2Pp2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 w - - 0 20",
+     "boardT": 627.5,
+     "fen": "2rqrnk1/1b1P1p2/p3p2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 b - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 39,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 627.0
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "h4 seems less exposing than f4.",
+     "moves": [
+      "h4",
+      "f4"
+     ],
+     "squares": [
+      "h4",
+      "f4"
+     ],
+     "pieces": [],
+     "fenBank": "2rqrnk1/1b3p2/p2Pp2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 w - - 0 20",
+     "boardT": 627.5,
+     "fen": "2rqrnk1/1b1P1p2/p3p2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 b - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 39,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 627.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "White wins the knight back and is up a couple of pawns.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2rqrnk1/1b3p2/p2Pp2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 w - - 0 20",
+     "boardT": 627.5,
+     "fen": "2rqrnk1/1b1P1p2/p3p2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 b - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 39,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 627.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "This is not a simple idea at all.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2rqrnk1/1b3p2/p2Pp2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 w - - 0 20",
+     "boardT": 627.5,
+     "fen": "2rqrnk1/1b1P1p2/p3p2Q/1p4n1/3P4/P1NB3P/1P3PP1/2R1R1K1 b - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 39,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 627.0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,283 @@
+{
+ "moments": [
+  {
+   "i": 109,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "He would play gxf3 here.",
+     "moves": [
+      "gxf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 1607.5,
+     "fen": "2rqr1k1/3nbp2/p3pn1p/1p2P3/8/P1NB1b1P/1P1Q1PP1/2R1R1K1 w - - 0 18",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "2rqr1k1/1b1nbp2/p2ppn1p/1p2P3/3P4/P1NB1N1P/1P1Q1PP1/2R1R1K1 b - - 0 16",
+     "boardLine": [
+      "dxe5",
+      "dxe5",
+      "Bxf3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1626.5
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "At the very least Black can play Nxe5, insisting on giving the piece away, and Rxe5 follows.",
+     "moves": [
+      "Nxe5",
+      "Rxe5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 1612.5,
+     "fen": "2rqr1k1/3nbp2/p3pn1p/1p2P3/8/P1NB1P1P/1P1Q1P2/2R1R1K1 b - - 0 18",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "2rqr1k1/1b1nbp2/p2ppn1p/1p2P3/3P4/P1NB1N1P/1P1Q1PP1/2R1R1K1 b - - 0 16",
+     "boardLine": [
+      "dxe5",
+      "dxe5",
+      "Bxf3",
+      "gxf3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1626.5
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Bf8 is a simple move that is very good for Black, with the idea of rerouting the bishop.",
+     "moves": [
+      "Bf8"
+     ],
+     "squares": [
+      "f8"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 1612.5,
+     "fen": "2rqr1k1/3nbp2/p3pn1p/1p2P3/8/P1NB1P1P/1P1Q1P2/2R1R1K1 b - - 0 18",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "2rqr1k1/1b1nbp2/p2ppn1p/1p2P3/3P4/P1NB1N1P/1P1Q1PP1/2R1R1K1 b - - 0 16",
+     "boardLine": [
+      "dxe5",
+      "dxe5",
+      "Bxf3",
+      "gxf3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1626.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Black is better, but White is not nearly losing.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 1627.5,
+     "fen": "2rqrbk1/5p2/p3pn1p/1p2R3/8/P1NB1P1P/1P1Q1P2/2R3K1 b - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "2rqr1k1/1b1nbp2/p2ppn1p/1p2P3/3P4/P1NB1N1P/1P1Q1PP1/2R1R1K1 b - - 0 16",
+     "boardLine": [
+      "dxe5",
+      "dxe5",
+      "Bxf3",
+      "gxf3",
+      "Nxe5",
+      "Re4",
+      "Bf8",
+      "Rxe5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1626.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Black is now firmly in the driver's seat.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 1627.5,
+     "fen": "2rqrbk1/5p2/p3pn1p/1p2R3/8/P1NB1P1P/1P1Q1P2/2R3K1 b - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "2rqr1k1/1b1nbp2/p2ppn1p/1p2P3/3P4/P1NB1N1P/1P1Q1PP1/2R1R1K1 b - - 0 16",
+     "boardLine": [
+      "dxe5",
+      "dxe5",
+      "Bxf3",
+      "gxf3",
+      "Nxe5",
+      "Re4",
+      "Bf8",
+      "Rxe5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1626.5
+    }
+   ]
+  },
+  {
+   "i": 110,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black's idea is Nc5, challenging the queen standoff.",
+     "moves": [
+      "Nc5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "d7"
+      }
+     ],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 1667.5,
+     "fen": "2rqr1k1/1b1nbp2/p2ppn1p/1p2P3/3P4/P1NB1N1P/1P1Q1PP1/2R1R1K1 b - - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1659.8
+    },
+    {
+     "kind": "trade",
+     "about": "try",
+     "text": "Trading queens is advantageous for Black, who has the two bishops.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 1667.5,
+     "fen": "2rqr1k1/1b1nbp2/p2ppn1p/1p2P3/3P4/P1NB1N1P/1P1Q1PP1/2R1R1K1 b - - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1659.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "At the very least Black trades queens and has an amazing endgame with excellent piece activity.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 1667.5,
+     "fen": "2rqr1k1/1b1nbp2/p2ppn1p/1p2P3/3P4/P1NB1N1P/1P1Q1PP1/2R1R1K1 b - - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1659.8
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He was relying on the opponent not giving back the extra piece so quickly after accepting it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "self-assessment",
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 1667.5,
+     "fen": "2rqr1k1/1b1nbp2/p2ppn1p/1p2P3/3P4/P1NB1N1P/1P1Q1PP1/2R1R1K1 b - - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1659.8
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "After Nc5 attacks the bishop on d3, White has to defend it.",
+     "moves": [
+      "Nc5"
+     ],
+     "squares": [
+      "c5",
+      "d3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "d3"
+      }
+     ],
+     "checked": "added-by-checker",
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 1667.5,
+     "fen": "2rqr1k1/1b1nbp2/p2ppn1p/1p2P3/3P4/P1NB1N1P/1P1Q1PP1/2R1R1K1 b - - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1659.8
+    }
+   ]
+  }
+ ]
+}

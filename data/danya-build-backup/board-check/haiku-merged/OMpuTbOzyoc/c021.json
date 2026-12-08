@@ -1,0 +1,171 @@
+{
+ "moments": [
+  {
+   "i": 101,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black can play e6 and give up the pawn, or a5 first to defend it, though that is iffy.",
+     "moves": [
+      "e6",
+      "a5"
+     ],
+     "squares": [
+      "e6",
+      "a5"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 1352.5,
+     "fen": "r2qkb1r/1b1npppp/p2p1n2/8/1p1PP3/2NB1N2/PP3PPP/R1BQR1K1 w kq - 0 10",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2qkb1r/1b1npppp/p2p1n2/1p6/3PP3/2NB1N2/PP3PPP/R1BQR1K1 b kq - 5 9",
+     "boardLine": [
+      "b4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1359.7
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "White plays a3 to stop b4, to remove the headache of dealing with it on every move.",
+     "moves": [
+      "a3"
+     ],
+     "squares": [
+      "a3",
+      "b4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "b4"
+      }
+     ],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 1352.5,
+     "fen": "r2qkb1r/1b1npppp/p2p1n2/8/1p1PP3/2NB1N2/PP3PPP/R1BQR1K1 w kq - 0 10",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2qkb1r/1b1npppp/p2p1n2/1p6/3PP3/2NB1N2/PP3PPP/R1BQR1K1 b kq - 5 9",
+     "boardLine": [
+      "b4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1359.7
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Bf4, h3, Rc1 and a rook on h3 are all normal development.",
+     "moves": [
+      "Bf4",
+      "h3",
+      "Rc1"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 1357.5,
+     "fen": "r2qkb1r/1b1n1ppp/p2ppn2/1p6/3PP3/P1NB1N2/1P3PPP/R1BQR1K1 b kq - 0 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1359.7
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "When you develop passively, you have to be a lot more careful.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 1357.5,
+     "fen": "r2qkb1r/1b1n1ppp/p2ppn2/1p6/3PP3/P1NB1N2/1P3PPP/R1BQR1K1 b kq - 0 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1359.7
+    }
+   ]
+  },
+  {
+   "i": 102,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "general",
+     "text": "Passive moves like these are weakening moves.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 1392.5,
+     "fen": "2rqr1k1/1b1nbppp/p2ppn2/1p6/3PPB2/P1NB1N1P/1P3PP1/2RQR2K b - - 2 14",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "2rq1rk1/1b1nbppp/p2ppn2/1p6/3PPB2/P1NB1N1P/1P3PP1/2RQR1K1 b - - 0 13",
+     "boardLine": [
+      "Re8",
+      "Kh1"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1393.0
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "After h6 and Qd2, Black parries Bxh6 with Bf8, which defends h6 by x-ray.",
+     "moves": [
+      "Bxh6",
+      "Bf8"
+     ],
+     "squares": [
+      "h6",
+      "f8"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 1392.5,
+     "fen": "2rqr1k1/1b1nbppp/p2ppn2/1p6/3PPB2/P1NB1N1P/1P3PP1/2RQR2K b - - 2 14",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "2rq1rk1/1b1nbppp/p2ppn2/1p6/3PPB2/P1NB1N1P/1P3PP1/2RQR1K1 b - - 0 13",
+     "boardLine": [
+      "Re8",
+      "Kh1"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1393.0
+    }
+   ]
+  }
+ ]
+}

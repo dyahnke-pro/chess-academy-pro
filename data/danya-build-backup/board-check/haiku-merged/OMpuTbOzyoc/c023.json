@@ -1,0 +1,221 @@
+{
+ "moments": [
+  {
+   "i": 105,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Consider these moves carefully, but do not obsess over them.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 1497.5,
+     "fen": "2rqr1k1/1b1nbppp/p2ppn2/1p6/3PPB2/P1N2N1P/1P3PP1/1BRQR1K1 b - - 2 14",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "2rq1rk1/1b1nbppp/p2ppn2/1p6/3PPB2/P1NB1N1P/1P3PP1/2RQR1K1 b - - 0 13",
+     "boardLine": [
+      "Re8",
+      "Bb1"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1493.1
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Sometimes keeping the status quo is the best general option.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 1497.5,
+     "fen": "2rqr1k1/1b1nbppp/p2ppn2/1p6/3PPB2/P1N2N1P/1P3PP1/1BRQR1K1 b - - 2 14",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "2rq1rk1/1b1nbppp/p2ppn2/1p6/3PPB2/P1NB1N1P/1P3PP1/2RQR1K1 b - - 0 13",
+     "boardLine": [
+      "Re8",
+      "Bb1"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1493.1
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Building a battery is one of the plans White can consider, to eventually threaten the knight on d5.",
+     "moves": [],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "d5"
+      }
+     ],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 1497.5,
+     "fen": "2rqr1k1/1b1nbppp/p2ppn2/1p6/3PPB2/P1N2N1P/1P3PP1/1BRQR1K1 b - - 2 14",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "2rq1rk1/1b1nbppp/p2ppn2/1p6/3PPB2/P1NB1N1P/1P3PP1/2RQR1K1 b - - 0 13",
+     "boardLine": [
+      "Re8",
+      "Bb1"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1493.1
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Taking on h6 first is bad, because of Bf8.",
+     "moves": [
+      "Bf8"
+     ],
+     "squares": [
+      "h6",
+      "f8"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 1497.5,
+     "fen": "2rqr1k1/1b1nbppp/p2ppn2/1p6/3PPB2/P1N2N1P/1P3PP1/1BRQR1K1 b - - 2 14",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "2rq1rk1/1b1nbppp/p2ppn2/1p6/3PPB2/P1NB1N1P/1P3PP1/2RQR1K1 b - - 0 13",
+     "boardLine": [
+      "Re8",
+      "Bb1"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1493.1
+    }
+   ]
+  },
+  {
+   "i": 106,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "The bishop is a crucial defender here.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 1527.5,
+     "fen": "2rqrbk1/1b1n1p2/p2ppn2/1p4Q1/3PP3/P1NB1N1P/1P3PP1/2R1R1K1 b - - 2 17",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "2rqr1k1/1b1nbpp1/p2ppn1B/1p6/3PP3/P1NB1N1P/1P1Q1PP1/2R1R1K1 b - - 0 15",
+     "boardLine": [
+      "gxh6",
+      "Qxh6",
+      "Bf8",
+      "Qg5+"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1526.4
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He is not sure White has enough resources here.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 1527.5,
+     "fen": "2rqrbk1/1b1n1p2/p2ppn2/1p4Q1/3PP3/P1NB1N1P/1P3PP1/2R1R1K1 b - - 2 17",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "2rqr1k1/1b1nbpp1/p2ppn1B/1p6/3PP3/P1NB1N1P/1P1Q1PP1/2R1R1K1 b - - 0 15",
+     "boardLine": [
+      "gxh6",
+      "Qxh6",
+      "Bf8",
+      "Qg5+"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1526.4
+    },
+    {
+     "kind": "trade",
+     "about": "try",
+     "text": "After dxe5 dxe5, he would have taken on e5 first.",
+     "moves": [
+      "dxe5",
+      "dxe5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 1532.5,
+     "fen": "2rqr1k1/1b1nbp2/p2ppn1p/1p2P3/3P4/P1NB1N1P/1P1Q1PP1/2R1R1K1 b - - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1526.4
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "One of the things he would consider here for Black is something you will see often in GM games.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 1527.5,
+     "fen": "2rqrbk1/1b1n1p2/p2ppn2/1p4Q1/3PP3/P1NB1N1P/1P3PP1/2R1R1K1 b - - 2 17",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "2rqr1k1/1b1nbpp1/p2ppn1B/1p6/3PP3/P1NB1N1P/1P1Q1PP1/2R1R1K1 b - - 0 15",
+     "boardLine": [
+      "gxh6",
+      "Qxh6",
+      "Bf8",
+      "Qg5+"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1526.4
+    }
+   ]
+  }
+ ]
+}

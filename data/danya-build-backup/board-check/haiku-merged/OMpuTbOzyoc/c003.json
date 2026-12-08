@@ -1,0 +1,283 @@
+{
+ "moments": [
+  {
+   "i": 17,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "e5 now is premature for White.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1npppp/p2p1n2/1p6/3PP3/2NB1N2/PP3PPP/R1BQ1RK1 w kq - 4 9",
+     "boardT": 202.5,
+     "fen": "r2qkb1r/1b1npppp/p2p1n2/1p6/3PP3/2NB1N2/PP3PPP/R1BQ1RK1 w kq - 4 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 16,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 201.1
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After e5, Black has a very nasty tactical move: Bxf3.",
+     "moves": [
+      "e5",
+      "Bxf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "b7"
+      }
+     ],
+     "fenBank": "r2qkb1r/1b1npppp/p2p1n2/1p6/3PP3/2NB1N2/PP3PPP/R1BQ1RK1 w kq - 4 9",
+     "boardT": 202.5,
+     "fen": "r2qkb1r/1b1npppp/p2p1n2/1p6/3PP3/2NB1N2/PP3PPP/R1BQ1RK1 w kq - 4 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 16,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 201.1
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "e5 could lose White potentially even a piece.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1npppp/p2p1n2/1p6/3PP3/2NB1N2/PP3PPP/R1BQ1RK1 w kq - 4 9",
+     "boardT": 202.5,
+     "fen": "r2qkb1r/1b1npppp/p2p1n2/1p6/3PP3/2NB1N2/PP3PPP/R1BQ1RK1 w kq - 4 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 16,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 201.1
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Bxf3 removes the defender of the pawn.",
+     "moves": [
+      "Bxf3"
+     ],
+     "squares": [
+      "f3",
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1npppp/p2p1n2/1p6/3PP3/2NB1N2/PP3PPP/R1BQ1RK1 w kq - 4 9",
+     "boardT": 202.5,
+     "fen": "r2qkb1r/1b1npppp/p2p1n2/1p6/3PP3/2NB1N2/PP3PPP/R1BQ1RK1 w kq - 4 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 16,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 201.1
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Qxf3 would walk White into a fork.",
+     "moves": [
+      "Qxf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d1"
+      }
+     ],
+     "fenBank": "r2qkb1r/1b1npppp/p2p1n2/1p6/3PP3/2NB1N2/PP3PPP/R1BQ1RK1 w kq - 4 9",
+     "boardT": 202.5,
+     "fen": "r2qkb1r/1b1npppp/p2p1n2/1p6/3PP3/2NB1N2/PP3PPP/R1BQ1RK1 w kq - 4 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 16,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 201.1
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "White will have to take with a pawn, so e5 is not ready.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1npppp/p2p1n2/1p6/3PP3/2NB1N2/PP3PPP/R1BQ1RK1 w kq - 4 9",
+     "boardT": 202.5,
+     "fen": "r2qkb1r/1b1npppp/p2p1n2/1p6/3PP3/2NB1N2/PP3PPP/R1BQ1RK1 w kq - 4 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 16,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 201.1
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "White can still prepare e5 and support the e4 pawn.",
+     "moves": [],
+     "squares": [
+      "e4",
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1npppp/p2p1n2/1p6/3PP3/2NB1N2/PP3PPP/R1BQ1RK1 w kq - 4 9",
+     "boardT": 227.5,
+     "fen": "r2qkb1r/1b1npppp/p2p1n2/1p6/3PP3/2NB1N2/PP3PPP/R1BQ1RK1 w kq - 4 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 226.7
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Re1 keeps developing and eyes e5.",
+     "moves": [
+      "Re1"
+     ],
+     "squares": [
+      "e1",
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "f1"
+      }
+     ],
+     "fenBank": "r2qkb1r/1b1npppp/p2p1n2/1p6/3PP3/2NB1N2/PP3PPP/R1BQ1RK1 w kq - 4 9",
+     "boardT": 227.5,
+     "fen": "r2qkb1r/1b1npppp/p2p1n2/1p6/3PP3/2NB1N2/PP3PPP/R1BQ1RK1 w kq - 4 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 226.7
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "He says Black goes e6 next.",
+     "moves": [
+      "e6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1npppp/p2p1n2/1p6/3PP3/2NB1N2/PP3PPP/R1BQR1K1 b kq - 5 9",
+     "boardT": 237.5,
+     "fen": "r2qkb1r/1b1npppp/p2p1n2/1p6/3PP3/2NB1N2/PP3PPP/R1BQR1K1 b kq - 5 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 17,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 240.4
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "He says e5 comes now, with Black answering e6.",
+     "moves": [
+      "e5",
+      "e6"
+     ],
+     "squares": [
+      "e5",
+      "e6"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r2qkb1r/1b1npppp/p2p1n2/1p6/3PP3/2NB1N2/PP3PPP/R1BQR1K1 b kq - 5 9",
+     "boardT": 242.5,
+     "fen": "r2qkb1r/1b1npppp/p2p1n2/1p6/3PP3/2NB1N2/PP3PPP/R1BQR1K1 b kq - 5 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "e6",
+     "t": 240.4
+    }
+   ]
+  }
+ ]
+}

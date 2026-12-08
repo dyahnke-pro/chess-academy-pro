@@ -1,0 +1,257 @@
+{
+ "moments": [
+  {
+   "i": 82,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "He doesn't love a4, because it creates a little hole on b4.",
+     "moves": [
+      "a4"
+     ],
+     "squares": [
+      "a4",
+      "b4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "a4"
+      }
+     ],
+     "fenBank": "rnbqkb1r/1p2pppp/p2p1n2/8/P2PP3/2N5/1P3PPP/R1BQKBNR b KQkq - 0 6",
+     "boardT": 1077.5,
+     "fen": "rnbqkb1r/1p2pppp/p2p1n2/8/P2PP3/2N5/1P3PPP/R1BQKBNR b KQkq - 0 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "a4",
+     "t": 1082.5
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "a4 may have made sense to prevent b5.",
+     "moves": [
+      "a4"
+     ],
+     "squares": [
+      "a4",
+      "b5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "a4"
+      }
+     ],
+     "fenBank": "rnbqkb1r/1p2pppp/p2p1n2/8/P2PP3/2N5/1P3PPP/R1BQKBNR b KQkq - 0 6",
+     "boardT": 1077.5,
+     "fen": "rnbqkb1r/1p2pppp/p2p1n2/8/P2PP3/2N5/1P3PPP/R1BQKBNR b KQkq - 0 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "a4",
+     "t": 1082.5
+    }
+   ]
+  },
+  {
+   "i": 83,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "The natural moves here are Nf3, b5 and Bd3.",
+     "moves": [
+      "Nf3",
+      "Bd3"
+     ],
+     "squares": [
+      "f3",
+      "d3"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkb1r/1p2pppp/p2p1n2/8/3PP3/2N5/PP3PPP/R1BQKBNR w KQkq - 2 6",
+     "boardT": 1087.5,
+     "fen": "rnbqkb1r/1p2pppp/p2p1n2/8/3PP3/2N5/PP3PPP/R1BQKBNR w KQkq - 2 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1088.2
+    }
+   ]
+  },
+  {
+   "i": 84,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "The bishop comes out to support the d4 pawn.",
+     "moves": [
+      "Bd3"
+     ],
+     "squares": [
+      "d3",
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "d3"
+      }
+     ],
+     "fenBank": "rnbqkb1r/4pppp/p2p1n2/1p6/3PP3/2NB1N2/PP3PPP/R1BQK2R b KQkq - 1 7",
+     "boardT": 1087.5,
+     "fen": "rnbqkb1r/1p2pppp/p2p1n2/8/3PP3/2N5/PP3PPP/R1BQKBNR w KQkq - 2 6",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1092.2
+    }
+   ]
+  },
+  {
+   "i": 85,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "In positions like this, you have to ask yourself a question on every move.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rn1qkb1r/1b2pppp/p2p1n2/1p6/3PP3/2NB1N2/PP3PPP/R1BQK2R w KQkq - 2 8",
+     "boardT": 1097.5,
+     "fen": "rn1qkb1r/1b2pppp/p2p1n2/1p6/3PP3/2NB1N2/PP3PPP/R1BQK2R w KQkq - 2 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1099.2
+    }
+   ]
+  },
+  {
+   "i": 86,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Pushing e5 is not the move, because it doesn't do all that much.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "e4"
+      }
+     ],
+     "fenBank": "rn1qkb1r/1b2pppp/p2p1n2/1p2P3/3P4/2NB1N2/PP3PPP/R1BQK2R b KQkq - 0 8",
+     "boardT": 1102.5,
+     "fen": "rn1qkb1r/1b2pppp/p2p1n2/1p2P3/3P4/2NB1N2/PP3PPP/R1BQK2R b KQkq - 0 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "e5",
+     "t": 1107.8
+    },
+    {
+     "kind": "trade",
+     "about": "try",
+     "text": "After d takes e5, d takes e5 follows.",
+     "moves": [
+      "dxe5",
+      "dxe5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "rn1qkb1r/1b2pppp/p2p1n2/1p2P3/3P4/2NB1N2/PP3PPP/R1BQK2R b KQkq - 0 8",
+     "boardT": 1107.5,
+     "fen": "rn1qkb1r/1b2pppp/p2p1n2/1p2P3/3P4/2NB1N2/PP3PPP/R1BQK2R b KQkq - 0 8",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "rn1qkb1r/1b2pppp/p2p1n2/1p6/3PP3/2NB1N2/PP3PPP/R1BQK2R w KQkq - 2 8",
+     "boardLine": [
+      "e5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1107.8
+    }
+   ]
+  },
+  {
+   "i": 87,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Whenever you push a central pawn, a square is left weak behind it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rn1qkb1r/1b2pppp/p4n2/1p2P3/8/2NB1N2/PP3PPP/R1BQK2R b KQkq - 0 9",
+     "boardT": 1112.5,
+     "fen": "rn1qkb1r/1b2pppp/p4n2/1p2P3/8/2NB1N2/PP3PPP/R1BQK2R b KQkq - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "rn1qkb1r/1b2pppp/p2p1n2/1p6/3PP3/2NB1N2/PP3PPP/R1BQK2R w KQkq - 2 8",
+     "boardLine": [
+      "e5",
+      "dxe5",
+      "dxe5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1113.8
+    }
+   ]
+  }
+ ]
+}

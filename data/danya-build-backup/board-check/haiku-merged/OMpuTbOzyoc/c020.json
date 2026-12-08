@@ -1,0 +1,261 @@
+{
+ "moments": [
+  {
+   "i": 98,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The knight on b1 can reach c4, b3 or even a5.",
+     "moves": [],
+     "squares": [
+      "c4",
+      "b3",
+      "a5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "b1"
+      }
+     ],
+     "fenBank": "r2qkb1r/1b1npppp/p2p1n2/8/1p1PP3/3B1N2/PP3PPP/RNBQK1R1 w Qkq - 0 10",
+     "boardT": 1257.5,
+     "fen": "r2qkb1r/1b1npppp/p2p1n2/8/1p1PP3/3B1N2/PP3PPP/RNBQR1K1 b kq - 1 10",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2qkb1r/1b1npppp/p2p1n2/1p6/3PP3/2NB1N2/PP3PPP/R1BQR1K1 b kq - 5 9",
+     "boardLine": [
+      "b4",
+      "Nb1"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1272.0
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Moving queenside pawns like this can backfire in a very big way, unless you have a very compelling reason.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1npppp/p2p1n2/8/1p1PP3/3B1N2/PP3PPP/RNBQK1R1 w Qkq - 0 10",
+     "boardT": 1257.5,
+     "fen": "r2qkb1r/1b1npppp/p2p1n2/8/1p1PP3/3B1N2/PP3PPP/RNBQR1K1 b kq - 1 10",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2qkb1r/1b1npppp/p2p1n2/1p6/3PP3/2NB1N2/PP3PPP/R1BQR1K1 b kq - 5 9",
+     "boardLine": [
+      "b4",
+      "Nb1"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1272.0
+    }
+   ]
+  },
+  {
+   "i": 99,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Nd5 is the tactical approach, and Nb1 is the positional approach.",
+     "moves": [
+      "Nd5",
+      "Nb1"
+     ],
+     "squares": [
+      "d5",
+      "b1"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "c3"
+      }
+     ],
+     "fenBank": "r2qkb1r/1b1npppp/p2p1n2/8/1p1PP3/2NB1N2/PP3PPP/R1BQK1R1 b Qkq - 1 10",
+     "boardT": 1287.5,
+     "fen": "r2qkb1r/1b1npppp/p2p1n2/8/1p1PP3/2NB1N2/PP3PPP/R1BQR1K1 w kq - 0 10",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2qkb1r/1b1npppp/p2p1n2/1p6/3PP3/2NB1N2/PP3PPP/R1BQR1K1 b kq - 5 9",
+     "boardLine": [
+      "b4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1301.4
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The tactical approach sacrifices the pawn, and in return White gets the e-file.",
+     "moves": [
+      "Nd5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1npppp/p2p1n2/8/1p1PP3/2NB1N2/PP3PPP/R1BQK1R1 b Qkq - 1 10",
+     "boardT": 1287.5,
+     "fen": "r2qkb1r/1b1npppp/p2p1n2/8/1p1PP3/2NB1N2/PP3PPP/R1BQR1K1 w kq - 0 10",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2qkb1r/1b1npppp/p2p1n2/1p6/3PP3/2NB1N2/PP3PPP/R1BQR1K1 b kq - 5 9",
+     "boardLine": [
+      "b4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1301.4
+    },
+    {
+     "kind": "king-safety",
+     "about": "board",
+     "text": "Black has not developed the kingside, so White can jump on the king.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1npppp/p2p1n2/8/1p1PP3/2NB1N2/PP3PPP/R1BQK1R1 b Qkq - 1 10",
+     "boardT": 1302.5,
+     "fen": "r2qkb1r/3npppp/p2p4/3b4/1p1P4/3B1N2/PP3PPP/R1BQR1K1 w kq - 0 12",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2qkb1r/1b1npppp/p2p1n2/1p6/3PP3/2NB1N2/PP3PPP/R1BQR1K1 b kq - 5 9",
+     "boardLine": [
+      "b4",
+      "Nd5",
+      "Nxd5",
+      "exd5",
+      "Bxd5"
+     ],
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1301.4
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Ng5 is a classic way of attacking.",
+     "moves": [
+      "Ng5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "f3"
+      }
+     ],
+     "fenBank": "r2qkb1r/1b1npppp/p2p1n2/8/1p1PP3/2NB1N2/PP3PPP/R1BQK1R1 b Qkq - 1 10",
+     "boardT": 1302.5,
+     "fen": "r2qkb1r/3npppp/p2p4/3b4/1p1P4/3B1N2/PP3PPP/R1BQR1K1 w kq - 0 12",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2qkb1r/1b1npppp/p2p1n2/1p6/3PP3/2NB1N2/PP3PPP/R1BQR1K1 b kq - 5 9",
+     "boardLine": [
+      "b4",
+      "Nd5",
+      "Nxd5",
+      "exd5",
+      "Bxd5"
+     ],
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1301.4
+    }
+   ]
+  },
+  {
+   "i": 100,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Queen h5 and White converges on Black.",
+     "moves": [
+      "Qh5"
+     ],
+     "squares": [
+      "h5"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d1"
+      }
+     ],
+     "fenBank": "r2qkb1r/1b1npppp/p2p1n2/8/1p1PP3/2NB1N2/PP3PPP/R1BQK1R1 b Qkq - 1 10",
+     "boardT": 1327.5,
+     "fen": "r2qkb1r/3npppp/p2p4/3b2N1/1p1P4/3B4/PP3PPP/R1BQR1K1 b kq - 1 12",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2qkb1r/1b1npppp/p2p1n2/1p6/3PP3/2NB1N2/PP3PPP/R1BQR1K1 b kq - 5 9",
+     "boardLine": [
+      "b4",
+      "Nd5",
+      "Nxd5",
+      "exd5",
+      "Bxd5",
+      "Ng5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1329.1
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "It is crushing and totally overwhelming, even without analysing anything.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1npppp/p2p1n2/8/1p1PP3/2NB1N2/PP3PPP/R1BQK1R1 b Qkq - 1 10",
+     "boardT": 1327.5,
+     "fen": "r2qkb1r/3npppp/p2p4/3b2N1/1p1P4/3B4/PP3PPP/R1BQR1K1 b kq - 1 12",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r2qkb1r/1b1npppp/p2p1n2/1p6/3PP3/2NB1N2/PP3PPP/R1BQR1K1 b kq - 5 9",
+     "boardLine": [
+      "b4",
+      "Nd5",
+      "Nxd5",
+      "exd5",
+      "Bxd5",
+      "Ng5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1329.1
+    }
+   ]
+  }
+ ]
+}

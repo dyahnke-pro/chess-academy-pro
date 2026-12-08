@@ -1,0 +1,344 @@
+{
+ "moments": [
+  {
+   "i": 64,
+   "ideas": []
+  },
+  {
+   "i": 65,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He doesn't own the book, but has read expert excerpts from it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "story-history",
+     "fenBank": "6k1/2r2p2/p3pQ2/1p6/3P4/P7/1P3PP1/4R1K1 w - - 0 29",
+     "boardT": 917.5,
+     "fen": "rnbqkbnr/pp1ppppp/8/8/3pP3/2P5/PP3PPP/RNBQKBNR b KQkq - 0 3",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 5,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 916.7
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He considers the author a very good analyst.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "story-history",
+     "fenBank": "6k1/2r2p2/p3pQ2/1p6/3P4/P7/1P3PP1/4R1K1 w - - 0 29",
+     "boardT": 917.5,
+     "fen": "rnbqkbnr/pp1ppppp/8/8/3pP3/2P5/PP3PPP/RNBQKBNR b KQkq - 0 3",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 5,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 916.7
+    }
+   ]
+  },
+  {
+   "i": 66,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Mark is the authority on the Morra.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "story-history",
+     "fenBank": "3Q2k1/2r2p2/p3p3/1p6/3P4/P7/1P3PP1/4R1K1 b - - 1 29",
+     "boardT": 937.5,
+     "fen": "rnbqkbnr/pp1ppppp/8/8/4P3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/pp1ppppp/8/8/3pP3/2P5/PP3PPP/RNBQKBNR b KQkq - 0 3",
+     "boardLine": [
+      "dxc3",
+      "Nxc3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 936.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Black certainly equalizes against the Morra.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3Q2k1/2r2p2/p3p3/1p6/3P4/P7/1P3PP1/4R1K1 b - - 1 29",
+     "boardT": 937.5,
+     "fen": "rnbqkbnr/pp1ppppp/8/8/4P3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/pp1ppppp/8/8/3pP3/2P5/PP3PPP/RNBQKBNR b KQkq - 0 3",
+     "boardLine": [
+      "dxc3",
+      "Nxc3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 936.8
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "A known line deals with the Morra in an interesting way, and that does not refute it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "theory-popularity",
+     "fenBank": "3Q2k1/2r2p2/p3p3/1p6/3P4/P7/1P3PP1/4R1K1 b - - 1 29",
+     "boardT": 937.5,
+     "fen": "rnbqkbnr/pp1ppppp/8/8/4P3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/pp1ppppp/8/8/3pP3/2P5/PP3PPP/RNBQKBNR b KQkq - 0 3",
+     "boardLine": [
+      "dxc3",
+      "Nxc3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 936.8
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He has never accepted the Morra as Black, and hates playing against it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "taste-style",
+     "fenBank": "3Q2k1/2r2p2/p3p3/1p6/3P4/P7/1P3PP1/4R1K1 b - - 1 29",
+     "boardT": 937.5,
+     "fen": "rnbqkbnr/pp1ppppp/8/8/4P3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/pp1ppppp/8/8/3pP3/2P5/PP3PPP/RNBQKBNR b KQkq - 0 3",
+     "boardLine": [
+      "dxc3",
+      "Nxc3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 936.8
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Since becoming a master he has always declined the Morra.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "taste-style",
+     "fenBank": "3Q2k1/2r2p2/p3p3/1p6/3P4/P7/1P3PP1/4R1K1 b - - 1 29",
+     "boardT": 937.5,
+     "fen": "rnbqkbnr/pp1ppppp/8/8/4P3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/pp1ppppp/8/8/3pP3/2P5/PP3PPP/RNBQKBNR b KQkq - 0 3",
+     "boardLine": [
+      "dxc3",
+      "Nxc3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 936.8
+    }
+   ]
+  },
+  {
+   "i": 67,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "The Morra can be declined in several ways.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "theory-popularity",
+     "fenBank": "3Q2k1/2r2p2/p3p3/1p6/3P4/P7/1P3PP1/4R1K1 b - - 1 29",
+     "boardT": 967.5,
+     "fen": "rnbqkbnr/pp1ppppp/8/8/4P3/2Pp4/PP3PPP/RNBQKBNR w KQkq - 0 4",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/pp1ppppp/8/8/3pP3/2P5/PP3PPP/RNBQKBNR b KQkq - 0 3",
+     "boardLine": [
+      "d3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 969.2
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Nf6 is his recommended decline, and it transforms the game into the Alpine.",
+     "moves": [
+      "Nf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "3Q2k1/2r2p2/p3p3/1p6/3P4/P7/1P3PP1/4R1K1 b - - 1 29",
+     "boardT": 967.5,
+     "fen": "rnbqkbnr/pp1ppppp/8/8/4P3/2Pp4/PP3PPP/RNBQKBNR w KQkq - 0 4",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/pp1ppppp/8/8/3pP3/2P5/PP3PPP/RNBQKBNR b KQkq - 0 3",
+     "boardLine": [
+      "d3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 969.2
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "d3 is not quite as good, but it is a very solid line.",
+     "moves": [
+      "d3"
+     ],
+     "squares": [
+      "d3"
+     ],
+     "pieces": [],
+     "fenBank": "3Q2k1/2r2p2/p3p3/1p6/3P4/P7/1P3PP1/4R1K1 b - - 1 29",
+     "boardT": 957.5,
+     "fen": "rnbqkbnr/pp1ppppp/8/8/3pP3/2P5/PP3PPP/RNBQKBNR b KQkq - 0 3",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 5,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 969.2
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "After d3, White generally goes c4 and gets a Maroczy bind structure.",
+     "moves": [
+      "c4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "fenBank": "3Q2k1/2r2p2/p3p3/1p6/3P4/P7/1P3PP1/4R1K1 b - - 1 29",
+     "boardT": 967.5,
+     "fen": "rnbqkbnr/pp1ppppp/8/8/4P3/2Pp4/PP3PPP/RNBQKBNR w KQkq - 0 4",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/pp1ppppp/8/8/3pP3/2P5/PP3PPP/RNBQKBNR b KQkq - 0 3",
+     "boardLine": [
+      "d3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 969.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Black is solid here but slightly worse.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3Q2k1/2r2p2/p3p3/1p6/3P4/P7/1P3PP1/4R1K1 b - - 1 29",
+     "boardT": 967.5,
+     "fen": "rnbqkbnr/pp1ppppp/8/8/4P3/2Pp4/PP3PPP/RNBQKBNR w KQkq - 0 4",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/pp1ppppp/8/8/3pP3/2P5/PP3PPP/RNBQKBNR b KQkq - 0 3",
+     "boardLine": [
+      "d3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 969.2
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He has played this a couple of times over the board with Black.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "story-history",
+     "fenBank": "3Q2k1/2r2p2/p3p3/1p6/3P4/P7/1P3PP1/4R1K1 b - - 1 29",
+     "boardT": 967.5,
+     "fen": "rnbqkbnr/pp1ppppp/8/8/4P3/2Pp4/PP3PPP/RNBQKBNR w KQkq - 0 4",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/pp1ppppp/8/8/3pP3/2P5/PP3PPP/RNBQKBNR b KQkq - 0 3",
+     "boardLine": [
+      "d3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 969.2
+    }
+   ]
+  },
+  {
+   "i": 68,
+   "ideas": []
+  },
+  {
+   "i": 69,
+   "ideas": []
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "moments": [
+  {
+   "i": 123,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Pins are powerful, and this one is hard for Black to defend against.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 2107.5,
+     "fen": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 36,
+     "t": 2093.3
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Adding a queen on a4 would not finish it, because Black would have a defence.",
+     "moves": [
+      "Bd5",
+      "Qa4"
+     ],
+     "squares": [
+      "d5",
+      "a4"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardT": 2107.5,
+     "fen": "r2qkb1r/1b1n1ppp/p2ppn2/3N4/1p1PP3/3B1N2/PP3PPP/R1BQK1R1 b Qkq - 1 11",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 36,
+     "t": 2093.3
+    }
+   ]
+  }
+ ]
+}

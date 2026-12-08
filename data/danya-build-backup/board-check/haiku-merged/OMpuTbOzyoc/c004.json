@@ -1,0 +1,467 @@
+{
+ "moments": [
+  {
+   "i": 20,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's e6 sets up the position in a very good way.",
+     "moves": [
+      "e6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/1p6/3PP3/2NB1N2/PP3PPP/R1BQR1K1 w kq - 0 10",
+     "boardT": 247.5,
+     "fen": "r2qkb1r/1b1n1ppp/p2ppn2/1p6/3PP3/2NB1N2/PP3PPP/R1BQR1K1 w kq - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 249.6
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black will be slightly worse here, but has avoided the worst.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/1p6/3PP3/2NB1N2/PP3PPP/R1BQR1K1 w kq - 0 10",
+     "boardT": 247.5,
+     "fen": "r2qkb1r/1b1n1ppp/p2ppn2/1p6/3PP3/2NB1N2/PP3PPP/R1BQR1K1 w kq - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 249.6
+    },
+    {
+     "kind": "practical",
+     "about": "board",
+     "text": "White will have to settle in for the long haul.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/1p6/3PP3/2NB1N2/PP3PPP/R1BQR1K1 w kq - 0 10",
+     "boardT": 247.5,
+     "fen": "r2qkb1r/1b1n1ppp/p2ppn2/1p6/3PP3/2NB1N2/PP3PPP/R1BQR1K1 w kq - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 249.6
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "The c1 bishop can be developed to a wide variety of squares.",
+     "moves": [],
+     "squares": [
+      "c1"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c1"
+      }
+     ],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/1p6/3PP3/2NB1N2/PP3PPP/R1BQR1K1 w kq - 0 10",
+     "boardT": 247.5,
+     "fen": "r2qkb1r/1b1n1ppp/p2ppn2/1p6/3PP3/2NB1N2/PP3PPP/R1BQR1K1 w kq - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 249.6
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "Qa4 is no longer check now.",
+     "moves": [
+      "Qa4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/1p6/3PP3/2NB1N2/PP3PPP/R1BQR1K1 w kq - 0 10",
+     "boardT": 247.5,
+     "fen": "r2qkb1r/1b1n1ppp/p2ppn2/1p6/3PP3/2NB1N2/PP3PPP/R1BQR1K1 w kq - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 249.6
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The earlier move now becomes a serious headache.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/1p6/3PP3/2NB1N2/PP3PPP/R1BQR1K1 w kq - 0 10",
+     "boardT": 247.5,
+     "fen": "r2qkb1r/1b1n1ppp/p2ppn2/1p6/3PP3/2NB1N2/PP3PPP/R1BQR1K1 w kq - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 249.6
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The plan is to eliminate the headache.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/1p6/3PP3/2NB1N2/PP3PPP/R1BQR1K1 w kq - 0 10",
+     "boardT": 267.5,
+     "fen": "r2qkb1r/1b1n1ppp/p2ppn2/1p6/3PP3/2NB1N2/PP3PPP/R1BQR1K1 w kq - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 265.9
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White has the luxury to do that because White has the center.",
+     "moves": [],
+     "squares": [
+      "d4",
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "d4"
+      },
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "e4"
+      }
+     ],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/1p6/3PP3/2NB1N2/PP3PPP/R1BQR1K1 w kq - 0 10",
+     "boardT": 267.5,
+     "fen": "r2qkb1r/1b1n1ppp/p2ppn2/1p6/3PP3/2NB1N2/PP3PPP/R1BQR1K1 w kq - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 265.9
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "This is a solid position for White.",
+     "moves": [
+      "a3"
+     ],
+     "squares": [
+      "a3"
+     ],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/1p6/3PP3/P1NB1N2/1P3PPP/R1BQR1K1 b kq - 0 10",
+     "boardT": 272.5,
+     "fen": "r2qkb1r/1b1n1ppp/p2ppn2/1p6/3PP3/P1NB1N2/1P3PPP/R1BQR1K1 b kq - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "a3",
+     "t": 275.4
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White has a couple of tempi in hand.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qkb1r/1b1n1ppp/p2ppn2/1p6/3PP3/P1NB1N2/1P3PPP/R1BQR1K1 b kq - 0 10",
+     "boardT": 277.5,
+     "fen": "r2qk2r/1b1nbppp/p2ppn2/1p6/3PP3/P1NB1N2/1P3PPP/R1BQR1K1 w kq - 1 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 275.4
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "The bishop can go to f4 or g5, and a case can be made for both.",
+     "moves": [
+      "Bf4",
+      "Bg5"
+     ],
+     "squares": [
+      "f4",
+      "g5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c1"
+      }
+     ],
+     "fenBank": "r2qk2r/1b1nbppp/p2ppn2/1p6/3PP3/P1NB1N2/1P3PPP/R1BQR1K1 w kq - 1 11",
+     "boardT": 287.5,
+     "fen": "r2qk2r/1b1nbppp/p2ppn2/1p6/3PP3/P1NB1N2/1P3PPP/R1BQR1K1 w kq - 1 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 288.5
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "He prefers the bishop to f4.",
+     "moves": [
+      "Bf4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "fenBank": "r2qk2r/1b1nbppp/p2ppn2/1p6/3PP3/P1NB1N2/1P3PPP/R1BQR1K1 w kq - 1 11",
+     "boardT": 287.5,
+     "fen": "r2qk2r/1b1nbppp/p2ppn2/1p6/3PP3/P1NB1N2/1P3PPP/R1BQR1K1 w kq - 1 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 288.5
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Bg5 loses much of its effect when it does not pin the knight.",
+     "moves": [
+      "Bg5"
+     ],
+     "squares": [
+      "g5",
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "f6"
+      }
+     ],
+     "fenBank": "r2qk2r/1b1nbppp/p2ppn2/1p6/3PP3/P1NB1N2/1P3PPP/R1BQR1K1 w kq - 1 11",
+     "boardT": 287.5,
+     "fen": "r2qk2r/1b1nbppp/p2ppn2/1p6/3PP3/P1NB1N2/1P3PPP/R1BQR1K1 w kq - 1 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 288.5
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "The pawn on d6 is a bit tender.",
+     "moves": [],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "d6"
+      }
+     ],
+     "fenBank": "r2qk2r/1b1nbppp/p2ppn2/1p6/3PP3/P1NB1N2/1P3PPP/R1BQR1K1 w kq - 1 11",
+     "boardT": 287.5,
+     "fen": "r2qk2r/1b1nbppp/p2ppn2/1p6/3PP3/P1NB1N2/1P3PPP/R1BQR1K1 w kq - 1 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 288.5
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Bf4 begins to harass the d6 pawn a little.",
+     "moves": [
+      "Bf4"
+     ],
+     "squares": [
+      "f4",
+      "d6"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "f4"
+      }
+     ],
+     "fenBank": "r2qk2r/1b1nbppp/p2ppn2/1p6/3PPB2/P1NB1N2/1P3PPP/R2QR1K1 b kq - 2 11",
+     "boardT": 302.5,
+     "fen": "r2q1rk1/1b1nbppp/p2ppn2/1p6/3PPB2/P1NB1N2/1P3PPP/R2QR1K1 w - - 3 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 301.4
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The next improving move is Rc1, bringing another piece into the game.",
+     "moves": [
+      "Rc1"
+     ],
+     "squares": [
+      "c1"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "a1"
+      }
+     ],
+     "fenBank": "r2q1rk1/1b1nbppp/p2ppn2/1p6/3PPB2/P1NB1N2/1P3PPP/R2QR1K1 w - - 3 12",
+     "boardT": 307.5,
+     "fen": "r2q1rk1/1b1nbppp/p2ppn2/1p6/3PPB2/P1NB1N2/1P3PPP/R2QR1K1 w - - 3 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 307.7
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Improving moves bring pieces into the game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2q1rk1/1b1nbppp/p2ppn2/1p6/3PPB2/P1NB1N2/1P3PPP/R2QR1K1 w - - 3 12",
+     "boardT": 307.5,
+     "fen": "r2q1rk1/1b1nbppp/p2ppn2/1p6/3PPB2/P1NB1N2/1P3PPP/R2QR1K1 w - - 3 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 307.7
+    }
+   ]
+  }
+ ]
+}

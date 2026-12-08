@@ -1,0 +1,423 @@
+{
+ "moments": [
+  {
+   "i": 31,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Build a battery, and White is ready to sacrifice on h6 if the conditions are right.",
+     "moves": [
+      "Qd2"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d2"
+      }
+     ],
+     "fenBank": "2rqr1k1/1b1nbpp1/p2ppn1p/1p6/3PPB2/P1NB1N1P/1P1Q1PP1/2R1R1K1 w - - 2 15",
+     "boardT": 382.5,
+     "fen": "2rqr1k1/1b1nbpp1/p2ppn1p/1p6/3PPB2/P1NB1N1P/1P1Q1PP1/2R1R1K1 w - - 2 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 28,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 382.4,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "The opponent finds good moves despite playing instantly.",
+     "moves": [
+      "Re8"
+     ],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "opponent-read",
+     "fenBank": "2rqr1k1/1b1nbpp1/p2ppn1p/1p6/3PPB2/P1NB1N1P/1P1Q1PP1/2R1R1K1 w - - 2 15",
+     "boardT": 382.5,
+     "fen": "2rqr1k1/1b1nbpp1/p2ppn1p/1p6/3PPB2/P1NB1N1P/1P1Q1PP1/2R1R1K1 w - - 2 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 28,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 382.4,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He has to calculate here, unlike the opponent who plays instantly.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2rqr1k1/1b1nbpp1/p2ppn1p/1p6/3PPB2/P1NB1N1P/1P1Q1PP1/2R1R1K1 w - - 2 15",
+     "boardT": 382.5,
+     "fen": "2rqr1k1/1b1nbpp1/p2ppn1p/1p6/3PPB2/P1NB1N1P/1P1Q1PP1/2R1R1K1 w - - 2 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 28,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 382.4,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "There is something very interesting: a sacrifice on h6.",
+     "moves": [
+      "Bxh6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "f4"
+      }
+     ],
+     "fenBank": "2rqr1k1/1b1nbpp1/p2ppn1p/1p6/3PPB2/P1NB1N1P/1P1Q1PP1/2R1R1K1 w - - 2 15",
+     "boardT": 382.5,
+     "fen": "2rqr1k1/1b1nbpp1/p2ppn1p/1p6/3PPB2/P1NB1N1P/1P1Q1PP1/2R1R1K1 w - - 2 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 28,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 382.4,
+     "boardEye": "ok"
+    }
+   ]
+  },
+  {
+   "i": 32,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "White sacrifices on h6 with the bishop.",
+     "moves": [
+      "Bxh6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "h6"
+      }
+     ],
+     "fenBank": "2rqr1k1/1b1nbpp1/p2ppn1B/1p6/3PP3/P1NB1N1P/1P1Q1PP1/2R1R1K1 b - - 0 15",
+     "boardT": 397.5,
+     "fen": "2rqr1k1/1b1nbp2/p2ppn1p/1p6/3PP3/P1NB1N1P/1P1Q1PP1/2R1R1K1 w - - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 395.2
+    }
+   ]
+  },
+  {
+   "i": 33,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Re8 is a genius move for Black.",
+     "moves": [
+      "Re8"
+     ],
+     "squares": [
+      "e8"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "e8"
+      }
+     ],
+     "fenBank": "2rqr1k1/1b1nbp2/p2ppn1p/1p6/3PP3/P1NB1N1P/1P1Q1PP1/2R1R1K1 w - - 0 16",
+     "boardT": 407.5,
+     "fen": "2rqr1k1/1b1nbp2/p2ppn1p/1p6/3PP3/P1NB1N1P/1P1Q1PP1/2R1R1K1 w - - 0 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 30,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 407.4
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "After Qxh6, Black can drop the bishop to f8 and bring pieces into the defense.",
+     "moves": [
+      "Qxh6",
+      "Bf8"
+     ],
+     "squares": [
+      "h6",
+      "f8"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d2"
+      }
+     ],
+     "fenBank": "2rqr1k1/1b1nbp2/p2ppn1p/1p6/3PP3/P1NB1N1P/1P1Q1PP1/2R1R1K1 w - - 0 16",
+     "boardT": 407.5,
+     "fen": "2rqr1k1/1b1nbp2/p2ppn1p/1p6/3PP3/P1NB1N1P/1P1Q1PP1/2R1R1K1 w - - 0 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 30,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 407.4
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The bishop went to d3 so that White can play e5.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "d3",
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "d3"
+      }
+     ],
+     "fenBank": "2rqr1k1/1b1nbp2/p2ppn1p/1p6/3PP3/P1NB1N1P/1P1Q1PP1/2R1R1K1 w - - 0 16",
+     "boardT": 407.5,
+     "fen": "2rqr1k1/1b1nbp2/p2ppn1p/1p6/3PP3/P1NB1N1P/1P1Q1PP1/2R1R1K1 w - - 0 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 30,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 407.4
+    }
+   ]
+  },
+  {
+   "i": 34,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "e5 opens up the bishop, which attacks the knight.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5",
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "d3"
+      }
+     ],
+     "fenBank": "2rqr1k1/1b1nbp2/p2ppn1p/1p2P3/3P4/P1NB1N1P/1P1Q1PP1/2R1R1K1 b - - 0 16",
+     "boardT": 417.5,
+     "fen": "2rqr1k1/1b1nbp2/p2ppn1p/1p2P3/3P4/P1NB1N1P/1P1Q1PP1/2R1R1K1 b - - 0 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 30,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "e5",
+     "t": 431.2
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Qxh6 would come with far greater effect.",
+     "moves": [
+      "Qxh6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d2"
+      }
+     ],
+     "fenBank": "2rqr1k1/1b1nbp2/p2ppn1p/1p2P3/3P4/P1NB1N1P/1P1Q1PP1/2R1R1K1 b - - 0 16",
+     "boardT": 432.5,
+     "fen": "2rqr1k1/1b1nbp2/p2ppn1p/1p2P3/3P4/P1NB1N1P/1P1Q1PP1/2R1R1K1 b - - 0 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 31,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 431.2
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If the knight moves, White takes on h6, which would be suicidal for Black.",
+     "moves": [
+      "Qxh6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [],
+     "fenBank": "2rqr1k1/1b1nbp2/p2ppn1p/1p2P3/3P4/P1NB1N1P/1P1Q1PP1/2R1R1K1 b - - 0 16",
+     "boardT": 432.5,
+     "fen": "2rqr1k1/1b1nbp2/p2ppn1p/1p2P3/3P4/P1NB1N1P/1P1Q1PP1/2R1R1K1 b - - 0 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 31,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 431.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "The attack would be totally crushing.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2rqr1k1/1b1nbp2/p2ppn1p/1p2P3/3P4/P1NB1N1P/1P1Q1PP1/2R1R1K1 b - - 0 16",
+     "boardT": 432.5,
+     "fen": "2rqr1k1/1b1nbp2/p2ppn1p/1p2P3/3P4/P1NB1N1P/1P1Q1PP1/2R1R1K1 b - - 0 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 31,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 431.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "This sacrifice is dubious.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2rqr1k1/1b1nbp2/p2ppn1p/1p2P3/3P4/P1NB1N1P/1P1Q1PP1/2R1R1K1 b - - 0 16",
+     "boardT": 432.5,
+     "fen": "2rqr1k1/1b1nbp2/p2ppn1p/1p2P3/3P4/P1NB1N1P/1P1Q1PP1/2R1R1K1 b - - 0 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 31,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 431.2
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He would not play this sacrifice against a GM, but shows the attacking ideas.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2rqr1k1/1b1nbp2/p2ppn1p/1p2P3/3P4/P1NB1N1P/1P1Q1PP1/2R1R1K1 b - - 0 16",
+     "boardT": 432.5,
+     "fen": "2rqr1k1/1b1nbp2/p2ppn1p/1p2P3/3P4/P1NB1N1P/1P1Q1PP1/2R1R1K1 b - - 0 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 31,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 431.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The opponent has concrete problems to deal with.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "2rqr1k1/1b1nbp2/p2ppn1p/1p2P3/3P4/P1NB1N1P/1P1Q1PP1/2R1R1K1 b - - 0 16",
+     "boardT": 432.5,
+     "fen": "2rqr1k1/1b1nbp2/p2ppn1p/1p2P3/3P4/P1NB1N1P/1P1Q1PP1/2R1R1K1 b - - 0 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "14459869821",
+     "boardPly": 31,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 431.2
+    }
+   ]
+  }
+ ]
+}
