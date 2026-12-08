@@ -1,4 +1,4 @@
-import type { GameClock } from '../../services/clockReads';
+import type { GameClock } from '../../services/timeTroubleDetector';
 import { intentWithFallback } from '../../services/movePurpose';
 import { EverythingPanel } from './EverythingPanel';
 import { positionOf } from '../../utils/samePosition';

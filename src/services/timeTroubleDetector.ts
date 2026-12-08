@@ -62,3 +62,131 @@ export function detectTimeTrouble(games: ReadonlyArray<Pick<GameRecord, 'id' | '
   hits.sort((a, b) => a.remainingMs - b.remainingMs);
   return hits;
 }
+
+// ───────────── the clock and the opponent, read for the coach ─────────────
+// (Danya gold row 15: "low on the clock: simplify and play fast", "the
+// opponent is a fast player, don't fall behind", "both players are spending
+// lots of time", "making the opponent burn clock is good", "an instant reply
+// means preparation", "against a much stronger opponent, play your main
+// repertoire"). The same record fields the detector above reads
+// (`clockRemainingMs`), plus the PGN TimeControl and the two ratings. Data
+// only; `teachingSentence.renderClockRead` words it.
+
+/** The game fields a clock read needs, as the app stores them. */
+export interface GameClock {
+  /** Per ply, the mover's remaining time after the move (ms). */
+  clockRemainingMs: readonly number[];
+  /** PGN TimeControl, "base+increment" in seconds ("900+10"), or null. */
+  timeControl: string | null;
+  whiteElo: number | null;
+  blackElo: number | null;
+  /** Plies played on the board the move is read from (the move read is ply
+   *  index `ply`, its clock at `clockRemainingMs[ply]` when recorded). */
+  ply: number;
+}
+
+export type ClockRead =
+  | { kind: 'clock-low'; mine: boolean; leftSec: number; otherSec: number }
+  | { kind: 'clock-they-fast'; theirAvgSec: number; yourAvgSec: number; yourLeftSec: number; theirLeftSec: number }
+  | { kind: 'clock-both-burning'; whiteSec: number; blackSec: number; move: number; baseSec: number }
+  | { kind: 'clock-they-burned'; spentSec: number; theirLeftSec: number; yourLeftSec: number; move: number }
+  | { kind: 'clock-instant'; spentSec: number; move: number; behindSec: number }
+  | { kind: 'clock-fast-short'; theirLeftSec: number; theirAvgSec: number }
+  | { kind: 'rating-gap'; theirs: number; yours: number };
+
+/** Low: under a tenth of the base time, and never more than two minutes. */
+const LOW_SHARE = 0.1;
+const LOW_CAP_SEC = 120;
+/** "Both burning": each side has used this share of the base by this move. */
+const BURN_SHARE = 0.45;
+const BURN_BY_MOVE = 25;
+/** A burned move: this share of what they had, and at least a minute. */
+const BURN_MOVE_SHARE = 0.1;
+const BURN_MOVE_MIN_SEC = 60;
+/** Short of time for the fast-while-short read: under this share of the base. */
+const SHORT_SHARE = 0.3;
+/** A quick move, for the fast-while-short read. */
+const FAST_MOVE_SEC = 10;
+/** A fast mover: a move on average at most this share of the other side's. */
+const FAST_RATIO = 0.6;
+/** An instant reply, from this move on (book moves before it are fast anyway). */
+const INSTANT_SEC = 2;
+const INSTANT_FROM_MOVE = 6;
+/** A stronger opponent: this many rating points above the student. */
+const RATING_GAP = 150;
+
+function parseTc(tc: string | null): { base: number; inc: number } | null {
+  if (!tc) return null;
+  const m = /^(\d+)(?:\+(\d+))?$/.exec(tc.trim());
+  return m ? { base: Number(m[1]), inc: Number(m[2] ?? 0) } : null;
+}
+
+/** Seconds a ply took, from the record: the mover's clock before it (its
+ *  previous ply two back, or the base) minus after it, plus the increment. */
+function spentAt(ms: readonly number[], i: number, base: number, inc: number): number | null {
+  const after = ms[i];
+  if (after == null) return null;
+  const before = i >= 2 ? ms[i - 2] : base * 1000;
+  if (before == null) return null;
+  return Math.max(0, (before - after) / 1000 + inc);
+}
+
+/**
+ * Every clock and rating read for the move at ply `g.ply`, from the student's
+ * seat. The mover of ply i is White when i is even.
+ */
+export function clockReads(g: GameClock, student: 'w' | 'b'): ClockRead[] {
+  const out: ClockRead[] = [];
+  const tc = parseTc(g.timeControl);
+  const ms = g.clockRemainingMs;
+  const yours = student === 'w' ? g.whiteElo : g.blackElo;
+  const theirs = student === 'w' ? g.blackElo : g.whiteElo;
+  if (yours != null && theirs != null && theirs - yours >= RATING_GAP) out.push({ kind: 'rating-gap', theirs, yours });
+  if (!tc || ms.length === 0) return out;
+  const last = Math.min(g.ply, ms.length - 1);
+  const sideOf = (i: number): 'w' | 'b' => (i % 2 === 0 ? 'w' : 'b');
+  const leftOf = (side: 'w' | 'b'): number | null => {
+    for (let i = last; i >= 0; i -= 1) if (sideOf(i) === side) return ms[i] / 1000;
+    return null;
+  };
+  const yourLeft = leftOf(student);
+  const theirLeft = leftOf(student === 'w' ? 'b' : 'w');
+  if (yourLeft == null || theirLeft == null) return out;
+  const low = Math.min(tc.base * LOW_SHARE, LOW_CAP_SEC);
+  const moveNo = Math.floor(last / 2) + 1;
+  // the mover of the read move is low
+  const mover = sideOf(last);
+  const moverLeft = mover === student ? yourLeft : theirLeft;
+  if (moverLeft < low) out.push({ kind: 'clock-low', mine: mover === student, leftSec: Math.round(moverLeft), otherSec: Math.round(mover === student ? theirLeft : yourLeft) });
+  // average time a move over each side's last five moves
+  const avg = (side: 'w' | 'b'): number | null => {
+    const xs: number[] = [];
+    for (let i = last; i >= 0 && xs.length < 5; i -= 1) if (sideOf(i) === side) { const s = spentAt(ms, i, tc.base, tc.inc); if (s != null) xs.push(s); }
+    return xs.length >= 3 ? xs.reduce((a, b) => a + b, 0) / xs.length : null;
+  };
+  const them: 'w' | 'b' = student === 'w' ? 'b' : 'w';
+  const ta = avg(them); const ya = avg(student);
+  if (ta != null && ya != null && ta <= ya * FAST_RATIO && theirLeft - yourLeft >= Math.max(60, tc.base * 0.07)) {
+    out.push({ kind: 'clock-they-fast', theirAvgSec: Math.round(ta), yourAvgSec: Math.round(ya), yourLeftSec: Math.round(yourLeft), theirLeftSec: Math.round(theirLeft) });
+  }
+  // short of time and moving fast: their last two moves quick, under a third of the base left
+  const recent: number[] = [];
+  for (let i = last; i >= 0 && recent.length < 2; i -= 1) if (sideOf(i) === them) { const x = spentAt(ms, i, tc.base, tc.inc); if (x != null) recent.push(x); }
+  if (recent.length === 2 && theirLeft < tc.base * SHORT_SHARE && Math.max(...recent) <= FAST_MOVE_SEC) out.push({ kind: 'clock-fast-short', theirLeftSec: Math.round(theirLeft), theirAvgSec: Math.round((recent[0] + recent[1]) / 2) });
+  // both burning
+  const used = (left: number): number => tc.base + tc.inc * moveNo - left;
+  if (moveNo <= BURN_BY_MOVE && used(yourLeft) >= tc.base * BURN_SHARE && used(theirLeft) >= tc.base * BURN_SHARE) {
+    out.push({ kind: 'clock-both-burning', whiteSec: Math.round(student === 'w' ? yourLeft : theirLeft), blackSec: Math.round(student === 'w' ? theirLeft : yourLeft), move: moveNo, baseSec: tc.base });
+  }
+  // the opponent's last move: burned, or instant
+  for (let i = last; i >= 0; i -= 1) {
+    if (sideOf(i) !== them) continue;
+    const s = spentAt(ms, i, tc.base, tc.inc);
+    if (s == null) break;
+    const had = (i >= 2 ? ms[i - 2] / 1000 : tc.base) + tc.inc;
+    if (s >= Math.max(BURN_MOVE_MIN_SEC, had * BURN_MOVE_SHARE)) out.push({ kind: 'clock-they-burned', spentSec: Math.round(s), theirLeftSec: Math.round(theirLeft), yourLeftSec: Math.round(yourLeft), move: Math.floor(i / 2) + 1 });
+    else if (s <= INSTANT_SEC && Math.floor(i / 2) + 1 >= INSTANT_FROM_MOVE) out.push({ kind: 'clock-instant', spentSec: Math.round(s), move: Math.floor(i / 2) + 1, behindSec: Math.max(0, Math.round(theirLeft - yourLeft)) });
+    break;
+  }
+  return out;
+}

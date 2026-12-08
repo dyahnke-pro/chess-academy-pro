@@ -29,7 +29,7 @@
 //     capture elsewhere wins more.
 //
 // PURE: chess.js and the shared board readers.
-import { clockReads, type ClockRead, type GameClock } from './clockReads';
+import { clockReads, type ClockRead, type GameClock } from './timeTroubleDetector';
 import { Chess, type Color, type PieceSymbol, type Square } from 'chess.js';
 import { materialBalance, MATERIAL_VALUE } from './pieceValues';
 import { legalSeeGainFor } from './positionReadingService';

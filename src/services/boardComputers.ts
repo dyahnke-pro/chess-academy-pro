@@ -53,7 +53,7 @@ import { lastTimeHere } from './lastTimeHere';
 import type { BookDepartureRow } from './bookDepartureWeakness';
 import { PIECE_NAMES } from '../types/tacticTypes';
 import { findPinLines } from './pinPressure';
-import type { GameClock } from './clockReads';
+import type { GameClock } from './timeTroubleDetector';
 import { planThreadTurn, type PlanThread, type PlanLineKind } from './planThread';
 import { geometryReads, type GeometryContext } from './tacticGeometry';
 import { studentMoveStructure, theirMoveStructure, boardStructure, linesStructure, type StructureRead } from './structureReads';

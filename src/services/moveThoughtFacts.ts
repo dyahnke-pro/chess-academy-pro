@@ -7,7 +7,7 @@
 // The Danya bench (2026-10-30) found the lesson picking the wrong one of these
 // (1…h3: "it makes luft" where his note and two other computers said "it keeps
 // their bishop off g4") and stacking two that said one thing.
-import type { GameClock } from './clockReads';
+import type { GameClock } from './timeTroubleDetector';
 import { plyOfFen } from '../utils/plyOfFen';
 import { type IntroTense } from '../utils/moveIntro';
 import { Chess, type Color, type Square } from 'chess.js';

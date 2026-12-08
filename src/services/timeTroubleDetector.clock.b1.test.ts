@@ -2,7 +2,7 @@
 // fed as the app's GameRecord fields.
 import { it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { clockReads, type GameClock } from './clockReads';
+import { clockReads, type GameClock } from './timeTroubleDetector';
 import { renderClockRead } from './teachingSentence';
 
 type G = { whiteElo: number; blackElo: number; timeControl: string; moves: Array<{ ply: number; fen: string; clock: number | null }> };

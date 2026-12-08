@@ -1,4 +1,4 @@
-import type { GameClock } from './clockReads';
+import type { GameClock } from './timeTroubleDetector';
 import { oneMoveHead } from './teachingSentence';
 import { fadeLevelsFrom, fadeText } from './fadeText';
 import { withLayers } from './recordShortening';

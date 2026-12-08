@@ -35,7 +35,7 @@ import { closeSentence } from '../utils/thinkPause';
 import { evalBandWords, type EvalBand } from './evalBand';
 import type { HabitMoment, HabitJob, OpeningClass, Unit } from './habitMoments';
 import { STUDY_SHELF } from './habitMoments';
-import type { ClockRead } from './clockReads';
+import type { ClockRead } from './timeTroubleDetector';
 import { openingInWords } from './openingAnnouncement';
 import type { MistakeCauseKind } from './mistakeCause';
 import type { MisconceptionTagId } from '../data/misconceptionTags';

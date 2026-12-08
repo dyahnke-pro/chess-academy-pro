@@ -33,7 +33,7 @@ import { plyOfFen } from '../utils/plyOfFen';
 import type { IntentReads } from './moveIntent';
 import { weighCandidateUcis } from './weighedMoves';
 import { foldScore } from './humanReply';
-import type { GameClock } from './clockReads';
+import type { GameClock } from './timeTroubleDetector';
 
 const DIR = process.env.DANYA_BENCHMARK_DIR ?? 'data/danya-build-benchmark';
 const RUN = process.env.DANYA_BENCHMARK === '1' && existsSync(`${DIR}/items.json`);
