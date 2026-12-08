@@ -1,0 +1,1285 @@
+{
+"video": "Mre1JH64oWs",
+"ideas": [
+{
+"t": 20.5,
+"fen": "rnbqkbnr/ppp1pppp/8/3p4/8/4P3/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+"san": null,
+"idea": "White's e3 is not a bad move in itself.",
+"kind": "evaluation",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 20.5,
+"fen": "rnbqkbnr/ppp1pppp/8/3p4/8/4P3/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+"san": null,
+"idea": "His usual answer to e3 is d5.",
+"kind": "move-purpose",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 20.5,
+"fen": "rnbqkbnr/ppp1pppp/8/3p4/8/4P3/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+"san": null,
+"idea": "He is rated 1688 and wants to pass 1700 against a 1699 opponent.",
+"kind": "other",
+"about": "general",
+"register": "live",
+"surface": null
+},
+{
+"t": 22,
+"fen": "rnbqkbnr/ppp1pppp/8/3p4/8/3PP3/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+"san": null,
+"idea": "This setup will probably turn into a hippo.",
+"kind": "opening-name",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 27,
+"fen": "rnbqkbnr/ppp2ppp/8/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR b KQkq - 1 3",
+"san": null,
+"idea": "Nd2 looks like a reverse hippo.",
+"kind": "opening-name",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 27,
+"fen": "rnbqkbnr/ppp2ppp/8/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR b KQkq - 1 3",
+"san": null,
+"idea": "He will not go through his preferred setup again here.",
+"kind": "other",
+"about": "general",
+"register": "live",
+"surface": null
+},
+{
+"t": 37.5,
+"fen": "rnbqkb1r/ppp2ppp/5n2/3pp3/8/3PP2P/PPPN1PP1/R1BQKBNR b KQkq - 0 4",
+"san": "c6",
+"idea": "Against these openings his setup is the pawn on c6 with the bishop on d6, played immediately or in either order.",
+"kind": "plan",
+"about": "general",
+"register": "live",
+"surface": null
+},
+{
+"t": 37.5,
+"fen": "rnbqkb1r/ppp2ppp/5n2/3pp3/8/3PP2P/PPPN1PP1/R1BQKBNR b KQkq - 0 4",
+"san": null,
+"idea": "He asks viewers to name the defining feature of that setup.",
+"kind": "other",
+"about": "general",
+"register": "live",
+"surface": null
+},
+{
+"t": 61,
+"fen": "rnbqk2r/ppp2ppp/3b1n2/3pp3/8/3PP2P/PPPN1PP1/R1BQKBNR w KQkq - 1 5",
+"san": null,
+"idea": "After Bd6 the next step is c6.",
+"kind": "plan",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 63,
+"fen": "rnbqk2r/ppp2ppp/3b1n2/3pp3/8/P2PP2P/1PPN1PP1/R1BQKBNR b KQkq - 0 5",
+"san": "O-O",
+"idea": "Castling first is also possible; the order does not really matter.",
+"kind": "decision-weight",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 63,
+"fen": "rnbqk2r/ppp2ppp/3b1n2/3pp3/8/P2PP2P/1PPN1PP1/R1BQKBNR b KQkq - 0 5",
+"san": null,
+"idea": "This setup is not even a hippo.",
+"kind": "opening-name",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 69,
+"fen": "rnbqk2r/pp3ppp/2pb1n2/3pp3/8/P2PP2P/1PPN1PP1/R1BQKBNR w KQkq - 0 6",
+"san": null,
+"idea": "He changes the setup with c6 but keeps his preferred structure.",
+"kind": "plan",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 72.5,
+"fen": "rnbqk2r/pp3ppp/2pb1n2/3pp3/8/PP1PP2P/2PN1PP1/R1BQKBNR b KQkq - 0 6",
+"san": null,
+"idea": "The point of c6 is a pawn chain.",
+"kind": "move-purpose",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 72.5,
+"fen": "rnbqk2r/pp3ppp/2pb1n2/3pp3/8/PP1PP2P/2PN1PP1/R1BQKBNR b KQkq - 0 6",
+"san": null,
+"idea": "A fianchetto bishop would run into that solid chain and get nothing from it.",
+"kind": "piece-square",
+"about": "try",
+"register": "live",
+"surface": null
+},
+{
+"t": 72.5,
+"fen": "rnbqk2r/pp3ppp/2pb1n2/3pp3/8/PP1PP2P/2PN1PP1/R1BQKBNR b KQkq - 0 6",
+"san": "O-O",
+"idea": "Castling comes next.",
+"kind": "plan",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 85.5,
+"fen": "rnbq1rk1/pp3ppp/2pb1n2/3pp3/8/PP1PP2P/1BPN1PP1/R2QKBNR b KQ - 2 7",
+"san": null,
+"idea": "The b8 knight usually goes to d7, then f8, then g6, so it does not block the bishop.",
+"kind": "piece-square",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 85.5,
+"fen": "rnbq1rk1/pp3ppp/2pb1n2/3pp3/8/PP1PP2P/1BPN1PP1/R2QKBNR b KQ - 2 7",
+"san": "Re8",
+"idea": "Re8 is the flexible move he wants now, reinforcing the centre without committing the king side.",
+"kind": "decision-weight",
+"about": "try",
+"register": "live",
+"surface": null
+},
+{
+"t": 112.5,
+"fen": "rnbqr1k1/pp3ppp/2pb1n2/3pp3/8/PP1PP2P/1BPN1PP1/R2QKBNR w KQ - 3 8",
+"san": null,
+"idea": "Re8 is a flexible move that reinforces the centre.",
+"kind": "move-purpose",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 112.5,
+"fen": "rnbqr1k1/pp3ppp/2pb1n2/3pp3/8/PP1PP2P/1BPN1PP1/R2QKBNR w KQ - 3 8",
+"san": null,
+"idea": "The next moves depend on how White places their pieces.",
+"kind": "plan",
+"about": "general",
+"register": "live",
+"surface": null
+},
+{
+"t": 118.5,
+"fen": "rnbqr1k1/pp3ppp/2pb1n2/3pp3/6P1/PP1PP2P/1BPN1P2/R2QKBNR b KQ - 0 8",
+"san": null,
+"idea": "g4 is a hippo on steroids.",
+"kind": "opening-name",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 118.5,
+"fen": "rnbqr1k1/pp3ppp/2pb1n2/3pp3/6P1/PP1PP2P/1BPN1P2/R2QKBNR b KQ - 0 8",
+"san": null,
+"idea": "g4 is not a bad setup for White.",
+"kind": "evaluation",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 118.5,
+"fen": "rnbqr1k1/pp3ppp/2pb1n2/3pp3/6P1/PP1PP2P/1BPN1P2/R2QKBNR b KQ - 0 8",
+"san": "Nbd7",
+"idea": "Nbd7 can get the knight trapped after g5.",
+"kind": "why-not-move",
+"about": "try",
+"register": "live",
+"surface": null
+},
+{
+"t": 118.5,
+"fen": "rnbqr1k1/pp3ppp/2pb1n2/3pp3/6P1/PP1PP2P/1BPN1P2/R2QKBNR b KQ - 0 8",
+"san": null,
+"idea": "Re8 may not have been the most accurate move.",
+"kind": "evaluation",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 118.5,
+"fen": "rnbqr1k1/pp3ppp/2pb1n2/3pp3/6P1/PP1PP2P/1BPN1P2/R2QKBNR b KQ - 0 8",
+"san": null,
+"idea": "He will go around the problem with an unusual knight route instead of Nbd7.",
+"kind": "plan",
+"about": "try",
+"register": "live",
+"surface": null
+},
+{
+"t": 118.5,
+"fen": "rnbqr1k1/pp3ppp/2pb1n2/3pp3/6P1/PP1PP2P/1BPN1P2/R2QKBNR b KQ - 0 8",
+"san": "Na6",
+"idea": "The knight should develop, following the route he is about to show.",
+"kind": "plan",
+"about": "try",
+"register": "live",
+"surface": null
+},
+{
+"t": 153,
+"fen": "r1bqr1k1/pp3ppp/n1pb1n2/3pp3/6P1/PP1PP2P/1BPN1P2/R2QKBNR w KQ - 1 9",
+"san": null,
+"idea": "The knight goes to a6 and then back to the centre via c7.",
+"kind": "plan",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 157.5,
+"fen": "r1bqr1k1/ppn2ppp/2pb1n2/3pp3/6P1/PP1PP2P/1BPN1PB1/R2QK1NR w KQ - 3 10",
+"san": null,
+"idea": "Later the knight can go out to e6.",
+"kind": "plan",
+"about": "try",
+"register": "live",
+"surface": null
+},
+{
+"t": 165.5,
+"fen": "r1bqr1k1/ppn2ppp/2pb1n2/3pp3/6P1/PP1PP2P/1BPNQPB1/R3K1NR b KQ - 4 10",
+"san": "a5",
+"idea": "Playing a5 now grabs queenside space and prevents White's expansion ideas there.",
+"kind": "plan",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 178.5,
+"fen": "r1bqr1k1/1pn2ppp/2pb1n2/p2pp3/6P1/PP1PP2P/1BPNQPB1/R3K1NR w KQ - 0 11",
+"san": null,
+"idea": "a5 discourages White from castling queenside.",
+"kind": "move-purpose",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 178.5,
+"fen": "r1bqr1k1/1pn2ppp/2pb1n2/p2pp3/6P1/PP1PP2P/1BPNQPB1/R3K1NR w KQ - 0 11",
+"san": "O-O-O",
+"idea": "If White castles queenside, Black's knight on c7 would be lost.",
+"kind": "tactic-found",
+"about": "try",
+"register": "live",
+"surface": null
+},
+{
+"t": 184.4,
+"fen": "r1bqr1k1/1pn2ppp/2pb1n2/p2pp1P1/8/PP1PP2P/1BPNQPB1/R3K1NR b KQ - 0 11",
+"san": "Nd7",
+"idea": "The knight route to d7 was avoided because of g5.",
+"kind": "why-not-move",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 185.7,
+"fen": "r1bqr1k1/1pnn1ppp/2pb4/p2pp1P1/8/PP1PP2P/1BPNQPB1/R3K1NR w KQ - 1 12",
+"san": null,
+"idea": "White is not threatening anything, so Nd7 is fine.",
+"kind": "threat-answered",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 190.3,
+"fen": "r1bqr1k1/1pnn1ppp/2pb4/p2pp1P1/7P/PP1PP3/1BPNQPB1/R3K1NR b KQ - 0 12",
+"san": null,
+"idea": "He is not worried about the attack with h4 and h5.",
+"kind": "threat-answered",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 190.3,
+"fen": "r1bqr1k1/1pnn1ppp/2pb4/p2pp1P1/7P/PP1PP3/1BPNQPB1/R3K1NR b KQ - 0 12",
+"san": null,
+"idea": "The knights should not stay where they are, and the bishop is blocked.",
+"kind": "weakness",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 190.3,
+"fen": "r1bqr1k1/1pnn1ppp/2pb4/p2pp1P1/7P/PP1PP3/1BPNQPB1/R3K1NR b KQ - 0 12",
+"san": null,
+"idea": "If White plays Nf3, he wants to answer with Bg4.",
+"kind": "plan",
+"about": "try",
+"register": "live",
+"surface": null
+},
+{
+"t": 190.3,
+"fen": "r1bqr1k1/1pnn1ppp/2pb4/p2pp1P1/7P/PP1PP3/1BPNQPB1/R3K1NR b KQ - 0 12",
+"san": "Nc5",
+"idea": "Next he will move the knight to c5.",
+"kind": "plan",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 206.3,
+"fen": "r1bqr1k1/1pn2ppp/2pb4/p1npp1P1/7P/PP1PP3/1BPNQPB1/R3K1NR w KQ - 1 13",
+"san": null,
+"idea": "c5 is a nice central square for the knight.",
+"kind": "piece-square",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 206.3,
+"fen": "r1bqr1k1/1pn2ppp/2pb4/p1npp1P1/7P/PP1PP3/1BPNQPB1/R3K1NR w KQ - 1 13",
+"san": "b4",
+"idea": "b4 is not scary, because the knight can run to a4.",
+"kind": "threat-answered",
+"about": "try",
+"register": "live",
+"surface": null
+},
+{
+"t": 206.3,
+"fen": "r1bqr1k1/1pn2ppp/2pb4/p1npp1P1/7P/PP1PP3/1BPNQPB1/R3K1NR w KQ - 1 13",
+"san": "d4",
+"idea": "d4 is not scary either.",
+"kind": "threat-answered",
+"about": "try",
+"register": "live",
+"surface": null
+},
+{
+"t": 213.1,
+"fen": "r1bqr1k1/1pn2ppp/2pb4/p1npp1P1/3P3P/PP2P3/1BPNQPB1/R3K1NR b KQ - 0 13",
+"san": null,
+"idea": "d4 is a really bad move for White.",
+"kind": "why-not-move",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 218.2,
+"fen": "r1bqr1k1/1pn2ppp/2pb4/p1np2P1/3B3P/PP2P3/2PNQPB1/R3K1NR b KQ - 0 14",
+"san": null,
+"idea": "Bxd4 opens the e-file, which plays right into Black's hands.",
+"kind": "evaluation",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 218.2,
+"fen": "r1bqr1k1/1pn2ppp/2pb4/p1np2P1/3B3P/PP2P3/2PNQPB1/R3K1NR b KQ - 0 14",
+"san": null,
+"idea": "Black's rook on e8 has an x-ray against White's queen on e2.",
+"kind": "threat-made",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 218.2,
+"fen": "r1bqr1k1/1pn2ppp/2pb4/p1np2P1/3B3P/PP2P3/2PNQPB1/R3K1NR b KQ - 0 14",
+"san": null,
+"idea": "Exploiting an x-ray well often means a knight landing on a square this pawn used to guard.",
+"kind": "principle",
+"about": "general",
+"register": "live",
+"surface": null
+},
+{
+"t": 218.2,
+"fen": "r1bqr1k1/1pn2ppp/2pb4/p1np2P1/3B3P/PP2P3/2PNQPB1/R3K1NR b KQ - 0 14",
+"san": "Nb5",
+"idea": "Nb5 is one of several knight moves that does this.",
+"kind": "plan",
+"about": "try",
+"register": "live",
+"surface": null
+},
+{
+"t": 241.7,
+"fen": "r1bqr1k1/1p3ppp/2pbn3/p1np2P1/3B3P/PP2P3/2PNQPB1/R3K1NR w KQ - 1 15",
+"san": null,
+"idea": "The knight from c7 goes to e6.",
+"kind": "move-purpose",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 244.3,
+"fen": "r1bqr1k1/1p3ppp/2pbn3/p1np2P1/7P/PP2P3/1BPNQPB1/R3K1NR b KQ - 2 15",
+"san": "Nf4",
+"idea": "The knight should get over to f4.",
+"kind": "plan",
+"about": "try",
+"register": "live",
+"surface": null
+},
+{
+"t": 247.6,
+"fen": "r1bqr1k1/1p3ppp/2pb4/p1np2P1/5n1P/PP2P3/1BPNQPB1/R3K1NR w KQ - 3 16",
+"san": null,
+"idea": "f4 is prime real estate for the knight.",
+"kind": "piece-square",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 247.6,
+"fen": "r1bqr1k1/1p3ppp/2pb4/p1np2P1/5n1P/PP2P3/1BPNQPB1/R3K1NR w KQ - 3 16",
+"san": null,
+"idea": "He will explain later why he is not worried about the king-side attack.",
+"kind": "other",
+"about": "general",
+"register": "live",
+"surface": null
+},
+{
+"t": 257.8,
+"fen": "r1bqr1k1/1p3ppp/2pb4/p1np2P1/5n1P/PP2PQ2/1BPN1PB1/R3K1NR b KQ - 4 16",
+"san": null,
+"idea": "A knight on f4 usually leads to further tactics.",
+"kind": "principle",
+"about": "general",
+"register": "live",
+"surface": null
+},
+{
+"t": 257.8,
+"fen": "r1bqr1k1/1p3ppp/2pb4/p1np2P1/5n1P/PP2PQ2/1BPN1PB1/R3K1NR b KQ - 4 16",
+"san": null,
+"idea": "Look carefully for the undefended pieces to find the tactic.",
+"kind": "habit",
+"about": "general",
+"register": "live",
+"surface": null
+},
+{
+"t": 274.2,
+"fen": "r1bqr1k1/1p3ppp/2pb4/p1np2P1/7P/PP1nPQ2/1BPN1PB1/R3K1NR w KQ - 5 17",
+"san": null,
+"idea": "The knight goes to d3 to win a pawn.",
+"kind": "move-purpose",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 274.2,
+"fen": "r1bqr1k1/1p3ppp/2pb4/p1np2P1/7P/PP1nPQ2/1BPN1PB1/R3K1NR w KQ - 5 17",
+"san": null,
+"idea": "The knight on d3 wrecks White's queenside pawn cover.",
+"kind": "move-purpose",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 274.2,
+"fen": "r1bqr1k1/1p3ppp/2pb4/p1np2P1/7P/PP1nPQ2/1BPN1PB1/R3K1NR w KQ - 5 17",
+"san": null,
+"idea": "It does not really matter which knight goes to d3.",
+"kind": "decision-weight",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 274.2,
+"fen": "r1bqr1k1/1p3ppp/2pb4/p1np2P1/7P/PP1nPQ2/1BPN1PB1/R3K1NR w KQ - 5 17",
+"san": null,
+"idea": "The knight on d3 forces White's king to move.",
+"kind": "threat-made",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 285.0,
+"fen": "r1bqr1k1/1p3ppp/2pb4/p1np2P1/7P/PP1nPQ2/1BPN1PB1/R2K2NR b - - 6 17",
+"san": null,
+"idea": "Kd1 is total self-destruction for White.",
+"kind": "evaluation",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 285.0,
+"fen": "r1bqr1k1/1p3ppp/2pb4/p1np2P1/7P/PP1nPQ2/1BPN1PB1/R2K2NR b - - 6 17",
+"san": "Nxb2",
+"idea": "Most players would grab the bishop on b2, but that is the automatic move.",
+"kind": "why-not-move",
+"about": "try",
+"register": "live",
+"surface": null
+},
+{
+"t": 285.0,
+"fen": "r1bqr1k1/1p3ppp/2pb4/p1np2P1/7P/PP1nPQ2/1BPN1PB1/R2K2NR b - - 6 17",
+"san": null,
+"idea": "Always look for a better move; do not play automatically unless you are short on time.",
+"kind": "habit",
+"about": "general",
+"register": "live",
+"surface": null
+},
+{
+"t": 309.7,
+"fen": "r2qr1k1/1p3ppp/2pb4/p1np2P1/6bP/PP1nPQ2/1BPN1PB1/R2K2NR w - - 7 18",
+"san": null,
+"idea": "Bg4 attacks White's queen on f3.",
+"kind": "threat-made",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 309.7,
+"fen": "r2qr1k1/1p3ppp/2pb4/p1np2P1/6bP/PP1nPQ2/1BPN1PB1/R2K2NR w - - 7 18",
+"san": null,
+"idea": "Not playing automatically opens your eyes to more options.",
+"kind": "habit",
+"about": "general",
+"register": "live",
+"surface": null
+},
+{
+"t": 309.7,
+"fen": "r2qr1k1/1p3ppp/2pb4/p1np2P1/6bP/PP1nPQ2/1BPN1PB1/R2K2NR w - - 7 18",
+"san": null,
+"idea": "White collapsed at the end of this game.",
+"kind": "evaluation",
+"about": "general",
+"register": "live",
+"surface": null
+},
+{
+"t": 328.5,
+"fen": "rnbqkbnr/ppp1pppp/8/3p4/8/4P3/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+"san": null,
+"idea": "He admits he did not play that ideally.",
+"kind": "evaluation",
+"about": "general",
+"register": "review",
+"surface": null
+},
+{
+"t": 335.5,
+"fen": "rnbqkbnr/ppp2ppp/8/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR b KQkq - 1 3",
+"san": null,
+"idea": "At his level he would probably choose a slightly different setup.",
+"kind": "practical",
+"about": "general",
+"register": "review",
+"surface": null
+},
+{
+"t": 343.5,
+"fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+"san": null,
+"idea": "The knight goes to c6.",
+"kind": "move-purpose",
+"about": "board",
+"register": "review",
+"surface": null
+},
+{
+"t": 346.5,
+"fen": "r1bqkbnr/ppp3pp/2n5/3ppp2/8/3PP2P/PPPN1PP1/R1BQKBNR w KQkq - 0 5",
+"san": null,
+"idea": "The f5 move gives an Austrian attack setup.",
+"kind": "opening-name",
+"about": "board",
+"register": "review",
+"surface": null
+},
+{
+"t": 346.5,
+"fen": "r1bqkbnr/ppp3pp/2n5/3ppp2/8/3PP2P/PPPN1PP1/R1BQKBNR w KQkq - 0 5",
+"san": null,
+"idea": "He wanted to stay consistent with the setup he uses.",
+"kind": "practical",
+"about": "general",
+"register": "review",
+"surface": null
+},
+{
+"t": 346.5,
+"fen": "r1bqkbnr/ppp3pp/2n5/3ppp2/8/3PP2P/PPPN1PP1/R1BQKBNR w KQkq - 0 5",
+"san": null,
+"idea": "Viewed as a reverse Pirc, it amounts to an Austrian Attack setup.",
+"kind": "opening-name",
+"about": "board",
+"register": "review",
+"surface": null
+},
+{
+"t": 357.5,
+"fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+"san": null,
+"idea": "He has earlier speedrun games in this setup that viewers can check.",
+"kind": "other-game",
+"about": "general",
+"register": "review",
+"surface": null
+},
+{
+"t": 357.5,
+"fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+"san": null,
+"idea": "Nbd7 is not played because of g5.",
+"kind": "why-not-move",
+"about": "try",
+"register": "review",
+"surface": null
+},
+{
+"t": 357.5,
+"fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+"san": null,
+"idea": "The knight takes an alternate route to c7 instead.",
+"kind": "plan",
+"about": "board",
+"register": "review",
+"surface": null
+},
+{
+"t": 357.5,
+"fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+"san": null,
+"idea": "He calls the bishop-d6 and c6 setup still very solid.",
+"kind": "evaluation",
+"about": "general",
+"register": "review",
+"surface": null
+},
+{
+"t": 357.5,
+"fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+"san": "h4",
+"idea": "A pawn push to h4 and g5 does not mean White is about to checkmate.",
+"kind": "evaluation",
+"about": "general",
+"register": "review",
+"surface": null
+},
+{
+"t": 357.5,
+"fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+"san": null,
+"idea": "Beginners think that one kingside pawn push means they are already mated; that is not so.",
+"kind": "habit",
+"about": "general",
+"register": "review",
+"surface": null
+},
+{
+"t": 357.5,
+"fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+"san": null,
+"idea": "There is a long time before White converts the attack.",
+"kind": "evaluation",
+"about": "general",
+"register": "review",
+"surface": null
+},
+{
+"t": 357.5,
+"fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+"san": null,
+"idea": "Black can keep moving the knights back and forth, from f8 to d7.",
+"kind": "plan",
+"about": "try",
+"register": "review",
+"surface": null
+},
+{
+"t": 357.5,
+"fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+"san": null,
+"idea": "White cannot play h5 yet, so the g-pawn has to be defended.",
+"kind": "threat-answered",
+"about": "try",
+"register": "review",
+"surface": null
+},
+{
+"t": 357.5,
+"fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+"san": null,
+"idea": "Bg4 would throw a wrench into White's attack, because e4 becomes a threat.",
+"kind": "threat-made",
+"about": "try",
+"register": "review",
+"surface": null
+},
+{
+"t": 357.5,
+"fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+"san": null,
+"idea": "After h5 and g6, Black can simply take on g6.",
+"kind": "tactic-found",
+"about": "try",
+"register": "review",
+"surface": null
+},
+{
+"t": 357.5,
+"fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+"san": null,
+"idea": "Even after h6, White is nowhere close to a checkmate.",
+"kind": "evaluation",
+"about": "try",
+"register": "review",
+"surface": null
+},
+{
+"t": 357.5,
+"fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+"san": null,
+"idea": "White's pieces are not coordinated, so White has no good pieces for an attack.",
+"kind": "weakness",
+"about": "board",
+"register": "review",
+"surface": null
+},
+{
+"t": 357.5,
+"fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+"san": null,
+"idea": "Do not fear attacks that seem to come out of nowhere.",
+"kind": "habit",
+"about": "general",
+"register": "review",
+"surface": null
+},
+{
+"t": 357.5,
+"fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+"san": null,
+"idea": "An attack has to be set up properly, with good piece coordination on the side being attacked.",
+"kind": "principle",
+"about": "general",
+"register": "review",
+"surface": null
+},
+{
+"t": 357.5,
+"fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+"san": null,
+"idea": "At 1700 to 1800, you have to start calling people's bluff.",
+"kind": "practical",
+"about": "general",
+"register": "review",
+"surface": null
+},
+{
+"t": 357.5,
+"fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+"san": null,
+"idea": "Keep playing your normal moves instead of panicking at a kingside pawn push.",
+"kind": "habit",
+"about": "general",
+"register": "review",
+"surface": null
+},
+{
+"t": 357.5,
+"fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+"san": null,
+"idea": "Panic moves like g6 on the king side are how you get checkmated.",
+"kind": "why-not-move",
+"about": "try",
+"register": "review",
+"surface": null
+},
+{
+"t": 357.5,
+"fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+"san": null,
+"idea": "So we ignore the attack and play Nc5.",
+"kind": "plan",
+"about": "board",
+"register": "review",
+"surface": null
+},
+{
+"t": 357.5,
+"fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+"san": "d4",
+"idea": "Bg4 is the preparation he has in mind; d4 is similar.",
+"kind": "plan",
+"about": "try",
+"register": "review",
+"surface": null
+},
+{
+"t": 357.5,
+"fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+"san": "b4",
+"idea": "b4 would let the knight slip into a4, which is nasty for White.",
+"kind": "tactic-found",
+"about": "try",
+"register": "review",
+"surface": null
+},
+{
+"t": 357.5,
+"fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+"san": null,
+"idea": "White is almost out of useful moves and it is very hard to play one.",
+"kind": "evaluation",
+"about": "board",
+"register": "review",
+"surface": null
+},
+{
+"t": 357.5,
+"fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+"san": null,
+"idea": "Maybe White should have castled queenside.",
+"kind": "decision-weight",
+"about": "try",
+"register": "review",
+"surface": null
+},
+{
+"t": 357.5,
+"fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+"san": null,
+"idea": "A good centre lets you move your forces between the two sides of the board.",
+"kind": "principle",
+"about": "general",
+"register": "review",
+"surface": null
+},
+{
+"t": 357.5,
+"fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+"san": null,
+"idea": "Black has solid fundamentals and active pieces.",
+"kind": "evaluation",
+"about": "general",
+"register": "review",
+"surface": null
+},
+{
+"t": 357.5,
+"fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+"san": null,
+"idea": "Qe7 gives a target to attack the a3 pawn.",
+"kind": "plan",
+"about": "try",
+"register": "review",
+"surface": null
+},
+{
+"t": 357.5,
+"fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+"san": null,
+"idea": "Moving the knight off c5 would open the queen's diagonal toward a3, and a4 could follow.",
+"kind": "plan",
+"about": "try",
+"register": "review",
+"surface": null
+},
+{
+"t": 357.5,
+"fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+"san": null,
+"idea": "He did something similar in a previous speedrun game.",
+"kind": "other-game",
+"about": "general",
+"register": "review",
+"surface": null
+},
+{
+"t": 357.5,
+"fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+"san": "a4",
+"idea": "a4 and then b4 can lead to a creative tactical idea.",
+"kind": "plan",
+"about": "try",
+"register": "review",
+"surface": null
+},
+{
+"t": 357.5,
+"fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+"san": "Nb3",
+"idea": "Nb3 is too early to sacrifice the knight.",
+"kind": "why-not-move",
+"about": "try",
+"register": "review",
+"surface": null
+},
+{
+"t": 357.5,
+"fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+"san": null,
+"idea": "Black wants to remove White's queenside pawns, using minor pieces to break up the pawn shell.",
+"kind": "plan",
+"about": "board",
+"register": "review",
+"surface": null
+},
+{
+"t": 357.5,
+"fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+"san": "b4",
+"idea": "Na6 with b4 and a3 are the ideas he has in mind.",
+"kind": "plan",
+"about": "try",
+"register": "review",
+"surface": null
+},
+{
+"t": 357.5,
+"fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+"san": null,
+"idea": "The other knight can come to b5 and the queen can drop into a5, with Black's pieces clustered on that side.",
+"kind": "plan",
+"about": "try",
+"register": "review",
+"surface": null
+},
+{
+"t": 357.5,
+"fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+"san": null,
+"idea": "The plan gives Black two pawns for the piece.",
+"kind": "trade",
+"about": "try",
+"register": "review",
+"surface": null
+},
+{
+"t": 357.5,
+"fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+"san": "a4",
+"idea": "a4 with a knight sacrifice is the pattern he is looking for.",
+"kind": "plan",
+"about": "try",
+"register": "review",
+"surface": null
+},
+{
+"t": 357.5,
+"fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+"san": null,
+"idea": "He mentions a game between two French players as the example he wants.",
+"kind": "other-game",
+"about": "general",
+"register": "review",
+"surface": null
+},
+{
+"t": 357.5,
+"fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+"san": null,
+"idea": "Queen to b6 opens up lines for Black.",
+"kind": "plan",
+"about": "board",
+"register": "review",
+"surface": null
+},
+{
+"t": 357.5,
+"fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+"san": null,
+"idea": "a5 is the follow-up.",
+"kind": "move-purpose",
+"about": "board",
+"register": "review",
+"surface": null
+},
+{
+"t": 357.5,
+"fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+"san": "a3",
+"idea": "White believes a3 stops a4, but it does not.",
+"kind": "why-not-move",
+"about": "try",
+"register": "review",
+"surface": null
+},
+{
+"t": 357.5,
+"fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+"san": "Nxb3",
+"idea": "Nxb3 is too early.",
+"kind": "why-not-move",
+"about": "try",
+"register": "review",
+"surface": null
+},
+{
+"t": 357.5,
+"fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+"san": null,
+"idea": "A queen in the attack does not mean the attack works by itself.",
+"kind": "principle",
+"about": "general",
+"register": "review",
+"surface": null
+},
+{
+"t": 357.5,
+"fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+"san": "a4",
+"idea": "The a4 push is the idea he keeps returning to.",
+"kind": "plan",
+"about": "try",
+"register": "review",
+"surface": null
+},
+{
+"t": 357.5,
+"fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+"san": "b4",
+"idea": "Black does not sacrifice on b4 right away, but does so a couple of moves later.",
+"kind": "plan",
+"about": "try",
+"register": "review",
+"surface": null
+},
+{
+"t": 357.5,
+"fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+"san": "c3",
+"idea": "c5 and c3 can soften the b4 break.",
+"kind": "pawn-break",
+"about": "try",
+"register": "review",
+"surface": null
+},
+{
+"t": 357.5,
+"fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+"san": null,
+"idea": "He explains what the sacrifice is for.",
+"kind": "other",
+"about": "general",
+"register": "review",
+"surface": null
+},
+{
+"t": 357.5,
+"fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+"san": null,
+"idea": "Two passed pawns are the payoff.",
+"kind": "principle",
+"about": "general",
+"register": "review",
+"surface": null
+},
+{
+"t": 357.5,
+"fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+"san": null,
+"idea": "The sacrifice wins the game in two more moves.",
+"kind": "evaluation",
+"about": "try",
+"register": "review",
+"surface": null
+},
+{
+"t": 357.5,
+"fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+"san": null,
+"idea": "Ba3 and Nb5 finish the attack.",
+"kind": "plan",
+"about": "try",
+"register": "review",
+"surface": null
+},
+{
+"t": 357.5,
+"fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+"san": null,
+"idea": "White resigned, and the position was completely lost.",
+"kind": "evaluation",
+"about": "board",
+"register": "review",
+"surface": null
+},
+{
+"t": 357.5,
+"fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+"san": null,
+"idea": "White's queenside is gone, so the pieces cannot be coordinated.",
+"kind": "weakness",
+"about": "board",
+"register": "review",
+"surface": null
+},
+{
+"t": 357.5,
+"fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+"san": null,
+"idea": "Na6 followed by c5 is the route.",
+"kind": "plan",
+"about": "try",
+"register": "review",
+"surface": null
+},
+{
+"t": 357.5,
+"fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+"san": null,
+"idea": "Nf4 is devastating.",
+"kind": "threat-made",
+"about": "board",
+"register": "review",
+"surface": null
+},
+{
+"t": 357.5,
+"fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+"san": null,
+"idea": "White should take on d3 and go Kf1 instead.",
+"kind": "why-not-move",
+"about": "try",
+"register": "review",
+"surface": null
+},
+{
+"t": 357.5,
+"fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+"san": "e4",
+"idea": "Bg4 pins the knight and threatens e4.",
+"kind": "threat-made",
+"about": "board",
+"register": "review",
+"surface": null
+},
+{
+"t": 357.5,
+"fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+"san": null,
+"idea": "An actionable pin is the kind of pin to look for.",
+"kind": "principle",
+"about": "general",
+"register": "review",
+"surface": null
+},
+{
+"t": 357.5,
+"fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+"san": null,
+"idea": "A deflection sacrifice, a pin, then a fork on f2.",
+"kind": "tactic-found",
+"about": "board",
+"register": "review",
+"surface": null
+},
+{
+"t": 357.5,
+"fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+"san": null,
+"idea": "The queen must reach a square from which it can be forked.",
+"kind": "principle",
+"about": "general",
+"register": "review",
+"surface": null
+},
+{
+"t": 357.5,
+"fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+"san": null,
+"idea": "Taking on f2 at once fails, because the queen defends that square.",
+"kind": "why-not-move",
+"about": "board",
+"register": "review",
+"surface": null
+},
+{
+"t": 357.5,
+"fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+"san": null,
+"idea": "The game was instructive.",
+"kind": "evaluation",
+"about": "general",
+"register": "review",
+"surface": null
+},
+{
+"t": 357.5,
+"fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+"san": null,
+"idea": "White cannot take the knight with a pawn because the queen hangs.",
+"kind": "why-not-move",
+"about": "board",
+"register": "review",
+"surface": null
+},
+{
+"t": 357.5,
+"fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+"san": null,
+"idea": "Recapturing with the fork wins.",
+"kind": "tactic-found",
+"about": "board",
+"register": "review",
+"surface": null
+},
+{
+"t": 357.5,
+"fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/3PP3/PPPN1PPP/R1BQKBNR w KQkq - 2 4",
+"san": null,
+"idea": "He wants to reach 1700.",
+"kind": "other",
+"about": "general",
+"register": "review",
+"surface": null
+}
+]
+}

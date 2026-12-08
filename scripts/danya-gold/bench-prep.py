@@ -24,9 +24,10 @@ import json, os, sys, glob, collections
 import chess, chess.engine
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
-OUT = os.path.join(ROOT, 'data', 'danya-build-benchmark')
+OUT = os.environ.get('BENCH_OUT') or os.path.join(ROOT, 'data', 'danya-build-benchmark')
 SEATS = json.load(open(os.path.join(ROOT, 'scripts/danya-gold/book-spec.json')))['seats']
 SEATS.setdefault('KNwKz9Ssi8c', 'w')
+if os.environ.get('BENCH_SEATS'): SEATS.update(json.load(open(os.environ['BENCH_SEATS'])))
 DEPTH = int(os.environ.get('BENCH_DEPTH', '12'))
 MPV = 5
 PAST = int(os.environ.get('BENCH_PAST', '5'))
@@ -123,7 +124,7 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     items = []
     why = collections.Counter()
-    for f in sorted(glob.glob(os.path.join(ROOT, 'data/danya-gold-transcript/*.json'))):
+    for f in sorted(glob.glob(os.path.join(ROOT, os.environ.get('BENCH_GOLD', 'data/danya-gold-transcript') + '/*.json'))):
         video = os.path.basename(f)[:-5]
         hist, nxt = bank_routes(video)
         for k, i in enumerate(json.load(open(f))['ideas']):

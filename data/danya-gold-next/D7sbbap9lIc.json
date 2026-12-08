@@ -1,0 +1,1955 @@
+{
+"video": "D7sbbap9lIc",
+"ideas": [
+{
+"t": 20,
+"fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+"san": null,
+"idea": "The streamer picked e4 as the first move, decided before the game.",
+"kind": "move-purpose",
+"about": "board",
+"register": "live",
+"surface": "theory"
+},
+{
+"t": 24,
+"fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+"san": null,
+"idea": "White has not faced the reply e5 very often.",
+"kind": "history",
+"about": "board",
+"register": "live",
+"surface": "theory"
+},
+{
+"t": 26.5,
+"fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+"san": null,
+"idea": "The streamer decided beforehand to play the Four Knights Scotch.",
+"kind": "opening-name",
+"about": "general",
+"register": "live",
+"surface": "theory"
+},
+{
+"t": 32.5,
+"fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+"san": null,
+"idea": "He calls the Four Knights a very good opening for beginners.",
+"kind": "practical",
+"about": "general",
+"register": "live",
+"surface": "theory"
+},
+{
+"t": 34.5,
+"fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R w KQkq - 4 4",
+"san": null,
+"idea": "The opening also suits intermediate players.",
+"kind": "practical",
+"about": "general",
+"register": "live",
+"surface": "theory"
+},
+{
+"t": 34.5,
+"fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R w KQkq - 4 4",
+"san": null,
+"idea": "It gets all your pieces out and makes you use every piece.",
+"kind": "principle",
+"about": "general",
+"register": "live",
+"surface": "theory"
+},
+{
+"t": 34.5,
+"fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R w KQkq - 4 4",
+"san": null,
+"idea": "It is not a gimmick; it rests on sound principles.",
+"kind": "evaluation",
+"about": "general",
+"register": "live",
+"surface": "theory"
+},
+{
+"t": 34.5,
+"fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R w KQkq - 4 4",
+"san": null,
+"idea": "Open the centre and develop quickly.",
+"kind": "principle",
+"about": "general",
+"register": "live",
+"surface": "theory"
+},
+{
+"t": 49.5,
+"fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/3PP3/2N2N2/PPP2PPP/R1BQKB1R b KQkq - 0 4",
+"san": null,
+"idea": "In this position the Scotch continues with d4.",
+"kind": "opening-name",
+"about": "board",
+"register": "live",
+"surface": "theory"
+},
+{
+"t": 49.5,
+"fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/3PP3/2N2N2/PPP2PPP/R1BQKB1R b KQkq - 0 4",
+"san": null,
+"idea": "The Scotch is dangerous for Black if Black is not accurate.",
+"kind": "evaluation",
+"about": "board",
+"register": "live",
+"surface": "theory"
+},
+{
+"t": 56,
+"fen": "r1bqkb1r/pppp1ppp/2n2n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R b KQkq - 0 5",
+"san": null,
+"idea": "Many players take on d4 in this line.",
+"kind": "history",
+"about": "board",
+"register": "live",
+"surface": "theory"
+},
+{
+"t": 56,
+"fen": "r1bqkb1r/pppp1ppp/2n2n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R b KQkq - 0 5",
+"san": "Bc5",
+"idea": "He expects Black to answer with Bc5.",
+"kind": "move-purpose",
+"about": "try",
+"register": "live",
+"surface": "theory"
+},
+{
+"t": 58.5,
+"fen": "r1bqk2r/pppp1ppp/2n2n2/2b5/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 1 6",
+"san": null,
+"idea": "Bc5 is one of several possible moves in the Four Knights Scotch.",
+"kind": "opening-name",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 58.5,
+"fen": "r1bqk2r/pppp1ppp/2n2n2/2b5/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 1 6",
+"san": "Nb3",
+"idea": "White could retreat the knight on d4 to b3.",
+"kind": "plan",
+"about": "try",
+"register": "live",
+"surface": null
+},
+{
+"t": 58.5,
+"fen": "r1bqk2r/pppp1ppp/2n2n2/2b5/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 1 6",
+"san": "Be3",
+"idea": "Be3 would defend the knight on d4.",
+"kind": "move-purpose",
+"about": "try",
+"register": "live",
+"surface": null
+},
+{
+"t": 58.5,
+"fen": "r1bqk2r/pppp1ppp/2n2n2/2b5/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 1 6",
+"san": "Be3",
+"idea": "Defending with Be3 is the most principled move.",
+"kind": "evaluation",
+"about": "try",
+"register": "live",
+"surface": null
+},
+{
+"t": 77.5,
+"fen": "r1bqk2r/pppp1ppp/2n2n2/2b5/3NP3/2N1B3/PPP2PPP/R2QKB1R b KQkq - 2 6",
+"san": null,
+"idea": "Be3 threatens to take on c6 with the knight on d4.",
+"kind": "threat-made",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 77.5,
+"fen": "r1bqk2r/pppp1ppp/2n2n2/2b5/3NP3/2N1B3/PPP2PPP/R2QKB1R b KQkq - 2 6",
+"san": null,
+"idea": "After Nxc6 the bishop on c5 would be lost, because Black's queen is left hanging.",
+"kind": "tactic-found",
+"about": "try",
+"register": "live",
+"surface": null
+},
+{
+"t": 84.5,
+"fen": "r1bqk2r/pppp1ppp/2n2n2/8/3bP3/2N1B3/PPP2PPP/R2QKB1R w KQkq - 0 7",
+"san": "Bxd4",
+"idea": "Bxd4 is already an inaccuracy for Black.",
+"kind": "evaluation",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 84.5,
+"fen": "r1bqk2r/pppp1ppp/2n2n2/8/3bP3/2N1B3/PPP2PPP/R2QKB1R w KQkq - 0 7",
+"san": "Bxd4",
+"idea": "Black gives up the tension in the centre.",
+"kind": "evaluation",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 91,
+"fen": "r1bqk2r/pppp1ppp/2n2n2/8/3BP3/2N5/PPP2PPP/R2QKB1R b KQkq - 0 7",
+"san": null,
+"idea": "The recapture Bxd4 gives the streamer the two bishops.",
+"kind": "move-purpose",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 92.5,
+"fen": "r1bq1rk1/pppp1ppp/2n2n2/8/3BP3/2N5/PPP2PPP/R2QKB1R w KQ - 1 8",
+"san": null,
+"idea": "Black's castling gives White a bigger share of the centre.",
+"kind": "move-purpose",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 92.5,
+"fen": "r1bq1rk1/pppp1ppp/2n2n2/8/3BP3/2N5/PPP2PPP/R2QKB1R w KQ - 1 8",
+"san": null,
+"idea": "The first priority is to complete development quickly.",
+"kind": "plan",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 92.5,
+"fen": "r1bq1rk1/pppp1ppp/2n2n2/8/3BP3/2N5/PPP2PPP/R2QKB1R w KQ - 1 8",
+"san": null,
+"idea": "An even bigger priority is keeping the two-bishop advantage.",
+"kind": "plan",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 92.5,
+"fen": "r1bq1rk1/pppp1ppp/2n2n2/8/3BP3/2N5/PPP2PPP/R2QKB1R w KQ - 1 8",
+"san": null,
+"idea": "An open board suits the two bishops.",
+"kind": "principle",
+"about": "general",
+"register": "live",
+"surface": null
+},
+{
+"t": 92.5,
+"fen": "r1bq1rk1/pppp1ppp/2n2n2/8/3BP3/2N5/PPP2PPP/R2QKB1R w KQ - 1 8",
+"san": "Bc5",
+"idea": "Bc5 is rejected because it walks into d6.",
+"kind": "why-not-move",
+"about": "try",
+"register": "live",
+"surface": null
+},
+{
+"t": 92.5,
+"fen": "r1bq1rk1/pppp1ppp/2n2n2/8/3BP3/2N5/PPP2PPP/R2QKB1R w KQ - 1 8",
+"san": "Be3",
+"idea": "Because of Black's castling, the streamer will retreat the bishop from d4.",
+"kind": "plan",
+"about": "try",
+"register": "live",
+"surface": null
+},
+{
+"t": 130.5,
+"fen": "r1bq1rk1/pppp1ppp/2n2n2/8/4P3/2N1B3/PPP2PPP/R2QKB1R b KQ - 2 8",
+"san": null,
+"idea": "The bishop retreat to e3 is the move played here.",
+"kind": "move-purpose",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 130.5,
+"fen": "r1bq1rk1/pppp1ppp/2n2n2/8/4P3/2N1B3/PPP2PPP/R2QKB1R b KQ - 2 8",
+"san": "Re8",
+"idea": "He expects Black to bring the rook to e8, and then White must find an answer.",
+"kind": "plan",
+"about": "try",
+"register": "live",
+"surface": null
+},
+{
+"t": 137,
+"fen": "r1bq1rk1/pppp1pp1/2n2n1p/8/4P3/2N1B3/PPP2PPP/R2QKB1R w KQ - 0 9",
+"san": null,
+"idea": "Black's h6 lets White off the hook.",
+"kind": "evaluation",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 137,
+"fen": "r1bq1rk1/pppp1pp1/2n2n1p/8/4P3/2N1B3/PPP2PPP/R2QKB1R w KQ - 0 9",
+"san": null,
+"idea": "This is a good position for practising where to castle.",
+"kind": "practical",
+"about": "general",
+"register": "live",
+"surface": null
+},
+{
+"t": 137,
+"fen": "r1bq1rk1/pppp1pp1/2n2n1p/8/4P3/2N1B3/PPP2PPP/R2QKB1R w KQ - 0 9",
+"san": null,
+"idea": "Build the intuition to pick a castling side within seconds.",
+"kind": "habit",
+"about": "general",
+"register": "live",
+"surface": null
+},
+{
+"t": 137,
+"fen": "r1bq1rk1/pppp1pp1/2n2n1p/8/4P3/2N1B3/PPP2PPP/R2QKB1R w KQ - 0 9",
+"san": null,
+"idea": "He wants to castle queenside.",
+"kind": "plan",
+"about": "try",
+"register": "live",
+"surface": null
+},
+{
+"t": 137,
+"fen": "r1bq1rk1/pppp1pp1/2n2n1p/8/4P3/2N1B3/PPP2PPP/R2QKB1R w KQ - 0 9",
+"san": "g4",
+"idea": "After h6 he sees the pawn storm g4 and g5 to exploit the hook.",
+"kind": "plan",
+"about": "try",
+"register": "live",
+"surface": null
+},
+{
+"t": 137,
+"fen": "r1bq1rk1/pppp1pp1/2n2n1p/8/4P3/2N1B3/PPP2PPP/R2QKB1R w KQ - 0 9",
+"san": null,
+"idea": "White has the two bishops and more of the centre.",
+"kind": "evaluation",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 137,
+"fen": "r1bq1rk1/pppp1pp1/2n2n1p/8/4P3/2N1B3/PPP2PPP/R2QKB1R w KQ - 0 9",
+"san": null,
+"idea": "Opposite-side castling will favour White more than Black.",
+"kind": "evaluation",
+"about": "try",
+"register": "live",
+"surface": null
+},
+{
+"t": 137,
+"fen": "r1bq1rk1/pppp1pp1/2n2n1p/8/4P3/2N1B3/PPP2PPP/R2QKB1R w KQ - 0 9",
+"san": null,
+"idea": "White has better attacking and defensive resources.",
+"kind": "evaluation",
+"about": "general",
+"register": "live",
+"surface": null
+},
+{
+"t": 137,
+"fen": "r1bq1rk1/pppp1pp1/2n2n1p/8/4P3/2N1B3/PPP2PPP/R2QKB1R w KQ - 0 9",
+"san": "Qd2",
+"idea": "Qd2 is the preferred move, ahead of f3.",
+"kind": "decision-weight",
+"about": "try",
+"register": "live",
+"surface": null
+},
+{
+"t": 181,
+"fen": "r1bq1rk1/pppp1pp1/2n2n1p/8/4P3/2N1B3/PPPQ1PPP/R3KB1R b KQ - 1 9",
+"san": null,
+"idea": "Qd2 is the most flexible way to begin.",
+"kind": "decision-weight",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 184.5,
+"fen": "r1bq1r2/pppp1ppk/2n2n1p/8/4P3/2N1B3/PPPQ1PPP/R3KB1R w KQ - 2 10",
+"san": "f3",
+"idea": "After Kh7, f3 is not playable.",
+"kind": "why-not-move",
+"about": "try",
+"register": "live",
+"surface": null
+},
+{
+"t": 184.5,
+"fen": "r1bq1r2/pppp1ppk/2n2n1p/8/4P3/2N1B3/PPPQ1PPP/R3KB1R w KQ - 2 10",
+"san": "Bf4",
+"idea": "A knight arriving on g4 is no worry; Bf4 chases it away.",
+"kind": "threat-answered",
+"about": "try",
+"register": "live",
+"surface": null
+},
+{
+"t": 184.5,
+"fen": "r1bq1r2/pppp1ppk/2n2n1p/8/4P3/2N1B3/PPPQ1PPP/R3KB1R w KQ - 2 10",
+"san": "O-O-O",
+"idea": "That lets White castle.",
+"kind": "plan",
+"about": "try",
+"register": "live",
+"surface": null
+},
+{
+"t": 194,
+"fen": "r1bq1r2/pppp1ppk/2n2n1p/8/4P3/2N1B3/PPPQ1PPP/2KR1B1R b - - 3 10",
+"san": null,
+"idea": "f3 is not the only move worth considering here.",
+"kind": "decision-weight",
+"about": "try",
+"register": "live",
+"surface": null
+},
+{
+"t": 197.5,
+"fen": "r1bq1r2/ppp2ppk/2np1n1p/8/4P3/2N1B3/PPPQ1PPP/2KR1B1R w - - 0 11",
+"san": "f3",
+"idea": "f3 stops the knight from reaching g4.",
+"kind": "move-purpose",
+"about": "try",
+"register": "live",
+"surface": null
+},
+{
+"t": 197.5,
+"fen": "r1bq1r2/ppp2ppk/2np1n1p/8/4P3/2N1B3/PPPQ1PPP/2KR1B1R w - - 0 11",
+"san": "f3",
+"idea": "f3 reinforces the e4 pawn.",
+"kind": "move-purpose",
+"about": "try",
+"register": "live",
+"surface": null
+},
+{
+"t": 197.5,
+"fen": "r1bq1r2/ppp2ppk/2np1n1p/8/4P3/2N1B3/PPPQ1PPP/2KR1B1R w - - 0 11",
+"san": "f3",
+"idea": "f3 prepares the g4 pawn push.",
+"kind": "move-purpose",
+"about": "try",
+"register": "live",
+"surface": null
+},
+{
+"t": 197.5,
+"fen": "r1bq1r2/ppp2ppk/2np1n1p/8/4P3/2N1B3/PPPQ1PPP/2KR1B1R w - - 0 11",
+"san": "h3",
+"idea": "h3 is worse than f3, because h3 does not support the e4 pawn.",
+"kind": "decision-weight",
+"about": "try",
+"register": "live",
+"surface": null
+},
+{
+"t": 197.5,
+"fen": "r1bq1r2/ppp2ppk/2np1n1p/8/4P3/2N1B3/PPPQ1PPP/2KR1B1R w - - 0 11",
+"san": "f3",
+"idea": "f3 is almost automatic here.",
+"kind": "decision-weight",
+"about": "try",
+"register": "live",
+"surface": null
+},
+{
+"t": 215,
+"fen": "r1bq1r2/ppp2ppk/2np1n1p/8/4P3/2N1BP2/PPPQ2PP/2KR1B1R b - - 0 11",
+"san": null,
+"idea": "This setup is known as the English Attack setup in the Sicilian.",
+"kind": "opening-name",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 215,
+"fen": "r1bq1r2/ppp2ppk/2np1n1p/8/4P3/2N1BP2/PPPQ2PP/2KR1B1R b - - 0 11",
+"san": null,
+"idea": "The plan in this setup is f3 followed by g4.",
+"kind": "plan",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 220,
+"fen": "r2q1r2/ppp2ppk/2npbn1p/8/4P3/2N1BP2/PPPQ2PP/2KR1B1R w - - 1 12",
+"san": "h4",
+"idea": "h4 is an improving move White could consider, but it is unnecessary now.",
+"kind": "decision-weight",
+"about": "try",
+"register": "live",
+"surface": null
+},
+{
+"t": 220,
+"fen": "r2q1r2/ppp2ppk/2npbn1p/8/4P3/2N1BP2/PPPQ2PP/2KR1B1R w - - 1 12",
+"san": "Kb1",
+"idea": "Kb1 is a good idea in many of these positions and is harmless in itself.",
+"kind": "king-safety",
+"about": "try",
+"register": "live",
+"surface": null
+},
+{
+"t": 220,
+"fen": "r2q1r2/ppp2ppk/2npbn1p/8/4P3/2N1BP2/PPPQ2PP/2KR1B1R w - - 1 12",
+"san": null,
+"idea": "Black has little going for him on the queenside.",
+"kind": "evaluation",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 245.5,
+"fen": "r2q1r2/ppp2ppk/2npbn1p/8/4P1P1/2N1BP2/PPPQ3P/2KR1B1R b - - 0 12",
+"san": null,
+"idea": "g4 starts the attack.",
+"kind": "move-purpose",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 249.5,
+"fen": "r2q1r2/ppp2ppk/3pbn1p/4n3/4P1P1/2N1BP2/PPPQ3P/2KR1B1R w - - 1 13",
+"san": null,
+"idea": "Black's Ne5 is a very good move.",
+"kind": "evaluation",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 249.5,
+"fen": "r2q1r2/ppp2ppk/3pbn1p/4n3/4P1P1/2N1BP2/PPPQ3P/2KR1B1R w - - 1 13",
+"san": null,
+"idea": "When attacking, think outside the box rather than making straightforward moves that squander the attack.",
+"kind": "habit",
+"about": "general",
+"register": "live",
+"surface": null
+},
+{
+"t": 249.5,
+"fen": "r2q1r2/ppp2ppk/3pbn1p/4n3/4P1P1/2N1BP2/PPPQ3P/2KR1B1R w - - 1 13",
+"san": null,
+"idea": "If f3 falls, the whole kingside pawn structure collapses.",
+"kind": "weakness",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 249.5,
+"fen": "r2q1r2/ppp2ppk/3pbn1p/4n3/4P1P1/2N1BP2/PPPQ3P/2KR1B1R w - - 1 13",
+"san": null,
+"idea": "The f3 pawn can be defended in several different ways.",
+"kind": "plan",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 249.5,
+"fen": "r2q1r2/ppp2ppk/3pbn1p/4n3/4P1P1/2N1BP2/PPPQ3P/2KR1B1R w - - 1 13",
+"san": null,
+"idea": "Find a way to defend f3 that also helps the attack.",
+"kind": "plan",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 289.1,
+"fen": "r2q1r2/ppp2ppk/3pbn1p/4n3/4P1P1/2N1BP2/PPP3QP/2KR1B1R b - - 2 13",
+"san": null,
+"idea": "Qg2 is an excellent move.",
+"kind": "evaluation",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 289.1,
+"fen": "r2q1r2/ppp2ppk/3pbn1p/4n3/4P1P1/2N1BP2/PPP3QP/2KR1B1R b - - 2 13",
+"san": "g5",
+"idea": "After g5, the queen on the g-file works with the rook and pressures g7.",
+"kind": "move-purpose",
+"about": "try",
+"register": "live",
+"surface": null
+},
+{
+"t": 289.1,
+"fen": "r2q1r2/ppp2ppk/3pbn1p/4n3/4P1P1/2N1BP2/PPP3QP/2KR1B1R b - - 2 13",
+"san": null,
+"idea": "Usually you use the least valuable piece, but here the queen is wanted anyway.",
+"kind": "principle",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 289.1,
+"fen": "r2q1r2/ppp2ppk/3pbn1p/4n3/4P1P1/2N1BP2/PPP3QP/2KR1B1R b - - 2 13",
+"san": "Nxf3",
+"idea": "Black can take on f3 with the knight, and the queen recaptures there.",
+"kind": "trade",
+"about": "try",
+"register": "live",
+"surface": null
+},
+{
+"t": 289.1,
+"fen": "r2q1r2/ppp2ppk/3pbn1p/4n3/4P1P1/2N1BP2/PPP3QP/2KR1B1R b - - 2 13",
+"san": "g5",
+"idea": "After Qg2, g5 comes with tremendous effect.",
+"kind": "plan",
+"about": "try",
+"register": "live",
+"surface": null
+},
+{
+"t": 289.1,
+"fen": "r2q1r2/ppp2ppk/3pbn1p/4n3/4P1P1/2N1BP2/PPP3QP/2KR1B1R b - - 2 13",
+"san": "Bg4",
+"idea": "Bishop to g4 is possible, but then White has two minor pieces against a rook.",
+"kind": "decision-weight",
+"about": "try",
+"register": "live",
+"surface": null
+},
+{
+"t": 326.2,
+"fen": "r2q1rn1/ppp2ppk/3pb2p/4n3/4P1P1/2N1BP2/PPP3QP/2KR1B1R w - - 3 14",
+"san": null,
+"idea": "Two pieces against a rook will prevail in this case; he will explain after the game.",
+"kind": "evaluation",
+"about": "try",
+"register": "live",
+"surface": null
+},
+{
+"t": 326.2,
+"fen": "r2q1rn1/ppp2ppk/3pb2p/4n3/4P1P1/2N1BP2/PPP3QP/2KR1B1R w - - 3 14",
+"san": null,
+"idea": "Black's Ng8 is very passive.",
+"kind": "evaluation",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 326.2,
+"fen": "r2q1rn1/ppp2ppk/3pb2p/4n3/4P1P1/2N1BP2/PPP3QP/2KR1B1R w - - 3 14",
+"san": "g5",
+"idea": "g5 is the planned move, but Black might answer it with h5.",
+"kind": "plan",
+"about": "try",
+"register": "live",
+"surface": null
+},
+{
+"t": 326.2,
+"fen": "r2q1rn1/ppp2ppk/3pb2p/4n3/4P1P1/2N1BP2/PPP3QP/2KR1B1R w - - 3 14",
+"san": "Be2",
+"idea": "Be patient and complete development first, with Be2.",
+"kind": "plan",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 353.9,
+"fen": "r2q1rn1/ppp2ppk/3pb2p/4n3/4P1P1/2N1BP2/PPP1B1QP/2KR3R b - - 4 14",
+"san": null,
+"idea": "Be2 prepares f4.",
+"kind": "move-purpose",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 353.9,
+"fen": "r2q1rn1/ppp2ppk/3pb2p/4n3/4P1P1/2N1BP2/PPP1B1QP/2KR3R b - - 4 14",
+"san": "g5",
+"idea": "He does not play g5 right away, although it is available.",
+"kind": "decision-weight",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 353.9,
+"fen": "r2q1rn1/ppp2ppk/3pb2p/4n3/4P1P1/2N1BP2/PPP1B1QP/2KR3R b - - 4 14",
+"san": null,
+"idea": "Black's passive play lets White improve fully before attacking.",
+"kind": "evaluation",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 373.0,
+"fen": "r4rn1/ppp2ppk/3pbq1p/4n3/4P1P1/2N1BP2/PPP1B1QP/2KR3R w - - 5 15",
+"san": null,
+"idea": "It is time to step on the gas, and there are a couple of ways to do it.",
+"kind": "plan",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 373.0,
+"fen": "r4rn1/ppp2ppk/3pbq1p/4n3/4P1P1/2N1BP2/PPP1B1QP/2KR3R w - - 5 15",
+"san": "g5",
+"idea": "g5 makes a lot more sense now.",
+"kind": "decision-weight",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 385.7,
+"fen": "r4rn1/ppp2ppk/3pbq1p/4n1P1/4P3/2N1BP2/PPP1B1QP/2KR3R b - - 0 15",
+"san": null,
+"idea": "g5 hits the queen on f6.",
+"kind": "threat-made",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 385.7,
+"fen": "r4rn1/ppp2ppk/3pbq1p/4n1P1/4P3/2N1BP2/PPP1B1QP/2KR3R b - - 0 15",
+"san": null,
+"idea": "After g5 he can follow up with f4.",
+"kind": "plan",
+"about": "try",
+"register": "live",
+"surface": null
+},
+{
+"t": 385.7,
+"fen": "r4rn1/ppp2ppk/3pbq1p/4n1P1/4P3/2N1BP2/PPP1B1QP/2KR3R b - - 0 15",
+"san": "hxg5",
+"idea": "If Black takes hxg5, the bishop on e3 recaptures on g5.",
+"kind": "trade",
+"about": "try",
+"register": "live",
+"surface": null
+},
+{
+"t": 397.5,
+"fen": "r4rn1/ppp2ppk/3pb1qp/4n1P1/4P3/2N1BP2/PPP1B1QP/2KR3R w - - 1 16",
+"san": null,
+"idea": "Black's Qg6 leads to trouble for Black.",
+"kind": "evaluation",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 397.5,
+"fen": "r4rn1/ppp2ppk/3pb1qp/4n1P1/4P3/2N1BP2/PPP1B1QP/2KR3R w - - 1 16",
+"san": null,
+"idea": "He says the squares around here are unforkable.",
+"kind": "other",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 408.8,
+"fen": "r4rn1/ppp2ppk/3pb1qp/4n1P1/4PP2/2N1B3/PPP1B1QP/2KR3R b - - 0 16",
+"san": null,
+"idea": "f4 very likely wins at least a piece, and possibly the queen.",
+"kind": "evaluation",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 418.8,
+"fen": "r4rn1/ppp2ppk/3pb1qp/6P1/2n1PP2/2N1B3/PPP1B1QP/2KR3R w - - 1 17",
+"san": "Bxc4",
+"idea": "Many players would be tempted to take on c4, which needs real care.",
+"kind": "decision-weight",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 418.8,
+"fen": "r4rn1/ppp2ppk/3pb1qp/6P1/2n1PP2/2N1B3/PPP1B1QP/2KR3R w - - 1 17",
+"san": null,
+"idea": "The first question to ask is whether you can play the planned move anyway, despite the threat.",
+"kind": "habit",
+"about": "general",
+"register": "live",
+"surface": null
+},
+{
+"t": 418.8,
+"fen": "r4rn1/ppp2ppk/3pb1qp/6P1/2n1PP2/2N1B3/PPP1B1QP/2KR3R w - - 1 17",
+"san": null,
+"idea": "He credits this question to a player named Sam, who teaches students to ask it.",
+"kind": "other-game",
+"about": "general",
+"register": "live",
+"surface": null
+},
+{
+"t": 418.8,
+"fen": "r4rn1/ppp2ppk/3pb1qp/6P1/2n1PP2/2N1B3/PPP1B1QP/2KR3R w - - 1 17",
+"san": "f5",
+"idea": "f4 was played in order to enable f5.",
+"kind": "move-purpose",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 418.8,
+"fen": "r4rn1/ppp2ppk/3pb1qp/6P1/2n1PP2/2N1B3/PPP1B1QP/2KR3R w - - 1 17",
+"san": null,
+"idea": "Do not automatically get scared of a threat.",
+"kind": "habit",
+"about": "general",
+"register": "live",
+"surface": null
+},
+{
+"t": 418.8,
+"fen": "r4rn1/ppp2ppk/3pb1qp/6P1/2n1PP2/2N1B3/PPP1B1QP/2KR3R w - - 1 17",
+"san": null,
+"idea": "A Black knight taking the bishop on e3 and hitting the queen looks scary, but it is not a real worry.",
+"kind": "threat-answered",
+"about": "try",
+"register": "live",
+"surface": null
+},
+{
+"t": 418.8,
+"fen": "r4rn1/ppp2ppk/3pb1qp/6P1/2n1PP2/2N1B3/PPP1B1QP/2KR3R w - - 1 17",
+"san": null,
+"idea": "Taking Black's queen would give check, so the threat is answered.",
+"kind": "tactic-found",
+"about": "try",
+"register": "live",
+"surface": null
+},
+{
+"t": 459.1,
+"fen": "r4rn1/ppp2ppk/3pb1qp/5PP1/2n1P3/2N1B3/PPP1B1QP/2KR3R b - - 0 17",
+"san": null,
+"idea": "f5 wins the trapped queen on g6.",
+"kind": "tactic-found",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 459.1,
+"fen": "r4rn1/ppp2ppk/3pb1qp/5PP1/2n1P3/2N1B3/PPP1B1QP/2KR3R b - - 0 17",
+"san": "Bxf5",
+"idea": "If Black takes on f5 and the queen recaptures, White can take the knight and be two pieces up.",
+"kind": "tactic-found",
+"about": "try",
+"register": "live",
+"surface": null
+},
+{
+"t": 459.1,
+"fen": "r4rn1/ppp2ppk/3pb1qp/5PP1/2n1P3/2N1B3/PPP1B1QP/2KR3R b - - 0 17",
+"san": null,
+"idea": "Bd3 pins the queen to the king.",
+"kind": "tactic-found",
+"about": "try",
+"register": "live",
+"surface": null
+},
+{
+"t": 459.1,
+"fen": "r4rn1/ppp2ppk/3pb1qp/5PP1/2n1P3/2N1B3/PPP1B1QP/2KR3R b - - 0 17",
+"san": null,
+"idea": "The game is over.",
+"kind": "evaluation",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 459.1,
+"fen": "r4rn1/ppp2ppk/3pb1qp/5PP1/2n1P3/2N1B3/PPP1B1QP/2KR3R b - - 0 17",
+"san": "Nxe3",
+"idea": "Taking on e3 only gives queen for rook, which is still completely winning for White.",
+"kind": "evaluation",
+"about": "try",
+"register": "live",
+"surface": null
+},
+{
+"t": 459.1,
+"fen": "r4rn1/ppp2ppk/3pb1qp/5PP1/2n1P3/2N1B3/PPP1B1QP/2KR3R b - - 0 17",
+"san": null,
+"idea": "This was an easy game.",
+"kind": "evaluation",
+"about": "general",
+"register": "live",
+"surface": null
+},
+{
+"t": 459.1,
+"fen": "r4rn1/ppp2ppk/3pb1qp/5PP1/2n1P3/2N1B3/PPP1B1QP/2KR3R b - - 0 17",
+"san": null,
+"idea": "The opponent played too passively.",
+"kind": "other",
+"about": "general",
+"register": "live",
+"surface": null
+},
+{
+"t": 459.1,
+"fen": "r4rn1/ppp2ppk/3pb1qp/5PP1/2n1P3/2N1B3/PPP1B1QP/2KR3R b - - 0 17",
+"san": null,
+"idea": "The Four Knights Scotch lets you practise basic attacking technique, which is very valuable.",
+"kind": "practical",
+"about": "general",
+"register": "live",
+"surface": null
+},
+{
+"t": 519.1,
+"fen": "r4rn1/ppp2ppk/3p2qp/5PP1/2n5/2N1B3/PPP1B1QP/2KR3R b - - 0 18",
+"san": null,
+"idea": "He describes the position after exf5 as a solid foundation.",
+"kind": "evaluation",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 523.8,
+"fen": "r4rn1/ppp2ppk/3p3p/5qP1/2n5/2NBB3/PPP3QP/2KR3R b - - 1 19",
+"san": null,
+"idea": "Nothing he did here was obscure, perhaps except Qg2.",
+"kind": "other",
+"about": "general",
+"register": "live",
+"surface": null
+},
+{
+"t": 523.8,
+"fen": "r4rn1/ppp2ppk/3p3p/5qP1/2n5/2NBB3/PPP3QP/2KR3R b - - 1 19",
+"san": null,
+"idea": "Bd3 is winning, so taking on c4 is not automatic.",
+"kind": "decision-weight",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 533.2,
+"fen": "r4rn1/ppp2ppk/3p3p/6P1/2n5/2NqB3/PPP3QP/2KR3R w - - 0 20",
+"san": null,
+"idea": "Qg2 is a very findable move for anyone who thinks well about these positions.",
+"kind": "practical",
+"about": "general",
+"register": "live",
+"surface": null
+},
+{
+"t": 543.2,
+"fen": "r4rn1/ppp2ppk/3p3p/6P1/4Q3/2NPn3/PP5P/2KR3R b - - 1 21",
+"san": null,
+"idea": "He asks what should take the knight on e3 and says a pawn can take it.",
+"kind": "move-purpose",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 547.6,
+"fen": "r4rnk/ppp2pp1/3p3p/6P1/8/2NPQ3/PP5P/2KR3R b - - 0 22",
+"san": null,
+"idea": "After the knight takes on e3, the queen can recapture there.",
+"kind": "move-purpose",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 549.8,
+"fen": "4rrnk/ppp2pp1/3p3p/6P1/8/2NPQ3/PP5P/2KR3R w - - 1 23",
+"san": "Qe4",
+"idea": "He calls Qe4 a check and decides to play it.",
+"kind": "move-purpose",
+"about": "try",
+"register": "live",
+"surface": null
+},
+{
+"t": 551.3,
+"fen": "4rrnk/ppp2pp1/3p3p/6P1/8/2NP3Q/PP5P/2KR3R b - - 2 23",
+"san": null,
+"idea": "The queen can give check and pick off a knight again.",
+"kind": "tactic-found",
+"about": "try",
+"register": "live",
+"surface": null
+},
+{
+"t": 551.3,
+"fen": "4rrnk/ppp2pp1/3p3p/6P1/8/2NP3Q/PP5P/2KR3R b - - 2 23",
+"san": null,
+"idea": "Don't play automatic moves; question each one.",
+"kind": "habit",
+"about": "general",
+"register": "live",
+"surface": null
+},
+{
+"t": 561.9,
+"fen": "5rnk/ppp2pp1/3p3p/4r1P1/8/2NP3Q/PP5P/2KR3R w - - 3 24",
+"san": null,
+"idea": "Don't assume a piece cannot capture; check whether it can.",
+"kind": "habit",
+"about": "general",
+"register": "live",
+"surface": null
+},
+{
+"t": 565.7,
+"fen": "5rnk/ppp2pp1/3p3p/4r1P1/8/2NP3Q/PP5P/2KR2R1 b - - 4 24",
+"san": null,
+"idea": "Ask yourself what happens if you play the move; that is how you notice tactical detail.",
+"kind": "habit",
+"about": "general",
+"register": "live",
+"surface": null
+},
+{
+"t": 574.9,
+"fen": "4r1nk/ppp2pp1/3p3p/4r1P1/8/2NP3Q/PP5P/2K1R1R1 b - - 6 25",
+"san": null,
+"idea": "White is a full queen up.",
+"kind": "evaluation",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 578.3,
+"fen": "4r1nk/ppp2pp1/3p3p/6P1/8/2NP3Q/PP5P/2K1r1R1 w - - 0 26",
+"san": "Rxe1+",
+"idea": "He declines to comment on this exchange.",
+"kind": "other",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 580.3,
+"fen": "4r1nk/ppp2pp1/3p3p/6P1/8/2NP3Q/PP5P/2K1R3 b - - 0 26",
+"san": null,
+"idea": "He suggests moving the rook to g1.",
+"kind": "plan",
+"about": "try",
+"register": "live",
+"surface": null
+},
+{
+"t": 581.6,
+"fen": "6nk/ppp2pp1/3p3p/6P1/8/2NP3Q/PP5P/2K1r3 w - - 0 27",
+"san": null,
+"idea": "Activate the rook first, then try to mate down the g-file.",
+"kind": "plan",
+"about": "try",
+"register": "live",
+"surface": null
+},
+{
+"t": 584.5,
+"fen": "6nk/ppp2pp1/3p3p/6P1/8/2NP3Q/PP1K3P/4r3 b - - 1 27",
+"san": null,
+"idea": "The other rook can come to f1 and the knight can come to e4.",
+"kind": "plan",
+"about": "try",
+"register": "live",
+"surface": null
+},
+{
+"t": 590.5,
+"fen": "6nk/ppp2pp1/3p3p/4r1P1/8/2NP3Q/PP1K3P/8 w - - 2 28",
+"san": null,
+"idea": "He says the opponent should not give up.",
+"kind": "other",
+"about": "general",
+"register": "live",
+"surface": null
+},
+{
+"t": 597.9,
+"fen": "7k/ppp2pp1/3p3n/4r3/8/2NP3Q/PP1K3P/8 w - - 0 29",
+"san": null,
+"idea": "If White slips further, the queen is lost and the game with it.",
+"kind": "evaluation",
+"about": "try",
+"register": "live",
+"surface": null
+},
+{
+"t": 597.9,
+"fen": "7k/ppp2pp1/3p3n/4r3/8/2NP3Q/PP1K3P/8 w - - 0 29",
+"san": null,
+"idea": "The position is now about converting the advantage.",
+"kind": "plan",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 597.9,
+"fen": "7k/ppp2pp1/3p3n/4r3/8/2NP3Q/PP1K3P/8 w - - 0 29",
+"san": null,
+"idea": "The g-pawn takes on h6.",
+"kind": "move-purpose",
+"about": "try",
+"register": "live",
+"surface": null
+},
+{
+"t": 626.6,
+"fen": "6nk/pp3pp1/3Q4/7r/8/2NP4/PP1K3P/8 b - - 0 31",
+"san": null,
+"idea": "He is worried he will move the queen by accident.",
+"kind": "other",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 631.9,
+"fen": "6nk/ppQ2pp1/7r/8/8/2NP4/PP1K3P/8 b - - 2 32",
+"san": null,
+"idea": "With the queen settled on c7, White starts picking off Black's pawns one after another.",
+"kind": "plan",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 637.0,
+"fen": "6nk/p1Q2pp1/7r/1p6/8/2NP4/PP1K3P/8 w - - 0 33",
+"san": null,
+"idea": "The order of the pawn captures does not matter.",
+"kind": "plan",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 639.1,
+"fen": "6nk/p1Q2pp1/7r/1N6/8/3P4/PP1K3P/8 b - - 0 33",
+"san": null,
+"idea": "Every remaining pawn is fair game now, so he simply keeps collecting them.",
+"kind": "plan",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 640.0,
+"fen": "6nk/2Q2pp1/p6r/1N6/8/3P4/PP1K3P/8 w - - 0 34",
+"san": null,
+"idea": "He is looking for the next capture that also keeps the h2 pawn guarded.",
+"kind": "move-purpose",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 648.9,
+"fen": "6nk/2Q2pp1/p2N3r/8/8/3P4/PP1K3P/8 b - - 1 34",
+"san": null,
+"idea": "He says to go back to c7 and start taking more of the pawns.",
+"kind": "plan",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 661.8,
+"fen": "6nk/2Q2Np1/p7/8/8/2KP4/PP3r2/8 b - - 0 36",
+"san": null,
+"idea": "He is keen to wrap the game up now.",
+"kind": "practical",
+"about": "general",
+"register": "live",
+"surface": null
+},
+{
+"t": 667.0,
+"fen": "6nk/2Q3p1/p7/6N1/8/2KP4/PP3r2/8 w - - 3 38",
+"san": null,
+"idea": "Once the win is in sight, you stop worrying about a few pawns and go straight for the win.",
+"kind": "principle",
+"about": "general",
+"register": "live",
+"surface": null
+},
+{
+"t": 667.0,
+"fen": "6nk/2Q3p1/p7/6N1/8/2KP4/PP3r2/8 w - - 3 38",
+"san": "Nxf7+",
+"idea": "If Black moves the f7 pawn, a knight check on f7 wins the rook.",
+"kind": "threat-made",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 667.0,
+"fen": "6nk/2Q3p1/p7/6N1/8/2KP4/PP3r2/8 w - - 3 38",
+"san": null,
+"idea": "Giving up h2 is acceptable, since after Kc3 the f7 pawn is indefensible.",
+"kind": "decision-weight",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 688.0,
+"fen": "3Q2nk/6p1/p7/6N1/8/2KP4/PP3r2/8 b - - 4 38",
+"san": null,
+"idea": "The game has dragged on, so he is looking for the cleanest way to convert the advantage.",
+"kind": "practical",
+"about": "general",
+"register": "live",
+"surface": null
+},
+{
+"t": 688.0,
+"fen": "3Q2nk/6p1/p7/6N1/8/2KP4/PP3r2/8 b - - 4 38",
+"san": null,
+"idea": "Ng5 check makes the most sense to him, just getting the king out.",
+"kind": "decision-weight",
+"about": "try",
+"register": "live",
+"surface": null
+},
+{
+"t": 705.6,
+"fen": "3Q2nk/6p1/p7/6N1/8/2KP4/PP5r/8 w - - 5 39",
+"san": null,
+"idea": "Qg3 is rejected because it does not achieve much here.",
+"kind": "why-not-move",
+"about": "try",
+"register": "live",
+"surface": null
+},
+{
+"t": 707.7,
+"fen": "3Q2nk/6p1/p7/6N1/3P4/2K5/PP5r/8 b - - 0 39",
+"san": null,
+"idea": "Queen to d8 is the move he chooses, because it makes the point cleanly.",
+"kind": "move-purpose",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 716.5,
+"fen": "3Q2nk/6p1/p7/6Nr/3P4/2K5/PP6/8 w - - 1 40",
+"san": null,
+"idea": "The queen, the knight and the advancing pawn leave Black's pieces almost unable to move.",
+"kind": "plan",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 718.2,
+"fen": "3Q2nk/6p1/p7/3P2Nr/8/2K5/PP6/8 b - - 0 40",
+"san": null,
+"idea": "Black's knight on g8 cannot move, and the queen also covers the knight on g5.",
+"kind": "piece-square",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 718.2,
+"fen": "3Q2nk/6p1/p7/3P2Nr/8/2K5/PP6/8 b - - 0 40",
+"san": null,
+"idea": "In positions like this, players forget to use their pawns, and he has seen that happen many times.",
+"kind": "habit",
+"about": "general",
+"register": "live",
+"surface": null
+},
+{
+"t": 728.3,
+"fen": "3Q2nk/6p1/p7/3P2N1/8/2K5/PP6/7r w - - 1 41",
+"san": null,
+"idea": "Players with a large material edge often struggle to convert it, and he has watched this happen many times.",
+"kind": "habit",
+"about": "general",
+"register": "live",
+"surface": null
+},
+{
+"t": 730.0,
+"fen": "3Q2nk/6p1/p2P4/6N1/8/2K5/PP6/7r b - - 0 41",
+"san": null,
+"idea": "The simplest winning method in positions like this is to push the passed pawn.",
+"kind": "endgame-technique",
+"about": "general",
+"register": "live",
+"surface": null
+},
+{
+"t": 738.7,
+"fen": "3Q2nk/3P2p1/8/p5N1/8/2K5/PP6/7r b - - 0 42",
+"san": null,
+"idea": "Pushing the pawn to make a second queen is useful, but he must not forget the queen already on the board.",
+"kind": "endgame-technique",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 745.5,
+"fen": "3Q2nk/3P2p1/8/p5N1/8/8/PP1K4/2r5 b - - 2 43",
+"san": null,
+"idea": "The queen on d8 is there to cover the promotion, so the pawn can push safely.",
+"kind": "move-purpose",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 754.0,
+"fen": "6Qk/3P2p1/8/p5N1/8/8/PP1K4/7r b - - 0 44",
+"san": null,
+"idea": "Once far ahead, students often lose track of the simple way to win; he has seen this many times and calls it important.",
+"kind": "habit",
+"about": "general",
+"register": "live",
+"surface": null
+},
+{
+"t": 759.1,
+"fen": "6k1/3P2p1/8/p5N1/8/8/PP1K4/7r w - - 0 45",
+"san": null,
+"idea": "He weighs what a queen is worth against the pieces just traded, so the material count shifts sharply.",
+"kind": "evaluation",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 760.4,
+"fen": "3R2k1/6p1/8/p5N1/8/8/PP1K4/7r b - - 0 45",
+"san": null,
+"idea": "The fastest mate is the queen capture on g8, followed by the pawn promoting on d8 with mate.",
+"kind": "tactic-found",
+"about": "board",
+"register": "live",
+"surface": null
+},
+{
+"t": 760.4,
+"fen": "3R2k1/6p1/8/p5N1/8/8/PP1K4/7r b - - 0 45",
+"san": null,
+"idea": "Students should not be afraid to promote to a rook when it is mate, since a queen is not always needed.",
+"kind": "endgame-technique",
+"about": "general",
+"register": "live",
+"surface": null
+},
+{
+"t": 799.5,
+"fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+"san": null,
+"idea": "Identify the undefended pieces, especially one that is being x-rayed, and be attentive to it.",
+"kind": "habit",
+"about": "general",
+"register": "review",
+"surface": "theory"
+},
+{
+"t": 799.5,
+"fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+"san": "d5",
+"idea": "d5 is rejected because it blunders a piece.",
+"kind": "why-not-move",
+"about": "try",
+"register": "review",
+"surface": "theory"
+},
+{
+"t": 799.5,
+"fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+"san": "Bc5",
+"idea": "Black's bishop on c5 would be hanging once White's bishop reaches e3.",
+"kind": "threat-made",
+"about": "try",
+"register": "review",
+"surface": "theory"
+},
+{
+"t": 799.5,
+"fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+"san": null,
+"idea": "The main move here is Bb6.",
+"kind": "move-purpose",
+"about": "board",
+"register": "review",
+"surface": "theory"
+},
+{
+"t": 799.5,
+"fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+"san": null,
+"idea": "Players around 1400 to 1500 often release the tension by capturing, a classic mistake.",
+"kind": "practical",
+"about": "general",
+"register": "review",
+"surface": "theory"
+},
+{
+"t": 799.5,
+"fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+"san": null,
+"idea": "The main idea is a bishop move that leaves the bishop defended if it is needed.",
+"kind": "move-purpose",
+"about": "try",
+"register": "review",
+"surface": "theory"
+},
+{
+"t": 799.5,
+"fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+"san": "d6",
+"idea": "Black's d6 is a weak answer, and White can still continue with the bishop move.",
+"kind": "why-not-move",
+"about": "try",
+"register": "review",
+"surface": "theory"
+},
+{
+"t": 799.5,
+"fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+"san": null,
+"idea": "Bishop to d4 keeps the bishop safe and lets White castle.",
+"kind": "move-purpose",
+"about": "board",
+"register": "review",
+"surface": "theory"
+},
+{
+"t": 799.5,
+"fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+"san": null,
+"idea": "Black's Re8 is, to him, the most testing reply.",
+"kind": "move-purpose",
+"about": "try",
+"register": "review",
+"surface": "theory"
+},
+{
+"t": 799.5,
+"fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+"san": null,
+"idea": "f3 defends the e4 pawn and sets up an x-ray on an undefended piece.",
+"kind": "move-purpose",
+"about": "board",
+"register": "review",
+"surface": "theory"
+},
+{
+"t": 799.5,
+"fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+"san": "d5",
+"idea": "Bd3 looks like it blocks the queen's route to d5, but a tactic shows it fails.",
+"kind": "why-not-move",
+"about": "try",
+"register": "review",
+"surface": "theory"
+},
+{
+"t": 799.5,
+"fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+"san": "d5",
+"idea": "Taking on d5 would give up the bishop with check, so d5 is quite nasty.",
+"kind": "tactic-found",
+"about": "try",
+"register": "review",
+"surface": "theory"
+},
+{
+"t": 799.5,
+"fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+"san": null,
+"idea": "After f3, immediately look at how Black can reach the c4 pawn.",
+"kind": "habit",
+"about": "general",
+"register": "review",
+"surface": "theory"
+},
+{
+"t": 799.5,
+"fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+"san": "h6",
+"idea": "Black's h6 weakens the kingside, and the king move to h7 adds another unnecessary weakness.",
+"kind": "king-safety",
+"about": "general",
+"register": "review",
+"surface": "theory"
+},
+{
+"t": 799.5,
+"fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+"san": "d5",
+"idea": "If Black grabs on d5, a discovered attack on h7 follows.",
+"kind": "threat-made",
+"about": "try",
+"register": "review",
+"surface": "theory"
+},
+{
+"t": 799.5,
+"fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+"san": null,
+"idea": "Black's fear of Bxh6 is misplaced, because White has no other pieces ready on the kingside.",
+"kind": "threat-made",
+"about": "general",
+"register": "review",
+"surface": "theory"
+},
+{
+"t": 799.5,
+"fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+"san": null,
+"idea": "He does not know what the opponent is trying to prevent, probably Bg5.",
+"kind": "other",
+"about": "board",
+"register": "review",
+"surface": "theory"
+},
+{
+"t": 799.5,
+"fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+"san": null,
+"idea": "Bd3 is a very good move he did not notice at the time, because it prepares a discovered check.",
+"kind": "move-purpose",
+"about": "try",
+"register": "review",
+"surface": "theory"
+},
+{
+"t": 799.5,
+"fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+"san": null,
+"idea": "He kept to the overall plan of the position rather than play the sharper Bd3.",
+"kind": "plan",
+"about": "general",
+"register": "review",
+"surface": "theory"
+},
+{
+"t": 799.5,
+"fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+"san": null,
+"idea": "The knight move to g4 is not always scary, and players fear it too often.",
+"kind": "principle",
+"about": "general",
+"register": "review",
+"surface": "theory"
+},
+{
+"t": 799.5,
+"fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+"san": "d6",
+"idea": "Black should simply develop with d6 and Bb6 instead of wasting time.",
+"kind": "plan",
+"about": "try",
+"register": "review",
+"surface": "theory"
+},
+{
+"t": 799.5,
+"fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+"san": null,
+"idea": "Bishop back to f4 followed by f3 chases the knight away and wins back the tempo lost on the bishop.",
+"kind": "move-purpose",
+"about": "try",
+"register": "review",
+"surface": "theory"
+},
+{
+"t": 799.5,
+"fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+"san": null,
+"idea": "Sometimes a knight jump is scary and sometimes it is not, so you should not automatically try to prevent it.",
+"kind": "principle",
+"about": "general",
+"register": "review",
+"surface": "theory"
+},
+{
+"t": 799.5,
+"fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+"san": null,
+"idea": "Black's queenside counterattack is the right general idea, but White is so much faster that it comes too late.",
+"kind": "evaluation",
+"about": "general",
+"register": "review",
+"surface": "theory"
+},
+{
+"t": 799.5,
+"fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+"san": "b5",
+"idea": "Black's b5 push is far too slow, because Black has not started anything on the queenside.",
+"kind": "evaluation",
+"about": "general",
+"register": "review",
+"surface": "theory"
+},
+{
+"t": 799.5,
+"fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+"san": null,
+"idea": "Queen to g2 was the nicest move of the game: it protects a pawn and prepares g5.",
+"kind": "move-purpose",
+"about": "general",
+"register": "review",
+"surface": "theory"
+},
+{
+"t": 799.5,
+"fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+"san": null,
+"idea": "Players often misjudge sharp middlegame lines such as a knight capture on f3.",
+"kind": "principle",
+"about": "general",
+"register": "review",
+"surface": "theory"
+},
+{
+"t": 799.5,
+"fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+"san": null,
+"idea": "White is basically checkmating Black, while Black has not started anything on the queenside.",
+"kind": "evaluation",
+"about": "general",
+"register": "review",
+"surface": "theory"
+},
+{
+"t": 799.5,
+"fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+"san": null,
+"idea": "Two bishops are generally much better than a rook, and in this position White is completely winning.",
+"kind": "evaluation",
+"about": "general",
+"register": "review",
+"surface": "theory"
+},
+{
+"t": 799.5,
+"fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+"san": null,
+"idea": "After a neutral move like c6, Rg1 threatens mate, and a bishop coming out threatens a discovered check.",
+"kind": "plan",
+"about": "try",
+"register": "review",
+"surface": "theory"
+},
+{
+"t": 799.5,
+"fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+"san": null,
+"idea": "In a position like this there are several good approaches, so there is no single correct plan.",
+"kind": "principle",
+"about": "general",
+"register": "review",
+"surface": "theory"
+},
+{
+"t": 799.5,
+"fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+"san": null,
+"idea": "The knight on c3 is not doing its job, so bringing it into the game with Ng3 and Nf5 is one approach.",
+"kind": "plan",
+"about": "try",
+"register": "review",
+"surface": "theory"
+},
+{
+"t": 799.5,
+"fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+"san": null,
+"idea": "Queen to h3 prepares various sacrifices, a more superficial but attacking approach.",
+"kind": "move-purpose",
+"about": "try",
+"register": "review",
+"surface": "theory"
+},
+{
+"t": 799.5,
+"fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+"san": null,
+"idea": "Bd4 is an excellent move that threatens nothing directly, but it lets the knight come in through e2.",
+"kind": "move-purpose",
+"about": "try",
+"register": "review",
+"surface": "theory"
+},
+{
+"t": 799.5,
+"fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+"san": null,
+"idea": "Black has nothing going for him and no real plan.",
+"kind": "evaluation",
+"about": "general",
+"register": "review",
+"surface": "theory"
+},
+{
+"t": 799.5,
+"fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+"san": null,
+"idea": "Two pieces for a rook is an imbalance, not simple equal material, and each imbalance must be judged case by case.",
+"kind": "principle",
+"about": "general",
+"register": "review",
+"surface": "theory"
+},
+{
+"t": 799.5,
+"fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+"san": null,
+"idea": "In endgames the rook often dominates two minor pieces, because it can switch sides and pick off weak pawns.",
+"kind": "endgame-technique",
+"about": "general",
+"register": "review",
+"surface": "theory"
+},
+{
+"t": 799.5,
+"fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+"san": null,
+"idea": "In middlegame attacks the minor pieces are excellent attackers, while the rook is a poor defender.",
+"kind": "principle",
+"about": "general",
+"register": "review",
+"surface": "theory"
+},
+{
+"t": 799.5,
+"fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+"san": null,
+"idea": "Bishop to b2 is the chosen move, because it prepares f4 and the pawns then roll up the board.",
+"kind": "plan",
+"about": "try",
+"register": "review",
+"surface": "theory"
+},
+{
+"t": 799.5,
+"fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+"san": null,
+"idea": "King to b1 is a possible move at some point, but it is not needed right away.",
+"kind": "move-purpose",
+"about": "try",
+"register": "review",
+"surface": "theory"
+},
+{
+"t": 799.5,
+"fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+"san": "Qf6",
+"idea": "Black's queen on f6 throws more oil on the fire by allowing g5 with tempo.",
+"kind": "threat-made",
+"about": "try",
+"register": "review",
+"surface": "theory"
+},
+{
+"t": 799.5,
+"fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+"san": null,
+"idea": "Bg5 followed by f4 still wins, even if Black tries hxg5.",
+"kind": "tactic-found",
+"about": "try",
+"register": "review",
+"surface": "theory"
+},
+{
+"t": 799.5,
+"fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+"san": null,
+"idea": "Black still has one attempt in this position, which he says he saw.",
+"kind": "evaluation",
+"about": "board",
+"register": "review",
+"surface": "theory"
+},
+{
+"t": 799.5,
+"fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+"san": "f5",
+"idea": "If Black moves the knight, f5 wins immediately.",
+"kind": "threat-made",
+"about": "try",
+"register": "review",
+"surface": "theory"
+},
+{
+"t": 799.5,
+"fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+"san": "f6",
+"idea": "After Black's f6, taking on f6 with the bishop blunders the queen; the strong reply is h4.",
+"kind": "tactic-found",
+"about": "try",
+"register": "review",
+"surface": "theory"
+},
+{
+"t": 799.5,
+"fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+"san": null,
+"idea": "A bishop on g5 is a common theme, and students should see the tactics it creates.",
+"kind": "habit",
+"about": "general",
+"register": "review",
+"surface": "theory"
+},
+{
+"t": 799.5,
+"fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+"san": "Nh6",
+"idea": "This is the fishing pole pattern: after h4, capturing on g5 leaves Black busted once the knight goes to h6.",
+"kind": "tactic-found",
+"about": "try",
+"register": "review",
+"surface": "theory"
+},
+{
+"t": 799.5,
+"fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+"san": null,
+"idea": "Bh5 traps the queen, and sideways bishop moves like this are easy to miss.",
+"kind": "tactic-found",
+"about": "try",
+"register": "review",
+"surface": "theory"
+},
+{
+"t": 799.5,
+"fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+"san": null,
+"idea": "Always check your opponent's sideways bishop moves, since they are easy to overlook.",
+"kind": "habit",
+"about": "general",
+"register": "review",
+"surface": "theory"
+},
+{
+"t": 799.5,
+"fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+"san": null,
+"idea": "Queen traps in the centre are more common than people realise, so students should watch for them.",
+"kind": "habit",
+"about": "general",
+"register": "review",
+"surface": "theory"
+},
+{
+"t": 799.5,
+"fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+"san": null,
+"idea": "Bg5 looks like it traps the queen, but the knight defends the bishop, and Black can take that knight.",
+"kind": "tactic-found",
+"about": "try",
+"register": "review",
+"surface": "theory"
+},
+{
+"t": 799.5,
+"fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+"san": null,
+"idea": "A famous French line features this kind of queen trap.",
+"kind": "history",
+"about": "general",
+"register": "review",
+"surface": "theory"
+},
+{
+"t": 799.5,
+"fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+"san": null,
+"idea": "Taking the trapped queen is not simply winning, because Black recaptures and the material count changes.",
+"kind": "evaluation",
+"about": "try",
+"register": "review",
+"surface": "theory"
+},
+{
+"t": 799.5,
+"fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+"san": null,
+"idea": "Qd2 keeps the queen trapped, and from there the queen can take on d4 and exploit a second tactic.",
+"kind": "tactic-found",
+"about": "try",
+"register": "review",
+"surface": "theory"
+},
+{
+"t": 799.5,
+"fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+"san": null,
+"idea": "Queens can get trapped almost anywhere on the board, so keep an eye out for it.",
+"kind": "habit",
+"about": "general",
+"register": "review",
+"surface": "theory"
+}
+]
+}
