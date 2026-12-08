@@ -1804,7 +1804,11 @@ function keepPressure(fen: string, lines: readonly EngineLine[]): PlanIdea | nul
     const firsts = ls.filter((l) => top - lineScore(l, mover) <= GOOD_CP).map((l) => playLine(fen, l.moves, at + 1).moves[at]).filter((m): m is Move => !!m);
     const quiet = firsts.filter((m) => !m.captured && !m.san.includes('+'));
     if (firsts.length < 3 || quiet.length < 3 || firsts[0].captured || firsts[0].san.includes('+')) continue;
-    return { kind: 'keep-pressure', side, cp, quiet: new Set(quiet.map((m) => m.san)).size, first: firsts[0].san };
+    // "N quiet moves are about as good" needs two or more different moves:
+    // lines that all open with the same move are one choice, not a spread.
+    const distinct = new Set(quiet.map((m) => m.san)).size;
+    if (distinct < 2) continue;
+    return { kind: 'keep-pressure', side, cp, quiet: distinct, first: firsts[0].san };
   }
   return null;
 }
