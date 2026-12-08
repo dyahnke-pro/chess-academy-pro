@@ -250,6 +250,11 @@ export function moveStops(fenBefore: string, san: string, mine: boolean): MoveSt
         const nb = new Chess(fa);
         if (nb.attackers(x.to as Square, me).includes(moved.to as Square)) continue;
         if (legalSeeGainFor(fenAfter, x.to as Square, them0(me)) >= 1) continue;
+        // The move did it: it now hits one of their pieces that took part in
+        // the exchange on that square (the pin of a recapturer, Bb5 on c6) —
+        // never a stop that happened by accident elsewhere on the board.
+        const pb = new Chess(fb);
+        if (!pb.attackers(x.to as Square, them0(me)).some((s2) => nb.attackers(s2, me).includes(moved.to as Square))) continue;
         seenSq.add(x.to);
         const victim = new Chess(fenBefore).get(x.to as Square);
         const would = `would win ${own} ${NAME[victim?.type ?? ''] ?? 'piece'} on ${x.to}`;
