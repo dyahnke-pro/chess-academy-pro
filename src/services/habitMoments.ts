@@ -19,7 +19,14 @@
 //   · king-walk — a king walks out with the queens on;
 //   · assets — the student is newly winning: the list of assets to convert;
 //   · won-ending — a won ending: the order of the plan, then play it fast;
-//   · win-most — several moves win; the best wins the most.
+//   · win-most — several moves win; the best wins the most;
+//   · grab-or-simple — a pawn grab near the best leaves the piece attacked, a
+//     simpler move keeps nearly the same score;
+//   · plain-move — winning, the quiet move beats the flashy check or sacrifice;
+//   · castling-opens — the move clears the last square between king and rook;
+//   · looks-scary — their pieces crowd your king, the engine says you are fine;
+//   · not-the-recapture — they take; taking back is the reflex, but a bigger
+//     capture elsewhere wins more.
 //
 // PURE: chess.js and the shared board readers.
 import { Chess, type Color, type PieceSymbol, type Square } from 'chess.js';
@@ -46,6 +53,12 @@ export type HabitMoment =
   | { kind: 'assets'; material: string; passers: string[]; bishopPair: boolean; kingHome: string | null }
   | { kind: 'won-ending'; wing: 'queenside' | 'kingside' | null; passers: string[] }
   | { kind: 'win-most'; seat: 'student'; best: string; next: string; gapCp: number }
+  // ── need 14-16 (2026-12-08) ──
+  | { kind: 'castling-opens'; mine: boolean; wing: 'kingside' | 'queenside'; castle: string; both: boolean }
+  | { kind: 'grab-or-simple'; seat: 'student'; piece: PieceSymbol; square: string; rim: boolean; alt: string; gapCp: number; best: boolean }
+  | { kind: 'plain-move'; seat: 'student'; flashy: string; how: 'check' | 'sacrifice'; gapCp: number }
+  | { kind: 'looks-scary'; mine: boolean; king: string; attackers: Unit[]; winning: boolean }
+  | { kind: 'not-the-recapture'; seat: 'student'; took: string; square: string; recapture: string; best: string; wins: Unit }
   | { kind: 'ahead-trade'; seat: 'student'; lead: number; coming: boolean }
   | { kind: 'defender-back'; mine: boolean; piece: PieceSymbol; to: string; covers: string[] }
   | { kind: 'see-the-mate'; seat: 'student'; moves: number }
@@ -325,6 +338,24 @@ const CENTRE_SQUARES = ['d4', 'd5', 'e4', 'e5'];
  *  results and its most played moves with theirs (`build-club-practice.py`). */
 const CLUB = CLUB_PRACTICE as unknown as Record<string, { t: [number, number, number]; m: Array<[string, number, number, number]> }>;
 
+/** Their pieces (not pawns, not the king) that attack a square next to or on `side`'s king. */
+function kingZoneAttackers(c: Chess, side: Color): Unit[] {
+  const k = kingSquare(c, side);
+  if (!k) return [];
+  const out: Unit[] = [];
+  for (let df = -1; df <= 1; df++) for (let dr = -1; dr <= 1; dr++) {
+    const s = `${String.fromCharCode(k.charCodeAt(0) + df)}${Number(k[1]) + dr}`;
+    if (!/^[a-h][1-8]$/.test(s)) continue;
+    for (const a of c.attackers(s as Square, other(side))) {
+      const p = c.get(a);
+      if (p && p.type !== 'p' && p.type !== 'k' && !out.some((u) => u.square === a)) out.push({ square: a, piece: p.type });
+    }
+  }
+  return out;
+}
+
+const fullmoveAt = (fen: string): number => Number(fen.split(' ')[5] ?? 99);
+
 export function habitMoments(i: HabitInput): HabitMoment[] {
   const out: HabitMoment[] = [];
   const before = boardOf(i.fenBefore);
@@ -464,6 +495,46 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
       out.push({ kind: 'win-most', seat: 'student', best: mv.san, next: nextSan, gapCp: a - b });
     }
   }
+  // IT LOOKS SCARY — JUDGE IT CONCRETELY. After the move, three or more of
+  // their pieces bear on the squares around the student's king (two or fewer
+  // before), yet the engine still has the student clearly better and no mate
+  // in its lines: count the real threats, not the pieces.
+  {
+    const zoneBefore = kingZoneAttackers(before, i.student);
+    const zoneAfter = kingZoneAttackers(after, i.student);
+    const mateAgainst = i.after.some((l) => l.mate != null && sign(i.student) * l.mate < 0);
+    if (zoneAfter.length >= 3 && zoneBefore.length < 3 && studentAfter != null && studentAfter >= 150 && studentAfter < 10000 && !mateAgainst && !after.inCheck()) {
+      out.push({ kind: 'looks-scary', mine, king: kingSquare(after, i.student) ?? '', attackers: zoneAfter, winning: studentAfter >= WINNING_CP });
+    }
+  }
+  // THE MOVE CLEARS THE WAY TO CASTLE. Past the first moves, the moved piece
+  // was the last one between the mover's king and a rook it may still castle
+  // with, and castling to that side is now legal for them: a choice of wing
+  // the other side has to see coming.
+  if (fullmoveAt(i.fenBefore) >= 8 && mv.piece !== 'k' && !mv.flags.includes('k') && !mv.flags.includes('q')) {
+    const back = mover === 'w' ? '1' : '8';
+    for (const [wing, files, flag] of [['kingside', ['f', 'g'], 'k'], ['queenside', ['b', 'c', 'd'], 'q']] as const) {
+      if (!files.includes(mv.from[0] as never) || mv.from[1] !== back) continue;
+      const probe = boardOf(asIfToMove(fenAfter, mover));
+      const kms = probe?.moves({ verbose: true }).filter((m) => m.piece === 'k' && (m.flags.includes('k') || m.flags.includes('q'))) ?? [];
+      const cm = kms.find((m) => m.flags.includes(flag));
+      if (cm) out.push({ kind: 'castling-opens', mine, wing, castle: cm.san, both: kms.length > 1 });
+    }
+  }
+  // NOT THE REFLEX RECAPTURE — TAKE THE LINE THAT WINS THE MOST. They have
+  // just captured; the student can take back on that square, but the engine's
+  // best reply captures a bigger unit elsewhere and keeps a winning score.
+  if (!mine && mv.captured) {
+    const best = i.after[0];
+    const bestCp = cpFor(best, i.student);
+    const bestUci = best?.moves[0];
+    const recaps = after.moves({ verbose: true }).filter((m) => m.to === mv.to && !!m.captured).sort((x, y) => MATERIAL_VALUE[x.piece] - MATERIAL_VALUE[y.piece]);
+    const bm = bestUci ? after.moves({ verbose: true }).find((m) => m.from === bestUci.slice(0, 2) && m.to === bestUci.slice(2, 4)) : undefined;
+    if (bm && bm.captured && bm.to !== mv.to && recaps.length > 0 && bestCp != null && bestCp >= 150
+      && MATERIAL_VALUE[bm.captured] > MATERIAL_VALUE[mv.piece]) {
+      out.push({ kind: 'not-the-recapture', seat: 'student', took: mv.san, square: mv.to, recapture: recaps[0].san, best: bm.san, wins: { square: bm.to, piece: bm.captured } });
+    }
+  }
   // AHEAD — TRADE. The student, ahead by two pawns or more, trades like for like.
   if (mine && mv.captured && mv.captured !== 'p' && MATERIAL_VALUE[mv.captured] === MATERIAL_VALUE[mv.piece] && cost != null && cost <= 50) {
     // The lead counts what the engine's line wins by force (a piece hanging
@@ -507,6 +578,41 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
   const moverLines = i.before.map((l) => ({ l, cp: cpFor(l, mover), san: sanOf(i.fenBefore, l.moves[0]) }));
   const playedCp = playedLine ? cpFor(playedLine, mover) : (moverAfter != null ? moverAfter : null);
   const playedCost = moverBefore != null && playedCp != null ? Math.max(0, moverBefore - playedCp) : null;
+
+  // A PAWN GRAB THAT BRINGS COMPLICATIONS. The student's piece takes a pawn
+  // near the engine's best, but stands attacked where it landed, and a
+  // simpler move (no pawn grab) keeps nearly the same score: the practical
+  // choice in a fast game.
+  if (mine && mv.captured === 'p' && mv.piece !== 'p' && mv.piece !== 'k' && playedCost != null && playedCost <= 30 && playedCp != null && Math.abs(playedCp) < 300
+    && after.attackers(mv.to as Square, other(mover)).length > 0 && legalSeeGainFor(fenAfter, mv.to as Square, other(mover)) <= 0) {
+    for (const l of i.before) {
+      const u = l.moves[0];
+      if (!u || u === playedUci) continue;
+      const lc = cpFor(l, mover);
+      if (lc == null || playedCp - lc > 60) continue;
+      const probe = boardOf(i.fenBefore);
+      let am; try { am = probe!.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); } catch { continue; }
+      if (am.captured === 'p') continue;
+      out.push({ kind: 'grab-or-simple', seat: 'student', piece: mv.piece, square: mv.to, rim: mv.to[0] === 'a' || mv.to[0] === 'h', alt: am.san, gapCp: Math.max(0, playedCp - lc), best: playedLine === i.before[0] });
+      break;
+    }
+  }
+  // THE PLAIN MOVE BEATS THE SPECTACULAR ONE. The student, winning, plays a
+  // quiet move near the engine's best, while a check or a sacrifice on the
+  // board — the flashy try — is rated clearly lower by the engine.
+  if (mine && !mv.captured && !after.inCheck() && playedCp != null && playedCp >= WINNING_CP && playedCp < 10000 && playedCost != null && playedCost <= 60) {
+    for (const l of i.before) {
+      const u = l.moves[0];
+      if (!u || u === playedUci) continue;
+      const lc = cpFor(l, mover);
+      if (lc == null || playedCp - lc < 75) continue;
+      const probe = boardOf(i.fenBefore);
+      let fm; try { fm = probe!.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); } catch { continue; }
+      const sac = fm.piece !== 'p' && fm.piece !== 'k' && legalSeeGainFor(probe!.fen(), fm.to as Square, other(mover)) >= MATERIAL_VALUE[fm.piece] - (fm.captured ? MATERIAL_VALUE[fm.captured] : 0) && MATERIAL_VALUE[fm.piece] > (fm.captured ? MATERIAL_VALUE[fm.captured] : 0);
+      const how = probe!.inCheck() ? 'check' : sac ? 'sacrifice' : null;
+      if (how) { out.push({ kind: 'plain-move', seat: 'student', flashy: fm.san, how, gapCp: playedCp - lc }); break; }
+    }
+  }
 
   // TWO JOBS AT ONCE. One move answers a check or saves a unit AND develops,
   // threatens or wins something.

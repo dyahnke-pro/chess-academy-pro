@@ -228,7 +228,7 @@ import { simplifyAhead } from './simplifyAhead';
 import { noMateYet } from './noMateYet';
 import { uncontestedBishop } from './uncontestedBishop';
 import { kingQueenLine, developWhenAhead, queenGuardsMinor, bishopsVsKnights, rookVsMinors } from './principleTriggers';
-import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderPawnShutsKing, renderRetreatMade, renderRepeatForTime, renderPassantHold, renderQueenMeetsQueen, renderMutualTie, renderPushStopped, renderKeepQueens, renderKeepTheBishop, renderKnightVsKnight, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad, renderSimplifyAhead, renderNoMateYet, renderQueenCornered, renderUncontestedBishop, renderKingQueenLine, renderDevelopWhenAhead, renderQueenGuardsMinor, renderBishopsVsKnights, renderRookVsMinors } from './teachingSentence';
+import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderPawnShutsKing, renderRetreatMade, renderRepeatForTime, renderPassantHold, renderQueenMeetsQueen, renderMutualTie, renderPushStopped, renderKeepQueens, renderKeepTheBishop, renderKnightVsKnight, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad, renderSimplifyAhead, renderNoMateYet, renderQueenCornered, renderUncontestedBishop, renderKingQueenLine, renderDevelopWhenAhead, renderQueenGuardsMinor, renderBishopsVsKnights, renderRookVsMinors, renderLineComesTo, renderDevelopOverGrab } from './teachingSentence';
 import { pinnedCaptures } from './pinnedCaptures';
 import { renderPinnedCapture } from './teachingSentence';
 import { blockade, blockadeLine } from './blockade';
@@ -367,7 +367,7 @@ import type { FollowLines } from './exchangeLedger';
 import type { IntentReads } from './moveIntent';
 import { moveIntent, intentRule } from './moveIntent';
 import { moveAspects, evalReadingEvidence, signedBand } from './reviewMoveBriefing';
-import { evalWords, pawnsWords } from './evalWords';
+import { evalWords, pawnsWords, lineComesTo, developOverGrab } from './evalWords';
 import { squareReads } from './squareReads';
 import { boardJudgements } from './boardJudgements';
 import { renderDevelopmentLag, renderWingAtHome, renderPassiveTurn, renderSoundStructure, renderKingSafe, renderDecisiveThreat, renderWingPressure } from './teachingSentence';
@@ -7486,6 +7486,27 @@ export const BOARD_COMPUTERS = {
         const claim = `standing:${signedBand(studentCp)}`;
         out.push(placedAs(fact({ key: `standing~eval~42~0~~${claim}`, claims: [claim], text, proof: NO_PROOF.description, squares: [], stakes: null,
           seat: mine ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: fenAfter }), 'eval', null));
+      }
+      // DEVELOPMENT BEFORE THE PAWN (his "prioritize development over
+      // grabbing pawns", "keeps developing as if no pressure exists").
+      const dg = developOverGrab(w.fenBefore, w.san, before);
+      if (dg) {
+        const text = renderDevelopOverGrab({ played: dg.played, subject, develop: dotted(dg.developSan, mover), grab: dotted(dg.grabSan, mover), costWords: pawnsWords(dg.costCp), mine });
+        const f = moveIdeaFact(fact, w, { kind: 'contrast', idea: 'choice', weight: 50, text, squares: [], extraClaims: [`develop-over-grab:${dg.developSan}:${dg.grabSan}`] });
+        if (f) out.push(f);
+      }
+      // WHAT THE BEST LINE COMES TO (his "turned the edge into a whole extra
+      // knight", "an extra piece"): the material where its trades settle.
+      const lastTo = (() => { try { return new Chess(w.fenBefore).move(w.san).to; } catch { return null; } })();
+      const lc = lineComesTo(fenAfter, after[0], lastTo);
+      if (lc) {
+        const endSide: Color = lc.edgeEnd >= 0 ? 'w' : 'b';
+        const favoursStudent = lc.edgeEnd === 0 ? null : endSide === student;
+        const text = renderLineComesTo({ sans: lc.sans, first: lc.first === student ? 'you' : 'they', fenStart: fenAfter, fenEnd: lc.fenEnd,
+          edgeEnd: lc.edgeEnd, endSide, favoursStudent, wasLevel: lc.edgeNow === 0 });
+        const claim = `comes-to:${lc.edgeEnd === 0 ? 'level' : `${endSide}:${Math.abs(lc.edgeEnd)}`}`;
+        out.push(placedAs(fact({ key: `comes-to~eval~44~0~~${claim}`, claims: [claim], text, proof: NO_PROOF.description, squares: [], stakes: null,
+          seat: favoursStudent === false ? 'opponent' : 'student', namesStudentMove: false, thread: LOCAL_THREAD, fen: fenAfter }), 'eval', null));
       }
       return out;
     }),

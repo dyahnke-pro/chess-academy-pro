@@ -27,7 +27,8 @@ import { Chess, type Square } from 'chess.js';
 import { rotateStem, stemKeyOf } from '../utils/rotateStem';
 import type { WhyNotReason } from './whyNotMove';
 import type { PinnedCapture } from './pinnedCaptures';
-import { andList, orList, countWord } from '../utils/andList';
+import { andList, orList, countWord, lineShape, type LineSeat } from '../utils/andList';
+import { boardEdgeWords } from '../utils/countWords';
 import { dotted } from '../utils/sanMark';
 import { openSentence, continueSentence } from '../utils/openSentence';
 import { closeSentence } from '../utils/thinkPause';
@@ -3915,6 +3916,38 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
         : m.band === 'respected' ? `${san} is a fully respected master line: ${m.pct}% of master games here choose it.`
         : m.games === 0 ? `${san} is a rare move here: none of the ${m.total} master games in the database tried it, so many opponents will not know it.`
         : `${san} is a rare move here: only ${m.games} of ${m.total} master games tried it, so many opponents will not know it.`;
+    case 'castling-opens':
+      return m.mine
+        ? (m.both
+          ? `${san} also clears the way for ${m.castle}: your king can now castle on either wing, so choose the side it will be safest on.`
+          : `${san} also clears the way for your king: ${m.castle} is possible now.`)
+        : `Notice what ${san} also does: it clears the way, and their king can castle ${m.wing} now with ${m.castle}${m.both ? ', so it can pick either wing' : ''}. Keep that option of theirs in mind when you plan your attack.`;
+    case 'grab-or-simple': {
+      const piece = PIECE_NAMES[m.piece as keyof typeof PIECE_NAMES];
+      const where = m.rim ? `on the rim on ${m.square}, under attack` : `under attack on ${m.square}`;
+      const engine = m.best ? 'and the engine rates it best' : 'and the engine rates it about level with the best';
+      return `${san} wins a pawn, ${engine}, but your ${piece} stands ${where} and the play gets sharp. ${m.alt} keeps it simple for ${m.gapCp < 15 ? 'almost nothing' : habitCpWords(m.gapCp)} less — in a fast game, one pawn is not always worth the complications.`;
+    }
+    case 'plain-move': {
+      const flash = m.how === 'check' ? `the check ${m.flashy}` : `the sacrifice ${m.flashy}`;
+      return rotateStem([
+        `${san} is the plain move, and it does the job: ${flash} looks more spectacular, but the engine rates it ${habitCpWords(m.gapCp)} worse. When you are winning, the simple move is enough.`,
+        `No need for fireworks: ${flash} would give up ${habitCpWords(m.gapCp)} next to ${san}. A plain move that gets the job done beats a spectacular one.`,
+      ], stemKeyOf(key));
+    }
+    case 'looks-scary': {
+      const who = andList(m.attackers.map(habitUnitWords));
+      const verdict = m.winning ? 'the engine still has you winning' : 'the engine still has you clearly better';
+      return rotateStem([
+        `Your king on ${m.king} looks under fire: their ${who} all bear on the squares around it. Judge the danger by the concrete threats, not by how it looks — ${verdict}.`,
+        `Their ${who} gather around your king on ${m.king}, and it looks scary. Count the real threats before you panic: ${verdict}.`,
+      ], stemKeyOf(key));
+    }
+    case 'not-the-recapture':
+      return rotateStem([
+        `After ${m.took}, taking back on ${m.square} with ${m.recapture} is the reflex. Look for the line that wins the most first: ${m.best} takes their ${habitUnitWords(m.wins)}.`,
+        `${m.took} invites ${m.recapture}, but before you take back on ${m.square}, see what else is on offer: ${m.best} wins their ${habitUnitWords(m.wins)}, which is worth more.`,
+      ], stemKeyOf(key));
     case 'win-most':
       return `More than one move keeps an edge here, so look for the one that wins the most: ${m.best} gains clearly more than ${m.next}.`;
     case 'two-jobs': {
@@ -4251,6 +4284,44 @@ export function renderSimplifyAhead(v: { mine: boolean; lead: number; trades: re
       `${up[0].toUpperCase()}${up.slice(1)} ahead, simplify rather than risk it: ${t} is an even trade${v.queenTrade ? ', and with the queens off their chances are gone' : ''}.`,
     ], stemKeyOf(`${t}|${v.lead}`))
     : `They are ${up} up and can trade pieces with ${t}: every even trade brings their won ending closer.`;
+}
+
+/** DEVELOPMENT BEFORE THE PAWN (`evalWords.developOverGrab`). `subject`
+ *  names the move played; `develop` / `grab` come marked; `costWords` what
+ *  the grab gives up. */
+export function renderDevelopOverGrab(v: { played: 'develop' | 'grab'; subject: string; develop: string; grab: string; costWords: string; mine: boolean }): string {
+  const k = stemKeyOf(`${v.develop}|${v.grab}`);
+  if (v.played === 'develop') {
+    return rotateStem([
+      `${v.subject} gets on with development and leaves the pawn: ${v.grab} would grab it but costs ${v.costWords}.`,
+      `${v.subject} develops first. Taking the pawn with ${v.grab} is worse by ${v.costWords}: the pieces come before the pawn.`,
+    ], k);
+  }
+  return rotateStem([
+    `${v.subject} grabs a pawn when ${v.develop}, developing, was better by ${v.costWords}: development comes first.`,
+    `${v.subject} spends a move on a pawn. ${v.develop} brings a piece out instead and is ${v.costWords} better.`,
+  ], k);
+}
+
+/** WHAT THE LINE COMES TO (`evalWords.lineComesTo`). `first`: who plays the
+ *  line's first move, from the student's seat; `favoursStudent`: whom the
+ *  material favours where the line settles (null: level). `fenStart`: the
+ *  board the line starts on; `fenEnd`: where it settles. */
+export function renderLineComesTo(v: { sans: readonly string[]; first: LineSeat; fenStart: string; fenEnd: string; edgeEnd: number; endSide: 'w' | 'b'; favoursStudent: boolean | null; wasLevel: boolean }): string {
+  const line = lineShape(v.sans, v.first, v.fenStart, null);
+  const k = stemKeyOf(`${v.fenStart}|${v.sans.join(' ')}`);
+  if (v.favoursStudent === null) {
+    return rotateStem([`The best line, ${line}, brings the material back level.`, `After the best line, ${line}, material is level again.`], k);
+  }
+  const words = boardEdgeWords(v.fenEnd, v.endSide, Math.abs(v.edgeEnd));
+  const who = v.favoursStudent ? 'you' : 'they';
+  // A mix ("material: a rook for a piece and a pawn") is what they HAVE; a
+  // plain lead is what they are UP.
+  const what = words.startsWith('material: ') ? `${who} have ${words.slice('material: '.length)}` : words === 'material' ? `${who} are ahead in material` : `${who} are ${words} up`;
+  return rotateStem([
+    `The best line, ${line}, leaves ${what.replace(/^you are/, 'you').replace(/^they are/, 'them').replace(/^(you|they) have/, (m) => (m.startsWith('you') ? 'you with' : 'them with'))}.`,
+    `After the best line, ${line}, ${what}.`,
+  ], k);
 }
 
 /** NO MATE YET (`noMateYet`). `mine`: the attacker is the student. Moves come marked. */

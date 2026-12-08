@@ -66,8 +66,19 @@ function loosePieces(fen: string, student: Color): Square[] {
   if (!c) return [];
   return piecesOf(c, student).filter((s) => {
     const p = c.get(s);
-    return !!p && p.type !== 'p' && p.type !== 'k' && legalSeeGainFor(fen, s, other(student)) > 0;
+    if (!p || p.type === 'k') return false;
+    // A pawn counts when taking it mates (the f7/f2 pawn beside the king):
+    // what hangs there is the king, not a pawn.
+    if (p.type === 'p') return takingMates(fen, s, other(student));
+    return legalSeeGainFor(fen, s, other(student)) > 0;
   });
+}
+
+/** Whether `side` can capture on `sq` with mate. */
+function takingMates(fen: string, sq: Square, side: Color): boolean {
+  const p = fen.split(' '); p[1] = side; p[3] = '-';
+  const probe = boardOf(p.join(' '));
+  return !!probe && probe.moves({ verbose: true }).some((m) => m.to === sq && !!m.captured && m.san.endsWith('#'));
 }
 
 const describe = (c: Chess, squares: readonly Square[]): string =>
@@ -83,10 +94,12 @@ export function defendsBoth(fenBefore: string, san: string, student: Color, cpLo
   const r = play(fenBefore, san);
   if (!before || !r || r.mv.captured || r.after.inCheck() || loose.includes(r.mv.from)) return null;
   const fen = r.after.fen();
-  if (loose.some((s) => r.after.get(s)?.color !== student || legalSeeGainFor(fen, s, other(student)) > 0)) return null;
+  const stillLoose = loosePieces(fen, student);
+  if (loose.some((s) => r.after.get(s)?.color !== student || stillLoose.includes(s))) return null;
   const guardsBoth = loose.every((s) => r.after.attackers(s, student).includes(r.mv.to));
   const how = guardsBoth ? `your ${NAME[r.mv.piece]} on ${r.mv.to} now guards them together` : `after it neither is loose`;
-  const text = `One move covers both: your ${describe(before, loose)} were both loose, and ${how}. When two things are hit, look for the square that defends them at once before you move either.`;
+  const hit = loose.some((q) => before.get(q)?.type === 'p') ? 'under fire' : 'loose';
+  const text = `One move covers both: your ${describe(before, loose)} were both ${hit}, and ${how}. When two things are hit, look for the square that defends them at once before you move either.`;
   return withProof('defends-both', text, [...loose, r.mv.to], `defends-both:${[...loose].sort().join(',')}`);
 }
 
@@ -105,12 +118,14 @@ export function missedDefendsBoth(fenBefore: string, san: string, student: Color
     const c = new Chess(fenBefore);
     c.move(m.san);
     const f = c.fen();
-    return loose.every((s) => legalSeeGainFor(f, s, other(student)) === 0);
+    const left = loosePieces(f, student);
+    return loose.every((s) => !left.includes(s) && legalSeeGainFor(f, s, other(student)) === 0);
   });
   if (!cover || cover.san === r.mv.san) return null;
   const pieces = describe(before, loose);
-  const text = `Your ${pieces} were both loose, and one move guarded them together — ${cover.san} covered both.`;
-  const held = `Your ${pieces} were both loose, and one move guarded them together. When two things are hit, look for the square that defends them at once.`;
+  const hit = loose.some((q) => before.get(q)?.type === 'p') ? 'under fire' : 'loose';
+  const text = `Your ${pieces} were both ${hit}, and one move guarded them together — ${cover.san} covered both.`;
+  const held = `Your ${pieces} were both ${hit}, and one move guarded them together. When two things are hit, look for the square that defends them at once.`;
   const read = withProof('missed-defends-both', text, [...loose, cover.to], `missed-defends-both:${[...loose].sort().join(',')}`);
   const heldProof = squaresProof(held, loose);
   return read && heldProof ? { ...read, heldForm: { text: held, squares: [...loose], proof: heldProof } } : read;

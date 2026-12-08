@@ -83,3 +83,15 @@ describe('the queen trade names the lead as what it is', () => {
     expect(r?.text).not.toMatch(/piece/);
   });
 });
+
+describe('defendsBoth — a pawn whose capture gives check counts (need 14-16)', () => {
+  // Y-a6cV08zDM move 6: Qd5 hits the bishop on c5 and f7 (Qxf7 mates); …Qe7 guards both.
+  const F = 'r1bqk1nr/pppp1ppp/2n5/2bQ4/2B1P3/2p2N2/PP3PPP/RNB1K2R b KQkq - 1 6';
+  it('names the bishop and the f7 pawn, guarded together by the queen', () => {
+    const r = defendsBoth(F, 'Qe7', 'b', 0);
+    expect(r?.text).toMatch(/pawn on f7 and bishop on c5 were both under fire.*queen on e7 now guards them together/);
+  });
+  it('a quiet pawn whose capture is no check stays out', () => {
+    expect(defendsBoth(F, 'Qf6', 'b', 200)).toBeNull();
+  });
+});
