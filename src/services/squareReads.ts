@@ -493,11 +493,44 @@ export function fileTarget(fenBefore: string, san: string): FileTargetRead | nul
 }
 
 /** EVERY READ OF ONE MOVE, and of the board it leaves — the registry's one call. */
+// ───────────── the board: an advanced pawn's clamp on their development ─────────────
+export interface PawnClampRead { side: Color; pawn: Square; taken: Array<{ square: Square; piece: PieceSymbol; from: Square }> }
+
+/** THE PAWN THAT CLAMPS (his "e5 takes f6 from the knight and d6 from the
+ *  bishop", "the e5 pawn clamps Black"): a pawn of `side` on its fifth rank
+ *  hits two empty squares that minors of theirs still at home would develop
+ *  to. */
+export function pawnClamp(fen: string, side: Color): PawnClampRead | null {
+  let b: Chess;
+  try { b = new Chess(fen); } catch { return null; }
+  const them = other(side);
+  const fifth = side === 'w' ? '5' : '4';
+  const home = them === 'w' ? '1' : '8';
+  const flip = fen.split(' '); flip[1] = them; flip[3] = '-';
+  let tb: Chess;
+  try { tb = new Chess(flip.join(' ')); } catch { return null; }
+  const dev = tb.moves({ verbose: true }).filter((m) => (m.piece === 'n' || m.piece === 'b') && m.from[1] === home && !m.captured);
+  for (const c of cells(b)) {
+    if (c.color !== side || c.type !== 'p' || c.square[1] !== fifth) continue;
+    const taken: PawnClampRead['taken'] = [];
+    for (const df of [-1, 1]) {
+      const f = c.square.charCodeAt(0) + df;
+      if (f < 97 || f > 104) continue;
+      const t = `${String.fromCharCode(f)}${Number(fifth) + (side === 'w' ? 1 : -1)}` as Square;
+      if (b.get(t)) continue;
+      const d = dev.find((m) => m.to === t);
+      if (d) taken.push({ square: t, piece: d.piece, from: d.from });
+    }
+    if (taken.length >= 2) return { side, pawn: c.square, taken };
+  }
+  return null;
+}
+
 export function squareReads(fenBefore: string, san: string, line: readonly string[] | null): {
   guards: SquareGuardsRead | null; taken: OwnSquareTakenRead | null; vacated: VacatedRead | null; rim: RimSquareRead | null;
   reroute: RerouteRead | null; bishop: BishopLeftRead | null; guardLost: GuardLostRead | null; overextended: OverextendedRead | null;
   fileTarget: FileTargetRead | null; relief: ChainReliefRead | null;
-  board: { adrift: QueenAdriftRead[]; stuck: KingStuckRead[]; luft: LuftRead | null } | null;
+  board: { adrift: QueenAdriftRead[]; stuck: KingStuckRead[]; luft: LuftRead | null; clamp: PawnClampRead[] } | null;
 } {
   let fenAfter: string | null = null;
   try { const c = new Chess(fenBefore); c.move(san); fenAfter = c.fen(); } catch { fenAfter = null; }
@@ -511,6 +544,7 @@ export function squareReads(fenBefore: string, san: string, line: readonly strin
       adrift: sides.map((s) => queenAdrift(fenAfter as string, s)).filter((x): x is QueenAdriftRead => !!x),
       stuck: sides.map((s) => kingStuck(fenAfter as string, s)).filter((x): x is KingStuckRead => !!x),
       luft: luftChoice(fenAfter, new Chess(fenAfter).turn()),
+      clamp: sides.map((s) => pawnClamp(fenAfter as string, s)).filter((x): x is PawnClampRead => !!x),
     } : null,
   };
 }

@@ -3544,6 +3544,13 @@ export function renderGuardLost(d: { mine: boolean; pawn: string; left: string; 
   return `${subject} leaves ${sqOwner(d.mine)} pawn on ${d.left} with no pawn to guard it, a lasting weakness.`;
 }
 
+/** An advanced pawn that takes two development squares from their minors. */
+export function renderPawnClamp(d: { mine: boolean; pawn: string; taken: Array<{ square: string; piece: string; from: string }> }): string {
+  const whose = d.mine ? 'their' : 'your';
+  const parts = d.taken.map((t) => `${t.square} from ${whose} ${PIECE_NAMES[t.piece] ?? 'piece'} on ${t.from}`);
+  return `${d.mine ? 'Your' : 'Their'} pawn on ${d.pawn} takes ${andList(parts)}: it clamps ${whose} development.`;
+}
+
 /** A pawn pushed up the board with nothing guarding it. */
 export function renderOverextended(d: { mine: boolean; pawn: string; hitFrom: string }, subject: string): string {
   return `${subject} runs ${sqOwner(d.mine)} pawn forward to ${d.pawn} with no piece or pawn guarding it, so it is overextended: ${d.hitFrom} hits it at once.`;
