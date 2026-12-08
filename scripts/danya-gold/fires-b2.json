@@ -79,7 +79,6 @@
   "video": "26ZXZEiudhA",
   "idea": "If ...Na5, the bishop drops to d3 aiming at the king",
   "fen": "r1br2k1/1pp1bppp/p1n1pn2/6B1/PqBP4/1P3N1P/2P1NPP1/R2Q1RK1 b - - 0 12",
-  "reads": "src/services/planIdeas.reads.json",
   "computer": "planIdeas",
   "claim": "it drops back to d3, aimed at",
   "id": "26ZXZEiudhA#28"

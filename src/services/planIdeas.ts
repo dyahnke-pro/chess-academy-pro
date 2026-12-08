@@ -1019,6 +1019,25 @@ function tensionGone(prior: { fenBefore: string; san: string }, fen: string): Pl
   return null;
 }
 
+
+/** THE KICK AS A TRY (his "if …Na5, the bishop drops to d3 aiming at the
+ *  king"): when the engine has read the board, a natural candidate of the
+ *  side to move — a quiet knight move that newly hits an enemy bishop — after
+ *  which that bishop has safe retreats toward its side that bear on the
+ *  kicker's king. Said as "if", whatever the kick costs (a try's stake is the
+ *  decision, not the eval). */
+function kickTry(c: Chess, fen: string): PlanIdea | null {
+  for (const m of c.moves({ verbose: true })) {
+    if (m.captured || m.piece !== 'n') continue;
+    const t = load(fen); if (!t) return null;
+    t.move({ from: m.from, to: m.to });
+    if (t.inCheck()) continue;
+    const k = kickedJustNow({ fenBefore: fen, san: m.san }, t.fen());
+    if (k && k.kind === 'if-kicked' && k.piece === 'b') return { ...k, played: false };
+  }
+  return null;
+}
+
 // ── base-choice ────────────────────────────────────────────────────────────
 /** Your pawn at the base of a chain (it guards a pawn of yours diagonally
  *  ahead) hit by a pawn of theirs, with no pawn guarding it, and a one-step
@@ -1904,6 +1923,7 @@ export function planIdeas(input: PlanIdeasInput): PlanIdea[] {
   }
   if (input.prior) { const k = guard(() => kickedJustNow(input.prior!, input.fen), null); if (k) out.push(k); }
   if (input.prior) { const t = guard(() => tensionGone(input.prior!, input.fen), null); if (t) out.push(t); }
+  if (input.lines.length && !out.some((p) => p.kind === 'if-kicked')) { const k = guard(() => kickTry(c, input.fen), null); if (k) out.push(k); }
   if (input.prior) { const mo = materialOpen(input.fen, input.lines, input.prior); if (mo) out.push(mo); }
   if (input.prior && input.priorLines?.length) { const g = grabOrDevelop(input.prior, input.priorLines); if (g) out.push(g); }
   if (input.prior && input.priorLines?.length && input.lines.length) { const pm = practicalMove(input.prior, input.fen, input.lines, input.priorLines); if (pm) out.push(pm); }

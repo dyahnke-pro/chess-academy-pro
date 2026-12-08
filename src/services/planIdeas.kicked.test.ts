@@ -18,3 +18,13 @@ describe('if-kicked after the kick', () => {
     expect(planIdeas({ fen: after(fb, 'a3'), prior: { fenBefore: fb, san: 'a3' }, lines: [] }).some((x) => x.kind === 'if-kicked')).toBe(false);
   });
 });
+
+describe('if-kicked as a try at the bench depth (26ZXZEiudhA r1#28)', () => {
+  it('with the depth-12 bench read (…Na5 not in it): If …Na5 hits the bishop, it drops back to d3', () => {
+    const fen = 'r1br2k1/1pp1bppp/p1n1pn2/6B1/PqBP4/1P3N1P/2P1NPP1/R2Q1RK1 b - - 0 12';
+    const lines = [{ moves: ['b4b6', 'g5e7'], cp: 67, mate: null }, { moves: ['b4d6', 'g5e7'], cp: 67, mate: null }, { moves: ['h7h6', 'g5f6'], cp: 67, mate: null }];
+    const p = planIdeas({ fen, prior: null, lines }).find((x) => x.kind === 'if-kicked');
+    expect(p).toMatchObject({ played: false, their: 'Na5', from: 'c4', to: 'd3' });
+    expect(renderPlanIdea(p!, 'w', 'k')).toBe('If they play …Na5 to hit your bishop, it drops back to d3, aimed at their king on g8.');
+  });
+});
