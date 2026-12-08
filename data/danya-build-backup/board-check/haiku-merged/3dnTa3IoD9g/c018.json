@@ -1,0 +1,98 @@
+{
+ "moments": [
+  {
+   "i": 57,
+   "ideas": [
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "At this point he had five points from six, having lost one game in round three, and he was tired.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 1097.5,
+     "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": null,
+     "boardPly": 0,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 1096.5,
+     "boardEye": "ok"
+    }
+   ]
+  },
+  {
+   "i": 58,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "His opponent is a strong player and an underrated IM, who had just beaten Andrew Hong with Black in this tournament.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "opponent-read",
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 1137.5,
+     "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "141142871253",
+     "boardPly": 1,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1131.7
+    },
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "It was his first classical game in a long time, and he feared he might forget how the pieces move, but that did not happen.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 1137.5,
+     "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "141142871253",
+     "boardPly": 1,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1131.7
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "He checked briefly what the opponent played and found it was a Sicilian.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 1137.5,
+     "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "141142871253",
+     "boardPly": 1,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1131.7
+    }
+   ]
+  }
+ ]
+}

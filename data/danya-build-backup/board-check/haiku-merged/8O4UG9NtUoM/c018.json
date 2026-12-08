@@ -1,0 +1,115 @@
+{
+ "moments": [
+  {
+   "i": 73,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Check first whether a rook is undefended, since a bishop that has not moved leaves it loose.",
+     "moves": [],
+     "squares": [
+      "a1"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "a1"
+      }
+     ],
+     "fenBank": "rnbqkbnr/ppp2ppp/4p3/8/3Pp3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+     "boardT": 1232.5,
+     "fen": "r1b2rk1/p2n1pp1/3b1q1p/8/2pP4/2P2N2/P1B1QPPP/R1B2RK1 b - - 1 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1234.6
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Checkmate threats must always be defended, while other threats need judgment.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppp2ppp/4p3/8/3Pp3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+     "boardT": 1232.5,
+     "fen": "r1b2rk1/p2n1pp1/3b1q1p/8/2pP4/2P2N2/P1B1QPPP/R1B2RK1 b - - 1 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1234.6
+    }
+   ]
+  },
+  {
+   "i": 74,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If the queen takes on a6, Black loses the queen.",
+     "moves": [
+      "Qxa6"
+     ],
+     "squares": [
+      "a6"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppp2ppp/4p3/8/3Pp3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+     "boardT": 1267.5,
+     "fen": "r1b2rk1/p2n1pp1/3b1q1p/8/2pP4/2P2N2/P1B1QPPP/R1B2RK1 b - - 1 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1269.2
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Bxh6, Bf5 and Qe2 are options that protect the c2 bishop.",
+     "moves": [
+      "Bxh6",
+      "Bf5",
+      "Qe2"
+     ],
+     "squares": [
+      "h6",
+      "f5",
+      "e2",
+      "c2"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppp2ppp/4p3/8/3Pp3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+     "boardT": 1267.5,
+     "fen": "r1b2rk1/p2n1pp1/3b1q1p/8/2pP4/2P2N2/P1B1QPPP/R1B2RK1 b - - 1 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1269.2
+    }
+   ]
+  }
+ ]
+}

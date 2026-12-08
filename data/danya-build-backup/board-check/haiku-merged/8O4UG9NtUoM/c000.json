@@ -1,0 +1,257 @@
+{
+ "moments": [
+  {
+   "i": 0,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "He hints at playing the London again.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppp1pppp/8/3p4/3P4/2N5/PPP1PPPP/R1BQKBNR b KQkq - 1 2",
+     "boardT": 7.5,
+     "fen": "rnbqkbnr/ppp1pppp/8/3p4/3P4/2N5/PPP1PPPP/R1BQKBNR b KQkq - 1 2",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 3,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 7.5
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Black's e6 gives White a choice between two structures.",
+     "moves": [
+      "e6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppp2ppp/4p3/3p4/3P4/2N5/PPP1PPPP/R1BQKBNR w KQkq - 0 3",
+     "boardT": 7.5,
+     "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/3P4/2N5/PPP1PPPP/R1BQKBNR w KQkq - 0 3",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 3,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "e6",
+     "t": 16.2
+    },
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "A French is one option here.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppp2ppp/4p3/3p4/3P4/2N5/PPP1PPPP/R1BQKBNR w KQkq - 0 3",
+     "boardT": 17.5,
+     "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/3P4/2N5/PPP1PPPP/R1BQKBNR w KQkq - 0 3",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 4,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 16.2
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "He guesses Chanzinio plays the French because Black played e6 so quickly.",
+     "moves": [
+      "e6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppp2ppp/4p3/3p4/3P4/2N5/PPP1PPPP/R1BQKBNR w KQkq - 0 3",
+     "boardT": 7.5,
+     "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/3P4/2N5/PPP1PPPP/R1BQKBNR w KQkq - 0 3",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 3,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "e6",
+     "t": 16.2
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "Keeping the Jobava London bishop setup is the other option.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppp2ppp/4p3/3p4/3P4/2N5/PPP1PPPP/R1BQKBNR w KQkq - 0 3",
+     "boardT": 17.5,
+     "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/3P4/2N5/PPP1PPPP/R1BQKBNR w KQkq - 0 3",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 4,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 16.2
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "The game has transposed into a French after e4.",
+     "moves": [
+      "e4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 0 3",
+     "boardT": 22.5,
+     "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 0 3",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 4,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "e4",
+     "t": 32.8
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "The French is a very good opening for illustrating key concepts.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 0 3",
+     "boardT": 37.5,
+     "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 0 3",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 5,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 32.8
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's Nd7 is a small but significant mistake.",
+     "moves": [
+      "Nd7"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pppn1ppp/4p3/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq - 1 4",
+     "boardT": 52.5,
+     "fen": "r1bqkbnr/pppn1ppp/4p3/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq - 1 4",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 6,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 53.8
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "White's own knight on c3 blocks the bishop and the queen's defence of the pawn.",
+     "moves": [],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "c3"
+      }
+     ],
+     "fenBank": "r1bqkbnr/pppn1ppp/4p3/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq - 1 4",
+     "boardT": 52.5,
+     "fen": "r1bqkbnr/pppn1ppp/4p3/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq - 1 4",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 6,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 53.8
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "It is very important to avoid blocking your pieces like that.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pppn1ppp/4p3/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq - 1 4",
+     "boardT": 52.5,
+     "fen": "r1bqkbnr/pppn1ppp/4p3/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq - 1 4",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 6,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 53.8
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "ideas": []
+  },
+  {
+   "i": 5,
+   "ideas": []
+  }
+ ]
+}

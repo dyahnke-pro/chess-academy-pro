@@ -1,0 +1,278 @@
+{
+ "moments": [
+  {
+   "i": 14,
+   "ideas": [
+    {
+     "kind": "history",
+     "about": "try",
+     "text": "Another move ranks only third in popularity, online and over the board.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1pnppp/2n1p3/1Bp5/4P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 2 5",
+     "boardT": 122.5,
+     "fen": "r1bqkb1r/pp1pnppp/2n1p3/1Bp5/4P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 2 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "141142871253",
+     "boardPly": 8,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 124.5
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "d4 is the move, taking the game into open, Sicilian-flavoured territory.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "d4"
+      }
+     ],
+     "fenBank": "r1bqkb1r/pp1pnppp/2n1p3/1Bp5/3PP3/5N2/PPP2PPP/RNBQ1RK1 b kq - 0 5",
+     "boardT": 132.5,
+     "fen": "r1bqkb1r/pp1pnppp/2n1p3/1Bp5/3PP3/5N2/PPP2PPP/RNBQ1RK1 b kq - 0 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "141142871253",
+     "boardPly": 9,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 130.2
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "White's bishop on b5 is awkwardly placed, but so is Black's knight on e7.",
+     "moves": [],
+     "squares": [
+      "b5",
+      "e7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "b5"
+      },
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "e7"
+      }
+     ],
+     "fenBank": "r1bqkb1r/pp1pnppp/2n1p3/1B6/3NP3/8/PPP2PPP/RNBQ1RK1 b kq - 0 6",
+     "boardT": 142.5,
+     "fen": "r1bqkb1r/pp1pnppp/2n1p3/1B6/3NP3/8/PPP2PPP/RNBQ1RK1 b kq - 0 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "141142871253",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 142.6
+    },
+    {
+     "kind": "piece-square",
+     "about": "general",
+     "text": "In these e6 Sicilians the knight usually wants to reach f6.",
+     "moves": [],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1pnppp/2n1p3/1B6/3NP3/8/PPP2PPP/RNBQ1RK1 b kq - 0 6",
+     "boardT": 142.5,
+     "fen": "r1bqkb1r/pp1pnppp/2n1p3/1B6/3NP3/8/PPP2PPP/RNBQ1RK1 b kq - 0 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "141142871253",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 142.6
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He thinks it is an interesting, underrated line where Black has a hard time equalizing.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1pnppp/2n1p3/1B6/3NP3/8/PPP2PPP/RNBQ1RK1 b kq - 0 6",
+     "boardT": 142.5,
+     "fen": "r1bqkb1r/pp1pnppp/2n1p3/1B6/3NP3/8/PPP2PPP/RNBQ1RK1 b kq - 0 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "141142871253",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 142.6
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "Nepo has played this line a lot.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1pnppp/2n1p3/1B6/3NP3/8/PPP2PPP/RNBQ1RK1 b kq - 0 6",
+     "boardT": 142.5,
+     "fen": "r1bqkb1r/pp1pnppp/2n1p3/1B6/3NP3/8/PPP2PPP/RNBQ1RK1 b kq - 0 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "141142871253",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 142.6
+    },
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "It is a well-known line, and he gives 1981 as the year it was first played, after a joke about the date.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1pnppp/2n1p3/1B6/3NP3/8/PPP2PPP/RNBQ1RK1 b kq - 0 6",
+     "boardT": 142.5,
+     "fen": "r1bqkb1r/pp1pnppp/2n1p3/1B6/3NP3/8/PPP2PPP/RNBQ1RK1 b kq - 0 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "141142871253",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 142.6
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "ideas": [
+    {
+     "kind": "move-only",
+     "about": "try",
+     "text": "He says his opponent plays Nxd4.",
+     "moves": [
+      "Nxd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "r1bqkb1r/pp1pnppp/2n1p3/1B6/3NP3/8/PPP2PPP/RNBQ1RK1 b kq - 0 6",
+     "boardT": 157.5,
+     "fen": "r1bqkb1r/pp1pnppp/2n1p3/1B6/3NP3/8/PPP2PPP/RNBQ1RK1 b kq - 0 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "141142871253",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 159.9
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Nxd4 is already a serious inaccuracy.",
+     "moves": [
+      "Nxd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "d4"
+      }
+     ],
+     "fenBank": "r1bqkb1r/pp1pnppp/4p3/1B6/3nP3/8/PPP2PPP/RNBQ1RK1 w kq - 0 7",
+     "boardT": 172.5,
+     "fen": "r1bqkb1r/pp1pnppp/4p3/1B6/3nP3/8/PPP2PPP/RNBQ1RK1 w kq - 0 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "141142871253",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "boardAdjacentVia": "Nxd4",
+     "t": 170.2
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He calls the move a pretty natural choice.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r1bqkb1r/pp1pnppp/2n1p3/1B6/3NP3/8/PPP2PPP/RNBQ1RK1 b kq - 0 6",
+     "boardT": 172.5,
+     "fen": "r1bqkb1r/pp1pnppp/2n1p3/1B6/3NP3/8/PPP2PPP/RNBQ1RK1 b kq - 0 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "141142871253",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 174.0
+    }
+   ]
+  }
+ ]
+}

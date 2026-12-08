@@ -1,0 +1,200 @@
+{
+ "moments": [
+  {
+   "i": 91,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "e6 is check and causes total destruction.",
+     "moves": [
+      "e6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 2292.5,
+     "fen": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 48,
+     "t": 2291.7
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If Black takes with a bishop, White still has a strong reply.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 2292.5,
+     "fen": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 48,
+     "t": 2291.7
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Black resigned after Bf8, because mate comes in three moves.",
+     "moves": [
+      "Bf8",
+      "Kg7"
+     ],
+     "squares": [
+      "f8",
+      "g7"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 2292.5,
+     "fen": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 48,
+     "t": 2291.7
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "A pawn promotes with checkmate.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 2292.5,
+     "fen": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 48,
+     "t": 2291.7
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "The pieces work together, with pawns defending the queen and the bishop.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 2292.5,
+     "fen": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 48,
+     "t": 2291.7
+    },
+    {
+     "kind": "practical",
+     "about": "board",
+     "text": "E6 is so obvious that a player's hand should just play it.",
+     "moves": [
+      "e6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 2292.5,
+     "fen": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 48,
+     "t": 2291.7
+    }
+   ]
+  },
+  {
+   "i": 92,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "The pawn supports the queen, and the rook holds the fork square.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 2327.5,
+     "fen": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 51,
+     "t": 2326.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black is overwhelmed step by step despite being a piece up.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 2327.5,
+     "fen": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 51,
+     "t": 2326.8
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Rxc4 let the attack happen.",
+     "moves": [
+      "Rxc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 2327.5,
+     "fen": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 51,
+     "t": 2326.8
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Black had to remove the threat at any cost, even giving up the centre pawns.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 2327.5,
+     "fen": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 51,
+     "t": 2326.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He thinks the sacrifice had high practical value, though it is technically unsound.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 2327.5,
+     "fen": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 51,
+     "t": 2326.8
+    }
+   ]
+  }
+ ]
+}

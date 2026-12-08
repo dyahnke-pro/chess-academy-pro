@@ -1,0 +1,159 @@
+{
+ "moments": [
+  {
+   "i": 62,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Trading pieces and reducing tension keeps you from getting crushed.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppp2ppp/4p3/8/3PN3/8/PPP2PPP/R1BQKBNR b KQkq - 0 4",
+     "boardT": 867.5,
+     "fen": "r1bqkbnr/pppn1ppp/4p3/8/3PN3/8/PPP2PPP/R1BQKBNR w KQkq - 1 5",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 0 3",
+     "boardLine": [
+      "dxe4",
+      "Nxe4",
+      "Nd7"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 865.8
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Black's Nd7 starts development on the wrong foot.",
+     "moves": [
+      "Nd7"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppp2ppp/4p3/8/3PN3/8/PPP2PPP/R1BQKBNR b KQkq - 0 4",
+     "boardT": 862.5,
+     "fen": "rnbqkbnr/ppp2ppp/4p3/8/3PN3/8/PPP2PPP/R1BQKBNR b KQkq - 0 4",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 0 3",
+     "boardLine": [
+      "dxe4",
+      "Nxe4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 865.8
+    }
+   ]
+  },
+  {
+   "i": 63,
+   "ideas": [
+    {
+     "kind": "move-only",
+     "about": "general",
+     "text": "He says this is the position in which White played c3.",
+     "moves": [
+      "c3"
+     ],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "rnbqkbnr/ppp2ppp/4p3/8/3Pp3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+     "boardT": 887.5,
+     "fen": "r1b2rk1/pppn1ppp/3b1q2/8/3P4/3B1N2/PPP2PPP/R1BQ1RK1 b - - 5 9",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 17,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 888.3
+    }
+   ]
+  },
+  {
+   "i": 64,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Nd5 is a simple move that forces the queen back.",
+     "moves": [
+      "Nd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppp2ppp/4p3/8/3Pp3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+     "boardT": 912.5,
+     "fen": "r1b2rk1/pppn1pp1/3b1q1p/8/3P4/3B1N2/PPP2PPP/R1BQ1RK1 w - - 0 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 922.9
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Initiative is the idea here, and it is not yet a clear application of the concept.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppp2ppp/4p3/8/3Pp3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+     "boardT": 912.5,
+     "fen": "r1b2rk1/pppn1pp1/3b1q1p/8/3P4/3B1N2/PPP2PPP/R1BQ1RK1 w - - 0 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 922.9
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "He cites a game by Navarro against a 2700-plus grandmaster.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "rnbqkbnr/ppp2ppp/4p3/8/3Pp3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+     "boardT": 912.5,
+     "fen": "r1b2rk1/pppn1pp1/3b1q1p/8/3P4/3B1N2/PPP2PPP/R1BQ1RK1 w - - 0 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 922.9
+    }
+   ]
+  }
+ ]
+}

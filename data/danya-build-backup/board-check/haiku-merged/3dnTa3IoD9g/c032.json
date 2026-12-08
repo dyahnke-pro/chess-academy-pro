@@ -1,0 +1,185 @@
+{
+ "moments": [
+  {
+   "i": 85,
+   "ideas": [
+    {
+     "kind": "tactic-missed",
+     "about": "board",
+     "text": "The move to d5 was one the opponent did not see.",
+     "moves": [],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 2082.5,
+     "fen": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 51,
+     "t": 2080.8
+    },
+    {
+     "kind": "practical",
+     "about": "board",
+     "text": "The opponent was short of time, with roughly 15 to 20 minutes for 14 more moves.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 2082.5,
+     "fen": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 51,
+     "t": 2080.8
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "After the rook trade, Rxa4 stops Rb7 because of the back-rank mate.",
+     "moves": [
+      "Rxa4",
+      "Rb7"
+     ],
+     "squares": [
+      "a4",
+      "b7"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 2082.5,
+     "fen": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 51,
+     "t": 2080.8
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "He calls the move he found the game-winning one.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 2082.5,
+     "fen": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 51,
+     "t": 2080.8
+    }
+   ]
+  },
+  {
+   "i": 86,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "c7 is the tempting move, and it is wrong.",
+     "moves": [],
+     "squares": [
+      "c7"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 2117.5,
+     "fen": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 51,
+     "t": 2115.9
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Only one move wins here, and the tempting move is not it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 2117.5,
+     "fen": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 51,
+     "t": 2115.9
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Ba3 is too slow, though it is decent.",
+     "moves": [
+      "Ba3"
+     ],
+     "squares": [
+      "a3"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 2117.5,
+     "fen": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 51,
+     "t": 2115.9
+    },
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "Black's Ba5 covers d8 by x-ray, so White runs out of resources.",
+     "moves": [
+      "Ba5"
+     ],
+     "squares": [
+      "a5",
+      "d8"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 2117.5,
+     "fen": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 51,
+     "t": 2115.9
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Put on a beginner's hat and ask what White wants to do.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 2117.5,
+     "fen": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 51,
+     "t": 2115.9
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "White's rook still cannot move, and that is the problem.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 2117.5,
+     "fen": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 51,
+     "t": 2115.9
+    }
+   ]
+  }
+ ]
+}

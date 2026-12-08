@@ -1,0 +1,212 @@
+{
+ "moments": [
+  {
+   "i": 42,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Loose pieces drop off, and this rule applies in many positions.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2b2rk1/Q4pp1/1n1b3p/8/2pP4/2q2N2/P2B1PPP/R4RK1 b - - 1 18",
+     "boardT": 617.5,
+     "fen": "2b2rk1/Q4pp1/1n1b3p/8/2pP4/2q2N2/P2B1PPP/R4RK1 b - - 1 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 616.9
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Keeping the f-rook home is better, as an emergency defender.",
+     "moves": [],
+     "squares": [
+      "f1"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "f1"
+      }
+     ],
+     "fenBank": "2b2rk1/Q4pp1/1n1b3p/8/2pP4/2q2N2/P2B1PPP/R4RK1 b - - 1 18",
+     "boardT": 617.5,
+     "fen": "2b2rk1/Q4pp1/1n1b3p/8/2pP4/2q2N2/P2B1PPP/R4RK1 b - - 1 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 616.9
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If Black plays Qd3, White can take the knight on b6 straight away.",
+     "moves": [
+      "Qd3",
+      "Qxb6"
+     ],
+     "squares": [
+      "d3",
+      "b6"
+     ],
+     "pieces": [],
+     "fenBank": "2b2rk1/Q4pp1/1n1b3p/8/2pP4/2q2N2/P2B1PPP/R4RK1 b - - 1 18",
+     "boardT": 617.5,
+     "fen": "2b2rk1/Q4pp1/1n1b3p/8/2pP4/2q2N2/P2B1PPP/R4RK1 b - - 1 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 616.9
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "He says taking the knight would leave White up a full rook.",
+     "moves": [
+      "Qxb6"
+     ],
+     "squares": [
+      "b6"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "2b2rk1/Q4pp1/1n1b3p/8/2pP4/2q2N2/P2B1PPP/R4RK1 b - - 1 18",
+     "boardT": 617.5,
+     "fen": "2b2rk1/Q4pp1/1n1b3p/8/2pP4/2q2N2/P2B1PPP/R4RK1 b - - 1 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 616.9
+    }
+   ]
+  },
+  {
+   "i": 43,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "He asks what White does next with the bishop on d2.",
+     "moves": [],
+     "squares": [
+      "d2"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "d2"
+      }
+     ],
+     "fenBank": "2b2rk1/Q4pp1/1n1b3p/8/2pP4/2q2N2/P2B1PPP/R4RK1 b - - 1 18",
+     "boardT": 642.5,
+     "fen": "2b2rk1/5pp1/1Q1b3p/8/2pP4/3q1N2/P2B1PPP/R4RK1 b - - 0 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 37,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 641.7
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He comments that he is tired.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta",
+     "fenBank": "2b2rk1/Q4pp1/1n1b3p/8/2pP4/2q2N2/P2B1PPP/R4RK1 b - - 1 18",
+     "boardT": 642.5,
+     "fen": "2b2rk1/5pp1/1Q1b3p/8/2pP4/3q1N2/P2B1PPP/R4RK1 b - - 0 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 37,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 641.7
+    }
+   ]
+  },
+  {
+   "i": 44,
+   "ideas": []
+  },
+  {
+   "i": 45,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Converting an advantage works by trades or by attack.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2b2rk1/5pp1/1Q1b3p/8/2pP4/3q1N2/P2B1PPP/R4RK1 b - - 0 19",
+     "boardT": 667.5,
+     "fen": "2b2rk1/5pp1/1Q5p/8/2pP4/b2q1N2/P2B1PPP/R4RK1 w - - 1 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 668.5
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "An attack on Black's king seems imprudent, so White should look for trades.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2b2rk1/5pp1/1Q1b3p/8/2pP4/3q1N2/P2B1PPP/R4RK1 b - - 0 19",
+     "boardT": 667.5,
+     "fen": "2b2rk1/5pp1/1Q5p/8/2pP4/b2q1N2/P2B1PPP/R4RK1 w - - 1 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 668.5
+    }
+   ]
+  }
+ ]
+}

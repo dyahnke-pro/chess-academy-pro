@@ -1,0 +1,281 @@
+{
+ "moments": [
+  {
+   "i": 138,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White is still better, though only up an exchange now.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1587.5,
+     "fen": "5r1k/qp4pp/5pb1/2b1Q3/P1B5/7P/1B4P1/3R1R1K w - - 2 28",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 54,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1588.6
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Ra1 prepares the next move and brings the rook to an open file.",
+     "moves": [
+      "Ra1"
+     ],
+     "squares": [
+      "a1",
+      "d1"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "d1"
+      }
+     ],
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1587.5,
+     "fen": "5r1k/qp4pp/5pb1/2b1Q3/P1B5/7P/1B4P1/3R1R1K w - - 2 28",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 54,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1588.6
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Knight to d7 is the move he names next.",
+     "moves": [
+      "Nd7"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [],
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1572.5,
+     "fen": "4rrk1/1p3ppp/1q4b1/1B2N3/P7/4b1QP/1B4P1/3R1R1K w - - 2 23",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 44,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1588.6
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Taking the rook on f8 comes last.",
+     "moves": [
+      "Nxf8"
+     ],
+     "squares": [
+      "f8"
+     ],
+     "pieces": [],
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1587.5,
+     "fen": "5r1k/qp4pp/5pb1/2b1Q3/P1B5/7P/1B4P1/3R1R1K w - - 2 28",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 54,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1588.6
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Qd6 is the queen move he names.",
+     "moves": [
+      "Qd6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [],
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1587.5,
+     "fen": "5r1k/qp4pp/5pb1/2b1Q3/P1B5/7P/1B4P1/3R1R1K w - - 2 28",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 54,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1588.6
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Queen back to e5 attacks g7, and he calls it check.",
+     "moves": [
+      "Qe5"
+     ],
+     "squares": [
+      "e5",
+      "g7"
+     ],
+     "pieces": [],
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1587.5,
+     "fen": "5r1k/qp4pp/5pb1/2b1Q3/P1B5/7P/1B4P1/3R1R1K w - - 2 28",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 54,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1588.6
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "He did not capture on e3, because Black's queen on a7 protected that bishop.",
+     "moves": [],
+     "squares": [
+      "e3",
+      "a7"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "a7"
+      }
+     ],
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1587.5,
+     "fen": "5r1k/qp4pp/5pb1/2b1Q3/P1B5/7P/1B4P1/3R1R1K w - - 2 28",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 54,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1588.6
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Black's king has no squares left.",
+     "moves": [],
+     "squares": [
+      "h8"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "b",
+       "square": "h8"
+      }
+     ],
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1587.5,
+     "fen": "5r1k/qp4pp/5pb1/2b1Q3/P1B5/7P/1B4P1/3R1R1K w - - 2 28",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 54,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1588.6
+    }
+   ]
+  },
+  {
+   "i": 139,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Many players fail to notice when the king simply has no squares.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1622.5,
+     "fen": "5r1k/qp4pp/5Rb1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 28",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 55,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1621.1
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Categorise that scenario in your mind, since opening diagonals and files there often gives mating ideas.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1622.5,
+     "fen": "5r1k/qp4pp/5Rb1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 28",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 55,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1621.1
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Opening this diagonal would give checkmate.",
+     "moves": [],
+     "squares": [
+      "h8"
+     ],
+     "pieces": [],
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1622.5,
+     "fen": "5r1k/qp4pp/5Rb1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 28",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 55,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1621.1
+    }
+   ]
+  }
+ ]
+}

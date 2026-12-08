@@ -1,0 +1,310 @@
+{
+ "moments": [
+  {
+   "i": 6,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Nxd5 takes the free pawn.",
+     "moves": [
+      "Nxd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pppn1ppp/8/3N4/3P4/8/PPP2PPP/R1BQKBNR b KQkq - 0 5",
+     "boardT": 72.5,
+     "fen": "r1bqkb1r/pppn1ppp/5n2/3N4/3P4/8/PPP2PPP/R1BQKBNR w KQkq - 1 6",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 70.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White is now a pawn up.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pppn1ppp/8/3N4/3P4/8/PPP2PPP/R1BQKBNR b KQkq - 0 5",
+     "boardT": 72.5,
+     "fen": "r1bqkb1r/pppn1ppp/5n2/3N4/3P4/8/PPP2PPP/R1BQKBNR w KQkq - 1 6",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 70.2
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Nf6 is a sensible developing move for Black.",
+     "moves": [
+      "Nf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pppn1ppp/5n2/3N4/3P4/8/PPP2PPP/R1BQKBNR w KQkq - 1 6",
+     "boardT": 77.5,
+     "fen": "r1bqkb1r/pppn1ppp/5n2/3N4/3P4/8/PPP2PPP/R1BQKBNR w KQkq - 1 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 80.0
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "White can move the knight away or take on f6, and need not reinvent the wheel while a pawn up.",
+     "moves": [
+      "Nxf6+"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pppn1ppp/5n2/3N4/3P4/8/PPP2PPP/R1BQKBNR w KQkq - 1 6",
+     "boardT": 77.5,
+     "fen": "r1bqkb1r/pppn1ppp/5n2/3N4/3P4/8/PPP2PPP/R1BQKBNR w KQkq - 1 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 80.0
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "When already a pawn up, there is no need to reinvent the wheel.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pppn1ppp/5n2/3N4/3P4/8/PPP2PPP/R1BQKBNR w KQkq - 1 6",
+     "boardT": 77.5,
+     "fen": "r1bqkb1r/pppn1ppp/5n2/3N4/3P4/8/PPP2PPP/R1BQKBNR w KQkq - 1 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 80.0
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Nxf6+ simplifies the position and continues kingside development.",
+     "moves": [
+      "Nxf6+"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pppn1ppp/5N2/8/3P4/8/PPP2PPP/R1BQKBNR b KQkq - 0 6",
+     "boardT": 92.5,
+     "fen": "r1bqkb1r/pppn1ppp/5N2/8/3P4/8/PPP2PPP/R1BQKBNR b KQkq - 0 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 94.0
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Nf3 is the next move in any case.",
+     "moves": [
+      "Nf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pppn1ppp/5N2/8/3P4/8/PPP2PPP/R1BQKBNR b KQkq - 0 6",
+     "boardT": 92.5,
+     "fen": "r1bqkb1r/pppn1ppp/5N2/8/3P4/8/PPP2PPP/R1BQKBNR b KQkq - 0 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 94.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White will stay a central pawn up.",
+     "moves": [],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pppn1ppp/5N2/8/3P4/8/PPP2PPP/R1BQKBNR b KQkq - 0 6",
+     "boardT": 92.5,
+     "fen": "r1bqkb1r/pppn1ppp/5N2/8/3P4/8/PPP2PPP/R1BQKBNR b KQkq - 0 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 94.0
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "ideas": []
+  },
+  {
+   "i": 10,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Nf3 does not substantively change White's plan.",
+     "moves": [
+      "Nf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/pppn1ppp/5q2/8/3P4/5N2/PPP2PPP/R1BQKB1R b KQkq - 1 7",
+     "boardT": 102.5,
+     "fen": "r1b1kb1r/pppn1ppp/5q2/8/3P4/5N2/PPP2PPP/R1BQKB1R b KQkq - 1 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 103.8
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Where to develop the f1 bishop is not a trivial question, with several viable answers.",
+     "moves": [],
+     "squares": [
+      "f1"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "f1"
+      }
+     ],
+     "fenBank": "r1b1k2r/pppn1ppp/3b1q2/8/3P4/5N2/PPP2PPP/R1BQKB1R w KQkq - 2 8",
+     "boardT": 117.5,
+     "fen": "r1b1k2r/pppn1ppp/3b1q2/8/3P4/5N2/PPP2PPP/R1BQKB1R w KQkq - 2 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 117.4
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "The two squares to eye for that bishop are d3 and c4.",
+     "moves": [],
+     "squares": [
+      "d3",
+      "c4"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1k2r/pppn1ppp/3b1q2/8/3P4/5N2/PPP2PPP/R1BQKB1R w KQkq - 2 8",
+     "boardT": 117.5,
+     "fen": "r1b1k2r/pppn1ppp/3b1q2/8/3P4/5N2/PPP2PPP/R1BQKB1R w KQkq - 2 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 117.4
+    },
+    {
+     "kind": "practical",
+     "about": "board",
+     "text": "He will mark the correct squares in red and the incorrect ones in other colours.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1k2r/pppn1ppp/3b1q2/8/3P4/5N2/PPP2PPP/R1BQKB1R w KQkq - 2 8",
+     "boardT": 117.5,
+     "fen": "r1b1k2r/pppn1ppp/3b1q2/8/3P4/5N2/PPP2PPP/R1BQKB1R w KQkq - 2 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 117.4
+    }
+   ]
+  }
+ ]
+}

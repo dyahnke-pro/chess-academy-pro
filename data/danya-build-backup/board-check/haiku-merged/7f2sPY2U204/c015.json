@@ -1,0 +1,249 @@
+{
+ "moments": [
+  {
+   "i": 78,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Trades are usually good.",
+     "moves": [
+      "Bb5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "b5"
+      }
+     ],
+     "fenBank": "rnbqkb1r/pp3ppp/5n2/1Bpp4/3P4/2P2N2/PP3PPP/RNBQK2R b KQkq - 3 6",
+     "boardT": 772.5,
+     "fen": "rnbqkb1r/pp3ppp/5n2/1Bpp4/3P4/2P2N2/PP3PPP/RNBQK2R b KQkq - 3 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "boardAdjacentVia": "Bb5",
+     "t": 772.5
+    }
+   ]
+  },
+  {
+   "i": 79,
+   "ideas": [
+    {
+     "kind": "trade",
+     "about": "general",
+     "text": "Trades favour the side that defends against the isolated queen pawn.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1n1ppp/5n2/1Bpp4/3P4/2P2N2/PP3PPP/RNBQK2R w KQkq - 4 7",
+     "boardT": 777.5,
+     "fen": "r1bqkb1r/pp1n1ppp/5n2/1Bpp4/3P4/2P2N2/PP3PPP/RNBQK2R w KQkq - 4 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 775.1
+    }
+   ]
+  },
+  {
+   "i": 80,
+   "ideas": [
+    {
+     "kind": "king-safety",
+     "about": "board",
+     "text": "White castles, and the bishop comes out next.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [
+      "g1"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1n1ppp/5n2/1Bpp4/3P4/2P2N2/PP3PPP/RNBQ1RK1 b kq - 5 7",
+     "boardT": 777.5,
+     "fen": "r1bqkb1r/pp1n1ppp/5n2/1Bpp4/3P4/2P2N2/PP3PPP/RNBQ1RK1 b kq - 5 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "boardAdjacentVia": "O-O",
+     "t": 777.5
+    }
+   ]
+  },
+  {
+   "i": 81,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "The check on b5 gains a tempo on Black's bishop.",
+     "moves": [
+      "Bb5+"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pp1nbppp/5n2/1Bpp4/3P4/2P2N2/PP3PPP/RNBQ1RK1 w kq - 6 8",
+     "boardT": 787.5,
+     "fen": "r1bqk2r/pp1nbppp/5n2/1Bpp4/3P4/2P2N2/PP3PPP/RNBQ1RK1 w kq - 6 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 787.8
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "White waits for Black to move the bishop out, and then makes Black waste time.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pp1nbppp/5n2/1Bpp4/3P4/2P2N2/PP3PPP/RNBQ1RK1 w kq - 6 8",
+     "boardT": 787.5,
+     "fen": "r1bqk2r/pp1nbppp/5n2/1Bpp4/3P4/2P2N2/PP3PPP/RNBQ1RK1 w kq - 6 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 787.8
+    }
+   ]
+  },
+  {
+   "i": 82,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "White captures on c5 with the d-pawn.",
+     "moves": [
+      "dxc5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "d4"
+      }
+     ],
+     "fenBank": "r1bqk2r/pp1nbppp/5n2/1BPp4/8/2P2N2/PP3PPP/RNBQ1RK1 b kq - 0 8",
+     "boardT": 797.5,
+     "fen": "r1bqk2r/pp1nbppp/5n2/1BPp4/8/2P2N2/PP3PPP/RNBQ1RK1 b kq - 0 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "boardAdjacentVia": "dxc5",
+     "t": 798.7
+    }
+   ]
+  },
+  {
+   "i": 83,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Taking the pawn forces Black's bishop to move twice.",
+     "moves": [
+      "dxc5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pp1nbppp/5n2/1BPp4/8/2P2N2/PP3PPP/RNBQ1RK1 w - - 1 9",
+     "boardT": 797.5,
+     "fen": "r1bqk2r/pp1nbppp/5n2/1Bpp4/3P4/2P2N2/PP3PPP/RNBQ1RK1 w kq - 6 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 805.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White is a pawn up.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pp1nbppp/5n2/1BPp4/8/2P2N2/PP3PPP/RNBQ1RK1 w - - 1 9",
+     "boardT": 802.5,
+     "fen": "r1bqk2r/pp1nbppp/5n2/1BPp4/8/2P2N2/PP3PPP/RNBQ1RK1 b kq - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 805.0
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "He asks which of several ways to keep the extra pawn is most thematic.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pp1nbppp/5n2/1BPp4/8/2P2N2/PP3PPP/RNBQ1RK1 w - - 1 9",
+     "boardT": 802.5,
+     "fen": "r1bqk2r/pp1nbppp/5n2/1BPp4/8/2P2N2/PP3PPP/RNBQ1RK1 b kq - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 805.0
+    }
+   ]
+  }
+ ]
+}

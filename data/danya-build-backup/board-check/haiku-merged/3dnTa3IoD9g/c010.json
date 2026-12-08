@@ -1,0 +1,363 @@
+{
+ "moments": [
+  {
+   "i": 41,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "He chose e5 after looking at it for about a minute, because he judged the risk low.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "e4"
+      }
+     ],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 532.5,
+     "fen": "r1b2rk1/2q2ppp/pp2pb2/4p3/Pn3P2/2NBQ3/1PPB2PP/R4R1K w - - 0 17",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/1p1p1ppp/p1n1p3/8/4P3/2Q5/PPP1BPPP/RNB2RK1 b kq - 3 9",
+     "boardLine": [
+      "Qc7",
+      "Qe3",
+      "Nc3",
+      "Be7",
+      "f4",
+      "O-O",
+      "Kh1",
+      "d6",
+      "a4",
+      "Nb4",
+      "Bd3",
+      "Bf6",
+      "Bd2",
+      "b6",
+      "e5",
+      "dxe5"
+     ],
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 2,
+     "t": 534.1,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "He calculated e5 with the reply dxe5 two moves deep before he played it.",
+     "moves": [
+      "e5",
+      "dxe5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 532.5,
+     "fen": "r1b2rk1/2q2ppp/pp2pb2/4p3/Pn3P2/2NBQ3/1PPB2PP/R4R1K w - - 0 17",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/1p1p1ppp/p1n1p3/8/4P3/2Q5/PPP1BPPP/RNB2RK1 b kq - 3 9",
+     "boardLine": [
+      "Qc7",
+      "Qe3",
+      "Nc3",
+      "Be7",
+      "f4",
+      "O-O",
+      "Kh1",
+      "d6",
+      "a4",
+      "Nb4",
+      "Bd3",
+      "Bf6",
+      "Bd2",
+      "b6",
+      "e5",
+      "dxe5"
+     ],
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 2,
+     "t": 534.1,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Several tempting moves look good in this position, but they are mistakes.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 532.5,
+     "fen": "r1b2rk1/2q2ppp/pp2pb2/4p3/Pn3P2/2NBQ3/1PPB2PP/R4R1K w - - 0 17",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/1p1p1ppp/p1n1p3/8/4P3/2Q5/PPP1BPPP/RNB2RK1 b kq - 3 9",
+     "boardLine": [
+      "Qc7",
+      "Qe3",
+      "Nc3",
+      "Be7",
+      "f4",
+      "O-O",
+      "Kh1",
+      "d6",
+      "a4",
+      "Nb4",
+      "Bd3",
+      "Bf6",
+      "Bd2",
+      "b6",
+      "e5",
+      "dxe5"
+     ],
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 2,
+     "t": 534.1,
+     "boardEye": "ok"
+    }
+   ]
+  },
+  {
+   "i": 42,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black is already almost lost here in human terms.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 577.5,
+     "fen": "r4rk1/1bq2ppp/pp2pb2/4p3/P3QP2/2NP4/1P1B2PP/R4R1K w - - 1 19",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/1p1p1ppp/p1n1p3/8/4P3/2Q5/PPP1BPPP/RNB2RK1 b kq - 3 9",
+     "boardLine": [
+      "Qc7",
+      "Qe3",
+      "Nc3",
+      "Be7",
+      "f4",
+      "O-O",
+      "Kh1",
+      "d6",
+      "a4",
+      "Nb4",
+      "Bd3",
+      "Bf6",
+      "Bd2",
+      "b6",
+      "e5",
+      "dxe5",
+      "Qe4",
+      "Nxd3",
+      "cxd3",
+      "Bb7"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 569.3
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Qe4 loses for Black, because of a knight capture.",
+     "moves": [
+      "Qe4",
+      "Nxe4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 577.5,
+     "fen": "r4rk1/1bq2ppp/pp2pb2/4p3/P3QP2/2NP4/1P1B2PP/R4R1K w - - 1 19",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/1p1p1ppp/p1n1p3/8/4P3/2Q5/PPP1BPPP/RNB2RK1 b kq - 3 9",
+     "boardLine": [
+      "Qc7",
+      "Qe3",
+      "Nc3",
+      "Be7",
+      "f4",
+      "O-O",
+      "Kh1",
+      "d6",
+      "a4",
+      "Nb4",
+      "Bd3",
+      "Bf6",
+      "Bd2",
+      "b6",
+      "e5",
+      "dxe5",
+      "Qe4",
+      "Nxd3",
+      "cxd3",
+      "Bb7"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 569.3
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Bb4 is not an impressive move.",
+     "moves": [
+      "Bb4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 577.5,
+     "fen": "r4rk1/1bq2ppp/pp2pb2/4p3/P3QP2/2NP4/1P1B2PP/R4R1K w - - 1 19",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/1p1p1ppp/p1n1p3/8/4P3/2Q5/PPP1BPPP/RNB2RK1 b kq - 3 9",
+     "boardLine": [
+      "Qc7",
+      "Qe3",
+      "Nc3",
+      "Be7",
+      "f4",
+      "O-O",
+      "Kh1",
+      "d6",
+      "a4",
+      "Nb4",
+      "Bd3",
+      "Bf6",
+      "Bd2",
+      "b6",
+      "e5",
+      "dxe5",
+      "Qe4",
+      "Nxd3",
+      "cxd3",
+      "Bb7"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 569.3
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "When the queen lands on a8 like this, it often gets trapped, and there are many lines with this trap.",
+     "moves": [],
+     "squares": [
+      "a8"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 577.5,
+     "fen": "r4rk1/1bq2ppp/pp2pb2/4p3/P3QP2/2NP4/1P1B2PP/R4R1K w - - 1 19",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/1p1p1ppp/p1n1p3/8/4P3/2Q5/PPP1BPPP/RNB2RK1 b kq - 3 9",
+     "boardLine": [
+      "Qc7",
+      "Qe3",
+      "Nc3",
+      "Be7",
+      "f4",
+      "O-O",
+      "Kh1",
+      "d6",
+      "a4",
+      "Nb4",
+      "Bd3",
+      "Bf6",
+      "Bd2",
+      "b6",
+      "e5",
+      "dxe5",
+      "Qe4",
+      "Nxd3",
+      "cxd3",
+      "Bb7"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 569.3
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Bxg2 is stronger still than taking the rook on a8.",
+     "moves": [
+      "Bxg2"
+     ],
+     "squares": [
+      "g2"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 577.5,
+     "fen": "r4rk1/1bq2ppp/pp2pb2/4p3/P3QP2/2NP4/1P1B2PP/R4R1K w - - 1 19",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/1p1p1ppp/p1n1p3/8/4P3/2Q5/PPP1BPPP/RNB2RK1 b kq - 3 9",
+     "boardLine": [
+      "Qc7",
+      "Qe3",
+      "Nc3",
+      "Be7",
+      "f4",
+      "O-O",
+      "Kh1",
+      "d6",
+      "a4",
+      "Nb4",
+      "Bd3",
+      "Bf6",
+      "Bd2",
+      "b6",
+      "e5",
+      "dxe5",
+      "Qe4",
+      "Nxd3",
+      "cxd3",
+      "Bb7"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 569.3
+    }
+   ]
+  }
+ ]
+}

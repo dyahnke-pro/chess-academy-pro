@@ -1,0 +1,278 @@
+{
+ "moments": [
+  {
+   "i": 106,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Queen to g3 x-rays the g7 pawn, inviting Black's bishop back.",
+     "moves": [
+      "Qg3"
+     ],
+     "squares": [
+      "g3",
+      "g7"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "g3"
+      }
+     ],
+     "fenBank": "3r1rk1/1p3ppp/1q4b1/1Bb1N3/P3p3/6QP/1B3PP1/R4RK1 w - - 4 20",
+     "boardT": 987.5,
+     "fen": "3r1rk1/1p3ppp/1q4b1/1Bb1N3/P3p3/6QP/1B3PP1/R4RK1 w - - 4 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 989.5
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says he is short of time, and that White does not actually need to take the bishop.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "kindWas": "other",
+     "sub": "clock",
+     "fenBank": "3r1rk1/1p3ppp/1q4b1/1Bb1N3/P3p3/6QP/1B3PP1/R4RK1 w - - 4 20",
+     "boardT": 987.5,
+     "fen": "3r1rk1/1p3ppp/1q4b1/1Bb1N3/P3p3/6QP/1B3PP1/R4RK1 w - - 4 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 989.5
+    }
+   ]
+  },
+  {
+   "i": 107,
+   "ideas": [
+    {
+     "kind": "move-only",
+     "about": "board",
+     "text": "Black's bishop went back to g6, which changed the position.",
+     "moves": [
+      "Bg6"
+     ],
+     "squares": [
+      "g6"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "g6"
+      }
+     ],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "3r1rk1/1p3ppp/1q4b1/1Bb1N3/P3p3/6QP/1B3PP1/3R1RK1 b - - 5 20",
+     "boardT": 1002.5,
+     "fen": "3r1rk1/1p3ppp/1q4b1/1Bb1N3/P3p3/6QP/1B3PP1/R4RK1 w - - 4 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 38,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1000.0
+    }
+   ]
+  },
+  {
+   "i": 108,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "The move to play is the rook to d1 rather than a knight move to d7.",
+     "moves": [
+      "Rd1",
+      "Nd7"
+     ],
+     "squares": [
+      "d1",
+      "d7"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "d1"
+      }
+     ],
+     "fenBank": "3r1rk1/1p3ppp/1q4b1/1Bb1N3/P7/4p1QP/1B3PP1/3R1RK1 w - - 0 21",
+     "boardT": 1002.5,
+     "fen": "3r1rk1/1p3ppp/1q4b1/1Bb1N3/P3p3/6QP/1B3PP1/R4RK1 w - - 4 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 38,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1003.9
+    }
+   ]
+  },
+  {
+   "i": 109,
+   "ideas": [
+    {
+     "kind": "tactic-missed",
+     "about": "try",
+     "text": "Knight to d7 carried a tactical mistake, so White takes the pawn instead.",
+     "moves": [
+      "Nd7",
+      "fxe3"
+     ],
+     "squares": [
+      "d7",
+      "e3"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "e5"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "3r1rk1/1p3ppp/1q4b1/1Bb1N3/P7/4P1QP/1B4P1/3R1RK1 b - - 0 21",
+     "boardT": 1012.5,
+     "fen": "3r1rk1/1p3ppp/1q4b1/1Bb1N3/P7/4P1QP/1B4P1/3R1RK1 b - - 0 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1013.0
+    },
+    {
+     "kind": "piece-square",
+     "about": "try",
+     "text": "King to h2 would put the king and the queen on the same diagonal.",
+     "moves": [
+      "Kh2"
+     ],
+     "squares": [
+      "h2",
+      "g3"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "w",
+       "square": "h2"
+      },
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "g3"
+      }
+     ],
+     "fenBank": "3r1rk1/1p3ppp/1q4b1/1Bb1N3/P7/4P1QP/1B4P1/3R1RK1 b - - 0 21",
+     "boardT": 1012.5,
+     "fen": "3r1rk1/1p3ppp/1q4b1/1Bb1N3/P7/4P1QP/1B4P1/3R1RK1 b - - 0 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1013.0
+    }
+   ]
+  },
+  {
+   "i": 110,
+   "ideas": []
+  },
+  {
+   "i": 111,
+   "ideas": [
+    {
+     "kind": "king-safety",
+     "about": "board",
+     "text": "He says he plays king H1 in case Black takes on e3, taking care of the future position.",
+     "moves": [
+      "Kh1"
+     ],
+     "squares": [
+      "h1",
+      "e3"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "w",
+       "square": "h1"
+      },
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "e3"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "3r1rk1/1p3ppp/1q4b1/1B2N3/P7/4b1QP/1B4P1/3R1R1K b - - 1 22",
+     "boardT": 1027.5,
+     "fen": "3r1rk1/1p3ppp/1q4b1/1B2N3/P7/4b1QP/1B4P1/3R1R1K b - - 1 22",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 42,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Kh1",
+     "t": 1027.6
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Look after the future position as well as the current one, even when the threat is not certain.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r1rk1/1p3ppp/1q4b1/1B2N3/P7/4b1QP/1B4P1/3R1R1K b - - 1 22",
+     "boardT": 1027.5,
+     "fen": "3r1rk1/1p3ppp/1q4b1/1B2N3/P7/4b1QP/1B4P1/3R1RK1 w - - 0 22",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 42,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1027.6
+    }
+   ]
+  }
+ ]
+}

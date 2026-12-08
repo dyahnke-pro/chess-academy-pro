@@ -1,0 +1,100 @@
+{
+ "moments": [
+  {
+   "i": 93,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "With a computer it is hard to appreciate the practical value of a move.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 2362.5,
+     "fen": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 48,
+     "t": 2362.0
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Moving the queen to e8 or f7 looks natural, but Rxa4 is the most natural move.",
+     "moves": [
+      "Qe8",
+      "Qf7",
+      "Rxa4"
+     ],
+     "squares": [
+      "e8",
+      "f7",
+      "a4"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 2362.5,
+     "fen": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 48,
+     "t": 2362.0
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A natural move can be hard to see when you only look at engine lines.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 2362.5,
+     "fen": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 48,
+     "t": 2362.0
+    }
+   ]
+  },
+  {
+   "i": 94,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says the games had mistakes, with rust showing and basic tactics missed.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "game-summary",
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 2397.5,
+     "fen": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 50,
+     "t": 2397.1
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "general",
+     "text": "An early oversight started a run of mistakes in the game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 2397.5,
+     "fen": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 50,
+     "t": 2397.1
+    }
+   ]
+  }
+ ]
+}

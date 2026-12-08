@@ -1,0 +1,47 @@
+{
+ "moments": [
+  {
+   "i": 95,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He worries his game recaps are boring, though outsiders might find them interesting.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta",
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 2417.5,
+     "fen": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 53,
+     "t": 2432.3
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He plans a separate recap for the last-round and penultimate games.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta",
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 2417.5,
+     "fen": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 53,
+     "t": 2432.3
+    }
+   ]
+  },
+  {
+   "i": 96,
+   "ideas": []
+  }
+ ]
+}

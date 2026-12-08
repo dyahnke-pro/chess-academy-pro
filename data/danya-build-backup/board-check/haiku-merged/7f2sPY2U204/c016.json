@@ -1,0 +1,236 @@
+{
+ "moments": [
+  {
+   "i": 84,
+   "ideas": []
+  },
+  {
+   "i": 85,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "White should not be afraid of a5, because most of White's pieces are developed.",
+     "moves": [
+      "a5"
+     ],
+     "squares": [
+      "a5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/1p1nbppp/5n2/pBPp4/1P6/2P2N2/P4PPP/RNBQ1RK1 w - - 0 10",
+     "boardT": 812.5,
+     "fen": "r1bq1rk1/pp1nbppp/5n2/1BPp4/8/2P2N2/PP3PPP/RNBQ1RK1 w - - 1 9",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 16,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 817.6
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "White can simply proceed with development and does not need to respond to a5.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/1p1nbppp/5n2/pBPp4/1P6/2P2N2/P4PPP/RNBQ1RK1 w - - 0 10",
+     "boardT": 817.5,
+     "fen": "r1bq1rk1/1p1nbppp/5n2/pBPp4/1P6/2P2N2/P4PPP/RNBQ1RK1 w - - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 817.6
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "White can grab the d4 square.",
+     "moves": [],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/1p1nbppp/5n2/pBPp4/1P6/2P2N2/P4PPP/RNBQ1RK1 w - - 0 10",
+     "boardT": 817.5,
+     "fen": "r1bq1rk1/1p1nbppp/5n2/pBPp4/1P6/2P2N2/P4PPP/RNBQ1RK1 w - - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 817.6
+    }
+   ]
+  },
+  {
+   "i": 86,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "White plans to play the bishop to b2.",
+     "moves": [
+      "Bb2"
+     ],
+     "squares": [
+      "b2"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "b5"
+      }
+     ],
+     "fenBank": "r1bq1rk1/1p1nbppp/5n2/pBPp4/1P6/2P2N2/PB3PPP/RN1Q1RK1 b - - 1 10",
+     "boardT": 822.5,
+     "fen": "r1bq1rk1/1p1nbppp/5n2/pBPp4/1P6/2P2N2/PB3PPP/RN1Q1RK1 b - - 1 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Bb2",
+     "t": 826.7
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White has that square under control.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/1p1nbppp/5n2/pBPp4/1P6/2P2N2/PB3PPP/RN1Q1RK1 b - - 1 10",
+     "boardT": 827.5,
+     "fen": "r1bq1rk1/1p1nbppp/5n2/pBPp4/1P6/2P2N2/PB3PPP/RN1Q1RK1 b - - 1 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 826.7
+    }
+   ]
+  },
+  {
+   "i": 87,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "He says the move looks odd to some viewers, because the bishop looks lame.",
+     "moves": [
+      "axb4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "r1bq1rk1/1p1nbppp/5n2/1BPp4/1p6/2P2N2/PB3PPP/RN1Q1RK1 w - - 0 11",
+     "boardT": 832.5,
+     "fen": "r1bq1rk1/1p1nbppp/5n2/1BPp4/1p6/2P2N2/PB3PPP/RN1Q1RK1 w - - 0 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "boardAdjacentVia": "axb4",
+     "t": 830.6
+    }
+   ]
+  },
+  {
+   "i": 88,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "He calls it lame and says he will explain it later.",
+     "moves": [
+      "cxb4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "fragment",
+     "fenBank": "r1bq1rk1/1p1nbppp/5n2/1BPp4/1P6/5N2/PB3PPP/RN1Q1RK1 b - - 0 11",
+     "boardT": 832.5,
+     "fen": "r1bq1rk1/1p1nbppp/5n2/pBPp4/1P6/2P2N2/PB3PPP/RN1Q1RK1 b - - 1 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 833.1
+    }
+   ]
+  },
+  {
+   "i": 89,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "He says the whole idea is visible in Black's Nxc5 and needs no explanation.",
+     "moves": [
+      "Nxc5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "c5"
+      }
+     ],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "r1bq1rk1/1p2bppp/5n2/1Bnp4/1P6/5N2/PB3PPP/RN1Q1RK1 w - - 0 12",
+     "boardT": 837.5,
+     "fen": "r1bq1rk1/1p2bppp/5n2/1Bnp4/1P6/5N2/PB3PPP/RN1Q1RK1 w - - 0 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Nxc5",
+     "t": 835.8
+    }
+   ]
+  }
+ ]
+}

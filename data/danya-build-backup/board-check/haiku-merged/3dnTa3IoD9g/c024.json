@@ -1,0 +1,118 @@
+{
+ "moments": [
+  {
+   "i": 69,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "He wanted to punish the g6 move in some way, and came up with a creative idea that was also very risky.",
+     "moves": [
+      "g6"
+     ],
+     "squares": [
+      "g6"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 1517.5,
+     "fen": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 54,
+     "t": 1518.4
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Bb5 is not a standard square, because the only thing the bishop can do there is give itself for the knight, which is not typically recommended.",
+     "moves": [
+      "Bb5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "b5"
+      }
+     ],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 1517.5,
+     "fen": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 54,
+     "t": 1518.4
+    }
+   ]
+  },
+  {
+   "i": 70,
+   "ideas": [
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "In Kramnik's game against Hikaru, both sides castled, Kramnik played more positionally, and the game was a draw.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 1557.5,
+     "fen": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 54,
+     "t": 1553.5
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Bxc6 with check makes no sense unless you understand the follow-up, which is tactically a mistake but practically a decent idea.",
+     "moves": [
+      "Bxc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 1557.5,
+     "fen": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 54,
+     "t": 1553.5
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "He says he does not play bishop to a3 immediately.",
+     "moves": [
+      "Ba3"
+     ],
+     "squares": [
+      "a3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "a3"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 1557.5,
+     "fen": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 54,
+     "t": 1553.5
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,208 @@
+{
+ "moments": [
+  {
+   "i": 64,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Ng3 is no longer a fork, but it still works: if White takes, Black takes.",
+     "moves": [
+      "Ng3"
+     ],
+     "squares": [
+      "g3"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R w KQ - 2 6",
+     "boardT": 597.5,
+     "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R w KQ - 2 6",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 38,
+     "t": 599.1
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "He asks viewers what the idea behind Qh4 is.",
+     "moves": [
+      "Qh4"
+     ],
+     "squares": [
+      "h4"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R w KQ - 2 6",
+     "boardT": 597.5,
+     "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R w KQ - 2 6",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 38,
+     "t": 599.1
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "He tried this idea in his own game, but his opponent stopped it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R w KQ - 2 6",
+     "boardT": 597.5,
+     "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R w KQ - 2 6",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 38,
+     "t": 599.1
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The sequence is rook to f6, then b5, then g5, then bxa6.",
+     "moves": [
+      "Rf6",
+      "b5",
+      "g5",
+      "bxa6"
+     ],
+     "squares": [
+      "f6",
+      "a6"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R w KQ - 2 6",
+     "boardT": 597.5,
+     "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R w KQ - 2 6",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 38,
+     "t": 599.1
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "general",
+     "text": "The opponent failed to see the idea.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R w KQ - 2 6",
+     "boardT": 597.5,
+     "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R w KQ - 2 6",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 38,
+     "t": 599.1
+    }
+   ]
+  },
+  {
+   "i": 65,
+   "ideas": [
+    {
+     "kind": "tactic-missed",
+     "about": "try",
+     "text": "He says White thought Bf1 stopped Rh6 because of h3, but it does not.",
+     "moves": [
+      "Bf1",
+      "Rh6"
+     ],
+     "squares": [
+      "f1",
+      "h6",
+      "h3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "f1"
+      }
+     ],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R w KQ - 2 6",
+     "boardT": 632.5,
+     "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R w KQ - 2 6",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 39,
+     "t": 633.7
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "general",
+     "text": "The opponent resigned without seeing that the other move was checkmate.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R w KQ - 2 6",
+     "boardT": 632.5,
+     "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R w KQ - 2 6",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 39,
+     "t": 633.7
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Always check the two-move line and the move order.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R w KQ - 2 6",
+     "boardT": 632.5,
+     "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R w KQ - 2 6",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 39,
+     "t": 633.7
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Ask what happens if you play the second move first, even as a queen sacrifice.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R w KQ - 2 6",
+     "boardT": 632.5,
+     "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R w KQ - 2 6",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 39,
+     "t": 633.7
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "That wins the game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R w KQ - 2 6",
+     "boardT": 632.5,
+     "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R w KQ - 2 6",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 39,
+     "t": 633.7
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "He has had other games like this, but chose this one because it was against Duda.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R w KQ - 2 6",
+     "boardT": 632.5,
+     "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R w KQ - 2 6",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 39,
+     "t": 633.7
+    }
+   ]
+  }
+ ]
+}

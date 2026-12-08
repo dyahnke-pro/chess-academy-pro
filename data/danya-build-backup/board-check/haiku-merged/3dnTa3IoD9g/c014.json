@@ -1,0 +1,120 @@
+{
+ "moments": [
+  {
+   "i": 49,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "When you attack a king, drive it to the edge of the board so it cannot run the other way, which structures the attack.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 817.5,
+     "fen": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 55,
+     "t": 815.3
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "This is the textbook double bishop sacrifice, as in the game where both bishops are sacrificed.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 817.5,
+     "fen": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 55,
+     "t": 815.3
+    },
+    {
+     "kind": "why-not-move",
+     "about": "general",
+     "text": "Many people think Rf3 was played in that game, and he calls that a mistake.",
+     "moves": [
+      "Rf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 817.5,
+     "fen": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 55,
+     "t": 815.3
+    }
+   ]
+  },
+  {
+   "i": 50,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Kf6 followed by Qg5 is mate, and the same concept applies to the rook lift here, one to one.",
+     "moves": [
+      "Kf6",
+      "Qg5"
+     ],
+     "squares": [
+      "f6",
+      "g5"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 852.5,
+     "fen": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 44,
+     "t": 850.5
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Give the check first, then lift the rook, because a rook move to f3 right away would be bad, since Black can move the rook.",
+     "moves": [
+      "Rf3",
+      "h3"
+     ],
+     "squares": [
+      "f3",
+      "h3"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 852.5,
+     "fen": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 44,
+     "t": 850.5
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Black has a way to defend against the mate.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 852.5,
+     "fen": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 44,
+     "t": 850.5
+    }
+   ]
+  }
+ ]
+}

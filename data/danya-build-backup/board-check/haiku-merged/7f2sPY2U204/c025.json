@@ -1,0 +1,173 @@
+{
+ "moments": [
+  {
+   "i": 128,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Knight to bd7 is inaccurate, because it blocks Black's own bishop.",
+     "moves": [
+      "Nbd7"
+     ],
+     "squares": [
+      "d7",
+      "c8"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "b8"
+      }
+     ],
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1262.5,
+     "fen": "rnbqkbnr/pp3ppp/8/3p4/2pP4/2P2N2/PP3PPP/RNBQKB1R w KQkq - 0 6",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/pp3ppp/8/2pp4/3P4/2P2N2/PP3PPP/RNBQKB1R b KQkq - 1 5",
+     "boardLine": [
+      "c4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1263.4
+    },
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "Knight to f6 is the main line.",
+     "moves": [
+      "Nf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "theory-popularity",
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1262.5,
+     "fen": "rnbqkbnr/pp3ppp/8/3p4/2pP4/2P2N2/PP3PPP/RNBQKB1R w KQkq - 0 6",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/pp3ppp/8/2pp4/3P4/2P2N2/PP3PPP/RNBQKB1R b KQkq - 1 5",
+     "boardLine": [
+      "c4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1263.4
+    }
+   ]
+  },
+  {
+   "i": 129,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "Bishop to d7 is the theoretical move; he would have taken and then castled.",
+     "moves": [
+      "Bd7"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "theory-popularity",
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1287.5,
+     "fen": "rn1qkb1r/pp1b1ppp/5n2/1Bpp4/3P4/2P2N2/PP3PPP/RNBQK2R w KQkq - 4 7",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkb1r/pp3ppp/5n2/1Bpp4/3P4/2P2N2/PP3PPP/RNBQK2R b KQkq - 3 6",
+     "boardLine": [
+      "Bd7"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1295.9
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He thinks White has a very small edge in that position.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1287.5,
+     "fen": "rn1qkb1r/pp1b1ppp/5n2/1Bpp4/3P4/2P2N2/PP3PPP/RNBQK2R w KQkq - 4 7",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkb1r/pp3ppp/5n2/1Bpp4/3P4/2P2N2/PP3PPP/RNBQK2R b KQkq - 3 6",
+     "boardLine": [
+      "Bd7"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1295.9
+    },
+    {
+     "kind": "weakness",
+     "about": "general",
+     "text": "In an isolated queen's pawn position, the key question is who controls the square in front of the pawn.",
+     "moves": [],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1287.5,
+     "fen": "rn1qkb1r/pp1b1ppp/5n2/1Bpp4/3P4/2P2N2/PP3PPP/RNBQK2R w KQkq - 4 7",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkb1r/pp3ppp/5n2/1Bpp4/3P4/2P2N2/PP3PPP/RNBQK2R b KQkq - 3 6",
+     "boardLine": [
+      "Bd7"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1295.9
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "White controls the square in front of the pawn, so White is in charge.",
+     "moves": [],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1287.5,
+     "fen": "rn1qkb1r/pp1b1ppp/5n2/1Bpp4/3P4/2P2N2/PP3PPP/RNBQK2R w KQkq - 4 7",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkb1r/pp3ppp/5n2/1Bpp4/3P4/2P2N2/PP3PPP/RNBQK2R b KQkq - 3 6",
+     "boardLine": [
+      "Bd7"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1295.9
+    }
+   ]
+  }
+ ]
+}

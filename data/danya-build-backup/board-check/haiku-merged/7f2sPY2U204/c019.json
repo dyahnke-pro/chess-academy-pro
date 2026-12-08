@@ -1,0 +1,331 @@
+{
+ "moments": [
+  {
+   "i": 102,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "Ne5 is a nice central square where the knight is safely protected.",
+     "moves": [
+      "Ne5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "e5"
+      }
+     ],
+     "fenBank": "r4rk1/1p3ppp/1q6/1Bb1N2b/P3p3/1Q5P/1B3PP1/R4RK1 b - - 1 18",
+     "boardT": 922.5,
+     "fen": "r4rk1/1p3ppp/1q6/1Bb1N2b/P3p3/1Q5P/1B3PP1/R4RK1 b - - 1 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 34,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Ne5",
+     "t": 922.9
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Knight to d2 would be a little bit passive.",
+     "moves": [
+      "Nd2"
+     ],
+     "squares": [
+      "d2"
+     ],
+     "pieces": [],
+     "fenBank": "r4rk1/1p3ppp/1q6/1Bb1N2b/P3p3/1Q5P/1B3PP1/R4RK1 b - - 1 18",
+     "boardT": 922.5,
+     "fen": "r4rk1/1p3ppp/1q6/1Bb4b/P3p3/1Q3N1P/1B3PP1/R4RK1 w - - 0 18",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 34,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 922.9
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "He asks where the knight is threatening to go.",
+     "moves": [],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "e5"
+      }
+     ],
+     "fenBank": "r4rk1/1p3ppp/1q6/1Bb1N2b/P3p3/1Q5P/1B3PP1/R4RK1 b - - 1 18",
+     "boardT": 922.5,
+     "fen": "r4rk1/1p3ppp/1q6/1Bb4b/P3p3/1Q3N1P/1B3PP1/R4RK1 w - - 0 18",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 34,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 922.9
+    }
+   ]
+  },
+  {
+   "i": 103,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Many players get in trouble by playing passively when they are up material.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r1rk1/1p3ppp/1q6/1Bb1N2b/P3p3/1Q5P/1B3PP1/R4RK1 w - - 2 19",
+     "boardT": 937.5,
+     "fen": "3r1rk1/1p3ppp/1q6/1Bb1N2b/P3p3/1Q5P/1B3PP1/R4RK1 w - - 2 19",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 36,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 938.8
+    },
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "Black's Rad8 stops the Nd7 idea, because Black would then take on d7.",
+     "moves": [
+      "Rad8",
+      "Nd7"
+     ],
+     "squares": [
+      "d7",
+      "d8"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "d8"
+      }
+     ],
+     "fenBank": "3r1rk1/1p3ppp/1q6/1Bb1N2b/P3p3/1Q5P/1B3PP1/R4RK1 w - - 2 19",
+     "boardT": 932.5,
+     "fen": "3r1rk1/1p3ppp/1q6/1Bb1N2b/P3p3/1Q5P/1B3PP1/R4RK1 w - - 2 19",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Rad8",
+     "t": 938.8
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "White's queen on b3 is unprotected, which is important to recognize.",
+     "moves": [],
+     "squares": [
+      "b3"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "b3"
+      }
+     ],
+     "fenBank": "3r1rk1/1p3ppp/1q6/1Bb1N2b/P3p3/1Q5P/1B3PP1/R4RK1 w - - 2 19",
+     "boardT": 937.5,
+     "fen": "3r1rk1/1p3ppp/1q6/1Bb1N2b/P3p3/1Q5P/1B3PP1/R4RK1 w - - 2 19",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 36,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 938.8
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "The default is to bring pieces into the game, and the second question is what the opponent wants.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r1rk1/1p3ppp/1q6/1Bb1N2b/P3p3/1Q5P/1B3PP1/R4RK1 w - - 2 19",
+     "boardT": 937.5,
+     "fen": "3r1rk1/1p3ppp/1q6/1Bb1N2b/P3p3/1Q5P/1B3PP1/R4RK1 w - - 2 19",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 36,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 938.8
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black wants to plant a rook on d2.",
+     "moves": [],
+     "squares": [
+      "d2"
+     ],
+     "pieces": [],
+     "fenBank": "3r1rk1/1p3ppp/1q6/1Bb1N2b/P3p3/1Q5P/1B3PP1/R4RK1 w - - 2 19",
+     "boardT": 937.5,
+     "fen": "3r1rk1/1p3ppp/1q6/1Bb1N2b/P3p3/1Q5P/1B3PP1/R4RK1 w - - 2 19",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 36,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 938.8
+    }
+   ]
+  },
+  {
+   "i": 104,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "He says viewers are forgetting something about the rook on d1 and the bishop; the sentence is cut off.",
+     "moves": [],
+     "squares": [
+      "d1"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "fragment",
+     "fenBank": "3r1rk1/1p3ppp/1q6/1Bb1N2b/P3p3/1Q5P/1B3PP1/R4RK1 w - - 2 19",
+     "boardT": 957.5,
+     "fen": "3r1rk1/1p3ppp/1q6/1Bb1N2b/P3p3/1Q5P/1B3PP1/R4RK1 w - - 2 19",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 36,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 959.5
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Because White is up a piece, the rook on a1 need not come in immediately.",
+     "moves": [],
+     "squares": [
+      "a1"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "a1"
+      }
+     ],
+     "fenBank": "3r1rk1/1p3ppp/1q6/1Bb1N2b/P3p3/1Q5P/1B3PP1/R4RK1 w - - 2 19",
+     "boardT": 957.5,
+     "fen": "3r1rk1/1p3ppp/1q6/1Bb1N2b/P3p3/1Q5P/1B3PP1/R4RK1 w - - 2 19",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 36,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 959.5
+    }
+   ]
+  },
+  {
+   "i": 105,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "board",
+     "text": "He asks viewers what to play here.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r1rk1/1p3ppp/1q6/1Bb1N2b/P3p3/6QP/1B3PP1/R4RK1 b - - 3 19",
+     "boardT": 977.5,
+     "fen": "3r1rk1/1p3ppp/1q6/1Bb1N2b/P3p3/6QP/1B3PP1/R4RK1 b - - 3 19",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 37,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 975.5
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "The queen move to g3 is the particular move he has in mind.",
+     "moves": [
+      "Qg3"
+     ],
+     "squares": [
+      "g3"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "g3"
+      }
+     ],
+     "fenBank": "3r1rk1/1p3ppp/1q6/1Bb1N2b/P3p3/6QP/1B3PP1/R4RK1 b - - 3 19",
+     "boardT": 972.5,
+     "fen": "3r1rk1/1p3ppp/1q6/1Bb1N2b/P3p3/6QP/1B3PP1/R4RK1 b - - 3 19",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 36,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Qg3",
+     "t": 975.5
+    }
+   ]
+  }
+ ]
+}

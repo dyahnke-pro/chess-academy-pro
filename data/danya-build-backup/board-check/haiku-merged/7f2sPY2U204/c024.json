@@ -1,0 +1,141 @@
+{
+ "moments": [
+  {
+   "i": 126,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If Black's bishop moves, the queen takes on g7 and that is checkmate.",
+     "moves": [
+      "Qxg7"
+     ],
+     "squares": [
+      "g7",
+      "c5"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "e5"
+      },
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "c5"
+      }
+     ],
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1197.5,
+     "fen": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 57,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1198.4
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says a classic game had a similar concept, and he is hoping Black allows a queen sacrifice.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "story-history",
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1197.5,
+     "fen": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 57,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1198.4
+    }
+   ]
+  },
+  {
+   "i": 127,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Playing a setup you know well is sensible when your opponent does not know it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1232.5,
+     "fen": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/2P5/PP3PPP/RNBQKBNR b KQkq - 0 4",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/pp3ppp/4p3/2pp4/3PP3/2P5/PP3PPP/RNBQKBNR w KQkq - 0 4",
+     "boardLine": [
+      "e5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1230.9
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "He says he keeps the spirit of the elephant in his choice.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1232.5,
+     "fen": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/2P5/PP3PPP/RNBQKBNR b KQkq - 0 4",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/pp3ppp/4p3/2pp4/3PP3/2P5/PP3PPP/RNBQKBNR w KQkq - 0 4",
+     "boardLine": [
+      "e5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1230.9
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He says he does not play the advanced French and does not know this opponent, who may play the French.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1232.5,
+     "fen": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/2P5/PP3PPP/RNBQKBNR b KQkq - 0 4",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/pp3ppp/4p3/2pp4/3PP3/2P5/PP3PPP/RNBQKBNR w KQkq - 0 4",
+     "boardLine": [
+      "e5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1230.9
+    }
+   ]
+  }
+ ]
+}

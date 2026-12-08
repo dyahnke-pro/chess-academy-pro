@@ -1,0 +1,283 @@
+{
+ "moments": [
+  {
+   "i": 49,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "He likes Black's pawns, comparing them to a Mar\u00f3czy bind shifted over.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "analogy-joke",
+     "fenBank": "rn1qkb1r/ppp2ppp/5n2/3p1p2/3P4/2P1P3/PP3PPP/RNBQK1NR w KQkq - 0 6",
+     "boardT": 697.5,
+     "fen": "rn2k2r/pppq1ppp/3b1n2/3p1p2/3P4/2PQPN2/PP3PPP/RNB1K2R w KQkq - 4 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37607990419",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 698.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says the opponent played well at first, and that b3 was even, which is where the opponent started going wrong.",
+     "moves": [
+      "b3"
+     ],
+     "squares": [
+      "b3"
+     ],
+     "pieces": [],
+     "fenBank": "rn1qkb1r/ppp2ppp/5n2/3p1p2/3P4/2P1P3/PP3PPP/RNBQK1NR w KQkq - 0 6",
+     "boardT": 697.5,
+     "fen": "rn2k2r/pppq1ppp/3b1n2/3p1p2/3P4/2PQPN2/PP3PPP/RNB1K2R w KQkq - 4 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37607990419",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 698.2
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "White has to open the position as quickly as possible.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rn1qkb1r/ppp2ppp/5n2/3p1p2/3P4/2P1P3/PP3PPP/RNBQK1NR w KQkq - 0 6",
+     "boardT": 697.5,
+     "fen": "rn2k2r/pppq1ppp/3b1n2/3p1p2/3P4/2PQPN2/PP3PPP/RNB1K2R w KQkq - 4 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37607990419",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 698.2
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Bishop to a3 is the correct move here, in his view.",
+     "moves": [
+      "Ba3"
+     ],
+     "squares": [
+      "a3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c1"
+      }
+     ],
+     "fenBank": "rn1qkb1r/ppp2ppp/5n2/3p1p2/3P4/2P1P3/PP3PPP/RNBQK1NR w KQkq - 0 6",
+     "boardT": 697.5,
+     "fen": "rn2k2r/pppq1ppp/3b1n2/3p1p2/3P4/2PQPN2/PP3PPP/RNB1K2R w KQkq - 4 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37607990419",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 698.2
+    },
+    {
+     "kind": "piece-square",
+     "about": "try",
+     "text": "The bishop on d6 is an excellent piece: it guards e5 and aims at the king.",
+     "moves": [
+      "Bd6"
+     ],
+     "squares": [
+      "d6",
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "rn1qkb1r/ppp2ppp/5n2/3p1p2/3P4/2P1P3/PP3PPP/RNBQK1NR w KQkq - 0 6",
+     "boardT": 692.5,
+     "fen": "rn1qkb1r/ppp2ppp/5n2/3p1p2/3P4/2PQP3/PP3PPP/RNB1K1NR b KQkq - 1 6",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37607990419",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 698.2
+    }
+   ]
+  },
+  {
+   "i": 50,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Bishop to a3 offers a trade that Black cannot really do anything about.",
+     "moves": [
+      "Ba3"
+     ],
+     "squares": [
+      "a3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c1"
+      }
+     ],
+     "fenBank": "rn1qkb1r/ppp2ppp/5n2/3p1p2/3P4/2P1P3/PP3PPP/RNBQK1NR w KQkq - 0 6",
+     "boardT": 722.5,
+     "fen": "rn2r1k1/pppq1ppp/3b1n2/3p1p2/3P4/BPPQPN2/P4PPP/RN3RK1 b - - 2 10",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rn2r1k1/pppq1ppp/3b1n2/3p1p2/3P4/1PPQPN2/P4PPP/RNB2RK1 w - - 1 10",
+     "boardLine": [
+      "Ba3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 732.5
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Pawn to c6 does not work, he says.",
+     "moves": [
+      "c6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "c7"
+      }
+     ],
+     "fenBank": "rn1qkb1r/ppp2ppp/5n2/3p1p2/3P4/2P1P3/PP3PPP/RNBQK1NR w KQkq - 0 6",
+     "boardT": 722.5,
+     "fen": "rn2r1k1/pppq1ppp/3b1n2/3p1p2/3P4/BPPQPN2/P4PPP/RN3RK1 b - - 2 10",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rn2r1k1/pppq1ppp/3b1n2/3p1p2/3P4/1PPQPN2/P4PPP/RNB2RK1 w - - 1 10",
+     "boardLine": [
+      "Ba3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 732.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "After g6 and a trade, he still thinks Black is slightly better.",
+     "moves": [
+      "g6"
+     ],
+     "squares": [
+      "g6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "g7"
+      }
+     ],
+     "fenBank": "rn1qkb1r/ppp2ppp/5n2/3p1p2/3P4/2P1P3/PP3PPP/RNBQK1NR w KQkq - 0 6",
+     "boardT": 722.5,
+     "fen": "rn2r1k1/pppq1ppp/3b1n2/3p1p2/3P4/BPPQPN2/P4PPP/RN3RK1 b - - 2 10",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rn2r1k1/pppq1ppp/3b1n2/3p1p2/3P4/1PPQPN2/P4PPP/RNB2RK1 w - - 1 10",
+     "boardLine": [
+      "Ba3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 732.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "If White plays c4 and then Nc3, he thinks White has a pretty reasonable position.",
+     "moves": [
+      "c4",
+      "Nc3"
+     ],
+     "squares": [
+      "c4",
+      "c3"
+     ],
+     "pieces": [],
+     "fenBank": "rn1qkb1r/ppp2ppp/5n2/3p1p2/3P4/2P1P3/PP3PPP/RNBQK1NR w KQkq - 0 6",
+     "boardT": 722.5,
+     "fen": "rn2r1k1/pppq1ppp/3b1n2/3p1p2/3P4/BPPQPN2/P4PPP/RN3RK1 b - - 2 10",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rn2r1k1/pppq1ppp/3b1n2/3p1p2/3P4/1PPQPN2/P4PPP/RNB2RK1 w - - 1 10",
+     "boardLine": [
+      "Ba3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 732.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The e5 square is not a weak square, and Black should not fear it.",
+     "moves": [],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "rn1qkb1r/ppp2ppp/5n2/3p1p2/3P4/2P1P3/PP3PPP/RNBQK1NR w KQkq - 0 6",
+     "boardT": 722.5,
+     "fen": "rn2r1k1/pppq1ppp/3b1n2/3p1p2/3P4/BPPQPN2/P4PPP/RN3RK1 b - - 2 10",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rn2r1k1/pppq1ppp/3b1n2/3p1p2/3P4/1PPQPN2/P4PPP/RNB2RK1 w - - 1 10",
+     "boardLine": [
+      "Ba3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 732.5
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,300 @@
+{
+ "moments": [
+  {
+   "i": 29,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says Black has improved the position and developed the pieces.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3r1k1/pp1n1ppp/2pbq3/3p1p2/2PPn3/1P2PN2/PBQN1PPP/3R1RK1 b - - 0 14",
+     "boardT": 387.5,
+     "fen": "r3r1k1/pp1n1ppp/2pb3q/3p1p2/2PPn3/1P2PN2/PBQN1PPP/3R1RK1 w - - 1 15",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37607990419",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 386.4
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "The knight on e4 stands on a great square, he says.",
+     "moves": [
+      "Ne4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "e4"
+      }
+     ],
+     "fenBank": "r3r1k1/pp1n1ppp/2pbq3/3p1p2/2PPn3/1P2PN2/PBQN1PPP/3R1RK1 b - - 0 14",
+     "boardT": 387.5,
+     "fen": "r3r1k1/pp1n1ppp/2pb3q/3p1p2/2PPn3/1P2PN2/PBQN1PPP/3R1RK1 w - - 1 15",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37607990419",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 386.4
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The queen lifts now, to h6.",
+     "moves": [
+      "Qh6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "e6"
+      }
+     ],
+     "fenBank": "r3r1k1/pp1n1ppp/2pbq3/3p1p2/2PPn3/1P2PN2/PBQN1PPP/3R1RK1 b - - 0 14",
+     "boardT": 382.5,
+     "fen": "r3r1k1/pp1n1ppp/2pbq3/3p1p2/2PPn3/1P2PN2/PBQN1PPP/3R1RK1 b - - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37607990419",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 386.4
+    },
+    {
+     "kind": "trade",
+     "about": "try",
+     "text": "He is not worried about a trade, though it would open the c-file.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3r1k1/pp1n1ppp/2pbq3/3p1p2/2PPn3/1P2PN2/PBQN1PPP/3R1RK1 b - - 0 14",
+     "boardT": 387.5,
+     "fen": "r3r1k1/pp1n1ppp/2pb3q/3p1p2/2PPn3/1P2PN2/PBQN1PPP/3R1RK1 w - - 1 15",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37607990419",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 386.4
+    }
+   ]
+  },
+  {
+   "i": 30,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "The c-file squares are well protected, so White's queen cannot infiltrate there.",
+     "moves": [
+      "Qc2"
+     ],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "c2"
+      }
+     ],
+     "fenBank": "r3r1k1/pp1n1ppp/2pb3q/3p1p2/2PPn3/1P2PN2/PBQN1PPP/3R1RK1 w - - 1 15",
+     "boardT": 402.5,
+     "fen": "r3r1k1/pp1n1ppp/2pb3q/3p1p2/2PPn3/1P2PN2/PBQN1PPP/3R1RK1 w - - 1 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37607990419",
+     "boardPly": 28,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 400.7
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says this closing of the position is great for Black.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3r1k1/pp1n1ppp/2pb3q/3p1p2/2PPn3/1P2PN2/PBQN1PPP/3R1RK1 w - - 1 15",
+     "boardT": 402.5,
+     "fen": "r3r1k1/pp1n1ppp/2pb3q/3p1p2/2PPn3/1P2PN2/PBQN1PPP/3R1RK1 w - - 1 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37607990419",
+     "boardPly": 28,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 400.7
+    }
+   ]
+  },
+  {
+   "i": 31,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says things are even now.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3r1k1/pp1n1ppp/2pb3q/2Pp1p2/3Pn3/1P2PN2/PBQN1PPP/3R1RK1 b - - 0 15",
+     "boardT": 412.5,
+     "fen": "r3r1k1/ppbn1ppp/2p4q/2Pp1p2/3Pn3/1P2PN2/PBQN1PPP/3R1RK1 w - - 1 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37607990419",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 410.6
+    },
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "He says c5 unties Black's hands, though the sentence breaks off.",
+     "moves": [
+      "c5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "c5"
+      }
+     ],
+     "kindWas": "other",
+     "sub": "fragment",
+     "fenBank": "r3r1k1/pp1n1ppp/2pb3q/2Pp1p2/3Pn3/1P2PN2/PBQN1PPP/3R1RK1 b - - 0 15",
+     "boardT": 412.5,
+     "fen": "r3r1k1/ppbn1ppp/2p4q/2Pp1p2/3Pn3/1P2PN2/PBQN1PPP/3R1RK1 w - - 1 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37607990419",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 410.6
+    }
+   ]
+  },
+  {
+   "i": 32,
+   "ideas": [
+    {
+     "kind": "king-safety",
+     "about": "board",
+     "text": "He says White's king is going to face a lot of pressure.",
+     "moves": [],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "w",
+       "square": "g1"
+      }
+     ],
+     "fenBank": "r3r1k1/ppbn1ppp/2p4q/2Pp1p2/3Pn3/1P2PN2/PBQN1PPP/3R1RK1 w - - 1 16",
+     "boardT": 422.5,
+     "fen": "r3r1k1/ppbn1ppp/2p4q/2Pp1p2/3Pn3/1P2PNP1/PBQN1P1P/3R1RK1 b - - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37607990419",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 422.6
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "He expects White to play g3 anyway.",
+     "moves": [
+      "g3"
+     ],
+     "squares": [
+      "g3"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "g2"
+      }
+     ],
+     "fenBank": "r3r1k1/ppbn1ppp/2p4q/2Pp1p2/3Pn3/1P2PN2/PBQN1PPP/3R1RK1 w - - 1 16",
+     "boardT": 417.5,
+     "fen": "r3r1k1/ppbn1ppp/2p4q/2Pp1p2/3Pn3/1P2PN2/PBQN1PPP/3R1RK1 w - - 1 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37607990419",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 422.6
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "When attacking you need to think about the drawbacks of a move.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3r1k1/ppbn1ppp/2p4q/2Pp1p2/3Pn3/1P2PN2/PBQN1PPP/3R1RK1 w - - 1 16",
+     "boardT": 422.5,
+     "fen": "r3r1k1/ppbn1ppp/2p4q/2Pp1p2/3Pn3/1P2PNP1/PBQN1P1P/3R1RK1 b - - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37607990419",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 422.6
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,250 @@
+{
+ "moments": [
+  {
+   "i": 23,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Black's c4 aims to stop Qd3.",
+     "moves": [
+      "c4"
+     ],
+     "squares": [
+      "c4",
+      "d3"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/pp1n1pp1/3b1q1p/8/2pP4/2P2N2/PPB2PPP/R1BQ1RK1 w - - 0 12",
+     "boardT": 322.5,
+     "fen": "r1b2rk1/pp1n1pp1/3b1q1p/8/2pP4/2P2N2/PPB2PPP/R1BQ1RK1 w - - 0 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "c4",
+     "t": 334.5
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "The c4 pawn sticks out, and that is its drawback.",
+     "moves": [],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "c4"
+      }
+     ],
+     "fenBank": "r1b2rk1/pp1n1pp1/3b1q1p/8/2pP4/2P2N2/PPB2PPP/R1BQ1RK1 w - - 0 12",
+     "boardT": 332.5,
+     "fen": "r1b2rk1/pp1n1pp1/3b1q1p/8/2pP4/2P2N2/PPB2PPP/R1BQ1RK1 w - - 0 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 334.5
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "b3 undermines the c4 pawn.",
+     "moves": [
+      "b3"
+     ],
+     "squares": [
+      "b3",
+      "c4"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/pp1n1pp1/3b1q1p/8/2pP4/1PP2N2/P1B2PPP/R1BQ1RK1 b - - 0 12",
+     "boardT": 342.5,
+     "fen": "r1b2rk1/pp1n1pp1/3b1q1p/8/2pP4/1PP2N2/P1B2PPP/R1BQ1RK1 b - - 0 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "b3",
+     "t": 354.0
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "If Black takes on b3, the pawn is gone and the a-file opens.",
+     "moves": [
+      "cxb3"
+     ],
+     "squares": [
+      "b3"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/pp1n1pp1/3b1q1p/8/2pP4/1PP2N2/P1B2PPP/R1BQ1RK1 b - - 0 12",
+     "boardT": 352.5,
+     "fen": "r1b2rk1/pp1n1pp1/3b1q1p/8/2pP4/1PP2N2/P1B2PPP/R1BQ1RK1 b - - 0 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 354.0
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "a4 is not a bad move, but after cxb3 the bishop is pulled out to b3.",
+     "moves": [
+      "a4",
+      "cxb3"
+     ],
+     "squares": [
+      "a4",
+      "b3"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/p2n1pp1/3b1q1p/1p6/2pP4/1PP2N2/P1B2PPP/R1BQ1RK1 w - - 0 13",
+     "boardT": 372.5,
+     "fen": "r1b2rk1/p2n1pp1/3b1q1p/1p6/2pP4/1PP2N2/P1B2PPP/R1BQ1RK1 w - - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 370.8
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "He wants the bishop to stay on c2.",
+     "moves": [],
+     "squares": [
+      "c2"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c2"
+      }
+     ],
+     "fenBank": "r1b2rk1/p2n1pp1/3b1q1p/1p6/2pP4/1PP2N2/P1B2PPP/R1BQ1RK1 w - - 0 13",
+     "boardT": 372.5,
+     "fen": "r1b2rk1/p2n1pp1/3b1q1p/1p6/2pP4/1PP2N2/P1B2PPP/R1BQ1RK1 w - - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 370.8
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Look for a less creative but more effective way to attack the pawn.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/p2n1pp1/3b1q1p/1p6/2pP4/1PP2N2/P1B2PPP/R1BQ1RK1 w - - 0 13",
+     "boardT": 372.5,
+     "fen": "r1b2rk1/p2n1pp1/3b1q1p/1p6/2pP4/1PP2N2/P1B2PPP/R1BQ1RK1 w - - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 370.8
+    }
+   ]
+  },
+  {
+   "i": 26,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Black's position becomes quite weak after b5.",
+     "moves": [
+      "b5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/p2n1pp1/3b1q1p/1p6/2pP4/1PP2N2/P1B2PPP/R1BQ1RK1 w - - 0 13",
+     "boardT": 387.5,
+     "fen": "r1b2rk1/p2n1pp1/3b1q1p/1p6/2pP4/1PP2N2/P1B2PPP/R1BQ1RK1 w - - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 386.2
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "White takes first, on c4.",
+     "moves": [
+      "bxc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/p2n1pp1/3b1q1p/1p6/2pP4/1PP2N2/P1B2PPP/R1BQ1RK1 w - - 0 13",
+     "boardT": 387.5,
+     "fen": "r1b2rk1/p2n1pp1/3b1q1p/1p6/2pP4/1PP2N2/P1B2PPP/R1BQ1RK1 w - - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 386.2
+    }
+   ]
+  }
+ ]
+}

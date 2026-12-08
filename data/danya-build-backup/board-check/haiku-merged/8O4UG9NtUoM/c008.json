@@ -1,0 +1,236 @@
+{
+ "moments": [
+  {
+   "i": 39,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Qxa7 is not the most accurate; Qc6 would have been a bit better.",
+     "moves": [
+      "Qxa7",
+      "Qc6"
+     ],
+     "squares": [
+      "a7",
+      "c6"
+     ],
+     "pieces": [],
+     "fenBank": "2b2rk1/Q4pp1/1n1b3p/8/2pP4/2P2N2/P1q2PPP/R1B2RK1 b - - 0 17",
+     "boardT": 547.5,
+     "fen": "2b2rk1/Q4pp1/1n1b3p/8/2pP4/2P2N2/P1q2PPP/R1B2RK1 b - - 0 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 545.1
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "Taking on a7 lets Black's knight on b6 become very active.",
+     "moves": [
+      "Qxa7"
+     ],
+     "squares": [
+      "a7",
+      "b6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "b6"
+      }
+     ],
+     "fenBank": "2b2rk1/Q4pp1/1n1b3p/8/2pP4/2P2N2/P1q2PPP/R1B2RK1 b - - 0 17",
+     "boardT": 547.5,
+     "fen": "2b2rk1/Q4pp1/1n1b3p/8/2pP4/2P2N2/P1q2PPP/R1B2RK1 b - - 0 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 545.1
+    }
+   ]
+  },
+  {
+   "i": 40,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Black under-calculated here, because the rook is hanging.",
+     "moves": [],
+     "squares": [
+      "a1"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "a1"
+      }
+     ],
+     "fenBank": "2b2rk1/Q4pp1/1n1b3p/8/2pP4/2q2N2/P4PPP/R1B2RK1 w - - 0 18",
+     "boardT": 567.5,
+     "fen": "2b2rk1/Q4pp1/1n1b3p/8/2pP4/2q2N2/P4PPP/R1B2RK1 w - - 0 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 566.2
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "White has two ways to win: first take the knight on b6, then the bishop.",
+     "moves": [
+      "Qxb6"
+     ],
+     "squares": [
+      "b6"
+     ],
+     "pieces": [],
+     "fenBank": "2b2rk1/Q4pp1/1n1b3p/8/2pP4/2q2N2/P4PPP/R1B2RK1 w - - 0 18",
+     "boardT": 567.5,
+     "fen": "2b2rk1/Q4pp1/1n1b3p/8/2pP4/2q2N2/P4PPP/R1B2RK1 w - - 0 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 566.2
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Bd2 attacks the queen while also defending the knight, a double attack.",
+     "moves": [
+      "Bd2"
+     ],
+     "squares": [
+      "d2",
+      "c3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "d2"
+      },
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "c3"
+      }
+     ],
+     "fenBank": "2b2rk1/Q4pp1/1n1b3p/8/2pP4/2q2N2/P4PPP/R1B2RK1 w - - 0 18",
+     "boardT": 567.5,
+     "fen": "2b2rk1/Q4pp1/1n1b3p/8/2pP4/2q2N2/P4PPP/R1B2RK1 w - - 0 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 566.2
+    }
+   ]
+  },
+  {
+   "i": 41,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After the queen moves, a rook move can skewer the pieces behind.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2b2rk1/Q4pp1/1n1b3p/8/2pP4/2q2N2/P4PPP/R1B2RK1 w - - 0 18",
+     "boardT": 592.5,
+     "fen": "2b2rk1/Q4pp1/1n1b3p/8/2pP4/2q2N2/P4PPP/R1B2RK1 w - - 0 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 591.8
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "He says the queen must move to b2 after Bd2 protects the knight.",
+     "moves": [
+      "Bd2",
+      "Qb2"
+     ],
+     "squares": [
+      "d2",
+      "b2"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "2b2rk1/Q4pp1/1n1b3p/8/2pP4/2q2N2/P4PPP/R1B2RK1 w - - 0 18",
+     "boardT": 592.5,
+     "fen": "2b2rk1/Q4pp1/1n1b3p/8/2pP4/2q2N2/P4PPP/R1B2RK1 w - - 0 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 591.8
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "He says Rb1 is the skewering move.",
+     "moves": [
+      "Rb1"
+     ],
+     "squares": [
+      "b1"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "2b2rk1/Q4pp1/1n1b3p/8/2pP4/2q2N2/P4PPP/R1B2RK1 w - - 0 18",
+     "boardT": 592.5,
+     "fen": "2b2rk1/Q4pp1/1n1b3p/8/2pP4/2q2N2/P4PPP/R1B2RK1 w - - 0 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 591.8
+    }
+   ]
+  }
+ ]
+}

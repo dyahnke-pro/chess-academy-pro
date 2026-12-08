@@ -1,0 +1,107 @@
+{
+ "moments": [
+  {
+   "i": 77,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "When up a rook, trading pieces is easier than taking more risks.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppp2ppp/4p3/8/3Pp3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+     "boardT": 1377.5,
+     "fen": "5rk1/5pp1/7p/5Q2/3P4/3p4/P4PPP/R4RK1 b - - 0 25",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 49,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 8,
+     "t": 1373.1
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Giving up a pawn to trade the bishop is fine; the bishop matters, not the pawn.",
+     "moves": [
+      "Bb4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppp2ppp/4p3/8/3Pp3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+     "boardT": 1392.5,
+     "fen": "2b2rk1/5pp1/1Q1b3p/8/2pP4/3q1N2/P2B1PPP/R4RK1 b - - 0 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 37,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 8,
+     "t": 1373.1
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Bh6 is not good, because there is not enough to exchange bishops there.",
+     "moves": [
+      "Bh6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppp2ppp/4p3/8/3Pp3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+     "boardT": 1392.5,
+     "fen": "2b2rk1/5pp1/1Q1b3p/8/2pP4/3q1N2/P2B1PPP/R4RK1 b - - 0 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 37,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 8,
+     "t": 1373.1
+    }
+   ]
+  },
+  {
+   "i": 78,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "Trapping the queen on a1 is hard, since the queen can escape.",
+     "moves": [
+      "Nxb6"
+     ],
+     "squares": [
+      "a1",
+      "b6"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppp2ppp/4p3/8/3Pp3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+     "boardT": 1402.5,
+     "fen": "2b2rk1/Q4pp1/1n1b3p/8/2pP4/3q1N2/P2B1PPP/R4RK1 w - - 2 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 36,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1407.7
+    }
+   ]
+  }
+ ]
+}

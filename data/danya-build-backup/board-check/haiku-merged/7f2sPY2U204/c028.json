@@ -1,0 +1,212 @@
+{
+ "moments": [
+  {
+   "i": 134,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Black's pawn to c6 is the natural reply, and Black is not in huge trouble despite being a pawn down.",
+     "moves": [
+      "c6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [],
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1442.5,
+     "fen": "r1bq1rk1/1p1nbppp/5n2/1BPp4/1P6/5N2/PB3PPP/RN1Q1RK1 b - - 0 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1458.5
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "He says A4 defends the bishop.",
+     "moves": [
+      "a4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1447.5,
+     "fen": "r1b2rk1/1p3ppp/1q3n2/1Bbp4/8/5N2/PB1N1PPP/R2Q1RK1 w - - 2 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1458.5
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Knight to d2 is passive, and it allows Black to play e3.",
+     "moves": [
+      "Nd2",
+      "e3"
+     ],
+     "squares": [
+      "d2",
+      "e3"
+     ],
+     "pieces": [],
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1452.5,
+     "fen": "r4rk1/1p3ppp/1q6/1Bb4b/P3p3/1Q3N1P/1B3PP1/R4RK1 w - - 0 18",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1458.5
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "try",
+     "text": "Taking on d5 would allow complications around Bxf2 with check.",
+     "moves": [
+      "Nxd5",
+      "Bxf2"
+     ],
+     "squares": [
+      "d5",
+      "f2"
+     ],
+     "pieces": [],
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1457.5,
+     "fen": "r4rk1/1p3ppp/1q6/1Bb4b/P7/1Q2p2P/1B1N1PP1/R4RK1 w - - 0 19",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r4rk1/1p3ppp/1q6/1Bb4b/P3p3/1Q3N1P/1B3PP1/R4RK1 w - - 0 18",
+     "boardLine": [
+      "Nd2",
+      "e3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1458.5
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "He judges Nxd5 inferior, because it allows complications around Bxf2 with check.",
+     "moves": [
+      "Nxd5"
+     ],
+     "squares": [
+      "d5",
+      "f2"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1457.5,
+     "fen": "r4rk1/1p3ppp/1q6/1Bb4b/P7/1Q2p2P/1B1N1PP1/R4RK1 w - - 0 19",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r4rk1/1p3ppp/1q6/1Bb4b/P3p3/1Q3N1P/1B3PP1/R4RK1 w - - 0 18",
+     "boardLine": [
+      "Nd2",
+      "e3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1458.5
+    }
+   ]
+  },
+  {
+   "i": 135,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Avoid complications when up material, and consider the alternatives before allowing them.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1492.5,
+     "fen": "r4rk1/1p3ppp/1q6/1Bbp3b/P3n3/1Q3N1P/1B1N1PP1/R4RK1 w - - 3 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1491.0
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Knight takes on c4 is chosen to keep things simple.",
+     "moves": [
+      "Nxc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1492.5,
+     "fen": "r4rk1/1p3ppp/1q6/1Bbp3b/P3n3/1Q3N1P/1B1N1PP1/R4RK1 w - - 3 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1491.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says White is still winning, though the checks can be skirted.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1492.5,
+     "fen": "r4rk1/1p3ppp/1q6/1Bbp3b/P3n3/1Q3N1P/1B1N1PP1/R4RK1 w - - 3 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1491.0
+    }
+   ]
+  }
+ ]
+}

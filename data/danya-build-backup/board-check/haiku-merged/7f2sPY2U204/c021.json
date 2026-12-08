@@ -1,0 +1,216 @@
+{
+ "moments": [
+  {
+   "i": 112,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He says White is now completely winning, with all of White's pieces in play.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "4rrk1/1p3ppp/1q4b1/1B2N3/P7/4b1QP/1B4P1/3R1R1K w - - 2 23",
+     "boardT": 1037.5,
+     "fen": "3r1rk1/1p3ppp/1q4b1/1B2N3/P7/4b1QP/1B4P1/3R1R1K b - - 1 22",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 43,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 1036.1,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "threat-made",
+     "about": "general",
+     "text": "He says White is threatening a knight move, but the sentence is cut off.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "4rrk1/1p3ppp/1q4b1/1B2N3/P7/4b1QP/1B4P1/3R1R1K w - - 2 23",
+     "boardT": 1037.5,
+     "fen": "3r1rk1/1p3ppp/1q4b1/1B2N3/P7/4b1QP/1B4P1/3R1R1K b - - 1 22",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 43,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 1036.1,
+     "boardEye": "ok"
+    }
+   ]
+  },
+  {
+   "i": 113,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "He says Knight to d7 creates a threat against the rook on f8, and he sees no good way for Black to stop it.",
+     "moves": [
+      "Nd7"
+     ],
+     "squares": [
+      "d7",
+      "f8",
+      "b6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "d7"
+      },
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "f8"
+      },
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "b6"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "4rrk1/1p1N1ppp/1q4b1/1B6/P7/4b1QP/1B4P1/3R1R1K b - - 3 23",
+     "boardT": 1042.5,
+     "fen": "4rrk1/1p1N1ppp/1q4b1/1B6/P7/4b1QP/1B4P1/3R1R1K b - - 3 23",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 44,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Nd7",
+     "t": 1047.1
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "He would rather keep the bishop on the board and take the other rook.",
+     "moves": [
+      "Nxf8"
+     ],
+     "squares": [
+      "f8"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "b5"
+      }
+     ],
+     "fenBank": "4rrk1/1p1N1ppp/1q4b1/1B6/P7/4b1QP/1B4P1/3R1R1K b - - 3 23",
+     "boardT": 1047.5,
+     "fen": "4rrk1/1p1N1ppp/1q4b1/1B6/P7/4b1QP/1B4P1/3R1R1K b - - 3 23",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 45,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1047.1
+    }
+   ]
+  },
+  {
+   "i": 114,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says he prepared viewers for this, and that the game is at a relatively high rating.",
+     "moves": [
+      "Qa7"
+     ],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "kindWas": "other",
+     "sub": "meta",
+     "fenBank": "4rrk1/qp1N1ppp/6b1/1B6/P7/4b1QP/1B4P1/3R1R1K w - - 4 24",
+     "boardT": 1057.5,
+     "fen": "4rrk1/qp1N1ppp/6b1/1B6/P7/4b1QP/1B4P1/3R1R1K w - - 4 24",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 45,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "boardAdjacentVia": "Qa7",
+     "t": 1057.1
+    }
+   ]
+  },
+  {
+   "i": 115,
+   "ideas": []
+  },
+  {
+   "i": 116,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says he will explain everything in detail after the game and is glad to take questions.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta",
+     "fenBank": "5rk1/qp3ppp/6b1/1B6/P7/4b1QP/1B4P1/3R1R1K w - - 0 25",
+     "boardT": 1067.5,
+     "fen": "5rk1/qp3ppp/6b1/1B6/P7/4b1QP/1B4P1/3R1R1K w - - 0 25",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 48,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1066.9
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "He asks viewers to propose an approach to winning the game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5rk1/qp3ppp/6b1/1B6/P7/4b1QP/1B4P1/3R1R1K w - - 0 25",
+     "boardT": 1067.5,
+     "fen": "5rk1/qp3ppp/6b1/1B6/P7/4b1QP/1B4P1/3R1R1K w - - 0 25",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 48,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1066.9
+    }
+   ]
+  },
+  {
+   "i": 117,
+   "ideas": []
+  }
+ ]
+}

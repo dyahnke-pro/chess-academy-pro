@@ -1,0 +1,184 @@
+{
+ "moments": [
+  {
+   "i": 61,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "The zukertort-style setup is Nf3 and then b3, and it often transposes, because White can play e3 and d4 in a different order.",
+     "moves": [
+      "Nf3",
+      "b3"
+     ],
+     "squares": [
+      "f3",
+      "b3"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 1227.5,
+     "fen": "rnbqkb1r/ppp2ppp/4pn2/3p4/3P4/4PN2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+     "boardLine": [
+      "Nf3",
+      "d5",
+      "e3",
+      "e6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1237.1
+    },
+    {
+     "kind": "history",
+     "about": "board",
+     "text": "This is a very well-known position, and the most popular moves here are Bd6, then Be7, then cxd4.",
+     "moves": [
+      "Bd6",
+      "Be7",
+      "cxd4"
+     ],
+     "squares": [
+      "d6",
+      "e7",
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 1227.5,
+     "fen": "rnbqkb1r/ppp2ppp/4pn2/3p4/3P4/4PN2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+     "boardLine": [
+      "Nf3",
+      "d5",
+      "e3",
+      "e6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1237.1
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "He says e6 leads to the main line with b3, which is the typical setup.",
+     "moves": [
+      "e6",
+      "b3"
+     ],
+     "squares": [
+      "e6",
+      "b3"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 1222.5,
+     "fen": "rnbqkb1r/ppp1pppp/5n2/3p4/8/1P3N2/PBPPPPPP/RN1QKB1R b KQkq - 2 3",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/pppppppp/8/8/8/5N2/PPPPPPPP/RNBQKB1R b KQkq - 1 1",
+     "boardLine": [
+      "d5",
+      "b3",
+      "Nf6",
+      "Bb2"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1237.1
+    }
+   ]
+  },
+  {
+   "i": 62,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "Almost everybody here plays Bd6, which he calls super standard, and his opponent surprised him by not doing so.",
+     "moves": [
+      "Bd6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "theory-popularity",
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 1272.5,
+     "fen": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 54,
+     "t": 1272.3
+    },
+    {
+     "kind": "history",
+     "about": "board",
+     "text": "White typically plays Bd3 and castles short, which has been well-known theory for many years.",
+     "moves": [
+      "Bd3"
+     ],
+     "squares": [
+      "d3"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 1272.5,
+     "fen": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 54,
+     "t": 1272.3
+    },
+    {
+     "kind": "history",
+     "about": "board",
+     "text": "The first game to reach this position was played in 1900, and the second was Capablanca against Corzo in 1901, Corzo being the Cuban champion at the time.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 1272.5,
+     "fen": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 54,
+     "t": 1272.3
+    },
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "He dates the first game with b6 to 1893 and names Tarrasch.",
+     "moves": [
+      "b6"
+     ],
+     "squares": [
+      "b6"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 1272.5,
+     "fen": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 54,
+     "t": 1272.3
+    }
+   ]
+  }
+ ]
+}

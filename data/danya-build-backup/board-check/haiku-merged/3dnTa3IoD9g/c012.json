@@ -1,0 +1,272 @@
+{
+ "moments": [
+  {
+   "i": 45,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "The disconnected rooks are part of why the knight jump is easy to find here.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 692.5,
+     "fen": "r1b2rk1/2q1bppp/pp2p3/4p3/Pn2NP2/3BQ3/1PPB2PP/R4R1K w - - 2 18",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/1p1p1ppp/p1n1p3/8/4P3/2Q5/PPP1BPPP/RNB2RK1 b kq - 3 9",
+     "boardLine": [
+      "Qc7",
+      "Qe3",
+      "Nc3",
+      "Be7",
+      "f4",
+      "O-O",
+      "Kh1",
+      "d6",
+      "a4",
+      "Nb4",
+      "Bd3",
+      "Bf6",
+      "Bd2",
+      "b6",
+      "e5",
+      "dxe5",
+      "Ne4",
+      "Be7"
+     ],
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 674.7
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After Nxf6, Black cannot recapture because the queen is overloaded, and f5 then buries Black.",
+     "moves": [
+      "Nxf6",
+      "f5"
+     ],
+     "squares": [
+      "f6",
+      "f5"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 692.5,
+     "fen": "r1b2rk1/2q1bppp/pp2p3/4p3/Pn2NP2/3BQ3/1PPB2PP/R4R1K w - - 2 18",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/1p1p1ppp/p1n1p3/8/4P3/2Q5/PPP1BPPP/RNB2RK1 b kq - 3 9",
+     "boardLine": [
+      "Qc7",
+      "Qe3",
+      "Nc3",
+      "Be7",
+      "f4",
+      "O-O",
+      "Kh1",
+      "d6",
+      "a4",
+      "Nb4",
+      "Bd3",
+      "Bf6",
+      "Bd2",
+      "b6",
+      "e5",
+      "dxe5",
+      "Ne4",
+      "Be7"
+     ],
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 674.7
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Ne4 is a natural move because it attacks the knight and threatens Nxf6.",
+     "moves": [
+      "Ne4",
+      "Nxf6"
+     ],
+     "squares": [
+      "e4",
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 692.5,
+     "fen": "r1b2rk1/2q1bppp/pp2p3/4p3/Pn2NP2/3BQ3/1PPB2PP/R4R1K w - - 2 18",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/1p1p1ppp/p1n1p3/8/4P3/2Q5/PPP1BPPP/RNB2RK1 b kq - 3 9",
+     "boardLine": [
+      "Qc7",
+      "Qe3",
+      "Nc3",
+      "Be7",
+      "f4",
+      "O-O",
+      "Kh1",
+      "d6",
+      "a4",
+      "Nb4",
+      "Bd3",
+      "Bf6",
+      "Bd2",
+      "b6",
+      "e5",
+      "dxe5",
+      "Ne4",
+      "Be7"
+     ],
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 674.7
+    }
+   ]
+  },
+  {
+   "i": 46,
+   "ideas": [
+    {
+     "kind": "tactic-missed",
+     "about": "board",
+     "text": "Black's knight takes on d3 is a terrible move, because it allows a knight to f6 and exposes the king.",
+     "moves": [
+      "Nxd3",
+      "Nf6"
+     ],
+     "squares": [
+      "d3",
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 707.5,
+     "fen": "r1b2rk1/2q1bppp/pp2p3/4p3/Pn2NP2/3BQ3/1PPB2PP/R4R1K w - - 2 18",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/1p1p1ppp/p1n1p3/8/4P3/2Q5/PPP1BPPP/RNB2RK1 b kq - 3 9",
+     "boardLine": [
+      "Qc7",
+      "Qe3",
+      "Nc3",
+      "Be7",
+      "f4",
+      "O-O",
+      "Kh1",
+      "d6",
+      "a4",
+      "Nb4",
+      "Bd3",
+      "Bf6",
+      "e5",
+      "dxe5",
+      "Bd2",
+      "b6",
+      "Ne4",
+      "Be7"
+     ],
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 709.9
+    },
+    {
+     "kind": "move-only",
+     "about": "board",
+     "text": "Black played Be7 without suspecting anything.",
+     "moves": [
+      "Be7"
+     ],
+     "squares": [
+      "e7"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 707.5,
+     "fen": "r1b2rk1/2q1bppp/pp2p3/4p3/Pn2NP2/3BQ3/1PPB2PP/R4R1K w - - 2 18",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/1p1p1ppp/p1n1p3/8/4P3/2Q5/PPP1BPPP/RNB2RK1 b kq - 3 9",
+     "boardLine": [
+      "Qc7",
+      "Qe3",
+      "Nc3",
+      "Be7",
+      "f4",
+      "O-O",
+      "Kh1",
+      "d6",
+      "a4",
+      "Nb4",
+      "Bd3",
+      "Bf6",
+      "e5",
+      "dxe5",
+      "Bd2",
+      "b6",
+      "Ne4",
+      "Be7"
+     ],
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 709.9
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "White has a forced win here, and he spotted the whole line after about two minutes.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 707.5,
+     "fen": "r1b2rk1/2q1bppp/pp2p3/4p3/Pn2NP2/3BQ3/1PPB2PP/R4R1K w - - 2 18",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/1p1p1ppp/p1n1p3/8/4P3/2Q5/PPP1BPPP/RNB2RK1 b kq - 3 9",
+     "boardLine": [
+      "Qc7",
+      "Qe3",
+      "Nc3",
+      "Be7",
+      "f4",
+      "O-O",
+      "Kh1",
+      "d6",
+      "a4",
+      "Nb4",
+      "Bd3",
+      "Bf6",
+      "e5",
+      "dxe5",
+      "Bd2",
+      "b6",
+      "Ne4",
+      "Be7"
+     ],
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 709.9
+    }
+   ]
+  }
+ ]
+}

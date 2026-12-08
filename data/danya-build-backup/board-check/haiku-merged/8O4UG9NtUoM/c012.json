@@ -1,0 +1,119 @@
+{
+ "moments": [
+  {
+   "i": 56,
+   "ideas": []
+  },
+  {
+   "i": 57,
+   "ideas": []
+  },
+  {
+   "i": 58,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He starts a piece of advice about being stuck in an opening.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "fragment",
+     "fenBank": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 0 3",
+     "boardT": 837.5,
+     "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 0 3",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 5,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 838.0
+    }
+   ]
+  },
+  {
+   "i": 59,
+   "ideas": []
+  },
+  {
+   "i": 60,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "If move order put you into an opening you do not play, focus on pressure points.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5rk1/5pp1/7p/5Q2/3P4/3p4/P4PPP/R4RK1 b - - 0 25",
+     "boardT": 852.5,
+     "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 0 3",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 5,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 850.5
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "First make sure you are not blundering anything; accuracy matters less.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5rk1/5pp1/7p/5Q2/3P4/3p4/P4PPP/R4RK1 b - - 0 25",
+     "boardT": 852.5,
+     "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 0 3",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 5,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 850.5
+    }
+   ]
+  },
+  {
+   "i": 61,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "He says dxe4 would be a good option for Black.",
+     "moves": [
+      "dxe4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppp2ppp/4p3/8/3Pp3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+     "boardT": 857.5,
+     "fen": "rnbqkbnr/ppp2ppp/4p3/8/3Pp3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 0 3",
+     "boardLine": [
+      "dxe4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 859.2
+    }
+   ]
+  }
+ ]
+}

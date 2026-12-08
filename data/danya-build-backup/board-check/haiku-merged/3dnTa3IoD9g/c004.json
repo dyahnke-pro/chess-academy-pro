@@ -1,0 +1,175 @@
+{
+ "moments": [
+  {
+   "i": 20,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black is worse here after Nxd4.",
+     "moves": [
+      "Nxd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "d4"
+      }
+     ],
+     "fenBank": "r1bqkb1r/pp1pnppp/4p3/1B6/3nP3/8/PPP2PPP/RNBQ1RK1 w kq - 0 7",
+     "boardT": 177.5,
+     "fen": "r1bqkb1r/pp1pnppp/4p3/1B6/3nP3/8/PPP2PPP/RNBQ1RK1 w kq - 0 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "141142871253",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 177.2
+    },
+    {
+     "kind": "piece-square",
+     "about": "try",
+     "text": "He says the instinct to put the other knight on c6 is natural, but black is worse.",
+     "moves": [
+      "Nc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "b1"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "r1bqkb1r/pp1pnppp/4p3/1B6/3nP3/8/PPP2PPP/RNBQ1RK1 w kq - 0 7",
+     "boardT": 177.5,
+     "fen": "r1bqkb1r/pp1pnppp/4p3/1B6/3nP3/8/PPP2PPP/RNBQ1RK1 w kq - 0 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "141142871253",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 177.2
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Qb6 is the best chance for Black to equalise.",
+     "moves": [
+      "Qb6"
+     ],
+     "squares": [
+      "b6"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "d8"
+      }
+     ],
+     "fenBank": "r1bqkb1r/pp1pnppp/2n1p3/1B6/3NP3/8/PPP2PPP/RNBQ1RK1 b kq - 0 6",
+     "boardT": 182.5,
+     "fen": "r1bqkb1r/pp1pnppp/2n1p3/1B6/3NP3/8/PPP2PPP/RNBQ1RK1 b kq - 0 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "141142871253",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 180.8
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "ideas": []
+  },
+  {
+   "i": 23,
+   "ideas": []
+  },
+  {
+   "i": 24,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "He expects Black to answer the capture with a6.",
+     "moves": [
+      "a6"
+     ],
+     "squares": [
+      "a6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "a6"
+      }
+     ],
+     "kindWas": "other",
+     "sub": "prediction",
+     "fenBank": "r1bqkb1r/pp1pnppp/4p3/1B6/3QP3/8/PPP2PPP/RNB2RK1 b kq - 0 7",
+     "boardT": 187.5,
+     "fen": "r1bqkb1r/pp1pnppp/2n1p3/1B6/3NP3/8/PPP2PPP/RNBQ1RK1 b kq - 0 6",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "141142871253",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 189.8
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "ideas": [
+    {
+     "kind": "history",
+     "about": "board",
+     "text": "This is still a well-known line with many games in the database.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/1p1pnppp/p3p3/1B6/3QP3/8/PPP2PPP/RNB2RK1 w kq - 0 8",
+     "boardT": 192.5,
+     "fen": "r1bqkb1r/1p1pnppp/p3p3/1B6/3QP3/8/PPP2PPP/RNB2RK1 w kq - 0 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "141142871253",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 193.2
+    }
+   ]
+  }
+ ]
+}

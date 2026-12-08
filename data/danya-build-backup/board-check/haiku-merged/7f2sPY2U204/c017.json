@@ -1,0 +1,313 @@
+{
+ "moments": [
+  {
+   "i": 90,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "He says White is preparing something; the sentence is cut off.",
+     "moves": [
+      "bxc5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/1p2bppp/5n2/1BPp4/8/5N2/PB3PPP/RN1Q1RK1 b - - 0 12",
+     "boardT": 837.5,
+     "fen": "r1bq1rk1/1p1nbppp/5n2/1BPp4/1P6/5N2/PB3PPP/RN1Q1RK1 b - - 0 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 838.0
+    }
+   ]
+  },
+  {
+   "i": 91,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says Black just gives up a piece by taking.",
+     "moves": [
+      "Bxc5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "c5"
+      }
+     ],
+     "fenBank": "r1bq1rk1/1p3ppp/5n2/1Bbp4/8/5N2/PB3PPP/RN1Q1RK1 w - - 0 13",
+     "boardT": 842.5,
+     "fen": "r1bq1rk1/1p3ppp/5n2/1Bbp4/8/5N2/PB3PPP/RN1Q1RK1 w - - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Bxc5",
+     "t": 844.5
+    }
+   ]
+  },
+  {
+   "i": 92,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "White develops the knight to d2.",
+     "moves": [
+      "Nbd2"
+     ],
+     "squares": [
+      "d2"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "b1"
+      }
+     ],
+     "fenBank": "r1bq1rk1/1p3ppp/5n2/1Bbp4/8/5N2/PB1N1PPP/R2Q1RK1 b - - 1 13",
+     "boardT": 852.5,
+     "fen": "r1bq1rk1/1p3ppp/5n2/1Bbp4/8/5N2/PB1N1PPP/R2Q1RK1 b - - 1 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "boardAdjacentVia": "Nbd2",
+     "t": 851.0
+    }
+   ]
+  },
+  {
+   "i": 93,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "Nd2 keeps the bishop's control of the long diagonal open.",
+     "moves": [
+      "Nbd2"
+     ],
+     "squares": [
+      "d2"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "b2"
+      }
+     ],
+     "fenBank": "r1b2rk1/1p3ppp/1q3n2/1Bbp4/8/5N2/PB1N1PPP/R2Q1RK1 w - - 2 14",
+     "boardT": 852.5,
+     "fen": "r1bq1rk1/1p3ppp/5n2/1Bbp4/8/5N2/PB3PPP/RN1Q1RK1 w - - 0 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 859.1
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Black's Qb6 skewers the two bishops on b5 and b2.",
+     "moves": [
+      "Qb6"
+     ],
+     "squares": [
+      "b6",
+      "b5",
+      "b2"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "b6"
+      },
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "b5"
+      },
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "b2"
+      }
+     ],
+     "fenBank": "r1b2rk1/1p3ppp/1q3n2/1Bbp4/8/5N2/PB1N1PPP/R2Q1RK1 w - - 2 14",
+     "boardT": 852.5,
+     "fen": "r1bq1rk1/1p3ppp/5n2/1Bbp4/8/5N2/PB3PPP/RN1Q1RK1 w - - 0 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 859.1
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Taking on f6 is not needed, and White does not need to panic.",
+     "moves": [],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/1q3n2/1Bbp4/8/5N2/PB1N1PPP/R2Q1RK1 w - - 2 14",
+     "boardT": 857.5,
+     "fen": "r1b2rk1/1p3ppp/1q3n2/1Bbp4/8/5N2/PB1N1PPP/R2Q1RK1 w - - 2 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 859.1
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "He asks how to protect this bishop in the most robust way.",
+     "moves": [],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "b5"
+      }
+     ],
+     "fenBank": "r1b2rk1/1p3ppp/1q3n2/1Bbp4/8/5N2/PB1N1PPP/R2Q1RK1 w - - 2 14",
+     "boardT": 857.5,
+     "fen": "r1b2rk1/1p3ppp/1q3n2/1Bbp4/8/5N2/PB1N1PPP/R2Q1RK1 w - - 2 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 859.1
+    }
+   ]
+  },
+  {
+   "i": 94,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "a4 is one of several ways to protect the bishop.",
+     "moves": [
+      "a4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/1p3ppp/1q3n2/1Bbp4/P7/5N2/1B1N1PPP/R2Q1RK1 b - - 0 14",
+     "boardT": 867.5,
+     "fen": "r1b2rk1/1p3ppp/1q3n2/1Bbp4/P7/5N2/1B1N1PPP/R2Q1RK1 b - - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "a4",
+     "t": 868.4
+    }
+   ]
+  },
+  {
+   "i": 95,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "White is going to play a4.",
+     "moves": [
+      "a4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": [],
+     "fenBank": "r4rk1/1p3ppp/1q3n2/1Bbp4/P5b1/5N2/1B1N1PPP/R2Q1RK1 w - - 1 15",
+     "boardT": 872.5,
+     "fen": "r1b2rk1/1p3ppp/1q3n2/1Bbp4/P7/5N2/1B1N1PPP/R2Q1RK1 b - - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 27,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 871.4
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Queen to b3 is another option that could have been played.",
+     "moves": [
+      "Qb3"
+     ],
+     "squares": [
+      "b3"
+     ],
+     "pieces": [],
+     "fenBank": "r4rk1/1p3ppp/1q3n2/1Bbp4/P5b1/5N2/1B1N1PPP/R2Q1RK1 w - - 1 15",
+     "boardT": 872.5,
+     "fen": "r1b2rk1/1p3ppp/1q3n2/1Bbp4/P7/5N2/1B1N1PPP/R2Q1RK1 b - - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 27,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 871.4
+    }
+   ]
+  }
+ ]
+}

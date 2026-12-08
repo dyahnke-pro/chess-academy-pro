@@ -1,0 +1,263 @@
+{
+ "moments": [
+  {
+   "i": 140,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Crashing through on f6 is the idea he starts with.",
+     "moves": [],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1652.5,
+     "fen": "5r1k/qp4pp/5pb1/2b1Q3/P1B5/7P/1B4P1/3R1R1K w - - 2 28",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 54,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1653.6
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Queen takes on f6 leads to the same result, he confirms.",
+     "moves": [
+      "Qxf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1652.5,
+     "fen": "5r1k/qp4pp/5pb1/2b1Q3/P1B5/7P/1B4P1/3R1R1K w - - 2 28",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 54,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1653.6
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Queen to f6 works, but it is not that simple.",
+     "moves": [
+      "Qf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1652.5,
+     "fen": "5r1k/qp4pp/5pb1/2b1Q3/P1B5/7P/1B4P1/3R1R1K w - - 2 28",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 54,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1653.6
+    },
+    {
+     "kind": "habit",
+     "about": "try",
+     "text": "Do not assume Black has to recapture on f6.",
+     "moves": [],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1652.5,
+     "fen": "5r1k/qp4pp/5pb1/2b1Q3/P1B5/7P/1B4P1/3R1R1K w - - 2 28",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 54,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1653.6
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Starting with this move forces Black to take the queen, since checkmate is threatened.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1652.5,
+     "fen": "5r1k/qp4pp/5pb1/2b1Q3/P1B5/7P/1B4P1/3R1R1K w - - 2 28",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 54,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1653.6
+    },
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "He asks what White should play instead of taking the rook.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "question-to-viewers",
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1652.5,
+     "fen": "5r1k/qp4pp/5pb1/2b1Q3/P1B5/7P/1B4P1/3R1R1K w - - 2 28",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 54,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1653.6
+    }
+   ]
+  },
+  {
+   "i": 141,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Tactical flexibility: keep checking the other tactical ideas, not just one line.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1687.5,
+     "fen": "4r2k/qp4pp/5Rb1/2b1Q3/P1B5/7P/1B4P1/3R3K w - - 1 29",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 56,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1686.2
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "A check followed by Bf8 uses the x-ray to deliver checkmate and wins.",
+     "moves": [
+      "Bf8"
+     ],
+     "squares": [
+      "f8"
+     ],
+     "pieces": [],
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1687.5,
+     "fen": "4r2k/qp4pp/5Rb1/2b1Q3/P1B5/7P/1B4P1/3R3K w - - 1 29",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 56,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1686.2
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Rf8 looks tempting but fails.",
+     "moves": [
+      "Rf8"
+     ],
+     "squares": [
+      "f8"
+     ],
+     "pieces": [],
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1687.5,
+     "fen": "4r2k/qp4pp/5Rb1/2b1Q3/P1B5/7P/1B4P1/3R3K w - - 1 29",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 56,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1686.2
+    },
+    {
+     "kind": "piece-square",
+     "about": "try",
+     "text": "The bishop recapturing on f8 also defends the pawn on g7.",
+     "moves": [
+      "Bxf8"
+     ],
+     "squares": [
+      "f8",
+      "g7"
+     ],
+     "pieces": [],
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1687.5,
+     "fen": "4r2k/qp4pp/5Rb1/2b1Q3/P1B5/7P/1B4P1/3R3K w - - 1 29",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 56,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1686.2
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "The idea is to expose the queen's attack on g7.",
+     "moves": [],
+     "squares": [
+      "g7"
+     ],
+     "pieces": [],
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1687.5,
+     "fen": "4r2k/qp4pp/5Rb1/2b1Q3/P1B5/7P/1B4P1/3R3K w - - 1 29",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 56,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1686.2
+    }
+   ]
+  }
+ ]
+}

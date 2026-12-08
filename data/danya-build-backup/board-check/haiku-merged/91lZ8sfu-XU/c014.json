@@ -1,0 +1,278 @@
+{
+ "moments": [
+  {
+   "i": 55,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Players in that rating range would tend to recapture twice here.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rn1qkb1r/ppp2ppp/5n2/3p1p2/3P4/2P1P3/PP3PPP/RNBQK1NR w KQkq - 0 6",
+     "boardT": 902.5,
+     "fen": "rn1qkb1r/ppp2ppp/5n2/3p1p2/3P4/2P1P3/PP3PPP/RNBQK1NR w KQkq - 0 6",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 57,
+     "t": 904.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "After White's trades the attack is no longer that dangerous, and White has massive counterplay.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rn1qkb1r/ppp2ppp/5n2/3p1p2/3P4/2P1P3/PP3PPP/RNBQK1NR w KQkq - 0 6",
+     "boardT": 902.5,
+     "fen": "rn1qkb1r/ppp2ppp/5n2/3p1p2/3P4/2P1P3/PP3PPP/RNBQK1NR w KQkq - 0 6",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 57,
+     "t": 904.2
+    },
+    {
+     "kind": "piece-square",
+     "about": "try",
+     "text": "Without that move, White would get a massive outpost for the rook and lots of play along the d-file.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rn1qkb1r/ppp2ppp/5n2/3p1p2/3P4/2P1P3/PP3PPP/RNBQK1NR w KQkq - 0 6",
+     "boardT": 902.5,
+     "fen": "rn1qkb1r/ppp2ppp/5n2/3p1p2/3P4/2P1P3/PP3PPP/RNBQK1NR w KQkq - 0 6",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 57,
+     "t": 904.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "White would then have a very solid position.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rn1qkb1r/ppp2ppp/5n2/3p1p2/3P4/2P1P3/PP3PPP/RNBQK1NR w KQkq - 0 6",
+     "boardT": 902.5,
+     "fen": "rn1qkb1r/ppp2ppp/5n2/3p1p2/3P4/2P1P3/PP3PPP/RNBQK1NR w KQkq - 0 6",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 57,
+     "t": 904.2
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "For Black the correct approach is an incredibly nasty move, which he says is f6.",
+     "moves": [
+      "f6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "rn1qkb1r/ppp2ppp/5n2/3p1p2/3P4/2P1P3/PP3PPP/RNBQK1NR w KQkq - 0 6",
+     "boardT": 902.5,
+     "fen": "rn1qkb1r/ppp2ppp/5n2/3p1p2/3P4/2P1P3/PP3PPP/RNBQK1NR w KQkq - 0 6",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 57,
+     "t": 904.2
+    }
+   ]
+  },
+  {
+   "i": 56,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "If the trade is forced otherwise, queen to h5 puts White in huge trouble.",
+     "moves": [
+      "Qh5"
+     ],
+     "squares": [
+      "h5"
+     ],
+     "pieces": [],
+     "fenBank": "rn1qkb1r/ppp2ppp/5n2/3p1p2/3P4/2P1P3/PP3PPP/RNBQK1NR w KQkq - 0 6",
+     "boardT": 942.5,
+     "fen": "r3r1k1/pp1n1ppp/3b3q/3p1p2/3Pn3/1P2PN2/PBQN1PPP/3R1RK1 w - - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r3r1k1/pp1n1ppp/2pb3q/3p1p2/2PPn3/1P2PN2/PBQN1PPP/3R1RK1 w - - 1 15",
+     "boardLine": [
+      "cxd5",
+      "cxd5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 938.5
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Giving up one or two pawns to get rid of the attack is a concept he has shown examples of.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rn1qkb1r/ppp2ppp/5n2/3p1p2/3P4/2P1P3/PP3PPP/RNBQK1NR w KQkq - 0 6",
+     "boardT": 942.5,
+     "fen": "r3r1k1/pp1n1ppp/3b3q/3p1p2/3Pn3/1P2PN2/PBQN1PPP/3R1RK1 w - - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r3r1k1/pp1n1ppp/2pb3q/3p1p2/2PPn3/1P2PN2/PBQN1PPP/3R1RK1 w - - 1 15",
+     "boardLine": [
+      "cxd5",
+      "cxd5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 938.5
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Queen to h3 would end the game.",
+     "moves": [
+      "Qh3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": [],
+     "fenBank": "rn1qkb1r/ppp2ppp/5n2/3p1p2/3P4/2P1P3/PP3PPP/RNBQK1NR w KQkq - 0 6",
+     "boardT": 942.5,
+     "fen": "r3r1k1/pp1n1ppp/3b3q/3p1p2/3Pn3/1P2PN2/PBQN1PPP/3R1RK1 w - - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r3r1k1/pp1n1ppp/2pb3q/3p1p2/2PPn3/1P2PN2/PBQN1PPP/3R1RK1 w - - 1 15",
+     "boardLine": [
+      "cxd5",
+      "cxd5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 938.5
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Knight to f6, knight to g4, then the small tactic knight to g5 is simple attacking chess.",
+     "moves": [
+      "Nf6",
+      "Ng4",
+      "Ng5"
+     ],
+     "squares": [
+      "f6",
+      "g4",
+      "g5"
+     ],
+     "pieces": [],
+     "fenBank": "rn1qkb1r/ppp2ppp/5n2/3p1p2/3P4/2P1P3/PP3PPP/RNBQK1NR w KQkq - 0 6",
+     "boardT": 942.5,
+     "fen": "r3r1k1/pp1n1ppp/3b3q/3p1p2/3Pn3/1P2PN2/PBQN1PPP/3R1RK1 w - - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r3r1k1/pp1n1ppp/2pb3q/3p1p2/2PPn3/1P2PN2/PBQN1PPP/3R1RK1 w - - 1 15",
+     "boardLine": [
+      "cxd5",
+      "cxd5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 938.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "White's defence is too passive, he says.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rn1qkb1r/ppp2ppp/5n2/3p1p2/3P4/2P1P3/PP3PPP/RNBQK1NR w KQkq - 0 6",
+     "boardT": 942.5,
+     "fen": "r3r1k1/pp1n1ppp/3b3q/3p1p2/3Pn3/1P2PN2/PBQN1PPP/3R1RK1 w - - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r3r1k1/pp1n1ppp/2pb3q/3p1p2/2PPn3/1P2PN2/PBQN1PPP/3R1RK1 w - - 1 15",
+     "boardLine": [
+      "cxd5",
+      "cxd5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 938.5
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Knight to g5 overstrains White's defensive resources, he says.",
+     "moves": [
+      "Ng5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "rn1qkb1r/ppp2ppp/5n2/3p1p2/3P4/2P1P3/PP3PPP/RNBQK1NR w KQkq - 0 6",
+     "boardT": 942.5,
+     "fen": "r3r1k1/pp1n1ppp/3b3q/3p1p2/3Pn3/1P2PN2/PBQN1PPP/3R1RK1 w - - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r3r1k1/pp1n1ppp/2pb3q/3p1p2/2PPn3/1P2PN2/PBQN1PPP/3R1RK1 w - - 1 15",
+     "boardLine": [
+      "cxd5",
+      "cxd5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 938.5
+    }
+   ]
+  },
+  {
+   "i": 57,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He says the streamer is at 1500.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "rn1qkb1r/ppp2ppp/5n2/3p1p2/3P4/2P1P3/PP3PPP/RNBQK1NR w KQkq - 0 6",
+     "boardT": 972.5,
+     "fen": "r3r1k1/ppb2ppp/2p5/2Pp1pN1/3P2n1/1P2P1P1/PBQ2PNq/3R1RK1 w - - 0 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37607990419",
+     "boardPly": 40,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 972.8
+    }
+   ]
+  }
+ ]
+}

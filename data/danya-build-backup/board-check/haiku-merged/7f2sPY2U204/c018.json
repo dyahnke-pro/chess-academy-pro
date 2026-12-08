@@ -1,0 +1,339 @@
+{
+ "moments": [
+  {
+   "i": 96,
+   "ideas": []
+  },
+  {
+   "i": 97,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A recurring theme is defending pieces with pawns.",
+     "moves": [
+      "Bh5"
+     ],
+     "squares": [
+      "h5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "h5"
+      }
+     ],
+     "fenBank": "r4rk1/1p3ppp/1q3n2/1Bbp3b/P7/5N1P/1B1N1PP1/R2Q1RK1 w - - 1 16",
+     "boardT": 877.5,
+     "fen": "r4rk1/1p3ppp/1q3n2/1Bbp3b/P7/5N1P/1B1N1PP1/R2Q1RK1 w - - 1 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 29,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Bh5",
+     "t": 876.9
+    },
+    {
+     "kind": "king-safety",
+     "about": "board",
+     "text": "The move h3 is played to make some luft for the king.",
+     "moves": [
+      "h3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": [],
+     "fenBank": "r4rk1/1p3ppp/1q3n2/1Bbp3b/P7/5N1P/1B1N1PP1/R2Q1RK1 w - - 1 16",
+     "boardT": 872.5,
+     "fen": "r1b2rk1/1p3ppp/1q3n2/1Bbp4/P7/5N2/1B1N1PPP/R2Q1RK1 b - - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 27,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 876.9
+    }
+   ]
+  },
+  {
+   "i": 98,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "Queen to b3 unpins White's pieces.",
+     "moves": [
+      "Qb3"
+     ],
+     "squares": [
+      "b3"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "b3"
+      }
+     ],
+     "fenBank": "r4rk1/1p3ppp/1q3n2/1Bbp3b/P7/1Q3N1P/1B1N1PP1/R4RK1 b - - 2 16",
+     "boardT": 882.5,
+     "fen": "r4rk1/1p3ppp/1q3n2/1Bbp3b/P7/1Q3N1P/1B1N1PP1/R4RK1 b - - 2 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Qb3",
+     "t": 883.7
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "He is annoyed that White's pieces are pinned.",
+     "moves": [],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "b2"
+      }
+     ],
+     "fenBank": "r4rk1/1p3ppp/1q3n2/1Bbp3b/P7/1Q3N1P/1B1N1PP1/R4RK1 b - - 2 16",
+     "boardT": 882.5,
+     "fen": "r4rk1/1p3ppp/1q3n2/1Bbp3b/P7/5N1P/1B1N1PP1/R2Q1RK1 w - - 1 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 883.7
+    }
+   ]
+  },
+  {
+   "i": 99,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The bishop is so robustly defended that Black cannot exploit the standoff.",
+     "moves": [],
+     "squares": [
+      "b2"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "b2"
+      }
+     ],
+     "fenBank": "r4rk1/1p3ppp/1q6/1Bbp3b/P3n3/1Q3N1P/1B1N1PP1/R4RK1 w - - 3 17",
+     "boardT": 892.5,
+     "fen": "r4rk1/1p3ppp/1q3n2/1Bbp3b/P7/1Q3N1P/1B1N1PP1/R4RK1 b - - 2 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 894.9
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White is the only side who could exploit the standoff.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/1p3ppp/1q6/1Bbp3b/P3n3/1Q3N1P/1B1N1PP1/R4RK1 w - - 3 17",
+     "boardT": 892.5,
+     "fen": "r4rk1/1p3ppp/1q3n2/1Bbp3b/P7/1Q3N1P/1B1N1PP1/R4RK1 b - - 2 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 894.9
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Stirring up chaos is what you should do when you are down a lot of material.",
+     "moves": [
+      "Ne4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "e4"
+      }
+     ],
+     "fenBank": "r4rk1/1p3ppp/1q6/1Bbp3b/P3n3/1Q3N1P/1B1N1PP1/R4RK1 w - - 3 17",
+     "boardT": 892.5,
+     "fen": "r4rk1/1p3ppp/1q6/1Bbp3b/P3n3/1Q3N1P/1B1N1PP1/R4RK1 w - - 3 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Ne4",
+     "t": 894.9
+    }
+   ]
+  },
+  {
+   "i": 100,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "board",
+     "text": "He asks viewers what this capture specifically accomplishes.",
+     "moves": [
+      "Nxe4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [],
+     "fenBank": "r4rk1/1p3ppp/1q6/1Bbp3b/P3N3/1Q3N1P/1B3PP1/R4RK1 b - - 0 17",
+     "boardT": 902.5,
+     "fen": "r4rk1/1p3ppp/1q6/1Bbp3b/P3N3/1Q3N1P/1B3PP1/R4RK1 b - - 0 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "boardAdjacentVia": "Nxe4",
+     "t": 902.4
+    }
+   ]
+  },
+  {
+   "i": 101,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Black piles three pieces up on f2.",
+     "moves": [
+      "dxe4"
+     ],
+     "squares": [
+      "f2"
+     ],
+     "pieces": [],
+     "fenBank": "r4rk1/1p3ppp/1q6/1Bb4b/P3p3/1Q3N1P/1B3PP1/R4RK1 w - - 0 18",
+     "boardT": 907.5,
+     "fen": "r4rk1/1p3ppp/1q6/1Bb4b/P3p3/1Q3N1P/1B3PP1/R4RK1 w - - 0 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "dxe4",
+     "t": 910.2
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Queen takes d5 is a more complicated choice.",
+     "moves": [
+      "Qxd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "r4rk1/1p3ppp/1q6/1Bb4b/P3p3/1Q3N1P/1B3PP1/R4RK1 w - - 0 18",
+     "boardT": 912.5,
+     "fen": "r4rk1/1p3ppp/1q6/1Bb4b/P3p3/1Q3N1P/1B3PP1/R4RK1 w - - 0 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 910.2
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "He asks where the knight should go, in the spirit of playing actively.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/1p3ppp/1q6/1Bb4b/P3p3/1Q3N1P/1B3PP1/R4RK1 w - - 0 18",
+     "boardT": 912.5,
+     "fen": "r4rk1/1p3ppp/1q6/1Bb4b/P3p3/1Q3N1P/1B3PP1/R4RK1 w - - 0 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 910.2
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "He says White should absolutely take the knight.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r4rk1/1p3ppp/1q6/1Bb4b/P3p3/1Q3N1P/1B3PP1/R4RK1 w - - 0 18",
+     "boardT": 912.5,
+     "fen": "r4rk1/1p3ppp/1q6/1Bb4b/P3p3/1Q3N1P/1B3PP1/R4RK1 w - - 0 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 910.2
+    }
+   ]
+  }
+ ]
+}

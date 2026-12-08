@@ -1,0 +1,182 @@
+{
+ "moments": [
+  {
+   "i": 132,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Bishop on b2 is strong on the long diagonal, and it is still fine if Black does not take on b4.",
+     "moves": [
+      "Bb2"
+     ],
+     "squares": [
+      "b2"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "b2"
+      }
+     ],
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1407.5,
+     "fen": "r1bq1rk1/1p1nbppp/5n2/pBPp4/1P6/2P2N2/P4PPP/RNBQ1RK1 w - - 0 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1393.5
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Not every piece has to be doing something dramatic at every moment; connecting rooks and developing is enough.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1392.5,
+     "fen": "r1bq1rk1/1p1nbppp/5n2/pBPp4/1P6/2P2N2/PB3PPP/RN1Q1RK1 b - - 1 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1393.5
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Bishop to f4 was considered as another square.",
+     "moves": [
+      "Bf4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1407.5,
+     "fen": "r1bq1rk1/1p1nbppp/5n2/pBPp4/1P6/2P2N2/P4PPP/RNBQ1RK1 w - - 0 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1393.5
+    }
+   ]
+  },
+  {
+   "i": 133,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Black's bishop to f6 would be a nasty idea on the long diagonal.",
+     "moves": [
+      "Bf6"
+     ],
+     "squares": [
+      "f6",
+      "b2"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "f6"
+      }
+     ],
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1422.5,
+     "fen": "r1bq1rk1/1p1nbppp/8/1BPp4/1P2nB2/5N2/P4PPP/RN1Q1RK1 w - - 1 12",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bq1rk1/1p1nbppp/5n2/pBPp4/1P6/2P2N2/P4PPP/RNBQ1RK1 w - - 0 10",
+     "boardLine": [
+      "Bf4",
+      "axb4",
+      "cxb4",
+      "Ne4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 1426.0
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Bishop to b2 is a prophylactic move that discourages Black from using the long diagonal.",
+     "moves": [
+      "Bb2"
+     ],
+     "squares": [
+      "b2"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "b2"
+      }
+     ],
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1407.5,
+     "fen": "r1bq1rk1/1p1nbppp/5n2/pBPp4/1P6/2P2N2/P4PPP/RNBQ1RK1 w - - 0 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 1426.0
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Knight takes on c5 is a strange move, and undermining the pawn chain would have been answered.",
+     "moves": [
+      "Nxc5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1427.5,
+     "fen": "r1bq1rk1/1p1nbppp/5n2/pBPp4/1P6/2P2N2/PB3PPP/RN1Q1RK1 b - - 1 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 19,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 1426.0
+    }
+   ]
+  }
+ ]
+}

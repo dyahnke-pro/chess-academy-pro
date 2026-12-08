@@ -1,0 +1,144 @@
+{
+ "moments": [
+  {
+   "i": 71,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Ba6 pins a piece, but it would only win the exchange.",
+     "moves": [
+      "Ba6"
+     ],
+     "squares": [
+      "a6"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppp2ppp/4p3/8/3Pp3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+     "boardT": 1162.5,
+     "fen": "r1b2r1k/p2n1pp1/3b1q1p/8/2QP4/2P2N2/P1B2PPP/R1B2RK1 b - - 0 15",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/p2n1pp1/3b1q1p/8/2pP4/2P2N2/P1B1QPPP/R1B2RK1 b - - 1 14",
+     "boardLine": [
+      "Kh8",
+      "Qxc4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1165.3
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Bb7 is the best move for Black here.",
+     "moves": [
+      "Bb7"
+     ],
+     "squares": [
+      "b7"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppp2ppp/4p3/8/3Pp3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+     "boardT": 1162.5,
+     "fen": "r1b2r1k/p2n1pp1/3b1q1p/8/2QP4/2P2N2/P1B2PPP/R1B2RK1 b - - 0 15",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/p2n1pp1/3b1q1p/8/2pP4/2P2N2/P1B1QPPP/R1B2RK1 b - - 1 14",
+     "boardLine": [
+      "Kh8",
+      "Qxc4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1165.3
+    }
+   ]
+  },
+  {
+   "i": 72,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The engine confirms this is the only move that keeps a playable position.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppp2ppp/4p3/8/3Pp3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+     "boardT": 1202.5,
+     "fen": "r4rk1/p2n1pp1/b2b1q1p/8/2QP4/2P2N2/P1B2PPP/R1B2RK1 w - - 1 16",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/p2n1pp1/3b1q1p/8/2pP4/2P2N2/P1B1QPPP/R1B2RK1 b - - 1 14",
+     "boardLine": [
+      "Bb7",
+      "Qxc4",
+      "Ba6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1199.9
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Do not assume a pawn must be protected; check whether the threat is real.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppp2ppp/4p3/8/3Pp3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+     "boardT": 1202.5,
+     "fen": "r4rk1/p2n1pp1/b2b1q1p/8/2QP4/2P2N2/P1B2PPP/R1B2RK1 w - - 1 16",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/p2n1pp1/3b1q1p/8/2pP4/2P2N2/P1B1QPPP/R1B2RK1 b - - 1 14",
+     "boardLine": [
+      "Bb7",
+      "Qxc4",
+      "Ba6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1199.9
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Qe2 would not be as good here.",
+     "moves": [
+      "Qe2"
+     ],
+     "squares": [
+      "e2"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppp2ppp/4p3/8/3Pp3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+     "boardT": 1202.5,
+     "fen": "r4rk1/p2n1pp1/b2b1q1p/8/2QP4/2P2N2/P1B2PPP/R1B2RK1 w - - 1 16",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/p2n1pp1/3b1q1p/8/2pP4/2P2N2/P1B1QPPP/R1B2RK1 b - - 1 14",
+     "boardLine": [
+      "Bb7",
+      "Qxc4",
+      "Ba6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1199.9
+    }
+   ]
+  }
+ ]
+}

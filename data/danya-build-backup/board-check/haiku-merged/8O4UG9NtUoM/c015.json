@@ -1,0 +1,171 @@
+{
+ "moments": [
+  {
+   "i": 67,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A battery on c2 and d3 is very strong and shows the concept of kinetic energy.",
+     "moves": [],
+     "squares": [
+      "c2",
+      "d3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c2"
+      }
+     ],
+     "fenBank": "rnbqkbnr/ppp2ppp/4p3/8/3Pp3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+     "boardT": 1042.5,
+     "fen": "r1b2rk1/pp1n1pp1/3b1q1p/8/2pP4/2P2N2/PPB2PPP/R1BQ1RK1 w - - 0 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1026.8
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Look for the strongest move instead of playing on autopilot.",
+     "moves": [
+      "cxd3"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppp2ppp/4p3/8/3Pp3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+     "boardT": 1042.5,
+     "fen": "r1b2rk1/pp1n1pp1/3b1q1p/8/2pP4/2P2N2/PPB2PPP/R1BQ1RK1 w - - 0 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1026.8
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "He says the line ends in an elementary mate.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "rnbqkbnr/ppp2ppp/4p3/8/3Pp3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+     "boardT": 1042.5,
+     "fen": "r1b2rk1/pp1n1pp1/3b1q1p/8/2pP4/2P2N2/PPB2PPP/R1BQ1RK1 w - - 0 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1026.8
+    }
+   ]
+  },
+  {
+   "i": 68,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A threat of checkmate lets you ignore other things for a moment.",
+     "moves": [
+      "Qd3"
+     ],
+     "squares": [
+      "d3"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppp2ppp/4p3/8/3Pp3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+     "boardT": 1067.5,
+     "fen": "r1b2rk1/p2n1pp1/3b1q1p/1p6/2pP4/1PP2N2/P1B2PPP/R1BQ1RK1 w - - 0 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1061.4
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "a4 would force the bishop away from c2, costing a tempo.",
+     "moves": [
+      "a4"
+     ],
+     "squares": [
+      "a4",
+      "c2"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c2"
+      }
+     ],
+     "fenBank": "rnbqkbnr/ppp2ppp/4p3/8/3Pp3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+     "boardT": 1062.5,
+     "fen": "r1b2rk1/pp1n1pp1/3b1q1p/8/3p4/2PQ1N2/PPB2PPP/R1B2RK1 b - - 1 12",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/pp1n1pp1/3b1q1p/2p5/3P4/2P2N2/PPB2PPP/R1BQ1RK1 b - - 1 11",
+     "boardLine": [
+      "cxd4",
+      "Qd3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1061.4
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black could trade the bishops, so he decides to take and play Qe2.",
+     "moves": [
+      "Qe2"
+     ],
+     "squares": [
+      "e2"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppp2ppp/4p3/8/3Pp3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+     "boardT": 1062.5,
+     "fen": "r1b2rk1/pp1n1pp1/3b1q1p/8/3p4/2PQ1N2/PPB2PPP/R1B2RK1 b - - 1 12",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/pp1n1pp1/3b1q1p/2p5/3P4/2P2N2/PPB2PPP/R1BQ1RK1 b - - 1 11",
+     "boardLine": [
+      "cxd4",
+      "Qd3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1061.4
+    }
+   ]
+  }
+ ]
+}

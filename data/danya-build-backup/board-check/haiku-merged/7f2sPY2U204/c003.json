@@ -1,0 +1,291 @@
+{
+ "moments": [
+  {
+   "i": 18,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "He describes the exchanges on f4 ending with White's knight landing on d4.",
+     "moves": [],
+     "squares": [
+      "f4",
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "d4"
+      }
+     ],
+     "fenBank": "rnbqr1k1/pp4bp/2pp2p1/7n/2PNPp2/2N2P2/PP1QBBPP/R4R1K b - - 1 13",
+     "boardT": 137.5,
+     "fen": "rnbqr1k1/pp4bp/2pp2p1/7n/2PNPp2/2N2P2/PP1QBBPP/R4R1K b - - 1 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5971058460",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 137.5
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "Black's bishop on e5 is a nice central outpost.",
+     "moves": [
+      "Be5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "e5"
+      }
+     ],
+     "fenBank": "rnbqr1k1/pp5p/2pp2p1/4b2n/2PNPp2/2N2P2/PP1QBBPP/R4R1K w - - 2 14",
+     "boardT": 137.5,
+     "fen": "rnbqr1k1/pp5p/2pp2p1/4b2n/2PNPp2/2N2P2/PP1QBBPP/R4R1K w - - 2 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5971058460",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Be5",
+     "t": 143.0
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "He says there is a particular sacrifice available here, which he does not name yet.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqr1k1/pp5p/2pp2p1/4b2n/2PNPp2/2N2P2/PP1QBBPP/R4R1K w - - 2 14",
+     "boardT": 142.5,
+     "fen": "rnbqr1k1/pp5p/2pp2p1/4b2n/2PNPp2/2N2P2/PP1QBBPP/R4R1K w - - 2 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5971058460",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 143.0
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "He says Black can apply the typical idea immediately.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqr1k1/pp5p/2pp2p1/4b2n/2P1Pp2/2N2P2/PPNQBBPP/R4R1K b - - 3 14",
+     "boardT": 152.5,
+     "fen": "rnbqr1k1/pp5p/2pp2p1/4b2n/2P1Pp2/2N2P2/PPNQBBPP/R4R1K b - - 3 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5971058460",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 154.0
+    },
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "He says White has clamped down on the ...d5 break.",
+     "moves": [
+      "Nc2"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "c2"
+      }
+     ],
+     "fenBank": "rnbqr1k1/pp5p/2pp2p1/4b2n/2P1Pp2/2N2P2/PPNQBBPP/R4R1K b - - 3 14",
+     "boardT": 152.5,
+     "fen": "rnbqr1k1/pp5p/2pp2p1/4b2n/2P1Pp2/2N2P2/PPNQBBPP/R4R1K b - - 3 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5971058460",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 154.0
+    },
+    {
+     "kind": "pawn-break",
+     "about": "general",
+     "text": "In this position the typical idea is no longer ...d5.",
+     "moves": [],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqr1k1/pp5p/2pp2p1/4b2n/2P1Pp2/2N2P2/PPNQBBPP/R4R1K b - - 3 14",
+     "boardT": 152.5,
+     "fen": "rnbqr1k1/pp5p/2pp2p1/4b2n/2P1Pp2/2N2P2/PPNQBBPP/R4R1K b - - 3 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5971058460",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 154.0
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Black's Ng3 is a check.",
+     "moves": [
+      "Ng3"
+     ],
+     "squares": [
+      "g3"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "g3"
+      }
+     ],
+     "fenBank": "rnbqr1k1/pp5p/2pp2p1/4b3/2P1Pp2/2N2Pn1/PPNQBBPP/R4R1K w - - 4 15",
+     "boardT": 162.5,
+     "fen": "rnbqr1k1/pp5p/2pp2p1/4b3/2P1Pp2/2N2Pn1/PPNQBBPP/R4R1K w - - 4 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5971058460",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 163.0
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Taking the rook on f1 looks natural, but he says he will show why it is not the move.",
+     "moves": [
+      "Nxf1"
+     ],
+     "squares": [
+      "f1"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqr1k1/pp5p/2pp2p1/4b3/2P1Pp2/2N2Pn1/PPNQBBPP/R4RK1 b - - 5 15",
+     "boardT": 172.5,
+     "fen": "rnbqr1k1/pp5p/2pp2p1/4b3/2P1Pp2/2N2Pn1/PPNQBBPP/R4RK1 b - - 5 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5971058460",
+     "boardPly": 29,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 173.8
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Against another grandmaster he would simply take the rook on f1.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqr1k1/pp5p/2pp2p1/4b3/2P1Pp2/2N2Pn1/PPNQBBPP/R4RK1 b - - 5 15",
+     "boardT": 172.5,
+     "fen": "rnbqr1k1/pp5p/2pp2p1/4b3/2P1Pp2/2N2Pn1/PPNQBBPP/R4RK1 b - - 5 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5971058460",
+     "boardPly": 29,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 173.8
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Black's queen to h4 starts an attack aimed at checkmate.",
+     "moves": [
+      "Qh4"
+     ],
+     "squares": [
+      "h4"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "h4"
+      }
+     ],
+     "fenBank": "rnb1r1k1/pp5p/2pp2p1/4b3/2P1Pp1q/2N2Pn1/PPNQBBPP/R4RK1 w - - 6 16",
+     "boardT": 182.5,
+     "fen": "rnb1r1k1/pp5p/2pp2p1/4b3/2P1Pp1q/2N2Pn1/PPNQBBPP/R4RK1 w - - 6 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5971058460",
+     "boardPly": 29,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Qh4",
+     "t": 184.5
+    }
+   ]
+  }
+ ]
+}

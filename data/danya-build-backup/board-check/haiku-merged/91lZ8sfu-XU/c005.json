@@ -1,0 +1,300 @@
+{
+ "moments": [
+  {
+   "i": 24,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Moving the queen off d7 is mainly meant to free the square for the knight.",
+     "moves": [],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "d7"
+      }
+     ],
+     "fenBank": "rn2r1k1/pp1q1ppp/2pb4/3p1p2/3Pn3/1PPQPN2/PB1N1PPP/3R1RK1 b - - 1 12",
+     "boardT": 322.5,
+     "fen": "rn2r1k1/pp1q1ppp/2pb4/3p1p2/3Pn3/1PPQPN2/PB1N1PPP/3R1RK1 b - - 1 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37607990419",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 324.9
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says White is really passive in this position.",
+     "moves": [],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "w",
+       "square": "g1"
+      }
+     ],
+     "fenBank": "rn2r1k1/pp1q1ppp/2pb4/3p1p2/3Pn3/1PPQPN2/PB1N1PPP/3R1RK1 b - - 1 12",
+     "boardT": 322.5,
+     "fen": "rn2r1k1/pp1q1ppp/2pb4/3p1p2/3Pn3/1PPQPN2/PB1N1PPP/3R1RK1 b - - 1 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37607990419",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 324.9
+    },
+    {
+     "kind": "king-safety",
+     "about": "general",
+     "text": "In such positions the king is not the safest piece for White.",
+     "moves": [],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "w",
+       "square": "g1"
+      }
+     ],
+     "fenBank": "rn2r1k1/pp1q1ppp/2pb4/3p1p2/3Pn3/1PPQPN2/PB1N1PPP/3R1RK1 b - - 1 12",
+     "boardT": 322.5,
+     "fen": "rn2r1k1/pp1q1ppp/2pb4/3p1p2/3Pn3/1PPQPN2/PB1N1PPP/3R1RK1 b - - 1 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37607990419",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 324.9
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black could start an attack, and he would rather move the queen to e7 or e6.",
+     "moves": [
+      "Qe7",
+      "Qe6"
+     ],
+     "squares": [
+      "e7",
+      "e6"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "d7"
+      }
+     ],
+     "fenBank": "rn2r1k1/pp1q1ppp/2pb4/3p1p2/3Pn3/1PPQPN2/PB1N1PPP/3R1RK1 b - - 1 12",
+     "boardT": 322.5,
+     "fen": "rn2r1k1/pp1q1ppp/2pb4/3p1p2/3Pn3/1PPQPN2/PB1N1PPP/3R1RK1 b - - 1 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37607990419",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 324.9
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "He particularly likes queen to e6, because from there the queen can swing to h6.",
+     "moves": [
+      "Qe6",
+      "Qh6"
+     ],
+     "squares": [
+      "e6",
+      "h6"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "d7"
+      }
+     ],
+     "fenBank": "rn2r1k1/pp1q1ppp/2pb4/3p1p2/3Pn3/1PPQPN2/PB1N1PPP/3R1RK1 b - - 1 12",
+     "boardT": 322.5,
+     "fen": "rn2r1k1/pp1q1ppp/2pb4/3p1p2/3Pn3/1PPQPN2/PB1N1PPP/3R1RK1 b - - 1 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37607990419",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 324.9
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "He suggests a queen lift.",
+     "moves": [],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "d7"
+      }
+     ],
+     "fenBank": "rn2r1k1/pp1q1ppp/2pb4/3p1p2/3Pn3/1PPQPN2/PB1N1PPP/3R1RK1 b - - 1 12",
+     "boardT": 342.5,
+     "fen": "rn2r1k1/pp3ppp/2pbq3/3p1p2/3Pn3/1PPQPN2/PB1N1PPP/3R1RK1 w - - 2 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37607990419",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 340.0
+    }
+   ]
+  },
+  {
+   "i": 26,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "He is not saying Black will attack now, only that it might happen under slightly different circumstances.",
+     "moves": [
+      "Qe6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "e6"
+      }
+     ],
+     "fenBank": "rn2r1k1/pp3ppp/2pbq3/3p1p2/3Pn3/1PPQPN2/PB1N1PPP/3R1RK1 w - - 2 13",
+     "boardT": 357.5,
+     "fen": "rn2r1k1/pp3ppp/2pbq3/3p1p2/3Pn3/1PPQPN2/PB1N1PPP/3R1RK1 w - - 2 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37607990419",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 358.8
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Playing positionally does not rule out attacking; you can do both at the same time.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rn2r1k1/pp3ppp/2pbq3/3p1p2/3Pn3/1PPQPN2/PB1N1PPP/3R1RK1 w - - 2 13",
+     "boardT": 357.5,
+     "fen": "rn2r1k1/pp3ppp/2pbq3/3p1p2/3Pn3/1PPQPN2/PB1N1PPP/3R1RK1 w - - 2 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37607990419",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 358.8
+    }
+   ]
+  },
+  {
+   "i": 27,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "The plan is to play positionally first and then switch to an attack against the king at the right moment.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rn2r1k1/pp3ppp/2pbq3/3p1p2/3Pn3/1PP1PN2/PBQN1PPP/3R1RK1 b - - 3 13",
+     "boardT": 372.5,
+     "fen": "r3r1k1/pp1n1ppp/2pbq3/3p1p2/3Pn3/1PP1PN2/PBQN1PPP/3R1RK1 w - - 4 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37607990419",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 372.6
+    }
+   ]
+  },
+  {
+   "i": 28,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "He calls the pawn push to c4 totally normal, and says it is what comes next.",
+     "moves": [
+      "c4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "c3"
+      }
+     ],
+     "fenBank": "r3r1k1/pp1n1ppp/2pbq3/3p1p2/3Pn3/1PP1PN2/PBQN1PPP/3R1RK1 w - - 4 14",
+     "boardT": 377.5,
+     "fen": "r3r1k1/pp1n1ppp/2pbq3/3p1p2/3Pn3/1PP1PN2/PBQN1PPP/3R1RK1 w - - 4 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37607990419",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "boardAdjacentVia": "c4",
+     "t": 377.4
+    }
+   ]
+  }
+ ]
+}

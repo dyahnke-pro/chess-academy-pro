@@ -1,0 +1,244 @@
+{
+ "moments": [
+  {
+   "i": 12,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Bb5 pins the knight, but Black can answer c6, which he calls a healthy move.",
+     "moves": [
+      "Bb5",
+      "c6"
+     ],
+     "squares": [
+      "b5",
+      "c6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "d7"
+      }
+     ],
+     "fenBank": "r1b1k2r/pppn1ppp/3b1q2/8/3P4/5N2/PPP2PPP/R1BQKB1R w KQkq - 2 8",
+     "boardT": 142.5,
+     "fen": "r1b1k2r/pppn1ppp/3b1q2/8/3P4/5N2/PPP2PPP/R1BQKB1R w KQkq - 2 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 140.2
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Pins are among the most powerful tactical concepts, yet often overestimated.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1k2r/pppn1ppp/3b1q2/8/3P4/5N2/PPP2PPP/R1BQKB1R w KQkq - 2 8",
+     "boardT": 142.5,
+     "fen": "r1b1k2r/pppn1ppp/3b1q2/8/3P4/5N2/PPP2PPP/R1BQKB1R w KQkq - 2 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 140.2
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A pin can often be removed, and then you only lose a tempo.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1k2r/pppn1ppp/3b1q2/8/3P4/5N2/PPP2PPP/R1BQKB1R w KQkq - 2 8",
+     "boardT": 142.5,
+     "fen": "r1b1k2r/pppn1ppp/3b1q2/8/3P4/5N2/PPP2PPP/R1BQKB1R w KQkq - 2 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 140.2
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "try",
+     "text": "That pawn will control a central square.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1k2r/pppn1ppp/3b1q2/8/3P4/5N2/PPP2PPP/R1BQKB1R w KQkq - 2 8",
+     "boardT": 162.5,
+     "fen": "r1b1k2r/pppn1ppp/3b1q2/8/3P4/5N2/PPP2PPP/R1BQKB1R w KQkq - 2 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 163.1
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "White deploys the bishop to d3.",
+     "moves": [
+      "Bd3"
+     ],
+     "squares": [
+      "d3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "d3"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "r1b1k2r/pppn1ppp/3b1q2/8/3P4/3B1N2/PPP2PPP/R1BQK2R b KQkq - 3 8",
+     "boardT": 172.5,
+     "fen": "r1b1k2r/pppn1ppp/3b1q2/8/3P4/3B1N2/PPP2PPP/R1BQK2R b KQkq - 3 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Bd3",
+     "t": 178.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "c6 is good for Black, and Black does not have to play it.",
+     "moves": [
+      "c6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1k2r/pppn1ppp/3b1q2/8/3P4/3B1N2/PPP2PPP/R1BQK2R b KQkq - 3 8",
+     "boardT": 177.5,
+     "fen": "r1b1k2r/pppn1ppp/3b1q2/8/3P4/3B1N2/PPP2PPP/R1BQK2R b KQkq - 3 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 178.5
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Had White castled, the bishop on b5 would be stuck doing nothing.",
+     "moves": [
+      "O-O",
+      "Bb5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/pppn1ppp/3b1q2/8/3P4/3B1N2/PPP2PPP/R1BQK2R w KQ - 4 9",
+     "boardT": 192.5,
+     "fen": "r1b2rk1/pppn1ppp/3b1q2/8/3P4/3B1N2/PPP2PPP/R1BQK2R w KQ - 4 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 4,
+     "boardRunMargin": 4,
+     "boardsInSpan": 1,
+     "t": 192.8
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "He asks whether to castle first or play Bg5, which is more circumspect.",
+     "moves": [
+      "O-O",
+      "Bg5"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/pppn1ppp/3b1q2/8/3P4/3B1N2/PPP2PPP/R1BQK2R w KQ - 4 9",
+     "boardT": 192.5,
+     "fen": "r1b2rk1/pppn1ppp/3b1q2/8/3P4/3B1N2/PPP2PPP/R1BQK2R w KQ - 4 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 4,
+     "boardRunMargin": 4,
+     "boardsInSpan": 1,
+     "t": 192.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Bb2 is a little more passive.",
+     "moves": [
+      "Bb2"
+     ],
+     "squares": [
+      "b2"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/pppn1ppp/3b1q2/8/3P4/3B1N2/PPP2PPP/R1BQK2R w KQ - 4 9",
+     "boardT": 192.5,
+     "fen": "r1b2rk1/pppn1ppp/3b1q2/8/3P4/3B1N2/PPP2PPP/R1BQK2R w KQ - 4 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 4,
+     "boardRunMargin": 4,
+     "boardsInSpan": 1,
+     "t": 192.8
+    }
+   ]
+  }
+ ]
+}

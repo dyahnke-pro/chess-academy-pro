@@ -1,0 +1,353 @@
+{
+ "moments": [
+  {
+   "i": 32,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White has a small advantage here, which he says is not the interesting part.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/1p1p1ppp/p1n1p3/8/4P3/2Q5/PPP1BPPP/RNB2RK1 b kq - 3 9",
+     "boardT": 232.5,
+     "fen": "r1bqkb1r/1p1p1ppp/p1n1p3/8/4P3/4Q3/PPP1BPPP/RNB2RK1 b kq - 3 9",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/1p1p1ppp/p1n1p3/8/3QP3/8/PPP1BPPP/RNB2RK1 w kq - 2 9",
+     "boardLine": [
+      "Qe3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 233.8
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Qe3 was meant to head for g3 and keep c3 free for the knight, though he says it is not the best way to build the advantage.",
+     "moves": [
+      "Qe3"
+     ],
+     "squares": [
+      "e3"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "e3"
+      }
+     ],
+     "fenBank": "r1bqkb1r/1p1p1ppp/p1n1p3/8/4P3/2Q5/PPP1BPPP/RNB2RK1 b kq - 3 9",
+     "boardT": 227.5,
+     "fen": "r1bqkb1r/1p1p1ppp/p1n1p3/8/4P3/2Q5/PPP1BPPP/RNB2RK1 b kq - 3 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "141142871253",
+     "boardPly": 17,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 233.8
+    }
+   ]
+  },
+  {
+   "i": 33,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Qc7 is a reasonable move for Black, and White is still slightly better.",
+     "moves": [
+      "Qc7"
+     ],
+     "squares": [
+      "c7"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "c7"
+      }
+     ],
+     "fenBank": "r1b1kb1r/1pqp1ppp/p1n1p3/8/4P3/4Q3/PPP1BPPP/RNB2RK1 b kq - 5 10",
+     "boardT": 257.5,
+     "fen": "r1b1kb1r/1pqp1ppp/p1n1p3/8/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 5 10",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/1p1p1ppp/p1n1p3/8/3QP3/8/PPP1BPPP/RNB2RK1 w kq - 2 9",
+     "boardLine": [
+      "Qe3",
+      "Qc7",
+      "Nc3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 255.8
+    },
+    {
+     "kind": "history",
+     "about": "board",
+     "text": "There are still some games in the database for this position.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/1pqp1ppp/p1n1p3/8/4P3/4Q3/PPP1BPPP/RNB2RK1 b kq - 5 10",
+     "boardT": 257.5,
+     "fen": "r1b1kb1r/1pqp1ppp/p1n1p3/8/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 5 10",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/1p1p1ppp/p1n1p3/8/3QP3/8/PPP1BPPP/RNB2RK1 w kq - 2 9",
+     "boardLine": [
+      "Qe3",
+      "Qc7",
+      "Nc3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 255.8
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Nc3 is a sloppy move, and c4 is the move he should have played in this kind of position.",
+     "moves": [
+      "Nc3",
+      "c4"
+     ],
+     "squares": [
+      "c3",
+      "c4"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/1pqp1ppp/p1n1p3/8/4P3/4Q3/PPP1BPPP/RNB2RK1 b kq - 5 10",
+     "boardT": 262.5,
+     "fen": "r1b1kb1r/1pqp1ppp/p1n1p3/8/4P3/4Q3/PPP1BPPP/RNB2RK1 b kq - 5 10",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/1p1p1ppp/p1n1p3/8/3QP3/8/PPP1BPPP/RNB2RK1 w kq - 2 9",
+     "boardLine": [
+      "Qe3",
+      "Qc7",
+      "c4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "boardAdjacentVia": "c4",
+     "t": 255.8
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "c4 stops Black's b5 and gives White a central bind.",
+     "moves": [
+      "c4"
+     ],
+     "squares": [
+      "c4",
+      "b5"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/1pqp1ppp/p1n1p3/8/4P3/4Q3/PPP1BPPP/RNB2RK1 b kq - 5 10",
+     "boardT": 247.5,
+     "fen": "r1b1kb1r/1pqp1ppp/p1n1p3/8/4P3/4Q3/PPP1BPPP/RNB2RK1 b kq - 5 10",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/1p1p1ppp/p1n1p3/8/4P3/2Q5/PPP1BPPP/RNB2RK1 b kq - 3 9",
+     "boardLine": [
+      "Qc7",
+      "Qe3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 255.8
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Black should have answered with b5 at this point.",
+     "moves": [
+      "b5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/1pqp1ppp/p1n1p3/8/4P3/4Q3/PPP1BPPP/RNB2RK1 b kq - 5 10",
+     "boardT": 257.5,
+     "fen": "r1b1kb1r/1pqp1ppp/p1n1p3/8/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 5 10",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/1p1p1ppp/p1n1p3/8/3QP3/8/PPP1BPPP/RNB2RK1 w kq - 2 9",
+     "boardLine": [
+      "Qe3",
+      "Qc7",
+      "Nc3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 255.8
+    }
+   ]
+  },
+  {
+   "i": 34,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "After b5 Black is doing completely fine.",
+     "moves": [
+      "b5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "b5"
+      }
+     ],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 287.5,
+     "fen": "r1b1k2r/1pqpbppp/p1n1p3/8/4PP2/2N1Q3/PPP1B1PP/R1B2RK1 b kq - 0 11",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/1p1p1ppp/p1n1p3/8/4P3/2Q5/PPP1BPPP/RNB2RK1 b kq - 3 9",
+     "boardLine": [
+      "Qc7",
+      "Qe3",
+      "Nc3",
+      "Be7",
+      "f4"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 288.1
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Kh1 is a standard step that prepares f4 and castling short, but the immediate f4 is risky because of Bc5 and Nd4 ideas.",
+     "moves": [
+      "Kh1",
+      "f4",
+      "Bc5",
+      "Nd4"
+     ],
+     "squares": [
+      "h1",
+      "f4",
+      "c5",
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "w",
+       "square": "h1"
+      }
+     ],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 287.5,
+     "fen": "r1b1k2r/1pqpbppp/p1n1p3/8/4PP2/2N1Q3/PPP1B1PP/R1B2RK1 b kq - 0 11",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/1p1p1ppp/p1n1p3/8/4P3/2Q5/PPP1BPPP/RNB2RK1 b kq - 3 9",
+     "boardLine": [
+      "Qc7",
+      "Qe3",
+      "Nc3",
+      "Be7",
+      "f4"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 288.1
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "try",
+     "text": "After an immediate f4, Bd3 followed by Nc2 wins for Black on the spot.",
+     "moves": [
+      "f4",
+      "Bd3",
+      "Nc2"
+     ],
+     "squares": [
+      "f4",
+      "d3",
+      "c2"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 282.5,
+     "fen": "r1b1k2r/1pqpbppp/p1n1p3/8/4P3/2N1Q3/PPP1BPPP/R1B2RK1 w kq - 6 11",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/1p1p1ppp/p1n1p3/8/4P3/2Q5/PPP1BPPP/RNB2RK1 b kq - 3 9",
+     "boardLine": [
+      "Qc7",
+      "Qe3",
+      "Nc3",
+      "Be7"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 288.1
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "This is a very standard Sicilian position.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 287.5,
+     "fen": "r1b1k2r/1pqpbppp/p1n1p3/8/4PP2/2N1Q3/PPP1B1PP/R1B2RK1 b kq - 0 11",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/1p1p1ppp/p1n1p3/8/4P3/2Q5/PPP1BPPP/RNB2RK1 b kq - 3 9",
+     "boardLine": [
+      "Qc7",
+      "Qe3",
+      "Nc3",
+      "Be7",
+      "f4"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 288.1
+    }
+   ]
+  }
+ ]
+}

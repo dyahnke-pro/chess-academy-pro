@@ -1,0 +1,111 @@
+{
+ "moments": [
+  {
+   "i": 65,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A bishop that looks bad can become the game-winning piece once a battery forms.",
+     "moves": [],
+     "squares": [
+      "c2"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c2"
+      }
+     ],
+     "fenBank": "rnbqkbnr/ppp2ppp/4p3/8/3Pp3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+     "boardT": 957.5,
+     "fen": "rnbqkbnr/ppp2ppp/4p3/8/3Pp3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 40,
+     "t": 957.6
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Pushing f4 ties Black down, after the e5 pawn is removed.",
+     "moves": [
+      "f4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppp2ppp/4p3/8/3Pp3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+     "boardT": 957.5,
+     "fen": "rnbqkbnr/ppp2ppp/4p3/8/3Pp3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 40,
+     "t": 957.6
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "He has often talked about kinetic versus potential energy in pieces.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "rnbqkbnr/ppp2ppp/4p3/8/3Pp3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+     "boardT": 957.5,
+     "fen": "rnbqkbnr/ppp2ppp/4p3/8/3Pp3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 40,
+     "t": 957.6
+    }
+   ]
+  },
+  {
+   "i": 66,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After Black's g5 counterattack, Qd3 threatens mate and Nxf6 follows.",
+     "moves": [
+      "g5",
+      "Qd3",
+      "Nxf6"
+     ],
+     "squares": [
+      "g5",
+      "d3",
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppp2ppp/4p3/8/3Pp3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+     "boardT": 997.5,
+     "fen": "rnbqkbnr/ppp2ppp/4p3/8/3Pp3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 38,
+     "t": 992.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "This line is lost for Black, so Black resigns.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "rnbqkbnr/ppp2ppp/4p3/8/3Pp3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+     "boardT": 997.5,
+     "fen": "rnbqkbnr/ppp2ppp/4p3/8/3Pp3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 38,
+     "t": 992.2
+    }
+   ]
+  }
+ ]
+}

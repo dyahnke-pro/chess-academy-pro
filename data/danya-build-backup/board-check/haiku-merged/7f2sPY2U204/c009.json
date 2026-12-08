@@ -1,0 +1,275 @@
+{
+ "moments": [
+  {
+   "i": 54,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Black's Bh3 is a textbook idea that forces the g-pawn out.",
+     "moves": [
+      "Bh3"
+     ],
+     "squares": [
+      "h3",
+      "g2"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "h3"
+      }
+     ],
+     "fenBank": "8/1p6/2p2k2/p1n1p3/2P1Pp2/1PN2Ppb/P1N3Pr/4KB2 w - - 6 35",
+     "boardT": 397.5,
+     "fen": "8/1p6/2p2k2/p1n1p3/2P1Pp2/1PN2Ppb/P1N3Pr/4KB2 w - - 6 36",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5971058460",
+     "boardPly": 70,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 407.0
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Next Black plans to take the knight and promote the pawn, or force White to give up his bishop.",
+     "moves": [],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "g3"
+      }
+     ],
+     "fenBank": "8/1p6/2p2k2/p1n1p3/2P1Pp2/1PN2Ppb/P1N3Pr/4KB2 w - - 6 35",
+     "boardT": 397.5,
+     "fen": "8/1p6/2p2k2/p1n1p3/2P1Pp2/1PN2Ppb/P1N3Pr/4KB2 w - - 6 36",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5971058460",
+     "boardPly": 70,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 407.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says the bishop move on H3 ends the game.",
+     "moves": [
+      "Bh3"
+     ],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "8/1p6/2p2k2/p1n1p3/2P1Pp2/1PN2Ppb/P1N3Pr/4KB2 w - - 6 35",
+     "boardT": 397.5,
+     "fen": "8/1p6/2p2k2/p1n1p3/2P1Pp2/1PN2Ppb/P1N3Pr/4KB2 w - - 6 36",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5971058460",
+     "boardPly": 70,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 407.0
+    }
+   ]
+  },
+  {
+   "i": 55,
+   "ideas": []
+  },
+  {
+   "i": 56,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Black captures on g2 with the bishop.",
+     "moves": [
+      "Bxg2"
+     ],
+     "squares": [
+      "g2"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "g2"
+      }
+     ],
+     "fenBank": "8/1p6/2p2k2/p1n1p3/2P1Pp2/1P3Pp1/P1N1N1br/4KB2 w - - 0 36",
+     "boardT": 422.5,
+     "fen": "8/1p6/2p2k2/p1n1p3/2P1Pp2/1P3Pp1/P1N1N1br/4KB2 w - - 0 37",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5971058460",
+     "boardPly": 72,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 422.0
+    }
+   ]
+  },
+  {
+   "i": 57,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says the knight on g1 attacks nothing.",
+     "moves": [
+      "Ng1"
+     ],
+     "squares": [
+      "g1"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "g1"
+      }
+     ],
+     "fenBank": "8/1p6/2p2k2/p1n1p3/2P1Pp2/1P3Pp1/P1N3br/4KBN1 b - - 1 36",
+     "boardT": 422.5,
+     "fen": "8/1p6/2p2k2/p1n1p3/2P1Pp2/1P3Pp1/P1N3br/4KBN1 b - - 1 36",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5971058460",
+     "boardPly": 72,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Ng1",
+     "t": 425.0
+    }
+   ]
+  },
+  {
+   "i": 58,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Black takes on f1, and he says the knight is lost.",
+     "moves": [
+      "Bxf1"
+     ],
+     "squares": [
+      "f1"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "f1"
+      }
+     ],
+     "fenBank": "8/1p6/2p2k2/p1n1p3/2P1Pp2/1P3Pp1/P1N4r/4KbN1 w - - 0 37",
+     "boardT": 427.5,
+     "fen": "8/1p6/2p2k2/p1n1p3/2P1Pp2/1P3Pp1/P1N4r/4KbN1 w - - 0 38",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5971058460",
+     "boardPly": 74,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 429.0
+    }
+   ]
+  },
+  {
+   "i": 59,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says the game is over.",
+     "moves": [
+      "Kxf1",
+      "Rxc2"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/1p6/2p2k2/p1n1p3/2P1Pp2/1P3Pp1/P1r5/5KN1 w - - 0 38",
+     "boardT": 432.5,
+     "fen": "8/1p6/2p2k2/p1n1p3/2P1Pp2/1P3Pp1/P1r5/5KN1 w - - 0 39",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5971058460",
+     "boardPly": 76,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 437.5
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Black sends the knight forward to checkmate or to promote the pawn, one of many ways.",
+     "moves": [],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "c5"
+      }
+     ],
+     "fenBank": "8/1p6/2p2k2/p1n1p3/2P1Pp2/1P3Pp1/P1r5/5KN1 w - - 0 38",
+     "boardT": 432.5,
+     "fen": "8/1p6/2p2k2/p1n1p3/2P1Pp2/1P3Pp1/P1r5/5KN1 w - - 0 39",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5971058460",
+     "boardPly": 76,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 437.5
+    },
+    {
+     "kind": "move-only",
+     "about": "board",
+     "text": "He says White resigns.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "8/1p6/2p2k2/p1n1p3/2P1Pp2/1P3Pp1/P1r5/5KN1 w - - 0 38",
+     "boardT": 432.5,
+     "fen": "8/1p6/2p2k2/p1n1p3/2P1Pp2/1P3Pp1/P1r5/5KN1 w - - 0 39",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5971058460",
+     "boardPly": 76,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 437.5
+    }
+   ]
+  }
+ ]
+}

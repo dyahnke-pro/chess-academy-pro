@@ -1,0 +1,303 @@
+{
+ "moments": [
+  {
+   "i": 60,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "He says the earlier part clearly showed the King's Indian ideas.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R w KQ - 2 6",
+     "boardT": 462.5,
+     "fen": "rnbqr1k1/pp3pbp/2pp1np1/5N2/2P1P1P1/2N2P2/PP2B2P/R1BQ1R1K b - - 2 12",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqr1k1/pp3pbp/2pp2p1/7n/2PNP3/2N2P2/PP2B1PP/R1BQ1R1K w - - 2 11",
+     "boardLine": [
+      "g4",
+      "Nf6",
+      "Nf5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 460.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "King to h1 is a good prophylactic move, keeping the king away from potential attacks.",
+     "moves": [
+      "Kh1"
+     ],
+     "squares": [
+      "h1"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R w KQ - 2 6",
+     "boardT": 462.5,
+     "fen": "rnbqr1k1/pp3pbp/2pp1np1/5N2/2P1P1P1/2N2P2/PP2B2P/R1BQ1R1K b - - 2 12",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqr1k1/pp3pbp/2pp2p1/7n/2PNP3/2N2P2/PP2B1PP/R1BQ1R1K w - - 2 11",
+     "boardLine": [
+      "g4",
+      "Nf6",
+      "Nf5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 460.8
+    },
+    {
+     "kind": "opening-name",
+     "about": "try",
+     "text": "He says g4 is the best move for White here, and that it is theory.",
+     "moves": [
+      "g4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R w KQ - 2 6",
+     "boardT": 452.5,
+     "fen": "rnbqr1k1/pp3pbp/2pp1np1/8/2PNP3/2N2P2/PP2B1PP/R1BQ1R1K b - - 1 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5971058460",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 460.8
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "After g4 the knight goes back to f6, which he says he had planned.",
+     "moves": [
+      "g4"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "f6"
+      }
+     ],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R w KQ - 2 6",
+     "boardT": 452.5,
+     "fen": "rnbqr1k1/pp3pbp/2pp1np1/8/2PNP3/2N2P2/PP2B1PP/R1BQ1R1K b - - 1 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5971058460",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 460.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "He says g4 weakens the kingside.",
+     "moves": [
+      "g4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R w KQ - 2 6",
+     "boardT": 452.5,
+     "fen": "rnbqr1k1/pp3pbp/2pp1np1/8/2PNP3/2N2P2/PP2B1PP/R1BQ1R1K b - - 1 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5971058460",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 460.8
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "White has a crazy knight sacrifice on f5.",
+     "moves": [
+      "Nf5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R w KQ - 2 6",
+     "boardT": 457.5,
+     "fen": "rnbqr1k1/pp3pbp/2pp1np1/8/2PNP1P1/2N2P2/PP2B2P/R1BQ1R1K w - - 1 12",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqr1k1/pp3pbp/2pp2p1/7n/2PNP3/2N2P2/PP2B1PP/R1BQ1R1K w - - 2 11",
+     "boardLine": [
+      "g4",
+      "Nf6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 460.8
+    },
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "Gelfand developed this a couple of years ago, and it has raised serious doubts.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R w KQ - 2 6",
+     "boardT": 462.5,
+     "fen": "rnbqr1k1/pp3pbp/2pp1np1/5N2/2P1P1P1/2N2P2/PP2B2P/R1BQ1R1K b - - 2 12",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqr1k1/pp3pbp/2pp2p1/7n/2PNP3/2N2P2/PP2B1PP/R1BQ1R1K w - - 2 11",
+     "boardLine": [
+      "g4",
+      "Nf6",
+      "Nf5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 460.8
+    }
+   ]
+  },
+  {
+   "i": 61,
+   "ideas": [
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "Gelfand won a very nice game in this line.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R w KQ - 2 6",
+     "boardT": 497.5,
+     "fen": "rnbqr1k1/pp3pbp/2pp2p1/7n/2PNP3/2N1BP2/PP2B1PP/R2Q1R1K b - - 3 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5971058460",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 495.4
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He says this line has not really recovered to this day.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R w KQ - 2 6",
+     "boardT": 497.5,
+     "fen": "rnbqr1k1/pp3pbp/2pp2p1/7n/2PNP3/2N1BP2/PP2B1PP/R2Q1R1K b - - 3 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5971058460",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 495.4
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "A line not viable at grandmaster level is still worth playing, he says.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R w KQ - 2 6",
+     "boardT": 497.5,
+     "fen": "rnbqr1k1/pp3pbp/2pp2p1/7n/2PNP3/2N1BP2/PP2B1PP/R2Q1R1K b - - 3 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5971058460",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 495.4
+    },
+    {
+     "kind": "pawn-break",
+     "about": "try",
+     "text": "The f5 push is a very typical idea.",
+     "moves": [
+      "f5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R w KQ - 2 6",
+     "boardT": 497.5,
+     "fen": "rnbqr1k1/pp3pbp/2pp2p1/7n/2PNP3/2N1BP2/PP2B1PP/R2Q1R1K b - - 3 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5971058460",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 495.4
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "The knight check on g3 is simple: if White takes, Black recaptures.",
+     "moves": [
+      "Ng3"
+     ],
+     "squares": [
+      "g3"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R w KQ - 2 6",
+     "boardT": 497.5,
+     "fen": "rnbqr1k1/pp3pbp/2pp2p1/7n/2PNP3/2N1BP2/PP2B1PP/R2Q1R1K b - - 3 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5971058460",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 495.4
+    }
+   ]
+  }
+ ]
+}

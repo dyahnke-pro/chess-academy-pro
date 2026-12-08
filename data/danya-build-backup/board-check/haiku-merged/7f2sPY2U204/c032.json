@@ -1,0 +1,190 @@
+{
+ "moments": [
+  {
+   "i": 142,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Use logical thinking, and do not play the move that merely looks right.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1717.5,
+     "fen": "4rR1k/qp4pp/6b1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 2 29",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "4r2k/qp4pp/5Rb1/2b1Q3/P1B5/7P/1B4P1/3R3K w - - 1 29",
+     "boardLine": [
+      "Rf8+"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1718.7
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "The rook cannot leave the e-file.",
+     "moves": [],
+     "squares": [
+      "e8"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "e8"
+      }
+     ],
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1717.5,
+     "fen": "4rR1k/qp4pp/6b1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 2 29",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "4r2k/qp4pp/5Rb1/2b1Q3/P1B5/7P/1B4P1/3R3K w - - 1 29",
+     "boardLine": [
+      "Rf8+"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1718.7
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Black's rook on e8 really does attack White's queen on e5.",
+     "moves": [],
+     "squares": [
+      "e8",
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "e8"
+      }
+     ],
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1717.5,
+     "fen": "4rR1k/qp4pp/6b1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 2 29",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "4r2k/qp4pp/5Rb1/2b1Q3/P1B5/7P/1B4P1/3R3K w - - 1 29",
+     "boardLine": [
+      "Rf8+"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1718.7
+    },
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "Taking on g6 cuts away the support of that rook.",
+     "moves": [
+      "Rxg6"
+     ],
+     "squares": [
+      "g6"
+     ],
+     "pieces": [],
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1712.5,
+     "fen": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 56,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Rxg6",
+     "t": 1718.7
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Taking on g6 leads to checkmate, he says.",
+     "moves": [
+      "Rxg6"
+     ],
+     "squares": [
+      "g6"
+     ],
+     "pieces": [],
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1712.5,
+     "fen": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 56,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Rxg6",
+     "t": 1718.7
+    }
+   ]
+  },
+  {
+   "i": 143,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Look for the concrete ideas in the position, not only what a tactics book shows.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1752.5,
+     "fen": "r4rk1/1p3ppp/1q6/1Bb4b/P3p3/1Q3N1P/1B3PP1/R4RK1 w - - 0 18",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1751.2
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "White takes with the bishop rather than the rook, because White did not want to give away that bishop.",
+     "moves": [],
+     "squares": [
+      "c8"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1752.5,
+     "fen": "r4rk1/1p3ppp/1q6/1Bb4b/P3p3/1Q3N1P/1B3PP1/R4RK1 w - - 0 18",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1751.2
+    }
+   ]
+  }
+ ]
+}

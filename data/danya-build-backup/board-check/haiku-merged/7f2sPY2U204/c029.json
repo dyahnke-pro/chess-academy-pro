@@ -1,0 +1,223 @@
+{
+ "moments": [
+  {
+   "i": 136,
+   "ideas": [
+    {
+     "kind": "tactic-missed",
+     "about": "try",
+     "text": "Knight to d7 is wrong, because the rook takes on d7 and White cannot recapture since the queen is undefended.",
+     "moves": [
+      "Nd7",
+      "Rxd7"
+     ],
+     "squares": [
+      "d7",
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "d7"
+      },
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "e5"
+      }
+     ],
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1522.5,
+     "fen": "3r1rk1/1p3ppp/1q6/1Bb1N2b/P3p3/1Q5P/1B3PP1/R4RK1 w - - 2 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 36,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1523.6
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Always check for undefended pieces, especially in queen standoffs, which are hotbeds of tactics.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1522.5,
+     "fen": "3r1rk1/1p3ppp/1q6/1Bb1N2b/P3p3/1Q5P/1B3PP1/R4RK1 w - - 2 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 36,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1523.6
+    }
+   ]
+  },
+  {
+   "i": 137,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Queen to e5 puts more pressure on the g7 pawn, and Black's bishop goes back.",
+     "moves": [
+      "Qe5"
+     ],
+     "squares": [
+      "e5",
+      "g7"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "e5"
+      }
+     ],
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1557.5,
+     "fen": "3r1rk1/1p1N1ppp/1q4b1/1Bb5/P3p3/6QP/1B3PP1/R4RK1 b - - 5 20",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "3r1rk1/1p3ppp/1q4b1/1Bb1N3/P3p3/6QP/1B3PP1/R4RK1 w - - 4 20",
+     "boardLine": [
+      "Nd7"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1556.1
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "He says there is no need to take the bishop or rush to trade, and that the knight is very strong.",
+     "moves": [],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "e5"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1557.5,
+     "fen": "3r1rk1/1p1N1ppp/1q4b1/1Bb5/P3p3/6QP/1B3PP1/R4RK1 b - - 5 20",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "3r1rk1/1p3ppp/1q4b1/1Bb1N3/P3p3/6QP/1B3PP1/R4RK1 w - - 4 20",
+     "boardLine": [
+      "Nd7"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1556.1
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "The bishop on b2 is still undefended, and that needs to be noted.",
+     "moves": [],
+     "squares": [
+      "b2"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "b2"
+      }
+     ],
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1557.5,
+     "fen": "3r1rk1/1p1N1ppp/1q4b1/1Bb5/P3p3/6QP/1B3PP1/R4RK1 b - - 5 20",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "3r1rk1/1p3ppp/1q4b1/1Bb1N3/P3p3/6QP/1B3PP1/R4RK1 w - - 4 20",
+     "boardLine": [
+      "Nd7"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1556.1
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Rook to d1 is played, and e3 is no longer dangerous because Black has no pieces to follow it up.",
+     "moves": [
+      "Rad1"
+     ],
+     "squares": [
+      "d1",
+      "e3"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "d1"
+      }
+     ],
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1557.5,
+     "fen": "3r1rk1/1p1N1ppp/1q4b1/1Bb5/P3p3/6QP/1B3PP1/R4RK1 b - - 5 20",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "3r1rk1/1p3ppp/1q4b1/1Bb1N3/P3p3/6QP/1B3PP1/R4RK1 w - - 4 20",
+     "boardLine": [
+      "Nd7"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1556.1
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "If Black takes on d7, Black gets two pieces for the rook.",
+     "moves": [
+      "Rxd7"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1557.5,
+     "fen": "3r1rk1/1p1N1ppp/1q4b1/1Bb5/P3p3/6QP/1B3PP1/R4RK1 b - - 5 20",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "3r1rk1/1p3ppp/1q4b1/1Bb1N3/P3p3/6QP/1B3PP1/R4RK1 w - - 4 20",
+     "boardLine": [
+      "Nd7"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1556.1
+    }
+   ]
+  }
+ ]
+}

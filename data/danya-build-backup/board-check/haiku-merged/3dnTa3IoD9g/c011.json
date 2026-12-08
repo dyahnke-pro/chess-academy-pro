@@ -1,0 +1,189 @@
+{
+ "moments": [
+  {
+   "i": 43,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Taking the knight is just as unimpressive as the options before it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 602.5,
+     "fen": "r1b2rk1/2q2ppp/pp2pb2/4p3/Pn3P2/2NBQ3/1PPB2PP/R4R1K w - - 0 17",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/1p1p1ppp/p1n1p3/8/4P3/2Q5/PPP1BPPP/RNB2RK1 b kq - 3 9",
+     "boardLine": [
+      "Qc7",
+      "Qe3",
+      "Nc3",
+      "Be7",
+      "f4",
+      "O-O",
+      "Kh1",
+      "d6",
+      "a4",
+      "Nb4",
+      "Bd3",
+      "Bf6",
+      "e5",
+      "dxe5",
+      "Bd2",
+      "b6"
+     ],
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 604.4,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "In a tactical position you have to borrow a positional idea, and a square-clearing move is often easier to find than a tactic like e5.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 602.5,
+     "fen": "r1b2rk1/2q2ppp/pp2pb2/4p3/Pn3P2/2NBQ3/1PPB2PP/R4R1K w - - 0 17",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/1p1p1ppp/p1n1p3/8/4P3/2Q5/PPP1BPPP/RNB2RK1 b kq - 3 9",
+     "boardLine": [
+      "Qc7",
+      "Qe3",
+      "Nc3",
+      "Be7",
+      "f4",
+      "O-O",
+      "Kh1",
+      "d6",
+      "a4",
+      "Nb4",
+      "Bd3",
+      "Bf6",
+      "e5",
+      "dxe5",
+      "Bd2",
+      "b6"
+     ],
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 604.4,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "He says you still cannot take the rook here.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 602.5,
+     "fen": "r1b2rk1/2q2ppp/pp2pb2/4p3/Pn3P2/2NBQ3/1PPB2PP/R4R1K w - - 0 17",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/1p1p1ppp/p1n1p3/8/4P3/2Q5/PPP1BPPP/RNB2RK1 b kq - 3 9",
+     "boardLine": [
+      "Qc7",
+      "Qe3",
+      "Nc3",
+      "Be7",
+      "f4",
+      "O-O",
+      "Kh1",
+      "d6",
+      "a4",
+      "Nb4",
+      "Bd3",
+      "Bf6",
+      "e5",
+      "dxe5",
+      "Bd2",
+      "b6"
+     ],
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 604.4,
+     "boardEye": "ok"
+    }
+   ]
+  },
+  {
+   "i": 44,
+   "ideas": [
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "This is a stock example of the idea, and it shows up a great many times.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 637.5,
+     "fen": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 55,
+     "t": 639.6
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "After dxe5, f5 is the wrong follow-up, because it lets Black clear the centre with e4 and reactivate the bishop.",
+     "moves": [
+      "f5",
+      "e4"
+     ],
+     "squares": [
+      "f5",
+      "e4"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 637.5,
+     "fen": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 55,
+     "t": 639.6
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Setting up e5 with a capture on f6 is a setup move for this idea.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5",
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 637.5,
+     "fen": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 55,
+     "t": 639.6
+    }
+   ]
+  }
+ ]
+}

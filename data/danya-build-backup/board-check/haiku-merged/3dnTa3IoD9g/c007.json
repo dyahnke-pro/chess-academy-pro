@@ -1,0 +1,266 @@
+{
+ "moments": [
+  {
+   "i": 35,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "a4 is a natural move because it stops b5.",
+     "moves": [
+      "a4"
+     ],
+     "squares": [
+      "a4",
+      "b5"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 307.5,
+     "fen": "r1b2rk1/1pq1bppp/p1npp3/8/4PP2/2N1Q3/PPP1B1PP/R1B2R1K w - - 0 13",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/1p1p1ppp/p1n1p3/8/4P3/2Q5/PPP1BPPP/RNB2RK1 b kq - 3 9",
+     "boardLine": [
+      "Qc7",
+      "Qe3",
+      "Nc3",
+      "Be7",
+      "f4",
+      "O-O",
+      "Kh1",
+      "d6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 323.2
+    },
+    {
+     "kind": "weakness",
+     "about": "try",
+     "text": "The drawback of a4 is that it weakens b4, so c2 comes under attack.",
+     "moves": [
+      "a4"
+     ],
+     "squares": [
+      "b4",
+      "c2"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 307.5,
+     "fen": "r1b2rk1/1pq1bppp/p1npp3/8/4PP2/2N1Q3/PPP1B1PP/R1B2R1K w - - 0 13",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/1p1p1ppp/p1n1p3/8/4P3/2Q5/PPP1BPPP/RNB2RK1 b kq - 3 9",
+     "boardLine": [
+      "Qc7",
+      "Qe3",
+      "Nc3",
+      "Be7",
+      "f4",
+      "O-O",
+      "Kh1",
+      "d6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 323.2
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "He says he played bishop to d3.",
+     "moves": [
+      "Bd3"
+     ],
+     "squares": [
+      "d3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "d3"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 317.5,
+     "fen": "r1b2rk1/1pq1bppp/p2pp3/8/Pn2PP2/2N1Q3/1PP1B1PP/R1B2R1K w - - 1 14",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/1p1p1ppp/p1n1p3/8/4P3/2Q5/PPP1BPPP/RNB2RK1 b kq - 3 9",
+     "boardLine": [
+      "Qc7",
+      "Qe3",
+      "Nc3",
+      "Be7",
+      "f4",
+      "O-O",
+      "Kh1",
+      "d6",
+      "a4",
+      "Nb4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 323.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "If Black had found the right move, White would already be borderline worse.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 322.5,
+     "fen": "r1b2rk1/1pq1bppp/p2pp3/8/Pn2PP2/2NBQ3/1PP3PP/R1B2R1K b - - 2 14",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/1p1p1ppp/p1n1p3/8/4P3/2Q5/PPP1BPPP/RNB2RK1 b kq - 3 9",
+     "boardLine": [
+      "Qc7",
+      "Qe3",
+      "Nc3",
+      "Be7",
+      "f4",
+      "O-O",
+      "Kh1",
+      "d6",
+      "a4",
+      "Nb4",
+      "Bd3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 323.2
+    }
+   ]
+  },
+  {
+   "i": 36,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "The bishop move he names is natural and feels good on the long diagonal, but it starts a losing sequence.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 357.5,
+     "fen": "r1b2rk1/1pq2ppp/p2ppb2/8/Pn2PP2/2NBQ3/1PP3PP/R1B2R1K w - - 3 15",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/1p1p1ppp/p1n1p3/8/4P3/2Q5/PPP1BPPP/RNB2RK1 b kq - 3 9",
+     "boardLine": [
+      "Qc7",
+      "Qe3",
+      "Nc3",
+      "Be7",
+      "f4",
+      "O-O",
+      "Kh1",
+      "d6",
+      "a4",
+      "Nb4",
+      "Bd3",
+      "Bf6"
+     ],
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 358.4
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "try",
+     "text": "Black is lost by force within three moves, and the queen is not even hanging.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 357.5,
+     "fen": "r1b2rk1/1pq2ppp/p2ppb2/8/Pn2PP2/2NBQ3/1PP3PP/R1B2R1K w - - 3 15",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/1p1p1ppp/p1n1p3/8/4P3/2Q5/PPP1BPPP/RNB2RK1 b kq - 3 9",
+     "boardLine": [
+      "Qc7",
+      "Qe3",
+      "Nc3",
+      "Be7",
+      "f4",
+      "O-O",
+      "Kh1",
+      "d6",
+      "a4",
+      "Nb4",
+      "Bd3",
+      "Bf6"
+     ],
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 358.4
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "The correct move for Black was d5, which looks odd because it allows exd5.",
+     "moves": [
+      "d5",
+      "exd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "d5"
+      }
+     ],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 357.5,
+     "fen": "r1b2rk1/1pq2ppp/p2ppb2/8/Pn2PP2/2NBQ3/1PP3PP/R1B2R1K w - - 3 15",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/1p1p1ppp/p1n1p3/8/4P3/2Q5/PPP1BPPP/RNB2RK1 b kq - 3 9",
+     "boardLine": [
+      "Qc7",
+      "Qe3",
+      "Nc3",
+      "Be7",
+      "f4",
+      "O-O",
+      "Kh1",
+      "d6",
+      "a4",
+      "Nb4",
+      "Bd3",
+      "Bf6"
+     ],
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 358.4
+    }
+   ]
+  }
+ ]
+}

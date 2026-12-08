@@ -1,0 +1,158 @@
+{
+ "moments": [
+  {
+   "i": 55,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After Kh6, Black is completely lost, down a lot of material with the king wide open, and that is the combination.",
+     "moves": [
+      "Kh6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 1037.5,
+     "fen": "r1bqkb1r/1p1p1ppp/p1n1p3/8/4P3/4Q3/PPP1BPPP/RNB2RK1 b kq - 3 9",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/1p1p1ppp/p1n1p3/8/3QP3/8/PPP1BPPP/RNB2RK1 w kq - 2 9",
+     "boardLine": [
+      "Qe3"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1026.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "After Be7 Black is lost by force.",
+     "moves": [
+      "Be7"
+     ],
+     "squares": [
+      "e7"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 1037.5,
+     "fen": "r1bqkb1r/1p1p1ppp/p1n1p3/8/4P3/4Q3/PPP1BPPP/RNB2RK1 b kq - 3 9",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/1p1p1ppp/p1n1p3/8/3QP3/8/PPP1BPPP/RNB2RK1 w kq - 2 9",
+     "boardLine": [
+      "Qe3"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1026.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "If Black had taken on d3, White would have the advantage, but Black could still hold on.",
+     "moves": [
+      "Nxd3"
+     ],
+     "squares": [
+      "d3"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 1037.5,
+     "fen": "r1bqkb1r/1p1p1ppp/p1n1p3/8/4P3/4Q3/PPP1BPPP/RNB2RK1 b kq - 3 9",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/1p1p1ppp/p1n1p3/8/3QP3/8/PPP1BPPP/RNB2RK1 w kq - 2 9",
+     "boardLine": [
+      "Qe3"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1026.2
+    },
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "The opponent in that round six game was not highly rated, and the game was not important.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 1037.5,
+     "fen": "r1bqkb1r/1p1p1ppp/p1n1p3/8/4P3/4Q3/PPP1BPPP/RNB2RK1 b kq - 3 9",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/1p1p1ppp/p1n1p3/8/3QP3/8/PPP1BPPP/RNB2RK1 w kq - 2 9",
+     "boardLine": [
+      "Qe3"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1026.2
+    }
+   ]
+  },
+  {
+   "i": 56,
+   "ideas": [
+    {
+     "kind": "history",
+     "about": "board",
+     "text": "This round seven game was added to the database, and it was the first classical game he has played in two years.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 1062.5,
+     "fen": "r1bqkb1r/1p1p1ppp/p1n1p3/8/4P3/4Q3/PPP1BPPP/RNB2RK1 b kq - 3 9",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/1p1p1ppp/p1n1p3/8/3QP3/8/PPP1BPPP/RNB2RK1 w kq - 2 9",
+     "boardLine": [
+      "Qe3"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1061.4
+    },
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "The round seven game has some very beautiful lines, and he offers to show its critical moments.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 1062.5,
+     "fen": "r1bqkb1r/1p1p1ppp/p1n1p3/8/4P3/4Q3/PPP1BPPP/RNB2RK1 b kq - 3 9",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/1p1p1ppp/p1n1p3/8/3QP3/8/PPP1BPPP/RNB2RK1 w kq - 2 9",
+     "boardLine": [
+      "Qe3"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1061.4
+    }
+   ]
+  }
+ ]
+}

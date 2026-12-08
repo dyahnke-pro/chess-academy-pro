@@ -1,0 +1,348 @@
+{
+ "moments": [
+  {
+   "i": 30,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Black's queen move to e7 would drive White's queen away from d6.",
+     "moves": [
+      "Qe7"
+     ],
+     "squares": [
+      "e7",
+      "d6"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "h4"
+      }
+     ],
+     "fenBank": "r3r1k1/pp1n3p/2pQb1p1/4p3/2P1Pp1q/2N2P2/PPN3PP/R4BK1 w - - 2 20",
+     "boardT": 252.5,
+     "fen": "r3r1k1/pp1n3p/2pQb1p1/4p3/2P1Pp1q/2N2P2/PPN3PP/R4BK1 w - - 2 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5971058460",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 251.2
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "He says Black will play that queen move on the next move.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3r1k1/pp1n3p/2pQb1p1/4p3/2P1Pp1q/2N2P2/PPN3PP/R4BK1 w - - 2 20",
+     "boardT": 252.5,
+     "fen": "r3r1k1/pp1n3p/2pQb1p1/4p3/2P1Pp1q/2N2P2/PPN3PP/R4BK1 w - - 2 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5971058460",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 251.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black is up the exchange.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3r1k1/pp1n3p/2pQb1p1/4p3/2P1Pp1q/2N2P2/PPN3PP/R4BK1 w - - 2 20",
+     "boardT": 252.5,
+     "fen": "r3r1k1/pp1n3p/2pQb1p1/4p3/2P1Pp1q/2N2P2/PPN3PP/R4BK1 w - - 2 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5971058460",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 251.2
+    }
+   ]
+  },
+  {
+   "i": 31,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "White's Qc7 goes after Black's pawns.",
+     "moves": [
+      "Qc7"
+     ],
+     "squares": [
+      "c7"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "c7"
+      }
+     ],
+     "fenBank": "r3r1k1/ppQn3p/2p1b1p1/4p3/2P1Pp1q/2N2P2/PPN3PP/R4BK1 b - - 3 20",
+     "boardT": 267.5,
+     "fen": "r2qr1k1/ppQn3p/2p1b1p1/4p3/2P1Pp2/2N2P2/PPN3PP/R4BK1 w - - 4 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5971058460",
+     "boardPly": 40,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 261.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He calls Qc7 a very good move.",
+     "moves": [
+      "Qc7"
+     ],
+     "squares": [
+      "c7"
+     ],
+     "pieces": [],
+     "fenBank": "r3r1k1/ppQn3p/2p1b1p1/4p3/2P1Pp1q/2N2P2/PPN3PP/R4BK1 b - - 3 20",
+     "boardT": 267.5,
+     "fen": "r2qr1k1/ppQn3p/2p1b1p1/4p3/2P1Pp2/2N2P2/PPN3PP/R4BK1 w - - 4 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5971058460",
+     "boardPly": 40,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 261.0
+    }
+   ]
+  },
+  {
+   "i": 32,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "He says he is going to play his queen to d8.",
+     "moves": [
+      "Qd8"
+     ],
+     "squares": [
+      "d8"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "d8"
+      }
+     ],
+     "fenBank": "r2qr1k1/ppQn3p/2p1b1p1/4p3/2P1Pp2/2N2P2/PPN3PP/R4BK1 w - - 4 21",
+     "boardT": 267.5,
+     "fen": "r2qr1k1/ppQn3p/2p1b1p1/4p3/2P1Pp2/2N2P2/PPN3PP/R4BK1 w - - 4 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5971058460",
+     "boardPly": 40,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 267.2
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "A suggested alternative would blunder the pawn, he says.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r2qr1k1/ppQn3p/2p1b1p1/4p3/2P1Pp2/2N2P2/PPN3PP/R4BK1 w - - 4 21",
+     "boardT": 267.5,
+     "fen": "r2qr1k1/ppQn3p/2p1b1p1/4p3/2P1Pp2/2N2P2/PPN3PP/R4BK1 w - - 4 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5971058460",
+     "boardPly": 40,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 267.2
+    }
+   ]
+  },
+  {
+   "i": 33,
+   "ideas": [
+    {
+     "kind": "trade",
+     "about": "board",
+     "text": "White takes the queen on d8, a queen trade.",
+     "moves": [
+      "Qxd8"
+     ],
+     "squares": [
+      "d8"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d8"
+      }
+     ],
+     "fenBank": "r2Qr1k1/pp1n3p/2p1b1p1/4p3/2P1Pp2/2N2P2/PPN3PP/R4BK1 b - - 0 21",
+     "boardT": 267.5,
+     "fen": "r2Qr1k1/pp1n3p/2p1b1p1/4p3/2P1Pp2/2N2P2/PPN3PP/R4BK1 b - - 0 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5971058460",
+     "boardPly": 40,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Qxd8",
+     "t": 269.8
+    }
+   ]
+  },
+  {
+   "i": 34,
+   "ideas": [
+    {
+     "kind": "trade",
+     "about": "board",
+     "text": "Black recaptures on d8 with the rook from a8.",
+     "moves": [
+      "Raxd8"
+     ],
+     "squares": [
+      "d8"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "a8"
+      }
+     ],
+     "fenBank": "3rr1k1/pp1n3p/2p1b1p1/4p3/2P1Pp2/2N2P2/PPN3PP/R4BK1 w - - 0 22",
+     "boardT": 272.5,
+     "fen": "3rr1k1/pp1n3p/2p1b1p1/4p3/2P1Pp2/2N2P2/PPN2KPP/R4B2 b - - 1 22",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5971058460",
+     "boardPly": 43,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 271.5
+    }
+   ]
+  },
+  {
+   "i": 35,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "He says he had planned to trade queens with ...Qb6 instead.",
+     "moves": [
+      "Qb6"
+     ],
+     "squares": [
+      "b6"
+     ],
+     "pieces": [],
+     "fenBank": "3rr1k1/pp1n3p/2p1b1p1/4p3/2P1Pp2/2N2P2/PPN2KPP/R4B2 b - - 1 22",
+     "boardT": 282.5,
+     "fen": "3rr1k1/pp1n3p/2p1b1p1/4p3/2P1Pp2/2N2P2/PPN2KPP/R4B2 b - - 1 22",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5971058460",
+     "boardPly": 43,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 281.0
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "He asks viewers who followed the previous King's Indian game to recall where the knight goes.",
+     "moves": [],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "d7"
+      }
+     ],
+     "fenBank": "3rr1k1/pp1n3p/2p1b1p1/4p3/2P1Pp2/2N2P2/PPN2KPP/R4B2 b - - 1 22",
+     "boardT": 282.5,
+     "fen": "3rr1k1/pp1n3p/2p1b1p1/4p3/2P1Pp2/2N2P2/PPN2KPP/R4B2 b - - 1 22",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5971058460",
+     "boardPly": 43,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 281.0
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "He asks where Black's knight on d7 should go.",
+     "moves": [],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "d7"
+      }
+     ],
+     "fenBank": "3rr1k1/pp1n3p/2p1b1p1/4p3/2P1Pp2/2N2P2/PPN2KPP/R4B2 b - - 1 22",
+     "boardT": 282.5,
+     "fen": "3rr1k1/pp1n3p/2p1b1p1/4p3/2P1Pp2/2N2P2/PPN2KPP/R4B2 b - - 1 22",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5971058460",
+     "boardPly": 43,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 281.0
+    }
+   ]
+  }
+ ]
+}

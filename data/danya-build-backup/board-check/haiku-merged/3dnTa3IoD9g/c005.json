@@ -1,0 +1,176 @@
+{
+ "moments": [
+  {
+   "i": 26,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "He says the bishop drops back to e2, and the knight goes to c6.",
+     "moves": [
+      "Be2"
+     ],
+     "squares": [
+      "e2"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "e2"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "r1bqkb1r/1p1pnppp/p3p3/8/3QP3/8/PPP1BPPP/RNB2RK1 b kq - 1 8",
+     "boardT": 197.5,
+     "fen": "r1bqkb1r/1p1pnppp/p3p3/8/3QP3/8/PPP1BPPP/RNB2RK1 b kq - 1 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "141142871253",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 197.2
+    }
+   ]
+  },
+  {
+   "i": 27,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "He admits he committed a small inaccuracy himself, and says the correct move was a queen move.",
+     "moves": [
+      "Nc6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "kindWas": "other",
+     "sub": "self-assessment",
+     "fenBank": "r1bqkb1r/1p1p1ppp/p1n1p3/8/3QP3/8/PPP1BPPP/RNB2RK1 w kq - 2 9",
+     "boardT": 197.5,
+     "fen": "r1bqkb1r/1p1p1ppp/p1n1p3/8/3QP3/8/PPP1BPPP/RNB2RK1 w kq - 2 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "141142871253",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Nc6",
+     "t": 202.0
+    }
+   ]
+  },
+  {
+   "i": 28,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Qc3 looks like an odd move, but it stops Black developing the bishop, and Black has a very hard time solving that problem.",
+     "moves": [
+      "Qc3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "c3"
+      }
+     ],
+     "fenBank": "r1bqkb1r/1p1p1ppp/p1n1p3/8/4P3/2Q5/PPP1BPPP/RNB2RK1 b kq - 3 9",
+     "boardT": 212.5,
+     "fen": "r1bqkb1r/1p1p1ppp/p1n1p3/8/4P3/2Q5/PPP1BPPP/RNB2RK1 b kq - 3 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "141142871253",
+     "boardPly": 17,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 211.0
+    }
+   ]
+  },
+  {
+   "i": 29,
+   "ideas": []
+  },
+  {
+   "i": 30,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "After the queen trade Black is worse, because of the pawn structure and the weak dark squares.",
+     "moves": [
+      "Qxf6",
+      "gxf6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/1p1p1p1p/p1n1pp2/8/4P3/8/PPP1BPPP/RNB2RK1 w kq - 0 11",
+     "boardT": 217.5,
+     "fen": "r1b1kb1r/1p1p1ppp/p1n1pq2/8/4P3/2Q5/PPP1BPPP/RNB2RK1 w kq - 4 10",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/1p1p1ppp/p1n1p3/8/4P3/2Q5/PPP1BPPP/RNB2RK1 b kq - 3 9",
+     "boardLine": [
+      "Qf6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 2,
+     "t": 221.0,
+     "boardEye": "ok"
+    }
+   ]
+  },
+  {
+   "i": 31,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "c3 is really good for White.",
+     "moves": [
+      "c3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "c3"
+      }
+     ],
+     "fenBank": "r1b1kb1r/1p1p1p1p/p1n1pp2/8/4P3/2P5/PP2BPPP/RNB2RK1 b kq - 0 11",
+     "boardT": 227.5,
+     "fen": "r1bqkb1r/1p1p1ppp/p1n1p3/8/4P3/2Q5/PPP1BPPP/RNB2RK1 b kq - 3 9",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "141142871253",
+     "boardPly": 17,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 224.8
+    }
+   ]
+  }
+ ]
+}

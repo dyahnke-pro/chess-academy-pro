@@ -1,0 +1,426 @@
+{
+ "moments": [
+  {
+   "i": 12,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says White's king move to h1 is the best move, and that White knows it.",
+     "moves": [
+      "Kh1"
+     ],
+     "squares": [
+      "h1"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqr1k1/pp3pbp/2pp1np1/8/2PNP3/2N2P2/PP2B1PP/R1BQ1R1K b - - 1 10",
+     "boardT": 67.5,
+     "fen": "rnbqr1k1/pp3pbp/2pp1np1/8/2PNP3/2N2P2/PP2B1PP/R1BQ1R1K b - - 1 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5971058460",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Kh1",
+     "t": 72.5
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black's next step is to bring the knight out.",
+     "moves": [],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "f6"
+      }
+     ],
+     "fenBank": "rnbqr1k1/pp3pbp/2pp1np1/8/2PNP3/2N2P2/PP2B1PP/R1BQ1R1K b - - 1 10",
+     "boardT": 72.5,
+     "fen": "rnbqr1k1/pp3pbp/2pp1np1/8/2PNP3/2N2P2/PP2B1PP/R1BQ1R1K b - - 1 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5971058460",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 72.5
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Black's Nh5 is the knight move he is describing.",
+     "moves": [
+      "Nh5"
+     ],
+     "squares": [
+      "h5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "h5"
+      }
+     ],
+     "fenBank": "rnbqr1k1/pp3pbp/2pp2p1/7n/2PNP3/2N2P2/PP2B1PP/R1BQ1R1K w - - 2 11",
+     "boardT": 82.5,
+     "fen": "rnbqr1k1/pp3pbp/2pp2p1/7n/2PNP3/2N2P2/PP2B1PP/R1BQ1R1K w - - 2 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5971058460",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 80.2
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "Anyone who followed his previous King's Indian game should not be surprised by Nh5.",
+     "moves": [
+      "Nh5"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqr1k1/pp3pbp/2pp2p1/7n/2PNP3/2N2P2/PP2B1PP/R1BQ1R1K w - - 2 11",
+     "boardT": 82.5,
+     "fen": "rnbqr1k1/pp3pbp/2pp2p1/7n/2PNP3/2N2P2/PP2B1PP/R1BQ1R1K w - - 2 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5971058460",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 80.2
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "White's Be3 opens up Qh4 as a possibility for Black.",
+     "moves": [
+      "Be3",
+      "Qh4"
+     ],
+     "squares": [
+      "e3",
+      "h4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "e3"
+      }
+     ],
+     "fenBank": "rnbqr1k1/pp3pbp/2pp2p1/7n/2PNP3/2N1BP2/PP2B1PP/R2Q1R1K b - - 3 11",
+     "boardT": 82.5,
+     "fen": "rnbqr1k1/pp3pbp/2pp2p1/7n/2PNP3/2N1BP2/PP2B1PP/R2Q1R1K b - - 3 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5971058460",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Be3",
+     "t": 93.5
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "White's bishop on e3 is undefended.",
+     "moves": [
+      "Be3"
+     ],
+     "squares": [
+      "e3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "e3"
+      }
+     ],
+     "fenBank": "rnbqr1k1/pp3pbp/2pp2p1/7n/2PNP3/2N1BP2/PP2B1PP/R2Q1R1K b - - 3 11",
+     "boardT": 82.5,
+     "fen": "rnbqr1k1/pp3pbp/2pp2p1/7n/2PNP3/2N1BP2/PP2B1PP/R2Q1R1K b - - 3 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5971058460",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Be3",
+     "t": 93.5
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Black's rook on e8 x-rays the bishop on e3.",
+     "moves": [],
+     "squares": [
+      "e8",
+      "e3"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "e8"
+      },
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "e3"
+      }
+     ],
+     "fenBank": "rnbqr1k1/pp3pbp/2pp2p1/7n/2PNP3/2N1BP2/PP2B1PP/R2Q1R1K b - - 3 11",
+     "boardT": 92.5,
+     "fen": "rnbqr1k1/pp3pbp/2pp2p1/7n/2PNP3/2N1BP2/PP2B1PP/R2Q1R1K b - - 3 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5971058460",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 93.5
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The answer is to combine the rook and the undefended bishop with f5.",
+     "moves": [
+      "f5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqr1k1/pp3pbp/2pp2p1/7n/2PNP3/2N1BP2/PP2B1PP/R2Q1R1K b - - 3 11",
+     "boardT": 92.5,
+     "fen": "rnbqr1k1/pp3pbp/2pp2p1/7n/2PNP3/2N1BP2/PP2B1PP/R2Q1R1K b - - 3 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5971058460",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 93.5
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black wants to push the f-pawn to f4.",
+     "moves": [
+      "f4"
+     ],
+     "squares": [
+      "f5",
+      "f4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "f5"
+      }
+     ],
+     "fenBank": "rnbqr1k1/pp4bp/2pp2p1/5p1n/2PNP3/2N1BP2/PP2B1PP/R2Q1R1K w - - 0 12",
+     "boardT": 107.5,
+     "fen": "rnbqr1k1/pp4bp/2pp2p1/5p1n/2PNP3/2N1BP2/PP2B1PP/R2Q1R1K w - - 0 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5971058460",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 107.8
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "A pawn on f4 would give Black's knight a stronghold.",
+     "moves": [
+      "f4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "h5"
+      }
+     ],
+     "fenBank": "rnbqr1k1/pp4bp/2pp2p1/5p1n/2PNP3/2N1BP2/PP2B1PP/R2Q1R1K w - - 0 12",
+     "boardT": 107.5,
+     "fen": "rnbqr1k1/pp4bp/2pp2p1/5p1n/2PNP3/2N1BP2/PP2B1PP/R2Q1R1K w - - 0 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5971058460",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 107.8
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He will explain how to use that, provided White does not overreact.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqr1k1/pp4bp/2pp2p1/5p1n/2PNP3/2N1BP2/PP2B1PP/R2Q1R1K w - - 0 12",
+     "boardT": 107.5,
+     "fen": "rnbqr1k1/pp4bp/2pp2p1/5p1n/2PNP3/2N1BP2/PP2B1PP/R2Q1R1K w - - 0 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5971058460",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 107.8
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "White's Qd2 stops Black's f4 push.",
+     "moves": [
+      "Qd2",
+      "f4"
+     ],
+     "squares": [
+      "d2",
+      "f4"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d2"
+      }
+     ],
+     "fenBank": "rnbqr1k1/pp4bp/2pp2p1/5p1n/2PNP3/2N1BP2/PP1QB1PP/R4R1K b - - 1 12",
+     "boardT": 122.5,
+     "fen": "rnbqr1k1/pp4bp/2pp2p1/5p1n/2PNP3/2N1BP2/PP1QB1PP/R4R1K b - - 1 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5971058460",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 122.8
+    },
+    {
+     "kind": "other-game",
+     "about": "try",
+     "text": "He names this idea after Sam Shankland and asks whether f4 can be played anyway.",
+     "moves": [
+      "f4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqr1k1/pp4bp/2pp2p1/5p1n/2PNP3/2N1BP2/PP1QB1PP/R4R1K b - - 1 12",
+     "boardT": 122.5,
+     "fen": "rnbqr1k1/pp4bp/2pp2p1/5p1n/2PNP3/2N1BP2/PP1QB1PP/R4R1K b - - 1 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5971058460",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 122.8
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "ideas": [
+    {
+     "kind": "trade",
+     "about": "board",
+     "text": "f4 is playable because if White captures on f4, Black recaptures.",
+     "moves": [
+      "f4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "f4"
+      }
+     ],
+     "fenBank": "rnbqr1k1/pp4bp/2pp2p1/7n/2PNPp2/2N1BP2/PP1QB1PP/R4R1K w - - 0 13",
+     "boardT": 132.5,
+     "fen": "rnbqr1k1/pp4bp/2pp2p1/7n/2PNPp2/2N1BP2/PP1QB1PP/R4R1K w - - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5971058460",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 134.0
+    }
+   ]
+  }
+ ]
+}

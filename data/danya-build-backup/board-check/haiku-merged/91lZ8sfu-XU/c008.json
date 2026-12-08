@@ -1,0 +1,288 @@
+{
+ "moments": [
+  {
+   "i": 36,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Queen to h3 is not a terrible move, if White follows it up correctly.",
+     "moves": [
+      "Qh3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "h3"
+      }
+     ],
+     "fenBank": "r3r1k1/ppbn1ppp/2p5/2Pp1p2/3Pn3/1P2PNPq/PBQN1P1P/3R1RK1 w - - 1 17",
+     "boardT": 497.5,
+     "fen": "r3r1k1/ppbn1ppp/2p5/2Pp1p2/3Pn3/1P2PNPq/PBQN1P1P/3R1RK1 w - - 1 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37607990419",
+     "boardPly": 31,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Qh3",
+     "t": 502.7
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black keeps pursuing the plan.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3r1k1/ppbn1ppp/2p5/2Pp1p2/3Pn3/1P2PNPq/PBQN1P1P/3R1RK1 w - - 1 17",
+     "boardT": 502.5,
+     "fen": "r3r1k1/ppbn1ppp/2p5/2Pp1p2/3Pn2N/1P2P1Pq/PBQN1P1P/3R1RK1 b - - 2 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37607990419",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 502.7
+    }
+   ]
+  },
+  {
+   "i": 37,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Knight from d7 to f6 is worth a moment to see whether it does anything.",
+     "moves": [
+      "Ndf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "d7"
+      }
+     ],
+     "fenBank": "r3r1k1/ppbn1ppp/2p5/2Pp1p2/3Pn2N/1P2P1Pq/PBQN1P1P/3R1RK1 b - - 2 17",
+     "boardT": 512.5,
+     "fen": "r3r1k1/ppbn1ppp/2p5/2Pp1p2/3Pn2N/1P2P1Pq/PBQN1P1P/3R1RK1 b - - 2 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37607990419",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 522.7
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Knight to g4 is still possible, though it gives up the f5 pawn.",
+     "moves": [
+      "Ng4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "d7"
+      }
+     ],
+     "fenBank": "r3r1k1/ppbn1ppp/2p5/2Pp1p2/3Pn2N/1P2P1Pq/PBQN1P1P/3R1RK1 b - - 2 17",
+     "boardT": 522.5,
+     "fen": "r3r1k1/ppb2ppp/2p2n2/2Pp1p2/3Pn2N/1P2P1Pq/PBQN1P1P/3R1RK1 w - - 3 18",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37607990419",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 522.7
+    },
+    {
+     "kind": "weakness",
+     "about": "try",
+     "text": "Going to g4 means giving up the f5 pawn.",
+     "moves": [],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "f5"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "r3r1k1/ppbn1ppp/2p5/2Pp1p2/3Pn2N/1P2P1Pq/PBQN1P1P/3R1RK1 b - - 2 17",
+     "boardT": 522.5,
+     "fen": "r3r1k1/ppb2ppp/2p2n2/2Pp1p2/3Pn2N/1P2P1Pq/PBQN1P1P/3R1RK1 w - - 3 18",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37607990419",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 522.7
+    }
+   ]
+  },
+  {
+   "i": 38,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The f5 pawn is totally unimportant here.",
+     "moves": [],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "f5"
+      }
+     ],
+     "fenBank": "r3r1k1/ppb2ppp/2p2n2/2Pp1p2/3Pn2N/1P2P1Pq/PBQN1P1P/3R1RK1 w - - 3 18",
+     "boardT": 547.5,
+     "fen": "r3r1k1/ppb2ppp/2p5/2Pp1p2/3Pn1nN/1P2PNPq/PBQ2P1P/3R1RK1 w - - 5 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37607990419",
+     "boardPly": 36,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 548.8
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Queen on h3 with a knight on g4 is an important pattern to understand tactically.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3r1k1/ppb2ppp/2p2n2/2Pp1p2/3Pn2N/1P2P1Pq/PBQN1P1P/3R1RK1 w - - 3 18",
+     "boardT": 547.5,
+     "fen": "r3r1k1/ppb2ppp/2p5/2Pp1p2/3Pn1nN/1P2PNPq/PBQ2P1P/3R1RK1 w - - 5 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37607990419",
+     "boardPly": 36,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 548.8
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Ask what Black's objective is and how the game will be won.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3r1k1/ppb2ppp/2p2n2/2Pp1p2/3Pn2N/1P2P1Pq/PBQN1P1P/3R1RK1 w - - 3 18",
+     "boardT": 547.5,
+     "fen": "r3r1k1/ppb2ppp/2p5/2Pp1p2/3Pn1nN/1P2PNPq/PBQ2P1P/3R1RK1 w - - 5 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37607990419",
+     "boardPly": 36,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 548.8
+    }
+   ]
+  },
+  {
+   "i": 39,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black wins this game by getting rid of the knight on f3.",
+     "moves": [],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "f3"
+      }
+     ],
+     "fenBank": "r3r1k1/ppb2ppp/2p2n2/2Pp1p2/3Pn2N/1P2PNPq/PBQ2P1P/3R1RK1 b - - 4 18",
+     "boardT": 572.5,
+     "fen": "r3r1k1/ppb2ppp/2p5/2Pp1p2/3Pn1n1/1P2PNPq/PBQ2PNP/3R1RK1 b - - 6 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37607990419",
+     "boardPly": 37,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 572.0
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Only a knight can remove that knight on f3, he says.",
+     "moves": [],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "f3"
+      }
+     ],
+     "fenBank": "r3r1k1/ppb2ppp/2p2n2/2Pp1p2/3Pn2N/1P2PNPq/PBQ2P1P/3R1RK1 b - - 4 18",
+     "boardT": 572.5,
+     "fen": "r3r1k1/ppb2ppp/2p5/2Pp1p2/3Pn1n1/1P2PNPq/PBQ2PNP/3R1RK1 b - - 6 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37607990419",
+     "boardPly": 37,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 572.0
+    }
+   ]
+  }
+ ]
+}

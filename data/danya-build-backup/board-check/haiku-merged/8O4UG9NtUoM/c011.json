@@ -1,0 +1,200 @@
+{
+ "moments": [
+  {
+   "i": 50,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Giving up a pawn can be worthwhile when far ahead in material.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5rk1/5pp1/7p/8/1QpP2b1/3q1N2/P4PPP/R4RK1 w - - 1 22",
+     "boardT": 762.5,
+     "fen": "5rk1/5pp1/7p/4N3/1QpP2b1/3q4/P4PPP/R4RK1 b - - 2 22",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 43,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 761.2
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Restoring material balance is not the goal when you are winning.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5rk1/5pp1/7p/8/1QpP2b1/3q1N2/P4PPP/R4RK1 w - - 1 22",
+     "boardT": 762.5,
+     "fen": "5rk1/5pp1/7p/4N3/1QpP2b1/3q4/P4PPP/R4RK1 b - - 2 22",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 43,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 761.2
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Use judgment; do not sacrifice pawns just because it looks good.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5rk1/5pp1/7p/8/1QpP2b1/3q1N2/P4PPP/R4RK1 w - - 1 22",
+     "boardT": 762.5,
+     "fen": "5rk1/5pp1/7p/4N3/1QpP2b1/3q4/P4PPP/R4RK1 b - - 2 22",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 43,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 761.2
+    }
+   ]
+  },
+  {
+   "i": 51,
+   "ideas": []
+  },
+  {
+   "i": 52,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "When far ahead, keeping every inch of your kingdom is an obsession.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5rk1/5pp1/7p/4N3/1QpP2b1/3q4/P4PPP/R4RK1 b - - 2 22",
+     "boardT": 807.5,
+     "fen": "5rk1/5pp1/4b2p/8/1Q1P4/3p4/P4PPP/R4RK1 w - - 0 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 46,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 802.7
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Taking on f8 would be unnecessary simplification.",
+     "moves": [],
+     "squares": [
+      "f8"
+     ],
+     "pieces": [],
+     "fenBank": "5rk1/5pp1/7p/4N3/1QpP2b1/3q4/P4PPP/R4RK1 b - - 2 22",
+     "boardT": 807.5,
+     "fen": "5rk1/5pp1/4b2p/8/1Q1P4/3p4/P4PPP/R4RK1 w - - 0 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 46,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 802.7
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "He says Black cannot checkmate White with that rook.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "5rk1/5pp1/7p/4N3/1QpP2b1/3q4/P4PPP/R4RK1 b - - 2 22",
+     "boardT": 807.5,
+     "fen": "5rk1/5pp1/4b2p/8/1Q1P4/3p4/P4PPP/R4RK1 w - - 0 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 46,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 802.7
+    }
+   ]
+  },
+  {
+   "i": 53,
+   "ideas": []
+  },
+  {
+   "i": 54,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Queen and rook against rook is the ending he would go for.",
+     "moves": [
+      "Nxd3"
+     ],
+     "squares": [
+      "d3"
+     ],
+     "pieces": [],
+     "fenBank": "5rk1/5pp1/4b2p/8/1QpP4/3N4/P4PPP/R4RK1 b - - 0 23",
+     "boardT": 822.5,
+     "fen": "5rk1/5pp1/4b2p/8/1Q1P4/3p4/P4PPP/R4RK1 w - - 0 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 46,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 821.5
+    }
+   ]
+  },
+  {
+   "i": 55,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "He wants people to be careful with simplifying ideas.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "5rk1/5pp1/4b2p/8/1Q1P4/3p4/P4PPP/R4RK1 w - - 0 24",
+     "boardT": 827.5,
+     "fen": "5rk1/5pp1/4b2p/8/1Q1P4/3p4/P4PPP/R4RK1 w - - 0 24",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 46,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 827.0
+    }
+   ]
+  }
+ ]
+}

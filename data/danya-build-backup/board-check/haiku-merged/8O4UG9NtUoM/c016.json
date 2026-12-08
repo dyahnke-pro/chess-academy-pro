@@ -1,0 +1,114 @@
+{
+ "moments": [
+  {
+   "i": 69,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "The knight move was the original idea, but its secondary purpose is unclear.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppp2ppp/4p3/8/3Pp3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+     "boardT": 1097.5,
+     "fen": "r4rk1/p2n1pp1/b2b1q1p/8/2pP4/2P5/P1BN1PPP/R1BQ1RK1 w - - 2 15",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/p2n1pp1/3b1q1p/8/2pP4/2P2N2/P1B2PPP/R1BQ1RK1 w - - 0 14",
+     "boardLine": [
+      "Nd2",
+      "Ba6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1096.1
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Queen to h5 and then f5 would build a battery.",
+     "moves": [
+      "Qh5",
+      "Qf5"
+     ],
+     "squares": [
+      "h5",
+      "f5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppp2ppp/4p3/8/3Pp3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+     "boardT": 1097.5,
+     "fen": "r4rk1/p2n1pp1/b2b1q1p/8/2pP4/2P5/P1BN1PPP/R1BQ1RK1 w - - 2 15",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/p2n1pp1/3b1q1p/8/2pP4/2P2N2/P1B2PPP/R1BQ1RK1 w - - 0 14",
+     "boardLine": [
+      "Nd2",
+      "Ba6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1096.1
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "He says White can take the bishop, which he calls very nice.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "rnbqkbnr/ppp2ppp/4p3/8/3Pp3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+     "boardT": 1097.5,
+     "fen": "r4rk1/p2n1pp1/b2b1q1p/8/2pP4/2P5/P1BN1PPP/R1BQ1RK1 w - - 2 15",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/p2n1pp1/3b1q1p/8/2pP4/2P2N2/P1B2PPP/R1BQ1RK1 w - - 0 14",
+     "boardLine": [
+      "Nd2",
+      "Ba6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1096.1
+    }
+   ]
+  },
+  {
+   "i": 70,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Ask yourself whether the opponent's capture is really a threat before reacting.",
+     "moves": [
+      "Qxc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/ppp2ppp/4p3/8/3Pp3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+     "boardT": 1132.5,
+     "fen": "r1b2rk1/p2n1pp1/3b1q1p/8/2pP4/2P2N2/P1B1QPPP/R1B2RK1 b - - 1 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 27,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1130.7
+    }
+   ]
+  }
+ ]
+}

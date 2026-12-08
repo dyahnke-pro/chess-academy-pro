@@ -1,0 +1,320 @@
+{
+ "moments": [
+  {
+   "i": 37,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "try",
+     "text": "After f4 the pawn weakens many squares, and the whole king's side territory becomes weak.",
+     "moves": [
+      "f4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "f4"
+      }
+     ],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 402.5,
+     "fen": "r1b2rk1/1pq1bppp/p3p3/3p4/Pn2PP2/2NBQ3/1PP3PP/R1B2R1K w - - 0 15",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/1p1p1ppp/p1n1p3/8/4P3/2Q5/PPP1BPPP/RNB2RK1 b kq - 3 9",
+     "boardLine": [
+      "Qc7",
+      "Qe3",
+      "Nc3",
+      "Be7",
+      "f4",
+      "O-O",
+      "Kh1",
+      "d6",
+      "a4",
+      "Nb4",
+      "Bd3",
+      "d5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 393.5
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Bf6 is the next move Black would make, and it gives Black very active pieces.",
+     "moves": [
+      "Bf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 402.5,
+     "fen": "r1b2rk1/1pq1bppp/p3p3/3p4/Pn2PP2/2NBQ3/1PP3PP/R1B2R1K w - - 0 15",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/1p1p1ppp/p1n1p3/8/4P3/2Q5/PPP1BPPP/RNB2RK1 b kq - 3 9",
+     "boardLine": [
+      "Qc7",
+      "Qe3",
+      "Nc3",
+      "Be7",
+      "f4",
+      "O-O",
+      "Kh1",
+      "d6",
+      "a4",
+      "Nb4",
+      "Bd3",
+      "d5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 393.5
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "The bishop on d3 is watched by a knight, and its power is limited because Black can take it whenever Black wants.",
+     "moves": [
+      "Bd3"
+     ],
+     "squares": [
+      "d3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "d3"
+      }
+     ],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 402.5,
+     "fen": "r1b2rk1/1pq1bppp/p3p3/3p4/Pn2PP2/2NBQ3/1PP3PP/R1B2R1K w - - 0 15",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/1p1p1ppp/p1n1p3/8/4P3/2Q5/PPP1BPPP/RNB2RK1 b kq - 3 9",
+     "boardLine": [
+      "Qc7",
+      "Qe3",
+      "Nc3",
+      "Be7",
+      "f4",
+      "O-O",
+      "Kh1",
+      "d6",
+      "a4",
+      "Nb4",
+      "Bd3",
+      "d5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 393.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says the position is a slight edge for Black.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 402.5,
+     "fen": "r1b2rk1/1pq1bppp/p3p3/3p4/Pn2PP2/2NBQ3/1PP3PP/R1B2R1K w - - 0 15",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/1p1p1ppp/p1n1p3/8/4P3/2Q5/PPP1BPPP/RNB2RK1 b kq - 3 9",
+     "boardLine": [
+      "Qc7",
+      "Qe3",
+      "Nc3",
+      "Be7",
+      "f4",
+      "O-O",
+      "Kh1",
+      "d6",
+      "a4",
+      "Nb4",
+      "Bd3",
+      "d5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 393.5
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He calls his own opening play pretty sloppy.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "self-assessment",
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 402.5,
+     "fen": "r1b2rk1/1pq1bppp/p3p3/3p4/Pn2PP2/2NBQ3/1PP3PP/R1B2R1K w - - 0 15",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/1p1p1ppp/p1n1p3/8/4P3/2Q5/PPP1BPPP/RNB2RK1 b kq - 3 9",
+     "boardLine": [
+      "Qc7",
+      "Qe3",
+      "Nc3",
+      "Be7",
+      "f4",
+      "O-O",
+      "Kh1",
+      "d6",
+      "a4",
+      "Nb4",
+      "Bd3",
+      "d5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 393.5
+    }
+   ]
+  },
+  {
+   "i": 38,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Black's bishop move threatens to take something.",
+     "moves": [
+      "Bf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 442.5,
+     "fen": "r1b2rk1/1pq2ppp/p2ppb2/8/Pn2PP2/2NBQ3/1PP3PP/R1B2R1K w - - 3 15",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/1p1p1ppp/p1n1p3/8/4P3/2Q5/PPP1BPPP/RNB2RK1 b kq - 3 9",
+     "boardLine": [
+      "Qc7",
+      "Qe3",
+      "Nc3",
+      "Be7",
+      "f4",
+      "O-O",
+      "Kh1",
+      "d6",
+      "a4",
+      "Nb4",
+      "Bd3",
+      "Bf6"
+     ],
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 428.7
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "He answered the threat with Bd2.",
+     "moves": [
+      "Bd2"
+     ],
+     "squares": [
+      "d2"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "d2"
+      }
+     ],
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 442.5,
+     "fen": "r1b2rk1/1pq2ppp/p2ppb2/8/Pn2PP2/2NBQ3/1PP3PP/R1B2R1K w - - 3 15",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/1p1p1ppp/p1n1p3/8/4P3/2Q5/PPP1BPPP/RNB2RK1 b kq - 3 9",
+     "boardLine": [
+      "Qc7",
+      "Qe3",
+      "Nc3",
+      "Be7",
+      "f4",
+      "O-O",
+      "Kh1",
+      "d6",
+      "a4",
+      "Nb4",
+      "Bd3",
+      "Bf6"
+     ],
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 428.7
+    },
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "He felt that the next Black move, to b6, was something to be suspicious of, though he could not explain why at first.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "self-assessment",
+     "fenBank": "r1b1kb1r/2qp1ppp/p1n1p3/1p6/4P3/2N1Q3/PPP1BPPP/R1B2RK1 b kq - 1 11",
+     "boardT": 442.5,
+     "fen": "r1b2rk1/1pq2ppp/p2ppb2/8/Pn2PP2/2NBQ3/1PP3PP/R1B2R1K w - - 3 15",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/1p1p1ppp/p1n1p3/8/4P3/2Q5/PPP1BPPP/RNB2RK1 b kq - 3 9",
+     "boardLine": [
+      "Qc7",
+      "Qe3",
+      "Nc3",
+      "Be7",
+      "f4",
+      "O-O",
+      "Kh1",
+      "d6",
+      "a4",
+      "Nb4",
+      "Bd3",
+      "Bf6"
+     ],
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 428.7
+    }
+   ]
+  }
+ ]
+}

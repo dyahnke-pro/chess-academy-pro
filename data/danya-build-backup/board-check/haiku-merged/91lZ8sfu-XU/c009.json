@@ -1,0 +1,308 @@
+{
+ "moments": [
+  {
+   "i": 40,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The move to find here is the knight jump to g5, which he says you see once you know what to do.",
+     "moves": [
+      "Ng5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "e4"
+      }
+     ],
+     "fenBank": "r3r1k1/ppb2ppp/2p5/2Pp1p2/3Pn1nN/1P2PNPq/PBQ2P1P/3R1RK1 w - - 5 19",
+     "boardT": 587.5,
+     "fen": "r3r1k1/ppb2ppp/2p5/2Pp1pn1/3P2n1/1P2PNPq/PBQ2PNP/3R1RK1 w - - 7 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37607990419",
+     "boardPly": 38,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 593.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He says the opponent made things easy, and that the game was already over.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3r1k1/ppb2ppp/2p5/2Pp1p2/3Pn1nN/1P2PNPq/PBQ2P1P/3R1RK1 w - - 5 19",
+     "boardT": 597.5,
+     "fen": "r3r1k1/ppb2ppp/2p5/2Pp1pN1/3P2n1/1P2P1P1/PBQ2PNq/3R1RK1 w - - 0 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37607990419",
+     "boardPly": 40,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 593.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He says the opponent is defending resiliently and could have made it hard for Black.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r3r1k1/ppb2ppp/2p5/2Pp1p2/3Pn1nN/1P2PNPq/PBQ2P1P/3R1RK1 w - - 5 19",
+     "boardT": 597.5,
+     "fen": "r3r1k1/ppb2ppp/2p5/2Pp1pN1/3P2n1/1P2P1P1/PBQ2PNq/3R1RK1 w - - 0 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37607990419",
+     "boardPly": 40,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 593.0
+    }
+   ]
+  },
+  {
+   "i": 41,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "It is important to stay flexible.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3r1k1/ppb2ppp/2p5/2Pp1p2/3Pn1n1/1P2PNPq/PBQ2PNP/3R1RK1 b - - 6 19",
+     "boardT": 612.5,
+     "fen": "r3r1k1/ppb2ppp/2p5/2Pp1pn1/3P2n1/1P2PNPq/PBQ2P1P/3RNRK1 b - - 8 20",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r3r1k1/ppb2ppp/2p5/2Pp1pn1/3P2n1/1P2PNPq/PBQ2PNP/3R1RK1 w - - 7 20",
+     "boardLine": [
+      "Nge1"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 613.1
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "One approach is to get rid of the knight on f3.",
+     "moves": [],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "f3"
+      }
+     ],
+     "fenBank": "r3r1k1/ppb2ppp/2p5/2Pp1p2/3Pn1n1/1P2PNPq/PBQ2PNP/3R1RK1 b - - 6 19",
+     "boardT": 612.5,
+     "fen": "r3r1k1/ppb2ppp/2p5/2Pp1pn1/3P2n1/1P2PNPq/PBQ2P1P/3RNRK1 b - - 8 20",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r3r1k1/ppb2ppp/2p5/2Pp1pn1/3P2n1/1P2PNPq/PBQ2PNP/3R1RK1 w - - 7 20",
+     "boardLine": [
+      "Nge1"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 613.1
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "A brute-force route is to overload the h2 pawn and crash through.",
+     "moves": [],
+     "squares": [
+      "h2"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "h2"
+      }
+     ],
+     "fenBank": "r3r1k1/ppb2ppp/2p5/2Pp1p2/3Pn1n1/1P2PNPq/PBQ2PNP/3R1RK1 b - - 6 19",
+     "boardT": 612.5,
+     "fen": "r3r1k1/ppb2ppp/2p5/2Pp1pn1/3P2n1/1P2PNPq/PBQ2P1P/3RNRK1 b - - 8 20",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r3r1k1/ppb2ppp/2p5/2Pp1pn1/3P2n1/1P2PNPq/PBQ2PNP/3R1RK1 w - - 7 20",
+     "boardLine": [
+      "Nge1"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 613.1
+    }
+   ]
+  },
+  {
+   "i": 42,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says the knight idea on g5 did not go anywhere.",
+     "moves": [
+      "Ng5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "g5"
+      }
+     ],
+     "fenBank": "r3r1k1/ppb2ppp/2p5/2Pp1pn1/3P2n1/1P2PNPq/PBQ2PNP/3R1RK1 w - - 7 20",
+     "boardT": 622.5,
+     "fen": "r5k1/ppb2ppp/2p1r3/2Pp1pn1/3P2n1/1P2PNPq/PBQ2P1P/3RNRK1 w - - 9 21",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r3r1k1/ppb2ppp/2p5/2Pp1pn1/3P2n1/1P2PNPq/PBQ2PNP/3R1RK1 w - - 7 20",
+     "boardLine": [
+      "Nge1",
+      "Re6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 622.5
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The idea that follows is to play the rook to h6.",
+     "moves": [
+      "Rh6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "e8"
+      }
+     ],
+     "fenBank": "r3r1k1/ppb2ppp/2p5/2Pp1pn1/3P2n1/1P2PNPq/PBQ2PNP/3R1RK1 w - - 7 20",
+     "boardT": 622.5,
+     "fen": "r5k1/ppb2ppp/2p1r3/2Pp1pn1/3P2n1/1P2PNPq/PBQ2P1P/3RNRK1 w - - 9 21",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r3r1k1/ppb2ppp/2p5/2Pp1pn1/3P2n1/1P2PNPq/PBQ2PNP/3R1RK1 w - - 7 20",
+     "boardLine": [
+      "Nge1",
+      "Re6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 622.5
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "The knight is sitting on g5.",
+     "moves": [],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "g5"
+      }
+     ],
+     "fenBank": "r3r1k1/ppb2ppp/2p5/2Pp1pn1/3P2n1/1P2PNPq/PBQ2PNP/3R1RK1 w - - 7 20",
+     "boardT": 622.5,
+     "fen": "r5k1/ppb2ppp/2p1r3/2Pp1pn1/3P2n1/1P2PNPq/PBQ2P1P/3RNRK1 w - - 9 21",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r3r1k1/ppb2ppp/2p5/2Pp1pn1/3P2n1/1P2PNPq/PBQ2PNP/3R1RK1 w - - 7 20",
+     "boardLine": [
+      "Nge1",
+      "Re6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 622.5
+    }
+   ]
+  },
+  {
+   "i": 43,
+   "ideas": [
+    {
+     "kind": "move-only",
+     "about": "try",
+     "text": "He says a capture on f5 is what happens next, though he says little more.",
+     "moves": [],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "g5"
+      }
+     ],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "r3r1k1/ppb2ppp/2p5/2Pp1pN1/3P2n1/1P2P1Pq/PBQ2PNP/3R1RK1 b - - 0 20",
+     "boardT": 627.5,
+     "fen": "r5k1/ppb2ppp/2p1r3/2Pp1Qn1/3P2n1/1P2PNPq/PB3P1P/3RNRK1 b - - 0 21",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r3r1k1/ppb2ppp/2p5/2Pp1pn1/3P2n1/1P2PNPq/PBQ2PNP/3R1RK1 w - - 7 20",
+     "boardLine": [
+      "Nge1",
+      "Re6",
+      "Qxf5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 626.0
+    }
+   ]
+  }
+ ]
+}

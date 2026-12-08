@@ -1,0 +1,317 @@
+{
+ "moments": [
+  {
+   "i": 33,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "The obvious idea is to take on g6 twice.",
+     "moves": [],
+     "squares": [
+      "g6"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/p4pp1/1n1b2qp/8/2pPQ3/2P2N2/P1B2PPP/R1B2RK1 w - - 4 16",
+     "boardT": 477.5,
+     "fen": "r1b2rk1/p4pp1/1n1b2qp/8/2pPQ3/2P2N2/P1B2PPP/R1B2RK1 w - - 4 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 476.9
+    }
+   ]
+  },
+  {
+   "i": 34,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White is up two pawns in the endgame, which is great.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/p4pp1/1n1b2qp/8/2pPB3/2P2N2/P1Q2PPP/R1B2RK1 w - - 4 16",
+     "boardT": 487.5,
+     "fen": "r1b2rk1/p4pp1/1n1b2qp/8/2pPQ3/2P2N2/P1B2PPP/R1B2RK1 w - - 4 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 486.6
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "The queen on g6 acts as a screen, and without it the bishop on e4 would make contact.",
+     "moves": [],
+     "squares": [
+      "e4",
+      "g6"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "e4"
+      },
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "g6"
+      }
+     ],
+     "fenBank": "r1b2rk1/p4pp1/1n1b2qp/8/2pPB3/2P2N2/P1Q2PPP/R1B2RK1 w - - 4 16",
+     "boardT": 487.5,
+     "fen": "r1b2rk1/p4pp1/1n1b2qp/8/2pPQ3/2P2N2/P1B2PPP/R1B2RK1 w - - 4 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 486.6
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The ideal move is moving the queen away with check; otherwise move the screen away with a desperado sacrifice.",
+     "moves": [],
+     "squares": [
+      "g6"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/p4pp1/1n1b2qp/8/2pPB3/2P2N2/P1Q2PPP/R1B2RK1 w - - 4 16",
+     "boardT": 487.5,
+     "fen": "r1b2rk1/p4pp1/1n1b2qp/8/2pPQ3/2P2N2/P1B2PPP/R1B2RK1 w - - 4 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 486.6
+    }
+   ]
+  },
+  {
+   "i": 35,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Moving the queen away takes a lot of Black's pieces with it, like dynamite.",
+     "moves": [],
+     "squares": [
+      "g6"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/p4pp1/1n1b2qp/8/2pPB3/2P2N2/P1Q2PPP/R1B2RK1 w - - 4 16",
+     "boardT": 502.5,
+     "fen": "r1b2rk1/p4pp1/1n1b2qp/8/2pPQ3/2P2N2/P1B2PPP/R1B2RK1 w - - 4 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 30,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 502.8
+    }
+   ]
+  },
+  {
+   "i": 36,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Qxa8 exposes the attack on Black's king.",
+     "moves": [
+      "Qxa8"
+     ],
+     "squares": [
+      "a8"
+     ],
+     "pieces": [],
+     "fenBank": "Q1b2rk1/p4pp1/1n1b2qp/8/2pP4/2P2N2/P1B2PPP/R1B2RK1 b - - 0 16",
+     "boardT": 517.5,
+     "fen": "Q1b2rk1/p4pp1/1n1b2qp/8/2pP4/2P2N2/P1B2PPP/R1B2RK1 b - - 0 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 517.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The queen takes on a8 in an exchange, and the rook is not simply won.",
+     "moves": [
+      "Qxa8"
+     ],
+     "squares": [
+      "a8"
+     ],
+     "pieces": [],
+     "fenBank": "Q1b2rk1/p4pp1/1n1b2qp/8/2pP4/2P2N2/P1B2PPP/R1B2RK1 b - - 0 16",
+     "boardT": 517.5,
+     "fen": "Q1b2rk1/p4pp1/1n1b2qp/8/2pP4/2P2N2/P1B2PPP/R1B2RK1 b - - 0 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 517.5
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Black can take the queen on a8 with the knight, and can also take the White knight.",
+     "moves": [
+      "Nxa8"
+     ],
+     "squares": [
+      "a8",
+      "b6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "b6"
+      }
+     ],
+     "fenBank": "Q1b2rk1/p4pp1/1n1b2qp/8/2pP4/2P2N2/P1B2PPP/R1B2RK1 b - - 0 16",
+     "boardT": 517.5,
+     "fen": "Q1b2rk1/p4pp1/1n1b2qp/8/2pP4/2P2N2/P1B2PPP/R1B2RK1 b - - 0 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 517.5
+    }
+   ]
+  },
+  {
+   "i": 37,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He calls the position an endgame.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "r1b2rk1/p4pp1/1n1b3p/8/2pP4/2P2N2/P1q2PPP/R1B2RK1 w - - 0 18",
+     "boardT": 522.5,
+     "fen": "Q1b2rk1/p4pp1/1n1b2qp/8/2pP4/2P2N2/P1B2PPP/R1B2RK1 b - - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 524.3
+    }
+   ]
+  },
+  {
+   "i": 38,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "The queen on a8 is hanging to Black's knight on b6.",
+     "moves": [],
+     "squares": [
+      "a8",
+      "b6"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "a8"
+      },
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "b6"
+      }
+     ],
+     "fenBank": "Q1b2rk1/p4pp1/1n1b3p/8/2pP4/2P2N2/P1q2PPP/R1B2RK1 w - - 0 17",
+     "boardT": 532.5,
+     "fen": "Q1b2rk1/p4pp1/1n1b3p/8/2pP4/2P2N2/P1q2PPP/R1B2RK1 w - - 0 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 530.7
+    },
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "The queen on a8 is not trapped, for several reasons.",
+     "moves": [],
+     "squares": [
+      "a8"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "a8"
+      }
+     ],
+     "fenBank": "Q1b2rk1/p4pp1/1n1b3p/8/2pP4/2P2N2/P1q2PPP/R1B2RK1 w - - 0 17",
+     "boardT": 532.5,
+     "fen": "Q1b2rk1/p4pp1/1n1b3p/8/2pP4/2P2N2/P1q2PPP/R1B2RK1 w - - 0 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "6260663141",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 530.7
+    }
+   ]
+  }
+ ]
+}

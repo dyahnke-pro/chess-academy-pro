@@ -1,0 +1,190 @@
+{
+ "moments": [
+  {
+   "i": 130,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "White's edge is very small, since Black's position is solid and White is not really attacking the pawn.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1337.5,
+     "fen": "r1bqk2r/pp1n1ppp/5n2/1Bbp4/8/2P2N2/PP3PPP/RNBQ1RK1 w kq - 0 9",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqk2r/pp1nbppp/5n2/1BPp4/8/2P2N2/PP3PPP/RNBQ1RK1 b kq - 0 8",
+     "boardLine": [
+      "Bxc5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1328.4
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "White castles first, then takes on c5 to force Black's bishop to recapture and spend a tempo.",
+     "moves": [
+      "O-O",
+      "dxc5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1337.5,
+     "fen": "r1bqk2r/pp1n1ppp/5n2/1Bbp4/8/2P2N2/PP3PPP/RNBQ1RK1 w kq - 0 9",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqk2r/pp1nbppp/5n2/1BPp4/8/2P2N2/PP3PPP/RNBQ1RK1 b kq - 0 8",
+     "boardLine": [
+      "Bxc5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1328.4
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "try",
+     "text": "Queen to e2 could have stopped Black from castling.",
+     "moves": [
+      "Qe2"
+     ],
+     "squares": [
+      "e2"
+     ],
+     "pieces": [],
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1337.5,
+     "fen": "r1bqk2r/pp1n1ppp/5n2/1Bbp4/8/2P2N2/PP3PPP/RNBQ1RK1 w kq - 0 9",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqk2r/pp1nbppp/5n2/1BPp4/8/2P2N2/PP3PPP/RNBQ1RK1 b kq - 0 8",
+     "boardLine": [
+      "Bxc5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1328.4
+    }
+   ]
+  },
+  {
+   "i": 131,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Knight takes on c5 was impossible, because that knight was pinned.",
+     "moves": [
+      "Nxc5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "c5"
+      }
+     ],
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1362.5,
+     "fen": "r1bq1rk1/1p1nbppp/5n2/pBPp4/1P6/2P2N2/PB3PPP/RN1Q1RK1 b - - 1 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1361.0
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "White prepares axb4 and expects the exchange on b4 to come.",
+     "moves": [
+      "axb4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [],
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1362.5,
+     "fen": "r1bq1rk1/1p1nbppp/5n2/pBPp4/1P6/2P2N2/PB3PPP/RN1Q1RK1 b - - 1 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1361.0
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Black's pawn to c6 would have been a good move.",
+     "moves": [
+      "c6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1362.5,
+     "fen": "r1bq1rk1/1p1nbppp/5n2/pBPp4/1P6/2P2N2/PB3PPP/RN1Q1RK1 b - - 1 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1361.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "He says Black has a very hard time completing development in that line.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1362.5,
+     "fen": "r1bq1rk1/1p1nbppp/5n2/pBPp4/1P6/2P2N2/PB3PPP/RN1Q1RK1 b - - 1 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1361.0
+    }
+   ]
+  }
+ ]
+}

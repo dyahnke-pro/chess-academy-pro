@@ -1,0 +1,86 @@
+{
+ "moments": [
+  {
+   "i": 146,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Nc4 would only help Black strengthen the kingside, so there is no need for it.",
+     "moves": [
+      "Nc4"
+     ],
+     "squares": [
+      "c4",
+      "g7"
+     ],
+     "pieces": [],
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1842.5,
+     "fen": "3r1rk1/1p3ppp/6q1/1Bb4b/P1N1p3/1Q5P/1B3PP1/R4RK1 w - - 4 20",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "3r1rk1/1p3ppp/1q6/1Bb1N2b/P3p3/1Q5P/1B3PP1/R4RK1 w - - 2 19",
+     "boardLine": [
+      "Nc4",
+      "Qg6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 1848.7,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Ask whether the piece will be worth moving there in the resulting position.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1842.5,
+     "fen": "3r1rk1/1p3ppp/6q1/1Bb4b/P1N1p3/1Q5P/1B3PP1/R4RK1 w - - 4 20",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "3r1rk1/1p3ppp/1q6/1Bb1N2b/P3p3/1Q5P/1B3PP1/R4RK1 w - - 2 19",
+     "boardLine": [
+      "Nc4",
+      "Qg6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 1848.7,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Attacking the queen is tempting, but he says it is not needed here.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "4r2k/qp4pp/6R1/2b1Q3/P1B5/7P/1B4P1/3R3K b - - 0 29",
+     "boardT": 1842.5,
+     "fen": "3r1rk1/1p3ppp/6q1/1Bb4b/P1N1p3/1Q5P/1B3PP1/R4RK1 w - - 4 20",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "3r1rk1/1p3ppp/1q6/1Bb1N2b/P3p3/1Q5P/1B3PP1/R4RK1 w - - 2 19",
+     "boardLine": [
+      "Nc4",
+      "Qg6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 1848.7,
+     "boardEye": "ok"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,288 @@
+{
+ "moments": [
+  {
+   "i": 66,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "The operation fails because White's king has the f2 square to escape to.",
+     "moves": [],
+     "squares": [
+      "f2"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R w KQ - 2 6",
+     "boardT": 672.5,
+     "fen": "rnb1r1k1/pp5p/2pp2p1/4b3/2PBPp1q/2N2Pn1/PPNQB1PP/R4RK1 b - - 7 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5971058460",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 668.2
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Bb6 is a move that does the work for Black.",
+     "moves": [
+      "Bb6"
+     ],
+     "squares": [
+      "b6"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R w KQ - 2 6",
+     "boardT": 672.5,
+     "fen": "rnb1r1k1/pp5p/2pp2p1/4b3/2PBPp1q/2N2Pn1/PPNQB1PP/R4RK1 b - - 7 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5971058460",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 668.2
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Knight to d7 is the next knight move.",
+     "moves": [
+      "Nd7"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R w KQ - 2 6",
+     "boardT": 672.5,
+     "fen": "rnb1r1k1/pp5p/2pp2p1/4b3/2PBPp1q/2N2Pn1/PPNQB1PP/R4RK1 b - - 7 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5971058460",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 668.2
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If White takes on b7, Black plays Rb8 and takes on b2, which he thinks would have been even better.",
+     "moves": [
+      "Rb8",
+      "Rxb2"
+     ],
+     "squares": [
+      "b7",
+      "b8",
+      "b2"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R w KQ - 2 6",
+     "boardT": 687.5,
+     "fen": "r2qr1k1/ppQn3p/2p1b1p1/4p3/2P1Pp2/2N2P2/PPN3PP/R4BK1 w - - 4 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5971058460",
+     "boardPly": 40,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 668.2
+    },
+    {
+     "kind": "decision-weight",
+     "about": "general",
+     "text": "Giving up a pawn to trade queens is the simplest technique, though maybe not the best.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R w KQ - 2 6",
+     "boardT": 672.5,
+     "fen": "rnb1r1k1/pp5p/2pp2p1/4b3/2PBPp1q/2N2Pn1/PPNQB1PP/R4RK1 b - - 7 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5971058460",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 668.2
+    }
+   ]
+  },
+  {
+   "i": 67,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "He says Black simply deploys the knight, and that the idea was explained in the game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R w KQ - 2 6",
+     "boardT": 712.5,
+     "fen": "8/1p6/2p2k2/p1n1p3/2P1Pp2/1PN2Ppb/P1N3Pr/4KB2 w - - 6 36",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5971058460",
+     "boardPly": 70,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 702.8
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Bishop to h3 is the traditional classical idea of breaking through.",
+     "moves": [
+      "Bh3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R w KQ - 2 6",
+     "boardT": 687.5,
+     "fen": "r2qr1k1/ppQn3p/2p1b1p1/4p3/2P1Pp2/2N2P2/PPN3PP/R4BK1 w - - 4 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5971058460",
+     "boardPly": 40,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 702.8
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "He played White in this game against Roy Christian.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R w KQ - 2 6",
+     "boardT": 712.5,
+     "fen": "8/1p6/2p2k2/p1n1p3/2P1Pp2/1PN2Ppb/P1N3Pr/4KB2 w - - 6 36",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5971058460",
+     "boardPly": 70,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 702.8
+    }
+   ]
+  },
+  {
+   "i": 68,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "He chooses to start with e4.",
+     "moves": [
+      "e4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+     "boardT": 722.5,
+     "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 2,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 720.8
+    }
+   ]
+  },
+  {
+   "i": 69,
+   "ideas": []
+  },
+  {
+   "i": 70,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "board",
+     "text": "He says White will continue with the c3 Sicilian.",
+     "moves": [
+      "c3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "rnbqkbnr/pp1ppppp/8/2p5/4P3/2P5/PP1P1PPP/RNBQKBNR b KQkq - 0 2",
+     "boardT": 727.5,
+     "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/2P5/PP1P1PPP/RNBQKBNR b KQkq - 0 2",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 3,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 726.4
+    }
+   ]
+  },
+  {
+   "i": 71,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says he has stuck with this line.",
+     "moves": [
+      "e6"
+     ],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "taste-style",
+     "fenBank": "rnbqkbnr/pp1p1ppp/4p3/2p5/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+     "boardT": 727.5,
+     "fen": "rnbqkbnr/pp1p1ppp/4p3/2p5/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "5978683235",
+     "boardPly": 3,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "boardAdjacentVia": "e6",
+     "t": 728.0
+    }
+   ]
+  }
+ ]
+}

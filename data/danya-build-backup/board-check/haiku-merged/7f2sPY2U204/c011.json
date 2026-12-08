@@ -1,0 +1,207 @@
+{
+ "moments": [
+  {
+   "i": 62,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "The idea gives a direct avenue to White's king.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R w KQ - 2 6",
+     "boardT": 527.5,
+     "fen": "rnb1r1k1/pp5p/2pp2p1/4b3/2P1Pp1q/2N2Pn1/PPNQBBPP/R4RK1 w - - 6 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5971058460",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 529.9
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "He calls this the most classical mate in history.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R w KQ - 2 6",
+     "boardT": 527.5,
+     "fen": "rnb1r1k1/pp5p/2pp2p1/4b3/2P1Pp1q/2N2Pn1/PPNQBBPP/R4RK1 w - - 6 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5971058460",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 529.9
+    },
+    {
+     "kind": "why-not-move",
+     "about": "general",
+     "text": "He says he will show why he did not take the rook, and the purpose of Qh4.",
+     "moves": [
+      "Qh4"
+     ],
+     "squares": [
+      "h4"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R w KQ - 2 6",
+     "boardT": 512.5,
+     "fen": "rnbqr1k1/pp5p/2pp2p1/4b3/2P1P3/2N2Pp1/PPNQBBP1/R4R1K w - - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqr1k1/pp5p/2pp2p1/4b3/2P1Pp2/2N2Pn1/PPNQBBPP/R4R1K w - - 4 15",
+     "boardLine": [
+      "hxg3",
+      "fxg3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 529.9
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "He will show a game against a very strong player.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R w KQ - 2 6",
+     "boardT": 527.5,
+     "fen": "rnb1r1k1/pp5p/2pp2p1/4b3/2P1Pp1q/2N2Pn1/PPNQBBPP/R4RK1 w - - 6 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "5971058460",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 529.9
+    }
+   ]
+  },
+  {
+   "i": 63,
+   "ideas": [
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "This was his July 2020 match game against Duda.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R w KQ - 2 6",
+     "boardT": 562.5,
+     "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R w KQ - 2 6",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 39,
+     "t": 564.5
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "He says the line is the one with King to h1.",
+     "moves": [
+      "Kh1"
+     ],
+     "squares": [
+      "h1"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R w KQ - 2 6",
+     "boardT": 562.5,
+     "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R w KQ - 2 6",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 39,
+     "t": 564.5
+    },
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "He calls the knight to a6 a rare line he experimented with.",
+     "moves": [
+      "Na6"
+     ],
+     "squares": [
+      "a6"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R w KQ - 2 6",
+     "boardT": 562.5,
+     "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R w KQ - 2 6",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 39,
+     "t": 564.5
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "general",
+     "text": "Duda missed the same idea that was applied in that game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R w KQ - 2 6",
+     "boardT": 562.5,
+     "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R w KQ - 2 6",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 39,
+     "t": 564.5
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "That game was almost identical to the one just played, with the same moves.",
+     "moves": [
+      "Qd2",
+      "Bb5",
+      "Rfd1"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R w KQ - 2 6",
+     "boardT": 562.5,
+     "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R w KQ - 2 6",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 39,
+     "t": 564.5
+    },
+    {
+     "kind": "pawn-break",
+     "about": "general",
+     "text": "The f4 push is playable in that line, he says.",
+     "moves": [
+      "f4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R w KQ - 2 6",
+     "boardT": 562.5,
+     "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R w KQ - 2 6",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 39,
+     "t": 564.5
+    }
+   ]
+  }
+ ]
+}
