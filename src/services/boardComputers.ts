@@ -52,6 +52,7 @@ import { openingSlip, mastersBook } from './openingSlip';
 import { lastTimeHere } from './lastTimeHere';
 import type { BookDepartureRow } from './bookDepartureWeakness';
 import { PIECE_NAMES } from '../types/tacticTypes';
+import { findPinLines } from './pinPressure';
 import { planThreadTurn, type PlanThread, type PlanLineKind } from './planThread';
 import { geometryReads, type GeometryContext } from './tacticGeometry';
 import { studentMoveStructure, theirMoveStructure, boardStructure, linesStructure, type StructureRead } from './structureReads';
@@ -228,7 +229,7 @@ import { simplifyAhead } from './simplifyAhead';
 import { noMateYet } from './noMateYet';
 import { uncontestedBishop } from './uncontestedBishop';
 import { kingQueenLine, developWhenAhead, queenGuardsMinor, bishopsVsKnights, rookVsMinors } from './principleTriggers';
-import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderPawnShutsKing, renderRetreatMade, renderRepeatForTime, renderPassantHold, renderQueenMeetsQueen, renderMutualTie, renderPushStopped, renderKeepQueens, renderKeepTheBishop, renderKnightVsKnight, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad, renderSimplifyAhead, renderNoMateYet, renderQueenCornered, renderUncontestedBishop, renderKingQueenLine, renderDevelopWhenAhead, renderQueenGuardsMinor, renderBishopsVsKnights, renderRookVsMinors, renderLineComesTo, renderLineGoesDry, renderMoveTradesLeave, renderDevelopOverGrab } from './teachingSentence';
+import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderPawnShutsKing, renderRetreatMade, renderRepeatForTime, renderPassantHold, renderQueenMeetsQueen, renderMutualTie, renderPushStopped, renderKeepQueens, renderKeepTheBishop, renderKnightVsKnight, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad, renderSimplifyAhead, renderNoMateYet, renderQueenCornered, renderUncontestedBishop, renderKingQueenLine, renderDevelopWhenAhead, renderQueenGuardsMinor, renderBishopsVsKnights, renderRookVsMinors, renderLineComesTo, renderLineGoesDry, renderPinLine, renderMoveTradesLeave, renderDevelopOverGrab } from './teachingSentence';
 import { pinnedCaptures } from './pinnedCaptures';
 import { renderPinnedCapture } from './teachingSentence';
 import { blockade, blockadeLine } from './blockade';
@@ -3879,7 +3880,22 @@ export const BOARD_COMPUTERS = {
     surfaces: LIVE_READ,
   },
   pinPressure: {
-    read: ({ fen, student }, fact) => safe(() => conceptFact(pinPressureConcept(fen, student), fact, fen)),
+    read: ({ fen, student }, fact) => safe(() => {
+      const out: CoachFact[] = [];
+      const pp = conceptFact(pinPressureConcept(fen, student), fact, fen);
+      if (pp) out.push(pp);
+      // TWO PIECES ON ONE LINE (his "Black's e7 and f8 rooks line up on one
+      // diagonal: look for pins"): the pin before it exists, either seat.
+      for (const l of findPinLines(fen)) {
+        const mine = l.side === student;
+        const slider = l.shape === 'diagonal' ? 'bishop or queen' : 'rook or queen';
+        const text = renderPinLine({ mine, front: { square: l.front.square, piece: PIECE_NAMES[l.front.piece] ?? 'piece' }, back: { square: l.back.square, piece: PIECE_NAMES[l.back.piece] ?? 'piece' }, shape: l.shape, slider });
+        const key = `pin-line:${l.front.square}:${l.back.square}`;
+        out.push(fact({ key, claims: [key], text, proof: NO_PROOF.description, squares: [l.front.square, l.back.square, ...l.pinSquares], stakes: null,
+          seat: mine ? 'opponent' : 'student', namesStudentMove: false, thread: LOCAL_THREAD, fen }));
+      }
+      return out.length ? out : null;
+    }),
     computer: 'pinPressureConcept',
     kind: 'concept',
     phase: ANY,

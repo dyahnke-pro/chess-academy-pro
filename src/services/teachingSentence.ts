@@ -4362,6 +4362,17 @@ export function renderCentreLocked(v: { pawn: string; blocker: string }): string
   ], stemKeyOf(`${v.pawn}|${v.blocker}|lock`));
 }
 
+/** TWO PIECES ON ONE LINE (`pinPressure.findPinLines`). `mine`: the pieces
+ *  on the line are the student's. Pieces come as their words ("rook"). */
+export function renderPinLine(v: { mine: boolean; front: { square: string; piece: string }; back: { square: string; piece: string }; shape: 'diagonal' | 'straight'; slider: string }): string {
+  const same = v.front.piece === v.back.piece;
+  const pieces = same ? `${v.mine ? 'Your' : 'Their'} ${v.front.piece}s on ${v.front.square} and ${v.back.square}` : `${v.mine ? 'Your' : 'Their'} ${v.front.piece} on ${v.front.square} and ${v.back.piece} on ${v.back.square}`;
+  const line = v.shape === 'diagonal' ? 'one diagonal' : v.front.square[0] === v.back.square[0] ? 'one file' : 'one rank';
+  return v.mine
+    ? `${pieces} stand on ${line}: a ${v.slider} of theirs landing on it would pin the ${v.front.piece} to the ${v.back.piece}. Watch for it.`
+    : `${pieces} stand on ${line}: a ${v.slider} of yours landing on it would pin the ${v.front.piece} to the ${v.back.piece}. Look for the pin.`;
+}
+
 /** NO MATE YET (`noMateYet`). `mine`: the attacker is the student. Moves come marked. */
 export function renderNoMateYet(v: { mine: boolean; king: string; checks: readonly string[] }): string {
   const checks = andList(v.checks);
