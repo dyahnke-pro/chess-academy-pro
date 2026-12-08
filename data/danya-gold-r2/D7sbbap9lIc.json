@@ -1,0 +1,5393 @@
+{
+ "video": "D7sbbap9lIc",
+ "ideas": [
+  {
+   "kind": "move-purpose",
+   "about": "board",
+   "moves": [
+    "e4"
+   ],
+   "squares": [
+    "e4"
+   ],
+   "pieces": [],
+   "fenBank": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+   "boardT": 17.5,
+   "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": null,
+   "boardPly": 0,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 2,
+   "t": 12.0,
+   "idea": "The streamer picked e4 as the first move, decided before the game.",
+   "chunk": "c000",
+   "moment": 0
+  },
+  {
+   "kind": "history",
+   "about": "board",
+   "moves": [
+    "e5"
+   ],
+   "squares": [
+    "e5"
+   ],
+   "pieces": [],
+   "checked": "fixed",
+   "fenBank": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+   "boardT": 27.5,
+   "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 4,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 2,
+   "t": 25.2,
+   "idea": "White has not faced the reply e5 very often.",
+   "chunk": "c000",
+   "moment": 1
+  },
+  {
+   "kind": "opening-name",
+   "about": "general",
+   "moves": [],
+   "squares": [],
+   "pieces": [],
+   "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+   "boardT": 27.5,
+   "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 4,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1,
+   "t": 29.5,
+   "idea": "The streamer decided beforehand to play the Four Knights Scotch.",
+   "chunk": "c000",
+   "moment": 2
+  },
+  {
+   "kind": "practical",
+   "about": "general",
+   "moves": [],
+   "squares": [],
+   "pieces": [],
+   "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardT": 32.5,
+   "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 4,
+   "boardTop": 63,
+   "boardMargin": 0,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1,
+   "t": 33.5,
+   "idea": "He calls the Four Knights a very good opening for beginners.",
+   "chunk": "c000",
+   "moment": 3
+  },
+  {
+   "kind": "practical",
+   "about": "general",
+   "moves": [],
+   "squares": [],
+   "pieces": [],
+   "fenBank": "r1bqkb1r/pppp1ppp/2n2n2/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R w KQkq - 4 4",
+   "boardT": 42.5,
+   "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R w KQkq - 4 4",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 6,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 2,
+   "t": 42.0,
+   "idea": "The opening also suits intermediate players.",
+   "chunk": "c000",
+   "moment": 4
+  },
+  {
+   "kind": "principle",
+   "about": "general",
+   "moves": [],
+   "squares": [],
+   "pieces": [],
+   "fenBank": "r1bqkb1r/pppp1ppp/2n2n2/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R w KQkq - 4 4",
+   "boardT": 42.5,
+   "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R w KQkq - 4 4",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 6,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 2,
+   "t": 42.0,
+   "idea": "It gets all your pieces out and makes you use every piece.",
+   "chunk": "c000",
+   "moment": 4
+  },
+  {
+   "kind": "evaluation",
+   "about": "general",
+   "moves": [],
+   "squares": [],
+   "pieces": [],
+   "fenBank": "r1bqkb1r/pppp1ppp/2n2n2/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R w KQkq - 4 4",
+   "boardT": 42.5,
+   "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R w KQkq - 4 4",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 6,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 2,
+   "t": 42.0,
+   "idea": "It is not a gimmick; it rests on sound principles.",
+   "chunk": "c000",
+   "moment": 4
+  },
+  {
+   "kind": "principle",
+   "about": "general",
+   "moves": [],
+   "squares": [],
+   "pieces": [],
+   "fenBank": "r1bqkb1r/pppp1ppp/2n2n2/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R w KQkq - 4 4",
+   "boardT": 42.5,
+   "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R w KQkq - 4 4",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 6,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 2,
+   "t": 42.0,
+   "idea": "Open the centre and develop quickly.",
+   "chunk": "c000",
+   "moment": 4
+  },
+  {
+   "kind": "opening-name",
+   "about": "board",
+   "moves": [
+    "d4"
+   ],
+   "squares": [
+    "d4"
+   ],
+   "pieces": [],
+   "fenBank": "r1bqkb1r/pppp1ppp/2n2n2/4p3/3PP3/2N2N2/PPP2PPP/R1BQKB1R b KQkq - 0 4",
+   "boardT": 47.5,
+   "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/3PP3/2N2N2/PPP2PPP/R1BQKB1R b KQkq - 0 4",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 6,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 3,
+   "boardAdjacentVia": "d4",
+   "t": 52.8,
+   "idea": "In this position the Scotch continues with d4.",
+   "chunk": "c000",
+   "moment": 5
+  },
+  {
+   "kind": "evaluation",
+   "about": "board",
+   "moves": [
+    "d4"
+   ],
+   "squares": [
+    "d4"
+   ],
+   "pieces": [],
+   "fenBank": "r1bqkb1r/pppp1ppp/2n2n2/4p3/3PP3/2N2N2/PPP2PPP/R1BQKB1R b KQkq - 0 4",
+   "boardT": 47.5,
+   "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/3PP3/2N2N2/PPP2PPP/R1BQKB1R b KQkq - 0 4",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 6,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 3,
+   "boardAdjacentVia": "d4",
+   "t": 52.8,
+   "idea": "The Scotch is dangerous for Black if Black is not accurate.",
+   "chunk": "c000",
+   "moment": 5
+  },
+  {
+   "kind": "history",
+   "about": "board",
+   "moves": [
+    "exd4"
+   ],
+   "squares": [
+    "d4"
+   ],
+   "pieces": [],
+   "fenBank": "r1bqkb1r/pppp1ppp/2n2n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R b KQkq - 0 5",
+   "boardT": 57.5,
+   "fen": "r1bqk2r/pppp1ppp/2n2n2/2b5/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 1 6",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 10,
+   "boardTop": 63,
+   "boardMargin": 1,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1,
+   "t": 57.2,
+   "idea": "Many players take on d4 in this line.",
+   "chunk": "c001",
+   "moment": 6
+  },
+  {
+   "kind": "move-purpose",
+   "about": "try",
+   "moves": [
+    "Bc5"
+   ],
+   "squares": [
+    "c5"
+   ],
+   "pieces": [],
+   "fenBank": "r1bqkb1r/pppp1ppp/2n2n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R b KQkq - 0 5",
+   "boardT": 57.5,
+   "fen": "r1bqkb1r/pppp1ppp/2n2n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R b KQkq - 0 5",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 10,
+   "boardTop": 63,
+   "boardMargin": 1,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1,
+   "boardAdjacentVia": "Bc5",
+   "t": 57.2,
+   "idea": "He expects Black to answer with Bc5.",
+   "chunk": "c001",
+   "moment": 6
+  },
+  {
+   "kind": "opening-name",
+   "about": "board",
+   "moves": [
+    "Bc5"
+   ],
+   "squares": [
+    "c5"
+   ],
+   "pieces": [
+    {
+     "piece": "B",
+     "color": "b",
+     "square": "c5"
+    }
+   ],
+   "fenBank": "r1bqk2r/pppp1ppp/2n2n2/2b5/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 1 6",
+   "boardT": 67.5,
+   "fen": "r1bqk2r/pppp1ppp/2n2n2/2b5/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 1 6",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 10,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 2,
+   "t": 68.0,
+   "idea": "Bc5 is one of several possible moves in the Four Knights Scotch.",
+   "chunk": "c001",
+   "moment": 7
+  },
+  {
+   "kind": "plan",
+   "about": "try",
+   "moves": [
+    "Nb3"
+   ],
+   "squares": [
+    "b3"
+   ],
+   "pieces": [
+    {
+     "piece": "N",
+     "color": "w",
+     "square": "d4"
+    }
+   ],
+   "fenBank": "r1bqk2r/pppp1ppp/2n2n2/2b5/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 1 6",
+   "boardT": 67.5,
+   "fen": "r1bqk2r/pppp1ppp/2n2n2/2b5/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 1 6",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 10,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 2,
+   "t": 68.0,
+   "idea": "White could retreat the knight on d4 to b3.",
+   "chunk": "c001",
+   "moment": 7
+  },
+  {
+   "kind": "move-purpose",
+   "about": "try",
+   "moves": [
+    "Be3"
+   ],
+   "squares": [
+    "e3",
+    "d4"
+   ],
+   "pieces": [
+    {
+     "piece": "B",
+     "color": "w",
+     "square": "c1"
+    }
+   ],
+   "fenBank": "r1bqk2r/pppp1ppp/2n2n2/2b5/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 1 6",
+   "boardT": 67.5,
+   "fen": "r1bqk2r/pppp1ppp/2n2n2/2b5/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 1 6",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 10,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 2,
+   "t": 68.0,
+   "idea": "Be3 would defend the knight on d4.",
+   "chunk": "c001",
+   "moment": 7
+  },
+  {
+   "kind": "evaluation",
+   "about": "try",
+   "moves": [
+    "Be3"
+   ],
+   "squares": [
+    "e3"
+   ],
+   "pieces": [],
+   "fenBank": "r1bqk2r/pppp1ppp/2n2n2/2b5/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 1 6",
+   "boardT": 67.5,
+   "fen": "r1bqk2r/pppp1ppp/2n2n2/2b5/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 1 6",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 10,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 2,
+   "t": 68.0,
+   "idea": "Defending with Be3 is the most principled move.",
+   "chunk": "c001",
+   "moment": 7
+  },
+  {
+   "kind": "threat-made",
+   "about": "board",
+   "moves": [
+    "Nxc6"
+   ],
+   "squares": [
+    "c6",
+    "d4"
+   ],
+   "pieces": [
+    {
+     "piece": "N",
+     "color": "w",
+     "square": "d4"
+    }
+   ],
+   "fenBank": "r1bqk2r/pppp1ppp/2n2n2/2b5/3NP3/2N1B3/PPP2PPP/R2QKB1R b KQkq - 2 6",
+   "boardT": 82.5,
+   "fen": "r1bqk2r/pppp1ppp/2n2n2/2b5/3NP3/2N1B3/PPP2PPP/R2QKB1R b KQkq - 2 6",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 11,
+   "boardTop": 63,
+   "boardMargin": 1,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1,
+   "t": 81.0,
+   "idea": "Be3 threatens to take on c6 with the knight on d4.",
+   "chunk": "c001",
+   "moment": 8
+  },
+  {
+   "kind": "tactic-found",
+   "about": "try",
+   "moves": [
+    "Nxc6"
+   ],
+   "squares": [
+    "c5",
+    "d8"
+   ],
+   "pieces": [
+    {
+     "piece": "B",
+     "color": "b",
+     "square": "c5"
+    },
+    {
+     "piece": "Q",
+     "color": "b",
+     "square": "d8"
+    }
+   ],
+   "fenBank": "r1bqk2r/pppp1ppp/2n2n2/2b5/3NP3/2N1B3/PPP2PPP/R2QKB1R b KQkq - 2 6",
+   "boardT": 82.5,
+   "fen": "r1bqk2r/pppp1ppp/2n2n2/2b5/3NP3/2N1B3/PPP2PPP/R2QKB1R b KQkq - 2 6",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 11,
+   "boardTop": 63,
+   "boardMargin": 1,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1,
+   "t": 81.0,
+   "idea": "After Nxc6 the bishop on c5 would be lost, because Black's queen is left hanging.",
+   "chunk": "c001",
+   "moment": 8
+  },
+  {
+   "kind": "evaluation",
+   "about": "board",
+   "moves": [
+    "Bxd4"
+   ],
+   "squares": [
+    "d4"
+   ],
+   "pieces": [],
+   "fenBank": "r1bqk2r/pppp1ppp/2n2n2/8/3bP3/2N1B3/PPP2PPP/R2QKB1R w KQkq - 0 7",
+   "boardT": 87.5,
+   "fen": "r1bqk2r/pppp1ppp/2n2n2/8/3bP3/2N1B3/PPP2PPP/R2QKB1R w KQkq - 0 7",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 12,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 3,
+   "t": 87.8,
+   "idea": "Bxd4 is already an inaccuracy for Black.",
+   "chunk": "c001",
+   "moment": 9
+  },
+  {
+   "kind": "evaluation",
+   "about": "board",
+   "moves": [
+    "Bxd4"
+   ],
+   "squares": [
+    "d4",
+    "e4"
+   ],
+   "pieces": [],
+   "fenBank": "r1bqk2r/pppp1ppp/2n2n2/8/3bP3/2N1B3/PPP2PPP/R2QKB1R w KQkq - 0 7",
+   "boardT": 87.5,
+   "fen": "r1bqk2r/pppp1ppp/2n2n2/8/3bP3/2N1B3/PPP2PPP/R2QKB1R w KQkq - 0 7",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 12,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 3,
+   "t": 87.8,
+   "idea": "Black gives up the tension in the centre.",
+   "chunk": "c001",
+   "moment": 9
+  },
+  {
+   "kind": "move-purpose",
+   "about": "board",
+   "moves": [
+    "Bxd4"
+   ],
+   "squares": [
+    "d4"
+   ],
+   "pieces": [
+    {
+     "piece": "B",
+     "color": "w",
+     "square": "d4"
+    }
+   ],
+   "fenBank": "r1bqk2r/pppp1ppp/2n2n2/8/3BP3/2N5/PPP2PPP/R2QKB1R b KQkq - 0 7",
+   "boardT": 92.5,
+   "fen": "r1bq1rk1/pppp1ppp/2n2n2/8/3BP3/2N5/PPP2PPP/R2QKB1R w KQ - 1 8",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 14,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1,
+   "t": 91.8,
+   "idea": "The recapture Bxd4 gives the streamer the two bishops.",
+   "chunk": "c001",
+   "moment": 10
+  },
+  {
+   "kind": "move-purpose",
+   "about": "board",
+   "moves": [
+    "O-O"
+   ],
+   "squares": [
+    "e4",
+    "d4"
+   ],
+   "pieces": [],
+   "fenBank": "r1bq1rk1/pppp1ppp/2n2n2/8/3BP3/2N5/PPP2PPP/R2QKB1R w KQ - 1 8",
+   "boardT": 102.5,
+   "fen": "r1bq1rk1/pppp1ppp/2n2n2/8/3BP3/2N5/PPP2PPP/R2QKB1R w KQ - 1 8",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 14,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1,
+   "t": 102.0,
+   "idea": "Black's castling gives White a bigger share of the centre.",
+   "chunk": "c001",
+   "moment": 11
+  },
+  {
+   "kind": "plan",
+   "about": "board",
+   "moves": [],
+   "squares": [],
+   "pieces": [],
+   "fenBank": "r1bq1rk1/pppp1ppp/2n2n2/8/3BP3/2N5/PPP2PPP/R2QKB1R w KQ - 1 8",
+   "boardT": 102.5,
+   "fen": "r1bq1rk1/pppp1ppp/2n2n2/8/3BP3/2N5/PPP2PPP/R2QKB1R w KQ - 1 8",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 14,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1,
+   "t": 102.0,
+   "idea": "The first priority is to complete development quickly.",
+   "chunk": "c001",
+   "moment": 11
+  },
+  {
+   "kind": "plan",
+   "about": "board",
+   "moves": [],
+   "squares": [],
+   "pieces": [],
+   "fenBank": "r1bq1rk1/pppp1ppp/2n2n2/8/3BP3/2N5/PPP2PPP/R2QKB1R w KQ - 1 8",
+   "boardT": 102.5,
+   "fen": "r1bq1rk1/pppp1ppp/2n2n2/8/3BP3/2N5/PPP2PPP/R2QKB1R w KQ - 1 8",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 14,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1,
+   "t": 102.0,
+   "idea": "An even bigger priority is keeping the two-bishop advantage.",
+   "chunk": "c001",
+   "moment": 11
+  },
+  {
+   "kind": "principle",
+   "about": "general",
+   "moves": [],
+   "squares": [],
+   "pieces": [],
+   "fenBank": "r1bq1rk1/pppp1ppp/2n2n2/8/3BP3/2N5/PPP2PPP/R2QKB1R w KQ - 1 8",
+   "boardT": 102.5,
+   "fen": "r1bq1rk1/pppp1ppp/2n2n2/8/3BP3/2N5/PPP2PPP/R2QKB1R w KQ - 1 8",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 14,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1,
+   "t": 102.0,
+   "idea": "An open board suits the two bishops.",
+   "chunk": "c001",
+   "moment": 11
+  },
+  {
+   "kind": "why-not-move",
+   "about": "try",
+   "moves": [
+    "Bc5",
+    "d6"
+   ],
+   "squares": [
+    "c5",
+    "d6"
+   ],
+   "pieces": [
+    {
+     "piece": "B",
+     "color": "w",
+     "square": "d4"
+    }
+   ],
+   "fenBank": "r1bq1rk1/pppp1ppp/2n2n2/8/3BP3/2N5/PPP2PPP/R2QKB1R w KQ - 1 8",
+   "boardT": 102.5,
+   "fen": "r1bq1rk1/pppp1ppp/2n2n2/8/3BP3/2N5/PPP2PPP/R2QKB1R w KQ - 1 8",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 14,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1,
+   "t": 102.0,
+   "idea": "Bc5 is rejected because it walks into d6.",
+   "chunk": "c001",
+   "moment": 11
+  },
+  {
+   "kind": "plan",
+   "about": "try",
+   "moves": [
+    "Be3"
+   ],
+   "squares": [
+    "d4",
+    "e3"
+   ],
+   "pieces": [
+    {
+     "piece": "B",
+     "color": "w",
+     "square": "d4"
+    }
+   ],
+   "fenBank": "r1bq1rk1/pppp1ppp/2n2n2/8/3BP3/2N5/PPP2PPP/R2QKB1R w KQ - 1 8",
+   "boardT": 122.5,
+   "fen": "r1bq1rk1/pppp1ppp/2n2n2/8/3BP3/2N5/PPP2PPP/R2QKB1R w KQ - 1 8",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 14,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 2,
+   "t": 121.0,
+   "idea": "Because of Black's castling, the streamer will retreat the bishop from d4.",
+   "chunk": "c002",
+   "moment": 12
+  },
+  {
+   "kind": "move-purpose",
+   "about": "board",
+   "moves": [
+    "Be3"
+   ],
+   "squares": [
+    "e3"
+   ],
+   "pieces": [
+    {
+     "piece": "B",
+     "color": "w",
+     "square": "e3"
+    }
+   ],
+   "fenBank": "r1bq1rk1/pppp1ppp/2n2n2/8/4P3/2N1B3/PPP2PPP/R2QKB1R b KQ - 2 8",
+   "boardT": 132.5,
+   "fen": "r1bq1rk1/pppp1ppp/2n2n2/8/4P3/2N1B3/PPP2PPP/R2QKB1R b KQ - 2 8",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 15,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 2,
+   "t": 133.8,
+   "idea": "The bishop retreat to e3 is the move played here.",
+   "chunk": "c002",
+   "moment": 13
+  },
+  {
+   "kind": "plan",
+   "about": "try",
+   "moves": [
+    "Re8"
+   ],
+   "squares": [
+    "e8"
+   ],
+   "pieces": [
+    {
+     "piece": "R",
+     "color": "b",
+     "square": "f8"
+    }
+   ],
+   "fenBank": "r1bq1rk1/pppp1ppp/2n2n2/8/4P3/2N1B3/PPP2PPP/R2QKB1R b KQ - 2 8",
+   "boardT": 132.5,
+   "fen": "r1bq1rk1/pppp1ppp/2n2n2/8/4P3/2N1B3/PPP2PPP/R2QKB1R b KQ - 2 8",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 15,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 2,
+   "t": 133.8,
+   "idea": "He expects Black to bring the rook to e8, and then White must find an answer.",
+   "chunk": "c002",
+   "moment": 13
+  },
+  {
+   "kind": "evaluation",
+   "about": "board",
+   "moves": [
+    "h6"
+   ],
+   "squares": [
+    "h6"
+   ],
+   "pieces": [],
+   "fenBank": "r1bq1rk1/pppp1pp1/2n2n1p/8/4P3/2N1B3/PPP2PPP/R2QKB1R w KQ - 0 9",
+   "boardT": 147.5,
+   "fen": "r1bq1rk1/pppp1pp1/2n2n1p/8/4P3/2N1B3/PPP2PPP/R2QKB1R w KQ - 0 9",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 16,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1,
+   "t": 148.0,
+   "idea": "Black's h6 lets White off the hook.",
+   "chunk": "c002",
+   "moment": 14
+  },
+  {
+   "kind": "practical",
+   "about": "general",
+   "moves": [],
+   "squares": [],
+   "pieces": [],
+   "fenBank": "r1bq1rk1/pppp1pp1/2n2n1p/8/4P3/2N1B3/PPP2PPP/R2QKB1R w KQ - 0 9",
+   "boardT": 147.5,
+   "fen": "r1bq1rk1/pppp1pp1/2n2n1p/8/4P3/2N1B3/PPP2PPP/R2QKB1R w KQ - 0 9",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 16,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1,
+   "t": 148.0,
+   "idea": "This is a good position for practising where to castle.",
+   "chunk": "c002",
+   "moment": 14
+  },
+  {
+   "kind": "habit",
+   "about": "general",
+   "moves": [],
+   "squares": [],
+   "pieces": [],
+   "fenBank": "r1bq1rk1/pppp1pp1/2n2n1p/8/4P3/2N1B3/PPP2PPP/R2QKB1R w KQ - 0 9",
+   "boardT": 147.5,
+   "fen": "r1bq1rk1/pppp1pp1/2n2n1p/8/4P3/2N1B3/PPP2PPP/R2QKB1R w KQ - 0 9",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 16,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1,
+   "t": 148.0,
+   "idea": "Build the intuition to pick a castling side within seconds.",
+   "chunk": "c002",
+   "moment": 14
+  },
+  {
+   "kind": "plan",
+   "about": "try",
+   "moves": [
+    "O-O-O"
+   ],
+   "squares": [
+    "c1",
+    "d1"
+   ],
+   "pieces": [],
+   "fenBank": "r1bq1rk1/pppp1pp1/2n2n1p/8/4P3/2N1B3/PPP2PPP/R2QKB1R w KQ - 0 9",
+   "boardT": 147.5,
+   "fen": "r1bq1rk1/pppp1pp1/2n2n1p/8/4P3/2N1B3/PPP2PPP/R2QKB1R w KQ - 0 9",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 16,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1,
+   "t": 148.0,
+   "idea": "He wants to castle queenside.",
+   "chunk": "c002",
+   "moment": 14
+  },
+  {
+   "kind": "plan",
+   "about": "try",
+   "moves": [
+    "g4",
+    "g5"
+   ],
+   "squares": [
+    "g4",
+    "g5",
+    "h6"
+   ],
+   "pieces": [],
+   "fenBank": "r1bq1rk1/pppp1pp1/2n2n1p/8/4P3/2N1B3/PPP2PPP/R2QKB1R w KQ - 0 9",
+   "boardT": 147.5,
+   "fen": "r1bq1rk1/pppp1pp1/2n2n1p/8/4P3/2N1B3/PPP2PPP/R2QKB1R w KQ - 0 9",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 16,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1,
+   "t": 148.0,
+   "idea": "After h6 he sees the pawn storm g4 and g5 to exploit the hook.",
+   "chunk": "c002",
+   "moment": 14
+  },
+  {
+   "kind": "evaluation",
+   "about": "board",
+   "moves": [],
+   "squares": [
+    "e4"
+   ],
+   "pieces": [],
+   "fenBank": "r1bq1rk1/pppp1pp1/2n2n1p/8/4P3/2N1B3/PPP2PPP/R2QKB1R w KQ - 0 9",
+   "boardT": 147.5,
+   "fen": "r1bq1rk1/pppp1pp1/2n2n1p/8/4P3/2N1B3/PPP2PPP/R2QKB1R w KQ - 0 9",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 16,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1,
+   "t": 148.0,
+   "idea": "White has the two bishops and more of the centre.",
+   "chunk": "c002",
+   "moment": 14
+  },
+  {
+   "kind": "evaluation",
+   "about": "try",
+   "moves": [],
+   "squares": [],
+   "pieces": [],
+   "fenBank": "r1bq1rk1/pppp1pp1/2n2n1p/8/4P3/2N1B3/PPP2PPP/R2QKB1R w KQ - 0 9",
+   "boardT": 167.5,
+   "fen": "r1bq1rk1/pppp1pp1/2n2n1p/8/4P3/2N1B3/PPP2PPP/R2QKB1R w KQ - 0 9",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 16,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 2,
+   "t": 170.0,
+   "idea": "Opposite-side castling will favour White more than Black.",
+   "chunk": "c002",
+   "moment": 15
+  },
+  {
+   "kind": "evaluation",
+   "about": "general",
+   "moves": [],
+   "squares": [],
+   "pieces": [],
+   "fenBank": "r1bq1rk1/pppp1pp1/2n2n1p/8/4P3/2N1B3/PPP2PPP/R2QKB1R w KQ - 0 9",
+   "boardT": 167.5,
+   "fen": "r1bq1rk1/pppp1pp1/2n2n1p/8/4P3/2N1B3/PPP2PPP/R2QKB1R w KQ - 0 9",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 16,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 2,
+   "t": 170.0,
+   "idea": "White has better attacking and defensive resources.",
+   "chunk": "c002",
+   "moment": 15
+  },
+  {
+   "kind": "decision-weight",
+   "about": "try",
+   "moves": [
+    "Qd2",
+    "f3"
+   ],
+   "squares": [
+    "d2",
+    "f3"
+   ],
+   "pieces": [
+    {
+     "piece": "Q",
+     "color": "w",
+     "square": "d1"
+    }
+   ],
+   "fenBank": "r1bq1rk1/pppp1pp1/2n2n1p/8/4P3/2N1B3/PPP2PPP/R2QKB1R w KQ - 0 9",
+   "boardT": 167.5,
+   "fen": "r1bq1rk1/pppp1pp1/2n2n1p/8/4P3/2N1B3/PPP2PPP/R2QKB1R w KQ - 0 9",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 16,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 2,
+   "t": 170.0,
+   "idea": "Qd2 is the preferred move, ahead of f3.",
+   "chunk": "c002",
+   "moment": 15
+  },
+  {
+   "kind": "decision-weight",
+   "about": "board",
+   "moves": [
+    "Qd2"
+   ],
+   "squares": [
+    "d2"
+   ],
+   "pieces": [
+    {
+     "piece": "Q",
+     "color": "w",
+     "square": "d2"
+    }
+   ],
+   "fenBank": "r1bq1rk1/pppp1pp1/2n2n1p/8/4P3/2N1B3/PPPQ1PPP/R3KB1R b KQ - 1 9",
+   "boardT": 182.5,
+   "fen": "r1bq1rk1/pppp1pp1/2n2n1p/8/4P3/2N1B3/PPPQ1PPP/R3KB1R b KQ - 1 9",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 17,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1,
+   "t": 182.8,
+   "idea": "Qd2 is the most flexible way to begin.",
+   "chunk": "c002",
+   "moment": 16
+  },
+  {
+   "kind": "why-not-move",
+   "about": "try",
+   "moves": [
+    "Kh7",
+    "f3"
+   ],
+   "squares": [
+    "h7",
+    "f3"
+   ],
+   "pieces": [],
+   "fenBank": "r1bq1r2/pppp1ppk/2n2n1p/8/4P3/2N1B3/PPPQ1PPP/R3KB1R w KQ - 2 10",
+   "boardT": 182.5,
+   "fen": "r1bq1r2/pppp1ppk/2n2n1p/8/4P3/2N1B3/PPPQ1PPP/R3KB1R w KQ - 2 10",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 17,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 2,
+   "boardAdjacentVia": "Kh7",
+   "t": 189.2,
+   "idea": "After Kh7, f3 is not playable.",
+   "chunk": "c002",
+   "moment": 17
+  },
+  {
+   "kind": "threat-answered",
+   "about": "try",
+   "moves": [
+    "Ng4",
+    "Bf4"
+   ],
+   "squares": [
+    "g4",
+    "f4"
+   ],
+   "pieces": [
+    {
+     "piece": "B",
+     "color": "w",
+     "square": "e3"
+    }
+   ],
+   "fenBank": "r1bq1r2/pppp1ppk/2n2n1p/8/4P3/2N1B3/PPPQ1PPP/R3KB1R w KQ - 2 10",
+   "boardT": 187.5,
+   "fen": "r1bq1r2/pppp1ppk/2n2n1p/8/4P3/2N1B3/PPPQ1PPP/R3KB1R w KQ - 2 10",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 18,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 2,
+   "t": 189.2,
+   "idea": "A knight arriving on g4 is no worry; Bf4 chases it away.",
+   "chunk": "c002",
+   "moment": 17
+  },
+  {
+   "kind": "plan",
+   "about": "try",
+   "moves": [
+    "O-O-O"
+   ],
+   "squares": [
+    "c1",
+    "d1"
+   ],
+   "pieces": [],
+   "fenBank": "r1bq1r2/pppp1ppk/2n2n1p/8/4P3/2N1B3/PPPQ1PPP/R3KB1R w KQ - 2 10",
+   "boardT": 187.5,
+   "fen": "r1bq1r2/pppp1ppk/2n2n1p/8/4P3/2N1B3/PPPQ1PPP/R3KB1R w KQ - 2 10",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 18,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 2,
+   "t": 189.2,
+   "idea": "That lets White castle.",
+   "chunk": "c002",
+   "moment": 17
+  },
+  {
+   "kind": "decision-weight",
+   "about": "try",
+   "moves": [
+    "f3"
+   ],
+   "squares": [
+    "f3"
+   ],
+   "pieces": [],
+   "fenBank": "r1bq1r2/pppp1ppk/2n2n1p/8/4P3/2N1B3/PPPQ1PPP/2KR1B1R b - - 3 10",
+   "boardT": 197.5,
+   "fen": "r1bq1r2/ppp2ppk/2np1n1p/8/4P3/2N1B3/PPPQ1PPP/2KR1B1R w - - 0 11",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 20,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 2,
+   "t": 195.8,
+   "idea": "f3 is not the only move worth considering here.",
+   "chunk": "c003",
+   "moment": 18
+  },
+  {
+   "kind": "move-purpose",
+   "about": "try",
+   "moves": [
+    "f3",
+    "Ng4"
+   ],
+   "squares": [
+    "f3",
+    "g4"
+   ],
+   "pieces": [
+    {
+     "piece": "N",
+     "color": "b",
+     "square": "f6"
+    }
+   ],
+   "fenBank": "r1bq1r2/ppp2ppk/2np1n1p/8/4P3/2N1B3/PPPQ1PPP/2KR1B1R w - - 0 11",
+   "boardT": 207.5,
+   "fen": "r1bq1r2/ppp2ppk/2np1n1p/8/4P3/2N1B3/PPPQ1PPP/2KR1B1R w - - 0 11",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 20,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 2,
+   "t": 206.2,
+   "idea": "f3 stops the knight from reaching g4.",
+   "chunk": "c003",
+   "moment": 19
+  },
+  {
+   "kind": "move-purpose",
+   "about": "try",
+   "moves": [
+    "f3"
+   ],
+   "squares": [
+    "f3",
+    "e4"
+   ],
+   "pieces": [],
+   "fenBank": "r1bq1r2/ppp2ppk/2np1n1p/8/4P3/2N1B3/PPPQ1PPP/2KR1B1R w - - 0 11",
+   "boardT": 207.5,
+   "fen": "r1bq1r2/ppp2ppk/2np1n1p/8/4P3/2N1B3/PPPQ1PPP/2KR1B1R w - - 0 11",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 20,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 2,
+   "t": 206.2,
+   "idea": "f3 reinforces the e4 pawn.",
+   "chunk": "c003",
+   "moment": 19
+  },
+  {
+   "kind": "move-purpose",
+   "about": "try",
+   "moves": [
+    "f3",
+    "g4"
+   ],
+   "squares": [
+    "f3",
+    "g4"
+   ],
+   "pieces": [],
+   "fenBank": "r1bq1r2/ppp2ppk/2np1n1p/8/4P3/2N1B3/PPPQ1PPP/2KR1B1R w - - 0 11",
+   "boardT": 207.5,
+   "fen": "r1bq1r2/ppp2ppk/2np1n1p/8/4P3/2N1B3/PPPQ1PPP/2KR1B1R w - - 0 11",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 20,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 2,
+   "t": 206.2,
+   "idea": "f3 prepares the g4 pawn push.",
+   "chunk": "c003",
+   "moment": 19
+  },
+  {
+   "kind": "decision-weight",
+   "about": "try",
+   "moves": [
+    "h3",
+    "f3"
+   ],
+   "squares": [
+    "h3",
+    "f3",
+    "e4"
+   ],
+   "pieces": [],
+   "fenBank": "r1bq1r2/ppp2ppk/2np1n1p/8/4P3/2N1B3/PPPQ1PPP/2KR1B1R w - - 0 11",
+   "boardT": 207.5,
+   "fen": "r1bq1r2/ppp2ppk/2np1n1p/8/4P3/2N1B3/PPPQ1PPP/2KR1B1R w - - 0 11",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 20,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 2,
+   "t": 206.2,
+   "idea": "h3 is worse than f3, because h3 does not support the e4 pawn.",
+   "chunk": "c003",
+   "moment": 19
+  },
+  {
+   "kind": "decision-weight",
+   "about": "try",
+   "moves": [
+    "f3"
+   ],
+   "squares": [
+    "f3"
+   ],
+   "pieces": [],
+   "fenBank": "r1bq1r2/ppp2ppk/2np1n1p/8/4P3/2N1B3/PPPQ1PPP/2KR1B1R w - - 0 11",
+   "boardT": 207.5,
+   "fen": "r1bq1r2/ppp2ppk/2np1n1p/8/4P3/2N1B3/PPPQ1PPP/2KR1B1R w - - 0 11",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 20,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 2,
+   "t": 206.2,
+   "idea": "f3 is almost automatic here.",
+   "chunk": "c003",
+   "moment": 19
+  },
+  {
+   "kind": "opening-name",
+   "about": "board",
+   "moves": [
+    "f3"
+   ],
+   "squares": [
+    "f3"
+   ],
+   "pieces": [],
+   "fenBank": "r1bq1r2/ppp2ppk/2np1n1p/8/4P3/2N1BP2/PPPQ2PP/2KR1B1R b - - 0 11",
+   "boardT": 212.5,
+   "fen": "r1bq1r2/ppp2ppk/2np1n1p/8/4P3/2N1BP2/PPPQ2PP/2KR1B1R b - - 0 11",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 20,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 3,
+   "boardAdjacentVia": "f3",
+   "t": 217.5,
+   "idea": "This setup is known as the English Attack setup in the Sicilian.",
+   "chunk": "c003",
+   "moment": 20
+  },
+  {
+   "kind": "plan",
+   "about": "board",
+   "moves": [
+    "f3",
+    "g4"
+   ],
+   "squares": [
+    "f3",
+    "g4"
+   ],
+   "pieces": [],
+   "fenBank": "r1bq1r2/ppp2ppk/2np1n1p/8/4P3/2N1BP2/PPPQ2PP/2KR1B1R b - - 0 11",
+   "boardT": 212.5,
+   "fen": "r1bq1r2/ppp2ppk/2np1n1p/8/4P3/2N1BP2/PPPQ2PP/2KR1B1R b - - 0 11",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 20,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 3,
+   "boardAdjacentVia": "f3",
+   "t": 217.5,
+   "idea": "The plan in this setup is f3 followed by g4.",
+   "chunk": "c003",
+   "moment": 20
+  },
+  {
+   "kind": "decision-weight",
+   "about": "try",
+   "moves": [
+    "h4"
+   ],
+   "squares": [
+    "h4"
+   ],
+   "pieces": [],
+   "checked": "fixed",
+   "fenBank": "r2q1r2/ppp2ppk/2npbn1p/8/4P3/2N1BP2/PPPQ2PP/2KR1B1R w - - 1 12",
+   "boardT": 232.5,
+   "fen": "r2q1r2/ppp2ppk/2npbn1p/8/4P3/2N1BP2/PPPQ2PP/2KR1B1R w - - 1 12",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 22,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 3,
+   "t": 232.8,
+   "idea": "h4 is an improving move White could consider, but it is unnecessary now.",
+   "chunk": "c003",
+   "moment": 21
+  },
+  {
+   "kind": "king-safety",
+   "about": "try",
+   "moves": [
+    "Kb1"
+   ],
+   "squares": [
+    "b1"
+   ],
+   "pieces": [
+    {
+     "piece": "K",
+     "color": "w",
+     "square": "c1"
+    }
+   ],
+   "fenBank": "r2q1r2/ppp2ppk/2npbn1p/8/4P3/2N1BP2/PPPQ2PP/2KR1B1R w - - 1 12",
+   "boardT": 232.5,
+   "fen": "r2q1r2/ppp2ppk/2npbn1p/8/4P3/2N1BP2/PPPQ2PP/2KR1B1R w - - 1 12",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 22,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 3,
+   "t": 232.8,
+   "idea": "Kb1 is a good idea in many of these positions and is harmless in itself.",
+   "chunk": "c003",
+   "moment": 21
+  },
+  {
+   "kind": "evaluation",
+   "about": "board",
+   "moves": [],
+   "squares": [
+    "a7",
+    "b7",
+    "c7"
+   ],
+   "pieces": [],
+   "fenBank": "r2q1r2/ppp2ppk/2npbn1p/8/4P3/2N1BP2/PPPQ2PP/2KR1B1R w - - 1 12",
+   "boardT": 232.5,
+   "fen": "r2q1r2/ppp2ppk/2npbn1p/8/4P3/2N1BP2/PPPQ2PP/2KR1B1R w - - 1 12",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 22,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 3,
+   "t": 232.8,
+   "idea": "Black has little going for him on the queenside.",
+   "chunk": "c003",
+   "moment": 21
+  },
+  {
+   "kind": "move-purpose",
+   "about": "board",
+   "moves": [
+    "g4"
+   ],
+   "squares": [
+    "g4"
+   ],
+   "pieces": [],
+   "fenBank": "r2q1r2/ppp2ppk/2npbn1p/8/4P1P1/2N1BP2/PPPQ3P/2KR1B1R b - - 0 12",
+   "boardT": 247.5,
+   "fen": "r2q1r2/ppp2ppk/2npbn1p/8/4P1P1/2N1BP2/PPPQ3P/2KR1B1R b - - 0 12",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 23,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1,
+   "t": 247.5,
+   "idea": "g4 starts the attack.",
+   "chunk": "c003",
+   "moment": 22
+  },
+  {
+   "kind": "evaluation",
+   "about": "board",
+   "moves": [
+    "Ne5"
+   ],
+   "squares": [
+    "e5"
+   ],
+   "pieces": [
+    {
+     "piece": "N",
+     "color": "b",
+     "square": "e5"
+    }
+   ],
+   "fenBank": "r2q1r2/ppp2ppk/3pbn1p/4n3/4P1P1/2N1BP2/PPPQ3P/2KR1B1R w - - 1 13",
+   "boardT": 247.5,
+   "fen": "r2q1r2/ppp2ppk/3pbn1p/4n3/4P1P1/2N1BP2/PPPQ3P/2KR1B1R w - - 1 13",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 23,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 2,
+   "boardAdjacentVia": "Ne5",
+   "t": 259.4,
+   "idea": "Black's Ne5 is a very good move.",
+   "chunk": "c004",
+   "moment": 23
+  },
+  {
+   "kind": "habit",
+   "about": "general",
+   "moves": [],
+   "squares": [],
+   "pieces": [],
+   "fenBank": "r2q1r2/ppp2ppk/3pbn1p/4n3/4P1P1/2N1BP2/PPPQ3P/2KR1B1R w - - 1 13",
+   "boardT": 257.5,
+   "fen": "r2q1r2/ppp2ppk/3pbn1p/4n3/4P1P1/2N1BP2/PPPQ3P/2KR1B1R w - - 1 13",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 24,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 2,
+   "t": 259.4,
+   "idea": "When attacking, think outside the box rather than making straightforward moves that squander the attack.",
+   "chunk": "c004",
+   "moment": 23
+  },
+  {
+   "kind": "weakness",
+   "about": "board",
+   "moves": [],
+   "squares": [
+    "f3"
+   ],
+   "pieces": [
+    {
+     "piece": "P",
+     "color": "w",
+     "square": "f3"
+    }
+   ],
+   "fenBank": "r2q1r2/ppp2ppk/3pbn1p/4n3/4P1P1/2N1BP2/PPPQ3P/2KR1B1R w - - 1 13",
+   "boardT": 257.5,
+   "fen": "r2q1r2/ppp2ppk/3pbn1p/4n3/4P1P1/2N1BP2/PPPQ3P/2KR1B1R w - - 1 13",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 24,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 2,
+   "t": 259.4,
+   "idea": "If f3 falls, the whole kingside pawn structure collapses.",
+   "chunk": "c004",
+   "moment": 23
+  },
+  {
+   "kind": "plan",
+   "about": "board",
+   "moves": [],
+   "squares": [
+    "f3"
+   ],
+   "pieces": [],
+   "fenBank": "r2q1r2/ppp2ppk/3pbn1p/4n3/4P1P1/2N1BP2/PPPQ3P/2KR1B1R w - - 1 13",
+   "boardT": 257.5,
+   "fen": "r2q1r2/ppp2ppk/3pbn1p/4n3/4P1P1/2N1BP2/PPPQ3P/2KR1B1R w - - 1 13",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 24,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 2,
+   "t": 259.4,
+   "idea": "The f3 pawn can be defended in several different ways.",
+   "chunk": "c004",
+   "moment": 23
+  },
+  {
+   "kind": "plan",
+   "about": "board",
+   "moves": [],
+   "squares": [
+    "f3"
+   ],
+   "pieces": [],
+   "fenBank": "r2q1r2/ppp2ppk/3pbn1p/4n3/4P1P1/2N1BP2/PPPQ3P/2KR1B1R w - - 1 13",
+   "boardT": 277.5,
+   "fen": "r2q1r2/ppp2ppk/3pbn1p/4n3/4P1P1/2N1BP2/PPPQ3P/2KR1B1R w - - 1 13",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 24,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1,
+   "t": 279.2,
+   "idea": "Find a way to defend f3 that also helps the attack.",
+   "chunk": "c004",
+   "moment": 24
+  },
+  {
+   "kind": "evaluation",
+   "about": "board",
+   "moves": [
+    "Qg2"
+   ],
+   "squares": [
+    "g2"
+   ],
+   "pieces": [
+    {
+     "piece": "Q",
+     "color": "w",
+     "square": "g2"
+    }
+   ],
+   "fenBank": "r2q1r2/ppp2ppk/3pbn1p/4n3/4P1P1/2N1BP2/PPP3QP/2KR1B1R b - - 2 13",
+   "boardT": 287.5,
+   "fen": "r2q1r2/ppp2ppk/3pbn1p/4n3/4P1P1/2N1BP2/PPP3QP/2KR1B1R b - - 2 13",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 24,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 2,
+   "boardAdjacentVia": "Qg2",
+   "t": 298.4,
+   "idea": "Qg2 is an excellent move.",
+   "chunk": "c004",
+   "moment": 25
+  },
+  {
+   "kind": "move-purpose",
+   "about": "try",
+   "moves": [
+    "g5"
+   ],
+   "squares": [
+    "g5",
+    "g7"
+   ],
+   "pieces": [
+    {
+     "piece": "Q",
+     "color": "w",
+     "square": "g2"
+    }
+   ],
+   "fenBank": "r2q1r2/ppp2ppk/3pbn1p/4n3/4P1P1/2N1BP2/PPP3QP/2KR1B1R b - - 2 13",
+   "boardT": 297.5,
+   "fen": "r2q1r2/ppp2ppk/3pbn1p/4n3/4P1P1/2N1BP2/PPP3QP/2KR1B1R b - - 2 13",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 25,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 2,
+   "t": 298.4,
+   "idea": "After g5, the queen on the g-file works with the rook and pressures g7.",
+   "chunk": "c004",
+   "moment": 25
+  },
+  {
+   "kind": "principle",
+   "about": "board",
+   "moves": [
+    "Qg2"
+   ],
+   "squares": [
+    "g2"
+   ],
+   "pieces": [
+    {
+     "piece": "Q",
+     "color": "w",
+     "square": "g2"
+    }
+   ],
+   "fenBank": "r2q1r2/ppp2ppk/3pbn1p/4n3/4P1P1/2N1BP2/PPP3QP/2KR1B1R b - - 2 13",
+   "boardT": 287.5,
+   "fen": "r2q1r2/ppp2ppk/3pbn1p/4n3/4P1P1/2N1BP2/PPP3QP/2KR1B1R b - - 2 13",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 24,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 2,
+   "boardAdjacentVia": "Qg2",
+   "t": 298.4,
+   "idea": "Usually you use the least valuable piece, but here the queen is wanted anyway.",
+   "chunk": "c004",
+   "moment": 25
+  },
+  {
+   "kind": "trade",
+   "about": "try",
+   "moves": [
+    "Nxf3",
+    "Qxf3"
+   ],
+   "squares": [
+    "f3"
+   ],
+   "pieces": [
+    {
+     "piece": "N",
+     "color": "b",
+     "square": "e5"
+    }
+   ],
+   "fenBank": "r2q1r2/ppp2ppk/3pbn1p/4n3/4P1P1/2N1BP2/PPP3QP/2KR1B1R b - - 2 13",
+   "boardT": 297.5,
+   "fen": "r2q1r2/ppp2ppk/3pbn1p/4n3/4P1P1/2N1BP2/PPP3QP/2KR1B1R b - - 2 13",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 25,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 2,
+   "t": 298.4,
+   "idea": "Black can take on f3 with the knight, and the queen recaptures there.",
+   "chunk": "c004",
+   "moment": 25
+  },
+  {
+   "kind": "plan",
+   "about": "try",
+   "moves": [
+    "g5"
+   ],
+   "squares": [
+    "g5"
+   ],
+   "pieces": [],
+   "checked": "added-by-checker",
+   "fenBank": "r2q1r2/ppp2ppk/3pbn1p/4n3/4P1P1/2N1BP2/PPP3QP/2KR1B1R b - - 2 13",
+   "boardT": 297.5,
+   "fen": "r2q1r2/ppp2ppk/3pbn1p/4n3/4P1P1/2N1BP2/PPP3QP/2KR1B1R b - - 2 13",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 25,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 2,
+   "t": 298.4,
+   "idea": "After Qg2, g5 comes with tremendous effect.",
+   "chunk": "c004",
+   "moment": 25
+  },
+  {
+   "kind": "decision-weight",
+   "about": "try",
+   "moves": [
+    "Bg4"
+   ],
+   "squares": [
+    "g4"
+   ],
+   "pieces": [],
+   "fenBank": "r2q1r2/ppp2ppk/3pbn1p/4n3/4P1P1/2N1BP2/PPP3QP/2KR1B1R b - - 2 13",
+   "boardT": 317.5,
+   "fen": "r2q1r2/ppp2ppk/3pbn1p/4n3/4P1P1/2N1BP2/PPP3QP/2KR1B1R b - - 2 13",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 25,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 2,
+   "t": 316.9,
+   "idea": "Bishop to g4 is possible, but then White has two minor pieces against a rook.",
+   "chunk": "c005",
+   "moment": 26
+  },
+  {
+   "kind": "evaluation",
+   "about": "try",
+   "moves": [],
+   "squares": [],
+   "pieces": [],
+   "fenBank": "r2q1rn1/ppp2ppk/3pb2p/4n3/4P1P1/2N1BP2/PPP3QP/2KR1B1R w - - 3 14",
+   "boardT": 342.5,
+   "fen": "r2q1rn1/ppp2ppk/3pb2p/4n3/4P1P1/2N1BP2/PPP3QP/2KR1B1R w - - 3 14",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 26,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1,
+   "t": 340.0,
+   "idea": "Two pieces against a rook will prevail in this case; he will explain after the game.",
+   "chunk": "c005",
+   "moment": 27
+  },
+  {
+   "kind": "evaluation",
+   "about": "board",
+   "moves": [
+    "Ng8"
+   ],
+   "squares": [
+    "g8"
+   ],
+   "pieces": [
+    {
+     "piece": "N",
+     "color": "b",
+     "square": "g8"
+    }
+   ],
+   "fenBank": "r2q1rn1/ppp2ppk/3pb2p/4n3/4P1P1/2N1BP2/PPP3QP/2KR1B1R w - - 3 14",
+   "boardT": 342.5,
+   "fen": "r2q1rn1/ppp2ppk/3pb2p/4n3/4P1P1/2N1BP2/PPP3QP/2KR1B1R w - - 3 14",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 26,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1,
+   "t": 340.0,
+   "idea": "Black's Ng8 is very passive.",
+   "chunk": "c005",
+   "moment": 27
+  },
+  {
+   "kind": "plan",
+   "about": "try",
+   "moves": [
+    "g5",
+    "h5"
+   ],
+   "squares": [
+    "g5",
+    "h5"
+   ],
+   "pieces": [],
+   "fenBank": "r2q1rn1/ppp2ppk/3pb2p/4n3/4P1P1/2N1BP2/PPP3QP/2KR1B1R w - - 3 14",
+   "boardT": 342.5,
+   "fen": "r2q1rn1/ppp2ppk/3pb2p/4n3/4P1P1/2N1BP2/PPP3QP/2KR1B1R w - - 3 14",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 26,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1,
+   "t": 340.0,
+   "idea": "g5 is the planned move, but Black might answer it with h5.",
+   "chunk": "c005",
+   "moment": 27
+  },
+  {
+   "kind": "plan",
+   "about": "board",
+   "moves": [
+    "Be2"
+   ],
+   "squares": [
+    "e2"
+   ],
+   "pieces": [],
+   "fenBank": "r2q1rn1/ppp2ppk/3pb2p/4n3/4P1P1/2N1BP2/PPP3QP/2KR1B1R w - - 3 14",
+   "boardT": 342.5,
+   "fen": "r2q1rn1/ppp2ppk/3pb2p/4n3/4P1P1/2N1BP2/PPP3QP/2KR1B1R w - - 3 14",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 26,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1,
+   "t": 340.0,
+   "idea": "Be patient and complete development first, with Be2.",
+   "chunk": "c005",
+   "moment": 27
+  },
+  {
+   "kind": "move-purpose",
+   "about": "board",
+   "moves": [
+    "Be2",
+    "f4"
+   ],
+   "squares": [
+    "e2",
+    "f4"
+   ],
+   "pieces": [
+    {
+     "piece": "B",
+     "color": "w",
+     "square": "e2"
+    }
+   ],
+   "fenBank": "r2q1rn1/ppp2ppk/3pb2p/4n3/4P1P1/2N1BP2/PPP1B1QP/2KR3R b - - 4 14",
+   "boardT": 352.5,
+   "fen": "r2q1rn1/ppp2ppk/3pb2p/4n3/4P1P1/2N1BP2/PPP1B1QP/2KR3R b - - 4 14",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 26,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 2,
+   "boardAdjacentVia": "Be2",
+   "t": 363.4,
+   "idea": "Be2 prepares f4.",
+   "chunk": "c005",
+   "moment": 28
+  },
+  {
+   "kind": "decision-weight",
+   "about": "board",
+   "moves": [
+    "g5"
+   ],
+   "squares": [
+    "g5"
+   ],
+   "pieces": [],
+   "fenBank": "r2q1rn1/ppp2ppk/3pb2p/4n3/4P1P1/2N1BP2/PPP1B1QP/2KR3R b - - 4 14",
+   "boardT": 362.5,
+   "fen": "r2q1rn1/ppp2ppk/3pb2p/4n3/4P1P1/2N1BP2/PPP1B1QP/2KR3R b - - 4 14",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 27,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 2,
+   "t": 363.4,
+   "idea": "He does not play g5 right away, although it is available.",
+   "chunk": "c005",
+   "moment": 28
+  },
+  {
+   "kind": "evaluation",
+   "about": "board",
+   "moves": [],
+   "squares": [],
+   "pieces": [],
+   "fenBank": "r2q1rn1/ppp2ppk/3pb2p/4n3/4P1P1/2N1BP2/PPP1B1QP/2KR3R b - - 4 14",
+   "boardT": 362.5,
+   "fen": "r2q1rn1/ppp2ppk/3pb2p/4n3/4P1P1/2N1BP2/PPP1B1QP/2KR3R b - - 4 14",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 27,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 2,
+   "t": 363.4,
+   "idea": "Black's passive play lets White improve fully before attacking.",
+   "chunk": "c005",
+   "moment": 28
+  },
+  {
+   "kind": "plan",
+   "about": "board",
+   "moves": [],
+   "squares": [],
+   "pieces": [],
+   "fenBank": "r4rn1/ppp2ppk/3pbq1p/4n3/4P1P1/2N1BP2/PPP1B1QP/2KR3R w - - 5 15",
+   "boardT": 377.5,
+   "fen": "r4rn1/ppp2ppk/3pbq1p/4n3/4P1P1/2N1BP2/PPP1B1QP/2KR3R w - - 5 15",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 28,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 2,
+   "t": 379.4,
+   "idea": "It is time to step on the gas, and there are a couple of ways to do it.",
+   "chunk": "c005",
+   "moment": 29
+  },
+  {
+   "kind": "decision-weight",
+   "about": "board",
+   "moves": [
+    "g5"
+   ],
+   "squares": [
+    "g5"
+   ],
+   "pieces": [],
+   "fenBank": "r4rn1/ppp2ppk/3pbq1p/4n3/4P1P1/2N1BP2/PPP1B1QP/2KR3R w - - 5 15",
+   "boardT": 377.5,
+   "fen": "r4rn1/ppp2ppk/3pbq1p/4n3/4P1P1/2N1BP2/PPP1B1QP/2KR3R w - - 5 15",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 28,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 2,
+   "t": 379.4,
+   "idea": "g5 makes a lot more sense now.",
+   "chunk": "c005",
+   "moment": 29
+  },
+  {
+   "kind": "threat-made",
+   "about": "board",
+   "moves": [
+    "g5"
+   ],
+   "squares": [
+    "g5",
+    "f6"
+   ],
+   "pieces": [
+    {
+     "piece": "Q",
+     "color": "b",
+     "square": "f6"
+    }
+   ],
+   "fenBank": "r4rn1/ppp2ppk/3pbq1p/4n1P1/4P3/2N1BP2/PPP1B1QP/2KR3R b - - 0 15",
+   "boardT": 387.5,
+   "fen": "r4rn1/ppp2ppk/3pbq1p/4n1P1/4P3/2N1BP2/PPP1B1QP/2KR3R b - - 0 15",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 28,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 2,
+   "boardAdjacentVia": "g5",
+   "t": 391.6,
+   "idea": "g5 hits the queen on f6.",
+   "chunk": "c005",
+   "moment": 30
+  },
+  {
+   "kind": "plan",
+   "about": "try",
+   "moves": [
+    "f4"
+   ],
+   "squares": [
+    "f4"
+   ],
+   "pieces": [],
+   "fenBank": "r4rn1/ppp2ppk/3pbq1p/4n1P1/4P3/2N1BP2/PPP1B1QP/2KR3R b - - 0 15",
+   "boardT": 392.5,
+   "fen": "r4rn1/ppp2ppk/3pbq1p/4n1P1/4P3/2N1BP2/PPP1B1QP/2KR3R b - - 0 15",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 29,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 2,
+   "t": 391.6,
+   "idea": "After g5 he can follow up with f4.",
+   "chunk": "c005",
+   "moment": 30
+  },
+  {
+   "kind": "trade",
+   "about": "try",
+   "moves": [
+    "hxg5",
+    "Bxg5"
+   ],
+   "squares": [
+    "g5"
+   ],
+   "pieces": [
+    {
+     "piece": "B",
+     "color": "w",
+     "square": "e3"
+    }
+   ],
+   "fenBank": "r4rn1/ppp2ppk/3pbq1p/4n1P1/4P3/2N1BP2/PPP1B1QP/2KR3R b - - 0 15",
+   "boardT": 392.5,
+   "fen": "r4rn1/ppp2ppk/3pbq1p/4n1P1/4P3/2N1BP2/PPP1B1QP/2KR3R b - - 0 15",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 29,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 2,
+   "t": 391.6,
+   "idea": "If Black takes hxg5, the bishop on e3 recaptures on g5.",
+   "chunk": "c005",
+   "moment": 30
+  },
+  {
+   "kind": "evaluation",
+   "about": "board",
+   "moves": [
+    "Qg6"
+   ],
+   "squares": [
+    "g6"
+   ],
+   "pieces": [
+    {
+     "piece": "Q",
+     "color": "b",
+     "square": "g6"
+    }
+   ],
+   "fenBank": "r4rn1/ppp2ppk/3pb1qp/4n1P1/4P3/2N1BP2/PPP1B1QP/2KR3R w - - 1 16",
+   "boardT": 402.5,
+   "fen": "r4rn1/ppp2ppk/3pb1qp/4n1P1/4P3/2N1BP2/PPP1B1QP/2KR3R w - - 1 16",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 29,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 2,
+   "boardAdjacentVia": "Qg6",
+   "t": 403.1,
+   "idea": "Black's Qg6 leads to trouble for Black.",
+   "chunk": "c006",
+   "moment": 31
+  },
+  {
+   "kind": "piece-square",
+   "about": "board",
+   "moves": [],
+   "squares": [],
+   "pieces": [],
+   "kindWas": "other",
+   "sub": "re-kinded",
+   "fenBank": "r4rn1/ppp2ppk/3pb1qp/4n1P1/4P3/2N1BP2/PPP1B1QP/2KR3R w - - 1 16",
+   "boardT": 402.5,
+   "fen": "r4rn1/ppp2ppk/3pbq1p/4n1P1/4P3/2N1BP2/PPP1B1QP/2KR3R b - - 0 15",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 29,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 2,
+   "t": 403.1,
+   "idea": "He says the squares around here are unforkable.",
+   "chunk": "c006",
+   "moment": 31
+  },
+  {
+   "kind": "evaluation",
+   "about": "board",
+   "moves": [
+    "f4"
+   ],
+   "squares": [
+    "f4"
+   ],
+   "pieces": [],
+   "fenBank": "r4rn1/ppp2ppk/3pb1qp/4n1P1/4PP2/2N1B3/PPP1B1QP/2KR3R b - - 0 16",
+   "boardT": 412.5,
+   "fen": "r4rn1/ppp2ppk/3pb1qp/4n1P1/4PP2/2N1B3/PPP1B1QP/2KR3R b - - 0 16",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 30,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 2,
+   "boardAdjacentVia": "f4",
+   "t": 413.8,
+   "idea": "f4 very likely wins at least a piece, and possibly the queen.",
+   "chunk": "c006",
+   "moment": 32
+  },
+  {
+   "kind": "decision-weight",
+   "about": "board",
+   "moves": [
+    "Bxc4"
+   ],
+   "squares": [
+    "c4"
+   ],
+   "pieces": [
+    {
+     "piece": "N",
+     "color": "b",
+     "square": "c4"
+    }
+   ],
+   "fenBank": "r4rn1/ppp2ppk/3pb1qp/6P1/2n1PP2/2N1B3/PPP1B1QP/2KR3R w - - 1 17",
+   "boardT": 427.5,
+   "fen": "r4rn1/ppp2ppk/3pb1qp/6P1/2n1PP2/2N1B3/PPP1B1QP/2KR3R w - - 1 17",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 32,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1,
+   "t": 428.9,
+   "idea": "Many players would be tempted to take on c4, which needs real care.",
+   "chunk": "c006",
+   "moment": 33
+  },
+  {
+   "kind": "habit",
+   "about": "general",
+   "moves": [],
+   "squares": [],
+   "pieces": [],
+   "fenBank": "r4rn1/ppp2ppk/3pb1qp/6P1/2n1PP2/2N1B3/PPP1B1QP/2KR3R w - - 1 17",
+   "boardT": 427.5,
+   "fen": "r4rn1/ppp2ppk/3pb1qp/6P1/2n1PP2/2N1B3/PPP1B1QP/2KR3R w - - 1 17",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 32,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1,
+   "t": 428.9,
+   "idea": "The first question to ask is whether you can play the planned move anyway, despite the threat.",
+   "chunk": "c006",
+   "moment": 33
+  },
+  {
+   "kind": "other-game",
+   "about": "general",
+   "moves": [],
+   "squares": [],
+   "pieces": [],
+   "fenBank": "r4rn1/ppp2ppk/3pb1qp/6P1/2n1PP2/2N1B3/PPP1B1QP/2KR3R w - - 1 17",
+   "boardT": 427.5,
+   "fen": "r4rn1/ppp2ppk/3pb1qp/6P1/2n1PP2/2N1B3/PPP1B1QP/2KR3R w - - 1 17",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 32,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1,
+   "t": 428.9,
+   "idea": "He credits this question to a player named Sam, who teaches students to ask it.",
+   "chunk": "c006",
+   "moment": 33
+  },
+  {
+   "kind": "move-purpose",
+   "about": "board",
+   "moves": [
+    "f4",
+    "f5"
+   ],
+   "squares": [
+    "f4",
+    "f5"
+   ],
+   "pieces": [],
+   "fenBank": "r4rn1/ppp2ppk/3pb1qp/6P1/2n1PP2/2N1B3/PPP1B1QP/2KR3R w - - 1 17",
+   "boardT": 427.5,
+   "fen": "r4rn1/ppp2ppk/3pb1qp/6P1/2n1PP2/2N1B3/PPP1B1QP/2KR3R w - - 1 17",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 32,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1,
+   "t": 428.9,
+   "idea": "f4 was played in order to enable f5.",
+   "chunk": "c006",
+   "moment": 33
+  },
+  {
+   "kind": "habit",
+   "about": "general",
+   "moves": [],
+   "squares": [],
+   "pieces": [],
+   "fenBank": "r4rn1/ppp2ppk/3pb1qp/6P1/2n1PP2/2N1B3/PPP1B1QP/2KR3R w - - 1 17",
+   "boardT": 427.5,
+   "fen": "r4rn1/ppp2ppk/3pb1qp/6P1/2n1PP2/2N1B3/PPP1B1QP/2KR3R w - - 1 17",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 32,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1,
+   "t": 428.9,
+   "idea": "Do not automatically get scared of a threat.",
+   "chunk": "c006",
+   "moment": 33
+  },
+  {
+   "kind": "threat-answered",
+   "about": "try",
+   "moves": [],
+   "squares": [],
+   "pieces": [],
+   "checked": "fixed",
+   "fenBank": "r4rn1/ppp2ppk/3pb1qp/6P1/2n1PP2/2N1B3/PPP1B1QP/2KR3R w - - 1 17",
+   "boardT": 442.5,
+   "fen": "r4rn1/ppp2ppk/3pb1qp/4n1P1/4P3/2N1BP2/PPP1B1QP/2KR3R w - - 1 16",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 30,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 2,
+   "t": 449.0,
+   "idea": "A Black knight taking the bishop on e3 and hitting the queen looks scary, but it is not a real worry.",
+   "chunk": "c006",
+   "moment": 34
+  },
+  {
+   "kind": "tactic-found",
+   "about": "try",
+   "moves": [],
+   "squares": [],
+   "pieces": [],
+   "fenBank": "r4rn1/ppp2ppk/3pb1qp/6P1/2n1PP2/2N1B3/PPP1B1QP/2KR3R w - - 1 17",
+   "boardT": 442.5,
+   "fen": "r4rn1/ppp2ppk/3pb1qp/4n1P1/4P3/2N1BP2/PPP1B1QP/2KR3R w - - 1 16",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 30,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 2,
+   "t": 449.0,
+   "idea": "Taking Black's queen would give check, so the threat is answered.",
+   "chunk": "c006",
+   "moment": 34
+  },
+  {
+   "kind": "tactic-found",
+   "about": "board",
+   "moves": [
+    "f5"
+   ],
+   "squares": [
+    "f5",
+    "g6"
+   ],
+   "pieces": [
+    {
+     "piece": "Q",
+     "color": "b",
+     "square": "g6"
+    }
+   ],
+   "fenBank": "r4rn1/ppp2ppk/3pb1qp/5PP1/2n1P3/2N1B3/PPP1B1QP/2KR3R b - - 0 17",
+   "boardT": 472.5,
+   "fen": "r4rn1/ppp2ppk/3pb1qp/5PP1/2n1P3/2N1B3/PPP1B1QP/2KR3R b - - 0 17",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 33,
+   "boardTop": 63,
+   "boardMargin": 1,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1,
+   "t": 473.7,
+   "idea": "f5 wins the trapped queen on g6.",
+   "chunk": "c007",
+   "moment": 35
+  },
+  {
+   "kind": "tactic-found",
+   "about": "try",
+   "moves": [
+    "Bxf5",
+    "exf5",
+    "Qxf5"
+   ],
+   "squares": [
+    "f5"
+   ],
+   "pieces": [],
+   "fenBank": "r4rn1/ppp2ppk/3pb1qp/5PP1/2n1P3/2N1B3/PPP1B1QP/2KR3R b - - 0 17",
+   "boardT": 472.5,
+   "fen": "r4rn1/ppp2ppk/3pb1qp/5PP1/2n1P3/2N1B3/PPP1B1QP/2KR3R b - - 0 17",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 33,
+   "boardTop": 63,
+   "boardMargin": 1,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1,
+   "t": 473.7,
+   "idea": "If Black takes on f5 and the queen recaptures, White can take the knight and be two pieces up.",
+   "chunk": "c007",
+   "moment": 35
+  },
+  {
+   "kind": "tactic-found",
+   "about": "try",
+   "moves": [
+    "Bd3"
+   ],
+   "squares": [
+    "d3",
+    "g6",
+    "h7"
+   ],
+   "pieces": [
+    {
+     "piece": "B",
+     "color": "w",
+     "square": "e2"
+    }
+   ],
+   "fenBank": "r4rn1/ppp2ppk/3pb1qp/5PP1/2n1P3/2N1B3/PPP1B1QP/2KR3R b - - 0 17",
+   "boardT": 472.5,
+   "fen": "r4rn1/ppp2ppk/3pb1qp/5PP1/2n1P3/2N1B3/PPP1B1QP/2KR3R b - - 0 17",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 33,
+   "boardTop": 63,
+   "boardMargin": 1,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1,
+   "t": 473.7,
+   "idea": "Bd3 pins the queen to the king.",
+   "chunk": "c007",
+   "moment": 35
+  },
+  {
+   "kind": "evaluation",
+   "about": "board",
+   "moves": [],
+   "squares": [],
+   "pieces": [],
+   "fenBank": "r4rn1/ppp2ppk/3pb1qp/5PP1/2n1P3/2N1B3/PPP1B1QP/2KR3R b - - 0 17",
+   "boardT": 472.5,
+   "fen": "r4rn1/ppp2ppk/3pb1qp/5PP1/2n1P3/2N1B3/PPP1B1QP/2KR3R b - - 0 17",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 33,
+   "boardTop": 63,
+   "boardMargin": 1,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1,
+   "t": 473.7,
+   "idea": "The game is over.",
+   "chunk": "c007",
+   "moment": 35
+  },
+  {
+   "kind": "evaluation",
+   "about": "try",
+   "moves": [
+    "Nxe3"
+   ],
+   "squares": [
+    "e3"
+   ],
+   "pieces": [],
+   "fenBank": "r4rn1/ppp2ppk/3pb1qp/5PP1/2n1P3/2N1B3/PPP1B1QP/2KR3R b - - 0 17",
+   "boardT": 492.5,
+   "fen": "r4rn1/ppp2ppk/3pb1qp/5PP1/2n1P3/2N1B3/PPP1B1QP/2KR3R b - - 0 17",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 33,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1,
+   "t": 503.0,
+   "idea": "Taking on e3 only gives queen for rook, which is still completely winning for White.",
+   "chunk": "c007",
+   "moment": 36
+  },
+  {
+   "kind": "evaluation",
+   "about": "general",
+   "moves": [],
+   "squares": [],
+   "pieces": [],
+   "fenBank": "r4rn1/ppp2ppk/3pb1qp/5PP1/2n1P3/2N1B3/PPP1B1QP/2KR3R b - - 0 17",
+   "boardT": 492.5,
+   "fen": "r4rn1/ppp2ppk/3pb1qp/5PP1/2n1P3/2N1B3/PPP1B1QP/2KR3R b - - 0 17",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 33,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1,
+   "t": 503.0,
+   "idea": "This was an easy game.",
+   "chunk": "c007",
+   "moment": 36
+  },
+  {
+   "kind": "other",
+   "about": "general",
+   "moves": [],
+   "squares": [],
+   "pieces": [],
+   "kindWas": "other",
+   "sub": "game-summary",
+   "fenBank": "r4rn1/ppp2ppk/3pb1qp/5PP1/2n1P3/2N1B3/PPP1B1QP/2KR3R b - - 0 17",
+   "boardT": 492.5,
+   "fen": "r4rn1/ppp2ppk/3pb1qp/5PP1/2n1P3/2N1B3/PPP1B1QP/2KR3R b - - 0 17",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 33,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1,
+   "t": 503.0,
+   "idea": "The opponent played too passively.",
+   "chunk": "c007",
+   "moment": 36
+  },
+  {
+   "kind": "practical",
+   "about": "general",
+   "moves": [],
+   "squares": [],
+   "pieces": [],
+   "fenBank": "r4rn1/ppp2ppk/3pb1qp/5PP1/2n1P3/2N1B3/PPP1B1QP/2KR3R b - - 0 17",
+   "boardT": 492.5,
+   "fen": "r4rn1/ppp2ppk/3pb1qp/5PP1/2n1P3/2N1B3/PPP1B1QP/2KR3R b - - 0 17",
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 33,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1,
+   "t": 503.0,
+   "idea": "The Four Knights Scotch lets you practise basic attacking technique, which is very valuable.",
+   "chunk": "c007",
+   "moment": 36
+  },
+  {
+   "kind": "evaluation",
+   "about": "board",
+   "moves": [
+    "exf5"
+   ],
+   "squares": [
+    "f5"
+   ],
+   "pieces": [],
+   "fenBank": "r4rn1/ppp2ppk/3p2qp/5PP1/2n5/2N1B3/PPP1B1QP/2KR3R b - - 0 18",
+   "boardT": 517.5,
+   "fen": "r4rn1/ppp2ppk/3p2qp/5PP1/2n5/2N1B3/PPP1B1QP/2KR3R b - - 0 18",
+   "boardCheck": "unreadable",
+   "boardWhy": "unreadable",
+   "boardTop": 61,
+   "t": 520.0,
+   "idea": "He describes the position after exf5 as a solid foundation.",
+   "chunk": "c007",
+   "moment": 38,
+   "nameCheck": "off-board",
+   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on; a side line, a plan, or a caption slip"
+  },
+  {
+   "kind": "other",
+   "about": "general",
+   "moves": [
+    "Qg2"
+   ],
+   "squares": [
+    "g2"
+   ],
+   "pieces": [],
+   "checked": "fixed",
+   "kindWas": "other",
+   "sub": "self-assessment",
+   "fenBank": "r4rn1/ppp2ppk/3p3p/5qP1/2n5/2NBB3/PPP3QP/2KR3R b - - 1 19",
+   "boardT": 527.5,
+   "fen": "r4rn1/ppp2ppk/3p2qp/5PP1/2n5/2N1B3/PPP1B1QP/2KR3R b - - 0 18",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 35,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 2,
+   "t": 528.5,
+   "idea": "Nothing he did here was obscure, perhaps except Qg2.",
+   "chunk": "c007",
+   "moment": 40
+  },
+  {
+   "kind": "decision-weight",
+   "about": "board",
+   "moves": [
+    "Bxc4",
+    "Bd3"
+   ],
+   "squares": [
+    "c4",
+    "d3"
+   ],
+   "pieces": [
+    {
+     "piece": "B",
+     "color": "w",
+     "square": "d3"
+    }
+   ],
+   "fenBank": "r4rn1/ppp2ppk/3p3p/5qP1/2n5/2NBB3/PPP3QP/2KR3R b - - 1 19",
+   "boardT": 527.5,
+   "fen": "r4rn1/ppp2ppk/3p2qp/5PP1/2n5/2N1B3/PPP1B1QP/2KR3R b - - 0 18",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 35,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 2,
+   "t": 528.5,
+   "idea": "Bd3 is winning, so taking on c4 is not automatic.",
+   "chunk": "c007",
+   "moment": 40
+  },
+  {
+   "kind": "practical",
+   "about": "general",
+   "moves": [
+    "Qg2"
+   ],
+   "squares": [
+    "g2"
+   ],
+   "pieces": [
+    {
+     "piece": "Q",
+     "color": "w",
+     "square": "g2"
+    }
+   ],
+   "fenBank": "r4rn1/ppp2ppk/3p3p/6P1/2n5/2NqB3/PPP3QP/2KR3R w - - 0 20",
+   "boardT": 537.5,
+   "fen": "r4rn1/ppp2ppk/3p3p/5qP1/2n5/2NBB3/PPP3QP/2KR3R b - - 1 19",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 37,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1,
+   "t": 537.0,
+   "idea": "Qg2 is a very findable move for anyone who thinks well about these positions.",
+   "chunk": "c008",
+   "moment": 41
+  },
+  {
+   "kind": "move-purpose",
+   "about": "board",
+   "moves": [
+    "Nxe3"
+   ],
+   "squares": [
+    "e3"
+   ],
+   "pieces": [
+    {
+     "piece": "N",
+     "color": "b",
+     "square": "e3"
+    }
+   ],
+   "fenBank": "r4rn1/ppp2ppk/3p3p/6P1/4Q3/2NPn3/PP5P/2KR3R b - - 1 21",
+   "boardT": 542.5,
+   "fen": "r4rn1/ppp2ppk/3p3p/5qP1/2n5/2NBB3/PPP3QP/2KR3R b - - 1 19",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 37,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 2,
+   "t": 544.8,
+   "idea": "He asks what should take the knight on e3 and says a pawn can take it.",
+   "chunk": "c008",
+   "moment": 44
+  },
+  {
+   "kind": "move-purpose",
+   "about": "board",
+   "moves": [
+    "Qxe3"
+   ],
+   "squares": [
+    "e3"
+   ],
+   "pieces": [
+    {
+     "piece": "Q",
+     "color": "w",
+     "square": "e3"
+    }
+   ],
+   "fenBank": "r4rnk/ppp2pp1/3p3p/6P1/8/2NPQ3/PP5P/2KR3R b - - 0 22",
+   "boardT": 547.5,
+   "fen": "r4rn1/ppp2ppk/3p3p/6P1/2n5/2NqB3/PPP3QP/2KR3R w - - 0 20",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 38,
+   "boardTop": 63,
+   "boardMargin": 1,
+   "boardRunMargin": 1,
+   "boardsInSpan": 1,
+   "t": 548.7,
+   "boardEye": "ok",
+   "idea": "After the knight takes on e3, the queen can recapture there.",
+   "chunk": "c008",
+   "moment": 46
+  },
+  {
+   "kind": "move-purpose",
+   "about": "try",
+   "moves": [
+    "Qe4"
+   ],
+   "squares": [
+    "e4"
+   ],
+   "pieces": [
+    {
+     "piece": "Q",
+     "color": "w",
+     "square": "e3"
+    }
+   ],
+   "fenBank": "4rrnk/ppp2pp1/3p3p/6P1/8/2NPQ3/PP5P/2KR3R w - - 1 23",
+   "boardT": 552.5,
+   "fen": "r4rn1/ppp2ppk/3p3p/6P1/2n5/2NPB3/PP4QP/2KR3R b - - 0 20",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 39,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 2,
+   "t": 550.5,
+   "idea": "He calls Qe4 a check and decides to play it.",
+   "chunk": "c009",
+   "moment": 47
+  },
+  {
+   "kind": "tactic-found",
+   "about": "try",
+   "moves": [],
+   "squares": [],
+   "pieces": [
+    {
+     "piece": "Q",
+     "color": "w",
+     "square": "h3"
+    }
+   ],
+   "fenBank": "4rrnk/ppp2pp1/3p3p/6P1/8/2NP3Q/PP5P/2KR3R b - - 2 23",
+   "boardT": 557.5,
+   "fen": "r4rn1/ppp2ppk/3p3p/6P1/4Q3/2NPn3/PP5P/2KR3R b - - 1 21",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 41,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 3,
+   "t": 556.6,
+   "idea": "The queen can give check and pick off a knight again.",
+   "chunk": "c009",
+   "moment": 48
+  },
+  {
+   "kind": "habit",
+   "about": "general",
+   "moves": [],
+   "squares": [],
+   "pieces": [],
+   "fenBank": "4rrnk/ppp2pp1/3p3p/6P1/8/2NP3Q/PP5P/2KR3R b - - 2 23",
+   "boardT": 557.5,
+   "fen": "r4rn1/ppp2ppk/3p3p/6P1/4Q3/2NPn3/PP5P/2KR3R b - - 1 21",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 41,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 3,
+   "t": 556.6,
+   "idea": "Don't play automatic moves; question each one.",
+   "chunk": "c009",
+   "moment": 48
+  },
+  {
+   "kind": "habit",
+   "about": "general",
+   "moves": [],
+   "squares": [],
+   "pieces": [],
+   "fenBank": "5rnk/ppp2pp1/3p3p/4r1P1/8/2NP3Q/PP5P/2KR3R w - - 3 24",
+   "boardT": 562.5,
+   "fen": "4rrnk/ppp2pp1/3p3p/6P1/8/2NPQ3/PP5P/2KR3R w - - 1 23",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 44,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 2,
+   "t": 563.8,
+   "idea": "Don't assume a piece cannot capture; check whether it can.",
+   "chunk": "c009",
+   "moment": 49
+  },
+  {
+   "kind": "habit",
+   "about": "general",
+   "moves": [],
+   "squares": [],
+   "pieces": [],
+   "fenBank": "5rnk/ppp2pp1/3p3p/4r1P1/8/2NP3Q/PP5P/2KR2R1 b - - 4 24",
+   "boardT": 567.5,
+   "fen": "4rrnk/ppp2pp1/3p3p/6P1/8/2NP3Q/PP5P/2KR3R b - - 2 23",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 45,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1,
+   "t": 569.5,
+   "idea": "Ask yourself what happens if you play the move; that is how you notice tactical detail.",
+   "chunk": "c009",
+   "moment": 50
+  },
+  {
+   "kind": "evaluation",
+   "about": "board",
+   "moves": [],
+   "squares": [],
+   "pieces": [
+    {
+     "piece": "Q",
+     "color": "w",
+     "square": "h3"
+    }
+   ],
+   "fenBank": "4r1nk/ppp2pp1/3p3p/4r1P1/8/2NP3Q/PP5P/2K1R1R1 b - - 6 25",
+   "boardT": 577.5,
+   "fen": "5rnk/ppp2pp1/3p3p/4r1P1/8/2NP3Q/PP5P/2KR3R w - - 3 24",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 46,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 2,
+   "t": 576.6,
+   "idea": "White is a full queen up.",
+   "chunk": "c009",
+   "moment": 52
+  },
+  {
+   "kind": "other",
+   "about": "board",
+   "moves": [
+    "Rxe1+"
+   ],
+   "squares": [
+    "e1"
+   ],
+   "pieces": [],
+   "kindWas": "other",
+   "sub": "fragment",
+   "fenBank": "4r1nk/ppp2pp1/3p3p/6P1/8/2NP3Q/PP5P/2K1r1R1 w - - 0 26",
+   "boardT": 577.5,
+   "fen": "5rnk/ppp2pp1/3p3p/4r1P1/8/2NP3Q/PP5P/2KR3R w - - 3 24",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 46,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 2,
+   "t": 579.3,
+   "idea": "He declines to comment on this exchange.",
+   "chunk": "c010",
+   "moment": 53
+  },
+  {
+   "kind": "plan",
+   "about": "try",
+   "moves": [
+    "Rg1"
+   ],
+   "squares": [
+    "g1"
+   ],
+   "pieces": [
+    {
+     "piece": "R",
+     "color": "w",
+     "square": "e1"
+    }
+   ],
+   "fenBank": "4r1nk/ppp2pp1/3p3p/6P1/8/2NP3Q/PP5P/2K1R3 b - - 0 26",
+   "boardT": 582.5,
+   "fen": "5rnk/ppp2pp1/3p3p/4r1P1/8/2NP3Q/PP5P/2KR2R1 b - - 4 24",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 47,
+   "boardTop": 63,
+   "boardMargin": 1,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1,
+   "t": 581.0,
+   "idea": "He suggests moving the rook to g1.",
+   "chunk": "c010",
+   "moment": 54
+  },
+  {
+   "kind": "plan",
+   "about": "try",
+   "moves": [],
+   "squares": [],
+   "pieces": [],
+   "fenBank": "6nk/ppp2pp1/3p3p/6P1/8/2NP3Q/PP5P/2K1r3 w - - 0 27",
+   "boardT": 582.5,
+   "fen": "5rnk/ppp2pp1/3p3p/4r1P1/8/2NP3Q/PP5P/2KR2R1 b - - 4 24",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 47,
+   "boardTop": 63,
+   "boardMargin": 1,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1,
+   "t": 583.0,
+   "idea": "Activate the rook first, then try to mate down the g-file.",
+   "chunk": "c010",
+   "moment": 55
+  },
+  {
+   "kind": "plan",
+   "about": "try",
+   "moves": [],
+   "squares": [
+    "f1",
+    "e4"
+   ],
+   "pieces": [],
+   "fenBank": "6nk/ppp2pp1/3p3p/6P1/8/2NP3Q/PP1K3P/4r3 b - - 1 27",
+   "boardT": 587.5,
+   "fen": "5rnk/ppp2pp1/3p3p/4r1P1/8/2NP3Q/PP5P/2KR2R1 b - - 4 24",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 47,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 2,
+   "t": 587.5,
+   "idea": "The other rook can come to f1 and the knight can come to e4.",
+   "chunk": "c010",
+   "moment": 56
+  },
+  {
+   "kind": "other",
+   "about": "general",
+   "moves": [],
+   "squares": [],
+   "pieces": [],
+   "kindWas": "other",
+   "sub": "opponent-read",
+   "fenBank": "6nk/ppp2pp1/3p3p/4r1P1/8/2NP3Q/PP1K3P/8 w - - 2 28",
+   "boardT": 592.5,
+   "fen": "4r1nk/ppp2pp1/3p3p/4r1P1/8/2NP3Q/PP5P/2K1R1R1 b - - 6 25",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 49,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 2,
+   "t": 593.0,
+   "idea": "He says the opponent should not give up.",
+   "chunk": "c010",
+   "moment": 57
+  },
+  {
+   "kind": "evaluation",
+   "about": "try",
+   "moves": [],
+   "squares": [],
+   "pieces": [
+    {
+     "piece": "Q",
+     "color": "w",
+     "square": "h3"
+    }
+   ],
+   "fenBank": "7k/ppp2pp1/3p3n/4r3/8/2NP3Q/PP1K3P/8 w - - 0 29",
+   "boardT": 607.5,
+   "fen": "6nk/ppp2pp1/3p3p/6P1/8/2NP3Q/PP1K3P/4r3 b - - 1 27",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 53,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 4,
+   "t": 607.0,
+   "idea": "If White slips further, the queen is lost and the game with it.",
+   "chunk": "c011",
+   "moment": 59
+  },
+  {
+   "kind": "plan",
+   "about": "board",
+   "moves": [],
+   "squares": [],
+   "pieces": [],
+   "fenBank": "7k/ppp2pp1/3p3n/4r3/8/2NP3Q/PP1K3P/8 w - - 0 29",
+   "boardT": 607.5,
+   "fen": "6nk/ppp2pp1/3p3p/6P1/8/2NP3Q/PP1K3P/4r3 b - - 1 27",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 53,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 4,
+   "t": 607.0,
+   "idea": "The position is now about converting the advantage.",
+   "chunk": "c011",
+   "moment": 59
+  },
+  {
+   "kind": "move-purpose",
+   "about": "try",
+   "moves": [
+    "gxh6"
+   ],
+   "squares": [
+    "g5",
+    "h6"
+   ],
+   "pieces": [
+    {
+     "piece": "P",
+     "color": "w",
+     "square": "g5"
+    }
+   ],
+   "fenBank": "7k/ppp2pp1/3p3n/4r3/8/2NP3Q/PP1K3P/8 w - - 0 29",
+   "boardT": 607.5,
+   "fen": "6nk/ppp2pp1/3p3p/6P1/8/2NP3Q/PP1K3P/4r3 b - - 1 27",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 53,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 4,
+   "t": 607.0,
+   "idea": "The g-pawn takes on h6.",
+   "chunk": "c011",
+   "moment": 59
+  },
+  {
+   "kind": "other",
+   "about": "board",
+   "moves": [],
+   "squares": [],
+   "pieces": [],
+   "kindWas": "other",
+   "sub": "meta",
+   "fenBank": "6nk/pp3pp1/3Q4/7r/8/2NP4/PP1K3P/8 b - - 0 31",
+   "boardT": 627.5,
+   "fen": "7k/ppp2pp1/3p3n/4r3/8/2NP3Q/PP1K3P/8 w - - 0 29",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 56,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 2,
+   "t": 628.5,
+   "idea": "He is worried he will move the queen by accident.",
+   "chunk": "c011",
+   "moment": 64
+  },
+  {
+   "kind": "plan",
+   "about": "board",
+   "moves": [
+    "Qc7"
+   ],
+   "squares": [
+    "c7",
+    "a7",
+    "b7",
+    "f7",
+    "g7"
+   ],
+   "pieces": [
+    {
+     "piece": "Q",
+     "color": "w",
+     "square": "c7"
+    }
+   ],
+   "fenBank": "6nk/ppQ2pp1/7r/8/8/2NP4/PP1K3P/8 b - - 2 32",
+   "boardT": 632.5,
+   "fen": "2Q4k/ppp2pp1/3p3n/4r3/8/2NP4/PP1K3P/8 b - - 1 29",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 57,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1,
+   "t": 634.5,
+   "idea": "With the queen settled on c7, White starts picking off Black's pawns one after another.",
+   "chunk": "c012",
+   "moment": 66
+  },
+  {
+   "kind": "plan",
+   "about": "board",
+   "moves": [],
+   "squares": [
+    "b5",
+    "a7",
+    "f7",
+    "g7"
+   ],
+   "pieces": [
+    {
+     "piece": "Q",
+     "color": "w",
+     "square": "c7"
+    }
+   ],
+   "checked": "fixed",
+   "fenBank": "6nk/p1Q2pp1/7r/1p6/8/2NP4/PP1K3P/8 w - - 0 33",
+   "boardT": 637.5,
+   "fen": "2Q4k/ppp2pp1/3p3n/4r3/8/2NP4/PP1K3P/8 b - - 1 29",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 57,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1,
+   "t": 638.0,
+   "idea": "The order of the pawn captures does not matter.",
+   "chunk": "c012",
+   "moment": 67
+  },
+  {
+   "kind": "plan",
+   "about": "board",
+   "moves": [
+    "Nxb5"
+   ],
+   "squares": [
+    "b5"
+   ],
+   "pieces": [
+    {
+     "piece": "N",
+     "color": "w",
+     "square": "b5"
+    }
+   ],
+   "fenBank": "6nk/p1Q2pp1/7r/1N6/8/3P4/PP1K3P/8 b - - 0 33",
+   "boardT": 637.5,
+   "fen": "2Q4k/ppp2pp1/3p3n/4r3/8/2NP4/PP1K3P/8 b - - 1 29",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 57,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 2,
+   "t": 639.5,
+   "idea": "Every remaining pawn is fair game now, so he simply keeps collecting them.",
+   "chunk": "c012",
+   "moment": 68
+  },
+  {
+   "kind": "move-purpose",
+   "about": "board",
+   "moves": [],
+   "squares": [
+    "h2",
+    "a6"
+   ],
+   "pieces": [
+    {
+     "piece": "Q",
+     "color": "w",
+     "square": "c7"
+    },
+    {
+     "piece": "R",
+     "color": "b",
+     "square": "h6"
+    }
+   ],
+   "fenBank": "6nk/2Q2pp1/p6r/1N6/8/3P4/PP1K3P/8 w - - 0 34",
+   "boardT": 647.5,
+   "fen": "6nk/pp3pp1/3Q4/7r/8/2NP4/PP1K3P/8 b - - 0 31",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 61,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 3,
+   "t": 644.5,
+   "idea": "He is looking for the next capture that also keeps the h2 pawn guarded.",
+   "chunk": "c012",
+   "moment": 69
+  },
+  {
+   "kind": "plan",
+   "about": "board",
+   "moves": [],
+   "squares": [
+    "c7",
+    "a6",
+    "f7",
+    "g7"
+   ],
+   "pieces": [
+    {
+     "piece": "Q",
+     "color": "w",
+     "square": "c7"
+    }
+   ],
+   "checked": "fixed",
+   "fenBank": "6nk/2Q2pp1/p2N3r/8/8/3P4/PP1K3P/8 b - - 1 34",
+   "boardT": 652.5,
+   "fen": "6nk/ppQ2pp1/7r/8/8/2NP4/PP1K3P/8 b - - 2 32",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 63,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 2,
+   "t": 650.1,
+   "idea": "He says to go back to c7 and start taking more of the pawns.",
+   "chunk": "c012",
+   "moment": 70
+  },
+  {
+   "kind": "practical",
+   "about": "general",
+   "moves": [
+    "Nxf7+"
+   ],
+   "squares": [
+    "f7"
+   ],
+   "pieces": [],
+   "fenBank": "6nk/2Q2Np1/p7/8/8/2KP4/PP3r2/8 b - - 0 36",
+   "boardT": 662.5,
+   "fen": "6nk/2Q2pp1/p6r/1N6/8/3P4/PP1K3P/8 w - - 0 34",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 66,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1,
+   "t": 663.0,
+   "idea": "He is keen to wrap the game up now.",
+   "chunk": "c013",
+   "moment": 74
+  },
+  {
+   "kind": "principle",
+   "about": "general",
+   "moves": [],
+   "squares": [],
+   "pieces": [],
+   "fenBank": "6nk/2Q3p1/p7/6N1/8/2KP4/PP3r2/8 w - - 3 38",
+   "boardT": 677.5,
+   "fen": "6nk/2Q2pp1/p2N4/8/8/2KP4/PP5r/8 b - - 1 35",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 69,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 5,
+   "t": 677.5,
+   "idea": "Once the win is in sight, you stop worrying about a few pawns and go straight for the win.",
+   "chunk": "c014",
+   "moment": 77
+  },
+  {
+   "kind": "threat-made",
+   "about": "board",
+   "moves": [
+    "Nxf7+"
+   ],
+   "squares": [
+    "f7",
+    "f2"
+   ],
+   "pieces": [
+    {
+     "piece": "N",
+     "color": "w",
+     "square": "d6"
+    },
+    {
+     "piece": "R",
+     "color": "b",
+     "square": "f2"
+    }
+   ],
+   "fenBank": "6nk/2Q3p1/p7/6N1/8/2KP4/PP3r2/8 w - - 3 38",
+   "boardT": 677.5,
+   "fen": "6nk/2Q2pp1/p2N4/8/8/2KP4/PP5r/8 b - - 1 35",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 69,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 5,
+   "t": 677.5,
+   "idea": "If Black moves the f7 pawn, a knight check on f7 wins the rook.",
+   "chunk": "c014",
+   "moment": 77
+  },
+  {
+   "kind": "decision-weight",
+   "about": "board",
+   "moves": [
+    "Nd6",
+    "Kc3"
+   ],
+   "squares": [
+    "h2"
+   ],
+   "pieces": [
+    {
+     "piece": "N",
+     "color": "w",
+     "square": "d6"
+    }
+   ],
+   "checked": "fixed",
+   "fenBank": "6nk/2Q3p1/p7/6N1/8/2KP4/PP3r2/8 w - - 3 38",
+   "boardT": 667.5,
+   "fen": "6nk/2Q2pp1/p6r/1N6/8/3P4/PP1K3P/8 w - - 0 34",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 66,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 5,
+   "t": 677.5,
+   "idea": "Giving up h2 is acceptable, since after Kc3 the f7 pawn is indefensible.",
+   "chunk": "c014",
+   "moment": 77
+  },
+  {
+   "kind": "practical",
+   "about": "general",
+   "moves": [],
+   "squares": [],
+   "pieces": [],
+   "fenBank": "3Q2nk/6p1/p7/6N1/8/2KP4/PP3r2/8 b - - 4 38",
+   "boardT": 697.5,
+   "fen": "6nk/2Q3p1/p7/6N1/8/2KP4/PP3r2/8 w - - 3 38",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 74,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 2,
+   "t": 696.8,
+   "idea": "The game has dragged on, so he is looking for the cleanest way to convert the advantage.",
+   "chunk": "c014",
+   "moment": 78
+  },
+  {
+   "kind": "decision-weight",
+   "about": "try",
+   "moves": [
+    "Ng5+"
+   ],
+   "squares": [
+    "g5"
+   ],
+   "pieces": [],
+   "checked": "added-by-checker",
+   "fenBank": "3Q2nk/6p1/p7/6N1/8/2KP4/PP3r2/8 b - - 4 38",
+   "boardT": 687.5,
+   "fen": "6n1/2Q2Npk/p7/8/8/2KP4/PP3r2/8 w - - 1 37",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 72,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 2,
+   "t": 696.8,
+   "idea": "Ng5 check makes the most sense to him, just getting the king out.",
+   "chunk": "c014",
+   "moment": 78
+  },
+  {
+   "kind": "why-not-move",
+   "about": "try",
+   "moves": [
+    "Qg3"
+   ],
+   "squares": [
+    "g3"
+   ],
+   "pieces": [
+    {
+     "piece": "Q",
+     "color": "w",
+     "square": "d8"
+    }
+   ],
+   "fenBank": "3Q2nk/6p1/p7/6N1/8/2KP4/PP5r/8 w - - 5 39",
+   "boardT": 707.5,
+   "fen": "6nk/2Q3p1/p7/6N1/8/2KP4/PP3r2/8 w - - 3 38",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 74,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1,
+   "t": 706.7,
+   "idea": "Qg3 is rejected because it does not achieve much here.",
+   "chunk": "c014",
+   "moment": 79
+  },
+  {
+   "kind": "move-purpose",
+   "about": "board",
+   "moves": [
+    "Qd8"
+   ],
+   "squares": [
+    "d8",
+    "g8"
+   ],
+   "pieces": [
+    {
+     "piece": "Q",
+     "color": "w",
+     "square": "d8"
+    }
+   ],
+   "fenBank": "3Q2nk/6p1/p7/6N1/3P4/2K5/PP5r/8 b - - 0 39",
+   "boardT": 712.5,
+   "fen": "6nk/2Q3p1/p7/6N1/8/2KP4/PP3r2/8 w - - 3 38",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 74,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 2,
+   "t": 712.1,
+   "idea": "Queen to d8 is the move he chooses, because it makes the point cleanly.",
+   "chunk": "c014",
+   "moment": 80
+  },
+  {
+   "kind": "plan",
+   "about": "board",
+   "moves": [
+    "d4"
+   ],
+   "squares": [
+    "d8",
+    "g5",
+    "h5"
+   ],
+   "pieces": [
+    {
+     "piece": "Q",
+     "color": "w",
+     "square": "d8"
+    },
+    {
+     "piece": "N",
+     "color": "w",
+     "square": "g5"
+    },
+    {
+     "piece": "R",
+     "color": "b",
+     "square": "h5"
+    }
+   ],
+   "fenBank": "3Q2nk/6p1/p7/6Nr/3P4/2K5/PP6/8 w - - 1 40",
+   "boardT": 717.5,
+   "fen": "3Q2nk/6p1/p7/6N1/8/2KP4/PP3r2/8 b - - 4 38",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 75,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1,
+   "t": 717.4,
+   "idea": "The queen, the knight and the advancing pawn leave Black's pieces almost unable to move.",
+   "chunk": "c014",
+   "moment": 81
+  },
+  {
+   "kind": "piece-square",
+   "about": "board",
+   "moves": [
+    "Qd8"
+   ],
+   "squares": [
+    "g8",
+    "g5",
+    "d8"
+   ],
+   "pieces": [
+    {
+     "piece": "N",
+     "color": "b",
+     "square": "g8"
+    },
+    {
+     "piece": "N",
+     "color": "w",
+     "square": "g5"
+    },
+    {
+     "piece": "Q",
+     "color": "w",
+     "square": "d8"
+    }
+   ],
+   "fenBank": "3Q2nk/6p1/p7/3P2Nr/8/2K5/PP6/8 b - - 0 40",
+   "boardT": 722.5,
+   "fen": "3Q2nk/6p1/p7/6N1/8/2KP4/PP3r2/8 b - - 4 38",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 75,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1,
+   "t": 723.2,
+   "idea": "Black's knight on g8 cannot move, and the queen also covers the knight on g5.",
+   "chunk": "c014",
+   "moment": 82
+  },
+  {
+   "kind": "habit",
+   "about": "general",
+   "moves": [
+    "d5"
+   ],
+   "squares": [
+    "d5"
+   ],
+   "pieces": [],
+   "fenBank": "3Q2nk/6p1/p7/3P2Nr/8/2K5/PP6/8 b - - 0 40",
+   "boardT": 722.5,
+   "fen": "3Q2nk/6p1/p7/6N1/8/2KP4/PP3r2/8 b - - 4 38",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 75,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1,
+   "t": 723.2,
+   "idea": "In positions like this, players forget to use their pawns, and he has seen that happen many times.",
+   "chunk": "c014",
+   "moment": 82
+  },
+  {
+   "kind": "habit",
+   "about": "general",
+   "moves": [],
+   "squares": [],
+   "pieces": [],
+   "fenBank": "3Q2nk/6p1/p7/3P2N1/8/2K5/PP6/7r w - - 1 41",
+   "boardT": 727.5,
+   "fen": "3Q2nk/6p1/p7/6N1/8/2KP4/PP3r2/8 b - - 4 38",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 75,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1,
+   "t": 729.1,
+   "idea": "Players with a large material edge often struggle to convert it, and he has watched this happen many times.",
+   "chunk": "c015",
+   "moment": 83
+  },
+  {
+   "kind": "endgame-technique",
+   "about": "general",
+   "moves": [
+    "d6"
+   ],
+   "squares": [
+    "d6"
+   ],
+   "pieces": [
+    {
+     "piece": "P",
+     "color": "w",
+     "square": "d6"
+    }
+   ],
+   "fenBank": "3Q2nk/6p1/p2P4/6N1/8/2K5/PP6/7r b - - 0 41",
+   "boardT": 732.5,
+   "fen": "3Q2nk/6p1/p7/6N1/8/2KP4/PP3r2/8 b - - 4 38",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 75,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 2,
+   "t": 734.0,
+   "idea": "The simplest winning method in positions like this is to push the passed pawn.",
+   "chunk": "c015",
+   "moment": 84
+  },
+  {
+   "kind": "endgame-technique",
+   "about": "board",
+   "moves": [
+    "d7"
+   ],
+   "squares": [
+    "d7",
+    "d8"
+   ],
+   "pieces": [
+    {
+     "piece": "P",
+     "color": "w",
+     "square": "d7"
+    },
+    {
+     "piece": "Q",
+     "color": "w",
+     "square": "d8"
+    }
+   ],
+   "fenBank": "3Q2nk/3P2p1/8/p5N1/8/2K5/PP6/7r b - - 0 42",
+   "boardT": 742.5,
+   "fen": "3Q2nk/3P2p1/8/p5N1/8/2K5/PP6/7r b - - 0 42",
+   "boardCheck": "unreadable",
+   "boardWhy": "tie",
+   "boardTop": 63,
+   "t": 741.5,
+   "idea": "Pushing the pawn to make a second queen is useful, but he must not forget the queen already on the board.",
+   "chunk": "c015",
+   "moment": 86,
+   "nameCheck": "off-board",
+   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on; a side line, a plan, or a caption slip"
+  },
+  {
+   "kind": "move-purpose",
+   "about": "board",
+   "moves": [
+    "Qd8"
+   ],
+   "squares": [
+    "d8",
+    "d7"
+   ],
+   "pieces": [
+    {
+     "piece": "Q",
+     "color": "w",
+     "square": "d8"
+    }
+   ],
+   "fenBank": "3Q2nk/3P2p1/8/p5N1/8/8/PP1K4/2r5 b - - 2 43",
+   "boardT": 747.5,
+   "fen": "3Q2nk/6p1/p7/3P2Nr/8/2K5/PP6/8 b - - 0 40",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 79,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1,
+   "t": 749.0,
+   "idea": "The queen on d8 is there to cover the promotion, so the pawn can push safely.",
+   "chunk": "c015",
+   "moment": 88
+  },
+  {
+   "kind": "habit",
+   "about": "general",
+   "moves": [
+    "Qxg8+"
+   ],
+   "squares": [
+    "g8"
+   ],
+   "pieces": [
+    {
+     "piece": "Q",
+     "color": "w",
+     "square": "g8"
+    }
+   ],
+   "fenBank": "6Qk/3P2p1/8/p5N1/8/8/PP1K4/7r b - - 0 44",
+   "boardT": 757.5,
+   "fen": "3Q2nk/6p1/p7/3P2Nr/8/2K5/PP6/8 b - - 0 40",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 79,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1,
+   "t": 756.5,
+   "idea": "Once far ahead, students often lose track of the simple way to win; he has seen this many times and calls it important.",
+   "chunk": "c016",
+   "moment": 90
+  },
+  {
+   "kind": "evaluation",
+   "about": "board",
+   "moves": [
+    "Qxg8+",
+    "Kxg8"
+   ],
+   "squares": [
+    "g8"
+   ],
+   "pieces": [],
+   "fenBank": "6k1/3P2p1/8/p5N1/8/8/PP1K4/7r w - - 0 45",
+   "boardT": 757.5,
+   "fen": "3Q2nk/6p1/p7/3P2Nr/8/2K5/PP6/8 b - - 0 40",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 79,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 2,
+   "t": 759.8,
+   "idea": "He weighs what a queen is worth against the pieces just traded, so the material count shifts sharply.",
+   "chunk": "c016",
+   "moment": 91
+  },
+  {
+   "kind": "tactic-found",
+   "about": "board",
+   "moves": [
+    "Qxg8+",
+    "Kxg8",
+    "d8=R"
+   ],
+   "squares": [
+    "g8",
+    "d8"
+   ],
+   "pieces": [
+    {
+     "piece": "R",
+     "color": "w",
+     "square": "d8"
+    }
+   ],
+   "fenBank": "3R2k1/6p1/8/p5N1/8/8/PP1K4/7r b - - 0 45",
+   "boardT": 782.5,
+   "fen": "3Q2nk/3P2p1/8/p5N1/8/8/PP1K4/2r5 b - - 2 43",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 85,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 5,
+   "t": 780.0,
+   "idea": "The fastest mate is the queen capture on g8, followed by the pawn promoting on d8 with mate.",
+   "chunk": "c016",
+   "moment": 92
+  },
+  {
+   "kind": "endgame-technique",
+   "about": "general",
+   "moves": [],
+   "squares": [],
+   "pieces": [],
+   "fenBank": "3R2k1/6p1/8/p5N1/8/8/PP1K4/7r b - - 0 45",
+   "boardT": 777.5,
+   "fen": "3Q2nk/3P2p1/8/p5N1/8/2K5/PP6/2r5 w - - 1 43",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 84,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 5,
+   "t": 780.0,
+   "idea": "Students should not be afraid to promote to a rook when it is mate, since a queen is not always needed.",
+   "chunk": "c016",
+   "moment": 92
+  },
+  {
+   "kind": "habit",
+   "about": "general",
+   "moves": [],
+   "squares": [],
+   "pieces": [],
+   "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardT": 817.5,
+   "fen": "r1bqk2r/pppp1ppp/2n2n2/2b5/3NP3/2N1B3/PPP2PPP/R2QKB1R b KQkq - 2 6",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 11,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 4,
+   "t": 817.2,
+   "idea": "Identify the undefended pieces, especially one that is being x-rayed, and be attentive to it.",
+   "chunk": "c016",
+   "moment": 93
+  },
+  {
+   "kind": "why-not-move",
+   "about": "try",
+   "moves": [
+    "d5"
+   ],
+   "squares": [
+    "d5"
+   ],
+   "pieces": [],
+   "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardT": 817.5,
+   "fen": "r1bqk2r/pppp1ppp/2n2n2/2b5/3NP3/2N1B3/PPP2PPP/R2QKB1R b KQkq - 2 6",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 11,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 4,
+   "t": 817.2,
+   "idea": "d5 is rejected because it blunders a piece.",
+   "chunk": "c016",
+   "moment": 93
+  },
+  {
+   "kind": "threat-made",
+   "about": "try",
+   "moves": [
+    "Be3",
+    "Bc5"
+   ],
+   "squares": [
+    "c5",
+    "e3"
+   ],
+   "pieces": [],
+   "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardT": 827.5,
+   "fen": "r1bqk2r/ppp2ppp/2N2n2/2bp4/4P3/2N1B3/PPP2PPP/R2QKB1R b KQkq - 0 7",
+   "boardCheck": "fixed",
+   "boardKind": "line",
+   "boardBase": "r1bqk2r/pppp1ppp/2n2n2/2b5/3NP3/2N1B3/PPP2PPP/R2QKB1R b KQkq - 2 6",
+   "boardLine": [
+    "d5",
+    "Nxc6"
+   ],
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 4,
+   "t": 817.2,
+   "idea": "Black's bishop on c5 would be hanging once White's bishop reaches e3.",
+   "chunk": "c016",
+   "moment": 93
+  },
+  {
+   "kind": "move-purpose",
+   "about": "board",
+   "moves": [
+    "Bb6"
+   ],
+   "squares": [
+    "b6"
+   ],
+   "pieces": [],
+   "checked": "added-by-checker",
+   "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardT": 817.5,
+   "fen": "r1bqk2r/pppp1ppp/2n2n2/2b5/3NP3/2N1B3/PPP2PPP/R2QKB1R b KQkq - 2 6",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 11,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 4,
+   "t": 817.2,
+   "idea": "The main move here is Bb6.",
+   "chunk": "c016",
+   "moment": 93
+  },
+  {
+   "kind": "practical",
+   "about": "general",
+   "moves": [],
+   "squares": [],
+   "pieces": [],
+   "checked": "added-by-checker",
+   "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardT": 817.5,
+   "fen": "r1bqk2r/pppp1ppp/2n2n2/2b5/3NP3/2N1B3/PPP2PPP/R2QKB1R b KQkq - 2 6",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 11,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 4,
+   "t": 817.2,
+   "idea": "Players around 1400 to 1500 often release the tension by capturing, a classic mistake.",
+   "chunk": "c016",
+   "moment": 93
+  },
+  {
+   "kind": "move-purpose",
+   "about": "try",
+   "moves": [],
+   "squares": [],
+   "pieces": [],
+   "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardT": 847.5,
+   "fen": "r1bqk2r/ppp2ppp/2np1n2/2b5/3NP3/2N1B3/PPP2PPP/R2QKB1R w KQkq - 0 7",
+   "boardCheck": "fixed",
+   "boardKind": "line",
+   "boardBase": "r1bqk2r/pppp1ppp/2n2n2/2b5/3NP3/2N1B3/PPP2PPP/R2QKB1R b KQkq - 2 6",
+   "boardLine": [
+    "d6"
+   ],
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 6,
+   "t": 852.5,
+   "idea": "The main idea is a bishop move that leaves the bishop defended if it is needed.",
+   "chunk": "c017",
+   "moment": 94
+  },
+  {
+   "kind": "why-not-move",
+   "about": "try",
+   "moves": [
+    "d6"
+   ],
+   "squares": [
+    "d6"
+   ],
+   "pieces": [],
+   "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardT": 842.5,
+   "fen": "r1bqk2r/pppp1ppp/1bn2n2/8/3NP3/2N1B3/PPP2PPP/R2QKB1R w KQkq - 3 7",
+   "boardCheck": "fixed",
+   "boardKind": "line",
+   "boardBase": "r1bqk2r/pppp1ppp/2n2n2/2b5/3NP3/2N1B3/PPP2PPP/R2QKB1R b KQkq - 2 6",
+   "boardLine": [
+    "Bb6"
+   ],
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 6,
+   "t": 852.5,
+   "idea": "Black's d6 is a weak answer, and White can still continue with the bishop move.",
+   "chunk": "c017",
+   "moment": 94
+  },
+  {
+   "kind": "move-purpose",
+   "about": "board",
+   "moves": [
+    "Bd4",
+    "O-O"
+   ],
+   "squares": [
+    "d4"
+   ],
+   "pieces": [
+    {
+     "piece": "B",
+     "color": "w",
+     "square": "d4"
+    }
+   ],
+   "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardT": 847.5,
+   "fen": "r1bqk2r/ppp2ppp/2np1n2/2b5/3NP3/2N1B3/PPP2PPP/R2QKB1R w KQkq - 0 7",
+   "boardCheck": "fixed",
+   "boardKind": "line",
+   "boardBase": "r1bqk2r/pppp1ppp/2n2n2/2b5/3NP3/2N1B3/PPP2PPP/R2QKB1R b KQkq - 2 6",
+   "boardLine": [
+    "d6"
+   ],
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 6,
+   "t": 852.5,
+   "idea": "Bishop to d4 keeps the bishop safe and lets White castle.",
+   "chunk": "c017",
+   "moment": 94
+  },
+  {
+   "kind": "move-purpose",
+   "about": "try",
+   "moves": [
+    "Re8"
+   ],
+   "squares": [
+    "e8"
+   ],
+   "pieces": [],
+   "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardT": 847.5,
+   "fen": "r1bqk2r/ppp2ppp/2np1n2/2b5/3NP3/2N1B3/PPP2PPP/R2QKB1R w KQkq - 0 7",
+   "boardCheck": "fixed",
+   "boardKind": "line",
+   "boardBase": "r1bqk2r/pppp1ppp/2n2n2/2b5/3NP3/2N1B3/PPP2PPP/R2QKB1R b KQkq - 2 6",
+   "boardLine": [
+    "d6"
+   ],
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 6,
+   "t": 852.5,
+   "idea": "Black's Re8 is, to him, the most testing reply.",
+   "chunk": "c017",
+   "moment": 94,
+   "nameCheck": "off-board",
+   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on; a side line, a plan, or a caption slip"
+  },
+  {
+   "kind": "move-purpose",
+   "about": "board",
+   "moves": [
+    "f3"
+   ],
+   "squares": [
+    "f3",
+    "e4"
+   ],
+   "pieces": [
+    {
+     "piece": "P",
+     "color": "w",
+     "square": "f3"
+    }
+   ],
+   "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardT": 897.5,
+   "fen": "r1bqr1k1/pppp1ppp/2n2n2/8/4P3/2N1B3/PPP2PPP/R2QKB1R w KQ - 3 9",
+   "boardCheck": "fixed",
+   "boardKind": "line",
+   "boardBase": "r1bq1rk1/pppp1ppp/2n2n2/8/4P3/2N1B3/PPP2PPP/R2QKB1R b KQ - 2 8",
+   "boardLine": [
+    "Re8"
+   ],
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 5,
+   "t": 887.9,
+   "idea": "f3 defends the e4 pawn and sets up an x-ray on an undefended piece.",
+   "chunk": "c017",
+   "moment": 95
+  },
+  {
+   "kind": "why-not-move",
+   "about": "try",
+   "moves": [
+    "Bd3",
+    "d5"
+   ],
+   "squares": [
+    "d3",
+    "d5"
+   ],
+   "pieces": [],
+   "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardT": 887.5,
+   "fen": "r1bqr1k1/pppp1ppp/2n2n2/8/4P3/2N1BP2/PPP3PP/R2QKB1R b KQ - 0 9",
+   "boardCheck": "fixed",
+   "boardKind": "line",
+   "boardBase": "r1bq1rk1/pppp1ppp/2n2n2/8/4P3/2N1B3/PPP2PPP/R2QKB1R b KQ - 2 8",
+   "boardLine": [
+    "Re8",
+    "f3"
+   ],
+   "boardTop": 63,
+   "boardMargin": 1,
+   "boardRunMargin": 2,
+   "boardsInSpan": 5,
+   "t": 887.9,
+   "idea": "Bd3 looks like it blocks the queen's route to d5, but a tactic shows it fails.",
+   "chunk": "c017",
+   "moment": 95
+  },
+  {
+   "kind": "tactic-found",
+   "about": "try",
+   "moves": [
+    "d5"
+   ],
+   "squares": [
+    "d5"
+   ],
+   "pieces": [],
+   "checked": "added-by-checker",
+   "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardT": 887.5,
+   "fen": "r1bqr1k1/pppp1ppp/2n2n2/8/4P3/2N1BP2/PPP3PP/R2QKB1R b KQ - 0 9",
+   "boardCheck": "fixed",
+   "boardKind": "line",
+   "boardBase": "r1bq1rk1/pppp1ppp/2n2n2/8/4P3/2N1B3/PPP2PPP/R2QKB1R b KQ - 2 8",
+   "boardLine": [
+    "Re8",
+    "f3"
+   ],
+   "boardTop": 63,
+   "boardMargin": 1,
+   "boardRunMargin": 2,
+   "boardsInSpan": 5,
+   "t": 887.9,
+   "idea": "Taking on d5 would give up the bishop with check, so d5 is quite nasty.",
+   "chunk": "c017",
+   "moment": 95
+  },
+  {
+   "kind": "habit",
+   "about": "general",
+   "moves": [],
+   "squares": [
+    "c4"
+   ],
+   "pieces": [],
+   "checked": "added-by-checker",
+   "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardT": 887.5,
+   "fen": "r1bqr1k1/pppp1ppp/2n2n2/8/4P3/2N1BP2/PPP3PP/R2QKB1R b KQ - 0 9",
+   "boardCheck": "fixed",
+   "boardKind": "line",
+   "boardBase": "r1bq1rk1/pppp1ppp/2n2n2/8/4P3/2N1B3/PPP2PPP/R2QKB1R b KQ - 2 8",
+   "boardLine": [
+    "Re8",
+    "f3"
+   ],
+   "boardTop": 63,
+   "boardMargin": 1,
+   "boardRunMargin": 2,
+   "boardsInSpan": 5,
+   "t": 887.9,
+   "idea": "After f3, immediately look at how Black can reach the c4 pawn.",
+   "chunk": "c017",
+   "moment": 95
+  },
+  {
+   "kind": "king-safety",
+   "about": "general",
+   "moves": [
+    "h6",
+    "Kh7"
+   ],
+   "squares": [
+    "h6",
+    "h7"
+   ],
+   "pieces": [],
+   "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardT": 927.5,
+   "fen": "r1bq1rk1/pppp1ppp/2n2n2/8/4P3/2N1B3/PPP2PPP/R2QKB1R b KQ - 2 8",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 15,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 5,
+   "t": 923.3,
+   "idea": "Black's h6 weakens the kingside, and the king move to h7 adds another unnecessary weakness.",
+   "chunk": "c018",
+   "moment": 96
+  },
+  {
+   "kind": "threat-made",
+   "about": "try",
+   "moves": [
+    "d5"
+   ],
+   "squares": [
+    "d5",
+    "h7"
+   ],
+   "pieces": [],
+   "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardT": 922.5,
+   "fen": "r1bq1rk1/pppp1pp1/2n2n1p/8/4P3/2N1B3/PPP2PPP/R2QKB1R w KQ - 0 9",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 16,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 5,
+   "t": 923.3,
+   "idea": "If Black grabs on d5, a discovered attack on h7 follows.",
+   "chunk": "c018",
+   "moment": 96
+  },
+  {
+   "kind": "threat-made",
+   "about": "general",
+   "moves": [
+    "Bxh6"
+   ],
+   "squares": [
+    "h6"
+   ],
+   "pieces": [],
+   "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardT": 922.5,
+   "fen": "r1bq1rk1/pppp1pp1/2n2n1p/8/4P3/2N1B3/PPP2PPP/R2QKB1R w KQ - 0 9",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 16,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 5,
+   "t": 923.3,
+   "idea": "Black's fear of Bxh6 is misplaced, because White has no other pieces ready on the kingside.",
+   "chunk": "c018",
+   "moment": 96
+  },
+  {
+   "kind": "other",
+   "about": "board",
+   "moves": [
+    "Bg5"
+   ],
+   "squares": [
+    "g5"
+   ],
+   "pieces": [],
+   "checked": "added-by-checker",
+   "kindWas": "other",
+   "sub": "opponent-read",
+   "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardT": 922.5,
+   "fen": "r1bq1rk1/pppp1pp1/2n2n1p/8/4P3/2N1B3/PPP2PPP/R2QKB1R w KQ - 0 9",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 16,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 5,
+   "t": 923.3,
+   "idea": "He does not know what the opponent is trying to prevent, probably Bg5.",
+   "chunk": "c018",
+   "moment": 96
+  },
+  {
+   "kind": "move-purpose",
+   "about": "try",
+   "moves": [
+    "Bd3"
+   ],
+   "squares": [
+    "d3",
+    "h7"
+   ],
+   "pieces": [
+    {
+     "piece": "B",
+     "color": "w",
+     "square": "f1"
+    }
+   ],
+   "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardT": 962.5,
+   "fen": "r1bq1r2/pppp1ppk/2n2n1p/8/4P3/2N1B3/PPPQ1PPP/2KR1B1R b - - 3 10",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 19,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 5,
+   "t": 958.7,
+   "idea": "Bd3 is a very good move he did not notice at the time, because it prepares a discovered check.",
+   "chunk": "c018",
+   "moment": 97
+  },
+  {
+   "kind": "plan",
+   "about": "general",
+   "moves": [],
+   "squares": [],
+   "pieces": [],
+   "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardT": 957.5,
+   "fen": "r1bq1r2/pppp1ppk/2n2n1p/8/4P3/2NBB3/PPPQ1PPP/R3K2R b KQ - 3 10",
+   "boardCheck": "fixed",
+   "boardKind": "line",
+   "boardBase": "r1bq1r2/pppp1ppk/2n2n1p/8/4P3/2N1B3/PPPQ1PPP/R3KB1R w KQ - 2 10",
+   "boardLine": [
+    "Bd3"
+   ],
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 5,
+   "t": 958.7,
+   "idea": "He kept to the overall plan of the position rather than play the sharper Bd3.",
+   "chunk": "c018",
+   "moment": 97,
+   "nameCheck": "off-board",
+   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on; a side line, a plan, or a caption slip"
+  },
+  {
+   "kind": "principle",
+   "about": "general",
+   "moves": [
+    "Ng4"
+   ],
+   "squares": [
+    "g4"
+   ],
+   "pieces": [],
+   "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardT": 957.5,
+   "fen": "r1bq1r2/pppp1ppk/2n2n1p/8/4P3/2NBB3/PPPQ1PPP/R3K2R b KQ - 3 10",
+   "boardCheck": "fixed",
+   "boardKind": "line",
+   "boardBase": "r1bq1r2/pppp1ppk/2n2n1p/8/4P3/2N1B3/PPPQ1PPP/R3KB1R w KQ - 2 10",
+   "boardLine": [
+    "Bd3"
+   ],
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 5,
+   "t": 958.7,
+   "idea": "The knight move to g4 is not always scary, and players fear it too often.",
+   "chunk": "c018",
+   "moment": 97
+  },
+  {
+   "kind": "plan",
+   "about": "try",
+   "moves": [
+    "d6",
+    "Bb6"
+   ],
+   "squares": [
+    "d6",
+    "b6"
+   ],
+   "pieces": [],
+   "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardT": 957.5,
+   "fen": "r1bq1r2/pppp1ppk/2n2n1p/8/4P3/2NBB3/PPPQ1PPP/R3K2R b KQ - 3 10",
+   "boardCheck": "fixed",
+   "boardKind": "line",
+   "boardBase": "r1bq1r2/pppp1ppk/2n2n1p/8/4P3/2N1B3/PPPQ1PPP/R3KB1R w KQ - 2 10",
+   "boardLine": [
+    "Bd3"
+   ],
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 5,
+   "t": 958.7,
+   "idea": "Black should simply develop with d6 and Bb6 instead of wasting time.",
+   "chunk": "c018",
+   "moment": 97
+  },
+  {
+   "kind": "move-purpose",
+   "about": "try",
+   "moves": [
+    "Bf4",
+    "f3"
+   ],
+   "squares": [
+    "f4",
+    "f3"
+   ],
+   "pieces": [
+    {
+     "piece": "B",
+     "color": "w",
+     "square": "f1"
+    }
+   ],
+   "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardT": 1002.5,
+   "fen": "r1bq1r2/ppp2ppk/2np1n1p/8/4P3/2N1BP2/PPPQ2PP/2KR1B1R b - - 0 11",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 21,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 6,
+   "t": 994.0,
+   "idea": "Bishop back to f4 followed by f3 chases the knight away and wins back the tempo lost on the bishop.",
+   "chunk": "c019",
+   "moment": 98
+  },
+  {
+   "kind": "principle",
+   "about": "general",
+   "moves": [],
+   "squares": [],
+   "pieces": [],
+   "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardT": 992.5,
+   "fen": "r1bq1r2/ppp2ppk/2np3p/8/4PBn1/2N2P2/PPPQ2PP/2KR1B1R b - - 2 12",
+   "boardCheck": "fixed",
+   "boardKind": "line",
+   "boardBase": "r1bq1r2/ppp2ppk/2np1n1p/8/4P3/2N1BP2/PPPQ2PP/2KR1B1R b - - 0 11",
+   "boardLine": [
+    "Ng4",
+    "Bf4"
+   ],
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 6,
+   "t": 994.0,
+   "idea": "Sometimes a knight jump is scary and sometimes it is not, so you should not automatically try to prevent it.",
+   "chunk": "c019",
+   "moment": 98
+  },
+  {
+   "kind": "evaluation",
+   "about": "general",
+   "moves": [],
+   "squares": [],
+   "pieces": [],
+   "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardT": 992.5,
+   "fen": "r1bq1r2/ppp2ppk/2np3p/8/4PBn1/2N2P2/PPPQ2PP/2KR1B1R b - - 2 12",
+   "boardCheck": "fixed",
+   "boardKind": "line",
+   "boardBase": "r1bq1r2/ppp2ppk/2np1n1p/8/4P3/2N1BP2/PPPQ2PP/2KR1B1R b - - 0 11",
+   "boardLine": [
+    "Ng4",
+    "Bf4"
+   ],
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 6,
+   "t": 994.0,
+   "idea": "Black's queenside counterattack is the right general idea, but White is so much faster that it comes too late.",
+   "chunk": "c019",
+   "moment": 98
+  },
+  {
+   "kind": "evaluation",
+   "about": "general",
+   "moves": [
+    "b5"
+   ],
+   "squares": [
+    "b5"
+   ],
+   "pieces": [],
+   "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardT": 1027.5,
+   "fen": "r2q1r2/ppp2ppk/3pbn1p/4n3/4P1P1/2N1BP2/PPPQ3P/2KR1B1R w - - 1 13",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 24,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 6,
+   "t": 1029.4,
+   "idea": "Black's b5 push is far too slow, because Black has not started anything on the queenside.",
+   "chunk": "c019",
+   "moment": 99
+  },
+  {
+   "kind": "move-purpose",
+   "about": "general",
+   "moves": [
+    "Qg2"
+   ],
+   "squares": [
+    "g2",
+    "g5"
+   ],
+   "pieces": [
+    {
+     "piece": "Q",
+     "color": "w",
+     "square": "d1"
+    }
+   ],
+   "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardT": 1027.5,
+   "fen": "r2q1r2/ppp2ppk/3pbn1p/4n3/4P1P1/2N1BP2/PPPQ3P/2KR1B1R w - - 1 13",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 24,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 6,
+   "t": 1029.4,
+   "idea": "Queen to g2 was the nicest move of the game: it protects a pawn and prepares g5.",
+   "chunk": "c019",
+   "moment": 99
+  },
+  {
+   "kind": "principle",
+   "about": "general",
+   "moves": [
+    "Nxf3"
+   ],
+   "squares": [
+    "f3"
+   ],
+   "pieces": [],
+   "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardT": 1027.5,
+   "fen": "r2q1r2/ppp2ppk/3pbn1p/4n3/4P1P1/2N1BP2/PPPQ3P/2KR1B1R w - - 1 13",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 24,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 6,
+   "t": 1029.4,
+   "idea": "Players often misjudge sharp middlegame lines such as a knight capture on f3.",
+   "chunk": "c019",
+   "moment": 99
+  },
+  {
+   "kind": "evaluation",
+   "about": "general",
+   "moves": [],
+   "squares": [],
+   "pieces": [],
+   "checked": "added-by-checker",
+   "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardT": 1027.5,
+   "fen": "r2q1r2/ppp2ppk/3pbn1p/4n3/4P1P1/2N1BP2/PPPQ3P/2KR1B1R w - - 1 13",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 24,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 6,
+   "t": 1029.4,
+   "idea": "White is basically checkmating Black, while Black has not started anything on the queenside.",
+   "chunk": "c019",
+   "moment": 99
+  },
+  {
+   "kind": "evaluation",
+   "about": "general",
+   "moves": [],
+   "squares": [],
+   "pieces": [],
+   "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardT": 1072.5,
+   "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardCheck": "unreadable",
+   "boardWhy": "live game not in the archive",
+   "boardTop": 55,
+   "t": 1064.8,
+   "idea": "Two bishops are generally much better than a rook, and in this position White is completely winning.",
+   "chunk": "c020",
+   "moment": 100
+  },
+  {
+   "kind": "plan",
+   "about": "try",
+   "moves": [
+    "c6",
+    "Rg1"
+   ],
+   "squares": [
+    "g1",
+    "c6"
+   ],
+   "pieces": [
+    {
+     "piece": "R",
+     "color": "w",
+     "square": "h1"
+    }
+   ],
+   "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardT": 1072.5,
+   "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardCheck": "unreadable",
+   "boardWhy": "live game not in the archive",
+   "boardTop": 55,
+   "t": 1064.8,
+   "idea": "After a neutral move like c6, Rg1 threatens mate, and a bishop coming out threatens a discovered check.",
+   "chunk": "c020",
+   "moment": 100
+  },
+  {
+   "kind": "principle",
+   "about": "general",
+   "moves": [],
+   "squares": [],
+   "pieces": [],
+   "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardT": 1072.5,
+   "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardCheck": "unreadable",
+   "boardWhy": "live game not in the archive",
+   "boardTop": 55,
+   "t": 1064.8,
+   "idea": "In a position like this there are several good approaches, so there is no single correct plan.",
+   "chunk": "c020",
+   "moment": 100
+  },
+  {
+   "kind": "plan",
+   "about": "try",
+   "moves": [
+    "Ng3",
+    "Nf5"
+   ],
+   "squares": [
+    "c3",
+    "g3",
+    "f5"
+   ],
+   "pieces": [
+    {
+     "piece": "N",
+     "color": "w",
+     "square": "c3"
+    }
+   ],
+   "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardT": 1102.5,
+   "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardCheck": "unreadable",
+   "boardWhy": "live game not in the archive",
+   "boardTop": 52,
+   "t": 1100.1,
+   "idea": "The knight on c3 is not doing its job, so bringing it into the game with Ng3 and Nf5 is one approach.",
+   "chunk": "c020",
+   "moment": 101,
+   "nameCheck": "off-board",
+   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on; a side line, a plan, or a caption slip"
+  },
+  {
+   "kind": "move-purpose",
+   "about": "try",
+   "moves": [
+    "Qh3"
+   ],
+   "squares": [
+    "h3"
+   ],
+   "pieces": [
+    {
+     "piece": "Q",
+     "color": "w",
+     "square": "d1"
+    }
+   ],
+   "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardT": 1102.5,
+   "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardCheck": "unreadable",
+   "boardWhy": "live game not in the archive",
+   "boardTop": 52,
+   "t": 1100.1,
+   "idea": "Queen to h3 prepares various sacrifices, a more superficial but attacking approach.",
+   "chunk": "c020",
+   "moment": 101
+  },
+  {
+   "kind": "move-purpose",
+   "about": "try",
+   "moves": [
+    "Bd4",
+    "Ne2"
+   ],
+   "squares": [
+    "d4",
+    "e2"
+   ],
+   "pieces": [
+    {
+     "piece": "B",
+     "color": "w",
+     "square": "f1"
+    }
+   ],
+   "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardT": 1102.5,
+   "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardCheck": "unreadable",
+   "boardWhy": "live game not in the archive",
+   "boardTop": 52,
+   "t": 1100.1,
+   "idea": "Bd4 is an excellent move that threatens nothing directly, but it lets the knight come in through e2.",
+   "chunk": "c020",
+   "moment": 101
+  },
+  {
+   "kind": "evaluation",
+   "about": "general",
+   "moves": [],
+   "squares": [],
+   "pieces": [],
+   "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardT": 1102.5,
+   "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardCheck": "unreadable",
+   "boardWhy": "live game not in the archive",
+   "boardTop": 52,
+   "t": 1100.1,
+   "idea": "Black has nothing going for him and no real plan.",
+   "chunk": "c020",
+   "moment": 101
+  },
+  {
+   "kind": "principle",
+   "about": "general",
+   "moves": [],
+   "squares": [],
+   "pieces": [],
+   "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardT": 1152.5,
+   "fen": "r2q1rn1/ppp2ppk/3pb2p/4n3/4P1P1/2N1BP2/PPP1B1QP/2KR3R b - - 4 14",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 27,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1,
+   "t": 1135.5,
+   "idea": "Two pieces for a rook is an imbalance, not simple equal material, and each imbalance must be judged case by case.",
+   "chunk": "c021",
+   "moment": 102
+  },
+  {
+   "kind": "endgame-technique",
+   "about": "general",
+   "moves": [],
+   "squares": [],
+   "pieces": [],
+   "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardT": 1152.5,
+   "fen": "r2q1rn1/ppp2ppk/3pb2p/4n3/4P1P1/2N1BP2/PPP1B1QP/2KR3R b - - 4 14",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 27,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1,
+   "t": 1135.5,
+   "idea": "In endgames the rook often dominates two minor pieces, because it can switch sides and pick off weak pawns.",
+   "chunk": "c021",
+   "moment": 102
+  },
+  {
+   "kind": "principle",
+   "about": "general",
+   "moves": [],
+   "squares": [],
+   "pieces": [],
+   "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardT": 1152.5,
+   "fen": "r2q1rn1/ppp2ppk/3pb2p/4n3/4P1P1/2N1BP2/PPP1B1QP/2KR3R b - - 4 14",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 27,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1,
+   "t": 1135.5,
+   "idea": "In middlegame attacks the minor pieces are excellent attackers, while the rook is a poor defender.",
+   "chunk": "c021",
+   "moment": 102
+  },
+  {
+   "kind": "plan",
+   "about": "try",
+   "moves": [
+    "Bb2",
+    "f4"
+   ],
+   "squares": [
+    "b2",
+    "f4"
+   ],
+   "pieces": [
+    {
+     "piece": "B",
+     "color": "w",
+     "square": "c1"
+    }
+   ],
+   "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardT": 1172.5,
+   "fen": "r4rn1/ppp2ppk/3pb1qp/4n1P1/4PP2/2N1B3/PPP1B1QP/2KR3R b - - 0 16",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 31,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 3,
+   "t": 1170.8,
+   "idea": "Bishop to b2 is the chosen move, because it prepares f4 and the pawns then roll up the board.",
+   "chunk": "c021",
+   "moment": 103,
+   "nameCheck": "off-board",
+   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on; a side line, a plan, or a caption slip"
+  },
+  {
+   "kind": "move-purpose",
+   "about": "try",
+   "moves": [
+    "Kb1"
+   ],
+   "squares": [
+    "b1"
+   ],
+   "pieces": [],
+   "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardT": 1172.5,
+   "fen": "r4rn1/ppp2ppk/3pb1qp/4n1P1/4PP2/2N1B3/PPP1B1QP/2KR3R b - - 0 16",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 31,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 3,
+   "t": 1170.8,
+   "idea": "King to b1 is a possible move at some point, but it is not needed right away.",
+   "chunk": "c021",
+   "moment": 103
+  },
+  {
+   "kind": "threat-made",
+   "about": "try",
+   "moves": [
+    "Qf6",
+    "g5"
+   ],
+   "squares": [
+    "f6",
+    "g5"
+   ],
+   "pieces": [
+    {
+     "piece": "Q",
+     "color": "w",
+     "square": "d1"
+    }
+   ],
+   "checked": "fixed",
+   "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardT": 1172.5,
+   "fen": "r4rn1/ppp2ppk/3pb1qp/4n1P1/4PP2/2N1B3/PPP1B1QP/2KR3R b - - 0 16",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 31,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 3,
+   "t": 1170.8,
+   "idea": "Black's queen on f6 throws more oil on the fire by allowing g5 with tempo.",
+   "chunk": "c021",
+   "moment": 103
+  },
+  {
+   "kind": "tactic-found",
+   "about": "try",
+   "moves": [
+    "Bg5",
+    "f4",
+    "hxg5"
+   ],
+   "squares": [
+    "g5",
+    "f4"
+   ],
+   "pieces": [],
+   "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardT": 1167.5,
+   "fen": "r2q1rn1/ppp2ppk/3pb2p/4n3/4P1P1/2N1BP2/PPP1B1QP/2KR3R b - - 4 14",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 27,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 3,
+   "t": 1170.8,
+   "idea": "Bg5 followed by f4 still wins, even if Black tries hxg5.",
+   "chunk": "c021",
+   "moment": 103
+  },
+  {
+   "kind": "evaluation",
+   "about": "board",
+   "moves": [],
+   "squares": [],
+   "pieces": [],
+   "checked": "added-by-checker",
+   "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardT": 1172.5,
+   "fen": "r4rn1/ppp2ppk/3pb1qp/4n1P1/4PP2/2N1B3/PPP1B1QP/2KR3R b - - 0 16",
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "37606752653",
+   "boardPly": 31,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 3,
+   "t": 1170.8,
+   "idea": "Black still has one attempt in this position, which he says he saw.",
+   "chunk": "c021",
+   "moment": 103
+  },
+  {
+   "kind": "threat-made",
+   "about": "try",
+   "moves": [
+    "f5"
+   ],
+   "squares": [
+    "f5"
+   ],
+   "pieces": [],
+   "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardT": 1207.5,
+   "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardCheck": "unreadable",
+   "boardWhy": "unreadable",
+   "boardTop": 61,
+   "t": 1206.2,
+   "idea": "If Black moves the knight, f5 wins immediately.",
+   "chunk": "c022",
+   "moment": 104
+  },
+  {
+   "kind": "tactic-found",
+   "about": "try",
+   "moves": [
+    "f6",
+    "Bxf6",
+    "h4"
+   ],
+   "squares": [
+    "f6",
+    "h4"
+   ],
+   "pieces": [
+    {
+     "piece": "B",
+     "color": "w",
+     "square": "g5"
+    }
+   ],
+   "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardT": 1207.5,
+   "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardCheck": "unreadable",
+   "boardWhy": "unreadable",
+   "boardTop": 61,
+   "t": 1206.2,
+   "idea": "After Black's f6, taking on f6 with the bishop blunders the queen; the strong reply is h4.",
+   "chunk": "c022",
+   "moment": 104,
+   "nameCheck": "off-board",
+   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on; a side line, a plan, or a caption slip"
+  },
+  {
+   "kind": "habit",
+   "about": "general",
+   "moves": [],
+   "squares": [
+    "g5"
+   ],
+   "pieces": [
+    {
+     "piece": "B",
+     "color": "w",
+     "square": "g5"
+    }
+   ],
+   "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardT": 1207.5,
+   "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardCheck": "unreadable",
+   "boardWhy": "unreadable",
+   "boardTop": 61,
+   "t": 1206.2,
+   "idea": "A bishop on g5 is a common theme, and students should see the tactics it creates.",
+   "chunk": "c022",
+   "moment": 104
+  },
+  {
+   "kind": "tactic-found",
+   "about": "try",
+   "moves": [
+    "h4",
+    "hxg5",
+    "Nh6"
+   ],
+   "squares": [
+    "h4",
+    "g5",
+    "h6"
+   ],
+   "pieces": [
+    {
+     "piece": "P",
+     "color": "w",
+     "square": "h4"
+    }
+   ],
+   "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardT": 1242.5,
+   "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardCheck": "unreadable",
+   "boardWhy": "unreadable",
+   "boardTop": 58,
+   "t": 1241.6,
+   "idea": "This is the fishing pole pattern: after h4, capturing on g5 leaves Black busted once the knight goes to h6.",
+   "chunk": "c022",
+   "moment": 105
+  },
+  {
+   "kind": "tactic-found",
+   "about": "try",
+   "moves": [
+    "Bh5"
+   ],
+   "squares": [
+    "h5"
+   ],
+   "pieces": [
+    {
+     "piece": "B",
+     "color": "w",
+     "square": "f1"
+    }
+   ],
+   "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardT": 1242.5,
+   "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardCheck": "unreadable",
+   "boardWhy": "unreadable",
+   "boardTop": 58,
+   "t": 1241.6,
+   "idea": "Bh5 traps the queen, and sideways bishop moves like this are easy to miss.",
+   "chunk": "c022",
+   "moment": 105,
+   "nameCheck": "off-board",
+   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on; a side line, a plan, or a caption slip"
+  },
+  {
+   "kind": "habit",
+   "about": "general",
+   "moves": [],
+   "squares": [],
+   "pieces": [],
+   "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardT": 1242.5,
+   "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardCheck": "unreadable",
+   "boardWhy": "unreadable",
+   "boardTop": 58,
+   "t": 1241.6,
+   "idea": "Always check your opponent's sideways bishop moves, since they are easy to overlook.",
+   "chunk": "c022",
+   "moment": 105
+  },
+  {
+   "kind": "habit",
+   "about": "general",
+   "moves": [],
+   "squares": [],
+   "pieces": [],
+   "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardT": 1277.5,
+   "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardCheck": "unreadable",
+   "boardWhy": "live game not in the archive",
+   "boardTop": 53,
+   "t": 1276.9,
+   "idea": "Queen traps in the centre are more common than people realise, so students should watch for them.",
+   "chunk": "c023",
+   "moment": 106
+  },
+  {
+   "kind": "tactic-found",
+   "about": "try",
+   "moves": [
+    "Bg5",
+    "Nxg5"
+   ],
+   "squares": [
+    "g5"
+   ],
+   "pieces": [
+    {
+     "piece": "B",
+     "color": "w",
+     "square": "g5"
+    }
+   ],
+   "checked": "fixed",
+   "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardT": 1277.5,
+   "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardCheck": "unreadable",
+   "boardWhy": "live game not in the archive",
+   "boardTop": 53,
+   "t": 1276.9,
+   "idea": "Bg5 looks like it traps the queen, but the knight defends the bishop, and Black can take that knight.",
+   "chunk": "c023",
+   "moment": 106
+  },
+  {
+   "kind": "history",
+   "about": "general",
+   "moves": [],
+   "squares": [],
+   "pieces": [],
+   "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardT": 1277.5,
+   "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardCheck": "unreadable",
+   "boardWhy": "live game not in the archive",
+   "boardTop": 53,
+   "t": 1276.9,
+   "idea": "A famous French line features this kind of queen trap.",
+   "chunk": "c023",
+   "moment": 106
+  },
+  {
+   "kind": "evaluation",
+   "about": "try",
+   "moves": [
+    "Bxd8"
+   ],
+   "squares": [],
+   "pieces": [],
+   "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardT": 1277.5,
+   "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardCheck": "unreadable",
+   "boardWhy": "live game not in the archive",
+   "boardTop": 53,
+   "t": 1276.9,
+   "idea": "Taking the trapped queen is not simply winning, because Black recaptures and the material count changes.",
+   "chunk": "c023",
+   "moment": 106,
+   "nameCheck": "off-board",
+   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on; a side line, a plan, or a caption slip"
+  },
+  {
+   "kind": "tactic-found",
+   "about": "try",
+   "moves": [
+    "Qd2",
+    "Qxd4"
+   ],
+   "squares": [
+    "d2",
+    "d4"
+   ],
+   "pieces": [
+    {
+     "piece": "Q",
+     "color": "w",
+     "square": "d1"
+    }
+   ],
+   "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardT": 1312.5,
+   "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardCheck": "unreadable",
+   "boardWhy": "live game not in the archive",
+   "boardTop": 53,
+   "t": 1312.3,
+   "idea": "Qd2 keeps the queen trapped, and from there the queen can take on d4 and exploit a second tactic.",
+   "chunk": "c023",
+   "moment": 107
+  },
+  {
+   "kind": "habit",
+   "about": "general",
+   "moves": [],
+   "squares": [],
+   "pieces": [],
+   "fenBank": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardT": 1312.5,
+   "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+   "boardCheck": "unreadable",
+   "boardWhy": "live game not in the archive",
+   "boardTop": 53,
+   "t": 1312.3,
+   "idea": "Queens can get trapped almost anywhere on the board, so keep an eye out for it.",
+   "chunk": "c023",
+   "moment": 107
+  }
+ ]
+}

@@ -23,7 +23,7 @@ for p in sorted(glob.glob(sys.argv[1]+'/*.json')):
     try: games={g['gameId']:g for g in json.load(open(f'/tmp/bank-boards/{v}.json'))['games']}
     except Exception: games={}
     for n,i in enumerate(d['ideas']):
-        tag=f'{v[:4]}#{n}'; ts=toks(i.get('idea',''))
+        tag=f'{v[:4]}#{n}'; ts=(i.get('moves') or toks(i.get('idea','')))
         if not ts: continue
         b=chess.Board(i['fen'])
         g=games.get(i.get('boardGame')); ply=None; gs=[]
