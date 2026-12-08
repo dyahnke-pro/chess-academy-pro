@@ -234,5 +234,77 @@
   "claim": "\u2026Rxb2 Rxb2 \u2026Qxa3+ is a paper tiger; Ra2 ends it",
   "status": "depth-dependent",
   "why": "his line \u2026Rxb2 Rxb2 \u2026Qxa3+ Ra2 follows a reply the engine does not choose (it takes with the queen), so no read reaches that board"
+ },
+ {
+  "video": "2Mys0GRUgM4",
+  "id": "2Mys0GRUgM4#81",
+  "idea": "Black's \u2026Bxa3 mate idea needs another piece, which he lacks",
+  "fen": "1r4k1/7p/6p1/2q5/p1PpPP2/Pr1Bb3/KPQ1N1P1/1R5R b - - 0 29",
+  "san": "",
+  "student": "w",
+  "computer": "lineTactics",
+  "claim": "Black's \u2026Bxa3 mate idea needs another piece, which he lacks",
+  "status": "board-doubt",
+  "why": "no bishop can reach a3 on its board (only \u2026Qxa3+ and \u2026Rxa3+ are legal there); the \u2026Bxa3 idea belongs to another board"
+ },
+ {
+  "video": "26ZXZEiudhA",
+  "id": "26ZXZEiudhA#71",
+  "idea": "He expected ...Bf7 to guard e6 as Black's defence to Re4",
+  "fen": "r2rb1k1/2p1n1pp/pp2Rp2/3n4/P2P1qN1/1P1B1N1P/2P2PP1/R2Q2K1 b - - 0 22",
+  "san": "",
+  "student": "w",
+  "computer": "lineTactics",
+  "claim": "He expected ...Bf7 to guard e6 as Black's defence to Re4",
+  "status": "board-doubt",
+  "why": "its board already has the rook on e6 (after Rxe6); his \"\u2026Bf7 to guard e6 against Re4\" is about the board before Re4"
+ },
+ {
+  "video": "26ZXZEiudhA",
+  "id": "26ZXZEiudhA#150",
+  "idea": "Ng5 with tempo on the rook would gain White time over e6",
+  "fen": "r1bq2k1/ppp1prb1/2n3pp/2Np4/3P4/2P2N1P/PP3PP1/R1BQK2R w KQ - 2 11",
+  "san": "",
+  "student": "w",
+  "computer": "lineTactics",
+  "claim": "Ng5 with tempo on the rook would gain White time over e6",
+  "status": "excluded",
+  "why": "false on its board: Ng5 is taken by \u2026hxg5 (the h6 pawn guards g5), so it gains no tempo"
+ },
+ {
+  "video": "475QvJRimkI",
+  "id": "475QvJRimkI#37",
+  "idea": "Against ...Qb6, Qf2 answers; ...Nxe4 then Bxf7+ hurts the king",
+  "fen": "r2qk2r/pp1n1ppp/2pb1n2/4p3/2BPP3/2P2R2/PP4PP/RNB1Q1K1 w kq - 1 11",
+  "san": "",
+  "student": "w",
+  "computer": "lineTactics",
+  "claim": "Against ...Qb6, Qf2 answers; ...Nxe4 then Bxf7+ hurts the king",
+  "status": "depth-dependent",
+  "why": "the \u2026Qb6 Qf2 \u2026Nxe4 Bxf7+ line follows replies the engine does not choose inside the try; the inner boards hold only the Bxf7+ shot after \u2026Nxe4 on other boards"
+ },
+ {
+  "video": "1671V8LrEwk",
+  "id": "1671V8LrEwk#23",
+  "idea": "Had White guarded d4, a check on the e-file would hurt their centred king",
+  "fen": "r1bq1rk1/pppp1ppp/2n5/8/1bBP4/2N5/PP1N1PPP/R2QK2R w KQ - 1 10",
+  "san": "",
+  "student": "b",
+  "computer": "lineTactics",
+  "claim": "Had White guarded d4, a check on the e-file would hurt their centred king",
+  "status": "board-doubt",
+  "why": "on its board Black has already castled (king on g8): \"their centred king\" and the e-file check belong to the board before \u2026O-O"
+ },
+ {
+  "video": "6si_sctYAS0",
+  "id": "6si_sctYAS0#118",
+  "idea": "Without h5, g4 against Nf5 is met by ...Nh4",
+  "fen": "r2qkbnr/p2b1ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R w KQkq - 1 8",
+  "san": "",
+  "student": "w",
+  "computer": "lineTactics",
+  "claim": "Without h5, g4 against Nf5 is met by ...Nh4",
+  "status": "board-doubt",
+  "why": "a what-if on a board that does not exist yet: no knight on f5 and no h-pawn advance on it (h2 still at home)"
  }
 ]
