@@ -269,3 +269,16 @@ describe('not a trap: the hit queen still has a safe square (Naroditsky, 26ZXZEi
     expect((w?.reason as { safe: string[] }).safe.sort()).toEqual(['d6', 'f5']);
   });
 });
+
+describe('no "does nothing against the threat" when the best move does not meet it either (Naroditsky, Y-a6cV08zDM)', () => {
+  const FEN = 'r1bqk1nr/ppppbppp/2n5/8/2BpP3/2P2N2/PP3PPP/RNBQK2R b KQkq - 0 5';
+  const READS: WeighRead[] = [
+    { evaluation: 33, mate: null, moves: ['c6a5', 'c4e2', 'd4c3', 'b1c3', 'd7d6'] },
+    { evaluation: 61, mate: null, moves: ['g8f6', 'e4e5', 'f6h5', 'c3d4', 'd7d6'] },
+    { evaluation: 147, mate: null, moves: ['g8h6', 'c3d4', 'd7d6', 'h2h3', 'e8g8'] },
+  ];
+  it('…Nh6 is not "ignoring" the d4 gambit pawn: …Na5 leaves it hanging too', () => {
+    const w = whyNotMove({ fen: FEN, student: 'b', rating: 1500, reads: READS, played: 'Nh6', priorMove: null });
+    expect(w.some((x) => x.reason.kind === 'ignores-threat')).toBe(false);
+  });
+});
