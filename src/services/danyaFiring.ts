@@ -331,16 +331,18 @@ export const FIRING: Record<ComputerName, Firing> = {
   planIdeas: { family: 'positional', constraint: 'family-only (its builder states the condition)' },
   lineTactics: {
     family: 'tactical',
-    constraint: 'Fires on the move played, the board\'s best line, a weighed try or a board one or two plies inside a top try. '
-      + 'A shot is said only when it is new on this board (the board before did not hold the same striking move, motif and targets). '
-      + 'A try\'s refuting shot only when the try costs TRY_STAKES_CP (100) or more against the best; a try\'s own winning shot only when the try is within 30 of the best and the shot wins material or mates. '
+    constraint: 'Fires on the move played, the board\'s best line, a weighed try (read on the board before the move) or a board one or two plies inside one of the two best tries. '
+      + 'A shot is said only when the board before did not already hold the same striking move, motif and targets. '
+      + 'A try\'s refuting shot only when the try costs TRY_STAKES_CP (100) or more against the best; a try\'s own shot only when the try is within 30 of the best and the shot wins material or mates. '
       + 'Every try fact carries a candidateWhy (tempting, equal, close, natural). '
-      + 'A trapped piece only when trappedPiece.trappedAt calls it trapped and the line takes it; hunted only for a queen the move hits (queenNet.pieceCornered), on the first move of a line. '
-      + 'A tempo try only when it is within 30 of the best and hits a rook, queen or loose piece that the reply moves. '
-      + 'A new x-ray only when an engine line moves the front piece within three moves. '
-      + 'A guarded capture only when taking back would cost two points or the king is kept off. '
-      + 'A shot stopped only when the move\'s own piece stops a pin to the king or queen, or a fork whose line wins two, and passing would cost STOP_STAKES_CP (150).',
+      + 'Trapped: trappedPiece.trappedAt calls it trapped, or it has no safe square (queenNet.pieceSafeSquares) and a cheaper unit hits it; never on a check; and the line takes it. '
+      + 'Hunted: a queen the move hits with one or two safe squares left (queenNet.pieceCornered), first move of a line only. '
+      + 'Tempo: a try within 30 of the best that hits a rook, queen or loose piece the reply moves. '
+      + 'New x-ray (positionReadingService.findXrays ready): only when an engine line moves the front piece within three moves. '
+      + 'Guarded capture: a bigger unit takes a smaller one and the king is kept off or a taker would lose two points. '
+      + 'Shot stopped: the move\'s own piece stops a pin to the king or queen, or a fork whose line wins two when passing costs STOP_STAKES_CP (150); never a plain capture or the attacked piece simply moving away.',
   },
+
   secondFront: { family: 'positional', constraint: 'family-only (its builder states the condition)' },
   lateralRookDefence: { family: 'positional', constraint: 'family-only (its builder states the condition)' },
   squareForPiece: { family: 'positional', constraint: 'family-only (its builder states the condition)' },

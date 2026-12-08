@@ -1007,10 +1007,6 @@ export function shotsStopped(fenBefore: string, san: string, passLines: readonly
         how = 'covered';
         const hitters = a.attackers(y2.to as Square, m.color).map((sq) => unitAt(a, sq) as StrikeUnit);
         by = hitters.find((h) => h.square === m.to) ?? hitters.sort((p, q) => STRIKE_VALUE[p.piece] - STRIKE_VALUE[q.piece])[0] ?? null;
-      } else if (shot.kind === 'takes') {
-        how = 'guarded';
-        const gs = a.attackers(y2.to as Square, m.color).map((sq) => unitAt(a, sq) as StrikeUnit);
-        by = gs.find((h) => h.square === m.to) ?? gs[0] ?? null;
       } else continue;
     }
     if (!how || how === 'moved') continue;
