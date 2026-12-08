@@ -4323,3 +4323,17 @@ export function renderKeepQueens(v: { mine: boolean; king: string; trade: string
       `Their king on ${v.king} never got castled. Do not trade queens now: the attack on it needs your queen.`,
     ], stemKeyOf(`${v.king}|theirs`));
 }
+
+/** STEP THE BISHOP WHERE THE KNIGHT CANNOT TAKE IT (`keepTheBishop`). `mine`:
+ *  the bishop is the student's. Moves come marked (Black's with the
+ *  ellipsis). */
+export function renderKeepTheBishop(v: { mine: boolean; kick: string; bishop: string; keep: readonly string[]; traded: readonly string[] }): string {
+  const keep = orList(v.keep);
+  const traded = orList(v.traded);
+  return v.mine
+    ? rotateStem([
+      `Their ${v.kick} hits your bishop on ${v.bishop}. Keep the bishop: on ${keep} the knight cannot take it, while on ${traded} it trades itself for your bishop.`,
+      `After ${v.kick}, step your bishop on ${v.bishop} to ${keep}, out of the knight's reach — ${traded} lets the knight take it.`,
+    ], stemKeyOf(`${v.kick}|${v.bishop}`))
+    : `Your ${v.kick} hits their bishop on ${v.bishop}: on ${traded} your knight can take it, so expect it to go to ${keep}.`;
+}

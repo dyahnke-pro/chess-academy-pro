@@ -218,6 +218,7 @@ import { queenMeetsQueen } from './queenMeetsQueen';
 import { mutualTie } from './mutualTie';
 import { pushStopped } from './pushStopped';
 import { keepQueens } from './keepQueens';
+import { keepTheBishop } from './keepTheBishop';
 import { complexMoot } from './complexMoot';
 import { rookBlocked, fileOpener } from './fileReads';
 import { breakWaits } from './breakWaits';
@@ -226,7 +227,7 @@ import { simplifyAhead } from './simplifyAhead';
 import { noMateYet } from './noMateYet';
 import { uncontestedBishop } from './uncontestedBishop';
 import { kingQueenLine, developWhenAhead, queenGuardsMinor, bishopsVsKnights, rookVsMinors } from './principleTriggers';
-import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderPawnShutsKing, renderRetreatMade, renderRepeatForTime, renderPassantHold, renderQueenMeetsQueen, renderMutualTie, renderPushStopped, renderKeepQueens, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad, renderSimplifyAhead, renderNoMateYet, renderQueenCornered, renderUncontestedBishop, renderKingQueenLine, renderDevelopWhenAhead, renderQueenGuardsMinor, renderBishopsVsKnights, renderRookVsMinors } from './teachingSentence';
+import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderPawnShutsKing, renderRetreatMade, renderRepeatForTime, renderPassantHold, renderQueenMeetsQueen, renderMutualTie, renderPushStopped, renderKeepQueens, renderKeepTheBishop, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad, renderSimplifyAhead, renderNoMateYet, renderQueenCornered, renderUncontestedBishop, renderKingQueenLine, renderDevelopWhenAhead, renderQueenGuardsMinor, renderBishopsVsKnights, renderRookVsMinors } from './teachingSentence';
 import { blockade, blockadeLine } from './blockade';
 import { tradeOfferAt, tradeOfferLine } from './tradeOffer';
 import { fileTradeAt, fileTradeLine } from './fileTrade';
@@ -4873,6 +4874,18 @@ export const BOARD_COMPUTERS = {
         const key = `push-stopped:${pst.square}`;
         out.push(fact({ key, claims: [key], text, proof: NO_PROOF.description, squares: [pst.pawn, pst.square], stakes: null,
           seat: mine ? 'student' : 'opponent', namesStudentMove: mine, thread: LOCAL_THREAD, fen: fenAfter }));
+      }
+      // STEP THE BISHOP WHERE THE KNIGHT CANNOT TAKE IT (his "against Nh4,
+      // prefer …Be6 keeping the bishop over …Bg6").
+      const kb = keepTheBishop(fenBefore, san);
+      if (kb) {
+        const mine = kb.kicker !== student;
+        let kickSan = san;
+        try { kickSan = new Chess(fenBefore).move(san).san; } catch { /* keep */ }
+        const text = renderKeepTheBishop({ mine, kick: kb.kicker === 'b' ? `…${kickSan}` : kickSan, bishop: kb.bishop, keep: kb.keep, traded: kb.traded });
+        const key = `keep-the-bishop:${kb.bishop}:${kb.knight}`;
+        out.push(fact({ key, claims: [key], text, proof: NO_PROOF.description, squares: [kb.knight, kb.bishop, ...kb.keep], stakes: null,
+          seat: mine ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: fenAfter }));
       }
       // THE HARMLESS CHECK: the move checks, and a knight or bishop blocks it
       // safely with nothing left loose (his "…Qe4+ is a paper tiger").
