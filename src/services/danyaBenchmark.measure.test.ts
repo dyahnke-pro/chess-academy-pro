@@ -35,7 +35,7 @@ import type { IntentReads } from './moveIntent';
 const DIR = 'data/danya-build-benchmark';
 const RUN = process.env.DANYA_BENCHMARK === '1' && existsSync(`${DIR}/items.json`);
 
-interface BenchMove { role: 'into' | 'next' | 'best' | 'past' | 'named' | 'recall' | 'alt'; history: string[] | null; fenBefore: string; san: string; fenAfter: string }
+interface BenchMove { role: 'into' | 'next' | 'best' | 'past' | 'named' | 'recall' | 'alt' | 'ahead'; history: string[] | null; fenBefore: string; san: string; fenAfter: string }
 interface Item { id: string; video: string; board: string | null; student: 'w' | 'b'; history: string[] | null; moves: BenchMove[]; register: string }
 
 const key = (fen: string): string => fen.split(' ').slice(0, 4).join(' ');
