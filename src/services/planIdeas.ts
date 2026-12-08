@@ -1171,6 +1171,8 @@ function lineRegain(fen: string, lines: readonly EngineLine[]): PlanIdea | null 
   for (const i of [1, 3]) {
     const m = moves[i];
     if (!m || !m.captured) continue;
+    // Taking straight back on the same square is a recapture, not a plan.
+    if (i === 1 && m.to === moves[0].to) continue;
     if (mat(boards[i + 1]) >= 0 && mat(boards[i + 1]) > down) return { kind: 'line-regain', side, after: moves[0].san, regain: m.san, pawns: mat(boards[i + 1]) - down };
   }
   return null;
@@ -2014,15 +2016,16 @@ function planIsNew(p: PlanIdea, prior: { fenBefore: string; san: string }, fen: 
   return sqs.some((s) => touched.has(s));
 }
 /** Two readings of one standing plan: same kind and side, and — for a line
- *  plan — the same first step (check and capture marks aside), otherwise the
- *  same squares. */
+ *  plan — a step in common (engine lines reorder the same moves; check and
+ *  capture marks aside), otherwise the same squares. */
 function samePlan(a: PlanIdea, b: PlanIdea): boolean {
   if (a.kind !== b.kind) return false;
   const sideOf = (p: PlanIdea): unknown => ('side' in p ? p.side : null);
   if (sideOf(a) !== sideOf(b)) return false;
   if (a.kind === 'line-plan' && b.kind === 'line-plan') {
-    const first = (p: typeof a): string => (p.steps[0]?.move ?? '').replace(/[+#x]/g, '');
-    return first(a) === first(b);
+    const norm = (m: string): string => m.replace(/[+#x]/g, '');
+    const had = new Set(a.steps.map((st) => norm(st.move)));
+    return b.steps.some((st) => had.has(norm(st.move)));
   }
   const k = (p: PlanIdea): string => [...new Set(planIdeaSquares(p))].sort().join(',');
   return k(a) === k(b);
