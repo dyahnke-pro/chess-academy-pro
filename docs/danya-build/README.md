@@ -305,7 +305,10 @@ of 30 matches: ~25 right, so "computed" is inflated by ~15%), `fit-composer.py`.
   finds on its own branch (danya-build-dedupe*), so the builders keep building.
   Done so far: why-not skewer and discovered (now named by the one classifier and the one
   skewer rule), the met-with-a-pin flag and the x-ray fundamental (findPins / findXrays) —
-  branch danya-build-dedupe2, merged into danya-build-computers2 when its builder stops.
+  merged into danya-build-computers2; findXrays gained a latent read (the line through one
+  or two pieces of either colour) so his "Re1 x-rays the queen through e2 and e6" still
+  fires; one unpin computer (purposeIdeas.unpin, extended to the king stepping out and the
+  pinner taken; the fundamentals' copy deleted).
   Builder 1 (danya-build-computers) audited by the lead: goodForBad, kingQueenLine,
   queenCornered, complexMoot already ask the shared reads (its own dedupe commit 29ea9f23);
   uncontestedBishop, uncastledTarget, breakWaits, harmlessCheck compute claims no existing
