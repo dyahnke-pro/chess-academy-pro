@@ -31,6 +31,8 @@ import { setOpeningPositions } from './openingPositions';
 import { setKnownSlipIndexForTests } from './knownSlips';
 import { plyOfFen } from '../utils/plyOfFen';
 import type { IntentReads } from './moveIntent';
+import { weighCandidateUcis } from './weighedMoves';
+import { foldScore } from './humanReply';
 
 const DIR = process.env.DANYA_BENCHMARK_DIR ?? 'data/danya-build-benchmark';
 const RUN = process.env.DANYA_BENCHMARK === '1' && existsSync(`${DIR}/items.json`);
@@ -113,6 +115,34 @@ it.runIf(RUN)('his ideas on their boards: what our computers calculate and say',
   writeFileSync(outFile, rows.join('\n') + '\n');
 });
 
+// THE WEIGHING READ (lead ruling 2026-12-08): where try-reads.jsonl holds a
+// board's wide read and fan, the moves the app's own weighing read picks
+// (`weighCandidateUcis`, the same function `weighedReads` calls) are fed as
+// `reads.weigh` — the fan lines of those moves only, never one the app skips.
+type TryRead = { wide: EngineRead[]; fan: EngineRead[] };
+const toRead = (x: { uci: string[]; cp: number | null; mate: number | null }): EngineRead => ({ uci: x.uci[0], cp: x.cp, mate: x.mate, pv: x.uci });
+const tryReads: Map<string, TryRead> = ((): Map<string, TryRead> => {
+  const out = new Map<string, TryRead>();
+  const f = `${DIR}/try-reads.jsonl`;
+  if (!existsSync(f)) return out;
+  for (const l of readFileSync(f, 'utf8').split('\n')) {
+    if (!l) continue;
+    try {
+      const r = JSON.parse(l) as { fen: string; wide: Array<{ uci: string[]; cp: number | null; mate: number | null }>; fan: Array<{ uci: string[]; cp: number | null; mate: number | null }> };
+      out.set(key(r.fen), { wide: r.wide.filter((x) => x.uci.length > 0).map(toRead), fan: r.fan.filter((x) => x.uci.length > 0).map(toRead) });
+    } catch { /* a line mid-write */ }
+  }
+  return out;
+})();
+function weighOf(fenBefore: string, san: string): IntentReads['weigh'] {
+  const t = tryReads.get(key(fenBefore));
+  if (!t) return undefined;
+  const wide = linesOf(t.wide).map((l) => ({ uci: l.moves[0], evaluation: l.evaluation, mate: l.mate }));
+  const picks = new Set(weighCandidateUcis(fenBefore, san, wide, foldScore));
+  const fan = linesOf(t.fan).filter((l) => picks.has(l.moves[0]));
+  return fan.length >= 2 ? fan.map((l) => ({ evaluation: l.evaluation, mate: l.mate, moves: l.moves, earlier: null })) : undefined;
+}
+
 function readMove(m: BenchMove, student: 'w' | 'b', reads: Map<string, EngineRead[]>): Record<string, unknown> {
   // the game behind the move (a route from the start, or none)
   const history = m.history ?? [];
@@ -138,7 +168,8 @@ function readMove(m: BenchMove, student: 'w' | 'b', reads: Map<string, EngineRea
   const after = reads.get(key(m.fenAfter)) ?? [];
   const passBefore = reads.get(passKey(fenBefore)) ?? [];
   const passAfter = reads.get(passKey(m.fenAfter)) ?? [];
-  const ir: IntentReads | null = before.length || after.length ? { before: linesOf(before), after: linesOf(after), passBefore: linesOf(passBefore), passAfter: linesOf(passAfter) } : null;
+  const weigh = weighOf(fenBefore, m.san);
+  const ir: IntentReads | null = before.length || after.length ? { before: linesOf(before), after: linesOf(after), passBefore: linesOf(passBefore), passAfter: linesOf(passAfter), ...(weigh ? { weigh } : {}) } : null;
   const costCp = before.length && after.length ? moverCost(mover, before[0], after[0]) : null;
   // the line after the move: the engine's line from the board after it
   const line = (after[0]?.pv ?? []).length ? uciLineToSan(m.fenAfter, after[0].pv).slice(0, BRIEFING_LINE_PLIES) : null;

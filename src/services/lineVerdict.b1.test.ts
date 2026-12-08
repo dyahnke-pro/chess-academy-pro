@@ -1,8 +1,8 @@
 // Row 1 (line verdict) on real benchmark boards — engine lines are the stored
 // depth-12 reads (data/danya-build-benchmark/reads.jsonl).
 import { describe, it, expect } from 'vitest';
-import { lineComesTo, lineGoesDry } from './evalWords';
-import { renderLineGoesDry } from './teachingSentence';
+import { lineComesTo, lineGoesDry, moveTradesLeave } from './evalWords';
+import { renderLineGoesDry, renderMoveTradesLeave } from './teachingSentence';
 
 describe('lineComesTo — a zwischenzug does not settle the trade', () => {
   it('26ZXZEiudhA 22…Nc3: gxf4 Nxd1, Ne5 …Nd5, Rxd1 — White a knight up', () => {
@@ -31,5 +31,21 @@ describe('lineGoesDry — trades that change nothing but the piece count', () =>
   });
   it('not for a quiet move', () => {
     expect(lineGoesDry(fen, 'O-O', { evaluation: 0, mate: null, moves: ['b1c3', 'd7d6'] })).toBeNull();
+  });
+});
+
+describe('moveTradesLeave — what the count does not show', () => {
+  it('26ZXZEiudhA 7.Bxf7+ Rxf7 Nxe4: level, but Black gets the bishop pair and the f-file', () => {
+    const fen = 'rnbq1rk1/ppp1ppbp/3p2p1/8/2BPn3/2N2N1P/PPP2PP1/R1BQK2R w KQ - 0 7';
+    const tl = moveTradesLeave(fen, 'Bxf7+', { evaluation: 10, mate: null, moves: ['f8f7', 'c3e4', 'd6d5', 'e4g3', 'b8c6', 'e1g1', 'e7e5', 'd4e5'] });
+    expect(tl).not.toBeNull();
+    expect(tl!.sans).toEqual(['Bxf7+', 'Rxf7', 'Nxe4']);
+    expect(tl!.edgeEnd).toBe(0);
+    expect(tl!.gifts).toEqual([{ kind: 'bishop-pair', side: 'b' }, { kind: 'half-open-file', side: 'b', file: 'f', rook: 'f7' }]);
+    const text = renderMoveTradesLeave({ sans: tl!.sans, first: 'you', fenStart: fen, edgeEnd: 0, gifts: [{ kind: 'bishop-pair', mine: false }, { kind: 'half-open-file', mine: false, file: 'f', rook: 'f7' }] });
+    expect(text).toMatch(/they get the bishop pair and their rook on f7 gets the half-open f-file/);
+  });
+  it('the dry line hands nothing over', () => {
+    expect(moveTradesLeave('r1bqk2r/pppp1ppp/2n2n2/8/1bBPP3/5N2/PP1B1PPP/RN1QK2R b KQkq - 2 7', 'Bxd2+', { evaluation: 0, mate: null, moves: ['b1d2', 'd7d5', 'e4d5', 'f6d5', 'd1b3', 'c6a5', 'b3a4', 'a5c6'] })).toBeNull();
   });
 });

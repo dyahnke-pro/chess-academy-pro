@@ -24,7 +24,7 @@ import { recordCapabilityEvidence } from './capabilityEvidence';
 import { getHomeOpenings } from './homeOpeningService';
 import { orderGamesForAnalysis } from './homeOpening';
 import type { GameRecord, HeardVerdict, MoveAnnotation, MoveClassification, StockfishAnalysis, StoredWeighReads, UserProfile } from '../types';
-import { candidateMoves } from './weighedMoves';
+import { weighCandidateUcis } from './weighedMoves';
 import { foldScore } from './humanReply';
 
 // ─── Types ──────────────────────────────────────────────────────────────────
@@ -1910,7 +1910,6 @@ async function onlyMoveGapCp(
  *  ONE fan at review depth reads each of them, the move played among them.
  *  Remembered per position for the session, so a regrade never pays twice. */
 const WEIGH_WIDE_DEPTH = 10;
-const WEIGH_RATINGS = [1000, 1500, 2000] as const;
 const _weighCache = new Map<string, StoredWeighReads | null>();
 export async function weighedReads(
   fen: string,
@@ -1928,12 +1927,8 @@ export async function weighedReads(
     if (w) {
       const wide = await w.analyzeFan(fen, legal, WEIGH_WIDE_DEPTH, budgetMs, null);
       // The engine reports White's view; the model reads the mover's.
-      const sign = board.turn() === 'w' ? 1 : -1;
-      const scored = wide.filter((l) => !!l.moves[0]).map((l) => ({ uci: l.moves[0], cp: foldScore(sign * l.evaluation, l.mate === null ? null : sign * l.mate) }));
-      const set = new Set<string>();
-      for (const r of WEIGH_RATINGS) for (const c of candidateMoves(fen, r, { played: playedSan, scored })) set.add(c.uci);
-      if (scored.length >= 2 && set.size >= 2) {
-        const ucis = [...set];
+      const ucis = weighCandidateUcis(fen, playedSan, wide.filter((l) => !!l.moves[0]).map((l) => ({ uci: l.moves[0], evaluation: l.evaluation, mate: l.mate })), foldScore);
+      if (ucis.length >= 2) {
         const fan = await w.analyzeFan(fen, ucis.length, REVIEW_DEEP_DEPTH, budgetMs, ucis);
         const reads = fan.filter((l) => l.moves.length > 0 && l.bound === null).map((l) => ({ moves: l.moves, evaluation: l.evaluation, mate: l.mate }));
         const depth = Math.min(...fan.map((l) => l.depth ?? 0));
