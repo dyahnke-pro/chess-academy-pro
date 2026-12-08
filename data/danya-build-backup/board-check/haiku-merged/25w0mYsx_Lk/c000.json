@@ -14,17 +14,17 @@
      "squares": [],
      "pieces": [],
      "fenBank": "rnbqkbnr/pppppp1p/6p1/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
-     "boardT": 17.5,
-     "fen": "rnbqkbnr/pppppp1p/6p1/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
-     "boardCheck": "ok",
+     "boardT": 2.5,
+     "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+     "boardCheck": "fixed",
      "boardKind": "game",
-     "boardGame": "7541521455",
-     "boardPly": 2,
+     "boardGame": null,
+     "boardPly": 0,
      "boardTop": 64,
      "boardMargin": 2,
      "boardRunMargin": 2,
-     "boardsInSpan": 1,
-     "t": 17.5
+     "boardsInSpan": 3,
+     "t": 9.5
     },
     {
      "kind": "other",
@@ -37,17 +37,17 @@
      "kindWas": "other",
      "sub": "opponent-read",
      "fenBank": "rnbqkbnr/pppppp1p/6p1/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
-     "boardT": 17.5,
-     "fen": "rnbqkbnr/pppppp1p/6p1/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
-     "boardCheck": "ok",
+     "boardT": 7.5,
+     "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+     "boardCheck": "fixed",
      "boardKind": "game",
      "boardGame": "7541521455",
-     "boardPly": 2,
+     "boardPly": 1,
      "boardTop": 64,
      "boardMargin": 2,
      "boardRunMargin": 2,
-     "boardsInSpan": 1,
-     "t": 17.5
+     "boardsInSpan": 3,
+     "t": 9.5
     }
    ]
   },

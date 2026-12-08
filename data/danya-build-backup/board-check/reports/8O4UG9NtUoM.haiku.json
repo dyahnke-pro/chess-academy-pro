@@ -11,8 +11,8 @@
  "live": {
   "ideas": 114,
   "checks": {
-   "ok": 86,
-   "fixed": 28
+   "fixed": 29,
+   "ok": 85
   },
   "onBoard": 114,
   "sure": 114,

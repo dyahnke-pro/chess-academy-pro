@@ -21,17 +21,17 @@
       }
      ],
      "fenBank": "rnbqkbnr/pppppp1p/6p1/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
-     "boardT": 102.5,
-     "fen": "rnbqkbnr/pppppp1p/6p1/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
-     "boardCheck": "ok",
+     "boardT": 72.5,
+     "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+     "boardCheck": "fixed",
      "boardKind": "game",
-     "boardGame": "5755032846",
-     "boardPly": 2,
+     "boardGame": null,
+     "boardPly": 0,
      "boardTop": 64,
      "boardMargin": 2,
      "boardRunMargin": 2,
-     "boardsInSpan": 1,
-     "t": 101.6
+     "boardsInSpan": 2,
+     "t": 71.6
     },
     {
      "kind": "history",
@@ -47,17 +47,17 @@
      ],
      "pieces": [],
      "fenBank": "rnbqkbnr/pppppp1p/6p1/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
-     "boardT": 102.5,
-     "fen": "rnbqkbnr/pppppp1p/6p1/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
-     "boardCheck": "ok",
+     "boardT": 72.5,
+     "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+     "boardCheck": "fixed",
      "boardKind": "game",
-     "boardGame": "5755032846",
-     "boardPly": 2,
+     "boardGame": null,
+     "boardPly": 0,
      "boardTop": 64,
      "boardMargin": 2,
      "boardRunMargin": 2,
-     "boardsInSpan": 1,
-     "t": 101.6
+     "boardsInSpan": 2,
+     "t": 71.6
     },
     {
      "kind": "weakness",
@@ -72,17 +72,17 @@
      ],
      "pieces": [],
      "fenBank": "rnbqkbnr/pppppp1p/6p1/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
-     "boardT": 102.5,
-     "fen": "rnbqkbnr/pppppp1p/6p1/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
-     "boardCheck": "ok",
+     "boardT": 72.5,
+     "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+     "boardCheck": "fixed",
      "boardKind": "game",
-     "boardGame": "5755032846",
-     "boardPly": 2,
+     "boardGame": null,
+     "boardPly": 0,
      "boardTop": 64,
      "boardMargin": 2,
      "boardRunMargin": 2,
-     "boardsInSpan": 1,
-     "t": 101.6
+     "boardsInSpan": 2,
+     "t": 71.6
     }
    ]
   },
@@ -100,7 +100,7 @@
      ],
      "pieces": [],
      "fenBank": "rnbqkbnr/pppppp1p/6p1/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
-     "boardT": 112.5,
+     "boardT": 102.5,
      "fen": "rnbqkbnr/pppppp1p/6p1/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
      "boardCheck": "ok",
      "boardKind": "game",
@@ -110,7 +110,7 @@
      "boardMargin": 2,
      "boardRunMargin": 2,
      "boardsInSpan": 1,
-     "t": 110.2
+     "t": 100.2
     }
    ]
   },

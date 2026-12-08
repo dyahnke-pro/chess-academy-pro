@@ -10,8 +10,8 @@
  "live": {
   "ideas": 114,
   "checks": {
-   "ok": 85,
-   "fixed": 29
+   "fixed": 32,
+   "ok": 82
   },
   "onBoard": 114,
   "sure": 114,
@@ -24,7 +24,7 @@
    "game": 107,
    "line": 7
   },
-  "movesLegalScreen": 38,
+  "movesLegalScreen": 40,
   "movesLegalBank": 36,
   "withMoves": 68
  },

@@ -11,8 +11,8 @@
  "live": {
   "ideas": 91,
   "checks": {
-   "ok": 58,
-   "fixed": 33
+   "fixed": 34,
+   "ok": 57
   },
   "onBoard": 91,
   "sure": 91,
@@ -24,7 +24,7 @@
   "kinds": {
    "game": 91
   },
-  "movesLegalScreen": 32,
+  "movesLegalScreen": 33,
   "movesLegalBank": 31,
   "withMoves": 52
  },

@@ -21,17 +21,17 @@
       }
      ],
      "fenBank": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
-     "boardT": 22.5,
-     "fen": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
-     "boardCheck": "ok",
+     "boardT": 12.5,
+     "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+     "boardCheck": "fixed",
      "boardKind": "game",
-     "boardGame": "37607990419",
-     "boardPly": 2,
+     "boardGame": null,
+     "boardPly": 0,
      "boardTop": 64,
      "boardMargin": 2,
      "boardRunMargin": 2,
-     "boardsInSpan": 2,
-     "t": 23.5
+     "boardsInSpan": 4,
+     "t": 12.5
     },
     {
      "kind": "practical",
@@ -41,17 +41,17 @@
      "squares": [],
      "pieces": [],
      "fenBank": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
-     "boardT": 22.5,
-     "fen": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
-     "boardCheck": "ok",
+     "boardT": 12.5,
+     "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+     "boardCheck": "fixed",
      "boardKind": "game",
-     "boardGame": "37607990419",
-     "boardPly": 2,
+     "boardGame": null,
+     "boardPly": 0,
      "boardTop": 64,
      "boardMargin": 2,
      "boardRunMargin": 2,
-     "boardsInSpan": 2,
-     "t": 23.5
+     "boardsInSpan": 4,
+     "t": 12.5
     },
     {
      "kind": "evaluation",
@@ -71,17 +71,17 @@
       }
      ],
      "fenBank": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
-     "boardT": 22.5,
-     "fen": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
-     "boardCheck": "ok",
+     "boardT": 12.5,
+     "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+     "boardCheck": "fixed",
      "boardKind": "game",
-     "boardGame": "37607990419",
-     "boardPly": 2,
+     "boardGame": null,
+     "boardPly": 0,
      "boardTop": 64,
      "boardMargin": 2,
      "boardRunMargin": 2,
-     "boardsInSpan": 2,
-     "t": 23.5
+     "boardsInSpan": 4,
+     "t": 12.5
     }
    ]
   },

@@ -15,17 +15,17 @@
      "squares": [],
      "pieces": [],
      "fenBank": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
-     "boardT": 102.5,
-     "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
-     "boardCheck": "ok",
+     "boardT": 52.5,
+     "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+     "boardCheck": "fixed",
      "boardKind": "game",
-     "boardGame": "37260024697",
-     "boardPly": 2,
+     "boardGame": null,
+     "boardPly": 0,
      "boardTop": 64,
      "boardMargin": 2,
      "boardRunMargin": 2,
      "boardsInSpan": 1,
-     "t": 101.2
+     "t": 51.5
     }
    ]
   }
