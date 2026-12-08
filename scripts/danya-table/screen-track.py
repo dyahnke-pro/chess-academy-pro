@@ -328,9 +328,9 @@ def pick(v, frame_root, bank_dir, boards_dir, train_list, out):
                              .resize((14, 18)), np.float32).reshape(-1) / 255
         g = fast_read(sl, PX, PXn, PL, os.path.join(d, '%.1f.jpg' % t))
         flat = ''.join(g.reshape(-1))
-        if flat.count('K') != 1 or flat.count('k') != 1 or sum(c != '.' for c in flat) > 32:
-            counts['no-board'] += 1
-            timeline.append({'t': t, 'kind': 'no-board'}); continue
+        # a read with a misread king is still a board if a candidate reads 63+; only a read
+        # that matches nothing AND has no board's shape is 'no-board' (decided below)
+        boardlike = flat.count('K') == 1 and flat.count('k') == 1 and sum(c != '.' for c in flat) <= 32
         # 1. every real game position
         sc = sorted(((G.score(g, f), f) for f in gfens), reverse=True)
         cands = {placement(f): (s, f, 'game', None) for s, f in sc}
@@ -338,7 +338,7 @@ def pick(v, frame_root, bank_dir, boards_dir, train_list, out):
         # a game position read to 63+ cannot be beaten by a line board (any other board
         # differs on 2+ squares, so it can at best tie, and a tie keeps the game position):
         # only one ply around it is read, for the margin.  Below 63, the full search.
-        if sc[0][0] < 64:
+        if sc[0][0] < 64 and (boardlike or sc[0][0] >= 58):
             if sc[0][0] >= 63:
                 bases, depth = [sc[0][1]], 1
             else:
@@ -392,6 +392,8 @@ def pick(v, frame_root, bank_dir, boards_dir, train_list, out):
             cur = fen
             if placement(fen) not in [placement(r) for r in recent[-12:]]:
                 recent.append(fen)
+        elif not boardlike:
+            row.update(kind='no-board', near=fen)
         else:
             row.update(kind='other-game' if top < 56 else 'unreadable', near=fen)
         counts[row['kind']] += 1

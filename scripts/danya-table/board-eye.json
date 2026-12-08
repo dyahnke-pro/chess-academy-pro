@@ -25,6 +25,10 @@
   "1017.5": {
    "verdict": "ok",
    "pick": "1r4k1/1q6/8/4P3/p1PpB3/Pr2b3/KPQ1N3/1R5R"
+  },
+  "702.5": {
+   "verdict": "ok",
+   "pick": "1r1r2k1/5p1p/1q4p1/p7/2PpP3/P2BbP2/1PQ1N1PP/K2R3R"
   }
  },
  "6si_sctYAS0": {
@@ -101,6 +105,18 @@
   "127.5": {
    "verdict": "wrong",
    "pick": "rn1qkbnr/pp3ppp/2p5/4p3/3PP1b1/8/PPP3PP/RNBQKBNR"
+  },
+  "382.5": {
+   "verdict": "ok",
+   "pick": "r2qkb1r/pp1n1ppp/2p2n2/4p3/2BPP3/2P2b2/PP4PP/RNB1QRK1"
+  },
+  "1292.5": {
+   "verdict": "ok",
+   "pick": "2k2r2/ppqnn2p/2p2pp1/4b3/2N1P3/2PB1R1Q/PP4P1/5R1K"
+  },
+  "3117.5": {
+   "verdict": "ok",
+   "pick": "4k3/1p1nnr1p/2p1Q1p1/P3P3/2B5/2P5/P5P1/7K"
   }
  },
  "-FRuDd_oXz4": {

@@ -10,30 +10,34 @@ them or from a board already picked — it can never invent a board. A pick need
 run of frames on that board has a margin ≥ 2 (another board would need two more exact misreads);
 every closer pick is looked at by eye, plus 10 random ideas a video. An idea that names a move and sits
 one ply from the screen's board via that move keeps the tagger's board (`boardAdjacentVia`).
-Held out (named, not counted): `unreadable` (no candidate reads 63+), `other-game` (a clear board
-far from every candidate: database samples) — excluded from training. Data: danya-build-data
+Held out (named, not counted): `unreadable` (no candidate reads 63+; a tie; an unmatched board in his
+live-play layout = one of his games the chess.com archive lacks), `other-game` (a clear board far from
+every candidate in a non-live layout: database samples) — excluded from training.
+Candidates = the matched games plus every game of the same account in the session (session-games.py).
+Reader (2026-12-08 evening): pool sampling made deterministic and 500 examples a label; every video
+was re-picked with it (`pick2`) and the by-eye verdicts hold only for the pick they judged. Data: danya-build-data
 `data/danya-build-backup/board-check/`.
 
 | # | video | source | ideas | real game found | board check run | spot-check (10) | play acc | review acc | gold |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | -B2wrOqn5sQ | Haiku merged | 476 | [ ] unmatched | [ ] | [ ] | | | [ ] |
-| 2 | -FRuDd_oXz4 | Haiku merged | 373 | [x] 1 game, 38/38 bank moments placed | [ ] | [ ] | | | [ ] |
+| 1 | -B2wrOqn5sQ | Haiku merged | 476 | [x] by hand: PogChamps 3 commentary, RainnWilson vs TurboFisto (Moistcr1tikal), 2 games (chess.com 7930996683, 7932323877) | [x] 803 frames; 22 ok, 441 fixed, 13 unreadable (his commentary of their game: the bank had no board) | [x] 10/10 | 100% (38/38) | 100% (425/425; 13 held out) | [x] |
+| 2 | -FRuDd_oXz4 | Haiku merged | 373 | [x] 1 game, 38/38 bank moments placed | [x] 525 frames; 134 ok, 225 fixed, 14 unreadable (game 2 vs Calum_Miller is not in the chess.com archive: held out) | [x] 10/10 + 1 close | 100% (167/167; 0 held out) | 100% (192/192; 14 held out) | [x] |
 | 3 | -Y5bZoD6TM0 | Haiku merged | 381 | [x] 1 game, 55/55 bank moments placed | [ ] | [ ] | | | [ ] |
 | 4 | 0ipLPOAN_m8 | Haiku merged | 455 | [x] 1 game, 74/74 bank moments placed | [ ] | [ ] | | | [ ] |
-| 5 | 1671V8LrEwk | gold (5-game benchmark) | 94 | [x] 1 game, 39/45 bank moments placed | [x] 235 frames; 70 ok, 17 fixed, 2 unreadable, 5 other-game (McNab–Rozentalis sample) | [x] 10/10 + both close picks | 100% (82/82; 0 held out) | 100% (5/5; 2 held out, 5 sample excluded) | [x] |
+| 5 | 1671V8LrEwk | gold (5-game benchmark) | 94 | [x] 1 game, 39/45 bank moments placed | [x] 235 frames (final reader); 67 ok, 20 fixed, 2 unreadable, 5 other-game (McNab–Rozentalis sample) | [x] 10/10 + all close picks seen | 100% (82/82; 0 held out) | 100% (5/5; 2 held out, 5 sample excluded) | [x] |
 | 6 | 1AMYr01rkHE | Haiku merged | 247 | [x] 1 game, 64/68 bank moments placed | [ ] | [ ] | | | [ ] |
 | 7 | 1rcEbI44WqE | Haiku merged | 149 | [x] 1 game, 90/90 bank moments placed | [ ] | [ ] | | | [ ] |
 | 8 | 1tbpB-Qrqds | Haiku merged | 361 | [x] 1 game, 20/20 bank moments placed | [ ] | [ ] | | | [ ] |
 | 9 | 25w0mYsx_Lk | Haiku merged | 160 | [x] 1 game, 23/23 bank moments placed | [ ] | [ ] | | | [ ] |
-| 10 | 26ZXZEiudhA | gold (5-game benchmark) | 192 | [x] 1 game, 38/41 bank moments placed | [x] 381 frames; 91 ok, 84 fixed, 12 unreadable, 5 other-game | [x] 10/10 + 17 close: 4 ok, 1 unsure held, ties held | 100% (128/128; 8 held out) | 100% (47/47; 4 held out, 5 sample excluded) | [x] |
-| 11 | 2Mys0GRUgM4 | gold (5-game benchmark) | 122 | [x] 1 game, 32/33 bank moments placed | [x] 253 frames; 80 ok, 30 fixed, 12 unreadable | [x] 10/10 + all 10 close picks | 100% (99/99; 9 held out) | 100% (11/11; 3 held out) | [x] |
+| 10 | 26ZXZEiudhA | gold (5-game benchmark) | 192 | [x] 1 game, 38/41 bank moments placed | [x] 381 frames; 99 ok, 83 fixed, 7 unreadable, 3 other-game | [x] 10/10 + all close picks seen | 100% (133/133; 3 held out) | 100% (49/49; 4 held out, 3 sample excluded) | [x] |
+| 11 | 2Mys0GRUgM4 | gold (5-game benchmark) | 122 | [x] 1 game, 32/33 bank moments placed | [x] 253 frames; 94 ok, 25 fixed, 3 unreadable | [x] 10/10 + all close picks seen | 100% (108/108; 0 held out) | 100% (11/11; 3 held out) | [x] |
 | 12 | 2cZZQyrF_HU | Haiku merged | 127 | [x] 1 game, 20/20 bank moments placed | [ ] | [ ] | | | [ ] |
 | 13 | 358seoKegqA | Haiku merged | 357 | [x] 1 game, 26/26 bank moments placed | [ ] | [ ] | | | [ ] |
 | 14 | 3XUh57mV8a8 | Haiku merged | 221 | [x] 1 game, 40/105 bank moments placed | [ ] | [ ] | | | [ ] |
 | 15 | 3dnTa3IoD9g | Haiku merged | 279 | [x] 1 game, 23/32 bank moments placed | [ ] | [ ] | | | [ ] |
 | 16 | 3nyxVHwDCTY | Haiku merged | 488 | [x] 1 game, 64/64 bank moments placed | [ ] | [ ] | | | [ ] |
-| 17 | 475QvJRimkI | gold (5-game benchmark) | 293 | [x] 1 game, 39/39 bank moments placed | [x] 756 frames; 135 ok, 104 fixed, 52 unreadable, 2 other-game | [x] 10/10 + 17 close: 16 ok, 1 wrong (held) | 100% (139/139; 29 held out) | 100% (100/100; 23 held out, 2 sample excluded) | [x] |
-| 18 | 6si_sctYAS0 | gold (5-game benchmark) | 168 gold + 248 Haiku | [x] 1 game, 48/82 bank moments placed | [x] 388 frames; 288 ok, 97 fixed, 26 unreadable, 5 other-game | [x] 20/20 (gold+Haiku) + 1 close unsure (held) | 100% (211/211; 11 held out) | 100% (174/174 incl. 72 analysis-line boards; 15 held out, 5 sample excluded) | [x] |
+| 17 | 475QvJRimkI | gold (5-game benchmark) | 293 | [x] 1 game, 39/39 bank moments placed | [x] 756 frames; 160 ok, 117 fixed, 16 unreadable | [x] 10/10 + all close picks seen (1 changed pick re-checked: right) | 100% (165/165; 3 held out) | 100% (112/112; 13 held out) | [x] |
+| 18 | 6si_sctYAS0 | gold (5-game benchmark) | 168 gold + 248 Haiku | [x] 1 game, 48/82 bank moments placed | [x] 388 frames; 285 ok, 85 fixed, 46 unreadable (26 ties) | [x] 20/20 (gold+Haiku), no close picks | 100% (220/220; 1 held out) | 100% (150/150 incl. analysis lines; 45 held out) | [x] |
 | 19 | 7f2sPY2U204 | Haiku merged | 315 | [x] 1 game, 61/61 bank moments placed | [ ] | [ ] | | | [ ] |
 | 20 | 8O4UG9NtUoM | Haiku merged | 157 | [x] 1 game, 26/31 bank moments placed | [ ] | [ ] | | | [ ] |
 | 21 | 91lZ8sfu-XU | Haiku merged | 167 | [x] 1 game, 15/15 bank moments placed | [ ] | [ ] | | | [ ] |

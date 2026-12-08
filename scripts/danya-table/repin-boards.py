@@ -28,7 +28,7 @@ import chess
 import common, tag
 
 SPAN_PAD = 2.5
-LAYOUT_LIVE = float(os.environ.get('LAYOUT_LIVE', '0.06'))  # a frame this close to his live-play
+LAYOUT_LIVE = float(os.environ.get('LAYOUT_LIVE', '0.1'))  # a frame this close to his live-play
 # layout (screen-track pick 'layout') with an unmatched board is his own game, not a sample  # a frame half a step outside the span still shows what he was looking at
 
 
