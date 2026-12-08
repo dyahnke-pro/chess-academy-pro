@@ -4549,3 +4549,16 @@ export function renderKnightVsKnight(v: { mine: boolean; good: string; bad: stri
     ], stemKeyOf(`${v.good}|${v.bad}`))
     : `In this knight ending their knight on ${v.good} is far better than yours: your knight on ${v.bad} has ${nowhere}.`;
 }
+
+/** THE MOVE THE GAME TURNED ON (`gameBreakthrough`), said in review from the
+ *  breakthrough move: the file, the wing, what followed. */
+export function renderBreakthrough(b: { san: string; file: string; wing: string; side: 'w' | 'b'; then: { kind: 'mate' } | { kind: 'hunt'; checks: number } | { kind: 'material'; points: number } }, student: 'w' | 'b'): string {
+  const mine = b.side === student;
+  const move = dotted(b.san, b.side);
+  const where = b.wing === 'centre' ? `on the ${b.file}-file, in the centre` : `on the ${b.file}-file, on the ${b.wing}`;
+  const theirKing = mine ? 'their king' : 'your king';
+  const after = b.then.kind === 'mate' ? `from there the game was won, and it ended in mate`
+    : b.then.kind === 'hunt' ? `from there the checks came and ${theirKing} fell`
+      : `from there ${mine ? 'you' : 'they'} stayed ahead and won ${b.then.points >= 5 ? 'more than a rook' : b.then.points >= 3 ? 'a piece' : 'material'}`;
+  return `${move} was the breakthrough ${where}: ${after}.`;
+}

@@ -35,6 +35,8 @@ import { routeVerb, routeWaypoints, type RouteSpec } from '../utils/routeWords';
 import { positionOf } from '../utils/samePosition';
 import { andList, withArticle } from '../utils/andList';
 import { MATERIAL_VALUE } from './pieceValues';
+import { gameBreakthrough } from './gameBreakthrough';
+import { renderBreakthrough } from './teachingSentence';
 // The PLAN ACROSS MOVES (planArc) — the memory this reader never had. Exposed
 // from here so a surface composes one plan module, not two.
 export { aimsOf, aimWalkableNow, stepArc, withAnnouncement, EMPTY_ARC, type ArcEvent, type ArcState } from './planArc';
@@ -1809,6 +1811,13 @@ export function* gameArcSteps(sans: readonly string[], studentColor: 'white' | '
       const spoken = r.events.filter((e) => e.kind === 'emerge' || e.kind === 'arrive');
       if (spoken.length) out.set(i, [...(out.get(i) ?? []), ...spoken]);
     }
+  }
+  // THE MOVE THE GAME TURNED ON (`gameBreakthrough`): the arc's landing for the
+  // winner, said on the breakthrough move.
+  const bt = gameBreakthrough(sans);
+  if (bt) {
+    const seat: Seat = bt.side === studentWB ? 'student' : 'opponent';
+    out.set(bt.index, [...(out.get(bt.index) ?? []), { id: `breakthrough:${bt.index}`, kind: 'arrive', seat, text: renderBreakthrough(bt, studentWB), squares: bt.squares }]);
   }
   return out;
 }
