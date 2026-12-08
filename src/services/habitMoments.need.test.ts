@@ -56,3 +56,19 @@ describe('plain-move', () => {
     expect(kinds(ms)).not.toContain('plain-move');
   });
 });
+
+describe('grab-or-simple', () => {
+  // 26ZXZEiudhA move 18: Nxa6 wins a pawn (engine best), the knight is hit by the a8 rook; Nxd7 is half a pawn less.
+  const fenBefore = 'r2r2k1/2pb1ppp/ppn1p2q/2Nn4/P1BP4/1P3N1P/2P2PP1/R2QR1K1 w - - 0 18';
+  const before = L(['c5a6 h6f4', 98], ['c5d7 d8d7', 55], ['c5e4', 42]);
+  it('fires on a sound pawn grab that leaves the piece attacked with a simpler move close by', () => {
+    const ms = habitMoments({ fenBefore, san: 'Nxa6', history: [], student: 'w', before, after: L(['a8a7', 92]) });
+    const m = ms.find((x) => x.kind === 'grab-or-simple');
+    expect(m).toMatchObject({ square: 'a6', rim: true, alt: 'Nxd7', best: true });
+    expect(renderHabitMoment(m!, 'Nxa6', fenBefore)).toMatch(/rim on a6.*Nxd7/);
+  });
+  it('is silent when the simpler move is far worse', () => {
+    const ms = habitMoments({ fenBefore, san: 'Nxa6', history: [], student: 'w', before: L(['c5a6', 98], ['c5d7', -55]), after: L(['a8a7', 92]) });
+    expect(kinds(ms)).not.toContain('grab-or-simple');
+  });
+});

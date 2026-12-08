@@ -20,6 +20,8 @@
 //   · assets — the student is newly winning: the list of assets to convert;
 //   · won-ending — a won ending: the order of the plan, then play it fast;
 //   · win-most — several moves win; the best wins the most;
+//   · grab-or-simple — a pawn grab near the best leaves the piece attacked, a
+//     simpler move keeps nearly the same score;
 //   · plain-move — winning, the quiet move beats the flashy check or sacrifice;
 //   · looks-scary — their pieces crowd your king, the engine says you are fine;
 //   · not-the-recapture — they take; taking back is the reflex, but a bigger
@@ -51,6 +53,7 @@ export type HabitMoment =
   | { kind: 'won-ending'; wing: 'queenside' | 'kingside' | null; passers: string[] }
   | { kind: 'win-most'; seat: 'student'; best: string; next: string; gapCp: number }
   // ── need 14-16 (2026-12-08) ──
+  | { kind: 'grab-or-simple'; seat: 'student'; piece: PieceSymbol; square: string; rim: boolean; alt: string; gapCp: number; best: boolean }
   | { kind: 'plain-move'; seat: 'student'; flashy: string; how: 'check' | 'sacrifice'; gapCp: number }
   | { kind: 'looks-scary'; mine: boolean; king: string; attackers: Unit[]; winning: boolean }
   | { kind: 'not-the-recapture'; seat: 'student'; took: string; square: string; recapture: string; best: string; wins: Unit }
@@ -558,6 +561,24 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
   const playedCp = playedLine ? cpFor(playedLine, mover) : (moverAfter != null ? moverAfter : null);
   const playedCost = moverBefore != null && playedCp != null ? Math.max(0, moverBefore - playedCp) : null;
 
+  // A PAWN GRAB THAT BRINGS COMPLICATIONS. The student's piece takes a pawn
+  // near the engine's best, but stands attacked where it landed, and a
+  // simpler move (no pawn grab) keeps nearly the same score: the practical
+  // choice in a fast game.
+  if (mine && mv.captured === 'p' && mv.piece !== 'p' && mv.piece !== 'k' && playedCost != null && playedCost <= 30 && playedCp != null && Math.abs(playedCp) < 300
+    && after.attackers(mv.to as Square, other(mover)).length > 0 && legalSeeGainFor(fenAfter, mv.to as Square, other(mover)) <= 0) {
+    for (const l of i.before) {
+      const u = l.moves[0];
+      if (!u || u === playedUci) continue;
+      const lc = cpFor(l, mover);
+      if (lc == null || playedCp - lc > 60) continue;
+      const probe = boardOf(i.fenBefore);
+      let am; try { am = probe!.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); } catch { continue; }
+      if (am.captured === 'p') continue;
+      out.push({ kind: 'grab-or-simple', seat: 'student', piece: mv.piece, square: mv.to, rim: mv.to[0] === 'a' || mv.to[0] === 'h', alt: am.san, gapCp: Math.max(0, playedCp - lc), best: playedLine === i.before[0] });
+      break;
+    }
+  }
   // THE PLAIN MOVE BEATS THE SPECTACULAR ONE. The student, winning, plays a
   // quiet move near the engine's best, while a check or a sacrifice on the
   // board — the flashy try — is rated clearly lower by the engine.

@@ -3911,6 +3911,12 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
         : m.band === 'respected' ? `${san} is a fully respected master line: ${m.pct}% of master games here choose it.`
         : m.games === 0 ? `${san} is a rare move here: none of the ${m.total} master games in the database tried it, so many opponents will not know it.`
         : `${san} is a rare move here: only ${m.games} of ${m.total} master games tried it, so many opponents will not know it.`;
+    case 'grab-or-simple': {
+      const piece = PIECE_NAMES[m.piece as keyof typeof PIECE_NAMES];
+      const where = m.rim ? `on the rim on ${m.square}, under attack` : `under attack on ${m.square}`;
+      const engine = m.best ? 'and the engine rates it best' : 'and the engine rates it about level with the best';
+      return `${san} wins a pawn, ${engine}, but your ${piece} stands ${where} and the play gets sharp. ${m.alt} keeps it simple for ${m.gapCp < 15 ? 'almost nothing' : habitCpWords(m.gapCp)} less — in a fast game, one pawn is not always worth the complications.`;
+    }
     case 'plain-move': {
       const flash = m.how === 'check' ? `the check ${m.flashy}` : `the sacrifice ${m.flashy}`;
       return rotateStem([
