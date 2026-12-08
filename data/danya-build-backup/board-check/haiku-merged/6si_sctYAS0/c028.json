@@ -1,0 +1,143 @@
+{
+ "moments": [
+  {
+   "i": 107,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Says the simplest move is Qe2, and Black can counter with Nd5 against c3.",
+     "moves": [
+      "Qe2",
+      "Nd5"
+     ],
+     "squares": [
+      "e2",
+      "d5",
+      "c3"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d1"
+      }
+     ],
+     "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+     "boardT": 1622.5,
+     "fen": "3rkbnr/p4ppp/1qn1p3/4P3/2pP4/5N2/2P2PPP/RNBQ1RK1 w k - 2 13",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r3kbnr/p4ppp/1qn1p3/4P3/2pP4/5N2/2P2PPP/RNBQ1RK1 b kq - 1 12",
+     "boardLine": [
+      "Rd8"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1636.0
+    },
+    {
+     "kind": "piece-square",
+     "about": "try",
+     "text": "Says Ne4 is a very typical square in this structure, and there is no rush to take c4.",
+     "moves": [
+      "Ne4"
+     ],
+     "squares": [
+      "e4",
+      "c4"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+     "boardT": 1622.5,
+     "fen": "3rkbnr/p4ppp/1qn1p3/4P3/2pP4/5N2/2P2PPP/RNBQ1RK1 w k - 2 13",
+     "boardKind": "line",
+     "boardBase": "r3kbnr/p4ppp/1qn1p3/4P3/2pP4/5N2/2P2PPP/RNBQ1RK1 b kq - 1 12",
+     "boardLine": [
+      "Rd8"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1636.0
+    }
+   ]
+  },
+  {
+   "i": 108,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says the other knight drops back to win the c4 pawn, since Black will not give it away easily.",
+     "moves": [
+      "Nd2"
+     ],
+     "squares": [
+      "d2",
+      "c4"
+     ],
+     "pieces": [],
+     "boardCheck": "other-game",
+     "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+     "boardT": 1672.5,
+     "fen": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+     "boardWhy": "other-game",
+     "boardTop": 54,
+     "t": 1667.7
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Says Ba3 is devastating, since after the trade the knight can reach d6 and is unstoppable.",
+     "moves": [
+      "Ba3",
+      "Nd6"
+     ],
+     "squares": [
+      "a3",
+      "d6"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c1"
+      }
+     ],
+     "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+     "boardT": 1672.5,
+     "fen": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 54,
+     "t": 1667.7
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Says Rb1 will dislodge Black's queen, and the knight on a5 is poorly defended.",
+     "moves": [
+      "Rb1"
+     ],
+     "squares": [
+      "b1",
+      "a5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+     "boardT": 1672.5,
+     "fen": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 54,
+     "t": 1667.7
+    }
+   ]
+  }
+ ]
+}

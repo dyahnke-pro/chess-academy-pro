@@ -1,0 +1,175 @@
+{
+ "moments": [
+  {
+   "i": 103,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Says Bd7 solves the axb5 problem after a4 a6.",
+     "moves": [
+      "Bd7",
+      "a4",
+      "a6",
+      "axb5"
+     ],
+     "squares": [
+      "d7",
+      "a4",
+      "a6",
+      "b5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "c8"
+      }
+     ],
+     "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+     "boardT": 1512.5,
+     "fen": "r2qkbnr/3b1ppp/p1n1p3/1p1pP3/P1pP4/1P3N2/2P1BPPP/RNBQK2R w KQkq - 0 9",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
+     "boardLine": [
+      "Bd7",
+      "a4",
+      "a6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1509.3
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "Says after a6, the queen and rook connect, so axb5 no longer works and Black can recapture with the queen.",
+     "moves": [
+      "axb5",
+      "Qxb5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "d8"
+      }
+     ],
+     "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+     "boardT": 1512.5,
+     "fen": "r2qkbnr/3b1ppp/p1n1p3/1p1pP3/P1pP4/1P3N2/2P1BPPP/RNBQK2R w KQkq - 0 9",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
+     "boardLine": [
+      "Bd7",
+      "a4",
+      "a6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1509.3
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Says the rook on a8 is unprotected.",
+     "moves": [],
+     "squares": [
+      "a8"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "a8"
+      }
+     ],
+     "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+     "boardT": 1512.5,
+     "fen": "r2qkbnr/3b1ppp/p1n1p3/1p1pP3/P1pP4/1P3N2/2P1BPPP/RNBQK2R w KQkq - 0 9",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
+     "boardLine": [
+      "Bd7",
+      "a4",
+      "a6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1509.3
+    }
+   ]
+  },
+  {
+   "i": 104,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says a4 followed by b4 and b3 is not as good, because b4 makes a4 futile.",
+     "moves": [
+      "a4",
+      "b4",
+      "b3"
+     ],
+     "squares": [
+      "a4",
+      "b4",
+      "b3"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+     "boardT": 1542.5,
+     "fen": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/5N2/PPP1BPPP/RNBQK2R w KQkq - 0 7",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1541.0
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Says b3 after c3 would bury White's queenside, a nightmare because the knight could only get out by sacrifice.",
+     "moves": [
+      "c3",
+      "b3"
+     ],
+     "squares": [
+      "c3",
+      "b3"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+     "boardT": 1542.5,
+     "fen": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/5N2/PPP1BPPP/RNBQK2R w KQkq - 0 7",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1541.0
+    }
+   ]
+  }
+ ]
+}

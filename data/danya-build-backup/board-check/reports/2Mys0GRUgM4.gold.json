@@ -10,15 +10,17 @@
  "live": {
   "ideas": 108,
   "checks": {
-   "ok": 79,
-   "fixed": 20,
+   "ok": 74,
+   "fixed": 25,
    "unreadable": 9
   },
   "onBoard": 99,
-  "sure": 90,
-  "close1": 9,
+  "sure": 98,
+  "close1": 1,
   "close0": 0,
-  "sureShare": 0.9091,
+  "closeSeenOk": 1,
+  "acc": 1.0,
+  "sureShare": 0.9899,
   "kinds": {
    "game": 99
   },
@@ -37,6 +39,8 @@
   "sure": 11,
   "close1": 0,
   "close0": 0,
+  "closeSeenOk": 0,
+  "acc": 1.0,
   "sureShare": 1.0,
   "kinds": {
    "game": 11

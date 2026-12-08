@@ -1,0 +1,167 @@
+{
+ "moments": [
+  {
+   "i": 113,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "Says Black could have tried Nd8 to cling to the e6 pawn.",
+     "moves": [
+      "Nd8"
+     ],
+     "squares": [
+      "d8",
+      "e6"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+     "boardT": 1827.5,
+     "fen": "r3kb1r/p5pp/1qn1pn2/8/2pP4/5N2/2P2PPP/RNBQR1K1 b kq - 1 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1826.0
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says the idea was c3, then back to the Bb7 and Nbd2 plan, and Black castles with an extra pawn lost.",
+     "moves": [
+      "c3",
+      "Bb7",
+      "Nbd2"
+     ],
+     "squares": [
+      "c3",
+      "b7",
+      "d2"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+     "boardT": 1827.5,
+     "fen": "r3kb1r/p5pp/1qn1pn2/8/2pP4/5N2/2P2PPP/RNBQR1K1 b kq - 1 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1826.0
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "Calls the e6 pawn a terrible weakness, with a strong pawn chain on the queenside for White.",
+     "moves": [],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "e6"
+      }
+     ],
+     "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+     "boardT": 1827.5,
+     "fen": "r3kb1r/p5pp/1qn1pn2/8/2pP4/5N2/2P2PPP/RNBQR1K1 b kq - 1 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1826.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says the position is about plus three, and the game goes on with White better.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+     "boardT": 1827.5,
+     "fen": "r3kb1r/p5pp/1qn1pn2/8/2pP4/5N2/2P2PPP/RNBQR1K1 b kq - 1 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1826.0
+    }
+   ]
+  },
+  {
+   "i": 114,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says the game is technically winning and simple, and he won't comment past this point.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+     "boardT": 1857.5,
+     "fen": "r2n1rk1/p3b1pp/1q2pn2/8/2pP4/2P2N2/3N1PPP/R1BQR1K1 w - - 3 17",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r3kb1r/p5pp/1qn1pn2/8/2pP4/5N2/2P2PPP/RNBQR1K1 b kq - 1 14",
+     "boardLine": [
+      "Nd8",
+      "c3",
+      "Be7",
+      "Nbd2",
+      "O-O"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1857.7
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Says the game illustrates basic ideas, with nice play in a closed centre.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+     "boardT": 1857.5,
+     "fen": "r2n1rk1/p3b1pp/1q2pn2/8/2pP4/2P2N2/3N1PPP/R1BQR1K1 w - - 3 17",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r3kb1r/p5pp/1qn1pn2/8/2pP4/5N2/2P2PPP/RNBQR1K1 b kq - 1 14",
+     "boardLine": [
+      "Nd8",
+      "c3",
+      "Be7",
+      "Nbd2",
+      "O-O"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1857.7
+    }
+   ]
+  }
+ ]
+}

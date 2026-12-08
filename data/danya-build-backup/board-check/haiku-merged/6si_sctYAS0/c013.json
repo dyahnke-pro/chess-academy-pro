@@ -1,0 +1,231 @@
+{
+ "moments": [
+  {
+   "i": 43,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says Rxe6 is played for the pin on the knight on c6, not for the check.",
+     "moves": [
+      "Rxe6+"
+     ],
+     "squares": [
+      "e6",
+      "c6"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "e6"
+      }
+     ],
+     "fenBank": "r4b1r/p3k1pp/1qn1Rn2/6N1/2pP4/8/2P2PPP/RNBQ2K1 b - - 0 16",
+     "boardT": 802.5,
+     "fen": "r4b1r/p3k1pp/1qn1Rn2/6N1/2pP4/8/2P2PPP/RNBQ2K1 b - - 0 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 804.0
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Says after the pin, the move d5 wins the knight on c6.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5",
+      "c6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "d4"
+      },
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "c6"
+      }
+     ],
+     "fenBank": "r4b1r/p3k1pp/1qn1Rn2/6N1/2pP4/8/2P2PPP/RNBQ2K1 b - - 0 16",
+     "boardT": 802.5,
+     "fen": "r4b1r/p3k1pp/1qn1Rn2/6N1/2pP4/8/2P2PPP/RNBQ2K1 b - - 0 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 804.0
+    }
+   ]
+  },
+  {
+   "i": 44,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says the black king is also being hunted down mercilessly.",
+     "moves": [
+      "Kd7"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "b",
+       "square": "d7"
+      }
+     ],
+     "fenBank": "r4b1r/p2k2pp/1qn1Rn2/6N1/2pP4/8/2P2PPP/RNBQ2K1 w - - 1 17",
+     "boardT": 812.5,
+     "fen": "r4b1r/p2k2pp/1qn1Rn2/6N1/2pP4/8/2P2PPP/RNBQ2K1 w - - 1 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Kd7",
+     "t": 814.5
+    }
+   ]
+  },
+  {
+   "i": 45,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Calls d5 the game-winning move.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "d5"
+      }
+     ],
+     "fenBank": "r4b1r/p2k2pp/1qn1Rn2/3P2N1/2p5/8/2P2PPP/RNBQ2K1 b - - 0 17",
+     "boardT": 827.5,
+     "fen": "r4b1r/p2k2pp/1qn1Rn2/3P2N1/2p5/8/2P2PPP/RNBQ2K1 b - - 0 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 830.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says the existing pieces are powerful enough that the knight on b1 and the bishop on c1 will not be needed.",
+     "moves": [],
+     "squares": [
+      "b1",
+      "c1"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "b1"
+      },
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c1"
+      }
+     ],
+     "fenBank": "r4b1r/p2k2pp/1qn1Rn2/3P2N1/2p5/8/2P2PPP/RNBQ2K1 b - - 0 17",
+     "boardT": 827.5,
+     "fen": "r4b1r/p2k2pp/1qn1Rn2/3P2N1/2p5/8/2P2PPP/RNBQ2K1 b - - 0 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 830.0
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Says at this level players often rattle off opening moves and only start thinking when it is too late.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4b1r/p2k2pp/1qn1Rn2/3P2N1/2p5/8/2P2PPP/RNBQ2K1 b - - 0 17",
+     "boardT": 827.5,
+     "fen": "r4b1r/p2k2pp/1qn1Rn2/3P2N1/2p5/8/2P2PPP/RNBQ2K1 b - - 0 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 830.0
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Says the next move is taking the knight on c6, which cannot move because of the pin.",
+     "moves": [
+      "dxc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "d5"
+      }
+     ],
+     "fenBank": "r4b1r/p2k2pp/1qn1Rn2/3P2N1/2p5/8/2P2PPP/RNBQ2K1 b - - 0 17",
+     "boardT": 827.5,
+     "fen": "r4b1r/p2k2pp/1qn1Rn2/3P2N1/2p5/8/2P2PPP/RNBQ2K1 b - - 0 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 830.0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,360 @@
+{
+ "moments": [
+  {
+   "i": 46,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Says the queen is pinned and mate comes in three moves, starting with dxc6.",
+     "moves": [
+      "dxc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "b6"
+      }
+     ],
+     "fenBank": "2r2b1r/p2k2pp/1qn1Rn2/3P2N1/2p5/8/2P2PPP/RNBQ2K1 w - - 1 18",
+     "boardT": 857.5,
+     "fen": "2r2b1r/p2k2pp/1qn1Rn2/3P2N1/2p5/8/2P2PPP/RNBQ2K1 w - - 1 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 855.2
+    },
+    {
+     "kind": "piece-square",
+     "about": "try",
+     "text": "Says d7 is protected by Black's knight on f6.",
+     "moves": [],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "f6"
+      }
+     ],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "2r2b1r/p2k2pp/1qn1Rn2/3P2N1/2p5/8/2P2PPP/RNBQ2K1 w - - 1 18",
+     "boardT": 857.5,
+     "fen": "2r2b1r/p2k2pp/1qn1Rn2/3P2N1/2p5/8/2P2PPP/RNBQ2K1 w - - 1 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 855.2
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Says it is good practice to visualize mating lines in your head without moving the pieces.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2r2b1r/p2k2pp/1qn1Rn2/3P2N1/2p5/8/2P2PPP/RNBQ2K1 w - - 1 18",
+     "boardT": 857.5,
+     "fen": "2r2b1r/p2k2pp/1qn1Rn2/3P2N1/2p5/8/2P2PPP/RNBQ2K1 w - - 1 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 855.2
+    }
+   ]
+  },
+  {
+   "i": 47,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Says after Kc7, the mating move is Bf4.",
+     "moves": [
+      "Kc7",
+      "Bf4"
+     ],
+     "squares": [
+      "f4",
+      "c7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c1"
+      }
+     ],
+     "fenBank": "2r2b1r/p2k2pp/1qn1Rn2/3P2N1/2p5/8/2P2PPP/RNBQ2K1 w - - 1 18",
+     "boardT": 877.5,
+     "fen": "2r2b1r/p2k2pp/1qn1Rn2/3P2N1/2p5/8/2P2PPP/RNBQ2K1 w - - 1 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 876.8
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Says bringing the queenside pieces out is worthwhile, as Bf4 shows.",
+     "moves": [
+      "Bf4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "fenBank": "2r2b1r/p2k2pp/1qn1Rn2/3P2N1/2p5/8/2P2PPP/RNBQ2K1 w - - 1 18",
+     "boardT": 877.5,
+     "fen": "2r2b1r/p2k2pp/1qn1Rn2/3P2N1/2p5/8/2P2PPP/RNBQ2K1 w - - 1 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 34,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 876.8
+    }
+   ]
+  },
+  {
+   "i": 48,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "Says White's knight on g5 defends the rook on e6, which is very important.",
+     "moves": [
+      "dxc6+"
+     ],
+     "squares": [
+      "g5",
+      "e6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "g5"
+      },
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "e6"
+      }
+     ],
+     "fenBank": "2r2b1r/p2k2pp/1qP1Rn2/6N1/2p5/8/2P2PPP/RNBQ2K1 b - - 0 18",
+     "boardT": 887.5,
+     "fen": "2r2b1r/p2k2pp/1qP1Rn2/6N1/2p5/8/2P2PPP/RNBQ2K1 b - - 0 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 893.5
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Says Bf4 is the mate after Kc7, since Black's Bd6 is the defence that makes it take three moves, and Qxd6 is mate.",
+     "moves": [
+      "Bf4",
+      "Bd6",
+      "Qxd6"
+     ],
+     "squares": [
+      "f4",
+      "d6"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c1"
+      },
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "f8"
+      },
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d1"
+      }
+     ],
+     "fenBank": "2r2b1r/p2k2pp/1qP1Rn2/6N1/2p5/8/2P2PPP/RNBQ2K1 b - - 0 18",
+     "boardT": 887.5,
+     "fen": "2r2b1r/p2k2pp/1qP1Rn2/6N1/2p5/8/2P2PPP/RNBQ2K1 b - - 0 18",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 893.5
+    }
+   ]
+  },
+  {
+   "i": 49,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Calls the attack straightforward.",
+     "moves": [
+      "Kc7"
+     ],
+     "squares": [
+      "c7"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "b",
+       "square": "c7"
+      }
+     ],
+     "fenBank": "2r2b1r/p1k3pp/1qP1Rn2/6N1/2p5/8/2P2PPP/RNBQ2K1 w - - 1 19",
+     "boardT": 902.5,
+     "fen": "2r2b1r/p1k3pp/1qP1Rn2/6N1/2p2B2/8/2P2PPP/RN1Q2K1 b - - 2 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 37,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 900.2
+    }
+   ]
+  },
+  {
+   "i": 50,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Calls Bf4+ a devastating check that ends the game on the spot.",
+     "moves": [
+      "Bf4+"
+     ],
+     "squares": [
+      "f4",
+      "c7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "f4"
+      }
+     ],
+     "fenBank": "2r2b1r/p1k3pp/1qP1Rn2/6N1/2p2B2/8/2P2PPP/RN1Q2K1 b - - 2 19",
+     "boardT": 907.5,
+     "fen": "2r2b1r/p1k3pp/1qP1Rn2/6N1/2p2B2/8/2P2PPP/RN1Q2K1 b - - 2 19",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 37,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 906.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Says it is a straightforward game that shows the power of the pieces.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2r2b1r/p1k3pp/1qP1Rn2/6N1/2p2B2/8/2P2PPP/RN1Q2K1 b - - 2 19",
+     "boardT": 907.5,
+     "fen": "2r2b1r/p1k3pp/1qP1Rn2/6N1/2p2B2/8/2P2PPP/RN1Q2K1 b - - 2 19",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 37,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 906.5
+    }
+   ]
+  },
+  {
+   "i": 51,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "Refers to the line they played as a French line.",
+     "moves": [
+      "Bd6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "d6"
+      }
+     ],
+     "fenBank": "2r4r/p1k3pp/1qPbRn2/6N1/2p2B2/8/2P2PPP/RN1Q2K1 w - - 3 20",
+     "boardT": 912.5,
+     "fen": "2r4r/p1k3pp/1qPbRn2/6N1/2p2B2/8/2P2PPP/RN1Q2K1 w - - 3 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 913.5
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,137 @@
+{
+ "moments": [
+  {
+   "i": 97,
+   "ideas": [
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "Says he has analysed this line because it is very common at lower levels.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+     "boardT": 1317.5,
+     "fen": "r1bqkbnr/pp3ppp/2n1p3/3pP3/2pP4/5N2/PPP1BPPP/RNBQK2R b KQkq - 1 6",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1319.3
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Says after Be2 the engine gives White a sizable advantage once Black pushes c4 instead of taking on d4.",
+     "moves": [
+      "c4",
+      "Be2"
+     ],
+     "squares": [
+      "c4",
+      "e2"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+     "boardT": 1317.5,
+     "fen": "r1bqkbnr/pp3ppp/2n1p3/3pP3/2pP4/5N2/PPP1BPPP/RNBQK2R b KQkq - 1 6",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1319.3
+    },
+    {
+     "kind": "weakness",
+     "about": "try",
+     "text": "Says Black's main early mistake was Qb6, and that Bb5 is a further inaccuracy.",
+     "moves": [
+      "Qb6",
+      "Bb5"
+     ],
+     "squares": [
+      "b6",
+      "b5"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "d8"
+      }
+     ],
+     "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+     "boardT": 1317.5,
+     "fen": "r1bqkbnr/pp3ppp/2n1p3/3pP3/2pP4/5N2/PPP1BPPP/RNBQK2R b KQkq - 1 6",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1319.3
+    }
+   ]
+  },
+  {
+   "i": 98,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says Black's queenside is already collapsing, and the position is roughly plus over minus for White.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+     "boardT": 1352.5,
+     "fen": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1351.0
+    },
+    {
+     "kind": "principle",
+     "about": "try",
+     "text": "Says White's a4 is strong in this position, and Black needed a decent queenside move to keep the queenside defended.",
+     "moves": [
+      "a4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+     "boardT": 1352.5,
+     "fen": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1351.0
+    }
+   ]
+  }
+ ]
+}

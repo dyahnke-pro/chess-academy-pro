@@ -1,0 +1,170 @@
+{
+ "moments": [
+  {
+   "i": 111,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says he rejected Qe2 because it leads to complications after Nxd4.",
+     "moves": [
+      "Qe2",
+      "Nxd4"
+     ],
+     "squares": [
+      "e2",
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+     "boardT": 1762.5,
+     "fen": "r3kb1r/p5pp/1qn1pn2/8/2pP4/5N2/2P1QPPP/RNB2RK1 b kq - 1 14",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r3kb1r/p5pp/1qn1pn2/8/2pP4/5N2/2P2PPP/RNBQ1RK1 w kq - 0 14",
+     "boardLine": [
+      "Qe2"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1762.7
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says the engine shows White completely winning, though it was hard to judge because the queen was the only attacking piece.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+     "boardT": 1762.5,
+     "fen": "r3kb1r/p5pp/1qn1pn2/8/2pP4/5N2/2P1QPPP/RNB2RK1 b kq - 1 14",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r3kb1r/p5pp/1qn1pn2/8/2pP4/5N2/2P2PPP/RNBQ1RK1 w kq - 0 14",
+     "boardLine": [
+      "Qe2"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1762.7
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Calls Qc6+ a hasty move here.",
+     "moves": [
+      "Qc6+"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d1"
+      }
+     ],
+     "boardCheck": "fixed",
+     "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+     "boardT": 1762.5,
+     "fen": "r3kb1r/p5pp/1qn1pn2/8/2pP4/5N2/2P1QPPP/RNB2RK1 b kq - 1 14",
+     "boardKind": "line",
+     "boardBase": "r3kb1r/p5pp/1qn1pn2/8/2pP4/5N2/2P2PPP/RNBQ1RK1 w kq - 0 14",
+     "boardLine": [
+      "Qe2"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1762.7
+    }
+   ]
+  },
+  {
+   "i": 112,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says Re1 is the simple attacking move, pinning the bishop on e7 to the king.",
+     "moves": [
+      "Re1"
+     ],
+     "squares": [
+      "e1",
+      "e7"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "e1"
+      }
+     ],
+     "boardCheck": "unreadable",
+     "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+     "boardT": 1792.5,
+     "fen": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+     "boardWhy": "unreadable",
+     "boardTop": 58,
+     "t": 1794.3
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Says Ba3 then creates devastating threats on Black's bishop on e7.",
+     "moves": [
+      "Ba3"
+     ],
+     "squares": [
+      "a3",
+      "e7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "c1"
+      },
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "e7"
+      }
+     ],
+     "boardCheck": "unreadable",
+     "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+     "boardT": 1792.5,
+     "fen": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+     "boardWhy": "unreadable",
+     "boardTop": 58,
+     "t": 1794.3
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "Says Black cannot castle, which matters because the queen has to stay on that diagonal.",
+     "moves": [],
+     "squares": [
+      "e8"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+     "boardT": 1792.5,
+     "fen": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 58,
+     "t": 1794.3
+    }
+   ]
+  }
+ ]
+}

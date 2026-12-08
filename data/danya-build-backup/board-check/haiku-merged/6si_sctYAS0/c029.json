@@ -1,0 +1,212 @@
+{
+ "moments": [
+  {
+   "i": 109,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Says White is already about plus five here, and it gets bad for Black very quickly.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+     "boardT": 1707.5,
+     "fen": "r3kbnr/p5pp/1qn1pP2/8/2pP4/5N2/2P2PPP/RNBQ1RK1 b kq - 0 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1699.3
+    },
+    {
+     "kind": "plan-change",
+     "about": "try",
+     "text": "Says White switches from attacking c4 to attacking e6, the pawn between the rooks and the Black king.",
+     "moves": [],
+     "squares": [
+      "c4",
+      "e6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "e6"
+      }
+     ],
+     "boardCheck": "fixed",
+     "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+     "boardT": 1707.5,
+     "fen": "r3kbnr/p5pp/1qn1pP2/8/2pP4/5N2/2P2PPP/RNBQ1RK1 b kq - 0 13",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1699.3
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says Kf7 is a decisive mistake for Black.",
+     "moves": [
+      "Kf7"
+     ],
+     "squares": [
+      "f7"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "b",
+       "square": "e8"
+      }
+     ],
+     "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+     "boardT": 1707.5,
+     "fen": "r3kbnr/p5pp/1qn1pP2/8/2pP4/5N2/2P2PPP/RNBQ1RK1 b kq - 0 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1699.3
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Says after Kf7, Ng5+ wins quickly, since Ke7 loses immediately.",
+     "moves": [
+      "Ng5+",
+      "Ke7"
+     ],
+     "squares": [
+      "g5",
+      "e7"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "f3"
+      }
+     ],
+     "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+     "boardT": 1707.5,
+     "fen": "r3kbnr/p5pp/1qn1pP2/8/2pP4/5N2/2P2PPP/RNBQ1RK1 b kq - 0 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1699.3
+    }
+   ]
+  },
+  {
+   "i": 110,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Says White could take on e6 with the knight to keep Black in the game a bit longer.",
+     "moves": [
+      "Nxe6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "f3"
+      }
+     ],
+     "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+     "boardT": 1732.5,
+     "fen": "r4bkr/p5pp/1qn1pn2/6N1/2pP4/8/2P2PPP/RNBQR1K1 w - - 4 16",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r4b1r/p4kpp/1qn1pn2/6N1/2pP4/8/2P2PPP/RNBQR1K1 b - - 3 15",
+     "boardLine": [
+      "Kg8"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1731.0
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says Qe2 next would win the c4 pawn, and the position is about plus four.",
+     "moves": [
+      "Qe2"
+     ],
+     "squares": [
+      "e2",
+      "c4"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+     "boardT": 1732.5,
+     "fen": "r4bkr/p5pp/1qn1pn2/6N1/2pP4/8/2P2PPP/RNBQR1K1 w - - 4 16",
+     "boardKind": "line",
+     "boardBase": "r4b1r/p4kpp/1qn1pn2/6N1/2pP4/8/2P2PPP/RNBQR1K1 b - - 3 15",
+     "boardLine": [
+      "Kg8"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1731.0
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Says Qe2 would be fine in place of Re1, and that he had pointed this out.",
+     "moves": [
+      "Qe2",
+      "Re1"
+     ],
+     "squares": [
+      "e2",
+      "e1"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+     "boardT": 1732.5,
+     "fen": "r4bkr/p5pp/1qn1pn2/6N1/2pP4/8/2P2PPP/RNBQR1K1 w - - 4 16",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r4b1r/p4kpp/1qn1pn2/6N1/2pP4/8/2P2PPP/RNBQR1K1 b - - 3 15",
+     "boardLine": [
+      "Kg8"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1731.0
+    }
+   ]
+  }
+ ]
+}

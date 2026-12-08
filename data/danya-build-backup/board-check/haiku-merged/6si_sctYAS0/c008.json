@@ -1,0 +1,372 @@
+{
+ "moments": [
+  {
+   "i": 28,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says the general solidifying move White will play at some point is c3.",
+     "moves": [
+      "c3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "c2"
+      }
+     ],
+     "fenBank": "r3kbnr/p4ppp/1qn1p3/4P3/2pP4/5N2/2P2PPP/RNBQK2R w KQkq - 0 12",
+     "boardT": 492.5,
+     "fen": "r3kbnr/p4ppp/1qn1p3/4P3/2pP4/5N2/2P2PPP/RNBQK2R w KQkq - 0 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 22,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 500.0
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says the knight should not go to c3 in such positions.",
+     "moves": [
+      "Nc3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "b1"
+      }
+     ],
+     "fenBank": "r3kbnr/p4ppp/1qn1p3/4P3/2pP4/5N2/2P2PPP/RNBQK2R w KQkq - 0 12",
+     "boardT": 492.5,
+     "fen": "r3kbnr/p4ppp/1qn1p3/4P3/2pP4/5N2/2P2PPP/RNBQK2R w KQkq - 0 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 22,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 500.0
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says the knight goes out to d2, with the aim to harass and ultimately win the c4 pawn.",
+     "moves": [
+      "Nd2"
+     ],
+     "squares": [
+      "d2",
+      "c4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "b1"
+      }
+     ],
+     "fenBank": "r3kbnr/p4ppp/1qn1p3/4P3/2pP4/5N2/2P2PPP/RNBQK2R w KQkq - 0 12",
+     "boardT": 492.5,
+     "fen": "r3kbnr/p4ppp/1qn1p3/4P3/2pP4/5N2/2P2PPP/RNBQK2R w KQkq - 0 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 22,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 500.0
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says the moves can be played in several different orders.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3kbnr/p4ppp/1qn1p3/4P3/2pP4/5N2/2P2PPP/RNBQK2R w KQkq - 0 12",
+     "boardT": 492.5,
+     "fen": "r3kbnr/p4ppp/1qn1p3/4P3/2pP4/5N2/2P2PPP/RNBQK2R w KQkq - 0 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 22,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 500.0
+    }
+   ]
+  },
+  {
+   "i": 29,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says castling kingside first gets the king out of the danger zone.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3kbnr/p4ppp/1qn1p3/4P3/2pP4/5N2/2P2PPP/RNBQK2R w KQkq - 0 12",
+     "boardT": 527.5,
+     "fen": "r3kbnr/p4ppp/1qn1p3/4P3/2pP4/5N2/2P2PPP/RNBQK2R w KQkq - 0 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 528.7
+    },
+    {
+     "kind": "habit",
+     "about": "try",
+     "text": "Says before c3, check that no nasty checks arise on b4.",
+     "moves": [
+      "c3"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [],
+     "fenBank": "r3kbnr/p4ppp/1qn1p3/4P3/2pP4/5N2/2P2PPP/RNBQK2R w KQkq - 0 12",
+     "boardT": 527.5,
+     "fen": "r3kbnr/p4ppp/1qn1p3/4P3/2pP4/5N2/2P2PPP/RNBQK2R w KQkq - 0 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 528.7
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says c3 comes after those preliminary steps, and only then can White surround and win the c4 pawn.",
+     "moves": [
+      "c3"
+     ],
+     "squares": [
+      "c3",
+      "c4"
+     ],
+     "pieces": [],
+     "fenBank": "r3kbnr/p4ppp/1qn1p3/4P3/2pP4/5N2/2P2PPP/RNBQK2R w KQkq - 0 12",
+     "boardT": 527.5,
+     "fen": "r3kbnr/p4ppp/1qn1p3/4P3/2pP4/5N2/2P2PPP/RNBQK2R w KQkq - 0 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 528.7
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Says castling first is safe.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3kbnr/p4ppp/1qn1p3/4P3/2pP4/5N2/2P2PPP/RNBQK2R w KQkq - 0 12",
+     "boardT": 527.5,
+     "fen": "r3kbnr/p4ppp/1qn1p3/4P3/2pP4/5N2/2P2PPP/RNBQK2R w KQkq - 0 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 528.7
+    }
+   ]
+  },
+  {
+   "i": 30,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says White castles kingside.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [
+      "g1",
+      "f1"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "w",
+       "square": "g1"
+      }
+     ],
+     "fenBank": "r3kbnr/p4ppp/1qn1p3/4P3/2pP4/5N2/2P2PPP/RNBQ1RK1 b kq - 1 12",
+     "boardT": 552.5,
+     "fen": "r3kbnr/p4ppp/1qn1p3/4P3/2pP4/5N2/2P2PPP/RNBQ1RK1 b kq - 1 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 23,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 550.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Says Black has no good way to attack the d4 pawn.",
+     "moves": [],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "d4"
+      }
+     ],
+     "fenBank": "r3kbnr/p4ppp/1qn1p3/4P3/2pP4/5N2/2P2PPP/RNBQ1RK1 b kq - 1 12",
+     "boardT": 552.5,
+     "fen": "r3kbnr/p4ppp/1qn1p3/4P3/2pP4/5N2/2P2PPP/RNBQ1RK1 b kq - 1 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 23,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 550.2
+    },
+    {
+     "kind": "practical",
+     "about": "try",
+     "text": "Says Rd8 is a very likely move for Black at this level.",
+     "moves": [
+      "Rd8"
+     ],
+     "squares": [
+      "d8"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "a8"
+      }
+     ],
+     "fenBank": "r3kbnr/p4ppp/1qn1p3/4P3/2pP4/5N2/2P2PPP/RNBQ1RK1 b kq - 1 12",
+     "boardT": 552.5,
+     "fen": "r3kbnr/p4ppp/1qn1p3/4P3/2pP4/5N2/2P2PPP/RNBQ1RK1 b kq - 1 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 23,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 550.2
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says White follows up with c3 just in time.",
+     "moves": [
+      "c3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "c2"
+      }
+     ],
+     "fenBank": "r3kbnr/p4ppp/1qn1p3/4P3/2pP4/5N2/2P2PPP/RNBQ1RK1 b kq - 1 12",
+     "boardT": 552.5,
+     "fen": "r3kbnr/p4ppp/1qn1p3/4P3/2pP4/5N2/2P2PPP/RNBQ1RK1 b kq - 1 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 23,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 550.2
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says Black's knight cannot take on e5 in that position.",
+     "moves": [
+      "Nxe5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "c6"
+      }
+     ],
+     "fenBank": "r3kbnr/p4ppp/1qn1p3/4P3/2pP4/5N2/2P2PPP/RNBQ1RK1 b kq - 1 12",
+     "boardT": 552.5,
+     "fen": "r3kbnr/p4ppp/1qn1p3/4P3/2pP4/5N2/2P2PPP/RNBQ1RK1 b kq - 1 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 23,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 550.2
+    }
+   ]
+  }
+ ]
+}

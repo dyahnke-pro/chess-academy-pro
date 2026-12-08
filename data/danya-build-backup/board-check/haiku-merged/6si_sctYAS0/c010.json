@@ -1,0 +1,301 @@
+{
+ "moments": [
+  {
+   "i": 34,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "White is going to open the e-file, where a massive weakness sits on e6.",
+     "moves": [],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "e6"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "r3kb1r/p5pp/1qn1pn2/8/2pP4/5N2/2P2PPP/RNBQ1RK1 w kq - 0 14",
+     "boardT": 627.5,
+     "fen": "r3kb1r/p5pp/1qn1pn2/8/2pP4/5N2/2P2PPP/RNBQ1RK1 w kq - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 26,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 627.1
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Says there are two big weaknesses in Black's camp: the new one on e6 and the old one on c4.",
+     "moves": [],
+     "squares": [
+      "e6",
+      "c4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "e6"
+      },
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "c4"
+      }
+     ],
+     "fenBank": "r3kb1r/p5pp/1qn1pn2/8/2pP4/5N2/2P2PPP/RNBQ1RK1 w kq - 0 14",
+     "boardT": 627.5,
+     "fen": "r3kb1r/p5pp/1qn1pn2/8/2pP4/5N2/2P2PPP/RNBQ1RK1 w kq - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 26,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 627.1
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Says Qe2 hits both pawns at once, which he calls the classy move.",
+     "moves": [
+      "Qe2"
+     ],
+     "squares": [
+      "e2",
+      "e6",
+      "c4"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d1"
+      }
+     ],
+     "fenBank": "r3kb1r/p5pp/1qn1pn2/8/2pP4/5N2/2P2PPP/RNBQ1RK1 w kq - 0 14",
+     "boardT": 627.5,
+     "fen": "r3kb1r/p5pp/1qn1pn2/8/2pP4/5N2/2P2PPP/RNBQ1RK1 w kq - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 26,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 627.1
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Says a simple rook move is a good alternative to Qe2, ignoring the c4 pawn.",
+     "moves": [
+      "Re1"
+     ],
+     "squares": [
+      "e1"
+     ],
+     "pieces": [],
+     "fenBank": "r3kb1r/p5pp/1qn1pn2/8/2pP4/5N2/2P2PPP/RNBQ1RK1 w kq - 0 14",
+     "boardT": 627.5,
+     "fen": "r3kb1r/p5pp/1qn1pn2/8/2pP4/5N2/2P2PPP/RNBQ1RK1 w kq - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 26,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 627.1
+    }
+   ]
+  },
+  {
+   "i": 35,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says the e6 pawn is the juicy pawn he cares about more.",
+     "moves": [],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "e6"
+      }
+     ],
+     "fenBank": "r3kb1r/p5pp/1qn1pn2/8/2pP4/5N2/2P2PPP/RNBQ1RK1 w kq - 0 14",
+     "boardT": 642.5,
+     "fen": "r3kb1r/p5pp/1qn1pn2/8/2pP4/5N2/2P2PPP/RNBQ1RK1 w kq - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 650.2
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Says winning the e6 pawn would probably mate Black in a couple of moves.",
+     "moves": [],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [],
+     "fenBank": "r3kb1r/p5pp/1qn1pn2/8/2pP4/5N2/2P2PPP/RNBQ1RK1 w kq - 0 14",
+     "boardT": 642.5,
+     "fen": "r3kb1r/p5pp/1qn1pn2/8/2pP4/5N2/2P2PPP/RNBQ1RK1 w kq - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 650.2
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Says after Qe2, Black has the nasty Nxd4 idea.",
+     "moves": [
+      "Qe2",
+      "Nxd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "c6"
+      }
+     ],
+     "fenBank": "r3kb1r/p5pp/1qn1pn2/8/2pP4/5N2/2P2PPP/RNBQ1RK1 w kq - 0 14",
+     "boardT": 642.5,
+     "fen": "r3kb1r/p5pp/1qn1pn2/8/2pP4/5N2/2P2PPP/RNBQ1RK1 w kq - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 650.2
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Says the Nxd4 exchange line runs Nxd4 and Nxd4, then Qxd4, a slightly complicated line.",
+     "moves": [
+      "Nxd4",
+      "Nxd4",
+      "Qxd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "r3kb1r/p5pp/1qn1pn2/8/2pP4/5N2/2P2PPP/RNBQ1RK1 w kq - 0 14",
+     "boardT": 642.5,
+     "fen": "r3kb1r/p5pp/1qn1pn2/8/2pP4/5N2/2P2PPP/RNBQ1RK1 w kq - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 650.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Says he is not entirely sold that White has a crystal clear way to capitalize on the attack.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3kb1r/p5pp/1qn1pn2/8/2pP4/5N2/2P2PPP/RNBQ1RK1 w kq - 0 14",
+     "boardT": 642.5,
+     "fen": "r3kb1r/p5pp/1qn1pn2/8/2pP4/5N2/2P2PPP/RNBQ1RK1 w kq - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 650.2
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Says Qxe6 wins the e6 pawn with check, and Black answers with Be7.",
+     "moves": [
+      "Qxe6+",
+      "Be7"
+     ],
+     "squares": [
+      "e6",
+      "e7"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "e2"
+      },
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "f8"
+      }
+     ],
+     "fenBank": "r3kb1r/p5pp/1qn1pn2/8/2pP4/5N2/2P2PPP/RNBQ1RK1 w kq - 0 14",
+     "boardT": 642.5,
+     "fen": "r3kb1r/p5pp/1qn1pn2/8/2pP4/5N2/2P2PPP/RNBQ1RK1 w kq - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 650.2
+    }
+   ]
+  },
+  {
+   "i": 36,
+   "ideas": []
+  }
+ ]
+}

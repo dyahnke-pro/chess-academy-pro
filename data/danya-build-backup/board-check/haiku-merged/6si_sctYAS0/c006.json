@@ -1,0 +1,370 @@
+{
+ "moments": [
+  {
+   "i": 18,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says a4 is the pawn push in this position.",
+     "moves": [
+      "a4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "a4"
+      }
+     ],
+     "fenBank": "r1b1kbnr/p4ppp/1qn1p3/1p1pP3/P1pP4/1P3N2/2P1BPPP/RNBQK2R b KQkq - 0 8",
+     "boardT": 357.5,
+     "fen": "r1b1kbnr/p4ppp/1qn1p3/1p1pP3/P1pP4/1P3N2/2P1BPPP/RNBQK2R b KQkq - 0 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 355.8
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Says Black is already under very serious fire on the queenside.",
+     "moves": [],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "b5"
+      }
+     ],
+     "fenBank": "r1b1kbnr/p4ppp/1qn1p3/1p1pP3/P1pP4/1P3N2/2P1BPPP/RNBQK2R b KQkq - 0 8",
+     "boardT": 357.5,
+     "fen": "r1b1kbnr/p4ppp/1qn1p3/1p1pP3/P1pP4/1P3N2/2P1BPPP/RNBQK2R b KQkq - 0 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 355.8
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says a6 is futile because of axb5, and Black cannot recapture with the a-pawn since the rook would hang.",
+     "moves": [
+      "a6",
+      "axb5"
+     ],
+     "squares": [
+      "a6",
+      "b5"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "a8"
+      },
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "a4"
+      }
+     ],
+     "fenBank": "r1b1kbnr/p4ppp/1qn1p3/1p1pP3/P1pP4/1P3N2/2P1BPPP/RNBQK2R b KQkq - 0 8",
+     "boardT": 357.5,
+     "fen": "r1b1kbnr/p4ppp/1qn1p3/1p1pP3/P1pP4/1P3N2/2P1BPPP/RNBQK2R b KQkq - 0 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 355.8
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Says this kind of pawn play must be done in a timely fashion.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1kbnr/p4ppp/1qn1p3/1p1pP3/P1pP4/1P3N2/2P1BPPP/RNBQK2R b KQkq - 0 8",
+     "boardT": 357.5,
+     "fen": "r1b1kbnr/p4ppp/1qn1p3/1p1pP3/P1pP4/1P3N2/2P1BPPP/RNBQK2R b KQkq - 0 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 355.8
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Says Bb7 would defend the rook on a4, not develop the bishop to an active square.",
+     "moves": [
+      "Bb7"
+     ],
+     "squares": [
+      "b7",
+      "a4"
+     ],
+     "pieces": [],
+     "boardCheck": "ok",
+     "fenBank": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
+     "boardT": 372.5,
+     "fen": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 374.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Says Bb7 is still a pretty decent move, but a lot less effective because a6 is now possible.",
+     "moves": [
+      "a6"
+     ],
+     "squares": [
+      "a6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
+     "boardT": 372.5,
+     "fen": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 374.5
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says a4 is very time-sensitive and a very powerful move.",
+     "moves": [
+      "a4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "a4"
+      }
+     ],
+     "fenBank": "r1b1kbnr/p4ppp/1qn1p3/1p1pP3/P1pP4/1P3N2/2P1BPPP/RNBQK2R b KQkq - 0 8",
+     "boardT": 387.5,
+     "fen": "r3kbnr/p4ppp/bqn1p3/1p1pP3/P1pP4/1P3N2/2P1BPPP/RNBQK2R w KQkq - 1 9",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 385.2
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says the rook on a1 defends a4, which makes the pawn push strong.",
+     "moves": [
+      "a4"
+     ],
+     "squares": [
+      "a1",
+      "a4"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "a1"
+      }
+     ],
+     "fenBank": "r1b1kbnr/p4ppp/1qn1p3/1p1pP3/P1pP4/1P3N2/2P1BPPP/RNBQK2R b KQkq - 0 8",
+     "boardT": 387.5,
+     "fen": "r3kbnr/p4ppp/bqn1p3/1p1pP3/P1pP4/1P3N2/2P1BPPP/RNBQK2R w KQkq - 1 9",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 385.2
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says the opponent's Ba6 is conceptually reasonable, trying to protect the pawn chain with minor pieces.",
+     "moves": [
+      "Ba6"
+     ],
+     "squares": [
+      "a6"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "a6"
+      }
+     ],
+     "fenBank": "r3kbnr/p4ppp/bqn1p3/1p1pP3/P1pP4/1P3N2/2P1BPPP/RNBQK2R w KQkq - 1 9",
+     "boardT": 407.5,
+     "fen": "r3kbnr/p4ppp/bqn1p3/1p1pP3/P1pP4/1P3N2/2P1BPPP/RNBQK2R w KQkq - 1 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 405.2
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Says minor pieces are not very good at keeping a pawn chain intact.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3kbnr/p4ppp/bqn1p3/1p1pP3/P1pP4/1P3N2/2P1BPPP/RNBQK2R w KQkq - 1 9",
+     "boardT": 407.5,
+     "fen": "r3kbnr/p4ppp/bqn1p3/1p1pP3/P1pP4/1P3N2/2P1BPPP/RNBQK2R w KQkq - 1 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 405.2
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says White will break up the pawn chain, starting with axb5 to take the base pawn.",
+     "moves": [
+      "axb5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "a4"
+      }
+     ],
+     "fenBank": "r3kbnr/p4ppp/bqn1p3/1p1pP3/P1pP4/1P3N2/2P1BPPP/RNBQK2R w KQkq - 1 9",
+     "boardT": 407.5,
+     "fen": "r3kbnr/p4ppp/bqn1p3/1p1pP3/P1pP4/1P3N2/2P1BPPP/RNBQK2R w KQkq - 1 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 405.2
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Says the normal approach is to first eliminate the base of a pawn chain.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3kbnr/p4ppp/bqn1p3/1p1pP3/P1pP4/1P3N2/2P1BPPP/RNBQK2R w KQkq - 1 9",
+     "boardT": 407.5,
+     "fen": "r3kbnr/p4ppp/bqn1p3/1p1pP3/P1pP4/1P3N2/2P1BPPP/RNBQK2R w KQkq - 1 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 405.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Black will lose pawns, though not right away, so the chain still gets broken.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r3kbnr/p4ppp/bqn1p3/1p1pP3/P1pP4/1P3N2/2P1BPPP/RNBQK2R w KQkq - 1 9",
+     "boardT": 407.5,
+     "fen": "r3kbnr/p4ppp/bqn1p3/1p1pP3/P1pP4/1P3N2/2P1BPPP/RNBQK2R w KQkq - 1 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 405.2
+    }
+   ]
+  }
+ ]
+}

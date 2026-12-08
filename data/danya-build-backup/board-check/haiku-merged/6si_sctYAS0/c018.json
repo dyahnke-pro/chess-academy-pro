@@ -1,0 +1,356 @@
+{
+ "moments": [
+  {
+   "i": 70,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says it is already visible how hard it is for Black to develop comfortably.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pp3ppp/2n1p3/3pP3/3p4/3B1N2/PPP2PPP/RNBQ1RK1 b kq - 3 6",
+     "boardT": 1097.5,
+     "fen": "r1bqkbnr/pp3ppp/2n1p3/3pP3/3p4/3B1N2/PPP2PPP/RNBQ1RK1 b kq - 3 6",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
+     "boardLine": [
+      "cxd4",
+      "Bd3",
+      "Nc6",
+      "O-O"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1099.0
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Suggests Black's natural reply is Bc5.",
+     "moves": [
+      "Bc5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pp3ppp/2n1p3/3pP3/3p4/3B1N2/PPP2PPP/RNBQ1RK1 b kq - 3 6",
+     "boardT": 1097.5,
+     "fen": "r1bqkbnr/pp3ppp/2n1p3/3pP3/3p4/3B1N2/PPP2PPP/RNBQ1RK1 b kq - 3 6",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
+     "boardLine": [
+      "cxd4",
+      "Bd3",
+      "Nc6",
+      "O-O"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1099.0
+    }
+   ]
+  },
+  {
+   "i": 71,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Says White wants to win the d4 pawn back eventually, not quickly.",
+     "moves": [],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "d4"
+      }
+     ],
+     "fenBank": "r1bqk1nr/pp3ppp/2n1p3/2bpP3/3p4/3B1N2/PPP2PPP/RNBQ1RK1 w kq - 4 7",
+     "boardT": 1112.5,
+     "fen": "r1bqk1nr/pp3ppp/2n1p3/2bpP3/3p4/3B1N2/PPP2PPP/RNBQ1RK1 w kq - 4 7",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
+     "boardLine": [
+      "cxd4",
+      "Bd3",
+      "Nc6",
+      "O-O",
+      "Bc5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1111.2
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says the b1 knight belongs on d2 in this line.",
+     "moves": [
+      "Nd2"
+     ],
+     "squares": [
+      "d2"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "b1"
+      }
+     ],
+     "fenBank": "r1bqk1nr/pp3ppp/2n1p3/2bpP3/3p4/3B1N2/PPP2PPP/RNBQ1RK1 w kq - 4 7",
+     "boardT": 1112.5,
+     "fen": "r1bqk1nr/pp3ppp/2n1p3/2bpP3/3p4/3B1N2/PPP2PPP/RNBQ1RK1 w kq - 4 7",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
+     "boardLine": [
+      "cxd4",
+      "Bd3",
+      "Nc6",
+      "O-O",
+      "Bc5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1111.2
+    }
+   ]
+  },
+  {
+   "i": 72,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Plays Nbd2 as the knight move.",
+     "moves": [
+      "Nbd2"
+     ],
+     "squares": [
+      "d2"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "d2"
+      }
+     ],
+     "fenBank": "r1bqk1nr/pp3ppp/2n1p3/2bpP3/3p4/3B1N2/PPPN1PPP/R1BQ1RK1 b kq - 5 7",
+     "boardT": 1122.5,
+     "fen": "r1bqk1nr/pp3ppp/2n1p3/2bpP3/3p4/3B1N2/PPPN1PPP/R1BQ1RK1 b kq - 5 7",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
+     "boardLine": [
+      "cxd4",
+      "Bd3",
+      "Nc6",
+      "O-O",
+      "Bc5",
+      "Nbd2"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1122.8
+    },
+    {
+     "kind": "piece-square",
+     "about": "try",
+     "text": "Says the knight's final good square is b3.",
+     "moves": [],
+     "squares": [
+      "b3"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "d2"
+      }
+     ],
+     "fenBank": "r1bqk1nr/pp3ppp/2n1p3/2bpP3/3p4/3B1N2/PPPN1PPP/R1BQ1RK1 b kq - 5 7",
+     "boardT": 1122.5,
+     "fen": "r1bqk1nr/pp3ppp/2n1p3/2bpP3/3p4/3B1N2/PPPN1PPP/R1BQ1RK1 b kq - 5 7",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
+     "boardLine": [
+      "cxd4",
+      "Bd3",
+      "Nc6",
+      "O-O",
+      "Bc5",
+      "Nbd2"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1122.8
+    }
+   ]
+  },
+  {
+   "i": 73,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "Says Nb3 stays out of the bishops' way and does not block them.",
+     "moves": [
+      "Nb3"
+     ],
+     "squares": [
+      "b3"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "b3"
+      }
+     ],
+     "fenBank": "r1bqk2r/pp2nppp/2n1p3/2bpP3/3p4/1N1B1N2/PPP2PPP/R1BQ1RK1 b kq - 7 8",
+     "boardT": 1132.5,
+     "fen": "r1bqk2r/pp2nppp/2n1p3/2bpP3/3p4/1N1B1N2/PPP2PPP/R1BQ1RK1 b kq - 7 8",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
+     "boardLine": [
+      "cxd4",
+      "Bd3",
+      "Nc6",
+      "O-O",
+      "Bc5",
+      "Nbd2",
+      "Nge7",
+      "Nb3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1131.0
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Says Nb3 pressures the d4 pawn, so White will win it back.",
+     "moves": [
+      "Nb3"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "b3"
+      },
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "d4"
+      }
+     ],
+     "fenBank": "r1bqk2r/pp2nppp/2n1p3/2bpP3/3p4/1N1B1N2/PPP2PPP/R1BQ1RK1 b kq - 7 8",
+     "boardT": 1132.5,
+     "fen": "r1bqk2r/pp2nppp/2n1p3/2bpP3/3p4/1N1B1N2/PPP2PPP/R1BQ1RK1 b kq - 7 8",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
+     "boardLine": [
+      "cxd4",
+      "Bd3",
+      "Nc6",
+      "O-O",
+      "Bc5",
+      "Nbd2",
+      "Nge7",
+      "Nb3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1131.0
+    }
+   ]
+  },
+  {
+   "i": 74,
+   "ideas": []
+  },
+  {
+   "i": 75,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Says Re1 gives White a real chance to play the Greek gift sacrifice.",
+     "moves": [
+      "Re1"
+     ],
+     "squares": [
+      "e1",
+      "h7"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "e1"
+      }
+     ],
+     "fenBank": "r1bqk2r/pp2nppp/1bn1p3/3pP3/3p4/1N1B1N2/PPP2PPP/R1BQR1K1 b kq - 9 9",
+     "boardT": 1142.5,
+     "fen": "r1bqk2r/pp2nppp/1bn1p3/3pP3/3p4/1N1B1N2/PPP2PPP/R1BQR1K1 b kq - 9 9",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
+     "boardLine": [
+      "cxd4",
+      "Bd3",
+      "Nc6",
+      "O-O",
+      "Bc5",
+      "Nbd2",
+      "Nge7",
+      "Nb3",
+      "Bb6",
+      "Re1"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1141.8
+    }
+   ]
+  }
+ ]
+}

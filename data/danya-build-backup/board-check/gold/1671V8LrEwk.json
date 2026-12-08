@@ -1594,7 +1594,7 @@
   },
   {
    "t": 618.8,
-   "fen": "r4rk1/p4ppp/1pp2q2/n2p1b2/8/P1PQ1N2/5PPP/1R2RBK1 w - - 2 20",
+   "fen": "r4rk1/p4ppp/1pp1bq2/n2p4/8/P1PQ1N2/5PPP/1R2RBK1 b - - 1 19",
    "noteId": null,
    "san": null,
    "idea": "Take the offered rook and pawn; no reason not to",
@@ -1612,14 +1612,14 @@
    "fenSource": "screen",
    "screenCheck": "set from screen",
    "fenBank": "r4rk1/p4ppp/1pp2q2/n2p1b2/8/P1PQ1N2/5PPP/1R2RBK1 w - - 2 20",
-   "boardT": 622.5,
-   "boardCheck": "ok",
+   "boardT": 617.5,
+   "boardCheck": "fixed",
    "boardKind": "game",
    "boardGame": "33116376041",
-   "boardPly": 38,
+   "boardPly": 37,
    "boardTop": 63,
    "boardMargin": 1,
-   "boardRunMargin": 1,
+   "boardRunMargin": 2,
    "boardsInSpan": 2
   },
   {
@@ -1882,15 +1882,16 @@
    "fenSource": "screen",
    "screenCheck": "set from screen",
    "fenBank": "4r1k1/p4p1p/1pp3p1/n2p4/P7/2q2N1P/5PP1/1Q3BK1 w - - 0 26",
-   "boardT": 747.5,
+   "boardT": 752.5,
    "boardCheck": "ok",
    "boardKind": "game",
    "boardGame": "33116376041",
-   "boardPly": 50,
+   "boardPly": 49,
    "boardTop": 63,
    "boardMargin": 1,
-   "boardRunMargin": 1,
-   "boardsInSpan": 2
+   "boardRunMargin": 2,
+   "boardsInSpan": 2,
+   "boardAdjacentVia": "g6"
   },
   {
    "t": 825.0,

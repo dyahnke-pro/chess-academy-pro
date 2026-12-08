@@ -1,0 +1,241 @@
+{
+ "moments": [
+  {
+   "i": 99,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Says the engine prefers Bd7, which is more centralized than Bb7.",
+     "moves": [
+      "Bd7",
+      "Bb7"
+     ],
+     "squares": [
+      "d7",
+      "b7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "c8"
+      }
+     ],
+     "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+     "boardT": 1382.5,
+     "fen": "r2qkbnr/p2b1ppp/2n1p3/1p1pP3/P1pP4/1P3N2/2P1BPPP/RNBQK2R b KQkq - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
+     "boardLine": [
+      "Bd7",
+      "a4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1382.7
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says after a4, Black plays a6 and keeps the queenside intact.",
+     "moves": [
+      "a4",
+      "a6"
+     ],
+     "squares": [
+      "a4",
+      "a6"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+     "boardT": 1382.5,
+     "fen": "r2qkbnr/p2b1ppp/2n1p3/1p1pP3/P1pP4/1P3N2/2P1BPPP/RNBQK2R b KQkq - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
+     "boardLine": [
+      "Bd7",
+      "a4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1382.7
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Says Black then brings the kingside pieces out with Ng7 and Nf5, a typical French maneuver.",
+     "moves": [
+      "Ng7",
+      "Nf5"
+     ],
+     "squares": [
+      "g7",
+      "f5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+     "boardT": 1382.5,
+     "fen": "r2qkbnr/p2b1ppp/2n1p3/1p1pP3/P1pP4/1P3N2/2P1BPPP/RNBQK2R b KQkq - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
+     "boardLine": [
+      "Bd7",
+      "a4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1382.7
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Says White is better here.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+     "boardT": 1382.5,
+     "fen": "r2qkbnr/p2b1ppp/2n1p3/1p1pP3/P1pP4/1P3N2/2P1BPPP/RNBQK2R b KQkq - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
+     "boardLine": [
+      "Bd7",
+      "a4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1382.7
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Says White should not rush a4, and has a more interesting move to play in such positions.",
+     "moves": [
+      "a4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+     "boardT": 1382.5,
+     "fen": "r2qkbnr/p2b1ppp/2n1p3/1p1pP3/P1pP4/1P3N2/2P1BPPP/RNBQK2R b KQkq - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
+     "boardLine": [
+      "Bd7",
+      "a4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1382.7
+    }
+   ]
+  },
+  {
+   "i": 100,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says White pushes h5, maybe h6, to provoke dark-square weaknesses on the kingside.",
+     "moves": [
+      "h5",
+      "h6"
+     ],
+     "squares": [
+      "h5",
+      "h6"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+     "boardT": 1412.5,
+     "fen": "r2qkbnr/p2b1ppp/2n1p3/1p1pP3/2pP3P/1P3N2/P1P1BPP1/RNBQK2R b KQkq - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
+     "boardLine": [
+      "Bd7",
+      "h4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1414.3
+    },
+    {
+     "kind": "piece-square",
+     "about": "try",
+     "text": "Says the h5 pawn stops Black's knight from reaching g6, a typical parking square in these positions.",
+     "moves": [],
+     "squares": [
+      "g6"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+     "boardT": 1412.5,
+     "fen": "r2qkbnr/p2b1ppp/2n1p3/1p1pP3/2pP3P/1P3N2/P1P1BPP1/RNBQK2R b KQkq - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
+     "boardLine": [
+      "Bd7",
+      "h4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1414.3
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "Says h5 also takes the sting out of Black's Nf5, since g4 is less effective without the pawn on h5.",
+     "moves": [
+      "Nf5",
+      "g4"
+     ],
+     "squares": [
+      "f5",
+      "g4",
+      "h5"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+     "boardT": 1412.5,
+     "fen": "r2qkbnr/p2b1ppp/2n1p3/1p1pP3/2pP3P/1P3N2/P1P1BPP1/RNBQK2R b KQkq - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
+     "boardLine": [
+      "Bd7",
+      "h4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1414.3
+    }
+   ]
+  }
+ ]
+}

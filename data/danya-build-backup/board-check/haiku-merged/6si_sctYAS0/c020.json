@@ -1,0 +1,295 @@
+{
+ "moments": [
+  {
+   "i": 82,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "Says this is a position that actually arises in theory.",
+     "moves": [
+      "Nb3"
+     ],
+     "squares": [
+      "b3"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "theory-popularity",
+     "fenBank": "r1bqk2r/pp2nppp/2n1p3/2bpP3/3p4/1N1B1N2/PPP2PPP/R1BQ1RK1 b kq - 7 8",
+     "boardT": 1167.5,
+     "fen": "r1bqk2r/pp2nppp/1bn1p3/3pP3/3p4/1N1B1N2/PPP2PPP/R1BQR1K1 b kq - 9 9",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
+     "boardLine": [
+      "cxd4",
+      "Bd3",
+      "Nc6",
+      "O-O",
+      "Bc5",
+      "Nbd2",
+      "Nge7",
+      "Nb3",
+      "Bb6",
+      "Re1"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1165.8
+    }
+   ]
+  },
+  {
+   "i": 83,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Calls this a legitimate theoretical position in this line.",
+     "moves": [
+      "Re1"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pp2nppp/1bn1p3/3pP3/3p4/1N1B1N2/PPP2PPP/R1BQR1K1 b kq - 9 9",
+     "boardT": 1172.5,
+     "fen": "r1bqk2r/pp2nppp/1bn1p3/3pP3/3p4/1N1B1N2/PPP2PPP/R1BQR1K1 b kq - 9 9",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
+     "boardLine": [
+      "cxd4",
+      "Bd3",
+      "Nc6",
+      "O-O",
+      "Bc5",
+      "Nbd2",
+      "Nge7",
+      "Nb3",
+      "Bb6",
+      "Re1"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1170.5
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Says Black can avoid the Greek gift by delaying.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pp2nppp/1bn1p3/3pP3/3p4/1N1B1N2/PPP2PPP/R1BQR1K1 b kq - 9 9",
+     "boardT": 1172.5,
+     "fen": "r1bqk2r/pp2nppp/1bn1p3/3pP3/3p4/1N1B1N2/PPP2PPP/R1BQR1K1 b kq - 9 9",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
+     "boardLine": [
+      "cxd4",
+      "Bd3",
+      "Nc6",
+      "O-O",
+      "Bc5",
+      "Nbd2",
+      "Nge7",
+      "Nb3",
+      "Bb6",
+      "Re1"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1170.5
+    }
+   ]
+  },
+  {
+   "i": 84,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Says Black can castle, or play Bd7 first.",
+     "moves": [
+      "Bd7",
+      "O-O"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "b6"
+      }
+     ],
+     "fenBank": "r2qk2r/pp1bnppp/1bn1p3/3pP3/3p4/1N1B1N2/PPP2PPP/R1BQR1K1 w kq - 10 10",
+     "boardT": 1177.5,
+     "fen": "r1bqk2r/pp3ppp/1bn1p1n1/3pP3/3p4/1N1B1N2/PPP2PPP/R1BQR1K1 w kq - 10 10",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
+     "boardLine": [
+      "cxd4",
+      "Bd3",
+      "Nc6",
+      "O-O",
+      "Bc5",
+      "Nbd2",
+      "Nge7",
+      "Nb3",
+      "Bb6",
+      "Re1",
+      "Ng6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1175.8
+    }
+   ]
+  },
+  {
+   "i": 85,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "Says Ng6 puts a knight on g6 and stops the bishop taking on h7.",
+     "moves": [
+      "Ng6"
+     ],
+     "squares": [
+      "g6",
+      "h7"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "g6"
+      }
+     ],
+     "fenBank": "r1bqk2r/pp3ppp/1bn1p1n1/3pP3/3p4/1N1B1N2/PPP2PPP/R1BQR1K1 w kq - 14 12",
+     "boardT": 1182.5,
+     "fen": "r1bqk2r/pp3ppp/1bn1p1n1/3pP3/3p4/1N1B1N2/PPP2PPP/R1BQR1K1 w kq - 10 10",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
+     "boardLine": [
+      "cxd4",
+      "Bd3",
+      "Nc6",
+      "O-O",
+      "Bc5",
+      "Nbd2",
+      "Nge7",
+      "Nb3",
+      "Bb6",
+      "Re1",
+      "Ng6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1181.0
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says White can already win the pawn back at this point.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pp3ppp/1bn1p1n1/3pP3/3p4/1N1B1N2/PPP2PPP/R1BQR1K1 w kq - 14 12",
+     "boardT": 1182.5,
+     "fen": "r1bqk2r/pp3ppp/1bn1p1n1/3pP3/3p4/1N1B1N2/PPP2PPP/R1BQR1K1 w kq - 10 10",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
+     "boardLine": [
+      "cxd4",
+      "Bd3",
+      "Nc6",
+      "O-O",
+      "Bc5",
+      "Nbd2",
+      "Nge7",
+      "Nb3",
+      "Bb6",
+      "Re1",
+      "Ng6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1181.0
+    }
+   ]
+  },
+  {
+   "i": 86,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Plays Bxg6, taking the knight with the bishop.",
+     "moves": [
+      "Bxg6"
+     ],
+     "squares": [
+      "g6"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "g6"
+      }
+     ],
+     "fenBank": "r1bqk2r/pp3ppp/1bn1p1B1/3pP3/3p4/1N3N2/PPP2PPP/R1BQR1K1 b kq - 0 12",
+     "boardT": 1182.5,
+     "fen": "r1bqk2r/pp3ppp/1bn1p1B1/3pP3/3p4/1N3N2/PPP2PPP/R1BQR1K1 b kq - 0 12",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
+     "boardLine": [
+      "cxd4",
+      "Bd3",
+      "Nc6",
+      "O-O",
+      "Bc5",
+      "Nbd2",
+      "Nge7",
+      "Nb3",
+      "Bb6",
+      "Re1",
+      "Ng6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Bxg6",
+     "t": 1185.0
+    }
+   ]
+  },
+  {
+   "i": 87,
+   "ideas": []
+  }
+ ]
+}

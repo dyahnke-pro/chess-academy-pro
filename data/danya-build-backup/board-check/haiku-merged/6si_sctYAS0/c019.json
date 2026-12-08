@@ -1,0 +1,238 @@
+{
+ "moments": [
+  {
+   "i": 76,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "general",
+     "text": "Says many players castle here, and that loses the game on the spot.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [
+      "g8",
+      "h7"
+     ],
+     "pieces": [],
+     "fenBank": "r1bq1rk1/pp2nppp/1bn1p3/3pP3/3p4/1N1B1N2/PPP2PPP/R1BQR1K1 w - - 10 10",
+     "boardT": 1147.5,
+     "fen": "r1bq1rk1/pp2nppB/1bn1p3/3pP3/3p4/1N3N2/PPP2PPP/R1BQR1K1 b - - 0 10",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
+     "boardLine": [
+      "cxd4",
+      "Bd3",
+      "Nc6",
+      "O-O",
+      "Bc5",
+      "Nbd2",
+      "Nge7",
+      "Nb3",
+      "Bb6",
+      "Re1",
+      "O-O",
+      "Bxh7+"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1146.0
+    }
+   ]
+  },
+  {
+   "i": 77,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Calls Bxh7+ a classic instance of the Greek gift.",
+     "moves": [
+      "Bxh7"
+     ],
+     "squares": [
+      "h7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "h7"
+      }
+     ],
+     "fenBank": "r1bq1rk1/pp2nppB/1bn1p3/3pP3/3p4/1N3N2/PPP2PPP/R1BQR1K1 b - - 0 10",
+     "boardT": 1147.5,
+     "fen": "r1bq1rk1/pp2nppB/1bn1p3/3pP3/3p4/1N3N2/PPP2PPP/R1BQR1K1 b - - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
+     "boardLine": [
+      "cxd4",
+      "Bd3",
+      "Nc6",
+      "O-O",
+      "Bc5",
+      "Nbd2",
+      "Nge7",
+      "Nb3",
+      "Bb6",
+      "Re1",
+      "O-O",
+      "Bxh7+"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1149.0
+    }
+   ]
+  },
+  {
+   "i": 78,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Notes Black's king takes the bishop on h7.",
+     "moves": [
+      "Kxh7"
+     ],
+     "squares": [
+      "h7"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "b",
+       "square": "h7"
+      }
+     ],
+     "fenBank": "r1bq1r2/pp2nppk/1bn1p3/3pP3/3p4/1N3N2/PPP2PPP/R1BQR1K1 w - - 0 11",
+     "boardT": 1147.5,
+     "fen": "r1bq1r2/pp2nppk/1bn1p3/3pP3/3p4/1N3N2/PPP2PPP/R1BQR1K1 w - - 0 11",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
+     "boardLine": [
+      "cxd4",
+      "Bd3",
+      "Nc6",
+      "O-O",
+      "Bc5",
+      "Nbd2",
+      "Nge7",
+      "Nb3",
+      "Bb6",
+      "Re1",
+      "O-O",
+      "Bxh7+"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "boardAdjacentVia": "Kxh7",
+     "t": 1150.5
+    }
+   ]
+  },
+  {
+   "i": 79,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Says Ng5+ is the follow-up check, with Kg6 and Qg4 to come, and that this wins plenty of games.",
+     "moves": [
+      "Ng5",
+      "Kg6",
+      "Qg4"
+     ],
+     "squares": [
+      "g5",
+      "g6",
+      "g4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "g5"
+      }
+     ],
+     "fenBank": "r1bq1r2/pp2nppk/1bn1p3/3pP1N1/3p4/1N6/PPP2PPP/R1BQR1K1 b - - 1 11",
+     "boardT": 1157.5,
+     "fen": "r1bq1r2/pp2nppk/1bn1p3/3pP1N1/3p4/1N6/PPP2PPP/R1BQR1K1 b - - 1 11",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
+     "boardLine": [
+      "cxd4",
+      "Bd3",
+      "Nc6",
+      "O-O",
+      "Bc5",
+      "Nbd2",
+      "Nge7",
+      "Nb3",
+      "Bb6",
+      "Re1",
+      "O-O",
+      "Bxh7+",
+      "Kxh7"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Ng5",
+     "t": 1155.8
+    }
+   ]
+  },
+  {
+   "i": 80,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "Says Black does not need to fall for the Greek gift.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqk1nr/pp3ppp/2n1p3/2bpP3/3p4/3B1N2/PPPN1PPP/R1BQ1RK1 b kq - 5 7",
+     "boardT": 1162.5,
+     "fen": "r1bqk1nr/pp3ppp/2n1p3/2bpP3/3p4/3B1N2/PPPN1PPP/R1BQ1RK1 b kq - 9 9",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
+     "boardLine": [
+      "cxd4",
+      "Bd3",
+      "Nc6",
+      "O-O",
+      "Bc5",
+      "Nbd2",
+      "Nge7",
+      "Nb3",
+      "Ng8",
+      "Nbd2"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1162.0
+    }
+   ]
+  },
+  {
+   "i": 81,
+   "ideas": []
+  }
+ ]
+}

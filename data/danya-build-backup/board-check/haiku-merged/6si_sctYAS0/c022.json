@@ -1,0 +1,247 @@
+{
+ "moments": [
+  {
+   "i": 91,
+   "ideas": [
+    {
+     "kind": "pawn-break",
+     "about": "try",
+     "text": "Says Black can try to remove the e5 pawn with f6, but White will not give the pawn up easily.",
+     "moves": [
+      "f6"
+     ],
+     "squares": [
+      "f6",
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "f6"
+      }
+     ],
+     "fenBank": "r1bqkbnr/pp4pp/2n1pp2/3pP3/3p4/3B1N2/PPP2PPP/RNBQ1RK1 w kq - 0 7",
+     "boardT": 1257.5,
+     "fen": "r1bqkbnr/pp4pp/2n1pp2/3pP3/3p4/3B1N2/PPP2PPP/RNBQ1RK1 w kq - 0 7",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "r1bqkbnr/pp3ppp/2n1p3/2ppP3/3P4/3B1N2/PPP2PPP/RNBQK2R b KQkq - 3 5",
+     "boardLine": [
+      "cxd4",
+      "O-O",
+      "f6"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1257.8
+    }
+   ]
+  },
+  {
+   "i": 92,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says Bb5 makes sense now, after Black's f6, though it looked misplaced before.",
+     "moves": [
+      "Bb5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "b5"
+      }
+     ],
+     "fenBank": "r1bqkbnr/pp4pp/2n1pp2/1B1pP3/3p4/5N2/PPP2PPP/RNBQ1RK1 b kq - 1 7",
+     "boardT": 1272.5,
+     "fen": "r1bqkbnr/pp4pp/2n1pp2/1B1pP3/3p4/5N2/PPP2PPP/RNBQ1RK1 b kq - 1 7",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "r1bqkbnr/pp3ppp/2n1p3/2ppP3/3P4/3B1N2/PPP2PPP/RNBQK2R b KQkq - 3 5",
+     "boardLine": [
+      "cxd4",
+      "O-O",
+      "f6",
+      "Bb5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1270.2
+    }
+   ]
+  },
+  {
+   "i": 93,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "Says Nxe5 takes the sting out of Black's fxe5.",
+     "moves": [
+      "Nxe5",
+      "fxe5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1bqkbnr/pp4pp/2n1p3/1B1pp3/3p4/5N2/PPP2PPP/RNBQ1RK1 w kq - 0 8",
+     "boardT": 1277.5,
+     "fen": "r1bqkbnr/pp4pp/2n1p3/1B1pp3/3p4/5N2/PPP2PPP/RNBQ1RK1 w kq - 0 8",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "r1bqkbnr/pp3ppp/2n1p3/2ppP3/3P4/3B1N2/PPP2PPP/RNBQK2R b KQkq - 3 5",
+     "boardLine": [
+      "cxd4",
+      "O-O",
+      "f6",
+      "Bb5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "boardAdjacentVia": "fxe5",
+     "t": 1279.5
+    }
+   ]
+  },
+  {
+   "i": 94,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Says Nxe5 is very strong because it attacks from both sides, with Qh5 and Nxc6 as threats.",
+     "moves": [
+      "Nxe5",
+      "Qh5",
+      "Nxc6"
+     ],
+     "squares": [
+      "e5",
+      "h5",
+      "c6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "e5"
+      }
+     ],
+     "fenBank": "r1bqkbnr/pp4pp/2n1p3/1B1pN3/3p4/8/PPP2PPP/RNBQ1RK1 b kq - 0 8",
+     "boardT": 1287.5,
+     "fen": "r1bqkbnr/pp4pp/2n1p3/1B1pN3/3p4/8/PPP2PPP/RNBQ1RK1 b kq - 0 8",
+     "boardCheck": "unreadable",
+     "boardKind": "line",
+     "boardBase": "r1bqkbnr/pp3ppp/2n1p3/2ppP3/3P4/3B1N2/PPP2PPP/RNBQK2R b KQkq - 3 5",
+     "boardLine": [
+      "cxd4",
+      "O-O",
+      "f6",
+      "Bb5",
+      "d3",
+      "Bxd3"
+     ],
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 1284.2,
+     "boardEye": "unsure",
+     "boardWhy": "by eye: unsure"
+    }
+   ]
+  },
+  {
+   "i": 95,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "Says Bb5 is a prophylactic move against fxe5.",
+     "moves": [
+      "Bb5",
+      "fxe5"
+     ],
+     "squares": [
+      "b5",
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "b5"
+      }
+     ],
+     "fenBank": "r1bqkbnr/pp4pp/2n1pp2/3pP3/3p4/3B1N2/PPP2PPP/RNBQ1RK1 w kq - 0 7",
+     "boardT": 1287.5,
+     "fen": "r1bqkbnr/pp4pp/2n1pp2/3pP3/3p4/3B1N2/PPP2PPP/RNBQ1RK1 w kq - 0 7",
+     "boardCheck": "unreadable",
+     "boardKind": "line",
+     "boardBase": "r1bqkbnr/pp3ppp/2n1p3/2ppP3/3P4/3B1N2/PPP2PPP/RNBQK2R b KQkq - 3 5",
+     "boardLine": [
+      "cxd4",
+      "O-O",
+      "f6",
+      "Bb5",
+      "d3",
+      "Bxd3"
+     ],
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 1290.5,
+     "boardEye": "unsure",
+     "boardWhy": "by eye: unsure"
+    }
+   ]
+  },
+  {
+   "i": 96,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Says f6 is not a panacea and is risky, though Black can get away with it if they know what they are doing.",
+     "moves": [
+      "f6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pp3ppp/2n1p3/3pP3/3p4/3B1N2/PPP2PPP/RNBQ1RK1 b kq - 3 6",
+     "boardT": 1297.5,
+     "fen": "r1bqkbnr/pp3ppp/2n1p3/3pP3/3p4/3B1N2/PPP2PPP/RNBQ1RK1 b kq - 1 6",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "r1bqkbnr/pp3ppp/2n1p3/2ppP3/3P4/3B1N2/PPP2PPP/RNBQK2R b KQkq - 3 5",
+     "boardLine": [
+      "cxd4",
+      "O-O"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1298.2
+    }
+   ]
+  }
+ ]
+}

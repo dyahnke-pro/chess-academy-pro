@@ -1,0 +1,131 @@
+{
+ "moments": [
+  {
+   "i": 105,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says White must fix the root of the pawn chain first, so Black cannot play b4 or win c4.",
+     "moves": [
+      "b4"
+     ],
+     "squares": [
+      "b4",
+      "c4"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+     "boardT": 1572.5,
+     "fen": "r1bqkbnr/p4ppp/2n1p3/3pP3/PppP4/2P2N2/1P2BPPP/RNBQK2R b KQkq - 0 8",
+     "boardKind": "line",
+     "boardBase": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/5N2/PPP1BPPP/RNBQK2R w KQkq - 0 7",
+     "boardLine": [
+      "a4",
+      "b4",
+      "c3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1572.7
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says Qa4 and Ba6 clear the queenside and leave Black with a massive pawn problem.",
+     "moves": [
+      "Qa4",
+      "Ba6"
+     ],
+     "squares": [
+      "a4",
+      "a6"
+     ],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+     "boardT": 1572.5,
+     "fen": "r1bqkbnr/p4ppp/2n1p3/3pP3/PppP4/2P2N2/1P2BPPP/RNBQK2R b KQkq - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/5N2/PPP1BPPP/RNBQK2R w KQkq - 0 7",
+     "boardLine": [
+      "a4",
+      "b4",
+      "c3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1572.7
+    }
+   ]
+  },
+  {
+   "i": 106,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Calls the c4 pawn a weakness, with an open queenside for White to use via Rb1.",
+     "moves": [
+      "Rb1"
+     ],
+     "squares": [
+      "c4",
+      "b1"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "c4"
+      }
+     ],
+     "boardCheck": "fixed",
+     "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+     "boardT": 1602.5,
+     "fen": "r3kbnr/p4ppp/1qn1p3/4P3/2pP4/5N2/2P2PPP/RNBQK2R w KQkq - 0 12",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1604.3
+    },
+    {
+     "kind": "plan-change",
+     "about": "general",
+     "text": "Says the middlegame theme was switching plans quickly, from e3 and Nbd2 surrounding c4 to other ideas.",
+     "moves": [
+      "e3",
+      "Nbd2"
+     ],
+     "squares": [
+      "e3",
+      "d2",
+      "c4"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+     "boardT": 1602.5,
+     "fen": "r3kbnr/p4ppp/1qn1p3/4P3/2pP4/5N2/2P2PPP/RNBQK2R w KQkq - 0 12",
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1604.3
+    }
+   ]
+  }
+ ]
+}

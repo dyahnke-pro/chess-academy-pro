@@ -1,0 +1,143 @@
+{
+ "moments": [
+  {
+   "i": 101,
+   "ideas": [
+    {
+     "kind": "pawn-break",
+     "about": "board",
+     "text": "Says g4 is very common in the French but less effective here, without a pawn on h5.",
+     "moves": [
+      "g4"
+     ],
+     "squares": [
+      "g4",
+      "h5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "g2"
+      }
+     ],
+     "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+     "boardT": 1432.5,
+     "fen": "r2qkbnr/p2b1ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R w KQkq - 1 8",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
+     "boardLine": [
+      "Bd7"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1446.0
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Calls Black's Nh4 a very nasty idea that leaves White with kingside weaknesses after the trade.",
+     "moves": [
+      "Nh4"
+     ],
+     "squares": [
+      "h4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "g6"
+      }
+     ],
+     "fieldCheck": "pieces lists a black knight on g6; no black knight stands there on this board (Black's knights are on b8 and g8).",
+     "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+     "boardT": 1432.5,
+     "fen": "r2qkbnr/p2b1ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R w KQkq - 1 8",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
+     "boardLine": [
+      "Bd7"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1446.0
+    }
+   ]
+  },
+  {
+   "i": 102,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "try",
+     "text": "Says after g4 the rook covers h4, so Black's knight is pushed back to e7 or h6.",
+     "moves": [
+      "g4"
+     ],
+     "squares": [
+      "h4",
+      "e7",
+      "h6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "f3"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+     "boardT": 1477.5,
+     "fen": "r2qkb1r/p2bnppp/2n1p3/1p1pP2P/2pP4/1P3N2/P1P1BPP1/RNBQK2R b KQkq - 0 9",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
+     "boardLine": [
+      "Bd7",
+      "h4",
+      "Nge7",
+      "h5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1477.7
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Says closed positions are hard because they turn on nuances, on who positions their pieces better and understands more ideas.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+     "boardT": 1477.5,
+     "fen": "r2qkb1r/p2bnppp/2n1p3/1p1pP2P/2pP4/1P3N2/P1P1BPP1/RNBQK2R b KQkq - 0 9",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
+     "boardLine": [
+      "Bd7",
+      "h4",
+      "Nge7",
+      "h5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1477.7
+    }
+   ]
+  }
+ ]
+}
