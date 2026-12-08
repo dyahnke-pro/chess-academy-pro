@@ -58,6 +58,11 @@ practical). So the rules are per family, never one blanket rule:
    - Framing (opening name, history, principle, habit, practical, clock): an EVENT trigger —
      book position / leaving book, phase change, clock threshold, a recurring mistake —
      at most once a game per claim.
+   - Tries and choices (why-not, decision weight, "several moves are fine"): the stake is the
+     DECISION, not a swing. A try speaks when it is a real candidate here (engine top moves,
+     the tempting capture/check, the natural move at the student's level, a move he or they
+     played before) — whether it fails by a lot, by a little, or is just as good. Equal
+     options are a decision ("…d6, …e5, …d5 all fine") and are never cut for a flat eval.
 3. NEW — not the same claim said in the last few moves (all families).
 Technically true is not enough. Each builder reports fire rates on the 3,702 bench boards
 before/after; the composer refit (after the rerun) uses the same three per family.
