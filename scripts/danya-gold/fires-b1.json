@@ -252,8 +252,9 @@
   "computer": "whyNotMove",
   "claim": "Qxh7",
   "status": "excluded",
-  "why": "Engine refutes it: on that board (move 24) Qxh7 is -2.9 at depth 16 (24.Qxh7 Rh8 25.Rh3 Rxh7, the queen is trapped) against Qe6 +3.6 and Nxe5 +5.9. Calling it viable would be false; the coach already says Qxh7 is a slip that Rh8 punishes.",
-  "idWas": "475QvJRimkI#204"
+  "why": "superseded by fires-b4 475QvJRimkI#203: this row read the stale move-24 board (Qxh7 -3.75 there); on the corrected gold board (move 23) Stockfish d18 has Qe6 +2.86, Qxh7 +1.51 — a viable alternative, as he says",
+  "idWas": "475QvJRimkI#204",
+  "whyWas": "Engine refutes it: on that board (move 24) Qxh7 is -2.9 at depth 16 (24.Qxh7 Rh8 25.Rh3 Rxh7, the queen is trapped) against Qe6 +3.6 and Nxe5 +5.9. Calling it viable would be false; the coach already says Qxh7 is a slip that Rh8 punishes."
  },
  {
   "video": "475QvJRimkI",
