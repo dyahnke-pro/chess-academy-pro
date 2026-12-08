@@ -274,6 +274,14 @@ Also from that video: the colour is unknown more than 10 minutes past a game's e
 - NEXT 5 GAMES (8O4UG9NtUoM, 91lZ8sfu-XU, D7sbbap9lIc, DqBi8Zt412s, Mre1JH64oWs; 860 ideas from the checked Haiku table; data/danya-build-benchmark-next): random 80 hand-judged: 8 covered, 15 partial (10% / 29%). Tonight's computers fire on the new games at the same per-move rate (generalize as chess) but match his ideas rarely (~4 clean, 3 partial): they add true facts he does not say. The lever now is the decider/composer.
 - Composer training input rebuilt on the merged computers: /tmp/c2/out/facts-merged.jsonl (7 gold games). 68% of its fact texts carry the old judge's labels; 32% (the new computers) are unlabeled. BLOCKED on David: how to label (DeepSeek judge offline / Haiku agents / by hand).
 
+
+## THE PLAN, IN FULL (David 2026-12-08 12:44–12:57, LOCKED)
+1. The 40 checked videos to the gold standard: his PLAY and his REVIEW ANALYSIS boards at 99.6%, non-negotiable ("if not, that gap widens the more games we train it on"). The board check picks among positions of his REAL chess.com game (recover-boards.py) so no impossible board can be read. EXCLUDED: sample games he pulls up from the database (famous players in similar positions) — left behind, not checked, not trained on.
+2. List his idea types (claim shapes) from those 40 videos; flag them for the composer. THE DECIDER SPEAKS ONLY FROM THAT LIST, nothing else. The old always-said exemptions (move's top fact, opening name, danger step) are bad rules (David) — delete them; anything he says goes in as a type.
+3. Then ONE GAME AT A TIME across the ~400 games: benchmark it, hand-judge every idea against our facts on its board, build the missing computers (no duplicates), fix the decider until every matched idea of his is said; the run across ~400 games is what dials in the decider (each type measured: fires vs. his idea there).
+4. A computer counts only when it produces the WORDS HE WOULD SAY, matching his idea AND what actually happened on the board (board-truth checked, never his sentences copied).
+Bars: boards 99.6%; computers/composer 95%.
+
 ## Next
 1. When the 40 videos are tagged and checked: STOP Haiku (David: "I don't want to get
    too far ahead of our skis"). Agents move to building the missing computers.
