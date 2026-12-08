@@ -385,6 +385,11 @@ export interface LineComesTo {
  * +0.1 is not what the line comes to). `lastTo`: the square the move that made
  * this board landed on — a line opening with the take-back there is the trade
  * still in progress, not a line of its own.
+ *
+ * NOT futures' claim: `lineStory` names a TRY's terminal outcome (perpetual,
+ * promotion, mate, stalemate, bare draw) and `standingRefutations` /
+ * `changeReason` say why a tempting try loses to the best move. Neither reads
+ * the BEST line's own settled material balance from the board it starts on.
  */
 export function lineComesTo(fen: string, top: EvalLine | undefined, lastTo: string | null): LineComesTo | null {
   if (!top || top.mate != null || top.moves.length < 3) return null;
