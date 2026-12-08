@@ -33,7 +33,7 @@ export const STRIKE_VALUE: Readonly<Record<PieceSymbol, number>> = { p: 1, n: 3,
 export interface StrikeUnit { piece: PieceSymbol; square: Square; color: Color }
 
 export type StrikeMotif = 'mate' | 'fork' | 'pin' | 'discovered' | 'pinned-hit' | 'greek-gift' | 'f7-shot' | 'loose' | 'outweighs'
-  | 'double-check' | 'trapped' | 'hunted' | 'xray-answer';
+  | 'double-check' | 'trapped' | 'hunted' | 'xray-answer' | 'two-for-rook';
 
 export interface Strike {
   motif: StrikeMotif;
@@ -385,6 +385,24 @@ export function strikesInLine(fen: string, uci: readonly string[], mate: number 
       }
     }
     const gain = gainAfter(w, i, seat);
+    // TWO PIECES FOR A ROOK: the move gives a rook for a minor piece, and
+    // the trades that follow collect a second minor (…Rxf4 Nxf4 …Qxf4).
+    if (m.piece === 'r' && m.captured && (m.captured === 'b' || m.captured === 'n')) {
+      const end = Math.min(w.moves.length, i + 5);
+      const got: StrikeUnit[] = [];
+      let lostRooks = 0; let lostOther = 0; let last = i;
+      for (let j = i; j < end; j += 1) {
+        const x = w.moves[j];
+        if (!x.captured) break;
+        if (x.color === seat) { if (x.captured === 'b' || x.captured === 'n') { got.push({ piece: x.captured, square: x.to, color: other(seat) }); last = j; } else break; }
+        else if (x.captured === 'r') lostRooks += 1; else lostOther += 1;
+      }
+      if (got.length >= 2 && lostRooks === 1 && lostOther === 0) {
+        out.push({ ...base, motif: 'two-for-rook', sans: sansOf(w, last), path: pathOf(w, last), striker: { piece: 'r', square: m.to, color: seat },
+          targets: got, behind: null, uncovered: null, wins: null });
+        continue;
+      }
+    }
     // A DOUBLE CHECK: two units check the king at once, so it must move, and
     // the line collects what the check uncovered.
     if (check) {
@@ -625,7 +643,7 @@ export type StrikeRole =
 
 /** `fen`: the board the strike's line starts on; `played`: the move played
  *  (SAN, marked), for the move that walks into it. */
-export interface LineTactic { role: StrikeRole; strike: Strike; fen: string; tryFirst: string | null; played: string | null; count?: number }
+export interface LineTactic { role: StrikeRole; strike: Strike; fen: string; tryFirst: string | null; played: string | null; count?: number; tries?: readonly string[] }
 
 const uciOf = (fen: string, san: string): string | null => {
   try { const m = new Chess(fen).move(san); return `${m.from}${m.to}${m.promotion ?? ''}`; } catch { return null; }
@@ -639,7 +657,7 @@ const seatScore = (l: EngineLine, c: Color): number => {
 /** Worth naming: a mate, a pin to the king or queen, a fork that wins, a
  *  discovery on their king or a piece, a pinned piece hit, the Greek gift, a
  *  loose piece taken. */
-const MOTIFS_FIRST: readonly StrikeMotif[] = ['mate', 'greek-gift', 'f7-shot', 'double-check', 'fork', 'trapped', 'pinned-hit', 'pin', 'discovered', 'xray-answer', 'hunted', 'outweighs', 'loose'];
+const MOTIFS_FIRST: readonly StrikeMotif[] = ['mate', 'greek-gift', 'f7-shot', 'double-check', 'fork', 'trapped', 'pinned-hit', 'pin', 'discovered', 'xray-answer', 'two-for-rook', 'hunted', 'outweighs', 'loose'];
 
 /** How deep into a line a shot is still said: the move, the reply and the
  *  shot after it (his tries are two or three moves long). */
@@ -770,7 +788,8 @@ function lineTacticsAll(i: LineTacticsInput): LineTactic[] {
     // No reading shared by two tries: each stays its own "if".
     if (n < 2) { out.push(...g); continue; }
     const lead = g.find((x) => sig(x) === top)!;
-    out.push({ role: 'standing', strike: lead.strike, fen: i.fen, tryFirst: null, played: null, count: new Set(g.filter((x) => sig(x) === top).map((x) => x.tryFirst)).size });
+    const firsts = [...new Set(g.filter((x) => sig(x) === top).map((x) => x.tryFirst).filter((x): x is string => x !== null))];
+    out.push({ role: 'standing', strike: lead.strike, fen: i.fen, tryFirst: null, played: null, count: firsts.length, tries: firsts });
     // A try the same move punishes differently (it forks the queen there) keeps its own "if".
     out.push(...g.filter((x) => sig(x) !== top));
   }

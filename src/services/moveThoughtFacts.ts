@@ -1100,6 +1100,10 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
             // tries it punishes ("if …"), a standing pin a cheaper unit hits,
             // and the pawn defence whose take-back drops a piece.
             ...readBoardAll('lineTactics', { fen: after, prior: { fenBefore: i.fenBefore, san: i.san }, priorLines: i.reads?.before.length ? i.reads.before.map((l) => ({ moves: l.moves, cp: l.evaluation, mate: l.mate ?? null })) : null, lines, tries: null, student }).map((f) => ({ f, idea: 'tactic' as IdeaKind, weight: 62 })),
+            // The tactic in each try the mover weighs on the board before the
+            // move (`reads.weigh`, the candidates' own lines): "if …Nd6, Bb5
+            // pins it", said with "if".
+            ...(i.reads?.weigh?.length && i.reads.before.length ? readBoardAll('lineTactics', { fen: i.fenBefore, prior: null, priorLines: null, lines: i.reads.before.map((l) => ({ moves: l.moves, cp: l.evaluation, mate: l.mate ?? null })), tries: i.reads.weigh.map((l) => ({ moves: l.moves, cp: l.evaluation, mate: l.mate ?? null })), student, triesOnly: true }).map((f) => ({ f, idea: 'tactic' as IdeaKind, weight: 60 })) : []),
             ...readBoardAll('lateralRookDefence', { fen: after, lines, student }).map((f) => ({ f, idea: 'guard' as IdeaKind, weight: 48 })),
             ...readBoardAll('squareForPiece', { fen: after, lines, student }).map((f) => ({ f, idea: 'weakness' as IdeaKind, weight: 50 })),
             ...readBoardAll('tradeRelievesCramp', { fen: after, lines, student }).map((f) => ({ f, idea: 'trade' as IdeaKind, weight: 48 })),

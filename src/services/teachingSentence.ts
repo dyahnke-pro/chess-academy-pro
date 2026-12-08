@@ -3255,6 +3255,8 @@ function strikeRest(s: Strike, student: 'w' | 'b'): string {
       const taken = s.wins ? `, and the ${STRIKE_PIECE[s.wins.piece]} on ${s.wins.square} falls` : '';
       return `is a double check: the ${STRIKE_PIECE[s.striker.piece]}${by} both hit ${t[0]}, so the king has to move${taken}`;
     }
+    case 'two-for-rook':
+      return `gives up the rook, and the trades that follow win ${andList(s.targets.map((u) => `the ${STRIKE_PIECE[u.piece]}`))} for it: two pieces for a rook`;
     case 'trapped':
       return `traps ${t[0]}: it is hit where it stands and has no safe square to go to`;
     case 'hunted': {
@@ -3318,6 +3320,9 @@ export function renderLineTactic(r: LineTactic, student: 'w' | 'b'): string {
     case 'line': return closeSentence(pre.length > 0 ? `After ${pre.join(' ')}, ${move} ${rest}` : `${move} ${rest}`);
     case 'standing': {
       const whose = (r.fen.split(' ')[1] === 'b' ? 'b' : 'w') === student ? 'your' : 'their';
+      // Two or three tries are named ("Bf4 and Nf4 both run into …").
+      const names = (r.tries ?? []).map((u) => { try { const c = new Chess(r.fen); const m = c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); return `${m.color === 'b' ? '…' : ''}${m.san}`; } catch { return null; } });
+      if (names.length >= 2 && names.length <= 3 && names.every((x) => x)) return closeSentence(`${andList(names as string[])} ${names.length === 2 ? 'both' : 'all'} run into ${move}, which ${rest}`);
       return closeSentence(`${openSentence(countWord(r.count ?? 2))} of ${whose} moves here run into ${move}, which ${rest}`);
     }
     case 'try': {

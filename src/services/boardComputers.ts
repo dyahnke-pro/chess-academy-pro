@@ -1551,7 +1551,7 @@ export interface BoardContexts {
    *  ("if …"), a standing pin a cheaper unit hits, and the pawn defence whose
    *  take-back drops a piece. `priorLines`: the engine's fan before the move
    *  (White's seat); `tries`: tapped tries on `fen`, where the surface has them. */
-  lineTactics: { fen: string; prior: { fenBefore: string; san: string } | null; priorLines: readonly EngineLine[] | null; lines: readonly EngineLine[]; tries: readonly EngineLine[] | null; student: Color };
+  lineTactics: { fen: string; prior: { fenBefore: string; san: string } | null; priorLines: readonly EngineLine[] | null; lines: readonly EngineLine[]; tries: readonly EngineLine[] | null; student: Color; triesOnly?: boolean };
   /** The raiding rook that slides along its rank to guard. */
   lateralRookDefence: { fen: string; lines: readonly EngineLine[]; student: Color };
   /** A pawn push that gives up a square for good and buries a minor. */
@@ -9255,6 +9255,9 @@ export const BOARD_COMPUTERS = {
     read: (ctx, fact) => safe(() => {
       const out: CoachFact[] = [];
       for (const r of lineTactics(ctx)) {
+        // The candidates' board (the tries a player weighs there): only the
+        // tries' tactics, the rest is read on the board after the move.
+        if (ctx.triesOnly && r.role !== 'try' && r.role !== 'standing') continue;
         const s = r.strike;
         const squares = [...new Set([s.striker.square, ...s.targets.map((u) => u.square), ...(s.behind ? [s.behind.square] : [])])];
         const key = `line-tactic:${r.role}:${s.motif}:${(r.tryFirst ?? '')}${s.path[s.at] ?? ''}:${s.targets.map((u) => u.square).join('-')}`;
@@ -9264,6 +9267,7 @@ export const BOARD_COMPUTERS = {
         out.push(fact({ key, claims: r.tryFirst ? [key, `try:${r.tryFirst}`] : [key], text, proof: squaresProof(text, squares) ?? NO_PROOF.description, squares, stakes: null,
           seat: s.seat === ctx.student ? 'student' : 'opponent', namesStudentMove: s.seat === ctx.student && r.role !== 'played', thread: LOCAL_THREAD, fen: ctx.fen }));
       }
+      if (ctx.triesOnly) return out.length > 0 ? out : null;
       for (const p of newHitPins(ctx.fen, ctx.prior?.fenBefore ?? null)) {
         const key = `hit-pin:${p.pinned.square}-${p.behind.square}`;
         const squares = [p.pinner.square, p.pinned.square, p.behind.square, p.hitBy.square];

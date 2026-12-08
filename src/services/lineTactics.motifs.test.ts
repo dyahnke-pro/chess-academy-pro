@@ -82,3 +82,12 @@ describe('a check that only looks like a fork', () => {
     expect(forkAnswered(fen, 'Bd3')).toBeNull();
   });
 });
+
+describe('two pieces for a rook in a try', () => {
+  it('Bf4 runs into …Rxf4 Nxf4 …Qxf4', () => {
+    const fen = 'r1b3k1/ppp1prb1/2nq2pp/3p4/3P4/2PN1N1P/PP3PP1/R1BQK2R w KQ - 4 12';
+    const s = strikesInLine(fen, ['c1f4', 'f7f4', 'd3f4', 'd6f4', 'e1g1']);
+    expect(s[0]).toMatchObject({ motif: 'two-for-rook', at: 1, seat: 'b' });
+    expect(s[0].targets.map((u) => u.piece).sort()).toEqual(['b', 'n']);
+  });
+});
