@@ -333,7 +333,13 @@ def evalid(bank_dir, frame_dir, videos):
             if right and top - second >= 2: c['right-clear'] += 1
             elif right: c['right-close'] += 1
             elif key(label) not in cands: c['label-not-candidate'] += 1
-            else: c['wrong'] += 1
+            else:
+                c['wrong'] += 1
+                # is the pick the NEXT tracked board (the frame a move ahead of its label)?
+                nxt = [key(tm[j]['fen']) for j in range(f + 1, min(f + 3, len(tm)))]
+                c['wrong-is-next-board'] += tk in nxt
+                if os.environ.get('SHOW_WRONG'):
+                    print('  WRONG t=%s label=%s pick=%s top=%d labelscore=%d' % (tm[f]['t'], key(label), tk, top, sc(label)), flush=True)
             seen.append(label)
         tot.update(c)
         print(v, dict(c), 'label-noise frames dropped:', len(dropped), flush=True)
