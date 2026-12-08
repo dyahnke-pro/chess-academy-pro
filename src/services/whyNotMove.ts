@@ -28,6 +28,7 @@ import { findPins, isRealSkewer } from './pinGeometry';
 import { pawnHook, hookCreated } from './moveInsight';
 import { mustDefendPieces } from './threatOut';
 import { detectTacticType } from './missedTacticService';
+import { readsAgree } from './lineTrust';
 import { activeLanding, type ActiveLanding } from './moveStops';
 
 /** A cost under this (cp, the mover's seat) is the engine calling the try
@@ -237,9 +238,15 @@ function lowestGuard(b: Chess, sq: Square, side: Color): Square | null {
  *  piece the try moved (or a bigger piece of the mover's) from a square it did
  *  not hit it from before, with a piece worth less or the hit piece left
  *  where it can be taken: the try loses time. */
-function kickReason(fen: string, m: Move, line: readonly string[]): WhyNotReason | null {
+/** `seconds`: the other reads of the try's board (REQUIRED). A kick one move
+ *  deep is named on one read; a kick a move later rests on the mover's
+ *  in-between move, so a second read must play the same moves to it (the
+ *  depth that holds: 2Mys 11.Nxb5 …Be6 Kb1 …a6 was a depth-12 line, and at
+ *  depth 18 White answers …Be6 with Qxd6 — no tempo). */
+function kickReason(fen: string, m: Move, line: readonly string[], seconds: ReadonlyArray<readonly string[] | null | undefined>): WhyNotReason | null {
   const mover = m.color;
   for (const k of [1, 3]) {
+    if (k === 3 && !readsAgree(line, seconds, 4)) break;
     const reply = line[k];
     if (!reply) break;
     const pre = boardAfter(fen, line.slice(0, k));
@@ -1190,9 +1197,9 @@ export function whyNotMove(args: { fen: string; student: Color; rating: number; 
     // line's material first (the one cost walker), then the board's.
     const cost0 = isBest ? 0 : Math.max(0, Math.round(seatCp(best, mover) - seatCp(read, mover)));
     const reasons: WhyNotReason[] = isBest
-      ? [m.piece === 'q' && Number(args.fen.split(' ')[5] ?? '99') <= 12 ? kickReason(args.fen, m, line) : null, opensKingFileReason(args.fen, m), shutsInReason(args.fen, m), outpostReason(args.fen, m, line, against?.moves ?? null), holeReason(args.fen, m) ?? handsSquareReason(args.fen, m), pawnLooseReason(args.fen, m, line)].filter((x): x is WhyNotReason => !!x)
+      ? [m.piece === 'q' && Number(args.fen.split(' ')[5] ?? '99') <= 12 ? kickReason(args.fen, m, line, [read.earlier]) : null, opensKingFileReason(args.fen, m), shutsInReason(args.fen, m), outpostReason(args.fen, m, line, against?.moves ?? null), holeReason(args.fen, m) ?? handsSquareReason(args.fen, m), pawnLooseReason(args.fen, m, line)].filter((x): x is WhyNotReason => !!x)
       : [grabTrappedReason(args.fen, m, line) ?? ignoresThreatReason(args.fen, m, line, best?.moves ?? null) ?? (cost0 >= WHY_NOT_PLAYED_COST ? lureReason(args.fen, m, line) ?? discoveredReason(args.fen, m, line) ?? skewerReason(args.fen, m, line) ?? trappedByReplyReason(args.fen, m, line) ?? pinReason(args.fen, m, line) ?? opensLineReason(args.fen, m, line) ?? leavesKingReason(args.fen, m, line) : null) ?? (owned === temptingKey(uci) ? null : lossReason(args.fen, uci, args.student, uniq)) ?? checkHitReason(args.fen, m, line) ?? kingStepsReason(args.fen, m, line) ?? blockGuardReason(args.fen, m, line) ?? blockDevelopsReason(args.fen, m, line) ?? escapesReason(args.fen, m, line) ?? metReason(args.fen, m, line)
-        ?? checkKingReason(args.fen, m, line) ?? (cost0 >= WHY_NOT_PLAYED_COST ? kingRunsReason(args.fen, m, line) : null) ?? kickReason(args.fen, m, line) ?? replyLines(args.reads ?? [], uci, mover).slice(1).map((l) => kickReason(args.fen, m, l)).find((x) => !!x)
+        ?? checkKingReason(args.fen, m, line) ?? (cost0 >= WHY_NOT_PLAYED_COST ? kingRunsReason(args.fen, m, line) : null) ?? kickReason(args.fen, m, line, [read.earlier]) ?? replyLines(args.reads ?? [], uci, mover).slice(1).map((l) => kickReason(args.fen, m, l, [])).find((x) => !!x)
         ?? replyLines(args.reads ?? [], uci, mover).map((l) => doubleReason(args.fen, m, l)).find((x) => !!x) ?? leverReason(args.fen, m, line) ?? shutsInReason(args.fen, m) ?? opensKingFileReason(args.fen, m) ?? doublesReason(args.fen, m) ?? castlesIntoHookReason(args.fen, m) ?? makesHookReason(args.fen, m) ?? retreatTempoReason(args.fen, m)
         ?? outpostReason(args.fen, m, line, best.moves) ?? holeReason(args.fen, m) ?? handsSquareReason(args.fen, m) ?? pawnLooseReason(args.fen, m, line) ?? guardedReason(args.fen, m) ?? exposedReason(args.fen, m)].filter((x): x is WhyNotReason => !!x);
     // The threat a try only seems to make is its own claim beside the reason
@@ -1237,7 +1244,7 @@ export function whyNotMove(args: { fen: string; student: Color; rating: number; 
     if (read && cost !== null && cost >= WHY_NOT_PLAYED_COST) {
       const line = read.moves;
       const r = grabTrappedReason(args.fen, playedMove, line) ?? ignoresThreatReason(args.fen, playedMove, line, best?.moves ?? null) ?? lureReason(args.fen, playedMove, line) ?? discoveredReason(args.fen, playedMove, line) ?? skewerReason(args.fen, playedMove, line) ?? trappedByReplyReason(args.fen, playedMove, line) ?? pinReason(args.fen, playedMove, line) ?? opensLineReason(args.fen, playedMove, line) ?? leavesKingReason(args.fen, playedMove, line) ?? (owned === temptingKey(playedUci as string) ? null : lossReason(args.fen, playedUci as string, args.student, uniq, true)) ?? hangsReason(args.fen, playedMove, line) ?? checkHitReason(args.fen, playedMove, line) ?? kingStepsReason(args.fen, playedMove, line)
-        ?? blockGuardReason(args.fen, playedMove, line) ?? blockDevelopsReason(args.fen, playedMove, line) ?? escapesReason(args.fen, playedMove, line) ?? metReason(args.fen, playedMove, line) ?? checkKingReason(args.fen, playedMove, line) ?? kingRunsReason(args.fen, playedMove, line) ?? kickReason(args.fen, playedMove, line)
+        ?? blockGuardReason(args.fen, playedMove, line) ?? blockDevelopsReason(args.fen, playedMove, line) ?? escapesReason(args.fen, playedMove, line) ?? metReason(args.fen, playedMove, line) ?? checkKingReason(args.fen, playedMove, line) ?? kingRunsReason(args.fen, playedMove, line) ?? kickReason(args.fen, playedMove, line, [read.earlier])
         ?? doubleReason(args.fen, playedMove, line) ?? leverReason(args.fen, playedMove, line) ?? shutsInReason(args.fen, playedMove) ?? opensKingFileReason(args.fen, playedMove) ?? doublesReason(args.fen, playedMove) ?? castlesIntoHookReason(args.fen, playedMove) ?? makesHookReason(args.fen, playedMove) ?? retreatTempoReason(args.fen, playedMove)
         ?? outpostReason(args.fen, playedMove, line, best.moves) ?? handsSquareReason(args.fen, playedMove) ?? guardedReason(args.fen, playedMove) ?? exposedReason(args.fen, playedMove);
       if (r) { out.push(build(args.fen, playedMove, r, { best: bestSan, cost, engineBest: false, played: true, line })); said = r.kind === 'guarded'; }
