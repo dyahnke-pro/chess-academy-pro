@@ -34,7 +34,7 @@ computers and composer 95%. Only then does training start.
    stop/restart (stopping costs more usage). Each on its own branch/worktree
    (danya-build-b1/b2/b3), resumed, not respawned.
 5. Rerun ONLY when every builder's list is done, every held-out board is read, and the
-   duplicates are folded. Merge into danya-build-r1, typecheck + builder tests, rerun,
+   duplicates are folded. Merge ALL builders into danya-build-r1 at once — no checks between builders — then one typecheck (it must compile to run), rerun,
    then the checker (recall, precision, arrows vs his).
 6. Rerun until one replay shows 100%; then the next 5. Games 6–10 must be gold and
    benchmarked by the time the rerun of 1–5 ends. The number of new computers per game
@@ -99,7 +99,7 @@ before/after; the composer refit (after the rerun) uses the same three per famil
 
 **THE WORDS DECIDE THE BOARD — root cause of 475#184 (David 2026-12-08):** the board check verified only that the SCREEN was read right. In review he talks ahead of his clicks, so the screen at boardT can sit plies behind the move he names ("…Rde8" pinned to a board with no rook on d8, while the record's own path ended at …Rde8). Rules now: (1) a gold record must replay its own path to its own fen (gate `src/test/danyaGoldSelfConsistent.gate.test.ts`); (2) when screen and path disagree, the moves he names decide (`scripts/danya-gold/fen-path-agree.py`); (3) a record the words fit nowhere is held out as `misfit`, never kept. Games 1-5: 123 records reconciled, 3 held out. The board session applies (1)-(3) to every video before it counts as gold.
 
-**No full checks while building (David 2026-12-08: "we don't need full checks. we do that when we push to main"):** builders run only the tests of the files they touch, at low priority; no `npm run typecheck`, no `tsc -b --force`, no full suite. The lead runs ONE typecheck at the merge before the rerun (it has to compile to run), and the full checks run when the work goes to main.
+**No full checks while building (David 2026-12-08: "we don't need full checks. we do that when we push to main"):** builders run NO tests at all (see BUILDERS ONLY BUILD); no `npm run typecheck`, no `tsc -b --force`, no full suite. The lead runs ONE typecheck at the merge before the rerun (it has to compile to run), and the full checks run when the work goes to main.
 
 **Start every batch with these, so the next pass needs no rework (learned on games 1-5, 2026-12-08):**
 the firing rules per family and each computer's FIRING row, the build-time check on his own board
