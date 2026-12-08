@@ -43,12 +43,24 @@ computers and composer 95%. Only then does training start.
    removed; precision ~9% held out because types need CONDITIONS (stakes, about the
    move, novelty). Refit after the rerun.
 
-**Every computer fires only when its claim matters (David 2026-12-08):** real stakes on
-that board (eval swing, material, a forcing consequence), about the move just played or
-the threat in front of the mover, and not a repeat of the last few moves. Technically
-true is not enough. Each builder reports its computers' fire rate on the 3,702 bench
-boards before/after; anything above a few percent is tightened. The composer refit
-(after the rerun) adds the same three conditions to every type.
+**When a computer fires — the three rules, sharpened on his 853 gold ideas (David 2026-12-08):**
+Measured, not guessed: only 33% of his ideas name the move just played; 32% are about a
+TRY (the move in front of him, not the one played); 11% are general (principles, habits,
+practical). So the rules are per family, never one blanket rule:
+1. ABOUT — the move just played OR the decision in front of the mover (a try he'd consider).
+   why-not is 92% tries, tactic-found 54% tries: a try counts as "about the move".
+2. STAKES, by family:
+   - Tactical (tactic, threat made/answered, why-not, evaluation, decision weight, trade):
+     a real eval or material swing, or a forcing consequence on that board.
+   - Positional (plan, move purpose, piece-square, weakness, king safety, pawn break):
+     the fact is NEW on this board — the last move created, changed or exposed it — not an eval swing.
+     (plan is 63% about the board as it stands, so it may speak on a quiet move if the structure just changed.)
+   - Framing (opening name, history, principle, habit, practical, clock): an EVENT trigger —
+     book position / leaving book, phase change, clock threshold, a recurring mistake —
+     at most once a game per claim.
+3. NEW — not the same claim said in the last few moves (all families).
+Technically true is not enough. Each builder reports fire rates on the 3,702 bench boards
+before/after; the composer refit (after the rerun) uses the same three per family.
 
 **What counts / what doesn't:** meta talk is outside the bar; viewer questions must be
 ANSWERABLE the way he answers (computer 28, caption pass after the rerun); fragments are
