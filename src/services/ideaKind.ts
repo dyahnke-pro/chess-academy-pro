@@ -60,6 +60,7 @@ export const FUNDAMENTAL_IDEA: Record<MoveFundamentalId, IdeaKind> = {
   'covers-fork': 'prevent',
   'recapture-structure': 'recapture',
   'shuts-in-theirs': 'pressure',
+  'king-square': 'king-activity',
   'open-diagonal': 'prepare',
   tempo: 'tempo',
   'attack-defender': 'pressure',
