@@ -34,7 +34,7 @@ def placement(f):
     return f.split()[0] if f else None
 
 
-def units_of(bank):
+def units_of(bank, t_end=None):
     """The tagger's units, exactly as haiku/prep.py cut them, with a time span each."""
     moves = [m for m in bank.get('moves') or [] if m.get('fen')]
     units = []
@@ -43,6 +43,8 @@ def units_of(bank):
         parts = [w[k:k + tag.SEG_WORDS] for k in range(0, len(w), tag.SEG_WORDS)] or [[]]
         t0 = m.get('t')
         t1 = moves[mi + 1].get('t') if mi + 1 < len(moves) else None
+        if t0 is not None and t1 is None and t_end and t_end > t0:
+            t1 = t_end  # the last moment's talk runs to the video's end (his review)
         if t0 is not None and (t1 is None or t1 < t0):
             t1 = t0 + 10 * len(parts)
         for n in range(len(parts)):
@@ -73,7 +75,7 @@ def mark_runs(rows):
         k = j + 1
 
 
-def board_for(rows, a, b, te):
+def board_for(rows, a, b, te, moves=None):
     """The screen's board for a stretch of talk [a, b]: among the frames inside it, the
     nearest to the talk's middle (te) whose board is SURE (its run has margin >= 2), else
     one with margin 1 (one extra exact misread needed for another board).  A stretch whose
@@ -89,6 +91,10 @@ def board_for(rows, a, b, te):
                    lambda r: r.get('runMargin', r['margin']) >= 1):
             good = [r for r in picked if ok(r)]
             if good:
+                # several boards in the stretch: the one his named move is played on wins
+                if moves and len({placement(r['fen']) for r in good}) > 1:
+                    fit = [r for r in good if legal_first(r['fen'], moves)]
+                    good = fit or good
                 return min(good, key=lambda r: abs(r['t'] - te)), len(boards)
         r = min(picked, key=lambda r: abs(r['t'] - te))
         return dict(r, kind='tie'), len(boards)
@@ -204,7 +210,7 @@ def main(v, tl_path, bank_path, ideas_src, out_dir, boards_path=None):
     os.makedirs(out_dir, exist_ok=True)
     rows, docs = [], []  # (idea, register); (path, doc) written once the eye verdicts are in
     if os.path.isdir(ideas_src):
-        units = units_of(bank)
+        units = units_of(bank, max(r['t'] for r in tl) + 2.5)
         odir = os.path.join(out_dir, v); os.makedirs(odir, exist_ok=True)
         for p in sorted(glob.glob(os.path.join(ideas_src, 'c*.json'))):
             if '.check' in p:
@@ -217,12 +223,12 @@ def main(v, tl_path, bank_path, ideas_src, out_dir, boards_path=None):
                         stamp(idea, None, 0, u and u['fen'], None); idea['boardWhy'] = 'no time'
                         rows.append((idea, 'unknown')); continue
                     te = (u['a'] + u['b']) / 2
-                    r, nb = board_for(tl, u['a'], u['b'], te)
+                    r, nb = board_for(tl, u['a'], u['b'], te, named_moves(idea))
                     if r:
                         r = keep_adjacent(r, idea, u['fen'])
                     stamp(idea, r, nb, u['fen'], r['t'] if r else None)
                     idea['t'] = round(te, 1)
-                    rows.append((idea, common.register_of(u['t'], spans)))
+                    rows.append((idea, common.register_of(te, spans)))
             docs.append((os.path.join(odir, os.path.basename(p)), d))
     else:
         d = json.load(open(ideas_src))
@@ -230,7 +236,7 @@ def main(v, tl_path, bank_path, ideas_src, out_dir, boards_path=None):
             t = idea.get('t')
             if t is None:
                 stamp(idea, None, 0, idea.get('fen'), None); rows.append((idea, idea.get('register', 'unknown'))); continue
-            r, nb = board_for(tl, t, t + 8, t + 2)
+            r, nb = board_for(tl, t, t + 8, t + 2, named_moves(idea))
             if r:
                 r = keep_adjacent(r, idea, idea.get('fenBank') or idea.get('fen'))
             fen_bank = idea.get('fenBank') or idea.get('fen')
