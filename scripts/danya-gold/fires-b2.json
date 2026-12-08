@@ -3,13 +3,13 @@
   "video": "26ZXZEiudhA",
   "id": "26ZXZEiudhA#40",
   "idea": "Look for central squares the pieces can occupy",
-  "fen": "r2r2k1/2pb1ppp/ppn1p2q/2Nn4/P1BP4/1P3N1P/2P2PP1/R2QR1K1 w - - 0 18",
+  "fen": "r2r2k1/1ppb1ppp/p1n1p2q/2Nn4/P1BP4/1P3N1P/2P2PP1/R2QR1K1 b - - 7 17",
   "prior": {
-   "fenBefore": "r2r2k1/1ppb1ppp/p1n1p2q/2Nn4/P1BP4/1P3N1P/2P2PP1/R2QR1K1 b - - 7 17",
-   "san": "b6"
+   "fenBefore": "r2r2k1/1ppb1ppp/p1n1p2q/3n4/P1BPN3/1P3N1P/2P2PP1/R2QR1K1 w - - 6 17",
+   "san": "Nc5"
   },
   "computer": "planIdeas",
-  "claim": "knight has a central square to go to: Ne4"
+  "claim": "central square to go to"
  },
  {
   "video": "26ZXZEiudhA",
@@ -34,7 +34,7 @@
  },
  {
   "video": "475QvJRimkI",
-  "id": "475QvJRimkI#241",
+  "id": "475QvJRimkI#240",
   "idea": "Long castling was conceptually wrong for Black",
   "fen": "r2qk2r/pp1n1ppp/2pb1n2/4p1B1/2BPP3/2P2R2/PP4PP/RN2Q1K1 b kq - 2 11",
   "san": "Qc7",
@@ -43,21 +43,12 @@
  },
  {
   "video": "475QvJRimkI",
-  "id": "475QvJRimkI#222",
+  "id": "475QvJRimkI#221",
   "idea": "Black's last chance: ...Qc2 to stop Rd1",
   "fen": "4k3/1p1nnNrp/2p1Q1p1/P3P3/2B5/2P5/P5P1/1q3R1K b - - 2 33",
   "san": "Qb2",
   "computer": "whyNotMove",
   "claim": "lets your rook on f1 into d1"
- },
- {
-  "video": "26ZXZEiudhA",
-  "id": "26ZXZEiudhA#53",
-  "idea": "Re4 wins the e6 pawn and then Black's position collapses",
-  "fen": "r2rb1k1/2p1n1pp/pp2Rp2/3n4/P2P1qN1/1P1B1N1P/2P2PP1/R2Q2K1 b - - 0 22",
-  "game": "26ZXZEiudhA",
-  "computer": "gameArcSteps",
-  "claim": "Rxe6 was the breakthrough on the e-file"
  },
  {
   "video": "6si_sctYAS0",
@@ -74,5 +65,82 @@
   "fen": "r1bqk2r/pp3ppp/1bn1p1B1/3pP3/3p4/1N3N2/PPP2PPP/R1BQR1K1 b kq - 0 12",
   "computer": "planIdeas",
   "claim": "wins the pawn back"
+ },
+ {
+  "video": "26ZXZEiudhA",
+  "idea": "Nde5 lets the bishop drop to d3 toward the king",
+  "fen": "r2r2k1/2pbnppp/pp2p2q/3n4/P1BP4/1P1N1N1P/2P2PP1/R2QR1K1 w - - 2 19",
+  "san": "Nde5",
+  "computer": "purposeIdeas",
+  "claim": "clears d3 for your bishop",
+  "id": "26ZXZEiudhA#47"
+ },
+ {
+  "video": "26ZXZEiudhA",
+  "idea": "If ...Na5, the bishop drops to d3 aiming at the king",
+  "fen": "r1br2k1/1pp1bppp/p1n1pn2/6B1/PqBP4/1P3N1P/2P1NPP1/R2Q1RK1 b - - 0 12",
+  "reads": "src/services/planIdeas.reads.json",
+  "computer": "planIdeas",
+  "claim": "it drops back to d3, aimed at",
+  "id": "26ZXZEiudhA#28"
+ },
+ {
+  "video": "26ZXZEiudhA",
+  "idea": "...Qd6 also prepares ...e5, dissolving the weakness",
+  "fen": "r1b3k1/ppp1prb1/2nq2pp/3p4/3P1B2/2PN1N1P/PP3PP1/R2QK2R b KQ - 5 12",
+  "into": {
+   "fenBefore": "r1b1q1k1/ppp1prb1/2n3pp/3p4/3P1B2/2PN1N1P/PP3PP1/R2QK2R b KQ - 4 11",
+   "san": "Qd6"
+  },
+  "computer": "breakPrep",
+  "claim": "This gets the \u2026e5 break ready",
+  "id": "26ZXZEiudhA#148"
+ },
+ {
+  "video": "26ZXZEiudhA",
+  "idea": "...d5 after c3 sends the knight to a worse square",
+  "fen": "rnbq2k1/ppp1prb1/3p2pp/8/3PN3/5N1P/PPP2PP1/R1BQK2R w KQ - 0 9",
+  "san": "c3",
+  "computer": "purposeIdeas",
+  "claim": "takes c3 from your knight on e4: after \u2026d5 kicks it",
+  "id": "26ZXZEiudhA#144"
+ },
+ {
+  "video": "6si_sctYAS0",
+  "idea": "Provoking ...c4 was the point of Bd3",
+  "fen": "r1bqkbnr/pp3ppp/2n1p3/3pP3/2pP4/5N2/PPP1BPPP/RNBQK2R b KQkq - 1 6",
+  "prior": {
+   "fenBefore": "r1bqkbnr/pp3ppp/2n1p3/3pP3/2pP4/3B1N2/PPP2PPP/RNBQK2R w KQkq - 0 6",
+   "san": "Be2"
+  },
+  "computer": "planIdeas",
+  "claim": "drove your bishop back from d3, but it no longer presses on your pawn on d4",
+  "id": "6si_sctYAS0#17"
+ },
+ {
+  "video": "475QvJRimkI",
+  "idea": "The breakthrough came on the f-file and kingside, then the king fell",
+  "fen": "3kr3/ppqnn2p/2pNQRp1/8/4P3/2PB4/PP4P1/7K b - - 0 26",
+  "game": "475QvJRimkI",
+  "computer": "gameArcSteps",
+  "claim": "The breakthrough came on the f-file, on the kingside, with Rxf6",
+  "id": "475QvJRimkI#250"
+ },
+ {
+  "video": "475QvJRimkI",
+  "idea": "Black's dream: ...g5, ...h5, ...h4",
+  "fen": "2k2r2/ppqnn2p/2p2pp1/4b3/2N1P3/2PB1R1Q/PP4P1/5R1K w - - 0 23",
+  "computer": "planIdeas",
+  "claim": "Their hope is a pawn storm at your king on h1",
+  "id": "475QvJRimkI#200"
+ },
+ {
+  "video": "26ZXZEiudhA",
+  "idea": "Re4 wins the e6 pawn and then Black's position collapses",
+  "fen": "r2rb1k1/2p1n1pp/pp2Rp2/3n4/P2P1qN1/1P1B1N1P/2P2PP1/R2Q2K1 b - - 0 22",
+  "game": "26ZXZEiudhA",
+  "computer": "gameArcSteps",
+  "claim": "The breakthrough came on the e-file, in the centre, with Rxe6",
+  "id": "26ZXZEiudhA#53"
  }
 ]
