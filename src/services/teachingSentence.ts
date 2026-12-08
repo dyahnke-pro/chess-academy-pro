@@ -3019,6 +3019,7 @@ function dotPlan(p: PlanIdea): PlanIdea {
     case 'fianchetto-attack': return { ...p, close: ownN(p.close), develop: p.develop.map(own), trade: ownN(p.trade) };
     case 'storm-slow': return { ...p, piece: own(p.piece) };
     case 'storm-plan': return { ...p, pushes: p.pushes.map(own) };
+    case 'central-squares': return { ...p, moves: p.moves.map(own) };
     case 'majority-push': return { ...p, support: ownN(p.support), push: own(p.push) };
     case 'rooks-centre': return { ...p, open: p.open ? { ...p.open, move: own(p.open.move) } : null, behind: p.behind ? { ...p.behind, move: own(p.behind.move) } : null };
     case 'develop-next': return { ...p, moves: p.moves.map(own) };
@@ -3088,6 +3089,8 @@ export function renderPlanIdea(raw: PlanIdea, student: 'w' | 'b', key: string): 
       if (p.gPawn) out.push(`${Your} pawn on ${p.gPawn.support} backs a g-pawn push${p.gPawn.kicks ? `, and ${p.side === 'w' ? 'g5' : 'g4'} would kick ${their} knight off ${p.gPawn.kicks}` : ''}.`);
       return out.join(' ');
     }
+    case 'central-squares':
+      return `${Your} knight${p.moves.length > 1 ? 's have' : ' has'} a central square to go to: ${orList(p.moves)}, where no pawn of ${mine ? 'theirs' : 'yours'} hits ${p.moves.length > 1 ? 'them' : 'it'}. Put the pieces on central squares first.`;
     case 'storm-plan':
       return `With the kings on opposite wings, ${mine ? 'your' : 'their'} attacking plan is a pawn storm at ${their} king on ${p.king}: ${andList(p.pushes)}.`;
     case 'storm-slow':

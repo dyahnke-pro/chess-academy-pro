@@ -55,6 +55,7 @@ export type PlanIdea =
   | { kind: 'pawn-target'; side: Color; pawn: string; hitters: Array<{ move: string; piece: string }> }
   | { kind: 'capture-target'; side: Color; capture: string; recapture: string; pawn: string }
   | { kind: 'fianchetto-attack'; side: Color; king: string; bishop: string; close: string | null; develop: string[]; castleLong: boolean; trade: string | null; hPawn: { from: string; to: string; hits: string } | null; gPawn: { support: string; kicks: string | null } | null }
+  | { kind: 'central-squares'; side: Color; moves: readonly string[] }
   | { kind: 'storm-plan'; side: Color; king: string; pushes: readonly string[] }
   | { kind: 'storm-slow'; side: Color; pawn: string; contact: string; hook: string; pushes: number; piece: string }
   | { kind: 'majority-push'; side: Color; wing: 'queenside' | 'kingside'; count: number; against: number; pawn: string; support: string | null; push: string }
@@ -453,6 +454,40 @@ function stormSlow(c: Chess, fen: string, side: Color, lines: readonly EngineLin
   return { kind: 'storm-slow', side, pawn: hook.pawn, contact: hook.contact, hook: hook.hook, pushes, piece: piece.san };
 }
 
+
+
+// ── central-squares ────────────────────────────────────────────────────────
+const CENTRE_SQ = ['d4', 'e4', 'd5', 'e5'];
+/** Knights of `side` standing off the centre that can step onto a centre
+ *  square now (d4, e4, d5, e5, or c5/f5 · c4/f4 in the other half) where no
+ *  enemy pawn hits them and the exchange there loses nothing, and the
+ *  engine's good lines (within GOOD_CP of the best) play one of those jumps
+ *  in their first four plies: "put the pieces on central squares". */
+function centralSquares(c: Chess, fen: string, side: Color, lines: readonly EngineLine[]): PlanIdea | null {
+  if (lines.length === 0) return null;
+  const ring = new Set([...CENTRE_SQ, ...(side === 'w' ? ['c5', 'f5'] : ['c4', 'f4'])]);
+  const wm = withMover(fen, side); const b = c.turn() === side ? c : (wm ? load(wm) : null);
+  if (!b) return null;
+  const them = other(side);
+  const cand: Move[] = [];
+  for (const m of b.moves({ verbose: true })) {
+    if (m.piece !== 'n' || m.captured || ring.has(m.from) || !ring.has(m.to)) continue;
+    const t = load(b.fen()); if (!t) continue;
+    t.move({ from: m.from, to: m.to });
+    if (t.attackers(m.to as Square, them).some((s) => t.get(s)?.type === 'p')) continue;
+    const hit = t.attackers(m.to as Square, them).length;
+    if (hit > 0 && t.attackers(m.to as Square, side).length === 0) continue;
+    cand.push(m);
+  }
+  if (cand.length === 0) return null;
+  const ls = sortedLines(lines, c.turn());
+  const top = lineScore(ls[0], c.turn());
+  // The side to move: its good lines. The other side: its answer in any
+  // line the engine read (each is one of the mover's tries).
+  const played = ls.filter((l) => c.turn() !== side || top - lineScore(l, c.turn()) <= GOOD_CP).some((l) => playLine(fen, l.moves, 4).moves.some((x) => x.color === side && cand.some((m) => m.from === x.from && m.to === x.to)));
+  if (!played) return null;
+  return { kind: 'central-squares', side, moves: cand.map((m) => m.san) };
+}
 
 // ── storm-plan ─────────────────────────────────────────────────────────────
 /** Kings on opposite wings, `side` still has its queen and two or more pawns
@@ -1726,6 +1761,7 @@ export function planIdeas(input: PlanIdeasInput): PlanIdea[] {
     push(minorityAttack(c, input.fen, side));
     push(openFileKing(c, side));
     push(guard(() => stormPlan(c, input.fen, side, input.lines), null));
+    push(guard(() => centralSquares(c, input.fen, side, input.lines), null));
     push(guard(() => knightStarved(c, side), null));
     if (input.lines.length) {
       for (const r of route(input.fen, input.lines, side)) out.push(r);
@@ -1769,6 +1805,7 @@ export function planIdeaSquares(p: PlanIdea): string[] {
     case 'fianchetto-attack': return [p.king, p.bishop, ...(p.hPawn ? [p.hPawn.hits] : [])];
     case 'storm-slow': return [p.pawn, p.contact, p.hook];
     case 'storm-plan': return [...p.pushes, p.king];
+    case 'central-squares': return p.moves.map((m) => m.replace(/[^a-h1-8]/g, '').slice(-2));
     case 'majority-push': return [p.pawn, ...sqOf(p.push), ...(p.support ? sqOf(p.support) : [])];
     case 'rooks-centre': return [...(p.open ? sqOf(p.open.move) : []), ...(p.behind ? [p.behind.pawn] : [])];
     case 'develop-next': return p.moves.flatMap(sqOf);
@@ -1809,7 +1846,7 @@ export function planIdeaSquares(p: PlanIdea): string[] {
  *  off a fact's claim key (`plan-idea:<kind>:…`). */
 const PLAN_IDEA_KIND: Record<PlanIdea['kind'], IdeaKind> = {
   'chain-lever': 'structure', 'pawn-guard': 'guard', 'pawn-target': 'weakness', 'capture-target': 'weakness',
-  'fianchetto-attack': 'attack-king', 'storm-slow': 'attack-king', 'storm-plan': 'attack-king', 'majority-push': 'passed-pawn', 'rooks-centre': 'file',
+  'fianchetto-attack': 'attack-king', 'storm-slow': 'attack-king', 'storm-plan': 'attack-king', 'central-squares': 'center', 'majority-push': 'passed-pawn', 'rooks-centre': 'file',
   'develop-next': 'develop', swing: 'attack-king', 'castle-signal': 'king-safety', 'pawn-freed': 'prepare', 'target-shift': 'weakness',
   'base-choice': 'choice', 'material-open': 'plan', 'line-regain': 'win-material',
   route: 'route', 'pawn-offer': 'choice', 'minority-attack': 'structure', 'king-in': 'king-activity', 'rook-behind': 'file', 'open-file-king': 'attack-king', 'grab-or-develop': 'choice',
