@@ -2463,7 +2463,7 @@ export const BOARD_COMPUTERS = {
       if (!raw) return null;
       const mover = sideToMove(fenBefore);
       return fact({
-        key: `${shape.hitsPiece ? 'h' : '-'}|${shape.loose ?? ''}`, claims: [`influence:${san}`],
+        key: `${shape.hitsPiece ? 'h' : '-'}|${shape.loose ?? ''}`, claims: [`influence:${san}`, ...squares.filter((s) => ['d4', 'e4', 'd5', 'e5'].includes(s)).map((s) => `centre-square:${s}`)],
         text: student ? seatPieceReferences(raw, fenAfter, student) : raw, proof: NO_PROOF.description, squares,
         stakes: null, seat: !student || mover === student ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: fenAfter,
       });
