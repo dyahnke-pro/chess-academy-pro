@@ -13,11 +13,13 @@ import { sideToMoveAs, mateThreatsAgainst, mustDefendPieces } from './threatOut'
 import { legalSeeGainFor } from './positionReadingService';
 import { PIECE_NAMES } from '../types/tacticTypes';
 import { seatPieceWords } from './pieceRef';
+import { isOutpost } from './outpost';
+import { MATERIAL_VALUE } from './pieceValues';
 
 export interface MoveStop {
   /** `square`: a development square taken from their knight. `break`: their
    *  masters' pawn break, which would now lose material. */
-  kind: 'pin' | 'kick' | 'fork' | 'check' | 'square' | 'break' | 'mate' | 'attack';
+  kind: 'pin' | 'kick' | 'fork' | 'check' | 'square' | 'break' | 'mate' | 'attack' | 'landing';
   /** Their move it stops, as they would have played it (SAN). */
   san: string;
   /** "would pin your knight on c3 against your queen" — from the mover's seat. */
@@ -197,6 +199,38 @@ export function moveStops(fenBefore: string, san: string, mine: boolean): MoveSt
       }
     }
   }
+  // A SQUARE TAKEN FROM THEIR PIECE (Danya gold, move-purpose: "h5 stops
+  // Ng4 and kills all counterplay", "…Nd7 before …Nf6 so White cannot play
+  // Ne5"): a quiet knight, bishop or queen move of theirs that landed safely
+  // on an active square before the move (`activeLanding`: it hit a bigger or
+  // loose unit, came near the king, or sat on an outpost) and now loses
+  // material there, because the moved unit now covers the square.
+  {
+    const fb = sideToMoveAs(fenBefore, them0(me));
+    const fa = sideToMoveAs(fenAfter, them0(me));
+    let quiet = true;
+    try { quiet = !new Chess(fenBefore).move(san).captured; } catch { quiet = false; }
+    if (quiet && fb && fa && !boardIsCheck(fenAfter)) {
+      const seen = new Set<string>();
+      for (const x of new Chess(fb).moves({ verbose: true })) {
+        if (!['n', 'b', 'q'].includes(x.piece) || x.captured || x.san.includes('+')) continue;
+        if (x.to === moved.to || seen.has(x.to + x.from) || out.some((o) => o.san === dot(x.san))) continue;
+        const was = activeLanding(fenBefore, x.from, x.to);
+        if (!was || (typeof was.hit === 'object' && was.hit.square === moved.from)) continue;
+        let denied = false;
+        try {
+          const nb = new Chess(fa); nb.move({ from: x.from, to: x.to });
+          denied = legalSeeGainFor(nb.fen(), x.to as Square, me) > 0 && nb.attackers(x.to as Square, me).includes(moved.to as Square);
+        } catch { denied = false; }
+        if (!denied) continue;
+        seen.add(x.to + x.from);
+        const theirs = mine ? 'their' : 'your';
+        const lander = `${theirs} ${NAME[x.piece] ?? 'piece'} on ${x.from}`;
+        const would = landingWords(was, mine);
+        out.push({ kind: 'landing', san: dot(x.san), would: `would put ${lander} on ${x.to}, where it ${would}`, clause: `takes ${x.to} from ${lander}, where it ${would}`, squares: [x.to, x.from, ...(typeof was.hit === 'object' ? [was.hit.square] : was.hit === 'king' ? [was.king] : [])] });
+      }
+    }
+  }
   // A SQUARE TAKEN FROM THEIR KNIGHT ("e5 prevents Nf6", "takes c6 away from
   // the knight"): a knight still at home, its natural square now hit by the
   // mover's pawn and not before. Only a pawn move takes a square for good.
@@ -217,6 +251,91 @@ export function moveStops(fenBefore: string, san: string, mine: boolean): MoveSt
     }
   }
   return out;
+}
+
+function them0(c: Color): Color { return c === 'w' ? 'b' : 'w'; }
+
+/** What a piece landing on a square would do there. */
+export interface ActiveLanding {
+  /** A unit it hits (bigger than it, or loose), the king it comes near, or an outpost. */
+  hit: { square: string; piece: string } | 'king' | 'outpost';
+  /** The king it comes near ('king'). */
+  king: string;
+}
+
+/** WHERE A PIECE WANTS TO GO (one predicate, read by `moveStops` — a square
+ *  the move takes away — and by `whyNotMove` — a square a try hands over):
+ *  the knight, bishop or queen on `from` (either side; it moves as if on
+ *  turn) lands on `to` safely and, there, hits a unit of the other side worth
+ *  more than it or left loose, comes within two squares of the other king,
+ *  or stands on an outpost in the other side's half. Null otherwise. */
+export function activeLanding(fen: string, from: string, to: string): ActiveLanding | null {
+  let b: Chess;
+  try { b = new Chess(fen); } catch { return null; }
+  const p = b.get(from as Square);
+  if (!p || !['n', 'b', 'q'].includes(p.type)) return null;
+  const side = p.color; const other = them0(side);
+  const rel = side === 'w' ? Number(to[1]) : 9 - Number(to[1]);
+  if (rel <= 2) return null;
+  const f = sideToMoveAs(fen, side);
+  if (!f) return null;
+  let land: Chess;
+  try { land = new Chess(f); const m = land.move({ from, to }); if (!m || m.captured || m.san.includes('+')) return null; } catch { return null; }
+  if (legalSeeGainFor(land.fen(), to as Square, other) > 0) return null;
+  const kingSq = land.board().flat().find((c) => c && c.type === 'k' && c.color === other)?.square ?? '';
+  const v = MATERIAL_VALUE[p.type] ?? 0;
+  const before = new Chess(f);
+  const hitBefore = new Set<string>();
+  for (const row of before.board()) for (const c of row) if (c && c.color === other && before.attackers(c.square, side).includes(from as Square)) hitBefore.add(c.square);
+  for (const row of land.board()) for (const c of row) {
+    if (!c || c.color !== other || c.type === 'k' || hitBefore.has(c.square)) continue;
+    if (!land.attackers(c.square, side).includes(to as Square)) continue;
+    // A queen only counts where it hits a loose piece (it is the biggest unit).
+    if (p.type === 'q' && (c.type === 'p' || legalSeeGainFor(land.fen(), c.square, side) <= 0)) continue;
+    if ((MATERIAL_VALUE[c.type] ?? 0) > v || legalSeeGainFor(land.fen(), c.square, side) > 0) return { hit: { square: c.square, piece: c.type }, king: kingSq };
+  }
+  // Coming at the king counts only against a castled king (an uncastled one
+  // has every square around it hit in the opening) and never for the queen.
+  if (kingSq && p.type !== 'q' && 'abcgh'.includes(kingSq[0]) && kingSq[1] === (other === 'w' ? '1' : '8')) {
+    for (let df = -2; df <= 2; df += 1) for (let dr = -2; dr <= 2; dr += 1) {
+      const fc = kingSq.charCodeAt(0) + df; const rr = Number(kingSq[1]) + dr;
+      if (fc < 97 || fc > 104 || rr < 1 || rr > 8 || (df === 0 && dr === 0)) continue;
+      const sq = `${String.fromCharCode(fc)}${rr}` as Square;
+      if (land.attackers(sq, side).includes(to as Square) && !new Chess(f).attackers(sq, side).includes(from as Square) && Math.abs(df) <= 1 && Math.abs(dr) <= 1) return { hit: 'king', king: kingSq };
+    }
+    // A knight or bishop that steps within two squares of the king.
+    const d = Math.max(Math.abs(to.charCodeAt(0) - kingSq.charCodeAt(0)), Math.abs(Number(to[1]) - Number(kingSq[1])));
+    if (p.type !== 'q' && d <= 2) return { hit: 'king', king: kingSq };
+    // A knight one hop from a check (his "Ng4 … Nf6+").
+    if (p.type === 'n') {
+      const kf = kingSq.charCodeAt(0); const kr = Number(kingSq[1]);
+      for (const [a, c] of [[1, 2], [2, 1], [-1, 2], [-2, 1], [1, -2], [2, -1], [-1, -2], [-2, -1]]) {
+        const fc = to.charCodeAt(0) + a; const rr = Number(to[1]) + c;
+        if (fc < 97 || fc > 104 || rr < 1 || rr > 8) continue;
+        const hop = `${String.fromCharCode(fc)}${rr}`;
+        const checks = [[1, 2], [2, 1], [-1, 2], [-2, 1], [1, -2], [2, -1], [-1, -2], [-2, -1]].some(([x, y]) => fc + x === kf && rr + y === kr);
+        if (!checks || land.get(hop as Square)?.color === side) continue;
+        // the check lands safely
+        const again = sideToMoveAs(land.fen(), side);
+        try {
+          const h = new Chess(again ?? ''); const hm = h.move({ from: to, to: hop });
+          if (hm && legalSeeGainFor(h.fen(), hop as Square, other) <= 0) return { hit: 'king', king: kingSq };
+        } catch { /* the hop is not legal */ }
+      }
+    }
+  }
+  if (p.type !== 'q' && rel >= 4 && rel <= 6 && isOutpost(land, to, side, false)) return { hit: 'outpost', king: kingSq };
+  return null;
+}
+
+/** "would hit your queen on d8" / "would come at your king on g8" /
+ *  "would sit on an outpost", from the seat of the side the piece is against.
+ *  `mine`: the words speak to the student as the side the piece is against. */
+export function landingWords(l: ActiveLanding, mine: boolean): string {
+  const own = mine ? 'your' : 'their';
+  if (typeof l.hit === 'object') return `would hit ${own} ${NAME[l.hit.piece] ?? 'piece'} on ${l.hit.square}`;
+  if (l.hit === 'king') return `would come at ${own} king on ${l.king}`;
+  return 'would sit on an outpost no pawn can kick it from';
 }
 
 /** The knights' natural squares, by their home square. */
