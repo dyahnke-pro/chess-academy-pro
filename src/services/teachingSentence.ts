@@ -4337,3 +4337,15 @@ export function renderKeepTheBishop(v: { mine: boolean; kick: string; bishop: st
     ], stemKeyOf(`${v.kick}|${v.bishop}`))
     : `Your ${v.kick} hits their bishop on ${v.bishop}: on ${traded} your knight can take it, so expect it to go to ${keep}.`;
 }
+
+/** THE BETTER KNIGHT IN A KNIGHT ENDING (`knightVsKnight`). `mine`: the
+ *  better knight is the student's. No counts said. */
+export function renderKnightVsKnight(v: { mine: boolean; good: string; bad: string; badSquares: number }): string {
+  const nowhere = v.badSquares === 0 ? 'nowhere safe to go' : 'almost nowhere safe to go';
+  return v.mine
+    ? rotateStem([
+      `In this knight ending your knight on ${v.good} is far better than theirs: their knight on ${v.bad} has ${nowhere}.`,
+      `Your knight on ${v.good} has squares everywhere, while theirs on ${v.bad} has ${nowhere}. In a knight ending that is a real edge.`,
+    ], stemKeyOf(`${v.good}|${v.bad}`))
+    : `In this knight ending their knight on ${v.good} is far better than yours: your knight on ${v.bad} has ${nowhere}.`;
+}
