@@ -3388,6 +3388,11 @@ export function renderWhyNot(d: WhyNotData): string {
       first = `If ${d.name}, ${r.reply} answers it: ${opp} ${r.piece} steps from ${r.from} to ${r.to}${tail}`;
       break;
     }
+    case 'escapes':
+      first = r.safe.length === 1
+        ? `${d.name} hits ${opp} ${r.piece} on ${r.from}, but it does not trap it: it still has ${r.to}, and ${r.reply} goes there`
+        : `${d.name} hits ${opp} ${r.piece} on ${r.from}, but it does not trap it: it still has ${r.safe.join(' and ')}, and ${r.reply} gets out`;
+      break;
     case 'block-guard':
       first = `${d.name} also hits ${opp} ${r.piece} on ${r.square}, but ${r.reply} blocks the check and guards it`;
       break;

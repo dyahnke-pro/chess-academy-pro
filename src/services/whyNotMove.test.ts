@@ -255,3 +255,17 @@ describe('the lure: a check-capture the king takes, then a check that wins (Naro
     expect(lures.map((x) => x.san)).toEqual(['Nf6']);
   });
 });
+
+describe('not a trap: the hit queen still has a safe square (Naroditsky, 26ZXZEiudhA)', () => {
+  const FEN = 'r2rb1k1/2p1n1pp/pp2pp2/3n4/P2P1qN1/1P1B1N1P/2P2PP1/R2QR1K1 w - - 2 22';
+  const READS: WeighRead[] = [
+    { evaluation: 309, mate: null, moves: ['e1e6', 'd5c3', 'g2g3', 'f4g4', 'h3g4', 'c3d1', 'e6e7', 'd1c3', 'e7c7', 'c3d5', 'd3c4', 'e8f7', 'c7c6', 'g8f8'] },
+    { evaluation: 145, mate: null, moves: ['c2c4', 'd5b4', 'e1e6', 'b4d3', 'd1d3', 'e8g6', 'd3e3', 'f4e3', 'g4e3', 'g8f8', 'd4d5'] },
+    { evaluation: -8, mate: null, moves: ['e1e4', 'f4d6', 'e4e1', 'd5f4', 'd3f1', 'c7c5', 'g2g3', 'f4d5', 'd4c5', 'd6c5', 'e1e6', 'e8f7', 'e6e1', 'e7f5'] },
+  ];
+  it('Re4 hits the queen on f4 but it still has d6 (and f5), and …Qd6 goes there', () => {
+    const w = whyNotMove({ fen: FEN, student: 'w', rating: 1500, reads: READS, played: null, priorMove: null }).find((x) => x.san === 'Re4' && x.reason.kind === 'escapes');
+    expect(w?.reason).toMatchObject({ piece: 'queen', from: 'f4', to: 'd6' });
+    expect((w?.reason as { safe: string[] }).safe.sort()).toEqual(['d6', 'f5']);
+  });
+});
