@@ -3102,6 +3102,7 @@ export function renderPlanIdea(raw: PlanIdea, student: 'w' | 'b', key: string): 
       return out.join(' ');
     }
     case 'develop-next':
+      if (p.then) return `${mine ? 'Finish development' : 'They finish development'} before going after ${their} pawn on ${p.then}: ${p.moves.length === 1 ? p.moves[0] : `${p.moves[0]}, then ${andList(p.moves.slice(1))}`}${p.moves.length === 1 ? castleWords(p.moves[0]) : ''} first.`;
       return p.moves.length === 1
         ? (mine ? `Next comes development: ${p.moves[0]}${castleWords(p.moves[0])}.` : `Their plan is development: ${p.moves[0]}${castleWords(p.moves[0])}.`)
         : `${openSentence(mine ? 'the development plan' : 'their development plan')}: ${p.moves[0]} first, then ${andList(p.moves.slice(1))}.`;

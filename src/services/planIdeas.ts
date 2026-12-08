@@ -59,7 +59,7 @@ export type PlanIdea =
   | { kind: 'storm-slow'; side: Color; pawn: string; contact: string; hook: string; pushes: number; piece: string; storm: { king: string; moves: readonly string[] } | null }
   | { kind: 'majority-push'; side: Color; wing: 'queenside' | 'kingside'; count: number; against: number; pawn: string; support: string | null; push: string }
   | { kind: 'rooks-centre'; side: Color; open: { file: string; move: string } | null; behind: { pawn: string; move: string } | null }
-  | { kind: 'develop-next'; side: Color; moves: string[] }
+  | { kind: 'develop-next'; side: Color; moves: string[]; then?: string }
   | { kind: 'swing'; side: Color; move: string; piece: string; king: string; gain: number; first: boolean; best: boolean }
   | { kind: 'castle-signal'; side: Color; move: string; king: string }
   | { kind: 'pawn-freed'; side: Color; move: string; pawn: string; pushes: string[]; hits: string }
@@ -1857,6 +1857,14 @@ export function planIdeas(input: PlanIdeasInput): PlanIdea[] {
   if (input.prior && input.priorLines?.length) { const g = grabOrDevelop(input.prior, input.priorLines); if (g) out.push(g); }
   if (input.prior && input.priorLines?.length && input.lines.length) { const pm = practicalMove(input.prior, input.fen, input.lines, input.priorLines); if (pm) out.push(pm); }
   { const d = guard(() => developLag(c, input.fen, input.lines), null); if (d) out.push(d); }
+  // DEVELOPMENT BEFORE THE TARGET (his "finish development before going after
+  // c4"): a side with development still to do and a pawn of theirs to win —
+  // the development plan says the target comes after it.
+  for (const p of out) {
+    if (p.kind !== 'develop-next') continue;
+    const t = out.find((x) => x.kind === 'pawn-target' && x.side === p.side);
+    if (t && t.kind === 'pawn-target') p.then = t.pawn;
+  }
   if (input.prior) {
     for (const p of [guard(() => targetGone(input.prior!, input.fen), null), castleSignal(input.prior, input.fen), pawnFreed(input.prior, input.fen), targetShift(input.prior, input.fen)]) if (p) out.push(p);
   }
