@@ -1,63 +1,183 @@
 {
  "measured": "2026-12-08",
- "videos": [
-  "-FRuDd_oXz4",
-  "-Y5bZoD6TM0",
-  "0ipLPOAN_m8",
-  "1AMYr01rkHE",
-  "1rcEbI44WqE",
-  "25w0mYsx_Lk",
-  "358seoKegqA",
-  "3XUh57mV8a8",
-  "3nyxVHwDCTY",
-  "6si_sctYAS0",
-  "8O4UG9NtUoM",
-  "91lZ8sfu-XU",
-  "AtNlFBWBWPw",
-  "D7sbbap9lIc",
-  "Dj_hLEdDpAg",
-  "DqBi8Zt412s",
-  "HvrXmUORIcQ",
-  "INCkZzSMk98",
-  "J4WzTSR3hmo",
-  "JzGMXud3GWE",
-  "KAH-POAsnyE",
-  "KwbAHRLJ1RY",
-  "Lkxw7bVvnHs",
-  "MMELgpZ4CeQ",
-  "Mre1JH64oWs",
-  "Nd2NeAbF3k8",
-  "OE2pJpVVzYw",
-  "OMpuTbOzyoc",
-  "QJ3YfBMrVls",
-  "QVw89_6fh2Y"
- ],
- "gamePlies": 1993,
- "note": "moments where he says each kind, per game ply (live + review talk; held-out videos excluded). Target bench fire rate for the computers owning that kind, summed across owners.",
- "perPly": {
-  "plan": 0.5319,
-  "evaluation": 0.4862,
-  "move-purpose": 0.2735,
-  "other": 0.2308,
-  "decision-weight": 0.2298,
-  "why-not-move": 0.2213,
-  "tactic-found": 0.1947,
-  "principle": 0.1942,
-  "threat-made": 0.137,
-  "practical": 0.1204,
-  "opening-name": 0.1084,
-  "habit": 0.1004,
-  "weakness": 0.0978,
-  "threat-answered": 0.0943,
-  "piece-square": 0.0823,
-  "history": 0.0487,
-  "king-safety": 0.0477,
-  "move-only": 0.0457,
-  "trade": 0.0411,
-  "tactic-missed": 0.0346,
-  "other-game": 0.0331,
-  "endgame-technique": 0.0231,
-  "pawn-break": 0.008,
-  "plan-change": 0.005
+ "source": "33 Haiku-tagged videos (labels) + 397 more videos predicted by a TF-IDF classifier trained on them, calibrated by its leave-videos-out rate error; the 8 held-out videos excluded from training and rates",
+ "videos": 430,
+ "spokenMoments": 61418,
+ "accuracy": "rate error per kind leave-videos-out: <=7% for plan, evaluation, move purpose, decision weight, why-not, principle, tactic found; 11-24% (underestimates, corrected by calibration) for the rarer kinds. Lead's eye check of 25 random predictions: clear cases right, misses on opening theory and quiet plans \u2014 good for rates, not for per-idea labels.",
+ "perPlyNote": "perPlyApprox = per spoken moment x 1.88 (moments per game ply on the 30 tagged videos with matched games). Compare bench fire rates (per board) against perPlyApprox.",
+ "rates": {
+  "plan": {
+   "perMoment": 0.276,
+   "perPlyApprox": 0.5195,
+   "classifierRateErr": 0.004
+  },
+  "evaluation": {
+   "perMoment": 0.2642,
+   "perPlyApprox": 0.4972,
+   "classifierRateErr": 0.004
+  },
+  "move-purpose": {
+   "perMoment": 0.1376,
+   "perPlyApprox": 0.259,
+   "classifierRateErr": 0.065
+  },
+  "decision-weight": {
+   "perMoment": 0.124,
+   "perPlyApprox": 0.2335,
+   "classifierRateErr": 0.019
+  },
+  "other": {
+   "perMoment": 0.1206,
+   "perPlyApprox": 0.227,
+   "classifierRateErr": 0.086
+  },
+  "why-not-move": {
+   "perMoment": 0.1182,
+   "perPlyApprox": 0.2224,
+   "classifierRateErr": 0.031
+  },
+  "tactic-found": {
+   "perMoment": 0.1088,
+   "perPlyApprox": 0.2047,
+   "classifierRateErr": 0.062
+  },
+  "principle": {
+   "perMoment": 0.1082,
+   "perPlyApprox": 0.2037,
+   "classifierRateErr": 0.053
+  },
+  "threat-made": {
+   "perMoment": 0.0785,
+   "perPlyApprox": 0.1478,
+   "classifierRateErr": 0.121
+  },
+  "practical": {
+   "perMoment": 0.0737,
+   "perPlyApprox": 0.1388,
+   "classifierRateErr": 0.128
+  },
+  "habit": {
+   "perMoment": 0.0631,
+   "perPlyApprox": 0.1187,
+   "classifierRateErr": 0.133
+  },
+  "opening-name": {
+   "perMoment": 0.0553,
+   "perPlyApprox": 0.1042,
+   "classifierRateErr": 0.185
+  },
+  "threat-answered": {
+   "perMoment": 0.0507,
+   "perPlyApprox": 0.0955,
+   "classifierRateErr": 0.162
+  },
+  "weakness": {
+   "perMoment": 0.0505,
+   "perPlyApprox": 0.0951,
+   "classifierRateErr": 0.113
+  },
+  "piece-square": {
+   "perMoment": 0.0434,
+   "perPlyApprox": 0.0817,
+   "classifierRateErr": 0.159
+  },
+  "history": {
+   "perMoment": 0.0252,
+   "perPlyApprox": 0.0475,
+   "classifierRateErr": 0.183
+  },
+  "move-only": {
+   "perMoment": 0.025,
+   "perPlyApprox": 0.047,
+   "classifierRateErr": 0.184
+  },
+  "king-safety": {
+   "perMoment": 0.0233,
+   "perPlyApprox": 0.0439,
+   "classifierRateErr": 0.167
+  },
+  "tactic-missed": {
+   "perMoment": 0.0214,
+   "perPlyApprox": 0.0403,
+   "classifierRateErr": 0.245
+  },
+  "trade": {
+   "perMoment": 0.0202,
+   "perPlyApprox": 0.038,
+   "classifierRateErr": 0.186
+  },
+  "other-game": {
+   "perMoment": 0.0187,
+   "perPlyApprox": 0.0352,
+   "classifierRateErr": 0.177
+  },
+  "endgame-technique": {
+   "perMoment": 0.0125,
+   "perPlyApprox": 0.0234,
+   "classifierRateErr": 0.168
+  }
+ },
+ "previous30Videos": {
+  "measured": "2026-12-08",
+  "videos": [
+   "-FRuDd_oXz4",
+   "-Y5bZoD6TM0",
+   "0ipLPOAN_m8",
+   "1AMYr01rkHE",
+   "1rcEbI44WqE",
+   "25w0mYsx_Lk",
+   "358seoKegqA",
+   "3XUh57mV8a8",
+   "3nyxVHwDCTY",
+   "6si_sctYAS0",
+   "8O4UG9NtUoM",
+   "91lZ8sfu-XU",
+   "AtNlFBWBWPw",
+   "D7sbbap9lIc",
+   "Dj_hLEdDpAg",
+   "DqBi8Zt412s",
+   "HvrXmUORIcQ",
+   "INCkZzSMk98",
+   "J4WzTSR3hmo",
+   "JzGMXud3GWE",
+   "KAH-POAsnyE",
+   "KwbAHRLJ1RY",
+   "Lkxw7bVvnHs",
+   "MMELgpZ4CeQ",
+   "Mre1JH64oWs",
+   "Nd2NeAbF3k8",
+   "OE2pJpVVzYw",
+   "OMpuTbOzyoc",
+   "QJ3YfBMrVls",
+   "QVw89_6fh2Y"
+  ],
+  "gamePlies": 1993,
+  "note": "moments where he says each kind, per game ply (live + review talk; held-out videos excluded). Target bench fire rate for the computers owning that kind, summed across owners.",
+  "perPly": {
+   "plan": 0.5319,
+   "evaluation": 0.4862,
+   "move-purpose": 0.2735,
+   "other": 0.2308,
+   "decision-weight": 0.2298,
+   "why-not-move": 0.2213,
+   "tactic-found": 0.1947,
+   "principle": 0.1942,
+   "threat-made": 0.137,
+   "practical": 0.1204,
+   "opening-name": 0.1084,
+   "habit": 0.1004,
+   "weakness": 0.0978,
+   "threat-answered": 0.0943,
+   "piece-square": 0.0823,
+   "history": 0.0487,
+   "king-safety": 0.0477,
+   "move-only": 0.0457,
+   "trade": 0.0411,
+   "tactic-missed": 0.0346,
+   "other-game": 0.0331,
+   "endgame-technique": 0.0231,
+   "pawn-break": 0.008,
+   "plan-change": 0.005
+  }
  }
 }
