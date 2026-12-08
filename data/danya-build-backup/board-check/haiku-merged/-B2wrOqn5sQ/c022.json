@@ -1,0 +1,287 @@
+{
+ "moments": [
+  {
+   "i": 56,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "the streamer needs to cover the d4 square.",
+     "moves": [],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 1722.5,
+     "fen": "rn1q1rk1/pp2ppbp/2n3p1/2p5/5B2/1BN5/PPP1QPPP/R3K1NR w KQ - 2 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 22,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1722.3
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "Ne4 is not the end of the world.",
+     "moves": [
+      "Ne4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 1722.5,
+     "fen": "rn1q1rk1/pp2ppbp/2n3p1/2p5/5B2/1BN5/PPP1QPPP/R3K1NR w KQ - 2 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 22,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1722.3
+    },
+    {
+     "kind": "habit",
+     "about": "try",
+     "text": "Charlie should not fear the knight coming to e4.",
+     "moves": [
+      "Ne4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 1722.5,
+     "fen": "rn1q1rk1/pp2ppbp/2n3p1/2p5/5B2/1BN5/PPP1QPPP/R3K1NR w KQ - 2 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 22,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1722.3
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White is still winning.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 1722.5,
+     "fen": "rn1q1rk1/pp2ppbp/2n3p1/2p5/5B2/1BN5/PPP1QPPP/R3K1NR w KQ - 2 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 22,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1722.3
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Qa5 is the queen move he means.",
+     "moves": [
+      "Qa5"
+     ],
+     "squares": [
+      "a5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 1722.5,
+     "fen": "rn1q1rk1/pp2ppbp/2n3p1/2p5/5B2/1BN5/PPP1QPPP/R3K1NR w KQ - 2 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 22,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1722.3
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Charlie needs to bring his knight out.",
+     "moves": [],
+     "squares": [],
+     "pieces": [
+      "knight"
+     ],
+     "checked": "added-by-checker",
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 1722.5,
+     "fen": "rn1q1rk1/pp2ppbp/2n3p1/2p5/5B2/1BN5/PPP1QPPP/R3K1NR w KQ - 2 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 22,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1722.3
+    }
+   ]
+  },
+  {
+   "i": 57,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Warns against letting Black win this fight.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 1757.5,
+     "fen": "rn1q1rk1/pp2ppbp/2n3p1/2p5/5B2/1BN5/PPP1QPPP/R3K1NR w KQ - 2 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1757.9
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Bd2 would pause his development, which worries him.",
+     "moves": [
+      "Bd2"
+     ],
+     "squares": [
+      "d2"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 1757.5,
+     "fen": "rn1q1rk1/pp2ppbp/2n3p1/2p5/5B2/1BN5/PPP1QPPP/R3K1NR w KQ - 2 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1757.9
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Nd4 is annoying.",
+     "moves": [
+      "Nd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 1757.5,
+     "fen": "rn1q1rk1/pp2ppbp/2n3p1/2p5/5B2/1BN5/PPP1QPPP/R3K1NR w KQ - 2 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1757.9
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Knight to f3 is what he has to play here.",
+     "moves": [
+      "Nf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 1757.5,
+     "fen": "rn1q1rk1/pp2ppbp/2n3p1/2p5/5B2/1BN5/PPP1QPPP/R3K1NR w KQ - 2 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1757.9
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Moving the queen here repeats an earlier blunder.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 1757.5,
+     "fen": "rn1q1rk1/pp2ppbp/2n3p1/2p5/5B2/1BN5/PPP1QPPP/R3K1NR w KQ - 2 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1757.9
+    },
+    {
+     "kind": "habit",
+     "about": "try",
+     "text": "Moving the queen is one of Charlie's favorites.",
+     "moves": [],
+     "squares": [],
+     "pieces": [
+      "queen"
+     ],
+     "checked": "added-by-checker",
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 1757.5,
+     "fen": "rn1q1rk1/pp2ppbp/2n3p1/2p5/5B2/1BN5/PPP1QPPP/R3K1NR w KQ - 2 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1757.9
+    }
+   ]
+  }
+ ]
+}

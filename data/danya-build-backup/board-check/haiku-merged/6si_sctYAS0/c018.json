@@ -157,9 +157,9 @@
       }
      ],
      "fenBank": "r1bqk1nr/pp3ppp/2n1p3/2bpP3/3p4/3B1N2/PPPN1PPP/R1BQ1RK1 b kq - 5 7",
-     "boardT": 1122.5,
-     "fen": "r1bqk1nr/pp3ppp/2n1p3/2bpP3/3p4/3B1N2/PPPN1PPP/R1BQ1RK1 b kq - 5 7",
-     "boardCheck": "ok",
+     "boardT": 1127.5,
+     "fen": "r1bqk2r/pp2nppp/2n1p3/2bpP3/3p4/1N1B1N2/PPP2PPP/R1BQ1RK1 b kq - 7 8",
+     "boardCheck": "fixed",
      "boardKind": "line",
      "boardBase": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
      "boardLine": [
@@ -168,9 +168,11 @@
       "Nc6",
       "O-O",
       "Bc5",
-      "Nbd2"
+      "Nbd2",
+      "Nge7",
+      "Nb3"
      ],
-     "boardTop": 63,
+     "boardTop": 64,
      "boardMargin": 2,
      "boardRunMargin": 2,
      "boardsInSpan": 3,
@@ -205,7 +207,7 @@
       "Bc5",
       "Nbd2"
      ],
-     "boardTop": 63,
+     "boardTop": 64,
      "boardMargin": 2,
      "boardRunMargin": 2,
      "boardsInSpan": 3,
@@ -327,7 +329,7 @@
       }
      ],
      "fenBank": "r1bqk2r/pp2nppp/1bn1p3/3pP3/3p4/1N1B1N2/PPP2PPP/R1BQR1K1 b kq - 9 9",
-     "boardT": 1142.5,
+     "boardT": 1137.5,
      "fen": "r1bqk2r/pp2nppp/1bn1p3/3pP3/3p4/1N1B1N2/PPP2PPP/R1BQR1K1 b kq - 9 9",
      "boardCheck": "ok",
      "boardKind": "line",
@@ -341,13 +343,13 @@
       "Nbd2",
       "Nge7",
       "Nb3",
-      "Bb6",
-      "Re1"
+      "Bb6"
      ],
      "boardTop": 64,
      "boardMargin": 2,
      "boardRunMargin": 2,
      "boardsInSpan": 2,
+     "boardAdjacentVia": "Re1",
      "t": 1141.8
     }
    ]

@@ -1,0 +1,324 @@
+{
+ "moments": [
+  {
+   "i": 127,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Even with the queens on an x-ray line there is no discovery after Nxh3.",
+     "moves": [
+      "Nxh3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 2002.5,
+     "fen": "r1b2rk1/p1p2ppp/3p4/2pP2qP/2P1Pp2/3B1Q2/P1P2PK1/R4RN1 w - - 2 21",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20",
+     "boardLine": [
+      "Qg5+"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2012.2
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "The knight on g1 has real defensive power.",
+     "moves": [
+      "Ng1"
+     ],
+     "squares": [
+      "g1"
+     ],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 2002.5,
+     "fen": "r1b2rk1/p1p2ppp/3p4/2pP2qP/2P1Pp2/3B1Q2/P1P2PK1/R4RN1 w - - 2 21",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20",
+     "boardLine": [
+      "Qg5+"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2012.2
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "If Black checks twice, Nh3 follows and the queen on f3 is still a factor.",
+     "moves": [
+      "Nh3"
+     ],
+     "squares": [
+      "h3",
+      "f3"
+     ],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 2002.5,
+     "fen": "r1b2rk1/p1p2ppp/3p4/2pP2qP/2P1Pp2/3B1Q2/P1P2PK1/R4RN1 w - - 2 21",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20",
+     "boardLine": [
+      "Qg5+"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2012.2
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Bg4 is a line that had to be calculated.",
+     "moves": [
+      "Bg4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 2002.5,
+     "fen": "r1b2rk1/p1p2ppp/3p4/2pP2qP/2P1Pp2/3B1Q2/P1P2PK1/R4RN1 w - - 2 21",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20",
+     "boardLine": [
+      "Qg5+"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2012.2
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Queen back to g2 consolidates White, and then Qg3 leaves White comfortable.",
+     "moves": [
+      "Qg2",
+      "Qg3"
+     ],
+     "squares": [
+      "g2",
+      "g3"
+     ],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 2002.5,
+     "fen": "r1b2rk1/p1p2ppp/3p4/2pP2qP/2P1Pp2/3B1Q2/P1P2PK1/R4RN1 w - - 2 21",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20",
+     "boardLine": [
+      "Qg5+"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2012.2
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After Qxh5 and Rg1, Black is forced to trade on h3 because of a threat on g7.",
+     "moves": [
+      "Qxh5",
+      "Rg1",
+      "Nxh3"
+     ],
+     "squares": [
+      "h5",
+      "g1",
+      "h3",
+      "g7"
+     ],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 2002.5,
+     "fen": "r1b2rk1/p1p2ppp/3p4/2pP2qP/2P1Pp2/3B1Q2/P1P2PK1/R4RN1 w - - 2 21",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20",
+     "boardLine": [
+      "Qg5+"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2012.2
+    }
+   ]
+  },
+  {
+   "i": 128,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Situations like this simply have to be calculated; there is no way around it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 2042.5,
+     "fen": "r1b1r1k1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 w - - 2 21",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20",
+     "boardLine": [
+      "Re8"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2043.7
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If Black starts with Bg4, Nh3 still counter-attacks the queen.",
+     "moves": [
+      "Bg4",
+      "Nh3"
+     ],
+     "squares": [
+      "g4",
+      "h3"
+     ],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 2042.5,
+     "fen": "r1b1r1k1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 w - - 2 21",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20",
+     "boardLine": [
+      "Re8"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2043.7
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The correct idea was a rook lift that does the same job without trading the bishops.",
+     "moves": [
+      "Rg5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 2042.5,
+     "fen": "r1b1r1k1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 w - - 2 21",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20",
+     "boardLine": [
+      "Re8"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2043.7
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Do not trade the bishops when a bishop is a key attacking asset.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 2042.5,
+     "fen": "r1b1r1k1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 w - - 2 21",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20",
+     "boardLine": [
+      "Re8"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2043.7
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Lifting the rook to g5 threatens checkmate, so White has to run.",
+     "moves": [
+      "Rg5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 2042.5,
+     "fen": "r1b1r1k1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 w - - 2 21",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20",
+     "boardLine": [
+      "Re8"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2043.7
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Viewers can try to work out this line themselves.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 2042.5,
+     "fen": "r1b1r1k1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 w - - 2 21",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20",
+     "boardLine": [
+      "Re8"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2043.7
+    }
+   ]
+  }
+ ]
+}

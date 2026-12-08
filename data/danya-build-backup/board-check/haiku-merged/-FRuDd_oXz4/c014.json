@@ -1,0 +1,314 @@
+{
+ "moments": [
+  {
+   "i": 56,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "Black's f5 does not look that scary, because White can simply take the pawn.",
+     "moves": [
+      "f5",
+      "exf5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/p1p3pp/3p4/2pP1p1P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 w - - 0 21",
+     "boardT": 897.5,
+     "fen": "r1b2rk1/p1p3pp/3p4/2pP1p1P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 w - - 0 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 40,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 895.9
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Qh3 is met by Qg5 check, which is very nasty.",
+     "moves": [
+      "Qh3",
+      "Qg5"
+     ],
+     "squares": [
+      "h3",
+      "g5"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/p1p3pp/3p4/2pP1p1P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 w - - 0 21",
+     "boardT": 897.5,
+     "fen": "r1b2rk1/p1p3pp/3p4/2pP1p1P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 w - - 0 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 40,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 895.9
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The position is still very scary in general, but White may be on the way to consolidating.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/p1p3pp/3p4/2pP1p1P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 w - - 0 21",
+     "boardT": 897.5,
+     "fen": "r1b2rk1/p1p3pp/3p4/2pP1p1P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 w - - 0 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 40,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 895.9
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "He thinks White has to take the pawn.",
+     "moves": [
+      "exf5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/p1p3pp/3p4/2pP1p1P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 w - - 0 21",
+     "boardT": 897.5,
+     "fen": "r1b2rk1/p1p3pp/3p4/2pP1p1P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 w - - 0 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 40,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 895.9
+    }
+   ]
+  },
+  {
+   "i": 57,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Rook a1 to e1 is a possibility, though he likes another prospect more.",
+     "moves": [
+      "Rae1"
+     ],
+     "squares": [
+      "a1",
+      "e1"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/p1p3pp/3p4/2pP1P1P/2P2p1q/3B1Q2/P1P2PK1/R4RN1 b - - 0 21",
+     "boardT": 912.5,
+     "fen": "r4rk1/p1p3pp/3p4/2pP1b1P/2P2p1q/3B1Q2/P1P2PK1/R4RN1 w - - 0 22",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 42,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 910.8
+    }
+   ]
+  },
+  {
+   "i": 58,
+   "ideas": [
+    {
+     "kind": "trade",
+     "about": "board",
+     "text": "Trading bishops reduces the attack's power, but it lets the rook into the attack and things get scary.",
+     "moves": [
+      "Bxf5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "f5"
+      }
+     ],
+     "fenBank": "r4rk1/p1p3pp/3p4/2pP1b1P/2P2p1q/3B1Q2/P1P2PK1/R4RN1 w - - 0 22",
+     "boardT": 917.5,
+     "fen": "r4rk1/p1p3pp/3p4/2pP1b1P/2P2p1q/3B1Q2/P1P2PK1/R4RN1 w - - 0 22",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 42,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 919.6
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "He thinks it is worth biting the bullet and accepting the trade.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r4rk1/p1p3pp/3p4/2pP1b1P/2P2p1q/3B1Q2/P1P2PK1/R4RN1 w - - 0 22",
+     "boardT": 917.5,
+     "fen": "r4rk1/p1p3pp/3p4/2pP1b1P/2P2p1q/3B1Q2/P1P2PK1/R4RN1 w - - 0 22",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 42,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 919.6
+    }
+   ]
+  },
+  {
+   "i": 59,
+   "ideas": []
+  },
+  {
+   "i": 60,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Black's rook going to g5 is a threat of checkmate.",
+     "moves": [
+      "Rg5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "f5"
+      }
+     ],
+     "fenBank": "r5k1/p1p3pp/3p4/2pP1r1P/2P2p1q/5Q2/P1P2PK1/R4RN1 w - - 0 23",
+     "boardT": 927.5,
+     "fen": "r5k1/p1p3pp/3p4/2pP1r1P/2P2p1q/5Q2/P1P2PK1/R4RN1 w - - 0 23",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 44,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 929.3
+    },
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "Bringing the knight out, to h3, is the way to defend against that threat.",
+     "moves": [
+      "Nh3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "g1"
+      }
+     ],
+     "fenBank": "r5k1/p1p3pp/3p4/2pP1r1P/2P2p1q/5Q2/P1P2PK1/R4RN1 w - - 0 23",
+     "boardT": 927.5,
+     "fen": "r5k1/p1p3pp/3p4/2pP1r1P/2P2p1q/5Q2/P1P2PK1/R4RN1 w - - 0 23",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 44,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 929.3
+    }
+   ]
+  },
+  {
+   "i": 61,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "He calls the g5 square an only move; Re1 followed by Rg5 and a retreat to f1 was an option, but Qh2 at the end of that line looked scary.",
+     "moves": [
+      "Re1",
+      "Rg5",
+      "Rf1",
+      "Qh2"
+     ],
+     "squares": [
+      "g5",
+      "f1",
+      "h2"
+     ],
+     "pieces": [],
+     "fenBank": "r5k1/p1p3pp/3p4/2pP1r1P/2P2p1q/5Q1N/P1P2PK1/R4R2 b - - 1 23",
+     "boardT": 942.5,
+     "fen": "r5k1/p1p3pp/3p4/2pP1r1P/2P2p1q/5Q2/P1P2PK1/R4RN1 w - - 0 23",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 44,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 941.4
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He compares the king to the captain of the Titanic, meaning it has to stay with the ship.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "analogy-joke",
+     "fenBank": "r5k1/p1p3pp/3p4/2pP1r1P/2P2p1q/5Q1N/P1P2PK1/R4R2 b - - 1 23",
+     "boardT": 942.5,
+     "fen": "r5k1/p1p3pp/3p4/2pP1r1P/2P2p1q/5Q2/P1P2PK1/R4RN1 w - - 0 23",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 44,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 941.4
+    }
+   ]
+  }
+ ]
+}

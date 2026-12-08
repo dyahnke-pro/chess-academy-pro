@@ -1,0 +1,219 @@
+{
+ "moments": [
+  {
+   "i": 97,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says the game should be an interesting one.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta",
+     "fenBank": "8/p1p5/3pR1kp/2pP4/5R2/8/r4PK1/8 b - - 3 41",
+     "boardT": 1172.5,
+     "fen": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 85,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1171.8
+    }
+   ]
+  },
+  {
+   "i": 98,
+   "ideas": []
+  },
+  {
+   "i": 99,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He notes the clock has shortened, so time is short.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3pR2p/2pP2k1/8/8/r4PK1/8 b - - 5 42",
+     "boardT": 1177.5,
+     "fen": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 85,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1175.3
+    }
+   ]
+  },
+  {
+   "i": 100,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He calls the position nerve-wracking.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3pR2p/2pP2k1/8/8/4rPK1/8 w - - 6 43",
+     "boardT": 1177.5,
+     "fen": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 85,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1178.5
+    }
+   ]
+  },
+  {
+   "i": 101,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He says mistakes were made in the tactical phase, with accuracy falling from 89.4 to 79.7.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 1197.5,
+     "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": null,
+     "boardPly": 0,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1195.2
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He has never faced this bishop line on the e4 side and has only played it as Black.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "story-history",
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 1197.5,
+     "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": null,
+     "boardPly": 0,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1195.2
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He is unsure of the White theory here, though he says d5 has a good reputation.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "theory-popularity",
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 1197.5,
+     "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": null,
+     "boardPly": 0,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1195.2
+    }
+   ]
+  },
+  {
+   "i": 102,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says d5 is reputable but not the only move.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "theory-popularity",
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 1227.5,
+     "fen": "r1bqk2r/pppp1ppp/2n2n2/4p3/1b1PP3/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 1 5",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 8,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1226.6
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He says Bb4 is a strong line for Black that slips past even experienced Scotch players.",
+     "moves": [
+      "Bb4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "b4"
+      }
+     ],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 1227.5,
+     "fen": "r1bqk2r/pppp1ppp/2n2n2/4p3/1b1PP3/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 1 5",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 8,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1226.6
+    }
+   ]
+  }
+ ]
+}

@@ -2,27 +2,26 @@
  "video": "2Mys0GRUgM4",
  "ideas": 122,
  "frames": {
-  "game": 185,
-  "no-board": 29,
-  "unreadable": 34,
+  "game": 234,
+  "no-board": 2,
+  "unreadable": 12,
   "line": 5
  },
  "live": {
   "ideas": 108,
   "checks": {
-   "ok": 74,
-   "fixed": 25,
-   "unreadable": 9
+   "ok": 88,
+   "fixed": 20
   },
-  "onBoard": 99,
-  "sure": 98,
+  "onBoard": 108,
+  "sure": 107,
   "close1": 1,
   "close0": 0,
   "closeSeenOk": 1,
   "acc": 1.0,
-  "sureShare": 0.9899,
+  "sureShare": 0.9907,
   "kinds": {
-   "game": 99
+   "game": 108
   },
   "movesLegalScreen": 0,
   "movesLegalBank": 0,

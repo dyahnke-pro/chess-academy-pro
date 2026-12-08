@@ -1,0 +1,197 @@
+{
+ "moments": [
+  {
+   "i": 100,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says a3 would have let the opponent bury the bishop on a2.",
+     "moves": [
+      "a3"
+     ],
+     "squares": [
+      "a3",
+      "a2"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3282.5,
+     "fen": "rn1q1rk1/pp2ppbp/2n3p1/2p5/5B2/1BN5/PPP1QPPP/R3K1NR w KQ - 2 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 3286.3
+    },
+    {
+     "kind": "practical",
+     "about": "board",
+     "text": "Says the player spent too much time on this move.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3282.5,
+     "fen": "rn1q1rk1/pp2ppbp/2n3p1/2p5/5B2/1BN5/PPP1QPPP/R3K1NR w KQ - 2 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 3286.3
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Says the other move he wanted would also have been very good.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3282.5,
+     "fen": "rn1q1rk1/pp2ppbp/2n3p1/2p5/5B2/1BN5/PPP1QPPP/R3K1NR w KQ - 2 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 3286.3
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says thirty to forty-five seconds per move is fine.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3282.5,
+     "fen": "rn1q1rk1/pp2ppbp/2n3p1/2p5/5B2/1BN5/PPP1QPPP/R3K1NR w KQ - 2 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 3286.3
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Says the player assumes a strong opponent already saw the move, so rejects it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3282.5,
+     "fen": "rn1q1rk1/pp2ppbp/2n3p1/2p5/5B2/1BN5/PPP1QPPP/R3K1NR w KQ - 2 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 3286.3
+    }
+   ]
+  },
+  {
+   "i": 101,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Says he thought his moves were already wrong, so he did not play solidly.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3322.5,
+     "fen": "rn3rk1/pp2pp1p/2n3p1/2p5/8/1Bq2N2/P1PBQPPP/3RK2R b K - 1 15",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rn3rk1/pp2ppbp/2n3p1/q1p5/5B2/1BN5/PPP1QPPP/3RK1NR w K - 4 13",
+     "boardLine": [
+      "Nf3",
+      "Bxc3+",
+      "bxc3",
+      "Qxc3+",
+      "Bd2"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 3321.9
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Says improvement means seeing things earlier than you did before.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3322.5,
+     "fen": "rn3rk1/pp2pp1p/2n3p1/2p5/8/1Bq2N2/P1PBQPPP/3RK2R b K - 1 15",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rn3rk1/pp2ppbp/2n3p1/q1p5/5B2/1BN5/PPP1QPPP/3RK1NR w K - 4 13",
+     "boardLine": [
+      "Nf3",
+      "Bxc3+",
+      "bxc3",
+      "Qxc3+",
+      "Bd2"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 3321.9
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says you start seeing moves that same-rated opponents miss.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3322.5,
+     "fen": "rn3rk1/pp2pp1p/2n3p1/2p5/8/1Bq2N2/P1PBQPPP/3RK2R b K - 1 15",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rn3rk1/pp2ppbp/2n3p1/q1p5/5B2/1BN5/PPP1QPPP/3RK1NR w K - 4 13",
+     "boardLine": [
+      "Nf3",
+      "Bxc3+",
+      "bxc3",
+      "Qxc3+",
+      "Bd2"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 3321.9
+    }
+   ]
+  }
+ ]
+}

@@ -205,8 +205,15 @@
    "surface": "theory",
    "fenBank": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
    "boardT": 137.5,
-   "boardCheck": "unreadable",
-   "boardWhy": "no-board"
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "64218791327",
+   "boardPly": 6,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1,
+   "boardAdjacentVia": "Nf3"
   },
   {
    "t": 135.8,
@@ -225,8 +232,15 @@
    "surface": "theory",
    "fenBank": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
    "boardT": 137.5,
-   "boardCheck": "unreadable",
-   "boardWhy": "no-board"
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "64218791327",
+   "boardPly": 6,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1,
+   "boardAdjacentVia": "Nf3"
   },
   {
    "t": 174.6,
@@ -243,15 +257,16 @@
    "tSource": "ledger",
    "screenCheck": "match",
    "fenBank": "r1bqkbnr/pp3ppp/2n1p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R w KQkq - 2 5",
-   "boardT": 177.5,
+   "boardT": 172.5,
    "boardCheck": "ok",
    "boardKind": "game",
    "boardGame": "64218791327",
-   "boardPly": 8,
+   "boardPly": 7,
    "boardTop": 64,
    "boardMargin": 2,
    "boardRunMargin": 2,
-   "boardsInSpan": 2
+   "boardsInSpan": 2,
+   "boardAdjacentVia": "Nc6"
   },
   {
    "t": 195.9,
@@ -273,8 +288,8 @@
    "boardKind": "game",
    "boardGame": "64218791327",
    "boardPly": 8,
-   "boardTop": 63,
-   "boardMargin": 1,
+   "boardTop": 64,
+   "boardMargin": 2,
    "boardRunMargin": 2,
    "boardsInSpan": 1
   },
@@ -294,8 +309,14 @@
    "screenCheck": "match",
    "fenBank": "r1bqkbnr/pp3ppp/2n1p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R w KQkq - 2 5",
    "boardT": 207.5,
-   "boardCheck": "unreadable",
-   "boardWhy": "no-board"
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "64218791327",
+   "boardPly": 8,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1
   },
   {
    "t": 213.8,
@@ -312,7 +333,7 @@
    "tSource": "ledger",
    "screenCheck": "match",
    "fenBank": "r1bqkbnr/pp3ppp/2n1p3/2ppP3/3P4/3B1N2/PPP2PPP/RNBQK2R b KQkq - 3 5",
-   "boardT": 222.5,
+   "boardT": 217.5,
    "boardCheck": "ok",
    "boardKind": "game",
    "boardGame": "64218791327",
@@ -394,15 +415,16 @@
    "tSource": "ledger",
    "screenCheck": "match",
    "fenBank": "r1bqkbnr/pp3ppp/2n1p3/3pP3/2pP4/3B1N2/PPP2PPP/RNBQK2R w KQkq - 0 6",
-   "boardT": 247.5,
+   "boardT": 242.5,
    "boardCheck": "ok",
    "boardKind": "game",
    "boardGame": "64218791327",
-   "boardPly": 10,
+   "boardPly": 9,
    "boardTop": 64,
    "boardMargin": 2,
    "boardRunMargin": 2,
-   "boardsInSpan": 2
+   "boardsInSpan": 2,
+   "boardAdjacentVia": "c4"
   },
   {
    "t": 251.9,
@@ -666,7 +688,7 @@
    "boardTop": 64,
    "boardMargin": 2,
    "boardRunMargin": 2,
-   "boardsInSpan": 1,
+   "boardsInSpan": 2,
    "boardAdjacentVia": "b3"
   },
   {
@@ -692,7 +714,7 @@
    "boardTop": 64,
    "boardMargin": 2,
    "boardRunMargin": 2,
-   "boardsInSpan": 1,
+   "boardsInSpan": 2,
    "boardAdjacentVia": "b3"
   },
   {
@@ -712,15 +734,16 @@
    "tSource": "ledger",
    "screenCheck": "match",
    "fenBank": "r1b1kbnr/p4ppp/1qn1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R w KQkq - 1 8",
-   "boardT": 332.5,
+   "boardT": 327.5,
    "boardCheck": "ok",
    "boardKind": "game",
    "boardGame": "64218791327",
-   "boardPly": 14,
+   "boardPly": 13,
    "boardTop": 64,
    "boardMargin": 2,
    "boardRunMargin": 2,
-   "boardsInSpan": 1
+   "boardsInSpan": 2,
+   "boardAdjacentVia": "Qb6"
   },
   {
    "t": 337.4,
@@ -765,15 +788,16 @@
    "tSource": "ledger",
    "screenCheck": "match",
    "fenBank": "r1b1kbnr/p4ppp/1qn1p3/1p1pP3/P1pP4/1P3N2/2P1BPPP/RNBQK2R b KQkq - 0 8",
-   "boardT": 347.5,
+   "boardT": 342.5,
    "boardCheck": "ok",
    "boardKind": "game",
    "boardGame": "64218791327",
-   "boardPly": 15,
+   "boardPly": 14,
    "boardTop": 64,
    "boardMargin": 2,
    "boardRunMargin": 2,
-   "boardsInSpan": 2
+   "boardsInSpan": 2,
+   "boardAdjacentVia": "a4"
   },
   {
    "t": 355.3,
@@ -1057,15 +1081,16 @@
    "tSource": "ledger",
    "screenCheck": "match",
    "fenBank": "r3kbnr/p4ppp/1qn1p3/1b1pP3/2PP4/5N2/2P1BPPP/RNBQK2R b KQkq - 0 10",
-   "boardT": 447.5,
+   "boardT": 442.5,
    "boardCheck": "ok",
    "boardKind": "game",
    "boardGame": "64218791327",
-   "boardPly": 19,
+   "boardPly": 18,
    "boardTop": 64,
    "boardMargin": 2,
    "boardRunMargin": 2,
-   "boardsInSpan": 3
+   "boardsInSpan": 3,
+   "boardAdjacentVia": "bxc4"
   },
   {
    "t": 453.8,
@@ -1118,7 +1143,7 @@
    "boardKind": "game",
    "boardGame": "64218791327",
    "boardPly": 22,
-   "boardTop": 63,
+   "boardTop": 64,
    "boardMargin": 2,
    "boardRunMargin": 2,
    "boardsInSpan": 1
@@ -1143,7 +1168,7 @@
    "boardKind": "game",
    "boardGame": "64218791327",
    "boardPly": 22,
-   "boardTop": 63,
+   "boardTop": 64,
    "boardMargin": 2,
    "boardRunMargin": 2,
    "boardsInSpan": 1
@@ -1170,7 +1195,7 @@
    "boardKind": "game",
    "boardGame": "64218791327",
    "boardPly": 22,
-   "boardTop": 63,
+   "boardTop": 64,
    "boardMargin": 2,
    "boardRunMargin": 2,
    "boardsInSpan": 1
@@ -1284,8 +1309,8 @@
    "boardKind": "game",
    "boardGame": "64218791327",
    "boardPly": 22,
-   "boardTop": 63,
-   "boardMargin": 0,
+   "boardTop": 64,
+   "boardMargin": 2,
    "boardRunMargin": 2,
    "boardsInSpan": 1
   },
@@ -1336,8 +1361,8 @@
    "boardKind": "game",
    "boardGame": "64218791327",
    "boardPly": 23,
-   "boardTop": 63,
-   "boardMargin": 1,
+   "boardTop": 64,
+   "boardMargin": 2,
    "boardRunMargin": 2,
    "boardsInSpan": 2,
    "boardAdjacentVia": "f6"
@@ -1357,7 +1382,7 @@
    "tSource": "ledger",
    "screenCheck": "match",
    "fenBank": "r3kbnr/p5pp/1qn1pp2/4P3/2pP4/5N2/2P2PPP/RNBQ1RK1 w kq - 0 13",
-   "boardT": 557.5,
+   "boardT": 562.5,
    "boardCheck": "ok",
    "boardKind": "game",
    "boardGame": "64218791327",
@@ -1383,9 +1408,14 @@
    "screenCheck": "match",
    "fenBank": "r3kbnr/p5pp/1qn1pp2/4P3/2pP4/5N2/2P2PPP/RNBQ1RK1 w kq - 0 13",
    "boardT": 572.5,
-   "boardCheck": "unreadable",
-   "boardWhy": "unreadable",
-   "boardTop": 62
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "64218791327",
+   "boardPly": 24,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1
   },
   {
    "t": 593.3,
@@ -1403,8 +1433,14 @@
    "screenCheck": "match",
    "fenBank": "r3kbnr/p5pp/1qn1pp2/4P3/2pP4/5N2/2P2PPP/RNBQ1RK1 w kq - 0 13",
    "boardT": 597.5,
-   "boardCheck": "unreadable",
-   "boardWhy": "no-board"
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "64218791327",
+   "boardPly": 24,
+   "boardTop": 63,
+   "boardMargin": 1,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1
   },
   {
    "t": 593.3,
@@ -1422,8 +1458,15 @@
    "screenCheck": "match",
    "fenBank": "r3kbnr/p5pp/1qn1pP2/8/2pP4/5N2/2P2PPP/RNBQ1RK1 b kq - 0 13",
    "boardT": 597.5,
-   "boardCheck": "unreadable",
-   "boardWhy": "no-board"
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "64218791327",
+   "boardPly": 24,
+   "boardTop": 63,
+   "boardMargin": 1,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1,
+   "boardAdjacentVia": "exf6"
   },
   {
    "t": 617.8,
@@ -1503,8 +1546,8 @@
    "boardKind": "game",
    "boardGame": "64218791327",
    "boardPly": 26,
-   "boardTop": 63,
-   "boardMargin": 0,
+   "boardTop": 64,
+   "boardMargin": 2,
    "boardRunMargin": 2,
    "boardsInSpan": 1
   },
@@ -1554,9 +1597,14 @@
    "screenCheck": "match",
    "fenBank": "r3kb1r/p5pp/1qn1pn2/8/2pP4/5N2/2P2PPP/RNBQ1RK1 w kq - 0 14",
    "boardT": 647.5,
-   "boardCheck": "unreadable",
-   "boardWhy": "unreadable",
-   "boardTop": 62
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "64218791327",
+   "boardPly": 26,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1
   },
   {
    "t": 654.2,
@@ -1574,9 +1622,14 @@
    "screenCheck": "match",
    "fenBank": "r3kb1r/p5pp/1qn1pn2/8/2pP4/5N2/2P2PPP/RNBQ1RK1 w kq - 0 14",
    "boardT": 657.5,
-   "boardCheck": "unreadable",
-   "boardWhy": "tie",
-   "boardTop": 63
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "64218791327",
+   "boardPly": 26,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1
   },
   {
    "t": 676.2,
@@ -1596,7 +1649,7 @@
    "boardT": 677.5,
    "boardCheck": "unreadable",
    "boardWhy": "unreadable",
-   "boardTop": 58
+   "boardTop": 62
   },
   {
    "t": 686.5,
@@ -1647,7 +1700,7 @@
    "boardKind": "game",
    "boardGame": "64218791327",
    "boardPly": 27,
-   "boardTop": 63,
+   "boardTop": 64,
    "boardMargin": 2,
    "boardRunMargin": 2,
    "boardsInSpan": 1
@@ -1672,7 +1725,7 @@
    "boardKind": "game",
    "boardGame": "64218791327",
    "boardPly": 27,
-   "boardTop": 63,
+   "boardTop": 64,
    "boardMargin": 2,
    "boardRunMargin": 2,
    "boardsInSpan": 1
@@ -1697,7 +1750,7 @@
    "boardKind": "game",
    "boardGame": "64218791327",
    "boardPly": 27,
-   "boardTop": 63,
+   "boardTop": 64,
    "boardMargin": 2,
    "boardRunMargin": 2,
    "boardsInSpan": 1,
@@ -1718,15 +1771,16 @@
    "tSource": "ledger",
    "screenCheck": "match",
    "fenBank": "r4b1r/p4kpp/1qn1pn2/8/2pP4/5N2/2P2PPP/RNBQR1K1 w - - 2 15",
-   "boardT": 717.5,
+   "boardT": 712.5,
    "boardCheck": "ok",
    "boardKind": "game",
    "boardGame": "64218791327",
-   "boardPly": 28,
+   "boardPly": 27,
    "boardTop": 64,
    "boardMargin": 2,
    "boardRunMargin": 2,
-   "boardsInSpan": 2
+   "boardsInSpan": 2,
+   "boardAdjacentVia": "Kf7"
   },
   {
    "t": 722.9,
@@ -1774,8 +1828,8 @@
    "boardKind": "game",
    "boardGame": "64218791327",
    "boardPly": 29,
-   "boardTop": 63,
-   "boardMargin": 1,
+   "boardTop": 64,
+   "boardMargin": 2,
    "boardRunMargin": 2,
    "boardsInSpan": 1
   },
@@ -1795,9 +1849,15 @@
    "screenCheck": "match",
    "fenBank": "r4b1r/p3k1pp/1qn1pn2/6N1/2pP4/8/2P2PPP/RNBQR1K1 w - - 4 16",
    "boardT": 752.5,
-   "boardCheck": "unreadable",
-   "boardWhy": "unreadable",
-   "boardTop": 62
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "64218791327",
+   "boardPly": 29,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1,
+   "boardAdjacentVia": "Ke7"
   },
   {
    "t": 762.1,
@@ -1814,15 +1874,16 @@
    "tSource": "ledger",
    "screenCheck": "match",
    "fenBank": "r4b1r/p3k1pp/1qn1pn2/6N1/2pP4/8/2P2PPP/RNBQR1K1 w - - 4 16",
-   "boardT": 767.5,
+   "boardT": 762.5,
    "boardCheck": "ok",
    "boardKind": "game",
    "boardGame": "64218791327",
-   "boardPly": 30,
+   "boardPly": 29,
    "boardTop": 64,
    "boardMargin": 2,
    "boardRunMargin": 2,
-   "boardsInSpan": 1
+   "boardsInSpan": 2,
+   "boardAdjacentVia": "Ke7"
   },
   {
    "t": 773.0,
@@ -1871,7 +1932,7 @@
    "boardKind": "game",
    "boardGame": "64218791327",
    "boardPly": 30,
-   "boardTop": 63,
+   "boardTop": 64,
    "boardMargin": 2,
    "boardRunMargin": 2,
    "boardsInSpan": 2
@@ -2209,18 +2270,9 @@
    "screenCheck": "match",
    "fenBank": "r1bqkbnr/pp3ppp/2n1p3/3pP3/3N4/8/PPP2PPP/RNBQKB1R w KQkq - 1 6",
    "boardT": 1027.5,
-   "boardCheck": "ok",
-   "boardKind": "line",
-   "boardBase": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
-   "boardLine": [
-    "cxd4",
-    "Nxd4"
-   ],
-   "boardTop": 64,
-   "boardMargin": 2,
-   "boardRunMargin": 2,
-   "boardsInSpan": 3,
-   "boardAdjacentVia": "Nc6"
+   "boardCheck": "unreadable",
+   "boardWhy": "tie",
+   "boardTop": 63
   },
   {
    "t": 1024.4,
@@ -2240,17 +2292,9 @@
    "screenCheck": "set from screen",
    "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3N4/8/PPP2PPP/RNBQKB1R b KQkq - 0 5",
    "boardT": 1027.5,
-   "boardCheck": "ok",
-   "boardKind": "line",
-   "boardBase": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
-   "boardLine": [
-    "cxd4",
-    "Nxd4"
-   ],
-   "boardTop": 64,
-   "boardMargin": 2,
-   "boardRunMargin": 2,
-   "boardsInSpan": 3
+   "boardCheck": "unreadable",
+   "boardWhy": "tie",
+   "boardTop": 63
   },
   {
    "t": 1033.2,
@@ -2280,7 +2324,7 @@
   },
   {
    "t": 1042.4,
-   "fen": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/3B1N2/PPP2PPP/RNBQK2R b KQkq - 1 5",
+   "fen": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
    "noteId": null,
    "san": "cxd4",
    "idea": "Qxd4 runs into Nc6",
@@ -2294,18 +2338,10 @@
    "screenCheck": "match",
    "surface": "theory",
    "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
-   "boardT": 1052.5,
-   "boardCheck": "fixed",
-   "boardKind": "line",
-   "boardBase": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
-   "boardLine": [
-    "cxd4",
-    "Bd3"
-   ],
-   "boardTop": 63,
-   "boardMargin": 2,
-   "boardRunMargin": 2,
-   "boardsInSpan": 2
+   "boardT": 1042.5,
+   "boardCheck": "unreadable",
+   "boardWhy": "tie",
+   "boardTop": 63
   },
   {
    "t": 1042.4,
@@ -2323,18 +2359,10 @@
    "screenCheck": "match",
    "surface": "theory",
    "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/3B1N2/PPP2PPP/RNBQK2R b KQkq - 1 5",
-   "boardT": 1052.5,
-   "boardCheck": "ok",
-   "boardKind": "line",
-   "boardBase": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
-   "boardLine": [
-    "cxd4",
-    "Bd3"
-   ],
-   "boardTop": 63,
-   "boardMargin": 2,
-   "boardRunMargin": 2,
-   "boardsInSpan": 2
+   "boardT": 1042.5,
+   "boardCheck": "unreadable",
+   "boardWhy": "tie",
+   "boardTop": 63
   },
   {
    "t": 1054.6,
@@ -2352,18 +2380,10 @@
    "screenCheck": "match",
    "surface": "theory",
    "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/3B1N2/PPP2PPP/RNBQK2R b KQkq - 1 5",
-   "boardT": 1052.5,
-   "boardCheck": "ok",
-   "boardKind": "line",
-   "boardBase": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
-   "boardLine": [
-    "cxd4",
-    "Bd3"
-   ],
-   "boardTop": 63,
-   "boardMargin": 2,
-   "boardRunMargin": 2,
-   "boardsInSpan": 1
+   "boardT": 1057.5,
+   "boardCheck": "unreadable",
+   "boardWhy": "tie",
+   "boardTop": 63
   },
   {
    "t": 1063.8,
@@ -2383,7 +2403,8 @@
    "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/3B1N2/PPP2PPP/RNBQK2R b KQkq - 1 5",
    "boardT": 1067.5,
    "boardCheck": "unreadable",
-   "boardWhy": "no-board"
+   "boardWhy": "tie",
+   "boardTop": 63
   },
   {
    "t": 1076.8,
@@ -2405,11 +2426,12 @@
    "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/3B1N2/PPP2PPP/RNBQK2R b KQkq - 1 5",
    "boardT": 1077.5,
    "boardCheck": "unreadable",
-   "boardWhy": "no-board"
+   "boardWhy": "tie",
+   "boardTop": 63
   },
   {
    "t": 1087.6,
-   "fen": "r1bqkbnr/pp3ppp/2n1p3/3pP3/3p4/3B1N2/PPP2PPP/RNBQK2R w KQkq - 2 6",
+   "fen": "r1bqkbnr/pp3ppp/2n1p3/3pP3/3p4/3B1N2/PPP2PPP/RNBQ1RK1 b kq - 3 6",
    "noteId": null,
    "san": "O-O",
    "idea": "After castling Black already struggles to develop",
@@ -2425,19 +2447,20 @@
    "screenCheck": "set from screen",
    "surface": "theory",
    "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/3B1N2/PPP2PPP/RNBQK2R b KQkq - 1 5",
-   "boardT": 1092.5,
+   "boardT": 1097.5,
    "boardCheck": "fixed",
    "boardKind": "line",
    "boardBase": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
    "boardLine": [
     "cxd4",
     "Bd3",
-    "Nc6"
+    "Nc6",
+    "O-O"
    ],
    "boardTop": 64,
    "boardMargin": 2,
    "boardRunMargin": 2,
-   "boardsInSpan": 2
+   "boardsInSpan": 3
   },
   {
    "t": 1097.2,
@@ -2504,7 +2527,7 @@
   },
   {
    "t": 1115.0,
-   "fen": "r1bqk1nr/pp3ppp/2n1p3/2bpP3/3p4/3B1N2/PPP2PPP/RNBQ1RK1 w kq - 4 7",
+   "fen": "r1bqk1nr/pp3ppp/2n1p3/2bpP3/3p4/3B1N2/PPPN1PPP/R1BQ1RK1 b kq - 5 7",
    "noteId": null,
    "san": "Nb3",
    "idea": "On b3 the knight stays off the bishops' diagonals and hits d4",
@@ -2519,8 +2542,8 @@
    "fenSource": "screen",
    "screenCheck": "set from screen",
    "fenBank": "r1bqk1nr/pp3ppp/2n1p3/2bpP3/3p4/3B1N2/PPP2PPP/RNBQ1RK1 w kq - 4 7",
-   "boardT": 1117.5,
-   "boardCheck": "ok",
+   "boardT": 1122.5,
+   "boardCheck": "fixed",
    "boardKind": "line",
    "boardBase": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
    "boardLine": [
@@ -2528,7 +2551,8 @@
     "Bd3",
     "Nc6",
     "O-O",
-    "Bc5"
+    "Bc5",
+    "Nbd2"
    ],
    "boardTop": 64,
    "boardMargin": 2,
@@ -2612,7 +2636,7 @@
   },
   {
    "t": 1161.8,
-   "fen": "r1bqk1nr/pp3ppp/2n1p3/2bpP3/3p4/3B1N2/PPPN1PPP/R1BQ1RK1 b kq - 9 9",
+   "fen": "r1bqk2r/pp2nppp/1bn1p3/3pP3/3p4/1N1B1N2/PPP2PPP/R1BQR1K1 b kq - 9 9",
    "noteId": null,
    "san": "Ng6",
    "idea": "Or a knight on g6 stops Bxh7",
@@ -2627,8 +2651,8 @@
    "fenSource": "screen",
    "screenCheck": "set from screen",
    "fenBank": "r1bqk1nr/pp3ppp/2n1p3/2bpP3/3p4/3B1N2/PPPN1PPP/R1BQ1RK1 b kq - 5 7",
-   "boardT": 1162.5,
-   "boardCheck": "ok",
+   "boardT": 1167.5,
+   "boardCheck": "fixed",
    "boardKind": "line",
    "boardBase": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
    "boardLine": [
@@ -2640,8 +2664,8 @@
     "Nbd2",
     "Nge7",
     "Nb3",
-    "Ng8",
-    "Nbd2"
+    "Bb6",
+    "Re1"
    ],
    "boardTop": 64,
    "boardMargin": 2,
@@ -2913,7 +2937,7 @@
   },
   {
    "t": 1280.0,
-   "fen": "r1bqkbnr/pp4pp/2n1pp2/1B1pP3/3p4/5N2/PPP2PPP/RNBQ1RK1 b kq - 1 7",
+   "fen": "r1bqkbnr/pp4pp/2n1p3/1B1pN3/3p4/8/PPP2PPP/RNBQ1RK1 b kq - 0 8",
    "noteId": null,
    "san": "Nxe5",
    "idea": "After fxe5 Nxe5, Qh5+ and Nxc6 are both threats",
@@ -2926,20 +2950,22 @@
    "tSource": "ledger",
    "screenCheck": "match",
    "fenBank": "r1bqkbnr/pp4pp/2n1p3/1B1pN3/3p4/8/PPP2PPP/RNBQ1RK1 b kq - 0 8",
-   "boardT": 1277.5,
-   "boardCheck": "fixed",
+   "boardT": 1282.5,
+   "boardCheck": "ok",
    "boardKind": "line",
    "boardBase": "r1bqkbnr/pp3ppp/2n1p3/2ppP3/3P4/3B1N2/PPP2PPP/RNBQK2R b KQkq - 3 5",
    "boardLine": [
     "cxd4",
     "O-O",
     "f6",
-    "Bb5"
+    "Bb5",
+    "fxe5",
+    "Nxe5"
    ],
-   "boardTop": 64,
+   "boardTop": 63,
    "boardMargin": 2,
    "boardRunMargin": 2,
-   "boardsInSpan": 2
+   "boardsInSpan": 3
   },
   {
    "t": 1271.1,
@@ -2987,7 +3013,7 @@
    "tSource": "ledger",
    "screenCheck": "match",
    "fenBank": "r1bqkbnr/pp3ppp/2n1p3/3pP3/3p4/3B1N2/PPP2PPP/RNBQ1RK1 b kq - 3 6",
-   "boardT": 1297.5,
+   "boardT": 1292.5,
    "boardCheck": "ok",
    "boardKind": "line",
    "boardBase": "r1bqkbnr/pp3ppp/2n1p3/2ppP3/3P4/3B1N2/PPP2PPP/RNBQK2R b KQkq - 3 5",
@@ -2995,14 +3021,14 @@
     "cxd4",
     "O-O"
    ],
-   "boardTop": 64,
-   "boardMargin": 2,
+   "boardTop": 63,
+   "boardMargin": 0,
    "boardRunMargin": 2,
    "boardsInSpan": 2
   },
   {
    "t": 1308.7,
-   "fen": "r1bqkbnr/pp3ppp/2n1p3/3pP3/2pP4/3B1N2/PPP2PPP/RNBQK2R w KQkq - 0 6",
+   "fen": "r1bqkbnr/pp3ppp/2n1p3/2ppP3/3P4/3B1N2/PPP2PPP/RNBQK2R b KQkq - 3 5",
    "noteId": "vc-6si_sctYAS0-11",
    "san": "Be2",
    "idea": "After ...c4 Be2 White already has a sizable advantage",
@@ -3015,16 +3041,15 @@
    "tSource": "ledger",
    "screenCheck": "match",
    "fenBank": "r1bqkbnr/pp3ppp/2n1p3/3pP3/2pP4/3B1N2/PPP2PPP/RNBQK2R w KQkq - 0 6",
-   "boardT": 1312.5,
-   "boardCheck": "ok",
+   "boardT": 1307.5,
+   "boardCheck": "fixed",
    "boardKind": "game",
    "boardGame": "64218791327",
-   "boardPly": 11,
-   "boardTop": 64,
+   "boardPly": 9,
+   "boardTop": 63,
    "boardMargin": 2,
    "boardRunMargin": 2,
-   "boardsInSpan": 2,
-   "boardAdjacentVia": "Be2"
+   "boardsInSpan": 2
   },
   {
    "t": 1319.4,
@@ -3046,14 +3071,14 @@
    "boardKind": "game",
    "boardGame": "64218791327",
    "boardPly": 11,
-   "boardTop": 64,
+   "boardTop": 63,
    "boardMargin": 2,
    "boardRunMargin": 2,
    "boardsInSpan": 2
   },
   {
    "t": 1329.2,
-   "fen": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
+   "fen": "r1b1kbnr/p4ppp/1qn1p3/1p1pP3/P1pP4/1P3N2/2P1BPPP/RNBQK2R b KQkq - 0 8",
    "noteId": "vc-6si_sctYAS0-14",
    "san": "Qb6",
    "idea": "...Qb6 was Black's main mistake",
@@ -3066,20 +3091,19 @@
    "tSource": "ledger",
    "screenCheck": "match",
    "fenBank": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
-   "boardT": 1332.5,
-   "boardCheck": "ok",
+   "boardT": 1337.5,
+   "boardCheck": "fixed",
    "boardKind": "game",
    "boardGame": "64218791327",
-   "boardPly": 14,
-   "boardTop": 64,
+   "boardPly": 15,
+   "boardTop": 63,
    "boardMargin": 2,
    "boardRunMargin": 2,
-   "boardsInSpan": 3,
-   "boardAdjacentVia": "Qb6"
+   "boardsInSpan": 3
   },
   {
    "t": 1329.2,
-   "fen": "r1b1kbnr/p4ppp/1qn1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R w KQkq - 1 8",
+   "fen": "r1b1kbnr/p4ppp/1qn1p3/1p1pP3/P1pP4/1P3N2/2P1BPPP/RNBQK2R b KQkq - 0 8",
    "noteId": "vc-6si_sctYAS0-15",
    "san": "a4",
    "idea": "After a4 Black's queenside collapses; nearly lost",
@@ -3094,12 +3118,12 @@
    "fenSource": "screen",
    "screenCheck": "set from screen",
    "fenBank": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/5N2/PPP1BPPP/RNBQK2R w KQkq - 0 7",
-   "boardT": 1332.5,
+   "boardT": 1337.5,
    "boardCheck": "fixed",
    "boardKind": "game",
    "boardGame": "64218791327",
-   "boardPly": 14,
-   "boardTop": 64,
+   "boardPly": 15,
+   "boardTop": 63,
    "boardMargin": 2,
    "boardRunMargin": 2,
    "boardsInSpan": 3
@@ -3124,7 +3148,7 @@
    "boardKind": "game",
    "boardGame": "64218791327",
    "boardPly": 13,
-   "boardTop": 64,
+   "boardTop": 63,
    "boardMargin": 2,
    "boardRunMargin": 2,
    "boardsInSpan": 2
@@ -3156,11 +3180,12 @@
    "fenBank": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
    "boardT": 1502.5,
    "boardCheck": "unreadable",
-   "boardWhy": "no-board"
+   "boardWhy": "no-board",
+   "boardTop": 55
   },
   {
    "t": 1391.0,
-   "fen": "r2qkbnr/p2b1ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R w KQkq - 1 8",
+   "fen": "r1b1kbnr/p4ppp/1qn1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R w KQkq - 1 8",
    "noteId": "vc-6si_sctYAS0-15",
    "san": "a4",
    "idea": "Instead of a4, push the h-pawn to h5/h6 for dark-square holes and to deny Ng6",
@@ -3181,20 +3206,13 @@
    ],
    "fenBank": "r1b1kbnr/p4ppp/1qn1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R w KQkq - 1 8",
    "boardT": 1397.5,
-   "boardCheck": "fixed",
-   "boardKind": "line",
-   "boardBase": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
-   "boardLine": [
-    "Bd7"
-   ],
-   "boardTop": 64,
-   "boardMargin": 2,
-   "boardRunMargin": 2,
-   "boardsInSpan": 1
+   "boardCheck": "unreadable",
+   "boardWhy": "tie",
+   "boardTop": 63
   },
   {
    "t": 1431.4,
-   "fen": "r2qkbnr/p2b1ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R w KQkq - 1 8",
+   "fen": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
    "noteId": "vc-6si_sctYAS0-15",
    "san": "a4",
    "idea": "Without h5, g4 against Nf5 is met by ...Nh4",
@@ -3210,20 +3228,13 @@
    "screenCheck": "set from screen",
    "fenBank": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
    "boardT": 1432.5,
-   "boardCheck": "fixed",
-   "boardKind": "line",
-   "boardBase": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
-   "boardLine": [
-    "Bd7"
-   ],
-   "boardTop": 64,
-   "boardMargin": 2,
-   "boardRunMargin": 2,
-   "boardsInSpan": 1
+   "boardCheck": "unreadable",
+   "boardWhy": "tie",
+   "boardTop": 63
   },
   {
    "t": 1530.8,
-   "fen": "r1b1kbnr/p4ppp/1qn1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R w KQkq - 1 8",
+   "fen": "r1b1kbnr/p4ppp/1qn1p3/1p1pP3/P1pP4/1P3N2/2P1BPPP/RNBQK2R b KQkq - 0 8",
    "noteId": "vc-6si_sctYAS0-13",
    "san": "b3",
    "idea": "a4 b4 b3: ...b4 blunts a4 and ...b3 can bury the queenside",
@@ -3236,12 +3247,12 @@
    "tSource": "ledger",
    "screenCheck": "before named move",
    "fenBank": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/5N2/PPP1BPPP/RNBQK2R w KQkq - 0 7",
-   "boardT": 1532.5,
+   "boardT": 1537.5,
    "boardCheck": "fixed",
    "boardKind": "game",
    "boardGame": "64218791327",
-   "boardPly": 14,
-   "boardTop": 64,
+   "boardPly": 15,
+   "boardTop": 63,
    "boardMargin": 2,
    "boardRunMargin": 2,
    "boardsInSpan": 2
@@ -3269,15 +3280,16 @@
     "b3"
    ],
    "fenBank": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/5N2/PPP1BPPP/RNBQK2R w KQkq - 0 7",
-   "boardT": 1582.5,
+   "boardT": 1587.5,
    "boardCheck": "ok",
    "boardKind": "game",
    "boardGame": "64218791327",
-   "boardPly": 12,
-   "boardTop": 64,
+   "boardPly": 13,
+   "boardTop": 63,
    "boardMargin": 2,
    "boardRunMargin": 2,
-   "boardsInSpan": 3
+   "boardsInSpan": 2,
+   "boardAdjacentVia": "b3"
   },
   {
    "t": 1586.1,
@@ -3303,7 +3315,7 @@
    "boardKind": "game",
    "boardGame": "64218791327",
    "boardPly": 13,
-   "boardTop": 64,
+   "boardTop": 63,
    "boardMargin": 2,
    "boardRunMargin": 2,
    "boardsInSpan": 1
@@ -3396,8 +3408,8 @@
    ],
    "fenBank": "r3kbnr/p4ppp/1qn1p3/4P3/2pP4/5N2/2P2PPP/RNBQK2R w KQkq - 0 12",
    "boardT": 1672.5,
-   "boardCheck": "other-game",
-   "boardWhy": "other-game",
+   "boardCheck": "unreadable",
+   "boardWhy": "live game not in the archive",
    "boardTop": 54
   },
   {
@@ -3519,7 +3531,7 @@
   },
   {
    "t": 1754.7,
-   "fen": "r4bkr/p5pp/1qn1Nn2/8/2pP4/8/2P2PPP/RNBQR1K1 b - - 0 16",
+   "fen": "r3kb1r/p5pp/1qn1pn2/8/2pP4/5N2/2P1QPPP/RNB2RK1 b kq - 1 14",
    "noteId": "vc-6si_sctYAS0-27",
    "san": "Re1",
    "idea": "Qe2 instead of Re1 was also winning",
@@ -3540,15 +3552,14 @@
     "Nxe6"
    ],
    "fenBank": "r3kb1r/p5pp/1qn1pn2/8/2pP4/5N2/2P2PPP/RNBQ1RK1 w kq - 0 14",
-   "boardT": 1757.5,
+   "boardT": 1762.5,
    "boardCheck": "fixed",
    "boardKind": "line",
-   "boardBase": "r4b1r/p4kpp/1qn1pn2/6N1/2pP4/8/2P2PPP/RNBQR1K1 b - - 3 15",
+   "boardBase": "r3kb1r/p5pp/1qn1pn2/8/2pP4/5N2/2P2PPP/RNBQ1RK1 w kq - 0 14",
    "boardLine": [
-    "Kg8",
-    "Nxe6"
+    "Qe2"
    ],
-   "boardTop": 63,
+   "boardTop": 64,
    "boardMargin": 2,
    "boardRunMargin": 2,
    "boardsInSpan": 2
@@ -3695,11 +3706,12 @@
    "fenBank": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
    "boardT": 1912.5,
    "boardCheck": "unreadable",
-   "boardWhy": "no-board"
+   "boardWhy": "tie",
+   "boardTop": 63
   },
   {
    "t": 1391.0,
-   "fen": "r2qkbnr/p2b1ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R w KQkq - 1 8",
+   "fen": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w - - 0 1",
    "idea": "Typical French maneuver for Black: knight e7 to f5",
    "kind": "piece-square",
    "noteId": null,
@@ -3720,16 +3732,9 @@
    ],
    "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w - - 0 1",
    "boardT": 1397.5,
-   "boardCheck": "fixed",
-   "boardKind": "line",
-   "boardBase": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
-   "boardLine": [
-    "Bd7"
-   ],
-   "boardTop": 64,
-   "boardMargin": 2,
-   "boardRunMargin": 2,
-   "boardsInSpan": 1
+   "boardCheck": "unreadable",
+   "boardWhy": "tie",
+   "boardTop": 63
   },
   {
    "t": 1807.7,
@@ -3823,8 +3828,8 @@
    ],
    "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w - - 0 1",
    "boardT": 1687.5,
-   "boardCheck": "other-game",
-   "boardWhy": "other-game",
+   "boardCheck": "unreadable",
+   "boardWhy": "live game not in the archive",
    "boardTop": 50
   },
   {
@@ -3852,8 +3857,8 @@
     "cxd4",
     "O-O"
    ],
-   "boardTop": 63,
-   "boardMargin": 1,
+   "boardTop": 64,
+   "boardMargin": 2,
    "boardRunMargin": 2,
    "boardsInSpan": 1
   },
@@ -3900,8 +3905,14 @@
    "surface": "theory",
    "fenBank": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/8/PPP2PPP/RNBQKBNR w KQkq - 0 4",
    "boardT": 127.5,
-   "boardCheck": "unreadable",
-   "boardWhy": "no-board"
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "64218791327",
+   "boardPly": 6,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1
   },
   {
    "t": 825.6,
@@ -4046,7 +4057,7 @@
   },
   {
    "t": 1478.9,
-   "fen": "r2qkb1r/p2bnppp/2n1p3/1p1pP2P/2pP4/1P3N2/P1P1BPP1/RNBQK2R b KQkq - 0 9",
+   "fen": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
    "idea": "Closed positions turn on nuances: who places pieces better wins",
    "kind": "principle",
    "about": "general",
@@ -4060,24 +4071,14 @@
    "tSource": "ledger",
    "surface": "theory",
    "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
-   "boardT": 1477.5,
-   "boardCheck": "fixed",
-   "boardKind": "line",
-   "boardBase": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
-   "boardLine": [
-    "Bd7",
-    "h4",
-    "Nge7",
-    "h5"
-   ],
-   "boardTop": 64,
-   "boardMargin": 2,
-   "boardRunMargin": 2,
-   "boardsInSpan": 1
+   "boardT": 1482.5,
+   "boardCheck": "unreadable",
+   "boardWhy": "no-board",
+   "boardTop": 55
   },
   {
    "t": 1420.1,
-   "fen": "r2qkb1r/p2bnppp/2n1p3/1p1pP2P/2pP4/1P3N2/P1P1BPP1/RNBQK2R b KQkq - 0 9",
+   "fen": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
    "idea": "g4 kicking a knight from f5 is a common French resource",
    "kind": "principle",
    "about": "general",
@@ -4092,19 +4093,9 @@
    "surface": "theory",
    "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
    "boardT": 1422.5,
-   "boardCheck": "fixed",
-   "boardKind": "line",
-   "boardBase": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
-   "boardLine": [
-    "Bd7",
-    "h4",
-    "Nge7",
-    "h5"
-   ],
-   "boardTop": 64,
-   "boardMargin": 2,
-   "boardRunMargin": 2,
-   "boardsInSpan": 2
+   "boardCheck": "unreadable",
+   "boardWhy": "no-board",
+   "boardTop": 57
   },
   {
    "t": 1646.3,
@@ -4224,7 +4215,7 @@
   },
   {
    "t": 1885.9,
-   "fen": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/5N2/PPP1BPPP/RNBQK2R w KQkq - 0 7",
+   "fen": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
    "idea": "Attack a pawn chain with pawns to leave the opponent a jumble of weaknesses",
    "kind": "principle",
    "about": "general",
@@ -4238,19 +4229,14 @@
    "tSource": "ledger",
    "surface": "theory",
    "fenBank": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
-   "boardT": 1892.5,
-   "boardCheck": "fixed",
-   "boardKind": "game",
-   "boardGame": "64218791327",
-   "boardPly": 12,
-   "boardTop": 64,
-   "boardMargin": 2,
-   "boardRunMargin": 2,
-   "boardsInSpan": 1
+   "boardT": 1887.5,
+   "boardCheck": "unreadable",
+   "boardWhy": "tie",
+   "boardTop": 63
   },
   {
    "t": 762.1,
-   "fen": "r4b1r/p3k1pp/1qn1pn2/6N1/2pP4/8/2P2PPP/RNBQR1K1 w - - 4 16",
+   "fen": "r4b1r/p4kpp/1qn1pn2/6N1/2pP4/8/2P2PPP/RNBQR1K1 b - - 3 15",
    "noteId": null,
    "san": null,
    "idea": "When the opponent blunders, work out the cleanest punishment and the order of moves",
@@ -4263,15 +4249,15 @@
    "tOld": 764,
    "tSource": "ledger",
    "fenBank": "r4b1r/p3k1pp/1qn1pn2/6N1/2pP4/8/2P2PPP/RNBQR1K1 w - - 4 16",
-   "boardT": 767.5,
-   "boardCheck": "ok",
+   "boardT": 762.5,
+   "boardCheck": "fixed",
    "boardKind": "game",
    "boardGame": "64218791327",
-   "boardPly": 30,
+   "boardPly": 29,
    "boardTop": 64,
    "boardMargin": 2,
    "boardRunMargin": 2,
-   "boardsInSpan": 1
+   "boardsInSpan": 2
   },
   {
    "t": 1308.7,
@@ -4293,14 +4279,14 @@
    "boardKind": "game",
    "boardGame": "64218791327",
    "boardPly": 11,
-   "boardTop": 64,
+   "boardTop": 63,
    "boardMargin": 2,
    "boardRunMargin": 2,
    "boardsInSpan": 2
   },
   {
    "t": 1371.8,
-   "fen": "r2qkbnr/p2b1ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R w KQkq - 1 8",
+   "fen": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
    "noteId": null,
    "san": null,
    "idea": "...Bd7 is slightly better than ...Bb7 there because it is more central",
@@ -4315,17 +4301,15 @@
    "fenSource": "screen",
    "screenCheck": "set from screen",
    "fenBank": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
-   "boardT": 1377.5,
-   "boardCheck": "fixed",
-   "boardKind": "line",
-   "boardBase": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
-   "boardLine": [
-    "Bd7"
-   ],
-   "boardTop": 64,
+   "boardT": 1372.5,
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "64218791327",
+   "boardPly": 13,
+   "boardTop": 63,
    "boardMargin": 2,
    "boardRunMargin": 2,
-   "boardsInSpan": 1
+   "boardsInSpan": 2
   },
   {
    "t": 1520.3,
@@ -4358,7 +4342,7 @@
    "boardKind": "game",
    "boardGame": "64218791327",
    "boardPly": 13,
-   "boardTop": 64,
+   "boardTop": 63,
    "boardMargin": 2,
    "boardRunMargin": 2,
    "boardsInSpan": 2
@@ -4488,7 +4472,7 @@
     "Kg8",
     "Nxe6"
    ],
-   "boardTop": 63,
+   "boardTop": 64,
    "boardMargin": 2,
    "boardRunMargin": 2,
    "boardsInSpan": 1
@@ -4584,7 +4568,7 @@
    "boardKind": "game",
    "boardGame": "64218791327",
    "boardPly": 9,
-   "boardTop": 64,
+   "boardTop": 63,
    "boardMargin": 2,
    "boardRunMargin": 2,
    "boardsInSpan": 3

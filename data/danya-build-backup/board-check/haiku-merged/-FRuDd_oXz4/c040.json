@@ -1,0 +1,266 @@
+{
+ "moments": [
+  {
+   "i": 139,
+   "ideas": [
+    {
+     "kind": "king-safety",
+     "about": "board",
+     "text": "Black's king is severely exposed, which is the first thing he sees.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 2387.5,
+     "fen": "5rk1/p1p5/3pR2p/2pP2pr/2P2p1q/5Q1N/P1P2P2/5K1R b - - 1 27",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 53,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2389.3
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The idea is a rook to g6, which is reachable with check because g6 is accessible.",
+     "moves": [
+      "Rg6"
+     ],
+     "squares": [
+      "g6"
+     ],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 2387.5,
+     "fen": "5rk1/p1p5/3pR2p/2pP2pr/2P2p1q/5Q1N/P1P2P2/5K1R b - - 1 27",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 53,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2389.3
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "After Rf7 and Qe4 the rest of the game is straightforward.",
+     "moves": [
+      "Rf7",
+      "Qe4"
+     ],
+     "squares": [
+      "f7",
+      "e4"
+     ],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 2387.5,
+     "fen": "5rk1/p1p5/3pR2p/2pP2pr/2P2p1q/5Q1N/P1P2P2/5K1R b - - 1 27",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 53,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2389.3
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "According to the engine, Qa6 is the only winning move.",
+     "moves": [
+      "Qa6"
+     ],
+     "squares": [
+      "a6"
+     ],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 2387.5,
+     "fen": "5rk1/p1p5/3pR2p/2pP2pr/2P2p1q/5Q1N/P1P2P2/5K1R b - - 1 27",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 53,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2389.3
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Qa6 carries the idea of delivering checkmate.",
+     "moves": [
+      "Qa6"
+     ],
+     "squares": [
+      "a6"
+     ],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 2387.5,
+     "fen": "5rk1/p1p5/3pR2p/2pP2pr/2P2p1q/5Q1N/P1P2P2/5K1R b - - 1 27",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 53,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2389.3
+    }
+   ]
+  },
+  {
+   "i": 140,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "There are no other moves, because the knight is hanging.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 2417.5,
+     "fen": "6k1/p1p2r2/3pR2p/2pP2pr/2P2p1q/5Q1N/P1P2P2/5K1R w - - 2 28",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 54,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 2420.7
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "The knight cannot move, because moving it loses something.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 2417.5,
+     "fen": "6k1/p1p2r2/3pR2p/2pP2pr/2P2p1q/5Q1N/P1P2P2/5K1R w - - 2 28",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 54,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 2420.7
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Dropping the king back gives up the defence of the rook.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 2417.5,
+     "fen": "6k1/p1p2r2/3pR2p/2pP2pr/2P2p1q/5Q1N/P1P2P2/5K1R w - - 2 28",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 54,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 2420.7
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After Qe6 and Qg4, the game is over.",
+     "moves": [
+      "Qe6",
+      "Qg4"
+     ],
+     "squares": [
+      "e6",
+      "g4"
+     ],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 2407.5,
+     "fen": "5k2/p1p2r2/3p2Rp/2pP3r/2P1Qppq/7N/P1P2P2/5K1R w - - 2 30",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 58,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 2420.7
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Qc8 was an unnecessary finesse.",
+     "moves": [
+      "Qc8"
+     ],
+     "squares": [
+      "c8"
+     ],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 2432.5,
+     "fen": "5k2/p1p2r2/3pQ1Rp/2pPr3/2P2ppq/7N/P1P2P2/5K1R w - - 4 31",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 60,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 2420.7
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "According to the engine, the best move was Rxg4, as a matter of fact.",
+     "moves": [
+      "Rxg4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 2432.5,
+     "fen": "5k2/p1p2r2/3pQ1Rp/2pPr3/2P2ppq/7N/P1P2P2/5K1R w - - 4 31",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 60,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 2420.7
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,191 @@
+{
+ "moments": [
+  {
+   "i": 24,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Kh2 is both prophylactic and aggressive, and it is the start of his plan.",
+     "moves": [
+      "Kh2"
+     ],
+     "squares": [
+      "h2"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "w",
+       "square": "h2"
+      }
+     ],
+     "fenBank": "r1b2rk1/p1p1qppp/1p1p2n1/3Pp2n/2P1P3/3BBN1P/P1P2PPK/R2Q1R2 w - - 4 13",
+     "boardT": 252.5,
+     "fen": "r1b2rk1/p1p1qppp/1p1p2n1/3Pp2n/2P1P3/3BBN1P/P1P2PPK/R2Q1R2 w - - 4 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 253.8
+    },
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "Kh2 prepares an answer to Nh5, which is a nasty idea here because the knight heads for f4.",
+     "moves": [
+      "Nh5",
+      "Nf4"
+     ],
+     "squares": [
+      "h5",
+      "f4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "h5"
+      }
+     ],
+     "fenBank": "r1b2rk1/p1p1qppp/1p1p2n1/3Pp2n/2P1P3/3BBN1P/P1P2PPK/R2Q1R2 w - - 4 13",
+     "boardT": 242.5,
+     "fen": "r1b2rk1/p1p1qppp/1p1p2n1/3Pp2n/2P1P3/3BBN1P/P1P2PPK/R2Q1R2 w - - 4 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Nh5",
+     "t": 253.8
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "g3 is only possible because the king on h2 stops Bxh3 from winning a pawn.",
+     "moves": [
+      "g3",
+      "Bxh3"
+     ],
+     "squares": [
+      "g3",
+      "h3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "c8"
+      }
+     ],
+     "fenBank": "r1b2rk1/p1p1qppp/1p1p2n1/3Pp2n/2P1P3/3BBNPP/P1P2P1K/R2Q1R2 b - - 0 13",
+     "boardT": 272.5,
+     "fen": "r1b2rk1/p1p1qppp/1p1p2n1/3Pp2n/2P1P3/3BBNPP/P1P2P1K/R2Q1R2 b - - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 25,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 274.4
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Black's idea of Nf5 would fail tactically, he says.",
+     "moves": [
+      "Nf5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "h5"
+      }
+     ],
+     "fenBank": "r1b2rk1/p1p1qppp/1p1p2n1/3Pp2n/2P1P3/3BBNPP/P1P2P1K/R2Q1R2 b - - 0 13",
+     "boardT": 272.5,
+     "fen": "r1b2rk1/p1p1qppp/1p1p2n1/3Pp2n/2P1P3/3BBNPP/P1P2P1K/R2Q1R2 b - - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 25,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 274.4
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If Black pushes on f5 and the exchanges on f5 follow, g4 comes at the end of the line and forks the rook and the knight.",
+     "moves": [
+      "g4"
+     ],
+     "squares": [
+      "f5",
+      "g4",
+      "h5"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/p1p1qppp/1p1p2n1/3Pp2n/2P1P3/3BBNPP/P1P2P1K/R2Q1R2 b - - 0 13",
+     "boardT": 272.5,
+     "fen": "r1b2rk1/p1p1qppp/1p1p2n1/3Pp2n/2P1P3/3BBNPP/P1P2P1K/R2Q1R2 b - - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 25,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 274.4
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A move like g3 is a common defensive idea once the king sits on h2.",
+     "moves": [
+      "g3"
+     ],
+     "squares": [
+      "g3",
+      "h2"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1b2rk1/p1p1qppp/1p1p2n1/3Pp2n/2P1P3/3BBNPP/P1P2P1K/R2Q1R2 b - - 0 13",
+     "boardT": 272.5,
+     "fen": "r1b2rk1/p1p1qppp/1p1p2n1/3Pp2n/2P1P3/3BBNPP/P1P2P1K/R2Q1R2 b - - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 25,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 274.4
+    }
+   ]
+  }
+ ]
+}

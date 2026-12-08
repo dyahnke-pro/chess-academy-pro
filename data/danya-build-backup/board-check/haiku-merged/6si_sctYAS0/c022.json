@@ -22,20 +22,20 @@
       }
      ],
      "fenBank": "r1bqkbnr/pp4pp/2n1pp2/3pP3/3p4/3B1N2/PPP2PPP/RNBQ1RK1 w kq - 0 7",
-     "boardT": 1257.5,
+     "boardT": 1252.5,
      "fen": "r1bqkbnr/pp4pp/2n1pp2/3pP3/3p4/3B1N2/PPP2PPP/RNBQ1RK1 w kq - 0 7",
      "boardCheck": "ok",
      "boardKind": "line",
      "boardBase": "r1bqkbnr/pp3ppp/2n1p3/2ppP3/3P4/3B1N2/PPP2PPP/RNBQK2R b KQkq - 3 5",
      "boardLine": [
       "cxd4",
-      "O-O",
-      "f6"
+      "O-O"
      ],
      "boardTop": 64,
      "boardMargin": 2,
      "boardRunMargin": 2,
      "boardsInSpan": 3,
+     "boardAdjacentVia": "f6",
      "t": 1257.8
     }
    ]
@@ -111,7 +111,7 @@
      "boardTop": 64,
      "boardMargin": 2,
      "boardRunMargin": 2,
-     "boardsInSpan": 1,
+     "boardsInSpan": 2,
      "boardAdjacentVia": "fxe5",
      "t": 1279.5
     }
@@ -142,9 +142,9 @@
       }
      ],
      "fenBank": "r1bqkbnr/pp4pp/2n1p3/1B1pN3/3p4/8/PPP2PPP/RNBQ1RK1 b kq - 0 8",
-     "boardT": 1287.5,
+     "boardT": 1282.5,
      "fen": "r1bqkbnr/pp4pp/2n1p3/1B1pN3/3p4/8/PPP2PPP/RNBQ1RK1 b kq - 0 8",
-     "boardCheck": "unreadable",
+     "boardCheck": "ok",
      "boardKind": "line",
      "boardBase": "r1bqkbnr/pp3ppp/2n1p3/2ppP3/3P4/3B1N2/PPP2PPP/RNBQK2R b KQkq - 3 5",
      "boardLine": [
@@ -152,16 +152,14 @@
       "O-O",
       "f6",
       "Bb5",
-      "d3",
-      "Bxd3"
+      "fxe5",
+      "Nxe5"
      ],
      "boardTop": 63,
-     "boardMargin": 1,
-     "boardRunMargin": 1,
-     "boardsInSpan": 1,
-     "t": 1284.2,
-     "boardEye": "unsure",
-     "boardWhy": "by eye: unsure"
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1284.2
     }
    ]
   },
@@ -188,26 +186,20 @@
       }
      ],
      "fenBank": "r1bqkbnr/pp4pp/2n1pp2/3pP3/3p4/3B1N2/PPP2PPP/RNBQ1RK1 w kq - 0 7",
-     "boardT": 1287.5,
-     "fen": "r1bqkbnr/pp4pp/2n1pp2/3pP3/3p4/3B1N2/PPP2PPP/RNBQ1RK1 w kq - 0 7",
-     "boardCheck": "unreadable",
+     "boardT": 1292.5,
+     "fen": "r1bqkbnr/pp3ppp/2n1p3/3pP3/3p4/3B1N2/PPP2PPP/RNBQ1RK1 b kq - 1 6",
+     "boardCheck": "fixed",
      "boardKind": "line",
      "boardBase": "r1bqkbnr/pp3ppp/2n1p3/2ppP3/3P4/3B1N2/PPP2PPP/RNBQK2R b KQkq - 3 5",
      "boardLine": [
       "cxd4",
-      "O-O",
-      "f6",
-      "Bb5",
-      "d3",
-      "Bxd3"
+      "O-O"
      ],
      "boardTop": 63,
-     "boardMargin": 1,
-     "boardRunMargin": 1,
-     "boardsInSpan": 1,
-     "t": 1290.5,
-     "boardEye": "unsure",
-     "boardWhy": "by eye: unsure"
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1290.5
     }
    ]
   },

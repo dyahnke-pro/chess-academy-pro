@@ -1,0 +1,290 @@
+{
+ "moments": [
+  {
+   "i": 62,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Charlie can freeze for about five minutes, but that is better than nothing.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 1937.5,
+     "fen": "rn3rk1/pp2ppbp/2n3p1/q1p5/8/1BN5/PPPBQPPP/3RK1NR b K - 5 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1935.6
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Also has the a6 idea in mind.",
+     "moves": [
+      "a6"
+     ],
+     "squares": [
+      "a6"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 1937.5,
+     "fen": "rn3rk1/pp2ppbp/2n3p1/q1p5/8/1BN5/PPPBQPPP/3RK1NR b K - 5 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1935.6
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Black is going to play b5 next, so Charlie must see the threat of c4.",
+     "moves": [
+      "b5",
+      "c4"
+     ],
+     "squares": [
+      "b5",
+      "c4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 1937.5,
+     "fen": "rn3rk1/pp2ppbp/2n3p1/q1p5/8/1BN5/PPPBQPPP/3RK1NR b K - 5 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1935.6
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Prevent it by moving the knight away and attacking the queen.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 1937.5,
+     "fen": "rn3rk1/pp2ppbp/2n3p1/q1p5/8/1BN5/PPPBQPPP/3RK1NR b K - 5 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1935.6
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Playing c4 would drop the queen.",
+     "moves": [
+      "c4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 1937.5,
+     "fen": "rn3rk1/pp2ppbp/2n3p1/q1p5/8/1BN5/PPPBQPPP/3RK1NR b K - 5 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1935.6
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "If the queen returns to b6, play Be3.",
+     "moves": [
+      "Be3"
+     ],
+     "squares": [
+      "e3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 1937.5,
+     "fen": "rn3rk1/pp2ppbp/2n3p1/q1p5/8/1BN5/PPPBQPPP/3RK1NR b K - 5 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1935.6
+    }
+   ]
+  },
+  {
+   "i": 63,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Worried Charlie plays a3 here.",
+     "moves": [
+      "a3"
+     ],
+     "squares": [
+      "a3"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 1972.5,
+     "fen": "rn3rk1/pp3pbp/2n1p1p1/q1p5/8/1BN5/PPPBQPPP/3RK1NR w K - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 26,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1971.1
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "Black's c4 is not the end of the world.",
+     "moves": [
+      "c4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 1972.5,
+     "fen": "rn3rk1/pp3pbp/2n1p1p1/q1p5/8/1BN5/PPPBQPPP/3RK1NR w K - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 26,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1971.1
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Moving the knight would be the most proactive defensive move.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 1972.5,
+     "fen": "rn3rk1/pp3pbp/2n1p1p1/q1p5/8/1BN5/PPPBQPPP/3RK1NR w K - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 26,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1971.1
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Na4 is a sexy move, and even Nd5 is great.",
+     "moves": [
+      "Na4",
+      "Nd5"
+     ],
+     "squares": [
+      "a4",
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 1972.5,
+     "fen": "rn3rk1/pp3pbp/2n1p1p1/q1p5/8/1BN5/PPPBQPPP/3RK1NR w K - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 26,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1971.1
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The queen is in a pretty bad position.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 1972.5,
+     "fen": "rn3rk1/pp3pbp/2n1p1p1/q1p5/8/1BN5/PPPBQPPP/3RK1NR w K - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 26,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1971.1
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Charlie has to build the confidence to trust his moves.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 1972.5,
+     "fen": "rn3rk1/pp3pbp/2n1p1p1/q1p5/8/1BN5/PPPBQPPP/3RK1NR w K - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 26,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1971.1
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,234 @@
+{
+ "moments": [
+  {
+   "i": 74,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Likes the Rxd7 capture and says the player is playing right now.",
+     "moves": [
+      "Rxd7"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2362.5,
+     "fen": "rn3rk1/5pbp/p3p1p1/q1B5/Np6/1B3Q2/PPP2PPP/3R1RK1 b - - 0 19",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rn3rk1/5pbp/p3p1p1/q1B1n3/Np6/1B3N2/PPP1QPPP/3R1RK1 b - - 0 18",
+     "boardLine": [
+      "Nxf3+",
+      "Qxf3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2362.1
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Says the player is now playing like a 2200.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2362.5,
+     "fen": "rn3rk1/5pbp/p3p1p1/q1B5/Np6/1B3Q2/PPP2PPP/3R1RK1 b - - 0 19",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rn3rk1/5pbp/p3p1p1/q1B1n3/Np6/1B3N2/PPP1QPPP/3R1RK1 b - - 0 18",
+     "boardLine": [
+      "Nxf3+",
+      "Qxf3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2362.1
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "board",
+     "text": "Wishes the player had taken, regretting a missed capture.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2362.5,
+     "fen": "rn3rk1/5pbp/p3p1p1/q1B5/Np6/1B3Q2/PPP2PPP/3R1RK1 b - - 0 19",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rn3rk1/5pbp/p3p1p1/q1B1n3/Np6/1B3N2/PPP1QPPP/3R1RK1 b - - 0 18",
+     "boardLine": [
+      "Nxf3+",
+      "Qxf3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2362.1
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Worries the player might lose on time.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2362.5,
+     "fen": "rn3rk1/5pbp/p3p1p1/q1B5/Np6/1B3Q2/PPP2PPP/3R1RK1 b - - 0 19",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rn3rk1/5pbp/p3p1p1/q1B1n3/Np6/1B3N2/PPP1QPPP/3R1RK1 b - - 0 18",
+     "boardLine": [
+      "Nxf3+",
+      "Qxf3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2362.1
+    }
+   ]
+  },
+  {
+   "i": 75,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Calls the player's last move brilliant.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2397.5,
+     "fen": "rn4k1/5pbp/p3p1p1/q1r1N3/Np6/1B6/PPP1QPPP/3R1RK1 w - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2397.7
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says the straight route would not have ended the game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2397.5,
+     "fen": "rn4k1/5pbp/p3p1p1/q1r1N3/Np6/1B6/PPP1QPPP/3R1RK1 w - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2397.7
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says to take the knight, then bring the queen out after the trades.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2397.5,
+     "fen": "rn4k1/5pbp/p3p1p1/q1r1N3/Np6/1B6/PPP1QPPP/3R1RK1 w - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2397.7
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Says you must refocus, calling the slip a rookie mistake.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2397.5,
+     "fen": "rn4k1/5pbp/p3p1p1/q1r1N3/Np6/1B6/PPP1QPPP/3R1RK1 w - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2397.7
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Suggests Qf3 as the next move.",
+     "moves": [
+      "Qf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2397.5,
+     "fen": "rn4k1/5pbp/p3p1p1/q1r1N3/Np6/1B6/PPP1QPPP/3R1RK1 w - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2397.7
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Notes the player is taking too long on the clock and panicking.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2397.5,
+     "fen": "rn4k1/5pbp/p3p1p1/q1r1N3/Np6/1B6/PPP1QPPP/3R1RK1 w - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 38,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2397.7
+    }
+   ]
+  }
+ ]
+}

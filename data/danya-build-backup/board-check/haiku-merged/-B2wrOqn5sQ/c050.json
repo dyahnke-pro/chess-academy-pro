@@ -1,0 +1,212 @@
+{
+ "moments": [
+  {
+   "i": 112,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Asks what to do to defend the pawn, suggesting the bishop breaks.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3712.5,
+     "fen": "5r2/5pkp/6P1/p2Q4/Pp1b2P1/1Bq5/2P4P/5R1K b - - 0 36",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 71,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 3712.9
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "Says the opponent must find a king retreat, so the move gives no check.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3712.5,
+     "fen": "5r2/5pkp/6P1/p2Q4/Pp1b2P1/1Bq5/2P4P/5R1K b - - 0 36",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 71,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 3712.9
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "board",
+     "text": "Says a checkmate was available at one point.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3712.5,
+     "fen": "5r2/5pkp/6P1/p2Q4/Pp1b2P1/1Bq5/2P4P/5R1K b - - 0 36",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 71,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 3712.9
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Says he was surprised the opponent did not take the draw or repeat moves.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "opponent-read",
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3712.5,
+     "fen": "5r2/5pkp/6P1/p2Q4/Pp1b2P1/1Bq5/2P4P/5R1K b - - 0 36",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 71,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 3712.9
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Says Kb5 to defend the pawn would have been an easier draw.",
+     "moves": [
+      "Kb5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3712.5,
+     "fen": "5r2/5pkp/6P1/p2Q4/Pp1b2P1/1Bq5/2P4P/5R1K b - - 0 36",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 71,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 3712.9
+    }
+   ]
+  },
+  {
+   "i": 113,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Says taking the pawn is risky, though it still draws.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3747.5,
+     "fen": "5r1k/5p2/6p1/p2Q2P1/Pp1b4/1Bq5/2P4P/5R1K w - - 1 38",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "5r2/5pk1/6p1/p2Q4/Pp1b2P1/1Bq5/2P4P/5R1K w - - 0 37",
+     "boardLine": [
+      "g5",
+      "Kh8"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 8,
+     "t": 3748.4
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Says taking the pawn lets the opponent push a pawn with check and capture.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3747.5,
+     "fen": "5r1k/5p2/6p1/p2Q2P1/Pp1b4/1Bq5/2P4P/5R1K w - - 1 38",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "5r2/5pk1/6p1/p2Q4/Pp1b2P1/1Bq5/2P4P/5R1K w - - 0 37",
+     "boardLine": [
+      "g5",
+      "Kh8"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 8,
+     "t": 3748.4
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Says bishop against king is a draw; the player just goes there.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3747.5,
+     "fen": "5r1k/5p2/6p1/p2Q2P1/Pp1b4/1Bq5/2P4P/5R1K w - - 1 38",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "5r2/5pk1/6p1/p2Q4/Pp1b2P1/1Bq5/2P4P/5R1K w - - 0 37",
+     "boardLine": [
+      "g5",
+      "Kh8"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 8,
+     "t": 3748.4
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Says the position is a draw, even at the end.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3747.5,
+     "fen": "5r1k/5p2/6p1/p2Q2P1/Pp1b4/1Bq5/2P4P/5R1K w - - 1 38",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "5r2/5pk1/6p1/p2Q4/Pp1b2P1/1Bq5/2P4P/5R1K w - - 0 37",
+     "boardLine": [
+      "g5",
+      "Kh8"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 8,
+     "t": 3748.4
+    }
+   ]
+  }
+ ]
+}

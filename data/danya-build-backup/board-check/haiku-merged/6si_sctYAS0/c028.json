@@ -82,11 +82,11 @@
       "c4"
      ],
      "pieces": [],
-     "boardCheck": "other-game",
+     "boardCheck": "unreadable",
      "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
      "boardT": 1672.5,
      "fen": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
-     "boardWhy": "other-game",
+     "boardWhy": "live game not in the archive",
      "boardTop": 54,
      "t": 1667.7
     },
@@ -112,8 +112,8 @@
      "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
      "boardT": 1672.5,
      "fen": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
-     "boardCheck": "other-game",
-     "boardWhy": "other-game",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
      "boardTop": 54,
      "t": 1667.7
     },
@@ -132,8 +132,8 @@
      "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
      "boardT": 1672.5,
      "fen": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
-     "boardCheck": "other-game",
-     "boardWhy": "other-game",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
      "boardTop": 54,
      "t": 1667.7
     }

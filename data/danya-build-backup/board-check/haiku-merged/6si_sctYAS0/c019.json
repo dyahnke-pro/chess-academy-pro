@@ -16,9 +16,9 @@
      ],
      "pieces": [],
      "fenBank": "r1bq1rk1/pp2nppp/1bn1p3/3pP3/3p4/1N1B1N2/PPP2PPP/R1BQR1K1 w - - 10 10",
-     "boardT": 1147.5,
-     "fen": "r1bq1rk1/pp2nppB/1bn1p3/3pP3/3p4/1N3N2/PPP2PPP/R1BQR1K1 b - - 0 10",
-     "boardCheck": "fixed",
+     "boardT": 1142.5,
+     "fen": "r1bq1rk1/pp2nppp/1bn1p3/3pP3/3p4/1N1B1N2/PPP2PPP/R1BQR1K1 w - - 10 10",
+     "boardCheck": "ok",
      "boardKind": "line",
      "boardBase": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
      "boardLine": [
@@ -31,14 +31,13 @@
       "Nge7",
       "Nb3",
       "Bb6",
-      "Re1",
-      "O-O",
-      "Bxh7+"
+      "Re1"
      ],
      "boardTop": 64,
      "boardMargin": 2,
      "boardRunMargin": 2,
      "boardsInSpan": 2,
+     "boardAdjacentVia": "O-O",
      "t": 1146.0
     }
    ]

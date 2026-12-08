@@ -83,20 +83,11 @@
       }
      ],
      "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
-     "boardT": 1052.5,
+     "boardT": 1047.5,
      "fen": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
-     "boardCheck": "ok",
-     "boardKind": "line",
-     "boardBase": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
-     "boardLine": [
-      "cxd4",
-      "Bd3"
-     ],
+     "boardCheck": "unreadable",
+     "boardWhy": "tie",
      "boardTop": 63,
-     "boardMargin": 2,
-     "boardRunMargin": 2,
-     "boardsInSpan": 2,
-     "boardAdjacentVia": "Bd3",
      "t": 1046.0
     },
     {
@@ -124,19 +115,11 @@
       }
      ],
      "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
-     "boardT": 1052.5,
-     "fen": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/3B1N2/PPP2PPP/RNBQK2R b KQkq - 1 5",
-     "boardCheck": "fixed",
-     "boardKind": "line",
-     "boardBase": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
-     "boardLine": [
-      "cxd4",
-      "Bd3"
-     ],
+     "boardT": 1047.5,
+     "fen": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+     "boardCheck": "unreadable",
+     "boardWhy": "tie",
      "boardTop": 63,
-     "boardMargin": 2,
-     "boardRunMargin": 2,
-     "boardsInSpan": 2,
      "t": 1046.0
     }
    ]
@@ -162,19 +145,11 @@
       }
      ],
      "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/3B1N2/PPP2PPP/RNBQK2R b KQkq - 1 5",
-     "boardT": 1052.5,
+     "boardT": 1062.5,
      "fen": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/3B1N2/PPP2PPP/RNBQK2R b KQkq - 1 5",
-     "boardCheck": "ok",
-     "boardKind": "line",
-     "boardBase": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
-     "boardLine": [
-      "cxd4",
-      "Bd3"
-     ],
+     "boardCheck": "unreadable",
+     "boardWhy": "tie",
      "boardTop": 63,
-     "boardMargin": 2,
-     "boardRunMargin": 2,
-     "boardsInSpan": 1,
      "t": 1061.1
     },
     {
@@ -193,19 +168,11 @@
       }
      ],
      "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/3B1N2/PPP2PPP/RNBQK2R b KQkq - 1 5",
-     "boardT": 1052.5,
+     "boardT": 1062.5,
      "fen": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/3B1N2/PPP2PPP/RNBQK2R b KQkq - 1 5",
-     "boardCheck": "ok",
-     "boardKind": "line",
-     "boardBase": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
-     "boardLine": [
-      "cxd4",
-      "Bd3"
-     ],
+     "boardCheck": "unreadable",
+     "boardWhy": "tie",
      "boardTop": 63,
-     "boardMargin": 2,
-     "boardRunMargin": 2,
-     "boardsInSpan": 1,
      "t": 1061.1
     },
     {
@@ -226,19 +193,11 @@
       }
      ],
      "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/3B1N2/PPP2PPP/RNBQK2R b KQkq - 1 5",
-     "boardT": 1052.5,
+     "boardT": 1062.5,
      "fen": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/3B1N2/PPP2PPP/RNBQK2R b KQkq - 1 5",
-     "boardCheck": "ok",
-     "boardKind": "line",
-     "boardBase": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
-     "boardLine": [
-      "cxd4",
-      "Bd3"
-     ],
+     "boardCheck": "unreadable",
+     "boardWhy": "tie",
      "boardTop": 63,
-     "boardMargin": 2,
-     "boardRunMargin": 2,
-     "boardsInSpan": 1,
      "t": 1061.1
     },
     {
@@ -249,19 +208,11 @@
      "squares": [],
      "pieces": [],
      "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/3B1N2/PPP2PPP/RNBQK2R b KQkq - 1 5",
-     "boardT": 1052.5,
+     "boardT": 1062.5,
      "fen": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/3B1N2/PPP2PPP/RNBQK2R b KQkq - 1 5",
-     "boardCheck": "ok",
-     "boardKind": "line",
-     "boardBase": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
-     "boardLine": [
-      "cxd4",
-      "Bd3"
-     ],
+     "boardCheck": "unreadable",
+     "boardWhy": "tie",
      "boardTop": 63,
-     "boardMargin": 2,
-     "boardRunMargin": 2,
-     "boardsInSpan": 1,
      "t": 1061.1
     }
    ]
@@ -291,20 +242,21 @@
       }
      ],
      "fenBank": "r1bqkbnr/pp3ppp/2n1p3/3pP3/3p4/3B1N2/PPP2PPP/RNBQK2R w KQkq - 2 6",
-     "boardT": 1092.5,
-     "fen": "r1bqkbnr/pp3ppp/2n1p3/3pP3/3p4/3B1N2/PPP2PPP/RNBQK2R w KQkq - 2 6",
-     "boardCheck": "ok",
+     "boardT": 1097.5,
+     "fen": "r1bqkbnr/pp3ppp/2n1p3/3pP3/3p4/3B1N2/PPP2PPP/RNBQ1RK1 b kq - 3 6",
+     "boardCheck": "fixed",
      "boardKind": "line",
      "boardBase": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
      "boardLine": [
       "cxd4",
       "Bd3",
-      "Nc6"
+      "Nc6",
+      "O-O"
      ],
      "boardTop": 64,
      "boardMargin": 2,
      "boardRunMargin": 2,
-     "boardsInSpan": 2,
+     "boardsInSpan": 3,
      "t": 1092.5
     },
     {
@@ -315,20 +267,21 @@
      "squares": [],
      "pieces": [],
      "fenBank": "r1bqkbnr/pp3ppp/2n1p3/3pP3/3p4/3B1N2/PPP2PPP/RNBQK2R w KQkq - 2 6",
-     "boardT": 1092.5,
-     "fen": "r1bqkbnr/pp3ppp/2n1p3/3pP3/3p4/3B1N2/PPP2PPP/RNBQK2R w KQkq - 2 6",
-     "boardCheck": "ok",
+     "boardT": 1097.5,
+     "fen": "r1bqkbnr/pp3ppp/2n1p3/3pP3/3p4/3B1N2/PPP2PPP/RNBQ1RK1 b kq - 3 6",
+     "boardCheck": "fixed",
      "boardKind": "line",
      "boardBase": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
      "boardLine": [
       "cxd4",
       "Bd3",
-      "Nc6"
+      "Nc6",
+      "O-O"
      ],
      "boardTop": 64,
      "boardMargin": 2,
      "boardRunMargin": 2,
-     "boardsInSpan": 2,
+     "boardsInSpan": 3,
      "t": 1092.5
     },
     {
@@ -341,7 +294,7 @@
      "squares": [],
      "pieces": [],
      "fenBank": "r1bqkbnr/pp3ppp/2n1p3/3pP3/3p4/3B1N2/PPP2PPP/RNBQK2R w KQkq - 2 6",
-     "boardT": 1092.5,
+     "boardT": 1097.5,
      "fen": "r1bqkbnr/pp3ppp/2n1p3/3pP3/3p4/3B1N2/PPP2PPP/RNBQK2R w KQkq - 2 6",
      "boardCheck": "ok",
      "boardKind": "line",
@@ -349,12 +302,14 @@
      "boardLine": [
       "cxd4",
       "Bd3",
-      "Nc6"
+      "Nc6",
+      "O-O"
      ],
      "boardTop": 64,
      "boardMargin": 2,
      "boardRunMargin": 2,
-     "boardsInSpan": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "O-O",
      "t": 1092.5
     }
    ]

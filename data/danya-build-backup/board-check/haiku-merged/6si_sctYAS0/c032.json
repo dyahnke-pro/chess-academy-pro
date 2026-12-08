@@ -21,7 +21,7 @@
      "boardMargin": 2,
      "boardRunMargin": 2,
      "boardsInSpan": 3,
-     "t": 1878.5
+     "t": 1884.6
     },
     {
      "kind": "principle",
@@ -41,7 +41,7 @@
      "boardMargin": 2,
      "boardRunMargin": 2,
      "boardsInSpan": 3,
-     "t": 1878.5
+     "t": 1884.6
     }
    ]
   },
@@ -62,17 +62,12 @@
      ],
      "pieces": [],
      "fenBank": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
-     "boardT": 1892.5,
-     "fen": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/5N2/PPP1BPPP/RNBQK2R w KQkq - 0 7",
-     "boardCheck": "fixed",
-     "boardKind": "game",
-     "boardGame": "64218791327",
-     "boardPly": 12,
-     "boardTop": 64,
-     "boardMargin": 2,
-     "boardRunMargin": 2,
-     "boardsInSpan": 1,
-     "t": 1888.5
+     "boardT": 1907.5,
+     "fen": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
+     "boardCheck": "unreadable",
+     "boardWhy": "tie",
+     "boardTop": 63,
+     "t": 1906.8
     },
     {
      "kind": "habit",
@@ -94,17 +89,12 @@
       }
      ],
      "fenBank": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
-     "boardT": 1892.5,
-     "fen": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/5N2/PPP1BPPP/RNBQK2R w KQkq - 0 7",
-     "boardCheck": "fixed",
-     "boardKind": "game",
-     "boardGame": "64218791327",
-     "boardPly": 12,
-     "boardTop": 64,
-     "boardMargin": 2,
-     "boardRunMargin": 2,
-     "boardsInSpan": 1,
-     "t": 1888.5
+     "boardT": 1907.5,
+     "fen": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
+     "boardCheck": "unreadable",
+     "boardWhy": "tie",
+     "boardTop": 63,
+     "t": 1906.8
     },
     {
      "kind": "other",
@@ -116,17 +106,12 @@
      "kindWas": "other",
      "sub": "story-history",
      "fenBank": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
-     "boardT": 1892.5,
-     "fen": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/5N2/PPP1BPPP/RNBQK2R w KQkq - 0 7",
-     "boardCheck": "fixed",
-     "boardKind": "game",
-     "boardGame": "64218791327",
-     "boardPly": 12,
-     "boardTop": 64,
-     "boardMargin": 2,
-     "boardRunMargin": 2,
-     "boardsInSpan": 1,
-     "t": 1888.5
+     "boardT": 1907.5,
+     "fen": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
+     "boardCheck": "unreadable",
+     "boardWhy": "tie",
+     "boardTop": 63,
+     "t": 1906.8
     }
    ]
   },

@@ -23,19 +23,16 @@
       }
      ],
      "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
-     "boardT": 1382.5,
-     "fen": "r2qkbnr/p2b1ppp/2n1p3/1p1pP3/P1pP4/1P3N2/2P1BPPP/RNBQK2R b KQkq - 0 8",
+     "boardT": 1372.5,
+     "fen": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
      "boardCheck": "fixed",
-     "boardKind": "line",
-     "boardBase": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
-     "boardLine": [
-      "Bd7",
-      "a4"
-     ],
-     "boardTop": 64,
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 13,
+     "boardTop": 63,
      "boardMargin": 2,
      "boardRunMargin": 2,
-     "boardsInSpan": 3,
+     "boardsInSpan": 4,
      "t": 1382.7
     },
     {
@@ -52,19 +49,16 @@
      ],
      "pieces": [],
      "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
-     "boardT": 1382.5,
-     "fen": "r2qkbnr/p2b1ppp/2n1p3/1p1pP3/P1pP4/1P3N2/2P1BPPP/RNBQK2R b KQkq - 0 8",
+     "boardT": 1372.5,
+     "fen": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
      "boardCheck": "fixed",
-     "boardKind": "line",
-     "boardBase": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
-     "boardLine": [
-      "Bd7",
-      "a4"
-     ],
-     "boardTop": 64,
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 13,
+     "boardTop": 63,
      "boardMargin": 2,
      "boardRunMargin": 2,
-     "boardsInSpan": 3,
+     "boardsInSpan": 4,
      "t": 1382.7
     },
     {
@@ -90,10 +84,10 @@
       "Bd7",
       "a4"
      ],
-     "boardTop": 64,
+     "boardTop": 63,
      "boardMargin": 2,
      "boardRunMargin": 2,
-     "boardsInSpan": 3,
+     "boardsInSpan": 4,
      "t": 1382.7
     },
     {
@@ -113,10 +107,10 @@
       "Bd7",
       "a4"
      ],
-     "boardTop": 64,
+     "boardTop": 63,
      "boardMargin": 2,
      "boardRunMargin": 2,
-     "boardsInSpan": 3,
+     "boardsInSpan": 4,
      "t": 1382.7
     },
     {
@@ -131,19 +125,16 @@
      ],
      "pieces": [],
      "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
-     "boardT": 1382.5,
-     "fen": "r2qkbnr/p2b1ppp/2n1p3/1p1pP3/P1pP4/1P3N2/2P1BPPP/RNBQK2R b KQkq - 0 8",
+     "boardT": 1372.5,
+     "fen": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
      "boardCheck": "fixed",
-     "boardKind": "line",
-     "boardBase": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
-     "boardLine": [
-      "Bd7",
-      "a4"
-     ],
-     "boardTop": 64,
+     "boardKind": "game",
+     "boardGame": "64218791327",
+     "boardPly": 13,
+     "boardTop": 63,
      "boardMargin": 2,
      "boardRunMargin": 2,
-     "boardsInSpan": 3,
+     "boardsInSpan": 4,
      "t": 1382.7
     }
    ]
@@ -174,10 +165,10 @@
       "Bd7",
       "h4"
      ],
-     "boardTop": 64,
+     "boardTop": 63,
      "boardMargin": 2,
      "boardRunMargin": 2,
-     "boardsInSpan": 4,
+     "boardsInSpan": 2,
      "t": 1414.3
     },
     {
@@ -199,10 +190,10 @@
       "Bd7",
       "h4"
      ],
-     "boardTop": 64,
+     "boardTop": 63,
      "boardMargin": 2,
      "boardRunMargin": 2,
-     "boardsInSpan": 4,
+     "boardsInSpan": 2,
      "t": 1414.3
     },
     {
@@ -229,10 +220,10 @@
       "Bd7",
       "h4"
      ],
-     "boardTop": 64,
+     "boardTop": 63,
      "boardMargin": 2,
      "boardRunMargin": 2,
-     "boardsInSpan": 4,
+     "boardsInSpan": 2,
      "t": 1414.3
     }
    ]

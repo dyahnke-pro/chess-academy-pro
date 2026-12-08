@@ -24,8 +24,8 @@
      ],
      "fieldCheck": "pieces lists the pawn on h2; on the board shown for this moment the pawn stands on h3.",
      "fenBank": "r1bqk2r/pp3pp1/1bn1p1p1/3pP3/3p4/1N3N1P/PPP2PP1/R1BQR1K1 b kq - 0 13",
-     "boardT": 1197.5,
-     "fen": "r1bqk2r/pp3pp1/1bn1p1p1/3pP3/3p4/1N3N1P/PPP2PP1/R1BQR1K1 b kq - 0 11",
+     "boardT": 1187.5,
+     "fen": "r1bqk2r/pp3pp1/1bn1p1p1/3pP3/3p4/1N3N1P/PPP2PP1/R1BQR1K1 b kq - 0 13",
      "boardCheck": "ok",
      "boardKind": "line",
      "boardBase": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
@@ -42,13 +42,13 @@
       "Re1",
       "Ng6",
       "Bxg6",
-      "hxg6",
-      "h3"
+      "hxg6"
      ],
      "boardTop": 64,
      "boardMargin": 2,
      "boardRunMargin": 2,
      "boardsInSpan": 2,
+     "boardAdjacentVia": "h3",
      "t": 1198.0
     },
     {

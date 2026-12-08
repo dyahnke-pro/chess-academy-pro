@@ -1,0 +1,245 @@
+{
+ "moments": [
+  {
+   "i": 110,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Says this was the player's last winning chance, asking him to find it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3642.5,
+     "fen": "1r4k1/5p1p/p1q1p1p1/8/1p6/1B1R4/PbP1QPPP/3R2K1 b - - 1 24",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rn4k1/3N1pbp/p1q1p1p1/8/1p6/1B6/PPP1QPPP/3R1RK1 w - - 2 22",
+     "boardLine": [
+      "Nxb8",
+      "Rxb8",
+      "Rd3",
+      "Bxb2",
+      "Rfd1"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 3641.8
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Says Qg2 works: if the opponent takes the rook, the player takes his rook.",
+     "moves": [
+      "Qg2"
+     ],
+     "squares": [
+      "g2"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3642.5,
+     "fen": "1r4k1/5p1p/p1q1p1p1/8/1p6/1B1R4/PbP1QPPP/3R2K1 b - - 1 24",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rn4k1/3N1pbp/p1q1p1p1/8/1p6/1B6/PPP1QPPP/3R1RK1 w - - 2 22",
+     "boardLine": [
+      "Nxb8",
+      "Rxb8",
+      "Rd3",
+      "Bxb2",
+      "Rfd1"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 3641.8
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Says things look clear only after the fact.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3642.5,
+     "fen": "1r4k1/5p1p/p1q1p1p1/8/1p6/1B1R4/PbP1QPPP/3R2K1 b - - 1 24",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rn4k1/3N1pbp/p1q1p1p1/8/1p6/1B6/PPP1QPPP/3R1RK1 w - - 2 22",
+     "boardLine": [
+      "Nxb8",
+      "Rxb8",
+      "Rd3",
+      "Bxb2",
+      "Rfd1"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 3641.8
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says panic is hard to avoid during the game, always true to some degree.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3642.5,
+     "fen": "1r4k1/5p1p/p1q1p1p1/8/1p6/1B1R4/PbP1QPPP/3R2K1 b - - 1 24",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rn4k1/3N1pbp/p1q1p1p1/8/1p6/1B6/PPP1QPPP/3R1RK1 w - - 2 22",
+     "boardLine": [
+      "Nxb8",
+      "Rxb8",
+      "Rd3",
+      "Bxb2",
+      "Rfd1"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 3641.8
+    }
+   ]
+  },
+  {
+   "i": 111,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "Says the opponent took with the wrong pawn, and he had hoped for the other.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "prediction",
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3677.5,
+     "fen": "r7/3R1pkp/p3Q1p1/2q5/Pp3P2/1B6/1bP3PP/5RK1 w - - 1 29",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r7/3R1pkp/p3p1p1/5q2/Pp3P2/1B6/1bP1Q1PP/5RK1 w - - 0 28",
+     "boardLine": [
+      "Qxe6",
+      "Qc5+"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 3677.3
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Says the other capture would have let the rook take with check.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3677.5,
+     "fen": "r7/3R1pkp/p3Q1p1/2q5/Pp3P2/1B6/1bP3PP/5RK1 w - - 1 29",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r7/3R1pkp/p3p1p1/5q2/Pp3P2/1B6/1bP1Q1PP/5RK1 w - - 0 28",
+     "boardLine": [
+      "Qxe6",
+      "Qc5+"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 3677.3
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Calls the capture on f7 supernatural.",
+     "moves": [],
+     "squares": [
+      "f7"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3677.5,
+     "fen": "r7/3R1pkp/p3Q1p1/2q5/Pp3P2/1B6/1bP3PP/5RK1 w - - 1 29",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r7/3R1pkp/p3p1p1/5q2/Pp3P2/1B6/1bP1Q1PP/5RK1 w - - 0 28",
+     "boardLine": [
+      "Qxe6",
+      "Qc5+"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 3677.3
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Asks whether pushing the h-pawn takes the h6 square away from the king.",
+     "moves": [],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3677.5,
+     "fen": "r7/3R1pkp/p3Q1p1/2q5/Pp3P2/1B6/1bP3PP/5RK1 w - - 1 29",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r7/3R1pkp/p3p1p1/5q2/Pp3P2/1B6/1bP1Q1PP/5RK1 w - - 0 28",
+     "boardLine": [
+      "Qxe6",
+      "Qc5+"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 3677.3
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Says that would have forced the opponent into an only move.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3677.5,
+     "fen": "r7/3R1pkp/p3Q1p1/2q5/Pp3P2/1B6/1bP3PP/5RK1 w - - 1 29",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r7/3R1pkp/p3p1p1/5q2/Pp3P2/1B6/1bP1Q1PP/5RK1 w - - 0 28",
+     "boardLine": [
+      "Qxe6",
+      "Qc5+"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 3677.3
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,174 @@
+{
+ "moments": [
+  {
+   "i": 22,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says Charlie should just take the pawn on e5.",
+     "moves": [],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1kbnr/pp2pppp/2np4/q3P3/3N4/1PN5/PBP2PPP/R2QKB1R w KQkq - 2 13",
+     "boardT": 387.5,
+     "fen": "r1b1kbnr/pp2pppp/2n5/q3p3/3N4/1PN5/PBP2PPP/R2QKB1R w KQkq - 0 9",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7930996683",
+     "boardPly": 16,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 386.0
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Qa5 is not the best; the player thinks it forks.",
+     "moves": [
+      "Qa5"
+     ],
+     "squares": [
+      "a5"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "a5"
+      }
+     ],
+     "fenBank": "r1b1kbnr/pp2pppp/2np4/q3P3/3N4/1PN5/PBP2PPP/R2QKB1R w KQkq - 2 13",
+     "boardT": 387.5,
+     "fen": "r1b1kbnr/pp2pppp/2n5/q3p3/3N4/1PN5/PBP2PPP/R2QKB1R w KQkq - 0 9",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7930996683",
+     "boardPly": 16,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 386.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black is fine as long as he develops his pieces.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1kbnr/pp2pppp/2np4/q3P3/3N4/1PN5/PBP2PPP/R2QKB1R w KQkq - 2 13",
+     "boardT": 387.5,
+     "fen": "r1b1kbnr/pp2pppp/2n5/q3p3/3N4/1PN5/PBP2PPP/R2QKB1R w KQkq - 0 9",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7930996683",
+     "boardPly": 16,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 386.0
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Asks why Black would not just start developing again instead of grabbing material.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1b1kbnr/pp2pppp/2np4/q3P3/3N4/1PN5/PBP2PPP/R2QKB1R w KQkq - 2 13",
+     "boardT": 387.5,
+     "fen": "r1b1kbnr/pp2pppp/2n5/q3p3/3N4/1PN5/PBP2PPP/R2QKB1R w KQkq - 0 9",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7930996683",
+     "boardPly": 16,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 386.0
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The computer rates Black worse, but a punishment is available.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1kbnr/pp2pppp/2N5/q3p3/8/1PN5/PBP2PPP/R2QKB1R w KQkq - 0 14",
+     "boardT": 417.5,
+     "fen": "r1b1kbnr/p3pppp/2p5/q3p3/8/1PN5/PBP2PPP/R2QKB1R w KQkq - 0 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7930996683",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 417.0
+    },
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "Guesses White will answer with Bc4.",
+     "moves": [
+      "Bc4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "prediction",
+     "fenBank": "r1b1kbnr/pp2pppp/2N5/q3p3/8/1PN5/PBP2PPP/R2QKB1R w KQkq - 0 14",
+     "boardT": 417.5,
+     "fen": "r1b1kbnr/p3pppp/2p5/q3p3/8/1PN5/PBP2PPP/R2QKB1R w KQkq - 0 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7930996683",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 417.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says the computer rates Black worse, but getting the king active could still make Black better.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1b1kbnr/pp2pppp/2N5/q3p3/8/1PN5/PBP2PPP/R2QKB1R w KQkq - 0 14",
+     "boardT": 417.5,
+     "fen": "r1b1kbnr/p3pppp/2p5/q3p3/8/1PN5/PBP2PPP/R2QKB1R w KQkq - 0 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7930996683",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 417.0
+    }
+   ]
+  }
+ ]
+}

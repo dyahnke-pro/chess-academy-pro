@@ -1,0 +1,252 @@
+{
+ "moments": [
+  {
+   "i": 96,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "try",
+     "text": "Says the knight could go to d5, but it would just be pushed on.",
+     "moves": [
+      "Nd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3142.5,
+     "fen": "rn4k1/3N1pbp/p3p1p1/2q5/1p6/1B6/PPP1QPPP/3R1RK1 b - - 1 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 3144.1
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says he would play e4 and then castle.",
+     "moves": [
+      "e4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3142.5,
+     "fen": "rn4k1/3N1pbp/p3p1p1/2q5/1p6/1B6/PPP1QPPP/3R1RK1 b - - 1 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 3144.1
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Says to keep checking whether development is complete, obsessively.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3142.5,
+     "fen": "rn4k1/3N1pbp/p3p1p1/2q5/1p6/1B6/PPP1QPPP/3R1RK1 b - - 1 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 3144.1
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Says sticking to fundamentals gives an edge against ordinary opponents, not top players.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3142.5,
+     "fen": "rn4k1/3N1pbp/p3p1p1/2q5/1p6/1B6/PPP1QPPP/3R1RK1 b - - 1 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 3144.1
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Says Rd1 is the move now, and Bd2 was fine too.",
+     "moves": [
+      "Rd1",
+      "Bd2"
+     ],
+     "squares": [
+      "d1",
+      "d2"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3142.5,
+     "fen": "rn4k1/3N1pbp/p3p1p1/2q5/1p6/1B6/PPP1QPPP/3R1RK1 b - - 1 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 3144.1
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "Asks where the knight can shift to stay centralized.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3142.5,
+     "fen": "rn4k1/3N1pbp/p3p1p1/2q5/1p6/1B6/PPP1QPPP/3R1RK1 b - - 1 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 3144.1
+    }
+   ]
+  },
+  {
+   "i": 97,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says the player should not worry about Nf3, since it is not a problem.",
+     "moves": [
+      "Nf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3177.5,
+     "fen": "rn1q1rk1/ppp1ppbp/6p1/4n3/8/1BN5/PPP1QPPP/R1B1K1NR b KQ - 2 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 3179.7
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Says giving up a couple of pawns can be right when ahead a piece.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3177.5,
+     "fen": "rn1q1rk1/ppp1ppbp/6p1/4n3/8/1BN5/PPP1QPPP/R1B1K1NR b KQ - 2 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 3179.7
+    },
+    {
+     "kind": "trade",
+     "about": "board",
+     "text": "Asks what is gained for the pawn and why it's a good trade for White.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3177.5,
+     "fen": "rn1q1rk1/ppp1ppbp/6p1/4n3/8/1BN5/PPP1QPPP/R1B1K1NR b KQ - 2 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 3179.7
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Says the opponent's queen has to move, then the player can castle.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3177.5,
+     "fen": "rn1q1rk1/ppp1ppbp/6p1/4n3/8/1BN5/PPP1QPPP/R1B1K1NR b KQ - 2 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 3179.7
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Says the opponent's fianchetto bishop is gone.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3177.5,
+     "fen": "rn1q1rk1/ppp1ppbp/6p1/4n3/8/1BN5/PPP1QPPP/R1B1K1NR b KQ - 2 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 3179.7
+    }
+   ]
+  }
+ ]
+}

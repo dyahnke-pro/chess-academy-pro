@@ -1,0 +1,211 @@
+{
+ "moments": [
+  {
+   "i": 5,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Calls Nf6 a great move for Black.",
+     "moves": [
+      "Nf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "f6"
+      }
+     ],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p5/4P3/1P3N2/P1PP1PPP/RNBQKB1R w KQkq - 1 4",
+     "boardT": 77.5,
+     "fen": "r1bqkb1r/pp1ppppp/2n2n2/2p5/4P3/1P3N2/P1PP1PPP/RNBQKB1R w KQkq - 1 4",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7930996683",
+     "boardPly": 5,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Nf6",
+     "t": 96.2
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says ...d5 is fine after White's e5 push.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5",
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "e5"
+      }
+     ],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 0 4",
+     "boardT": 122.5,
+     "fen": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 0 4",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7930996683",
+     "boardPly": 7,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 124.8
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Notes Black's knight is retreating to g8.",
+     "moves": [
+      "Ng8"
+     ],
+     "squares": [
+      "g8"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "g8"
+      }
+     ],
+     "fenBank": "r1bqkbnr/pp1ppppp/2n5/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R w KQkq - 1 5",
+     "boardT": 137.5,
+     "fen": "r1bqkbnr/pp1ppppp/2n5/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R w KQkq - 1 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7930996683",
+     "boardPly": 8,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 137.2
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black has to play d6 right now.",
+     "moves": [
+      "d6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pp1ppppp/2n5/2p1P3/8/1P3N2/PBPP1PPP/RN1QKB1R b KQkq - 2 5",
+     "boardT": 142.5,
+     "fen": "r1bqkbnr/pp1ppppp/2n5/2p1P3/8/1P3N2/PBPP1PPP/RN1QKB1R b KQkq - 2 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7930996683",
+     "boardPly": 9,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 144.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Ng8 was a weird reply to this pressure.",
+     "moves": [
+      "Ng8"
+     ],
+     "squares": [
+      "g8"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "g8"
+      }
+     ],
+     "fenBank": "r1bqkbnr/pp1ppppp/2n5/2p1P3/8/1P3N2/PBPP1PPP/RN1QKB1R b KQkq - 2 5",
+     "boardT": 142.5,
+     "fen": "r1bqkbnr/pp1ppppp/2n5/2p1P3/8/1P3N2/PBPP1PPP/RN1QKB1R b KQkq - 2 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7930996683",
+     "boardPly": 9,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 144.2
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "ideas": []
+  },
+  {
+   "i": 10,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says Nd5 is what they discussed; calls it confusing.",
+     "moves": [
+      "Nd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "d5"
+      }
+     ],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n5/2pnP3/8/1P3N2/P1PP1PPP/RNBQKB1R w KQkq - 5 7",
+     "boardT": 152.5,
+     "fen": "r1bqkb1r/pp1ppppp/2n5/2pnP3/8/1P3N2/P1PP1PPP/RNBQKB1R w KQkq - 1 5",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 0 4",
+     "boardLine": [
+      "Nd5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 154.8
+    }
+   ]
+  }
+ ]
+}

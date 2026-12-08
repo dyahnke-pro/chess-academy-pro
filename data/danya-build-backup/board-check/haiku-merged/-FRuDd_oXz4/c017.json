@@ -1,0 +1,240 @@
+{
+ "moments": [
+  {
+   "i": 73,
+   "ideas": []
+  },
+  {
+   "i": 74,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "He describes a check on c8, with the king answering on e7.",
+     "moves": [
+      "Qc8",
+      "Ke7"
+     ],
+     "squares": [
+      "c8",
+      "e7"
+     ],
+     "pieces": [],
+     "fenBank": "5k2/p1p2r2/3p2Rp/2pP3r/2P1Qppq/7N/P1P2P2/5K1R w - - 2 30",
+     "boardT": 1092.5,
+     "fen": "5k2/p1p2r2/3pQ1Rp/2pP3r/2P2ppq/7N/P1P2P2/5K1R b - - 3 30",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 59,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1091.7
+    }
+   ]
+  },
+  {
+   "i": 75,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "He names a mating pattern with the rook on the sixth rank, which he calls rookie six mate, and says White is winning in several ways.",
+     "moves": [],
+     "squares": [
+      "e6",
+      "g6",
+      "f8"
+     ],
+     "pieces": [],
+     "fenBank": "5k2/p1p2r2/3pQ1Rp/2pP3r/2P2ppq/7N/P1P2P2/5K1R b - - 3 30",
+     "boardT": 1097.5,
+     "fen": "5k2/p1p2r2/3pQ1Rp/2pP3r/2P2ppq/7N/P1P2P2/5K1R b - - 3 30",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 59,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1099.3
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "This is a mating pattern you should be familiar with.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5k2/p1p2r2/3pQ1Rp/2pP3r/2P2ppq/7N/P1P2P2/5K1R b - - 3 30",
+     "boardT": 1097.5,
+     "fen": "5k2/p1p2r2/3pQ1Rp/2pP3r/2P2ppq/7N/P1P2P2/5K1R b - - 3 30",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 59,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1099.3
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He notes that the clock shows only 48 seconds.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5k2/p1p2r2/3pQ1Rp/2pP3r/2P2ppq/7N/P1P2P2/5K1R b - - 3 30",
+     "boardT": 1097.5,
+     "fen": "5k2/p1p2r2/3pQ1Rp/2pP3r/2P2ppq/7N/P1P2P2/5K1R b - - 3 30",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 59,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1099.3
+    }
+   ]
+  },
+  {
+   "i": 76,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "He plans to play Qc8 with check first, then take on g4 to remove that pawn and win.",
+     "moves": [
+      "Qc8",
+      "Rxg4"
+     ],
+     "squares": [
+      "c8",
+      "g4"
+     ],
+     "pieces": [],
+     "fenBank": "5k2/p1p2r2/3pQ1Rp/2pPr3/2P2ppq/7N/P1P2P2/5K1R w - - 4 31",
+     "boardT": 1117.5,
+     "fen": "4rk2/p1p2r2/3p2Rp/2pP4/2P2pQq/7N/P1P2P2/5K1R b - - 0 32",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 63,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1115.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He says he is now up a full piece.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "5k2/p1p2r2/3pQ1Rp/2pPr3/2P2ppq/7N/P1P2P2/5K1R w - - 4 31",
+     "boardT": 1117.5,
+     "fen": "4rk2/p1p2r2/3p2Rp/2pP4/2P2pQq/7N/P1P2P2/5K1R b - - 0 32",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 63,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1115.2
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "In this position the order of the moves does not matter much.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5k2/p1p2r2/3pQ1Rp/2pPr3/2P2ppq/7N/P1P2P2/5K1R w - - 4 31",
+     "boardT": 1117.5,
+     "fen": "4rk2/p1p2r2/3p2Rp/2pP4/2P2pQq/7N/P1P2P2/5K1R b - - 0 32",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 63,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1115.2
+    }
+   ]
+  },
+  {
+   "i": 77,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "The queen on c8 is threatening something, he says.",
+     "moves": [
+      "Qc8"
+     ],
+     "squares": [
+      "c8"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "c8"
+      }
+     ],
+     "fenBank": "2Q2k2/p1p2r2/3p2Rp/2pPr3/2P2ppq/7N/P1P2P2/5K1R b - - 5 31",
+     "boardT": 1122.5,
+     "fen": "4rk2/p1p2r2/3p2Rp/2pP4/2P2pQq/7N/P1P2P2/5K1R b - - 0 32",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 63,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1124.6
+    }
+   ]
+  },
+  {
+   "i": 78,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "He calls an upcoming check devastating, though the sentence is cut off.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2Q1rk2/p1p2r2/3p2Rp/2pP4/2P2ppq/7N/P1P2P2/5K1R w - - 6 32",
+     "boardT": 1127.5,
+     "fen": "4rk2/p1p2r2/3p2Rp/2pP4/2P2pQq/7N/P1P2P2/5K1R b - - 0 32",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 63,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1125.5
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,219 @@
+{
+ "moments": [
+  {
+   "i": 60,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Nd4 is probably what Black will play.",
+     "moves": [
+      "Nd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 1862.5,
+     "fen": "rn3rk1/pp2ppbp/2n3p1/q1p5/5B2/1BN5/PPP1QPPP/3RK1NR w K - 4 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1864.5
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Charlie will look for a discovered attack.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 1862.5,
+     "fen": "rn3rk1/pp2ppbp/2n3p1/q1p5/5B2/1BN5/PPP1QPPP/3RK1NR w K - 4 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1864.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "e6 is fine for now.",
+     "moves": [
+      "e6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 1862.5,
+     "fen": "rn3rk1/pp2ppbp/2n3p1/q1p5/5B2/1BN5/PPP1QPPP/3RK1NR w K - 4 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1864.5
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Worried Charlie will move the knight; Nf3 is the move.",
+     "moves": [
+      "Nf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 1862.5,
+     "fen": "rn3rk1/pp2ppbp/2n3p1/q1p5/5B2/1BN5/PPP1QPPP/3RK1NR w K - 4 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1864.5
+    }
+   ]
+  },
+  {
+   "i": 61,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "He should just move his knight; the other move is empty.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 1902.5,
+     "fen": "rn3rk1/pp2ppbp/2n3p1/q1p5/8/1BN5/PPPBQPPP/3RK1NR b K - 5 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1900.0
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Nf3 gets the knight out at last.",
+     "moves": [
+      "Nf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 1902.5,
+     "fen": "rn3rk1/pp2ppbp/2n3p1/q1p5/8/1BN5/PPPBQPPP/3RK1NR b K - 5 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1900.0
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Develop the knight, then castle.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 1902.5,
+     "fen": "rn3rk1/pp2ppbp/2n3p1/q1p5/8/1BN5/PPPBQPPP/3RK1NR b K - 5 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1900.0
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Being a minute up on the clock is not a big advantage.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 1902.5,
+     "fen": "rn3rk1/pp2ppbp/2n3p1/q1p5/8/1BN5/PPPBQPPP/3RK1NR b K - 5 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1900.0
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Nf3 also takes the pressure off this.",
+     "moves": [
+      "Nf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [
+      "knight"
+     ],
+     "checked": "added-by-checker",
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 1902.5,
+     "fen": "rn3rk1/pp2ppbp/2n3p1/q1p5/8/1BN5/PPPBQPPP/3RK1NR b K - 5 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1900.0
+    }
+   ]
+  }
+ ]
+}

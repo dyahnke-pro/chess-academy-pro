@@ -1,0 +1,178 @@
+{
+ "moments": [
+  {
+   "i": 26,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "g4 comes at the end of the line and forks the rook and the knight.",
+     "moves": [
+      "g4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/p1p1qppp/1p1p2n1/3Pp2n/2P1P3/3BBNPP/P1P2P1K/R2Q1R2 b - - 0 13",
+     "boardT": 297.5,
+     "fen": "r1b2rk1/p1p1qppp/1p1p2n1/3Pp2n/2P1P3/3BBNPP/P1P2P1K/R2Q1R2 b - - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 25,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 298.2
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "The knight on h5 has a drawback: White's queen x-rays it through the knight on f3.",
+     "moves": [],
+     "squares": [
+      "d1",
+      "h5",
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d1"
+      },
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "h5"
+      }
+     ],
+     "fenBank": "r1b2rk1/p1p1qppp/1p1p2n1/3Pp2n/2P1P3/3BBNPP/P1P2P1K/R2Q1R2 b - - 0 13",
+     "boardT": 297.5,
+     "fen": "r1b2rk1/p1p1qppp/1p1p2n1/3Pp2n/2P1P3/3BBNPP/P1P2P1K/R2Q1R2 b - - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 25,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 298.2
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "White can move the knight off f3 next and chase Black's knight from h5, which has to go back to f6.",
+     "moves": [
+      "Nf3"
+     ],
+     "squares": [
+      "f3",
+      "h5",
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/p1p1qppp/1p1p2n1/3Pp2n/2P1P3/3BBNPP/P1P2P1K/R2Q1R2 b - - 0 13",
+     "boardT": 297.5,
+     "fen": "r1b2rk1/p1p1qppp/1p1p2n1/3Pp2n/2P1P3/3BBNPP/P1P2P1K/R2Q1R2 b - - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 25,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 298.2
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The f4 pawn break is the eventual plan he is preparing for.",
+     "moves": [
+      "f4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/p1p1qppp/1p1p2n1/3Pp2n/2P1P3/3BBNPP/P1P2P1K/R2Q1R2 b - - 0 13",
+     "boardT": 297.5,
+     "fen": "r1b2rk1/p1p1qppp/1p1p2n1/3Pp2n/2P1P3/3BBNPP/P1P2P1K/R2Q1R2 b - - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 25,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 298.2
+    }
+   ]
+  },
+  {
+   "i": 27,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Playing f4 anyway gains a tempo, carrying out the plan he had when he played Kh2.",
+     "moves": [
+      "f4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/p1p1qppp/1p1p2n1/3Pp2n/2P1P3/3BBNPP/P1P2P1K/R2Q1R2 b - - 0 13",
+     "boardT": 322.5,
+     "fen": "r1b2rk1/p1p1qppp/1p1p2n1/3Pp2n/2P1P3/3BBNPP/P1P2P1K/R2Q1R2 b - - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 322.1
+    }
+   ]
+  },
+  {
+   "i": 28,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Without the Nh5 move, White would still play g3, move the knight away, and play f4.",
+     "moves": [
+      "g3",
+      "f4"
+     ],
+     "squares": [
+      "g3",
+      "f4"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/p1p1qppp/1p1p1nn1/3Pp3/2P1P3/3BBN1P/P1P2PPK/R2Q1R2 b - - 3 12",
+     "boardT": 337.5,
+     "fen": "r1b2rk1/p1p1qppp/1p1p1nn1/3Pp3/2P1P3/3BBN1P/P1P2PPK/R2Q1R2 b - - 3 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 337.8
+    }
+   ]
+  }
+ ]
+}

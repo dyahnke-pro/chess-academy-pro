@@ -1,0 +1,217 @@
+{
+ "moments": [
+  {
+   "i": 33,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "With the knight on g1, Black's queen on d7 is tied down to attacking h3, and both pieces are stuck.",
+     "moves": [
+      "Ng1",
+      "Qd7"
+     ],
+     "squares": [
+      "g1",
+      "d7",
+      "h3"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "e7"
+      }
+     ],
+     "fenBank": "r1b2rk1/p1p1qppp/1p1p2n1/3Pp2n/2P1P3/3BBNPP/P1P2P1K/R2Q1R2 b - - 0 13",
+     "boardT": 457.5,
+     "fen": "r1b2rk1/p1p1qppp/1p1p2n1/3Pp2n/2P1P3/3BBNPP/P1P2P1K/R2Q1R2 b - - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 458.5
+    }
+   ]
+  },
+  {
+   "i": 34,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The setup is passive, and it is a two-sided arrangement where neither side benefits.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/p1p1qppp/1p1p1nn1/3Pp3/2P1P3/3BBNPP/P1P2P1K/R2Q1R2 w - - 1 14",
+     "boardT": 487.5,
+     "fen": "r1b2rk1/p1p1qppp/1p1p1nn1/3Pp3/2P1P3/3BBNPP/P1P2P1K/R2Q1R2 w - - 1 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 486.2
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Black moves the knight back to f6, which lets White keep carrying out the plan.",
+     "moves": [
+      "Nf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "f6"
+      }
+     ],
+     "fenBank": "r1b2rk1/p1p1qppp/1p1p1nn1/3Pp3/2P1P3/3BBNPP/P1P2P1K/R2Q1R2 w - - 1 14",
+     "boardT": 477.5,
+     "fen": "r1b2rk1/p1p1qppp/1p1p1nn1/3Pp3/2P1P3/3BBNPP/P1P2P1K/R2Q1R2 w - - 1 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Nf6",
+     "t": 486.2
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Nd2 is a move to avoid, because he says White would then walk into something.",
+     "moves": [
+      "Nd2"
+     ],
+     "squares": [
+      "d2"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/p1p1qppp/1p1p1nn1/3Pp3/2P1P3/3BBNPP/P1P2P1K/R2Q1R2 w - - 1 14",
+     "boardT": 487.5,
+     "fen": "r1b2rk1/p1p1qppp/1p1p1nn1/3Pp3/2P1P3/3BBNPP/P1P2P1K/R2Q1R2 w - - 1 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 486.2
+    }
+   ]
+  },
+  {
+   "i": 35,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "try",
+     "text": "After Qd7 White would have to play g4, but that severely weakens f4, so the f4 push can never really happen.",
+     "moves": [
+      "g4",
+      "f4"
+     ],
+     "squares": [
+      "g4",
+      "f4"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/p1p1qppp/1p1p1nn1/3Pp3/2P1P3/3BBNPP/P1P2P1K/R2Q1R2 w - - 1 14",
+     "boardT": 517.5,
+     "fen": "r1b2rk1/p1p1qppp/1p1p1nn1/3Pp3/2P1P3/3BBNPP/P1P2P1K/R2Q1R2 w - - 1 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 26,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 515.8
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Playing the knight to g1 early is an interesting idea: it protects h3 and prepares f4.",
+     "moves": [
+      "Ng1",
+      "f4"
+     ],
+     "squares": [
+      "g1",
+      "h3",
+      "f4"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/p1p1qppp/1p1p1nn1/3Pp3/2P1P3/3BBNPP/P1P2P1K/R2Q1R2 w - - 1 14",
+     "boardT": 517.5,
+     "fen": "r1b2rk1/p1p1qppp/1p1p1nn1/3Pp3/2P1P3/3BBNPP/P1P2P1K/R2Q1R2 w - - 1 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 26,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 515.8
+    }
+   ]
+  },
+  {
+   "i": 36,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "White is not ready to play f4 yet, so the knight goes to g1 first.",
+     "moves": [
+      "Ng1",
+      "f4"
+     ],
+     "squares": [
+      "g1",
+      "f4"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "g1"
+      }
+     ],
+     "fenBank": "r1b2rk1/p1p1qppp/1p1p1nn1/3Pp3/2P1P3/3BB1PP/P1P2P1K/R2Q1RN1 b - - 2 14",
+     "boardT": 532.5,
+     "fen": "r1b2rk1/p1pnqppp/1p1p2n1/3Pp3/2P1P3/3BB1PP/P1P2P1K/R2Q1RN1 w - - 3 15",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 531.2
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,182 @@
+{
+ "moments": [
+  {
+   "i": 37,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Do not follow your plan blindly; check how the opponent's last move changed things and look for new plans.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/p1pnqppp/1p1p2n1/3Pp3/2P1P3/3BB1PP/P1P2P1K/R2Q1RN1 w - - 3 15",
+     "boardT": 547.5,
+     "fen": "r1b2rk1/p1pnqppp/1p1p2n1/3Pp3/2P1P3/3BB1PP/P1P2P1K/R2Q1RN1 w - - 3 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 545.6
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "f4 has a severe tactical flaw here: after exf4 comes gxf4.",
+     "moves": [
+      "f4",
+      "exf4",
+      "gxf4"
+     ],
+     "squares": [
+      "f4",
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/p1pnqppp/1p1p2n1/3Pp3/2P1P3/3BB1PP/P1P2P1K/R2Q1RN1 w - - 3 15",
+     "boardT": 547.5,
+     "fen": "r1b2rk1/p1pnqppp/1p1p2n1/3Pp3/2P1P3/3BB1PP/P1P2P1K/R2Q1RN1 w - - 3 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 545.6
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Black's d7 move was basically a pre-move, one the opponent would not have expected.",
+     "moves": [
+      "Nd7"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "d7"
+      }
+     ],
+     "fenBank": "r1b2rk1/p1pnqppp/1p1p2n1/3Pp3/2P1P3/3BB1PP/P1P2P1K/R2Q1RN1 w - - 3 15",
+     "boardT": 547.5,
+     "fen": "r1b2rk1/p1pnqppp/1p1p2n1/3Pp3/2P1P3/3BB1PP/P1P2P1K/R2Q1RN1 w - - 3 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 545.6
+    }
+   ]
+  },
+  {
+   "i": 38,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Black can counterstrike in the centre with f5, and the queen x-rays the bishop on e3, so exf5 leads to tactics that look bad for White, with a weak king.",
+     "moves": [
+      "f5",
+      "exf5"
+     ],
+     "squares": [
+      "f5",
+      "e3"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "e7"
+      },
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "e3"
+      }
+     ],
+     "fenBank": "r1b2rk1/p1pnqppp/1p1p2n1/3Pp3/2P1P3/3BB1PP/P1P2P1K/R2Q1RN1 w - - 3 15",
+     "boardT": 577.5,
+     "fen": "r1b2rk1/p1pnqppp/1p1p2n1/3Pp3/2P1P3/3BB1PP/P1P2P1K/R2Q1RN1 w - - 3 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 572.8
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Some suggest Ne2, but the real fix is not more defenders on f4; it is protecting the bishop on e3.",
+     "moves": [
+      "Ne2"
+     ],
+     "squares": [
+      "e2",
+      "e3",
+      "f4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "e3"
+      }
+     ],
+     "fenBank": "r1b2rk1/p1pnqppp/1p1p2n1/3Pp3/2P1P3/3BB1PP/P1P2P1K/R2Q1RN1 w - - 3 15",
+     "boardT": 577.5,
+     "fen": "r1b2rk1/p1pnqppp/1p1p2n1/3Pp3/2P1P3/3BB1PP/P1P2P1K/R2Q1RN1 w - - 3 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 572.8
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Protecting the bishop takes the sting out of Black's later move.",
+     "moves": [],
+     "squares": [
+      "e3"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/p1pnqppp/1p1p2n1/3Pp3/2P1P3/3BB1PP/P1P2P1K/R2Q1RN1 w - - 3 15",
+     "boardT": 577.5,
+     "fen": "r1b2rk1/p1pnqppp/1p1p2n1/3Pp3/2P1P3/3BB1PP/P1P2P1K/R2Q1RN1 w - - 3 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 572.8
+    }
+   ]
+  }
+ ]
+}

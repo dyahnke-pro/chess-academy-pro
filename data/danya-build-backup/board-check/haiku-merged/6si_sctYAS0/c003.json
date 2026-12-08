@@ -120,7 +120,7 @@
       }
      ],
      "fenBank": "r1bqkbnr/pp3ppp/2n1p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R w KQkq - 2 5",
-     "boardT": 222.5,
+     "boardT": 217.5,
      "fen": "r1bqkbnr/pp3ppp/2n1p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R w KQkq - 2 5",
      "boardCheck": "ok",
      "boardKind": "game",
@@ -150,7 +150,7 @@
       }
      ],
      "fenBank": "r1bqkbnr/pp3ppp/2n1p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R w KQkq - 2 5",
-     "boardT": 222.5,
+     "boardT": 217.5,
      "fen": "r1bqkbnr/pp3ppp/2n1p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R w KQkq - 2 5",
      "boardCheck": "ok",
      "boardKind": "game",
@@ -180,7 +180,7 @@
       }
      ],
      "fenBank": "r1bqkbnr/pp3ppp/2n1p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R w KQkq - 2 5",
-     "boardT": 222.5,
+     "boardT": 217.5,
      "fen": "r1bqkbnr/pp3ppp/2n1p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R w KQkq - 2 5",
      "boardCheck": "ok",
      "boardKind": "game",
@@ -210,7 +210,7 @@
       }
      ],
      "fenBank": "r1bqkbnr/pp3ppp/2n1p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R w KQkq - 2 5",
-     "boardT": 222.5,
+     "boardT": 217.5,
      "fen": "r1bqkbnr/pp3ppp/2n1p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R w KQkq - 2 5",
      "boardCheck": "ok",
      "boardKind": "game",
@@ -245,16 +245,17 @@
       }
      ],
      "fenBank": "r1bqkbnr/pp3ppp/2n1p3/2ppP3/3P4/3B1N2/PPP2PPP/RNBQK2R b KQkq - 3 5",
-     "boardT": 237.5,
+     "boardT": 227.5,
      "fen": "r1bqkbnr/pp3ppp/2n1p3/2ppP3/3P4/3B1N2/PPP2PPP/RNBQK2R b KQkq - 3 5",
      "boardCheck": "ok",
      "boardKind": "game",
      "boardGame": "64218791327",
-     "boardPly": 9,
+     "boardPly": 8,
      "boardTop": 64,
      "boardMargin": 2,
      "boardRunMargin": 2,
      "boardsInSpan": 3,
+     "boardAdjacentVia": "Bd3",
      "t": 238.2
     },
     {
@@ -281,16 +282,17 @@
       }
      ],
      "fenBank": "r1bqkbnr/pp3ppp/2n1p3/2ppP3/3P4/3B1N2/PPP2PPP/RNBQK2R b KQkq - 3 5",
-     "boardT": 237.5,
+     "boardT": 227.5,
      "fen": "r1bqkbnr/pp3ppp/2n1p3/2ppP3/3P4/3B1N2/PPP2PPP/RNBQK2R b KQkq - 3 5",
      "boardCheck": "ok",
      "boardKind": "game",
      "boardGame": "64218791327",
-     "boardPly": 9,
+     "boardPly": 8,
      "boardTop": 64,
      "boardMargin": 2,
      "boardRunMargin": 2,
      "boardsInSpan": 3,
+     "boardAdjacentVia": "Bd3",
      "t": 238.2
     },
     {

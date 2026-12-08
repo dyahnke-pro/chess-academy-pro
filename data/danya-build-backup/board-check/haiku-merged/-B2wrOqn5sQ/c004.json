@@ -1,0 +1,202 @@
+{
+ "moments": [
+  {
+   "i": 17,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Says that pushing this pawn also leaves Black better.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r1bqkbnr/pp2pppp/2np4/2p1P3/3P4/1P3N2/PBP2PPP/RN1QKB1R w KQkq - 0 10",
+     "boardT": 297.5,
+     "fen": "r1bqkbnr/pp2pppp/2np4/2p1P3/3P4/1P3N2/PBP2PPP/RN1QKB1R b KQkq - 0 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7930996683",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 295.8
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A pointless check breaks the rules; develop your pieces first.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pp2pppp/2np4/2p1P3/3P4/1P3N2/PBP2PPP/RN1QKB1R w KQkq - 0 10",
+     "boardT": 297.5,
+     "fen": "r1bqkbnr/pp2pppp/2np4/2p1P3/3P4/1P3N2/PBP2PPP/RN1QKB1R b KQkq - 0 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7930996683",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 295.8
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "The bishop move is not horrible and forces White to decide.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pp2pppp/2np4/2p1P3/3P4/1P3N2/PBP2PPP/RN1QKB1R w KQkq - 0 10",
+     "boardT": 327.5,
+     "fen": "r1b1kbnr/pp2pppp/2np4/q1p1P3/3P4/1P3N2/PBP2PPP/RN1QKB1R w KQkq - 1 7",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7930996683",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 327.2
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Charlie should play faster.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pp2pppp/2np4/2p1P3/3P4/1P3N2/PBP2PPP/RN1QKB1R w KQkq - 0 10",
+     "boardT": 327.5,
+     "fen": "r1b1kbnr/pp2pppp/2np4/q1p1P3/3P4/1P3N2/PBP2PPP/RN1QKB1R w KQkq - 1 7",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7930996683",
+     "boardPly": 12,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 327.2
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Comments on the queen move to a5.",
+     "moves": [
+      "Qa5"
+     ],
+     "squares": [
+      "a5"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "a5"
+      }
+     ],
+     "fenBank": "r1b1kbnr/pp2pppp/2np4/q1p1P3/3P4/1PN2N2/PBP2PPP/R2QKB1R w KQkq - 2 11",
+     "boardT": 352.5,
+     "fen": "r1b1kbnr/pp2pppp/2np4/q3P3/3N4/1PN5/PBP2PPP/R2QKB1R b KQkq - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7930996683",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 347.8
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black is underdeveloped but still fine.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1kbnr/pp2pppp/2np4/q3P3/3N4/1PN5/PBP2PPP/R2QKB1R w KQkq - 2 13",
+     "boardT": 357.5,
+     "fen": "r1b1kbnr/pp2pppp/3p4/q3n3/3N4/1PN5/PBP2PPP/R2QKB1R w KQkq - 0 9",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b1kbnr/pp2pppp/2np4/q3P3/3N4/1PN5/PBP2PPP/R2QKB1R b KQkq - 0 8",
+     "boardLine": [
+      "Nxe5"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 355.2
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says it is simply a free pawn.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1kbnr/pp2pppp/2np4/q1p1P3/3P4/1PN2N2/PBP2PPP/R2QKB1R w KQkq - 2 11",
+     "boardT": 367.5,
+     "fen": "r1b1kbnr/pp2pppp/2np4/q3P3/3p4/1PN2N2/PBP2PPP/R2QKB1R w KQkq - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7930996683",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 367.0
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Black needs to speed up a little.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1kbnr/pp2pppp/2np4/q1p1P3/3P4/1PN2N2/PBP2PPP/R2QKB1R w KQkq - 2 11",
+     "boardT": 367.5,
+     "fen": "r1b1kbnr/pp2pppp/2np4/q3P3/3p4/1PN2N2/PBP2PPP/R2QKB1R w KQkq - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7930996683",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 367.0
+    }
+   ]
+  }
+ ]
+}

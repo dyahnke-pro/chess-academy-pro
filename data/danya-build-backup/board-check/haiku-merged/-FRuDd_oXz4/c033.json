@@ -1,0 +1,276 @@
+{
+ "moments": [
+  {
+   "i": 125,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Black's checks are strong and easy to overlook; the king cannot run and must go back toward the h-file.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 1947.5,
+     "fen": "r1b2rk1/p1p1qppp/3p4/2pPp2P/2P1PP2/3B4/P1P2P1K/R2Q1RN1 b - - 0 18",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1949.4
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Blocking with the knight is absurd, because the blocking square is defended twice and that only gives a draw.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 1947.5,
+     "fen": "r1b2rk1/p1p1qppp/3p4/2pPp2P/2P1PP2/3B4/P1P2P1K/R2Q1RN1 b - - 0 18",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1949.4
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "He decided to take on c5 first.",
+     "moves": [
+      "Bxc5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 1947.5,
+     "fen": "r1b2rk1/p1p1qppp/3p4/2pPp2P/2P1PP2/3B4/P1P2P1K/R2Q1RN1 b - - 0 18",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1949.4
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Then he takes on f4 with the bishop.",
+     "moves": [
+      "Bxf4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 1947.5,
+     "fen": "r1b2rk1/p1p1qppp/3p4/2pPp2P/2P1PP2/3B4/P1P2P1K/R2Q1RN1 b - - 0 18",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1949.4
+    },
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "If Black plays exf4, which happened, the bishop is no longer hanging.",
+     "moves": [
+      "exf4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 1947.5,
+     "fen": "r1b2rk1/p1p1qppp/3p4/2pPp2P/2P1PP2/3B4/P1P2P1K/R2Q1RN1 b - - 0 18",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 35,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 1949.4
+    }
+   ]
+  },
+  {
+   "i": 126,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "The move he played gives him an extra tempo to bring his queen into the position.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 1982.5,
+     "fen": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 39,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1980.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The engine still rates the position as equal.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 1982.5,
+     "fen": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 39,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1980.8
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "board",
+     "text": "Black missed a very important attacking idea.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 1982.5,
+     "fen": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 39,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1980.8
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Black's f5 is the biggest culprit; it offers a bishop trade.",
+     "moves": [
+      "f5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 1982.5,
+     "fen": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 39,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1980.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "This is very close to being the decisive mistake.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 1982.5,
+     "fen": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 39,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1980.8
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Black's attacking idea was conceptually correct; the right plan is to bring a rook into the attack, because without a rook Black cannot finish the king.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 1982.5,
+     "fen": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 39,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1980.8
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Bg4 followed by Qxf4 is a very important tactical detail.",
+     "moves": [
+      "Bg4",
+      "Qxf4"
+     ],
+     "squares": [
+      "g4",
+      "f4"
+     ],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 1982.5,
+     "fen": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 39,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1980.8
+    }
+   ]
+  }
+ ]
+}

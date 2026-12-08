@@ -1,0 +1,230 @@
+{
+ "moments": [
+  {
+   "i": 98,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Says there are dark-square weaknesses around the opponent's king.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3217.5,
+     "fen": "rn1q1rk1/pp2ppbp/2n3p1/2p5/5B2/1BN5/PPP1QPPP/3RK1NR b K - 3 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 3215.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Says two bishops aim at the king, so Black is busted long term.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3217.5,
+     "fen": "rn1q1rk1/pp2ppbp/2n3p1/2p5/5B2/1BN5/PPP1QPPP/3RK1NR b K - 3 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 3215.2
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Says the player could skip castling and attack the king instead.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3217.5,
+     "fen": "rn1q1rk1/pp2ppbp/2n3p1/2p5/5B2/1BN5/PPP1QPPP/3RK1NR b K - 3 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 3215.2
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Says he regretted castling in the stream, wishing he had pushed the h-pawn.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "self-assessment",
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3217.5,
+     "fen": "rn1q1rk1/pp2ppbp/2n3p1/2p5/5B2/1BN5/PPP1QPPP/3RK1NR b K - 3 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 3215.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Says he was happy the player castled, and praises the play.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3217.5,
+     "fen": "rn1q1rk1/pp2ppbp/2n3p1/2p5/5B2/1BN5/PPP1QPPP/3RK1NR b K - 3 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 3215.2
+    }
+   ]
+  },
+  {
+   "i": 99,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Says mastering fundamentals matters more than finding a slightly more accurate move.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3252.5,
+     "fen": "rn1q1rk1/pp2ppbp/6p1/8/3p1B2/1BN5/PPP1QPPP/R3K2R w KQ - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rn1q1rk1/pp2ppbp/2n3p1/2p5/5B2/1BN5/PPP1QPPP/R3K1NR w KQ - 2 12",
+     "boardLine": [
+      "Nf3",
+      "Nd4",
+      "Nxd4",
+      "cxd4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 3250.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Calls Na4 a grandmaster move.",
+     "moves": [
+      "Na4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3252.5,
+     "fen": "rn1q1rk1/pp2ppbp/6p1/8/3p1B2/1BN5/PPP1QPPP/R3K2R w KQ - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rn1q1rk1/pp2ppbp/2n3p1/2p5/5B2/1BN5/PPP1QPPP/R3K1NR w KQ - 2 12",
+     "boardLine": [
+      "Nf3",
+      "Nd4",
+      "Nxd4",
+      "cxd4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 3250.8
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Says the knight on a4 goes after the c-pawn.",
+     "moves": [
+      "Na4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3252.5,
+     "fen": "rn1q1rk1/pp2ppbp/6p1/8/3p1B2/1BN5/PPP1QPPP/R3K2R w KQ - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rn1q1rk1/pp2ppbp/2n3p1/2p5/5B2/1BN5/PPP1QPPP/R3K1NR w KQ - 2 12",
+     "boardLine": [
+      "Nf3",
+      "Nd4",
+      "Nxd4",
+      "cxd4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 3250.8
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Says he had doubted the player would find Na4.",
+     "moves": [
+      "Na4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "opponent-read",
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3252.5,
+     "fen": "rn1q1rk1/pp2ppbp/6p1/8/3p1B2/1BN5/PPP1QPPP/R3K2R w KQ - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rn1q1rk1/pp2ppbp/2n3p1/2p5/5B2/1BN5/PPP1QPPP/R3K1NR w KQ - 2 12",
+     "boardLine": [
+      "Nf3",
+      "Nd4",
+      "Nxd4",
+      "cxd4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 3250.8
+    }
+   ]
+  }
+ ]
+}

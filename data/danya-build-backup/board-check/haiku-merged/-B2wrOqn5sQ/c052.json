@@ -1,0 +1,91 @@
+{
+ "moments": [
+  {
+   "i": 116,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says confidence and better conversion will bring improvement; the sky is the limit.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3857.5,
+     "fen": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 60,
+     "t": 3855.0
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Says he reviewed the player's games from seven or eight months back and was surprised.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "opponent-read",
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3857.5,
+     "fen": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 60,
+     "t": 3855.0
+    }
+   ]
+  },
+  {
+   "i": 117,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Says avoid careless moves and overthinking.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3892.5,
+     "fen": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 60,
+     "t": 3890.6
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Says you will always face odd moves, given the openings you play.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3892.5,
+     "fen": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 60,
+     "t": 3890.6
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Says fundamentals give you a system for handling odd moves.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3892.5,
+     "fen": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 60,
+     "t": 3890.6
+    }
+   ]
+  }
+ ]
+}

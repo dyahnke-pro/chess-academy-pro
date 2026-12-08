@@ -17,8 +17,8 @@
      "kindWas": "other",
      "sub": "theory-popularity",
      "fenBank": "r1bqk2r/pp2nppp/2n1p3/2bpP3/3p4/1N1B1N2/PPP2PPP/R1BQ1RK1 b kq - 7 8",
-     "boardT": 1167.5,
-     "fen": "r1bqk2r/pp2nppp/1bn1p3/3pP3/3p4/1N1B1N2/PPP2PPP/R1BQR1K1 b kq - 9 9",
+     "boardT": 1162.5,
+     "fen": "r1bqk1nr/pp3ppp/2n1p3/2bpP3/3p4/3B1N2/PPPN1PPP/R1BQ1RK1 b kq - 9 9",
      "boardCheck": "fixed",
      "boardKind": "line",
      "boardBase": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
@@ -31,8 +31,8 @@
       "Nbd2",
       "Nge7",
       "Nb3",
-      "Bb6",
-      "Re1"
+      "Ng8",
+      "Nbd2"
      ],
      "boardTop": 64,
      "boardMargin": 2,

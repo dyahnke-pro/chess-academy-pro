@@ -17,13 +17,14 @@
      ],
      "pieces": [],
      "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
-     "boardT": 1762.5,
-     "fen": "r3kb1r/p5pp/1qn1pn2/8/2pP4/5N2/2P1QPPP/RNB2RK1 b kq - 1 14",
+     "boardT": 1757.5,
+     "fen": "r4bkr/p5pp/1qn1Nn2/8/2pP4/8/2P2PPP/RNBQR1K1 b - - 0 16",
      "boardCheck": "fixed",
      "boardKind": "line",
-     "boardBase": "r3kb1r/p5pp/1qn1pn2/8/2pP4/5N2/2P2PPP/RNBQ1RK1 w kq - 0 14",
+     "boardBase": "r4b1r/p4kpp/1qn1pn2/6N1/2pP4/8/2P2PPP/RNBQR1K1 b - - 3 15",
      "boardLine": [
-      "Qe2"
+      "Kg8",
+      "Nxe6"
      ],
      "boardTop": 64,
      "boardMargin": 2,
@@ -72,12 +73,13 @@
      ],
      "boardCheck": "fixed",
      "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
-     "boardT": 1762.5,
-     "fen": "r3kb1r/p5pp/1qn1pn2/8/2pP4/5N2/2P1QPPP/RNB2RK1 b kq - 1 14",
+     "boardT": 1767.5,
+     "fen": "r3kb1r/p5pp/1q2pn2/8/2pn4/5N2/2P1QPPP/RNB2RK1 w kq - 0 15",
      "boardKind": "line",
      "boardBase": "r3kb1r/p5pp/1qn1pn2/8/2pP4/5N2/2P2PPP/RNBQ1RK1 w kq - 0 14",
      "boardLine": [
-      "Qe2"
+      "Qe2",
+      "Nxd4"
      ],
      "boardTop": 64,
      "boardMargin": 2,

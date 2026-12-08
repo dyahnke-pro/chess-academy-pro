@@ -1,0 +1,208 @@
+{
+ "moments": [
+  {
+   "i": 108,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Says taking the knight is the simplest, most uncreative move, and right.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3572.5,
+     "fen": "rn4k1/3N1pbp/p3p1p1/2q5/1p6/1B6/PPP1QPPP/3R1RK1 b - - 1 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 3570.7
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says stack the rooks, which is perfect.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3572.5,
+     "fen": "rn4k1/3N1pbp/p3p1p1/2q5/1p6/1B6/PPP1QPPP/3R1RK1 b - - 1 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 3570.7
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Says the pawn can be ignored, since the rook gets recovered.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3572.5,
+     "fen": "rn4k1/3N1pbp/p3p1p1/2q5/1p6/1B6/PPP1QPPP/3R1RK1 b - - 1 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 3570.7
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says get the rook to d8 to trade rooks, then Qf3 to trade queens.",
+     "moves": [
+      "Rd8",
+      "Qf3"
+     ],
+     "squares": [
+      "d8",
+      "f3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3572.5,
+     "fen": "rn4k1/3N1pbp/p3p1p1/2q5/1p6/1B6/PPP1QPPP/3R1RK1 b - - 1 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 3570.7
+    }
+   ]
+  },
+  {
+   "i": 109,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Says you must make these observations instantly.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3607.5,
+     "fen": "rn4k1/5pbp/p3p1p1/2q1N3/1p6/1B6/PPP1QPPP/3R1RK1 w - - 0 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 40,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 3606.2
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says the bishop can go to e6 to exploit the pin.",
+     "moves": [
+      "Be6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3607.5,
+     "fen": "rn4k1/5pbp/p3p1p1/2q1N3/1p6/1B6/PPP1QPPP/3R1RK1 w - - 0 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 40,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 3606.2
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Says Qxc6 is also possible.",
+     "moves": [
+      "Qxc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3607.5,
+     "fen": "rn4k1/5pbp/p3p1p1/2q1N3/1p6/1B6/PPP1QPPP/3R1RK1 w - - 0 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 40,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 3606.2
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Says queen trades are like resignation for the opponent when you are up a rook.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3607.5,
+     "fen": "rn4k1/5pbp/p3p1p1/2q1N3/1p6/1B6/PPP1QPPP/3R1RK1 w - - 0 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 40,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 3606.2
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Says use the queen trade to force the opponent into a bad spot.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3607.5,
+     "fen": "rn4k1/5pbp/p3p1p1/2q1N3/1p6/1B6/PPP1QPPP/3R1RK1 w - - 0 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 40,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 3606.2
+    }
+   ]
+  }
+ ]
+}

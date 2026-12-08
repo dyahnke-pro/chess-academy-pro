@@ -1,0 +1,239 @@
+{
+ "moments": [
+  {
+   "i": 143,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After Ke8 and Ng5, the rook can go to e7.",
+     "moves": [
+      "Ke8",
+      "Ng5",
+      "Re7"
+     ],
+     "squares": [
+      "e8",
+      "g5",
+      "e7"
+     ],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 2517.5,
+     "fen": "5k2/p1p2r2/3pN2p/2pP4/6R1/8/r4PK1/4R3 b - - 1 37",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 73,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 2515.0
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A piece that is being attacked can itself block a check in a discovery; players often forget this and assume the rook is lost.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 2517.5,
+     "fen": "5k2/p1p2r2/3pN2p/2pP4/6R1/8/r4PK1/4R3 b - - 1 37",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 73,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 2515.0
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Often you need to leave a certain square open for that piece.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 2517.5,
+     "fen": "5k2/p1p2r2/3pN2p/2pP4/6R1/8/r4PK1/4R3 b - - 1 37",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 73,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 2515.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "That finished the game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 2517.5,
+     "fen": "5k2/p1p2r2/3pN2p/2pP4/6R1/8/r4PK1/4R3 b - - 1 37",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 73,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 2515.0
+    }
+   ]
+  },
+  {
+   "i": 144,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "d5 was not automatic; it could be a serious inaccuracy.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 2537.5,
+     "fen": "r1bqk2r/pppp1ppp/2n2n2/4N3/1b1PP3/2N5/PPP2PPP/R1BQKB1R b KQkq - 0 5",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqk2r/pppp1ppp/2n2n2/4p3/1b1PP3/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 1 5",
+     "boardLine": [
+      "Nxe5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2546.4
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "A knight capture on e5 would have been the better opening move.",
+     "moves": [
+      "Nxe5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 2547.5,
+     "fen": "r1b2rk1/p1p1qppp/1p1p1nn1/3Pp3/2P1P3/3BBN1P/P1P2PP1/R2Q1RK1 w - - 2 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2546.4
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Black's opponent played very well in the first stage of the game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 2547.5,
+     "fen": "r1b2rk1/p1p1qppp/1p1p1nn1/3Pp3/2P1P3/3BBN1P/P1P2PP1/R2Q1RK1 w - - 2 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2546.4
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "It is not about the space advantage; it is about who has the easier plan.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 2547.5,
+     "fen": "r1b2rk1/p1p1qppp/1p1p1nn1/3Pp3/2P1P3/3BBN1P/P1P2PP1/R2Q1RK1 w - - 2 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2546.4
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's f5 idea gave Black the easier plan.",
+     "moves": [
+      "f5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 2557.5,
+     "fen": "r1b2rk1/p1p1qppp/1p1p2n1/3Pp2n/2P1P3/3BBNPP/P1P2P1K/R2Q1R2 b - - 0 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2546.4
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "The streamer's side (White) had some nice prophylactic moves.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 2547.5,
+     "fen": "r1b2rk1/p1p1qppp/1p1p1nn1/3Pp3/2P1P3/3BBN1P/P1P2PP1/R2Q1RK1 w - - 2 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2546.4
+    }
+   ]
+  }
+ ]
+}

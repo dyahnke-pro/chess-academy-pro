@@ -1,0 +1,262 @@
+{
+ "moments": [
+  {
+   "i": 137,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's attack is fizzling out, because there are no entry points left.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 2327.5,
+     "fen": "r5k1/p1p3pp/3p4/2pP3r/2P2p1q/5Q1N/P1P2PK1/R6R b - - 1 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 47,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2326.5
+    },
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "The knight protects g5 and the queen protects g4, which holds the position together.",
+     "moves": [],
+     "squares": [
+      "g5",
+      "g4"
+     ],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 2327.5,
+     "fen": "r5k1/p1p3pp/3p4/2pP3r/2P2p1q/5Q1N/P1P2PK1/R6R b - - 1 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 47,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2326.5
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If Black plays g5, Nxf4 is a sexy tactic he had to see.",
+     "moves": [
+      "g5",
+      "Nxf4"
+     ],
+     "squares": [
+      "g5",
+      "f4"
+     ],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 2327.5,
+     "fen": "r5k1/p1p3pp/3p4/2pP3r/2P2p1q/5Q1N/P1P2PK1/R6R b - - 1 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 47,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2326.5
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Otherwise g4 would come very hard.",
+     "moves": [
+      "g4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 2332.5,
+     "fen": "r5k1/p1p4p/3p4/2pP2pr/2P2p1q/5Q1N/P1P2PK1/R6R w - - 0 25",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r5k1/p1p3pp/3p4/2pP3r/2P2p1q/5Q1N/P1P2PK1/R6R b - - 1 24",
+     "boardLine": [
+      "g5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2326.5
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Taking the queen and then the rook leaves White a whole rook up.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 2327.5,
+     "fen": "r5k1/p1p3pp/3p4/2pP3r/2P2p1q/5Q1N/P1P2PK1/R6R b - - 1 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 47,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2326.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black cannot do much; he tried.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 2327.5,
+     "fen": "r5k1/p1p3pp/3p4/2pP3r/2P2p1q/5Q1N/P1P2PK1/R6R b - - 1 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 47,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2326.5
+    }
+   ]
+  },
+  {
+   "i": 138,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "The rook was smashed into e6 after the king evacuated.",
+     "moves": [
+      "Re6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 2352.5,
+     "fen": "5rk1/p1p3pp/3p4/2pP3r/2P2p1q/5Q1N/P1P2PK1/4R2R b - - 3 25",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 49,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 2357.9
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Re6 is a really nice move that uses indirect defense.",
+     "moves": [
+      "Re6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 2352.5,
+     "fen": "5rk1/p1p3pp/3p4/2pP3r/2P2p1q/5Q1N/P1P2PK1/4R2R b - - 3 25",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 49,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 2357.9
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Indirect defense is a real resource: a piece can be defended by a move that counterattacks.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 2357.5,
+     "fen": "5rk1/p1p5/3pR2p/2pP2pr/2P2p1q/5Q1N/P1P2P2/5K1R b - - 1 27",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 53,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 2357.9
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Newer players under time pressure panic and blunder the knight or the rook; remember indirect defense.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 2357.5,
+     "fen": "5rk1/p1p5/3pR2p/2pP2pr/2P2p1q/5Q1N/P1P2P2/5K1R b - - 1 27",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 53,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 2357.9
+    },
+    {
+     "kind": "weakness",
+     "about": "try",
+     "text": "Say that g5 weakens something, without naming the king.",
+     "moves": [
+      "g5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 2352.5,
+     "fen": "5rk1/p1p3pp/3p4/2pP3r/2P2p1q/5Q1N/P1P2PK1/4R2R b - - 3 25",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 49,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 2357.9
+    }
+   ]
+  }
+ ]
+}

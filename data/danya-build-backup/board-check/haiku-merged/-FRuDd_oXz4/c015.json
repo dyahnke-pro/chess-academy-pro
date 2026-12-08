@@ -1,0 +1,313 @@
+{
+ "moments": [
+  {
+   "i": 62,
+   "ideas": [
+    {
+     "kind": "king-safety",
+     "about": "board",
+     "text": "He wants to keep the king on g2 and go down with the ship.",
+     "moves": [
+      "Kg2"
+     ],
+     "squares": [
+      "g2"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "w",
+       "square": "g2"
+      }
+     ],
+     "fenBank": "r5k1/p1p3pp/3p4/2pP3r/2P2p1q/5Q1N/P1P2PK1/R4R2 w - - 0 24",
+     "boardT": 952.5,
+     "fen": "r5k1/p1p3pp/3p4/2pP3r/2P2p1q/5Q1N/P1P2PK1/R4R2 w - - 0 24",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 46,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 953.9,
+     "boardEye": "ok"
+    }
+   ]
+  },
+  {
+   "i": 63,
+   "ideas": [
+    {
+     "kind": "king-safety",
+     "about": "board",
+     "text": "The king is surrounded by a lot of White's own pieces on the kingside, so there are friendly forces all around it.",
+     "moves": [],
+     "squares": [
+      "g2"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "w",
+       "square": "g2"
+      }
+     ],
+     "fenBank": "r5k1/p1p3pp/3p4/2pP3r/2P2p1q/5Q1N/P1P2PK1/R6R b - - 1 24",
+     "boardT": 962.5,
+     "fen": "r5k1/p1p3pp/3p4/2pP3r/2P2p1q/5Q1N/P1P2PK1/R6R b - - 1 24",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 47,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 962.4
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "The rook on h1 protects the knight on h3, and that knight defends g5.",
+     "moves": [
+      "Rh1"
+     ],
+     "squares": [
+      "h1",
+      "h3",
+      "g5"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "h1"
+      },
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "h3"
+      }
+     ],
+     "fenBank": "r5k1/p1p3pp/3p4/2pP3r/2P2p1q/5Q1N/P1P2PK1/R6R b - - 1 24",
+     "boardT": 962.5,
+     "fen": "r5k1/p1p3pp/3p4/2pP3r/2P2p1q/5Q1N/P1P2PK1/R6R b - - 1 24",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 47,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 962.4
+    }
+   ]
+  },
+  {
+   "i": 64,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Rg1 comes to mind as a way to open an escape route for the king.",
+     "moves": [
+      "Rg1"
+     ],
+     "squares": [
+      "g1"
+     ],
+     "pieces": [],
+     "fenBank": "5rk1/p1p3pp/3p4/2pP3r/2P2p1q/5Q1N/P1P2PK1/R6R w - - 2 25",
+     "boardT": 977.5,
+     "fen": "5rk1/p1p3pp/3p4/2pP3r/2P2p1q/5Q1N/P1P2PK1/R6R w - - 2 25",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 48,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 977.5
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "A queen line he checks, which he jokes about as cheating, does not work.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5rk1/p1p3pp/3p4/2pP3r/2P2p1q/5Q1N/P1P2PK1/R6R w - - 2 25",
+     "boardT": 977.5,
+     "fen": "5rk1/p1p3pp/3p4/2pP3r/2P2p1q/5Q1N/P1P2PK1/R6R w - - 2 25",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 48,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 977.5
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "He chooses Re1; it is the first time in this sequence that he has a real plan.",
+     "moves": [
+      "Re1"
+     ],
+     "squares": [
+      "e1"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "e1"
+      }
+     ],
+     "fenBank": "5rk1/p1p3pp/3p4/2pP3r/2P2p1q/5Q1N/P1P2PK1/R6R w - - 2 25",
+     "boardT": 977.5,
+     "fen": "5rk1/p1p3pp/3p4/2pP3r/2P2p1q/5Q1N/P1P2PK1/R6R w - - 2 25",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 48,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 977.5
+    }
+   ]
+  },
+  {
+   "i": 65,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Rae1 simply puts a rook onto an open file, a general improving move with no profound idea.",
+     "moves": [
+      "Rae1"
+     ],
+     "squares": [
+      "e1"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "e1"
+      }
+     ],
+     "fenBank": "5rk1/p1p3pp/3p4/2pP3r/2P2p1q/5Q1N/P1P2PK1/4R2R b - - 3 25",
+     "boardT": 992.5,
+     "fen": "5rk1/p1p3pp/3p4/2pP3r/2P2p1q/5Q1N/P1P2PK1/4R2R b - - 3 25",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 49,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 994.6
+    }
+   ]
+  },
+  {
+   "i": 66,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's h6 gives better chances of a successful defence, he says.",
+     "moves": [
+      "h6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "h7"
+      }
+     ],
+     "fenBank": "5rk1/p1p3p1/3p3p/2pP3r/2P2p1q/5Q1N/P1P2PK1/4R2R w - - 0 26",
+     "boardT": 1012.5,
+     "fen": "5rk1/p1p3p1/3p3p/2pP3r/2P2p1q/5Q1N/P1P2PK1/4R2R w - - 0 26",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 50,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1013.5
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Re6 keeps improving that rook, but it abandons the rook on h1 and stops the knight from moving.",
+     "moves": [
+      "Re6",
+      "Rh1",
+      "Nh3"
+     ],
+     "squares": [
+      "e6",
+      "h1",
+      "h3"
+     ],
+     "pieces": [],
+     "fenBank": "5rk1/p1p3p1/3p3p/2pP3r/2P2p1q/5Q1N/P1P2PK1/4R2R w - - 0 26",
+     "boardT": 1012.5,
+     "fen": "5rk1/p1p3p1/3p3p/2pP3r/2P2p1q/5Q1N/P1P2PK1/4R2R w - - 0 26",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 50,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1013.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Re4 is an interesting option, though after Rg5 he first calls it a bad move, then says maybe not bad.",
+     "moves": [
+      "Re4",
+      "Rg5"
+     ],
+     "squares": [
+      "e4",
+      "g5"
+     ],
+     "pieces": [],
+     "fenBank": "5rk1/p1p3p1/3p3p/2pP3r/2P2p1q/5Q1N/P1P2PK1/4R2R w - - 0 26",
+     "boardT": 1012.5,
+     "fen": "5rk1/p1p3p1/3p3p/2pP3r/2P2p1q/5Q1N/P1P2PK1/4R2R w - - 0 26",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 50,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1013.5
+    }
+   ]
+  }
+ ]
+}

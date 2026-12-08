@@ -1,0 +1,166 @@
+{
+ "moments": [
+  {
+   "i": 104,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Asks if the rook move right after his own move changed the game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3427.5,
+     "fen": "rn3rk1/5pbp/p1n1p1p1/qpp5/8/1BN2N2/PPPBQPPP/3R1RK1 w - - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 3428.5
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "board",
+     "text": "Says he did not realize the opponent could block with the bishop.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3427.5,
+     "fen": "rn3rk1/5pbp/p1n1p1p1/qpp5/8/1BN2N2/PPPBQPPP/3R1RK1 w - - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 3428.5
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Says he was stuck thinking the bishop was pinned, from the last game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3427.5,
+     "fen": "rn3rk1/5pbp/p1n1p1p1/qpp5/8/1BN2N2/PPPBQPPP/3R1RK1 w - - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 3428.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Says after Nd7 the player is still up a rook.",
+     "moves": [
+      "Nd7"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3427.5,
+     "fen": "rn3rk1/5pbp/p1n1p1p1/qpp5/8/1BN2N2/PPPBQPPP/3R1RK1 w - - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 3428.5
+    }
+   ]
+  },
+  {
+   "i": 105,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says becoming a grandmaster needs three grandmaster norms.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3462.5,
+     "fen": "rn3rk1/5pbp/p1n1p1p1/qpp5/4N3/1B3N2/PPPBQPPP/3R1RK1 b - - 1 16",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rn3rk1/5pbp/p1n1p1p1/qpp5/8/1BN2N2/PPPBQPPP/3R1RK1 w - - 0 16",
+     "boardLine": [
+      "Ne4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 3464.0
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Tells how one missed move he recognized later cost him a grandmaster result.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "story-history",
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3462.5,
+     "fen": "rn3rk1/5pbp/p1n1p1p1/qpp5/4N3/1B3N2/PPPBQPPP/3R1RK1 b - - 1 16",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rn3rk1/5pbp/p1n1p1p1/qpp5/8/1BN2N2/PPPBQPPP/3R1RK1 w - - 0 16",
+     "boardLine": [
+      "Ne4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 3464.0
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Says he saw the right move but did not trust himself.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3462.5,
+     "fen": "rn3rk1/5pbp/p1n1p1p1/qpp5/4N3/1B3N2/PPPBQPPP/3R1RK1 b - - 1 16",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rn3rk1/5pbp/p1n1p1p1/qpp5/8/1BN2N2/PPPBQPPP/3R1RK1 w - - 0 16",
+     "boardLine": [
+      "Ne4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 3464.0
+    }
+   ]
+  }
+ ]
+}

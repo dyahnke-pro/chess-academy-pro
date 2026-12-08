@@ -1,0 +1,216 @@
+{
+ "moments": [
+  {
+   "i": 79,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "A move to g8 forces a queen trade, he says.",
+     "moves": [],
+     "squares": [
+      "g8"
+     ],
+     "pieces": [],
+     "fenBank": "4rk2/p1p2r2/3p2Rp/2pP4/2P2pQq/7N/P1P2P2/5K1R b - - 0 32",
+     "boardT": 1137.5,
+     "fen": "5k2/p1p2r2/3p3p/2pP4/2P1rpR1/7N/P1P2P2/5K1R w - - 1 34",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 66,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1132.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Once the queens are traded, White can finally breathe.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "4rk2/p1p2r2/3p2Rp/2pP4/2P2pQq/7N/P1P2P2/5K1R b - - 0 32",
+     "boardT": 1137.5,
+     "fen": "5k2/p1p2r2/3p3p/2pP4/2P1rpR1/7N/P1P2P2/5K1R w - - 1 34",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 66,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1132.8
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He says he still needs to play quickly.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "4rk2/p1p2r2/3p2Rp/2pP4/2P2pQq/7N/P1P2P2/5K1R b - - 0 32",
+     "boardT": 1137.5,
+     "fen": "5k2/p1p2r2/3p3p/2pP4/2P1rpR1/7N/P1P2P2/5K1R w - - 1 34",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 66,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1132.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "It is now a matter of converting, and he calls the opponent's move another great one.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "4rk2/p1p2r2/3p2Rp/2pP4/2P2pQq/7N/P1P2P2/5K1R b - - 0 32",
+     "boardT": 1137.5,
+     "fen": "5k2/p1p2r2/3p3p/2pP4/2P1rpR1/7N/P1P2P2/5K1R w - - 1 34",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 66,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1132.8
+    }
+   ]
+  },
+  {
+   "i": 80,
+   "ideas": []
+  },
+  {
+   "i": 81,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "It is now a matter of technique.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "4rk2/p1p2r2/3p3p/2pP4/2P2pR1/7N/P1P2P2/5K1R b - - 0 33",
+     "boardT": 1142.5,
+     "fen": "5k2/p1p2r2/3p3p/2pP4/2P1rpR1/7N/P1P2P2/5K1R w - - 1 34",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 66,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1141.2
+    }
+   ]
+  },
+  {
+   "i": 82,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White is no longer at risk of getting checkmated.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5k2/p1p2r2/3p3p/2pP4/2P1rpR1/7N/P1P2P2/5K1R w - - 1 34",
+     "boardT": 1147.5,
+     "fen": "5k2/p1p2r2/3p3p/2pP4/2r2pR1/7N/P1P2PK1/7R w - - 0 35",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 68,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1148.4
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "He wants to think for a bit, then get the rook and the knight involved.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5k2/p1p2r2/3p3p/2pP4/2P1rpR1/7N/P1P2P2/5K1R w - - 1 34",
+     "boardT": 1147.5,
+     "fen": "5k2/p1p2r2/3p3p/2pP4/2r2pR1/7N/P1P2PK1/7R w - - 0 35",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 68,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1148.4
+    }
+   ]
+  },
+  {
+   "i": 83,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Accuracy is needed here.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5k2/p1p2r2/3p3p/2pP4/2P1rpR1/7N/P1P2PK1/7R b - - 2 34",
+     "boardT": 1157.5,
+     "fen": "8/p1p1kr2/3p3p/2pP2N1/6R1/8/r4PK1/4R3 b - - 3 38",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 75,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1155.5
+    }
+   ]
+  },
+  {
+   "i": 84,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He is trying to avoid losing on time by a flag.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5k2/p1p2r2/3p3p/2pP4/2r2pR1/7N/P1P2PK1/7R w - - 0 35",
+     "boardT": 1157.5,
+     "fen": "8/p1p1kr2/3p3p/2pP2N1/6R1/8/r4PK1/4R3 b - - 3 38",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 75,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1156.7
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,200 @@
+{
+ "moments": [
+  {
+   "i": 26,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "e6 is okay here, but it is not attacking.",
+     "moves": [
+      "e6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1kbnr/pp2pppp/2N5/q3p3/8/1PN5/PBP2PPP/R2QKB1R w KQkq - 0 14",
+     "boardT": 542.5,
+     "fen": "r3kbnr/pb2pppp/2p5/q3p3/8/1PN2Q2/PBP2PPP/2KR1B1R b kq - 3 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7930996683",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 543.0
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Getting pieces out matters more than castling.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1kbnr/pp2pppp/2N5/q3p3/8/1PN5/PBP2PPP/R2QKB1R w KQkq - 0 14",
+     "boardT": 542.5,
+     "fen": "r3kbnr/pb2pppp/2p5/q3p3/8/1PN2Q2/PBP2PPP/2KR1B1R b kq - 3 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7930996683",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 543.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black is fine here; nothing to worry about.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1kbnr/pp2pppp/2N5/q3p3/8/1PN5/PBP2PPP/R2QKB1R w KQkq - 0 14",
+     "boardT": 542.5,
+     "fen": "r3kbnr/pb2pppp/2p5/q3p3/8/1PN2Q2/PBP2PPP/2KR1B1R b kq - 3 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7930996683",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 543.0
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Nf6 is the obvious move now.",
+     "moves": [
+      "Nf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "g8"
+      }
+     ],
+     "fenBank": "r1b1kbnr/pp2pppp/2N5/q3p3/8/1PN5/PBP2PPP/R2QKB1R w KQkq - 0 14",
+     "boardT": 542.5,
+     "fen": "r3kbnr/pb2pppp/2p5/q3p3/8/1PN2Q2/PBP2PPP/2KR1B1R b kq - 3 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7930996683",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 543.0
+    }
+   ]
+  },
+  {
+   "i": 27,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Jokes the player needs a sports psychologist; chess is stressful.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1kbnr/pp2pppp/2N5/q3p3/8/1PN5/PBP2PPP/R2QKB1R w KQkq - 0 14",
+     "boardT": 582.5,
+     "fen": "r3kbnr/pb3ppp/2p1p3/q3p3/4N3/1P3Q2/PBP2PPP/2KR1B1R b kq - 1 12",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r3kbnr/pb3ppp/2p1p3/q3p3/8/1PN2Q2/PBP2PPP/2KR1B1R w kq - 0 12",
+     "boardLine": [
+      "Ne4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 585.0
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Says this knight has no good safe squares.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1kbnr/pp2pppp/2N5/q3p3/8/1PN5/PBP2PPP/R2QKB1R w KQkq - 0 14",
+     "boardT": 582.5,
+     "fen": "r3kbnr/pb3ppp/2p1p3/q3p3/4N3/1P3Q2/PBP2PPP/2KR1B1R b kq - 1 12",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r3kbnr/pb3ppp/2p1p3/q3p3/8/1PN2Q2/PBP2PPP/2KR1B1R w kq - 0 12",
+     "boardLine": [
+      "Ne4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 585.0
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Does not see why e6 comes before the knight.",
+     "moves": [
+      "e6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1kbnr/pp2pppp/2N5/q3p3/8/1PN5/PBP2PPP/R2QKB1R w KQkq - 0 14",
+     "boardT": 572.5,
+     "fen": "r3kbnr/pb2pppp/2p5/q3p3/8/1PN2Q2/PBP2PPP/2KR1B1R b kq - 3 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7930996683",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 585.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "e6 is not terrible; at least a piece gets out.",
+     "moves": [
+      "e6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1kbnr/pp2pppp/2N5/q3p3/8/1PN5/PBP2PPP/R2QKB1R w KQkq - 0 14",
+     "boardT": 572.5,
+     "fen": "r3kbnr/pb2pppp/2p5/q3p3/8/1PN2Q2/PBP2PPP/2KR1B1R b kq - 3 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7930996683",
+     "boardPly": 21,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 585.0
+    }
+   ]
+  }
+ ]
+}

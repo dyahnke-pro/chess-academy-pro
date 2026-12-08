@@ -1,0 +1,248 @@
+{
+ "moments": [
+  {
+   "i": 12,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "In this structure Black is rather passive, and that is a worry for Black after castling.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqk2r/ppp1nppp/3p1n2/3Pp3/1b2P3/2NB1N2/PPP2PPP/R1BQ1RK1 b kq - 1 7",
+     "boardT": 147.5,
+     "fen": "r1bqk2r/ppp1nppp/3p1n2/3Pp3/1b2P3/2NB1N2/PPP2PPP/R1BQ1RK1 b kq - 1 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 145.2
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "If Black answers with Bg4, White can reply h3 to chase the bishop.",
+     "moves": [
+      "Bg4",
+      "h3"
+     ],
+     "squares": [
+      "g4",
+      "h3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/ppp1nppp/3p1n2/3Pp3/1b2P3/2NB1N2/PPP2PPP/R1BQ1RK1 b kq - 1 7",
+     "boardT": 147.5,
+     "fen": "r1bqk2r/ppp1nppp/3p1n2/3Pp3/1b2P3/2NB1N2/PPP2PPP/R1BQ1RK1 b kq - 1 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 145.2
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "ideas": []
+  },
+  {
+   "i": 14,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "g4 is a further move White could play here.",
+     "moves": [
+      "g4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/ppp1nppp/3p1n2/3Pp3/4P3/2PB1N2/P1P2PPP/R1BQ1RK1 b kq - 0 8",
+     "boardT": 152.5,
+     "fen": "r1bqk2r/ppp2ppp/3p1nn1/3Pp3/4P3/2PB1N2/P1P2PPP/R1BQ1RK1 w kq - 1 9",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 151.2
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The opponent plays this differently and knows what he is doing; Ng6 is the right setup for Black here.",
+     "moves": [
+      "Ng6"
+     ],
+     "squares": [
+      "g6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "g6"
+      }
+     ],
+     "fenBank": "r1bqk2r/ppp2ppp/3p1nn1/3Pp3/4P3/2PB1N2/P1P2PPP/R1BQ1RK1 w kq - 1 9",
+     "boardT": 162.5,
+     "fen": "r1bqk2r/ppp2ppp/3p1nn1/3Pp3/4P3/2PB1N2/P1P2PPP/R1BQ1RK1 w kq - 1 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 161.8
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "In a closed centre the value of each individual move is greatly reduced, so many move orders work.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqk2r/ppp2ppp/3p1nn1/3Pp3/4P3/2PB1N2/P1P2PPP/R1BQ1RK1 w kq - 1 9",
+     "boardT": 162.5,
+     "fen": "r1bqk2r/ppp2ppp/3p1nn1/3Pp3/4P3/2PB1N2/P1P2PPP/R1BQ1RK1 w kq - 1 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 161.8
+    },
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "the streamer has had this type of closed-centre position many times already in the speedrun.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1bqk2r/ppp2ppp/3p1nn1/3Pp3/4P3/2PB1N2/P1P2PPP/R1BQ1RK1 w kq - 1 9",
+     "boardT": 162.5,
+     "fen": "r1bqk2r/ppp2ppp/3p1nn1/3Pp3/4P3/2PB1N2/P1P2PPP/R1BQ1RK1 w kq - 1 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 161.8
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "In positions like this, the general plan matters more than the value of each single move.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqk2r/ppp2ppp/3p1nn1/3Pp3/4P3/2PB1N2/P1P2PPP/R1BQ1RK1 w kq - 1 9",
+     "boardT": 182.5,
+     "fen": "r1bqk2r/ppp2ppp/3p1nn1/3Pp3/4P3/2PB1N2/P1P2PPP/R1BQ1RK1 w kq - 1 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 181.2
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "h3 is played to stop the bishop developing to g4.",
+     "moves": [
+      "h3",
+      "Bg4"
+     ],
+     "squares": [
+      "h3",
+      "g4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "c8"
+      }
+     ],
+     "fenBank": "r1bqk2r/ppp2ppp/3p1nn1/3Pp3/4P3/2PB1N1P/P1P2PP1/R1BQ1RK1 b kq - 0 9",
+     "boardT": 192.5,
+     "fen": "r1bqk2r/ppp2ppp/3p1nn1/3Pp3/4P3/2PB1N1P/P1P2PP1/R1BQ1RK1 b kq - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 17,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 194.2
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Other good moves would improve White's position, though he does not name them here.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqk2r/ppp2ppp/3p1nn1/3Pp3/4P3/2PB1N1P/P1P2PP1/R1BQ1RK1 b kq - 0 9",
+     "boardT": 192.5,
+     "fen": "r1bqk2r/ppp2ppp/3p1nn1/3Pp3/4P3/2PB1N1P/P1P2PP1/R1BQ1RK1 b kq - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 17,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 194.2
+    }
+   ]
+  }
+ ]
+}

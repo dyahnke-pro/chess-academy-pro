@@ -2,17 +2,17 @@
  "video": "1671V8LrEwk",
  "ideas": 94,
  "frames": {
-  "game": 178,
-  "no-board": 26,
-  "unreadable": 11,
-  "other-game": 19,
+  "game": 184,
+  "no-board": 32,
+  "unreadable": 5,
+  "other-game": 13,
   "line": 1
  },
  "live": {
   "ideas": 82,
   "checks": {
-   "ok": 68,
-   "fixed": 14
+   "ok": 65,
+   "fixed": 17
   },
   "onBoard": 82,
   "sure": 82,

@@ -1,0 +1,264 @@
+{
+ "moments": [
+  {
+   "i": 41,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "h4 is the start of a plan to push h5 and knock Black's knight from g6 to h8.",
+     "moves": [
+      "h4",
+      "h5"
+     ],
+     "squares": [
+      "h4",
+      "h5",
+      "g6",
+      "h8"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "g6"
+      }
+     ],
+     "fenBank": "r1b2rk1/p1pnqppp/1p1p2n1/3Pp3/2P1P2P/3BB1P1/P1P2P1K/R2Q1RN1 b - - 0 15",
+     "boardT": 652.5,
+     "fen": "r1b2rk1/p1pnqppp/1p1p2n1/3Pp3/2P1P2P/3BB1P1/P1P2P1K/R2Q1RN1 b - - 0 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 29,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 650.2
+    },
+    {
+     "kind": "piece-square",
+     "about": "try",
+     "text": "Once the knight can leave g1, the h3 square no longer comes with a capture, and g5 becomes a possible semi-outpost.",
+     "moves": [],
+     "squares": [
+      "g1",
+      "h3",
+      "g5"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/p1pnqppp/1p1p2n1/3Pp3/2P1P2P/3BB1P1/P1P2P1K/R2Q1RN1 b - - 0 15",
+     "boardT": 652.5,
+     "fen": "r1b2rk1/p1pnqppp/1p1p2n1/3Pp3/2P1P2P/3BB1P1/P1P2P1K/R2Q1RN1 b - - 0 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 29,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 650.2
+    }
+   ]
+  },
+  {
+   "i": 42,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "h4 is a healthy positional move.",
+     "moves": [
+      "h4"
+     ],
+     "squares": [
+      "h4"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/p1pnqppp/1p1p2n1/3Pp3/2P1P2P/3BB1P1/P1P2P1K/R2Q1RN1 b - - 0 15",
+     "boardT": 672.5,
+     "fen": "r1b2rk1/p1pnqppp/1p1p2n1/3Pp3/2P1P2P/3BB1P1/P1P2P1K/R2Q1RN1 b - - 0 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 29,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 674.8
+    },
+    {
+     "kind": "plan-change",
+     "about": "try",
+     "text": "f4 is not abandoned, but it becomes less likely once the pawn is on h5.",
+     "moves": [
+      "f4",
+      "h5"
+     ],
+     "squares": [
+      "f4",
+      "h5"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/p1pnqppp/1p1p2n1/3Pp3/2P1P2P/3BB1P1/P1P2P1K/R2Q1RN1 b - - 0 15",
+     "boardT": 672.5,
+     "fen": "r1b2rk1/p1pnqppp/1p1p2n1/3Pp3/2P1P2P/3BB1P1/P1P2P1K/R2Q1RN1 b - - 0 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 29,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 674.8
+    }
+   ]
+  },
+  {
+   "i": 43,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "f4 would severely weaken White's king, so it is only played when the circumstances are just right.",
+     "moves": [
+      "f4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/p1p1qppp/1p1p2n1/2nPp3/2P1P2P/3BB1P1/P1P2P1K/R2Q1RN1 w - - 1 16",
+     "boardT": 697.5,
+     "fen": "r1b2rk1/p1p1qppp/1p1p2n1/2nPp3/2P1P2P/3BB1P1/P1P2P1K/R2Q1RN1 w - - 1 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 695.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's opponent is playing great with Nc5.",
+     "moves": [
+      "Nc5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "c5"
+      }
+     ],
+     "fenBank": "r1b2rk1/p1p1qppp/1p1p2n1/2nPp3/2P1P2P/3BB1P1/P1P2P1K/R2Q1RN1 w - - 1 16",
+     "boardT": 697.5,
+     "fen": "r1b2rk1/p1p1qppp/1p1p2n1/2nPp3/2P1P2P/3BB1P1/P1P2P1K/R2Q1RN1 w - - 1 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 695.2
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "White should consider pushing h5.",
+     "moves": [
+      "h5"
+     ],
+     "squares": [
+      "h5"
+     ],
+     "pieces": [],
+     "fenBank": "r1b2rk1/p1p1qppp/1p1p2n1/2nPp3/2P1P2P/3BB1P1/P1P2P1K/R2Q1RN1 w - - 1 16",
+     "boardT": 697.5,
+     "fen": "r1b2rk1/p1p1qppp/1p1p2n1/2nPp3/2P1P2P/3BB1P1/P1P2P1K/R2Q1RN1 w - - 1 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 695.2
+    }
+   ]
+  },
+  {
+   "i": 44,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "h5 attacks the knight on g6, and Black's knight going to h8 is basically forced.",
+     "moves": [
+      "h5",
+      "Nh8"
+     ],
+     "squares": [
+      "h5",
+      "g6",
+      "h8"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "g6"
+      }
+     ],
+     "fenBank": "r1b2rk1/p1p1qppp/1p1p2n1/2nPp2P/2P1P3/3BB1P1/P1P2P1K/R2Q1RN1 b - - 0 16",
+     "boardT": 702.5,
+     "fen": "r1b2rk1/p1p1qppp/1p1p2n1/2nPp2P/2P1P3/3BB1P1/P1P2P1K/R2Q1RN1 b - - 0 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "h5",
+     "t": 711.0
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "He is already thinking about what White should do after the knight retreats.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b2rk1/p1p1qppp/1p1p2n1/2nPp2P/2P1P3/3BB1P1/P1P2P1K/R2Q1RN1 b - - 0 16",
+     "boardT": 712.5,
+     "fen": "r1b2rk1/p1p1qppp/1p1p2n1/2nPp2P/2P1P3/3BB1P1/P1P2P1K/R2Q1RN1 b - - 0 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 711.0
+    }
+   ]
+  }
+ ]
+}

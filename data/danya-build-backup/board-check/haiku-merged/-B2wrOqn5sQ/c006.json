@@ -1,0 +1,195 @@
+{
+ "moments": [
+  {
+   "i": 24,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "If White castles, something is left hanging.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1kbnr/pp2pppp/2N5/q3p3/8/1PN5/PBP2PPP/R2QKB1R w KQkq - 0 14",
+     "boardT": 457.5,
+     "fen": "r1b1kbnr/p3pppp/2p5/q3p3/8/1PN2Q2/PBP2PPP/R3KB1R b KQkq - 1 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7930996683",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 459.0
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black should play Bd7 now, then Nf6.",
+     "moves": [
+      "Bd7",
+      "Nf6"
+     ],
+     "squares": [
+      "d7",
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "g8"
+      }
+     ],
+     "fenBank": "r1b1kbnr/pp2pppp/2N5/q3p3/8/1PN5/PBP2PPP/R2QKB1R w KQkq - 0 14",
+     "boardT": 457.5,
+     "fen": "r1b1kbnr/p3pppp/2p5/q3p3/8/1PN2Q2/PBP2PPP/R3KB1R b KQkq - 1 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7930996683",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 459.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black is still fine here.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1kbnr/pp2pppp/2N5/q3p3/8/1PN5/PBP2PPP/R2QKB1R w KQkq - 0 14",
+     "boardT": 457.5,
+     "fen": "r1b1kbnr/p3pppp/2p5/q3p3/8/1PN2Q2/PBP2PPP/R3KB1R b KQkq - 1 10",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7930996683",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 459.0
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "A queen move with tempo is an easy one to find, and he says the opponent will not miss it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r1b1kbnr/pp2pppp/2N5/q3p3/8/1PN5/PBP2PPP/R2QKB1R w KQkq - 0 14",
+     "boardT": 502.5,
+     "fen": "r3kbnr/pb2pppp/2p5/q3p3/8/1PN2Q2/PBP2PPP/2KR1B1R b kq - 3 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7930996683",
+     "boardPly": 21,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 501.0
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Says a knight is still pinned.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1kbnr/pp2pppp/2N5/q3p3/8/1PN5/PBP2PPP/R2QKB1R w KQkq - 0 14",
+     "boardT": 502.5,
+     "fen": "r3kbnr/pb2pppp/2p5/q3p3/8/1PN2Q2/PBP2PPP/2KR1B1R b kq - 3 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7930996683",
+     "boardPly": 21,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 501.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The bishop move is not great; the player misses the point.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1kbnr/pp2pppp/2N5/q3p3/8/1PN5/PBP2PPP/R2QKB1R w KQkq - 0 14",
+     "boardT": 502.5,
+     "fen": "r3kbnr/pb2pppp/2p5/q3p3/8/1PN2Q2/PBP2PPP/2KR1B1R b kq - 3 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7930996683",
+     "boardPly": 21,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 501.0
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Nf6 and e6 are underrated for Black.",
+     "moves": [
+      "Nf6",
+      "e6"
+     ],
+     "squares": [
+      "f6",
+      "e6"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1kbnr/pp2pppp/2N5/q3p3/8/1PN5/PBP2PPP/R2QKB1R w KQkq - 0 14",
+     "boardT": 502.5,
+     "fen": "r3kbnr/pb2pppp/2p5/q3p3/8/1PN2Q2/PBP2PPP/2KR1B1R b kq - 3 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7930996683",
+     "boardPly": 21,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 501.0
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Develop your pieces first, before anything else.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1kbnr/pp2pppp/2N5/q3p3/8/1PN5/PBP2PPP/R2QKB1R w KQkq - 0 14",
+     "boardT": 502.5,
+     "fen": "r3kbnr/pb2pppp/2p5/q3p3/8/1PN2Q2/PBP2PPP/2KR1B1R b kq - 3 11",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7930996683",
+     "boardPly": 21,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 501.0
+    }
+   ]
+  }
+ ]
+}

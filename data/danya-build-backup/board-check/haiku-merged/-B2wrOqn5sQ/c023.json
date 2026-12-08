@@ -1,0 +1,220 @@
+{
+ "moments": [
+  {
+   "i": 58,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "the streamer would have a beautiful check that wins here.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 1792.5,
+     "fen": "rn1q1rk1/pp2ppbp/2n3p1/2p5/5B2/1BN5/PPP1QPPP/3RK1NR b K - 3 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1793.4
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Time advantage is evaporating because he takes too long.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 1792.5,
+     "fen": "rn1q1rk1/pp2ppbp/2n3p1/2p5/5B2/1BN5/PPP1QPPP/3RK1NR b K - 3 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1793.4
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Do not care about pawns here; just develop your pieces.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 1792.5,
+     "fen": "rn1q1rk1/pp2ppbp/2n3p1/2p5/5B2/1BN5/PPP1QPPP/3RK1NR b K - 3 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1793.4
+    },
+    {
+     "kind": "weakness",
+     "about": "general",
+     "text": "A reluctance to develop pieces.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 1792.5,
+     "fen": "rn1q1rk1/pp2ppbp/2n3p1/2p5/5B2/1BN5/PPP1QPPP/3RK1NR b K - 3 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1793.4
+    }
+   ]
+  },
+  {
+   "i": 59,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Killer moves come too early; develop first.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 1827.5,
+     "fen": "rn3rk1/pp2ppbp/2n3p1/q1p5/5B2/1BN5/PPP1QPPP/3RK1NR w K - 4 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1829.0
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Bd2 is not terrible, but development is the worry.",
+     "moves": [
+      "Bd2"
+     ],
+     "squares": [
+      "d2"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 1827.5,
+     "fen": "rn3rk1/pp2ppbp/2n3p1/q1p5/5B2/1BN5/PPP1QPPP/3RK1NR w K - 4 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1829.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Nd4 is an okay move; Qe4 is not.",
+     "moves": [
+      "Nd4",
+      "Qe4"
+     ],
+     "squares": [
+      "d4",
+      "e4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 1827.5,
+     "fen": "rn3rk1/pp2ppbp/2n3p1/q1p5/5B2/1BN5/PPP1QPPP/3RK1NR w K - 4 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1829.0
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Knight to f3, then knight to d4 is the path.",
+     "moves": [
+      "Nf3",
+      "Nd4"
+     ],
+     "squares": [
+      "f3",
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 1827.5,
+     "fen": "rn3rk1/pp2ppbp/2n3p1/q1p5/5B2/1BN5/PPP1QPPP/3RK1NR w K - 4 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1829.0
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "The streamer had predicted that Charlie would play Bd2.",
+     "moves": [
+      "Bd2"
+     ],
+     "squares": [
+      "d2"
+     ],
+     "pieces": [
+      "bishop"
+     ],
+     "checked": "added-by-checker",
+     "kindWas": "other",
+     "sub": "prediction",
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 1827.5,
+     "fen": "rn3rk1/pp2ppbp/2n3p1/q1p5/5B2/1BN5/PPP1QPPP/3RK1NR w K - 4 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1829.0
+    }
+   ]
+  }
+ ]
+}

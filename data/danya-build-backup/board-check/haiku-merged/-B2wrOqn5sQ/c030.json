@@ -1,0 +1,261 @@
+{
+ "moments": [
+  {
+   "i": 72,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Calls the position winning and says the player only has to play fast.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2292.5,
+     "fen": "rn3rk1/5pbp/p1n1p1p1/q1p5/Np6/1B2BN2/PPP1QPPP/3R1RK1 b - - 1 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2291.0
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "A free piece is there to be taken, and it gets taken immediately.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2292.5,
+     "fen": "rn3rk1/5pbp/p1n1p1p1/q1p5/Np6/1B2BN2/PPP1QPPP/3R1RK1 b - - 1 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2291.0
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Says a knight to f7 would be a threat, doubting the player sees it.",
+     "moves": [
+      "Nf7"
+     ],
+     "squares": [
+      "f7"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2292.5,
+     "fen": "rn3rk1/5pbp/p1n1p1p1/q1p5/Np6/1B2BN2/PPP1QPPP/3R1RK1 b - - 1 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2291.0
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Taking the rook, then Rd8 with check, is crushing.",
+     "moves": [
+      "Rd8+"
+     ],
+     "squares": [
+      "d8"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2292.5,
+     "fen": "rn3rk1/5pbp/p1n1p1p1/q1p5/Np6/1B2BN2/PPP1QPPP/3R1RK1 b - - 1 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2291.0
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Advises simplifying quickly and celebrating once the win is secure.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2292.5,
+     "fen": "rn3rk1/5pbp/p1n1p1p1/q1p5/Np6/1B2BN2/PPP1QPPP/3R1RK1 b - - 1 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2291.0
+    }
+   ]
+  },
+  {
+   "i": 73,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "A rook trade followed by Rd8 with check is simple and crushing.",
+     "moves": [
+      "Rd8+"
+     ],
+     "squares": [
+      "d8"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2327.5,
+     "fen": "rn3rk1/5pbp/p1n1p1p1/q1p5/Np6/1B2BN2/PPP1QPPP/3R1RK1 b - - 1 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2326.6
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Calls the Rd8 line devastating for the opponent.",
+     "moves": [
+      "Rd8+"
+     ],
+     "squares": [
+      "d8"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2327.5,
+     "fen": "rn3rk1/5pbp/p1n1p1p1/q1p5/Np6/1B2BN2/PPP1QPPP/3R1RK1 b - - 1 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2326.6
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Lists Rd8 or Qf3 as the moves to play, and says do it now.",
+     "moves": [
+      "Rd8",
+      "Qf3"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2327.5,
+     "fen": "rn3rk1/5pbp/p1n1p1p1/q1p5/Np6/1B2BN2/PPP1QPPP/3R1RK1 b - - 1 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2326.6
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Nd7 is fine and simplifies, though he says it is not the best.",
+     "moves": [
+      "Nd7"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2327.5,
+     "fen": "rn3rk1/5pbp/p1n1p1p1/q1p5/Np6/1B2BN2/PPP1QPPP/3R1RK1 b - - 1 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2326.6
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Nf7 would be even better, if the player sees it.",
+     "moves": [
+      "Nf7"
+     ],
+     "squares": [
+      "f7"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2327.5,
+     "fen": "rn3rk1/5pbp/p1n1p1p1/q1p5/Np6/1B2BN2/PPP1QPPP/3R1RK1 b - - 1 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2326.6
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says the player must do it fast before the chance passes.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2327.5,
+     "fen": "rn3rk1/5pbp/p1n1p1p1/q1p5/Np6/1B2BN2/PPP1QPPP/3R1RK1 b - - 1 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2326.6
+    }
+   ]
+  }
+ ]
+}

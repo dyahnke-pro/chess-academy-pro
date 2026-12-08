@@ -1,0 +1,107 @@
+{
+ "moments": [
+  {
+   "i": 105,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "The key move is a3, hitting the tail of the discovery.",
+     "moves": [
+      "a3"
+     ],
+     "squares": [
+      "a3"
+     ],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 1322.5,
+     "fen": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 53,
+     "t": 1320.9
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "To disarm a discovered check, attack the piece giving the check, not the piece that moves.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 1322.5,
+     "fen": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 53,
+     "t": 1320.9
+    }
+   ]
+  },
+  {
+   "i": 106,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Once the bishop moves, the rook is poorly defended, so Bh6 after Qe7 becomes possible.",
+     "moves": [
+      "Bh6",
+      "Qe7"
+     ],
+     "squares": [
+      "h6",
+      "e7"
+     ],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 1352.5,
+     "fen": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 47,
+     "t": 1352.3
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Bb4 is wrong because it gives up the attack on the knight.",
+     "moves": [
+      "Bb4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 1352.5,
+     "fen": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 47,
+     "t": 1352.3
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Keep the bishop on b2 so you can take the knight; the move is Nb3.",
+     "moves": [
+      "Nb3"
+     ],
+     "squares": [
+      "b3"
+     ],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 1352.5,
+     "fen": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardCheck": "unreadable",
+     "boardWhy": "live game not in the archive",
+     "boardTop": 47,
+     "t": 1352.3
+    }
+   ]
+  }
+ ]
+}

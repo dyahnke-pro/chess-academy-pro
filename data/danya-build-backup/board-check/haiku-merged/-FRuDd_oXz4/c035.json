@@ -1,0 +1,307 @@
+{
+ "moments": [
+  {
+   "i": 129,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Getting the king out of g2 is the idea; he carried it out in the actual game.",
+     "moves": [],
+     "squares": [
+      "g2"
+     ],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 2077.5,
+     "fen": "r3r1k1/p1p2ppp/3p4/2pP3P/2P1Ppbq/3B1Q1N/P1P2PK1/R4R2 w - - 4 22",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20",
+     "boardLine": [
+      "Re8",
+      "Nh3",
+      "Bg4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2075.1
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Nh3 is wrong because it walks into a line that loses the knight.",
+     "moves": [
+      "Nh3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 2072.5,
+     "fen": "r1b1r1k1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R3R1N1 b - - 3 21",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20",
+     "boardLine": [
+      "Re8",
+      "Rfe1"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2075.1
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "With the king on h2, the queen can drop back to g2.",
+     "moves": [
+      "Qg2"
+     ],
+     "squares": [
+      "g2"
+     ],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 2087.5,
+     "fen": "r1b3k1/p1p2ppp/3p4/2pPr2P/2P1Pp1q/3B1Q2/P1P2P2/R3RKN1 b - - 5 22",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20",
+     "boardLine": [
+      "Re8",
+      "Rfe1",
+      "Re5",
+      "Kf1"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2075.1
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "A rook move he calls rookie one is a mistake here, because after the king moves Black can play Rg5.",
+     "moves": [
+      "Rg5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 2087.5,
+     "fen": "r1b3k1/p1p2ppp/3p4/2pPr2P/2P1Pp1q/3B1Q2/P1P2P2/R3RKN1 b - - 5 22",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20",
+     "boardLine": [
+      "Re8",
+      "Rfe1",
+      "Re5",
+      "Kf1"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2075.1
+    }
+   ]
+  },
+  {
+   "i": 130,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Kf1 is bad: the king gets pinned and stuck there, where it would be massacred.",
+     "moves": [
+      "Kf1"
+     ],
+     "squares": [
+      "f1"
+     ],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 2102.5,
+     "fen": "r1b1r1k1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R1R3N1 b - - 3 21",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20",
+     "boardLine": [
+      "Re8",
+      "Rfc1"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2106.5
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The correct move is the rook to c1.",
+     "moves": [
+      "Rfc1"
+     ],
+     "squares": [
+      "c1"
+     ],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 2107.5,
+     "fen": "r1b3k1/p1p2ppp/3p4/2pP2rP/2P1Pp1q/3B1Q2/P1P2P2/R1R2KN1 b - - 7 23",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20",
+     "boardLine": [
+      "Re8",
+      "Rfe1",
+      "Re5",
+      "Kf1",
+      "Rg5",
+      "Rec1"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2106.5
+    },
+    {
+     "kind": "practical",
+     "about": "board",
+     "text": "The right move here is a non-obvious engine move that has to be found.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 2107.5,
+     "fen": "r1b3k1/p1p2ppp/3p4/2pP2rP/2P1Pp1q/3B1Q2/P1P2P2/R1R2KN1 b - - 7 23",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20",
+     "boardLine": [
+      "Re8",
+      "Rfe1",
+      "Re5",
+      "Kf1",
+      "Rg5",
+      "Rec1"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2106.5
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Compare the rook on c1 with the rook on e1.",
+     "moves": [
+      "Rc1",
+      "Re1"
+     ],
+     "squares": [
+      "c1",
+      "e1"
+     ],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 2107.5,
+     "fen": "r1b3k1/p1p2ppp/3p4/2pP2rP/2P1Pp1q/3B1Q2/P1P2P2/R1R2KN1 b - - 7 23",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20",
+     "boardLine": [
+      "Re8",
+      "Rfe1",
+      "Re5",
+      "Kf1",
+      "Rg5",
+      "Rec1"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2106.5
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "With the rook on e1, the correct move is Re5, which he will explain.",
+     "moves": [
+      "Re5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 2107.5,
+     "fen": "r1b3k1/p1p2ppp/3p4/2pP2rP/2P1Pp1q/3B1Q2/P1P2P2/R1R2KN1 b - - 7 23",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20",
+     "boardLine": [
+      "Re8",
+      "Rfe1",
+      "Re5",
+      "Kf1",
+      "Rg5",
+      "Rec1"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2106.5
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "After Re5 Black plays Bg4 now.",
+     "moves": [
+      "Re5",
+      "Bg4"
+     ],
+     "squares": [
+      "e5",
+      "g4"
+     ],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 2107.5,
+     "fen": "r1b3k1/p1p2ppp/3p4/2pP2rP/2P1Pp1q/3B1Q2/P1P2P2/R1R2KN1 b - - 7 23",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20",
+     "boardLine": [
+      "Re8",
+      "Rfe1",
+      "Re5",
+      "Kf1",
+      "Rg5",
+      "Rec1"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2106.5
+    }
+   ]
+  }
+ ]
+}

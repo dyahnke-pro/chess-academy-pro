@@ -1,0 +1,191 @@
+{
+ "moments": [
+  {
+   "i": 40,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says psychology is tied to how you approach games against stronger opponents.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r1b1kbnr/pp2pppp/2N5/q3p3/8/1PN5/PBP2PPP/R2QKB1R w KQkq - 0 14",
+     "boardT": 1132.5,
+     "fen": "r4rk1/Q4p1p/4p1p1/8/2B5/1PN1R3/PKP2PbP/3R4 w - - 1 22",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7930996683",
+     "boardPly": 42,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1131.0
+    },
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "Thinks White might play Qb7 next.",
+     "moves": [
+      "Qb7"
+     ],
+     "squares": [
+      "b7"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "prediction",
+     "fenBank": "r1b1kbnr/pp2pppp/2N5/q3p3/8/1PN5/PBP2PPP/R2QKB1R w KQkq - 0 14",
+     "boardT": 1132.5,
+     "fen": "r4rk1/Q4p1p/4p1p1/8/2B5/1PN1R3/PKP2PbP/3R4 w - - 1 22",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7930996683",
+     "boardPly": 42,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1131.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White is repeating moves, close to a threefold repetition.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "r1b1kbnr/pp2pppp/2N5/q3p3/8/1PN5/PBP2PPP/R2QKB1R w KQkq - 0 14",
+     "boardT": 1132.5,
+     "fen": "r4rk1/Q4p1p/4p1p1/8/2B5/1PN1R3/PKP2PbP/3R4 w - - 1 22",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7930996683",
+     "boardPly": 42,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1131.0
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "A position can repeat by accident, so watch for it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1kbnr/pp2pppp/2N5/q3p3/8/1PN5/PBP2PPP/R2QKB1R w KQkq - 0 14",
+     "boardT": 1132.5,
+     "fen": "r4rk1/Q4p1p/4p1p1/8/2B5/1PN1R3/PKP2PbP/3R4 w - - 1 22",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7930996683",
+     "boardPly": 42,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1131.0
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Hopes Charlie just tells himself there is nothing to lose and plays confidently.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1b1kbnr/pp2pppp/2N5/q3p3/8/1PN5/PBP2PPP/R2QKB1R w KQkq - 0 14",
+     "boardT": 1132.5,
+     "fen": "r4rk1/Q4p1p/4p1p1/8/2B5/1PN1R3/PKP2PbP/3R4 w - - 1 22",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7930996683",
+     "boardPly": 42,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1131.0
+    }
+   ]
+  },
+  {
+   "i": 41,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Qa7 would have led to a draw by repetition.",
+     "moves": [
+      "Qa7"
+     ],
+     "squares": [
+      "a7"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1kbnr/pp2pppp/2N5/q3p3/8/1PN5/PBP2PPP/R2QKB1R w KQkq - 0 14",
+     "boardT": 1172.5,
+     "fen": "1r2k1nr/pb3p1p/2p1p1p1/q3p3/2B5/1PN3Q1/PKP2PPP/3RR3 w k - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7930996683",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 1173.0
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Says the tactic is elementary.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1kbnr/pp2pppp/2N5/q3p3/8/1PN5/PBP2PPP/R2QKB1R w KQkq - 0 14",
+     "boardT": 1172.5,
+     "fen": "1r2k1nr/pb3p1p/2p1p1p1/q3p3/2B5/1PN3Q1/PKP2PPP/3RR3 w k - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7930996683",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 1173.0
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Says the opponent is decent, and that the repetition was a close call.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "other",
+     "sub": "opponent-read",
+     "fenBank": "r1b1kbnr/pp2pppp/2N5/q3p3/8/1PN5/PBP2PPP/R2QKB1R w KQkq - 0 14",
+     "boardT": 1172.5,
+     "fen": "1r2k1nr/pb3p1p/2p1p1p1/q3p3/2B5/1PN3Q1/PKP2PPP/3RR3 w k - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7930996683",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 1173.0
+    }
+   ]
+  }
+ ]
+}

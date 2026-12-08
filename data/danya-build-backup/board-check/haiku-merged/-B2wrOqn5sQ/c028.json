@@ -1,0 +1,158 @@
+{
+ "moments": [
+  {
+   "i": 68,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Bishop e3 should come immediately.",
+     "moves": [
+      "Be3"
+     ],
+     "squares": [
+      "e3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2147.5,
+     "fen": "rn3rk1/5pbp/p1n1p1p1/qpp5/8/1BN2N2/PPPBQPPP/3R1RK1 w - - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2148.9
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "A capture there would just be answered.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2147.5,
+     "fen": "rn3rk1/5pbp/p1n1p1p1/qpp5/8/1BN2N2/PPPBQPPP/3R1RK1 w - - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2148.9
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Time pressure is what will hurt him; he hurts himself.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2147.5,
+     "fen": "rn3rk1/5pbp/p1n1p1p1/qpp5/8/1BN2N2/PPPBQPPP/3R1RK1 w - - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2148.9
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The position should be completely winning.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2147.5,
+     "fen": "rn3rk1/5pbp/p1n1p1p1/qpp5/8/1BN2N2/PPPBQPPP/3R1RK1 w - - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2148.9
+    }
+   ]
+  },
+  {
+   "i": 69,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "The clock is as big a part of the game as the position.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2182.5,
+     "fen": "rn3rk1/5pbp/p1n1p1p1/q1p5/Np6/1B3N2/PPPBQPPP/3R1RK1 w - - 0 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2184.4
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Hovering over moves shows a lack of confidence.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2182.5,
+     "fen": "rn3rk1/5pbp/p1n1p1p1/q1p5/Np6/1B3N2/PPPBQPPP/3R1RK1 w - - 0 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2184.4
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He is playing amazing chess, just too slowly.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2182.5,
+     "fen": "rn3rk1/5pbp/p1n1p1p1/q1p5/Np6/1B3N2/PPPBQPPP/3R1RK1 w - - 0 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2184.4
+    }
+   ]
+  }
+ ]
+}

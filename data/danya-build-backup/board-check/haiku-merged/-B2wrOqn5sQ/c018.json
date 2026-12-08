@@ -1,0 +1,240 @@
+{
+ "moments": [
+  {
+   "i": 48,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "The streamer and Charlie had this exact position prepared this morning.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "kindWas": "other",
+     "sub": "story-history",
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 1437.5,
+     "fen": "rnbq1rk1/ppp1ppbp/5np1/4P3/2B5/2N5/PPP1QPPP/R1B1K1NR b KQ - 0 7",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1438.0
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Knight to f3 is the plan, to chase the knight away.",
+     "moves": [
+      "Nf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "f3"
+      }
+     ],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 1437.5,
+     "fen": "rnbq1rk1/ppp1ppbp/5np1/4P3/2B5/2N5/PPP1QPPP/R1B1K1NR b KQ - 0 7",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1438.0
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If Black captures here, Black loses a piece.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 1437.5,
+     "fen": "rnbq1rk1/ppp1ppbp/5np1/4P3/2B5/2N5/PPP1QPPP/R1B1K1NR b KQ - 0 7",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1438.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Says Black loses a piece in this line.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 1437.5,
+     "fen": "rnbq1rk1/ppp1ppbp/5np1/4P3/2B5/2N5/PPP1QPPP/R1B1K1NR b KQ - 0 7",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1438.0
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Black can take on f2 as a desperado, but Black still loses a piece.",
+     "moves": [
+      "Nxf2"
+     ],
+     "squares": [
+      "f2"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 1437.5,
+     "fen": "rnbq1rk1/ppp1ppbp/5np1/4P3/2B5/2N5/PPP1QPPP/R1B1K1NR b KQ - 0 7",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1438.0
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Says bishop to e6 loses the knight, which they discussed beforehand.",
+     "moves": [
+      "Be6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 1437.5,
+     "fen": "rnbq1rk1/ppp1ppbp/5np1/4P3/2B5/2N5/PPP1QPPP/R1B1K1NR b KQ - 0 7",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1438.0
+    }
+   ]
+  },
+  {
+   "i": 49,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black loses a piece here; the prep was nice.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 1472.5,
+     "fen": "rnbq1rk1/ppp1ppbp/6p1/4P3/2B3n1/2N5/PPP1QPPP/R1B1K1NR w KQ - 1 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1473.5
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Spent an hour choosing which line to recommend against the opponent.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "story-history",
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 1472.5,
+     "fen": "rnbq1rk1/ppp1ppbp/6p1/4P3/2B3n1/2N5/PPP1QPPP/R1B1K1NR w KQ - 1 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1473.5
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Charlie needs to carry the game home and slow down.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 1472.5,
+     "fen": "rnbq1rk1/ppp1ppbp/6p1/4P3/2B3n1/2N5/PPP1QPPP/R1B1K1NR w KQ - 1 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1473.5
+    },
+    {
+     "kind": "decision-weight",
+     "about": "general",
+     "text": "Says this was the line most likely to cause the opponent trouble.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 1472.5,
+     "fen": "rnbq1rk1/ppp1ppbp/6p1/4P3/2B3n1/2N5/PPP1QPPP/R1B1K1NR w KQ - 1 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1473.5
+    }
+   ]
+  }
+ ]
+}

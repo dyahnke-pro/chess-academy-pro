@@ -1,0 +1,165 @@
+{
+ "moments": [
+  {
+   "i": 117,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Ng5 hits the knight on h5, and taking it comes with a mating threat that forces a retreat.",
+     "moves": [
+      "Ng5",
+      "Nxh5"
+     ],
+     "squares": [
+      "g5",
+      "h5"
+     ],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 1702.5,
+     "fen": "r1b2rk1/p1p1q1pp/1p1p2n1/3PpP1n/2P5/3BBNPP/P1P2P1K/R2Q1R2 b - - 2 16",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/p1p1qppp/1p1p2n1/3Pp2n/2P1P3/3BBNPP/P1P2P1K/R2Q1R2 b - - 0 13",
+     "boardLine": [
+      "f5",
+      "Ng5",
+      "Nf6",
+      "exf5",
+      "Nh5",
+      "Nf3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1698.0
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The e6 square becomes a monster square for the knight.",
+     "moves": [
+      "Ne6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 1697.5,
+     "fen": "r1b2rk1/p1p1q1pp/1p1p1nn1/3PpPN1/2P5/3BB1PP/P1P2P1K/R2Q1R2 b - - 0 15",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/p1p1qppp/1p1p2n1/3Pp2n/2P1P3/3BBNPP/P1P2P1K/R2Q1R2 b - - 0 13",
+     "boardLine": [
+      "f5",
+      "Ng5",
+      "Nf6",
+      "exf5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1698.0
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After the knight trade, the e-pawn takes on f4 and wins a pawn.",
+     "moves": [
+      "exf4"
+     ],
+     "squares": [
+      "e3",
+      "f4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 1697.5,
+     "fen": "r1b2rk1/p1p1q1pp/1p1p1nn1/3PpPN1/2P5/3BB1PP/P1P2P1K/R2Q1R2 b - - 0 15",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/p1p1qppp/1p1p2n1/3Pp2n/2P1P3/3BBNPP/P1P2P1K/R2Q1R2 b - - 0 13",
+     "boardLine": [
+      "f5",
+      "Ng5",
+      "Nf6",
+      "exf5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1698.0
+    }
+   ]
+  },
+  {
+   "i": 118,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Black is not worse here, and Bf5 with g4 is not the best way to punish Black.",
+     "moves": [
+      "Bf5",
+      "g4"
+     ],
+     "squares": [
+      "f5",
+      "g4"
+     ],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 1727.5,
+     "fen": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 60,
+     "t": 1729.4
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Black can sacrifice the exchange with Rf3; Qxf3 is forced, and the rook returns to f8 with tempo.",
+     "moves": [
+      "Rf3",
+      "Qxf3",
+      "Rf8"
+     ],
+     "squares": [
+      "f3",
+      "f8"
+     ],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 1727.5,
+     "fen": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 60,
+     "t": 1729.4
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Black gets sufficient compensation for the exchange.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 1727.5,
+     "fen": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 60,
+     "t": 1729.4
+    }
+   ]
+  }
+ ]
+}

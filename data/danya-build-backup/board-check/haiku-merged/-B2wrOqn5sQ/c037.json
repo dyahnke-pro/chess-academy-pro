@@ -1,0 +1,258 @@
+{
+ "moments": [
+  {
+   "i": 86,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says the player should move the bishop along the diagonal.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2787.5,
+     "fen": "8/5Q2/6pk/p7/Pp1b2PP/1B6/2P1q1K1/8 w - - 3 41",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 80,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 2788.7
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Suggests Bg4 as the bishop move.",
+     "moves": [
+      "Bg4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2787.5,
+     "fen": "8/5Q2/6pk/p7/Pp1b2PP/1B6/2P1q1K1/8 w - - 3 41",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 80,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 2788.7
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Calls it a dead draw if the player simply moves correctly.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2787.5,
+     "fen": "8/5Q2/6pk/p7/Pp1b2PP/1B6/2P1q1K1/8 w - - 3 41",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 80,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 2788.7
+    },
+    {
+     "kind": "why-not-move",
+     "about": "general",
+     "text": "Warns against moving the king and letting the pawn advance.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2787.5,
+     "fen": "8/5Q2/6pk/p7/Pp1b2PP/1B6/2P1q1K1/8 w - - 3 41",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 80,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 2788.7
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Names Bd7 and Bd2 but says both lead to a draw.",
+     "moves": [
+      "Bd7",
+      "Bd2"
+     ],
+     "squares": [
+      "d7",
+      "d2"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2787.5,
+     "fen": "8/5Q2/6pk/p7/Pp1b2PP/1B6/2P1q1K1/8 w - - 3 41",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 80,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 2788.7
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says the opponent cannot check, push or take, so it is a draw.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2787.5,
+     "fen": "8/5Q2/6pk/p7/Pp1b2PP/1B6/2P1q1K1/8 w - - 3 41",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 80,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 2788.7
+    }
+   ]
+  },
+  {
+   "i": 87,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "Asks whether the player is giving up the pawn.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "question-to-viewers",
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2822.5,
+     "fen": "8/5Q2/6pk/p3b3/Pp4qP/1B6/2P5/5K2 b - - 1 44",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 87,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2824.2
+    },
+    {
+     "kind": "king-safety",
+     "about": "board",
+     "text": "Says the player can get the king up, though sometimes it should go down.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2822.5,
+     "fen": "8/5Q2/6pk/p3b3/Pp4qP/1B6/2P5/5K2 b - - 1 44",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 87,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2824.2
+    },
+    {
+     "kind": "king-safety",
+     "about": "try",
+     "text": "Says Ke2 then b3 is a problem, so the king should go down.",
+     "moves": [
+      "Ke2",
+      "b3"
+     ],
+     "squares": [
+      "e2",
+      "b3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2837.5,
+     "fen": "8/5Q2/6pk/p3b3/Pp5P/1B5q/2P5/5K2 w - - 2 45",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 88,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2824.2
+    },
+    {
+     "kind": "king-safety",
+     "about": "try",
+     "text": "Says king up is fine but Kd4 needs a look.",
+     "moves": [
+      "Kd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2822.5,
+     "fen": "8/5Q2/6pk/p3b3/Pp4qP/1B6/2P5/5K2 b - - 1 44",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 87,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2824.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Says the opponent is going for the win.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2822.5,
+     "fen": "8/5Q2/6pk/p3b3/Pp4qP/1B6/2P5/5K2 b - - 1 44",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 87,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2824.2
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,128 @@
+{
+ "moments": [
+  {
+   "i": 102,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Says you must still check every move, since dropping your guard leads to blunders.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3357.5,
+     "fen": "rn3rk1/5pbp/p1n1p1p1/qpp5/8/1BN2N2/PPPBQPPP/3R1RK1 w - - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 3357.4
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Says most of the time you just understand the position better than same-rated opponents.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3357.5,
+     "fen": "rn3rk1/5pbp/p1n1p1p1/qpp5/8/1BN2N2/PPPBQPPP/3R1RK1 w - - 0 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 3357.4
+    }
+   ]
+  },
+  {
+   "i": 103,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Says the bishop goes to e3 to attack the pawn.",
+     "moves": [
+      "Be3"
+     ],
+     "squares": [
+      "e3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3392.5,
+     "fen": "rn3rk1/5pbp/p1n1p1p1/qpp5/4N3/1B3N2/PPPBQPPP/3R1RK1 b - - 1 16",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rn3rk1/5pbp/p1n1p1p1/qpp5/8/1BN2N2/PPPBQPPP/3R1RK1 w - - 0 16",
+     "boardLine": [
+      "Ne4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 3393.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Calls Be3 an amazing move, which could have been played quicker.",
+     "moves": [
+      "Be3"
+     ],
+     "squares": [
+      "e3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3392.5,
+     "fen": "rn3rk1/5pbp/p1n1p1p1/qpp5/4N3/1B3N2/PPPBQPPP/3R1RK1 b - - 1 16",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rn3rk1/5pbp/p1n1p1p1/qpp5/8/1BN2N2/PPPBQPPP/3R1RK1 w - - 0 16",
+     "boardLine": [
+      "Ne4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 3393.0
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "general",
+     "text": "Says the opponent did not see the idea of piling up on the pawn.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3392.5,
+     "fen": "rn3rk1/5pbp/p1n1p1p1/qpp5/4N3/1B3N2/PPPBQPPP/3R1RK1 b - - 1 16",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rn3rk1/5pbp/p1n1p1p1/qpp5/8/1BN2N2/PPPBQPPP/3R1RK1 w - - 0 16",
+     "boardLine": [
+      "Ne4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 3393.0
+    }
+   ]
+  }
+ ]
+}

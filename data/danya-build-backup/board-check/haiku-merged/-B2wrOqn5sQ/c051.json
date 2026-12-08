@@ -1,0 +1,246 @@
+{
+ "moments": [
+  {
+   "i": 114,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Calls it a draw, since Black has no way to make progress.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3782.5,
+     "fen": "8/8/8/K7/Pp6/2bB4/1kP5/8 b - - 0 62",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "8/8/8/p7/PpK5/k1bB4/2P5/8 w - - 15 61",
+     "boardLine": [
+      "Kb5",
+      "Kb2",
+      "Kxa5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 3784.0
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Says shift the bishop along the diagonal and do nothing else.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3782.5,
+     "fen": "8/8/8/K7/Pp6/2bB4/1kP5/8 b - - 0 62",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "8/8/8/p7/PpK5/k1bB4/2P5/8 w - - 15 61",
+     "boardLine": [
+      "Kb5",
+      "Kb2",
+      "Kxa5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 3784.0
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Says Black's only real try is a4.",
+     "moves": [
+      "a4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3782.5,
+     "fen": "8/8/8/K7/Pp6/2bB4/1kP5/8 b - - 0 62",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "8/8/8/p7/PpK5/k1bB4/2P5/8 w - - 15 61",
+     "boardLine": [
+      "Kb5",
+      "Kb2",
+      "Kxa5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 3784.0
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "If the king captures on b3, the easiest draw is taking the pawn behind.",
+     "moves": [
+      "Kxb3"
+     ],
+     "squares": [
+      "b3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3782.5,
+     "fen": "8/8/8/K7/Pp6/2bB4/1kP5/8 b - - 0 62",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "8/8/8/p7/PpK5/k1bB4/2P5/8 w - - 15 61",
+     "boardLine": [
+      "Kb5",
+      "Kb2",
+      "Kxa5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 3784.0
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Names this setup as the Alexander one.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "theory-popularity",
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3782.5,
+     "fen": "8/8/8/K7/Pp6/2bB4/1kP5/8 b - - 0 62",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "8/8/8/p7/PpK5/k1bB4/2P5/8 w - - 15 61",
+     "boardLine": [
+      "Kb5",
+      "Kb2",
+      "Kxa5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 3784.0
+    }
+   ]
+  },
+  {
+   "i": 115,
+   "ideas": [
+    {
+     "kind": "endgame-technique",
+     "about": "general",
+     "text": "Says opposite-colored bishops make this a draw.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3807.5,
+     "fen": "8/8/8/p7/Bp6/3K4/1kP5/4b3 b - - 7 65",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 129,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 3819.5
+    },
+    {
+     "kind": "endgame-technique",
+     "about": "general",
+     "text": "Says the bishop keeps its diagonal, and the opponent cannot contest it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3807.5,
+     "fen": "8/8/8/p7/Bp6/3K4/1kP5/4b3 b - - 7 65",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 129,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 3819.5
+    },
+    {
+     "kind": "endgame-technique",
+     "about": "general",
+     "text": "Says the opponent's only plan is king in and promotion, answered by a capture.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3807.5,
+     "fen": "8/8/8/p7/Bp6/3K4/1kP5/4b3 b - - 7 65",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 129,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 3819.5
+    },
+    {
+     "kind": "endgame-technique",
+     "about": "general",
+     "text": "Says extra pawns in opposite-colored bishop endings can be held by blockading the light squares.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3807.5,
+     "fen": "8/8/8/p7/Bp6/3K4/1kP5/4b3 b - - 7 65",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 129,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 3819.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Calls the opening phenomenal.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3807.5,
+     "fen": "8/8/8/p7/Bp6/3K4/1kP5/4b3 b - - 7 65",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 129,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 3819.5
+    }
+   ]
+  }
+ ]
+}

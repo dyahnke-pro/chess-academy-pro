@@ -1,0 +1,268 @@
+{
+ "moments": [
+  {
+   "i": 78,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says it is still winning, still a rook up.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2502.5,
+     "fen": "rn4k1/3N1pbp/p1q1p1p1/8/1p6/1B6/PPP1QPPP/3R1RK1 w - - 2 22",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 42,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2504.3
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Calls Be6 the simplest move here and asks if the player sees it.",
+     "moves": [
+      "Be6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2502.5,
+     "fen": "rn4k1/3N1pbp/p1q1p1p1/8/1p6/1B6/PPP1QPPP/3R1RK1 w - - 2 22",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 42,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2504.3
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Says g4 is fine but weak.",
+     "moves": [
+      "g4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2502.5,
+     "fen": "rn4k1/3N1pbp/p1q1p1p1/8/1p6/1B6/PPP1QPPP/3R1RK1 w - - 2 22",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 42,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2504.3
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Warns that after Qc5 a fork could follow.",
+     "moves": [
+      "Qc5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2502.5,
+     "fen": "rn4k1/3N1pbp/p1q1p1p1/8/1p6/1B6/PPP1QPPP/3R1RK1 w - - 2 22",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 42,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2504.3
+    },
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "Says the queen has to be covered, with Qf3 or Qf2 as the answers.",
+     "moves": [
+      "Qf3",
+      "Qf2"
+     ],
+     "squares": [
+      "f3",
+      "f2"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2502.5,
+     "fen": "rn4k1/3N1pbp/p1q1p1p1/8/1p6/1B6/PPP1QPPP/3R1RK1 w - - 2 22",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 42,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2504.3
+    },
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "Names Qc6 without saying what it does.",
+     "moves": [
+      "Qc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "fragment",
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2502.5,
+     "fen": "rn4k1/3N1pbp/p1q1p1p1/8/1p6/1B6/PPP1QPPP/3R1RK1 w - - 2 22",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 42,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2504.3
+    }
+   ]
+  },
+  {
+   "i": 79,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Lists Qg2 or Qf3 as the two options.",
+     "moves": [
+      "Qg2",
+      "Qf3"
+     ],
+     "squares": [
+      "g2",
+      "f3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2537.5,
+     "fen": "rn1R4/5pkp/p1q1pbp1/8/1p6/1B6/PPP1QPPP/5RK1 w - - 2 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 46,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2539.9
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Calls one of the player's moves a complete meltdown, saying he does not understand it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2537.5,
+     "fen": "rn1R4/5pkp/p1q1pbp1/8/1p6/1B6/PPP1QPPP/5RK1 w - - 2 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 46,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2539.9
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Suggests moving the queen to f3, saying the player is still fine.",
+     "moves": [
+      "Qf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2537.5,
+     "fen": "rn1R4/5pkp/p1q1pbp1/8/1p6/1B6/PPP1QPPP/5RK1 w - - 2 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 46,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2539.9
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Suggests moving the king.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2537.5,
+     "fen": "rn1R4/5pkp/p1q1pbp1/8/1p6/1B6/PPP1QPPP/5RK1 w - - 2 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 46,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2539.9
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Notes the player is taking three seconds and may lose on time.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2537.5,
+     "fen": "rn1R4/5pkp/p1q1pbp1/8/1p6/1B6/PPP1QPPP/5RK1 w - - 2 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 46,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2539.9
+    }
+   ]
+  }
+ ]
+}

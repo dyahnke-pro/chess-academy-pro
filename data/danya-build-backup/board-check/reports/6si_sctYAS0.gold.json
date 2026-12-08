@@ -2,28 +2,28 @@
  "video": "6si_sctYAS0",
  "ideas": 168,
  "frames": {
-  "no-board": 50,
-  "game": 201,
-  "unreadable": 54,
-  "line": 77,
+  "no-board": 26,
+  "game": 247,
+  "unreadable": 29,
+  "line": 80,
   "other-game": 6
  },
  "live": {
   "ideas": 90,
   "checks": {
-   "ok": 74,
-   "unreadable": 11,
-   "fixed": 5
+   "ok": 83,
+   "fixed": 6,
+   "unreadable": 1
   },
-  "onBoard": 79,
-  "sure": 79,
+  "onBoard": 89,
+  "sure": 89,
   "close1": 0,
   "close0": 0,
   "closeSeenOk": 0,
   "acc": 1.0,
   "sureShare": 1.0,
   "kinds": {
-   "game": 79
+   "game": 89
   },
   "movesLegalScreen": 0,
   "movesLegalBank": 0,
@@ -32,13 +32,12 @@
  "review": {
   "ideas": 78,
   "checks": {
-   "ok": 36,
-   "fixed": 30,
-   "unreadable": 10,
-   "other-game": 2
+   "ok": 30,
+   "fixed": 25,
+   "unreadable": 23
   },
-  "onBoard": 66,
-  "sure": 66,
+  "onBoard": 55,
+  "sure": 55,
   "close1": 0,
   "close0": 0,
   "closeSeenOk": 0,
@@ -46,7 +45,7 @@
   "sureShare": 1.0,
   "kinds": {
    "game": 29,
-   "line": 37
+   "line": 26
   },
   "movesLegalScreen": 0,
   "movesLegalBank": 0,

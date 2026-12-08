@@ -21,16 +21,17 @@
       }
      ],
      "fenBank": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/8/PPP2PPP/RNBQKBNR w KQkq - 0 4",
-     "boardT": 122.5,
+     "boardT": 112.5,
      "fen": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/8/PPP2PPP/RNBQKBNR w KQkq - 0 4",
      "boardCheck": "ok",
      "boardKind": "game",
      "boardGame": "64218791327",
-     "boardPly": 6,
+     "boardPly": 5,
      "boardTop": 64,
      "boardMargin": 2,
      "boardRunMargin": 2,
      "boardsInSpan": 2,
+     "boardAdjacentVia": "c5",
      "t": 123.9
     },
     {

@@ -1,0 +1,279 @@
+{
+ "moments": [
+  {
+   "i": 94,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says b3 and Bf4 are both fine.",
+     "moves": [
+      "b3",
+      "Bf4"
+     ],
+     "squares": [
+      "b3",
+      "f4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3072.5,
+     "fen": "8/8/8/p7/Bp6/3K4/1kP5/4b3 b - - 7 65",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 129,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 3073.0
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Says Nf3 is the most natural move, developing the minor pieces.",
+     "moves": [
+      "Nf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3072.5,
+     "fen": "8/8/8/p7/Bp6/3K4/1kP5/4b3 b - - 7 65",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 129,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 3073.0
+    },
+    {
+     "kind": "practical",
+     "about": "board",
+     "text": "Says the player started hesitating here a little.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3072.5,
+     "fen": "8/8/8/p7/Bp6/3K4/1kP5/4b3 b - - 7 65",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 129,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 3073.0
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Asks whether the player considered developing the knight.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3072.5,
+     "fen": "8/8/8/p7/Bp6/3K4/1kP5/4b3 b - - 7 65",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 129,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 3073.0
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Says he expected the opponent to play d4 next.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "prediction",
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3072.5,
+     "fen": "8/8/8/p7/Bp6/3K4/1kP5/4b3 b - - 7 65",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 129,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 3073.0
+    }
+   ]
+  },
+  {
+   "i": 95,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "board",
+     "text": "Says he tried to find a scheme to stop the threat, without success.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3107.5,
+     "fen": "4B3/8/8/8/pp6/k2K4/2P5/4b3 b - - 1 67",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "8/8/8/p7/Bp6/3K4/1kP5/4b3 b - - 7 65",
+     "boardLine": [
+      "Ka3",
+      "Bd7",
+      "a4",
+      "Be8"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 3108.6
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says he defaulted to the move they had gone over, named d1.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3107.5,
+     "fen": "4B3/8/8/8/pp6/k2K4/2P5/4b3 b - - 1 67",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "8/8/8/p7/Bp6/3K4/1kP5/4b3 b - - 7 65",
+     "boardLine": [
+      "Ka3",
+      "Bd7",
+      "a4",
+      "Be8"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 3108.6
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says the position shifted because the player is now up a piece.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3107.5,
+     "fen": "4B3/8/8/8/pp6/k2K4/2P5/4b3 b - - 1 67",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "8/8/8/p7/Bp6/3K4/1kP5/4b3 b - - 7 65",
+     "boardLine": [
+      "Ka3",
+      "Bd7",
+      "a4",
+      "Be8"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 3108.6
+    },
+    {
+     "kind": "piece-square",
+     "about": "try",
+     "text": "Says the knight belongs on f3, the natural square.",
+     "moves": [
+      "Nf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3117.5,
+     "fen": "rnr3k1/5pbp/p3p1p1/q1B1N3/Np6/1B6/PPP1QPPP/3R1RK1 b - - 0 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 37,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 3108.6
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Says the simplest answer is to just take it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3107.5,
+     "fen": "4B3/8/8/8/pp6/k2K4/2P5/4b3 b - - 1 67",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "8/8/8/p7/Bp6/3K4/1kP5/4b3 b - - 7 65",
+     "boardLine": [
+      "Ka3",
+      "Bd7",
+      "a4",
+      "Be8"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 3108.6
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Says an attack is not something to fear.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 3107.5,
+     "fen": "4B3/8/8/8/pp6/k2K4/2P5/4b3 b - - 1 67",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "8/8/8/p7/Bp6/3K4/1kP5/4b3 b - - 7 65",
+     "boardLine": [
+      "Ka3",
+      "Bd7",
+      "a4",
+      "Be8"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 3108.6
+    }
+   ]
+  }
+ ]
+}

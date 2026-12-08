@@ -49,7 +49,7 @@
    "screenCheck": "set from screen",
    "surface": "theory",
    "fenBank": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
-   "boardT": 22.5,
+   "boardT": 27.5,
    "boardCheck": "ok",
    "boardKind": "game",
    "boardGame": "14548048431",
@@ -77,7 +77,7 @@
    "screenCheck": "set from screen",
    "surface": "theory",
    "fenBank": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
-   "boardT": 22.5,
+   "boardT": 27.5,
    "boardCheck": "ok",
    "boardKind": "game",
    "boardGame": "14548048431",
@@ -190,8 +190,14 @@
    "surface": "theory",
    "fenBank": "rnbqk2r/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
    "boardT": 47.5,
-   "boardCheck": "unreadable",
-   "boardWhy": "no-board"
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "14548048431",
+   "boardPly": 7,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 2
   },
   {
    "t": 56.2,
@@ -209,8 +215,14 @@
    "screenCheck": "match",
    "fenBank": "rnbq1rk1/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR w KQ - 1 5",
    "boardT": 57.5,
-   "boardCheck": "unreadable",
-   "boardWhy": "no-board"
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "14548048431",
+   "boardPly": 8,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1
   },
   {
    "t": 64.3,
@@ -228,8 +240,14 @@
    "screenCheck": "match",
    "fenBank": "rnbq1rk1/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR w KQ - 1 5",
    "boardT": 67.5,
-   "boardCheck": "unreadable",
-   "boardWhy": "no-board"
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "14548048431",
+   "boardPly": 8,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1
   },
   {
    "t": 77.7,
@@ -277,20 +295,19 @@
    "fenSource": "screen",
    "screenCheck": "set from screen",
    "fenBank": "rnbq1rk1/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR w KQ - 1 5",
-   "boardT": 92.5,
+   "boardT": 87.5,
    "boardCheck": "ok",
    "boardKind": "game",
    "boardGame": "14548048431",
-   "boardPly": 9,
+   "boardPly": 8,
    "boardTop": 64,
    "boardMargin": 2,
    "boardRunMargin": 2,
-   "boardsInSpan": 3,
-   "boardAdjacentVia": "f3"
+   "boardsInSpan": 3
   },
   {
    "t": 102.5,
-   "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N1BP2/PP4PP/R2QKBNR b KQ - 1 6",
+   "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2P2/PP4PP/R1BQKBNR w KQ - 0 6",
    "noteId": "vc-2Mys0GRUgM4-9",
    "san": "f3",
    "idea": "f3 prepares a later g4 pawn storm",
@@ -304,11 +321,11 @@
    "screenCheck": "match",
    "surface": "theory",
    "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2P2/PP4PP/R1BQKBNR w KQ - 0 6",
-   "boardT": 112.5,
-   "boardCheck": "fixed",
+   "boardT": 102.5,
+   "boardCheck": "ok",
    "boardKind": "game",
    "boardGame": "14548048431",
-   "boardPly": 11,
+   "boardPly": 10,
    "boardTop": 64,
    "boardMargin": 2,
    "boardRunMargin": 2,
@@ -316,7 +333,7 @@
   },
   {
    "t": 102.5,
-   "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N1BP2/PP4PP/R2QKBNR b KQ - 1 6",
+   "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2P2/PP4PP/R1BQKBNR w KQ - 0 6",
    "noteId": "vc-2Mys0GRUgM4-9",
    "san": "f3",
    "idea": "f3 keeps the knight off g4",
@@ -332,11 +349,11 @@
    "screenCheck": "match",
    "surface": "theory",
    "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N1BP2/PP4PP/R2QKBNR b KQ - 1 6",
-   "boardT": 112.5,
-   "boardCheck": "ok",
+   "boardT": 102.5,
+   "boardCheck": "fixed",
    "boardKind": "game",
    "boardGame": "14548048431",
-   "boardPly": 11,
+   "boardPly": 10,
    "boardTop": 64,
    "boardMargin": 2,
    "boardRunMargin": 2,
@@ -358,15 +375,16 @@
    "screenCheck": "match",
    "surface": "theory",
    "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N1BP2/PP4PP/R2QKBNR b KQ - 1 6",
-   "boardT": 112.5,
+   "boardT": 102.5,
    "boardCheck": "ok",
    "boardKind": "game",
    "boardGame": "14548048431",
-   "boardPly": 11,
+   "boardPly": 10,
    "boardTop": 64,
    "boardMargin": 2,
    "boardRunMargin": 2,
-   "boardsInSpan": 2
+   "boardsInSpan": 2,
+   "boardAdjacentVia": "Be3"
   },
   {
    "t": 137.0,
@@ -386,7 +404,7 @@
    "screenCheck": "match",
    "surface": "theory",
    "fenBank": "rnbq1rk1/ppp2pbp/3p1np1/4p3/2PPP3/2N1BP2/PP4PP/R2QKBNR w KQ - 0 7",
-   "boardT": 147.5,
+   "boardT": 137.5,
    "boardCheck": "ok",
    "boardKind": "game",
    "boardGame": "14548048431",
@@ -440,8 +458,14 @@
    "surface": "theory",
    "fenBank": "rnbq1rk1/ppp2pbp/3p1np1/4p3/2PPP3/2N1BP2/PP4PP/R2QKBNR w KQ - 0 7",
    "boardT": 127.5,
-   "boardCheck": "unreadable",
-   "boardWhy": "no-board"
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "14548048431",
+   "boardPly": 12,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1
   },
   {
    "t": 146.0,
@@ -666,7 +690,7 @@
   },
   {
    "t": 160.7,
-   "fen": "rnbq1rk1/pp3pbp/2pp1np1/3Pp3/2P1P3/2N1BP2/PP4PP/R2QKBNR w KQ - 0 8",
+   "fen": "rnbq1rk1/pp3pbp/2pp1np1/3Pp3/2P1P3/2N1BP2/PP1Q2PP/R3KBNR b KQ - 1 8",
    "noteId": "vc-2Mys0GRUgM4-17",
    "san": "O-O-O",
    "idea": "Castle long, completing the second stage of the plan",
@@ -683,11 +707,11 @@
    "fenSource": "screen",
    "screenCheck": "set from screen",
    "fenBank": "rnbq1rk1/pp3pbp/2pp1np1/3Pp3/2P1P3/2N1BP2/PP4PP/R2QKBNR w KQ - 0 8",
-   "boardT": 162.5,
-   "boardCheck": "ok",
+   "boardT": 167.5,
+   "boardCheck": "fixed",
    "boardKind": "game",
    "boardGame": "14548048431",
-   "boardPly": 14,
+   "boardPly": 15,
    "boardTop": 64,
    "boardMargin": 2,
    "boardRunMargin": 2,
@@ -798,8 +822,8 @@
    "boardKind": "game",
    "boardGame": "14548048431",
    "boardPly": 18,
-   "boardTop": 63,
-   "boardMargin": 1,
+   "boardTop": 64,
+   "boardMargin": 2,
    "boardRunMargin": 2,
    "boardsInSpan": 1,
    "boardAdjacentVia": "dxc6"
@@ -826,8 +850,8 @@
    "boardKind": "game",
    "boardGame": "14548048431",
    "boardPly": 18,
-   "boardTop": 63,
-   "boardMargin": 1,
+   "boardTop": 64,
+   "boardMargin": 2,
    "boardRunMargin": 2,
    "boardsInSpan": 2,
    "boardAdjacentVia": "dxc6"
@@ -852,8 +876,8 @@
    "boardKind": "game",
    "boardGame": "14548048431",
    "boardPly": 18,
-   "boardTop": 63,
-   "boardMargin": 1,
+   "boardTop": 64,
+   "boardMargin": 2,
    "boardRunMargin": 2,
    "boardsInSpan": 2,
    "boardAdjacentVia": "dxc6"
@@ -948,13 +972,13 @@
    "tSource": "ledger",
    "screenCheck": "match",
    "fenBank": "r2q1rk1/p2b1pbp/2np1np1/1N2p3/2P1P3/4BP2/PP1Q2PP/2KR1BNR b - - 0 11",
-   "boardT": 257.5,
+   "boardT": 262.5,
    "boardCheck": "ok",
    "boardKind": "game",
    "boardGame": "14548048431",
    "boardPly": 20,
-   "boardTop": 63,
-   "boardMargin": 1,
+   "boardTop": 64,
+   "boardMargin": 2,
    "boardRunMargin": 2,
    "boardsInSpan": 1,
    "boardAdjacentVia": "Nxb5"
@@ -974,13 +998,13 @@
    "tSource": "ledger",
    "screenCheck": "match",
    "fenBank": "r2q1rk1/p2b1pbp/2np1np1/1N2p3/2P1P3/4BP2/PP1Q2PP/2KR1BNR b - - 0 11",
-   "boardT": 257.5,
+   "boardT": 262.5,
    "boardCheck": "ok",
    "boardKind": "game",
    "boardGame": "14548048431",
    "boardPly": 20,
-   "boardTop": 63,
-   "boardMargin": 1,
+   "boardTop": 64,
+   "boardMargin": 2,
    "boardRunMargin": 2,
    "boardsInSpan": 1,
    "boardAdjacentVia": "Nxb5"
@@ -1002,20 +1026,19 @@
    "fenSource": "screen",
    "screenCheck": "set from screen",
    "fenBank": "r2q1rk1/p2b1pbp/2np1np1/1p2p3/2P1P3/2N1BP2/PP1Q2PP/2KR1BNR w - - 0 11",
-   "boardT": 272.5,
+   "boardT": 267.5,
    "boardCheck": "ok",
    "boardKind": "game",
    "boardGame": "14548048431",
-   "boardPly": 21,
+   "boardPly": 20,
    "boardTop": 64,
    "boardMargin": 2,
    "boardRunMargin": 2,
-   "boardsInSpan": 1,
-   "boardAdjacentVia": "Nxb5"
+   "boardsInSpan": 2
   },
   {
    "t": 267.2,
-   "fen": "r2q1rk1/p2b1pbp/2np1np1/1N2p3/2P1P3/4BP2/PP1Q2PP/2KR1BNR b - - 0 11",
+   "fen": "r2q1rk1/p2b1pbp/2np1np1/1p2p3/2P1P3/2N1BP2/PP1Q2PP/2KR1BNR w - - 0 11",
    "noteId": "vc-2Mys0GRUgM4-22",
    "san": "a5",
    "idea": "The d6 pawn is hit three times: rook, queen and knight",
@@ -1033,15 +1056,15 @@
    "fenSource": "screen",
    "screenCheck": "set from screen",
    "fenBank": "r2q1rk1/p2b1pbp/2np1np1/1p2p3/2P1P3/2N1BP2/PP1Q2PP/2KR1BNR w - - 0 11",
-   "boardT": 272.5,
-   "boardCheck": "fixed",
+   "boardT": 267.5,
+   "boardCheck": "ok",
    "boardKind": "game",
    "boardGame": "14548048431",
-   "boardPly": 21,
+   "boardPly": 20,
    "boardTop": 64,
    "boardMargin": 2,
    "boardRunMargin": 2,
-   "boardsInSpan": 1
+   "boardsInSpan": 2
   },
   {
    "t": 277.4,
@@ -1060,15 +1083,16 @@
    "tSource": "ledger",
    "screenCheck": "match",
    "fenBank": "r2q1rk1/3b1pbp/2np1np1/pN2p3/2P1P3/4BP2/PP1Q2PP/2KR1BNR w - - 0 12",
-   "boardT": 282.5,
+   "boardT": 277.5,
    "boardCheck": "ok",
    "boardKind": "game",
    "boardGame": "14548048431",
-   "boardPly": 22,
-   "boardTop": 64,
-   "boardMargin": 2,
+   "boardPly": 21,
+   "boardTop": 63,
+   "boardMargin": 1,
    "boardRunMargin": 2,
-   "boardsInSpan": 1
+   "boardsInSpan": 2,
+   "boardAdjacentVia": "a5"
   },
   {
    "t": 294.4,
@@ -1251,16 +1275,15 @@
    "fenSource": "screen",
    "screenCheck": "set from screen",
    "fenBank": "r2q1rk1/3b1pbp/3Q1np1/pN2p3/1nP1P3/4BP2/PP4PP/2KR1BNR w - - 1 13",
-   "boardT": 347.5,
+   "boardT": 337.5,
    "boardCheck": "ok",
    "boardKind": "game",
    "boardGame": "14548048431",
-   "boardPly": 25,
+   "boardPly": 24,
    "boardTop": 64,
    "boardMargin": 2,
    "boardRunMargin": 2,
-   "boardsInSpan": 1,
-   "boardAdjacentVia": "a3"
+   "boardsInSpan": 2
   },
   {
    "t": 337.4,
@@ -1279,16 +1302,15 @@
    "fenSource": "screen",
    "screenCheck": "set from screen",
    "fenBank": "r2q1rk1/3b1pbp/3Q1np1/pN2p3/1nP1P3/4BP2/PP4PP/2KR1BNR w - - 1 13",
-   "boardT": 347.5,
+   "boardT": 337.5,
    "boardCheck": "ok",
    "boardKind": "game",
    "boardGame": "14548048431",
-   "boardPly": 25,
+   "boardPly": 24,
    "boardTop": 64,
    "boardMargin": 2,
    "boardRunMargin": 2,
-   "boardsInSpan": 1,
-   "boardAdjacentVia": "a3"
+   "boardsInSpan": 2
   },
   {
    "t": 348.1,
@@ -1388,13 +1410,18 @@
    "screenCheck": "match",
    "fenBank": "r2q1rk1/3b1pbp/3Q1np1/pN2p3/1nP1P3/P3BP2/1P4PP/2KR1BNR b - - 0 13",
    "boardT": 377.5,
-   "boardCheck": "unreadable",
-   "boardWhy": "unreadable",
-   "boardTop": 62
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "14548048431",
+   "boardPly": 25,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1
   },
   {
    "t": 374.5,
-   "fen": "r2q1rk1/3b1pbp/2nQ1np1/pN2p3/2P1P3/P3BP2/1P4PP/2KR1BNR w - - 1 14",
+   "fen": "r2q1rk1/3b1pbp/3Q1np1/pN2p3/1nP1P3/P3BP2/1P4PP/2KR1BNR b - - 0 13",
    "noteId": "vc-2Mys0GRUgM4-27",
    "san": "Bg5",
    "idea": "Black's only defence is moving the bishop, allowing a queen trade",
@@ -1408,13 +1435,18 @@
    "screenCheck": "match",
    "fenBank": "r2q1rk1/3b1pbp/2nQ1np1/pN2p3/2P1P3/P3BP2/1P4PP/2KR1BNR w - - 1 14",
    "boardT": 377.5,
-   "boardCheck": "unreadable",
-   "boardWhy": "unreadable",
-   "boardTop": 62
+   "boardCheck": "fixed",
+   "boardKind": "game",
+   "boardGame": "14548048431",
+   "boardPly": 25,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1
   },
   {
    "t": 384.5,
-   "fen": "r2q1rk1/3b1pbp/2nQ1np1/pN2p3/2P1P3/P3BP2/1P4PP/2KR1BNR w - - 1 14",
+   "fen": "r2q1rk1/3b1pbp/3Q1np1/pN2p3/1nP1P3/P3BP2/1P4PP/2KR1BNR b - - 0 13",
    "noteId": "vc-2Mys0GRUgM4-27",
    "san": "Bg5",
    "idea": "Against a GM he would bring the knight round to c3 for safety first",
@@ -1431,15 +1463,15 @@
    "fenSource": "screen",
    "screenCheck": "set from screen",
    "fenBank": "r2q1rk1/3b1pbp/3Q1np1/pN2p3/1nP1P3/P3BP2/1P4PP/2KR1BNR b - - 0 13",
-   "boardT": 392.5,
-   "boardCheck": "fixed",
+   "boardT": 387.5,
+   "boardCheck": "ok",
    "boardKind": "game",
    "boardGame": "14548048431",
-   "boardPly": 26,
+   "boardPly": 25,
    "boardTop": 64,
    "boardMargin": 2,
    "boardRunMargin": 2,
-   "boardsInSpan": 1
+   "boardsInSpan": 2
   },
   {
    "t": 397.7,
@@ -1497,7 +1529,7 @@
    "boardTop": 64,
    "boardMargin": 2,
    "boardRunMargin": 2,
-   "boardsInSpan": 1
+   "boardsInSpan": 2
   },
   {
    "t": 424.3,
@@ -1606,7 +1638,7 @@
    "boardTop": 64,
    "boardMargin": 2,
    "boardRunMargin": 2,
-   "boardsInSpan": 1
+   "boardsInSpan": 2
   },
   {
    "t": 473.8,
@@ -1702,7 +1734,7 @@
    "fenSource": "bank-full-time",
    "screenCheck": "match",
    "fenBank": "2r2rk1/3Q1p1p/1qn2bp1/pN2p3/2P1P3/P4P2/1P4PP/2KR1BNR w - - 1 17",
-   "boardT": 532.5,
+   "boardT": 527.5,
    "boardCheck": "ok",
    "boardKind": "game",
    "boardGame": "14548048431",
@@ -1833,13 +1865,18 @@
    "screenCheck": "match",
    "fenBank": "2rr2k1/5p1p/1qn2bp1/pN2p3/2P1P3/P4P2/1PQ3PP/2KR1BNR b - - 4 18",
    "boardT": 592.5,
-   "boardCheck": "unreadable",
-   "boardWhy": "unreadable",
-   "boardTop": 59
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "14548048431",
+   "boardPly": 35,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1
   },
   {
    "t": 611.5,
-   "fen": "2rr2k1/5p1p/1q3bp1/p7/2PpP3/P2B1P2/1PQ3PP/2KR2NR b - - 1 20",
+   "fen": "2rr2k1/5p1p/1q3bp1/p7/2PpP3/P4P2/1PQ3PP/2KR1BNR w - - 0 20",
    "noteId": null,
    "san": null,
    "idea": "Stop \u2026d3 pawn sac opening the bishop: play Bd3",
@@ -1853,11 +1890,11 @@
    "fenSource": "bank-full-time",
    "screenCheck": "match",
    "fenBank": "2rr2k1/5p1p/1q3bp1/p7/2PpP3/P4P2/1PQ3PP/2KR1BNR w - - 0 20",
-   "boardT": 617.5,
-   "boardCheck": "fixed",
+   "boardT": 612.5,
+   "boardCheck": "ok",
    "boardKind": "game",
    "boardGame": "14548048431",
-   "boardPly": 39,
+   "boardPly": 38,
    "boardTop": 64,
    "boardMargin": 2,
    "boardRunMargin": 2,
@@ -1884,7 +1921,7 @@
    "boardKind": "game",
    "boardGame": "14548048431",
    "boardPly": 39,
-   "boardTop": 63,
+   "boardTop": 64,
    "boardMargin": 2,
    "boardRunMargin": 2,
    "boardsInSpan": 2
@@ -1984,8 +2021,15 @@
    "screenCheck": "match",
    "fenBank": "1r1r2k1/5p1p/1q4p1/p7/2PpP3/P2BbP2/1PQ1N1PP/K2R3R b - - 7 23",
    "boardT": 702.5,
-   "boardCheck": "unreadable",
-   "boardWhy": "no-board"
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "14548048431",
+   "boardPly": 45,
+   "boardTop": 63,
+   "boardMargin": 1,
+   "boardRunMargin": 1,
+   "boardsInSpan": 1,
+   "boardEye": "ok"
   },
   {
    "t": 724.6,
@@ -2064,7 +2108,7 @@
    "boardTop": 64,
    "boardMargin": 2,
    "boardRunMargin": 2,
-   "boardsInSpan": 1
+   "boardsInSpan": 2
   },
   {
    "t": 756.7,
@@ -2090,11 +2134,11 @@
    "boardTop": 64,
    "boardMargin": 2,
    "boardRunMargin": 2,
-   "boardsInSpan": 1
+   "boardsInSpan": 2
   },
   {
    "t": 783.3,
-   "fen": "1r4k1/7p/6p1/2q5/p1PpP3/Pr1BbP2/KPQ1N1P1/1R5R w - - 0 29",
+   "fen": "1r4k1/7p/6p1/2q5/p1PpPP2/Pr1Bb3/KPQ1N1P1/1R5R b - - 0 29",
    "noteId": null,
    "san": null,
    "idea": "f4 shuts in Black's e3 bishop",
@@ -2108,11 +2152,11 @@
    "fenSource": "bank-full-time",
    "screenCheck": "match",
    "fenBank": "1r4k1/7p/6p1/2q5/p1PpPP2/Pr1Bb3/KPQ1N1P1/1R5R b - - 0 29",
-   "boardT": 782.5,
-   "boardCheck": "fixed",
+   "boardT": 787.5,
+   "boardCheck": "ok",
    "boardKind": "game",
    "boardGame": "14548048431",
-   "boardPly": 56,
+   "boardPly": 57,
    "boardTop": 64,
    "boardMargin": 2,
    "boardRunMargin": 2,
@@ -2120,7 +2164,7 @@
   },
   {
    "t": 783.3,
-   "fen": "1r4k1/7p/6p1/2q5/p1PpP3/Pr1BbP2/KPQ1N1P1/1R5R w - - 0 29",
+   "fen": "1r4k1/7p/6p1/2q5/p1PpPP2/Pr1Bb3/KPQ1N1P1/1R5R b - - 0 29",
    "noteId": null,
    "san": null,
    "idea": "Plan e5 and a bishop sacrifice on g6",
@@ -2134,11 +2178,11 @@
    "fenSource": "bank-full-time",
    "screenCheck": "match",
    "fenBank": "1r4k1/7p/6p1/2q5/p1PpPP2/Pr1Bb3/KPQ1N1P1/1R5R b - - 0 29",
-   "boardT": 782.5,
-   "boardCheck": "fixed",
+   "boardT": 787.5,
+   "boardCheck": "ok",
    "boardKind": "game",
    "boardGame": "14548048431",
-   "boardPly": 56,
+   "boardPly": 57,
    "boardTop": 64,
    "boardMargin": 2,
    "boardRunMargin": 2,
@@ -2246,7 +2290,7 @@
    "boardTop": 64,
    "boardMargin": 2,
    "boardRunMargin": 2,
-   "boardsInSpan": 1
+   "boardsInSpan": 2
   },
   {
    "t": 882.2,
@@ -2324,7 +2368,7 @@
    "boardTop": 64,
    "boardMargin": 2,
    "boardRunMargin": 2,
-   "boardsInSpan": 2
+   "boardsInSpan": 3
   },
   {
    "t": 918.8,
@@ -2350,7 +2394,7 @@
    "boardTop": 64,
    "boardMargin": 2,
    "boardRunMargin": 2,
-   "boardsInSpan": 2
+   "boardsInSpan": 3
   },
   {
    "t": 890.0,
@@ -2394,7 +2438,7 @@
    "fenSource": "bank-full-time",
    "screenCheck": "match",
    "fenBank": "1r4k1/8/6B1/4P3/p1Pp4/Pr2b3/KPQ1N1q1/1R5R b - - 0 33",
-   "boardT": 972.5,
+   "boardT": 967.5,
    "boardCheck": "ok",
    "boardKind": "game",
    "boardGame": "14548048431",
@@ -2501,9 +2545,14 @@
    "screenCheck": "set from screen",
    "fenBank": "1r5R/3qk3/8/3BP3/p1Pp4/Pr2b3/KPQ1N3/1R6 w - - 7 37",
    "boardT": 1087.5,
-   "boardCheck": "unreadable",
-   "boardWhy": "unreadable",
-   "boardTop": 62
+   "boardCheck": "ok",
+   "boardKind": "game",
+   "boardGame": "14548048431",
+   "boardPly": 72,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
+   "boardsInSpan": 1
   },
   {
    "t": 1113.8,
@@ -2638,7 +2687,7 @@
    "boardTop": 64,
    "boardMargin": 2,
    "boardRunMargin": 2,
-   "boardsInSpan": 1
+   "boardsInSpan": 2
   },
   {
    "t": 767.0,
@@ -2687,9 +2736,9 @@
    "boardKind": "game",
    "boardGame": "14548048431",
    "boardPly": 67,
-   "boardTop": 63,
-   "boardMargin": 1,
-   "boardRunMargin": 1,
+   "boardTop": 64,
+   "boardMargin": 2,
+   "boardRunMargin": 2,
    "boardsInSpan": 1,
    "boardEye": "ok"
   },
@@ -2767,7 +2816,7 @@
    "boardTop": 64,
    "boardMargin": 2,
    "boardRunMargin": 2,
-   "boardsInSpan": 1
+   "boardsInSpan": 2
   },
   {
    "t": 600.7,
@@ -2876,7 +2925,7 @@
    "boardTop": 64,
    "boardMargin": 2,
    "boardRunMargin": 2,
-   "boardsInSpan": 1
+   "boardsInSpan": 2
   },
   {
    "t": 1138.0,
@@ -3015,7 +3064,7 @@
   },
   {
    "t": 102.5,
-   "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N1BP2/PP4PP/R2QKBNR b KQ - 1 6",
+   "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2P2/PP4PP/R1BQKBNR w KQ - 0 6",
    "noteId": null,
    "san": null,
    "idea": "f3 also stops a black knight from landing on g4",
@@ -3030,11 +3079,11 @@
    "screenCheck": "match",
    "surface": "theory",
    "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2P2/PP4PP/R1BQKBNR w KQ - 0 6",
-   "boardT": 112.5,
-   "boardCheck": "fixed",
+   "boardT": 102.5,
+   "boardCheck": "ok",
    "boardKind": "game",
    "boardGame": "14548048431",
-   "boardPly": 11,
+   "boardPly": 10,
    "boardTop": 64,
    "boardMargin": 2,
    "boardRunMargin": 2,
@@ -3042,7 +3091,7 @@
   },
   {
    "t": 102.5,
-   "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N1BP2/PP4PP/R2QKBNR b KQ - 1 6",
+   "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2P2/PP4PP/R1BQKBNR w KQ - 0 6",
    "noteId": null,
    "san": null,
    "idea": "With g4 covered, the dark bishop can develop to e3",
@@ -3057,11 +3106,11 @@
    "screenCheck": "match",
    "surface": "theory",
    "fenBank": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2P2/PP4PP/R1BQKBNR w KQ - 0 6",
-   "boardT": 112.5,
-   "boardCheck": "fixed",
+   "boardT": 102.5,
+   "boardCheck": "ok",
    "boardKind": "game",
    "boardGame": "14548048431",
-   "boardPly": 11,
+   "boardPly": 10,
    "boardTop": 64,
    "boardMargin": 2,
    "boardRunMargin": 2,
@@ -3099,7 +3148,7 @@
    "boardT": 1167.5,
    "boardCheck": "unreadable",
    "boardWhy": "unreadable",
-   "boardTop": 58
+   "boardTop": 60
   },
   {
    "t": 1214.4,

@@ -1,0 +1,298 @@
+{
+ "moments": [
+  {
+   "i": 30,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Knight to e4 then to d6 would be devastating for Black.",
+     "moves": [
+      "Ne4",
+      "Nd6"
+     ],
+     "squares": [
+      "e4",
+      "d6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "w",
+       "square": "c3"
+      }
+     ],
+     "fenBank": "r1b1kbnr/pp2pppp/2N5/q3p3/8/1PN5/PBP2PPP/R2QKB1R w KQkq - 0 14",
+     "boardT": 712.5,
+     "fen": "r3k1nr/pb3ppp/2p1p3/q3p3/2B5/bPN2Q2/PBP2PPP/2KRR3 b kq - 3 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7930996683",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 711.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Ba3 is a real problem at a high level.",
+     "moves": [
+      "Ba3"
+     ],
+     "squares": [
+      "a3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "b2"
+      }
+     ],
+     "fenBank": "r1b1kbnr/pp2pppp/2N5/q3p3/8/1PN5/PBP2PPP/R2QKB1R w KQkq - 0 14",
+     "boardT": 712.5,
+     "fen": "r3k1nr/pb3ppp/2p1p3/q3p3/2B5/bPN2Q2/PBP2PPP/2KRR3 b kq - 3 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7930996683",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 711.0
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Usually develop the knights before the bishops.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1kbnr/pp2pppp/2N5/q3p3/8/1PN5/PBP2PPP/R2QKB1R w KQkq - 0 14",
+     "boardT": 712.5,
+     "fen": "r3k1nr/pb3ppp/2p1p3/q3p3/2B5/bPN2Q2/PBP2PPP/2KRR3 b kq - 3 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7930996683",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 711.0
+    },
+    {
+     "kind": "principle",
+     "about": "board",
+     "text": "Knights before bishops usually holds, but the rule breaks down in this position.",
+     "moves": [
+      "Ba3"
+     ],
+     "squares": [
+      "a3"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1b1kbnr/pp2pppp/2N5/q3p3/8/1PN5/PBP2PPP/R2QKB1R w KQkq - 0 14",
+     "boardT": 712.5,
+     "fen": "r3k1nr/pb3ppp/2p1p3/q3p3/2B5/bPN2Q2/PBP2PPP/2KRR3 b kq - 3 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7930996683",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 711.0
+    },
+    {
+     "kind": "practical",
+     "about": "try",
+     "text": "Says finding the knight route to d6 would not be easy for the opponent.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "r1b1kbnr/pp2pppp/2N5/q3p3/8/1PN5/PBP2PPP/R2QKB1R w KQkq - 0 14",
+     "boardT": 712.5,
+     "fen": "r3k1nr/pb3ppp/2p1p3/q3p3/2B5/bPN2Q2/PBP2PPP/2KRR3 b kq - 3 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7930996683",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 711.0
+    }
+   ]
+  },
+  {
+   "i": 31,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Says White might find a strong reply, though it is not easy.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1kbnr/pp2pppp/2N5/q3p3/8/1PN5/PBP2PPP/R2QKB1R w KQkq - 0 14",
+     "boardT": 752.5,
+     "fen": "r3k1nr/pb3ppp/2p1p3/q3p3/2B5/bPN2Q2/PBP2PPP/2KRR3 b kq - 3 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7930996683",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 753.0
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Says a bishop is pinned now.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1kbnr/pp2pppp/2N5/q3p3/8/1PN5/PBP2PPP/R2QKB1R w KQkq - 0 14",
+     "boardT": 752.5,
+     "fen": "r3k1nr/pb3ppp/2p1p3/q3p3/2B5/bPN2Q2/PBP2PPP/2KRR3 b kq - 3 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7930996683",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 753.0
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Knight to b5 probably will not work.",
+     "moves": [
+      "Nb5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1kbnr/pp2pppp/2N5/q3p3/8/1PN5/PBP2PPP/R2QKB1R w KQkq - 0 14",
+     "boardT": 752.5,
+     "fen": "r3k1nr/pb3ppp/2p1p3/q3p3/2B5/bPN2Q2/PBP2PPP/2KRR3 b kq - 3 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7930996683",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 753.0
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Charlie should bring his knight out now.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1kbnr/pp2pppp/2N5/q3p3/8/1PN5/PBP2PPP/R2QKB1R w KQkq - 0 14",
+     "boardT": 752.5,
+     "fen": "r3k1nr/pb3ppp/2p1p3/q3p3/2B5/bPN2Q2/PBP2PPP/2KRR3 b kq - 3 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7930996683",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 753.0
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Advises against taking the bishop, though it is possible.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1kbnr/pp2pppp/2N5/q3p3/8/1PN5/PBP2PPP/R2QKB1R w KQkq - 0 14",
+     "boardT": 752.5,
+     "fen": "r3k1nr/pb3ppp/2p1p3/q3p3/2B5/bPN2Q2/PBP2PPP/2KRR3 b kq - 3 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7930996683",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 753.0
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Says White's rook on a1 is not good.",
+     "moves": [],
+     "squares": [
+      "a1"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "a1"
+      }
+     ],
+     "checked": "added-by-checker",
+     "fenBank": "r1b1kbnr/pp2pppp/2N5/q3p3/8/1PN5/PBP2PPP/R2QKB1R w KQkq - 0 14",
+     "boardT": 752.5,
+     "fen": "r3k1nr/pb3ppp/2p1p3/q3p3/2B5/bPN2Q2/PBP2PPP/2KRR3 b kq - 3 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7930996683",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 753.0
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Thinks the opponent might bring the rook into the game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1b1kbnr/pp2pppp/2N5/q3p3/8/1PN5/PBP2PPP/R2QKB1R w KQkq - 0 14",
+     "boardT": 752.5,
+     "fen": "r3k1nr/pb3ppp/2p1p3/q3p3/2B5/bPN2Q2/PBP2PPP/2KRR3 b kq - 3 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7930996683",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 753.0
+    }
+   ]
+  }
+ ]
+}

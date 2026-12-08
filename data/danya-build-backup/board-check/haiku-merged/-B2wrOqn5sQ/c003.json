@@ -1,0 +1,250 @@
+{
+ "moments": [
+  {
+   "i": 13,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "d4 is a weird move, and he says he does not get it at all.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r1bqkbnr/pp2pppp/2np4/2p1P3/3P4/1P3N2/PBP2PPP/RN1QKB1R w KQkq - 0 10",
+     "boardT": 207.5,
+     "fen": "r1bqkbnr/pp2pppp/2np4/2p1P3/3P4/1P3N2/PBP2PPP/RN1QKB1R w KQkq - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7930996683",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "d4",
+     "t": 218.5
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black can simply take the pawn on d4.",
+     "moves": [
+      "cxd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "c5"
+      }
+     ],
+     "fenBank": "r1bqkbnr/pp2pppp/2np4/2p1P3/3P4/1P3N2/PBP2PPP/RN1QKB1R w KQkq - 0 10",
+     "boardT": 217.5,
+     "fen": "r1bqkbnr/pp2pppp/2np4/2p1P3/3P4/1P3N2/PBP2PPP/RN1QKB1R b KQkq - 0 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7930996683",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 218.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black is underdeveloped here but still solid.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pp2pppp/2np4/2p1P3/3P4/1P3N2/PBP2PPP/RN1QKB1R w KQkq - 0 10",
+     "boardT": 217.5,
+     "fen": "r1bqkbnr/pp2pppp/2np4/2p1P3/3P4/1P3N2/PBP2PPP/RN1QKB1R b KQkq - 0 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7930996683",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 218.5
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Says Black should take the pawn on d4.",
+     "moves": [
+      "cxd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "c5"
+      }
+     ],
+     "fenBank": "r1bqkbnr/pp2pppp/2np4/2p1P3/3P4/1P3N2/PBP2PPP/RN1QKB1R w KQkq - 0 10",
+     "boardT": 237.5,
+     "fen": "r1bqkbnr/pp2pppp/2np4/2p1P3/3P4/1P3N2/PBP2PPP/RN1QKB1R b KQkq - 0 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7930996683",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 235.5
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "A White pawn push to d5 attacks the knight on c6.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5",
+      "c6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "c6"
+      }
+     ],
+     "fenBank": "r1bqkbnr/pp2pppp/2n5/2pPp3/8/1P3N2/PBP2PPP/RN1QKB1R w KQkq - 0 11",
+     "boardT": 242.5,
+     "fen": "r1bqkbnr/pp2pppp/2n5/2pPp3/8/1P3N2/PBP2PPP/RN1QKB1R w KQkq - 0 11",
+     "boardCheck": "ok",
+     "boardKind": "line",
+     "boardBase": "r1bqkbnr/pp2pppp/2np4/2p1P3/3P4/1P3N2/PBP2PPP/RN1QKB1R b KQkq - 0 6",
+     "boardLine": [
+      "dxe5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "d5",
+     "t": 246.2
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "After cxd4 Black is better.",
+     "moves": [
+      "cxd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pp2pppp/2np4/2p1P3/3P4/1P3N2/PBP2PPP/RN1QKB1R w KQkq - 0 10",
+     "boardT": 262.5,
+     "fen": "r1bqkbnr/pp2pppp/2np4/2p1P3/3P4/1P3N2/PBP2PPP/RN1QKB1R b KQkq - 0 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7930996683",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 264.2
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "A check is available, but it is not really good.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pp2pppp/2np4/2p1P3/3P4/1P3N2/PBP2PPP/RN1QKB1R w KQkq - 0 10",
+     "boardT": 262.5,
+     "fen": "r1bqkbnr/pp2pppp/2np4/2p1P3/3P4/1P3N2/PBP2PPP/RN1QKB1R b KQkq - 0 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7930996683",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 264.2
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "If Black gives that check, White simply blocks it with a knight.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1bqkbnr/pp2pppp/2np4/2p1P3/3P4/1P3N2/PBP2PPP/RN1QKB1R w KQkq - 0 10",
+     "boardT": 262.5,
+     "fen": "r1bqkbnr/pp2pppp/2np4/2p1P3/3P4/1P3N2/PBP2PPP/RN1QKB1R b KQkq - 0 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7930996683",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 264.2
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Do not play a check automatically; a check needs a reason.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "r1bqkbnr/pp2pppp/2np4/2p1P3/3P4/1P3N2/PBP2PPP/RN1QKB1R w KQkq - 0 10",
+     "boardT": 262.5,
+     "fen": "r1bqkbnr/pp2pppp/2np4/2p1P3/3P4/1P3N2/PBP2PPP/RN1QKB1R b KQkq - 0 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "7930996683",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 264.2
+    }
+   ]
+  }
+ ]
+}

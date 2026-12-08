@@ -1,0 +1,278 @@
+{
+ "moments": [
+  {
+   "i": 82,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Says it might not be winning after Kh6.",
+     "moves": [
+      "Kh6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2647.5,
+     "fen": "r7/5pkp/p1q1p1p1/3R4/Pp3PP1/1B6/1bP1Q2P/5R1K b - - 4 30",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 59,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 2646.5
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Warns that a check is coming after Qf4.",
+     "moves": [
+      "Qf4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2647.5,
+     "fen": "r7/5pkp/p1q1p1p1/3R4/Pp3PP1/1B6/1bP1Q2P/5R1K b - - 4 30",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 59,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 2646.5
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "board",
+     "text": "Says the opponent missed a mate in one with h4, calling it a great move.",
+     "moves": [
+      "h4"
+     ],
+     "squares": [
+      "h4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2647.5,
+     "fen": "r7/5pkp/p1q1p1p1/3R4/Pp3PP1/1B6/1bP1Q2P/5R1K b - - 4 30",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 59,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 2646.5
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "try",
+     "text": "Says Qh3 is a mate that the other side also misses.",
+     "moves": [
+      "Qh3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2647.5,
+     "fen": "r7/5pkp/p1q1p1p1/3R4/Pp3PP1/1B6/1bP1Q2P/5R1K b - - 4 30",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 59,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 2646.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Says Qg1 is bad.",
+     "moves": [
+      "Qg1"
+     ],
+     "squares": [
+      "g1"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2627.5,
+     "fen": "r7/3R1pkp/p3p1p1/2q5/Pp3PP1/1B6/1bP1Q2P/5RK1 w - - 1 29",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 56,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 2646.5
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Tells the player not to block and to move the king.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2647.5,
+     "fen": "r7/5pkp/p1q1p1p1/3R4/Pp3PP1/1B6/1bP1Q2P/5R1K b - - 4 30",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 59,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 2646.5
+    },
+    {
+     "kind": "trade",
+     "about": "board",
+     "text": "Thinks a trade will be needed.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2647.5,
+     "fen": "r7/5pkp/p1q1p1p1/3R4/Pp3PP1/1B6/1bP1Q2P/5R1K b - - 4 30",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 59,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 2646.5
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Calls the king move the only move.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2647.5,
+     "fen": "r7/5pkp/p1q1p1p1/3R4/Pp3PP1/1B6/1bP1Q2P/5R1K b - - 4 30",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 59,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 2646.5
+    }
+   ]
+  },
+  {
+   "i": 83,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "general",
+     "text": "Says the opponent can force things, so the player should go down, not up.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2682.5,
+     "fen": "4r3/5pkp/p1q3p1/3p4/Pp1b1PP1/1B6/2P3QP/5R1K b - - 5 33",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 65,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2682.0
+    },
+    {
+     "kind": "king-safety",
+     "about": "board",
+     "text": "Tells the king not to go into the corner and to run away.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2682.5,
+     "fen": "4r3/5pkp/p1q3p1/3p4/Pp1b1PP1/1B6/2P3QP/5R1K b - - 5 33",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 65,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2682.0
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Says the opponent is taking pawns.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2682.5,
+     "fen": "4r3/5pkp/p1q3p1/3p4/Pp1b1PP1/1B6/2P3QP/5R1K b - - 5 33",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 65,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2682.0
+    },
+    {
+     "kind": "king-safety",
+     "about": "try",
+     "text": "Warns against the king move to g1.",
+     "moves": [
+      "Kg1"
+     ],
+     "squares": [
+      "g1"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2682.5,
+     "fen": "4r3/5pkp/p1q3p1/3p4/Pp1b1PP1/1B6/2P3QP/5R1K b - - 5 33",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 65,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2682.0
+    }
+   ]
+  }
+ ]
+}

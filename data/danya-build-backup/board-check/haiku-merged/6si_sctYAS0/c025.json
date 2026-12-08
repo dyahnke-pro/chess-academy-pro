@@ -23,17 +23,10 @@
      ],
      "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
      "boardT": 1432.5,
-     "fen": "r2qkbnr/p2b1ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R w KQkq - 1 8",
-     "boardCheck": "fixed",
-     "boardKind": "line",
-     "boardBase": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
-     "boardLine": [
-      "Bd7"
-     ],
-     "boardTop": 64,
-     "boardMargin": 2,
-     "boardRunMargin": 2,
-     "boardsInSpan": 1,
+     "fen": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+     "boardCheck": "unreadable",
+     "boardWhy": "tie",
+     "boardTop": 63,
      "t": 1446.0
     },
     {
@@ -56,17 +49,10 @@
      "fieldCheck": "pieces lists a black knight on g6; no black knight stands there on this board (Black's knights are on b8 and g8).",
      "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
      "boardT": 1432.5,
-     "fen": "r2qkbnr/p2b1ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R w KQkq - 1 8",
-     "boardCheck": "fixed",
-     "boardKind": "line",
-     "boardBase": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
-     "boardLine": [
-      "Bd7"
-     ],
-     "boardTop": 64,
-     "boardMargin": 2,
-     "boardRunMargin": 2,
-     "boardsInSpan": 1,
+     "fen": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+     "boardCheck": "unreadable",
+     "boardWhy": "tie",
+     "boardTop": 63,
      "t": 1446.0
     }
    ]
@@ -96,20 +82,10 @@
      "checked": "fixed",
      "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
      "boardT": 1477.5,
-     "fen": "r2qkb1r/p2bnppp/2n1p3/1p1pP2P/2pP4/1P3N2/P1P1BPP1/RNBQK2R b KQkq - 0 9",
-     "boardCheck": "fixed",
-     "boardKind": "line",
-     "boardBase": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
-     "boardLine": [
-      "Bd7",
-      "h4",
-      "Nge7",
-      "h5"
-     ],
-     "boardTop": 64,
-     "boardMargin": 2,
-     "boardRunMargin": 2,
-     "boardsInSpan": 1,
+     "fen": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 57,
      "t": 1477.7
     },
     {
@@ -121,20 +97,10 @@
      "pieces": [],
      "fenBank": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
      "boardT": 1477.5,
-     "fen": "r2qkb1r/p2bnppp/2n1p3/1p1pP2P/2pP4/1P3N2/P1P1BPP1/RNBQK2R b KQkq - 0 9",
-     "boardCheck": "fixed",
-     "boardKind": "line",
-     "boardBase": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
-     "boardLine": [
-      "Bd7",
-      "h4",
-      "Nge7",
-      "h5"
-     ],
-     "boardTop": 64,
-     "boardMargin": 2,
-     "boardRunMargin": 2,
-     "boardsInSpan": 1,
+     "fen": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 57,
      "t": 1477.7
     }
    ]

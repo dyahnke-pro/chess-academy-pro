@@ -1,0 +1,180 @@
+{
+ "moments": [
+  {
+   "i": 111,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "f3 disarms the discovery against White's king.",
+     "moves": [
+      "f3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 1502.5,
+     "fen": "r1b1k2r/ppppqppp/2n2n2/4N3/1b1PP3/2NQ4/PPP2PPP/R1B1KB1R b KQkq - 2 6",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqk2r/pppp1ppp/2n2n2/4p3/1b1PP3/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 1 5",
+     "boardLine": [
+      "Nxe5",
+      "Qe7",
+      "Qd3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1509.5
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black's main move is Qe7, answered by Qd3 to defend the position.",
+     "moves": [
+      "Qe7",
+      "Qd3"
+     ],
+     "squares": [
+      "e7",
+      "d3"
+     ],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 1502.5,
+     "fen": "r1b1k2r/ppppqppp/2n2n2/4N3/1b1PP3/2NQ4/PPP2PPP/R1B1KB1R b KQkq - 2 6",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqk2r/pppp1ppp/2n2n2/4p3/1b1PP3/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 1 5",
+     "boardLine": [
+      "Nxe5",
+      "Qe7",
+      "Qd3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1509.5
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Bd2 and castling on both sides gives a nice centre-game setup.",
+     "moves": [
+      "Bd2",
+      "O-O",
+      "O-O-O"
+     ],
+     "squares": [
+      "d2"
+     ],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 1502.5,
+     "fen": "r1b1k2r/ppppqppp/2n2n2/4N3/1b1PP3/2NQ4/PPP2PPP/R1B1KB1R b KQkq - 2 6",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqk2r/pppp1ppp/2n2n2/4p3/1b1PP3/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 1 5",
+     "boardLine": [
+      "Nxe5",
+      "Qe7",
+      "Qd3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1509.5
+    }
+   ]
+  },
+  {
+   "i": 112,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Reinforce the pawn, then start the kingside attack with g4 and g5.",
+     "moves": [
+      "g4",
+      "g5"
+     ],
+     "squares": [
+      "g4",
+      "g5"
+     ],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 1552.5,
+     "fen": "r1bqk2r/pppp1ppp/2n2n2/3Pp3/1b2P3/2N2N2/PPP2PPP/R1BQKB1R b KQkq - 0 5",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 9,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1540.9
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "After Bc3 and Qe4, White picks up the g7 pawn and keeps a small, stable endgame edge.",
+     "moves": [
+      "Bc3",
+      "Qe4",
+      "Qxg7"
+     ],
+     "squares": [
+      "c3",
+      "e4",
+      "g7"
+     ],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 1552.5,
+     "fen": "r1bqk2r/pppp1ppp/2n2n2/3Pp3/1b2P3/2N2N2/PPP2PPP/R1BQKB1R b KQkq - 0 5",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 9,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1540.9
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "He says Nxe5, not d5, is the best move.",
+     "moves": [
+      "Nxe5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 1552.5,
+     "fen": "r1bqk2r/pppp1ppp/2n2n2/3Pp3/1b2P3/2N2N2/PPP2PPP/R1BQKB1R b KQkq - 0 5",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "79776002825",
+     "boardPly": 9,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1540.9
+    }
+   ]
+  }
+ ]
+}

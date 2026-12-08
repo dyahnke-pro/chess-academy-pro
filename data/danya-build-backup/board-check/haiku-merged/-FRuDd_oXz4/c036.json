@@ -1,0 +1,403 @@
+{
+ "moments": [
+  {
+   "i": 131,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Now the transition is to move the rook to c1.",
+     "moves": [
+      "Rc1"
+     ],
+     "squares": [
+      "c1"
+     ],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 2137.5,
+     "fen": "r5k1/p1p2ppp/3p4/2pPP1rP/2P2pbq/3B1Q2/P1P2P2/R1R2KN1 b - - 2 24",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20",
+     "boardLine": [
+      "Re8",
+      "Rfe1",
+      "Re5",
+      "Kf1",
+      "Rg5",
+      "e5",
+      "Bg4",
+      "Rec1"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 2137.9
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After Re5, Bg4 and Qxf4 is the line he is following.",
+     "moves": [
+      "Re5",
+      "Bg4",
+      "Qxf4"
+     ],
+     "squares": [
+      "e5",
+      "g4",
+      "f4"
+     ],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 2137.5,
+     "fen": "r5k1/p1p2ppp/3p4/2pPP1rP/2P2pbq/3B1Q2/P1P2P2/R1R2KN1 b - - 2 24",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20",
+     "boardLine": [
+      "Re8",
+      "Rfe1",
+      "Re5",
+      "Kf1",
+      "Rg5",
+      "e5",
+      "Bg4",
+      "Rec1"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 2137.9
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "With the rook on e1 instead, Qxf4 would give Black an insane attack.",
+     "moves": [
+      "Qxf4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 2137.5,
+     "fen": "r5k1/p1p2ppp/3p4/2pPP1rP/2P2pbq/3B1Q2/P1P2P2/R1R2KN1 b - - 2 24",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20",
+     "boardLine": [
+      "Re8",
+      "Rfe1",
+      "Re5",
+      "Kf1",
+      "Rg5",
+      "e5",
+      "Bg4",
+      "Rec1"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 2137.9
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "The rook on c1 is necessary here, not on e1.",
+     "moves": [
+      "Rc1"
+     ],
+     "squares": [
+      "c1",
+      "e1"
+     ],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 2137.5,
+     "fen": "r5k1/p1p2ppp/3p4/2pPP1rP/2P2pbq/3B1Q2/P1P2P2/R1R2KN1 b - - 2 24",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20",
+     "boardLine": [
+      "Re8",
+      "Rfe1",
+      "Re5",
+      "Kf1",
+      "Rg5",
+      "e5",
+      "Bg4",
+      "Rec1"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 2137.9
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "He mentions Be2 check and then says it is not the answer.",
+     "moves": [
+      "Be2"
+     ],
+     "squares": [
+      "e2"
+     ],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 2137.5,
+     "fen": "r5k1/p1p2ppp/3p4/2pPP1rP/2P2pbq/3B1Q2/P1P2P2/R1R2KN1 b - - 2 24",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20",
+     "boardLine": [
+      "Re8",
+      "Rfe1",
+      "Re5",
+      "Kf1",
+      "Rg5",
+      "e5",
+      "Bg4",
+      "Rec1"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 2137.9
+    },
+    {
+     "kind": "practical",
+     "about": "board",
+     "text": "He sets a puzzle: Black to play and win, and asks viewers to find the move.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 2137.5,
+     "fen": "r5k1/p1p2ppp/3p4/2pPP1rP/2P2pbq/3B1Q2/P1P2P2/R1R2KN1 b - - 2 24",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20",
+     "boardLine": [
+      "Re8",
+      "Rfe1",
+      "Re5",
+      "Kf1",
+      "Rg5",
+      "e5",
+      "Bg4",
+      "Rec1"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 2137.9
+    }
+   ]
+  },
+  {
+   "i": 132,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "A bishop check to f2 (transcribed as P2) wins the game.",
+     "moves": [
+      "Bf2"
+     ],
+     "squares": [
+      "f2"
+     ],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 2162.5,
+     "fen": "r5k1/p1p2ppp/3p4/2pPP1rP/2P2Qbq/3B4/P1P2P2/R3RKN1 b - - 0 24",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20",
+     "boardLine": [
+      "Re8",
+      "Rfe1",
+      "Re5",
+      "Kf1",
+      "Rg5",
+      "e5",
+      "Bg4",
+      "Qxf4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2169.4
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If White captures with any of the three highlighted pieces, White loses the queen.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 2162.5,
+     "fen": "r5k1/p1p2ppp/3p4/2pPP1rP/2P2Qbq/3B4/P1P2P2/R3RKN1 b - - 0 24",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20",
+     "boardLine": [
+      "Re8",
+      "Rfe1",
+      "Re5",
+      "Kf1",
+      "Rg5",
+      "e5",
+      "Bg4",
+      "Qxf4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2169.4
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "White must capture with the knight, but Qh3 is then checkmate.",
+     "moves": [
+      "Qh3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 2162.5,
+     "fen": "r5k1/p1p2ppp/3p4/2pPP1rP/2P2Qbq/3B4/P1P2P2/R3RKN1 b - - 0 24",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20",
+     "boardLine": [
+      "Re8",
+      "Rfe1",
+      "Re5",
+      "Kf1",
+      "Rg5",
+      "e5",
+      "Bg4",
+      "Qxf4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2169.4
+    },
+    {
+     "kind": "piece-square",
+     "about": "try",
+     "text": "With the rook on c1, the king would have an escape square.",
+     "moves": [
+      "Rc1"
+     ],
+     "squares": [
+      "c1"
+     ],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 2162.5,
+     "fen": "r5k1/p1p2ppp/3p4/2pPP1rP/2P2Qbq/3B4/P1P2P2/R3RKN1 b - - 0 24",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20",
+     "boardLine": [
+      "Re8",
+      "Rfe1",
+      "Re5",
+      "Kf1",
+      "Rg5",
+      "e5",
+      "Bg4",
+      "Qxf4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2169.4
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "This is tactical chess at its finest.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 2162.5,
+     "fen": "r5k1/p1p2ppp/3p4/2pPP1rP/2P2Qbq/3B4/P1P2P2/R3RKN1 b - - 0 24",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20",
+     "boardLine": [
+      "Re8",
+      "Rfe1",
+      "Re5",
+      "Kf1",
+      "Rg5",
+      "e5",
+      "Bg4",
+      "Qxf4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2169.4
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Ne2 check is a resource White can use in the same way here.",
+     "moves": [
+      "Ne2"
+     ],
+     "squares": [
+      "e2"
+     ],
+     "pieces": [],
+     "fenBank": "5R2/p1p5/3p3p/2pP2k1/8/8/4RPK1/8 b - - 0 43",
+     "boardT": 2162.5,
+     "fen": "r5k1/p1p2ppp/3p4/2pPP1rP/2P2Qbq/3B4/P1P2P2/R3RKN1 b - - 0 24",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b2rk1/p1p2ppp/3p4/2pP3P/2P1Pp1q/3B1Q2/P1P2PK1/R4RN1 b - - 1 20",
+     "boardLine": [
+      "Re8",
+      "Rfe1",
+      "Re5",
+      "Kf1",
+      "Rg5",
+      "e5",
+      "Bg4",
+      "Qxf4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2169.4
+    }
+   ]
+  }
+ ]
+}

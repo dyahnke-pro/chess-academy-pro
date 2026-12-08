@@ -1,0 +1,220 @@
+{
+ "moments": [
+  {
+   "i": 88,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "Says the player must defend b5, with Kc4 and Kb5 named.",
+     "moves": [
+      "Kc4",
+      "Kb5"
+     ],
+     "squares": [
+      "c4",
+      "b5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2857.5,
+     "fen": "8/5Q2/6pk/p3b3/Pp5P/1B5q/2P1K3/8 b - - 3 45",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 89,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2859.8
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "try",
+     "text": "Says the player misses Kb5 and urges him to see it.",
+     "moves": [
+      "Kb5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2857.5,
+     "fen": "8/5Q2/6pk/p3b3/Pp5P/1B5q/2P1K3/8 b - - 3 45",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 89,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2859.8
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Says even if it is a draw, Kb5 is literally the only move.",
+     "moves": [
+      "Kb5"
+     ],
+     "squares": [
+      "b5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2857.5,
+     "fen": "8/5Q2/6pk/p3b3/Pp5P/1B5q/2P1K3/8 b - - 3 45",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 89,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2859.8
+    }
+   ]
+  },
+  {
+   "i": 89,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Says the game is not lost and is still a draw.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2897.5,
+     "fen": "8/8/4B3/p3b1p1/Pp5k/5K2/2P5/8 b - - 1 50",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 99,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 2895.3
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Says Ba4 is the move, though the pawn still needs defending.",
+     "moves": [
+      "Ba4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2897.5,
+     "fen": "8/8/4B3/p3b1p1/Pp5k/5K2/2P5/8 b - - 1 50",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 99,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 2895.3
+    },
+    {
+     "kind": "king-safety",
+     "about": "try",
+     "text": "Says Kd3 is fine.",
+     "moves": [
+      "Kd3"
+     ],
+     "squares": [
+      "d3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2877.5,
+     "fen": "8/5Q2/6pk/p3b3/Pp5P/1B6/2P1K1q1/8 w - - 4 46",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 90,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 2895.3
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Says the player should take the opponent's draw offer.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2897.5,
+     "fen": "8/8/4B3/p3b1p1/Pp5k/5K2/2P5/8 b - - 1 50",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 99,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 2895.3
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Says taking the draw wins the match.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta",
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2897.5,
+     "fen": "8/8/4B3/p3b1p1/Pp5k/5K2/2P5/8 b - - 1 50",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 99,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 2895.3
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Admits hoping the bishop might blunder.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "prediction",
+     "fenBank": "r1bqkb1r/pp1ppppp/2n2n2/2p1P3/8/1P3N2/P1PP1PPP/RNBQKB1R b KQkq - 4 6",
+     "boardT": 2897.5,
+     "fen": "8/8/4B3/p3b1p1/Pp5k/5K2/2P5/8 b - - 1 50",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "7932323877",
+     "boardPly": 99,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 2895.3
+    }
+   ]
+  }
+ ]
+}
