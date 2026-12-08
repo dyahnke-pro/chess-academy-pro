@@ -694,7 +694,9 @@ export function lineTactics(i: LineTacticsInput): LineTactic[] {
   const all = lineTacticsAll(i);
   const before = priorShots(i);
   if (before.size === 0) return all;
-  return all.filter((r) => r.role === 'played' || r.role === 'missed' || r.role === 'walks-into' || !before.has(shotSig(r.strike)));
+  // A read made on the board before the move, with the move (the shot the
+  // played move sets up), is the move's own news.
+  return all.filter((r) => r.role === 'played' || r.role === 'missed' || r.role === 'walks-into' || (i.prior !== null && r.fen === i.prior.fenBefore) || !before.has(shotSig(r.strike)));
 }
 
 /** A hit pin said only when it is new on this board: the board before the
@@ -718,8 +720,16 @@ function lineTacticsAll(i: LineTacticsInput): LineTactic[] {
     const mover = other(toMove);
     const own = i.priorLines?.find((l) => l.moves[0] === pu) ?? null;
     const line = own ? own.moves : pu && best ? [pu, ...best.moves] : pu ? [pu] : [];
-    const s = strikesInLine(i.prior.fenBefore, line, own ? own.mate : best ? best.mate : null).find((x) => x.seat === mover && (x.at === 0 || (x.motif === 'mate' && x.at === 0)));
-    if (s) out.push({ role: 'played', strike: s, fen: i.prior.fenBefore, tryFirst: null, played: null, candidateWhy: null });
+    const played = strikesInLine(i.prior.fenBefore, line, own ? own.mate : best ? best.mate : null);
+    const s = played.find((x) => x.seat === mover && (x.at === 0 || (x.motif === 'mate' && x.at === 0)));
+    if (s) {
+      out.push({ role: 'played', strike: s, fen: i.prior.fenBefore, tryFirst: null, played: null, candidateWhy: null });
+      // The shot the move sets up, said with it: Bxf7+ …Kxf7 and then Nxe5+,
+      // the double check that wins the bishop (the board after only repeats
+      // what the move's own line held, so it is said here or not at all).
+      const next = played.find((x) => x.seat === mover && x.at >= 1 && x.at <= MAX_AT && x !== s && MOTIFS_FIRST.includes(x.motif) && (x.wins !== null || x.motif === 'mate' || x.motif === 'double-check'));
+      if (next) out.push({ role: 'line', strike: next, fen: i.prior.fenBefore, tryFirst: null, played: null, candidateWhy: null });
+    }
     // The mover's best move was a shot, and the move played was not it.
     const top = i.priorLines?.[0];
     if (!s && top && top.moves[0] !== pu) {
