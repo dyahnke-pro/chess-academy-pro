@@ -1,0 +1,628 @@
+[
+ {
+  "id": "1671V8LrEwk#80",
+  "idea": "At this level, stick to traditional, solid openings",
+  "kind": "practical",
+  "verdict": "partial",
+  "fact": {
+   "computer": "habitMoments",
+   "text": "Nc6 is the main road: 86% of master games here go this way, so it is the solid, well-trodden line to learn first.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": "says the line is the solid main road, but not the advice itself: at the student's rating, choose classical, well-trodden openings over offbeat ones"
+ },
+ {
+  "id": "1671V8LrEwk#83",
+  "idea": "Before relaxing, check: what can go wrong, is everything protected?",
+  "kind": "habit",
+  "verdict": "covered",
+  "fact": {
+   "computer": "habitMoments",
+   "text": "You're now two pawns up. The moves right after winning material are where most players slip, so before you relax, ask what is loose and what they threaten. Your pawn on b7 is loose, so deal with that before anything sharp. With a lead like this you need sound moves, not brilliant calculation.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "1671V8LrEwk#85",
+  "idea": "Recommends Hellsten's Mastering Endgame Strategy as an advanced study book",
+  "kind": "practical",
+  "verdict": "partial",
+  "fact": {
+   "computer": "habitMoments",
+   "text": "Their pawns on a3 and c3 are isolated and none of yours are: an edge like that is won slowly, and mostly in the ending. To study it, Nimzowitsch's My System teaches it in \"The isolani as an end game weakness\" — the book is in the app's library.",
+   "move": "past Qf6",
+   "factId": "habitMoments:method~plan~30~0~~"
+  },
+  "needs": "a study recommendation exists (Nimzowitsch for this structure); needs the endgame-strategy book (Hellsten) keyed to a slow, ending-decided edge"
+ },
+ {
+  "id": "1671V8LrEwk#91",
+  "idea": "Don't burn minutes on basic choices like a knight square; it breeds time trouble",
+  "kind": "practical",
+  "verdict": "noBoard",
+  "fact": null,
+  "needs": null
+ },
+ {
+  "id": "1671V8LrEwk#92",
+  "idea": "Speedrun premise: play traditional, old-school openings",
+  "kind": "practical",
+  "verdict": "partial",
+  "fact": {
+   "computer": "habitMoments",
+   "text": "Nf3 is the main road: 92% of master games here go this way, so it is the solid, well-trodden line to learn first.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": "frames the line as the main road; needs the stated premise: play traditional openings at this level"
+ },
+ {
+  "id": "26ZXZEiudhA#73",
+  "idea": "h3 is unglamorous but irritating to face: it kills the opponent's main idea",
+  "kind": "practical",
+  "verdict": "missing",
+  "fact": null,
+  "needs": "h3 as prophylaxis: it takes g4 from their bishop/knight, killing their main plan, and is annoying to face though quiet"
+ },
+ {
+  "id": "26ZXZEiudhA#74",
+  "idea": "Don't panic at a surprising defence; ask what it costs the opponent",
+  "kind": "habit",
+  "verdict": "partial",
+  "fact": {
+   "computer": "habitMoments",
+   "text": "g3 follows from Rxe6: Rxe6 took d6 away from their queen on f4, and g3 now hits it with no safe square left. Good moves follow one logic — none of them should look like a mystery.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": "explains the logic of the follow-up, not the habit: on a surprising defence, ask what it gives up (the square or piece it abandons)"
+ },
+ {
+  "id": "26ZXZEiudhA#75",
+  "idea": "Once winning, look for the line that wins the most material",
+  "kind": "habit",
+  "verdict": "covered",
+  "fact": {
+   "computer": "habitMoments",
+   "text": "After Nxd1, taking back on d1 with Rxd1 is the reflex. Look for the line that wins the most first: gxf4 takes their queen on f4.",
+   "move": "best Nxd1",
+   "factId": "habitMoments:method~plan~30~0~~"
+  },
+  "needs": null
+ },
+ {
+  "id": "26ZXZEiudhA#77",
+  "idea": "Low on the clock: simplify choices and play fast",
+  "kind": "practical",
+  "verdict": "missing",
+  "fact": null,
+  "needs": "clock read: low on time, so pick the simplest safe move and play fast (needs clock data)"
+ },
+ {
+  "id": "26ZXZEiudhA#81",
+  "idea": "Habit: ask what the opponent wants next and his development scheme",
+  "kind": "habit",
+  "verdict": "covered",
+  "fact": {
+   "computer": "habitMoments",
+   "text": "Nc6 goes after your pawn on d4. Ask what they want next and how the rest of their pieces will develop. The engine's line has them follow with Nb4. Their bishop on c8 and bishop on f8 still have to come out, so ask where they go too.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "26ZXZEiudhA#87",
+  "idea": "Avoid messy complications for a mere pawn, above all in blitz",
+  "kind": "practical",
+  "verdict": "noBoard",
+  "fact": null,
+  "needs": null
+ },
+ {
+  "id": "26ZXZEiudhA#90",
+  "idea": "Recognise mistakes you made yourself in formative games",
+  "kind": "habit",
+  "verdict": "noBoard",
+  "fact": null,
+  "needs": null
+ },
+ {
+  "id": "26ZXZEiudhA#100",
+  "idea": "Lots of pieces around the queen signal it may run out of squares",
+  "kind": "habit",
+  "verdict": "covered",
+  "fact": {
+   "computer": "queenNet",
+   "text": "Their queen is running short of squares: your rook on e6 covers d6. It has no safe square left.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "26ZXZEiudhA#116",
+  "idea": "Against unorthodox openings players blunder more; try the Modern at this level",
+  "kind": "practical",
+  "verdict": "noBoard",
+  "fact": null,
+  "needs": null
+ },
+ {
+  "id": "26ZXZEiudhA#123",
+  "idea": "With several captures available, check the tactics carefully",
+  "kind": "habit",
+  "verdict": "covered",
+  "fact": {
+   "computer": "habitMoments",
+   "text": "The position is dynamic: eleven captures are on the board for the two sides, so what was true a move ago can change with every move. Re-check the threats each turn.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "26ZXZEiudhA#125",
+  "idea": "Always consider the move that looks impossible; spend 10-15 seconds on it",
+  "kind": "habit",
+  "verdict": "noBoard",
+  "fact": null,
+  "needs": null
+ },
+ {
+  "id": "26ZXZEiudhA#133",
+  "idea": "Gather the data first: the bishop hangs and has few squares",
+  "kind": "habit",
+  "verdict": "partial",
+  "fact": {
+   "computer": "outOfReach",
+   "text": "On c8 their bishop is safe for now: no pawn of yours can kick it. On f5 the pawn on g4 was already hitting it.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": "says the bishop was hit; needs both data points together: their bishop is attacked AND has only N safe squares"
+ },
+ {
+  "id": "26ZXZEiudhA#141",
+  "idea": "Don't be cavalier: still check whether he threatens your rook",
+  "kind": "habit",
+  "verdict": "missing",
+  "fact": null,
+  "needs": "after their rook move, the threat to your rook (which of their moves hits it) said as a check-the-threat habit even when winning"
+ },
+ {
+  "id": "26ZXZEiudhA#144",
+  "idea": "Seeing Bc4 and Nf6, connect the dots: ...Nxe4 breaks his centre",
+  "kind": "habit",
+  "verdict": "covered",
+  "fact": {
+   "computer": "moveThreat",
+   "text": "They play Nf6 — it threatens to win a pawn: they play Nxe4.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "26ZXZEiudhA#157",
+  "idea": "Before a move, ask where his piece goes next and take that square first",
+  "kind": "habit",
+  "verdict": "noBoard",
+  "fact": null,
+  "needs": null
+ },
+ {
+  "id": "26ZXZEiudhA#162",
+  "idea": "Nxa6 brings complications not worth one pawn, especially in blitz",
+  "kind": "practical",
+  "verdict": "missing",
+  "fact": null,
+  "needs": "Nxa6 wins a pawn but opens a forcing, double-edged line (eval swings / many forcing replies): not worth one pawn in blitz"
+ },
+ {
+  "id": "26ZXZEiudhA#166",
+  "idea": "A queen surrounded by heavy traffic may be running out of air",
+  "kind": "habit",
+  "verdict": "covered",
+  "fact": {
+   "computer": "queenNet",
+   "text": "Their queen is running short of squares: your rook on e6 covers d6. It has no safe square left.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "26ZXZEiudhA#168",
+  "idea": "Whenever you see Bc4 plus Nc3, think of the ...Nxe4, ...d5 trick",
+  "kind": "habit",
+  "verdict": "noBoard",
+  "fact": null,
+  "needs": null
+ },
+ {
+  "id": "26ZXZEiudhA#175",
+  "idea": "Several ways to capture: put on the tactical hard hat and check each",
+  "kind": "habit",
+  "verdict": "noBoard",
+  "fact": null,
+  "needs": null
+ },
+ {
+  "id": "2Mys0GRUgM4#103",
+  "idea": "General bias: players over-value moves that create threats; resist it",
+  "kind": "habit",
+  "verdict": "covered",
+  "fact": {
+   "computer": "habitMoments",
+   "text": "cxb5 looks tempting because it hits their knight on c6, but Nxb5 is just as good. A move is not stronger just because it makes a threat — players over-value threats.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "2Mys0GRUgM4#104",
+  "idea": "Right after winning material is when most players go wrong",
+  "kind": "practical",
+  "verdict": "covered",
+  "fact": {
+   "computer": "habitMoments",
+   "text": "You sit two pawns up. The moves right after winning material are where most players slip, so before you relax, ask what is loose and what they threaten. Nothing of yours is loose right now, so the simple, sound move is enough. With a lead like this you need sound moves, not brilliant calculation.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "2Mys0GRUgM4#106",
+  "idea": "Early e5 is objectively bad but scores well if Black misses the refutation",
+  "kind": "practical",
+  "verdict": "partial",
+  "fact": {
+   "computer": "knownSlip",
+   "text": "A known mistake here: …e5, and after dxe5 you win a pawn.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": "says e5 is refuted; needs the practical half: it scores well at club level because the refutation is missed (club score vs engine)"
+ },
+ {
+  "id": "2Mys0GRUgM4#113",
+  "idea": "The Samisch is most dangerous against players not well versed in KID theory",
+  "kind": "practical",
+  "verdict": "partial",
+  "fact": {
+   "computer": "openingTheoryFacts",
+   "text": "Your e4 is usually met by their …d6, and that walks into heavy theory: most of the book's named lines from there run through it. Masters keep its main line going for 16 more moves.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": "says heavy theory; needs: the Sämisch is most dangerous against an opponent who does not know KID theory"
+ },
+ {
+  "id": "475QvJRimkI#92",
+  "idea": "Against a very strong opponent, play your real main repertoire",
+  "kind": "practical",
+  "verdict": "missing",
+  "fact": null,
+  "needs": "repertoire advice keyed to opponent strength: against a much stronger rating, play your main line, not a sideline"
+ },
+ {
+  "id": "475QvJRimkI#94",
+  "idea": "Unsure of a sideline's theory? Fall back on the line you know is fine",
+  "kind": "practical",
+  "verdict": "missing",
+  "fact": null,
+  "needs": "when the sideline's theory is unclear, fall back on the known-sound main line (needs the student's repertoire record)"
+ },
+ {
+  "id": "475QvJRimkI#95",
+  "idea": "If opponent answers a sideline instantly, they're deeply prepared; a long think means out of book",
+  "kind": "practical",
+  "verdict": "missing",
+  "fact": null,
+  "needs": "reading the opponent's time per move: instant reply = prepared, long think = out of book (needs clock data)"
+ },
+ {
+  "id": "475QvJRimkI#97",
+  "idea": "Chose conventional Rxf3 over adventurous gxf3 by mood and risk appetite",
+  "kind": "practical",
+  "verdict": "covered",
+  "fact": {
+   "computer": "evalWords",
+   "text": "Both ways of taking back on f3 hold, but gxf3 was the slightly better recapture.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "475QvJRimkI#98",
+  "idea": "In blitz, an opponent's premove can walk into a tactic",
+  "kind": "practical",
+  "verdict": "missing",
+  "fact": null,
+  "needs": "blitz premove risk: a natural reply the opponent may premove walks into a tactic"
+ },
+ {
+  "id": "475QvJRimkI#99",
+  "idea": "Missed the better recapture; too late now, play on without regret",
+  "kind": "practical",
+  "verdict": "covered",
+  "fact": {
+   "computer": "evalWords",
+   "text": "Both ways of taking back on f3 hold, but gxf3 was the slightly better recapture.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "475QvJRimkI#101",
+  "idea": "Clock is ticking: commit to the move once the idea is clear",
+  "kind": "habit",
+  "verdict": "missing",
+  "fact": null,
+  "needs": "commit habit on a board where the candidate is clear and time is short (habitMoments only fires on equal-score boards; here needs clock)"
+ },
+ {
+  "id": "475QvJRimkI#104",
+  "idea": "Think quietly to confirm the candidate before playing it",
+  "kind": "habit",
+  "verdict": "covered",
+  "fact": {
+   "computer": "habitMoments",
+   "text": "Kh1, Rd1, Qg3, Bxf6 and Qh4 all keep about the same score here, so this board does not need a long think: once the idea is clear, check it once and commit.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "475QvJRimkI#107",
+  "idea": "Both players spending lots of time; may end in a time scramble",
+  "kind": "practical",
+  "verdict": "missing",
+  "fact": null,
+  "needs": "clock read: both sides used much time, a time scramble is coming"
+ },
+ {
+  "id": "475QvJRimkI#110",
+  "idea": "Speed up: opponent is a fast player, don't fall behind on clock",
+  "kind": "practical",
+  "verdict": "missing",
+  "fact": null,
+  "needs": "clock read: opponent plays fast, keep pace"
+ },
+ {
+  "id": "475QvJRimkI#118",
+  "idea": "Making the opponent burn clock is good; both clocks low by move 18",
+  "kind": "practical",
+  "verdict": "missing",
+  "fact": null,
+  "needs": "clock read: the opponent burned time on this move; both clocks low by move 18"
+ },
+ {
+  "id": "475QvJRimkI#123",
+  "idea": "Black's e7 and f8 rooks line up on one diagonal: look for pins",
+  "kind": "habit",
+  "verdict": "partial",
+  "fact": {
+   "computer": "lineTactics",
+   "text": "After dxe5 …Bxe5, Bc5 forks their rook on e7 and their pawn on a7, and the rook on e7 falls.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": "a line tactic on e7 exists; needs the geometry itself: their rooks on e7 and f8 share the a3-f8 diagonal, so look for a bishop pin/skewer there"
+ },
+ {
+  "id": "475QvJRimkI#131",
+  "idea": "He played Qe6 on pure intuition, zero calculation",
+  "kind": "practical",
+  "verdict": "missing",
+  "fact": null,
+  "needs": "self-assessment: his move was played on intuition (row 20; not a board fact beyond 'Qe6 hits the loose knight')"
+ },
+ {
+  "id": "475QvJRimkI#133",
+  "idea": "One line ends in a draw by checks; against him, play to win",
+  "kind": "practical",
+  "verdict": "missing",
+  "fact": null,
+  "needs": "one line ends in perpetual check; being better, avoid the drawing line and play to win"
+ },
+ {
+  "id": "475QvJRimkI#144",
+  "idea": "Nd6+ can be repeated once to gain time on the clock",
+  "kind": "practical",
+  "verdict": "covered",
+  "fact": {
+   "computer": "kingSiege",
+   "text": "You can play Nf7+ and come back with Nd6+ once to gain time on the clock, but you are winning: do not settle for a draw.",
+   "move": "past Kd8",
+   "factId": "kingSiege:repeat-for-time:w:d6f7"
+  },
+  "needs": null
+ },
+ {
+  "id": "475QvJRimkI#146",
+  "idea": "Opponent moving fast while he is short of time is unsettling",
+  "kind": "practical",
+  "verdict": "missing",
+  "fact": null,
+  "needs": "clock read: opponent moving fast while short of time"
+ },
+ {
+  "id": "475QvJRimkI#155",
+  "idea": "A plain move that gets the job done beats a spectacular one",
+  "kind": "practical",
+  "verdict": "covered",
+  "fact": {
+   "computer": "habitMoments",
+   "text": "No need for fireworks: the check Nd6+ would give up about a pawn next to Rd1. A plain move that gets the job done beats a spectacular one.",
+   "move": "into Rd1",
+   "factId": "habitMoments:method~plan~30~0~~"
+  },
+  "needs": null
+ },
+ {
+  "id": "475QvJRimkI#202",
+  "idea": "Engine says lost, but practically it is far from simple",
+  "kind": "practical",
+  "verdict": "missing",
+  "fact": null,
+  "needs": "practical difficulty: engine says lost, but the win needs several only-moves / hard-to-find moves"
+ },
+ {
+  "id": "475QvJRimkI#207",
+  "idea": "Lost? Play the move whose refutation is least obvious and keep fighting",
+  "kind": "practical",
+  "verdict": "noBoard",
+  "fact": null,
+  "needs": null
+ },
+ {
+  "id": "475QvJRimkI#208",
+  "idea": "Don't get flustered when no forced win appears; one need not exist",
+  "kind": "practical",
+  "verdict": "noBoard",
+  "fact": null,
+  "needs": null
+ },
+ {
+  "id": "475QvJRimkI#216",
+  "idea": "Black just played moves with no instant refutation",
+  "kind": "practical",
+  "verdict": "noBoard",
+  "fact": null,
+  "needs": null
+ },
+ {
+  "id": "475QvJRimkI#237",
+  "idea": "Real analysis jumps between moments and builds understanding of the opponent",
+  "kind": "habit",
+  "verdict": "noBoard",
+  "fact": null,
+  "needs": null
+ },
+ {
+  "id": "475QvJRimkI#262",
+  "idea": "When better, reject a draw line and keep looking for the win",
+  "kind": "practical",
+  "verdict": "noBoard",
+  "fact": null,
+  "needs": null
+ },
+ {
+  "id": "475QvJRimkI#265",
+  "idea": "In complex games much of the beauty stays in unplayed lines",
+  "kind": "practical",
+  "verdict": "noBoard",
+  "fact": null,
+  "needs": null
+ },
+ {
+  "id": "475QvJRimkI#272",
+  "idea": "Even engine-lost positions are practically hard to win",
+  "kind": "practical",
+  "verdict": "noBoard",
+  "fact": null,
+  "needs": null
+ },
+ {
+  "id": "475QvJRimkI#274",
+  "idea": "Against a weaker player in a lost spot, keep playing unrefuted moves",
+  "kind": "practical",
+  "verdict": "noBoard",
+  "fact": null,
+  "needs": null
+ },
+ {
+  "id": "475QvJRimkI#287",
+  "idea": "He chose the Fantasy without reviewing it, hoping to avoid this line",
+  "kind": "practical",
+  "verdict": "noBoard",
+  "fact": null,
+  "needs": null
+ },
+ {
+  "id": "6si_sctYAS0#140",
+  "idea": "A sharp line also trains closed-structure and positional understanding",
+  "kind": "practical",
+  "verdict": "missing",
+  "fact": null,
+  "needs": "study advice: this sharp line also teaches closed structures (no board trigger beyond the structure name)"
+ },
+ {
+  "id": "6si_sctYAS0#142",
+  "idea": "Low-rated players rattle off openings and only start thinking too late",
+  "kind": "habit",
+  "verdict": "covered",
+  "fact": {
+   "computer": "habitMoments",
+   "text": "It is only move 18 and their game is already lost — the damage was done in the opening. That is why the thinking has to start with the first moves, not once it is too late.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "6si_sctYAS0#143",
+  "idea": "Practise visualising mating lines in your head before moving",
+  "kind": "habit",
+  "verdict": "covered",
+  "fact": {
+   "computer": "habitMoments",
+   "text": "There is a forced mate in 3 here. See the whole line in your head, every check and every reply, before you play the first move.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "6si_sctYAS0#146",
+  "idea": "This Greek gift pattern wins many practical games in this line",
+  "kind": "practical",
+  "verdict": "partial",
+  "fact": {
+   "computer": "planIdeas",
+   "text": "If they castle short, your bishop on d3 is already aimed at h7. With your knight on f3 one jump from g5 and the queen behind it, that is the Greek gift setup.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": "names the Greek gift setup; needs the practical frequency: this pattern wins many games in this line (games database)"
+ },
+ {
+  "id": "6si_sctYAS0#154",
+  "idea": "When the opponent blunders, work out the cleanest punishment and the order of moves",
+  "kind": "habit",
+  "verdict": "covered",
+  "fact": {
+   "computer": "pictureVerdict",
+   "text": "You're winning, and the direct way works now: Rxe6+.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "6si_sctYAS0#155",
+  "idea": "...c4 is a very common choice at lower levels",
+  "kind": "practical",
+  "verdict": "noBoard",
+  "fact": null,
+  "needs": null
+ },
+ {
+  "id": "6si_sctYAS0#160",
+  "idea": "Around 1200-1300 learn opening concepts; concrete lines and analysis matter as you climb",
+  "kind": "practical",
+  "verdict": "noBoard",
+  "fact": null,
+  "needs": null
+ }
+]
