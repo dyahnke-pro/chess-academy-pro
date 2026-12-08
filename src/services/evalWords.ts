@@ -123,11 +123,24 @@ export function decisionWeightOf(fen: string, lines: readonly EvalLine[], played
   // mattered": the equal scores are the engine's view after the tactics are
   // worked out, and working them out is the long think (habitMoments
   // `think-budget` 'complex' says so on that board, one claim each).
-  if (boardLoaded(fen)) return null;
+  // In a decided position (three pawns or more either way) the tactics are
+  // the winning side's to choose among, and "either works" is the read (his
+  // 26ZX "either rook capture is fine").
+  if (boardLoaded(fen) && Math.abs(seatCp(lines[0], mover)) < DECIDED_CP) return null;
   const close = lines.filter((l) => best - es(l) < SAME_CHOICE_ES);
   if (close.length < 2) return null;
   const sans = close.map((l) => sanAt(fen, l.moves[0])).filter((s): s is string => !!s);
   if (sans.length < 2) return null;
+  // A REAL decision only (the lead's ruling 2026-12-08, his decision-weight
+  // ideas on ~11% of boards): the equal moves differ in KIND — or it is the
+  // choice of which unit takes back, or of where a hit piece goes.
+  // Clearly ahead, keeping the edge either way IS the decision (his "Qe2
+  // instead of Re1 was also winning", "many winning paths").
+  // Clearly ahead, several pieces each keep the edge — keeping it either way
+  // IS the decision (his "Qe2 instead of Re1 was also winning", "either rook
+  // capture is fine", "many winning paths").
+  const ahead = seatCp(lines[0], mover) >= CLEARLY_AHEAD_CP && new Set(close.map((l) => l.moves[0].slice(0, 2))).size >= 2;
+  if (!ahead && !realChoice(fen, close.map((l) => l.moves[0]), played)) return null;
   if (played === null) return { moves: sans, played: null, mover };
   const clean = (s: string): string => s.replace(/[+#!?]/g, '');
   if (sans.some((s) => clean(s) === clean(played))) return { moves: sans, played, mover };
@@ -136,6 +149,56 @@ export function decisionWeightOf(fen: string, lines: readonly EvalLine[], played
   if (playedCp === null || best - expectedScore(playedCp) >= SAME_CHOICE_ES) return null;
   return { moves: [...sans, played], played, mover };
 }
+
+/** What KIND of move: a capture, castling, a pawn move, or a quiet piece move. */
+function moveKind(fen: string, m: { captured?: string; san: string; piece: string; to: string; color: string }): string {
+  if (m.captured) return 'capture';
+  if (m.san.startsWith('O-O')) return 'castle';
+  if (m.piece === 'p') {
+    // A pawn move that hits an enemy pawn is a lever: it changes the structure.
+    try {
+      const b = new Chess(fen); b.move(m.san);
+      const dir = m.color === 'w' ? 1 : -1;
+      const f = m.to.charCodeAt(0); const r = Number(m.to[1]) + dir;
+      for (const df of [-1, 1]) {
+        const sq = `${String.fromCharCode(f + df)}${r}`;
+        const p = /^[a-h][1-8]$/.test(sq) ? b.get(sq as Square) : undefined;
+        if (p && p.type === 'p' && p.color !== m.color) return 'lever';
+      }
+    } catch { /* quiet */ }
+  }
+  return 'quiet';
+}
+/** The equal moves are a decision worth saying: two of them differ in kind
+ *  (a capture, castling, a pawn lever, a quiet move — a trade or a structure
+ *  change against keeping things as they are); two
+ *  captures on one square by different units (which unit takes back); or the
+ *  move played (or, with none, every equal move) moves a piece that stood hit
+ *  by something cheaper or hit and unguarded — where it goes is the choice.
+ *  Two quiet developing moves are no decision. */
+export function realChoice(fen: string, ucis: readonly string[], played: string | null): boolean {
+  let b: Chess;
+  try { b = new Chess(fen); } catch { return false; }
+  const ms = ucis.map((u) => { try { return new Chess(fen).move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); } catch { return null; } }).filter((m): m is NonNullable<typeof m> => !!m);
+  if (new Set(ms.map((m) => moveKind(fen, m))).size >= 2) return true;
+  const takes = ms.filter((m) => m.captured);
+  for (const t of takes) if (takes.some((x) => x.to === t.to && x.piece !== t.piece)) return true;
+  const hit = (m: { from: string; piece: string; color: string }): boolean => {
+    if (m.piece === 'k' || m.piece === 'p') return false;
+    const them = m.color === 'w' ? 'b' : 'w';
+    const hitters = b.attackers(m.from as Square, them);
+    if (hitters.length === 0) return false;
+    return hitters.some((sq) => (UNIT_VALUE[b.get(sq)?.type ?? 'k'] ?? 100) < (UNIT_VALUE[m.piece] ?? 0)) || b.attackers(m.from as Square, m.color as 'w' | 'b').length === 0;
+  };
+  if (played !== null) {
+    let pm;
+    try { pm = new Chess(fen).move(played); } catch { return false; }
+    return hit(pm);
+  }
+  return ms.length > 0 && ms.every(hit);
+}
+const UNIT_VALUE: Record<string, number> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 100 };
+const CLEARLY_AHEAD_CP = 150;
 
 /** Captures on the board for both sides: at least `LOADED_CAPTURES` in all,
  *  two of the side to move's and one of theirs (kings never counted). */

@@ -3371,6 +3371,11 @@ export function renderWhyNot(d: WhyNotData): string {
     case 'check-hit':
       first = `${d.name} runs into ${r.reply}, a check that also hits ${own} ${r.piece} on ${r.square}, which nothing guards`;
       break;
+    case 'less-central': {
+      const better = d.name.startsWith('…') ? `…${r.better}` : r.better;
+      first = rotateStem([`${d.name} is playable, but ${better} is a shade better: on ${r.betterSquare} ${own} ${r.piece} stands nearer the centre than on ${r.square}`, `${better} beats ${d.name} by a little: the ${r.piece} is more central on ${r.betterSquare} than on ${r.square}`], d.stem);
+      break;
+    }
     case 'shuts-in':
       first = rotateStem([`${d.name} shuts in ${own} ${r.piece} on ${r.square}`, `${d.name} blocks ${own} ${r.piece} on ${r.square}, which then has no square to go to`], d.stem);
       break;
@@ -3385,6 +3390,11 @@ export function renderWhyNot(d: WhyNotData): string {
         ? `${d.name} hits ${opp} ${r.target} on ${r.targetSq}, but it is guarded: the ${r.guard} on ${r.guardSq} covers it`
         : `${d.name} lines up on ${opp} ${r.target} on ${r.targetSq}, but that is no threat: the ${r.guard} on ${r.guardSq} guards it`;
       break;
+    case 'can-wait': {
+      const hits = [`${opp} ${r.piece} on ${r.from}`, ...r.also.map((a) => `${opp} ${a.piece} on ${a.square}`)];
+      first = `${d.name} hits ${andList(hits)}, but ${r.reply} just steps back to ${r.to} and nothing is won: ${d.name} does not run away, so there is no need to rush it`;
+      break;
+    }
     case 'met': {
       const tail = r.hits ? (r.pin ? `, and from ${r.to} it still pins ${own} ${r.hits.piece} on ${r.hits.square}` : `, and from ${r.to} it hits ${own} ${r.hits.piece} on ${r.hits.square}`) : '';
       first = `If ${d.name}, ${r.reply} answers it: ${opp} ${r.piece} steps from ${r.from} to ${r.to}${tail}`;

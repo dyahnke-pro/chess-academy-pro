@@ -37,7 +37,7 @@ import { lockedPawnPairs, isPassedPawnAt } from './boardStructure';
 import type { AnalysisLine } from '../types';
 import { mastersMovesSync } from './masterPlayLookup';
 import { evalBand, type EvalBand } from './evalBand';
-import { loadedCaptures } from './evalWords';
+import { loadedCaptures, decisionWeightOf } from './evalWords';
 import OPENING_CHARACTER from '../data/opening-character.json';
 import { humanMoveProbabilities } from './humanMove';
 import CLUB_PRACTICE from '../data/club-practice.json';
@@ -725,6 +725,10 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
   // HOW MUCH THIS BOARD DESERVES (his clock remarks, read off the board): many
   // moves keep the same score (no long think needed), or only one holds.
   if (mine && fullmoveNo >= 8 && moverLines.length >= 3 && moverLines.every((x) => x.cp != null && Math.abs(x.cp) < 5000)) {
+    // One claim per board: where the eval reader says the equal moves are a
+    // real decision (`evalWords.decisionWeightOf`), "only one holds" and
+    // "worth a long think" are not said beside it.
+    const choice = decisionWeightOf(i.fenBefore, i.before, i.san) !== null;
     const best = moverLines[0].cp as number;
     const close = moverLines.filter((x) => best - (x.cp as number) <= 25 && x.san);
     const played = playedCost != null && playedCost <= 25;
@@ -740,9 +744,9 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
     // decision read: equal options ARE the decision, never cut for a flat eval
     // (David 2026-12-08); repeats are the say-once ledger's.
     const keeps = moverLines.filter((x) => x.san && (x.cp as number) >= Math.max(WON_CP, best - 100));
-    if (close.length >= 3 && played && captures !== null) out.push({ kind: 'think-budget', mine, band: 'complex', moves: close.map((x) => x.san as string), gapCp: 0, played: true, captures });
+    if (!choice && close.length >= 3 && played && captures !== null) out.push({ kind: 'think-budget', mine, band: 'complex', moves: close.map((x) => x.san as string), gapCp: 0, played: true, captures });
     else if (best >= WON_CP && best < 5000 && keeps.length >= 4 && played) out.push({ kind: 'think-budget', mine, band: 'won-many', moves: keeps.map((x) => x.san as string), gapCp: 0, played: true });
-    else if (best - (moverLines[1].cp as number) >= ONLY_GAP_CP && moverLines[0].san && Math.abs(best) < 600) {
+    else if (!choice && best - (moverLines[1].cp as number) >= ONLY_GAP_CP && moverLines[0].san && Math.abs(best) < 600) {
       out.push({ kind: 'think-budget', mine, band: 'only', moves: [moverLines[0].san, moverLines[1].san ?? ''].filter(Boolean), gapCp: best - (moverLines[1].cp as number), played: playedLine === i.before[0] });
     }
   }

@@ -270,7 +270,7 @@ export function whatChanged(args: {
 // ── WHAT THE TRY'S LINE DOES (his "with a perpetual check", "and White
 // promotes", "the back-rank checkmate") — read off the line's own moves ──
 
-export type LineStoryKind = 'perpetual' | 'promotes' | 'mates' | 'stalemate' | 'bareDraw';
+export type LineStoryKind = 'perpetual' | 'promotes' | 'mates' | 'stalemate' | 'bareDraw' | 'onlyDraws';
 
 export interface LineStory {
   kind: LineStoryKind;
@@ -416,6 +416,26 @@ export function lineStory(fen: string, tryLine: readonly string[], other: 'your'
     const levelEnd = tryCp !== null && Math.abs(tryCp) <= PERPETUAL_LEVEL_CP;
     if (!checksBroken && firstCheck && (n >= 2 || (checks >= PERPETUAL_CHECKS && levelEnd))) {
       return { kind: 'perpetual', text: `${firstCheck} starts a perpetual check: ${theirWord} keep checking and the king can't get away.`, squares: checker ? [checker] : [] };
+    }
+  }
+  // IT ONLY DRAWS (his 475 "the Rxf6 line almost works, but one line only
+  // reaches a draw"): a forcing try — a capture or a check, with at least
+  // two captures in its line — that ends level by the engine's own score.
+  // The caller hands it a try that falls short of the best move, so "level"
+  // here is what the try gives up.
+  if (tryCp !== null && Math.abs(tryCp) <= PERPETUAL_LEVEL_CP) {
+    const c = new Chess(fen);
+    let first: { san: string; to: string } | null = null;
+    let caps = 0;
+    try {
+      for (const u of tryLine) {
+        const m = c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] });
+        if (!first) first = { san: `${m.color === 'b' ? '…' : ''}${m.san}`, to: m.to };
+        if (m.captured) caps += 1;
+      }
+    } catch { /* the moves that played */ }
+    if (first && /x|\+/.test(first.san) && caps >= 2) {
+      return { kind: 'onlyDraws', text: `${first.san} only reaches a level position: once the trades are done, nothing is left of the attack, and it is about a draw.`, squares: [first.to] };
     }
   }
   return null;

@@ -33,6 +33,8 @@ it.runIf(RUN)('b1 fire rates', () => {
     if (moveTradesLeave(fen, san, after[0])) hit('trades-leave');
     const dw = decisionWeightOf(fen, lines, san);
     if (dw) hit('choice-hardly-mattered');
+    const decision = new Set<string>();
+    if (dw) decision.add('choice');
     // The same board with the engine's SECOND move played (the case it is said on).
     try { const c2 = new Chess(fen); const u = lines[1]?.moves[0]; if (u) { const m2 = c2.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); const d2 = decisionWeightOf(fen, lines, m2.san); if (d2) { hit('choice-hardly-mattered:second-move-played');
         const pieces = new Set(d2.moves.map((x) => (/^[NBRQK]/.test(x) ? x[0] : /^O-O/.test(x) ? 'K' : 'P')));
@@ -47,10 +49,12 @@ it.runIf(RUN)('b1 fire rates', () => {
         } } } catch { /* */ }
     }
     for (const m of habitMoments({ fenBefore: fen, san, history: [], student: mover, before: lines, after })) {
-      if (m.kind === 'think-budget') { hit(`think-budget:${m.band}`);
+      if (m.kind === 'think-budget') { hit(`think-budget:${m.band}`); decision.add(m.band);
 }
       else if (m.kind === 'won-not-simple') hit('won-not-simple');
     }
+    if (decision.size > 0) hit('decision-reads:any');
+    if (decision.size > 1) hit(`decision-reads:overlap:${[...decision].sort().join('+')}`);
   }
   // CLOCK READS: every ply of every clocked benchmark game, both seats as the
   // student; a read counts once a game per kind (the say-once claim).
