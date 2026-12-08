@@ -525,3 +525,12 @@ this build won't be needed"). Measure first how often his games reach table posi
 
 ## 🔴 BUILDERS ONLY BUILD (David 2026-12-08, repeated: "builders SHOULD ONLY BE BUILDING")
 A builder writes the computer code and its fires rows, commits, pushes its branch and reports. It runs NO tests, checks, measurements or typechecks. All checks run once, at the merge, by the coordinator. A builder brief that asks for a test is wrong.
+
+## 🔴 THE COORDINATOR CHECKS AND FIXES EACH BUILDER'S WORK (David 2026-12-08: "this is your job after each builder is done ... you fix the things that need fixing")
+When a builder reports done, the coordinator (not the builder, not a new agent) checks its work and fixes what is wrong, right then:
+- every row's id points at the gold idea it names (match by idea text; renumbering drifts ids);
+- every row's board is the corrected gold board (or a stated readFen one move away), never a stale one;
+- two builders that disagree on one idea are settled on the board with the engine, the wrong row marked with the numbers;
+- every status row's reason is checked on its board;
+- the code change is read for noise it could add.
+Then merge. No checks between builders beyond this read; one compile and the rerun after the last merge.
