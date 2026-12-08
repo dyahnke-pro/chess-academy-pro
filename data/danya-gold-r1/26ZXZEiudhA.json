@@ -2867,7 +2867,9 @@
    "boardTop": 64,
    "boardMargin": 2,
    "boardRunMargin": 2,
-   "boardsInSpan": 3
+   "boardsInSpan": 3,
+   "nameCheck": "off-board",
+   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on; a side line several moves deep or general opening talk — a fire check on this board cannot hold it"
   },
   {
    "t": 876.9,
@@ -3433,7 +3435,9 @@
    "boardTop": 64,
    "boardMargin": 2,
    "boardRunMargin": 2,
-   "boardsInSpan": 1
+   "boardsInSpan": 1,
+   "nameCheck": "off-board",
+   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on; a side line several moves deep or general opening talk — a fire check on this board cannot hold it"
   },
   {
    "t": 1038.1,
@@ -3464,7 +3468,9 @@
    "boardTop": 64,
    "boardMargin": 2,
    "boardRunMargin": 2,
-   "boardsInSpan": 3
+   "boardsInSpan": 3,
+   "nameCheck": "off-board",
+   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on; a side line several moves deep or general opening talk — a fire check on this board cannot hold it"
   },
   {
    "t": 1047.0,
@@ -3495,7 +3501,9 @@
    "boardTop": 64,
    "boardMargin": 2,
    "boardRunMargin": 2,
-   "boardsInSpan": 1
+   "boardsInSpan": 1,
+   "nameCheck": "off-board",
+   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on; a side line several moves deep or general opening talk — a fire check on this board cannot hold it"
   },
   {
    "t": 1054.6,
@@ -3557,7 +3565,9 @@
    "boardTop": 64,
    "boardMargin": 2,
    "boardRunMargin": 2,
-   "boardsInSpan": 2
+   "boardsInSpan": 2,
+   "nameCheck": "off-board",
+   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on; a side line several moves deep or general opening talk — a fire check on this board cannot hold it"
   },
   {
    "t": 1082.2,
@@ -3619,7 +3629,9 @@
    "boardTop": 64,
    "boardMargin": 2,
    "boardRunMargin": 2,
-   "boardsInSpan": 1
+   "boardsInSpan": 1,
+   "nameCheck": "off-board",
+   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on; a side line several moves deep or general opening talk — a fire check on this board cannot hold it"
   },
   {
    "t": 1098.1,
@@ -4297,7 +4309,9 @@
    "boardTop": 64,
    "boardMargin": 2,
    "boardRunMargin": 2,
-   "boardsInSpan": 1
+   "boardsInSpan": 1,
+   "nameCheck": "off-board",
+   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on; a side line several moves deep or general opening talk — a fire check on this board cannot hold it"
   },
   {
    "t": 1394.2,
@@ -4581,7 +4595,9 @@
    "boardTop": 64,
    "boardMargin": 2,
    "boardRunMargin": 2,
-   "boardsInSpan": 3
+   "boardsInSpan": 3,
+   "nameCheck": "off-board",
+   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on; a side line several moves deep or general opening talk — a fire check on this board cannot hold it"
   },
   {
    "t": 1599.4,
@@ -4684,7 +4700,9 @@
    "boardTop": 64,
    "boardMargin": 2,
    "boardRunMargin": 2,
-   "boardsInSpan": 1
+   "boardsInSpan": 1,
+   "nameCheck": "off-board",
+   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on; a side line several moves deep or general opening talk — a fire check on this board cannot hold it"
   },
   {
    "t": 1663.9,
@@ -4822,7 +4840,9 @@
    "boardTop": 64,
    "boardMargin": 2,
    "boardRunMargin": 2,
-   "boardsInSpan": 3
+   "boardsInSpan": 3,
+   "nameCheck": "off-board",
+   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on; a side line several moves deep or general opening talk — a fire check on this board cannot hold it"
   },
   {
    "t": 1739.5,
@@ -4929,7 +4949,9 @@
    "boardTop": 64,
    "boardMargin": 2,
    "boardRunMargin": 2,
-   "boardsInSpan": 2
+   "boardsInSpan": 2,
+   "nameCheck": "off-board",
+   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on; a side line several moves deep or general opening talk — a fire check on this board cannot hold it"
   },
   {
    "t": 1777.5,
@@ -5237,7 +5259,9 @@
    "boardTop": 64,
    "boardMargin": 2,
    "boardRunMargin": 2,
-   "boardsInSpan": 3
+   "boardsInSpan": 3,
+   "nameCheck": "off-board",
+   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on; a side line several moves deep or general opening talk — a fire check on this board cannot hold it"
   },
   {
    "t": 905.2,
@@ -5323,7 +5347,9 @@
    "boardTop": 64,
    "boardMargin": 2,
    "boardRunMargin": 2,
-   "boardsInSpan": 1
+   "boardsInSpan": 1,
+   "nameCheck": "off-board",
+   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on; a side line several moves deep or general opening talk — a fire check on this board cannot hold it"
   },
   {
    "t": 1038.1,
@@ -5352,7 +5378,9 @@
    "boardTop": 64,
    "boardMargin": 2,
    "boardRunMargin": 2,
-   "boardsInSpan": 3
+   "boardsInSpan": 3,
+   "nameCheck": "off-board",
+   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on; a side line several moves deep or general opening talk — a fire check on this board cannot hold it"
   },
   {
    "t": 1063.2,
@@ -5635,7 +5663,9 @@
    "boardWhy": "unreadable",
    "boardTop": 62,
    "eyeWhy": "Flipped board; earlier moment than fen: Bd3xe4 just played, black d-pawn and f6 knight gone, Rf8, f7 pawn",
-   "fenWas": "rnbq2k1/ppp1prbp/3p2p1/8/3PN3/5N1P/PPP2PP1/R1BQK2R b KQ - 0 8"
+   "fenWas": "rnbq2k1/ppp1prbp/3p2p1/8/3PN3/5N1P/PPP2PP1/R1BQK2R b KQ - 0 8",
+   "nameCheck": "off-board",
+   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on; a side line several moves deep or general opening talk — a fire check on this board cannot hold it"
   },
   {
    "t": 1628.6,
@@ -5817,7 +5847,9 @@
    "boardTop": 64,
    "boardMargin": 2,
    "boardRunMargin": 2,
-   "boardsInSpan": 2
+   "boardsInSpan": 2,
+   "nameCheck": "off-board",
+   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on; a side line several moves deep or general opening talk — a fire check on this board cannot hold it"
   },
   {
    "t": 1115.8,
@@ -5847,7 +5879,9 @@
    "boardTop": 64,
    "boardMargin": 2,
    "boardRunMargin": 2,
-   "boardsInSpan": 1
+   "boardsInSpan": 1,
+   "nameCheck": "off-board",
+   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on; a side line several moves deep or general opening talk — a fire check on this board cannot hold it"
   },
   {
    "t": 1149.9,
@@ -5965,7 +5999,9 @@
    "boardTop": 63,
    "boardMargin": 0,
    "boardRunMargin": 2,
-   "boardsInSpan": 2
+   "boardsInSpan": 2,
+   "nameCheck": "off-board",
+   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on; a side line several moves deep or general opening talk — a fire check on this board cannot hold it"
   },
   {
    "t": 1413.1,

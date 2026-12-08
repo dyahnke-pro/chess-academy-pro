@@ -441,7 +441,9 @@
    "fenBank": "rnbq1rk1/ppp2pbp/3p1np1/4p3/2PPP3/2N1BP2/PP4PP/R2QKBNR w KQ - 0 7",
    "boardT": 127.5,
    "boardCheck": "ok-eye",
-   "boardWhy": "no-board"
+   "boardWhy": "no-board",
+   "nameCheck": "off-board",
+   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on; a side line several moves deep or general opening talk — a fire check on this board cannot hold it"
   },
   {
    "t": 146.0,
@@ -2064,7 +2066,9 @@
    "boardTop": 64,
    "boardMargin": 2,
    "boardRunMargin": 2,
-   "boardsInSpan": 1
+   "boardsInSpan": 1,
+   "nameCheck": "off-board",
+   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on; a side line several moves deep or general opening talk — a fire check on this board cannot hold it"
   },
   {
    "t": 756.7,
@@ -2168,7 +2172,9 @@
    "boardTop": 64,
    "boardMargin": 2,
    "boardRunMargin": 2,
-   "boardsInSpan": 1
+   "boardsInSpan": 1,
+   "nameCheck": "off-board",
+   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on; a side line several moves deep or general opening talk — a fire check on this board cannot hold it"
   },
   {
    "t": 810.6,

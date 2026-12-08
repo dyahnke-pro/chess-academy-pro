@@ -1391,7 +1391,9 @@
    "boardCheck": "ok-eye",
    "boardWhy": "unreadable",
    "boardTop": 62,
-   "eyeWhy": "Screen matches fen (...f6 just played)"
+   "eyeWhy": "Screen matches fen (...f6 just played)",
+   "nameCheck": "off-board",
+   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on; a side line several moves deep or general opening talk — a fire check on this board cannot hold it"
   },
   {
    "t": 593.3,
@@ -2321,7 +2323,9 @@
    "boardTop": 63,
    "boardMargin": 2,
    "boardRunMargin": 2,
-   "boardsInSpan": 2
+   "boardsInSpan": 2,
+   "nameCheck": "off-board",
+   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on; a side line several moves deep or general opening talk — a fire check on this board cannot hold it"
   },
   {
    "t": 1042.4,
@@ -2350,7 +2354,9 @@
    "boardTop": 63,
    "boardMargin": 2,
    "boardRunMargin": 2,
-   "boardsInSpan": 2
+   "boardsInSpan": 2,
+   "nameCheck": "off-board",
+   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on; a side line several moves deep or general opening talk — a fire check on this board cannot hold it"
   },
   {
    "t": 1054.6,
@@ -2869,7 +2875,9 @@
    "boardMargin": 2,
    "boardRunMargin": 2,
    "boardsInSpan": 1,
-   "boardAdjacentVia": "f6"
+   "boardAdjacentVia": "f6",
+   "nameCheck": "off-board",
+   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on; a side line several moves deep or general opening talk — a fire check on this board cannot hold it"
   },
   {
    "t": 1252.9,
@@ -2927,7 +2935,9 @@
    "boardTop": 64,
    "boardMargin": 2,
    "boardRunMargin": 2,
-   "boardsInSpan": 1
+   "boardsInSpan": 1,
+   "nameCheck": "off-board",
+   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on; a side line several moves deep or general opening talk — a fire check on this board cannot hold it"
   },
   {
    "t": 1280.0,
@@ -3175,7 +3185,9 @@
    "boardCheck": "fixed-eye",
    "boardWhy": "no-board",
    "eyeWhy": "Screen is much later: g4 just pushed vs black Nf5, Bd7, white pawn h5; our fen was the earlier move-7 board",
-   "fenWas": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7"
+   "fenWas": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
+   "nameCheck": "off-board",
+   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on; a side line several moves deep or general opening talk — a fire check on this board cannot hold it"
   },
   {
    "t": 1391.0,
@@ -3325,7 +3337,9 @@
    "boardTop": 64,
    "boardMargin": 2,
    "boardRunMargin": 2,
-   "boardsInSpan": 1
+   "boardsInSpan": 1,
+   "nameCheck": "off-board",
+   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on; a side line several moves deep or general opening talk — a fire check on this board cannot hold it"
   },
   {
    "t": 1616.2,
@@ -3501,7 +3515,9 @@
    "boardTop": 64,
    "boardMargin": 2,
    "boardRunMargin": 2,
-   "boardsInSpan": 2
+   "boardsInSpan": 2,
+   "nameCheck": "off-board",
+   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on; a side line several moves deep or general opening talk — a fire check on this board cannot hold it"
   },
   {
    "t": 1754.7,
@@ -3537,7 +3553,9 @@
    "boardTop": 63,
    "boardMargin": 2,
    "boardRunMargin": 2,
-   "boardsInSpan": 2
+   "boardsInSpan": 2,
+   "nameCheck": "off-board",
+   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on; a side line several moves deep or general opening talk — a fire check on this board cannot hold it"
   },
   {
    "t": 1780.1,
@@ -3751,7 +3769,9 @@
    "boardWhy": "unreadable",
    "boardTop": 57,
    "eyeWhy": "Screen shows a Qxc4 analysis board (white Qc4, Re1; black Qd7, Be7, Nf6); our fen was the early move-5 board",
-   "fenWas": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w - - 0 1"
+   "fenWas": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w - - 0 1",
+   "nameCheck": "off-board",
+   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on; a side line several moves deep or general opening talk — a fire check on this board cannot hold it"
   },
   {
    "t": 1626.6,
@@ -3780,7 +3800,9 @@
    "boardWhy": "unreadable",
    "boardTop": 62,
    "eyeWhy": "Screen is the c3/Nbd2 plan board (Nbd2 just played, black Qb6, Ne7, Rd8); our fen was the early move-5 board",
-   "fenWas": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w - - 0 1"
+   "fenWas": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w - - 0 1",
+   "nameCheck": "off-board",
+   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on; a side line several moves deep or general opening talk — a fire check on this board cannot hold it"
   },
   {
    "t": 1205.6,
@@ -4284,7 +4306,9 @@
    "boardTop": 64,
    "boardMargin": 2,
    "boardRunMargin": 2,
-   "boardsInSpan": 1
+   "boardsInSpan": 1,
+   "nameCheck": "off-board",
+   "nameCheckWhy": "the moves it names do not play from this board, the board before it, or one reply on; a side line several moves deep or general opening talk — a fire check on this board cannot hold it"
   },
   {
    "t": 1520.3,
