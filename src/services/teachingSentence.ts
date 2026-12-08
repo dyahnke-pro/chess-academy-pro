@@ -19,6 +19,7 @@
  *   - no orphan lead ("It …", "after this").
  * Pure: chess.js only.
  */
+import { landingWords } from './moveStops';
 import { DEFENDER_RULE_TECHNIQUE, type DefenderRuleId } from './endgameDefenderRules';
 import { CAPTURE_VALUE } from './pieceValues';
 import { PIECE_NAMES } from '../types/tacticTypes';
@@ -3454,6 +3455,12 @@ export function renderWhyNot(d: WhyNotData): string {
       first = rotateStem([
         `${d.name} gives up the ${r.square} square for good: no pawn of ${d.mine ? 'yours' : 'theirs'} can cover it again, and ${opp} ${r.by.piece} on ${r.by.square} can get there`,
         `After ${d.name}, no pawn of ${d.mine ? 'yours' : 'theirs'} can ever cover ${r.square} again, a hole for ${opp} ${r.by.piece} on ${r.by.square}`,
+      ], d.stem);
+      break;
+    case 'hands-square':
+      first = rotateStem([
+        `${d.name} lets ${opp} ${r.piece} on ${r.from} into ${r.square}, where it ${landingWords(r.landing, d.mine)}`,
+        `After ${d.name}, ${opp} ${r.piece} on ${r.from} can come to ${r.square}, where it ${landingWords(r.landing, d.mine)}`,
       ], d.stem);
       break;
     case 'pawn-loose':
