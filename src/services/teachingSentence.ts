@@ -3632,6 +3632,7 @@ export function renderPurposeIdea(x: PurposeIdea, subject: string, mine: boolean
       return `${Sub} lines up with ${other} ${P(x.target.piece)} on ${x.target.square}: only ${mid} ${x.between.length === 1 ? 'stands' : 'stand'} between.`;
     }
     case 'unpin':
+      if (x.took) return `${Sub} takes ${other} ${P(x.pinner.piece)} on ${x.pinner.square} that pinned ${own} ${P(x.pinned.piece)} on ${x.pinned.square}, so the ${P(x.pinned.piece)} is free to move.`;
       return `${Sub} steps ${own} ${P(x.piece)} out of the pin: ${other} ${P(x.pinner.piece)} on ${x.pinner.square} no longer pins ${own} ${P(x.pinned.piece)} on ${x.pinned.square} to it, so the ${P(x.pinned.piece)} is free to move.`;
     case 'queenOut':
       return `${Sub} brings ${own} queen off its home square and into play.`;

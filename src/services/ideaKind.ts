@@ -52,7 +52,6 @@ export const FUNDAMENTAL_IDEA: Record<MoveFundamentalId, IdeaKind> = {
   'square-race': 'order',
   'guards-two': 'guard',
   'recapture-pinned': 'recapture',
-  unpins: 'unpin',
   'x-ray': 'pressure',
   'mate-if-moves': 'mate',
   'cuts-guard': 'win-material',

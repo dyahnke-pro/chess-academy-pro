@@ -59,9 +59,6 @@ export type MoveFundamentalId =
   /** WHICH PIECE TAKES BACK (his "recapture with the knight: the bishop is
    *  pinned"): another piece of the mover's eyes the square but is pinned. */
   | 'recapture-pinned'
-  /** THE MOVE UNPINS (his "castling unpins the bishop"): a piece of the
-   *  mover's pinned to its king or queen is free after the move. */
-  | 'unpins'
   /** THE X-RAY (his "Re1 x-rays the queen on e7"): the moved slider lines
    *  up on their queen or king through one or two pieces. */
   | 'x-ray'
@@ -142,7 +139,6 @@ export const FUNDAMENTAL_CLAIM_FAMILY: Record<MoveFundamentalId, string | null> 
   'square-race': null,
   'guards-two': null,
   'recapture-pinned': null,
-  'unpins': null,
   'x-ray': null,
   'mate-if-moves': null,
   'cuts-guard': null,
@@ -245,7 +241,6 @@ export const MOVE_FUNDAMENTAL_TAG: Record<MoveFundamentalId, MisconceptionTagId 
   'square-race': null,
   'guards-two': null,
   'recapture-pinned': null,
-  'unpins': null,
   'x-ray': null,
   'mate-if-moves': null,
   'cuts-guard': null,
@@ -1160,31 +1155,7 @@ export function computeMoveFundamentals(
     } catch { /* no read */ }
   }
 
-  // ── THE MOVE UNPINS (his "castling unpins the bishop and prepares Re1"):
-  //    a piece of the mover's pinned to its king or queen before the move,
-  //    still standing on its square after it, and no longer pinned.
-  try {
-    const pre = new Chess(fenBefore);
-    const ours = (b: Chess): Array<{ pinner: string; pinned: string; behind: string }> => findPins(b)
-      .map((p) => ({ pinner: p.involvedSquares[0], pinned: p.involvedSquares[1], behind: p.involvedSquares[2] }))
-      .filter((p) => b.get(p.pinned as Square)?.color === mover && ['k', 'q'].includes(b.get(p.behind as Square)?.type ?? '') && b.get(p.pinner as Square)?.color === enemy);
-    const nowPinned = new Set(ours(after).map((p) => p.pinned));
-    const freed = ours(pre).find((p) => p.pinned !== mv.from && !nowPinned.has(p.pinned) && after.get(p.pinned as Square)?.type === pre.get(p.pinned as Square)?.type);
-    if (freed) {
-      const t = pre.get(freed.pinned as Square)!.type;
-      const nm = PIECE_NAME[t] ?? 'piece';
-      const how = mv.from === freed.behind ? `: your ${PIECE_NAME[mv.piece] ?? 'piece'} steps off the line` : mv.to === freed.pinner ? `: it takes the piece that pinned it` : '';
-      out.push({
-        id: 'unpins',
-        weight: 48,
-        led: `unpins your ${nm} on ${freed.pinned}${how}`,
-        selfContained: `frees your ${nm} on ${freed.pinned} from the pin${how}`,
-        imperative: `free your ${nm} on ${freed.pinned} from the pin`,
-        pointer: `get your ${nm} on ${freed.pinned} out of the pin`,
-        squares: [mv.to, freed.pinned, freed.pinner],
-      });
-    }
-  } catch { /* no read */ }
+  // THE MOVE UNPINS lives in purposeIdeas.unpin (one computer, 2026-12-07 dedupe).
 
   // ── THE X-RAY (his "Re1 x-rays the black queen on e7"): the moved rook,
   //    bishop or queen lines up on their queen or king through one or two
@@ -2006,7 +1977,6 @@ const PRINCIPLE_REASON: Record<MoveFundamental['id'], string | null> = {
   'square-race': 'take the square while it is free, because one move later their piece covers it and the chance is gone',
   'guards-two': 'when two of your pieces are in danger, look for the one move that guards both',
   'recapture-pinned': 'before taking back, check which of your pieces is pinned — a pinned piece cannot take',
-  'unpins': 'a pinned piece is half a piece: free it before you need it',
   'x-ray': 'a line through pieces is still a line: when they move, it opens',
   'mate-if-moves': 'a piece that blocks a mate is tied to its square: it cannot move',
   'cuts-guard': 'a guard along a line can be cut: step in between, and what it held is loose',
@@ -2091,7 +2061,6 @@ const REASON_NAMES_SIDES: Record<MoveFundamental['id'], boolean> = {
   'square-race': true,
   'guards-two': true,
   'recapture-pinned': true,
-  'unpins': true,
   'x-ray': true,
   'mate-if-moves': true,
   'cuts-guard': true,
@@ -2184,7 +2153,6 @@ const REPEAT_TEACHES: Record<MoveFundamental['id'], boolean> = {
   'square-race': false,
   'guards-two': false,
   'recapture-pinned': false,
-  'unpins': false,
   'x-ray': false,
   'mate-if-moves': false,
   'cuts-guard': false,
@@ -2215,7 +2183,6 @@ const IS_OPENING_PRINCIPLE: Record<MoveFundamental['id'], boolean> = {
   'square-race': false,
   'guards-two': false,
   'recapture-pinned': false,
-  'unpins': false,
   'x-ray': false,
   'mate-if-moves': false,
   'cuts-guard': false,
