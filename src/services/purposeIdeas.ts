@@ -44,6 +44,7 @@ import { legalSeeGainFor } from './positionReadingService';
 import { MATERIAL_VALUE } from './pieceValues';
 import { findPins } from './pinGeometry';
 import type { AnalysisLine } from '../types';
+import { namedMovePrice } from './namedMovePrice';
 
 export type PurposeIdea =
   | { kind: 'room'; vacated: Square; follow: { san: string; piece: PieceSymbol; from: Square; to: Square }; next: boolean; point: { kind: 'guards'; square: Square; piece: PieceSymbol } | { kind: 'king'; square: Square } }
@@ -64,6 +65,7 @@ export type PurposeIdea =
   | { kind: 'handover'; target: { square: Square; piece: PieceSymbol }; by: { square: Square; piece: PieceSymbol }; leaver: { from: Square; to: Square; piece: PieceSymbol } }
   | { kind: 'otherRecapture'; alt: string; guards: { square: Square; piece: PieceSymbol }; by: { square: Square; piece: PieceSymbol } }
   | { kind: 'keepsGuard'; guard: { square: Square; piece: PieceSymbol }; target: { square: Square; piece: PieceSymbol }; attackers: ReadonlyArray<{ square: Square; piece: PieceSymbol }> }
+  | { kind: 'closeButWeakens'; costCp: number; best: string; loose: Square }
   | { kind: 'tradesRouter'; knight: Square; route: readonly [Square, Square]; king: Square }
   | { kind: 'guardsRookFile'; rook: Square; enemy: { square: Square; piece: PieceSymbol }; file: string }
   | { kind: 'takesRetreat'; knight: Square; square: Square; kick: string; left: readonly Square[] }
@@ -447,6 +449,32 @@ function roomAim(fenBefore: string, after: Chess, m: Move): PurposeIdea | null {
 
 
 
+
+// ── closeButWeakens ───────────────────────────────────────────────────────
+const CLOSE_CP = 30;
+/** A CLOSE TRY THAT LEAVES A WEAKNESS (his "…h5 might limit losses but is
+ *  ugly"): a pawn push priced by the one named-move read within CLOSE_CP of
+ *  the best move of the fan (candidateWhy 'close'), which takes the only pawn
+ *  guard away from another pawn of the mover's. */
+function closeButWeakens(fenBefore: string, before: Chess, after: Chess, m: Move, reads: { before: readonly AnalysisLine[] }): PurposeIdea | null {
+  if (m.piece !== 'p' || m.captured || reads.before.length < 2) return null;
+  const price = namedMovePrice(fenBefore, m.san, [reads.before]);
+  const top = reads.before[0];
+  if (!price || !top || top.moves[0] === price.uci) return null;
+  const cost = valueFor(top, m.color) - price.moverCp;
+  if (cost > CLOSE_CP) return null;
+  const pawnGuards = (b: Chess, s: Square): number => b.attackers(s, m.color).filter((a) => b.get(a)?.type === 'p').length;
+  for (const p of before.board().flat()) {
+    if (!p || p.type !== 'p' || p.color !== m.color || p.square === m.from) continue;
+    if (!before.attackers(p.square, m.color).includes(m.from)) continue;
+    if (pawnGuards(before, p.square) === 1 && pawnGuards(after, p.square) === 0) {
+      const best = new Chess(fenBefore).move({ from: top.moves[0].slice(0, 2), to: top.moves[0].slice(2, 4), promotion: top.moves[0][4] }).san;
+      return { kind: 'closeButWeakens', costCp: Math.max(0, Math.round(cost)), best, loose: p.square };
+    }
+  }
+  return null;
+}
+
 // ── tradesRouter ──────────────────────────────────────────────────────────
 const KNIGHT_STEPS: ReadonlyArray<readonly [number, number]> = [[1, 2], [2, 1], [-1, 2], [-2, 1], [1, -2], [2, -1], [-1, -2], [-2, -1]];
 /** THE PROPHYLACTIC TRADE (his "Black took on f3 fearing Nh4-f5"): the move
@@ -757,6 +785,7 @@ export function purposeIdeas(i: PurposeInput): PurposeIdea[] {
   push(takesRetreat(before, after, m));
   push(guardsRookFile(before, after, m));
   push(tradesRouter(before, m));
+  push(closeButWeakens(i.fenBefore, before, after, m, i));
   push(releasesTension(before, after, m));
   push(kingOffLine(i.fenBefore, after, m, i));
   push(otherRecapture(i.fenBefore, after, m, i));
@@ -780,6 +809,7 @@ export function purposeSquares(x: PurposeIdea): string[] {
     case 'takesRetreat': return [x.knight, x.square, ...x.left];
     case 'guardsRookFile': return [x.rook, x.enemy.square];
     case 'tradesRouter': return [x.knight, ...x.route, x.king];
+    case 'closeButWeakens': return [x.loose];
     case 'releasesTension': return [x.kicked.square, x.released];
     case 'kickSafe': return [x.square, ...x.kicks.flatMap((k) => [k.to, k.cover])];
     case 'handover': return [x.target.square, x.by.square, x.leaver.from, x.leaver.to];

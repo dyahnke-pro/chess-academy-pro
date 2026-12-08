@@ -180,5 +180,15 @@
   "student": "b",
   "computer": "purposeIdeas",
   "claim": "removes your knight before it can come h4 and f5"
+ },
+ {
+  "video": "475QvJRimkI",
+  "id": "475QvJRimkI#191",
+  "idea": "After ...Re7, ...h5 might limit losses but is ugly",
+  "fen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBR1Q/PP4PP/5RK1 b - - 1 18",
+  "san": "h5",
+  "student": "w",
+  "computer": "purposeIdeas",
+  "claim": "leaves their pawn on g6 with no pawn to guard it"
  }
 ]

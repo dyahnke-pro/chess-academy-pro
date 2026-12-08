@@ -3694,6 +3694,10 @@ export function renderPurposeIdea(x: PurposeIdea, subject: string, mine: boolean
       return `${x.alt} was just as good, and it would also have guarded ${own} ${P(x.guards.piece)} on ${x.guards.square}, which ${other} ${P(x.by.piece)} on ${x.by.square} attacks.`;
     case 'keepsGuard':
       return `${Sub} keeps ${own} ${P(x.guard.piece)} on ${x.guard.square}, where it guards ${own} ${P(x.target.piece)} on ${x.target.square} against ${other} ${andList(x.attackers.map((a) => P(a.piece)))}.`;
+    case 'closeButWeakens': {
+      const best = mine ? x.best : `…${x.best}`;
+      return `${Sub} is ${x.costCp < 10 ? 'about as good as' : 'close to'} ${best}, but it leaves ${own} pawn on ${x.loose} with no pawn to guard it.`;
+    }
     case 'tradesRouter':
       return `${Sub} removes ${other} knight before it can come ${x.route[0]} and ${x.route[1]}, next to ${own} king on ${x.king}.`;
     case 'guardsRookFile':
