@@ -1,0 +1,20 @@
+[
+ {
+  "video": "475QvJRimkI",
+  "id": "475QvJRimkI#79",
+  "idea": "Pinning pressure on Nd7 strains e5 and f6",
+  "fen": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBR1Q/PP4PP/5RK1 b - - 1 18",
+  "prior": { "fenBefore": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18", "san": "Qh3" },
+  "computer": "pinPressure.pinStrain",
+  "claim": "Qh3 pins the d7 knight to the king; its guard of e5 and f6, both under attack, is gone"
+ },
+ {
+  "video": "2Mys0GRUgM4",
+  "id": "2Mys0GRUgM4#49",
+  "idea": "Once the knight moves, Bg5 is coming",
+  "fen": "r2q1rk1/3b1pbp/3Q1np1/pN2p3/1nP1P3/P3BP2/1P4PP/2KR1BNR b - - 0 13",
+  "prior": { "fenBefore": "r2q1rk1/3b1pbp/3Q1np1/pN2p3/1nP1P3/4BP2/PP4PP/2KR1BNR w - - 1 13", "san": "a3" },
+  "computer": "pinPressure.pinComingAfter",
+  "claim": "Whichever way the b4 knight steps back, Bg5 comes: it pins the f6 knight to the queen and the d7 bishop loses its guard"
+ }
+]
