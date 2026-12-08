@@ -97,6 +97,8 @@ one family is a rule fix. Both directions are reported each round: his boards fi
 Technically true is not enough. Each builder reports fire rates on the 3,702 bench boards
 before/after; the composer refit (after the rerun) uses the same three per family.
 
+**THE WORDS DECIDE THE BOARD — root cause of 475#184 (David 2026-12-08):** the board check verified only that the SCREEN was read right. In review he talks ahead of his clicks, so the screen at boardT can sit plies behind the move he names ("…Rde8" pinned to a board with no rook on d8, while the record's own path ended at …Rde8). Rules now: (1) a gold record must replay its own path to its own fen (gate `src/test/danyaGoldSelfConsistent.gate.test.ts`); (2) when screen and path disagree, the moves he names decide (`scripts/danya-gold/fen-path-agree.py`); (3) a record the words fit nowhere is held out as `misfit`, never kept. Games 1-5: 123 records reconciled, 3 held out. The board session applies (1)-(3) to every video before it counts as gold.
+
 **No full checks while building (David 2026-12-08: "we don't need full checks. we do that when we push to main"):** builders run only the tests of the files they touch, at low priority; no `npm run typecheck`, no `tsc -b --force`, no full suite. The lead runs ONE typecheck at the merge before the rerun (it has to compile to run), and the full checks run when the work goes to main.
 
 **Start every batch with these, so the next pass needs no rework (learned on games 1-5, 2026-12-08):**
