@@ -74,6 +74,7 @@ export type HabitMoment =
   | { kind: 'sideline-met'; mine: false; yours: string; yourPct: number; engineBest: boolean; bookPct: number | null }
   | { kind: 'rim-for-centre'; seat: 'student'; rim: Unit; guards: Unit[] }
   | { kind: 'think-budget'; mine: boolean; band: 'quick' | 'only' | 'complex'; moves: string[]; gapCp: number; played: boolean; captures?: number }
+  | { kind: 'won-not-simple'; mine: boolean; only: string; next: string; bestCp: number; nextCp: number }
   | { kind: 'dynamic'; mine: boolean; contacts: Array<{ from: string; to: string }> }
   | { kind: 'lost-early'; seat: 'student'; move: number }
   | { kind: 'punish-order'; seat: 'student'; order: string[]; next: string; gapCp: number }
@@ -734,6 +735,17 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
     }
   }
 
+  // WON ON THE ENGINE, NOT SIMPLE IN PRACTICE (his 475 "engine says lost, but
+  // practically it is far from simple"): the side to move is winning (three
+  // pawns or more, no mate), and only one move keeps it there — the next best
+  // gives a pawn or more back and drops under the winning bar. Either seat.
+  if (fullmoveNo >= 10 && moverLines.length >= 2 && moverLines[0].cp != null && moverLines[1].cp != null && moverLines[0].san && moverLines[1].san) {
+    const b0 = moverLines[0].cp as number; const b1 = moverLines[1].cp as number;
+    // A quiet only-move is the hard one to find; a capture or check is the move anyone looks at first.
+    const quietOnly = !/[x+#]/.test(moverLines[0].san);
+    if (quietOnly && b0 >= WON_CP && b0 < 5000 && b1 < WON_CP && b0 - b1 >= 100) out.push({ kind: 'won-not-simple', mine, only: moverLines[0].san, next: moverLines[1].san, bestCp: b0, nextCp: b1 });
+  }
+
   // A DYNAMIC POSITION: pieces in contact, so the threats change every move.
   {
     const contacts: Array<{ from: string; to: string }> = [];
@@ -981,3 +993,6 @@ function contactsOf(fen: string, mover: Color): Array<{ from: string; to: string
   }
   return out;
 }
+
+/** Won on the engine: three pawns or more for the side to move. */
+const WON_CP = 300;
