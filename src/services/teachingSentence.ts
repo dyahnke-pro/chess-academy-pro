@@ -2950,13 +2950,13 @@ export function renderDecisionWeight(d: { moves: readonly string[]; played: stri
   const played = say(d.played);
   if (others.length <= CLOSEST) {
     return rotateStem([
-      `${played} was not a big decision: ${orList(others)} ${others.length === 1 ? 'was' : 'were'} about as good.`,
+      `${played} was not a big decision: ${orList(others)} ${others.length === 1 ? 'was' : 'were'} about equally good.`,
       `The choice hardly mattered here: ${andList([played, ...others])} are about equally good.`,
     ], k);
   }
   const top = others.slice(0, CLOSEST);
   return rotateStem([
-    `${played} was not a big decision: ${countWord(others.length)} other moves were about as good, ${andList(top)} the closest.`,
+    `${played} was not a big decision: ${countWord(others.length)} other moves were about equally good, ${andList(top)} the closest.`,
     `The choice hardly mattered here: ${played} and ${countWord(others.length)} other moves are about equally good, ${andList(top)} the closest.`,
   ], k);
 }
