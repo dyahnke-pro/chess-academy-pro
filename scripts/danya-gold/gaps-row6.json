@@ -1,0 +1,492 @@
+[
+ {
+  "id": "1671V8LrEwk#3",
+  "idea": "Bc5 recommended: fewer tricky lines, easier to learn",
+  "kind": "decision-weight",
+  "verdict": "partial",
+  "fact": {
+   "computer": "habitMoments",
+   "text": "Bc5 is the main road: 52% of master games here go this way, so it is the solid, well-trodden line to learn first.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": "says Bc5 is the solid main road; needs why for a learner: fewer tricky lines than …Nf6 (narrower, less forcing theory)"
+ },
+ {
+  "id": "1671V8LrEwk#19",
+  "idea": "Choice now: castle or grab the d4 pawn; both fine",
+  "kind": "decision-weight",
+  "verdict": "covered",
+  "fact": {
+   "computer": "habitMoments",
+   "text": "Nxd4, O-O and d5 all keep about the same score here, so this board does not need a long think: once the idea is clear, check it once and commit.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "1671V8LrEwk#31",
+  "idea": "Knight retreat square barely matters: c6, e6, or counter with d5",
+  "kind": "decision-weight",
+  "verdict": "covered",
+  "fact": {
+   "computer": "evalWords",
+   "text": "The choice hardly mattered here: …Nc6, …Ne6, …Nf5 and …d5 are about equally good.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "1671V8LrEwk#32",
+  "idea": "Know which decisions matter; do not burn clock on minor ones",
+  "kind": "decision-weight",
+  "verdict": "covered",
+  "fact": {
+   "computer": "evalWords",
+   "text": "…Bxc3 was not a big decision: …Be7 was about as good.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "1671V8LrEwk#55",
+  "idea": "When well ahead, prefer sound moves over calculation",
+  "kind": "decision-weight",
+  "verdict": "partial",
+  "fact": {
+   "computer": "habitMoments",
+   "text": "c6, Rfe8 and Bf5 all keep about the same score here, so this board does not need a long think: once the idea is clear, check it once and commit.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": "says no long think; needs the winning context: well ahead, any sound move keeps it, so prefer safe moves to calculation"
+ },
+ {
+  "id": "1671V8LrEwk#60",
+  "idea": "h6 also fine; in slower play Rfe8 to grab the open file first",
+  "kind": "decision-weight",
+  "verdict": "partial",
+  "fact": {
+   "computer": "picturePlan",
+   "text": "So the quiet …Rfe8 instead. You play …Rfe8 first, so that …Nc4 can hit their pawn on a3.",
+   "move": "into Qxc3",
+   "factId": "picturePlan:picture-plan:b:f8e8"
+  },
+  "needs": "says Rfe8 first; needs the pair: …h6 is also fine, Rfe8 first to take the open file"
+ },
+ {
+  "id": "26ZXZEiudhA#8",
+  "idea": "Bb5 was not a square White wanted anyway",
+  "kind": "decision-weight",
+  "verdict": "missing",
+  "fact": null,
+  "needs": "the square denied/given up was not one the piece wanted anyway (Bb5 was never the bishop's square; c4 is)"
+ },
+ {
+  "id": "26ZXZEiudhA#30",
+  "idea": "Bxe7 or Bd2 are both good; the choice hardly matters",
+  "kind": "decision-weight",
+  "verdict": "covered",
+  "fact": {
+   "computer": "depthClauses",
+   "text": "Bd2 was not a big decision: Bc1 or Bxd5 were about as good.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "26ZXZEiudhA#37",
+  "idea": "Nc5 is tempting but need not be rushed",
+  "kind": "decision-weight",
+  "verdict": "partial",
+  "fact": {
+   "computer": "habitMoments",
+   "text": "c3, Ng3, Qc1 and Qd2 all keep about the same score here, so this board does not need a long think: once the idea is clear, check it once and commit.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": "says several moves are equal; needs Nc5 named: tempting, but it can wait (no loss in delaying it)"
+ },
+ {
+  "id": "26ZXZEiudhA#45",
+  "idea": "Which knight goes to e5 depends on Black's reply",
+  "kind": "decision-weight",
+  "verdict": "partial",
+  "fact": {
+   "computer": "whyNotMove",
+   "text": "…a5 runs into Nde5, which hits their knight on c6, their bishop on d7 and their pawn on f7 at once. The engine prefers …Nc3.",
+   "move": "into Nd3",
+   "factId": "whyNotMove:tempting:a6a5"
+  },
+  "needs": "shows Nde5 against some replies; needs the conditional choice: which knight goes to e5 (Nde5 vs Nfe5) depends on Black's reply"
+ },
+ {
+  "id": "26ZXZEiudhA#68",
+  "idea": "Either rook capture is fine; it does not matter",
+  "kind": "decision-weight",
+  "verdict": "covered",
+  "fact": {
+   "computer": "evalWords",
+   "text": "The choice hardly mattered here: Bxd5, Rxg7, Rxd5 and Rxd8+ are about equally good.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "26ZXZEiudhA#70",
+  "idea": "Retreating moves like Ne2 can be perfectly good; avoid superficial judgement",
+  "kind": "decision-weight",
+  "verdict": "missing",
+  "fact": null,
+  "needs": "retreat read on Ne2: a backward move that is as good as the best (evalWords' retreat line, not fired on this move)"
+ },
+ {
+  "id": "26ZXZEiudhA#111",
+  "idea": "...h6 weakens the kingside, but stopping Ng5 comes first",
+  "kind": "decision-weight",
+  "verdict": "partial",
+  "fact": {
+   "computer": "planIdeas",
+   "text": "…h6 takes g5 from your knight: a fair plan. The engine prefers …d5, a little better.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": "says h6 stops Ng5; needs the weighing: h6 weakens the kingside, but stopping Ng5 comes first"
+ },
+ {
+  "id": "26ZXZEiudhA#147",
+  "idea": "A GM might just develop; ...h6 was to show prophylaxis",
+  "kind": "decision-weight",
+  "verdict": "covered",
+  "fact": {
+   "computer": "planIdeas",
+   "text": "…h6 takes g5 from your knight: a fair plan. The engine prefers …d5, a little better.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "26ZXZEiudhA#188",
+  "idea": "Bishop to f6 or d6: both fine, the choice hardly matters",
+  "kind": "decision-weight",
+  "verdict": "covered",
+  "fact": {
+   "computer": "evalWords",
+   "text": "The choice hardly mattered here: …Bf6 and four other moves are about equally good, …Bd6, …Bg7 and …a4 the closest.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "2Mys0GRUgM4#28",
+  "idea": "cxb5 is fine, but there is a better version",
+  "kind": "decision-weight",
+  "verdict": "covered",
+  "fact": {
+   "computer": "tryLines",
+   "text": "cxb5 is about as good as dxc6, and you stay clearly better.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "2Mys0GRUgM4#43",
+  "idea": "Nxd6 was equally possible; the choice does not matter",
+  "kind": "decision-weight",
+  "verdict": "covered",
+  "fact": {
+   "computer": "evalWords",
+   "text": "The choice hardly mattered here: Qxd6, Kb1 and Ne2 are about equally good.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "2Mys0GRUgM4#47",
+  "idea": "Kb1 is a good prophylactic alternative, but a3 gains time",
+  "kind": "decision-weight",
+  "verdict": "partial",
+  "fact": {
+   "computer": "evalWords",
+   "text": "a3 was not a big decision: Ne2 was about as good.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": "says a3 vs Ne2 equal; needs Kb1 named as the prophylactic alternative and a3's point (gains time on the piece)"
+ },
+ {
+  "id": "2Mys0GRUgM4#53",
+  "idea": "Against a GM he would bring the knight round to c3 for safety first",
+  "kind": "decision-weight",
+  "verdict": "partial",
+  "fact": {
+   "computer": "tryLines",
+   "text": "After …a4 Ne2 …Qa5 Nec3, the knight is on c3, where it hits their pawn on a4 and eyes d5, a hole no pawn can cover. Moving it also frees your bishop on f1.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": "line has the knight reach c3; needs the order: bring the knight round to c3 for safety before Bg5"
+ },
+ {
+  "id": "2Mys0GRUgM4#89",
+  "idea": "Many wins exist; pick the simplest under time pressure",
+  "kind": "decision-weight",
+  "verdict": "partial",
+  "fact": {
+   "computer": "evalWords",
+   "text": "The choice hardly mattered here: f5 and five other moves are about equally good, c5, Ka1 and Be4 the closest.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": "says many moves are equal; needs the winning frame: many wins, pick the simplest"
+ },
+ {
+  "id": "2Mys0GRUgM4#109",
+  "idea": "Against this setup ...d6, ...e5, ...d5 and ...c6 are all fine",
+  "kind": "decision-weight",
+  "verdict": "partial",
+  "fact": {
+   "computer": "openingTheoryFacts",
+   "text": "The key decision: …d6. …c6 is the other road. It prepares d5: after it, their pawn can come to d5 and hold there.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": "names d6 and c6; needs all four sound answers (…d6, …e5, …d5, …c6)"
+ },
+ {
+  "id": "475QvJRimkI#28",
+  "idea": "The recapture is a real decision, not automatic",
+  "kind": "decision-weight",
+  "verdict": "partial",
+  "fact": {
+   "computer": "evalWords",
+   "text": "Rxf3 was not a big decision: gxf3 was about as good.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": "says both recaptures are equal by eval; needs the structural weight that makes it a real decision (gxf3 opens g-file, Rxf3 keeps structure)"
+ },
+ {
+  "id": "475QvJRimkI#49",
+  "idea": "Nd2 is the obvious move here",
+  "kind": "decision-weight",
+  "verdict": "covered",
+  "fact": {
+   "computer": "evalWords",
+   "text": "Nd2 brings out your knight, and it is the natural, best move here.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "475QvJRimkI#112",
+  "idea": "A very complicated position: worth a long think",
+  "kind": "decision-weight",
+  "verdict": "missing",
+  "fact": null,
+  "needs": "complexity read: a very complicated position worth a long think (habitMoments says the opposite here — several moves equal, 'no long think')"
+ },
+ {
+  "id": "475QvJRimkI#113",
+  "idea": "A fairly simple position: the choice between plans is clear",
+  "kind": "decision-weight",
+  "verdict": "missing",
+  "fact": null,
+  "needs": "simplicity read: one plan clearly stands out here (no computer judges position simplicity)"
+ },
+ {
+  "id": "475QvJRimkI#204",
+  "idea": "Qxh7 was a viable alternative to Qe6",
+  "kind": "decision-weight",
+  "verdict": "missing",
+  "fact": null,
+  "needs": "at the Qe6 decision, Qxh7 named as about as good (the only Qxh7 fact is about the later Qxh7 that turned the game)"
+ },
+ {
+  "id": "475QvJRimkI#212",
+  "idea": "Having missed it, he kept rooks on and kept Nd6+ alive",
+  "kind": "decision-weight",
+  "verdict": "partial",
+  "fact": {
+   "computer": "planIdeas",
+   "text": "A good plan for you: Nf7+ heads for d6, then after …Kc8, Nd6+ hits their rook on e8.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": "says Nf7+ heads for Nd6+; needs the decision: keep the rooks on so Nd6+ stays alive"
+ },
+ {
+  "id": "475QvJRimkI#232",
+  "idea": "...Qc7 on move 11 was not ideal; simplest was castling short",
+  "kind": "decision-weight",
+  "verdict": "missing",
+  "fact": null,
+  "needs": "…Qc7 on move 11 named as not ideal, castling short the simplest (no fact on this board compares them)"
+ },
+ {
+  "id": "475QvJRimkI#245",
+  "idea": "Better: Rd3-type line with ...Re8 pinning; still White better",
+  "kind": "decision-weight",
+  "verdict": "partial",
+  "fact": {
+   "computer": "tryLines",
+   "text": "After …Qb6 Rd3: they improve their pieces, one by one: …Rae8 puts a rook on the half-open e-file and faces your queen on e1 down the file, ready for when it opens.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": "shows …Rae8 facing the queen; needs the verdict: the Rd3 line was better, though White stays better"
+ },
+ {
+  "id": "475QvJRimkI#249",
+  "idea": "...Kb8 was more resilient, but Qxh7 wins a free pawn",
+  "kind": "decision-weight",
+  "verdict": "partial",
+  "fact": {
+   "computer": "tryLines",
+   "text": "Qxh7 is a safe grab: nothing in the line wins the pawn on h7 back.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": "says Qxh7 wins a free pawn; needs …Kb8 named as the more resilient defence"
+ },
+ {
+  "id": "475QvJRimkI#261",
+  "idea": "Rxf6 line almost works but one line only reaches a draw",
+  "kind": "decision-weight",
+  "verdict": "partial",
+  "fact": {
+   "computer": "tryLines",
+   "text": "If Rxf6 …Bxf6, they win back your rook on f6. The engine still rates Rxf6 fine: you get enough for it.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": "says Rxf6 gives enough; needs the line verdict: it almost works, one line only reaches a draw"
+ },
+ {
+  "id": "475QvJRimkI#273",
+  "idea": "Qh7 or Qg7 were viable too, but Qe6 caught the eye",
+  "kind": "decision-weight",
+  "verdict": "covered",
+  "fact": {
+   "computer": "evalWords",
+   "text": "Qg7 is a sound practical choice, though the engine prefers Rh3 by about half a pawn.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "475QvJRimkI#288",
+  "idea": "After ...Bg4 the first real decision was c3 or Bc4",
+  "kind": "decision-weight",
+  "verdict": "partial",
+  "fact": {
+   "computer": "openingTheoryFacts",
+   "text": "Theory continues Nf3, …Bg4, Bc4.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": "gives the theory move; needs 'the key decision here: c3 or Bc4' (the key-decision form exists elsewhere)"
+ },
+ {
+  "id": "6si_sctYAS0#18",
+  "idea": "With a closed centre, moving a piece twice costs little",
+  "kind": "decision-weight",
+  "verdict": "partial",
+  "fact": {
+   "computer": "openingStoryAt",
+   "text": "The main line locks the centre, pawns on e5 and e6 facing each other.",
+   "move": "into Be2",
+   "factId": "openingStoryAt:opening-identity:this-game"
+  },
+  "needs": "says the centre is locked; needs the consequence: so moving a piece twice costs little"
+ },
+ {
+  "id": "6si_sctYAS0#28",
+  "idea": "Castling first is possible but a4 at once is fine",
+  "kind": "decision-weight",
+  "verdict": "covered",
+  "fact": {
+   "computer": "depthClauses",
+   "text": "The choice hardly mattered here: a4, c3 and O-O are about equally good.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "6si_sctYAS0#31",
+  "idea": "a4 must come before Black guards a8, e.g. with Bb7",
+  "kind": "decision-weight",
+  "verdict": "partial",
+  "fact": {
+   "computer": "tryLines",
+   "text": "…Bd7 clears the line, so their queen on d8 now guards their rook on a8.",
+   "move": "into b3",
+   "factId": "tryLines:try:c8d7:new-guard:d8,a8"
+  },
+  "needs": "says a8 gets guarded; needs the timing: a4 must come now, before …Bb7 guards a8"
+ },
+ {
+  "id": "6si_sctYAS0#39",
+  "idea": "Castling was possible but bxc4 is the consistent move",
+  "kind": "decision-weight",
+  "verdict": "covered",
+  "fact": {
+   "computer": "pictureVerdict",
+   "text": "You're clearly better, and bxc4 goes straight for it.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "6si_sctYAS0#129",
+  "idea": "Qe2 instead of Re1 was also winning",
+  "kind": "decision-weight",
+  "verdict": "covered",
+  "fact": {
+   "computer": "tryLines",
+   "text": "Re1 is about as good as Qe2, and you stay clearly better.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "6si_sctYAS0#149",
+  "idea": "No rush to win c4; one knight guards, the other collects it",
+  "kind": "decision-weight",
+  "verdict": "partial",
+  "fact": {
+   "computer": "boardPlanFacts",
+   "text": "The plan from here is to win their weak pawn on c4. Here's how: your pawn on c3 already stops it from advancing. Then it cannot be hit down the file, so bring your pieces at it from the side and trade off the piece that guards it. Count it: you hit it once and they guard it once — add attackers until yours outnumber the guards.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": "says the plan is to win c4; needs: no rush — one knight guards, the other collects it"
+ },
+ {
+  "id": "6si_sctYAS0#156",
+  "idea": "...Bd7 is slightly better than ...Bb7 there because it is more central",
+  "kind": "decision-weight",
+  "verdict": "partial",
+  "fact": {
+   "computer": "tryLines",
+   "text": "…Bd7 is the engine's own choice here, and the game stays about level.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": "says …Bd7 is best; needs the reason vs …Bb7: more central"
+ }
+]
