@@ -129,5 +129,18 @@
   "computer": "gameArcSteps",
   "claim": "The breakthrough came on the e-file, in the centre, with Rxe6",
   "id": "26ZXZEiudhA#53"
+ },
+ {
+  "video": "2Mys0GRUgM4",
+  "id": "2Mys0GRUgM4#7",
+  "idea": "Treat it like a normal King's Indian, not as a special case",
+  "fen": "rnbq1rk1/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR w KQ - 1 5",
+  "prior": {
+   "fenBefore": "rnbqk2r/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
+   "san": "O-O"
+  },
+  "needs": "opening-positions loaded",
+  "computer": "planIdeas",
+  "claim": "only changes the move order"
  }
 ]

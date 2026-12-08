@@ -38,6 +38,7 @@ import { Chess, type Color, type Move, type Square } from 'chess.js';
 import { withMover } from '../utils/sideToMove';
 import { type EngineLine, lineScore, playLine, sortedLines } from './engineLineRead';
 import { pawnHook } from './moveInsight';
+import { openingAtPosition } from './openingPositions';
 import type { IdeaKind } from './ideaKind';
 import { materialBalance } from './pieceValues';
 
@@ -75,6 +76,7 @@ export type PlanIdea =
   | { kind: 'pawn-offer'; side: Color; offer: string; take: string; takeCost: number; push: string | null; pushCost: number | null; best: string }
   | { kind: 'greek-gift-setup'; side: Color; bishop: string; knight: string; king: string }
   | { kind: 'outpost-trade'; side: Color; move: string; bishop: string; hole: string; knight: string }
+  | { kind: 'move-order'; side: Color; first: string; reply: string; name: string }
   | { kind: 'tension-gone'; side: Color; pawn: string; kicked: string; piece: string; released: string }
   | { kind: 'if-kicked'; side: Color; their: string; piece: string; from: string; to: string; king: string; also: readonly string[]; played: boolean }
   | { kind: 'target-shift'; side: Color; move: string; pawn: string; was: string[]; shieldsKing: string | null }
@@ -1038,6 +1040,31 @@ function kickTry(c: Chess, fen: string): PlanIdea | null {
   return null;
 }
 
+
+/** ONLY A MOVE ORDER (his "treat it like a normal King's Indian, not as a
+ *  special case"): the board is off the named book after the move that
+ *  reached it, and one move of the side to move and a reply of the other side
+ *  land on a named book position of the same move count — the same opening
+ *  reached by another order. An engine move is preferred for the first move. */
+function moveOrder(c: Chess, fen: string, lines: readonly EngineLine[], prior: { fenBefore: string; san: string } | null): PlanIdea | null {
+  if (!prior || openingAtPosition(fen)) return null;
+  const ply = (Number(fen.split(' ')[5]) - 1) * 2 + (c.turn() === 'b' ? 1 : 0);
+  if (ply > 24) return null;
+  const engine = new Set(lines.map((l) => l.moves[0]?.slice(0, 4)));
+  const firsts = c.moves({ verbose: true }).sort((a, b) => Number(engine.has(b.from + b.to)) - Number(engine.has(a.from + a.to)));
+  for (const m of firsts) {
+    const a = load(fen); if (!a) return null;
+    a.move({ from: m.from, to: m.to, promotion: m.promotion });
+    for (const r of a.moves({ verbose: true })) {
+      const b = load(a.fen()); if (!b) return null;
+      b.move({ from: r.from, to: r.to, promotion: r.promotion });
+      const hit = openingAtPosition(b.fen());
+      if (hit && hit.plies === ply + 2) return { kind: 'move-order', side: other(c.turn()), first: m.san, reply: r.san, name: hit.name };
+    }
+  }
+  return null;
+}
+
 // ── base-choice ────────────────────────────────────────────────────────────
 /** Your pawn at the base of a chain (it guards a pawn of yours diagonally
  *  ahead) hit by a pawn of theirs, with no pawn guarding it, and a one-step
@@ -1923,6 +1950,7 @@ export function planIdeas(input: PlanIdeasInput): PlanIdea[] {
   }
   if (input.prior) { const k = guard(() => kickedJustNow(input.prior!, input.fen), null); if (k) out.push(k); }
   if (input.prior) { const t = guard(() => tensionGone(input.prior!, input.fen), null); if (t) out.push(t); }
+  { const mo = guard(() => moveOrder(c, input.fen, input.lines, input.prior), null); if (mo) out.push(mo); }
   if (input.lines.length && !out.some((p) => p.kind === 'if-kicked')) { const k = guard(() => kickTry(c, input.fen), null); if (k) out.push(k); }
   if (input.prior) { const mo = materialOpen(input.fen, input.lines, input.prior); if (mo) out.push(mo); }
   if (input.prior && input.priorLines?.length) { const g = grabOrDevelop(input.prior, input.priorLines); if (g) out.push(g); }
@@ -1977,6 +2005,7 @@ export function planIdeaSquares(p: PlanIdea): string[] {
     case 'outpost-trade': return [...sqOf(p.move), p.bishop, p.hole];
     case 'if-kicked': return [p.from, p.to, ...p.also, p.king];
     case 'tension-gone': return [p.pawn, p.kicked, p.released];
+    case 'move-order': return [];
     case 'line-plan': return p.steps.flatMap((st) => sqOf(st.move));
     case 'cannot-stop': return sqOf(p.move);
     case 'target-gone': return [p.pawn, p.king];
@@ -2001,7 +2030,7 @@ const PLAN_IDEA_KIND: Record<PlanIdea['kind'], IdeaKind> = {
   'develop-next': 'develop', swing: 'attack-king', 'castle-signal': 'king-safety', 'pawn-freed': 'prepare', 'target-shift': 'weakness',
   'base-choice': 'choice', 'material-open': 'plan', 'line-regain': 'win-material',
   route: 'route', 'pawn-offer': 'choice', 'minority-attack': 'structure', 'king-in': 'king-activity', 'rook-behind': 'file', 'open-file-king': 'attack-king', 'grab-or-develop': 'choice',
-  'greek-gift-setup': 'attack-king', 'outpost-trade': 'outpost', 'if-kicked': 'attack-king', 'tension-gone': 'tempo',
+  'greek-gift-setup': 'attack-king', 'outpost-trade': 'outpost', 'if-kicked': 'attack-king', 'tension-gone': 'tempo', 'move-order': 'order',
   'line-plan': 'plan', 'cannot-stop': 'prepare', 'target-gone': 'king-safety', 'develop-lag': 'develop', 'ending-plan': 'king-activity', 'clear-queening': 'passed-pawn', 'regain-later': 'win-material', 'knight-starved': 'pressure', 'practical-move': 'choice', 'best-retreat': 'choice', 'recapture-choice': 'choice', 'keep-pressure': 'pressure', 'develop-race': 'tempo',
 };
 export function planIdeaKind(key: string): IdeaKind {

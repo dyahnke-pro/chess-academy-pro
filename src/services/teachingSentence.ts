@@ -3033,6 +3033,7 @@ function dotPlan(p: PlanIdea): PlanIdea {
     case 'pawn-offer': return { ...p, take: own(p.take), push: ownN(p.push), best: own(p.best) };
     case 'if-kicked': return { ...p, their: opp(p.their) };
     case 'tension-gone': return p;
+    case 'move-order': return { ...p, first: opp(p.first), reply: own(p.reply) };
     case 'target-shift': return { ...p, move: opp(p.move) };
     case 'open-file-king': case 'greek-gift-setup': case 'target-gone': case 'develop-lag': case 'knight-starved': return p;
     case 'line-plan': return { ...p, steps: p.steps.map((st) => ({ ...st, move: own(st.move), after: st.after === null ? null : opp(st.after) })) };
@@ -3149,6 +3150,8 @@ export function renderPlanIdea(raw: PlanIdea, student: 'w' | 'b', key: string): 
       return `If ${mine ? 'they' : 'you'} castle short, ${your} bishop on ${p.bishop} is already aimed at h${p.king[1] === '8' ? '7' : '2'}. With ${your} knight on ${p.knight} one jump from g${p.king[1] === '8' ? '5' : '4'} and the queen behind it, that is the Greek gift setup.`;
     case 'outpost-trade':
       return `${p.move} offers to trade ${their} bishop on ${p.bishop}, the only piece guarding ${p.hole}. With that bishop gone, ${your} knight on ${p.knight} has a square on ${p.hole} no pawn can ever chase it from.`;
+    case 'move-order':
+      return `${openSentence(mine ? 'your' : 'their')} last move only changes the move order: after ${p.first} and ${p.reply} this is the ${p.name}, so play it as the normal line.`;
     case 'tension-gone':
       return `${openSentence(mine ? 'their' : 'your')} pawn on ${p.pawn} drove ${your} ${PIECE[p.piece] ?? 'piece'} back from ${p.kicked}, but it no longer presses on ${your} pawn on ${p.released}: the tension is gone, and the pawn on ${p.pawn} is fixed there.`;
     case 'if-kicked': {
