@@ -97,6 +97,8 @@ one family is a rule fix. Both directions are reported each round: his boards fi
 Technically true is not enough. Each builder reports fire rates on the 3,702 bench boards
 before/after; the composer refit (after the rerun) uses the same three per family.
 
+**No full checks while building (David 2026-12-08: "we don't need full checks. we do that when we push to main"):** builders run only the tests of the files they touch, at low priority; no `npm run typecheck`, no `tsc -b --force`, no full suite. The lead runs ONE typecheck at the merge before the rerun (it has to compile to run), and the full checks run when the work goes to main.
+
 **Start every batch with these, so the next pass needs no rework (learned on games 1-5, 2026-12-08):**
 the firing rules per family and each computer's FIRING row, the build-time check on his own board
 (fires-<builder>.json, status rows with a why, never deleted), his rates as targets
