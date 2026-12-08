@@ -1,0 +1,884 @@
+[
+{
+"id": "1671V8LrEwk#81",
+"kind": "other-game",
+"idea": "The Bxd2+ main line arose in his US Championship game vs Sevian",
+"board": "r1bqk2r/pppp1ppp/2n2n2/8/1bBPP3/5N2/PP1B1PPP/RN1QK2R b KQkq - 2 7",
+"about": "general"
+},
+{
+"id": "1671V8LrEwk#82",
+"kind": "history",
+"idea": "Nxe4 here is little known even among Italian players",
+"board": "r1bqk2r/pppp1ppp/2n5/8/1bBPn3/2N2N2/PP1B1PPP/R2QK2R b KQkq - 1 8",
+"about": "general"
+},
+{
+"id": "1671V8LrEwk#85",
+"kind": "practical",
+"idea": "Recommends Hellsten's Mastering Endgame Strategy as an advanced study book",
+"board": "r4rk1/ppp2ppp/2n1bq2/3p4/8/P1P2N2/5PPP/1R1QRBK1 b - - 5 16",
+"about": "general"
+},
+{
+"id": "26ZXZEiudhA#105",
+"kind": "principle",
+"idea": "Modern: give White the centre, then snipe at it with pieces and pawns",
+"board": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+"about": "board"
+},
+{
+"id": "26ZXZEiudhA#141",
+"kind": "habit",
+"idea": "Don't be cavalier: still check whether he threatens your rook",
+"board": "2r3k1/4p3/1R3b2/5Pp1/1P5p/1KP1RP2/8/7r w - - 2 34",
+"about": "board"
+},
+{
+"id": "26ZXZEiudhA#162",
+"kind": "practical",
+"idea": "Nxa6 brings complications not worth one pawn, especially in blitz",
+"board": "r1r3k1/2pb1ppp/Npn1p2q/3n4/P1BP4/1P3N1P/2P2PP1/R2QR1K1 w - - 1 19",
+"about": "try"
+},
+{
+"id": "26ZXZEiudhA#19",
+"kind": "other",
+"idea": "a4 against ...b5 is a standard grandmaster-level idea",
+"board": "r1b2rk1/1pp1bppp/p1nqpn2/6B1/P1BP4/2N2N1P/1PP2PP1/R2Q1RK1 b - - 0 10",
+"about": "board"
+},
+{
+"id": "26ZXZEiudhA#191",
+"kind": "opening-name",
+"idea": "The Pirc move order often transposes into this Bd3 setup",
+"board": "rnbq1rk1/ppp1ppbp/6p1/3p4/2BPN3/5N1P/PPP2PP1/R1BQK2R w KQ - 0 8",
+"about": "board"
+},
+{
+"id": "26ZXZEiudhA#75",
+"kind": "habit",
+"idea": "Once winning, look for the line that wins the most material",
+"board": "r2rb1k1/2p1n1pp/pp2R3/5p2/P2P1qN1/1PnB1NPP/2P2P2/R2Q2K1 b - - 0 24",
+"about": "general"
+},
+{
+"id": "26ZXZEiudhA#77",
+"kind": "practical",
+"idea": "Low on the clock: simplify choices and play fast",
+"board": "rnbqkbnr/ppp1pppp/8/3P4/8/8/PPPP1PPP/RNBQKBNR b KQkq - 0 2",
+"about": "general"
+},
+{
+"id": "2Mys0GRUgM4#2",
+"kind": "opening-name",
+"idea": "\u2026g6 points to either the King's Indian or the Gr\u00fcnfeld",
+"board": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+"about": "board"
+},
+{
+"id": "2Mys0GRUgM4#82",
+"kind": "other",
+"idea": "Judge danger concretely, not by how scary it looks",
+"board": "1r4k1/7p/6p1/2q5/p1PpPP2/Pr1Bb3/KPQ1N1P1/1R5R b - - 0 29",
+"about": "board"
+},
+{
+"id": "2Mys0GRUgM4#91",
+"kind": "other",
+"idea": "King hunt: don't rush the first check; map the escape route first",
+"board": "1r3k2/3q4/8/3BP3/p1Pp4/Pr2b3/KPQ1N3/1R5R w - - 5 36",
+"about": "board"
+},
+{
+"id": "475QvJRimkI#1",
+"kind": "opening-name",
+"idea": "White chooses the Fantasy Variation with f3",
+"board": "rnbqkbnr/pp1ppppp/2p5/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+"about": "board"
+},
+{
+"id": "475QvJRimkI#100",
+"kind": "principle",
+"idea": "A rim pawn is a fair price for full central control",
+"board": "r3k2r/ppqn1ppp/2pb1n2/4p1B1/2BPP3/2P2R2/PP4PP/RN2Q1K1 w kq - 1 12",
+"about": "general"
+},
+{
+"id": "475QvJRimkI#101",
+"kind": "habit",
+"idea": "Clock is ticking: commit to the move once the idea is clear",
+"board": "r3kr2/ppqn1ppp/2pb1n2/4p1B1/3PP3/2PB1R2/PP1N2PP/R3Q1K1 b q - 4 13",
+"about": "general"
+},
+{
+"id": "475QvJRimkI#103",
+"kind": "principle",
+"idea": "Caveman pawn storms have their time and place, not every position",
+"board": "2k1rr2/ppqn1ppp/2pb1n2/4p1B1/2NPP3/2PB1R2/PP4PP/R3Q1K1 w - - 7 15",
+"about": "general"
+},
+{
+"id": "475QvJRimkI#105",
+"kind": "principle",
+"idea": "Dynamic position defined: things change every move, old truths expire",
+"board": "2k1rr2/ppqn1ppp/2pb1n2/4p1B1/2NPP3/2PB1RQ1/PP4PP/R5K1 b - - 8 15",
+"about": "general"
+},
+{
+"id": "475QvJRimkI#107",
+"kind": "practical",
+"idea": "Both players spending lots of time; may end in a time scramble",
+"board": "2k1rr2/ppqn1ppp/2pb1n2/4p1B1/2NPP3/2PB1RQ1/PP4PP/R5K1 b - - 8 15",
+"about": "general"
+},
+{
+"id": "475QvJRimkI#108",
+"kind": "principle",
+"idea": "Defensive pieces are underrated",
+"board": "2k1rrn1/ppqn1ppp/2pb4/4p1B1/2NPP3/2PB1RQ1/PP4PP/R5K1 w - - 9 16",
+"about": "general"
+},
+{
+"id": "475QvJRimkI#110",
+"kind": "practical",
+"idea": "Speed up: opponent is a fast player, don't fall behind on clock",
+"board": "2k1rrn1/ppqn1p1p/2pb2p1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 b - - 1 17",
+"about": "general"
+},
+{
+"id": "475QvJRimkI#118",
+"kind": "practical",
+"idea": "Making the opponent burn clock is good; both clocks low by move 18",
+"board": "2k1rrn1/ppqn3p/2pb1pp1/4p3/2NPP3/2PBBRQ1/PP4PP/5RK1 w - - 0 18",
+"about": "board"
+},
+{
+"id": "475QvJRimkI#131",
+"kind": "practical",
+"idea": "He played Qe6 on pure intuition, zero calculation",
+"board": "2k2r2/ppqnn2p/2p2pp1/4b3/2N1P3/2PB1R1Q/PP4P1/5R1K w - - 0 23",
+"about": "board"
+},
+{
+"id": "475QvJRimkI#144",
+"kind": "practical",
+"idea": "Nd6+ can be repeated once to gain time on the clock",
+"board": "3kr3/ppqnn2p/2pNQRp1/8/4P3/2PB4/PP4P1/7K b - - 0 26",
+"about": "board"
+},
+{
+"id": "475QvJRimkI#146",
+"kind": "practical",
+"idea": "Opponent moving fast while he is short of time is unsettling",
+"board": "4k1r1/ppqnnN1p/2p1Q1p1/8/4P3/2PB1R2/PP4P1/7K w - - 5 29",
+"about": "board"
+},
+{
+"id": "475QvJRimkI#155",
+"kind": "practical",
+"idea": "A plain move that gets the job done beats a spectacular one",
+"board": "4k3/1p1nnNrp/2p1Q1p1/P3P3/2B5/2P5/Pq4P1/3R3K b - - 4 34",
+"about": "board"
+},
+{
+"id": "475QvJRimkI#157",
+"kind": "other",
+"idea": "In such games the most beautiful lines stay behind the scenes",
+"board": "5k2/1p1QnNrp/2p3p1/P3P3/2B5/2P5/Pq4P1/3R3K b - - 0 35",
+"about": "board"
+},
+{
+"id": "475QvJRimkI#159",
+"kind": "other",
+"idea": "...e6 leads to a French-like structure not everyone enjoys",
+"board": "rnbqkbnr/pp3ppp/2p1p3/3p4/3PP3/2N2P2/PPP3PP/R1BQKBNR b KQkq - 1 4",
+"about": "try"
+},
+{
+"id": "475QvJRimkI#161",
+"kind": "history",
+"idea": "Fashionable Bd3 gambits a pawn: Black grabs e4 and d4",
+"board": "rnbqkbnr/pp3ppp/2p1p3/3p4/3PP3/2N2P2/PPP3PP/R1BQKBNR b KQkq - 1 4",
+"about": "try"
+},
+{
+"id": "475QvJRimkI#163",
+"kind": "history",
+"idea": "...Qb6 is also fashionable, and ...g6 is a solid line",
+"board": "rnb1k1nr/pp3ppp/2p1p3/8/1b1qP3/2NB4/PPPB2PP/R2QK1NR b KQkq - 0 7",
+"about": "try"
+},
+{
+"id": "475QvJRimkI#177",
+"kind": "other",
+"idea": "He only noticed ...O-O-O was possible when ...Qc7 came",
+"board": "r2qk2r/pp1n1ppp/2pb1n2/4p1B1/2BPP3/2P2R2/PP4PP/RN2Q1K1 b kq - 0 11",
+"about": "board"
+},
+{
+"id": "475QvJRimkI#202",
+"kind": "practical",
+"idea": "Engine says lost, but practically it is far from simple",
+"board": "2kq1r2/pp1nn2Q/2p2pp1/4b3/2N1P3/2PB3R/PP4P1/5R1K b - - 2 24",
+"about": "board"
+},
+{
+"id": "475QvJRimkI#284",
+"kind": "opening-name",
+"idea": "White has many different ways to meet the ...Bg4 line",
+"board": "rn1qkbnr/pp3ppp/2p5/4p3/3PP1b1/5N2/PPP3PP/RNBQKB1R w KQkq - 2 6",
+"about": "board"
+},
+{
+"id": "475QvJRimkI#92",
+"kind": "practical",
+"idea": "Against a very strong opponent, play your real main repertoire",
+"board": "rnbqkbnr/pp1ppppp/2p5/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+"about": "general"
+},
+{
+"id": "475QvJRimkI#94",
+"kind": "practical",
+"idea": "Unsure of a sideline's theory? Fall back on the line you know is fine",
+"board": "rn1qkbnr/pp3ppp/2p5/4p3/2BPP1b1/5N2/PPP3PP/RNBQK2R b KQkq - 3 6",
+"about": "general"
+},
+{
+"id": "475QvJRimkI#95",
+"kind": "practical",
+"idea": "If opponent answers a sideline instantly, they're deeply prepared; a long think means out of book",
+"board": "r2qkb1r/pp1n1ppp/2p2n2/4p2b/2BPP3/2P2N2/PP4PP/RNB1QRK1 b kq - 2 9",
+"about": "general"
+},
+{
+"id": "475QvJRimkI#96",
+"kind": "principle",
+"idea": "Play an opening in its spirit: the Fantasy is a tactical attacking weapon",
+"board": "r2qkb1r/pp1n1ppp/2p2n2/4p2b/2BPP3/2P2N2/PP4PP/RNB1QRK1 b kq - 2 9",
+"about": "general"
+},
+{
+"id": "475QvJRimkI#98",
+"kind": "practical",
+"idea": "In blitz, an opponent's premove can walk into a tactic",
+"board": "r2qk2r/pp1n1ppp/2pb1n2/4p3/2BPP3/2P2R2/PP4PP/RNB1Q1K1 w kq - 1 11",
+"about": "general"
+},
+{
+"id": "6si_sctYAS0#140",
+"kind": "practical",
+"idea": "A sharp line also trains closed-structure and positional understanding",
+"board": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3",
+"about": "general"
+},
+{
+"id": "6si_sctYAS0#141",
+"kind": "history",
+"idea": "The Advance French is fully viable and popular even at top level",
+"board": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/8/PPP2PPP/RNBQKBNR w KQkq - 0 4",
+"about": "general"
+},
+{
+"id": "6si_sctYAS0#144",
+"kind": "history",
+"idea": "Nimzowitsch's My System introduced overprotection and prophylaxis to chess vocabulary",
+"board": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
+"about": "general"
+},
+{
+"id": "6si_sctYAS0#145",
+"kind": "history",
+"idea": "Nf3 here was first played in 1826; Nimzowitsch adopted it later",
+"board": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
+"about": "general"
+},
+{
+"id": "6si_sctYAS0#147",
+"kind": "principle",
+"idea": "Closed positions turn on nuances: who places pieces better wins",
+"board": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+"about": "general"
+},
+{
+"id": "6si_sctYAS0#159",
+"kind": "history",
+"idea": "Nimzowitsch first realized the best reply to ...cxd4 is not Nxd4",
+"board": "rnbqkbnr/pp3ppp/4p3/3pP3/3p4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+"about": "board"
+},
+{
+"id": "6si_sctYAS0#82",
+"kind": "opening-name",
+"idea": "Nf3 departs from standard Advance theory",
+"board": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/8/PPP2PPP/RNBQKBNR w KQkq - 0 4",
+"about": "board"
+},
+{
+"id": "KNwKz9Ssi8c#0",
+"kind": "principle",
+"idea": "Sound basic principles alone produce the moves of this game",
+"board": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+"about": "general"
+},
+{
+"id": "KNwKz9Ssi8c#10",
+"kind": "principle",
+"idea": "To deepen a theoretical position, check what a strong opening book recommends",
+"board": "r1b1kb1r/1p1n1ppp/p3pn2/2pq4/2NP4/2P2N2/PP3PPP/R1BQKB1R w KQkq - 2 8",
+"about": "general"
+},
+{
+"id": "KNwKz9Ssi8c#100",
+"kind": "principle",
+"idea": "Patiently deploying every piece is what creates these tactics",
+"board": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8",
+"about": "general"
+},
+{
+"id": "KNwKz9Ssi8c#104",
+"kind": "principle",
+"idea": "You cannot survive as Black without developing your pieces",
+"board": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8",
+"about": "general"
+},
+{
+"id": "KNwKz9Ssi8c#109",
+"kind": "opening-name",
+"idea": "This is the Alapin Sicilian, ...d5 line; its tenets are the topic",
+"board": "r1br4/pp1nkpp1/5P2/6p1/2BN4/2P5/PP4PP/R3Q1K1 b - - 0 18",
+"about": "board"
+},
+{
+"id": "KNwKz9Ssi8c#11",
+"kind": "practical",
+"idea": "Use the table of contents to find lines in long opening books",
+"board": "r1b1kb1r/1p1n1ppp/p3pn2/2pq4/2NP4/2P2N2/PP3PPP/R1BQKB1R w KQkq - 2 8",
+"about": "general"
+},
+{
+"id": "KNwKz9Ssi8c#110",
+"kind": "practical",
+"idea": "For roughly 100-150 more rating points, games here get decided in the opening",
+"board": "rnb1kbnr/pp2pppp/8/2pq4/3P4/2P5/PP3PPP/RNBQKBNR b KQkq - 0 4",
+"about": "general"
+},
+{
+"id": "KNwKz9Ssi8c#111",
+"kind": "principle",
+"idea": "Building on opening fundamentals is the right foundation at this level",
+"board": "rnb1kbnr/pp2pppp/8/2pq4/3P4/2P5/PP3PPP/RNBQKBNR b KQkq - 0 4",
+"about": "general"
+},
+{
+"id": "KNwKz9Ssi8c#113",
+"kind": "other-game",
+"idea": "The book backs that ending with a 2008 correspondence game",
+"board": "r1b1kb1r/1p1n1ppp/p4n2/4pN2/2N5/2P5/PP3PPP/R1BBK2R b KQkq - 0 11",
+"about": "try"
+},
+{
+"id": "KNwKz9Ssi8c#114",
+"kind": "habit",
+"idea": "Treat a remembered theory claim with care and check it yourself",
+"board": "r1b1kb1r/pp1q1ppp/2n1pn2/1Np5/3P4/2P2N2/PP3PPP/R1BQKB1R w KQkq - 4 8",
+"about": "general"
+},
+{
+"id": "KNwKz9Ssi8c#116",
+"kind": "other",
+"idea": "Bc4 here is different from the game position",
+"board": "rnb1k1nr/pp2ppbp/6p1/3q4/2Bp4/N1P2N2/PP3PPP/R1BQK2R b KQkq - 1 7",
+"about": "board"
+},
+{
+"id": "KNwKz9Ssi8c#118",
+"kind": "opening-name",
+"idea": "Against the Sicilian, his recommendation is the Alapin with c3",
+"board": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+"about": "board"
+},
+{
+"id": "KNwKz9Ssi8c#119",
+"kind": "opening-name",
+"idea": "...d5 ranks among Black's two most respected Alapin replies",
+"board": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+"about": "board"
+},
+{
+"id": "KNwKz9Ssi8c#12",
+"kind": "history",
+"idea": "A modern Alapin repertoire book covers exactly this line",
+"board": "r1b1kb1r/1p1n1ppp/p3pn2/2pq4/2NP4/2P2N2/PP2BPPP/R1BQK2R b KQkq - 3 8",
+"about": "board"
+},
+{
+"id": "KNwKz9Ssi8c#124",
+"kind": "practical",
+"idea": "Below about 1900 this position is very dangerous for Black",
+"board": "rnb1kbnr/pp2pppp/8/2pq4/8/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 4",
+"about": "board"
+},
+{
+"id": "KNwKz9Ssi8c#132",
+"kind": "history",
+"idea": "Against ...Bg4 there is also Nbd2 to set up Bc4",
+"board": "rnb1kb1r/pp2pppp/5n2/2pq4/3P4/2P2N2/PP3PPP/RNBQKB1R b KQkq - 2 5",
+"about": "try"
+},
+{
+"id": "KNwKz9Ssi8c#14",
+"kind": "other",
+"idea": "The book main line is Be2, with a4 as the alternative",
+"board": "r1b1kb1r/1p1n1ppp/p3pn2/2pq4/2NP4/2P2N2/PP2BPPP/R1BQK2R b KQkq - 3 8",
+"about": "board"
+},
+{
+"id": "KNwKz9Ssi8c#15",
+"kind": "other",
+"idea": "Main line continues ...cxd4 Nxd4",
+"board": "r1b1kb1r/1p1n1ppp/p3pn2/3q4/2Np4/2P2N2/PP2BPPP/R1BQK2R w KQkq - 0 9",
+"about": "board"
+},
+{
+"id": "KNwKz9Ssi8c#172",
+"kind": "practical",
+"idea": "No knockout yet: not enough attackers; resist forcing it",
+"board": "rnb4r/pp3ppp/3kpn2/8/2BNq3/2P1B3/PP3PPP/R2QK2R b KQ - 0 11",
+"about": "board"
+},
+{
+"id": "KNwKz9Ssi8c#2",
+"kind": "opening-name",
+"idea": "After d4 Nf6 Nf3 Black reaches a famous, deeply analysed tabiya",
+"board": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+"about": "board"
+},
+{
+"id": "KNwKz9Ssi8c#215",
+"kind": "history",
+"idea": "The speedrun alternates the Alapin and the Morra Gambit against the Sicilian",
+"board": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+"about": "general"
+},
+{
+"id": "KNwKz9Ssi8c#217",
+"kind": "practical",
+"idea": "With the initiative, squeeze the most out rather than settle for the simple gain",
+"board": "rnb1k2r/pp3ppp/3bpn2/1N1q4/3p4/2P2N2/PP3PPP/R1BQKB1R w KQkq - 2 8",
+"about": "board"
+},
+{
+"id": "KNwKz9Ssi8c#218",
+"kind": "practical",
+"idea": "No need to work out the Qxg2 line now; deal with it if it happens",
+"board": "rnb4r/pp2kppp/3bpn2/1N6/2Bpq3/2P1BN2/PP3PPP/R2QK2R w KQ - 6 10",
+"about": "try"
+},
+{
+"id": "KNwKz9Ssi8c#25",
+"kind": "principle",
+"idea": "At higher levels, opening study means digging into books on critical lines",
+"board": "r1b1kb1r/1p1n1p1p/p2N1np1/4p3/2N5/2P5/PP3PPP/R1BBK2R b KQkq - 1 12",
+"about": "general"
+},
+{
+"id": "KNwKz9Ssi8c#26",
+"kind": "practical",
+"idea": "A low-rated player should not spend hours buried in book theory",
+"board": "rnb1kb1r/1p3ppp/p3pn2/2pq4/3P4/N1P2N2/PP3PPP/R1BQKB1R w KQkq - 0 7",
+"about": "general"
+},
+{
+"id": "KNwKz9Ssi8c#29",
+"kind": "practical",
+"idea": "Even a 2020 book has holes, as engines keep getting stronger",
+"board": "rnb1kb1r/pp3ppp/4pn2/3q4/3p4/N1P2N2/PP3PPP/R1BQKB1R w KQkq - 0 7",
+"about": "general"
+},
+{
+"id": "KNwKz9Ssi8c#30",
+"kind": "practical",
+"idea": "Post-2015 GM books are a reliable base, but not to trust blindly",
+"board": "rnb1kb1r/pp3ppp/4pn2/1N1q4/3p4/2P2N2/PP3PPP/R1BQKB1R b KQkq - 1 7",
+"about": "general"
+},
+{
+"id": "KNwKz9Ssi8c#37",
+"kind": "principle",
+"idea": "...Na6 is a standard defence whenever an enemy knight lands on b5",
+"board": "r1b1kb1r/pp3ppp/n3pn2/1N1q4/3p4/2P2N2/PP3PPP/R1BQKB1R w KQkq - 6 10",
+"about": "general"
+},
+{
+"id": "KNwKz9Ssi8c#38",
+"kind": "other-game",
+"idea": "The Jobava London is another opening with an early Nb5",
+"board": "r1b1kb1r/pp3ppp/n3pn2/1N1q4/3p4/2P2N2/PP3PPP/R1BQKB1R w KQkq - 6 10",
+"about": "general"
+},
+{
+"id": "KNwKz9Ssi8c#41",
+"kind": "other",
+"idea": "Against ...Nc6 White again jumps Nb5",
+"board": "r1b1kb1r/pp3ppp/n3pn2/1N1q4/3p4/2P2N2/PP3PPP/R1BQKB1R w KQkq - 6 10",
+"about": "board"
+},
+{
+"id": "KNwKz9Ssi8c#44",
+"kind": "other",
+"idea": "Book line: ...Be7 Bb5+ ...Bd7, then Qe2 keeps the tension",
+"board": "r1b1kb1r/pp3ppp/n3pn2/1N1q4/3p4/2P2N2/PP3PPP/R1BQKB1R w KQkq - 2 8",
+"about": "try"
+},
+{
+"id": "KNwKz9Ssi8c#53",
+"kind": "habit",
+"idea": "Winning a rook in a line is not the end; keep calculating",
+"board": "r1b1kb1r/pp3ppp/2n1pn2/2pq4/3P4/N1P2N2/PP3PPP/R1BQKB1R w KQkq - 2 7",
+"about": "general"
+},
+{
+"id": "KNwKz9Ssi8c#57",
+"kind": "practical",
+"idea": "He missed Nf3 from afar but still likes his Bc4 choice",
+"board": "rnb1k2r/1p3ppp/4pn2/1B2N3/8/2P5/PP3PPP/R1B1K2R b KQk - 0 12",
+"about": "board"
+},
+{
+"id": "KNwKz9Ssi8c#58",
+"kind": "other",
+"idea": "The Be3 idea also features in the ...g6 line",
+"board": "rnb1k2r/1p3ppp/4pn2/1B2N3/8/2P5/PP3PPP/R1B1K2R b KQk - 0 12",
+"about": "board"
+},
+{
+"id": "KNwKz9Ssi8c#60",
+"kind": "other",
+"idea": "After Nf3 Bg7 White again plays Na3",
+"board": "rnb1kbnr/pp2pp1p/6p1/2pq4/3P4/2P2N2/PP3PPP/RNBQKB1R b KQkq - 1 5",
+"about": "board"
+},
+{
+"id": "KNwKz9Ssi8c#61",
+"kind": "other",
+"idea": "In an old line White meets ...cxd4 with Bc4, not a recapture",
+"board": "rnb1kbnr/pp2pp1p/6p1/2pq4/3P4/2P2N2/PP3PPP/RNBQKB1R b KQkq - 1 5",
+"about": "board"
+},
+{
+"id": "KNwKz9Ssi8c#82",
+"kind": "principle",
+"idea": "In such positions be patient and improve your pieces",
+"board": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8",
+"about": "general"
+},
+{
+"id": "KNwKz9Ssi8c#99",
+"kind": "habit",
+"idea": "When the game turns tactical, calculate precisely and seek creative ideas",
+"board": "rnb1k1nr/pp2ppbp/6p1/8/2Bpq3/N1P2N2/PP3PPP/R1BQK2R w KQkq - 2 8",
+"about": "general"
+},
+{
+"id": "Y-a6cV08zDM#138",
+"kind": "other",
+"idea": "Qxd3 transposes to the game position after d5 and castling",
+"board": "r1b2k1r/pp2q1p1/2p2bB1/3p2p1/2n5/2PQB3/PP3PPP/RN2K2R w KQ - 0 17",
+"about": "try"
+},
+{
+"id": "Y-a6cV08zDM#144",
+"kind": "other",
+"idea": "Avoid tunnel vision: combine mating ideas with other tactics",
+"board": "r4k1r/pp4p1/2p2bQ1/3pqbp1/8/2P1B1P1/PP3P1P/RN3RK1 w - - 1 21",
+"about": "try"
+},
+{
+"id": "Y-a6cV08zDM#150",
+"kind": "other",
+"idea": "Tactically sharp opponents often crack first; keep composure and outlast them in calculation",
+"board": "r1b2k1r/pp2q1p1/2p2bB1/3pn1p1/8/2PpBQ2/PP3PPP/RN3RK1 w - - 2 17",
+"about": "board"
+},
+{
+"id": "Y-a6cV08zDM#154",
+"kind": "practical",
+"idea": "Clock: need to speed up a little here",
+"board": "r1b2k1r/pp1pq1p1/2p2bB1/5Qp1/2n5/2PpB3/PP3PPP/RN2K2R w KQ - 4 15",
+"about": "general"
+},
+{
+"id": "Y-a6cV08zDM#155",
+"kind": "habit",
+"idea": "When a genuinely complex line appears, stop and calculate it through",
+"board": "r1b2k1r/pp1pq1p1/2p2bB1/5Qp1/2n5/2PpB3/PP3PPP/RN3RK1 b - - 5 15",
+"about": "general"
+},
+{
+"id": "Y-a6cV08zDM#158",
+"kind": "practical",
+"idea": "No need to premove in a won ending with enough time",
+"board": "r6r/pp2k1p1/2p2b2/3p4/6N1/2P5/PP4PP/5RK1 w - - 1 27",
+"about": "general"
+},
+{
+"id": "Y-a6cV08zDM#159",
+"kind": "practical",
+"idea": "For a professional, 11 seconds is plenty to finish a won ending",
+"board": "r6r/pp2k1p1/2p2b2/3p4/6N1/2P5/PP4PP/5RK1 w - - 1 27",
+"about": "general"
+},
+{
+"id": "Y-a6cV08zDM#160",
+"kind": "practical",
+"idea": "Suspect cheating? Review the game with an engine before accusing",
+"board": "r1bqkbnr/pppp1ppp/2n5/8/2BpP3/5N2/PPP2PPP/RNBQK2R b KQkq - 1 4",
+"about": "general"
+},
+{
+"id": "Y-a6cV08zDM#161",
+"kind": "practical",
+"idea": "Accuracy scores mean little in short games; 90+ is rare below 2200",
+"board": "r1bqkbnr/pppp1ppp/2n5/8/2BpP3/5N2/PPP2PPP/RNBQK2R b KQkq - 1 4",
+"about": "general"
+},
+{
+"id": "Y-a6cV08zDM#162",
+"kind": "practical",
+"idea": "Cheaters often pick 2nd/3rd engine moves; one mistake doesn't clear them",
+"board": "r1bqkbnr/pppp1ppp/2n5/8/2BpP3/5N2/PPP2PPP/RNBQK2R b KQkq - 1 4",
+"about": "general"
+},
+{
+"id": "Y-a6cV08zDM#163",
+"kind": "practical",
+"idea": "Time spent per move is a strong indicator in fair-play checks",
+"board": "r1bqk1nr/ppppbppp/2n5/8/2BpP3/5N2/PPP2PPP/RNBQK2R w KQkq - 2 5",
+"about": "general"
+},
+{
+"id": "Y-a6cV08zDM#164",
+"kind": "practical",
+"idea": "Even strong players hallucinate; it happens, keep going",
+"board": "r1bq1k1r/pp1pbBpp/2p4B/n4Q2/4P3/2Pp1N2/PP3PPP/RN2K2R b KQ - 0 11",
+"about": "general"
+},
+{
+"id": "Y-a6cV08zDM#166",
+"kind": "other",
+"idea": "Engines need depth before they find the Qe4 resource",
+"board": "r1b2k1r/pp1p2p1/2p2b2/n5p1/4B3/2Pp4/PP3PPP/RNB1K2R b KQ - 0 16",
+"about": "try"
+},
+{
+"id": "Y-a6cV08zDM#172",
+"kind": "practical",
+"idea": "Such players can be strong in the opening; keep playing and outlast them in calculation",
+"board": "r1b2k1r/pp2q1p1/2p2bB1/3pn1p1/8/2PpBQ2/PP3PPP/RN3RK1 w - - 2 17",
+"about": "general"
+},
+{
+"id": "Y-a6cV08zDM#173",
+"kind": "principle",
+"idea": "A defensive fork: one move that defends two attacked pieces at once",
+"board": "r1bqk1nr/pppp1ppp/2n5/2bQ4/2B1P3/2p2N2/PP3PPP/RNB1K2R b KQkq - 1 6",
+"about": "general"
+},
+{
+"id": "Y-a6cV08zDM#174",
+"kind": "habit",
+"idea": "Before abandoning an idea, check what happens with a different move order",
+"board": "r1bqk1nr/pppp1ppp/2n5/2b5/2B1P3/2p2N2/PP3PPP/RNBQK2R w KQkq - 4 8",
+"about": "general"
+},
+{
+"id": "Y-a6cV08zDM#182",
+"kind": "practical",
+"idea": "He considered the Stafford Gambit instead of meeting the Scotch normally",
+"board": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+"about": "general"
+},
+{
+"id": "Y-a6cV08zDM#94",
+"kind": "other",
+"idea": "White ends up with a pawn on e5 in an unusual structure",
+"board": "r2qkb1r/pppb1ppp/2n5/1B1pP3/3Nn3/8/PPP2PPP/RNBQK2R w KQkq - 1 8",
+"about": "try"
+},
+{
+"id": "Y-a6cV08zDM#95",
+"kind": "other",
+"idea": "Recommended to tactical players: relatively easy to learn",
+"board": "r2qkb1r/pppb1ppp/2n5/1B1pP3/3Nn3/8/PPP2PPP/RNBQK2R w KQkq - 1 8",
+"about": "try"
+},
+{
+"id": "Y-a6cV08zDM#99",
+"kind": "other",
+"idea": "A defensive fork defends two attacked pieces with one move",
+"board": "r1b1k1nr/ppppqppp/2n5/2bQ4/2B1P3/2p2N2/PP3PPP/RNB1K2R w KQkq - 2 7",
+"about": "try"
+},
+{
+"id": "lLkqjBOGgek#139",
+"kind": "opening-name",
+"idea": "White's main move g4 leads to very sharp play",
+"board": "rn1qk1nr/pp2bppp/2p5/3p1b2/3P1BP1/2N1P3/PP3P1P/R2QKBNR w KQkq - 1 13",
+"about": "try"
+},
+{
+"id": "lLkqjBOGgek#141",
+"kind": "opening-name",
+"idea": "Bg5 is the main move here; players avoid the bishop trade",
+"board": "rnbqk1nr/pp3ppp/2pb4/3p2B1/3P4/2N2N2/PP2PPPP/R2QKB1R b KQkq - 3 11",
+"about": "board"
+},
+{
+"id": "lLkqjBOGgek#142",
+"kind": "opening-name",
+"idea": "Main line continues ...Ne7; ...Nf6 is slightly odd",
+"board": "rnbqk2r/pp2nppp/2pb4/3p2B1/3P4/2N2N2/PP2PPPP/R2QKB1R w KQkq - 4 12",
+"about": "board"
+},
+{
+"id": "lLkqjBOGgek#150",
+"kind": "other",
+"idea": "Club players make stock moves that do not fit the position",
+"board": "r4rk1/pp1n1ppp/2pb1n2/3p1b2/3P4/2N1PN1P/PP2BPP1/R2Q1KR1 w - - 1 16",
+"about": "board"
+},
+{
+"id": "lLkqjBOGgek#159",
+"kind": "opening-name",
+"idea": "cxd5 exd5 gives the Carlsbad structure",
+"board": "r3r1k1/pp3ppp/2pq1n2/5b2/3Pp3/4P2P/PP1QBPPN/R3R1K1 w - - 2 16",
+"about": "try"
+},
+{
+"id": "lLkqjBOGgek#170",
+"kind": "practical",
+"idea": "Solid QGD serves as a gateway to learning sharper openings later",
+"board": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+"about": "general"
+},
+{
+"id": "lLkqjBOGgek#171",
+"kind": "other-game",
+"idea": "...Be7-first move order is a top grandmaster's choice (Andrew Tang)",
+"board": "rnbqk1nr/ppp1bppp/4p3/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+"about": "general"
+},
+{
+"id": "lLkqjBOGgek#172",
+"kind": "principle",
+"idea": "Don't obey 'don't move a piece twice' blindly; judge the position",
+"board": "rnbqk1nr/pp3ppp/2pb4/3p4/3P1B2/2N2N2/PP2PPPP/R2QKB1R w KQkq - 2 7",
+"about": "general"
+},
+{
+"id": "lLkqjBOGgek#174",
+"kind": "principle",
+"idea": "Master quiet, boring positions first to handle complex ones later",
+"board": "rn2k1nr/pp3ppp/2pq4/3p1b2/3P4/2N1PN2/PP2BPPP/R2QK2R b KQkq - 2 9",
+"about": "general"
+},
+{
+"id": "lLkqjBOGgek#178",
+"kind": "principle",
+"idea": "No way to know in advance an attack fails; that's why attacks fail",
+"board": "r3r1k1/pp3ppp/2pq1n2/5b2/3Pp3/4P2P/PP1QBPPN/R1R3K1 b - - 3 16",
+"about": "general"
+},
+{
+"id": "lLkqjBOGgek#180",
+"kind": "practical",
+"idea": "Context decides: OTB he'd ignore a5, here deny counterplay",
+"board": "r5k1/1p4pp/2pqr3/3n1p2/p2Pp3/P3P2P/1PRQ1PP1/R4NK1 w - - 0 23",
+"about": "general"
+},
+{
+"id": "lLkqjBOGgek#181",
+"kind": "principle",
+"idea": "Saving a pawn can cost time that lets the defender regroup",
+"board": "r5k1/1p4pp/2pqr3/3n1p2/p2Pp3/P3P2P/1PRQ1PP1/R4NK1 w - - 0 23",
+"about": "general"
+},
+{
+"id": "lLkqjBOGgek#186",
+"kind": "habit",
+"idea": "Study the opening on your own with an opening explorer",
+"board": "rnbqk1nr/ppp1bppp/8/3p4/3P4/2N5/PP2PPPP/R1BQKBNR w KQkq - 0 9",
+"about": "general"
+},
+{
+"id": "lLkqjBOGgek#187",
+"kind": "practical",
+"idea": "Adapting to unfamiliar positions develops around 1900-2000 strength",
+"board": "r4rk1/pp1n1ppp/2pb1n2/3p1b2/3P4/2N1PN1P/PP2BPP1/R2Q1KR1 w - - 1 16",
+"about": "general"
+},
+{
+"id": "lLkqjBOGgek#188",
+"kind": "principle",
+"idea": "A good pawn structure can still be a poor king shelter",
+"board": "rnb1k1nr/pp2bppp/2pB4/3p4/3P4/2N1PN2/PP3PPP/R2QKB1R b KQkq - 0 11",
+"about": "general"
+},
+{
+"id": "lLkqjBOGgek#189",
+"kind": "history",
+"idea": "Many QGD lines do feature queenside castling for Black",
+"board": "rnb1k1nr/pp2bppp/2pB4/3p4/3P4/2N1PN2/PP3PPP/R2QKB1R b KQkq - 0 11",
+"about": "general"
+},
+{
+"id": "lLkqjBOGgek#196",
+"kind": "principle",
+"idea": "Black's rook is tied to b7, but White's queen is tied to attacking it",
+"board": "r3k1nr/pp1n1ppp/2pq4/3p1b2/3P4/2N1PN2/PP2BPPP/R2QK2R w KQkq - 3 10",
+"about": "board"
+},
+{
+"id": "lLkqjBOGgek#198",
+"kind": "practical",
+"idea": "Nobody can know in advance when an attack will fail",
+"board": "r3r1k1/pp3ppp/2pq1n2/5b2/3Pp3/4P2P/PP1QBPPN/R3R1K1 w - - 2 16",
+"about": "general"
+},
+{
+"id": "lLkqjBOGgek#199",
+"kind": "habit",
+"idea": "Ask what each piece does; the d5 knight may also jump to f4",
+"board": "r3r1k1/pp3ppp/2pq4/3n1b2/3Pp3/4P2P/PP1QBPPN/R1R3K1 w - - 4 17",
+"about": "board"
+},
+{
+"id": "lLkqjBOGgek#200",
+"kind": "practical",
+"idea": "Even a low-rated opponent sometimes finds a grandmaster move",
+"board": "r3r1k1/1p3ppp/2pq4/p2n1b2/3Pp3/P3P2P/1P1QBPPN/R1R3K1 w - - 0 18",
+"about": "general"
+},
+{
+"id": "lLkqjBOGgek#238",
+"kind": "habit",
+"idea": "Explore the opening yourself with an opening explorer",
+"board": "rnbqk1nr/pp2bppp/2p5/3p4/3P1B2/2N1P3/PP3PPP/R2QKBNR b KQkq - 0 10",
+"about": "general"
+},
+{
+"id": "lLkqjBOGgek#245",
+"kind": "practical",
+"idea": "...f6 is hard to find because it looks awkward",
+"board": "r5k1/1p4pp/2pqrp2/p2n4/3Pp1N1/P3P2P/1PRQ1PP1/R5K1 w - - 0 21",
+"about": "board"
+},
+{
+"id": "lLkqjBOGgek#28",
+"kind": "other",
+"idea": "The rook guards b7 but White's queen is equally tied to it",
+"board": "r3k1nr/pp1n1ppp/2pq4/3p1b2/3P4/2N1PN2/PP2BPPP/R2QK2R w KQkq - 3 10",
+"about": "try"
+}
+]
