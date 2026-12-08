@@ -1,0 +1,114 @@
+[
+ {
+  "id": "1671V8LrEwk#69",
+  "idea": "Win by pushing the d-pawn or forcing a queen trade via Nb3",
+  "kind": "endgame-technique",
+  "verdict": "partial",
+  "fact": {
+   "computer": "boardPlanFacts",
+   "text": "Your passed pawn on d5 is the trump here — push it and make them deal with the promotion.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": "has the d-pawn push; needs the second winning route: force a queen trade via Nb3"
+ },
+ {
+  "id": "1671V8LrEwk#84",
+  "idea": "In endgames, choose the luft pawn deliberately rather than automatic h6",
+  "kind": "endgame-technique",
+  "verdict": "covered",
+  "fact": {
+   "computer": "squareReads",
+   "text": "Your king has no flight square off the back rank, so the last safety step is luft. Make it with g6, not h6: h6 would leave your king h7, a square their bishop on f1 can cover. g6 weakens the dark squares, and that does not matter: they have no dark-squared bishop.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "26ZXZEiudhA#136",
+  "idea": "...Rc8 forces his rook passive; then just collect pawns",
+  "kind": "endgame-technique",
+  "verdict": "partial",
+  "fact": {
+   "computer": "pinPressureConcept",
+   "text": "Their bishop pins your c-pawn to your king. A pinned piece is stuck: if they pile on, break the pin or add a defender first. Rc8 is the pile-on.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": "says …Rc8 piles on the pin; needs the endgame plan: it forces his rook passive, then collect pawns"
+ },
+ {
+  "id": "26ZXZEiudhA#137",
+  "idea": "Endgame: turn on the vacuum cleaner, pick up the weak pawns",
+  "kind": "endgame-technique",
+  "verdict": "covered",
+  "fact": {
+   "computer": "boardPlanFacts",
+   "text": "They have an isolated pawn on e7, so trade pieces and pile onto it: in the endgame it falls.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "26ZXZEiudhA#138",
+  "idea": "Targets: the f5 pawn just created and the h-pawn",
+  "kind": "endgame-technique",
+  "verdict": "covered",
+  "fact": {
+   "computer": "planIdeas",
+   "text": "Your pawn on f5 stands in their half, and no pawn of yours is left that can guard it. That makes it a target to surround and win: …Rc5 or …Rf4 adds another attacker.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "26ZXZEiudhA#140",
+  "idea": "Ignore his threats; the h-pawn runs too fast to be stopped",
+  "kind": "endgame-technique",
+  "verdict": "missing",
+  "fact": null,
+  "needs": "runner vs threats: ignore his threats, the h-pawn queens too fast to be stopped (count the race)"
+ },
+ {
+  "id": "26ZXZEiudhA#142",
+  "idea": "Use a tactic to lure his king to c3, a checkable square",
+  "kind": "endgame-technique",
+  "verdict": "partial",
+  "fact": {
+   "computer": "moveAspects",
+   "text": "They go Rxc3+, which checks the king, forcing a reply.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": "says Rxc3+ checks; needs the purpose: the tactic lures the king to c3, a square where it can be checked again"
+ },
+ {
+  "id": "26ZXZEiudhA#143",
+  "idea": "Then promote with check and finish with a ladder mate",
+  "kind": "endgame-technique",
+  "verdict": "partial",
+  "fact": {
+   "computer": "tryLines",
+   "text": "After …Kh7 Kxc1: their plan in the best line: …h1=Q+ queens, then after Kd2, …Qxf3 takes your pawn on f3.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": "has the promotion with check; needs the finish: then a ladder mate with the two rooks/queen"
+ },
+ {
+  "id": "26ZXZEiudhA#190",
+  "idea": "After White's Re3, ...g5 fixes the f5 pawn as a lone target",
+  "kind": "endgame-technique",
+  "verdict": "partial",
+  "fact": {
+   "computer": "buildReviewMoveTeachingFact",
+   "text": "They go g5, which bears down on f4, holding back your f-pawn.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": "says …g5 holds the f-pawn; needs: it fixes f5 as a lone target after Re3"
+ }
+]

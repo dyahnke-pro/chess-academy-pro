@@ -1,0 +1,36 @@
+[
+ {
+  "id": "2Mys0GRUgM4#59",
+  "idea": "Identify Black's real threats before moving",
+  "kind": "other",
+  "verdict": "covered",
+  "fact": {
+   "computer": "habitMoments",
+   "text": "The position is dynamic: nine captures are on the board for the two sides, so what was true a move ago can change with every move. Re-check the threats each turn.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "2Mys0GRUgM4#82",
+  "idea": "Judge danger concretely, not by how scary it looks",
+  "kind": "other",
+  "verdict": "missing",
+  "fact": null,
+  "needs": "danger judged concretely: their attack looks scary, but count what actually reaches your king (no fact says it is less than it looks)"
+ },
+ {
+  "id": "2Mys0GRUgM4#91",
+  "idea": "King hunt: don't rush the first check; map the escape route first",
+  "kind": "other",
+  "verdict": "partial",
+  "fact": {
+   "computer": "habitMoments",
+   "text": "There is a forced mate in 2 here. See the whole line in your head, every check and every reply, before you play the first move.",
+   "move": "next Rh8+",
+   "factId": "habitMoments:method~plan~30~0~~"
+  },
+  "needs": "says calculate the forced mate; needs the king-hunt method: map the escape route (e8-d8-c7) before the first check"
+ }
+]

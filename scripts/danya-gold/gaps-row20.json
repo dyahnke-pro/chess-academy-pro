@@ -1,0 +1,15 @@
+[
+ {
+  "id": "475QvJRimkI#177",
+  "idea": "He only noticed ...O-O-O was possible when ...Qc7 came",
+  "kind": "other",
+  "verdict": "covered",
+  "fact": {
+   "computer": "habitMoments",
+   "text": "Notice what Qc7 also does: it clears the way, and their king can castle queenside now with O-O-O, so it can pick either wing. Keep that option of theirs in mind when you plan your attack.",
+   "move": "next Qc7",
+   "factId": "habitMoments:method~plan~30~0~~"
+  },
+  "needs": null
+ }
+]

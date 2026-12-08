@@ -1,0 +1,15 @@
+[
+ {
+  "id": "1671V8LrEwk#58",
+  "idea": "Take the offered rook and pawn; no reason not to",
+  "kind": "other",
+  "verdict": "covered",
+  "fact": {
+   "computer": "attackerDefenderCount",
+   "text": "Count the attackers and defenders on their queen on f5: one attacks it and nothing guards it — more attackers than defenders, so it falls.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ }
+]

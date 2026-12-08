@@ -1,0 +1,28 @@
+[
+ {
+  "id": "2Mys0GRUgM4#65",
+  "idea": "Don't fear …Rd8 just because it hits the queen; it has many squares",
+  "kind": "other",
+  "verdict": "partial",
+  "fact": {
+   "computer": "planIdeas",
+   "text": "…Rfd8 hits your queen on d2 and puts a rook on the open d-file: a fair plan. The engine prefers …Nd4, about half a pawn better.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": "says …Rd8 hits the queen and several replies are equal; needs: do not fear it, the queen has many safe squares"
+ },
+ {
+  "id": "6si_sctYAS0#64",
+  "idea": "With the f8 bishop out Black could castle and gain a development lead",
+  "kind": "other",
+  "verdict": "covered",
+  "fact": {
+   "computer": "planOfTheBoard",
+   "text": "Their own bishop on f8 blocks castling. Their plan: develop it, then castle.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ }
+]

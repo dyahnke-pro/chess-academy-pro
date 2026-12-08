@@ -1,0 +1,106 @@
+[
+ {
+  "id": "2Mys0GRUgM4#31",
+  "idea": "Opening the centre is fine now since Black gave a pawn",
+  "kind": "plan-change",
+  "verdict": "covered",
+  "fact": {
+   "computer": "planIdeas",
+   "text": "You are a pawn up, so opening lines with dxc6 suits you: the d-file has no pawn of yours on it now.",
+   "move": "into dxc6",
+   "factId": "planIdeas:plan-idea:material-open:w:c6"
+  },
+  "needs": null
+ },
+ {
+  "id": "2Mys0GRUgM4#75",
+  "idea": "Resume the Sämisch kingside attack",
+  "kind": "plan-change",
+  "verdict": "covered",
+  "fact": {
+   "computer": "knownAttack",
+   "text": "A textbook pattern: castled on opposite sides, a hook on g6 in front of their king, and your king safe on the other wing — so the pawn storm from f3 to f5 is the plan, with nothing of yours left behind.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "475QvJRimkI#53",
+  "idea": "f7 no longer matters once Black castles long",
+  "kind": "plan-change",
+  "verdict": "covered",
+  "fact": {
+   "computer": "planIdeas",
+   "text": "Their king on e8 can only castle long now, so their pawn on f7 stops mattering as a target: your Bd3 leaves it alone.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "475QvJRimkI#62",
+  "idea": "Dynamic position: what was fine last move now is a threat",
+  "kind": "plan-change",
+  "verdict": "partial",
+  "fact": {
+   "computer": "planIdeas",
+   "text": "Their …Ng8 frees their pawn on f7: …f6 or …f5 can come now, and a push hits your pawn on e4.",
+   "move": "next Ng8",
+   "factId": "planIdeas:plan-idea:pawn-freed:b:f7-e4"
+  },
+  "needs": "says …Ng8 lets …f6/…f5 come; needs the frame: a dynamic position, what was fine last move is now a threat"
+ },
+ {
+  "id": "6si_sctYAS0#52",
+  "idea": "...f6 changes everything; drop the c3/Nbd2 scheme and stay flexible",
+  "kind": "plan-change",
+  "verdict": "partial",
+  "fact": {
+   "computer": "tryLines",
+   "text": "c3 is about as good as Nbd2, and you stay winning.",
+   "move": "into f6",
+   "factId": "tryLines:try:c2c3:verdict:"
+  },
+  "needs": "says c3 and Nbd2 are equal; needs the plan change: …f6 changes everything, drop the c3/Nbd2 scheme and stay flexible"
+ },
+ {
+  "id": "6si_sctYAS0#107",
+  "idea": "Bb5 is good now because ...f6 changed the position",
+  "kind": "plan-change",
+  "verdict": "covered",
+  "fact": {
+   "computer": "planIdeas",
+   "text": "Their pawn on f6 is offered. Two answers: Bb5 ignores it and is the engine's choice and taking with exf6 is about half a pawn worse.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "6si_sctYAS0#125",
+  "idea": "After ...f6 switch the target from c4 to e6, shielding the king",
+  "kind": "plan-change",
+  "verdict": "covered",
+  "fact": {
+   "computer": "planIdeas",
+   "text": "Their …f6 changes the plan: their pawn on e6 has no pawn left that can guard it, so it is a new target, next to c4. It is also the pawn in front of their king on e8.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "6si_sctYAS0#151",
+  "idea": "Main lesson: switch plans immediately when the opponent changes the structure",
+  "kind": "plan-change",
+  "verdict": "partial",
+  "fact": {
+   "computer": "tryLines",
+   "text": "After …Nc6 c3: …cxd4 changes the structure: after cxd4 takes back, your pawn on d4 has no pawn left that can guard it, so it becomes a target.",
+   "move": "into cxd4",
+   "factId": "tryLines:try:b8c6:plan:d4"
+  },
+  "needs": "says the structure changed; needs the lesson: switch plans at once when the opponent changes the structure"
+ }
+]

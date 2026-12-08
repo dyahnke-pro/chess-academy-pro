@@ -1,0 +1,225 @@
+{
+ "note": "Gap judge, 5 gold games (1671V8LrEwk, 26ZXZEiudhA, 2Mys0GRUgM4, 475QvJRimkI, 6si_sctYAS0). Judged by reading against audit-reports/danya-benchmark-facts-rerun2.jsonl (ideas that had no computer) and the hand-judged same-facts in audit-reports/danya-benchmark.json (ideas already calculated). Dropped ideas (dropped:true / ledger repeats, 16) excluded. other-kind ideas assigned to rows 17-26 by sub-kind; history in row 14, other-game in row 25. No idea refuted.",
+ "rows": {
+  "6": {
+   "kinds": [
+    "decision-weight"
+   ],
+   "n": 40,
+   "covered": 14,
+   "partial": 20,
+   "missing": 6,
+   "refuted": 0,
+   "noBoard": 0
+  },
+  "7": {
+   "kinds": [
+    "piece-square"
+   ],
+   "n": 41,
+   "covered": 24,
+   "partial": 12,
+   "missing": 4,
+   "refuted": 0,
+   "noBoard": 1
+  },
+  "9": {
+   "kinds": [
+    "trade"
+   ],
+   "n": 16,
+   "covered": 6,
+   "partial": 7,
+   "missing": 3,
+   "refuted": 0,
+   "noBoard": 0
+  },
+  "10": {
+   "kinds": [
+    "king-safety"
+   ],
+   "n": 21,
+   "covered": 11,
+   "partial": 7,
+   "missing": 3,
+   "refuted": 0,
+   "noBoard": 0
+  },
+  "11": {
+   "kinds": [
+    "pawn-break",
+    "weakness"
+   ],
+   "n": 39,
+   "covered": 24,
+   "partial": 9,
+   "missing": 5,
+   "refuted": 0,
+   "noBoard": 1
+  },
+  "12": {
+   "kinds": [
+    "endgame-technique"
+   ],
+   "n": 9,
+   "covered": 3,
+   "partial": 5,
+   "missing": 1,
+   "refuted": 0,
+   "noBoard": 0
+  },
+  "13": {
+   "kinds": [
+    "plan-change"
+   ],
+   "n": 8,
+   "covered": 5,
+   "partial": 3,
+   "missing": 0,
+   "refuted": 0,
+   "noBoard": 0
+  },
+  "14": {
+   "kinds": [
+    "history",
+    "opening-name"
+   ],
+   "n": 41,
+   "covered": 20,
+   "partial": 11,
+   "missing": 9,
+   "refuted": 0,
+   "noBoard": 1
+  },
+  "15": {
+   "kinds": [
+    "habit",
+    "practical"
+   ],
+   "n": 62,
+   "covered": 17,
+   "partial": 9,
+   "missing": 17,
+   "refuted": 0,
+   "noBoard": 19
+  },
+  "16": {
+   "kinds": [
+    "principle"
+   ],
+   "n": 34,
+   "covered": 6,
+   "partial": 2,
+   "missing": 7,
+   "refuted": 0,
+   "noBoard": 19
+  },
+  "17": {
+   "kinds": [
+    "other"
+   ],
+   "n": 2,
+   "covered": 1,
+   "partial": 1,
+   "missing": 0,
+   "refuted": 0,
+   "noBoard": 0
+  },
+  "19": {
+   "kinds": [
+    "other"
+   ],
+   "n": 3,
+   "covered": 1,
+   "partial": 1,
+   "missing": 0,
+   "refuted": 0,
+   "noBoard": 1
+  },
+  "20": {
+   "kinds": [
+    "other"
+   ],
+   "n": 1,
+   "covered": 1,
+   "partial": 0,
+   "missing": 0,
+   "refuted": 0,
+   "noBoard": 0
+  },
+  "21": {
+   "kinds": [
+    "other"
+   ],
+   "n": 1,
+   "covered": 0,
+   "partial": 0,
+   "missing": 1,
+   "refuted": 0,
+   "noBoard": 0
+  },
+  "22": {
+   "kinds": [
+    "other"
+   ],
+   "n": 2,
+   "covered": 1,
+   "partial": 0,
+   "missing": 1,
+   "refuted": 0,
+   "noBoard": 0
+  },
+  "23": {
+   "kinds": [
+    "other"
+   ],
+   "n": 1,
+   "covered": 1,
+   "partial": 0,
+   "missing": 0,
+   "refuted": 0,
+   "noBoard": 0
+  },
+  "24": {
+   "kinds": [
+    "other"
+   ],
+   "n": 3,
+   "covered": 1,
+   "partial": 1,
+   "missing": 1,
+   "refuted": 0,
+   "noBoard": 0
+  },
+  "25": {
+   "kinds": [
+    "other-game"
+   ],
+   "n": 1,
+   "covered": 0,
+   "partial": 0,
+   "missing": 1,
+   "refuted": 0,
+   "noBoard": 0
+  },
+  "26": {
+   "kinds": [
+    "other"
+   ],
+   "n": 2,
+   "covered": 0,
+   "partial": 0,
+   "missing": 2,
+   "refuted": 0,
+   "noBoard": 0
+  }
+ },
+ "total": {
+  "n": 327,
+  "covered": 136,
+  "partial": 88,
+  "missing": 61,
+  "refuted": 0,
+  "noBoard": 42
+ }
+}

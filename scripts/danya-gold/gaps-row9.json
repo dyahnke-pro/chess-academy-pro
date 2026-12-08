@@ -1,0 +1,195 @@
+[
+ {
+  "id": "1671V8LrEwk#17",
+  "idea": "Nc3 offers Black a favourable trade",
+  "kind": "trade",
+  "verdict": "partial",
+  "fact": {
+   "computer": "structureRules",
+   "text": "They want to keep the pieces on and play actively: the pawn on d4 gives their pieces the squares beside it, and every trade makes it weaker.",
+   "move": "into Nc3",
+   "factId": "structureRule:iqp:iqp-owner:w:d4"
+  },
+  "needs": "says trades weaken their d4 pawn; needs it on Nc3: it offers …Nxc3, a trade that favours Black"
+ },
+ {
+  "id": "1671V8LrEwk#29",
+  "idea": "Take on c3 to simplify when ahead",
+  "kind": "trade",
+  "verdict": "covered",
+  "fact": {
+   "computer": "habitMoments",
+   "text": "You are two pawns up, and Bxc3 trades like for like. When you are ahead, trade pieces: every trade leaves your extra material counting for more.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "1671V8LrEwk#64",
+  "idea": "Trades favour the side that is materially ahead",
+  "kind": "trade",
+  "verdict": "covered",
+  "fact": {
+   "computer": "boardPlanFacts",
+   "text": "On top of that, work to convert your extra material. Here's how: trade pieces, keep the pawns, and keep it simple — every trade makes the exchange count for more.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "26ZXZEiudhA#31",
+  "idea": "Trade on e7 to simplify, leaving Black a bad light bishop",
+  "kind": "trade",
+  "verdict": "covered",
+  "fact": {
+   "computer": "squareReads",
+   "text": "The trade leaves them the light-squared bishop on c8, a bad bishop shut in behind their own pawns on b7 and e6.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "26ZXZEiudhA#82",
+  "idea": "No need for Nxd7: White's knight is good, Black's bishop bad",
+  "kind": "trade",
+  "verdict": "missing",
+  "fact": null,
+  "needs": "trade judgement against Nxd7: keep the knight — White's knight is good, Black's bishop bad, so trading it helps Black"
+ },
+ {
+  "id": "26ZXZEiudhA#83",
+  "idea": "Trading on d7 would also help Black's rooks reach the d-file",
+  "kind": "trade",
+  "verdict": "partial",
+  "fact": {
+   "computer": "tryLines",
+   "text": "If …Rxd7, they win back your knight on d7.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": "shows …Rxd7; needs the consequence: the recapture brings their rook to the d-file"
+ },
+ {
+  "id": "26ZXZEiudhA#126",
+  "idea": "A piece up, a queen trade suits Black; otherwise win another pawn",
+  "kind": "trade",
+  "verdict": "missing",
+  "fact": null,
+  "needs": "a piece up, a queen trade suits Black; if White avoids it, Black wins another pawn (trade-or-material choice)"
+ },
+ {
+  "id": "26ZXZEiudhA#135",
+  "idea": "...c4 is a good trade: attack kept and the c-file opens to c3",
+  "kind": "trade",
+  "verdict": "partial",
+  "fact": {
+   "computer": "moveJob",
+   "text": "They go c4, which joins their rook on b4 against your knight on b3, and gives their bishop an anchor on d3, a square no pawn of yours can hit.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": "says …c4 keeps the attack on b3; needs the trade judgement: a good trade, and the c-file opens to c3"
+ },
+ {
+  "id": "2Mys0GRUgM4#42",
+  "idea": "If the d7 bishop moves, trade queens: great when two pawns up",
+  "kind": "trade",
+  "verdict": "partial",
+  "fact": {
+   "computer": "computeMoveFundamentals",
+   "text": "You go Qxd6, which lines up on their queen on d8 through d7: when that piece moves, the queen is hit.",
+   "move": "into Qxd6",
+   "factId": "moveFundamentals:fundamental~pressure~40~0~d7,d8~"
+  },
+  "needs": "shows the queen x-ray through d7; needs the trade judgement: if the bishop moves, trade queens — great when two pawns up"
+ },
+ {
+  "id": "475QvJRimkI#26",
+  "idea": "...Bxf3 gives up the light bishop, a key defender of f7",
+  "kind": "trade",
+  "verdict": "partial",
+  "fact": {
+   "computer": "moveAspects",
+   "text": "They go Bxf3, which trades the bishop for the knight.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": "says bishop for knight; needs what it gives up: their light bishop, a key defender of f7"
+ },
+ {
+  "id": "475QvJRimkI#47",
+  "idea": "Nd2 allows ...exd4 cxd4 ...Bxh2+ but the pawn is worth it",
+  "kind": "trade",
+  "verdict": "partial",
+  "fact": {
+   "computer": "tryLines",
+   "text": "After …O-O-O Bxf7 …h6 Bh4 …exd4 cxd4 …Bxh2+ Kh1, their bishop on h2 is stuck there: it has only one safe square to go to.",
+   "move": "next Nd2",
+   "factId": "tryLines:try:e8c8:stuck:h2"
+  },
+  "needs": "shows …Bxh2+ and the stuck bishop; needs the verdict on Nd2: allowing it is worth the pawn"
+ },
+ {
+  "id": "475QvJRimkI#57",
+  "idea": "Happy to take ...Bd6 for the bishop pair",
+  "kind": "trade",
+  "verdict": "covered",
+  "fact": {
+   "computer": "tryLines",
+   "text": "After Nc4 …h6 Bh4 …Kb8 Bf2 …Nh5 Rd1 …g5 Nxd6, you keep the bishop pair: Nxd6 takes the bishop with a knight.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "475QvJRimkI#60",
+  "idea": "...exd4 ...Bxh2+ still allowed; centre compensates, bishop stuck on h2",
+  "kind": "trade",
+  "verdict": "covered",
+  "fact": {
+   "computer": "tryLines",
+   "text": "After Bh4 …exd4 cxd4 …Bxh2+ Kh1, their bishop on h2 is stuck there: it has only one safe square to go to.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "475QvJRimkI#65",
+  "idea": "The d6 bishop can be taken whenever wanted",
+  "kind": "trade",
+  "verdict": "partial",
+  "fact": {
+   "computer": "royalDefenderTarget",
+   "text": "Their bishop on d6 is guarded only by the queen — and the king and queen are the worst defenders, because the moment you hit the guard the piece drops.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": "says the d6 bishop is loosely guarded; needs: Nxd6 is available whenever you want it (no rush)"
+ },
+ {
+  "id": "475QvJRimkI#74",
+  "idea": "Taking the d6 bishop may be urgent before it retreats",
+  "kind": "trade",
+  "verdict": "covered",
+  "fact": {
+   "computer": "tryLines",
+   "text": "Nxd6+ takes the bishop pair now. Given a move, their bishop on d6 steps back to e7, out of the knight's reach.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "475QvJRimkI#269",
+  "idea": "Bf4 is annoying for Black because it does not concede d5",
+  "kind": "trade",
+  "verdict": "missing",
+  "fact": null,
+  "needs": "Bf4 (trading on e5) is annoying because it does not concede d5 — a trade judged by the square it keeps"
+ }
+]

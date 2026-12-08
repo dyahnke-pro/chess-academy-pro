@@ -1,0 +1,36 @@
+[
+ {
+  "id": "1671V8LrEwk#8",
+  "idea": "d4 leads to very heavy theory",
+  "kind": "other",
+  "verdict": "covered",
+  "fact": {
+   "computer": "openingTheoryFacts",
+   "text": "Their d4 is usually met by your …exd4, and that walks into heavy theory: most of the book's named lines from there run through it. Masters keep its main line going for 12 more moves.",
+   "move": "same",
+   "factId": null
+  },
+  "needs": null
+ },
+ {
+  "id": "26ZXZEiudhA#19",
+  "idea": "a4 against ...b5 is a standard grandmaster-level idea",
+  "kind": "other",
+  "verdict": "partial",
+  "fact": {
+   "computer": "moveStops",
+   "text": "Your a4 stops …b5, which would hit your light-squared bishop.",
+   "move": "into a4",
+   "factId": "moveGains:stop~prevent~70~0~b5,c4~"
+  },
+  "needs": "has a4 stopping …b5; needs the framing: a standard grandmaster idea against …b5 (games database frequency)"
+ },
+ {
+  "id": "475QvJRimkI#233",
+  "idea": "In the Fantasy Black usually castles short",
+  "kind": "other",
+  "verdict": "noBoard",
+  "fact": null,
+  "needs": null
+ }
+]
