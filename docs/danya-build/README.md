@@ -308,7 +308,10 @@ of 30 matches: ~25 right, so "computed" is inflated by ~15%), `fit-composer.py`.
   merged into danya-build-computers2; findXrays gained a latent read (the line through one
   or two pieces of either colour) so his "Re1 x-rays the queen through e2 and e6" still
   fires; one unpin computer (purposeIdeas.unpin, extended to the king stepping out and the
-  pinner taken; the fundamentals' copy deleted).
+  pinner taken; the fundamentals' copy deleted). Both builders merged on
+  danya-build-computers-merged (00291290); across them: 'king-square' folded into
+  pawnShutsKing and 'shuts-in-theirs' into pieceCage. pushStopped / passantHold stay
+  (moveStops has no pawn-push kind; its 'break' is the masters' central break).
   Builder 1 (danya-build-computers) audited by the lead: goodForBad, kingQueenLine,
   queenCornered, complexMoot already ask the shared reads (its own dedupe commit 29ea9f23);
   uncontestedBishop, uncastledTarget, breakWaits, harmlessCheck compute claims no existing
