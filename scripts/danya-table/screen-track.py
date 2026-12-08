@@ -87,6 +87,7 @@ def track(v, frame_root, bank_dir, train_list, out):
     d = os.path.join(frame_root, v)
     times = sorted(float(f[:-4]) for f in os.listdir(d) if f.endswith('.jpg'))
     cur, timeline, counts = None, [], collections.Counter()
+    prev_flat = None
     for t in times:
         g = sl.read(PX, PY, os.path.join(d, '%.1f.jpg' % t))
         flat = ''.join(''.join(r) for r in g)
@@ -96,7 +97,7 @@ def track(v, frame_root, bank_dir, train_list, out):
         if cur and score(g, cur, sl) >= 63:
             found = (cur, 'same', [])
         if not found and cur:
-            found = step(g, cur, sl, 'move')
+            found = step(g, cur, sl, 'move') or step(g, other_side(cur), sl, 'move')
         if not found:
             best = max(seen.values(), key=lambda f: score(g, f, sl))
             if score(g, best, sl) >= 63:
@@ -106,6 +107,14 @@ def track(v, frame_root, bank_dir, train_list, out):
                 found = step(g, base, sl, 'line', depth=1)
                 if found:
                     break
+        # a fresh anchor only for a board far from every board seen (a game joined
+        # mid-way): a near-miss of a known board is a misread square, and a misread
+        # repeats on every identical frame, so two equal reads do not guard it
+        if not found and prev_flat == flat and max(score(g, f, sl) for f in list(seen.values())[-60:]) < 56:
+            a = anchor(g)
+            if a:
+                found = (a, 'read', [])
+        prev_flat = flat
         if not found:
             counts['unknown'] += 1
             timeline.append({'t': t, 'fen': None, 'kind': 'unknown', 'screen': [''.join(r) for r in g]})
@@ -118,6 +127,36 @@ def track(v, frame_root, bank_dir, train_list, out):
             timeline[-1]['until'] = t
     json.dump({'video': v, 'timeline': timeline, 'counts': dict(counts)}, open(out, 'w'))
     print(v, dict(counts))
+
+
+def other_side(fen):
+    p = fen.split(); p[1] = 'b' if p[1] == 'w' else 'w'; p[3] = '-'
+    return ' '.join(p)
+
+
+def anchor(g):
+    # a board read the same on two frames in a row, with nothing chaining to it (a game
+    # joined mid-way): take the read itself.  Orientation: White's king in the top half
+    # means the board is flipped.  Side to move is unknown; the next move settles it.
+    rows = [''.join(r) for r in g]
+    wk = next(i for i, r in enumerate(rows) if 'K' in r)
+    if wk < 4:
+        rows = [r[::-1] for r in rows[::-1]]
+    fen = '/'.join(''.join(c for c in r) for r in rows)
+    out = []
+    for r in rows:
+        n, t = 0, ''
+        for c in r:
+            if c == '.': n += 1
+            else:
+                if n: t += str(n); n = 0
+                t += c
+        out.append(t + (str(n) if n else ''))
+    b = chess.Board('/'.join(out) + ' w - - 0 1')
+    if b.is_valid():
+        return b.fen()
+    b.turn = chess.BLACK
+    return b.fen() if b.is_valid() else None
 
 
 def step(g, base, sl, kind, depth=2):
