@@ -119,6 +119,11 @@ export function decisionWeightOf(fen: string, lines: readonly EvalLine[], played
   const best = es(lines[0]);
   // A board with a forced mate in hand is never "any move".
   if (lines[0].mate != null) return null;
+  // A loaded board (captures on for both sides) is never "the choice hardly
+  // mattered": the equal scores are the engine's view after the tactics are
+  // worked out, and working them out is the long think (habitMoments
+  // `think-budget` 'complex' says so on that board, one claim each).
+  if (boardLoaded(fen)) return null;
   const close = lines.filter((l) => best - es(l) < SAME_CHOICE_ES);
   if (close.length < 2) return null;
   const sans = close.map((l) => sanAt(fen, l.moves[0])).filter((s): s is string => !!s);
@@ -131,6 +136,25 @@ export function decisionWeightOf(fen: string, lines: readonly EvalLine[], played
   if (playedCp === null || best - expectedScore(playedCp) >= SAME_CHOICE_ES) return null;
   return { moves: [...sans, played], played, mover };
 }
+
+/** Captures on the board for both sides: at least `LOADED_CAPTURES` in all,
+ *  two of the side to move's and one of theirs (kings never counted). */
+export function boardLoaded(fen: string): boolean { return loadedCaptures(fen) !== null; }
+/** How many captures load the board (`boardLoaded`), or null when it is not. */
+export function loadedCaptures(fen: string): number | null {
+  const mover = sideOf(fen);
+  const caps: Array<{ from: string; to: string; mine: boolean }> = [];
+  for (const side of [mover, mover === 'w' ? 'b' : 'w'] as Side[]) {
+    const parts = fen.split(' ');
+    parts[1] = side;
+    parts[3] = side === mover ? parts[3] : '-';
+    let b: Chess;
+    try { b = new Chess(parts.join(' ')); } catch { continue; }
+    for (const m of b.moves({ verbose: true })) if (m.captured && m.captured !== 'k' && !caps.some((x) => x.from === m.from && x.to === m.to)) caps.push({ from: m.from, to: m.to, mine: side === mover });
+  }
+  return caps.length >= LOADED_CAPTURES && caps.filter((x) => x.mine).length >= 2 && caps.some((x) => !x.mine) ? caps.length : null;
+}
+const LOADED_CAPTURES = 5;
 
 // ───────────────────────── the move's verdict ─────────────────────────
 

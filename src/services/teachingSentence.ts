@@ -3976,9 +3976,7 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
     case 'think-budget':
       if (m.band === 'won-many') return `You are well ahead, and ${andList(m.moves)} all keep it: pick the safest, simplest one rather than calculating the sharpest.`;
       if (m.band === 'complex') return `${andList(m.moves)} all score about the same, but ${countWord(m.captures ?? 0)} captures are on the board for the two sides: a complicated position, worth a long think before you commit.`;
-      return m.band === 'quick'
-        ? `${andList(m.moves)} all keep about the same score here, so this board does not need a long think: once the idea is clear, check it once and commit.`
-        : `This board deserves your time: only ${m.moves[0]} keeps the score, and the next best${m.moves[1] ? `, ${m.moves[1]},` : ''} gives up ${habitCpWords(m.gapCp)}.`;
+      return `This board deserves your time: only ${m.moves[0]} keeps the score, and the next best${m.moves[1] ? `, ${m.moves[1]},` : ''} gives up ${habitCpWords(m.gapCp)}.`;
     case 'clock': return renderClockRead(m.read);
     case 'won-not-simple': {
       const who = m.mine ? 'you' : 'they';

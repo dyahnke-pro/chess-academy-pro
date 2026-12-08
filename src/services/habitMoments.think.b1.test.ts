@@ -14,3 +14,17 @@ it('475 16.Be3: complicated, worth a long think', () => {
   const text = ms.filter((m) => m.kind === 'think-budget').map((m) => renderHabitMoment(m, 'Be3', 'k')).join(' ');
   expect(text).not.toMatch(/does not need a long think/);
 });
+
+it('one claim per board: the eval reader says "hardly mattered" on a quiet board only, never on a loaded one', async () => {
+  const { decisionWeightOf } = await import('./evalWords');
+  const lines = (rows: Array<[number, string]>) => rows.map(([cp, u]) => ({ evaluation: cp, mate: null, moves: u.split(' ') }));
+  // The 475 16.Be3 board: loaded, so the eval reader stays quiet and the habit owns it.
+  const loaded = '2k1rrn1/ppqn1ppp/2pb4/4p1B1/2NPP3/2PB1RQ1/PP4PP/R5K1 w - - 9 16';
+  expect(decisionWeightOf(loaded, lines([[228, 'g5e3'], [217, 'g5d2'], [215, 'a1f1']]), 'Be3')).toBeNull();
+  // A quiet board (no captures at all): the eval reader owns it, and the habit has no "quick" band.
+  const quiet = 'r1bq1rk1/pp2bppp/2n1pn2/3p4/3P4/2NBPN2/PP3PPP/R2Q1RK1 w - - 0 10';
+  const w = decisionWeightOf(quiet, lines([[30, 'a2a3'], [28, 'h2h3'], [26, 'c3b5']]), 'a3');
+  expect(w?.moves.length).toBe(3);
+  const ms = habitMoments({ fenBefore: quiet, san: 'a3', history: [], student: 'w', before: L([[30, 'a2a3'], [28, 'h2h3'], [26, 'c3b5']]), after: L([[-30, 'c8d7']]) });
+  expect(ms.some((m) => m.kind === 'think-budget')).toBe(false);
+});
