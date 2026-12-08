@@ -3294,7 +3294,7 @@ export function renderLineTactic(r: LineTactic, student: 'w' | 'b'): string {
       const whose = (r.fen.split(' ')[1] === 'b' ? 'b' : 'w') === student ? 'your' : 'their';
       return closeSentence(`${openSentence(countWord(r.count ?? 2))} of ${whose} moves here run into ${line}, mate in ${n}`);
     }
-    const lead = r.role === 'try' ? `If ${pre.join(' ')}, ` : r.role === 'walks-into' ? '' : pre.length > 0 ? `After ${pre.join(' ')}, ` : '';
+    const lead = r.role === 'try' && pre.length > 0 ? `If ${pre.join(' ')}, ` : r.role === 'walks-into' || r.role === 'try' ? '' : pre.length > 0 ? `After ${pre.join(' ')}, ` : '';
     // A check that mates next move whichever way the king goes.
     if (s.routes && s.routes.length >= 2) {
       const black0 = r.fen.split(' ')[1] === 'b';

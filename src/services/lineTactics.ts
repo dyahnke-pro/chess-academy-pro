@@ -30,7 +30,7 @@ import type { EngineLine } from './engineLineRead';
 import type { CandidateWhy } from './coachFact';
 import { findXrays } from './positionReadingService';
 import { trappedAt, lineTakesPiece } from './trappedPiece';
-import { pieceCornered } from './queenNet';
+import { pieceCornered, pieceSafeSquares } from './queenNet';
 
 export const STRIKE_VALUE: Readonly<Record<PieceSymbol, number>> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 100 };
 
@@ -407,8 +407,15 @@ export function strikesInLine(fen: string, uci: readonly string[], mate: number 
       for (const row of after.board()) {
         for (const p of row) {
           if (!p || p.color === seat || p.type === 'p' || p.type === 'k') continue;
-          if (!trappedAt(after.fen(), p.square) || trappedAt(before.fen(), p.square)) continue;
-          if (!lineTakesPiece(after.fen(), p.square, rest)) continue;
+          // Trapped by the one computer (`trappedAt`: no move of the side
+          // saves it), or with no safe square of its own (`pieceSafeSquares`)
+          // and hit by a cheaper unit — the line then proves the loss.
+          const noSquare = (b: Chess): boolean => { const ss = pieceSafeSquares(b.fen(), p.square); return !!ss && ss.length === 0 && b.attackers(p.square, seat).some((a) => STRIKE_VALUE[(b.get(a) as { type: PieceSymbol }).type] < STRIKE_VALUE[p.type]); };
+          if (!(trappedAt(after.fen(), p.square) || noSquare(after)) || trappedAt(before.fen(), p.square) || noSquare(before)) continue;
+          // The line takes it — where it stands (`lineTakesPiece`), or after
+          // it runs and is caught (the queen gives itself up on f4).
+          const caughtAnywhere = w.moves.slice(i + 1, i + 1 + GAIN_WINDOW).some((x) => x.color === seat && x.captured === p.type);
+          if (!lineTakesPiece(after.fen(), p.square, rest) && !caughtAnywhere) continue;
           if (!trapped || STRIKE_VALUE[p.type] > STRIKE_VALUE[trapped.piece]) trapped = { piece: p.type, square: p.square, color: p.color };
         }
       }
