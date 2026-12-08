@@ -7,6 +7,7 @@
 // The Danya bench (2026-10-30) found the lesson picking the wrong one of these
 // (1…h3: "it makes luft" where his note and two other computers said "it keeps
 // their bishop off g4") and stacking two that said one thing.
+import type { GameClock } from './timeTroubleDetector';
 import { plyOfFen } from '../utils/plyOfFen';
 import { type IntroTense } from '../utils/moveIntro';
 import { Chess, type Color, type Square } from 'chess.js';
@@ -61,6 +62,9 @@ import type { UnpricedCredit } from './engineConstants';
 export interface MoveThoughtInput {
   fenBefore: string;
   san: string;
+  /** The game's clocks and ratings (the `GameRecord` fields), where the
+   *  surface reads a real game (Review); absent on a lesson line. */
+  clock?: GameClock | null;
   /** REQUIRED: the student's record shows they see plain threats
    *  (`StudentRecord.plainThreats` green) — then a plain hit, plainly answered,
    *  is not said. A lesson has no record: false (taught). */
@@ -1253,7 +1257,7 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
       // HIS RULES OF THUMB, TRIGGERED (`habitMoments`, Danya gold): material
       // just won, the grab, a threat over-valued, the centre locked or opened,
       // a piece moved twice, the assets and the won ending's order.
-      push(readBoardAll('habitMoments', { words, student, history: i.history, before: i.reads.before, after: i.reads.after, every: i.reads.everyAfter?.replies ?? null }), 'teachingMove');
+      push(readBoardAll('habitMoments', { words, student, history: i.history, before: i.reads.before, after: i.reads.after, every: i.reads.everyAfter?.replies ?? null, clock: i.clock ?? null }), 'teachingMove');
     }
   }
   // PIECE SQUARES, PAWN WEAKNESSES AND THE KING (`squareReads`, Danya gold):

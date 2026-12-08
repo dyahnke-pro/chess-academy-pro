@@ -29,6 +29,7 @@
 //     capture elsewhere wins more.
 //
 // PURE: chess.js and the shared board readers.
+import { clockReads, type ClockRead, type GameClock } from './timeTroubleDetector';
 import { Chess, type Color, type PieceSymbol, type Square } from 'chess.js';
 import { materialBalance, MATERIAL_VALUE } from './pieceValues';
 import { legalSeeGainFor } from './positionReadingService';
@@ -36,6 +37,7 @@ import { lockedPawnPairs, isPassedPawnAt } from './boardStructure';
 import type { AnalysisLine } from '../types';
 import { mastersMovesSync } from './masterPlayLookup';
 import { evalBand, type EvalBand } from './evalBand';
+import { loadedCaptures, decisionWeightOf } from './evalWords';
 import OPENING_CHARACTER from '../data/opening-character.json';
 import { humanMoveProbabilities } from './humanMove';
 import CLUB_PRACTICE from '../data/club-practice.json';
@@ -73,7 +75,9 @@ export type HabitMoment =
   | { kind: 'toothless'; mine: false; best: string; costCp: number }
   | { kind: 'sideline-met'; mine: false; yours: string; yourPct: number; engineBest: boolean; bookPct: number | null }
   | { kind: 'rim-for-centre'; seat: 'student'; rim: Unit; guards: Unit[] }
-  | { kind: 'think-budget'; mine: boolean; band: 'quick' | 'only' | 'complex'; moves: string[]; gapCp: number; played: boolean; captures?: number }
+  | { kind: 'think-budget'; mine: boolean; band: 'only' | 'complex' | 'won-many'; moves: string[]; gapCp: number; played: boolean; captures?: number }
+  | { kind: 'clock'; read: ClockRead }
+  | { kind: 'won-not-simple'; mine: boolean; only: string; next: string; bestCp: number; nextCp: number }
   | { kind: 'dynamic'; mine: boolean; contacts: Array<{ from: string; to: string }> }
   | { kind: 'lost-early'; seat: 'student'; move: number }
   | { kind: 'punish-order'; seat: 'student'; order: string[]; next: string; gapCp: number }
@@ -241,6 +245,9 @@ export interface HabitInput {
   /** Every legal reply after the move, read (the replier's view), when the
    *  surface has them (a lesson's `everyAfter`); else null. */
   every?: ReadonlyArray<{ uci: string; cp: number }> | null;
+  /** The game's clocks and ratings (`GameRecord` fields), when the surface
+   *  has the game; null where it has none (a lesson line, a study). */
+  clock?: GameClock | null;
 }
 
 /** ≥ this lead (pawns) is material won. */
@@ -337,6 +344,13 @@ const CENTRE_SQUARES = ['d4', 'd5', 'e4', 'e5'];
 /** Club games (Lichess 1600–2000, blitz to classical) by board: the board's
  *  results and its most played moves with theirs (`build-club-practice.py`). */
 const CLUB = CLUB_PRACTICE as unknown as Record<string, { t: [number, number, number]; m: Array<[string, number, number, number]> }>;
+/** The club games' moves at `fen` (games each), most played first — the one
+ *  read of the club table for every reader. Null where the table has no board. */
+export function clubMovesAt(fen: string): Array<{ san: string; games: number }> | null {
+  const row = CLUB[fen.split(' ').slice(0, 4).join(' ')];
+  if (!row) return null;
+  return row.m.map(([san, w, d, b]) => ({ san, games: w + d + b })).sort((a, b) => b.games - a.games);
+}
 
 /** Their pieces (not pawns, not the king) that attack a square next to or on `side`'s king. */
 function kingZoneAttackers(c: Chess, side: Color): Unit[] {
@@ -718,20 +732,45 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
   // HOW MUCH THIS BOARD DESERVES (his clock remarks, read off the board): many
   // moves keep the same score (no long think needed), or only one holds.
   if (mine && fullmoveNo >= 8 && moverLines.length >= 3 && moverLines.every((x) => x.cp != null && Math.abs(x.cp) < 5000)) {
+    // One claim per board: where the eval reader says the equal moves are a
+    // real decision (`evalWords.decisionWeightOf`), "only one holds" and
+    // "worth a long think" are not said beside it.
+    const choice = decisionWeightOf(i.fenBefore, i.before, i.san) !== null;
     const best = moverLines[0].cp as number;
     const close = moverLines.filter((x) => best - (x.cp as number) <= 25 && x.san);
     const played = playedCost != null && playedCost <= 25;
-    // Equal scores make a board quick only when it is quiet: with captures on
+    // "Many moves hold" on a quiet board is the eval reader's claim
+    // (`evalWords.decisionWeightOf`, one owner). On a loaded board — captures on
     // the board for both sides, "many moves hold" is the engine's view after
     // the tactics are worked out, and working them out is the long think (his
     // 475 16.Be3: "a very complicated position, worth a long think").
-    const caps = contactsOf(i.fenBefore, mover);
-    const loaded = caps.length >= COMPLEX_CAPTURES && caps.filter((x) => x.mine).length >= 2 && caps.some((x) => !x.mine);
-    if (close.length >= 3 && played && loaded) out.push({ kind: 'think-budget', mine, band: 'complex', moves: close.map((x) => x.san as string), gapCp: 0, played: true, captures: caps.length });
-    else if (close.length >= 3 && played) out.push({ kind: 'think-budget', mine, band: 'quick', moves: close.map((x) => x.san as string), gapCp: 0, played: true });
-    else if (best - (moverLines[1].cp as number) >= 60 && moverLines[0].san && Math.abs(best) < 600) {
+    const captures = loadedCaptures(i.fenBefore);
+    // WELL AHEAD, MANY MOVES KEEP IT (his "when well ahead, prefer sound moves
+    // over calculation", "many wins exist: pick the simplest"): winning but
+    // four moves or more stay winning and within a pawn of the best. A
+    // decision read: equal options ARE the decision, never cut for a flat eval
+    // (David 2026-12-08); repeats are the say-once ledger's.
+    const keeps = moverLines.filter((x) => x.san && (x.cp as number) >= Math.max(WON_CP, best - 100));
+    if (!choice && close.length >= 3 && played && captures !== null) out.push({ kind: 'think-budget', mine, band: 'complex', moves: close.map((x) => x.san as string), gapCp: 0, played: true, captures });
+    else if (best >= WON_CP && best < 5000 && keeps.length >= 4 && played) out.push({ kind: 'think-budget', mine, band: 'won-many', moves: keeps.map((x) => x.san as string), gapCp: 0, played: true });
+    else if (!choice && best - (moverLines[1].cp as number) >= ONLY_GAP_CP && moverLines[0].san && Math.abs(best) < 600) {
       out.push({ kind: 'think-budget', mine, band: 'only', moves: [moverLines[0].san, moverLines[1].san ?? ''].filter(Boolean), gapCp: best - (moverLines[1].cp as number), played: playedLine === i.before[0] });
     }
+  }
+
+  // THE CLOCK AND THE OPPONENT (his clock and practical remarks), read off
+  // the game record when the surface has one.
+  if (i.clock) for (const read of clockReads(i.clock, i.student)) out.push({ kind: 'clock', read });
+
+  // WON ON THE ENGINE, NOT SIMPLE IN PRACTICE (his 475 "engine says lost, but
+  // practically it is far from simple"): the side to move is winning (three
+  // pawns or more, no mate), and only one move keeps it there — the next best
+  // gives a pawn or more back and drops under the winning bar. Either seat.
+  if (fullmoveNo >= 10 && moverLines.length >= 2 && moverLines[0].cp != null && moverLines[1].cp != null && moverLines[0].san && moverLines[1].san) {
+    const b0 = moverLines[0].cp as number; const b1 = moverLines[1].cp as number;
+    // A quiet only-move is the hard one to find; a capture or check is the move anyone looks at first.
+    const quietOnly = !/[x+#]/.test(moverLines[0].san);
+    if (quietOnly && b0 >= WON_CP && b0 < 5000 && b1 < WON_CP && b0 - b1 >= 100) out.push({ kind: 'won-not-simple', mine, only: moverLines[0].san, next: moverLines[1].san, bestCp: b0, nextCp: b1 });
   }
 
   // A DYNAMIC POSITION: pieces in contact, so the threats change every move.
@@ -968,16 +1007,13 @@ export function habitMoments(i: HabitInput): HabitMoment[] {
   return out;
 }
 
-/** A board is tactically loaded from this many captures on it, both sides. */
-const COMPLEX_CAPTURES = 5;
+/** THE STAKES OF A LOADED BOARD: the mover has two captures or more and
+ *  every one of the equal moves is quiet — each capture on offer is worse
+ *  than the quiet moves, so the long think is working out why (a forcing
+ *  consequence, not just captures on the board: 409 of 3,702 bench boards on
+ *  captures alone, see b1FireRates). */
+/** "Only one move holds" from this gap to the next best (with the move that holds quiet). */
+const ONLY_GAP_CP = 60;
 
-/** Every capture on `fen` (either side, asked as if to move), with whether it
- *  is `mover`'s. */
-function contactsOf(fen: string, mover: Color): Array<{ from: string; to: string; mine: boolean }> {
-  const out: Array<{ from: string; to: string; mine: boolean }> = [];
-  for (const side of [mover, other(mover)] as Color[]) {
-    const probe = boardOf(asIfToMove(fen, side));
-    for (const m of probe?.moves({ verbose: true }) ?? []) if (m.captured && m.captured !== 'k' && !out.some((x) => x.from === m.from && x.to === m.to)) out.push({ from: m.from, to: m.to, mine: side === mover });
-  }
-  return out;
-}
+/** Won on the engine: three pawns or more for the side to move. */
+const WON_CP = 300;

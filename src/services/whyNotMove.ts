@@ -29,6 +29,8 @@ import { pawnHook, hookCreated } from './moveInsight';
 import { mustDefendPieces } from './threatOut';
 import { detectTacticType } from './missedTacticService';
 import { activeLanding, type ActiveLanding } from './moveStops';
+import type { CandidateWhy } from './coachFact';
+import { namedMovePrice } from './namedMovePrice';
 
 /** A cost under this (cp, the mover's seat) is the engine calling the try
  *  about as good as its best: the reason is still the board's, and the
@@ -129,7 +131,15 @@ export type WhyNotReason =
     sac: boolean }
   /** The line wins material or mates: the one cost walker's refutation
    *  (`weighedMoves.refutationOf`), said in its own words after the try. */
-  | { kind: 'loses'; because: string };
+  | { kind: 'loses'; because: string }
+  /** The same minor piece, out from home: the try puts it on a square further
+   *  from the centre than the engine's best does, for a small cost (his "…Bd7
+   *  is slightly better than …Bb7 there because it is more central"). */
+  | { kind: 'less-central'; piece: string; square: string; better: string; betterSquare: string }
+  /** NEED NOT BE RUSHED (his 26ZX "Nc5 is tempting but need not be rushed"):
+   *  the try hits a piece, the reply just steps it back and hits nothing, and
+   *  the try costs a little against the best — it wins nothing now. */
+  | { kind: 'can-wait'; reply: string; piece: string; from: string; to: string; also: Array<{ piece: string; square: string }> };
 
 export interface WhyNot {
   san: string;
@@ -151,6 +161,9 @@ export interface WhyNot {
    *  the king its castling (named, most tempting first): one standing reason,
    *  said once with every try it answers — never one line per try. */
   alsoTries: string[];
+  /** A try's reason to be weighed (REQUIRED on a try; null only on the move
+   *  played, which is not a try). */
+  candidateWhy: CandidateWhy | null;
 }
 
 function boardOf(fen: string): Chess | null {
@@ -458,6 +471,28 @@ function safeSquares(b: Chess, sq: Square): Square[] {
 /** THE TRY THAT HITS A PIECE, AND ITS ANSWER: the try attacks a piece of the
  *  other side; the line's reply moves that piece (not a capture), and from its
  *  new square it still hits a unit of the try's side — or still pins one. */
+/** The bound on what a try that can wait may cost (`can-wait`). */
+export const CAN_WAIT_MAX_CP = 60;
+function canWaitReason(fen: string, m: Move, line: readonly string[], costCp: number): WhyNotReason | null {
+  // A piece move: a pawn push is a commitment its own reasons answer (a lever).
+  if (costCp < 1 || costCp > CAN_WAIT_MAX_CP || m.captured || m.san.includes('+') || m.piece === 'p') return null;
+  const reply = line[1];
+  const tryBoard = boardAfter(fen, line.slice(0, 1));
+  const post = boardAfter(fen, line.slice(0, 2));
+  if (!reply || !tryBoard || !post) return null;
+  const from = reply.slice(0, 2) as Square; const to = reply.slice(2, 4) as Square;
+  const piece = tryBoard.get(from);
+  if (!piece || piece.color === m.color || piece.type === 'k' || tryBoard.get(to)) return null;
+  if (!attacks(tryBoard, m.to).includes(from)) return null;
+  const before = boardOf(fen);
+  if (before && attacks(before, m.from).includes(from)) return null;
+  // The retreat hits nothing of the try's side worth a minor.
+  if (attacks(post, to).some((t) => { const p = post.get(t); return !!p && p.color === m.color && p.type !== 'k' && value(p.type) >= 3; })) return null;
+  // What else it hits: a piece, or a unit nothing guards.
+  const also = attacks(tryBoard, m.to).filter((t) => { const p = tryBoard.get(t); return t !== from && !!p && p.color === piece.color && p.type !== 'k' && (value(p.type) >= 3 || tryBoard.attackers(t as Square, piece.color).length === 0); }).map((t) => ({ piece: name(tryBoard.get(t)!.type), square: t }));
+  return { kind: 'can-wait', reply: sansOf(fen, line.slice(0, 2))[1] ?? '', piece: name(piece.type), from, to, also };
+}
+
 function metReason(fen: string, m: Move, line: readonly string[]): WhyNotReason | null {
   const reply = line[1];
   if (!reply || m.san.includes('+')) return null;
@@ -1156,7 +1191,8 @@ export function whyNotMove(args: { fen: string; student: Color; rating: number; 
   const bestSan = legal.get(best.moves[0])?.san ?? null;
   const playedMove = args.played ? ((): Move | null => { try { return new Chess(args.fen).move(args.played as string); } catch { return null; } })() : null;
   const playedUci = playedMove ? uciOf(playedMove) : null;
-  const picks = weighedPicks(args.fen, args.rating, args.played, ranked, playedUci);
+  const sources = weighedPickSources(args.fen, args.rating, args.played, ranked, playedUci);
+  const picks = new Set(sources.keys());
   // …and the quiet piece move that goes after a piece, a loose unit or the
   // pawn beside their king: the eye rates it low as a KIND of move, but a
   // player weighs every move that hits such a target.
@@ -1190,10 +1226,11 @@ export function whyNotMove(args: { fen: string; student: Color; rating: number; 
     const cost0 = isBest ? 0 : Math.max(0, Math.round(seatCp(best, mover) - seatCp(read, mover)));
     const reasons: WhyNotReason[] = isBest
       ? [m.piece === 'q' && Number(args.fen.split(' ')[5] ?? '99') <= 12 ? kickReason(args.fen, m, line) : null, opensKingFileReason(args.fen, m), shutsInReason(args.fen, m), outpostReason(args.fen, m, line, against?.moves ?? null), holeReason(args.fen, m) ?? handsSquareReason(args.fen, m), pawnLooseReason(args.fen, m, line)].filter((x): x is WhyNotReason => !!x)
-      : [grabTrappedReason(args.fen, m, line) ?? ignoresThreatReason(args.fen, m, line, best?.moves ?? null) ?? (cost0 >= WHY_NOT_PLAYED_COST ? lureReason(args.fen, m, line) ?? discoveredReason(args.fen, m, line) ?? skewerReason(args.fen, m, line) ?? trappedByReplyReason(args.fen, m, line) ?? pinReason(args.fen, m, line) ?? opensLineReason(args.fen, m, line) ?? leavesKingReason(args.fen, m, line) : null) ?? (owned === temptingKey(uci) ? null : lossReason(args.fen, uci, args.student, uniq)) ?? checkHitReason(args.fen, m, line) ?? kingStepsReason(args.fen, m, line) ?? blockGuardReason(args.fen, m, line) ?? blockDevelopsReason(args.fen, m, line) ?? escapesReason(args.fen, m, line) ?? metReason(args.fen, m, line)
+      : [grabTrappedReason(args.fen, m, line) ?? ignoresThreatReason(args.fen, m, line, best?.moves ?? null) ?? (cost0 >= WHY_NOT_PLAYED_COST ? lureReason(args.fen, m, line) ?? discoveredReason(args.fen, m, line) ?? skewerReason(args.fen, m, line) ?? trappedByReplyReason(args.fen, m, line) ?? pinReason(args.fen, m, line) ?? opensLineReason(args.fen, m, line) ?? leavesKingReason(args.fen, m, line) : null) ?? (owned === temptingKey(uci) ? null : lossReason(args.fen, uci, args.student, uniq)) ?? checkHitReason(args.fen, m, line) ?? kingStepsReason(args.fen, m, line) ?? blockGuardReason(args.fen, m, line) ?? blockDevelopsReason(args.fen, m, line) ?? escapesReason(args.fen, m, line) ?? metReason(args.fen, m, line) ?? canWaitReason(args.fen, m, line, cost0)
         ?? checkKingReason(args.fen, m, line) ?? (cost0 >= WHY_NOT_PLAYED_COST ? kingRunsReason(args.fen, m, line) : null) ?? kickReason(args.fen, m, line) ?? replyLines(args.reads ?? [], uci, mover).slice(1).map((l) => kickReason(args.fen, m, l)).find((x) => !!x)
         ?? replyLines(args.reads ?? [], uci, mover).map((l) => doubleReason(args.fen, m, l)).find((x) => !!x) ?? leverReason(args.fen, m, line) ?? shutsInReason(args.fen, m) ?? opensKingFileReason(args.fen, m) ?? doublesReason(args.fen, m) ?? castlesIntoHookReason(args.fen, m) ?? makesHookReason(args.fen, m) ?? retreatTempoReason(args.fen, m)
-        ?? outpostReason(args.fen, m, line, best.moves) ?? holeReason(args.fen, m) ?? handsSquareReason(args.fen, m) ?? pawnLooseReason(args.fen, m, line) ?? guardedReason(args.fen, m) ?? exposedReason(args.fen, m)].filter((x): x is WhyNotReason => !!x);
+        ?? outpostReason(args.fen, m, line, best.moves) ?? holeReason(args.fen, m) ?? handsSquareReason(args.fen, m) ?? pawnLooseReason(args.fen, m, line) ?? guardedReason(args.fen, m) ?? exposedReason(args.fen, m)
+        ?? lessCentralReason(args.fen, m, uniq, mover)].filter((x): x is WhyNotReason => !!x);
     // The threat a try only seems to make is its own claim beside the reason
     // it falls short ("Qb3 hits nothing on f7 — and …b5 kicks the bishop").
     if (!isBest && byTarget.has(uci) && reasons.length > 0 && reasons[0].kind !== 'guarded') { const g = guardedReason(args.fen, m); if (g) reasons.push(g); }
@@ -1205,7 +1242,9 @@ export function whyNotMove(args: { fen: string; student: Color; rating: number; 
       const kingPawn = (r: WhyNotReason): boolean => r.kind === 'guarded' && r.target === 'pawn';
       for (let j = reasons.length - 1; j >= 0; j -= 1) if (reasons[j].kind === 'guarded' && !kingPawn(reasons[j])) reasons.splice(j, 1);
     }
-    for (const reason of reasons) out.push(build(args.fen, m, reason, { best: isBest ? (against ? legal.get(against.moves[0])?.san ?? null : null) : bestSan, cost, engineBest: isBest, played: false, line }));
+    const why = candidateWhyOf(m, byTarget.has(uci) ? 'target' : sources.get(uci), cost);
+    if (why === null) continue;
+    for (const reason of reasons) out.push({ ...build(args.fen, m, reason, { best: isBest ? (against ? legal.get(against.moves[0])?.san ?? null : null) : bestSan, cost, engineBest: isBest, played: false, line }), candidateWhy: why });
   }
   // ONE CHECK, MANY TRIES: where the same check costs castling after two or
   // more tries, it is the board's threat, said once with the tries it answers
@@ -1257,30 +1296,85 @@ export function whyNotMove(args: { fen: string; student: Color; rating: number; 
 }
 
 
+/** How far a square sits from the centre (d4/d5/e4/e5 = 1). */
+function centreDistance(sq: string): number {
+  return Math.abs(sq.charCodeAt(0) - 100.5) + Math.abs(Number(sq[1]) - 4.5);
+}
+/** The bound on what "a little worse" may cost to be said as a placement
+ *  choice, not a mistake. */
+export const LESS_CENTRAL_MAX_CP = 60;
+/** THE SAME MINOR, A LESS CENTRAL SQUARE: in the opening (to move 15) a
+ *  knight or bishop leaves home for a square further from the centre than
+ *  the same piece's best square in the reads, that square's move being one of
+ *  the best on the board (within LESS_CENTRAL_TOP_CP), and the try costs a
+ *  little against it (1 to LESS_CENTRAL_MAX_CP). */
+export const LESS_CENTRAL_TOP_CP = 20;
+export function lessCentralReason(fen: string, m: Move, reads: readonly WeighRead[], mover: Color): WhyNotReason | null {
+  if (Number(fen.split(' ')[5] ?? 99) > 15) return null;
+  if (m.piece !== 'n' && m.piece !== 'b') return null;
+  if (m.from[1] !== (m.color === 'w' ? '1' : '8')) return null;
+  if (reads.length === 0) return null;
+  const cp = (r: WeighRead): number => seatCp(r, mover);
+  const top = Math.max(...reads.map(cp));
+  const priced = namedMovePrice(fen, m.san, [reads]);
+  const own = priced ? reads.find((r) => r.moves[0] === priced.uci) : undefined;
+  const sib = reads.filter((r) => r.moves[0].slice(0, 2) === m.from && r.moves[0] !== uciOf(m)).sort((a, b) => cp(b) - cp(a))[0];
+  if (!own || !sib) return null;
+  const cost = cp(sib) - cp(own);
+  if (top - cp(sib) > LESS_CENTRAL_TOP_CP || cost < 1 || cost > LESS_CENTRAL_MAX_CP) return null;
+  const b = boardOf(fen);
+  const better = b ? play(b, sib.moves[0]) : null;
+  if (!better || centreDistance(better.to) >= centreDistance(m.to)) return null;
+  return { kind: 'less-central', piece: name(m.piece), square: m.to, better: better.san, betterSquare: better.to };
+}
+
 /** THE MOVES A PLAYER WEIGHS on `fen` (one list, read by `whyNotMove` and
  *  `tryLines`): the engine's next best moves (`ranked`: the board's reads,
  *  best first for the side to move), its best unless it is the move played,
  *  the eye's picks, the quiet moves that threaten or defend, and every
  *  capture and check. */
 export function weighedPicks(fen: string, rating: number, played: string | null, ranked: readonly WeighRead[], playedUci: string | null = null): Set<string> {
+  return new Set(weighedPickSources(fen, rating, played, ranked, playedUci).keys());
+}
+
+/** Where a weighed move came from (`weighedPicks`): the engine's top lines,
+ *  the eye's picks at the student's level, the moves weighed for what they
+ *  do, or the captures and checks. A move from several keeps its first. */
+export type PickSource = 'engine' | 'eye' | 'candidate' | 'forcing';
+export function weighedPickSources(fen: string, rating: number, played: string | null, ranked: readonly WeighRead[], playedUci: string | null = null): Map<string, PickSource> {
   const b = boardOf(fen);
-  const picks = new Set<string>();
+  const picks = new Map<string, PickSource>();
+  const add = (u: string, src: PickSource): void => { if (!picks.has(u)) picks.set(u, src); };
   if (!b || ranked.length === 0) return picks;
   const legal = new Map(b.moves({ verbose: true }).map((m) => [uciOf(m), m]));
-  for (const r of ranked.slice(1, 1 + WHY_NOT_ENGINE_RANKS)) picks.add(r.moves[0]);
+  for (const r of ranked.slice(1, 1 + WHY_NOT_ENGINE_RANKS)) add(r.moves[0], 'engine');
   // The engine's best is weighed too where it is not the move played: his
   // practical choice can differ, and then the board's reason against it is
   // said with the engine's verdict.
-  if (ranked[0].moves[0] !== playedUci) picks.add(ranked[0].moves[0]);
+  if (ranked[0].moves[0] !== playedUci) add(ranked[0].moves[0], 'engine');
   const eye = eyeRead(fen, rating);
-  for (const e of eye.filter((x) => x.p >= CANDIDATE_BAR).sort((x, y) => y.p - x.p).slice(0, WHY_NOT_EYE_PICKS)) picks.add(e.uci);
+  for (const e of eye.filter((x) => x.p >= CANDIDATE_BAR).sort((x, y) => y.p - x.p).slice(0, WHY_NOT_EYE_PICKS)) add(e.uci, 'eye');
   // …and the moves weighed for what they do: a quiet move that threatens or
   // defends (`weighedMoves.candidateMoves`, the one candidate list).
-  for (const c of candidateMoves(fen, rating, { played: played, scored: null })) picks.add(c.uci);
+  for (const c of candidateMoves(fen, rating, { played: played, scored: null })) add(c.uci, 'candidate');
   // Every capture and every check is weighed: a strong player looks at each
   // (`tryCandidates.reasonTries` weighs them the same way).
-  for (const [u, m] of legal) if (m.captured || m.san.includes('+')) picks.add(u);
+  for (const [u, m] of legal) if (m.captured || m.san.includes('+')) add(u, 'forcing');
   return picks;
+}
+
+/** WHY A TRY IS A REAL CANDIDATE (the decider caps tries by it): as good as
+ *  the best (`equal`), a capture, a check or a hit on a target that falls
+ *  short (`tempting`), one of the engine's next best (`close`), or a move the
+ *  eye picks at the student's level (`natural`). Null: no reason anyone would
+ *  weigh it, so it is not said. */
+export const WHY_NOT_EQUAL_CP = 20;
+export function candidateWhyOf(m: Pick<Move, 'captured' | 'san'>, source: PickSource | 'target' | undefined, costCp: number | null): CandidateWhy | null {
+  if (costCp !== null && costCp <= WHY_NOT_EQUAL_CP) return 'equal';
+  if (m.captured || /[+#]/.test(m.san) || source === 'target' || source === 'forcing') return 'tempting';
+  if (source === 'engine') return 'close';
+  if (source === 'eye' || source === 'candidate') return 'natural';
+  return null;
 }
 
 function build(fen: string, m: Move, reason: WhyNotReason, o: { best: string | null; cost: number | null; engineBest: boolean; played: boolean; line: readonly string[] }): WhyNot {
@@ -1289,6 +1383,8 @@ function build(fen: string, m: Move, reason: WhyNotReason, o: { best: string | n
   switch (reason.kind) {
     case 'kick': case 'check-hit': case 'outpost': case 'block-guard': sq.add(reason.square); break;
     case 'shuts-in': sq.add(reason.square); break;
+    case 'less-central': sq.add(reason.square); sq.add(reason.betterSquare); break;
+    case 'can-wait': sq.add(reason.from); sq.add(reason.to); for (const a of reason.also) sq.add(a.square); break;
     case 'guarded': sq.add(reason.targetSq); sq.add(reason.guardSq); break;
     case 'escapes': sq.add(reason.from); sq.add(reason.to); break;
     case 'met': sq.add(reason.to); if (reason.hits) sq.add(reason.hits.square); break;
@@ -1320,7 +1416,7 @@ function build(fen: string, m: Move, reason: WhyNotReason, o: { best: string | n
   // temptingRefuted and lineTactics) is still said once.
   const key = reason.kind === 'guarded' ? `no-threat:${m.from}${m.to}:${reason.targetSq}` : temptingKey(`${m.from}${m.to}${m.promotion ?? ''}`);
   const claims = reason.kind === 'guarded' ? [key] : [key, `try:${m.from}${m.to}${m.promotion ?? ''}`, `why-not:${reason.kind}:${[...sq].join(',')}`];
-  return { san: m.san, uci: `${m.from}${m.to}${m.promotion ?? ''}`, mover: m.color, played: o.played, reason, best: o.best, costCp: o.cost, engineBest: o.engineBest, squares: [...sq], key, claims, alsoTries: [] };
+  return { san: m.san, uci: `${m.from}${m.to}${m.promotion ?? ''}`, mover: m.color, played: o.played, reason, best: o.best, costCp: o.cost, engineBest: o.engineBest, squares: [...sq], key, claims, alsoTries: [], candidateWhy: null };
 }
 
 /** The try as a player names it ("…Bc5"). */

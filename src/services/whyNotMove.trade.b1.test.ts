@@ -15,3 +15,13 @@ it('…Nxc3 bxc3 is an even trade: no "drops your knight"', () => {
   const out = whyNotMove({ fen, student: 'b', rating: 1500, reads, played: 'Nxc3', priorMove: null });
   expect(out.some((w) => w.reason.kind === 'hangs')).toBe(false);
 });
+
+it('every try carries why it is weighed; a move with no reason is not a candidate', async () => {
+  const { candidateWhyOf } = await import('./whyNotMove');
+  expect(candidateWhyOf({ captured: undefined, san: 'Nc3' }, 'engine', 10)).toBe('equal');
+  expect(candidateWhyOf({ captured: 'p', san: 'Bxf7+' }, 'forcing', 300)).toBe('tempting');
+  expect(candidateWhyOf({ captured: undefined, san: 'Qb3' }, 'target', 90)).toBe('tempting');
+  expect(candidateWhyOf({ captured: undefined, san: 'a3' }, 'engine', 60)).toBe('close');
+  expect(candidateWhyOf({ captured: undefined, san: 'h3' }, 'eye', 120)).toBe('natural');
+  expect(candidateWhyOf({ captured: undefined, san: 'h3' }, undefined, 120)).toBeNull();
+});

@@ -35,6 +35,7 @@ import { closeSentence } from '../utils/thinkPause';
 import { evalBandWords, type EvalBand } from './evalBand';
 import type { HabitMoment, HabitJob, OpeningClass, Unit } from './habitMoments';
 import { STUDY_SHELF } from './habitMoments';
+import type { ClockRead } from './timeTroubleDetector';
 import { openingInWords } from './openingAnnouncement';
 import type { MistakeCauseKind } from './mistakeCause';
 import type { MisconceptionTagId } from '../data/misconceptionTags';
@@ -3407,6 +3408,11 @@ export function renderWhyNot(d: WhyNotData): string {
     case 'check-hit':
       first = `${d.name} runs into ${r.reply}, a check that also hits ${own} ${r.piece} on ${r.square}, which nothing guards`;
       break;
+    case 'less-central': {
+      const better = d.name.startsWith('…') ? `…${r.better}` : r.better;
+      first = rotateStem([`${d.name} is playable, but ${better} is a shade better: on ${r.betterSquare} ${own} ${r.piece} stands nearer the centre than on ${r.square}`, `${better} beats ${d.name} by a little: the ${r.piece} is more central on ${r.betterSquare} than on ${r.square}`], d.stem);
+      break;
+    }
     case 'shuts-in':
       first = rotateStem([`${d.name} shuts in ${own} ${r.piece} on ${r.square}`, `${d.name} blocks ${own} ${r.piece} on ${r.square}, which then has no square to go to`], d.stem);
       break;
@@ -3421,6 +3427,11 @@ export function renderWhyNot(d: WhyNotData): string {
         ? `${d.name} hits ${opp} ${r.target} on ${r.targetSq}, but it is guarded: the ${r.guard} on ${r.guardSq} covers it`
         : `${d.name} lines up on ${opp} ${r.target} on ${r.targetSq}, but that is no threat: the ${r.guard} on ${r.guardSq} guards it`;
       break;
+    case 'can-wait': {
+      const hits = [`${opp} ${r.piece} on ${r.from}`, ...r.also.map((a) => `${opp} ${a.piece} on ${a.square}`)];
+      first = `${d.name} hits ${andList(hits)}, but ${r.reply} just steps back to ${r.to} and nothing is won: ${d.name} does not run away, so there is no need to rush it`;
+      break;
+    }
     case 'met': {
       const tail = r.hits ? (r.pin ? `, and from ${r.to} it still pins ${own} ${r.hits.piece} on ${r.hits.square}` : `, and from ${r.to} it hits ${own} ${r.hits.piece} on ${r.hits.square}`) : '';
       first = `If ${d.name}, ${r.reply} answers it: ${opp} ${r.piece} steps from ${r.from} to ${r.to}${tail}`;
@@ -4021,10 +4032,14 @@ export function renderHabitMoment(m: HabitMoment, san: string, key: string): str
     case 'rim-for-centre':
       return `${san} leaves your ${habitUnitWords(m.rim)} for them to take, but it backs your ${andList(m.guards.map(habitUnitWords))}. A pawn on the rim is a fair price for holding the centre.`;
     case 'think-budget':
+      if (m.band === 'won-many') return `You are well ahead, and ${andList(m.moves)} all keep it: pick the safest, simplest one rather than calculating the sharpest.`;
       if (m.band === 'complex') return `${andList(m.moves)} all score about the same, but ${countWord(m.captures ?? 0)} captures are on the board for the two sides: a complicated position, worth a long think before you commit.`;
-      return m.band === 'quick'
-        ? `${andList(m.moves)} all keep about the same score here, so this board does not need a long think: once the idea is clear, check it once and commit.`
-        : `This board deserves your time: only ${m.moves[0]} keeps the score, and the next best${m.moves[1] ? `, ${m.moves[1]},` : ''} gives up ${habitCpWords(m.gapCp)}.`;
+      return `This board deserves your time: only ${m.moves[0]} keeps the score, and the next best${m.moves[1] ? `, ${m.moves[1]},` : ''} gives up ${habitCpWords(m.gapCp)}.`;
+    case 'clock': return renderClockRead(m.read);
+    case 'won-not-simple': {
+      const who = m.mine ? 'you' : 'they';
+      return `The engine calls this won for ${m.mine ? 'you' : 'them'}, but only ${m.only} keeps it there: after ${m.next} ${who} would be ${habitCpWords(m.bestCp - m.nextCp)} worse off and no longer clearly winning. Practically it is far from simple.`;
+    }
     case 'dynamic':
       return `The position is dynamic: ${countWord(m.contacts.length)} captures are on the board for the two sides, so what was true a move ago can change with every move. Re-check the threats each turn.`;
     case 'lost-early':
@@ -4133,6 +4148,33 @@ export function renderLineTrend(t: { san: string; mine: boolean; oldShare: numbe
   return t.dir === 'rise'
     ? `${whose} ${t.san} line has grown popular with masters: ${then} of their games here chose it through 2005, ${now} since 2016.`
     : `${whose} ${t.san} line has gone out of fashion with masters: ${then} of their games here chose it through 2005, ${now} since 2016.`;
+}
+
+/** Several masters' moves the engine keeps within half a pawn of each other
+ *  (`openingTheory.soundMasterRoads`): none of them is a wrong choice. */
+export function renderSoundRoads(t: { moves: readonly string[]; mine: boolean }, key: string): string {
+  const who = t.mine ? 'you' : 'they';
+  return rotateStem([
+    `Masters play ${andList(t.moves)} here, and the engine keeps every one of them within half a pawn: ${who} cannot go wrong among them, it is a matter of taste.`,
+    `${andList(t.moves)} are all sound here — masters play each of them and the engine has them within half a pawn of each other.`,
+  ], stemKeyOf(key));
+}
+
+/** THE NEXT REAL DECISION (`openingTheory`): the board after the move splits
+ *  into two roads with different jobs, named before the decision comes. */
+export function renderNextDecision(t: { whose: 'your' | 'their'; after: string | null; a: { san: string; job: string }; b: { san: string; job: string } }): string {
+  const lead = t.after ? `After ${t.after}, ${t.whose} first real decision comes` : `${t.whose === 'your' ? 'Your' : 'Their'} first real decision comes next`;
+  return `${lead}: ${t.a.san}, which ${t.a.job}, or ${t.b.san}, which ${t.b.job}.`;
+}
+
+/** The key decision's sharper road (`openingTheory.forcingReplyOf`): the other
+ *  road lets them answer with a move that hits a unit more times than it is
+ *  guarded; the road chosen gives them no such reply. */
+export function renderFewerTrickyLines(t: { chosen: string; alt: string; reply: string; target: string; targetPiece: string; hits: number; mine: boolean }): string {
+  const your = t.mine ? 'your' : 'their';
+  const them = t.mine ? 'them' : 'you';
+  const hitWord = t.hits === 2 ? 'twice' : `${countWord(t.hits)} times`;
+  return `After ${t.alt}, masters often answer ${t.reply}, hitting ${your} ${t.targetPiece} on ${t.target} ${hitWord} — a sharp line to know by heart. ${t.chosen} gives ${them} no forcing answer like that: fewer tricky lines to learn.`;
 }
 
 /** A move masters play beside the main move — too often to be a sideline,
@@ -4401,13 +4443,49 @@ export function renderMoveTradesLeave(v: { sans: readonly string[]; first: LineS
   ], stemKeyOf(`${v.fenStart}|${v.sans.join(' ')}|gifts`));
 }
 
-/** A PUSH THAT LOCKS THE CENTRE (`reviewMoveTeaching.centreLockOf`): the
- *  pawn on `pawn` meets the enemy pawn on `blocker` head-on. */
-export function renderCentreLocked(v: { pawn: string; blocker: string }): string {
+/** TWO PIECES ON ONE LINE (`pinPressure.findPinLines`). `mine`: the pieces
+ *  on the line are the student's. Pieces come as their words ("rook"). */
+export function renderPinLine(v: { mine: boolean; front: { square: string; piece: string }; back: { square: string; piece: string }; shape: 'diagonal' | 'straight'; slider: string }): string {
+  const same = v.front.piece === v.back.piece;
+  const pieces = same ? `${v.mine ? 'Your' : 'Their'} ${v.front.piece}s on ${v.front.square} and ${v.back.square}` : `${v.mine ? 'Your' : 'Their'} ${v.front.piece} on ${v.front.square} and ${v.back.piece} on ${v.back.square}`;
+  const line = v.shape === 'diagonal' ? 'one diagonal' : v.front.square[0] === v.back.square[0] ? 'one file' : 'one rank';
+  return v.mine
+    ? `${pieces} stand on ${line}: a ${v.slider} of theirs landing on it would pin the ${v.front.piece} to the ${v.back.piece}. Watch for it.`
+    : `${pieces} stand on ${line}: a ${v.slider} of yours landing on it would pin the ${v.front.piece} to the ${v.back.piece}. Look for the pin.`;
+}
+
+/** A PIECE SHORT OF SQUARES (`queenNet.pieceCornered`). Pieces as words. */
+export function renderPieceCornered(v: { mine: boolean; square: string; piece: string; hitter: string; hitterPiece: string; safe: readonly string[] }): string {
+  const own = v.mine ? 'Your' : 'Their';
+  const hitBy = `${v.mine ? 'their' : 'your'} ${v.hitterPiece} on ${v.hitter}`;
+  const squares = v.safe.length === 1 ? `only one safe square, ${v.safe[0]}` : `only two safe squares, ${andList([...v.safe])}`;
   return rotateStem([
-    `Closes the centre: the pawn on ${v.pawn} runs into the one on ${v.blocker}, nothing can take either, and the play moves to the wings.`,
-    `Locks the centre: the pawns on ${v.pawn} and ${v.blocker} block each other, so the fight goes to the flanks.`,
-  ], stemKeyOf(`${v.pawn}|${v.blocker}|lock`));
+    `${own} ${v.piece} on ${v.square} is hit by ${hitBy} and has ${squares}. Take in both facts before you choose a move.`,
+    `Two facts about ${v.mine ? 'your' : 'their'} ${v.piece} on ${v.square}: ${hitBy} hits it, and it has ${squares}.`,
+  ], stemKeyOf(`${v.square}|${v.safe.join('')}|cornered`));
+}
+
+/** A long think by this move reads as leaving the book. */
+const OUT_OF_BOOK_MOVE = 12;
+
+/** THE CLOCK AND THE OPPONENT (`clockReads`), from the student's seat. */
+export function renderClockRead(r: ClockRead): string {
+  const t = (sec: number): string => (sec >= 120 ? `${Math.round(sec / 60)} minutes` : `${sec} seconds`);
+  switch (r.kind) {
+    case 'clock-low': return r.mine
+      ? `You are low on the clock, ${t(r.leftSec)} left: pick the simplest safe move and play fast; once the idea is clear, commit.`
+      : `They are down to ${t(r.leftSec)} on their clock against your ${t(r.otherSec)}: keep the position complicated and make them find moves.`;
+    case 'clock-they-fast': return `They play fast: about ${t(r.theirAvgSec)} a move to your ${t(r.yourAvgSec)}, and you have ${t(r.yourLeftSec)} left to their ${t(r.theirLeftSec)}. Speed up so you don't fall behind on the clock.`;
+    case 'clock-both-burning': return `Both of you are spending lots of time: by move ${r.move} White has ${t(r.whiteSec)} and Black ${t(r.blackSec)} of the ${t(r.baseSec)}. This may end in a time scramble: once the idea is clear, commit to the move.`;
+    case 'clock-they-burned': return r.move <= OUT_OF_BOOK_MOVE
+      ? `They spent ${t(r.spentSec)} on that move: a long think this early usually means they are out of their preparation.`
+      : `They spent ${t(r.spentSec)} on that move and have ${t(r.theirLeftSec)} left to your ${t(r.yourLeftSec)}. Making them burn the clock is a gain in itself.`;
+    case 'clock-instant': return r.behindSec >= 60
+      ? `They answered at once, and you are ${t(r.behindSec)} behind on the clock: they play fast, so speed up so you don't fall behind.`
+      : `They answered at once, in ${t(r.spentSec)}: an instant reply here usually means they know the line.`;
+    case 'clock-fast-short': return `They are short of time, ${t(r.theirLeftSec)} left, and moving fast, their last moves taking about ${t(r.theirAvgSec)}: fast moves under time pressure are where slips come from. Keep asking questions.`;
+    case 'rating-gap': return `They are rated ${r.theirs - r.yours} points above you: against a much stronger opponent, play your real main repertoire, the lines you know, not a sideline.`;
+  }
 }
 
 /** NO MATE YET (`noMateYet`). `mine`: the attacker is the student. Moves come marked. */

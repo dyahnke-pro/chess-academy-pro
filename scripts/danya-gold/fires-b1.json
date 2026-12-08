@@ -1,0 +1,192 @@
+[
+ {
+  "video": "1671V8LrEwk",
+  "id": "1671V8LrEwk#3",
+  "idea": "Bc5 recommended: fewer tricky lines, easier to learn",
+  "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+  "san": "Bc5",
+  "role": "next",
+  "computer": "openingTheory",
+  "claim": "theory:book-alternatives:Bc5,Nf6,Ng5"
+ },
+ {
+  "video": "2Mys0GRUgM4",
+  "id": "2Mys0GRUgM4#109",
+  "idea": "Against this setup ...d6, ...e5, ...d5 and ...c6 are all fine",
+  "fen": "rnbq1rk1/ppppppbp/5np1/8/2PPP3/2N2P2/PP4PP/R1BQKBNR b KQ - 0 5",
+  "san": "d6",
+  "role": "next",
+  "computer": "evalWords",
+  "claim": "srr:any-move-fine"
+ },
+ {
+  "video": "475QvJRimkI",
+  "id": "475QvJRimkI#288",
+  "idea": "After ...Bg4 the first real decision was c3 or Bc4",
+  "fen": "rnbqkbnr/pp3ppp/2p5/4p3/3PP3/8/PPP3PP/RNBQKBNR w KQkq - 0 5",
+  "san": "Nf3",
+  "role": "next",
+  "computer": "openingTheory",
+  "claim": "theory:book-reply:Bc4,c3"
+ },
+ {
+  "video": "26ZXZEiudhA",
+  "id": "26ZXZEiudhA#37",
+  "idea": "Nc5 is tempting but need not be rushed",
+  "fen": "r2r2k1/1ppb1ppp/p1n1pq2/3n4/P1BPN3/1P3N1P/2P2PP1/R2QR1K1 b - - 5 16",
+  "san": "Qh6",
+  "role": "next",
+  "computer": "whyNotMove",
+  "claim": "tempting:e4c5"
+ },
+ {
+  "video": "6si_sctYAS0",
+  "id": "6si_sctYAS0#156",
+  "idea": "...Bd7 is slightly better than ...Bb7 there because it is more central",
+  "fen": "r1bqkbnr/p4ppp/2n1p3/1p1pP3/2pP4/1P3N2/P1P1BPPP/RNBQK2R b KQkq - 0 7",
+  "san": "Qb6",
+  "role": "next",
+  "computer": "whyNotMove",
+  "claim": "tempting:c8b7"
+ },
+ {
+  "video": "6si_sctYAS0",
+  "id": "6si_sctYAS0#140",
+  "idea": "A sharp line also trains closed-structure and positional understanding",
+  "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3",
+  "san": "e5",
+  "role": "next",
+  "computer": "habitMoments",
+  "claim": "habit:centre-locked"
+ },
+ {
+  "video": "475QvJRimkI",
+  "id": "475QvJRimkI#112",
+  "idea": "A very complicated position: worth a long think",
+  "fen": "2k1rrn1/ppqn1ppp/2pb4/4p1B1/2NPP3/2PB1RQ1/PP4PP/R5K1 w - - 9 16",
+  "san": "Be3",
+  "role": "next",
+  "computer": "habitMoments",
+  "claim": "habit:think-budget"
+ },
+ {
+  "video": "1671V8LrEwk",
+  "id": "1671V8LrEwk#19",
+  "idea": "Choice now: castle or grab the d4 pawn; both fine",
+  "fen": "r1bqk2r/pppp1ppp/2n5/8/1bBP4/2N5/PP1N1PPP/R2QK2R b KQkq - 0 9",
+  "san": "O-O",
+  "role": "next",
+  "computer": "evalWords",
+  "claim": "srr:any-move-fine"
+ },
+ {
+  "video": "1671V8LrEwk",
+  "id": "1671V8LrEwk#31",
+  "idea": "Knight retreat square barely matters: c6, e6, or counter with d5",
+  "fen": "r1bq1rk1/pppp1ppp/8/8/2Bn4/P1P5/3N1PPP/R2Q1RK1 b - - 0 12",
+  "san": "Nc6",
+  "role": "next",
+  "computer": "evalWords",
+  "claim": "srr:any-move-fine"
+ },
+ {
+  "video": "1671V8LrEwk",
+  "id": "1671V8LrEwk#60",
+  "idea": "h6 also fine; in slower play Rfe8 to grab the open file first",
+  "fen": "r4rk1/p4ppp/1pp5/n2p4/P7/2q2N2/5PPP/1Q2RBK1 b - - 0 22",
+  "san": "Rfe8",
+  "role": "ahead",
+  "computer": "evalWords",
+  "claim": "srr:any-move-fine"
+ },
+ {
+  "video": "26ZXZEiudhA",
+  "id": "26ZXZEiudhA#68",
+  "idea": "Either rook capture is fine; it does not matter",
+  "fen": "r2rk3/2pR2pp/pp6/3nNpNb/P1BP1P2/1P5P/2P2P2/R5K1 w - - 7 30",
+  "san": "Bxd5",
+  "role": "next",
+  "computer": "evalWords",
+  "claim": "srr:any-move-fine"
+ },
+ {
+  "video": "26ZXZEiudhA",
+  "id": "26ZXZEiudhA#188",
+  "idea": "Bishop to f6 or d6: both fine, the choice hardly matters",
+  "fen": "r5k1/2p1p3/1p4pp/p2Rbb2/5r2/1NP4P/PP3PP1/2K4R b - - 0 19",
+  "san": "Bf6",
+  "role": "next",
+  "computer": "evalWords",
+  "claim": "srr:any-move-fine"
+ },
+ {
+  "video": "2Mys0GRUgM4",
+  "id": "2Mys0GRUgM4#43",
+  "idea": "Nxd6 was equally possible; the choice does not matter",
+  "fen": "r2q1rk1/3b1pbp/2np1np1/pN2p3/2P1P3/4BP2/PP1Q2PP/2KR1BNR w - - 0 12",
+  "san": "Qxd6",
+  "role": "into",
+  "computer": "evalWords",
+  "claim": "srr:any-move-fine"
+ },
+ {
+  "video": "2Mys0GRUgM4",
+  "id": "2Mys0GRUgM4#89",
+  "idea": "Many wins exist; pick the simplest under time pressure",
+  "fen": "1r4k1/7p/2q3p1/4PP2/p1Pp4/Pr1Bb3/KPQ1N1P1/1R5R b - - 0 31",
+  "san": "h6",
+  "role": "best",
+  "computer": "evalWords",
+  "claim": "srr:any-move-fine"
+ },
+ {
+  "video": "6si_sctYAS0",
+  "id": "6si_sctYAS0#129",
+  "idea": "Qe2 instead of Re1 was also winning",
+  "fen": "r3kb1r/p5pp/1qn1pn2/8/2pP4/5N2/2P2PPP/RNBQ1RK1 w kq - 0 14",
+  "san": "Re1",
+  "role": "past",
+  "computer": "evalWords",
+  "claim": "srr:any-move-fine"
+ },
+ {
+  "video": "KNwKz9Ssi8c",
+  "id": "KNwKz9Ssi8c#101",
+  "idea": "Bd3 is best, but Qb3, Qf3 or even h3 keep a big edge",
+  "fen": "rnbr4/pp2kppp/4pnq1/8/2BN4/2P1B3/PP3PPP/R2QR1K1 w - - 5 14",
+  "san": "Bd3",
+  "role": "into",
+  "computer": "evalWords",
+  "claim": "srr:any-move-fine"
+ },
+ {
+  "video": "lLkqjBOGgek",
+  "id": "lLkqjBOGgek#116",
+  "idea": "Many winning paths; the exact choice hardly matters",
+  "fen": "8/1p3kp1/2p5/7p/p2np3/P3N2P/1P4P1/6K1 b - - 3 36",
+  "san": "Ke6",
+  "role": "next",
+  "computer": "evalWords",
+  "claim": "srr:any-move-fine"
+ },
+ {
+  "video": "lLkqjBOGgek",
+  "id": "lLkqjBOGgek#118",
+  "idea": "After g4, ...hxg4 or ...h4 both win",
+  "fen": "8/6p1/2p1k3/1p5p/p2np1P1/P3N2P/1P3K2/8 b - - 0 38",
+  "san": "h4",
+  "role": "next",
+  "computer": "evalWords",
+  "claim": "srr:any-move-fine"
+ },
+ {
+  "video": "lLkqjBOGgek",
+  "id": "lLkqjBOGgek#166",
+  "idea": "Almost any kingside attacking move is good here",
+  "fen": "r5k1/1p4pp/2pqr3/p2n1p2/3Pp3/P3P2P/1PRQ1PP1/R4NK1 b - - 1 22",
+  "san": "a4",
+  "role": "into",
+  "computer": "evalWords",
+  "claim": "srr:any-move-fine"
+ }
+]

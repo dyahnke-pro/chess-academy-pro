@@ -52,6 +52,8 @@ import { openingSlip, mastersBook } from './openingSlip';
 import { lastTimeHere } from './lastTimeHere';
 import type { BookDepartureRow } from './bookDepartureWeakness';
 import { PIECE_NAMES } from '../types/tacticTypes';
+import { findPinLines } from './pinPressure';
+import type { GameClock } from './timeTroubleDetector';
 import { planThreadTurn, type PlanThread, type PlanLineKind } from './planThread';
 import { geometryReads, type GeometryContext } from './tacticGeometry';
 import { studentMoveStructure, theirMoveStructure, boardStructure, linesStructure, type StructureRead } from './structureReads';
@@ -88,12 +90,12 @@ import { planSteps, planStepsText, planStepsKey, planStepsHeld } from './planSte
 import { planOf } from './planOf';
 import { masterMovesCachedSync } from './masterPlayLookup';
 import { compensation } from './compensation';
-import { openingTheoryFacts, lineTrendFact, heavyTheoryFacts } from './openingTheory';
+import { openingTheoryFacts, lineTrendFact, heavyTheoryFacts, soundMasterRoads, soundRoadsText } from './openingTheory';
 import { moveStops } from './moveStops';
 import { pieceOutFirst } from './pieceOutFirst';
 import { lineCut, guardCut } from './lineCut';
 import { harmlessPin, harmlessPinLine } from './harmlessPin';
-import { queenNet, queenNetLine, queenCornered } from './queenNet';
+import { queenNet, queenNetLine, queenCornered, pieceCornered } from './queenNet';
 import { bothSaved, bothSavedLine, type ReplyLine } from './bothSaved';
 import { perpetualCheck, perpetualStartedBy, perpetualLine, winningAnyway, windmill, windmillStartedBy, windmillLine } from './repeatingChecks';
 import { minorMatchup } from './minorMatchup';
@@ -228,7 +230,7 @@ import { simplifyAhead } from './simplifyAhead';
 import { noMateYet } from './noMateYet';
 import { uncontestedBishop } from './uncontestedBishop';
 import { kingQueenLine, developWhenAhead, queenGuardsMinor, bishopsVsKnights, rookVsMinors } from './principleTriggers';
-import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderPawnShutsKing, renderRetreatMade, renderRepeatForTime, renderPassantHold, renderQueenMeetsQueen, renderMutualTie, renderPushStopped, renderKeepQueens, renderKeepTheBishop, renderKnightVsKnight, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad, renderSimplifyAhead, renderNoMateYet, renderQueenCornered, renderUncontestedBishop, renderKingQueenLine, renderDevelopWhenAhead, renderQueenGuardsMinor, renderBishopsVsKnights, renderRookVsMinors, renderLineComesTo, renderLineGoesDry, renderMoveTradesLeave, renderDevelopOverGrab } from './teachingSentence';
+import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderPawnShutsKing, renderRetreatMade, renderRepeatForTime, renderPassantHold, renderQueenMeetsQueen, renderMutualTie, renderPushStopped, renderKeepQueens, renderKeepTheBishop, renderKnightVsKnight, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad, renderSimplifyAhead, renderNoMateYet, renderQueenCornered, renderUncontestedBishop, renderKingQueenLine, renderDevelopWhenAhead, renderQueenGuardsMinor, renderBishopsVsKnights, renderRookVsMinors, renderLineComesTo, renderLineGoesDry, renderPinLine, renderPieceCornered, renderMoveTradesLeave, renderDevelopOverGrab } from './teachingSentence';
 import { pinnedCaptures } from './pinnedCaptures';
 import { renderPinnedCapture } from './teachingSentence';
 import { blockade, blockadeLine } from './blockade';
@@ -1322,7 +1324,7 @@ export interface BoardContexts {
    *  the centre opened, the king walking out, the assets to convert, the won
    *  ending's order, the move that wins most. `history`: the moves before it
    *  from the start (empty when unknown); `before`/`after`: the engine reads. */
-  habitMoments: { words: MoveWords; student: Color; history: readonly string[]; before: readonly AnalysisLine[]; after: readonly AnalysisLine[]; every?: ReadonlyArray<{ uci: string; cp: number }> | null };
+  habitMoments: { words: MoveWords; student: Color; history: readonly string[]; before: readonly AnalysisLine[]; after: readonly AnalysisLine[]; every?: ReadonlyArray<{ uci: string; cp: number }> | null; clock?: GameClock | null };
   /** WHAT THE MOVE IS FOR (`purposeIdeas`): the room it clears for the next
    *  move in a line, where the piece heads, the x-ray it lines up, the pin it
    *  steps out of, the queen brought out, the pressure it adds, two threats at
@@ -3108,6 +3110,17 @@ export const BOARD_COMPUTERS = {
         out.push(fact({ key, claims: [key, `queen-run:${q.queen}`], text, proof: NO_PROOF.description, squares: [q.queen, q.hitter, ...q.safe], stakes: null,
           seat: mine ? 'opponent' : 'student', namesStudentMove: false, thread: LOCAL_THREAD, fen }));
       }
+      // A PIECE SHORT OF SQUARES (his "the bishop hangs and has few
+      // squares"): hit by something cheaper, one or two safe squares left.
+      // Said to the side whose piece it is, on its move — the threat in front of
+      // the mover (138 of 3,702 bench boards either side to move; 69 here).
+      for (const q of pieceCornered(fen).filter((x) => x.piece !== 'q' && x.side === sideToMove(fen))) {
+        const mine = q.side === student;
+        const text = renderPieceCornered({ mine, square: q.square, piece: PIECE_NAMES[q.piece] ?? 'piece', hitter: q.hitter, hitterPiece: PIECE_NAMES[q.hitterPiece] ?? 'piece', safe: q.safe });
+        const key = `piece-cornered:${q.square}`;
+        out.push(fact({ key, claims: [key], text, proof: NO_PROOF.description, squares: [q.square, q.hitter, ...q.safe], stakes: null,
+          seat: mine ? 'opponent' : 'student', namesStudentMove: false, thread: LOCAL_THREAD, fen }));
+      }
       // THE SIDE NEARLY STUCK: every piece but one (or none) loses material
       // wherever it goes. Both sides; the bind is the other side's asset.
       for (const side of [student, student === 'w' ? 'b' as const : 'w' as const]) {
@@ -3879,7 +3892,22 @@ export const BOARD_COMPUTERS = {
     surfaces: LIVE_READ,
   },
   pinPressure: {
-    read: ({ fen, student }, fact) => safe(() => conceptFact(pinPressureConcept(fen, student), fact, fen)),
+    read: ({ fen, student }, fact) => safe(() => {
+      const out: CoachFact[] = [];
+      const pp = conceptFact(pinPressureConcept(fen, student), fact, fen);
+      if (pp) out.push(pp);
+      // TWO PIECES ON ONE LINE (his "Black's e7 and f8 rooks line up on one
+      // diagonal: look for pins"): the pin before it exists, either seat.
+      for (const l of findPinLines(fen)) {
+        const mine = l.side === student;
+        const slider = l.shape === 'diagonal' ? 'bishop or queen' : 'rook or queen';
+        const text = renderPinLine({ mine, front: { square: l.front.square, piece: PIECE_NAMES[l.front.piece] ?? 'piece' }, back: { square: l.back.square, piece: PIECE_NAMES[l.back.piece] ?? 'piece' }, shape: l.shape, slider });
+        const key = `pin-line:${l.front.square}:${l.back.square}`;
+        out.push(fact({ key, claims: [key], text, proof: NO_PROOF.description, squares: [l.front.square, l.back.square, ...l.pinSquares], stakes: null,
+          seat: mine ? 'opponent' : 'student', namesStudentMove: false, thread: LOCAL_THREAD, fen }));
+      }
+      return out.length ? out : null;
+    }),
     computer: 'pinPressureConcept',
     kind: 'concept',
     phase: ANY,
@@ -4293,8 +4321,10 @@ export const BOARD_COMPUTERS = {
         const playedSan = played ? ((): string | null => { try { return new Chess(fen).move(played).san; } catch { return null; } })() : null;
         const best = w.best && w.best !== playedSan ? `${fen.split(' ')[1] === 'b' ? '…' : ''}${w.best}` : null;
         const text = renderWhyNot({ name: whyNotName(w), alsoNames: w.alsoTries, mine, played: w.played, reason: w.reason, best: w.best, bestName: best, costCp: w.costCp, engineBest: w.engineBest, stem: stemKeyOf(`${fen}|whynot|${w.uci}`) });
-        return fact({ key: w.key, claims: w.claims, text, proof: squaresProof(text, w.squares) ?? NO_PROOF.description, squares: w.squares,
+        const made = fact({ key: w.key, claims: w.claims, text, proof: squaresProof(text, w.squares) ?? NO_PROOF.description, squares: w.squares,
           stakes: costStakes(w.costCp ?? 0), seat: mine ? 'student' : 'opponent', namesStudentMove: mine && !w.played, thread: LOCAL_THREAD, fen });
+        // A try carries why it is weighed (the decider caps tries by it).
+        return w.candidateWhy ? { ...made, candidateWhy: w.candidateWhy } : made;
       });
     }),
     computer: 'whyNotMove',
@@ -7474,7 +7504,15 @@ export const BOARD_COMPUTERS = {
       if (weight) {
         const text = renderDecisionWeight({ moves: weight.moves, played: weight.played, mine, mover }, w.fenBefore);
         const f = moveIdeaFact(fact, w, { kind: 'contrast', idea: 'choice', weight: 44, text, squares: [], extraClaims: ['srr:any-move-fine'] });
-        if (f) out.push(f);
+        if (f) out.push({ ...f, candidateWhy: 'equal' });
+      } else {
+        // In book, the same claim from the masters' side: several of their
+        // moves here are sound by the engine (`openingTheory`, one claim).
+        const roads = soundMasterRoads(w.fenBefore, before);
+        if (roads) {
+          const f = moveIdeaFact(fact, w, { kind: 'contrast', idea: 'choice', weight: 42, text: soundRoadsText(roads, mine, w.fenBefore), squares: [], extraClaims: ['srr:any-move-fine'] });
+          if (f) out.push({ ...f, candidateWhy: 'equal' });
+        }
       }
       if (st) {
         const favoursStudent = st.favours === null ? null : st.favours === student;
@@ -7674,20 +7712,22 @@ export const BOARD_COMPUTERS = {
   habitMoments: {
     // HIS RULES OF THUMB, TRIGGERED (Danya gold 2026-12-06): computed by
     // `habitMoments` off the board, the game so far and the engine's reads.
-    read: ({ words: w, student, history, before, after, every }, fact) => safe(() => {
+    read: ({ words: w, student, history, before, after, every, clock }, fact) => safe(() => {
       const out: CoachFact[] = [];
       const fenAfter = boardAfter(w.fenBefore, w.san);
       if (!fenAfter) return out;
       const key = `${w.fenBefore}|${w.san}`;
-      for (const m of habitMoments({ fenBefore: w.fenBefore, san: w.san, history, student, before, after, every: every ?? null })) {
+      for (const m of habitMoments({ fenBefore: w.fenBefore, san: w.san, history, student, before, after, every: every ?? null, clock: clock ?? null })) {
         const text = renderHabitMoment(m, w.san.replace(/[!?]+$/, ''), key);
         const squares = m.kind === 'ahead-check' ? m.loose.map((u) => u.square) : m.kind === 'fork-scan' ? m.forks.flatMap((f) => [f.square, ...f.targets.map((t) => t.square)])
           : m.kind === 'threat-bias' ? [m.hit.square] : m.kind === 'centre-locked' ? [m.white, m.black] : m.kind === 'second-move' ? [m.to] : m.kind === 'chain-defence' ? [m.pawn, m.target]
           : m.kind === 'open-centre' ? [m.king] : m.kind === 'king-walk' ? [m.king] : m.kind === 'assets' ? m.passers : m.kind === 'won-ending' ? m.passers : m.kind === 'defender-back' ? m.covers
           : m.kind === 'same-target' ? [m.target.square, ...m.took] : m.kind === 'their-next' ? m.attacked.map((u) => u.square) : m.kind === 'rim-for-centre' ? [m.rim.square, ...m.guards.map((u) => u.square)]
           : m.kind === 'key-issue' && m.threat ? [m.threat.by.square, m.threat.target.square] : m.kind === 'centre-piece' ? m.eyes : m.kind === 'save-or-play' ? [m.pawn] : m.kind === 'two-jobs' ? m.jobs.flatMap((j) => ('unit' in j ? [j.unit.square] : [])) : [];
-        const f = moveIdeaFact(fact, w, { kind: 'method', idea: m.kind === 'threat-bias' ? 'choice' : 'plan', weight: 30, text, squares, extraClaims: [`habit:${m.kind}`] });
-        if (f) out.push(f);
+        const f = moveIdeaFact(fact, w, { kind: 'method', idea: m.kind === 'threat-bias' ? 'choice' : 'plan', weight: 30, text, squares, extraClaims: m.kind === 'clock' ? [`habit:clock:${m.read.kind}`] : m.kind === 'think-budget' && m.band === 'won-many' ? [`habit:${m.kind}`, 'srr:any-move-fine'] : [`habit:${m.kind}`] });
+        // The board's decision read names the moves weighed: equal ones, or the
+        // runner-up a gap below the only move.
+        if (f) out.push(m.kind === 'think-budget' ? { ...f, candidateWhy: m.band === 'only' ? 'close' : 'equal' } : f);
       }
       return out;
     }),

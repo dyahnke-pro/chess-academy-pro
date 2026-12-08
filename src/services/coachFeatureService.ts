@@ -1,3 +1,4 @@
+import type { GameClock } from './timeTroubleDetector';
 import { oneMoveHead } from './teachingSentence';
 import { fadeLevelsFrom, fadeText } from './fadeText';
 import { withLayers } from './recordShortening';
@@ -835,6 +836,9 @@ export interface ReviewNarration {
 export interface ReviewMoveInput {
   ply: number;
   san: string;
+  /** The game's clocks and ratings (`GameRecord` fields), `ply` set to the
+   *  plies before this move; absent where the review has no game record. */
+  clock?: GameClock;
   /** The board this move was played from. Carried on the FIRST move of every
    *  game (`reviewMoveInputsFrom`, from the game's own start), so a game from a
    *  set-up position — an endgame play-out, a puzzle played on, an odds game —
@@ -2777,7 +2781,7 @@ function* reviewSegmentSteps(
         } };
         const thoughtFacts = moveThoughtFacts({ poolDepth: REVIEW_WRITER.poolDepth, namesPlayedMove: REVIEW_WRITER.namesPlayedMove, theory: REVIEW_WALK_TEACHES_THEORY, story: REVIEW_WRITER.story, namesOpening: REVIEW_WRITER.namesOpening, moveReads: REVIEW_WRITER.moveReads, register: REVIEW_WRITER.register, unpricedCredit: REVIEW_WRITER.unpricedCredit, tense: REVIEW_WRITER.tense,
           plainThreatsSeen: plainThreatsSeenFor(REVIEW_WRITER, seesPlainThreats(reviewRecord.plainThreats)),
-          fenBefore: fenPair.fenBefore, san: m.san, moverIsStudent: mine, prev: prevCap, soundPlies,
+          fenBefore: fenPair.fenBefore, san: m.san, moverIsStudent: mine, prev: prevCap, soundPlies, clock: m.clock ?? null,
           line: moves.slice(i + 1, i + 1 + BRIEFING_LINE_PLIES).map((x) => x.san),
           theirLast: i > 0 ? { fenBefore: fenChain[i - 1].fenBefore, san: moves[i - 1].san } : null,
           history: moves.slice(0, i).map((x) => x.san),
