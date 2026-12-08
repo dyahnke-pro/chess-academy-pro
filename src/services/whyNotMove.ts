@@ -26,6 +26,7 @@ import { isOutpost } from './outpost';
 import { trappedAt, lineTakesPiece, strandedAt } from './trappedPiece';
 import { findPins, isRealSkewer } from './pinGeometry';
 import { pawnHook, hookCreated } from './moveInsight';
+import { mustDefendPieces } from './threatOut';
 import { detectTacticType } from './missedTacticService';
 
 /** A cost under this (cp, the mover's seat) is the engine calling the try
@@ -93,6 +94,9 @@ export type WhyNotReason =
   | { kind: 'walks-into-pin'; reply: string; pinner: string; pinnerSq: string; piece: string; square: string; behind: string; behindSq: string }
   /** Castling behind a pawn their pawn can reach and pry open (`pawnHook`). */
   | { kind: 'castles-into-hook'; hook: string; pawn: string; contact: string; pawnMove?: boolean }
+  /** The try leaves a piece that was already hanging where it stands, and the
+   *  reply takes it (`mustDefendPieces`, the one must-defend read). */
+  | { kind: 'ignores-threat'; reply: string; piece: string; square: string }
   /** A pawn capture that stacks two of the mover's pawns on one file. */
   | { kind: 'doubles'; file: string }
   /** In the opening, a minor steps back toward home while another minor has
@@ -480,6 +484,22 @@ function makesHookReason(fen: string, m: Move): WhyNotReason | null {
   if (!b || !play(b, uciOf(m))) return null;
   const full = pawnHook(b.fen(), other(m.color));
   return full ? { kind: 'castles-into-hook', hook: full.hook, pawn: full.pawn, contact: full.contact, pawnMove: true } : null;
+}
+
+/** THE TRY THAT DOES NOTHING AGAINST THE THREAT (his "…Rc8 does nothing
+ *  against the threat"): before it, a piece of the mover's was already
+ *  hanging (the one must-defend read, `mustDefendPieces`); the try neither
+ *  moves it nor saves it, and their reply takes it. */
+function ignoresThreatReason(fen: string, m: Move, line: readonly string[]): WhyNotReason | null {
+  if (!line[1]) return null;
+  const hanging = mustDefendPieces(fen, m.color);
+  if (hanging.length === 0) return null;
+  const takes = line[1].slice(2, 4);
+  const h = hanging.find((x) => x.square === takes && x.square !== m.from);
+  if (!h || m.captured) return null;
+  const tryBoard = boardAfter(fen, line.slice(0, 1));
+  if (!tryBoard || !mustDefendPieces(tryBoard.fen(), m.color).some((x) => x.square === h.square)) return null;
+  return { kind: 'ignores-threat', reply: sansOf(fen, line.slice(0, 2))[1] ?? '', piece: name(h.piece), square: h.square };
 }
 
 /** THE PAWN CAPTURE THAT DOUBLES (his "recapturing with the pawn looks more
@@ -999,7 +1019,7 @@ export function whyNotMove(args: { fen: string; student: Color; rating: number; 
     const cost0 = isBest ? 0 : Math.max(0, Math.round(seatCp(best, mover) - seatCp(read, mover)));
     const reasons: WhyNotReason[] = isBest
       ? [m.piece === 'q' && Number(args.fen.split(' ')[5] ?? '99') <= 12 ? kickReason(args.fen, m, line) : null, opensKingFileReason(args.fen, m), shutsInReason(args.fen, m), outpostReason(args.fen, m, line, against?.moves ?? null), holeReason(args.fen, m), pawnLooseReason(args.fen, m)].filter((x): x is WhyNotReason => !!x)
-      : [grabTrappedReason(args.fen, m, line) ?? (cost0 >= WHY_NOT_PLAYED_COST ? discoveredReason(args.fen, m, line) ?? skewerReason(args.fen, m, line) ?? trappedByReplyReason(args.fen, m, line) ?? pinReason(args.fen, m, line) ?? opensLineReason(args.fen, m, line) ?? leavesKingReason(args.fen, m, line) : null) ?? (owned === temptingKey(uci) ? null : lossReason(args.fen, uci, args.student, uniq)) ?? checkHitReason(args.fen, m, line) ?? kingStepsReason(args.fen, m, line) ?? blockGuardReason(args.fen, m, line) ?? blockDevelopsReason(args.fen, m, line) ?? metReason(args.fen, m, line)
+      : [grabTrappedReason(args.fen, m, line) ?? ignoresThreatReason(args.fen, m, line) ?? (cost0 >= WHY_NOT_PLAYED_COST ? discoveredReason(args.fen, m, line) ?? skewerReason(args.fen, m, line) ?? trappedByReplyReason(args.fen, m, line) ?? pinReason(args.fen, m, line) ?? opensLineReason(args.fen, m, line) ?? leavesKingReason(args.fen, m, line) : null) ?? (owned === temptingKey(uci) ? null : lossReason(args.fen, uci, args.student, uniq)) ?? checkHitReason(args.fen, m, line) ?? kingStepsReason(args.fen, m, line) ?? blockGuardReason(args.fen, m, line) ?? blockDevelopsReason(args.fen, m, line) ?? metReason(args.fen, m, line)
         ?? checkKingReason(args.fen, m, line) ?? (cost0 >= WHY_NOT_PLAYED_COST ? kingRunsReason(args.fen, m, line) : null) ?? kickReason(args.fen, m, line) ?? replyLines(args.reads ?? [], uci, mover).slice(1).map((l) => kickReason(args.fen, m, l)).find((x) => !!x)
         ?? replyLines(args.reads ?? [], uci, mover).map((l) => doubleReason(args.fen, m, l)).find((x) => !!x) ?? leverReason(args.fen, m, line) ?? shutsInReason(args.fen, m) ?? opensKingFileReason(args.fen, m) ?? doublesReason(args.fen, m) ?? castlesIntoHookReason(args.fen, m) ?? makesHookReason(args.fen, m) ?? retreatTempoReason(args.fen, m)
         ?? outpostReason(args.fen, m, line, best.moves) ?? holeReason(args.fen, m) ?? pawnLooseReason(args.fen, m) ?? guardedReason(args.fen, m) ?? exposedReason(args.fen, m)].filter((x): x is WhyNotReason => !!x);
@@ -1044,7 +1064,7 @@ export function whyNotMove(args: { fen: string; student: Color; rating: number; 
     let said = false;
     if (read && cost !== null && cost >= WHY_NOT_PLAYED_COST) {
       const line = read.moves;
-      const r = grabTrappedReason(args.fen, playedMove, line) ?? discoveredReason(args.fen, playedMove, line) ?? skewerReason(args.fen, playedMove, line) ?? trappedByReplyReason(args.fen, playedMove, line) ?? pinReason(args.fen, playedMove, line) ?? opensLineReason(args.fen, playedMove, line) ?? leavesKingReason(args.fen, playedMove, line) ?? (owned === temptingKey(playedUci as string) ? null : lossReason(args.fen, playedUci as string, args.student, uniq, true)) ?? hangsReason(args.fen, playedMove, line) ?? checkHitReason(args.fen, playedMove, line) ?? kingStepsReason(args.fen, playedMove, line)
+      const r = grabTrappedReason(args.fen, playedMove, line) ?? ignoresThreatReason(args.fen, playedMove, line) ?? discoveredReason(args.fen, playedMove, line) ?? skewerReason(args.fen, playedMove, line) ?? trappedByReplyReason(args.fen, playedMove, line) ?? pinReason(args.fen, playedMove, line) ?? opensLineReason(args.fen, playedMove, line) ?? leavesKingReason(args.fen, playedMove, line) ?? (owned === temptingKey(playedUci as string) ? null : lossReason(args.fen, playedUci as string, args.student, uniq, true)) ?? hangsReason(args.fen, playedMove, line) ?? checkHitReason(args.fen, playedMove, line) ?? kingStepsReason(args.fen, playedMove, line)
         ?? blockGuardReason(args.fen, playedMove, line) ?? blockDevelopsReason(args.fen, playedMove, line) ?? metReason(args.fen, playedMove, line) ?? checkKingReason(args.fen, playedMove, line) ?? kingRunsReason(args.fen, playedMove, line) ?? kickReason(args.fen, playedMove, line)
         ?? doubleReason(args.fen, playedMove, line) ?? leverReason(args.fen, playedMove, line) ?? shutsInReason(args.fen, playedMove) ?? opensKingFileReason(args.fen, playedMove) ?? doublesReason(args.fen, playedMove) ?? castlesIntoHookReason(args.fen, playedMove) ?? makesHookReason(args.fen, playedMove) ?? retreatTempoReason(args.fen, playedMove)
         ?? outpostReason(args.fen, playedMove, line, best.moves) ?? guardedReason(args.fen, playedMove) ?? exposedReason(args.fen, playedMove);
@@ -1116,6 +1136,7 @@ function build(fen: string, m: Move, reason: WhyNotReason, o: { best: string | n
     case 'skewer': sq.add(reason.square); break;
     case 'gets-trapped': sq.add(reason.square); break;
     case 'doubles': break;
+    case 'ignores-threat': sq.add(reason.square); break;
     case 'castles-into-hook': sq.add(reason.hook); sq.add(reason.pawn); break;
     case 'retreat-tempo': sq.add(reason.home.square); break;
     case 'block-develops': break;

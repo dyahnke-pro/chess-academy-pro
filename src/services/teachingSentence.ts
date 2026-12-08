@@ -3417,6 +3417,9 @@ export function renderWhyNot(d: WhyNotData): string {
     case 'castles-into-hook':
       first = r.pawnMove ? `${d.name} makes a hook in front of ${own} king: ${opp} pawn on ${r.pawn} can march to ${r.contact} and hit ${own} pawn on ${r.hook}, prying a file open` : `${d.name} puts ${own} king behind a hook: ${opp} pawn on ${r.pawn} can march to ${r.contact} and hit ${own} pawn on ${r.hook}, prying a file open`;
       break;
+    case 'ignores-threat':
+      first = `${d.name} does nothing against the threat: ${own} ${r.piece} on ${r.square} was already hanging, and ${r.reply} takes it`;
+      break;
     case 'doubles':
       first = `${d.name} doubles ${own} pawns on the ${r.file}-file`;
       break;
