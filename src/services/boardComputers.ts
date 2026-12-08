@@ -229,6 +229,8 @@ import { noMateYet } from './noMateYet';
 import { uncontestedBishop } from './uncontestedBishop';
 import { kingQueenLine, developWhenAhead, queenGuardsMinor, bishopsVsKnights, rookVsMinors } from './principleTriggers';
 import { renderQueenExposed, renderPracticalRead, renderSideStuck, renderThinAttack, renderCastleFirst, renderHarmlessCheck, renderPawnShutsKing, renderRetreatMade, renderRepeatForTime, renderPassantHold, renderQueenMeetsQueen, renderMutualTie, renderPushStopped, renderKeepQueens, renderKeepTheBishop, renderKnightVsKnight, renderKingTuck, renderComplexMoot, renderRookBlocked, renderFileOpener, renderBreakWaits, renderUncastledTarget, renderGoodForBad, renderSimplifyAhead, renderNoMateYet, renderQueenCornered, renderUncontestedBishop, renderKingQueenLine, renderDevelopWhenAhead, renderQueenGuardsMinor, renderBishopsVsKnights, renderRookVsMinors } from './teachingSentence';
+import { pinnedCaptures } from './pinnedCaptures';
+import { renderPinnedCapture } from './teachingSentence';
 import { blockade, blockadeLine } from './blockade';
 import { tradeOfferAt, tradeOfferLine } from './tradeOffer';
 import { fileTradeAt, fileTradeLine } from './fileTrade';
@@ -371,7 +373,7 @@ import { boardJudgements } from './boardJudgements';
 import { renderDevelopmentLag, renderWingAtHome, renderPassiveTurn, renderSoundStructure, renderKingSafe, renderDecisiveThreat, renderWingPressure } from './teachingSentence';
 import { habitMoments } from './habitMoments';
 import { renderHabitMoment } from './teachingSentence';
-import { renderMoveVerdict, renderStandingWords, renderDecisionWeight, renderSquareGuards, renderOwnSquareTaken, renderVacatedFor, renderRimSquare, renderKnightReroute, renderQueenAdrift, renderBishopLeft, renderGuardLost, renderOverextended, renderChainRelief, renderLuft, renderKingStuck, renderOpeningRoads, renderFileTarget } from './teachingSentence';
+import { renderMoveVerdict, renderStandingWords, renderDecisionWeight, renderSquareGuards, renderOwnSquareTaken, renderVacatedFor, renderRimSquare, renderKnightReroute, renderQueenAdrift, renderBishopLeft, renderGuardLost, renderPawnClamp, renderOverextended, renderChainRelief, renderLuft, renderKingStuck, renderOpeningRoads, renderFileTarget } from './teachingSentence';
 import { moveJob, isBareJob, MINE } from './bookMoveWhy';
 import { BOOK_JOB_IDEA, FUNDAMENTAL_IDEA } from './ideaKind';
 import { computeMoveFundamentals } from './moveFundamentals';
@@ -7522,7 +7524,7 @@ export const BOARD_COMPUTERS = {
       const b = sr.bishop;
       if (b) moveFact('does', b.kind === 'bad' ? 'weakness' : 'diagonal', 54, renderBishopLeft({ kind: b.kind, loserIsStudent: b.loser === student, light: b.light, bishop: b.bishop, squares: b.squares }), [b.bishop, ...b.squares], `bishop:${b.kind}:${b.bishop}`);
       const gl = sr.guardLost;
-      if (gl) moveFact('does', 'weakness', 52, renderGuardLost({ mine, pawn: gl.pawn, left: gl.left }, subject), [gl.left], `guard-lost:${gl.left}`);
+      if (gl) moveFact('does', 'weakness', 52, renderGuardLost({ mine, pawn: gl.pawn, left: gl.left, piece: gl.piece, queenTo: gl.queenTo ?? null }, subject), [gl.left], `guard-lost:${gl.left}`);
       const ox = sr.overextended;
       if (ox) moveFact('does', 'weakness', 52, renderOverextended({ mine, pawn: ox.pawn, hitFrom: ox.hitFrom }, subject), [ox.pawn], `overextended:${ox.pawn}`);
       const ft = sr.fileTarget;
@@ -7537,6 +7539,7 @@ export const BOARD_COMPUTERS = {
       };
       for (const q of sr.board?.adrift ?? []) boardFact('judgement', 'pressure', 50, renderQueenAdrift({ mine: q.side === student, queen: q.queen, safe: q.safe }), [q.queen, ...q.safe], `queen-adrift:${q.queen}`, q.side === student);
       for (const ks of sr.board?.stuck ?? []) boardFact('king', 'king-safety', 52, renderKingStuck({ mine: ks.side === student, king: ks.king, home: ks.home, pieces: ks.home.map(typeAt), blocksCastle: ks.blocksCastle }), [ks.king, ...ks.home], `king-stuck:${ks.king}:${ks.home.join(',')}`, ks.side === student);
+      for (const pc of sr.board?.clamp ?? []) boardFact('judgement', 'space', 46, renderPawnClamp({ mine: pc.side === student, pawn: pc.pawn, taken: pc.taken }), [pc.pawn, ...pc.taken.map((t) => t.square)], `pawn-clamp:${pc.pawn}`, pc.side === student);
       const l = sr.board?.luft ?? null;
       if (l) boardFact('king', 'king-safety', 48, renderLuft({ mine: l.side === student, push: l.push, flight: l.flight, instead: l.instead, weakened: l.weakened }), [l.flight, ...(l.instead ? [l.instead.flight, l.instead.bishop] : [])], `luft:${l.king}:${l.push}`, l.side === student);
       return out;
@@ -9220,6 +9223,15 @@ export const BOARD_COMPUTERS = {
         const text = renderHitPin(p, ctx.student);
         out.push(fact({ key, claims: [key], text, proof: squaresProof(text, squares) ?? NO_PROOF.description, squares, stakes: null,
           seat: p.pinner.color === ctx.student ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: ctx.fen }));
+      }
+      // The capture a line forbids (`pinnedCaptures`): the pinned piece that
+      // cannot take, the capture that pins its own piece, the capture that
+      // opens a line onto the unit behind it — the side to move's.
+      const arrived = ctx.prior ? ((): string | null => { try { return new Chess(ctx.prior!.fenBefore).move(ctx.prior!.san).to; } catch { return null; } })() : null;
+      for (const c of pinnedCaptures(ctx.fen, arrived)) {
+        const text = renderPinnedCapture(c.data, ctx.student);
+        out.push(fact({ key: c.key, claims: [c.key], text, proof: squaresProof(text, c.squares) ?? NO_PROOF.description, squares: c.squares, stakes: null,
+          seat: c.data.side === ctx.student ? 'opponent' : 'student', namesStudentMove: false, thread: LOCAL_THREAD, fen: ctx.fen }));
       }
       if (ctx.prior) {
         for (const d of takeBackDrops(ctx.prior.fenBefore, ctx.prior.san)) {

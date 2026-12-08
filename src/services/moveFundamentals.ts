@@ -22,7 +22,7 @@ import { rotateStem } from '../utils/rotateStem';
 import { CENTRAL_SQUARES, CORE_CENTER, keyTargetSquares, kingZoneAmong, kingZoneClause, standingHoles } from './keySquares';
 import { andList, withArticle } from '../utils/andList';
 import type { Square } from 'chess.js';
-import { landingIsSafe, legalSeeGainFor, seeReadsStanding, OPEN_FILE_REASON } from './positionReadingService';
+import { findXrays, landingIsSafe, legalSeeGainFor, seeReadsStanding, OPEN_FILE_REASON } from './positionReadingService';
 import { classifyPhase, isEndgameByMaterial } from './gamePhaseService';
 import type { MisconceptionTagId } from '../data/misconceptionTags';
 import { homeMinorCount, homeSquaresOf, isOnHomeSquare } from './development';
@@ -34,6 +34,7 @@ import { findPinPressure } from './pinPressure';
 import { findGuardRemovals } from './guardRemoval';
 import { isPassedPawnAt } from './boardStructure';
 import { pawnHit } from './trappedPiece';
+import { findPins } from './pinGeometry';
 import { openSentence } from '../utils/openSentence';
 import { seatPieceWords } from './pieceRef';
 
@@ -49,6 +50,34 @@ export type MoveFundamentalId =
   | 'luft'
   | 'space'
   | 'prophylaxis'
+  /** A minor goes to its square now, while it can: a developing move of
+   *  theirs would cover that square next (his "…Bf5 now, before Bd3 takes it"). */
+  | 'square-race'
+  /** ONE MOVE, TWO GUARDS (his "Qe7 guards both f7 and c5"): the move
+   *  newly guards two units of the mover's that the opponent was winning. */
+  | 'guards-two'
+  /** WHICH PIECE TAKES BACK (his "recapture with the knight: the bishop is
+   *  pinned"): another piece of the mover's eyes the square but is pinned. */
+  | 'recapture-pinned'
+  /** THE X-RAY (his "Re1 x-rays the queen on e7"): the moved slider lines
+   *  up on their queen or king through one or two pieces. */
+  | 'x-ray'
+  /** MATE IF IT MOVES (his "Rd1: if the knight moves, mate on d8"): one
+   *  piece of theirs now holds the mate the moved piece threatens behind it. */
+  | 'mate-if-moves'
+  /** CUTS THE GUARD (his "Nf6 blocks the queen-bishop connection"): the
+   *  move stands between their piece and the unit it guarded, which is now
+   *  there to be won. */
+  | 'cuts-guard'
+  /** MAKES A SQUARE SAFE TO DEVELOP TO (his "with g4 covered, the dark
+   *  bishop can develop to e3"). */
+  | 'readies-development'
+  /** COVERS THE FORK SQUARE (his "from a6 the knight defends c7"): a square
+   *  their knight could land on safely to fork two big pieces is covered now. */
+  | 'covers-fork'
+  /** TAKE WITH THE PIECE, NOT THE PAWN (his "recapture on b5 with the knight,
+   *  not the pawn"): the pawn could take too, and would double its pawns. */
+  | 'recapture-structure'
   /** A pawn move that frees a home-square bishop's diagonal (d3 opens c1; g3
    *  prepares the fianchetto). Its own idea, so "develop" taught on move 3 does
    *  not silence it on move 9 (hand walk 2026-09-24). */
@@ -101,6 +130,15 @@ export const FUNDAMENTAL_CLAIM_FAMILY: Record<MoveFundamentalId, string | null> 
   luft: null,
   space: null,
   prophylaxis: null,
+  'square-race': null,
+  'guards-two': null,
+  'recapture-pinned': null,
+  'x-ray': null,
+  'mate-if-moves': null,
+  'cuts-guard': null,
+  'readies-development': null,
+  'covers-fork': null,
+  'recapture-structure': null,
   'open-diagonal': null,
   tempo: null,
   'attack-defender': null,
@@ -192,6 +230,15 @@ export const MOVE_FUNDAMENTAL_TAG: Record<MoveFundamentalId, MisconceptionTagId 
   'king-activity': 'passive-king-endgame',
   'open-file': 'passive-rook',
   prophylaxis: 'missed-opponents-threat',
+  'square-race': null,
+  'guards-two': null,
+  'recapture-pinned': null,
+  'x-ray': null,
+  'mate-if-moves': null,
+  'cuts-guard': null,
+  'readies-development': null,
+  'covers-fork': null,
+  'recapture-structure': null,
   outpost: 'misplaced-piece',
   // No tag names "ceded the centre" — `space-conceded` is the space axis, not
   // the centre one, and mapping here would file centre evidence under space.
@@ -990,6 +1037,389 @@ export function computeMoveFundamentals(
     }
   }
 
+  // ── PROPHYLAXIS BY A PIECE (Danya gold, 2026-12-07: "Qc2, stopping …Bf5";
+  //    "…Qd6 stops Bf4"). The move's piece newly covers a square that a minor
+  //    of theirs could develop to safely a move ago, and landing there now
+  //    loses material — read on the board as if they were to move, before and
+  //    after (the same exchange read the pawn version needs no engine for).
+  if (mv.piece !== 'p' && mv.piece !== 'k' && !out.some((f) => f.id === 'prophylaxis')) {
+    const flip = (fen: string): string | null => { const p2 = fen.split(' '); if (p2.length < 4) return null; p2[1] = enemy; p2[3] = '-'; return p2.join(' '); };
+    const asThemBefore = flip(fenBefore);
+    const asThemAfter = flip(after.fen());
+    try {
+      if (asThemBefore && asThemAfter) {
+        const bB = new Chess(asThemBefore);
+        const bA = new Chess(asThemAfter);
+        const pre = new Chess(fenBefore);
+        const hit = (to: string): boolean => after.attackers(to as Square, mover).includes(mv.to as Square) && !pre.attackers(to as Square, mover).includes(mv.from as Square);
+        const landLoses = (b: Chess, m: { from: string; to: string }): boolean | null => {
+          const c = new Chess(b.fen());
+          try { c.move({ from: m.from, to: m.to }); } catch { return null; }
+          return legalSeeGainFor(c.fen(), m.to as Square, mover) > 0;
+        };
+        const homeRank = enemy === 'w' ? '1' : '8';
+        for (const em of bA.moves({ verbose: true })) {
+          // a minor still at home, or a knight jumping to a central square (his
+          // "…Nd7 before …Nf6 so White cannot play Ne5")
+          const central = 'cdef'.includes(em.to[0]) && '3456'.includes(em.to[1]);
+          if ((em.piece !== 'n' && em.piece !== 'b') || em.captured || (em.from[1] !== homeRank && !(em.piece === 'n' && central))) continue;
+          if (!hit(em.to)) continue;
+          if (!bB.moves({ verbose: true }).some((x) => x.from === em.from && x.to === em.to)) continue;
+          if (landLoses(bB, em) !== false || landLoses(bA, em) !== true) continue;
+          const pieceName = em.piece === 'n' ? 'knight' : 'bishop';
+          out.push({
+            id: 'prophylaxis',
+            weight: 50,
+            led: `takes the ${em.to} square away from their ${pieceName}`,
+            selfContained: `covers ${em.to}, denying their ${pieceName} the ${em.to} square`,
+            imperative: `deny their ${pieceName} the ${em.to} square`,
+            pointer: `take the ${em.to} square away from their ${pieceName}`,
+            squares: [mv.to, em.to],
+          });
+          break;
+        }
+      }
+    } catch { /* no read */ }
+  }
+
+  // ── ONE MOVE, TWO GUARDS (his "Qe7 guards both f7 and c5: a defensive
+  //    fork"). Two units of the mover's that the opponent could win before
+  //    the move (read as if they were to move), guarded by the moved piece
+  //    now and no longer won.
+  if (mv.piece !== 'k' && !after.isCheckmate()) {
+    try {
+      const flip = (fen: string): string | null => { const p2 = fen.split(' '); if (p2.length < 4) return null; p2[1] = enemy; p2[3] = '-'; return p2.join(' '); };
+      const fb = flip(fenBefore);
+      const fa = flip(after.fen());
+      const pre = new Chess(fenBefore);
+      if (fb && fa && !pre.inCheck()) {
+        const saved: Array<{ sq: string; type: string }> = [];
+        for (const row of after.board()) for (const c of row) {
+          if (!c || c.color !== mover || c.type === 'k' || c.square === mv.to) continue;
+          if (!after.attackers(c.square, mover).includes(mv.to as Square)) continue;
+          if (pre.attackers(c.square, mover).includes(mv.from as Square)) continue;
+          if (legalSeeGainFor(fb, c.square, enemy) <= 0) continue;
+          if (legalSeeGainFor(fa, c.square, enemy) > 0) continue;
+          saved.push({ sq: c.square, type: c.type });
+        }
+        if (saved.length >= 2) {
+          const [a, b] = saved;
+          const nm = (t: string): string => PIECE_NAME[t] ?? 'piece';
+          out.push({
+            id: 'guards-two',
+            weight: 52,
+            led: `guards two pieces at once: your ${nm(a.type)} on ${a.sq} and your ${nm(b.type)} on ${b.sq}`,
+            selfContained: `guards both your ${nm(a.type)} on ${a.sq} and your ${nm(b.type)} on ${b.sq}, which they were winning`,
+            imperative: `guard both your ${nm(a.type)} on ${a.sq} and your ${nm(b.type)} on ${b.sq} with one move`,
+            pointer: `find the one move that guards your ${nm(a.type)} on ${a.sq} and your ${nm(b.type)} on ${b.sq}`,
+            squares: [mv.to, a.sq, b.sq],
+          });
+        }
+      }
+    } catch { /* no read */ }
+  }
+
+  // ── WHICH PIECE TAKES (his "recapture d4 with the knight: the bishop is
+  //    pinned"): the move takes on a square another piece of the mover's also
+  //    eyes, but that piece is pinned to its king and cannot take there.
+  if (mv.captured) {
+    try {
+      const pre = new Chess(fenBefore);
+      if (pre.inCheck()) throw new Error('check');
+      const legalFrom = new Set(pre.moves({ verbose: true }).filter((x) => x.to === mv.to && x.captured).map((x) => x.from));
+      const stuck = pre.attackers(mv.to as Square, mover).find((f) => f !== mv.from && !legalFrom.has(f) && pre.get(f)?.type !== 'k');
+      if (stuck) {
+        const t = pre.get(stuck)!.type;
+        const nm = PIECE_NAME[t] ?? 'piece';
+        const mvn = PIECE_NAME[mv.piece] ?? 'piece';
+        out.push({
+          id: 'recapture-pinned',
+          weight: 44,
+          led: `takes with the ${mvn} — your ${nm} on ${stuck} is pinned and cannot take on ${mv.to}`,
+          selfContained: `takes on ${mv.to} with the ${mvn}: your ${nm} on ${stuck} is pinned to your king`,
+          imperative: `take on ${mv.to} with a piece that is free — your ${nm} on ${stuck} is pinned`,
+          pointer: `see which piece can really take on ${mv.to}: your ${nm} on ${stuck} is pinned`,
+          squares: [mv.to, stuck],
+        });
+      }
+    } catch { /* no read */ }
+  }
+
+  // THE MOVE UNPINS lives in purposeIdeas.unpin (one computer, 2026-12-07 dedupe).
+
+  // ── THE X-RAY (his "Re1 x-rays the black queen on e7"): the moved rook,
+  //    bishop or queen lines up on their queen or king through one or two
+  //    pieces standing between — when those move, the line is open.
+  if (['r', 'b', 'q'].includes(mv.piece) && !after.inCheck()) {
+    // read by the board's own x-ray finder (positionReadingService.findXrays, latent:
+    // the line through one or two pieces of either colour), never a private ray walk
+    const lines: Array<{ between: string[]; sq: string; type: string }> = [];
+    for (const x of findXrays(after.fen(), mover as 'w' | 'b', { latent: true })) {
+      if (x.slider === mv.to) lines.push({ between: x.between ?? [x.blocker], sq: x.target, type: x.targetPiece });
+    }
+    const hit = lines[0];
+    if (hit) {
+      const between = hit.between;
+      const tn = hit.type === 'q' ? 'queen' : 'king';
+      out.push({
+        id: 'x-ray',
+        weight: 40,
+        led: `lines up on their ${tn} on ${hit.sq} through ${andList(between)}: when ${between.length > 1 ? 'those pieces move' : 'that piece moves'}, the ${tn} is hit`,
+        selfContained: `x-rays their ${tn} on ${hit.sq} through ${andList(between)}`,
+        imperative: `line up on their ${tn} on ${hit.sq}, even through pieces`,
+        pointer: `put a piece on the line of their ${tn} on ${hit.sq}`,
+        squares: [mv.to, ...between, hit.sq],
+      });
+    }
+  }
+
+  // ── MATE IF IT MOVES (his "Rd1 switches to the d-file: if the knight
+  //    moves, mate on d8"): a piece of theirs that, were it gone from its
+  //    square, would let the moved piece mate in one — a mate that is not
+  //    there with it in place, and was not there before the move.
+  if (mv.piece !== 'k' && mv.piece !== 'p' && !after.inCheck()) {
+    try {
+      const asMover = (fen: string): string => { const p2 = fen.split(' '); p2[1] = mover; p2[3] = '-'; return p2.join(' '); };
+      const mates = (fen: string): string | null => {
+        const b = new Chess(fen);
+        for (const x of b.moves({ verbose: true })) { if (x.from !== mv.to) continue; b.move(x); const m8 = b.isCheckmate(); b.undo(); if (m8) return x.san; }
+        return null;
+      };
+      if (!mates(asMover(after.fen()))) {
+        for (const row of after.board()) {
+          let done = false;
+          for (const c of row) {
+            if (!c || c.color !== enemy || c.type === 'k' || c.type === 'p') continue;
+            const b = new Chess(asMover(after.fen()));
+            b.remove(c.square);
+            let san: string | null = null;
+            try { san = mates(b.fen()); } catch { san = null; }
+            if (!san) continue;
+            // every move it has lets a mate in: none of them still covers it
+            const em = new Chess(after.fen());
+            const its = em.turn() === enemy ? em.moves({ verbose: true }).filter((x) => x.from === c.square) : [];
+            if (its.length === 0 || its.some((x) => { em.move(x); let ok = false; try { ok = !!mates(asMover(em.fen())); } catch { ok = false; } em.undo(); return !ok; })) continue;
+            const nm = PIECE_NAME[c.type] ?? 'piece';
+            out.push({
+              id: 'mate-if-moves',
+              weight: 56,
+              led: `ties their ${nm} on ${c.square} down: if it moves, ${san.replace('#', '')} is mate`,
+              selfContained: `pins their ${nm} on ${c.square} to the mate behind it: if it moves, ${san} mates`,
+              imperative: `tie their ${nm} on ${c.square} to a mate behind it`,
+              pointer: `find the line where their ${nm} on ${c.square} is all that stops a mate`,
+              squares: [mv.to, c.square],
+            });
+            done = true;
+            break;
+          }
+          if (done) break;
+        }
+      }
+    } catch { /* no read */ }
+  }
+
+  // ── CUTS THE GUARD (his "Nf6 blocks the queen-bishop connection", "Na5
+  //    breaks its link with the bishop"): the moved piece stands between a
+  //    rook, bishop or queen of theirs and a unit of theirs it guarded, and
+  //    that unit, now without the guard, is there for the mover to win.
+  try {
+    const pre = new Chess(fenBefore);
+    const p2 = after.fen().split(' '); p2[1] = mover; p2[3] = '-';
+    const asMover = p2.join(' ');
+    const between = (a: string, b: string, x: string): boolean => {
+      const df = Math.sign(b.charCodeAt(0) - a.charCodeAt(0)); const dr = Math.sign(Number(b[1]) - Number(a[1]));
+      for (let f = a.charCodeAt(0) + df, r = Number(a[1]) + dr; `${String.fromCharCode(f)}${r}` !== b && f >= 97 && f <= 104 && r >= 1 && r <= 8; f += df, r += dr) if (`${String.fromCharCode(f)}${r}` === x) return true;
+      return false;
+    };
+    let found = false;
+    for (const row of pre.board()) {
+      if (found) break;
+      for (const u of row) {
+        if (!u || u.color !== enemy || u.type === 'k' || u.square === mv.to) continue;
+        const guardSq = pre.attackers(u.square, enemy).find((g) => ['r', 'b', 'q'].includes(pre.get(g)?.type ?? '') && between(g, u.square, mv.to) && !after.attackers(u.square, enemy).includes(g));
+        if (!guardSq || !after.attackers(u.square, mover).length) continue;
+        if (legalSeeGainFor(fenBefore.split(' ')[1] === mover ? (() => { const q = fenBefore.split(' '); q[3] = '-'; return q.join(' '); })() : fenBefore, u.square, mover) > 0) continue;
+        if (legalSeeGainFor(asMover, u.square, mover) <= 0) continue;
+        const gn = PIECE_NAME[pre.get(guardSq)!.type] ?? 'piece';
+        const un = PIECE_NAME[u.type] ?? 'piece';
+        out.push({
+          id: 'cuts-guard',
+          weight: 54,
+          led: `cuts their ${gn} on ${guardSq} off from their ${un} on ${u.square}, which is loose now`,
+          selfContained: `steps between their ${gn} and their ${un} on ${u.square}, leaving the ${un} without that guard`,
+          imperative: `cut the line from their ${gn} to their ${un} on ${u.square}`,
+          pointer: `find the square between their ${gn} and the ${un} it guards`,
+          squares: [mv.to, guardSq, u.square],
+        });
+        found = true;
+        break;
+      }
+    }
+  } catch { /* no read */ }
+
+  // ── READIES A DEVELOPING MOVE (his "with g4 covered, the dark bishop can
+  //    develop to e3"): a knight or bishop of the mover's still at home could
+  //    not land on a square before the move without losing material, and can
+  //    after it. An opening idea: development, not a late-game regroup.
+  if (!after.inCheck() && Number(fenBefore.split(' ')[5] ?? '99') <= 20) {
+    try {
+      const flipM = (fen: string): string => { const p2 = fen.split(' '); p2[1] = mover; p2[3] = '-'; return p2.join(' '); };
+      const bA = new Chess(flipM(after.fen()));
+      const homeRank = mover === 'w' ? '1' : '8';
+      for (const x of bA.moves({ verbose: true })) {
+        if ((x.piece !== 'n' && x.piece !== 'b') || x.captured || x.from[1] !== homeRank || x.from === mv.from || x.to === mv.to) continue;
+        const pre = new Chess(fenBefore);
+        let pm;
+        try { pm = pre.move({ from: x.from, to: x.to }); } catch { continue; }
+        if (!pm || legalSeeGainFor(pre.fen(), x.to as Square, enemy) <= 0) continue;
+        const post = new Chess(bA.fen()); post.move({ from: x.from, to: x.to });
+        if (legalSeeGainFor(post.fen(), x.to as Square, enemy) > 0) continue;
+        const pn = x.piece === 'n' ? 'knight' : 'bishop';
+        out.push({
+          id: 'readies-development',
+          weight: 42,
+          led: `makes ${x.to} safe for your ${pn} on ${x.from}: it can develop there next`,
+          selfContained: `prepares to develop your ${pn} to ${x.to}, a square it would have lost material on before`,
+          imperative: `make ${x.to} safe, then develop your ${pn} there`,
+          pointer: `make a square safe for your ${pn} before you develop it`,
+          squares: [mv.to, x.from, x.to],
+        });
+        break;
+      }
+    } catch { /* no read */ }
+  }
+
+  // ── COVERS THE FORK SQUARE (his "from a6 the knight defends c7", "…Bd6
+  //    tries to guard c7"): a square their knight could reach and land on
+  //    safely before the move, hitting two of the mover's king, queen and
+  //    rooks, is one it lands on and loses after the move.
+  try {
+    const flip = (fen: string): string => { const p2 = fen.split(' '); p2[1] = enemy; p2[3] = '-'; return p2.join(' '); };
+    const forks = (fen: string): Array<{ from: string; to: string; hits: string[] }> => {
+      const b = new Chess(flip(fen));
+      if (b.inCheck()) return [];
+      const res: Array<{ from: string; to: string; hits: string[] }> = [];
+      for (const x of b.moves({ verbose: true })) {
+        if (x.piece !== 'n') continue;
+        const c = new Chess(b.fen()); c.move({ from: x.from, to: x.to });
+        const f0 = x.to.charCodeAt(0); const r0 = Number(x.to[1]);
+        const hits: string[] = [];
+        for (const [df, dr] of [[1, 2], [2, 1], [-1, 2], [-2, 1], [1, -2], [2, -1], [-1, -2], [-2, -1]]) {
+          const f = f0 + df; const r = r0 + dr;
+          if (f < 97 || f > 104 || r < 1 || r > 8) continue;
+          const q = c.get(`${String.fromCharCode(f)}${r}` as Square);
+          if (q && q.color === mover && ['k', 'q', 'r'].includes(q.type)) hits.push(`${String.fromCharCode(f)}${r}`);
+        }
+        if (hits.length < 2) continue;
+        if (legalSeeGainFor(c.fen(), x.to as Square, mover) > 0) continue;
+        res.push({ from: x.from, to: x.to, hits });
+      }
+      return res;
+    };
+    const was = forks(fenBefore);
+    if (was.length > 0) {
+      const now = forks(after.fen());
+      const gone = was.find((w) => !now.some((n) => n.to === w.to) && after.attackers(w.to as Square, mover).includes(mv.to as Square));
+      if (gone) {
+        const nm = (sq: string): string => { const q = after.get(sq as Square) ?? new Chess(fenBefore).get(sq as Square); return q ? (PIECE_NAME[q.type] ?? 'piece') : 'piece'; };
+        const what = gone.hits.slice(0, 2).map((h) => `${nm(h)}`).join(' and ');
+        out.push({
+          id: 'covers-fork',
+          weight: 55,
+          led: `covers ${gone.to}, where their knight would fork your ${what}`,
+          selfContained: `guards ${gone.to}, the square their knight on ${gone.from} wanted for a fork`,
+          imperative: `cover ${gone.to} before their knight lands there with a fork`,
+          pointer: `find the square where their knight forks, and cover it`,
+          squares: [mv.to, gone.to, gone.from],
+        });
+      }
+    }
+  } catch { /* no read */ }
+
+  // ── TAKE WITH THE PIECE, NOT THE PAWN (his "recapture on b5 with the
+  //    knight, not the pawn"): a piece takes where a pawn of the mover's
+  //    could take too, and the pawn's capture would stack two of its pawns on
+  //    one file.
+  if (mv.captured && mv.piece !== 'p') {
+    try {
+      const pre = new Chess(fenBefore);
+      const pawnTake = pre.moves({ verbose: true }).find((x) => x.piece === 'p' && x.to === mv.to && x.captured);
+      if (pawnTake) {
+        const file = mv.to[0];
+        const stacked = pre.board().flat().some((c) => c && c.type === 'p' && c.color === mover && c.square[0] === file);
+        // …or the pawn leaves a central square for good (his "recapturing
+        // with the bishop on f4 avoids giving Black d5")
+        let hole: string | null = null;
+        if (!stacked) {
+          const pb = new Chess(fenBefore); pb.move({ from: pawnTake.from, to: pawnTake.to });
+          const ahead = Number(pawnTake.from[1]) + (mover === 'w' ? 1 : -1);
+          for (const df of [-1, 1]) {
+            const f = pawnTake.from.charCodeAt(0) + df;
+            if (f < 99 || f > 102) continue;
+            for (let r = ahead; r >= 1 && r <= 8; r += mover === 'w' ? 1 : -1) {
+              const sq = `${String.fromCharCode(f)}${r}`;
+              if (Math.abs(r - Number(pawnTake.from[1])) > 2) break;
+              if (!isOutpost(pre, sq, enemy, false) && isOutpost(pb, sq, enemy, false) && !isOutpost(after, sq, enemy, false)) { hole = sq; break; }
+            }
+            if (hole) break;
+          }
+        }
+        if (stacked || hole) {
+          const mn = PIECE_NAME[mv.piece] ?? 'piece';
+          out.push({
+            id: 'recapture-structure',
+            weight: 38,
+            led: hole ? `takes with the ${mn}, not the pawn: taking with the pawn on ${pawnTake.from} would give them ${hole} for good` : `takes with the ${mn}, not the pawn: taking with the pawn on ${pawnTake.from} would double your pawns on the ${file}-file`,
+            selfContained: hole ? `takes on ${mv.to} with the ${mn}, keeping ${hole} covered — the pawn capture would leave it to them` : `takes on ${mv.to} with the ${mn} and keeps your pawns healthy — the pawn capture would double them on the ${file}-file`,
+            imperative: `take on ${mv.to} with a piece, not the pawn that would double your pawns`,
+            pointer: `see what a pawn recapture on ${mv.to} does to your pawns`,
+            squares: hole ? [mv.to, pawnTake.from, hole] : [mv.to, pawnTake.from],
+          });
+        }
+      }
+    } catch { /* no read */ }
+  }
+
+  // SHUTS IN THEIRS lives in pieceCage (one computer, 2026-12-07 dedupe).
+
+  // TAKES A SQUARE FROM THEIR KING lives in pawnShutsKing (one computer, 2026-12-07 dedupe).
+
+  // ── THE SQUARE, WHILE IT IS FREE (Danya gold: "…Bf5 now, before Bd3 takes
+  //    the square away"). A minor developing to a square it lands on safely
+  //    now, where one developing move of theirs (a knight or bishop off its
+  //    home square) would cover it and make the same move lose material.
+  if ((mv.piece === 'n' || mv.piece === 'b') && mv.from[1] === (mover === 'w' ? '1' : '8') && !mv.captured) {
+    try {
+      const flipB = ((): string | null => { const p2 = fenBefore.split(' '); p2[1] = enemy; p2[3] = '-'; return p2.join(' '); })();
+      const bThem = flipB ? new Chess(flipB) : null;
+      const homeRank = enemy === 'w' ? '1' : '8';
+      if (bThem && legalSeeGainFor(after.fen(), mv.to as Square, enemy) <= 0) {
+        for (const x of bThem.moves({ verbose: true })) {
+          if ((x.piece !== 'n' && x.piece !== 'b') || x.captured || x.from[1] !== homeRank || x.to === mv.to) continue;
+          const c = new Chess(bThem.fen());
+          c.move({ from: x.from, to: x.to });
+          if (!c.attackers(mv.to as Square, enemy).includes(x.to as Square)) continue;
+          const p2 = c.fen().split(' '); p2[1] = mover; p2[3] = '-';
+          const d = new Chess(p2.join(' '));
+          try { d.move({ from: mv.from, to: mv.to }); } catch { continue; }
+          if (legalSeeGainFor(d.fen(), mv.to as Square, enemy) <= 0) continue;
+          const pn = mv.piece === 'n' ? 'knight' : 'bishop';
+          const xs = `${enemy === 'b' ? '…' : ''}${x.san}`;
+          out.push({
+            id: 'square-race',
+            weight: 46,
+            led: `takes ${mv.to} while it is free — after ${xs}, their ${x.piece === 'n' ? 'knight' : 'bishop'} would cover it`,
+            selfContained: `puts your ${pn} on ${mv.to} now, before ${xs} would cover the square`,
+            imperative: `put your ${pn} on ${mv.to} before ${xs} covers it`,
+            pointer: `get your ${pn} to ${mv.to} before ${xs} covers it`,
+            squares: [mv.to, x.to],
+          });
+          break;
+        }
+      }
+    } catch { /* no read */ }
+  }
+
   // ── LUFT — a pawn step in front of the CASTLED king that opens a flight
   //    square off the back rank (guards against the back-rank mate). Verified:
   //    the king sits on its castled square and this pawn shields it.
@@ -1489,6 +1919,15 @@ const PRINCIPLE_REASON: Record<MoveFundamental['id'], string | null> = {
   space: SPACE_RULE,
   // From the shipped concept:pos-prophylaxis ("prevents the opponent's plan before it starts").
   prophylaxis: 'stop what they want before you chase what you want, because a square their piece never reaches is a plan it never starts',
+  'square-race': 'take the square while it is free, because one move later their piece covers it and the chance is gone',
+  'guards-two': 'when two of your pieces are in danger, look for the one move that guards both',
+  'recapture-pinned': 'before taking back, check which of your pieces is pinned — a pinned piece cannot take',
+  'x-ray': 'a line through pieces is still a line: when they move, it opens',
+  'mate-if-moves': 'a piece that blocks a mate is tied to its square: it cannot move',
+  'cuts-guard': 'a guard along a line can be cut: step in between, and what it held is loose',
+  'readies-development': 'make the square safe first, then develop to it',
+  'covers-fork': 'find the squares where their knight forks, and cover them before it gets there',
+  'recapture-structure': 'before taking back with a pawn, look at what it does to your pawns',
 };
 
 
@@ -1562,6 +2001,15 @@ const REASON_NAMES_SIDES: Record<MoveFundamental['id'], boolean> = {
   luft: false,
   space: true,
   prophylaxis: true,
+  'square-race': true,
+  'guards-two': true,
+  'recapture-pinned': true,
+  'x-ray': true,
+  'mate-if-moves': true,
+  'cuts-guard': true,
+  'readies-development': true,
+  'covers-fork': true,
+  'recapture-structure': true,
 };
 
 /** The reason a rule gives is TRUE on this board. The tempo reason talks about
@@ -1643,6 +2091,15 @@ const REPEAT_TEACHES: Record<MoveFundamental['id'], boolean> = {
   luft: false,
   space: false,
   prophylaxis: false,
+  'square-race': false,
+  'guards-two': false,
+  'recapture-pinned': false,
+  'x-ray': false,
+  'mate-if-moves': false,
+  'cuts-guard': false,
+  'readies-development': false,
+  'covers-fork': false,
+  'recapture-structure': false,
 };
 
 /** Which positive fundamentals are opening PRINCIPLES a beginner is taught.
@@ -1662,6 +2119,15 @@ const IS_OPENING_PRINCIPLE: Record<MoveFundamental['id'], boolean> = {
   luft: false,
   space: false,
   prophylaxis: false,
+  'square-race': false,
+  'guards-two': false,
+  'recapture-pinned': false,
+  'x-ray': false,
+  'mate-if-moves': false,
+  'cuts-guard': false,
+  'readies-development': false,
+  'covers-fork': false,
+  'recapture-structure': false,
   // Kicking a piece with a pawn to gain time is taught as a rule of the
   // opening — his 9.f4 "chasing the knight away".
   tempo: true,

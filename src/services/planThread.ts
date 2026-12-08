@@ -33,7 +33,7 @@ import { threadLast, type GameStory, type PictureConclusionId, type ThreadSaid }
 /** The plan kinds in the order `deriveNextPlanFacts` ranks them (lower =
  *  higher priority). A new kind fails to compile until it is placed. */
 const KIND_RANK: Record<PlanKind, number> = {
-  'king-attack': 0, passer: 1, 'weak-pawn': 2, 'open-file': 3, outpost: 4, 'worst-piece': 5, convert: 6, 'bishop-pair': 7,
+  'king-attack': 0, passer: 1, 'weak-pawn': 2, 'open-file': 3, outpost: 4, 'worst-piece': 5, convert: 6, 'bishop-pair': 7, 'pawn-colour': 8,
 };
 
 /** THEIR plan steps worth hearing: pressure on your weak pawn, trading down
@@ -124,7 +124,7 @@ export function adoptPlanTrial(thread: PlanThread, trial: PlanThread, offeredCla
  *  and step of theirs, as the plan now. Exhaustive: a new plan kind answers. */
 export const PLAN_STATED_KIND: Record<PlanKind, PlanLineKind> = {
   'king-attack': 'plan-now', passer: 'plan-now', 'weak-pawn': 'plan-now', 'open-file': 'plan-now',
-  outpost: 'plan-now', 'worst-piece': 'plan-worst-piece', convert: 'plan-now', 'bishop-pair': 'plan-now',
+  outpost: 'plan-now', 'worst-piece': 'plan-worst-piece', convert: 'plan-now', 'bishop-pair': 'plan-now', 'pawn-colour': 'plan-now',
 };
 export type PlanLineKind = 'plan-now' | 'plan-worst-piece';
 /** Every kind a plan-thread line is said under — the set a surface reads the

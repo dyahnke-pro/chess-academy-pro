@@ -9,7 +9,7 @@
 // Pure (chess.js + the SEE reader). Both seats.
 import { Chess, type Color, type Square } from 'chess.js';
 import { theirWantedMoves } from './prophylaxis';
-import { sideToMoveAs, mateThreatsAgainst } from './threatOut';
+import { sideToMoveAs, mateThreatsAgainst, mustDefendPieces } from './threatOut';
 import { legalSeeGainFor } from './positionReadingService';
 import { PIECE_NAMES } from '../types/tacticTypes';
 import { seatPieceWords } from './pieceRef';
@@ -17,7 +17,7 @@ import { seatPieceWords } from './pieceRef';
 export interface MoveStop {
   /** `square`: a development square taken from their knight. `break`: their
    *  masters' pawn break, which would now lose material. */
-  kind: 'pin' | 'kick' | 'fork' | 'check' | 'square' | 'break' | 'mate';
+  kind: 'pin' | 'kick' | 'fork' | 'check' | 'square' | 'break' | 'mate' | 'attack';
   /** Their move it stops, as they would have played it (SAN). */
   san: string;
   /** "would pin your knight on c3 against your queen" — from the mover's seat. */
@@ -161,6 +161,41 @@ export function moveStops(fenBefore: string, san: string, mine: boolean): MoveSt
     if (out.some((o) => o.san === dot(c.san))) continue;
     const would = `would give check from ${c.to} and win ${own} ${NAME[c.hit.piece] ?? 'piece'} on ${c.hit.square}`;
     out.push({ kind: 'check', san: dot(c.san), would, clause: `stops ${dot(c.san)}, which ${would}`, squares: [c.to, c.hit.square] });
+  }
+  // THEIR ATTACK ON A UNIT, STOPPED (his "Be7 stops Ng5 hitting f7"): a
+  // quiet knight, bishop or queen move of theirs that landed safely before
+  // the move and left a unit of the mover's to be won (the one must-defend
+  // read), and that now lands on a square it loses material on.
+  {
+    const asThem = (fen: string): string | null => sideToMoveAs(fen, me === 'w' ? 'b' : 'w');
+    const fb = asThem(fenBefore); const fa = asThem(fenAfter);
+    let quiet = true;
+    try { quiet = !new Chess(fenBefore).move(san).captured; } catch { quiet = false; }
+    const kingSq = new Chess(fenBefore).board().flat().find((c) => c && c.type === 'k' && c.color === me)?.square ?? null;
+    const nearKing = (sq: string): boolean => !!kingSq && Math.max(Math.abs(sq.charCodeAt(0) - kingSq.charCodeAt(0)), Math.abs(Number(sq[1]) - Number(kingSq[1]))) <= 1;
+    if (quiet && fb && fa && !boardIsCheck(fenAfter)) {
+      const hangBefore = new Set(mustDefendPieces(fenBefore, me).map((h) => h.square));
+      const bb = new Chess(fb);
+      for (const x of bb.moves({ verbose: true })) {
+        if (!['n', 'b', 'q'].includes(x.piece) || x.captured || x.san.includes('+')) continue;
+        if (out.some((o) => o.san === dot(x.san))) continue;
+        const land = new Chess(fb); land.move({ from: x.from, to: x.to });
+        if (legalSeeGainFor(land.fen(), x.to as Square, me) > 0) continue;
+        const hit = mustDefendPieces(land.fen(), me).find((h) => !hangBefore.has(h.square) && land.attackers(h.square as Square, me === 'w' ? 'b' : 'w').includes(x.to as Square)
+          && (h.piece !== 'p' || nearKing(h.square)));
+        if (!hit) continue;
+        // after the move: illegal, or it now loses material where it lands
+        let stopped = false;
+        try {
+          const nb = new Chess(fa); nb.move({ from: x.from, to: x.to });
+          stopped = legalSeeGainFor(nb.fen(), x.to as Square, me) > 0;
+        } catch { stopped = true; }
+        if (!stopped) continue;
+        const would = `would hit ${own} ${NAME[hit.piece] ?? 'piece'} on ${hit.square}`;
+        out.push({ kind: 'attack', san: dot(x.san), would, clause: `stops ${dot(x.san)}, which ${would}`, squares: [x.to, hit.square] });
+        break;
+      }
+    }
   }
   // A SQUARE TAKEN FROM THEIR KNIGHT ("e5 prevents Nf6", "takes c6 away from
   // the knight"): a knight still at home, its natural square now hit by the

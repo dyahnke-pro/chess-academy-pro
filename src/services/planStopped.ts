@@ -46,6 +46,8 @@ type Proof = (plan: PlanFact, m: Move, after: Chess, student: Color) => string |
 
 /** One proof per plan kind — a new kind fails to compile until it answers. */
 const PROOF: Record<PlanKind, Proof> = {
+  // keeping pawns off a colour is a standing rule: no single move of theirs stops it
+  'pawn-colour': () => null,
   // No castling line: a king that can castle on its own move is never "stuck"
   // (`enemyKingStuckInCenter`, 2026-10-13), so this plan is never live in
   // front of a castle — announcing it there was the defect.

@@ -22,7 +22,7 @@ import { enemyKingStuckInCenter } from './reviewSacrifice';
 import { openSentence } from '../utils/openSentence';
 import { withMover } from '../utils/sideToMove';
 import { detectPlanRace, kingCatchesPasser, planRaceClause, pushesToPromote, stepsToPromote } from './planRace';
-import { countWord } from '../utils/andList';
+import { countWord, andList } from '../utils/andList';
 import { absolutePinRay } from './pinGeometry';
 
 export const PIECE_NOUN: Record<string, string> = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
@@ -276,7 +276,7 @@ export function deriveNextPlans(
 }
 
 /** The plan kinds `deriveNextPlanFacts` emits — one per numbered branch. */
-export type PlanKind = 'king-attack' | 'passer' | 'weak-pawn' | 'open-file' | 'outpost' | 'worst-piece' | 'convert' | 'bishop-pair';
+export type PlanKind = 'king-attack' | 'passer' | 'weak-pawn' | 'open-file' | 'outpost' | 'worst-piece' | 'convert' | 'bishop-pair' | 'pawn-colour';
 
 /** THE ONE CLAIM OF A PLAN `deriveNextPlanFacts` makes: its kind and the
  *  file it works on (a passer is one plan however the pawn moves — exf4
@@ -691,6 +691,128 @@ export function deriveNextPlanFacts(
     add('bishop-pair', `make your bishop pair count`, `opening the board for your bishops`, `trade pawns to open the board and keep both bishops — on an open board two bishops outgun ${rival}`, all.filter((c) => c.type === 'b' && c.color === studentColorWB).map((c) => c.square));
   }
 
+
+  // TRADE OFF THE FIANCHETTO BISHOP (his attack recipe against the dragon
+  // shape: "Bh6 trade, h4-h5, hxg6"): their king castled behind a fianchettoed
+  // bishop, queens on, and the student's bishop of that colour can step next
+  // to it now on a square it is not lost on. With an h-pawn free to march to
+  // h5 and the student's king not on that wing, the storm joins the plan.
+  if (queensOn && enemyKing) {
+    const wing = enemyKing.square[0] === 'g' || enemyKing.square[0] === 'h' ? { b: 'g', side: 'h' } : enemyKing.square[0] === 'b' || enemyKing.square[0] === 'a' || enemyKing.square[0] === 'c' ? { b: 'b', side: 'a' } : null;
+    const home = enemy === 'w' ? 1 : 8;
+    const r2 = enemy === 'w' ? 2 : 7;
+    const r3 = enemy === 'w' ? 3 : 6;
+    if (wing && Number(enemyKing.square[1]) === home) {
+      const fianSq = `${wing.b}${r2}` as Square;
+      const fb = chess.get(fianSq);
+      const pawnSq = `${wing.b}${r3}` as Square;
+      const pw = chess.get(pawnSq);
+      const target = `${wing.side}${r3}` as Square;
+      const dark = (sq: string): boolean => (sq.charCodeAt(0) - 96 + Number(sq[1])) % 2 === 0;
+      if (fb && fb.type === 'b' && fb.color === enemy && pw && pw.type === 'p' && pw.color === enemy) {
+        const p2 = fen.split(' '); p2[1] = studentColorWB; p2[3] = '-';
+        let mover: Chess | null = null;
+        try { mover = new Chess(p2.join(' ')); } catch { mover = null; }
+        const step = mover && !mover.inCheck() ? mover.moves({ verbose: true }).find((m) => m.piece === 'b' && m.to === target && !m.captured && dark(m.from) === dark(fianSq)) : undefined;
+        if (mover && step) {
+          const base = mover.fen();
+          mover.move({ from: step.from, to: step.to });
+          // not safe yet: a queen move that backs the square first
+          let queenTo: string | null = null;
+          if (legalSeeGainFor(mover.fen(), target, enemy) > 0) {
+            const q0 = new Chess(base);
+            for (const qm of q0.moves({ verbose: true })) {
+              if (qm.piece !== 'q' || qm.captured) continue;
+              const q1 = new Chess(base); q1.move({ from: qm.from, to: qm.to });
+              if (legalSeeGainFor(q1.fen(), qm.to as Square, enemy) > 0) continue;
+              const p3 = q1.fen().split(' '); p3[1] = studentColorWB; p3[3] = '-';
+              try { const q2 = new Chess(p3.join(' ')); q2.move({ from: step.from, to: step.to }); if (legalSeeGainFor(q2.fen(), target, enemy) <= 0) { queenTo = qm.to; break; } } catch { /* illegal */ }
+            }
+          }
+          if (legalSeeGainFor(mover.fen(), target, enemy) <= 0 || queenTo) {
+            const myKing = all.find((c) => c.type === 'k' && c.color === studentColorWB);
+            const pawnHome = studentColorWB === 'w' ? 2 : 7;
+            const dir = studentColorWB === 'w' ? 1 : -1;
+            const myPawn = all.find((c) => c.type === 'p' && c.color === studentColorWB && c.square[0] === wing.side);
+            const toFive = studentColorWB === 'w' ? 5 : 4;
+            const clear = !!myPawn && (() => { for (let r = Number(myPawn.square[1]) + dir; r !== toFive + dir; r += dir) { if (chess.get(`${wing.side}${r}` as Square)) return false; } return true; })();
+            const storm = !!myPawn && Math.abs(Number(myPawn.square[1]) - pawnHome) <= 1 && clear && !!myKing && !['f', 'g', 'h', 'a', 'b', 'c'].filter((f) => (wing.b === 'g' ? 'fgh' : 'abc').includes(f)).includes(myKing.square[0]);
+            const fiveSq = `${wing.side}${toFive}`;
+            add('king-attack', `trade off their bishop on ${fianSq}, the guard of their king on ${enemyKing.square}`, `trading off their bishop on ${fianSq}`,
+              `${queenTo ? `bring your queen to ${queenTo} to back it up, then ` : ''}put your bishop on ${target} to offer the trade: once their bishop on ${fianSq} is gone, the ${dark(fianSq) ? 'dark' : 'light'} squares around their king lose their bishop${storm ? `, and your ${wing.side}-pawn can march to ${fiveSq} to hit their pawn on ${pawnSq}` : ''}`,
+              [target, fianSq, enemyKing.square], null);
+          }
+        }
+      }
+    }
+  }
+
+  // PAWNS AWAY FROM THEIR LONE BISHOP'S COLOUR (his "Black wants pawns on
+  // dark squares for a blockade against the light bishop"): they have one
+  // bishop, the student has none of that colour, and two or more of the
+  // student's pawns stand on its colour where it can hit them.
+  {
+    const light = (sq: string): boolean => (sq.charCodeAt(0) - 96 + Number(sq[1])) % 2 === 1;
+    const theirB = all.filter((c) => c.type === 'b' && c.color === enemy);
+    const myB = all.filter((c) => c.type === 'b' && c.color === studentColorWB);
+    if (theirB.length === 1 && (!queensOn || myB.length === 0)) {
+      const col = light(theirB[0].square);
+      const exposed = all.filter((c) => c.type === 'p' && c.color === studentColorWB && light(c.square) === col).map((c) => c.square).sort();
+      const onOther = all.filter((c) => c.type === 'p' && c.color === studentColorWB && light(c.square) !== col).length;
+      if (!myB.some((b) => light(b.square) === col) && exposed.length >= 2 && exposed.length > onOther) {
+        const cw = col ? 'light' : 'dark'; const ow = col ? 'dark' : 'light';
+        add('pawn-colour', `keep your pawns off the ${cw} squares, where their bishop on ${theirB[0].square} can reach them`, `putting your pawns on ${ow} squares`,
+          `your pawns on ${andList(exposed)} stand on ${cw} squares, the only ones their bishop can ever attack: move them to ${ow} squares when you can, and the bishop has nothing to bite`,
+          [theirB[0].square, ...exposed], null);
+      }
+    }
+  }
+
+  // BREAK THE PAWN IN FRONT OF THE BATTERY (his "remove g6 so the
+  // bishop-queen battery bites", "take on g6, opening the king"): the
+  // student's queen and bishop stand together on one diagonal aimed at their
+  // castled king, and the first unit of theirs down it is a pawn of the king's
+  // cover, with the square behind it next to their king. An own pawn on the
+  // way that can take that pawn is the lever.
+  if (queensOn && enemyKing) {
+    const dirs: Array<[number, number]> = [[1, 1], [1, -1], [-1, 1], [-1, -1]];
+    const at = (f: number, r: number): string => `${String.fromCharCode(97 + f)}${r + 1}`;
+    const kd = (sq: string): number => Math.max(Math.abs(sq.charCodeAt(0) - enemyKing.square.charCodeAt(0)), Math.abs(Number(sq[1]) - Number(enemyKing.square[1])));
+    let done = false;
+    for (const bsh of all.filter((c) => c.type === 'b' && c.color === studentColorWB)) {
+      if (done) break;
+      for (const [df, dr] of dirs) {
+        let f = bsh.square.charCodeAt(0) - 97 + df; let r = Number(bsh.square[1]) - 1 + dr;
+        // the queen right behind the bishop on the same diagonal (the battery)
+        const bf = bsh.square.charCodeAt(0) - 97 - df; const br = Number(bsh.square[1]) - 1 - dr;
+        let qb: string | null = null;
+        for (let x = bf, y = br; x >= 0 && x < 8 && y >= 0 && y < 8; x -= df, y -= dr) { const c = chess.get(at(x, y) as Square); if (!c) continue; if (c.type === 'q' && c.color === studentColorWB) qb = at(x, y); break; }
+        if (!qb) continue;
+        let lever: string | null = null;
+        while (f >= 0 && f < 8 && r >= 0 && r < 8) {
+          const sq = at(f, r); const c = chess.get(sq as Square);
+          if (c) {
+            if (c.color === studentColorWB && c.type === 'p' && !lever) { lever = sq; f += df; r += dr; continue; }
+            if (c.color === enemy && c.type === 'p' && kd(sq) <= 2) {
+              const nf = f + df; const nr = r + dr;
+              const behind = nf >= 0 && nf < 8 && nr >= 0 && nr < 8 ? at(nf, nr) : null;
+              const leverTakes = !lever || (Math.abs(lever.charCodeAt(0) - sq.charCodeAt(0)) === 1 && Number(sq[1]) - Number(lever[1]) === (studentColorWB === 'w' ? 1 : -1));
+              if (behind && kd(behind) <= 1 && leverTakes) {
+                const how = lever ? `your pawn on ${lever} can take it and tear open the cover in front of their king` : `once it is gone, the line runs on to ${behind}, next to their king`;
+                add('king-attack', `break open their pawn on ${sq} in front of their king on ${enemyKing.square}`, `breaking open their pawn on ${sq}`,
+                  `your queen on ${qb} and bishop on ${bsh.square} stand in one line aimed at it: ${how}`,
+                  [sq, behind, enemyKing.square], null);
+                done = true;
+              }
+            }
+            break;
+          }
+          f += df; r += dr;
+        }
+        if (done) break;
+      }
+    }
+  }
   return plans;
 }
 
@@ -722,6 +844,27 @@ function passerHow(chess: Chess, passer: string, color: Color): { distance: stri
       squares.push(by[0].sq, front);
     }
   } catch { cover = ''; }
+  // A ROOK BELONGS BEHIND THE PASSER (his "the other rook to d8 to support
+  // the d5 pawn"; Tarrasch's rule): a rook of yours that lands on the
+  // passer's file behind it in one move, with nothing between it and the
+  // pawn — named when no rook of yours stands there yet.
+  const behind = ((): string => {
+    try {
+      const step = color === 'w' ? 1 : -1;
+      const own = (sq: string): boolean => { const p = chess.get(sq as Square); return !!p && p.color === color && (p.type === 'r' || p.type === 'q'); };
+      const clearTo = (r0: number): boolean => { for (let r = r0 + step; r !== rank; r += step) if (chess.get(`${passer[0]}${r}` as Square)) return false; return true; };
+      for (let r = rank - step; r >= 1 && r <= 8; r -= step) { const p = chess.get(`${passer[0]}${r}` as Square); if (p) { if (own(`${passer[0]}${r}`) && p.type === 'r') return ''; break; } }
+      const asMe = withMover(chess.fen(), color);
+      if (!asMe) return '';
+      const b = new Chess(asMe);
+      const cands = b.moves({ verbose: true }).filter((m) => m.piece === 'r' && !m.captured && m.to[0] === passer[0] && (color === 'w' ? Number(m.to[1]) < rank : Number(m.to[1]) > rank) && clearTo(Number(m.to[1])));
+      if (cands.length === 0) return '';
+      const c = cands.sort((x, y) => Math.abs(Number(y.to[1]) - rank) - Math.abs(Number(x.to[1]) - rank))[0];
+      squares.push(c.to);
+      return `A rook belongs behind it: ${color === 'b' ? '…' : ''}${c.san} puts one there. `;
+    } catch { return ''; }
+  })();
+  cover += behind;
   // Said as a word (prod Review audit 2026-11-11: "It is 6 squares from
   // queening" — a person says "six").
   return { distance: `It is ${countWord(left)} push${left === 1 ? '' : 'es'} from queening.`, cover, squares };

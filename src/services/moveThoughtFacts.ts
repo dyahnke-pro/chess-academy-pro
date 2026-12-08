@@ -695,7 +695,7 @@ export function moveThoughtFacts(i: MoveThoughtInput): ThoughtFact[] {
     if (i.moveReads) {
       const afterReads: readonly WeighRead[] | null = i.reads && i.reads.after.length >= 2 ? i.reads.after.map((l) => ({ evaluation: l.evaluation, mate: l.mate, moves: l.moves, earlier: l.earlier?.moves ?? null })) : null;
       for (const f of [
-        ...readBoardAll('whyNotMove', { fen: i.fenBefore, student, rating: DEFAULT_STUDENT_RATING, reads: weighReads, played: i.san, priorMove: i.theirLast }),
+        ...readBoardAll('whyNotMove', { fen: i.fenBefore, student, rating: DEFAULT_STUDENT_RATING, reads: withPlayedRead(weighReads, i.fenBefore, i.san, i.reads?.after[0] ?? null), played: i.san, priorMove: i.theirLast }),
         ...readBoardAll('whyNotMove', { fen: fenAfter, student, rating: DEFAULT_STUDENT_RATING, reads: afterReads, played: null, priorMove: { fenBefore: i.fenBefore, san: i.san } }),
       ]) {
         facts.push({ ...f, namesStudentMove: false, source: 'weighed', idea: 'choice', weight: 52 });
@@ -1768,6 +1768,18 @@ export function kingWalkReads(r: { fenBefore: string; san: string; student: Colo
  *  engine's better move took elsewhere when the move cost an inaccuracy or
  *  more (`beaten`). `rating`: the student's eye (a lesson's is the cold-start
  *  one); `namesStudentMoves`: the writer's setting. */
+/** The fan before a move, with the move PLAYED read on its own line where
+ *  the fan has none of it: the move, then the engine's best line from the
+ *  board after it (that line's score is the move's). `whyNotMove` reads the
+ *  played move's board reason off it. */
+export function withPlayedRead(reads: readonly WeighRead[] | null, fenBefore: string, san: string, after: { evaluation: number; mate: number | null; moves: readonly string[] } | null): readonly WeighRead[] | null {
+  if (!reads || !after) return reads;
+  let uci: string;
+  try { const m = new Chess(fenBefore).move(san); uci = `${m.from}${m.to}${m.promotion ?? ''}`; } catch { return reads; }
+  if (reads.some((r) => r.moves[0] === uci)) return reads;
+  return [...reads, { evaluation: after.evaluation, mate: after.mate, moves: [uci, ...after.moves] }];
+}
+
 export function weighedReads(r: { fenBefore: string; san: string; student: Color; rating: number; reads: readonly WeighRead[] | null; priorMove: { fenBefore: string; san: string } | null; bestUci: string | null; costCp: number | null; namesStudentMoves: boolean }): Array<{ id: 'temptingRefuted' | 'alsoGood' | 'squareChoice'; f: BoardFact<'temptingRefuted' | 'alsoGood' | 'squareChoice'>; weight: number }> {
   const at = { fenBefore: r.fenBefore, san: r.san, student: r.student, rating: r.rating, reads: r.reads };
   const beaten = r.costCp !== null && r.costCp >= INACCURACY_CP ? r.bestUci : null;

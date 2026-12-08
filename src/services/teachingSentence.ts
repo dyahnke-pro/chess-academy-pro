@@ -25,6 +25,7 @@ import { PIECE_NAMES } from '../types/tacticTypes';
 import { Chess, type Square } from 'chess.js';
 import { rotateStem, stemKeyOf } from '../utils/rotateStem';
 import type { WhyNotReason } from './whyNotMove';
+import type { PinnedCapture } from './pinnedCaptures';
 import { andList, orList, countWord } from '../utils/andList';
 import { dotted } from '../utils/sanMark';
 import { openSentence, continueSentence } from '../utils/openSentence';
@@ -3239,6 +3240,8 @@ function strikeRest(s: Strike, student: 'w' | 'b'): string {
       return `uncovers ${s.uncovered ? unitWords(s.uncovered, student) : 'a piece'} onto ${t[0]}`;
     case 'greek-gift':
       return 'is the Greek gift: the bishop takes on h7 with check and the knight follows with check';
+    case 'f7-shot':
+      return `is the stock shot on ${s.striker.square}: the bishop takes the pawn with check, and the king is pulled off its home square`;
     case 'loose':
       return `takes ${t[0]}, which had no guard`;
     case 'outweighs':
@@ -3302,6 +3305,27 @@ export function renderTakeBackDrop(d: DropRead, student: 'w' | 'b'): string {
   const other = d.mover === 'w' ? '…' : '';
   const own = d.mover === 'w' ? '' : '…';
   return closeSentence(`If ${other}${d.defence}, ${own}${d.capture}, and taking back with ${other}${d.takeBack} leaves ${unitWords(d.lost, student)} to ${own}${d.drop}`);
+}
+
+/** THE CAPTURE A LINE FORBIDS (`pinnedCaptures`, read by `lineTactics`): a
+ *  pinned piece that cannot take, a capture that pins its own piece, a capture
+ *  that opens a line onto a unit behind it. Said from the student's seat; the
+ *  capture is always an "if". */
+export function renderPinnedCapture(d: PinnedCapture, student: 'w' | 'b'): string {
+  const own = d.side === student ? 'your' : 'their';
+  const opp = d.side === student ? 'their' : 'your';
+  const dot = (san: string, by: 'w' | 'b'): string => `${by === 'b' ? '…' : ''}${san}`;
+  const them = d.side === 'w' ? 'b' : 'w';
+  switch (d.kind) {
+    case 'cannot-take':
+      return d.absolute
+        ? closeSentence(`${openSentence(`${own} ${d.taker.piece} on ${d.taker.square}`)} is pinned to ${own} king on ${d.behind.square} by the ${d.pinner.piece} on ${d.pinner.square}, so it cannot take ${opp} ${d.target.piece} on ${d.target.square}`)
+        : closeSentence(`${openSentence(`${own} ${d.taker.piece} on ${d.taker.square}`)} cannot take ${opp} ${d.target.piece} on ${d.target.square}: it is pinned to ${own} queen on ${d.behind.square} by the ${d.pinner.piece} on ${d.pinner.square}`);
+    case 'self-pin':
+      return closeSentence(`If ${dot(d.capture, d.side)}, ${own} ${d.pinned.piece} on ${d.pinned.square} is left pinned to ${own} king on ${d.behind.square}, and ${dot(d.wins, them)} wins it`);
+    case 'uncovers':
+      return closeSentence(`If ${dot(d.capture, d.side)}, the ${d.line} opens onto ${own} ${d.lost.piece} on ${d.lost.square}, and ${dot(d.wins, them)} wins it`);
+  }
 }
 
 /** WHY NOT THAT MOVE (`whyNotMove`): the board's own reason a candidate falls
@@ -3384,6 +3408,60 @@ export function renderWhyNot(d: WhyNotData): string {
     case 'exposed':
       first = `${d.name} leaves ${own} ${r.piece} loose on ${r.square}: nothing guards it there, and ${r.hitter} hits it`;
       break;
+    case 'block-develops':
+      first = rotateStem([`${d.name} is easily met: ${r.reply} blocks the check and develops the ${r.piece}`, `After ${d.name}, ${r.reply} blocks it, and the ${r.piece} comes out at the same time`], d.stem);
+      break;
+    case 'king-runs':
+      first = `${d.name} only chases the king: ${r.reply} steps it to ${r.to}`;
+      break;
+    case 'castles-into-hook':
+      first = r.pawnMove ? `${d.name} makes a hook in front of ${own} king: ${opp} pawn on ${r.pawn} can march to ${r.contact} and hit ${own} pawn on ${r.hook}, prying a file open` : `${d.name} puts ${own} king behind a hook: ${opp} pawn on ${r.pawn} can march to ${r.contact} and hit ${own} pawn on ${r.hook}, prying a file open`;
+      break;
+    case 'ignores-threat':
+      first = `${d.name} does nothing against the threat: ${own} ${r.piece} on ${r.square} was already hanging, and ${r.reply} takes it`;
+      break;
+    case 'doubles':
+      first = `${d.name} doubles ${own} pawns on the ${r.file}-file`;
+      break;
+    case 'retreat-tempo':
+      first = `${d.name} steps the ${r.piece} back while ${own} ${r.home.piece} on ${r.home.square} is still at home: a lost tempo`;
+      break;
+    case 'gets-trapped':
+      first = rotateStem([`${d.name} runs into ${r.reply}, which traps ${own} ${r.piece} on ${r.square}`, `After ${d.name}, ${r.reply} leaves ${own} ${r.piece} on ${r.square} with no way out`], d.stem);
+      break;
+    case 'skewer':
+      first = `${d.name} runs into ${r.reply}, a check that skewers ${own} king to ${own} ${r.piece} on ${r.square}`;
+      break;
+    case 'leaves-king':
+      first = r.moves.length ? `${d.name} takes ${own} queen away from ${own} king: after ${r.moves.join(' ')}, ${r.check} comes with check` : `${d.name} takes ${own} queen away from ${own} king, and ${r.check} comes with check`;
+      break;
+    case 'opens-line':
+      first = `${d.name} opens a line for them: after ${r.moves.join(' ')}, ${r.taker} takes ${own} ${r.piece} on ${r.square}`;
+      break;
+    case 'walks-into-pin':
+      first = !r.reply ? `${d.name} walks into a pin: ${opp} ${r.pinner} on ${r.pinnerSq} pins ${own} ${r.piece} on ${r.square} to ${own} ${r.behind} on ${r.behindSq}` : rotateStem([`${d.name} walks into a pin: ${r.reply} pins ${own} ${r.piece} on ${r.square} to ${own} ${r.behind} on ${r.behindSq}`, `After ${d.name}, ${r.reply} pins ${own} ${r.piece} on ${r.square} against ${own} ${r.behind}`], d.stem);
+      break;
+    case 'discovered':
+      first = `${d.name} runs into ${r.reply}${r.took ? `, which takes ${own} ${r.took}` : ''}: a discovered check from ${opp} ${r.checker} on ${r.checkerSq}`;
+      break;
+    case 'grab-trapped':
+      first = r.stranded ? `${d.name} grabs the ${r.took}, but ${own} ${r.piece} on ${r.square} is stranded there: every square it can go to loses it`
+        : r.reply
+        ? rotateStem([`${d.name} grabs the ${r.took}, but after ${r.reply} ${own} ${r.piece} on ${r.square} is trapped`, `${d.name} wins a ${r.took}, then ${r.reply} leaves ${own} ${r.piece} on ${r.square} with no way out`], d.stem)
+        : `${d.name} grabs the ${r.took}, but ${own} ${r.piece} on ${r.square} has no way out`;
+      break;
+    case 'hole':
+      first = rotateStem([
+        `${d.name} gives up the ${r.square} square for good: no pawn of ${d.mine ? 'yours' : 'theirs'} can cover it again, and ${opp} ${r.by.piece} on ${r.by.square} can get there`,
+        `After ${d.name}, no pawn of ${d.mine ? 'yours' : 'theirs'} can ever cover ${r.square} again, a hole for ${opp} ${r.by.piece} on ${r.by.square}`,
+      ], d.stem);
+      break;
+    case 'pawn-loose':
+      first = `${d.name} leaves ${own} pawn on ${r.square} with no pawn to guard it${r.open ? `, on a file open to ${opp} rooks` : ''}`;
+      break;
+    case 'hangs':
+      first = rotateStem([`${d.name} leaves ${own} ${r.piece} on ${r.square} to be taken: ${r.taker} wins it`, `${d.name} drops ${own} ${r.piece}: ${r.taker} takes it`], d.stem);
+      break;
     case 'loses':
       first = rotateStem([`${d.name} fails: ${r.because}`, `${d.name} doesn't work: ${r.because}`], d.stem);
       break;
@@ -3464,8 +3542,16 @@ export function renderBishopLeft(d: { kind: 'unopposed' | 'bad'; loserIsStudent:
 }
 
 /** A pawn move leaves an own pawn with no pawn to guard it. */
-export function renderGuardLost(d: { mine: boolean; pawn: string; left: string }, subject: string): string {
+export function renderGuardLost(d: { mine: boolean; pawn: string; left: string; piece?: string; queenTo?: string | null }, subject: string): string {
+  if (d.piece && d.piece !== 'p') return `${subject} takes the pawn guard away from ${sqOwner(d.mine)} ${PIECE_NAMES[d.piece] ?? 'piece'} on ${d.left}, ${d.queenTo ? `and ${d.mine ? 'their' : 'your'} queen can hit it from ${d.queenTo}` : `where ${d.mine ? 'they' : 'you'} already hit it`}.`;
   return `${subject} leaves ${sqOwner(d.mine)} pawn on ${d.left} with no pawn to guard it, a lasting weakness.`;
+}
+
+/** An advanced pawn that takes two development squares from their minors. */
+export function renderPawnClamp(d: { mine: boolean; pawn: string; taken: Array<{ square: string; piece: string; from: string }> }): string {
+  const whose = d.mine ? 'their' : 'your';
+  const parts = d.taken.map((t) => `${t.square} from ${whose} ${PIECE_NAMES[t.piece] ?? 'piece'} on ${t.from}`);
+  return `${d.mine ? 'Your' : 'Their'} pawn on ${d.pawn} takes ${andList(parts)}: it clamps ${whose} development.`;
 }
 
 /** A pawn pushed up the board with nothing guarding it. */
@@ -3546,6 +3632,7 @@ export function renderPurposeIdea(x: PurposeIdea, subject: string, mine: boolean
       return `${Sub} lines up with ${other} ${P(x.target.piece)} on ${x.target.square}: only ${mid} ${x.between.length === 1 ? 'stands' : 'stand'} between.`;
     }
     case 'unpin':
+      if (x.took) return `${Sub} takes ${other} ${P(x.pinner.piece)} on ${x.pinner.square} that pinned ${own} ${P(x.pinned.piece)} on ${x.pinned.square}, so the ${P(x.pinned.piece)} is free to move.`;
       return `${Sub} steps ${own} ${P(x.piece)} out of the pin: ${other} ${P(x.pinner.piece)} on ${x.pinner.square} no longer pins ${own} ${P(x.pinned.piece)} on ${x.pinned.square} to it, so the ${P(x.pinned.piece)} is free to move.`;
     case 'queenOut':
       return `${Sub} brings ${own} queen off its home square and into play.`;

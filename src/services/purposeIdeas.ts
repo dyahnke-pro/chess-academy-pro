@@ -32,13 +32,14 @@
 import { Chess, type Color, type Move, type PieceSymbol, type Square } from 'chess.js';
 import { legalSeeGainFor } from './positionReadingService';
 import { MATERIAL_VALUE } from './pieceValues';
+import { findPins } from './pinGeometry';
 import type { AnalysisLine } from '../types';
 
 export type PurposeIdea =
   | { kind: 'room'; vacated: Square; follow: { san: string; piece: PieceSymbol; to: Square }; next: boolean; point: { kind: 'guards'; square: Square; piece: PieceSymbol } | { kind: 'king'; square: Square } }
   | { kind: 'heads'; piece: PieceSymbol; to: Square; square: Square }
   | { kind: 'lineUp'; piece: PieceSymbol; target: { square: Square; piece: PieceSymbol }; between: ReadonlyArray<{ square: Square; piece: PieceSymbol; mine: boolean }> }
-  | { kind: 'unpin'; piece: PieceSymbol; pinner: { square: Square; piece: PieceSymbol }; pinned: { square: Square; piece: PieceSymbol } }
+  | { kind: 'unpin'; piece: PieceSymbol; pinner: { square: Square; piece: PieceSymbol }; pinned: { square: Square; piece: PieceSymbol }; took?: boolean }
   | { kind: 'queenOut'; from: Square }
   | { kind: 'pressure'; target: { square: Square; piece: PieceSymbol }; attackers: number }
   | { kind: 'twoThreats'; threats: readonly string[] }
@@ -217,8 +218,20 @@ function lineUp(after: Chess, m: Move): PurposeIdea | null {
 
 // ── unpin ─────────────────────────────────────────────────────────────────
 function unpin(before: Chess, after: Chess, m: Move): PurposeIdea | null {
-  if (m.piece === 'p' || m.piece === 'k') return null;
+  if (m.piece === 'p') return null;
   const them = other(m.color);
+  // THE PINNER TAKEN (merged from the fundamentals' "unpins", 2026-12-07 dedupe):
+  // the move captures the piece that pinned one of the mover's to its king or
+  // queen, read by the one pin finder.
+  if (m.captured) {
+    for (const p of findPins(before)) {
+      const [pinner, pinnedSq, behindSq] = p.involvedSquares as Square[];
+      if (pinner !== m.to || pinnedSq === m.from) continue;
+      const pn = before.get(pinnedSq); const bh = before.get(behindSq); const pr = before.get(pinner);
+      if (!pn || !bh || !pr || pn.color !== m.color || !['k', 'q'].includes(bh.type)) continue;
+      return { kind: 'unpin', piece: m.piece, pinner: { square: pinner, piece: pr.type }, pinned: { square: pinnedSq, piece: pn.type }, took: true };
+    }
+  }
   for (const row of before.board()) for (const c of row) {
     if (!c || c.color !== them || !SLIDE[c.type]) continue;
     const line = between(c.square, m.from);
@@ -232,7 +245,7 @@ function unpin(before: Chess, after: Chess, m: Move): PurposeIdea | null {
     if (c.type === 'b' && !diag) continue;
     if (c.type === 'r' && diag) continue;
     // A real pin: the piece behind is worth more than the pinned one.
-    if (MATERIAL_VALUE[m.piece] <= MATERIAL_VALUE[pinned.p.type]) continue;
+    if (m.piece !== 'k' && MATERIAL_VALUE[m.piece] <= MATERIAL_VALUE[pinned.p.type]) continue;
     // After the move nothing of worth stands behind the pinned piece on that line.
     const df = Math.sign(fileOf(m.from) - fileOf(c.square)); const dr = Math.sign(rankOf(m.from) - rankOf(c.square));
     let behind: PieceSymbol | null = null;
