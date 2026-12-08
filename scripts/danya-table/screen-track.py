@@ -222,9 +222,9 @@ class Grids:
             a = np.full((8, 8), '.', dtype='<U1')
             for sq, pc in chess.BaseBoard(k).piece_map().items():
                 a[7 - chess.square_rank(sq), chess.square_file(sq)] = pc.symbol()
-            self.c[k] = np.stack([a, a[::-1, ::-1]])
-            if len(self.c) > 200000:
+            if len(self.c) > 200000:  # clear BEFORE storing: the one asked for must stay
                 self.c.clear()
+            self.c[k] = np.stack([a, a[::-1, ::-1]])
         return self.c[k]
 
     def score(self, g, fen, flip=None):
