@@ -4245,3 +4245,15 @@ export function renderRetreatMade(v: { mine: boolean; san: string; bishop: strin
   }
   return `Their ${v.san} gives their bishop on ${v.bishop} a way back to ${v.retreat} if you chase it with ${chase}.`;
 }
+
+/** THE CHECK THAT BUYS TIME (`repeatForTime`): winning, a check that loses
+ *  nothing and goes back with check. `mine`: the student has it. Moves come
+ *  marked (Black's with the ellipsis). */
+export function renderRepeatForTime(v: { mine: boolean; check: string; back: string }): string {
+  return v.mine
+    ? rotateStem([
+      `You can play ${v.check} and come back with ${v.back} once to gain time on the clock, but you are winning: do not settle for a draw.`,
+      `${v.check} costs nothing: after any reply ${v.back} comes back with check, so it buys clock time — then find the win.`,
+    ], stemKeyOf(`${v.check}|${v.back}`))
+    : `They can play ${v.check} and come back with ${v.back} to gain time on the clock; they are winning, so expect them to play on after it.`;
+}
