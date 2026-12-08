@@ -3256,6 +3256,9 @@ function strikeRest(s: Strike, student: 'w' | 'b'): string {
       const taken = s.wins ? `, and the ${STRIKE_PIECE[s.wins.piece]} on ${s.wins.square} falls` : '';
       return `is a double check: the ${STRIKE_PIECE[s.striker.piece]}${by} both hit ${t[0]}, so the king has to move${taken}`;
     }
+    case 'tempo': {
+      return `hits ${t[0]} with tempo: the ${STRIKE_PIECE[s.targets[0].piece]} has to move (${markedSans(s.seat === 'w' ? 'x b' : 'x w', [s.sans[1] ?? ''])[0]}), and ${s.seat === student ? 'you gain' : 'they gain'} a move`;
+    }
     case 'self-pin':
       return `walks into a pin: ${unitWords(s.striker, student)} pins ${t[0]} to ${s.behind ? unitWords(s.behind, student) : 'what stands behind it'}`;
     case 'two-for-rook':

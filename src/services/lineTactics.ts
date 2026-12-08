@@ -36,7 +36,7 @@ export const STRIKE_VALUE: Readonly<Record<PieceSymbol, number>> = { p: 1, n: 3,
 export interface StrikeUnit { piece: PieceSymbol; square: Square; color: Color }
 
 export type StrikeMotif = 'mate' | 'fork' | 'pin' | 'discovered' | 'pinned-hit' | 'greek-gift' | 'f7-shot' | 'loose' | 'outweighs'
-  | 'double-check' | 'trapped' | 'hunted' | 'xray-answer' | 'two-for-rook' | 'self-pin';
+  | 'double-check' | 'trapped' | 'hunted' | 'xray-answer' | 'two-for-rook' | 'self-pin' | 'tempo';
 
 export interface Strike {
   motif: StrikeMotif;
@@ -726,6 +726,21 @@ function lineTacticsAll(i: LineTacticsInput): LineTactic[] {
   for (const t of tries) {
     if (!t.moves[0] || seen.has(t.moves[0])) continue;
     seen.add(t.moves[0]);
+    // A TRY WITH TEMPO: it hits a piece of theirs worth more than the mover
+    // (or one they do not guard), and the line's reply moves that piece away.
+    {
+      const w = walk(i.fen, t.moves.slice(0, 2));
+      if (w && w.moves.length === 2 && !w.boards[1].inCheck()) {
+        const m0 = w.moves[0];
+        const hit = attackedBy(w.boards[1], m0.to).map((sq) => unitAt(w.boards[1], sq) as StrikeUnit)
+          .filter((u) => u.piece !== 'k' && u.piece !== 'p' && (STRIKE_VALUE[u.piece] > STRIKE_VALUE[m0.piece] || !guarded(w.boards[1], u.square, u.color)));
+        const fled = hit.find((u) => w.moves[1].from === u.square && !w.moves[1].captured);
+        if (fled && !lostWhereItStands(w.boards[1], m0.to)) {
+          tryReads.push({ role: 'try', strike: { motif: 'tempo', seat: toMove, at: 0, sans: [m0.san, w.moves[1].san], path: t.moves.slice(0, 2), striker: { piece: m0.piece, square: m0.to, color: toMove },
+            targets: [fled], behind: null, uncovered: null, wins: null, check: false, mateIn: null, blocks: [] }, fen: i.fen, tryFirst: t.moves[0], played: null });
+        }
+      }
+    }
     if (best && seatScore(t, toMove) > seatScore(best, toMove) - 30) continue;
     // The first shot within the move, the reply and the shot after it; the
     // next shot the same line lands is said beside it (…Ned5 Bc4, and later

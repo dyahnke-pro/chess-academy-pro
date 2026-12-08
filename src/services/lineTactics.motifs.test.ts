@@ -119,3 +119,15 @@ describe('the shot a move stops', () => {
     expect(shotsStopped(fen, 'a3', pass)).toEqual([]);
   });
 });
+
+describe('a try with tempo', () => {
+  it('b4 hits the bishop on c5, which has to move', async () => {
+    const { lineTactics } = await import('./lineTactics');
+    const { renderLineTactic } = await import('./teachingSentence');
+    const fen = 'r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 1 5';
+    const r = lineTactics({ fen, prior: null, priorLines: null, lines: [{ moves: ['d2d4', 'e5d4'], cp: 40, mate: null }], tries: [{ moves: ['b2b4', 'c5e7', 'a2a4'], cp: 20, mate: null }] })
+      .find((x) => x.strike.motif === 'tempo');
+    expect(r?.tryFirst).toBe('b2b4');
+    expect(renderLineTactic(r!, 'b')).toBe('b4 hits your bishop on c5 with tempo: the bishop has to move (…Be7), and they gain a move.');
+  });
+});
