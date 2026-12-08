@@ -71,6 +71,13 @@ practical). So the rules are per family, never one blanket rule:
      says the top one, a second only when it is close in value; the count per board is fitted
      on his data in the refit.
 3. NEW — not the same claim said in the last few moves (all families).
+**Each computer declares its OWN constraint (David 2026-12-08: "maybe certain computers get
+certain constraints"):** one table, `FIRING` in `src/services/danyaFiring.ts`, a `Record` over
+every computer id → { family: tactical | positional | framing | decision | try, constraint:
+the exact condition it fires on (e.g. clock: once a game at a threshold; pinLine: the pin
+bites; choice: candidates differ in kind; breakthrough: once a game) }. A computer with no row
+does not compile. The family rule is the default; the constraint narrows it.
+
 **The rules are checked AT BUILD TIME, on his own board (David 2026-12-08):** every computer
 built or tightened for an idea of his must FIRE, under the firing rules, on that idea's own
 gold board, saying his idea. A row per idea in `scripts/danya-gold/fires-<builder>.json`
