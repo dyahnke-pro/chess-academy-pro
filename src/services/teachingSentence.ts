@@ -3255,6 +3255,8 @@ function strikeRest(s: Strike, student: 'w' | 'b'): string {
       const taken = s.wins ? `, and the ${STRIKE_PIECE[s.wins.piece]} on ${s.wins.square} falls` : '';
       return `is a double check: the ${STRIKE_PIECE[s.striker.piece]}${by} both hit ${t[0]}, so the king has to move${taken}`;
     }
+    case 'self-pin':
+      return `walks into a pin: ${unitWords(s.striker, student)} pins ${t[0]} to ${s.behind ? unitWords(s.behind, student) : 'what stands behind it'}`;
     case 'two-for-rook':
       return `gives up the rook, and the trades that follow win ${andList(s.targets.map((u) => `the ${STRIKE_PIECE[u.piece]}`))} for it: two pieces for a rook`;
     case 'trapped':
@@ -3326,6 +3328,7 @@ export function renderLineTactic(r: LineTactic, student: 'w' | 'b'): string {
       return closeSentence(`${openSentence(countWord(r.count ?? 2))} of ${whose} moves here run into ${move}, which ${rest}`);
     }
     case 'try': {
+      if (pre.length === 0) return closeSentence(`${move} ${rest}`);
       const [first, ...mid] = pre;
       return closeSentence(`If ${first}, ${mid.length > 0 ? `${mid.join(' ')} and ` : ''}${move} ${rest}`);
     }

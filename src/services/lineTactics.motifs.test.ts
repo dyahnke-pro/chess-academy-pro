@@ -91,3 +91,16 @@ describe('two pieces for a rook in a try', () => {
     expect(s[0].targets.map((u) => u.piece).sort()).toEqual(['b', 'n']);
   });
 });
+
+describe('a try that walks into a pin', () => {
+  it('Nd6 lands where the rook on d8 pins it to the queen on d2', async () => {
+    const { lineTactics } = await import('./lineTactics');
+    const { renderLineTactic } = await import('./teachingSentence');
+    const fen = '2rr2k1/5p1p/1qn2bp1/pN2p3/2P1P3/P4P2/1P1Q2PP/2KR1BNR w - - 3 18';
+    const s = strikesInLine(fen, ['b5d6', 'c6d4']);
+    expect(s[0]).toMatchObject({ motif: 'self-pin', at: 0, seat: 'b', striker: { square: 'd8' }, behind: { square: 'd2', piece: 'q' } });
+    const r = lineTactics({ fen, prior: null, priorLines: null, lines: [{ moves: ['f1e2', 'c6d4'], cp: 300, mate: null }], tries: [{ moves: ['b5d6', 'c6d4'], cp: -6, mate: null }] })
+      .find((x) => x.role === 'try' && x.strike.motif === 'self-pin');
+    expect(renderLineTactic(r!, 'w')).toBe('Nd6 walks into a pin: their rook on d8 pins your knight on d6 to your queen on d2.');
+  });
+});

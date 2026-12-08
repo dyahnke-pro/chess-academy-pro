@@ -33,7 +33,7 @@ export const STRIKE_VALUE: Readonly<Record<PieceSymbol, number>> = { p: 1, n: 3,
 export interface StrikeUnit { piece: PieceSymbol; square: Square; color: Color }
 
 export type StrikeMotif = 'mate' | 'fork' | 'pin' | 'discovered' | 'pinned-hit' | 'greek-gift' | 'f7-shot' | 'loose' | 'outweighs'
-  | 'double-check' | 'trapped' | 'hunted' | 'xray-answer' | 'two-for-rook';
+  | 'double-check' | 'trapped' | 'hunted' | 'xray-answer' | 'two-for-rook' | 'self-pin';
 
 export interface Strike {
   motif: StrikeMotif;
@@ -385,6 +385,17 @@ export function strikesInLine(fen: string, uci: readonly string[], mate: number 
       }
     }
     const gain = gainAfter(w, i, seat);
+    // A MOVE INTO A PIN: the moved piece lands on a line where a slider of
+    // theirs now pins it to the king or to a bigger piece behind it (Nd6 with
+    // their rook on d8 and your queen on d2). Said as the pinner's tactic.
+    if (m.piece !== 'k' && m.piece !== 'p') {
+      const pin = pinsHeldBy(after, other(seat)).find((p) => p.pinned.square === m.to);
+      const was = pinsHeldBy(before, other(seat)).some((p) => p.pinned.square === m.from);
+      if (pin && !was) {
+        out.push({ seat: other(seat), at: i, check: false, mateIn: null, blocks: [], motif: 'self-pin', sans: sansOf(w, i), path: pathOf(w, i),
+          striker: pin.pinner, targets: [pin.pinned], behind: pin.behind, uncovered: null, wins: null });
+      }
+    }
     // TWO PIECES FOR A ROOK: the move gives a rook for a minor piece, and
     // the trades that follow collect a second minor (…Rxf4 Nxf4 …Qxf4).
     if (m.piece === 'r' && m.captured && (m.captured === 'b' || m.captured === 'n')) {
@@ -657,7 +668,7 @@ const seatScore = (l: EngineLine, c: Color): number => {
 /** Worth naming: a mate, a pin to the king or queen, a fork that wins, a
  *  discovery on their king or a piece, a pinned piece hit, the Greek gift, a
  *  loose piece taken. */
-const MOTIFS_FIRST: readonly StrikeMotif[] = ['mate', 'greek-gift', 'f7-shot', 'double-check', 'fork', 'trapped', 'pinned-hit', 'pin', 'discovered', 'xray-answer', 'two-for-rook', 'hunted', 'outweighs', 'loose'];
+const MOTIFS_FIRST: readonly StrikeMotif[] = ['mate', 'greek-gift', 'f7-shot', 'double-check', 'fork', 'trapped', 'pinned-hit', 'pin', 'discovered', 'xray-answer', 'two-for-rook', 'self-pin', 'hunted', 'outweighs', 'loose'];
 
 /** How deep into a line a shot is still said: the move, the reply and the
  *  shot after it (his tries are two or three moves long). */
@@ -758,7 +769,7 @@ function lineTacticsAll(i: LineTacticsInput): LineTactic[] {
     // The first shot within the move, the reply and the shot after it; the
     // next shot the same line lands is said beside it (…Ned5 Bc4, and later
     // Bxd5+ forks the king and the a8 rook).
-    const strikes = strikesInLine(i.fen, t.moves, t.mate).filter((x) => x.seat !== toMove && x.at >= 1 && x.at <= MAX_AT + 2 && MOTIFS_FIRST.includes(x.motif));
+    const strikes = strikesInLine(i.fen, t.moves, t.mate).filter((x) => x.seat !== toMove && (x.at >= 1 || x.motif === 'self-pin') && x.at <= MAX_AT + 2 && MOTIFS_FIRST.includes(x.motif));
     if (strikes.length === 0 || strikes[0].at > MAX_AT) continue;
     for (const s of strikes.slice(0, 2)) tryReads.push({ role: 'try', strike: s, fen: i.fen, tryFirst: t.moves[0], played: null });
   }
