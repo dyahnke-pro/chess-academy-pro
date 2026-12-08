@@ -19,6 +19,7 @@ import { Chess, type Square } from 'chess.js';
 import { evalBand, type EvalBand } from './evalBand';
 import { expectedScore, seatCp } from './winChance';
 import { materialBalance } from './pieceValues';
+import { tradeGifts, type TradeGift } from './tradeQuality';
 
 export interface EvalLine { evaluation: number; mate: number | null; moves: readonly string[] }
 type Side = 'w' | 'b';
@@ -406,28 +407,10 @@ export interface LineComesTo {
  */
 export function lineComesTo(fen: string, top: EvalLine | undefined, lastTo: string | null): LineComesTo | null {
   if (!top || top.mate != null || top.moves.length < 3) return null;
-  let c: Chess;
-  try { c = new Chess(fen); } catch { return null; }
-  const first = sideOf(fen);
-  const now = kindsOf(c);
-  const sans: string[] = [];
-  let last = 0; let caps = 0; let quiet = 0; let fenEnd = fen;
-  for (let i = 0; i < Math.min(top.moves.length, COMES_TO_PLIES); i += 1) {
-    const u = top.moves[i];
-    let m;
-    try { m = c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); } catch { return null; }
-    if (i === 0 && m.captured && lastTo && m.to === lastTo) return null;
-    sans.push(m.san);
-    if (m.captured || m.promotion) { last = i + 1; caps += 1; quiet = 0; fenEnd = c.fen(); continue; }
-    if (c.inCheck()) { quiet = 0; continue; }
-    quiet += 1;
-    // Settled: two quiet plies AND nothing left hanging — a zwischenzug
-    // ("Ne5, …Nd5, then Rxd1") keeps the trade open until the loose piece
-    // is taken (his "turned the edge into a whole extra knight").
-    if (quiet >= 2 && last > 0 && !pieceTakenNext(c, top.moves.slice(i + 1, i + 3))) break;
-  }
-  if (last < 2 || caps < 2 || quiet < 1) return null;
-  const end = kindsOf(new Chess(fenEnd));
+  const w = settleLine(fen, null, top.moves, lastTo);
+  if (!w || w.last < 2 || w.caps < 2 || w.quiet < 1) return null;
+  const now = kindsOf(new Chess(fen));
+  const end = kindsOf(new Chess(w.fenEnd));
   const edgeNow = pointsOf(now);
   const edgeEnd = pointsOf(end);
   // Said when the line changes the story: who is ahead, or level / pawns /
@@ -438,7 +421,38 @@ export function lineComesTo(fen: string, top: EvalLine | undefined, lastTo: stri
   // The engine agrees the count is the story.
   const cp = top.evaluation;
   if (edgeEnd === 0 ? Math.abs(cp) >= 150 : (cp > 0) !== (edgeEnd > 0) || Math.abs(cp) < 100 * Math.min(Math.abs(edgeEnd), 3) - 150) return null;
-  return { sans: sans.slice(0, last), first, edgeNow, edgeEnd, fenEnd };
+  return { sans: w.sans.slice(0, w.last), first: sideOf(fen), edgeNow, edgeEnd, fenEnd: w.fenEnd };
+}
+
+/** THE ONE TRADE WALK (`lineComesTo`, `lineGoesDry`, `moveTradesLeave`):
+ *  from `fen`, `first` (a move played, or null) then the engine's `line`, to
+ *  where the captures settle — two quiet plies, the line's next two moves
+ *  taking no piece (a zwischenzug keeps the trade open). `lastTo`: a line
+ *  opening with the take-back on that square is the trade still in progress. */
+function settleLine(fen: string, first: string | null, line: readonly string[], lastTo: string | null): { sans: string[]; last: number; caps: number; quiet: number; fenEnd: string; settled: boolean } | null {
+  let c: Chess;
+  try { c = new Chess(fen); } catch { return null; }
+  const sans: string[] = [];
+  let last = 0; let caps = 0; let quiet = 0; let fenEnd = fen; let settled = false;
+  if (first !== null) {
+    let m;
+    try { m = c.move(first); } catch { return null; }
+    sans.push(m.san);
+    if (m.captured || m.promotion) { last = 1; caps = 1; fenEnd = c.fen(); }
+  }
+  const room = Math.min(line.length, COMES_TO_PLIES - sans.length);
+  for (let i = 0; i < room; i += 1) {
+    const u = line[i];
+    let m;
+    try { m = c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); } catch { return null; }
+    if (sans.length === 0 && m.captured && lastTo && m.to === lastTo) return null;
+    sans.push(m.san);
+    if (m.captured || m.promotion) { last = sans.length; caps += 1; quiet = 0; fenEnd = c.fen(); continue; }
+    if (c.inCheck()) { quiet = 0; continue; }
+    quiet += 1;
+    if (quiet >= 2 && last > 0 && !pieceTakenNext(c, line.slice(i + 1, i + 3))) { settled = true; break; }
+  }
+  return { sans, last, caps, quiet, fenEnd, settled };
 }
 
 export interface LineGoesDry {
@@ -465,29 +479,13 @@ const piecesOf = (c: Chess): number => c.board().flat().filter((x) => x && x.typ
  * claim: that one is said only when the line CHANGES the material story; this
  * is the line that changes nothing but the number of pieces.
  */
-/** The move and the engine's line after it, walked to where its trades
- *  settle (two quiet plies, the line's next two moves taking no piece). */
+/** The move and the engine's line after it, settled (`settleLine`). */
 function walkTrades(fenBefore: string, san: string, after: EvalLine): { c0: Chess; sans: string[]; caps: number; fenEnd: string } | null {
-  let c: Chess;
-  try { c = new Chess(fenBefore); } catch { return null; }
-  const c0 = new Chess(fenBefore);
-  let played;
-  try { played = c.move(san); } catch { return null; }
-  if (!played.captured) return null;
-  const sans: string[] = [played.san];
-  let last = 1; let caps = 1; let quiet = 0; let fenEnd = c.fen(); let settled = false;
-  for (let i = 0; i < Math.min(after.moves.length, COMES_TO_PLIES - 1); i += 1) {
-    const u = after.moves[i];
-    let m;
-    try { m = c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); } catch { return null; }
-    sans.push(m.san);
-    if (m.captured || m.promotion) { last = sans.length; caps += 1; quiet = 0; fenEnd = c.fen(); continue; }
-    if (c.inCheck()) { quiet = 0; continue; }
-    quiet += 1;
-    if (quiet >= 2 && !pieceTakenNext(c, after.moves.slice(i + 1, i + 3))) { settled = true; break; }
-  }
-  if (!settled) return null;
-  return { c0, sans: sans.slice(0, last), caps, fenEnd };
+  let c0: Chess;
+  try { c0 = new Chess(fenBefore); if (!new Chess(fenBefore).move(san).captured) return null; } catch { return null; }
+  const w = settleLine(fenBefore, san, after.moves, null);
+  if (!w || !w.settled) return null;
+  return { c0, sans: w.sans.slice(0, w.last), caps: w.caps, fenEnd: w.fenEnd };
 }
 
 export function lineGoesDry(fenBefore: string, san: string, after: EvalLine | undefined): LineGoesDry | null {
@@ -501,39 +499,6 @@ export function lineGoesDry(fenBefore: string, san: string, after: EvalLine | un
   // A line that hands one side the bishop pair or a file is not dry.
   if (tradeGifts(fenBefore, w.fenEnd).length > 0) return null;
   return { sans: w.sans, first: sideOf(fenBefore), fenEnd: w.fenEnd, piecesOff };
-}
-
-export type TradeGift =
-  | { kind: 'bishop-pair'; side: Side }
-  | { kind: 'half-open-file'; side: Side; file: string; rook: string };
-
-/** WHAT A RUN OF TRADES HANDS OVER, read on the board before it and where it
- *  settles: the bishop pair (one side keeps two bishops on opposite colours
- *  while the other, which had two, is down to one or none), and a half-open
- *  file (a side's rook stands on a file its own pawn left in the trades,
- *  with an enemy pawn still on it). */
-export function tradeGifts(fenStart: string, fenEnd: string): TradeGift[] {
-  let a: Chess; let b: Chess;
-  try { a = new Chess(fenStart); b = new Chess(fenEnd); } catch { return []; }
-  const out: TradeGift[] = [];
-  const bishops = (c: Chess, side: Side): Square[] => c.board().flat().filter((x) => x && x.type === 'b' && x.color === side).map((x) => x!.square);
-  const pair = (c: Chess, side: Side): boolean => {
-    const sq = bishops(c, side);
-    const col = (s: string): number => (s.charCodeAt(0) - 97 + Number(s[1])) % 2;
-    return sq.length >= 2 && new Set(sq.map(col)).size === 2;
-  };
-  for (const side of ['w', 'b'] as const) {
-    const them: Side = side === 'w' ? 'b' : 'w';
-    if (pair(b, side) && !pair(b, them) && pair(a, them)) out.push({ kind: 'bishop-pair', side });
-  }
-  const pawnOn = (c: Chess, side: Side, file: string): boolean => c.board().flat().some((x) => x && x.type === 'p' && x.color === side && x.square[0] === file);
-  for (const x of b.board().flat()) {
-    if (!x || x.type !== 'r') continue;
-    const f = x.square[0];
-    const them: Side = x.color === 'w' ? 'b' : 'w';
-    if (!pawnOn(b, x.color, f) && pawnOn(b, them, f) && pawnOn(a, x.color, f)) out.push({ kind: 'half-open-file', side: x.color, file: f, rook: x.square });
-  }
-  return out;
 }
 
 export interface MoveTradesLeave {

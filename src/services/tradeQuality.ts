@@ -464,3 +464,38 @@ function canReach(chess: Chess, from: Square, target: Square, color: Color): boo
   }
   return false;
 }
+
+export type TradeGift =
+  | { kind: 'bishop-pair'; side: Color }
+  | { kind: 'half-open-file'; side: Color; file: string; rook: string };
+
+/** WHAT A RUN OF TRADES HANDS OVER (the trade owner's read over a whole
+ *  line; `readTrade` judges the one capture), read on the board before it and where it
+ *  settles: the bishop pair (one side keeps two bishops on opposite colours
+ *  while the other, which had two, is down to one or none), and a half-open
+ *  file (a side's rook stands on a file its own pawn left in the trades,
+ *  with an enemy pawn still on it). */
+export function tradeGifts(fenStart: string, fenEnd: string): TradeGift[] {
+  let a: Chess; let b: Chess;
+  try { a = new Chess(fenStart); b = new Chess(fenEnd); } catch { return []; }
+  const out: TradeGift[] = [];
+  const bishops = (c: Chess, side: Color): Square[] => c.board().flat().filter((x) => x && x.type === 'b' && x.color === side).map((x) => x!.square);
+  const pair = (c: Chess, side: Color): boolean => {
+    const sq = bishops(c, side);
+    const col = (s: string): number => (s.charCodeAt(0) - 97 + Number(s[1])) % 2;
+    return sq.length >= 2 && new Set(sq.map(col)).size === 2;
+  };
+  for (const side of ['w', 'b'] as const) {
+    const them: Color = side === 'w' ? 'b' : 'w';
+    if (pair(b, side) && !pair(b, them) && pair(a, them)) out.push({ kind: 'bishop-pair', side });
+  }
+  const pawnOn = (c: Chess, side: Color, file: string): boolean => c.board().flat().some((x) => x && x.type === 'p' && x.color === side && x.square[0] === file);
+  for (const x of b.board().flat()) {
+    if (!x || x.type !== 'r') continue;
+    const f = x.square[0];
+    const them: Color = x.color === 'w' ? 'b' : 'w';
+    if (!pawnOn(b, x.color, f) && pawnOn(b, them, f) && pawnOn(a, x.color, f)) out.push({ kind: 'half-open-file', side: x.color, file: f, rook: x.square });
+  }
+  return out;
+}
+
