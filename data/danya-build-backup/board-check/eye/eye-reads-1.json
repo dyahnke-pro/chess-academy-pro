@@ -1,0 +1,99 @@
+{
+ "1671V8LrEwk": [
+  {
+   "t": 1117.9,
+   "boardCheck": "fixed-eye",
+   "fen": "r1bq3r/pppp1kpp/8/8/1n1Pn3/1Q3N2/PP3PPP/RN2K2R b KQ - 1 10",
+   "frame": "1117.5",
+   "why": "screen shows Qd1-b3 played (check), black to move"
+  },
+  {
+   "t": 900.6,
+   "boardCheck": "other-game",
+   "frame": "902.5",
+   "why": "McNab-Rozentalis 1998 database sample on screen"
+  }
+ ],
+ "2Mys0GRUgM4": [
+  {
+   "t": 45.7,
+   "boardCheck": "ok-eye",
+   "frame": "47.5",
+   "why": "screen matches the idea fen"
+  },
+  {
+   "t": 56.2,
+   "boardCheck": "ok-eye",
+   "frame": "57.5",
+   "why": "screen matches the idea fen"
+  },
+  {
+   "t": 64.3,
+   "boardCheck": "ok-eye",
+   "frame": "62.5",
+   "why": "screen matches the idea fen"
+  },
+  {
+   "t": 125.8,
+   "boardCheck": "ok-eye",
+   "frame": "127.5",
+   "why": "screen matches the idea fen"
+  },
+  {
+   "t": 590.6,
+   "boardCheck": "ok-eye",
+   "frame": "592.5",
+   "why": "screen matches the idea fen"
+  },
+  {
+   "t": 700.5,
+   "boardCheck": "ok-eye",
+   "frame": "702.5",
+   "why": "screen matches the idea fen"
+  },
+  {
+   "t": 1084.6,
+   "boardCheck": "ok-eye",
+   "frame": "1082.5",
+   "why": "screen matches the idea fen"
+  },
+  {
+   "t": 374.5,
+   "boardCheck": "ok-eye",
+   "frame": "372.5",
+   "why": "screen matches (the Bg5 idea, arrow on screen)",
+   "idea": "Bg5 pins"
+  },
+  {
+   "t": 374.5,
+   "boardCheck": "line-eye",
+   "frame": "372.5",
+   "why": "hypothetical line from the on-screen board (\u2026Nc6); fen kept, relation line",
+   "idea": "only defence"
+  },
+  {
+   "t": 1161.0,
+   "boardCheck": "fixed-eye",
+   "fen": "r1bq1rk1/1p1n1pbp/p2p1np1/3Pp3/4P3/2N1BP2/PP1Q2PP/2KR1BNR w - - 0 1",
+   "frame": "1162.5",
+   "why": "review line on screen: a6, Nbd7, O-O-O; the idea fen was a different board",
+   "idea": "Even in that better line"
+  },
+  {
+   "t": 1161.0,
+   "boardCheck": "fixed-eye",
+   "fen": "r1bq1rk1/1p1n1pbp/p2p1np1/3Pp3/4P3/2N1BP2/PP1Q2PP/2KR1BNR w - - 0 1",
+   "frame": "1162.5",
+   "why": "same screen board (his old setup, \u2026b5 \u2026Qa5 arrows at 1167.5)",
+   "idea": "He used to play"
+  },
+  {
+   "t": 1167.1,
+   "boardCheck": "fixed-eye",
+   "fen": "r1bq1rk1/1p1n1pbp/p2p1np1/3Pp3/4P3/2N1BP2/PP1Q2PP/2KR1BNR w - - 0 1",
+   "frame": "1167.5",
+   "why": "same screen board, \u2026b5/\u2026Qa5 arrows",
+   "idea": "Kb1"
+  }
+ ]
+}
