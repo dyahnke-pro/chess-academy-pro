@@ -1,0 +1,186 @@
+{
+ "moments": [
+  {
+   "i": 111,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "If White can play c6, the position may still be holdable.",
+     "moves": [
+      "c6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "c5"
+      }
+     ],
+     "fenBank": "8/1p3kp1/7p/p1P5/3R2P1/1P4K1/r6P/8 b - - 1 43",
+     "boardT": 1657.5,
+     "fen": "4k3/1p4p1/7p/p1PRK3/6P1/1P6/2r5/8 b - - 5 47",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 93,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1656.3
+    }
+   ]
+  },
+  {
+   "i": 112,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "A GM should be able to beat him here, but he says the game is far from over.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "4k3/1p4p1/7p/p1P5/3R2P1/1P4K1/r6P/8 w - - 2 44",
+     "boardT": 1667.5,
+     "fen": "4k3/1p4p1/7p/p1PRK3/6P1/1P6/1r6/8 w - - 6 48",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 94,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1670.0
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Rd2 and Rb2 look bad, while Rd3 lets the rook step back and clear a square.",
+     "moves": [
+      "Rd2",
+      "Rb2",
+      "Rd3"
+     ],
+     "squares": [
+      "d2",
+      "b2",
+      "d3"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "d4"
+      }
+     ],
+     "boardCheck": "fixed",
+     "fenBank": "4k3/1p4p1/7p/p1P5/3R2P1/1P4K1/r6P/8 w - - 2 44",
+     "boardT": 1667.5,
+     "fen": "4k3/1p4p1/7p/p1PRK3/6P1/1P6/1r6/8 w - - 6 48",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 94,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1670.0
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "He cannot give away a second pawn, because that would allow connected passed pawns and end the game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "4k3/1p4p1/7p/p1P5/3R2P1/1P4K1/r6P/8 w - - 2 44",
+     "boardT": 1667.5,
+     "fen": "4k3/1p4p1/7p/p1PRK3/6P1/1P6/1r6/8 w - - 6 48",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 94,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1670.0
+    }
+   ]
+  },
+  {
+   "i": 113,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He says the game is over.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "4k3/1p4p1/7p/p1P5/3R2P1/1P4K1/r6P/8 w - - 2 44",
+     "boardT": 1687.5,
+     "fen": "4k3/1p4p1/7p/p1P1K3/6P1/1P1R4/6r1/8 w - - 8 49",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 96,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1689.0
+    }
+   ]
+  },
+  {
+   "i": 114,
+   "ideas": []
+  },
+  {
+   "i": 115,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "try",
+     "text": "Rg3 is a trap he laid, though he does not expect Black to fall for it.",
+     "moves": [
+      "Rg3"
+     ],
+     "squares": [
+      "g3"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "d4"
+      }
+     ],
+     "boardCheck": "fixed",
+     "fenBank": "4k3/1p4p1/7p/p1P5/3R1KP1/1P6/7r/8 w - - 0 45",
+     "boardT": 1712.5,
+     "fen": "4k3/1p4p1/7p/p1P1K3/3R2P1/1P6/6r1/8 b - - 9 49",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 97,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1714.0
+    }
+   ]
+  },
+  {
+   "i": 116,
+   "ideas": []
+  }
+ ]
+}

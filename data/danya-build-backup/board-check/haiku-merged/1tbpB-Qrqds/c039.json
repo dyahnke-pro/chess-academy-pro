@@ -1,0 +1,241 @@
+{
+ "moments": [
+  {
+   "i": 128,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Black did not play Qxf2, nor Qg5+, which would have forced a queen trade.",
+     "moves": [
+      "Qxf2",
+      "Qg5+"
+     ],
+     "squares": [
+      "f2",
+      "g5"
+     ],
+     "pieces": [],
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2512.5,
+     "fen": "r1b1k1r1/p2pnpq1/p3p3/7Q/3P3R/2P5/P4PP1/2KR2N1 w q - 2 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 2509.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He himself had little in mind after the queen trade; he says it is completely losing.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2512.5,
+     "fen": "r1b1k1r1/p2pnpq1/p3p3/7Q/3P3R/2P5/P4PP1/2KR2N1 w q - 2 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 2509.0
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Nf3 would be the developing move.",
+     "moves": [
+      "Nf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [],
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2512.5,
+     "fen": "r1b1k1r1/p2pnpq1/p3p3/7Q/3P3R/2P5/P4PP1/2KR2N1 w q - 2 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 2509.0
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "In German, the word for air is Luft, a small escape square for the king.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2512.5,
+     "fen": "r1b1k1r1/p2pnpq1/p3p3/7Q/3P3R/2P5/P4PP1/2KR2N1 w q - 2 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 2509.0
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Luft does not only mean a3; he says that idea is common.",
+     "moves": [
+      "a3"
+     ],
+     "squares": [
+      "a3"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2512.5,
+     "fen": "r1b1k1r1/p2pnpq1/p3p3/7Q/3P3R/2P5/P4PP1/2KR2N1 w q - 2 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 2509.0
+    }
+   ]
+  },
+  {
+   "i": 129,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Luft is not only h3, g3 or h4; other squares can also count as luft.",
+     "moves": [
+      "h3",
+      "g3",
+      "h4"
+     ],
+     "squares": [
+      "h3",
+      "g3",
+      "h4"
+     ],
+     "pieces": [],
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2542.5,
+     "fen": "r3k1r1/pb1pnpq1/p3p3/7Q/3P3R/2P2N2/P4PP1/2KR4 w q - 4 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 2542.5
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After Qg5+, Rh7 is as good an attempt as any, but Bb4 essentially wins.",
+     "moves": [
+      "Qg5+",
+      "Rh7",
+      "Bb4"
+     ],
+     "squares": [
+      "g5",
+      "h7",
+      "b4"
+     ],
+     "pieces": [],
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2542.5,
+     "fen": "r3k1r1/pb1pnpq1/p3p3/7Q/3P3R/2P2N2/P4PP1/2KR4 w q - 4 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 2542.5
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "After Bb4 the only move is the rook move.",
+     "moves": [
+      "Bb4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [],
+     "checked": "lead",
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2542.5,
+     "fen": "r3k1r1/pb1pnpq1/p3p3/7Q/3P3R/2P2N2/P4PP1/2KR4 w q - 4 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 2542.5
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "In the line he walks, Ne5 and then Black's Rc8, then the rook to d3 aiming to swing to g3.",
+     "moves": [
+      "Ne5",
+      "Rc8",
+      "Rd3"
+     ],
+     "squares": [
+      "e5",
+      "c8",
+      "d3",
+      "g3"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2542.5,
+     "fen": "r3k1r1/pb1pnpq1/p3p3/7Q/3P3R/2P2N2/P4PP1/2KR4 w q - 4 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 2542.5
+    }
+   ]
+  }
+ ]
+}

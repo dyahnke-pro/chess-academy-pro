@@ -1,0 +1,158 @@
+{
+ "moments": [
+  {
+   "i": 105,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "It is hard to say whether he is playing badly or Black is playing very well, probably both.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "6k1/pp4p1/4q2p/8/2P1QRP1/1P4K1/r6P/8 b - - 1 40",
+     "boardT": 1612.5,
+     "fen": "4k3/1p4p1/3R3p/p1P5/5KP1/1P6/7r/8 b - - 1 45",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 89,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1610.2
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Rd6 is the next move he wants to try, and he will check its accuracy afterwards.",
+     "moves": [
+      "Rd6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "6k1/pp4p1/4q2p/8/2P1QRP1/1P4K1/r6P/8 b - - 1 40",
+     "boardT": 1607.5,
+     "fen": "4k3/1p4p1/7p/p1P5/3R1KP1/1P6/7r/8 w - - 0 45",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 88,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1610.2
+    }
+   ]
+  },
+  {
+   "i": 106,
+   "ideas": []
+  },
+  {
+   "i": 107,
+   "ideas": []
+  },
+  {
+   "i": 108,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Overall he feels totally outplayed, although Black has made mistakes too.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/pp3kp1/7p/8/2P1R1P1/1P4K1/r6P/8 w - - 1 42",
+     "boardT": 1627.5,
+     "fen": "4k3/1p4p1/3R3p/p1P1K3/6P1/1P6/5r2/8 b - - 3 46",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 91,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1627.7
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "He wants to activate the king and bring the rook to b6 to draw.",
+     "moves": [
+      "Ke5",
+      "Rb6"
+     ],
+     "squares": [
+      "e5",
+      "b6"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "w",
+       "square": "g3"
+      }
+     ],
+     "boardCheck": "fixed",
+     "fenBank": "8/pp3kp1/7p/8/2P1R1P1/1P4K1/r6P/8 w - - 1 42",
+     "boardT": 1622.5,
+     "fen": "4k3/1p4p1/3R3p/p1P5/5KP1/1P6/5r2/8 w - - 2 46",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 90,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1627.7
+    }
+   ]
+  },
+  {
+   "i": 109,
+   "ideas": [
+    {
+     "kind": "tactic-missed",
+     "about": "try",
+     "text": "The pawn push c5 ruins his drawing hopes, and he admits he did not see it.",
+     "moves": [
+      "c5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "c5"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "8/pp3kp1/7p/2P5/4R1P1/1P4K1/r6P/8 b - - 0 42",
+     "boardT": 1637.5,
+     "fen": "4k3/1p4p1/3R3p/p1P1K3/6P1/1P6/2r5/8 w - - 4 47",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 92,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1639.5
+    }
+   ]
+  },
+  {
+   "i": 110,
+   "ideas": []
+  }
+ ]
+}

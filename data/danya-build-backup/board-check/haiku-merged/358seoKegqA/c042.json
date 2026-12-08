@@ -1,0 +1,141 @@
+{
+ "moments": [
+  {
+   "i": 178,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Qf4 is a slight inaccuracy, and White still holds equality.",
+     "moves": [
+      "Qf4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "fenBank": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardT": 2652.5,
+     "fen": "4r1k1/pp2q1p1/7p/5R2/2P1p3/1P2Q1PK/P6P/8 b - - 8 35",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 69,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 8,
+     "t": 2654.1
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He thinks he is still playing almost perfectly, but made a mistake somewhere around c5.",
+     "moves": [
+      "c5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "fenBank": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardT": 2652.5,
+     "fen": "4r1k1/pp2q1p1/7p/5R2/2P1p3/1P2Q1PK/P6P/8 b - - 8 35",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 69,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 8,
+     "t": 2654.1
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Rf5 is probably a step in the wrong direction.",
+     "moves": [
+      "Rf5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardT": 2642.5,
+     "fen": "3r2k1/pp4p1/4q2p/8/2P1p1Q1/1P4PK/P6P/5R2 b - - 2 32",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 63,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 8,
+     "t": 2654.1
+    }
+   ]
+  },
+  {
+   "i": 179,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The position is still equal, and the line leads to mutual liquidation toward a draw.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardT": 2692.5,
+     "fen": "8/1p4p1/4k2p/P1P5/r4RP1/6K1/7P/8 b - - 0 45",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "8/1p3kp1/7p/p1P5/4R1P1/1P4K1/r6P/8 w - - 0 43",
+     "boardLine": [
+      "b4",
+      "Ra4",
+      "Rf4+",
+      "Ke6",
+      "bxa5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 2688.3
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "board",
+     "text": "He forgot that the rook can move onto a defended square.",
+     "moves": [],
+     "squares": [
+      "a4"
+     ],
+     "pieces": [],
+     "fenBank": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardT": 2692.5,
+     "fen": "8/1p4p1/4k2p/P1P5/r4RP1/6K1/7P/8 b - - 0 45",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "8/1p3kp1/7p/p1P5/4R1P1/1P4K1/r6P/8 w - - 0 43",
+     "boardLine": [
+      "b4",
+      "Ra4",
+      "Rf4+",
+      "Ke6",
+      "bxa5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 7,
+     "t": 2688.3
+    }
+   ]
+  }
+ ]
+}

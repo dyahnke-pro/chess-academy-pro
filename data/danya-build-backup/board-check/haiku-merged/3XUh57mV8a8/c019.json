@@ -1,0 +1,193 @@
+{
+ "moments": [
+  {
+   "i": 113,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "After this game he is back to pushing pawns in front of his own king.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "taste-style",
+     "fenBank": "r1bqr1k1/p1p2p2/2pp1n1p/2b5/4P1p1/2N2BB1/PPP2PPP/R2Q1RK1 b - - 1 16",
+     "boardT": 892.5,
+     "fen": "r1bqr1k1/p1p2p2/2pp1n1p/2b1P3/6p1/2N2BB1/PPP2PPP/R2Q1RK1 b - - 0 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "44606941279",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 892.2
+    }
+   ]
+  },
+  {
+   "i": 114,
+   "ideas": [
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Black has pushed many pawns in front of the king; this is a classic situation.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqr1k1/p1p2pp1/2pp1n1p/8/1b2P2B/2NB4/PPP2PPP/R2Q1RK1 b - - 3 13",
+     "boardT": 892.5,
+     "fen": "r1bqr1k1/p1p2p2/2pp1n1p/2b1P3/6p1/2N2BB1/PPP2PPP/R2Q1RK1 b - - 0 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "44606941279",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 909.3
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "In lessons he asks students for a concrete attacking move, not a vague worry.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqr1k1/p1p2pp1/2pp1n1p/8/1b2P2B/2NB4/PPP2PPP/R2Q1RK1 b - - 3 13",
+     "boardT": 892.5,
+     "fen": "r1bqr1k1/p1p2p2/2pp1n1p/2b1P3/6p1/2N2BB1/PPP2PPP/R2Q1RK1 b - - 0 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "44606941279",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 909.3
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "After Be2, Black can play Nxd4.",
+     "moves": [
+      "Be2",
+      "Nxd4"
+     ],
+     "squares": [
+      "e2",
+      "d4"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "r1bqr1k1/p1p2pp1/2pp1n1p/8/1b2P2B/2NB4/PPP2PPP/R2Q1RK1 b - - 3 13",
+     "boardT": 892.5,
+     "fen": "r1bqr1k1/p1p2p2/2pp1n1p/2b1P3/6p1/2N2BB1/PPP2PPP/R2Q1RK1 b - - 0 13",
+     "boardKind": "game",
+     "boardGame": "44606941279",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 909.3
+    }
+   ]
+  },
+  {
+   "i": 115,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black can move the queen to g5 and attack on the kingside with h5 and h4.",
+     "moves": [
+      "Qg5",
+      "h5",
+      "h4"
+     ],
+     "squares": [
+      "g5",
+      "h5",
+      "h4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqr1k1/p1p2pp1/2pp1n1p/8/1b2P2B/2NB4/PPP2PPP/R2Q1RK1 b - - 3 13",
+     "boardT": 942.5,
+     "fen": "r1bqr1k1/p1p2pp1/2pp1n1p/8/1b2P2B/2NB4/PPP2PPP/R2Q1RK1 b - - 3 13",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 61,
+     "t": 940.0
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "The white bishop on h4 is going to be in trouble.",
+     "moves": [],
+     "squares": [
+      "h4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "h4"
+      }
+     ],
+     "fenBank": "r1bqr1k1/p1p2pp1/2pp1n1p/8/1b2P2B/2NB4/PPP2PPP/R2Q1RK1 b - - 3 13",
+     "boardT": 942.5,
+     "fen": "r1bqr1k1/p1p2pp1/2pp1n1p/8/1b2P2B/2NB4/PPP2PPP/R2Q1RK1 b - - 3 13",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 61,
+     "t": 940.0
+    },
+    {
+     "kind": "piece-square",
+     "about": "general",
+     "text": "The white bishop belongs on d3, and not putting it there is one of the opponent's main mistakes.",
+     "moves": [
+      "Bd3"
+     ],
+     "squares": [
+      "d3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqr1k1/p1p2pp1/2pp1n1p/8/1b2P2B/2NB4/PPP2PPP/R2Q1RK1 b - - 3 13",
+     "boardT": 942.5,
+     "fen": "r1bqr1k1/p1p2pp1/2pp1n1p/8/1b2P2B/2NB4/PPP2PPP/R2Q1RK1 b - - 3 13",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 61,
+     "t": 940.0
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Bf4 is quite annoying, but he would play Qf6 over the board.",
+     "moves": [
+      "Bf4",
+      "Qf6"
+     ],
+     "squares": [
+      "f4",
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqr1k1/p1p2pp1/2pp1n1p/8/1b2P2B/2NB4/PPP2PPP/R2Q1RK1 b - - 3 13",
+     "boardT": 942.5,
+     "fen": "r1bqr1k1/p1p2pp1/2pp1n1p/8/1b2P2B/2NB4/PPP2PPP/R2Q1RK1 b - - 3 13",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 61,
+     "t": 940.0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,167 @@
+{
+ "moments": [
+  {
+   "i": 57,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White is fine here, and this is probably equal; he does not know where he went wrong.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3rbrk1/pp2q1p1/4p2p/8/2PpN1n1/6P1/PP3PBP/R1Q1R1K1 b - - 1 21",
+     "boardT": 857.5,
+     "fen": "3rbrk1/pp2q1p1/4p2p/8/2PpN1n1/6P1/PP3PBP/R1Q1R1K1 b - - 1 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 857.1
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "They will analyze it afterward, a good learning experience for him too.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta",
+     "fenBank": "3rbrk1/pp2q1p1/4p2p/8/2PpN1n1/6P1/PP3PBP/R1Q1R1K1 b - - 1 21",
+     "boardT": 857.5,
+     "fen": "3rbrk1/pp2q1p1/4p2p/8/2PpN1n1/6P1/PP3PBP/R1Q1R1K1 b - - 1 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 857.1
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "There is a move he is scared of, which threatens Nxf2 and something with the bishop (garbled).",
+     "moves": [
+      "Nxf2"
+     ],
+     "squares": [
+      "f2"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "g4"
+      }
+     ],
+     "fenBank": "3rbrk1/pp2q1p1/4p2p/8/2PpN1n1/6P1/PP3PBP/R1Q1R1K1 b - - 1 21",
+     "boardT": 857.5,
+     "fen": "3rbrk1/pp2q1p1/4p2p/8/2PpN1n1/6P1/PP3PBP/R1Q1R1K1 b - - 1 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 41,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 857.1
+    }
+   ]
+  },
+  {
+   "i": 58,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He is in serious danger of losing this game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r1rk1/pp2q1p1/2b1p2p/8/2PpN1n1/6P1/PP3PBP/R1Q1R1K1 w - - 2 22",
+     "boardT": 897.5,
+     "fen": "3r1rk1/pp2q1p1/2b1p2p/8/2PpN1n1/6P1/PP1Q1PBP/R3R1K1 b - - 3 22",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 43,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 895.1
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Queen to d2 is White's idea.",
+     "moves": [
+      "Qd2"
+     ],
+     "squares": [
+      "d2"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "d2"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "3r1rk1/pp2q1p1/2b1p2p/8/2PpN1n1/6P1/PP3PBP/R1Q1R1K1 w - - 2 22",
+     "boardT": 882.5,
+     "fen": "3r1rk1/pp2q1p1/2b1p2p/8/2PpN1n1/6P1/PP3PBP/R1Q1R1K1 w - - 2 22",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 42,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 895.1
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "He hopes to lure Black into Bxe4, Rxe4, Rxf2, then Queen back to e1 leaves Black facing twin threats.",
+     "moves": [
+      "Bxe4",
+      "Rxe4",
+      "Rxf2",
+      "Qe1"
+     ],
+     "squares": [
+      "e4",
+      "f2",
+      "e1",
+      "g4"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "3r1rk1/pp2q1p1/2b1p2p/8/2PpN1n1/6P1/PP3PBP/R1Q1R1K1 w - - 2 22",
+     "boardT": 897.5,
+     "fen": "3r1rk1/pp2q1p1/2b1p2p/8/2PpN1n1/6P1/PP1Q1PBP/R3R1K1 b - - 3 22",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 43,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 895.1
+    }
+   ]
+  }
+ ]
+}

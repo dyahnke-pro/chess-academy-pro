@@ -1,0 +1,137 @@
+{
+ "moments": [
+  {
+   "i": 122,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "In the French, the e5 and h6 idea is the McCutcheon, with Bd2 as the main line.",
+     "moves": [
+      "Bd2"
+     ],
+     "squares": [
+      "d2"
+     ],
+     "pieces": [],
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2292.5,
+     "fen": "r1bqk1r1/p2p1pP1/p1n1p3/6pQ/3P4/2P5/P4PPP/R3K1NR b KQq - 2 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2307.6
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "Queen to f6 here matches an earlier game against Emilio.",
+     "moves": [
+      "Qf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2292.5,
+     "fen": "r1bqk1r1/p2p1pP1/p1n1p3/6pQ/3P4/2P5/P4PPP/R3K1NR b KQq - 2 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2307.6
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "After Qxg7, White opens the kingside with h4, as he did in his game.",
+     "moves": [
+      "Qxg7",
+      "h4"
+     ],
+     "squares": [
+      "g7",
+      "h4"
+     ],
+     "pieces": [],
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2292.5,
+     "fen": "r1bqk1r1/p2p1pP1/p1n1p3/6pQ/3P4/2P5/P4PPP/R3K1NR b KQq - 2 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2307.6
+    }
+   ]
+  },
+  {
+   "i": 123,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "White is not super strong here, and the opponent was in great shape before blundering several times.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2332.5,
+     "fen": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 35,
+     "t": 2341.1
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "A strong move forks the bishop and queen; the forced capture lets the queen join the fight.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2332.5,
+     "fen": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 35,
+     "t": 2341.1
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "board",
+     "text": "He calls Qf4 another blunder with an amazing tactic following.",
+     "moves": [
+      "Qf4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2332.5,
+     "fen": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 35,
+     "t": 2341.1
+    }
+   ]
+  }
+ ]
+}

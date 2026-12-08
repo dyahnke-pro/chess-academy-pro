@@ -1,0 +1,33 @@
+{
+ "moments": [
+  {
+   "i": 0,
+   "ideas": []
+  },
+  {
+   "i": 1,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "A longer video does not mean more is learned; learning does not scale with the number of games.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+     "boardT": 102.5,
+     "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 2,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 101.2
+    }
+   ]
+  }
+ ]
+}

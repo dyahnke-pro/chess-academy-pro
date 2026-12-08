@@ -1,0 +1,176 @@
+{
+ "moments": [
+  {
+   "i": 135,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He asks himself whether he is losing.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3k4/6p1/2pK3p/1P6/R5P1/p2r4/8/8 w - - 2 55",
+     "boardT": 1937.5,
+     "fen": "2k5/K5p1/1P5p/8/R5P1/pr6/8/8 w - - 3 62",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 122,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1937.6
+    }
+   ]
+  },
+  {
+   "i": 136,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He sees a draw here.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3k4/6p1/2K4p/1P6/R5P1/p2r4/8/8 b - - 0 55",
+     "boardT": 1942.5,
+     "fen": "2k5/K5p1/1P5p/8/R5P1/pr6/8/8 w - - 3 62",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 122,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1941.3
+    }
+   ]
+  },
+  {
+   "i": 137,
+   "ideas": []
+  },
+  {
+   "i": 138,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Rc1 and Ra2 do not work here.",
+     "moves": [
+      "Rc1",
+      "Ra2"
+     ],
+     "squares": [
+      "c1",
+      "a2"
+     ],
+     "pieces": [],
+     "fenBank": "3k4/1K4p1/7p/1P6/R5P1/p1r5/8/8 b - - 2 56",
+     "boardT": 1957.5,
+     "fen": "8/K2k2p1/1P5p/8/2R3P1/pr6/8/8 w - - 5 63",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 124,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1955.1
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "He says he has to play Kb7.",
+     "moves": [
+      "Kb7",
+      "Ra4"
+     ],
+     "squares": [
+      "b7",
+      "a4"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "3k4/1K4p1/7p/1P6/R5P1/p1r5/8/8 b - - 2 56",
+     "boardT": 1957.5,
+     "fen": "8/K2k2p1/1P5p/8/2R3P1/pr6/8/8 w - - 5 63",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 124,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1955.1
+    }
+   ]
+  },
+  {
+   "i": 139,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Kc6 would let White start playing for a win, but he thinks Kb7 is needed.",
+     "moves": [
+      "Kc6",
+      "Kb7"
+     ],
+     "squares": [
+      "c6",
+      "b7"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "3k4/1Kr3p1/7p/1P6/R5P1/p7/8/8 w - - 3 57",
+     "boardT": 1967.5,
+     "fen": "8/KP1k2p1/7p/8/2R3P1/pr6/8/8 b - - 0 63",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 125,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1966.3
+    }
+   ]
+  },
+  {
+   "i": 140,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "With White's king on a8 the position would be winning.",
+     "moves": [],
+     "squares": [
+      "a8"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "1K1k4/2r3p1/7p/1P6/R5P1/p7/8/8 b - - 4 57",
+     "boardT": 1977.5,
+     "fen": "8/KP1k2p1/7p/8/R5P1/1r6/p7/8 b - - 1 64",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 127,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1975.7
+    }
+   ]
+  }
+ ]
+}

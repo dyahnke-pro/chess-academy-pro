@@ -1,0 +1,157 @@
+{
+ "moments": [
+  {
+   "i": 138,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Not finding a defence for Black is a good test for whether a resource works at about a 1300 to 1400 level.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2857.5,
+     "fen": "2r1k3/pb1p3R/p2n4/3p2p1/6P1/2PR4/P4P2/2K5 w - - 1 25",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 48,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2844.7
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Analysing with an engine is valid, but at some point that is part of why the speed comes.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2857.5,
+     "fen": "2r1k3/pb1p3R/p2n4/3p2p1/6P1/2PR4/P4P2/2K5 w - - 1 25",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 48,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2844.7
+    }
+   ]
+  },
+  {
+   "i": 139,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Nf6 is the blunder that comes right after Kb2.",
+     "moves": [
+      "Nf6",
+      "Kb2"
+     ],
+     "squares": [
+      "f6",
+      "b2"
+     ],
+     "pieces": [],
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2892.5,
+     "fen": "2r2k2/pb1p3R/p4nP1/3p4/5p2/2PR4/PK6/8 w - - 3 29",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 56,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2878.2
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Rc6 or Ng5 might be options, but then White just picks up pawns on d7 and a7.",
+     "moves": [
+      "Rc6",
+      "Ng5"
+     ],
+     "squares": [
+      "c6",
+      "g5",
+      "d7",
+      "a7"
+     ],
+     "pieces": [],
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2892.5,
+     "fen": "2r2k2/pb1p3R/p4nP1/3p4/5p2/2PR4/PK6/8 w - - 3 29",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 56,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2878.2
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He admits he does not know what Black should have played instead.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "self-assessment",
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2892.5,
+     "fen": "2r2k2/pb1p3R/p4nP1/3p4/5p2/2PR4/PK6/8 w - - 3 29",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 56,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2878.2
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Bc6 is another defence he floats for Black, with f3 to follow.",
+     "moves": [
+      "Bc6",
+      "f3"
+     ],
+     "squares": [
+      "c6",
+      "f3"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2892.5,
+     "fen": "2r2k2/pb1p3R/p4nP1/3p4/5p2/2PR4/PK6/8 w - - 3 29",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 56,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2878.2
+    }
+   ]
+  }
+ ]
+}

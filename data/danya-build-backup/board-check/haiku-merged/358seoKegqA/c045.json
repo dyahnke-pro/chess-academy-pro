@@ -1,0 +1,160 @@
+{
+ "moments": [
+  {
+   "i": 184,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After Ra3 and Rb6, Rxb7 is a check, and that is the point of the line.",
+     "moves": [
+      "Ra3",
+      "Rb6",
+      "Rxb7"
+     ],
+     "squares": [
+      "b7"
+     ],
+     "pieces": [],
+     "fenBank": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardT": 2862.5,
+     "fen": "4k3/1p4p1/7p/p1P5/3R2P1/1P4K1/r6P/8 w - - 2 44",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 86,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 2859.0
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "try",
+     "text": "Rd6 fails, since Black plays Rxb3 with check and wins on the spot.",
+     "moves": [
+      "Rd6",
+      "Rxb3"
+     ],
+     "squares": [
+      "d6",
+      "b3"
+     ],
+     "pieces": [],
+     "fenBank": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardT": 2862.5,
+     "fen": "4k3/1p4p1/7p/p1P5/3R2P1/1P4K1/r6P/8 w - - 2 44",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 86,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 2859.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Rxb3 forces a rook trade, and the pawn then rolls down.",
+     "moves": [
+      "Rxb3"
+     ],
+     "squares": [
+      "b3"
+     ],
+     "pieces": [],
+     "fenBank": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardT": 2862.5,
+     "fen": "4k3/1p4p1/7p/p1P5/3R2P1/1P4K1/r6P/8 w - - 2 44",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 86,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 2859.0
+    }
+   ]
+  },
+  {
+   "i": 185,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Ke6 would be even worse, since Rb6 comes with tempo.",
+     "moves": [
+      "Ke6",
+      "Rb6"
+     ],
+     "squares": [
+      "e6",
+      "b6"
+     ],
+     "pieces": [],
+     "fenBank": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardT": 2882.5,
+     "fen": "8/1p3kp1/7p/p1P5/3R2P1/1P4K1/r6P/8 b - - 1 43",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 85,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2893.1
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "The move came in about 15 seconds, which is consistent with his play.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "opponent-read",
+     "fenBank": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardT": 2897.5,
+     "fen": "8/pp3kp1/7p/2P5/4R1P1/1P4K1/r6P/8 b - - 0 42",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 83,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2893.1
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He is getting suspicious about a game with so many super-GM moves.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "opponent-read",
+     "fenBank": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardT": 2897.5,
+     "fen": "8/pp3kp1/7p/2P5/4R1P1/1P4K1/r6P/8 b - - 0 42",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 83,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2893.1
+    }
+   ]
+  }
+ ]
+}

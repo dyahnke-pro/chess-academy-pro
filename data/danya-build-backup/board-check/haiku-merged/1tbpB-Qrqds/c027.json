@@ -1,0 +1,144 @@
+{
+ "moments": [
+  {
+   "i": 82,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "He will not give up the pawn on g6.",
+     "moves": [
+      "g6"
+     ],
+     "squares": [
+      "g6"
+     ],
+     "pieces": [],
+     "fenBank": "2r2k2/pb1p3R/p5P1/3p4/4np2/2PR4/P7/2K5 w - - 1 28",
+     "boardT": 1662.5,
+     "fen": "2r5/pb1p2k1/p4RP1/3p4/5p2/2PR4/PK6/8 w - - 1 31",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 60,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1669.8
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If Rxf4, then Kxg6 walks the king into a classic ladder mate.",
+     "moves": [
+      "Rxf4",
+      "Kxg6"
+     ],
+     "squares": [
+      "f4",
+      "g6"
+     ],
+     "pieces": [],
+     "fenBank": "2r2k2/pb1p3R/p5P1/3p4/4np2/2PR4/P7/2K5 w - - 1 28",
+     "boardT": 1662.5,
+     "fen": "2r5/pb1p2k1/p4RP1/3p4/5p2/2PR4/PK6/8 w - - 1 31",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 60,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1669.8
+    }
+   ]
+  },
+  {
+   "i": 83,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Rg3 is check, and after Kh5 the game is essentially over.",
+     "moves": [
+      "Rg3+",
+      "Kh5"
+     ],
+     "squares": [
+      "g3",
+      "h5"
+     ],
+     "pieces": [],
+     "fenBank": "2r2k2/pb1p3R/p5P1/3p4/4np2/2PR4/P7/2K5 w - - 1 28",
+     "boardT": 1702.5,
+     "fen": "2r5/pb1p4/p7/3p3k/5R2/2P3R1/PK6/8 w - - 2 33",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 64,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1701.2
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Rf2 is the most accurate choice, while Rf1 may let Black play d4 to open the bishop and defend.",
+     "moves": [
+      "Rf2",
+      "Rf1",
+      "d4"
+     ],
+     "squares": [
+      "f2",
+      "f1",
+      "d4"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "2r2k2/pb1p3R/p5P1/3p4/4np2/2PR4/P7/2K5 w - - 1 28",
+     "boardT": 1702.5,
+     "fen": "2r5/pb1p4/p7/3p3k/5R2/2P3R1/PK6/8 w - - 2 33",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 64,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1701.2
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Rf7 is also an accurate option.",
+     "moves": [
+      "Rf7"
+     ],
+     "squares": [
+      "f7"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "2r2k2/pb1p3R/p5P1/3p4/4np2/2PR4/P7/2K5 w - - 1 28",
+     "boardT": 1702.5,
+     "fen": "2r5/pb1p4/p7/3p3k/5R2/2P3R1/PK6/8 w - - 2 33",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 64,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1701.2
+    }
+   ]
+  }
+ ]
+}

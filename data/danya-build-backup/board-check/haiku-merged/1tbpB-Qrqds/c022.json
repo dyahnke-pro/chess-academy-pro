@@ -1,0 +1,194 @@
+{
+ "moments": [
+  {
+   "i": 67,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "He senses Black may blunder: by Bxd5, by missing dxc6, or by playing Rc5.",
+     "moves": [
+      "Bxd5",
+      "dxc6",
+      "Rc5"
+     ],
+     "squares": [
+      "d5",
+      "c6",
+      "c5"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "prediction",
+     "fenBank": "2r1k3/pb1p3R/p3p3/3P1np1/8/2PR4/P4PP1/2K5 b - - 0 23",
+     "boardT": 1327.5,
+     "fen": "2r1k3/pb1p3R/p3p3/3P1np1/8/2PR4/P4PP1/2K5 b - - 0 23",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 45,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 1322.9,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Bxd5 is not the only option; e5 is also very good for Black.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "2r1k3/pb1p3R/p3p3/3P1np1/8/2PR4/P4PP1/2K5 b - - 0 23",
+     "boardT": 1327.5,
+     "fen": "2r1k3/pb1p3R/p3p3/3P1np1/8/2PR4/P4PP1/2K5 b - - 0 23",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 45,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 1322.9,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "He would not be shocked if Black plays e5, and that would still be an encouraging sign.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "prediction",
+     "fenBank": "2r1k3/pb1p3R/p3p3/3P1np1/8/2PR4/P4PP1/2K5 b - - 0 23",
+     "boardT": 1327.5,
+     "fen": "2r1k3/pb1p3R/p3p3/3P1np1/8/2PR4/P4PP1/2K5 b - - 0 23",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 45,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 1322.9,
+     "boardEye": "ok"
+    }
+   ]
+  },
+  {
+   "i": 68,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "The position is still holdable for Black.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2r1k3/pb1p3R/p3p3/3P1np1/8/2PR4/P4PP1/2K5 b - - 0 23",
+     "boardT": 1357.5,
+     "fen": "2r1k3/pb1p3R/p7/3p1np1/8/2PR4/P4PP1/2K5 w - - 0 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 46,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1356.3
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Rxd5 after exd5 is unnecessarily fancy; White wants to keep both rooks on the board.",
+     "moves": [
+      "Rxd5",
+      "exd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "2r1k3/pb1p3R/p3p3/3P1np1/8/2PR4/P4PP1/2K5 b - - 0 23",
+     "boardT": 1357.5,
+     "fen": "2r1k3/pb1p3R/p3p3/3P1np1/8/2PR4/P4PP1/2K5 b - - 0 23",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 46,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "exd5",
+     "t": 1356.3
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Black correctly played exd5, though it took a while.",
+     "moves": [
+      "exd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "2r1k3/pb1p3R/p3p3/3P1np1/8/2PR4/P4PP1/2K5 b - - 0 23",
+     "boardT": 1357.5,
+     "fen": "2r1k3/pb1p3R/p3p3/3P1np1/8/2PR4/P4PP1/2K5 b - - 0 23",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 46,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "exd5",
+     "t": 1356.3
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "g4 keeps the option of a check on e3.",
+     "moves": [
+      "g4"
+     ],
+     "squares": [
+      "g4",
+      "e3"
+     ],
+     "pieces": [],
+     "fenBank": "2r1k3/pb1p3R/p3p3/3P1np1/8/2PR4/P4PP1/2K5 b - - 0 23",
+     "boardT": 1357.5,
+     "fen": "2r1k3/pb1p3R/p7/3p1np1/8/2PR4/P4PP1/2K5 w - - 0 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 46,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1356.3
+    }
+   ]
+  }
+ ]
+}

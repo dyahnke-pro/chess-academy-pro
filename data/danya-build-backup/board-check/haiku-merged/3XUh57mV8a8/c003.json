@@ -1,0 +1,258 @@
+{
+ "moments": [
+  {
+   "i": 18,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Re8 is the traditional, old-school move.",
+     "moves": [
+      "Re8"
+     ],
+     "squares": [
+      "e8"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "e8"
+      }
+     ],
+     "fenBank": "r1bqr1k1/p1p2pp1/2pp1n1p/2b5/4P2B/2N5/PPP1BPPP/R2Q1RK1 w - - 2 11",
+     "boardT": 187.5,
+     "fen": "r1bqr1k1/p1p2pp1/2pp1n1p/2b5/4P2B/2N5/PPP1BPPP/R2Q1RK1 w - - 2 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "44606941279",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Re8",
+     "t": 191.0
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Bf3 is the old-school move White plays here.",
+     "moves": [
+      "Bf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "f3"
+      }
+     ],
+     "fenBank": "r1bqr1k1/p1p2pp1/2pp1n1p/2b5/4P2B/2N2B2/PPP2PPP/R2Q1RK1 b - - 3 11",
+     "boardT": 202.5,
+     "fen": "r1bqr1k1/p1p2pp1/2pp1n1p/2b5/4P2B/2N2B2/PPP2PPP/R2Q1RK1 b - - 3 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "44606941279",
+     "boardPly": 21,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 201.9
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black can play g5, and if Bg3 then g4; the e4 pawn is then a risky but interesting target.",
+     "moves": [
+      "g5",
+      "Bg3",
+      "g4"
+     ],
+     "squares": [
+      "g5",
+      "g3",
+      "g4",
+      "e4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqr1k1/p1p2pp1/2pp1n1p/2b5/4P2B/2N2B2/PPP2PPP/R2Q1RK1 b - - 3 11",
+     "boardT": 202.5,
+     "fen": "r1bqr1k1/p1p2pp1/2pp1n1p/2b5/4P2B/2N2B2/PPP2PPP/R2Q1RK1 b - - 3 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "44606941279",
+     "boardPly": 21,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 201.9
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Taking the e4 pawn is risky but very interesting.",
+     "moves": [],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqr1k1/p1p2pp1/2pp1n1p/2b5/4P2B/2N2B2/PPP2PPP/R2Q1RK1 b - - 3 11",
+     "boardT": 202.5,
+     "fen": "r1bqr1k1/p1p2pp1/2pp1n1p/2b5/4P2B/2N2B2/PPP2PPP/R2Q1RK1 b - - 3 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "44606941279",
+     "boardPly": 21,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 201.9
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "King safety is the most important factor in any position.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqr1k1/p1p2pp1/2pp1n1p/2b5/4P2B/2N2B2/PPP2PPP/R2Q1RK1 b - - 3 11",
+     "boardT": 202.5,
+     "fen": "r1bqr1k1/p1p2pp1/2pp1n1p/2b5/4P2B/2N2B2/PPP2PPP/R2Q1RK1 b - - 3 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "44606941279",
+     "boardPly": 21,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 201.9
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "You should not always worry about pushing pawns in front of your own king.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqr1k1/p1p2pp1/2pp1n1p/2b5/4P2B/2N2B2/PPP2PPP/R2Q1RK1 b - - 3 11",
+     "boardT": 202.5,
+     "fen": "r1bqr1k1/p1p2pp1/2pp1n1p/2b5/4P2B/2N2B2/PPP2PPP/R2Q1RK1 b - - 3 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "44606941279",
+     "boardPly": 21,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 201.9
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "ideas": []
+  },
+  {
+   "i": 21,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Pushing pawns in front of your king does not automatically mean you are in danger.",
+     "moves": [
+      "g5"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqr1k1/p1p2p2/2pp1n1p/2b3p1/4P2B/2N2B2/PPP2PPP/R2Q1RK1 w - - 0 12",
+     "boardT": 227.5,
+     "fen": "r1bqr1k1/p1p2p2/2pp1n1p/2b3p1/4P2B/2N2B2/PPP2PPP/R2Q1RK1 w - - 0 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "44606941279",
+     "boardPly": 22,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 2,
+     "t": 230.0,
+     "boardEye": "ok"
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "ideas": []
+  },
+  {
+   "i": 23,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "He will walk through the g4 line and win the pawn on e4.",
+     "moves": [
+      "g4"
+     ],
+     "squares": [
+      "g4",
+      "e4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqr1k1/p1p2p2/2pp1n1p/2b5/4P1p1/2N2BB1/PPP2PPP/R2Q1RK1 w - - 0 13",
+     "boardT": 237.5,
+     "fen": "r1bqr1k1/p1p2p2/2pp1n1p/2b5/4P1p1/2N2BB1/PPP2PPP/R2Q1RK1 w - - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "44606941279",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 240.0
+    },
+    {
+     "kind": "king-safety",
+     "about": "try",
+     "text": "He plans to show that Black's king is essentially safe.",
+     "moves": [],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "b",
+       "square": "g8"
+      }
+     ],
+     "fenBank": "r1bqr1k1/p1p2p2/2pp1n1p/2b5/4P1p1/2N2BB1/PPP2PPP/R2Q1RK1 w - - 0 13",
+     "boardT": 237.5,
+     "fen": "r1bqr1k1/p1p2p2/2pp1n1p/2b5/4P1p1/2N2BB1/PPP2PPP/R2Q1RK1 w - - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "44606941279",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 240.0
+    }
+   ]
+  }
+ ]
+}

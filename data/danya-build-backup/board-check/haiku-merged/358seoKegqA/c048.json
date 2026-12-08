@@ -1,0 +1,55 @@
+{
+ "moments": [
+  {
+   "i": 190,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "It is not his place to report people in a speedrun, unless it is blatant.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardT": 3062.5,
+     "fen": "4k3/1p4p1/7p/p1P1K3/1P1R2P1/6r1/8/8 b - - 0 50",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 99,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 3063.8
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says he is smurfing as well.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta",
+     "fenBank": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardT": 3062.5,
+     "fen": "4k3/1p4p1/7p/p1P1K3/1P1R2P1/6r1/8/8 b - - 0 50",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 99,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 3063.8
+    }
+   ]
+  },
+  {
+   "i": 191,
+   "ideas": []
+  }
+ ]
+}

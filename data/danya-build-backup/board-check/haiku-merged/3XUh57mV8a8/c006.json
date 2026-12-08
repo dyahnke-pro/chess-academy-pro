@@ -1,0 +1,306 @@
+{
+ "moments": [
+  {
+   "i": 35,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black is up a pawn.",
+     "moves": [
+      "Bxe4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "e4"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "r3r1k1/p1p2p2/2pq3p/2b5/4b3/5PB1/PPP2P1P/R4RK1 w - - 0 18",
+     "boardT": 367.5,
+     "fen": "r5k1/p1p2p2/2pp3p/2b5/4r3/6B1/PPP2P1P/R4RK1 w - - 0 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "44606941279",
+     "boardPly": 36,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 364.5,
+     "boardEye": "ok"
+    }
+   ]
+  },
+  {
+   "i": 36,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Recapturing with the rook on e4 is obvious and gives Black control of the e-file.",
+     "moves": [
+      "fxe4",
+      "Rxe4"
+     ],
+     "squares": [
+      "e4",
+      "e-file"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "e4"
+      }
+     ],
+     "fenBank": "r5k1/p1p2p2/2pq3p/2b5/4r3/6B1/PPP2P1P/R4RK1 w - - 0 19",
+     "boardT": 367.5,
+     "fen": "r5k1/p1p2p2/2pp3p/2b5/4r3/6B1/PPP2P1P/R4RK1 w - - 0 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "44606941279",
+     "boardPly": 36,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 367.2,
+     "boardEye": "ok"
+    }
+   ]
+  },
+  {
+   "i": 37,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Black does not want to trade on e1.",
+     "moves": [
+      "Rfe1"
+     ],
+     "squares": [
+      "e1"
+     ],
+     "pieces": [],
+     "fenBank": "r5k1/p1p2p2/2pq3p/2b5/4r3/6B1/PPP2P1P/R3R1K1 b - - 1 19",
+     "boardT": 377.5,
+     "fen": "r5k1/p1p2p2/2pp3p/2b5/4r3/6B1/PPP2P1P/R3R1K1 b - - 1 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "44606941279",
+     "boardPly": 37,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 378.8
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Some people think they can simplify, but you should simplify on your own terms.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r5k1/p1p2p2/2pq3p/2b5/4r3/6B1/PPP2P1P/R3R1K1 b - - 1 19",
+     "boardT": 377.5,
+     "fen": "r5k1/p1p2p2/2pp3p/2b5/4r3/6B1/PPP2P1P/R3R1K1 b - - 1 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "44606941279",
+     "boardPly": 37,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 378.8
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "f5 is possible, but he sees no point in playing it.",
+     "moves": [
+      "f5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [],
+     "fenBank": "r5k1/p1p2p2/2pq3p/2b5/4r3/6B1/PPP2P1P/R3R1K1 b - - 1 19",
+     "boardT": 377.5,
+     "fen": "r5k1/p1p2p2/2pp3p/2b5/4r3/6B1/PPP2P1P/R3R1K1 b - - 1 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "44606941279",
+     "boardPly": 37,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 378.8
+    }
+   ]
+  },
+  {
+   "i": 38,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Rae8 lets Black double rooks on e8 and keep control of the file.",
+     "moves": [
+      "Rae8"
+     ],
+     "squares": [
+      "e8"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "e8"
+      }
+     ],
+     "fenBank": "4r1k1/p1p2p2/2pq3p/2b5/4r3/6B1/PPP2P1P/R3R1K1 w - - 2 20",
+     "boardT": 387.5,
+     "fen": "r5k1/p1p2p2/2pp3p/2b5/4r3/6B1/PPP2P1P/R3R1K1 b - - 1 19",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "44606941279",
+     "boardPly": 37,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 390.5
+    }
+   ]
+  },
+  {
+   "i": 39,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "general",
+     "text": "White can trade all the rooks, leading to a bishop endgame.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "4r1k1/p1p2p2/2pq3p/2b5/4r3/6B1/PPP2P1P/R3RK2 b - - 3 20",
+     "boardT": 402.5,
+     "fen": "4r1k1/p1p2p2/2pp3p/2b5/4r3/6B1/PPP2P1P/R3RK2 b - - 3 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "44606941279",
+     "boardPly": 39,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 403.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Bishop endgames are often winning but are not comparable to pawn endgames; some are not easily winning.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "4r1k1/p1p2p2/2pq3p/2b5/4r3/6B1/PPP2P1P/R3RK2 b - - 3 20",
+     "boardT": 402.5,
+     "fen": "4r1k1/p1p2p2/2pp3p/2b5/4r3/6B1/PPP2P1P/R3RK2 b - - 3 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "44606941279",
+     "boardPly": 39,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 403.2
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "He would find a middle ground: let White trade rooks while Black keeps improving.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "4r1k1/p1p2p2/2pq3p/2b5/4r3/6B1/PPP2P1P/R3RK2 b - - 3 20",
+     "boardT": 402.5,
+     "fen": "4r1k1/p1p2p2/2pp3p/2b5/4r3/6B1/PPP2P1P/R3RK2 b - - 3 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "44606941279",
+     "boardPly": 39,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 403.2
+    }
+   ]
+  },
+  {
+   "i": 40,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "In an endgame, improving your position means bringing your king up; that is the top priority.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "4r1k1/p1p2p2/2pq3p/2b5/4r3/6B1/PPP2P1P/R3RK2 b - - 3 20",
+     "boardT": 422.5,
+     "fen": "4r1k1/p1p2p2/2pp3p/2b5/4r3/6B1/PPP2P1P/R3RK2 b - - 3 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "44606941279",
+     "boardPly": 39,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 424.8
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black's plan is to bring the king up.",
+     "moves": [
+      "Kf8"
+     ],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "w",
+       "square": "f1"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "4r1k1/p1p2p2/2pq3p/2b5/4r3/6B1/PPP2P1P/R3RK2 b - - 3 20",
+     "boardT": 422.5,
+     "fen": "4r1k1/p1p2p2/2pp3p/2b5/4r3/6B1/PPP2P1P/R3RK2 b - - 3 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "44606941279",
+     "boardPly": 39,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 424.8
+    }
+   ]
+  }
+ ]
+}

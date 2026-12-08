@@ -1,0 +1,241 @@
+{
+ "moments": [
+  {
+   "i": 20,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Recovering from a blunder rarely happens in a single move.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqk2r/p2p1pp1/p1n1pn1p/4P1B1/3P4/2P5/P4PPP/R2QK1NR w KQkq - 0 10",
+     "boardT": 337.5,
+     "fen": "r1bqk2r/p2p1pp1/p1n1pn1p/4P1B1/3P4/2P5/P4PPP/R2QK1NR w KQkq - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 336.2
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "You must build tension, complicate the game and plant doubt in the opponent's mind so they feel they are going wrong.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqk2r/p2p1pp1/p1n1pn1p/4P1B1/3P4/2P5/P4PPP/R2QK1NR w KQkq - 0 10",
+     "boardT": 337.5,
+     "fen": "r1bqk2r/p2p1pp1/p1n1pn1p/4P1B1/3P4/2P5/P4PPP/R2QK1NR w KQkq - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 336.2
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "exf6 is as good an option as any.",
+     "moves": [
+      "exf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/p2p1pp1/p1n1pP1p/6B1/3P4/2P5/P4PPP/R2QK1NR b KQkq - 0 10",
+     "boardT": 352.5,
+     "fen": "r1bqk2r/p2p1pp1/p1n1pP1p/6B1/3P4/2P5/P4PPP/R2QK1NR b KQkq - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 19,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 354.8
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Next White plays fxg7.",
+     "moves": [
+      "fxg7"
+     ],
+     "squares": [
+      "g7"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r1bqk2r/p2p1pp1/p1n1pP2/6p1/3P4/2P5/P4PPP/R2QK1NR w KQkq - 0 11",
+     "boardT": 357.5,
+     "fen": "r1bqk2r/p2p1pp1/p1n1pP2/6p1/3P4/2P5/P4PPP/R2QK1NR w KQkq - 0 11",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 20,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 358.5
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "ideas": []
+  },
+  {
+   "i": 24,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "The aim is to sow a little doubt in Black's mind.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqk1r1/p2p1pP1/p1n1p3/6p1/3P4/2P5/P4PPP/R2QK1NR w KQq - 1 12",
+     "boardT": 362.5,
+     "fen": "r1bqk1r1/p2p1pP1/p1n1p3/6p1/3P4/2P5/P4PPP/R2QK1NR w KQq - 1 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 362.9
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Qh5 might sow doubt, and Black might take on g7 straight away.",
+     "moves": [
+      "Qh5"
+     ],
+     "squares": [
+      "h5",
+      "g7"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk1r1/p2p1pP1/p1n1p3/6pQ/3P4/2P5/P4PPP/R3K1NR b KQq - 2 12",
+     "boardT": 362.5,
+     "fen": "r1bqk1r1/p2p1pP1/p1n1p3/6pQ/3P4/2P5/P4PPP/R3K1NR b KQq - 2 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 22,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Qh5",
+     "t": 372.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Taking on g7 straight away would be a pretty typical blunder for Black.",
+     "moves": [],
+     "squares": [
+      "g7"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk1r1/p2p1pP1/p1n1p3/6pQ/3P4/2P5/P4PPP/R3K1NR b KQq - 2 12",
+     "boardT": 372.5,
+     "fen": "r1bqk1r1/p2p1pP1/p1n1p3/6pQ/3P4/2P5/P4PPP/R3K1NR b KQq - 2 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 372.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "At this level he thinks Black will probably find the correct reply, Qf6.",
+     "moves": [
+      "Qf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r1bqk1r1/p2p1pP1/p1n1p3/6pQ/3P4/2P5/P4PPP/R3K1NR b KQq - 2 12",
+     "boardT": 372.5,
+     "fen": "r1bqk1r1/p2p1pP1/p1n1p3/6pQ/3P4/2P5/P4PPP/R3K1NR b KQq - 2 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 372.8
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Qf6 gets the queen into the game and prepares to take the pawn on g7.",
+     "moves": [
+      "Qf6",
+      "Qxg7"
+     ],
+     "squares": [
+      "f6",
+      "g7"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk1r1/p2p1pP1/p1n1p3/6pQ/3P4/2P5/P4PPP/R3K1NR b KQq - 2 12",
+     "boardT": 372.5,
+     "fen": "r1bqk1r1/p2p1pP1/p1n1p3/6pQ/3P4/2P5/P4PPP/R3K1NR b KQq - 2 12",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 372.8
+    }
+   ]
+  }
+ ]
+}

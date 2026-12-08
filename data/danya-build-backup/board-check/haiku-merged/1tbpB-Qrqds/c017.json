@@ -1,0 +1,185 @@
+{
+ "moments": [
+  {
+   "i": 55,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Black's rook is hanging.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2r1k3/pb1pnN1R/p3pp2/6r1/3P4/2PR4/P4PP1/2K5 b - - 1 21",
+     "boardT": 1007.5,
+     "fen": "2r1k3/pb1pnN1R/p3pp2/6r1/3P4/2PR4/P4PP1/2K5 b - - 1 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 41,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 1008.8,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "Rd5 is the move for Black: it moves the rook away and defends d6.",
+     "moves": [
+      "Rd5"
+     ],
+     "squares": [
+      "d5",
+      "d6"
+     ],
+     "pieces": [],
+     "fenBank": "2r1k3/pb1pnN1R/p3pp2/6r1/3P4/2PR4/P4PP1/2K5 b - - 1 21",
+     "boardT": 1007.5,
+     "fen": "2r1k3/pb1pnN1R/p3pp2/6r1/3P4/2PR4/P4PP1/2K5 b - - 1 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 41,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 1008.8,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "weakness",
+     "about": "try",
+     "text": "Rd5 has the drawback of leaving the g-file.",
+     "moves": [
+      "Rd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "2r1k3/pb1pnN1R/p3pp2/6r1/3P4/2PR4/P4PP1/2K5 b - - 1 21",
+     "boardT": 1007.5,
+     "fen": "2r1k3/pb1pnN1R/p3pp2/6r1/3P4/2PR4/P4PP1/2K5 b - - 1 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 41,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 1008.8,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "White's rook on d3 could go to g3 to exploit the g-file.",
+     "moves": [
+      "Rg3"
+     ],
+     "squares": [
+      "d3",
+      "g3"
+     ],
+     "pieces": [],
+     "fenBank": "2r1k3/pb1pnN1R/p3pp2/6r1/3P4/2PR4/P4PP1/2K5 b - - 1 21",
+     "boardT": 1007.5,
+     "fen": "2r1k3/pb1pnN1R/p3pp2/6r1/3P4/2PR4/P4PP1/2K5 b - - 1 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 41,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 1008.8,
+     "boardEye": "ok"
+    }
+   ]
+  },
+  {
+   "i": 56,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Rg3 leads to g-file ideas, though they are impossible straight away because of the knight on e7.",
+     "moves": [
+      "Rg3"
+     ],
+     "squares": [
+      "g3"
+     ],
+     "pieces": [],
+     "fenBank": "2r1k3/pb1pnN1R/p3pp2/6r1/3P4/2PR4/P4PP1/2K5 b - - 1 21",
+     "boardT": 1032.5,
+     "fen": "2r1k3/pb1pnN1R/p3pp2/6r1/3P4/2PR4/P4PP1/2K5 b - - 1 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 41,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 1036.1,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Storm clouds are gathering around Black's king, even though it is an endgame.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2r1k3/pb1pnN1R/p3pp2/6r1/3P4/2PR4/P4PP1/2K5 b - - 1 21",
+     "boardT": 1032.5,
+     "fen": "2r1k3/pb1pnN1R/p3pp2/6r1/3P4/2PR4/P4PP1/2K5 b - - 1 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 41,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 1036.1,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Rh8 needs the other rook on g7 first, so both rooks defend the knight and one can leave.",
+     "moves": [
+      "Rh8",
+      "Rg7"
+     ],
+     "squares": [
+      "h8",
+      "g7"
+     ],
+     "pieces": [],
+     "fenBank": "2r1k3/pb1pnN1R/p3pp2/6r1/3P4/2PR4/P4PP1/2K5 b - - 1 21",
+     "boardT": 1032.5,
+     "fen": "2r1k3/pb1pnN1R/p3pp2/6r1/3P4/2PR4/P4PP1/2K5 b - - 1 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 41,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 1036.1,
+     "boardEye": "ok"
+    }
+   ]
+  }
+ ]
+}

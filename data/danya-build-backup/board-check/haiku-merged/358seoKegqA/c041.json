@@ -1,0 +1,215 @@
+{
+ "moments": [
+  {
+   "i": 176,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "The knight heading for f3 is very strong, since it removes the only king-side defender.",
+     "moves": [
+      "Nf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [],
+     "fenBank": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardT": 2592.5,
+     "fen": "3r1rk1/pp2q1p1/2b1p2p/4n3/2PpN3/6P1/PP1Q1PBP/R3R1K1 w - - 4 23",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "3r1rk1/pp2q1p1/2b1p2p/8/2PpN1n1/6P1/PP1Q1PBP/R3R1K1 b - - 3 22",
+     "boardLine": [
+      "Ne5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2585.9
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "After b3 and Nf3+, the position is very nasty, worse than minus 0.7.",
+     "moves": [
+      "b3",
+      "Nf3+"
+     ],
+     "squares": [
+      "b3",
+      "f3"
+     ],
+     "pieces": [],
+     "fenBank": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardT": 2592.5,
+     "fen": "3r1rk1/pp2q1p1/2b1p2p/4n3/2PpN3/6P1/PP1Q1PBP/R3R1K1 w - - 4 23",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "3r1rk1/pp2q1p1/2b1p2p/8/2PpN1n1/6P1/PP1Q1PBP/R3R1K1 b - - 3 22",
+     "boardLine": [
+      "Ne5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2585.9
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "The light squares on the king side are very weak.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardT": 2592.5,
+     "fen": "3r1rk1/pp2q1p1/2b1p2p/4n3/2PpN3/6P1/PP1Q1PBP/R3R1K1 w - - 4 23",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "3r1rk1/pp2q1p1/2b1p2p/8/2PpN1n1/6P1/PP1Q1PBP/R3R1K1 b - - 3 22",
+     "boardLine": [
+      "Ne5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2585.9
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's retreat Ne5 is a very instructive move.",
+     "moves": [
+      "Ne5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardT": 2597.5,
+     "fen": "3r1rk1/pp2q1p1/2b1p2p/8/2npNP2/6P1/PP1Q2BP/R3R1K1 w - - 0 24",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "3r1rk1/pp2q1p1/2b1p2p/8/2PpN1n1/6P1/PP1Q1PBP/R3R1K1 b - - 3 22",
+     "boardLine": [
+      "Ne5",
+      "f4",
+      "Nxc4"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2585.9
+    }
+   ]
+  },
+  {
+   "i": 177,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If White covers f3, White gives up c4 and the knight jumps to e3.",
+     "moves": [],
+     "squares": [
+      "f3",
+      "c4",
+      "e3"
+     ],
+     "pieces": [],
+     "fenBank": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardT": 2612.5,
+     "fen": "3r2k1/pp2q1p1/4p2p/8/2PpR1n1/6P1/PP3rBP/R3Q1K1 b - - 1 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 47,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 2620.0
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "File patterns like this into your mental directory.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardT": 2612.5,
+     "fen": "3r2k1/pp2q1p1/4p2p/8/2PpR1n1/6P1/PP3rBP/R3Q1K1 b - - 1 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 47,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 2620.0
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Bxe4 lets White off the hook, then Rf2 and Nc2 is winning for Black.",
+     "moves": [
+      "Bxe4",
+      "Rf2",
+      "Nc2"
+     ],
+     "squares": [
+      "e4",
+      "f2",
+      "c2"
+     ],
+     "pieces": [],
+     "fenBank": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardT": 2602.5,
+     "fen": "3r1rk1/pp2q1p1/2b1p2p/4n3/2PpN3/6P1/PP1Q1PBP/R3R1K1 w - - 4 23",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "3r1rk1/pp2q1p1/2b1p2p/8/2PpN1n1/6P1/PP1Q1PBP/R3R1K1 b - - 3 22",
+     "boardLine": [
+      "Ne5"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 2620.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Taking on e3 was the correct decision for White.",
+     "moves": [],
+     "squares": [
+      "e3"
+     ],
+     "pieces": [],
+     "fenBank": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardT": 2612.5,
+     "fen": "3r2k1/pp2q1p1/4p2p/8/2PpR1n1/6P1/PP3rBP/R3Q1K1 b - - 1 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 47,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 2620.0
+    }
+   ]
+  }
+ ]
+}

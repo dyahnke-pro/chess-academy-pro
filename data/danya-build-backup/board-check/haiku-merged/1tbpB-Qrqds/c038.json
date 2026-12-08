@@ -1,0 +1,177 @@
+{
+ "moments": [
+  {
+   "i": 126,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After Black takes on g2 and White castles, Rg1 skewers the queen against the rook.",
+     "moves": [
+      "Rg1"
+     ],
+     "squares": [
+      "g1"
+     ],
+     "pieces": [],
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2447.5,
+     "fen": "r1b1k1r1/p2p1p2/p1n1p3/7Q/3P3R/2P2N2/P4Pq1/2KR4 b q - 1 16",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b1k1r1/p2p1pq1/p1n1p3/7Q/3P3R/2P5/P4PP1/2KR2N1 b q - 1 15",
+     "boardLine": [
+      "Qxg2",
+      "Nf3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 2441.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "If Black keeps grabbing pawns with Qxf2, that is probably winning for Black.",
+     "moves": [
+      "Qxf2"
+     ],
+     "squares": [
+      "f2"
+     ],
+     "pieces": [],
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2442.5,
+     "fen": "r1b1k1r1/p2p1p2/p1n1p3/7Q/3P3R/2P2N2/P4Pq1/R2K4 b q - 1 16",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b1k1r1/p2p1pq1/p1n1p3/7Q/3P3R/2P5/P4PP1/R3K1N1 w Qq - 0 15",
+     "boardLine": [
+      "Nf3",
+      "Qxg2",
+      "Kd1"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 2441.8
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Ng5 gets forked.",
+     "moves": [
+      "Ng5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [],
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2442.5,
+     "fen": "r1b1k1r1/p2p1p2/p1n1p3/7Q/3P3R/2P2N2/P4Pq1/R2K4 b q - 1 16",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b1k1r1/p2p1pq1/p1n1p3/7Q/3P3R/2P5/P4PP1/R3K1N1 w Qq - 0 15",
+     "boardLine": [
+      "Nf3",
+      "Qxg2",
+      "Kd1"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 2441.8
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black can simply collect the pawns, and d5 is something White may try.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2442.5,
+     "fen": "r1b1k1r1/p2p1p2/p1n1p3/7Q/3P3R/2P2N2/P4Pq1/R2K4 b q - 1 16",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b1k1r1/p2p1pq1/p1n1p3/7Q/3P3R/2P5/P4PP1/R3K1N1 w Qq - 0 15",
+     "boardLine": [
+      "Nf3",
+      "Qxg2",
+      "Kd1"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 2441.8
+    }
+   ]
+  },
+  {
+   "i": 127,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Luft is something you want most of the time, but only when you have time and no greater priorities.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2477.5,
+     "fen": "r1b1k3/p2p1p2/p1n1p3/3P3Q/7R/2P2N2/P4qr1/2KR4 w q - 1 18",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b1k1r1/p2p1pq1/p1n1p3/7Q/3P3R/2P5/P4PP1/2KR2N1 b q - 1 15",
+     "boardLine": [
+      "Qxg2",
+      "Nf3",
+      "Qxf2",
+      "d5",
+      "Rg2"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 2475.4
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Greater priorities often come up, so luft never gets made and back-rank problems follow.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2477.5,
+     "fen": "r1b1k3/p2p1p2/p1n1p3/3P3Q/7R/2P2N2/P4qr1/2KR4 w q - 1 18",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1b1k1r1/p2p1pq1/p1n1p3/7Q/3P3R/2P5/P4PP1/2KR2N1 b q - 1 15",
+     "boardLine": [
+      "Qxg2",
+      "Nf3",
+      "Qxf2",
+      "d5",
+      "Rg2"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 2475.4
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,284 @@
+{
+ "moments": [
+  {
+   "i": 11,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "d4 occupies the center and gives White a slight advantage in an easy position.",
+     "moves": [
+      "d4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "d4"
+      }
+     ],
+     "fenBank": "rn1qkb1r/pppbpppp/8/3n4/3P4/8/PPP1BPPP/RNBQK1NR b KQkq - 0 5",
+     "boardT": 137.5,
+     "fen": "rn1qkb1r/pppbpppp/8/3n4/3P4/8/PPP1BPPP/RNBQK1NR b KQkq - 0 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 8,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "d4",
+     "t": 142.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He asks what the point of Black's whole operation was.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rn1qkb1r/pppbpppp/8/3n4/3P4/8/PPP1BPPP/RNBQK1NR b KQkq - 0 5",
+     "boardT": 142.5,
+     "fen": "rn1qkb1r/pppbpppp/8/3n4/3P4/8/PPP1BPPP/RNBQK1NR b KQkq - 0 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 9,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 142.8
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Bb5 was just a forcing move that made Black's bishop appear on d7.",
+     "moves": [
+      "Bb5+",
+      "Bd7"
+     ],
+     "squares": [
+      "b5",
+      "d7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "d7"
+      }
+     ],
+     "fenBank": "rn1qkb1r/pp1bpppp/8/2pn4/3P4/8/PPP1BPPP/RNBQK1NR w KQkq - 0 6",
+     "boardT": 157.5,
+     "fen": "rn1qkb1r/pp1bpppp/8/2pn4/3P4/8/PPP1BPPP/RNBQK1NR w KQkq - 0 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 157.0
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "The bishop on d7 is an awkward piece that cuts Black's queen off from the center.",
+     "moves": [
+      "Bd7"
+     ],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "d7"
+      }
+     ],
+     "fenBank": "rn1qkb1r/pp1bpppp/8/2pn4/3P4/8/PPP1BPPP/RNBQK1NR w KQkq - 0 6",
+     "boardT": 157.5,
+     "fen": "rn1qkb1r/pp1bpppp/8/2pn4/3P4/8/PPP1BPPP/RNBQK1NR w KQkq - 0 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 157.0
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "That bishop also stops the knight from reaching a square and is not on a good square.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rn1qkb1r/pp1bpppp/8/2pn4/3P4/8/PPP1BPPP/RNBQK1NR w KQkq - 0 6",
+     "boardT": 157.5,
+     "fen": "rn1qkb1r/pp1bpppp/8/2pn4/3P4/8/PPP1BPPP/RNBQK1NR w KQkq - 0 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 157.0
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "ideas": [
+    {
+     "kind": "piece-square",
+     "about": "try",
+     "text": "Experienced Scandinavian players often reposition the bishop to f5 or c5.",
+     "moves": [],
+     "squares": [
+      "f5",
+      "c5"
+     ],
+     "pieces": [],
+     "fenBank": "rn1qkb1r/pppbpppp/8/3n4/3P4/8/PPP1BPPP/RNBQK1NR b KQkq - 0 5",
+     "boardT": 172.5,
+     "fen": "rn1qkb1r/pppbpppp/8/3n4/3P4/8/PPP1BPPP/RNBQK1NR b KQkq - 0 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 9,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 170.5
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He has never seen c5 before and calls it a very sensible move.",
+     "moves": [
+      "c5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "c5"
+      }
+     ],
+     "fenBank": "rn1qkb1r/pp1bpppp/8/2pn4/3P4/8/PPP1BPPP/RNBQK1NR w KQkq - 0 6",
+     "boardT": 172.5,
+     "fen": "rn1qkb1r/pp1bpppp/8/2pn4/3P4/8/PPP1BPPP/RNBQK1NR w KQkq - 0 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 9,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "c5",
+     "t": 182.6
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "If White takes on c5, Black gives Qa5 check and wins the pawn back, contesting the center.",
+     "moves": [
+      "dxc5",
+      "Qa5+"
+     ],
+     "squares": [
+      "c5",
+      "a5"
+     ],
+     "pieces": [],
+     "fenBank": "rn1qkb1r/pp1bpppp/8/2pn4/3P4/8/PPP1BPPP/RNBQK1NR w KQkq - 0 6",
+     "boardT": 182.5,
+     "fen": "rn1qkb1r/pp1bpppp/8/2pn4/3P4/8/PPP1BPPP/RNBQK1NR w KQkq - 0 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 182.6
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "There are several ways to fight c5: ignore it and develop, or fight for the d4 pawn.",
+     "moves": [],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "rn1qkb1r/pp1bpppp/8/2pn4/3P4/8/PPP1BPPP/RNBQK1NR w KQkq - 0 6",
+     "boardT": 182.5,
+     "fen": "rn1qkb1r/pp1bpppp/8/2pn4/3P4/8/PPP1BPPP/RNBQK1NR w KQkq - 0 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 182.6
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "In the Alapin Sicilian a similar idea pushes c4 and drives the pawn into d5.",
+     "moves": [],
+     "squares": [
+      "c4",
+      "d5"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "theory-popularity",
+     "fenBank": "rn1qkb1r/pp1bpppp/8/2pn4/3P4/8/PPP1BPPP/RNBQK1NR w KQkq - 0 6",
+     "boardT": 182.5,
+     "fen": "rn1qkb1r/pp1bpppp/8/2pn4/3P4/8/PPP1BPPP/RNBQK1NR w KQkq - 0 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 182.6
+    }
+   ]
+  }
+ ]
+}

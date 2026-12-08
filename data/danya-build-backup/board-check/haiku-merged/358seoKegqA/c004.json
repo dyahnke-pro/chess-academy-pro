@@ -1,0 +1,241 @@
+{
+ "moments": [
+  {
+   "i": 20,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Most people's instinct is Nc3, to meet the e6 pawn with a recapture plan.",
+     "moves": [
+      "Nc3"
+     ],
+     "squares": [
+      "c3",
+      "e6"
+     ],
+     "pieces": [],
+     "fenBank": "rn1qkb1r/pp1b1ppp/4pn2/2pP4/2P5/8/PP2BPPP/RNBQK1NR w KQkq - 0 8",
+     "boardT": 267.5,
+     "fen": "rn1qkb1r/pp1b1ppp/4pn2/2pP4/2P5/8/PP2BPPP/RNBQK1NR w KQkq - 0 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 265.8
+    },
+    {
+     "kind": "weakness",
+     "about": "try",
+     "text": "If the pawn chain becomes an isolated pawn, the d5 pawn is a liability, not a strength.",
+     "moves": [],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "d5"
+      }
+     ],
+     "fenBank": "rn1qkb1r/pp1b1ppp/4pn2/2pP4/2P5/8/PP2BPPP/RNBQK1NR w KQkq - 0 8",
+     "boardT": 267.5,
+     "fen": "rn1qkb1r/pp1b1ppp/4pn2/2pP4/2P5/8/PP2BPPP/RNBQK1NR w KQkq - 0 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 265.8
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "The more prudent approach is to take on e6.",
+     "moves": [
+      "dxe6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "d5"
+      }
+     ],
+     "boardCheck": "ok",
+     "fenBank": "rn1qkb1r/pp1b1ppp/4pn2/2pP4/2P5/8/PP2BPPP/RNBQK1NR w KQkq - 0 8",
+     "boardT": 267.5,
+     "fen": "rn1qkb1r/pp1b1ppp/4pn2/2pP4/2P5/8/PP2BPPP/RNBQK1NR w KQkq - 0 8",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 265.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Taking on e6 is anticlimactic since it gives away the center, but concretely it makes sense.",
+     "moves": [
+      "dxe6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [],
+     "fenBank": "rn1qkb1r/pp1b1ppp/4pn2/2pP4/2P5/8/PP2BPPP/RNBQK1NR w KQkq - 0 8",
+     "boardT": 267.5,
+     "fen": "rn1qkb1r/pp1b1ppp/4pn2/2pP4/2P5/8/PP2BPPP/RNBQK1NR w KQkq - 0 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 265.8
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "If Black recaptures fxe6, that ruins Black's pawn structure.",
+     "moves": [
+      "fxe6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "e6"
+      }
+     ],
+     "fenBank": "rn1qkb1r/pp1b1ppp/4pn2/2pP4/2P5/8/PP2BPPP/RNBQK1NR w KQkq - 0 8",
+     "boardT": 287.5,
+     "fen": "rn1qkb1r/pp1b1ppp/4pn2/2pP4/2P5/8/PP2BPPP/RNBQK1NR w KQkq - 0 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 287.2
+    },
+    {
+     "kind": "trade",
+     "about": "try",
+     "text": "If Black recaptures Bxe6, White can trade queens.",
+     "moves": [
+      "Bxe6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [],
+     "fenBank": "rn1qkb1r/pp1b1ppp/4pn2/2pP4/2P5/8/PP2BPPP/RNBQK1NR w KQkq - 0 8",
+     "boardT": 287.5,
+     "fen": "rn1qkb1r/pp1b1ppp/4pn2/2pP4/2P5/8/PP2BPPP/RNBQK1NR w KQkq - 0 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 287.2
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Trading queens forces Black's king onto the awkward square d8, which fuels White's development.",
+     "moves": [],
+     "squares": [
+      "d8"
+     ],
+     "pieces": [],
+     "fenBank": "rn1qkb1r/pp1b1ppp/4pn2/2pP4/2P5/8/PP2BPPP/RNBQK1NR w KQkq - 0 8",
+     "boardT": 287.5,
+     "fen": "rn1qkb1r/pp1b1ppp/4pn2/2pP4/2P5/8/PP2BPPP/RNBQK1NR w KQkq - 0 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 287.2
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "You can castle queenside with check, a general concept he expects the viewer knows from other openings.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rn1qkb1r/pp1b1ppp/4pn2/2pP4/2P5/8/PP2BPPP/RNBQK1NR w KQkq - 0 8",
+     "boardT": 287.5,
+     "fen": "rn1qkb1r/pp1b1ppp/4pn2/2pP4/2P5/8/PP2BPPP/RNBQK1NR w KQkq - 0 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 287.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "White has a very small but very stable edge in the endgame, which they have not had yet.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "rn1qkb1r/pp1b1ppp/4pn2/2pP4/2P5/8/PP2BPPP/RNBQK1NR w KQkq - 0 8",
+     "boardT": 287.5,
+     "fen": "rn1qkb1r/pp1b1ppp/4pn2/2pP4/2P5/8/PP2BPPP/RNBQK1NR w KQkq - 0 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 14,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 287.2
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "ideas": []
+  }
+ ]
+}

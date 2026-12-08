@@ -1,0 +1,188 @@
+{
+ "moments": [
+  {
+   "i": 18,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's h6 creates a small weakness, but with a piece down that is not enough.",
+     "moves": [
+      "h6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/p2p1pp1/p1n1pn1p/4P1B1/3P4/2P5/P4PPP/R2QK1NR w KQkq - 0 10",
+     "boardT": 257.5,
+     "fen": "r1bqk2r/p2p1pp1/p1n1pn1p/4P1B1/3P4/2P5/P4PPP/R2QK1NR w KQkq - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 17,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "h6",
+     "t": 274.8,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "White needs something more concrete to complicate the game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r1bqk2r/p2p1pp1/p1n1pn1p/4P1B1/3P4/2P5/P4PPP/R2QK1NR w KQkq - 0 10",
+     "boardT": 272.5,
+     "fen": "r1bqk2r/p2p1pp1/p1n1pn1p/4P1B1/3P4/2P5/P4PPP/R2QK1NR w KQkq - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 274.8
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The idea is exf6 now; if Black recaptures hxg5, then fxg7 follows.",
+     "moves": [
+      "exf6",
+      "hxg5",
+      "fxg7"
+     ],
+     "squares": [
+      "f6",
+      "g5",
+      "g7"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/p2p1pp1/p1n1pn1p/4P1B1/3P4/2P5/P4PPP/R2QK1NR w KQkq - 0 10",
+     "boardT": 272.5,
+     "fen": "r1bqk2r/p2p1pp1/p1n1pn1p/4P1B1/3P4/2P5/P4PPP/R2QK1NR w KQkq - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 18,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 274.8
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "After Rg8, the pawn on g7 cannot be defended directly.",
+     "moves": [
+      "Rg8"
+     ],
+     "squares": [
+      "g8",
+      "g7"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/p2p1pp1/p1n1pn1p/4P1B1/3P4/2P5/P4PPP/R2QK1NR w KQkq - 0 10",
+     "boardT": 307.5,
+     "fen": "r1bqk2r/p2p1pp1/p1n1pn1p/4P1B1/3P4/2P5/P4PPP/R2QK1NR w KQkq - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 18,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 305.5
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "Qh5 defends the g7 pawn indirectly.",
+     "moves": [
+      "Qh5"
+     ],
+     "squares": [
+      "h5",
+      "g7"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/p2p1pp1/p1n1pn1p/4P1B1/3P4/2P5/P4PPP/R2QK1NR w KQkq - 0 10",
+     "boardT": 307.5,
+     "fen": "r1bqk2r/p2p1pp1/p1n1pn1p/4P1B1/3P4/2P5/P4PPP/R2QK1NR w KQkq - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 18,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 305.5
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If the rook takes on g7, Qh8 forks.",
+     "moves": [
+      "Qh8"
+     ],
+     "squares": [
+      "h8",
+      "g7"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/p2p1pp1/p1n1pn1p/4P1B1/3P4/2P5/P4PPP/R2QK1NR w KQkq - 0 10",
+     "boardT": 307.5,
+     "fen": "r1bqk2r/p2p1pp1/p1n1pn1p/4P1B1/3P4/2P5/P4PPP/R2QK1NR w KQkq - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 18,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 305.5
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Black does not have to take on g7.",
+     "moves": [],
+     "squares": [
+      "g7"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "r1bqk2r/p2p1pp1/p1n1pn1p/4P1B1/3P4/2P5/P4PPP/R2QK1NR w KQkq - 0 10",
+     "boardT": 307.5,
+     "fen": "r1bqk2r/p2p1pp1/p1n1pn1p/4P1B1/3P4/2P5/P4PPP/R2QK1NR w KQkq - 0 10",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 18,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 305.5
+    }
+   ]
+  }
+ ]
+}

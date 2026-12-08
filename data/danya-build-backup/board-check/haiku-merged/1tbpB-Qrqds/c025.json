@@ -1,0 +1,237 @@
+{
+ "moments": [
+  {
+   "i": 74,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Before choosing a move, break the position down and ask what the opponent is doing.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2r1k3/pb1p3R/p7/3p1np1/6P1/2PR4/P4P2/2K5 b - - 0 24",
+     "boardT": 1522.5,
+     "fen": "2r2k2/pb1p3R/p5P1/3p4/4np2/2PR4/P7/2K5 w - - 1 28",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 54,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1519.6
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "He says g6 is a good move, but he still needs to think.",
+     "moves": [
+      "g6"
+     ],
+     "squares": [
+      "g6"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "2r1k3/pb1p3R/p7/3p1np1/6P1/2PR4/P4P2/2K5 b - - 0 24",
+     "boardT": 1512.5,
+     "fen": "2r1k3/pb1p3R/p7/3p2P1/4np2/2PR4/P7/2K5 w - - 1 27",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 52,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1519.6
+    }
+   ]
+  },
+  {
+   "i": 75,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Imagine Black to move in this position and ask what Black's threat is.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2r1k3/pb1p3R/p2n4/3p2p1/6P1/2PR4/P4P2/2K5 w - - 1 25",
+     "boardT": 1537.5,
+     "fen": "2r2k2/pb1p3R/p5P1/3p4/4np2/2PR4/P7/2K5 w - - 1 28",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 54,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1536.8
+    }
+   ]
+  },
+  {
+   "i": 76,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Black wants to take on c3 with the rook.",
+     "moves": [
+      "Rxc3"
+     ],
+     "squares": [
+      "c8",
+      "c3"
+     ],
+     "pieces": [],
+     "fenBank": "2r1k3/pb1p3R/p2n4/3p2p1/5PP1/2PR4/P7/2K5 b - - 0 25",
+     "boardT": 1547.5,
+     "fen": "2r2k2/pb1p3R/p5P1/3p4/4np2/2PR4/P7/2K5 w - - 1 28",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 54,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1549.4
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "If the rook takes c3, White is left with the pawn on a2 and not much else, and he does not think that is very serious.",
+     "moves": [
+      "Rxc3"
+     ],
+     "squares": [
+      "c3",
+      "a2"
+     ],
+     "pieces": [],
+     "fenBank": "2r1k3/pb1p3R/p2n4/3p2p1/5PP1/2PR4/P7/2K5 b - - 0 25",
+     "boardT": 1547.5,
+     "fen": "2r2k2/pb1p3R/p5P1/3p4/4np2/2PR4/P7/2K5 w - - 1 28",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 54,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1549.4
+    }
+   ]
+  },
+  {
+   "i": 77,
+   "ideas": []
+  },
+  {
+   "i": 78,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "If White plays g7, the king simply steps aside, so the pawn on g6 is restrained by the king.",
+     "moves": [
+      "g7"
+     ],
+     "squares": [
+      "g7"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "2r1k3/pb1p3R/p2n4/3p2P1/5p2/2PR4/P7/2K5 b - - 0 26",
+     "boardT": 1572.5,
+     "fen": "2r2k2/pb1p3R/p5P1/3p4/4np2/2PR4/P7/2K5 w - - 1 28",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 54,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1574.7
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "After Rf3 and Rxc3+, the trade follows, and he is not convinced the resulting position is winning for White.",
+     "moves": [
+      "Rf3",
+      "Rxc3+"
+     ],
+     "squares": [
+      "f3",
+      "c3"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "2r1k3/pb1p3R/p2n4/3p2P1/5p2/2PR4/P7/2K5 b - - 0 26",
+     "boardT": 1572.5,
+     "fen": "2r2k2/pb1p3R/p5P1/3p4/4np2/2PR4/P7/2K5 w - - 1 28",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 54,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1574.7
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "If Black plays accurately, he thinks White should be totally fine, though he does not know how to evaluate the line.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "2r1k3/pb1p3R/p2n4/3p2P1/5p2/2PR4/P7/2K5 b - - 0 26",
+     "boardT": 1572.5,
+     "fen": "2r2k2/pb1p3R/p5P1/3p4/4np2/2PR4/P7/2K5 w - - 1 28",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 54,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1574.7
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "He thinks White has some interesting options in this line.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "2r1k3/pb1p3R/p2n4/3p2P1/5p2/2PR4/P7/2K5 b - - 0 26",
+     "boardT": 1572.5,
+     "fen": "2r2k2/pb1p3R/p5P1/3p4/4np2/2PR4/P7/2K5 w - - 1 28",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 54,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1574.7
+    }
+   ]
+  }
+ ]
+}

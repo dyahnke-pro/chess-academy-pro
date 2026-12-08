@@ -1,0 +1,91 @@
+{
+ "moments": [
+  {
+   "i": 159,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Losers may say the winner cheated, because their ego cannot take the defeat.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta",
+     "fenBank": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 6 67",
+     "boardT": 2102.5,
+     "fen": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 6 67",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 41,
+     "t": 2101.2
+    }
+   ]
+  },
+  {
+   "i": 160,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "A GM playing an FM in a 3+0 game, he says, cannot just start accusing anyone.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta",
+     "fenBank": "8/KPk3p1/7p/8/2R3P1/1r6/p7/8 b - - 7 67",
+     "boardT": 2107.5,
+     "fen": "8/KPk3p1/7p/8/2R3P1/1r6/p7/8 b - - 7 67",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 41,
+     "t": 2107.6
+    }
+   ]
+  },
+  {
+   "i": 161,
+   "ideas": []
+  },
+  {
+   "i": 162,
+   "ideas": []
+  },
+  {
+   "i": 163,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Playing at master level for a whole 15-minute game is statistically unlikely.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardT": 2142.5,
+     "fen": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 40,
+     "t": 2142.1
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "High accuracy like that means the game needs a closer look.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardT": 2142.5,
+     "fen": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 40,
+     "t": 2142.1
+    }
+   ]
+  }
+ ]
+}

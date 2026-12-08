@@ -1,0 +1,202 @@
+{
+ "moments": [
+  {
+   "i": 61,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "This move causes a lot of problems for White but does not win, leading to a good position for Black.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r1rk1/pp2q1p1/2b1p2p/8/2PpN1n1/6P1/PP1Q1PBP/R3R1K1 b - - 3 22",
+     "boardT": 997.5,
+     "fen": "3r1rk1/pp2q1p1/4p2p/8/2Ppb1n1/6P1/PP1Q1PBP/R3R1K1 w - - 0 23",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 44,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 997.0
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Black may go for Bxe4, Rxe4 and Rxf2, a line he is curious about, probably a sacrifice.",
+     "moves": [
+      "Rxe4",
+      "Rxf2"
+     ],
+     "squares": [
+      "e4",
+      "f2"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "3r1rk1/pp2q1p1/2b1p2p/8/2PpN1n1/6P1/PP1Q1PBP/R3R1K1 b - - 3 22",
+     "boardT": 997.5,
+     "fen": "3r1rk1/pp2q1p1/4p2p/8/2Ppb1n1/6P1/PP1Q1PBP/R3R1K1 w - - 0 23",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 44,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 997.0
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He is very curious what the opponent wants here.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "opponent-read",
+     "fenBank": "3r1rk1/pp2q1p1/2b1p2p/8/2PpN1n1/6P1/PP1Q1PBP/R3R1K1 b - - 3 22",
+     "boardT": 997.5,
+     "fen": "3r1rk1/pp2q1p1/4p2p/8/2Ppb1n1/6P1/PP1Q1PBP/R3R1K1 w - - 0 23",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 44,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 997.0
+    }
+   ]
+  },
+  {
+   "i": 62,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "After Qe1 and Rxg2, the exchange is not terrifying for White.",
+     "moves": [
+      "Qe1",
+      "Rxg2"
+     ],
+     "squares": [
+      "e1",
+      "g2"
+     ],
+     "pieces": [],
+     "fenBank": "3r1rk1/pp2q1p1/2b1p2p/8/2PpN1n1/6P1/PP1Q1PBP/R3R1K1 b - - 3 22",
+     "boardT": 1027.5,
+     "fen": "3r2k1/pp2q1p1/4p2p/8/2PpR1n1/6P1/PP1Q1rBP/R5K1 w - - 0 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 46,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1028.9
+    },
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "He has two reasons he does not find it scary, which he goes on to explain.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "fragment",
+     "fenBank": "3r1rk1/pp2q1p1/2b1p2p/8/2PpN1n1/6P1/PP1Q1PBP/R3R1K1 b - - 3 22",
+     "boardT": 1027.5,
+     "fen": "3r2k1/pp2q1p1/4p2p/8/2PpR1n1/6P1/PP1Q1rBP/R5K1 w - - 0 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 46,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1028.9
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "White can bail out, and he thinks they probably should.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r1rk1/pp2q1p1/2b1p2p/8/2PpN1n1/6P1/PP1Q1PBP/R3R1K1 b - - 3 22",
+     "boardT": 1027.5,
+     "fen": "3r2k1/pp2q1p1/4p2p/8/2PpR1n1/6P1/PP1Q1rBP/R5K1 w - - 0 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 46,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1028.9
+    }
+   ]
+  },
+  {
+   "i": 63,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "They should probably bail out because the king is permanently weak.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r1rk1/pp2q1p1/4p2p/8/2Ppb1n1/6P1/PP1Q1PBP/R3R1K1 w - - 0 23",
+     "boardT": 1047.5,
+     "fen": "3r2k1/pp2q1p1/4p2p/8/2PpR3/4n1P1/PP4KP/R3Q3 w - - 1 26",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 50,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1049.2
+    },
+    {
+     "kind": "piece-square",
+     "about": "try",
+     "text": "The knight on e3 is super strong.",
+     "moves": [],
+     "squares": [
+      "e3"
+     ],
+     "pieces": [],
+     "fenBank": "3r1rk1/pp2q1p1/4p2p/8/2Ppb1n1/6P1/PP1Q1PBP/R3R1K1 w - - 0 23",
+     "boardT": 1047.5,
+     "fen": "3r2k1/pp2q1p1/4p2p/8/2PpR3/4n1P1/PP4KP/R3Q3 w - - 1 26",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 50,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1049.2
+    }
+   ]
+  },
+  {
+   "i": 64,
+   "ideas": []
+  }
+ ]
+}

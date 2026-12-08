@@ -1,0 +1,172 @@
+{
+ "moments": [
+  {
+   "i": 35,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "If Black takes on g2 with the queen, there is no real harm to White.",
+     "moves": [
+      "Qxg2"
+     ],
+     "squares": [
+      "g2"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1k1r1/p2p1pq1/p1n1p3/7Q/3P3R/2P5/P4PP1/2KR2N1 b q - 1 15",
+     "boardT": 602.5,
+     "fen": "r1b1k1r1/p2p1pq1/p1n1p3/7Q/3P3R/2P5/P4PP1/2KR2N1 b q - 1 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 29,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 604.4
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Black's queen check on g5 forces an endgame that would be incredibly hard to recover from, and it essentially wins the game.",
+     "moves": [
+      "Qg5+"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1k1r1/p2p1pq1/p1n1p3/7Q/3P3R/2P5/P4PP1/2KR2N1 b q - 1 15",
+     "boardT": 602.5,
+     "fen": "r1b1k1r1/p2p1pq1/p1n1p3/7Q/3P3R/2P5/P4PP1/2KR2N1 b q - 1 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 29,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 604.4
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "The choice here is a big moment.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1k1r1/p2p1pq1/p1n1p3/7Q/3P3R/2P5/P4PP1/2KR2N1 b q - 1 15",
+     "boardT": 602.5,
+     "fen": "r1b1k1r1/p2p1pq1/p1n1p3/7Q/3P3R/2P5/P4PP1/2KR2N1 b q - 1 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 29,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 604.4
+    }
+   ]
+  },
+  {
+   "i": 36,
+   "ideas": [
+    {
+     "kind": "move-only",
+     "about": "try",
+     "text": "Black does not go for the queen trade.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "r1b1k1r1/p2p1pq1/p1n1p3/7Q/3P3R/2P5/P4PP1/2KR2N1 b q - 1 15",
+     "boardT": 627.5,
+     "fen": "r1b1k1r1/p2p1pq1/p1n1p3/7Q/3P3R/2P5/P4PP1/2KR2N1 b q - 1 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 29,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 627.5
+    }
+   ]
+  },
+  {
+   "i": 37,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "The reply he writes as 97 is also an excellent move.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1k1r1/p2pnpq1/p3p3/7Q/3P3R/2P5/P4PP1/2KR2N1 w q - 2 16",
+     "boardT": 652.5,
+     "fen": "r1b1k1r1/p2pnpq1/p3p3/7Q/3P3R/2P2N2/P4PP1/2KR4 b q - 3 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 648.2
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "The knight heads to g6 or f5 as a phenomenal defence, probably not even worse than the queen.",
+     "moves": [],
+     "squares": [
+      "g6",
+      "f5"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1k1r1/p2pnpq1/p3p3/7Q/3P3R/2P5/P4PP1/2KR2N1 w q - 2 16",
+     "boardT": 652.5,
+     "fen": "r1b1k1r1/p2pnpq1/p3p3/7Q/3P3R/2P2N2/P4PP1/2KR4 b q - 3 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 648.2
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "It lets White develop the knight and avoid the queen trade, which is the most White could ask for.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1k1r1/p2pnpq1/p3p3/7Q/3P3R/2P5/P4PP1/2KR2N1 w q - 2 16",
+     "boardT": 652.5,
+     "fen": "r1b1k1r1/p2pnpq1/p3p3/7Q/3P3R/2P2N2/P4PP1/2KR4 b q - 3 16",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 31,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 648.2
+    }
+   ]
+  }
+ ]
+}

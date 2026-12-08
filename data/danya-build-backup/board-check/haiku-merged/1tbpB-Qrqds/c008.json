@@ -1,0 +1,190 @@
+{
+ "moments": [
+  {
+   "i": 31,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Lifting a piece to f4 may come later, but right now nothing can be done.",
+     "moves": [],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1k1r1/p2p1pq1/p1n1p3/7Q/3P3R/2P5/P4PP1/R3K1N1 w Qq - 0 15",
+     "boardT": 497.5,
+     "fen": "r1b1k1r1/p2p1pq1/p1n1p3/7Q/3P3R/2P5/P4PP1/R3K1N1 w Qq - 0 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 498.5
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "White needs more pieces in the game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r1b1k1r1/p2p1pq1/p1n1p3/7Q/3P3R/2P5/P4PP1/R3K1N1 w Qq - 0 15",
+     "boardT": 497.5,
+     "fen": "r1b1k1r1/p2p1pq1/p1n1p3/7Q/3P3R/2P5/P4PP1/R3K1N1 w Qq - 0 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 498.5
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Black wants to take on g2.",
+     "moves": [],
+     "squares": [
+      "g2"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1k1r1/p2p1pq1/p1n1p3/7Q/3P3R/2P5/P4PP1/R3K1N1 w Qq - 0 15",
+     "boardT": 497.5,
+     "fen": "r1b1k1r1/p2p1pq1/p1n1p3/7Q/3P3R/2P5/P4PP1/R3K1N1 w Qq - 0 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 498.5
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Many would play g3, but you will not recover from a piece down with moves like g3.",
+     "moves": [
+      "g3"
+     ],
+     "squares": [
+      "g3"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1k1r1/p2p1pq1/p1n1p3/7Q/3P3R/2P5/P4PP1/R3K1N1 w Qq - 0 15",
+     "boardT": 497.5,
+     "fen": "r1b1k1r1/p2p1pq1/p1n1p3/7Q/3P3R/2P5/P4PP1/R3K1N1 w Qq - 0 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 498.5
+    }
+   ]
+  },
+  {
+   "i": 32,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Look for something unpredictable and interesting rather than a straightforward move.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1k1r1/p2p1pq1/p1n1p3/7Q/3P3R/2P5/P4PP1/R3K1N1 w Qq - 0 15",
+     "boardT": 527.5,
+     "fen": "r1b1k1r1/p2p1pq1/p1n1p3/7Q/3P3R/2P5/P4PP1/R3K1N1 w Qq - 0 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 527.0
+    },
+    {
+     "kind": "piece-square",
+     "about": "board",
+     "text": "White's knight is out of the game, leaving White almost no minor pieces, so the one left must stay active.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r1b1k1r1/p2p1pq1/p1n1p3/7Q/3P3R/2P5/P4PP1/R3K1N1 w Qq - 0 15",
+     "boardT": 527.5,
+     "fen": "r1b1k1r1/p2p1pq1/p1n1p3/7Q/3P3R/2P5/P4PP1/R3K1N1 w Qq - 0 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 527.0
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "The Sam Shanklin question: what happens if you ignore the pawn on g2 anyway?",
+     "moves": [],
+     "squares": [
+      "g2"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1k1r1/p2p1pq1/p1n1p3/7Q/3P3R/2P5/P4PP1/R3K1N1 w Qq - 0 15",
+     "boardT": 527.5,
+     "fen": "r1b1k1r1/p2p1pq1/p1n1p3/7Q/3P3R/2P5/P4PP1/R3K1N1 w Qq - 0 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 527.0
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Ignoring the g2 pawn and playing Nf3 is worth considering.",
+     "moves": [
+      "Nf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1k1r1/p2p1pq1/p1n1p3/7Q/3P3R/2P5/P4PP1/R3K1N1 w Qq - 0 15",
+     "boardT": 527.5,
+     "fen": "r1b1k1r1/p2p1pq1/p1n1p3/7Q/3P3R/2P5/P4PP1/R3K1N1 w Qq - 0 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 28,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 527.0
+    }
+   ]
+  }
+ ]
+}

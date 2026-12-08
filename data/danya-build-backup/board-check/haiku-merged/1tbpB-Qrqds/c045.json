@@ -1,0 +1,183 @@
+{
+ "moments": [
+  {
+   "i": 140,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "They complicated the game from a position where they were a piece down.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2907.5,
+     "fen": "2r2k2/pb1R4/p5P1/3p2n1/5p2/2PR4/PK6/8 b - - 0 29",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "2r2k2/pb1p3R/p5P1/3p4/4np2/2PR4/PK6/8 b - - 2 28",
+     "boardLine": [
+      "Ng5",
+      "Rxd7"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2911.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He tried to ladder checkmate and feels they basically played well.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2907.5,
+     "fen": "2r2k2/pb1R4/p5P1/3p2n1/5p2/2PR4/PK6/8 b - - 0 29",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "2r2k2/pb1p3R/p5P1/3p4/4np2/2PR4/PK6/8 b - - 2 28",
+     "boardLine": [
+      "Ng5",
+      "Rxd7"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2911.8
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "In a classical game he would seriously consider taking on d7.",
+     "moves": [],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [],
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2907.5,
+     "fen": "2r2k2/pb1R4/p5P1/3p2n1/5p2/2PR4/PK6/8 b - - 0 29",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "2r2k2/pb1p3R/p5P1/3p4/4np2/2PR4/PK6/8 b - - 2 28",
+     "boardLine": [
+      "Ng5",
+      "Rxd7"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2911.8
+    }
+   ]
+  },
+  {
+   "i": 141,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Simply vacuuming up all the pawns is probably an even simpler approach.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2942.5,
+     "fen": "2r5/pb1p4/p7/3p3k/8/2P3R1/PK3R2/8 b - - 3 33",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 65,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 4,
+     "t": 2945.4,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "He kept trying to get the rook to the h-file because he wanted the ladder mate.",
+     "moves": [],
+     "squares": [
+      "h8"
+     ],
+     "pieces": [],
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2942.5,
+     "fen": "2r5/pb1p4/p7/3p3k/8/2P3R1/PK3R2/8 b - - 3 33",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 65,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 4,
+     "t": 2945.4,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "try",
+     "text": "Rh8 is something he completely missed.",
+     "moves": [
+      "Rh8"
+     ],
+     "squares": [
+      "h8"
+     ],
+     "pieces": [],
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2942.5,
+     "fen": "2r5/pb1p4/p7/3p3k/8/2P3R1/PK3R2/8 b - - 3 33",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 65,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 4,
+     "t": 2945.4,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The king goes forward to c1 and d2, and Rg5 threatens a typical mating pattern.",
+     "moves": [
+      "Kc1",
+      "Kd2",
+      "Rg5"
+     ],
+     "squares": [
+      "c1",
+      "d2",
+      "g5"
+     ],
+     "pieces": [],
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2942.5,
+     "fen": "2r5/pb1p4/p7/3p3k/8/2P3R1/PK3R2/8 b - - 3 33",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 65,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 4,
+     "t": 2945.4,
+     "boardEye": "ok"
+    }
+   ]
+  }
+ ]
+}

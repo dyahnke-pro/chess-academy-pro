@@ -1,0 +1,289 @@
+{
+ "moments": [
+  {
+   "i": 79,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Black threatens to take the c3 pawn with the rook.",
+     "moves": [
+      "Rxc3"
+     ],
+     "squares": [
+      "c8",
+      "c3"
+     ],
+     "pieces": [],
+     "fenBank": "2r1k3/pb1p3R/p7/3p2P1/4np2/2PR4/P7/2K5 w - - 1 27",
+     "boardT": 1597.5,
+     "fen": "2r2k2/pb1p3R/p5P1/3p4/4np2/2PR4/P7/2K5 w - - 1 28",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 54,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1595.8
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Kb2 defends the c3 pawn and stops the rook from taking it.",
+     "moves": [
+      "Kb2"
+     ],
+     "squares": [
+      "b2",
+      "c3"
+     ],
+     "pieces": [],
+     "fenBank": "2r1k3/pb1p3R/p7/3p2P1/4np2/2PR4/P7/2K5 w - - 1 27",
+     "boardT": 1597.5,
+     "fen": "2r2k2/pb1p3R/p5P1/3p4/4np2/2PR4/P7/2K5 w - - 1 28",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 54,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1595.8
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Patient moves that keep the tension are the kind that win games.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2r1k3/pb1p3R/p7/3p2P1/4np2/2PR4/P7/2K5 w - - 1 27",
+     "boardT": 1597.5,
+     "fen": "2r2k2/pb1p3R/p5P1/3p4/4np2/2PR4/P7/2K5 w - - 1 28",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 54,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1595.8
+    }
+   ]
+  },
+  {
+   "i": 80,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "If Rxc3 comes, it is never with check, so it does not hurt us.",
+     "moves": [
+      "Rxc3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [],
+     "fenBank": "2r1k3/pb1p3R/p5P1/3p4/4np2/2PR4/P7/2K5 b - - 0 27",
+     "boardT": 1612.5,
+     "fen": "2r2k2/pb1p3R/p5P1/3p4/4np2/2PR4/PK6/8 b - - 2 28",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 55,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 1612.7,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "The rook on h7 attacks the pawn on d7.",
+     "moves": [
+      "Rh7"
+     ],
+     "squares": [
+      "h7",
+      "d7"
+     ],
+     "pieces": [],
+     "fenBank": "2r1k3/pb1p3R/p5P1/3p4/4np2/2PR4/P7/2K5 b - - 0 27",
+     "boardT": 1612.5,
+     "fen": "2r2k2/pb1p3R/p5P1/3p4/4np2/2PR4/PK6/8 b - - 2 28",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 55,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 1612.7,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "White threatens Rf3, and then Rxf4 wins the pawn on f4.",
+     "moves": [
+      "Rf3",
+      "Rxf4"
+     ],
+     "squares": [
+      "f3",
+      "f4"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "2r1k3/pb1p3R/p5P1/3p4/4np2/2PR4/P7/2K5 b - - 0 27",
+     "boardT": 1612.5,
+     "fen": "2r2k2/pb1p3R/p5P1/3p4/4np2/2PR4/PK6/8 b - - 2 28",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 55,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 1612.7,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Keeping the tension improves White's position.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "2r1k3/pb1p3R/p5P1/3p4/4np2/2PR4/P7/2K5 b - - 0 27",
+     "boardT": 1612.5,
+     "fen": "2r2k2/pb1p3R/p5P1/3p4/4np2/2PR4/PK6/8 b - - 2 28",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 55,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 1612.7,
+     "boardEye": "ok"
+    }
+   ]
+  },
+  {
+   "i": 81,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black has just blundered a piece, because the tension was killed.",
+     "moves": [
+      "Kf8"
+     ],
+     "squares": [
+      "f8"
+     ],
+     "pieces": [],
+     "fenBank": "2r2k2/pb1p3R/p5P1/3p4/4np2/2PR4/P7/2K5 w - - 1 28",
+     "boardT": 1637.5,
+     "fen": "2r2k2/pb1p3R/p4nP1/3p4/5p2/2PR4/PK6/8 w - - 3 29",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 56,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1638.3
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "A pawn on g7 controls f7, and a rook going to f7 forks the king and a knight.",
+     "moves": [
+      "g7",
+      "Rf7"
+     ],
+     "squares": [
+      "g7",
+      "f7"
+     ],
+     "pieces": [],
+     "fenBank": "2r2k2/pb1p3R/p5P1/3p4/4np2/2PR4/P7/2K5 w - - 1 28",
+     "boardT": 1637.5,
+     "fen": "2r2k2/pb1p3R/p4nP1/3p4/5p2/2PR4/PK6/8 w - - 3 29",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 56,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1638.3
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "The check with the rook on f7 looks tempting, but it is not the move he wants.",
+     "moves": [
+      "Rf7+"
+     ],
+     "squares": [
+      "f7"
+     ],
+     "pieces": [],
+     "fenBank": "2r2k2/pb1p3R/p5P1/3p4/4np2/2PR4/P7/2K5 w - - 1 28",
+     "boardT": 1637.5,
+     "fen": "2r2k2/pb1p3R/p4nP1/3p4/5p2/2PR4/PK6/8 w - - 3 29",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 56,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1638.3
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After the fork, White wins the knight.",
+     "moves": [
+      "Rf7"
+     ],
+     "squares": [
+      "f7"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "2r2k2/pb1p3R/p5P1/3p4/4np2/2PR4/P7/2K5 w - - 1 28",
+     "boardT": 1637.5,
+     "fen": "2r2k2/pb1p3R/p4nP1/3p4/5p2/2PR4/PK6/8 w - - 3 29",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 56,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1638.3
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,206 @@
+{
+ "moments": [
+  {
+   "i": 101,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "c5 is a very tricky move to make the opponent go wrong, and Black answered it accurately.",
+     "moves": [
+      "c5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "c4"
+      }
+     ],
+     "fenBank": "6k1/pp4p1/4q2p/8/2P1pRP1/1P2Q3/P5KP/r7 w - - 5 39",
+     "boardT": 1532.5,
+     "fen": "8/pp3kp1/7p/8/2P1R1P1/1P4K1/r6P/8 w - - 1 42",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 82,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1533.8
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Rd4 aims to bring the rook to the seventh rank.",
+     "moves": [
+      "Rd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "f4"
+      }
+     ],
+     "boardCheck": "fixed",
+     "fenBank": "6k1/pp4p1/4q2p/8/2P1pRP1/1P2Q3/P5KP/r7 w - - 5 39",
+     "boardT": 1532.5,
+     "fen": "8/pp3kp1/7p/8/2P1R1P1/1P4K1/r6P/8 w - - 1 42",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 82,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1533.8
+    },
+    {
+     "kind": "tactic-missed",
+     "about": "try",
+     "text": "He missed d5, a straightforward move that he says stops the rook's route.",
+     "moves": [
+      "d5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "d4"
+      }
+     ],
+     "boardCheck": "fixed",
+     "fenBank": "6k1/pp4p1/4q2p/8/2P1pRP1/1P2Q3/P5KP/r7 w - - 5 39",
+     "boardT": 1532.5,
+     "fen": "8/pp3kp1/7p/8/2P1R1P1/1P4K1/r6P/8 w - - 1 42",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 82,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1533.8
+    }
+   ]
+  },
+  {
+   "i": 102,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Black found another very good move, so he is not out of trouble yet.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "6k1/pp4p1/4q2p/8/2P1pRP1/1P2Q3/P5KP/r7 w - - 5 39",
+     "boardT": 1557.5,
+     "fen": "8/1p3kp1/7p/p1P5/3R2P1/1P4K1/r6P/8 b - - 1 43",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 85,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1555.7
+    }
+   ]
+  },
+  {
+   "i": 103,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He is still playing for a draw and remains in trouble.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "6k1/pp4p1/4q2p/8/2P1QRP1/1P6/P5KP/r7 b - - 0 39",
+     "boardT": 1582.5,
+     "fen": "4k3/1p4p1/7p/p1P5/3R2P1/1P4K1/r6P/8 w - - 2 44",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 86,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1581.0
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "A crazy line with Rd6 exists for Black, and the defensive task never ends.",
+     "moves": [
+      "Rd6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "a1"
+      }
+     ],
+     "fenBank": "6k1/pp4p1/4q2p/8/2P1QRP1/1P6/P5KP/r7 b - - 0 39",
+     "boardT": 1582.5,
+     "fen": "4k3/1p4p1/7p/p1P5/3R2P1/1P4K1/r6P/8 w - - 2 44",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 86,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1581.0
+    }
+   ]
+  },
+  {
+   "i": 104,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "A stopping move was far from obvious, and he feels he is missing many things in this game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "self-assessment",
+     "fenBank": "6k1/pp4p1/4q2p/8/2P1QRP1/1P6/r5KP/8 w - - 0 40",
+     "boardT": 1597.5,
+     "fen": "4k3/1p4p1/7p/p1P5/3R1KP1/1P6/7r/8 w - - 0 45",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 88,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1599.3
+    }
+   ]
+  }
+ ]
+}

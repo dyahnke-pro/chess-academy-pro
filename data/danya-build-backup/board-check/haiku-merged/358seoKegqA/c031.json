@@ -1,0 +1,223 @@
+{
+ "moments": [
+  {
+   "i": 141,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He calls the king move perfectly executed.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "1Krk4/6p1/7p/1P6/R5P1/p7/8/8 w - - 5 58",
+     "boardT": 1982.5,
+     "fen": "8/KP1k2p1/7p/8/R5P1/1r6/p7/8 b - - 1 64",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 127,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1984.1
+    }
+   ]
+  },
+  {
+   "i": 142,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He is happy with the draw.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2rk4/K5p1/7p/1P6/R5P1/p7/8/8 b - - 6 58",
+     "boardT": 1992.5,
+     "fen": "8/KP1k2p1/7p/8/R5P1/1r6/p7/8 b - - 1 64",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 127,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1991.1
+    }
+   ]
+  },
+  {
+   "i": 143,
+   "ideas": []
+  },
+  {
+   "i": 144,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Analyse the game with the engine before celebrating the result.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3k4/2r3p1/K6p/1P6/R5P1/p7/8/8 b - - 8 59",
+     "boardT": 2002.5,
+     "fen": "8/KPk3p1/7p/8/2R3P1/1r6/p7/8 b - - 3 65",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 129,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2007.2
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He calls the opponent an absolute monster, a very strong player.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "opponent-read",
+     "fenBank": "3k4/2r3p1/K6p/1P6/R5P1/p7/8/8 b - - 8 59",
+     "boardT": 2002.5,
+     "fen": "8/KPk3p1/7p/8/2R3P1/1r6/p7/8 b - - 3 65",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 129,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2007.2
+    },
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "He says the opponent is still playing for a win here.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "other",
+     "sub": "opponent-read",
+     "fenBank": "3k4/2r3p1/K6p/1P6/R5P1/p7/8/8 b - - 8 59",
+     "boardT": 2002.5,
+     "fen": "8/KPk3p1/7p/8/2R3P1/1r6/p7/8 b - - 3 65",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 129,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2007.2
+    }
+   ]
+  },
+  {
+   "i": 145,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black came very close to winning here.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3k4/6p1/K6p/1P6/R5P1/p1r5/8/8 w - - 9 60",
+     "boardT": 2017.5,
+     "fen": "8/KP4p1/3k3p/8/2R3P1/1r6/p7/8 w - - 8 68",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 134,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2017.6
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Rc1 loses, so it is not the move for Black.",
+     "moves": [
+      "Rc1"
+     ],
+     "squares": [
+      "c1"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "3k4/6p1/K6p/1P6/R5P1/p1r5/8/8 w - - 9 60",
+     "boardT": 2017.5,
+     "fen": "8/KP4p1/3k3p/8/2R3P1/1r6/p7/8 w - - 8 68",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 134,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2017.6
+    }
+   ]
+  },
+  {
+   "i": 146,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "It is a draw, and Black found the only move.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3k4/6p1/KP5p/8/R5P1/p1r5/8/8 b - - 0 60",
+     "boardT": 2027.5,
+     "fen": "3k4/2r3p1/K6p/1P6/R5P1/p7/8/8 b - - 8 59",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 117,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2025.2
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "A draw holds only if Black does not get too cute.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3k4/6p1/KP5p/8/R5P1/p1r5/8/8 b - - 0 60",
+     "boardT": 2027.5,
+     "fen": "3k4/2r3p1/K6p/1P6/R5P1/p7/8/8 b - - 8 59",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 117,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2025.2
+    }
+   ]
+  }
+ ]
+}

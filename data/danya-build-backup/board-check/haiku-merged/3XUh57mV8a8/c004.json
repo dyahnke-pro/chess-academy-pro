@@ -1,0 +1,313 @@
+{
+ "moments": [
+  {
+   "i": 24,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "e5 is not a move he expected and he thinks it is not particularly good.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "e5"
+      }
+     ],
+     "fenBank": "r1bqr1k1/p1p2p2/2pp1n1p/2b1P3/6p1/2N2BB1/PPP2PPP/R2Q1RK1 b - - 0 13",
+     "boardT": 257.5,
+     "fen": "r1bqr1k1/p1p2p2/2pp1n1p/2b1P3/6p1/2N2BB1/PPP2PPP/R2Q1RK1 b - - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "44606941279",
+     "boardPly": 25,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 257.0
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "e5 might avoid material losses and could give a very nice endgame.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqr1k1/p1p2p2/2pp1n1p/2b1P3/6p1/2N2BB1/PPP2PPP/R2Q1RK1 b - - 0 13",
+     "boardT": 257.5,
+     "fen": "r1bqr1k1/p1p2p2/2pp1n1p/2b1P3/6p1/2N2BB1/PPP2PPP/R2Q1RK1 b - - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "44606941279",
+     "boardPly": 25,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 257.0
+    },
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "e5 opens the bishop's diagonal and threatens Bxc6.",
+     "moves": [
+      "Bxc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "f3"
+      }
+     ],
+     "fenBank": "r1bqr1k1/p1p2p2/2pp1n1p/2b1P3/6p1/2N2BB1/PPP2PPP/R2Q1RK1 b - - 0 13",
+     "boardT": 257.5,
+     "fen": "r1bqr1k1/p1p2p2/2pp1n1p/2b1P3/6p1/2N2BB1/PPP2PPP/R2Q1RK1 b - - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "44606941279",
+     "boardPly": 25,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 257.0
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Black should definitely take the bishop rather than the pawn on e5.",
+     "moves": [
+      "gxf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqr1k1/p1p2p2/2pp1n1p/2b1P3/6p1/2N2BB1/PPP2PPP/R2Q1RK1 b - - 0 13",
+     "boardT": 257.5,
+     "fen": "r1bqr1k1/p1p2p2/2pp1n1p/2b1P3/6p1/2N2BB1/PPP2PPP/R2Q1RK1 b - - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "44606941279",
+     "boardPly": 25,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 257.0
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Black takes the bishop with gxf3.",
+     "moves": [
+      "gxf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "f3"
+      }
+     ],
+     "fenBank": "r1bqr1k1/p1p2p2/2pp1n1p/2b1P3/8/2N2pB1/PPP2PPP/R2Q1RK1 w - - 0 14",
+     "boardT": 267.5,
+     "fen": "r1bqr1k1/p1p2p2/2pp1n1p/2b1P3/8/2N2pB1/PPP2PPP/R2Q1RK1 w - - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "44606941279",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "gxf3",
+     "t": 270.0
+    }
+   ]
+  },
+  {
+   "i": 26,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "fxg2 would be the brazen move, which he judges too brazen for himself.",
+     "moves": [
+      "fxg2"
+     ],
+     "squares": [
+      "g2"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqr1k1/p1p2p2/2pp1P1p/2b5/8/2N2pB1/PPP2PPP/R2Q1RK1 b - - 0 14",
+     "boardT": 272.5,
+     "fen": "r1bqr1k1/p1p2p2/2pp1P1p/2b5/8/2N2pB1/PPP2PPP/R2Q1RK1 b - - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "44606941279",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 280.8
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Leaving the pawn on f6 creates the potential for a lobster pincer mate.",
+     "moves": [],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqr1k1/p1p2p2/2pp1P1p/2b5/8/2N2pB1/PPP2PPP/R2Q1RK1 b - - 0 14",
+     "boardT": 272.5,
+     "fen": "r1bqr1k1/p1p2p2/2pp1P1p/2b5/8/2N2pB1/PPP2PPP/R2Q1RK1 b - - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "44606941279",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 280.8
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Taking back with the queen is the safe choice.",
+     "moves": [
+      "Qxf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqr1k1/p1p2p2/2pp1P1p/2b5/8/2N2pB1/PPP2PPP/R2Q1RK1 b - - 0 14",
+     "boardT": 272.5,
+     "fen": "r1bqr1k1/p1p2p2/2pp1P1p/2b5/8/2N2pB1/PPP2PPP/R2Q1RK1 b - - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "44606941279",
+     "boardPly": 27,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 280.8
+    }
+   ]
+  },
+  {
+   "i": 27,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Qxf6 removes that pawn and gives a good position.",
+     "moves": [
+      "Qxf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "f6"
+      }
+     ],
+     "fenBank": "r1b1r1k1/p1p2p2/2pp1q1p/2b5/8/2N2pB1/PPP2PPP/R2Q1RK1 w - - 0 15",
+     "boardT": 297.5,
+     "fen": "r1b1r1k1/p1p2p2/2pp1q1p/2b5/8/2N2QB1/PPP2PPP/R4RK1 b - - 0 15",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "44606941279",
+     "boardPly": 29,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 3,
+     "t": 296.0,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Taking on f3 with the queen is not worth bothering with.",
+     "moves": [
+      "Qxf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1r1k1/p1p2p2/2pp1q1p/2b5/8/2N2pB1/PPP2PPP/R2Q1RK1 w - - 0 15",
+     "boardT": 297.5,
+     "fen": "r1b1r1k1/p1p2p2/2pp1q1p/2b5/8/2N2pB1/PPP2PPP/R2Q1RK1 w - - 0 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "44606941279",
+     "boardPly": 29,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Qxf3",
+     "t": 296.0,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The plan is to trade queens and reach a good endgame.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1r1k1/p1p2p2/2pp1q1p/2b5/8/2N2pB1/PPP2PPP/R2Q1RK1 w - - 0 15",
+     "boardT": 297.5,
+     "fen": "r1b1r1k1/p1p2p2/2pp1q1p/2b5/8/2N2QB1/PPP2PPP/R4RK1 b - - 0 15",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "44606941279",
+     "boardPly": 29,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 3,
+     "t": 296.0,
+     "boardEye": "ok"
+    }
+   ]
+  },
+  {
+   "i": 28,
+   "ideas": []
+  }
+ ]
+}

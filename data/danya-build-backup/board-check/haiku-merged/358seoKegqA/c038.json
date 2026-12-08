@@ -1,0 +1,183 @@
+{
+ "moments": [
+  {
+   "i": 170,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He says two factors led to his misevaluation of the position.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardT": 2382.5,
+     "fen": "rn1qkb1r/pp1b2pp/4pn2/2p5/2P5/8/PP2BPPP/RNBQK1NR w KQkq - 0 9",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2381.0
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Without an e-pawn, White will have permanent problems with the d4 square.",
+     "moves": [],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardT": 2382.5,
+     "fen": "rn1qkb1r/pp1b2pp/4pn2/2p5/2P5/8/PP2BPPP/RNBQK1NR w KQkq - 0 9",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2381.0
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "The semi-open f-file is the second factor behind the misjudgment.",
+     "moves": [],
+     "squares": [
+      "f-file"
+     ],
+     "pieces": [],
+     "fenBank": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardT": 2382.5,
+     "fen": "rn1qkb1r/pp1b2pp/4pn2/2p5/2P5/8/PP2BPPP/RNBQK1NR w KQkq - 0 9",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2381.0
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Black plans a knight on d4, and White's c-pawn on c4 adds to the problem there.",
+     "moves": [],
+     "squares": [
+      "d4",
+      "c4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardT": 2382.5,
+     "fen": "rn1qkb1r/pp1b2pp/4pn2/2p5/2P5/8/PP2BPPP/RNBQK1NR w KQkq - 0 9",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2381.0
+    }
+   ]
+  },
+  {
+   "i": 171,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "In Vienna-type positions the f-file becomes a one-way street for attacking the king.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardT": 2422.5,
+     "fen": "rn1k1b1r/pp3ppp/4bn2/2p5/2P5/8/PP2BPPP/RNB1K1NR w KQ - 0 10",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rn1qkb1r/pp1b1ppp/4Pn2/2p5/2P5/8/PP2BPPP/RNBQK1NR b KQkq - 0 8",
+     "boardLine": [
+      "Bxe6",
+      "Qxd8+",
+      "Kxd8"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 2415.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Bxe6 was correctly evaluated, and he thought White was quite a bit better.",
+     "moves": [
+      "Bxe6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [],
+     "fenBank": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardT": 2422.5,
+     "fen": "rn1k1b1r/pp3ppp/4bn2/2p5/2P5/8/PP2BPPP/RNB1K1NR w KQ - 0 10",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rn1qkb1r/pp1b1ppp/4Pn2/2p5/2P5/8/PP2BPPP/RNBQK1NR b KQkq - 0 8",
+     "boardLine": [
+      "Bxe6",
+      "Qxd8+",
+      "Kxd8"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 2415.2
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Not having an f-pawn is a drawback, but White's pieces are not active enough to punish Black for it.",
+     "moves": [],
+     "squares": [
+      "f-file"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardT": 2422.5,
+     "fen": "rn1k1b1r/pp3ppp/4bn2/2p5/2P5/8/PP2BPPP/RNB1K1NR w KQ - 0 10",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rn1qkb1r/pp1b1ppp/4Pn2/2p5/2P5/8/PP2BPPP/RNBQK1NR b KQkq - 0 8",
+     "boardLine": [
+      "Bxe6",
+      "Qxd8+",
+      "Kxd8"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 2415.2
+    }
+   ]
+  }
+ ]
+}

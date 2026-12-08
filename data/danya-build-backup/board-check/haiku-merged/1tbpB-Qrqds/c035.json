@@ -1,0 +1,204 @@
+{
+ "moments": [
+  {
+   "i": 116,
+   "ideas": [
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "In an old game the opponent's Bxd6 was a fork he calls the least scary ever.",
+     "moves": [
+      "Bxd6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [],
+     "fenBank": "8/p2p2R1/p1b4r/3p4/8/2P4k/P4KR1/8 b - - 21 42",
+     "boardT": 2222.5,
+     "fen": "8/p2p2R1/p1b4r/3p4/8/2P4k/P4KR1/8 b - - 21 42",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 32,
+     "t": 2223.4
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "He played the rook to the first rank at once because of the pin, and his opponent resigned.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/p2p2R1/p1b4r/3p4/8/2P4k/P4KR1/8 b - - 21 42",
+     "boardT": 2222.5,
+     "fen": "8/p2p2R1/p1b4r/3p4/8/2P4k/P4KR1/8 b - - 21 42",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 32,
+     "t": 2223.4
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Rxe4 is coming, and if Black plays f5 then Nxe4.",
+     "moves": [
+      "Rxe4",
+      "f5",
+      "Nxe4"
+     ],
+     "squares": [
+      "e4",
+      "f5"
+     ],
+     "pieces": [],
+     "fenBank": "8/p2p2R1/p1b4r/3p4/8/2P4k/P4KR1/8 b - - 21 42",
+     "boardT": 2222.5,
+     "fen": "8/p2p2R1/p1b4r/3p4/8/2P4k/P4KR1/8 b - - 21 42",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 32,
+     "t": 2223.4
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "He did not take the knight; the pin made him play the rook to the first rank straight away.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "8/p2p2R1/p1b4r/3p4/8/2P4k/P4KR1/8 b - - 21 42",
+     "boardT": 2222.5,
+     "fen": "8/p2p2R1/p1b4r/3p4/8/2P4k/P4KR1/8 b - - 21 42",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 32,
+     "t": 2223.4
+    }
+   ]
+  },
+  {
+   "i": 117,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He calls the old game totally crushing, ending in checkmate.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/p2p2R1/p1b4r/3p4/8/2P4k/P4KR1/8 b - - 21 42",
+     "boardT": 2242.5,
+     "fen": "8/p2p2R1/p1b4r/3p4/8/2P4k/P4KR1/8 b - - 21 42",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 33,
+     "t": 2243.6
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "This shows how dangerous this opening can be against the other side.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/p2p2R1/p1b4r/3p4/8/2P4k/P4KR1/8 b - - 21 42",
+     "boardT": 2242.5,
+     "fen": "8/p2p2R1/p1b4r/3p4/8/2P4k/P4KR1/8 b - - 21 42",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 33,
+     "t": 2243.6
+    }
+   ]
+  },
+  {
+   "i": 118,
+   "ideas": []
+  },
+  {
+   "i": 119,
+   "ideas": []
+  },
+  {
+   "i": 120,
+   "ideas": []
+  },
+  {
+   "i": 121,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "This is the correct way for White to handle this line.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2272.5,
+     "fen": "r1bqk2r/p2p1ppp/p1n1pn2/6B1/3PP3/2P5/P4PPP/R2QK1NR w KQkq - 0 9",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2274.0
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "He mocks his own Bg5 as a 'genius' move, says the accuracy was poor, and says e5 started the recovery.",
+     "moves": [
+      "Bg5",
+      "e5"
+     ],
+     "squares": [
+      "g5",
+      "e5"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2262.5,
+     "fen": "r1bqkbnr/pp1p1ppp/2n1p3/8/3PP3/8/PP3PPP/RNBQKBNR w KQkq - 0 5",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 8,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2274.0
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "He will show a high-level game where the Qh5 idea appears.",
+     "moves": [
+      "Qh5"
+     ],
+     "squares": [
+      "h5"
+     ],
+     "pieces": [],
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2272.5,
+     "fen": "r1bqk2r/p2p1ppp/p1n1pn2/6B1/3PP3/2P5/P4PPP/R2QK1NR w KQkq - 0 9",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2274.0
+    }
+   ]
+  }
+ ]
+}

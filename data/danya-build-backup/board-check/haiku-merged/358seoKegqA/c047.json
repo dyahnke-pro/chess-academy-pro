@@ -1,0 +1,156 @@
+{
+ "moments": [
+  {
+   "i": 188,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Ke7 would have caused more trouble for White, since it stops White's king reaching d6.",
+     "moves": [
+      "Ke7"
+     ],
+     "squares": [
+      "e7",
+      "d6"
+     ],
+     "pieces": [],
+     "fenBank": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardT": 2997.5,
+     "fen": "4k3/1p4p1/7p/p1P1K3/6P1/1P1R4/1r6/8 b - - 7 48",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 95,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 2995.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's Rb2 would let White drop the rook back to d3, which opened more routes for White's king.",
+     "moves": [
+      "Rb2",
+      "Rd3"
+     ],
+     "squares": [
+      "b2",
+      "d3"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardT": 2992.5,
+     "fen": "8/1p2k1p1/7p/p1PRK3/6P1/1P6/2r5/8 w - - 6 48",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "4k3/1p4p1/7p/p1PRK3/6P1/1P6/2r5/8 b - - 5 47",
+     "boardLine": [
+      "Ke7"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 2995.5
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "b4 was an accurate defence, and he kept the draw.",
+     "moves": [
+      "b4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [],
+     "fenBank": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardT": 2997.5,
+     "fen": "4k3/1p4p1/7p/p1P1K3/6P1/1P1R4/1r6/8 b - - 7 48",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 95,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 2995.5
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He could feel early that the opponent was a serious player.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "opponent-read",
+     "fenBank": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardT": 2997.5,
+     "fen": "4k3/1p4p1/7p/p1P1K3/6P1/1P1R4/1r6/8 b - - 7 48",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 95,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 2995.5
+    }
+   ]
+  },
+  {
+   "i": 189,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He will not report the opponent, but will study the game himself.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardT": 3027.5,
+     "fen": "4k3/1p4p1/7p/p1P1K3/1P1R2P1/6r1/8/8 b - - 0 50",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 99,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 3029.7
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "Comments on his videos often accuse him of judging the opponent unfairly.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta",
+     "fenBank": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardT": 3027.5,
+     "fen": "4k3/1p4p1/7p/p1P1K3/1P1R2P1/6r1/8/8 b - - 0 50",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 99,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 3029.7
+    }
+   ]
+  }
+ ]
+}

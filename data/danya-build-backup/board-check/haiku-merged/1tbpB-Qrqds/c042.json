@@ -1,0 +1,208 @@
+{
+ "moments": [
+  {
+   "i": 134,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After Ke7 there is a forced mate, which you find by checking all the knight discovered checks.",
+     "moves": [
+      "Ke7"
+     ],
+     "squares": [
+      "e7"
+     ],
+     "pieces": [],
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2717.5,
+     "fen": "2r1k3/pb1p1N1R/p3pp2/3r1n2/3P4/2P3R1/P4PP1/2K5 w - - 4 23",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "2r1k3/pb1pnN1R/p3pp2/6r1/3P4/2PR4/P4PP1/2K5 b - - 1 21",
+     "boardLine": [
+      "Rd5",
+      "Rg3",
+      "Nf5"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2710.4
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Backward knight moves are the toughest ones to spot.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2717.5,
+     "fen": "2r1k3/pb1p1N1R/p3pp2/3r1n2/3P4/2P3R1/P4PP1/2K5 w - - 4 23",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "2r1k3/pb1pnN1R/p3pp2/6r1/3P4/2PR4/P4PP1/2K5 b - - 1 21",
+     "boardLine": [
+      "Rd5",
+      "Rg3",
+      "Nf5"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2710.4
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Nd6 followed by Rxd7 is the line he mentions.",
+     "moves": [
+      "Nd6",
+      "Rxd7"
+     ],
+     "squares": [
+      "d6",
+      "d7"
+     ],
+     "pieces": [],
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2717.5,
+     "fen": "2r1k3/pb1p1N1R/p3pp2/3r1n2/3P4/2P3R1/P4PP1/2K5 w - - 4 23",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "2r1k3/pb1pnN1R/p3pp2/6r1/3P4/2PR4/P4PP1/2K5 b - - 1 21",
+     "boardLine": [
+      "Rd5",
+      "Rg3",
+      "Nf5"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2710.4
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "To find these patterns quickly, solve puzzles, especially as a beginner.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2717.5,
+     "fen": "2r1k3/pb1p1N1R/p3pp2/3r1n2/3P4/2P3R1/P4PP1/2K5 w - - 4 23",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "2r1k3/pb1pnN1R/p3pp2/6r1/3P4/2PR4/P4PP1/2K5 b - - 1 21",
+     "boardLine": [
+      "Rd5",
+      "Rg3",
+      "Nf5"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2710.4
+    }
+   ]
+  },
+  {
+   "i": 135,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Spotting these mates fast comes from solving, not from thinking or reading about it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2737.5,
+     "fen": "2r3R1/pb1pkN1R/p3pp2/3r1n2/3P4/2P5/P4PP1/2K5 w - - 6 24",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "2r1k3/pb1pnN1R/p3pp2/6r1/3P4/2PR4/P4PP1/2K5 b - - 1 21",
+     "boardLine": [
+      "Rd5",
+      "Rg3",
+      "Nf5",
+      "Rg8+",
+      "Ke7"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2744.0
+    },
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "After Nf5 White wins material back, and then d5 blasts open the position.",
+     "moves": [
+      "Nf5",
+      "d5"
+     ],
+     "squares": [
+      "f5",
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2737.5,
+     "fen": "2r3R1/pb1pkN1R/p3pp2/3r1n2/3P4/2P5/P4PP1/2K5 w - - 6 24",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "2r1k3/pb1pnN1R/p3pp2/6r1/3P4/2PR4/P4PP1/2K5 b - - 1 21",
+     "boardLine": [
+      "Rd5",
+      "Rg3",
+      "Nf5",
+      "Rg8+",
+      "Ke7"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2744.0
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Bd5 is not possible: that bishop is tied to guarding the rook.",
+     "moves": [
+      "Bd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2737.5,
+     "fen": "2r3R1/pb1pkN1R/p3pp2/3r1n2/3P4/2P5/P4PP1/2K5 w - - 6 24",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "2r1k3/pb1pnN1R/p3pp2/6r1/3P4/2PR4/P4PP1/2K5 b - - 1 21",
+     "boardLine": [
+      "Rd5",
+      "Rg3",
+      "Nf5",
+      "Rg8+",
+      "Ke7"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2744.0
+    }
+   ]
+  }
+ ]
+}

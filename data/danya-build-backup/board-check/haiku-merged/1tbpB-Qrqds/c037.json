@@ -1,0 +1,188 @@
+{
+ "moments": [
+  {
+   "i": 124,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "board",
+     "text": "Nxe4 cannot be taken, because Bf3 skewers the queen into checkmate with no queen squares.",
+     "moves": [
+      "Nxe4",
+      "Bf3"
+     ],
+     "squares": [
+      "e4",
+      "f3"
+     ],
+     "pieces": [],
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2357.5,
+     "fen": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 33,
+     "t": 2374.7
+    },
+    {
+     "kind": "piece-square",
+     "about": "general",
+     "text": "With the pawn on a3 Black cannot defend b7 with Qb4; on a2 it could.",
+     "moves": [
+      "Qb4"
+     ],
+     "squares": [
+      "a3",
+      "a2",
+      "b7",
+      "b4"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2357.5,
+     "fen": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 33,
+     "t": 2374.7
+    },
+    {
+     "kind": "king-safety",
+     "about": "general",
+     "text": "Making luft is important, because it gives the king squares and controls more.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2357.5,
+     "fen": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardCheck": "other-game",
+     "boardWhy": "other-game",
+     "boardTop": 33,
+     "t": 2374.7
+    }
+   ]
+  },
+  {
+   "i": 125,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Taking the knight would win material, but Qd4 is even stronger.",
+     "moves": [
+      "Qd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2427.5,
+     "fen": "r1b1k1r1/p2p1pP1/p1n1pq2/6pQ/3P4/2P5/P4PPP/R3K1NR w KQq - 3 13",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2408.3
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Players around 1700 in a simul could be dangerous.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2422.5,
+     "fen": "r1bqk1r1/p2p1pP1/p1n1p3/6pQ/3P4/2P5/P4PPP/R3K1NR b KQq - 2 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2408.3
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "This is how his opponent lost a simul game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2422.5,
+     "fen": "r1bqk1r1/p2p1pP1/p1n1p3/6pQ/3P4/2P5/P4PPP/R3K1NR b KQq - 2 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2408.3
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "h4 opens up the kingside.",
+     "moves": [
+      "h4"
+     ],
+     "squares": [
+      "h4"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2422.5,
+     "fen": "r1bqk1r1/p2p1pP1/p1n1p3/6pQ/3P4/2P5/P4PPP/R3K1NR b KQq - 2 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2408.3
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "He says he castled here by accident and that a knight move should have been played.",
+     "moves": [
+      "O-O"
+     ],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2422.5,
+     "fen": "r1bqk1r1/p2p1pP1/p1n1p3/6pQ/3P4/2P5/P4PPP/R3K1NR b KQq - 2 12",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 23,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2408.3
+    }
+   ]
+  }
+ ]
+}

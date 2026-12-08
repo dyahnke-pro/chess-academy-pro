@@ -1,0 +1,336 @@
+{
+ "moments": [
+  {
+   "i": 36,
+   "ideas": []
+  },
+  {
+   "i": 37,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "If Black plays e5, White will cross that bridge when they get there.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "r2q1rk1/pp1bb1p1/2n1pn1p/2p5/2P4B/2N2N2/PP2BPPP/R2Q1RK1 b - - 1 13",
+     "boardT": 497.5,
+     "fen": "r2q1rk1/pp1bb1p1/2n1pn1p/2p5/2P4B/2N2N2/PP2BPPP/R2Q1RK1 b - - 1 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 496.0
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Bh4 is the typical retreating move.",
+     "moves": [
+      "Bh4"
+     ],
+     "squares": [
+      "h4"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "h4"
+      }
+     ],
+     "fenBank": "r2q1rk1/pp1bb1p1/2n1pn1p/2p5/2P4B/2N2N2/PP2BPPP/R2Q1RK1 b - - 1 13",
+     "boardT": 492.5,
+     "fen": "r2q1rk1/pp1bb1p1/2n1pn1p/2p5/2P4B/2N2N2/PP2BPPP/R2Q1RK1 b - - 1 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Bh4",
+     "t": 496.0
+    }
+   ]
+  },
+  {
+   "i": 38,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "He had kind of expected Nh5.",
+     "moves": [
+      "Nh5"
+     ],
+     "squares": [
+      "h5"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "h5"
+      }
+     ],
+     "fenBank": "r2q1rk1/pp1bb1p1/2n1p2p/2p4n/2P4B/2N2N2/PP2BPPP/R2Q1RK1 w - - 2 14",
+     "boardT": 517.5,
+     "fen": "r2q1rk1/pp1bb1p1/2n1p2p/2p4n/2P4B/2N2N2/PP2BPPP/R2Q1RK1 w - - 2 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 515.4
+    },
+    {
+     "kind": "trade",
+     "about": "try",
+     "text": "Black's position leads to a trade of the dark-squared bishops, which White is not forced to enter.",
+     "moves": [
+      "Bxe7"
+     ],
+     "squares": [
+      "e7"
+     ],
+     "pieces": [],
+     "fenBank": "r2q1rk1/pp1bb1p1/2n1p2p/2p4n/2P4B/2N2N2/PP2BPPP/R2Q1RK1 w - - 2 14",
+     "boardT": 517.5,
+     "fen": "r2q1rk1/pp1bb1p1/2n1p2p/2p4n/2P4B/2N2N2/PP2BPPP/R2Q1RK1 w - - 2 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 515.4
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "White can drop the bishop back to g3, a prospect people often forget.",
+     "moves": [
+      "Bg3"
+     ],
+     "squares": [
+      "g3"
+     ],
+     "pieces": [],
+     "fenBank": "r2q1rk1/pp1bb1p1/2n1p2p/2p4n/2P4B/2N2N2/PP2BPPP/R2Q1RK1 w - - 2 14",
+     "boardT": 517.5,
+     "fen": "r2q1rk1/pp1bb1p1/2n1p2p/2p4n/2P4B/2N2N2/PP2BPPP/R2Q1RK1 w - - 2 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 515.4
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Retreating to g3 keeps both of White's bishops on the board.",
+     "moves": [
+      "Bg3"
+     ],
+     "squares": [
+      "g3"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r2q1rk1/pp1bb1p1/2n1p2p/2p4n/2P4B/2N2N2/PP2BPPP/R2Q1RK1 w - - 2 14",
+     "boardT": 517.5,
+     "fen": "r2q1rk1/pp1bb1p1/2n1p2p/2p4n/2P4B/2N2N2/PP2BPPP/R2Q1RK1 w - - 2 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 515.4
+    },
+    {
+     "kind": "piece-square",
+     "about": "try",
+     "text": "The bishop from e7 can reposition itself to f6.",
+     "moves": [],
+     "squares": [
+      "e7",
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "b",
+       "square": "e7"
+      }
+     ],
+     "fenBank": "r2q1rk1/pp1bb1p1/2n1p2p/2p4n/2P4B/2N2N2/PP2BPPP/R2Q1RK1 w - - 2 14",
+     "boardT": 517.5,
+     "fen": "r2q1rk1/pp1bb1p1/2n1p2p/2p4n/2P4B/2N2N2/PP2BPPP/R2Q1RK1 w - - 2 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 515.4
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The unstated battle in this position is for control of d4.",
+     "moves": [],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "r2q1rk1/pp1bb1p1/2n1p2p/2p4n/2P4B/2N2N2/PP2BPPP/R2Q1RK1 w - - 2 14",
+     "boardT": 517.5,
+     "fen": "r2q1rk1/pp1bb1p1/2n1p2p/2p4n/2P4B/2N2N2/PP2BPPP/R2Q1RK1 w - - 2 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 515.4
+    }
+   ]
+  },
+  {
+   "i": 39,
+   "ideas": []
+  },
+  {
+   "i": 40,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black wants at least two things; the old idea of e5 followed by a knight to d4 is less scary now.",
+     "moves": [
+      "e5",
+      "Nd4"
+     ],
+     "squares": [
+      "e5",
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "r4rk1/pp1bq1p1/2n1p2p/2p4n/2P5/2N2N2/PP2BPPP/R2Q1RK1 w - - 0 15",
+     "boardT": 547.5,
+     "fen": "r4rk1/pp1bq1p1/2n1p2p/2p4n/2P5/2N2N2/PP2BPPP/R2Q1RK1 w - - 0 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 28,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 546.1
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "After e5, Nd5 can be met, giving White an outpost of its own.",
+     "moves": [
+      "Nd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "r4rk1/pp1bq1p1/2n1p2p/2p4n/2P5/2N2N2/PP2BPPP/R2Q1RK1 w - - 0 15",
+     "boardT": 547.5,
+     "fen": "r4rk1/pp1bq1p1/2n1p2p/2p4n/2P5/2N2N2/PP2BPPP/R2Q1RK1 w - - 0 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 28,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 546.1
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "The scarier prospect for White is the knight going to f4.",
+     "moves": [
+      "Nf4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "fenBank": "r4rk1/pp1bq1p1/2n1p2p/2p4n/2P5/2N2N2/PP2BPPP/R2Q1RK1 w - - 0 15",
+     "boardT": 547.5,
+     "fen": "r4rk1/pp1bq1p1/2n1p2p/2p4n/2P5/2N2N2/PP2BPPP/R2Q1RK1 w - - 0 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 28,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 546.1
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "g3 weakens the king side a little, so he would not play it unless desperate.",
+     "moves": [
+      "g3"
+     ],
+     "squares": [
+      "g3"
+     ],
+     "pieces": [],
+     "fenBank": "r4rk1/pp1bq1p1/2n1p2p/2p4n/2P5/2N2N2/PP2BPPP/R2Q1RK1 w - - 0 15",
+     "boardT": 547.5,
+     "fen": "r4rk1/pp1bq1p1/2n1p2p/2p4n/2P5/2N2N2/PP2BPPP/R2Q1RK1 w - - 0 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 28,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 546.1
+    }
+   ]
+  }
+ ]
+}

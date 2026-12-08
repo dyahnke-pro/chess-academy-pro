@@ -1,0 +1,216 @@
+{
+ "moments": [
+  {
+   "i": 168,
+   "ideas": [
+    {
+     "kind": "history",
+     "about": "general",
+     "text": "Bishop f5 used to be the usual choice, and after Nf3 White keeps a modest edge.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardT": 2317.5,
+     "fen": "rn1qkb1r/ppp2ppp/4p3/3n1b2/3P4/5N2/PPP1BPPP/RNBQ1RK1 b kq - 1 7",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rn1qkb1r/pppbpppp/8/3n4/3P4/8/PPP1BPPP/RNBQK1NR b KQkq - 0 5",
+     "boardLine": [
+      "Bf5",
+      "Nf3",
+      "e6",
+      "O-O"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 2312.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The chess.com engine shows about 0.2, a very modest advantage for White.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardT": 2317.5,
+     "fen": "rn1qkb1r/ppp2ppp/4p3/3n1b2/3P4/5N2/PPP1BPPP/RNBQ1RK1 b kq - 1 7",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rn1qkb1r/pppbpppp/8/3n4/3P4/8/PPP1BPPP/RNBQK1NR b KQkq - 0 5",
+     "boardLine": [
+      "Bf5",
+      "Nf3",
+      "e6",
+      "O-O"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 2312.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He likes White's position, which is relatively easy to play.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardT": 2317.5,
+     "fen": "rn1qkb1r/ppp2ppp/4p3/3n1b2/3P4/5N2/PPP1BPPP/RNBQ1RK1 b kq - 1 7",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "rn1qkb1r/pppbpppp/8/3n4/3P4/8/PPP1BPPP/RNBQK1NR b KQkq - 0 5",
+     "boardLine": [
+      "Bf5",
+      "Nf3",
+      "e6",
+      "O-O"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 2312.8
+    }
+   ]
+  },
+  {
+   "i": 169,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Knight to a3 and then c3 chases the knight away.",
+     "moves": [
+      "Na3",
+      "c3"
+     ],
+     "squares": [
+      "a3",
+      "c3"
+     ],
+     "pieces": [],
+     "fenBank": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardT": 2347.5,
+     "fen": "rn1qkb1r/pp1b1ppp/4Pn2/2p5/2P5/8/PP2BPPP/RNBQK1NR b KQkq - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2346.9
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "c5 contests the centre immediately.",
+     "moves": [
+      "c5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "fenBank": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardT": 2347.5,
+     "fen": "rn1qkb1r/pp1b1ppp/4Pn2/2p5/2P5/8/PP2BPPP/RNBQK1NR b KQkq - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2346.9
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He underrated the pawn capture on c6, which he had judged a bad move.",
+     "moves": [],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [],
+     "fenBank": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardT": 2347.5,
+     "fen": "rn1qkb1r/pp1b1ppp/4Pn2/2p5/2P5/8/PP2BPPP/RNBQK1NR b KQkq - 0 8",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 15,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2346.9
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "The e6 move is obvious and very good.",
+     "moves": [
+      "e6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [],
+     "fenBank": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardT": 2332.5,
+     "fen": "rn1qkb1r/pp1bpppp/8/2pn4/2PP4/8/PP2BPPP/RNBQK1NR b KQkq - 0 6",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2346.9
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "After c4, the knight drops back to f6 and d5.",
+     "moves": [
+      "c4",
+      "Nf6",
+      "Nd5"
+     ],
+     "squares": [
+      "c4",
+      "f6",
+      "d5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "try",
+     "sub": "re-kinded",
+     "fenBank": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardT": 2327.5,
+     "fen": "rn1qkb1r/pp1bpppp/8/2pn4/3P4/8/PPP1BPPP/RNBQK1NR w KQkq - 0 6",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2346.9
+    }
+   ]
+  }
+ ]
+}

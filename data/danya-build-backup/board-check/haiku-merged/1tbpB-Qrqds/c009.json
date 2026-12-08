@@ -1,0 +1,138 @@
+{
+ "moments": [
+  {
+   "i": 33,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "If Black takes on g2, castling queen side still brings the last piece into the game.",
+     "moves": [
+      "O-O-O"
+     ],
+     "squares": [
+      "g2"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1k1r1/p2p1pq1/p1n1p3/7Q/3P3R/2P5/P4PP1/R3K1N1 w Qq - 0 15",
+     "boardT": 557.5,
+     "fen": "r1b1k1r1/p2p1pq1/p1n1p3/7Q/3P3R/2P5/P4PP1/R3K1N1 w Qq - 0 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 28,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 555.4
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "That position is as complicated as it can be, and if Black reacts well they win.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1k1r1/p2p1pq1/p1n1p3/7Q/3P3R/2P5/P4PP1/R3K1N1 w Qq - 0 15",
+     "boardT": 557.5,
+     "fen": "r1b1k1r1/p2p1pq1/p1n1p3/7Q/3P3R/2P5/P4PP1/R3K1N1 w Qq - 0 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 28,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 555.4
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "This is the best practical try available.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1k1r1/p2p1pq1/p1n1p3/7Q/3P3R/2P5/P4PP1/R3K1N1 w Qq - 0 15",
+     "boardT": 557.5,
+     "fen": "r1b1k1r1/p2p1pq1/p1n1p3/7Q/3P3R/2P5/P4PP1/R3K1N1 w Qq - 0 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 28,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 555.4
+    }
+   ]
+  },
+  {
+   "i": 34,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Castling first, which he played by mistake, allows a queen trade, so it is a mistake.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1k1r1/p2p1pq1/p1n1p3/7Q/3P3R/2P5/P4PP1/2KR2N1 b q - 1 15",
+     "boardT": 582.5,
+     "fen": "r1b1k1r1/p2p1pq1/p1n1p3/7Q/3P3R/2P5/P4PP1/2KR2N1 b q - 1 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 29,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 581.2
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "A similar mix-up happened to one of his opponents in a classical game, which led to a piece blunder.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1k1r1/p2p1pq1/p1n1p3/7Q/3P3R/2P5/P4PP1/2KR2N1 b q - 1 15",
+     "boardT": 582.5,
+     "fen": "r1b1k1r1/p2p1pq1/p1n1p3/7Q/3P3R/2P5/P4PP1/2KR2N1 b q - 1 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 29,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 581.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The move still complicates things.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1k1r1/p2p1pq1/p1n1p3/7Q/3P3R/2P5/P4PP1/2KR2N1 b q - 1 15",
+     "boardT": 582.5,
+     "fen": "r1b1k1r1/p2p1pq1/p1n1p3/7Q/3P3R/2P5/P4PP1/2KR2N1 b q - 1 15",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 29,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 581.2
+    }
+   ]
+  }
+ ]
+}

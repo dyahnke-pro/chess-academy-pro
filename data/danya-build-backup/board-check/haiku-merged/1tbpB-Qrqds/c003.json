@@ -1,0 +1,193 @@
+{
+ "moments": [
+  {
+   "i": 14,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "He expects Black to take the bishop on a6 next.",
+     "moves": [
+      "bxa6"
+     ],
+     "squares": [
+      "a6"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "prediction",
+     "fenBank": "r1bqk2r/pp1p1ppp/B1n1pn2/6B1/3PP3/2P5/P4PPP/R2QK1NR b KQkq - 0 8",
+     "boardT": 192.5,
+     "fen": "r1bqk2r/pp1p1ppp/B1n1pn2/6B1/3PP3/2P5/P4PPP/R2QK1NR b KQkq - 0 8",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 61,
+     "t": 193.0
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White is now a full piece down, and trading another pair of minor pieces made it harder.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "r1bqk2r/p2p1ppp/p1n1pn2/6B1/3PP3/2P5/P4PPP/R2QK1NR w KQkq - 0 9",
+     "boardT": 207.5,
+     "fen": "r1bqk2r/p2p1ppp/p1n1pn2/6B1/3PP3/2P5/P4PPP/R2QK1NR w KQkq - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 209.1
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "A pawn push to e5 does not win the lost piece back.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/p2p1ppp/p1n1pn2/6B1/3PP3/2P5/P4PPP/R2QK1NR w KQkq - 0 9",
+     "boardT": 207.5,
+     "fen": "r1bqk2r/p2p1ppp/p1n1pn2/6B1/3PP3/2P5/P4PPP/R2QK1NR w KQkq - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 16,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 209.1
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Black's h6 counterattacks; if the bishop goes to h4, Black's g5 attacks it and unpins the knight, and if it goes to g3 the knight is free.",
+     "moves": [
+      "h6",
+      "g5"
+     ],
+     "squares": [
+      "h6",
+      "g5",
+      "h4",
+      "g3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/p2p1ppp/p1n1pn2/6B1/3PP3/2P5/P4PPP/R2QK1NR w KQkq - 0 9",
+     "boardT": 237.5,
+     "fen": "r1bqk2r/p2p1ppp/p1n1pn2/6B1/3PP3/2P5/P4PPP/R2QK1NR w KQkq - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 16,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 239.4
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "After e5 and h6, White has an interesting try to complicate the game, and it works in some situations.",
+     "moves": [
+      "e5",
+      "h6"
+     ],
+     "squares": [
+      "e5",
+      "h6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/p2p1ppp/p1n1pn2/6B1/3PP3/2P5/P4PPP/R2QK1NR w KQkq - 0 9",
+     "boardT": 237.5,
+     "fen": "r1bqk2r/p2p1ppp/p1n1pn2/6B1/3PP3/2P5/P4PPP/R2QK1NR w KQkq - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 16,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 239.4
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "He plays e5 to complicate the game.",
+     "moves": [
+      "e5"
+     ],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/p2p1ppp/p1n1pn2/6B1/3PP3/2P5/P4PPP/R2QK1NR w KQkq - 0 9",
+     "boardT": 237.5,
+     "fen": "r1bqk2r/p2p1ppp/p1n1pn2/6B1/3PP3/2P5/P4PPP/R2QK1NR w KQkq - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 16,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 239.4
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's h6 does not really ruin Black's pawn structure.",
+     "moves": [
+      "h6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/p2p1ppp/p1n1pn2/4P1B1/3P4/2P5/P4PPP/R2QK1NR b KQkq - 0 9",
+     "boardT": 257.5,
+     "fen": "r1bqk2r/p2p1ppp/p1n1pn2/4P1B1/3P4/2P5/P4PPP/R2QK1NR b KQkq - 0 9",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 17,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 257.0,
+     "boardEye": "ok"
+    }
+   ]
+  }
+ ]
+}

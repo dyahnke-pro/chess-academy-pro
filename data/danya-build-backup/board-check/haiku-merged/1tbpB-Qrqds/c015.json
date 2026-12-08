@@ -1,0 +1,175 @@
+{
+ "moments": [
+  {
+   "i": 50,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "You often want to attack a pawn from the side, because that is much harder to stop.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2r1k3/pb1pnp2/p3p3/4N1r1/3P3R/2PR4/P4PP1/2K5 w - - 0 20",
+     "boardT": 902.5,
+     "fen": "2r1k3/pb1pnp2/p3p3/4N1r1/3P3R/2PR4/P4PP1/2K5 w - - 0 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 38,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 904.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Nf7 is harder for Black to stop than after Rf4.",
+     "moves": [
+      "Nf7",
+      "Rf4"
+     ],
+     "squares": [
+      "f7",
+      "f4"
+     ],
+     "pieces": [],
+     "fenBank": "2r1k3/pb1pnp2/p3p3/4N1r1/3P3R/2PR4/P4PP1/2K5 w - - 0 20",
+     "boardT": 902.5,
+     "fen": "2r1k3/pb1pnp2/p3p3/4N1r1/3P3R/2PR4/P4PP1/2K5 w - - 0 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 38,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 904.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "There is an immediate refutation for Black, which he sees.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2r1k3/pb1pnp2/p3p3/4N1r1/3P3R/2PR4/P4PP1/2K5 w - - 0 20",
+     "boardT": 902.5,
+     "fen": "2r1k3/pb1pnp2/p3p3/4N1r1/3P3R/2PR4/P4PP1/2K5 w - - 0 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 38,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 904.2
+    }
+   ]
+  },
+  {
+   "i": 51,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "He hopes Black misses and plays f6.",
+     "moves": [
+      "f6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "prediction",
+     "fenBank": "2r1k3/pb1pnp1R/p3p3/4N1r1/3P4/2PR4/P4PP1/2K5 b - - 1 20",
+     "boardT": 927.5,
+     "fen": "2r1k3/pb1pnp1R/p3p3/4N1r1/3P4/2PR4/P4PP1/2K5 b - - 1 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 39,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 928.3,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He thinks, if his understanding of this level is right, there is a non-zero chance of pulling off a miracle.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "2r1k3/pb1pnp1R/p3p3/4N1r1/3P4/2PR4/P4PP1/2K5 b - - 1 20",
+     "boardT": 927.5,
+     "fen": "2r1k3/pb1pnp1R/p3p3/4N1r1/3P4/2PR4/P4PP1/2K5 b - - 1 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 39,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 928.3,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Bb4 is the strong reply that Black finds, but the game is not over after it.",
+     "moves": [
+      "Bb4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [],
+     "fenBank": "2r1k3/pb1pnp1R/p3p3/4N1r1/3P4/2PR4/P4PP1/2K5 b - - 1 20",
+     "boardT": 927.5,
+     "fen": "2r1k3/pb1pnp1R/p3p3/4N1r1/3P4/2PR4/P4PP1/2K5 b - - 1 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 39,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 928.3,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Put yourself in the opponent's shoes: he may not know the move exists.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2r1k3/pb1pnp1R/p3p3/4N1r1/3P4/2PR4/P4PP1/2K5 b - - 1 20",
+     "boardT": 927.5,
+     "fen": "2r1k3/pb1pnp1R/p3p3/4N1r1/3P4/2PR4/P4PP1/2K5 b - - 1 20",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 39,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 928.3,
+     "boardEye": "ok"
+    }
+   ]
+  }
+ ]
+}

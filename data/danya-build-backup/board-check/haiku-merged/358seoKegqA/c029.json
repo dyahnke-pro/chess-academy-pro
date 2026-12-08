@@ -1,0 +1,244 @@
+{
+ "moments": [
+  {
+   "i": 129,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "try",
+     "text": "A tricky king move is his idea, meant to make Black's path look easy.",
+     "moves": [
+      "Kb8"
+     ],
+     "squares": [
+      "b8"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "w",
+       "square": "e5"
+      }
+     ],
+     "boardCheck": "fixed",
+     "fenBank": "4k3/1p4p1/7p/1PP1K3/3R2P1/p5r1/8/8 w - - 0 52",
+     "boardT": 1857.5,
+     "fen": "3k4/1Kr3p1/7p/1P6/R5P1/p7/8/8 w - - 3 57",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 112,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1862.2
+    }
+   ]
+  },
+  {
+   "i": 130,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Once the pawn reaches b7, a king on a7 becomes unassailable.",
+     "moves": [
+      "b7",
+      "Ka7"
+     ],
+     "squares": [
+      "b7",
+      "a7"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "b5"
+      }
+     ],
+     "fenBank": "4k3/1p4p1/3K3p/1PP5/3R2P1/p5r1/8/8 b - - 1 52",
+     "boardT": 1877.5,
+     "fen": "2rk4/K5p1/7p/1P6/R5P1/p7/8/8 b - - 6 58",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 115,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1876.9
+    }
+   ]
+  },
+  {
+   "i": 131,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Stopping Black's checks on the a-file matters, and he plans Ka6.",
+     "moves": [
+      "Ka6"
+     ],
+     "squares": [
+      "a6"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "w",
+       "square": "d6"
+      }
+     ],
+     "boardCheck": "fixed",
+     "fenBank": "3k4/1p4p1/3K3p/1PP5/3R2P1/p5r1/8/8 w - - 2 53",
+     "boardT": 1887.5,
+     "fen": "3k4/K1r3p1/7p/1P6/R5P1/p7/8/8 w - - 7 59",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 116,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1897.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Black can draw with very accurate play, and the difficult move may be the only one that holds.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3k4/1p4p1/3K3p/1PP5/3R2P1/p5r1/8/8 w - - 2 53",
+     "boardT": 1897.5,
+     "fen": "3k4/2r3p1/K6p/1P6/R5P1/p7/8/8 b - - 8 59",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 117,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1897.8
+    }
+   ]
+  },
+  {
+   "i": 132,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "b6 comes next, and if Kc8 then Ka7, and they are almost there.",
+     "moves": [
+      "b6",
+      "Kc8",
+      "Ka7"
+     ],
+     "squares": [
+      "b6",
+      "c8",
+      "a7"
+     ],
+     "pieces": [],
+     "fenBank": "3k4/1p4p1/2PK3p/1P6/3R2P1/p5r1/8/8 b - - 0 53",
+     "boardT": 1907.5,
+     "fen": "3k4/6p1/K6p/1P6/R5P1/p1r5/8/8 w - - 9 60",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 118,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1913.2
+    }
+   ]
+  },
+  {
+   "i": 133,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He says it is probably still a draw, though they are very close to winning.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3k4/6p1/2pK3p/1P6/3R2P1/p5r1/8/8 w - - 0 54",
+     "boardT": 1922.5,
+     "fen": "2k5/6p1/KP5p/8/R5P1/p1r5/8/8 w - - 1 61",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 120,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1922.8
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Ka7 is the king route he has in mind.",
+     "moves": [
+      "Ka7"
+     ],
+     "squares": [
+      "a7"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "w",
+       "square": "d6"
+      }
+     ],
+     "boardCheck": "fixed",
+     "fenBank": "3k4/6p1/2pK3p/1P6/3R2P1/p5r1/8/8 w - - 0 54",
+     "boardT": 1922.5,
+     "fen": "2k5/6p1/KP5p/8/R5P1/p1r5/8/8 w - - 1 61",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 120,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1922.8
+    }
+   ]
+  },
+  {
+   "i": 134,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He says Black finds the drawing move.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3k4/6p1/2pK3p/1P6/R5P1/p5r1/8/8 b - - 1 54",
+     "boardT": 1932.5,
+     "fen": "2k5/K5p1/1P5p/8/R5P1/pr6/8/8 w - - 3 62",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 122,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1933.1
+    }
+   ]
+  }
+ ]
+}

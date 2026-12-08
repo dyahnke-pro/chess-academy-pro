@@ -1,0 +1,106 @@
+{
+ "moments": [
+  {
+   "i": 144,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "d4 is actually a good move; after Kh2, White can play cxd4 and restart the process.",
+     "moves": [
+      "d4",
+      "Kh2",
+      "cxd4"
+     ],
+     "squares": [
+      "d4",
+      "h2"
+     ],
+     "pieces": [],
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 3047.5,
+     "fen": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 61,
+     "t": 3046.1
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Opening the bishop too late prevents Kg1 but not the second threat.",
+     "moves": [
+      "Kg1"
+     ],
+     "squares": [
+      "g1"
+     ],
+     "pieces": [],
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 3047.5,
+     "fen": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 61,
+     "t": 3046.1
+    }
+   ]
+  },
+  {
+   "i": 145,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He hopes viewers found the deliberate piece blunder instructive.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta",
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 3077.5,
+     "fen": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 61,
+     "t": 3079.6
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He usually reaches a winning position from the opening, which leaves a gap in these speedruns.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 3077.5,
+     "fen": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 61,
+     "t": 3079.6
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He might repeat this at a stronger level, about 1700, to build enough complications to win.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 3077.5,
+     "fen": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 61,
+     "t": 3079.6
+    }
+   ]
+  },
+  {
+   "i": 146,
+   "ideas": []
+  }
+ ]
+}

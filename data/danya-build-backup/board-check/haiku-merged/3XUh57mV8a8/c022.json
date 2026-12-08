@@ -1,0 +1,174 @@
+{
+ "moments": [
+  {
+   "i": 120,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Bishop to d6 then d5, or Be6 to grind on the queenside.",
+     "moves": [
+      "Bd6",
+      "d5",
+      "Be6"
+     ],
+     "squares": [
+      "d6",
+      "d5",
+      "e6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqr1k1/p1p2pp1/2pp1n1p/8/1b2P2B/2NB4/PPP2PPP/R2Q1RK1 b - - 3 13",
+     "boardT": 1102.5,
+     "fen": "8/p1p2p2/2pp1k1p/8/8/2P3P1/PP2KP2/8 w - - 1 27",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "44606941279",
+     "boardPly": 52,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1093.5
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "After the bishop trade, White no longer touches c7.",
+     "moves": [],
+     "squares": [
+      "c7"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqr1k1/p1p2pp1/2pp1n1p/8/1b2P2B/2NB4/PPP2PPP/R2Q1RK1 b - - 3 13",
+     "boardT": 1102.5,
+     "fen": "8/p1p2p2/2pp1k1p/8/8/2P3P1/PP2KP2/8 w - - 1 27",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "44606941279",
+     "boardPly": 52,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1093.5
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "Black can create a passed pawn later in the endgame.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqr1k1/p1p2pp1/2pp1n1p/8/1b2P2B/2NB4/PPP2PPP/R2Q1RK1 b - - 3 13",
+     "boardT": 1102.5,
+     "fen": "8/p1p2p2/2pp1k1p/8/8/2P3P1/PP2KP2/8 w - - 1 27",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "44606941279",
+     "boardPly": 52,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1093.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He thinks this is a win for Black and that White cannot draw.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqr1k1/p1p2pp1/2pp1n1p/8/1b2P2B/2NB4/PPP2PPP/R2Q1RK1 b - - 3 13",
+     "boardT": 1102.5,
+     "fen": "8/p1p2p2/2pp1k1p/8/8/2P3P1/PP2KP2/8 w - - 1 27",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "44606941279",
+     "boardPly": 52,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1093.5
+    }
+   ]
+  },
+  {
+   "i": 121,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He thinks it is a win for Black, but wants to check the engine.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqr1k1/p1p2pp1/2pp1n1p/8/1b2P2B/2NB4/PPP2PPP/R2Q1RK1 b - - 3 13",
+     "boardT": 1122.5,
+     "fen": "8/p1p2p2/2pp3p/4k3/8/2P1K1P1/PP3P2/8 b - - 4 28",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "8/p1p2p2/2pp3p/4k3/8/2P2KP1/PP3P2/8 w - - 3 28",
+     "boardLine": [
+      "Ke3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1124.2
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "The f4 check is a big mistake for White.",
+     "moves": [
+      "f4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqr1k1/p1p2pp1/2pp1n1p/8/1b2P2B/2NB4/PPP2PPP/R2Q1RK1 b - - 3 13",
+     "boardT": 1122.5,
+     "fen": "8/p1p2p2/2pp3p/4k3/8/2P1K1P1/PP3P2/8 b - - 4 28",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "8/p1p2p2/2pp3p/4k3/8/2P2KP1/PP3P2/8 w - - 3 28",
+     "boardLine": [
+      "Ke3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1124.2
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "White's only chance is to keep the king central and stop a passed pawn.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqr1k1/p1p2pp1/2pp1n1p/8/1b2P2B/2NB4/PPP2PPP/R2Q1RK1 b - - 3 13",
+     "boardT": 1122.5,
+     "fen": "8/p1p2p2/2pp3p/4k3/8/2P1K1P1/PP3P2/8 b - - 4 28",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "8/p1p2p2/2pp3p/4k3/8/2P2KP1/PP3P2/8 w - - 3 28",
+     "boardLine": [
+      "Ke3"
+     ],
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1124.2
+    }
+   ]
+  }
+ ]
+}

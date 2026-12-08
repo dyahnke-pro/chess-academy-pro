@@ -1,0 +1,294 @@
+{
+ "moments": [
+  {
+   "i": 84,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Rf7 and Rf2 both work, and the choice barely matters.",
+     "moves": [
+      "Rf7",
+      "Rf2"
+     ],
+     "squares": [
+      "f7",
+      "f2"
+     ],
+     "pieces": [],
+     "fenBank": "2r2k2/pb1p3R/p5P1/3p4/4np2/2PR4/PK6/8 b - - 2 28",
+     "boardT": 1737.5,
+     "fen": "2r5/pb1p4/p7/3p4/7k/2P3R1/PK3R2/8 w - - 4 34",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 66,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1727.8
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Black's Rc4 is meant to hold off mate with Rh2+ and then Rh4.",
+     "moves": [
+      "Rc4",
+      "Rh2+",
+      "Rh4"
+     ],
+     "squares": [
+      "c4",
+      "h2",
+      "h4"
+     ],
+     "pieces": [],
+     "fenBank": "2r2k2/pb1p3R/p5P1/3p4/4np2/2PR4/PK6/8 b - - 2 28",
+     "boardT": 1737.5,
+     "fen": "2r5/pb1p4/p7/3p4/7k/2P3R1/PK3R2/8 w - - 4 34",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 66,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1727.8
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "White plays Rf2 now.",
+     "moves": [
+      "Rf2"
+     ],
+     "squares": [
+      "f2"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "2r2k2/pb1p3R/p5P1/3p4/4np2/2PR4/PK6/8 b - - 2 28",
+     "boardT": 1717.5,
+     "fen": "2r5/pb1p4/p7/3p3k/5R2/2P3R1/PK6/8 w - - 2 33",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 64,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1727.8
+    }
+   ]
+  },
+  {
+   "i": 85,
+   "ideas": [
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Move rooks as far from the enemy king as possible, and keep them active.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2r2k2/pb1p3R/p4nP1/3p4/5p2/2PR4/PK6/8 w - - 3 29",
+     "boardT": 1747.5,
+     "fen": "2r5/pb1p4/p7/3p4/7k/2P3R1/PK3R2/8 w - - 4 34",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 66,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1746.4
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Rg7 keeps the rook active, and it squeezes more out of the position.",
+     "moves": [
+      "Rg7"
+     ],
+     "squares": [
+      "g7"
+     ],
+     "pieces": [],
+     "fenBank": "2r2k2/pb1p3R/p4nP1/3p4/5p2/2PR4/PK6/8 w - - 3 29",
+     "boardT": 1747.5,
+     "fen": "2r5/pb1p4/p7/3p4/7k/2P3R1/PK3R2/8 w - - 4 34",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 66,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1746.4
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Retreating to g1 is not the best; the rook should stay active.",
+     "moves": [
+      "Rg1"
+     ],
+     "squares": [
+      "g1"
+     ],
+     "pieces": [],
+     "fenBank": "2r2k2/pb1p3R/p4nP1/3p4/5p2/2PR4/PK6/8 w - - 3 29",
+     "boardT": 1747.5,
+     "fen": "2r5/pb1p4/p7/3p4/7k/2P3R1/PK3R2/8 w - - 4 34",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 66,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1746.4
+    }
+   ]
+  },
+  {
+   "i": 86,
+   "ideas": []
+  },
+  {
+   "i": 87,
+   "ideas": []
+  },
+  {
+   "i": 88,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Rf6 is a kind of insurance policy.",
+     "moves": [
+      "Rf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "fenBank": "2r3k1/pb1p4/p4RP1/3p4/5p2/2PR4/PK6/8 b - - 0 30",
+     "boardT": 1757.5,
+     "fen": "2r5/pb1p2R1/p7/3p4/7k/2P5/PK3R2/8 b - - 5 34",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 67,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 1756.3,
+     "boardEye": "ok"
+    }
+   ]
+  },
+  {
+   "i": 89,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "If the ladder mate fails, White can still capture the pawn on d7 and win by collecting the queenside pawns.",
+     "moves": [],
+     "squares": [
+      "d7"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "2r5/pb1p2k1/p4RP1/3p4/5p2/2PR4/PK6/8 w - - 1 31",
+     "boardT": 1777.5,
+     "fen": "2r5/pb1p2R1/p7/3p4/8/2P4k/PK3R2/8 w - - 6 35",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 68,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1775.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "White is also up material.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "2r5/pb1p2k1/p4RP1/3p4/5p2/2PR4/PK6/8 w - - 1 31",
+     "boardT": 1777.5,
+     "fen": "2r5/pb1p2R1/p7/3p4/8/2P4k/PK3R2/8 w - - 6 35",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 68,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1775.8
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Rc6 is one candidate, but Rf6 is not quite right, and he is going to play a very tricky move.",
+     "moves": [
+      "Rc6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "2r5/pb1p2k1/p4RP1/3p4/5p2/2PR4/PK6/8 w - - 1 31",
+     "boardT": 1777.5,
+     "fen": "2r5/pb1p2R1/p7/3p4/8/2P4k/PK3R2/8 w - - 6 35",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 68,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1775.8
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "White needs to keep over-extending Black's forces.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "2r5/pb1p2k1/p4RP1/3p4/5p2/2PR4/PK6/8 w - - 1 31",
+     "boardT": 1777.5,
+     "fen": "2r5/pb1p2R1/p7/3p4/8/2P4k/PK3R2/8 w - - 6 35",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 68,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1775.8
+    }
+   ]
+  }
+ ]
+}

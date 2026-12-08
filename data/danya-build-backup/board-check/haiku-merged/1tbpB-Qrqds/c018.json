@@ -1,0 +1,130 @@
+{
+ "moments": [
+  {
+   "i": 57,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "After Rd5, getting out of the pin with c4 is a potential idea.",
+     "moves": [
+      "Rd5",
+      "c4"
+     ],
+     "squares": [
+      "c4"
+     ],
+     "pieces": [],
+     "fenBank": "2r1k3/pb1pnN1R/p3pp2/6r1/3P4/2PR4/P4PP1/2K5 b - - 1 21",
+     "boardT": 1062.5,
+     "fen": "2r1k3/pb1pnN1R/p3pp2/6r1/3P4/2PR4/P4PP1/2K5 b - - 1 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 41,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 1063.4,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "A rook on c8 would guard the c4 square.",
+     "moves": [],
+     "squares": [
+      "c8",
+      "c4"
+     ],
+     "pieces": [],
+     "fenBank": "2r1k3/pb1pnN1R/p3pp2/6r1/3P4/2PR4/P4PP1/2K5 b - - 1 21",
+     "boardT": 1062.5,
+     "fen": "2r1k3/pb1pnN1R/p3pp2/6r1/3P4/2PR4/P4PP1/2K5 b - - 1 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 41,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 1063.4,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "The opponent is starting to feel fear, though not yet crumbling.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "kindWas": "other",
+     "sub": "opponent-read",
+     "fenBank": "2r1k3/pb1pnN1R/p3pp2/6r1/3P4/2PR4/P4PP1/2K5 b - - 1 21",
+     "boardT": 1062.5,
+     "fen": "2r1k3/pb1pnN1R/p3pp2/6r1/3P4/2PR4/P4PP1/2K5 b - - 1 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 41,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 1063.4,
+     "boardEye": "ok"
+    }
+   ]
+  },
+  {
+   "i": 58,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Students get overwhelmed when there is more than one threat, and scary ideas can cause panic and blunders.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2r1k3/pb1pnN1R/p3pp2/6r1/3P4/2PR4/P4PP1/2K5 b - - 1 21",
+     "boardT": 1077.5,
+     "fen": "2r1k3/pb1pnN1R/p3pp2/6r1/3P4/2PR4/P4PP1/2K5 b - - 1 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 41,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 1090.8,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "As Black, nip it in the bud: break the position into its parts and ask exactly where the danger comes from.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2r1k3/pb1pnN1R/p3pp2/6r1/3P4/2PR4/P4PP1/2K5 b - - 1 21",
+     "boardT": 1077.5,
+     "fen": "2r1k3/pb1pnN1R/p3pp2/6r1/3P4/2PR4/P4PP1/2K5 b - - 1 21",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 41,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 1090.8,
+     "boardEye": "ok"
+    }
+   ]
+  }
+ ]
+}

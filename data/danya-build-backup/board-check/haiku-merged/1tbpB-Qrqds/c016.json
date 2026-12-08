@@ -1,0 +1,106 @@
+{
+ "moments": [
+  {
+   "i": 52,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "The likeliest outcome is a loss, since being a piece down against a decent player usually loses.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2r1k3/pb1pnp1R/p3p3/4N1r1/3P4/2PR4/P4PP1/2K5 b - - 1 20",
+     "boardT": 952.5,
+     "fen": "2r1k3/pb1pnp1R/p3p3/4N1r1/3P4/2PR4/P4PP1/2K5 b - - 1 20",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 62,
+     "t": 952.0
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He understands how players at this level tend to think.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2r1k3/pb1pnp1R/p3p3/4N1r1/3P4/2PR4/P4PP1/2K5 b - - 1 20",
+     "boardT": 952.5,
+     "fen": "2r1k3/pb1pnp1R/p3p3/4N1r1/3P4/2PR4/P4PP1/2K5 b - - 1 20",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 62,
+     "t": 952.0
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Nf7 here is the exciting move.",
+     "moves": [
+      "Nf7"
+     ],
+     "squares": [
+      "f7"
+     ],
+     "pieces": [],
+     "fenBank": "2r1k3/pb1pnp1R/p3p3/4N1r1/3P4/2PR4/P4PP1/2K5 b - - 1 20",
+     "boardT": 952.5,
+     "fen": "2r1k3/pb1pnp1R/p3p3/4N1r1/3P4/2PR4/P4PP1/2K5 b - - 1 20",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 62,
+     "t": 952.0
+    }
+   ]
+  },
+  {
+   "i": 53,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White is getting somewhere with the plan.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "2r1k3/pb1pnp1R/p3p3/4N1r1/3P4/2PR4/P4PP1/2K5 b - - 1 20",
+     "boardT": 977.5,
+     "fen": "2r1k3/pb1pn2R/p3pp2/4N1r1/3P4/2PR4/P4PP1/2K5 w - - 0 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 40,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 975.7
+    }
+   ]
+  },
+  {
+   "i": 54,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Taking one of the rooks no longer works, because the knight gets to d6.",
+     "moves": [],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [],
+     "fenBank": "2r1k3/pb1pn2R/p3pp2/4N1r1/3P4/2PR4/P4PP1/2K5 w - - 0 21",
+     "boardT": 992.5,
+     "fen": "2r1k3/pb1pn2R/p3pp2/4N1r1/3P4/2PR4/P4PP1/2K5 w - - 0 21",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 61,
+     "t": 991.4
+    }
+   ]
+  }
+ ]
+}

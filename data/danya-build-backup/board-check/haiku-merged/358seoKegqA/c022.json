@@ -1,0 +1,132 @@
+{
+ "moments": [
+  {
+   "i": 96,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "There are three options here; the gutsy one is a4, keeping the queenside pawns and playing for the win.",
+     "moves": [
+      "a4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "a2"
+      }
+     ],
+     "fenBank": "3r2k1/pp4p1/4q2p/5R2/2P1p1P1/1P2Q3/P5KP/8 b - - 2 37",
+     "boardT": 1437.5,
+     "fen": "6k1/pp4p1/4q2p/8/2P1pRP1/1P2Q3/P5KP/r7 w - - 5 39",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 76,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1437.3
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "a4 is risky because a rook check on the second rank can leave the king very easily mated.",
+     "moves": [
+      "a4"
+     ],
+     "squares": [
+      "a4",
+      "a2"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "w",
+       "square": "g2"
+      }
+     ],
+     "fenBank": "3r2k1/pp4p1/4q2p/5R2/2P1p1P1/1P2Q3/P5KP/8 b - - 2 37",
+     "boardT": 1437.5,
+     "fen": "6k1/pp4p1/4q2p/8/2P1pRP1/1P2Q3/P5KP/r7 w - - 5 39",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 76,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1437.3
+    }
+   ]
+  },
+  {
+   "i": 97,
+   "ideas": [
+    {
+     "kind": "trade",
+     "about": "try",
+     "text": "Taking on e4 is the key move, since a queen trade is the fastest way out of this position.",
+     "moves": [
+      "Qxe4",
+      "Rxe4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "3r2k1/pp4p1/4q2p/5R2/2P1p1P1/1P2Q3/P5KP/8 b - - 2 37",
+     "boardT": 1462.5,
+     "fen": "6k1/pp4p1/4q2p/8/2P1pRP1/1P2Q3/P5KP/r7 w - - 5 39",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 76,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1464.2,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "practical",
+     "about": "try",
+     "text": "In bullet he would make the all-in capture on e4 with the queen, but he prefers the rook capture here.",
+     "moves": [
+      "Qxe4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "e3"
+      }
+     ],
+     "fenBank": "3r2k1/pp4p1/4q2p/5R2/2P1p1P1/1P2Q3/P5KP/8 b - - 2 37",
+     "boardT": 1462.5,
+     "fen": "6k1/pp4p1/4q2p/8/2P1pRP1/1P2Q3/P5KP/r7 w - - 5 39",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 76,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1464.2,
+     "boardEye": "ok"
+    }
+   ]
+  }
+ ]
+}

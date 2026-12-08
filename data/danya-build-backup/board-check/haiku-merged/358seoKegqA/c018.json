@@ -1,0 +1,215 @@
+{
+ "moments": [
+  {
+   "i": 77,
+   "ideas": [
+    {
+     "kind": "tactic-missed",
+     "about": "board",
+     "text": "His king on g2 is exposed to a knight landing on e3, a shot he did not see.",
+     "moves": [
+      "Ne3+"
+     ],
+     "squares": [
+      "e3",
+      "g2"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "w",
+       "square": "g2"
+      }
+     ],
+     "boardCheck": "fixed",
+     "fenBank": "3r2k1/pp4p1/5q1p/4p3/2P5/6P1/PP2Q1KP/5R2 b - - 1 29",
+     "boardT": 1172.5,
+     "fen": "3r2k1/pp4p1/4q2p/8/2P1p3/1P4PK/P3Q2P/5R2 w - - 1 32",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 62,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1172.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He expects to be a pawn down in the endgame and aims to hold it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r2k1/pp4p1/5q1p/4p3/2P5/6P1/PP2Q1KP/5R2 b - - 1 29",
+     "boardT": 1172.5,
+     "fen": "3r2k1/pp4p1/4q2p/8/2P1p3/1P4PK/P3Q2P/5R2 w - - 1 32",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 62,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1172.8
+    }
+   ]
+  },
+  {
+   "i": 78,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "A rook endgame a pawn down is his only real chance, since the king on g2 line was simply losing.",
+     "moves": [
+      "Qc6+"
+     ],
+     "squares": [
+      "g2"
+     ],
+     "pieces": [],
+     "fenBank": "3r2k1/pp4p1/2q4p/4p3/2P5/6P1/PP2Q1KP/5R2 w - - 2 30",
+     "boardT": 1177.5,
+     "fen": "3r2k1/pp4p1/4q2p/8/2P1p1Q1/1P4PK/P6P/5R2 b - - 2 32",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 63,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1182.4
+    }
+   ]
+  },
+  {
+   "i": 79,
+   "ideas": [
+    {
+     "kind": "king-safety",
+     "about": "board",
+     "text": "Kh3 was played so that he would not get mated.",
+     "moves": [
+      "Kh3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "w",
+       "square": "h3"
+      }
+     ],
+     "fenBank": "3r2k1/pp4p1/2q4p/4p3/2P5/6PK/PP2Q2P/5R2 b - - 3 30",
+     "boardT": 1187.5,
+     "fen": "3r2k1/pp4p1/2q4p/4p3/2P5/6PK/PP2Q2P/5R2 b - - 3 30",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 62,
+     "t": 1189.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "The position is borderline lost, with some drawing chances in the endgame.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r2k1/pp4p1/2q4p/4p3/2P5/6PK/PP2Q2P/5R2 b - - 3 30",
+     "boardT": 1187.5,
+     "fen": "3r2k1/pp4p1/2q4p/4p3/2P5/6PK/PP2Q2P/5R2 b - - 3 30",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 62,
+     "t": 1189.5
+    }
+   ]
+  },
+  {
+   "i": 80,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "The endgame may even be a draw, though he is not certain.",
+     "moves": [
+      "e4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [],
+     "fenBank": "3r2k1/pp4p1/2q4p/8/2P1p3/6PK/PP2Q2P/5R2 w - - 0 31",
+     "boardT": 1202.5,
+     "fen": "3r2k1/pp4p1/7p/4q3/2P1p1Q1/1P4PK/P6P/5R2 w - - 3 33",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 64,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1199.5,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "If Black becomes over-ambitious here, White can still lose.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r2k1/pp4p1/2q4p/8/2P1p3/6PK/PP2Q2P/5R2 w - - 0 31",
+     "boardT": 1202.5,
+     "fen": "3r2k1/pp4p1/7p/4q3/2P1p1Q1/1P4PK/P6P/5R2 w - - 3 33",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 64,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1199.5,
+     "boardEye": "ok"
+    }
+   ]
+  },
+  {
+   "i": 81,
+   "ideas": [
+    {
+     "kind": "trade",
+     "about": "general",
+     "text": "He is surprised his opponent avoided a queen trade, and the game is pretty easy to control for White.",
+     "moves": [
+      "b3"
+     ],
+     "squares": [
+      "b3"
+     ],
+     "pieces": [],
+     "fenBank": "3r2k1/pp4p1/2q4p/8/2P1p3/1P4PK/P3Q2P/5R2 b - - 0 31",
+     "boardT": 1207.5,
+     "fen": "3r2k1/pp4p1/7p/4q3/2P1p1Q1/1P4PK/P6P/5R2 w - - 3 33",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 64,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1209.7,
+     "boardEye": "ok"
+    }
+   ]
+  }
+ ]
+}

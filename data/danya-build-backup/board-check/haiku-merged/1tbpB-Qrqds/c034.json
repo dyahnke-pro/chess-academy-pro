@@ -1,0 +1,127 @@
+{
+ "moments": [
+  {
+   "i": 113,
+   "ideas": [
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "He played the Alapin all through his early career, until around 1900.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/p2p2R1/p1b4r/3p4/8/2P1K3/P5Rk/8 b - - 19 41",
+     "boardT": 2162.5,
+     "fen": "8/p2p2R1/p1b4r/3p4/8/2P1K3/P5Rk/8 b - - 19 41",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 31,
+     "t": 2161.0
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "White should simply develop the knights, Nf3 and Nc3, in this position.",
+     "moves": [
+      "Nf3",
+      "Nc3"
+     ],
+     "squares": [
+      "f3",
+      "c3"
+     ],
+     "pieces": [],
+     "fenBank": "8/p2p2R1/p1b4r/3p4/8/2P1K3/P5Rk/8 b - - 19 41",
+     "boardT": 2162.5,
+     "fen": "8/p2p2R1/p1b4r/3p4/8/2P1K3/P5Rk/8 b - - 19 41",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 31,
+     "t": 2161.0
+    },
+    {
+     "kind": "why-not-move",
+     "about": "board",
+     "text": "Black's Be7 is a fatal mistake that loses the game, he says.",
+     "moves": [
+      "Be7"
+     ],
+     "squares": [
+      "e7"
+     ],
+     "pieces": [],
+     "fenBank": "8/p2p2R1/p1b4r/3p4/8/2P1K3/P5Rk/8 b - - 19 41",
+     "boardT": 2162.5,
+     "fen": "8/p2p2R1/p1b4r/3p4/8/2P1K3/P5Rk/8 b - - 19 41",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 31,
+     "t": 2161.0
+    }
+   ]
+  },
+  {
+   "i": 114,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "He calls Black's move a nonchalant developing move that looks harmless.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "8/p2p2R1/p1b4r/3p4/8/2P1K3/P5Rk/8 b - - 19 41",
+     "boardT": 2182.5,
+     "fen": "8/p2p2R1/p1b4r/3p4/8/2P1K3/P5Rk/8 b - - 19 41",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 33,
+     "t": 2181.5
+    }
+   ]
+  },
+  {
+   "i": 115,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Taking on d5 and swinging the knight to b4 is almost always deadly, he says.",
+     "moves": [
+      "d5",
+      "Nb4"
+     ],
+     "squares": [
+      "d5",
+      "b4"
+     ],
+     "pieces": [],
+     "fenBank": "8/p2p2R1/p1b4r/3p4/8/2P1K2k/P5R1/8 w - - 20 42",
+     "boardT": 2202.5,
+     "fen": "8/p2p2R1/p1b4r/3p4/8/2P1K2k/P5R1/8 w - - 20 42",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 34,
+     "t": 2202.6
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If the bishop drops back, a queen check follows and the bishop must return.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/p2p2R1/p1b4r/3p4/8/2P1K2k/P5R1/8 w - - 20 42",
+     "boardT": 2202.5,
+     "fen": "8/p2p2R1/p1b4r/3p4/8/2P1K2k/P5R1/8 w - - 20 42",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 34,
+     "t": 2202.6
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "moments": [
+  {
+   "i": 164,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Accuracy around 95 is rarely reached by 2000-rated players.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardT": 2177.5,
+     "fen": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 40,
+     "t": 2176.2
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "His opponent was playing almost instantly, which he noticed.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "opponent-read",
+     "fenBank": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardT": 2177.5,
+     "fen": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 40,
+     "t": 2176.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He felt the opponent always had an accurate reply ready, which left him feeling helpless.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardT": 2177.5,
+     "fen": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 40,
+     "t": 2176.2
+    }
+   ]
+  },
+  {
+   "i": 165,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He will check the critical moments with an engine to see whether they were top moves.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardT": 2212.5,
+     "fen": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 40,
+     "t": 2210.3
+    }
+   ]
+  }
+ ]
+}

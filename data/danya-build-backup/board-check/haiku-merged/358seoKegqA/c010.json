@@ -1,0 +1,256 @@
+{
+ "moments": [
+  {
+   "i": 44,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "The point of Nf4 for Black is to protect the g6 square.",
+     "moves": [
+      "Nf4"
+     ],
+     "squares": [
+      "f4",
+      "g6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "h5"
+      }
+     ],
+     "fenBank": "3r1rk1/pp1bq1p1/2n1p2p/2p4n/2P5/2N2NP1/PP2BP1P/R2Q1RK1 w - - 1 16",
+     "boardT": 632.5,
+     "fen": "3r1rk1/pp1bq1p1/2n1p2p/2p4n/2P5/2N2NP1/PP2BP1P/R2Q1RK1 w - - 1 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 30,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 629.4
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "White should continue making small but meaningful improvements to the position.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r1rk1/pp1bq1p1/2n1p2p/2p4n/2P5/2N2NP1/PP2BP1P/R2Q1RK1 w - - 1 16",
+     "boardT": 632.5,
+     "fen": "3r1rk1/pp1bq1p1/2n1p2p/2p4n/2P5/2N2NP1/PP2BP1P/R2Q1RK1 w - - 1 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 30,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 629.4
+    }
+   ]
+  },
+  {
+   "i": 45,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Re1 deploys the rook and is a relatively risk-free way to improve the position.",
+     "moves": [
+      "Re1"
+     ],
+     "squares": [
+      "e1"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "e1"
+      }
+     ],
+     "fenBank": "3r1rk1/pp1bq1p1/2n1p2p/2p4n/2P5/2N2NP1/PP2BP1P/R2QR1K1 b - - 2 16",
+     "boardT": 642.5,
+     "fen": "3r1rk1/pp1bq1p1/2n1p2p/2p4n/2P5/2N2NP1/PP2BP1P/R2QR1K1 b - - 2 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Re1",
+     "t": 647.1
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "Re1 has a drawback: it weakens the f2 pawn.",
+     "moves": [
+      "Re1"
+     ],
+     "squares": [
+      "f2"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "f2"
+      }
+     ],
+     "fenBank": "3r1rk1/pp1bq1p1/2n1p2p/2p4n/2P5/2N2NP1/PP2BP1P/R2QR1K1 b - - 2 16",
+     "boardT": 642.5,
+     "fen": "3r1rk1/pp1bq1p1/2n1p2p/2p4n/2P5/2N2NP1/PP2BP1P/R2QR1K1 b - - 2 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 30,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Re1",
+     "t": 647.1
+    }
+   ]
+  },
+  {
+   "i": 46,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Black's queen could reposition onto the f-file, which White would have to watch, but Black does not do that.",
+     "moves": [
+      "Qf7"
+     ],
+     "squares": [
+      "f7"
+     ],
+     "pieces": [],
+     "fenBank": "3r1rk1/pp1bq1p1/2n1pn1p/2p5/2P5/2N2NP1/PP2BP1P/R2QR1K1 w - - 3 17",
+     "boardT": 672.5,
+     "fen": "3r1rk1/pp1bq1p1/2n1pn1p/2p5/2P5/2N2NP1/PP2BP1P/R2QR1K1 w - - 3 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 670.9
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "White needs to keep improving the position.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r1rk1/pp1bq1p1/2n1pn1p/2p5/2P5/2N2NP1/PP2BP1P/R2QR1K1 w - - 3 17",
+     "boardT": 672.5,
+     "fen": "3r1rk1/pp1bq1p1/2n1pn1p/2p5/2P5/2N2NP1/PP2BP1P/R2QR1K1 w - - 3 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 670.9
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Bd3 is a move he kind of likes, making room for the queen to go to e2, but it puts the bishop in the line of fire.",
+     "moves": [
+      "Bd3",
+      "Qe2"
+     ],
+     "squares": [
+      "d3",
+      "e2"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "e2"
+      }
+     ],
+     "fenBank": "3r1rk1/pp1bq1p1/2n1pn1p/2p5/2P5/2N2NP1/PP2BP1P/R2QR1K1 w - - 3 17",
+     "boardT": 672.5,
+     "fen": "3r1rk1/pp1bq1p1/2n1pn1p/2p5/2P5/2N2NP1/PP2BP1P/R2QR1K1 w - - 3 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 670.9
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "A more measured approach is to redirect the bishop to the g2 fianchetto square.",
+     "moves": [],
+     "squares": [
+      "g2"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "e2"
+      }
+     ],
+     "fenBank": "3r1rk1/pp1bq1p1/2n1pn1p/2p5/2P5/2N2NP1/PP2BP1P/R2QR1K1 w - - 3 17",
+     "boardT": 672.5,
+     "fen": "3r1rk1/pp1bq1p1/2n1pn1p/2p5/2P5/2N2NP1/PP2BP1P/R2QR1K1 w - - 3 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 670.9
+    },
+    {
+     "kind": "weakness",
+     "about": "try",
+     "text": "The fianchetto would solve the problem of some of White's king side weaknesses.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r1rk1/pp1bq1p1/2n1pn1p/2p5/2P5/2N2NP1/PP2BP1P/R2QR1K1 w - - 3 17",
+     "boardT": 672.5,
+     "fen": "3r1rk1/pp1bq1p1/2n1pn1p/2p5/2P5/2N2NP1/PP2BP1P/R2QR1K1 w - - 3 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 670.9
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,108 @@
+{
+ "moments": [
+  {
+   "i": 166,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "The goal is to learn from the game and check it carefully with an engine.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardT": 2242.5,
+     "fen": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 39,
+     "t": 2244.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Statistically unlikely does not mean cheating; it only means the game needs investigating.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardT": 2242.5,
+     "fen": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 39,
+     "t": 2244.5
+    }
+   ]
+  },
+  {
+   "i": 167,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He honestly does not know whether he played badly or was simply outplayed.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardT": 2277.5,
+     "fen": "rn1qkb1r/pppbpppp/8/3n4/3P4/8/PPP1BPPP/RNBQK1NR b KQkq - 0 5",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 9,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2278.6
+    },
+    {
+     "kind": "opening-name",
+     "about": "general",
+     "text": "The Be2 line with d4 is played by GMs but is not particularly good.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardT": 2277.5,
+     "fen": "rn1qkb1r/pppbpppp/8/3n4/3P4/8/PPP1BPPP/RNBQK1NR b KQkq - 0 5",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 9,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2278.6
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black's c5 is the top engine move and the way to fight this line.",
+     "moves": [
+      "c5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "fenBank": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardT": 2277.5,
+     "fen": "rn1qkb1r/pppbpppp/8/3n4/3P4/8/PPP1BPPP/RNBQK1NR b KQkq - 0 5",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 9,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 2278.6
+    }
+   ]
+  }
+ ]
+}

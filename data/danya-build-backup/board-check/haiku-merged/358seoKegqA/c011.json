@@ -1,0 +1,318 @@
+{
+ "moments": [
+  {
+   "i": 47,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The king side weaknesses make the position not easy, and he calls the opponent incredible.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r1rk1/pp1bq1p1/2n1pn1p/2p5/2P5/2N2NP1/PP2BP1P/R2QR1K1 w - - 3 17",
+     "boardT": 707.5,
+     "fen": "3r1rk1/pp1bq1p1/2n1pn1p/2p5/2P5/2N2NP1/PP2BP1P/R2QR1K1 w - - 3 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 706.3
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Nh4 is also good, but it gives up the d4 square.",
+     "moves": [
+      "Nh4"
+     ],
+     "squares": [
+      "h4",
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "3r1rk1/pp1bq1p1/2n1pn1p/2p5/2P5/2N2NP1/PP2BP1P/R2QR1K1 w - - 3 17",
+     "boardT": 707.5,
+     "fen": "3r1rk1/pp1bq1p1/2n1pn1p/2p5/2P5/2N2NP1/PP2BP1P/R2QR1K1 w - - 3 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 706.3
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Qc2 to develop the queen is interesting, but it runs into a knight reply he does not love.",
+     "moves": [
+      "Qc2"
+     ],
+     "squares": [
+      "c2"
+     ],
+     "pieces": [],
+     "fenBank": "3r1rk1/pp1bq1p1/2n1pn1p/2p5/2P5/2N2NP1/PP2BP1P/R2QR1K1 w - - 3 17",
+     "boardT": 707.5,
+     "fen": "3r1rk1/pp1bq1p1/2n1pn1p/2p5/2P5/2N2NP1/PP2BP1P/R2QR1K1 w - - 3 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 706.3
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White should be better here somehow, but the weakness of d4 is what makes it a struggle.",
+     "moves": [],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "3r1rk1/pp1bq1p1/2n1pn1p/2p5/2P5/2N2NP1/PP2BP1P/R2QR1K1 w - - 3 17",
+     "boardT": 707.5,
+     "fen": "3r1rk1/pp1bq1p1/2n1pn1p/2p5/2P5/2N2NP1/PP2BP1P/R2QR1K1 w - - 3 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 706.3
+    }
+   ]
+  },
+  {
+   "i": 48,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Nf6 is an amazing move that makes it very hard to find a reply.",
+     "moves": [
+      "Nf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [
+      {
+       "piece": "N",
+       "color": "b",
+       "square": "f6"
+      }
+     ],
+     "fenBank": "3r1rk1/pp1bq1p1/2n1pn1p/2p5/2P5/2N2NP1/PP2BP1P/R2QR1K1 w - - 3 17",
+     "boardT": 742.5,
+     "fen": "3r1rk1/pp1bq1p1/2n1pn1p/2p5/2P5/2N2NP1/PP3P1P/R2QRBK1 b - - 4 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 741.7
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He has been struggling in his last few speedrun games and feels soundly outplayed.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "self-assessment",
+     "fenBank": "3r1rk1/pp1bq1p1/2n1pn1p/2p5/2P5/2N2NP1/PP2BP1P/R2QR1K1 w - - 3 17",
+     "boardT": 742.5,
+     "fen": "3r1rk1/pp1bq1p1/2n1pn1p/2p5/2P5/2N2NP1/PP3P1P/R2QRBK1 b - - 4 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 741.7
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "White chooses Bf1 to adopt a more defensive posture.",
+     "moves": [
+      "Bf1"
+     ],
+     "squares": [
+      "f1"
+     ],
+     "pieces": [
+      {
+       "piece": "B",
+       "color": "w",
+       "square": "e2"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "3r1rk1/pp1bq1p1/2n1pn1p/2p5/2P5/2N2NP1/PP2BP1P/R2QR1K1 w - - 3 17",
+     "boardT": 727.5,
+     "fen": "3r1rk1/pp1bq1p1/2n1pn1p/2p5/2P5/2N2NP1/PP2BP1P/R2QR1K1 w - - 3 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 741.7
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "He expects Black's bishop to go to e8.",
+     "moves": [
+      "Be8"
+     ],
+     "squares": [
+      "e8"
+     ],
+     "pieces": [],
+     "fenBank": "3r1rk1/pp1bq1p1/2n1pn1p/2p5/2P5/2N2NP1/PP2BP1P/R2QR1K1 w - - 3 17",
+     "boardT": 742.5,
+     "fen": "3r1rk1/pp1bq1p1/2n1pn1p/2p5/2P5/2N2NP1/PP3P1P/R2QRBK1 b - - 4 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 741.7
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Qc2 is rejected because it walks into Nd4 with tempo.",
+     "moves": [
+      "Qc2",
+      "Nd4"
+     ],
+     "squares": [
+      "c2",
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "3r1rk1/pp1bq1p1/2n1pn1p/2p5/2P5/2N2NP1/PP2BP1P/R2QR1K1 w - - 3 17",
+     "boardT": 742.5,
+     "fen": "3r1rk1/pp1bq1p1/2n1pn1p/2p5/2P5/2N2NP1/PP3P1P/R2QRBK1 b - - 4 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 741.7
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Qc1 is White's choice instead.",
+     "moves": [
+      "Qc1"
+     ],
+     "squares": [
+      "c1"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "3r1rk1/pp1bq1p1/2n1pn1p/2p5/2P5/2N2NP1/PP2BP1P/R2QR1K1 w - - 3 17",
+     "boardT": 742.5,
+     "fen": "3r1rk1/pp1bq1p1/2n1pn1p/2p5/2P5/2N2NP1/PP3P1P/R2QRBK1 b - - 4 17",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 33,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 741.7
+    }
+   ]
+  },
+  {
+   "i": 49,
+   "ideas": []
+  },
+  {
+   "i": 50,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "If Black plays Nd4, White has time to react.",
+     "moves": [
+      "Nd4"
+     ],
+     "squares": [
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "3rbrk1/pp2q1p1/2n1pn1p/2p5/2P5/2N2NP1/PP3P1P/R2QRBK1 w - - 5 18",
+     "boardT": 762.5,
+     "fen": "3rbrk1/pp2q1p1/2n1pn1p/2p5/2P5/2N2NP1/PP3P1P/R1Q1RBK1 b - - 6 18",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 35,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 764.1
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "White can then sink the teeth into e5.",
+     "moves": [],
+     "squares": [
+      "e5"
+     ],
+     "pieces": [],
+     "fenBank": "3rbrk1/pp2q1p1/2n1pn1p/2p5/2P5/2N2NP1/PP3P1P/R2QRBK1 w - - 5 18",
+     "boardT": 762.5,
+     "fen": "3rbrk1/pp2q1p1/2n1pn1p/2p5/2P5/2N2NP1/PP3P1P/R1Q1RBK1 b - - 6 18",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 35,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 764.1
+    }
+   ]
+  }
+ ]
+}

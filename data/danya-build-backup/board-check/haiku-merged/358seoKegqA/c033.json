@@ -1,0 +1,62 @@
+{
+ "moments": [
+  {
+   "i": 153,
+   "ideas": []
+  },
+  {
+   "i": 154,
+   "ideas": []
+  },
+  {
+   "i": 155,
+   "ideas": []
+  },
+  {
+   "i": 156,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Such accusations are made without proper judgment.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/KPk3p1/7p/8/2R3P1/1r6/p7/8 b - - 3 65",
+     "boardT": 2092.5,
+     "fen": "8/KPk3p1/7p/8/2R3P1/1r6/p7/8 b - - 3 65",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 41,
+     "t": 2091.9
+    }
+   ]
+  },
+  {
+   "i": 157,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He is implying that accusers lack consideration.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "meta",
+     "fenBank": "8/KP1k2p1/7p/8/2R3P1/1r6/p7/8 w - - 4 66",
+     "boardT": 2097.5,
+     "fen": "8/KP1k2p1/7p/8/2R3P1/1r6/p7/8 w - - 4 66",
+     "boardCheck": "unreadable",
+     "boardWhy": "no-board",
+     "boardTop": 40,
+     "t": 2095.6
+    }
+   ]
+  },
+  {
+   "i": 158,
+   "ideas": []
+  }
+ ]
+}

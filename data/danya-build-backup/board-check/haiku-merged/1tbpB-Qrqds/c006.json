@@ -1,0 +1,120 @@
+{
+ "moments": [
+  {
+   "i": 26,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The opponent's queen move is a pretty obvious move, and that is fine.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1k1r1/p2p1pP1/p1n1pq2/6pQ/3P4/2P5/P4PPP/R3K1NR w KQq - 3 13",
+     "boardT": 392.5,
+     "fen": "r1b1k1r1/p2p1pP1/p1n1pq2/6pQ/3P4/2P5/P4PPP/R3K1NR w KQq - 3 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 393.7
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "White has something resembling a weakness on the king side, which could give attacking chances if that side opens.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1k1r1/p2p1pP1/p1n1pq2/6pQ/3P4/2P5/P4PPP/R3K1NR w KQq - 3 13",
+     "boardT": 392.5,
+     "fen": "r1b1k1r1/p2p1pP1/p1n1pq2/6pQ/3P4/2P5/P4PPP/R3K1NR w KQq - 3 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 393.7
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "A queen alone does not create significant problems; an attack needs other pieces.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1k1r1/p2p1pP1/p1n1pq2/6pQ/3P4/2P5/P4PPP/R3K1NR w KQq - 3 13",
+     "boardT": 392.5,
+     "fen": "r1b1k1r1/p2p1pP1/p1n1pq2/6pQ/3P4/2P5/P4PPP/R3K1NR w KQq - 3 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 24,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 393.7
+    }
+   ]
+  },
+  {
+   "i": 27,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Nf3 is a reasonable developing move, but a trickier plan is available.",
+     "moves": [
+      "Nf3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1k1r1/p2p1pP1/p1n1pq2/6pQ/3P4/2P5/P4PPP/R3K1NR w KQq - 3 13",
+     "boardT": 417.5,
+     "fen": "r1b1k1r1/p2p1pP1/p1n1pq2/6pQ/3P4/2P5/P4PPP/R3K1NR w KQq - 3 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 24,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 418.0
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Open the king side and bring the h1 rook into play, since that rook has more substance than the knight move.",
+     "moves": [],
+     "squares": [
+      "h1"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1k1r1/p2p1pP1/p1n1pq2/6pQ/3P4/2P5/P4PPP/R3K1NR w KQq - 3 13",
+     "boardT": 417.5,
+     "fen": "r1b1k1r1/p2p1pP1/p1n1pq2/6pQ/3P4/2P5/P4PPP/R3K1NR w KQq - 3 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 24,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 418.0
+    }
+   ]
+  }
+ ]
+}

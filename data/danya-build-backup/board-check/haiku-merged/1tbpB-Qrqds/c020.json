@@ -1,0 +1,185 @@
+{
+ "moments": [
+  {
+   "i": 63,
+   "ideas": [
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Viewers are probably tempted by g4.",
+     "moves": [
+      "g4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "2r1k3/pb1p3R/p3p3/5np1/3P4/2PR4/P4PP1/2K5 w - - 0 23",
+     "boardT": 1187.5,
+     "fen": "2r1k3/pb1p3R/p3p3/5np1/3P4/2PR4/P4PP1/2K5 w - - 0 23",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 44,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1188.7
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "g4 is not a bad move at all and is one of the top candidate moves.",
+     "moves": [
+      "g4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [],
+     "fenBank": "2r1k3/pb1p3R/p3p3/5np1/3P4/2PR4/P4PP1/2K5 w - - 0 23",
+     "boardT": 1187.5,
+     "fen": "2r1k3/pb1p3R/p3p3/5np1/3P4/2PR4/P4PP1/2K5 w - - 0 23",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 44,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1188.7
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "g4 chases the knight away from a very good square.",
+     "moves": [
+      "g4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [],
+     "fenBank": "2r1k3/pb1p3R/p3p3/5np1/3P4/2PR4/P4PP1/2K5 w - - 0 23",
+     "boardT": 1187.5,
+     "fen": "2r1k3/pb1p3R/p3p3/5np1/3P4/2PR4/P4PP1/2K5 w - - 0 23",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 44,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1188.7
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "After g4 the knight will probably go back to e7, and then White could swing the rook round to h3, preparing an h-file battery.",
+     "moves": [
+      "g4",
+      "Rh3"
+     ],
+     "squares": [
+      "e7",
+      "h3"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "2r1k3/pb1p3R/p3p3/5np1/3P4/2PR4/P4PP1/2K5 w - - 0 23",
+     "boardT": 1187.5,
+     "fen": "2r1k3/pb1p3R/p3p3/5np1/3P4/2PR4/P4PP1/2K5 w - - 0 23",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 44,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1188.7
+    }
+   ]
+  },
+  {
+   "i": 64,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "A rook check on the h-file would win the rook, were it not for the bishop on b7.",
+     "moves": [],
+     "squares": [
+      "h8",
+      "b7"
+     ],
+     "pieces": [],
+     "fenBank": "2r1k3/pb1p3R/p3p3/5np1/3P4/2PR4/P4PP1/2K5 w - - 0 23",
+     "boardT": 1217.5,
+     "fen": "2r1k3/pb1p3R/p3p3/5np1/3P4/2PR4/P4PP1/2K5 w - - 0 23",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 44,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1222.3
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Rh3 threatens nothing, since the king can escape to d6, so it is less dangerous than it looks.",
+     "moves": [
+      "Rh3"
+     ],
+     "squares": [
+      "h3",
+      "d6"
+     ],
+     "pieces": [],
+     "fenBank": "2r1k3/pb1p3R/p3p3/5np1/3P4/2PR4/P4PP1/2K5 w - - 0 23",
+     "boardT": 1217.5,
+     "fen": "2r1k3/pb1p3R/p3p3/5np1/3P4/2PR4/P4PP1/2K5 w - - 0 23",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 44,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1222.3
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The aim is to entice Black to move the bishop away from b7.",
+     "moves": [],
+     "squares": [
+      "b7"
+     ],
+     "pieces": [],
+     "fenBank": "2r1k3/pb1p3R/p3p3/5np1/3P4/2PR4/P4PP1/2K5 w - - 0 23",
+     "boardT": 1217.5,
+     "fen": "2r1k3/pb1p3R/p3p3/5np1/3P4/2PR4/P4PP1/2K5 w - - 0 23",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 44,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1222.3
+    }
+   ]
+  }
+ ]
+}

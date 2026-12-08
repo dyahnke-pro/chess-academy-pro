@@ -1,0 +1,177 @@
+{
+ "moments": [
+  {
+   "i": 28,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "h4 poses Black a dilemma.",
+     "moves": [
+      "h4"
+     ],
+     "squares": [
+      "h4"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1k1r1/p2p1pP1/p1n1pq2/6pQ/3P3P/2P5/P4PP1/R3K1NR b KQq - 0 13",
+     "boardT": 442.5,
+     "fen": "r1b1k1r1/p2p1pP1/p1n1pq2/6pQ/3P3P/2P5/P4PP1/R3K1NR b KQq - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 443.8
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "When behind in material, make the opponent face decisions, since people dislike making them.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1k1r1/p2p1pP1/p1n1pq2/6pQ/3P3P/2P5/P4PP1/R3K1NR b KQq - 0 13",
+     "boardT": 442.5,
+     "fen": "r1b1k1r1/p2p1pP1/p1n1pq2/6pQ/3P3P/2P5/P4PP1/R3K1NR b KQq - 0 13",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 443.8
+    }
+   ]
+  },
+  {
+   "i": 29,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Decision fatigue: each further decision lowers the ability to make the next one well.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1k1r1/p2p1pP1/p1n1pq2/7Q/3P3p/2P5/P4PP1/R3K1NR w KQq - 0 14",
+     "boardT": 467.5,
+     "fen": "r1b1k1r1/p2p1pP1/p1n1pq2/7Q/3P3p/2P5/P4PP1/R3K1NR w KQq - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 468.6
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "The aim is to make the opponent doubt he can win.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1k1r1/p2p1pP1/p1n1pq2/7Q/3P3p/2P5/P4PP1/R3K1NR w KQq - 0 14",
+     "boardT": 467.5,
+     "fen": "r1b1k1r1/p2p1pP1/p1n1pq2/7Q/3P3p/2P5/P4PP1/R3K1NR w KQq - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 468.6
+    },
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Black's gxh4 is a capture on h4.",
+     "moves": [
+      "gxh4"
+     ],
+     "squares": [
+      "h4"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1k1r1/p2p1pP1/p1n1pq2/7Q/3P3p/2P5/P4PP1/R3K1NR w KQq - 0 14",
+     "boardT": 457.5,
+     "fen": "r1b1k1r1/p2p1pP1/p1n1pq2/7Q/3P3p/2P5/P4PP1/R3K1NR w KQq - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 25,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "gxh4",
+     "t": 468.6
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Recapturing with the queen would offer a queen trade and be counterproductive.",
+     "moves": [
+      "Qxh4"
+     ],
+     "squares": [
+      "h4"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1k1r1/p2p1pP1/p1n1pq2/7Q/3P3p/2P5/P4PP1/R3K1NR w KQq - 0 14",
+     "boardT": 467.5,
+     "fen": "r1b1k1r1/p2p1pP1/p1n1pq2/7Q/3P3p/2P5/P4PP1/R3K1NR w KQq - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 468.6
+    }
+   ]
+  },
+  {
+   "i": 30,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Recapturing with the rook brings that rook into the game.",
+     "moves": [
+      "Rxh4"
+     ],
+     "squares": [
+      "h4"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1k1r1/p2p1pP1/p1n1pq2/7Q/3P3R/2P5/P4PP1/R3K1N1 b Qq - 0 14",
+     "boardT": 477.5,
+     "fen": "r1b1k1r1/p2p1pP1/p1n1pq2/7Q/3P3R/2P5/P4PP1/R3K1N1 b Qq - 0 14",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 26,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "Rxh4",
+     "t": 482.0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,176 @@
+{
+ "moments": [
+  {
+   "i": 123,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He says it should be a draw, and Black finds a lot of good moves.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "4k3/1p4p1/7p/p1P1K3/6P1/1P1R4/6r1/8 w - - 8 49",
+     "boardT": 1802.5,
+     "fen": "3k4/1p4p1/2PK3p/1P6/3R2P1/p5r1/8/8 b - - 0 53",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 105,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1801.0
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "c6 is the move he wants to try next.",
+     "moves": [
+      "c6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "c5"
+      }
+     ],
+     "fenBank": "4k3/1p4p1/7p/p1P1K3/6P1/1P1R4/6r1/8 w - - 8 49",
+     "boardT": 1792.5,
+     "fen": "3k4/1p4p1/3K3p/1PP5/3R2P1/p5r1/8/8 w - - 2 53",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 104,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1801.0
+    }
+   ]
+  },
+  {
+   "i": 124,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "The position may be lost, but he hopes Black does not find the right king move, and he says there is no way it should be winning for Black.",
+     "moves": [
+      "Kc8"
+     ],
+     "squares": [
+      "c8"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "b",
+       "square": "e8"
+      }
+     ],
+     "boardCheck": "fixed",
+     "fenBank": "4k3/1p4p1/7p/p1P1K3/3R2P1/1P6/6r1/8 b - - 9 49",
+     "boardT": 1827.5,
+     "fen": "3k4/6p1/2K4p/1P6/R5P1/p2r4/8/8 b - - 0 55",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 109,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1826.2
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Kb7 is an idea he goes on to consider.",
+     "moves": [
+      "Kb7"
+     ],
+     "squares": [
+      "b7"
+     ],
+     "pieces": [],
+     "boardCheck": "fixed",
+     "fenBank": "4k3/1p4p1/7p/p1P1K3/3R2P1/1P6/6r1/8 b - - 9 49",
+     "boardT": 1827.5,
+     "fen": "3k4/6p1/2K4p/1P6/R5P1/p2r4/8/8 b - - 0 55",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 109,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1826.2
+    }
+   ]
+  },
+  {
+   "i": 125,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "He says the opponent is not being careful.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "4k3/1p4p1/7p/p1P1K3/3R2P1/1P4r1/8/8 w - - 10 50",
+     "boardT": 1847.5,
+     "fen": "3k4/1K4p1/7p/1P6/R5P1/p1r5/8/8 b - - 2 56",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 111,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1845.8
+    }
+   ]
+  },
+  {
+   "i": 126,
+   "ideas": []
+  },
+  {
+   "i": 127,
+   "ideas": []
+  },
+  {
+   "i": 128,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "In endgames like this, people often get flustered and lose.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "4k3/1p4p1/7p/1PP1K3/p2R2P1/6r1/8/8 b - - 0 51",
+     "boardT": 1852.5,
+     "fen": "3k4/1Kr3p1/7p/1P6/R5P1/p7/8/8 w - - 3 57",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 112,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1854.8
+    }
+   ]
+  }
+ ]
+}

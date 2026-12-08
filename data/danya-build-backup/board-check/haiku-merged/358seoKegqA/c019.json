@@ -1,0 +1,223 @@
+{
+ "moments": [
+  {
+   "i": 82,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Black is winning, and he says he would simply take the queen.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r2k1/pp4p1/4q2p/8/2P1p3/1P4PK/P3Q2P/5R2 w - - 1 32",
+     "boardT": 1222.5,
+     "fen": "3r2k1/pp4p1/7p/4qR2/2P1p1Q1/1P4PK/P6P/8 b - - 4 33",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 65,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1222.8
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Rf5 is a move he considers trying.",
+     "moves": [
+      "Rf5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "f1"
+      }
+     ],
+     "kindWas": "try",
+     "sub": "re-kinded",
+     "fenBank": "3r2k1/pp4p1/4q2p/8/2P1p3/1P4PK/P3Q2P/5R2 w - - 1 32",
+     "boardT": 1212.5,
+     "fen": "3r2k1/pp4p1/7p/4q3/2P1p1Q1/1P4PK/P6P/5R2 w - - 3 33",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 64,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1222.8
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "The lesson of this game is that the opponent needed very little time to outplay him.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r2k1/pp4p1/4q2p/8/2P1p3/1P4PK/P3Q2P/5R2 w - - 1 32",
+     "boardT": 1222.5,
+     "fen": "3r2k1/pp4p1/7p/4qR2/2P1p1Q1/1P4PK/P6P/8 b - - 4 33",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 65,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1222.8
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "This feels like the Nepo game he once discussed, and he notes that black is the side pressing here.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "3r2k1/pp4p1/4q2p/8/2P1p3/1P4PK/P3Q2P/5R2 w - - 1 32",
+     "boardT": 1222.5,
+     "fen": "3r2k1/pp4p1/7p/4qR2/2P1p1Q1/1P4PK/P6P/8 b - - 4 33",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 65,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1222.8
+    }
+   ]
+  },
+  {
+   "i": 83,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "Black's passed e-pawn looks harmless at first glance, but it is more dangerous than it seems.",
+     "moves": [
+      "e4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "e4"
+      }
+     ],
+     "fenBank": "3r2k1/pp4p1/4q2p/8/2P1p3/1P4PK/P3Q2P/5R2 w - - 1 32",
+     "boardT": 1242.5,
+     "fen": "3r2k1/pp4p1/7p/4qR2/2P1p1Q1/1P4PK/P6P/8 b - - 4 33",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 65,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1241.7
+    }
+   ]
+  },
+  {
+   "i": 84,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "board",
+     "text": "The path for the e-pawn is totally clear, so it becomes the main problem.",
+     "moves": [
+      "e4"
+     ],
+     "squares": [
+      "e4"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "e4"
+      }
+     ],
+     "fenBank": "3r2k1/pp4p1/4q2p/8/2P1p1Q1/1P4PK/P6P/5R2 b - - 2 32",
+     "boardT": 1262.5,
+     "fen": "3r2k1/pp4p1/7p/4qR2/2P1p1Q1/1P4PK/P6P/8 b - - 4 33",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 65,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1263.2
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "White cannot afford a passive piece on e2 and must defend actively with tactics to stop the pawn.",
+     "moves": [],
+     "squares": [
+      "e2"
+     ],
+     "pieces": [],
+     "fenBank": "3r2k1/pp4p1/4q2p/8/2P1p1Q1/1P4PK/P6P/5R2 b - - 2 32",
+     "boardT": 1262.5,
+     "fen": "3r2k1/pp4p1/7p/4qR2/2P1p1Q1/1P4PK/P6P/8 b - - 4 33",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 65,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1263.2
+    },
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Qf4 looks like a good defensive move from the queen on g4.",
+     "moves": [
+      "Qf4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "g4"
+      }
+     ],
+     "fenBank": "3r2k1/pp4p1/4q2p/8/2P1p1Q1/1P4PK/P6P/5R2 b - - 2 32",
+     "boardT": 1262.5,
+     "fen": "3r2k1/pp4p1/7p/4qR2/2P1p1Q1/1P4PK/P6P/8 b - - 4 33",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 65,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1263.2
+    }
+   ]
+  }
+ ]
+}

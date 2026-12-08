@@ -1,0 +1,232 @@
+{
+ "moments": [
+  {
+   "i": 85,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "If Black pushes the e-pawn to e3, he wants Rf5 to stop it.",
+     "moves": [
+      "e3",
+      "Rf5"
+     ],
+     "squares": [
+      "e3",
+      "f5"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "f5"
+      }
+     ],
+     "fenBank": "3r2k1/pp4p1/7p/4q3/2P1p1Q1/1P4PK/P6P/5R2 w - - 3 33",
+     "boardT": 1282.5,
+     "fen": "4r1k1/pp2q1p1/7p/5R2/2P1pQ2/1P4PK/P6P/8 w - - 7 35",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 68,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1283.7
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Getting behind the passed pawn with the queen on e3 is his idea.",
+     "moves": [
+      "Qe3"
+     ],
+     "squares": [
+      "e3"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "g4"
+      }
+     ],
+     "boardCheck": "fixed",
+     "fenBank": "3r2k1/pp4p1/7p/4q3/2P1p1Q1/1P4PK/P6P/5R2 w - - 3 33",
+     "boardT": 1282.5,
+     "fen": "4r1k1/pp2q1p1/7p/5R2/2P1pQ2/1P4PK/P6P/8 w - - 7 35",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 68,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1283.7
+    }
+   ]
+  },
+  {
+   "i": 86,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Getting the queen behind the passed pawn on e3 is the move he wants, to hold a draw.",
+     "moves": [
+      "Qe3"
+     ],
+     "squares": [
+      "e3"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "g4"
+      }
+     ],
+     "checked": "fixed",
+     "fenBank": "3r2k1/pp4p1/7p/4qR2/2P1p1Q1/1P4PK/P6P/8 b - - 4 33",
+     "boardT": 1302.5,
+     "fen": "4r1k1/pp2q1p1/7p/5R2/2P1p3/1P2Q1PK/P6P/8 b - - 8 35",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 69,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1305.0
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "If Black plays Qe6, the plan is to go back with Qg4.",
+     "moves": [
+      "Qe6",
+      "Qg4"
+     ],
+     "squares": [
+      "e6",
+      "g4"
+     ],
+     "pieces": [],
+     "fenBank": "3r2k1/pp4p1/7p/4qR2/2P1p1Q1/1P4PK/P6P/8 b - - 4 33",
+     "boardT": 1302.5,
+     "fen": "4r1k1/pp2q1p1/7p/5R2/2P1p3/1P2Q1PK/P6P/8 b - - 8 35",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 69,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1305.0
+    }
+   ]
+  },
+  {
+   "i": 87,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Qe6 would be very good for Black, and the game may be heading to its end.",
+     "moves": [
+      "Qe6"
+     ],
+     "squares": [
+      "e6"
+     ],
+     "pieces": [],
+     "fenBank": "3r2k1/pp4p1/7p/4qR2/2P1p1Q1/1P4PK/P6P/8 b - - 4 33",
+     "boardT": 1317.5,
+     "fen": "4r1k1/pp2q1p1/7p/5R2/2P1p3/1P2Q1PK/P6P/8 b - - 8 35",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 69,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 5,
+     "t": 1331.0
+    }
+   ]
+  },
+  {
+   "i": 88,
+   "ideas": []
+  },
+  {
+   "i": 89,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "After Qf4 he is still trying, and Black can easily blunder into mate.",
+     "moves": [
+      "Qf4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "w",
+       "square": "f4"
+      }
+     ],
+     "fenBank": "3r2k1/pp2q1p1/7p/5R2/2P1pQ2/1P4PK/P6P/8 b - - 6 34",
+     "boardT": 1352.5,
+     "fen": "3r2k1/pp4p1/4q2p/5R2/2P1p1P1/1P2Q3/P5KP/8 b - - 2 37",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 73,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1350.2
+    }
+   ]
+  },
+  {
+   "i": 90,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "He considers Rf8 with the queen going to f5 as a plan.",
+     "moves": [
+      "Rf8",
+      "Qf5"
+     ],
+     "squares": [
+      "f8",
+      "f5"
+     ],
+     "pieces": [],
+     "fenBank": "4r1k1/pp2q1p1/7p/5R2/2P1pQ2/1P4PK/P6P/8 w - - 7 35",
+     "boardT": 1357.5,
+     "fen": "3r2k1/pp4p1/4q2p/5R2/2P1p1P1/1P2Q3/P5KP/8 b - - 2 37",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 73,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1358.1
+    }
+   ]
+  }
+ ]
+}

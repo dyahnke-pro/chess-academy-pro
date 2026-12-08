@@ -1,0 +1,197 @@
+{
+ "moments": [
+  {
+   "i": 132,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Rd5 was absolutely obligatory.",
+     "moves": [
+      "Rd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2642.5,
+     "fen": "2r1k3/pb1pn2R/p3pp2/4N1r1/3P4/2PR4/P4PP1/2K5 w - - 0 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 40,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2643.2
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "His own move would have been Rg3, to activate the rook and bring it to g7.",
+     "moves": [
+      "Rg3"
+     ],
+     "squares": [
+      "g3",
+      "g7"
+     ],
+     "pieces": [],
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2642.5,
+     "fen": "2r1k3/pb1pn2R/p3pp2/4N1r1/3P4/2PR4/P4PP1/2K5 w - - 0 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 40,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2643.2
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Rf5 instead of f6 fails, because the rook leaves control of g8 and allows a check, though not mate.",
+     "moves": [
+      "Rf5",
+      "f6"
+     ],
+     "squares": [
+      "f5",
+      "f6",
+      "g8"
+     ],
+     "pieces": [],
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2642.5,
+     "fen": "2r1k3/pb1pn2R/p3pp2/4N1r1/3P4/2PR4/P4PP1/2K5 w - - 0 21",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 40,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2643.2
+    }
+   ]
+  },
+  {
+   "i": 133,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "Black may still be a touch better in the ending; for White, regaining the piece feels wonderful.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2677.5,
+     "fen": "2r1k3/pb1pnp1R/p3p3/4Nr2/3P4/2PR4/P4PP1/2K5 w - - 2 21",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "2r1k3/pb1pnp1R/p3p3/4N1r1/3P4/2PR4/P4PP1/2K5 b - - 1 20",
+     "boardLine": [
+      "Rf5"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2676.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Rd5 preserves a winning advantage, he is sure.",
+     "moves": [
+      "Rd5"
+     ],
+     "squares": [
+      "d5"
+     ],
+     "pieces": [],
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2677.5,
+     "fen": "2r1k3/pb1pnp1R/p3p3/4Nr2/3P4/2PR4/P4PP1/2K5 w - - 2 21",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "2r1k3/pb1pnp1R/p3p3/4N1r1/3P4/2PR4/P4PP1/2K5 b - - 1 20",
+     "boardLine": [
+      "Rf5"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2676.8
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If Black covers g7 with Nf5, there is a beautiful tactical idea with a check on g8.",
+     "moves": [
+      "Nf5"
+     ],
+     "squares": [
+      "f5",
+      "g7",
+      "g8"
+     ],
+     "pieces": [],
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2677.5,
+     "fen": "2r1k3/pb1pnp1R/p3p3/4Nr2/3P4/2PR4/P4PP1/2K5 w - - 2 21",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "2r1k3/pb1pnp1R/p3p3/4N1r1/3P4/2PR4/P4PP1/2K5 b - - 1 20",
+     "boardLine": [
+      "Rf5"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2676.8
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "He walks a line: after f6 and Nf7, Rd5 keeps the winning advantage.",
+     "moves": [
+      "f6",
+      "Nf7",
+      "Rd5"
+     ],
+     "squares": [
+      "f6",
+      "f7",
+      "d5"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2677.5,
+     "fen": "2r1k3/pb1pnp1R/p3p3/4Nr2/3P4/2PR4/P4PP1/2K5 w - - 2 21",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "2r1k3/pb1pnp1R/p3p3/4N1r1/3P4/2PR4/P4PP1/2K5 b - - 1 20",
+     "boardLine": [
+      "Rf5"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 2676.8
+    }
+   ]
+  }
+ ]
+}

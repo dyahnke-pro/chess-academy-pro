@@ -1,0 +1,211 @@
+{
+ "moments": [
+  {
+   "i": 180,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "c5 is an ingenious resource, which he first called by the wrong word.",
+     "moves": [
+      "c5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "fenBank": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardT": 2722.5,
+     "fen": "8/pp3kp1/7p/2P5/4R1P1/1P4K1/r6P/8 b - - 0 42",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 83,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2722.4
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If Black plays Rb2 and then Rb4, White wins the pawn while defending and attacking.",
+     "moves": [
+      "Rb2",
+      "Rb4"
+     ],
+     "squares": [
+      "b2",
+      "b4"
+     ],
+     "pieces": [],
+     "fenBank": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardT": 2722.5,
+     "fen": "8/pp3kp1/7p/2P5/4R1P1/1P4K1/r6P/8 b - - 0 42",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 83,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2722.4
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "The pawn on c5 lets White answer b6 with the same capture.",
+     "moves": [
+      "b6"
+     ],
+     "squares": [
+      "c5",
+      "b6"
+     ],
+     "pieces": [],
+     "fenBank": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardT": 2722.5,
+     "fen": "8/pp3kp1/7p/2P5/4R1P1/1P4K1/r6P/8 b - - 0 42",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 83,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2722.4
+    },
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "A lot of people would play Rb2 there.",
+     "moves": [
+      "Rb2"
+     ],
+     "squares": [
+      "b2"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "other",
+     "sub": "theory-popularity",
+     "fenBank": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardT": 2722.5,
+     "fen": "8/pp3kp1/7p/2P5/4R1P1/1P4K1/r6P/8 b - - 0 42",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 83,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2722.4
+    }
+   ]
+  },
+  {
+   "i": 181,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "White is already aiming to win once the rook reaches a3.",
+     "moves": [
+      "Ra3"
+     ],
+     "squares": [
+      "a3"
+     ],
+     "pieces": [],
+     "fenBank": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardT": 2752.5,
+     "fen": "4k3/1p4p1/7p/p1P5/3R2P1/1P4K1/r6P/8 w - - 2 44",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 86,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 2756.6
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Rb2 is an inaccuracy, and Rc3 was the intuitive move.",
+     "moves": [
+      "Rb2",
+      "Rc3"
+     ],
+     "squares": [
+      "b2",
+      "c3"
+     ],
+     "pieces": [],
+     "fenBank": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardT": 2757.5,
+     "fen": "4k3/1p4p1/3R3p/p1P5/5KP1/1P6/5r2/8 w - - 2 46",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 90,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 2756.6
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black is apparently close to winning here.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardT": 2757.5,
+     "fen": "4k3/1p4p1/3R3p/p1P5/5KP1/1P6/5r2/8 w - - 2 46",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 90,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 2756.6
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "He was planning Kd6 in that line.",
+     "moves": [
+      "Kd6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardT": 2762.5,
+     "fen": "4k3/1p4p1/7p/p1PRK3/6P1/1P6/1r6/8 w - - 6 48",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 94,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 2756.6
+    }
+   ]
+  }
+ ]
+}

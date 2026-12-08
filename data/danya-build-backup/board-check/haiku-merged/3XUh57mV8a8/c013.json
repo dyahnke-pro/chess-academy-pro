@@ -1,0 +1,218 @@
+{
+ "moments": [
+  {
+   "i": 77,
+   "ideas": []
+  },
+  {
+   "i": 78,
+   "ideas": []
+  },
+  {
+   "i": 79,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "He gives up the queen for the pawn, then promotes the other pawn.",
+     "moves": [
+      "Qxf7"
+     ],
+     "squares": [
+      "f7"
+     ],
+     "pieces": [],
+     "fenBank": "8/p1p2PK1/3q4/8/4k1p1/8/PP6/8 b - - 2 39",
+     "boardT": 702.5,
+     "fen": "8/p1p2P2/3q2K1/8/4k1p1/8/PP6/8 w - - 1 39",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "44606941279",
+     "boardPly": 76,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 702.3
+    }
+   ]
+  },
+  {
+   "i": 80,
+   "ideas": [
+    {
+     "kind": "endgame-technique",
+     "about": "general",
+     "text": "To be super clinical you need technique; queen against this pawn alone would be drawn.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/p1p2PK1/3r4/8/4k1p1/8/PP6/8 b - - 2 39",
+     "boardT": 707.5,
+     "fen": "8/p1p2PK1/3q4/8/4k1p1/8/PP6/8 b - - 2 39",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "44606941279",
+     "boardPly": 77,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 709.4
+    }
+   ]
+  },
+  {
+   "i": 81,
+   "ideas": [
+    {
+     "kind": "endgame-technique",
+     "about": "board",
+     "text": "Stalemate is not a worry here, so the queen need not be given up for the pawn.",
+     "moves": [],
+     "squares": [],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "e7"
+      }
+     ],
+     "fenBank": "8/p1p1qPK1/8/8/4k1p1/8/PP6/8 w - - 3 40",
+     "boardT": 727.5,
+     "fen": "8/p1p1qPK1/8/8/4k1p1/8/PP6/8 w - - 3 40",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "44606941279",
+     "boardPly": 78,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 727.4
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The queen can shepherd White's king off the pawn.",
+     "moves": [
+      "Qe7"
+     ],
+     "squares": [
+      "e7"
+     ],
+     "pieces": [],
+     "fenBank": "8/p1p1qPK1/8/8/4k1p1/8/PP6/8 w - - 3 40",
+     "boardT": 727.5,
+     "fen": "8/p1p1qPK1/8/8/4k1p1/8/PP6/8 w - - 3 40",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "44606941279",
+     "boardPly": 78,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 727.4
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "A simple positional game like this is one he is winning more often at 1800.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/p1p1qPK1/8/8/4k1p1/8/PP6/8 w - - 3 40",
+     "boardT": 727.5,
+     "fen": "8/p1p1qPK1/8/8/4k1p1/8/PP6/8 w - - 3 40",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "44606941279",
+     "boardPly": 78,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 727.4
+    },
+    {
+     "kind": "move-purpose",
+     "about": "general",
+     "text": "Bc5 is a good move.",
+     "moves": [
+      "Bc5"
+     ],
+     "squares": [
+      "c5"
+     ],
+     "pieces": [],
+     "fenBank": "8/p1p1qPK1/8/8/4k1p1/8/PP6/8 w - - 3 40",
+     "boardT": 727.5,
+     "fen": "8/p1p1qPK1/8/8/4k1p1/8/PP6/8 w - - 3 40",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "44606941279",
+     "boardPly": 78,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 727.4
+    }
+   ]
+  },
+  {
+   "i": 82,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "This Bc5 line is a good one.",
+     "moves": [
+      "Bc5"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pppp1ppp/2n2n2/2b5/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 1 6",
+     "boardT": 742.5,
+     "fen": "r1bqk2r/pppp1ppp/2n2n2/2b5/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 1 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "44606941279",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 742.8
+    },
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "Nxc6 is one of many possibilities, and Be3 is another.",
+     "moves": [
+      "Nxc6",
+      "Be3"
+     ],
+     "squares": [
+      "c6",
+      "e3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pppp1ppp/2n2n2/2b5/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 1 6",
+     "boardT": 742.5,
+     "fen": "r1bqk2r/pppp1ppp/2n2n2/2b5/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 1 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "44606941279",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 742.8
+    }
+   ]
+  }
+ ]
+}

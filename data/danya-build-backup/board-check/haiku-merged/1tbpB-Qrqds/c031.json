@@ -1,0 +1,270 @@
+{
+ "moments": [
+  {
+   "i": 101,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Rg2 check forces Kh1, because Kh3 allows Rg3 mate.",
+     "moves": [
+      "Rg2",
+      "Kh1",
+      "Rg3"
+     ],
+     "squares": [
+      "g2",
+      "h1",
+      "h3",
+      "g3"
+     ],
+     "pieces": [],
+     "fenBank": "7r/pb1p2R1/p7/3p1R2/8/2P5/PK5k/8 w - - 10 37",
+     "boardT": 1947.5,
+     "fen": "7r/pb1p2R1/p7/3p1R2/8/2P5/PK5k/8 w - - 10 37",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 62,
+     "t": 1946.7
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Bring the king up toward f2 and keep tightening the pressure.",
+     "moves": [],
+     "squares": [
+      "f2"
+     ],
+     "pieces": [],
+     "fenBank": "7r/pb1p2R1/p7/3p1R2/8/2P5/PK5k/8 w - - 10 37",
+     "boardT": 1947.5,
+     "fen": "7r/pb1p2R1/p7/3p1R2/8/2P5/PK5k/8 w - - 10 37",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 62,
+     "t": 1946.7
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black is defending well but will eventually blunder.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "7r/pb1p2R1/p7/3p1R2/8/2P5/PK5k/8 w - - 10 37",
+     "boardT": 1947.5,
+     "fen": "7r/pb1p2R1/p7/3p1R2/8/2P5/PK5k/8 w - - 10 37",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 62,
+     "t": 1946.7
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "He compares Black's defence to Caruana's.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "7r/pb1p2R1/p7/3p1R2/8/2P5/PK5k/8 w - - 10 37",
+     "boardT": 1947.5,
+     "fen": "7r/pb1p2R1/p7/3p1R2/8/2P5/PK5k/8 w - - 10 37",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 62,
+     "t": 1946.7
+    }
+   ]
+  },
+  {
+   "i": 102,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "He suggests taking the pawn next.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "7r/pb1p2R1/p7/3p1R2/8/2P5/P6k/2K5 b - - 11 37",
+     "boardT": 1967.5,
+     "fen": "7r/pb1p2R1/p7/3p1R2/8/2P5/P6k/2K5 b - - 11 37",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 62,
+     "t": 1969.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He admits he may have missed a faster win, though the moves are decent.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "7r/pb1p2R1/p7/3p1R2/8/2P5/P6k/2K5 b - - 11 37",
+     "boardT": 1967.5,
+     "fen": "7r/pb1p2R1/p7/3p1R2/8/2P5/P6k/2K5 b - - 11 37",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 62,
+     "t": 1969.8
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "In one of his own blitz games, he'd have taken another route to the win.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "7r/pb1p2R1/p7/3p1R2/8/2P5/P6k/2K5 b - - 11 37",
+     "boardT": 1967.5,
+     "fen": "7r/pb1p2R1/p7/3p1R2/8/2P5/P6k/2K5 b - - 11 37",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 62,
+     "t": 1969.8
+    }
+   ]
+  },
+  {
+   "i": 103,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's Rh3 is another strong move, he says.",
+     "moves": [
+      "Rh3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "h3"
+      }
+     ],
+     "fenBank": "8/pb1p2R1/p7/3p1R2/8/2P4r/P6k/2K5 w - - 12 38",
+     "boardT": 1982.5,
+     "fen": "8/pb1p2R1/p7/3p1R2/8/2P4r/P6k/2K5 w - - 12 38",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 62,
+     "t": 1982.0
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "He would have played for a ladder mate that essentially forces a rook trade.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/pb1p2R1/p7/3p1R2/8/2P4r/P6k/2K5 w - - 12 38",
+     "boardT": 1982.5,
+     "fen": "8/pb1p2R1/p7/3p1R2/8/2P4r/P6k/2K5 w - - 12 38",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 62,
+     "t": 1982.0
+    }
+   ]
+  },
+  {
+   "i": 104,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black is defending amazingly well.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/pb1p2R1/p7/3p1R2/8/2P4r/P2K3k/8 b - - 13 38",
+     "boardT": 1992.5,
+     "fen": "8/pb1p2R1/p7/3p1R2/8/2P4r/P2K3k/8 b - - 13 38",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 62,
+     "t": 1994.8
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "He wants to give a check and see where the king goes.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/pb1p2R1/p7/3p1R2/8/2P4r/P2K3k/8 b - - 13 38",
+     "boardT": 1992.5,
+     "fen": "8/pb1p2R1/p7/3p1R2/8/2P4r/P2K3k/8 b - - 13 38",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 62,
+     "t": 1994.8
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "King to h3 loses, and Black seems forced to move the king.",
+     "moves": [
+      "Kh3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": [],
+     "fenBank": "8/pb1p2R1/p7/3p1R2/8/2P4r/P2K3k/8 b - - 13 38",
+     "boardT": 1992.5,
+     "fen": "8/pb1p2R1/p7/3p1R2/8/2P4r/P2K3k/8 b - - 13 38",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 62,
+     "t": 1994.8
+    }
+   ]
+  },
+  {
+   "i": 105,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black defends as well as possible, yet the position is hopeless.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/p2p2R1/p1b5/3p1R2/8/2P4r/P2K3k/8 w - - 14 39",
+     "boardT": 2012.5,
+     "fen": "8/p2p2R1/p1b5/3p1R2/8/2P4r/P2K3k/8 w - - 14 39",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 62,
+     "t": 2013.0
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "After Kh1 White's king can come up, and Kh3 is the next idea.",
+     "moves": [
+      "Kh1",
+      "Kh3"
+     ],
+     "squares": [
+      "h1",
+      "h3"
+     ],
+     "pieces": [],
+     "fenBank": "8/p2p2R1/p1b5/3p1R2/8/2P4r/P2K3k/8 w - - 14 39",
+     "boardT": 2012.5,
+     "fen": "8/p2p2R1/p1b5/3p1R2/8/2P4r/P2K3k/8 w - - 14 39",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 62,
+     "t": 2013.0
+    }
+   ]
+  }
+ ]
+}

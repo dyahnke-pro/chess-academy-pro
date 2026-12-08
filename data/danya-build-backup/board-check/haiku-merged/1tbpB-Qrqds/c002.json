@@ -1,0 +1,299 @@
+{
+ "moments": [
+  {
+   "i": 8,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Nc3 is a developing move.",
+     "moves": [
+      "Nc3"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pp1p1ppp/2n1p3/8/3PP3/2N5/PP3PPP/R1BQKBNR b KQkq - 1 5",
+     "boardT": 117.5,
+     "fen": "r1bqkbnr/pp1p1ppp/2n1p3/8/3PP3/2N5/PP3PPP/R1BQKBNR b KQkq - 1 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 8,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Nc3",
+     "t": 127.8
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Bg5 would have been a better chance to blunder than Nc3.",
+     "moves": [
+      "Bg5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqkbnr/pp1p1ppp/2n1p3/8/3PP3/2N5/PP3PPP/R1BQKBNR b KQkq - 1 5",
+     "boardT": 127.5,
+     "fen": "r1bqkbnr/pp1p1ppp/2n1p3/8/3PP3/2N5/PP3PPP/R1BQKBNR b KQkq - 1 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 9,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 127.8
+    },
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "He thinks Black will probably play Nf6 next, and says that stops him repeating the chance.",
+     "moves": [
+      "Nf6"
+     ],
+     "squares": [
+      "f6"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "kindWas": "other",
+     "sub": "prediction",
+     "fenBank": "r1bqkbnr/pp1p1ppp/2n1p3/8/3PP3/2N5/PP3PPP/R1BQKBNR b KQkq - 1 5",
+     "boardT": 127.5,
+     "fen": "r1bqkbnr/pp1p1ppp/2n1p3/8/3PP3/2N5/PP3PPP/R1BQKBNR b KQkq - 1 5",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 9,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 127.8
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black's Bb4 gives him the chance he wants, and he plans to answer with Bg5.",
+     "moves": [
+      "Bb4",
+      "Bg5"
+     ],
+     "squares": [
+      "b4",
+      "g5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk1nr/pp1p1ppp/2n1p3/8/1b1PP3/2N5/PP3PPP/R1BQKBNR w KQkq - 2 6",
+     "boardT": 137.5,
+     "fen": "r1bqk1nr/pp1p1ppp/2n1p3/8/1b1PP3/2N5/PP3PPP/R1BQKBNR w KQkq - 2 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 139.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "He finds the Bg5 idea a pretty believable move.",
+     "moves": [
+      "Bg5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk1nr/pp1p1ppp/2n1p3/8/1b1PP3/2N5/PP3PPP/R1BQKBNR w KQkq - 2 6",
+     "boardT": 137.5,
+     "fen": "r1bqk1nr/pp1p1ppp/2n1p3/8/1b1PP3/2N5/PP3PPP/R1BQKBNR w KQkq - 2 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 10,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 139.5
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Bg5 develops a piece for White.",
+     "moves": [
+      "Bg5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk1nr/pp1p1ppp/2n1p3/6B1/1b1PP3/2N5/PP3PPP/R2QKBNR b KQkq - 3 6",
+     "boardT": 142.5,
+     "fen": "r1bqk1nr/pp1p1ppp/2n1p3/6B1/1b1PP3/2N5/PP3PPP/R2QKBNR b KQkq - 3 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 10,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "boardAdjacentVia": "Bg5",
+     "t": 149.8
+    },
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "He expects Black to take the bishop on g5 and would find it funny if Black did not.",
+     "moves": [],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "prediction",
+     "fenBank": "r1bqk1nr/pp1p1ppp/2n1p3/6B1/1b1PP3/2N5/PP3PPP/R2QKBNR b KQkq - 3 6",
+     "boardT": 147.5,
+     "fen": "r1bqk1nr/pp1p1ppp/2n1p3/6B1/1b1PP3/2N5/PP3PPP/R2QKBNR b KQkq - 3 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 149.8
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He reckons an opponent rated around 1400 should see the capture.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqk1nr/pp1p1ppp/2n1p3/6B1/1b1PP3/2N5/PP3PPP/R2QKBNR b KQkq - 3 6",
+     "boardT": 147.5,
+     "fen": "r1bqk1nr/pp1p1ppp/2n1p3/6B1/1b1PP3/2N5/PP3PPP/R2QKBNR b KQkq - 3 6",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 11,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 149.8
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "ideas": []
+  },
+  {
+   "i": 12,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Ba6 is a bid to give the bishop away, inviting Black to capture it.",
+     "moves": [
+      "Ba6"
+     ],
+     "squares": [
+      "a6"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pp1p1ppp/B1n1pn2/6B1/1b1PP3/2N5/PP3PPP/R2QK1NR b KQkq - 5 7",
+     "boardT": 182.5,
+     "fen": "r1bqk2r/pp1p1ppp/B1n1pn2/6B1/1b1PP3/2N5/PP3PPP/R2QK1NR b KQkq - 5 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 183.5
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "Blundering a piece on purpose is one of the hardest things to achieve in chess.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "re-kinded",
+     "fenBank": "r1bqk2r/pp1p1ppp/B1n1pn2/6B1/1b1PP3/2N5/PP3PPP/R2QK1NR b KQkq - 5 7",
+     "boardT": 182.5,
+     "fen": "r1bqk2r/pp1p1ppp/B1n1pn2/6B1/1b1PP3/2N5/PP3PPP/R2QK1NR b KQkq - 5 7",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 183.5
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Black captured on c3 with the bishop, giving check.",
+     "moves": [
+      "Bxc3+"
+     ],
+     "squares": [
+      "c3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqk2r/pp1p1ppp/B1n1pn2/6B1/3PP3/2b5/PP3PPP/R2QK1NR w KQkq - 0 8",
+     "boardT": 187.5,
+     "fen": "r1bqk2r/pp1p1ppp/B1n1pn2/6B1/3PP3/2b5/PP3PPP/R2QK1NR w KQkq - 0 8",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 13,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "boardAdjacentVia": "Bxc3",
+     "t": 191.0
+    }
+   ]
+  }
+ ]
+}

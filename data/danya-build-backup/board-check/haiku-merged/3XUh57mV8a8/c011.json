@@ -1,0 +1,185 @@
+{
+ "moments": [
+  {
+   "i": 65,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black is going to promote a pawn.",
+     "moves": [
+      "Kxh6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [],
+     "fenBank": "8/p1p2p2/7K/2pq4/4kP2/2P3P1/PP6/8 b - - 0 31",
+     "boardT": 652.5,
+     "fen": "8/p1p2p2/7K/2p5/3pkP2/2P3P1/PP6/8 w - - 0 32",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "44606941279",
+     "boardPly": 62,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 652.0,
+     "boardEye": "ok"
+    }
+   ]
+  },
+  {
+   "i": 66,
+   "ideas": []
+  },
+  {
+   "i": 67,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "After Kg7, Black can even play f5 if he wants.",
+     "moves": [
+      "Kg7",
+      "f5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [],
+     "fenBank": "8/p1p2p2/7K/8/3pkP2/6P1/PP6/8 w - - 0 33",
+     "boardT": 657.5,
+     "fen": "8/p1p2p2/7K/8/3pkP2/6P1/PP6/8 w - - 0 33",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "44606941279",
+     "boardPly": 64,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 657.2
+    }
+   ]
+  },
+  {
+   "i": 68,
+   "ideas": []
+  },
+  {
+   "i": 69,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "If White plays g4, Black answers fxg4, and the f-pawn goes nowhere.",
+     "moves": [
+      "g4",
+      "fxg4"
+     ],
+     "squares": [
+      "g4",
+      "f1"
+     ],
+     "pieces": [],
+     "fenBank": "8/p1p3K1/8/5p2/3pkP2/6P1/PP6/8 w - - 0 34",
+     "boardT": 667.5,
+     "fen": "8/p1p3K1/8/5p2/3pkP2/6P1/PP6/8 w - - 0 34",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "44606941279",
+     "boardPly": 66,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 667.2
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Both pawns are unstoppable, and f5 is clinical now.",
+     "moves": [
+      "f5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "b",
+       "square": "f5"
+      }
+     ],
+     "fenBank": "8/p1p3K1/8/5p2/3pkP2/6P1/PP6/8 w - - 0 34",
+     "boardT": 667.5,
+     "fen": "8/p1p3K1/8/5p2/3pkP2/6P1/PP6/8 w - - 0 34",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "44606941279",
+     "boardPly": 66,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 667.2
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Do not give up even a single pawn in this kind of position.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/p1p3K1/8/5p2/3pkP2/6P1/PP6/8 w - - 0 34",
+     "boardT": 667.5,
+     "fen": "8/p1p3K1/8/5p2/3pkP2/6P1/PP6/8 w - - 0 34",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "44606941279",
+     "boardPly": 66,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 667.2
+    }
+   ]
+  },
+  {
+   "i": 70,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Black plays d3 and then the g4 pawn can be taken.",
+     "moves": [
+      "d3",
+      "g4"
+     ],
+     "squares": [
+      "d3",
+      "g4"
+     ],
+     "pieces": [],
+     "fenBank": "8/p1p5/6K1/5p2/4kP2/3p2P1/PP6/8 w - - 0 35",
+     "boardT": 672.5,
+     "fen": "8/p1p5/6K1/5p2/4kP2/3p2P1/PP6/8 w - - 0 35",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "44606941279",
+     "boardPly": 67,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "boardAdjacentVia": "d3",
+     "t": 674.2
+    }
+   ]
+  }
+ ]
+}

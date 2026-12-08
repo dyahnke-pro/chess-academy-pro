@@ -1,0 +1,193 @@
+{
+ "moments": [
+  {
+   "i": 182,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "The defence with Rb2, Rd3, Rg2 and Rg3 holds, and it is quite easy to draw.",
+     "moves": [
+      "Rb2",
+      "Rd3",
+      "Rg2",
+      "Rg3"
+     ],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardT": 2802.5,
+     "fen": "8/KP1k2p1/7p/8/R5P1/1r6/p7/8 b - - 1 64",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 127,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 2790.7
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "b4 lets White off the hook.",
+     "moves": [
+      "b4"
+     ],
+     "squares": [
+      "b4"
+     ],
+     "pieces": [],
+     "fenBank": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardT": 2777.5,
+     "fen": "4k3/1p4p1/7p/p1P1K3/6P1/1P1R4/1r6/8 b - - 7 48",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 95,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 2790.7
+    },
+    {
+     "kind": "other",
+     "about": "general",
+     "text": "He says the game was played at GM level, and if it is a smurf he believes it.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "opponent-read",
+     "fenBank": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardT": 2792.5,
+     "fen": "1K1k4/2r3p1/7p/1P6/R5P1/p7/8/8 b - - 4 57",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 113,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 2790.7
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black has to be very accurate here, though it is quite easy to draw.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardT": 2792.5,
+     "fen": "1K1k4/2r3p1/7p/1P6/R5P1/p7/8/8 b - - 4 57",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 113,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 6,
+     "t": 2790.7
+    }
+   ]
+  },
+  {
+   "i": 183,
+   "ideas": [
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "To check suspicious play, look at the opponent's other games.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardT": 2822.5,
+     "fen": "8/KP1k2p1/7p/8/R5P1/1r6/p7/8 b - - 1 64",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 127,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2824.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Only one long think was played, and that move was the game's only mistake.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardT": 2822.5,
+     "fen": "8/KP1k2p1/7p/8/R5P1/1r6/p7/8 b - - 1 64",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 127,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2824.8
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "He explains why Ke8 is chosen instead of Ke7.",
+     "moves": [
+      "Ke8",
+      "Ke7"
+     ],
+     "squares": [
+      "e8",
+      "e7"
+     ],
+     "pieces": [],
+     "fenBank": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardT": 2822.5,
+     "fen": "8/KP1k2p1/7p/8/R5P1/1r6/p7/8 b - - 1 64",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 127,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2824.8
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "There were some inaccuracies in the game too.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "8/KPk3p1/7p/8/R5P1/1r6/p7/8 w - - 10 69",
+     "boardT": 2822.5,
+     "fen": "8/KP1k2p1/7p/8/R5P1/1r6/p7/8 b - - 1 64",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 127,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2824.8
+    }
+   ]
+  }
+ ]
+}

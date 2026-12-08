@@ -1,0 +1,197 @@
+{
+ "moments": [
+  {
+   "i": 98,
+   "ideas": [
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "A check on e8 is possible, but after Rxc4 Black can play Qc6 and pin the rook against the king.",
+     "moves": [
+      "Re8+",
+      "Rxc4",
+      "Qc6"
+     ],
+     "squares": [
+      "e8",
+      "c4",
+      "c6"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "f5"
+      }
+     ],
+     "boardCheck": "fixed",
+     "fenBank": "6k1/pp4p1/4q2p/5R2/2P1p1P1/1P2Q3/P5KP/3r4 w - - 3 38",
+     "boardT": 1482.5,
+     "fen": "6k1/pp4p1/4q2p/8/2P1pRP1/1P2Q3/P5KP/r7 w - - 5 39",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 76,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1483.3,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Black's natural answer is a rook check on a2.",
+     "moves": [
+      "Rxa2+"
+     ],
+     "squares": [
+      "a2"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "a1"
+      }
+     ],
+     "fenBank": "6k1/pp4p1/4q2p/5R2/2P1p1P1/1P2Q3/P5KP/3r4 w - - 3 38",
+     "boardT": 1482.5,
+     "fen": "6k1/pp4p1/4q2p/8/2P1pRP1/1P2Q3/P5KP/r7 w - - 5 39",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 76,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1483.3,
+     "boardEye": "ok"
+    }
+   ]
+  },
+  {
+   "i": 99,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Kh3 may have been an interesting try for the win, which he did not fully appreciate at the time.",
+     "moves": [
+      "Kh3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "w",
+       "square": "g2"
+      }
+     ],
+     "fenBank": "6k1/pp4p1/4q2p/8/2P1pRP1/1P2Q3/P5KP/3r4 b - - 4 38",
+     "boardT": 1497.5,
+     "fen": "6k1/pp4p1/4q2p/8/2P1QRP1/1P6/r5KP/8 w - - 0 40",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 78,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1495.0,
+     "boardEye": "ok"
+    }
+   ]
+  },
+  {
+   "i": 100,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "try",
+     "text": "In an endgame the king belongs as close to the centre as possible, so Kh3 makes no sense here.",
+     "moves": [
+      "Kh3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "w",
+       "square": "g2"
+      }
+     ],
+     "fenBank": "6k1/pp4p1/4q2p/8/2P1pRP1/1P2Q3/P5KP/r7 w - - 5 39",
+     "boardT": 1512.5,
+     "fen": "6k1/pp4p1/4q2p/8/2P1QRP1/1P4K1/r6P/8 b - - 1 40",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 79,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1511.9
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Qd6 would put his rook on f4 under pressure against the king, and he is not afraid of it.",
+     "moves": [
+      "Qd6"
+     ],
+     "squares": [
+      "d6",
+      "f4"
+     ],
+     "pieces": [
+      {
+       "piece": "Q",
+       "color": "b",
+       "square": "e6"
+      }
+     ],
+     "fenBank": "6k1/pp4p1/4q2p/8/2P1pRP1/1P2Q3/P5KP/r7 w - - 5 39",
+     "boardT": 1512.5,
+     "fen": "6k1/pp4p1/4q2p/8/2P1QRP1/1P4K1/r6P/8 b - - 1 40",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 79,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1511.9
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "The position should be a draw, but a win remains possible if the opponent gets very sloppy.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "6k1/pp4p1/4q2p/8/2P1pRP1/1P2Q3/P5KP/r7 w - - 5 39",
+     "boardT": 1512.5,
+     "fen": "6k1/pp4p1/4q2p/8/2P1QRP1/1P4K1/r6P/8 b - - 1 40",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 79,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1511.9
+    }
+   ]
+  }
+ ]
+}

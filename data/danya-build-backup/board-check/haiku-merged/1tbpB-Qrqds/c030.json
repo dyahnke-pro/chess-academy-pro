@@ -1,0 +1,235 @@
+{
+ "moments": [
+  {
+   "i": 96,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The win is more complicated than it looks, he says.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2r5/pb1p2R1/p7/3p4/7k/2P5/PK3R2/8 b - - 5 34",
+     "boardT": 1872.5,
+     "fen": "2r5/pb1p2R1/p7/3p4/7k/2P5/PK3R2/8 b - - 5 34",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 62,
+     "t": 1873.6
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "He wants his king to head toward d2 later.",
+     "moves": [
+      "Kd2"
+     ],
+     "squares": [
+      "d2"
+     ],
+     "pieces": [],
+     "fenBank": "2r5/pb1p2R1/p7/3p4/7k/2P5/PK3R2/8 b - - 5 34",
+     "boardT": 1872.5,
+     "fen": "2r5/pb1p2R1/p7/3p4/7k/2P5/PK3R2/8 b - - 5 34",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 62,
+     "t": 1873.6
+    },
+    {
+     "kind": "practical",
+     "about": "general",
+     "text": "He is trying to win this quickly.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2r5/pb1p2R1/p7/3p4/7k/2P5/PK3R2/8 b - - 5 34",
+     "boardT": 1872.5,
+     "fen": "2r5/pb1p2R1/p7/3p4/7k/2P5/PK3R2/8 b - - 5 34",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 62,
+     "t": 1873.6
+    },
+    {
+     "kind": "weakness",
+     "about": "board",
+     "text": "He points at Black's pieces on the other colour squares, especially the rook.",
+     "moves": [],
+     "squares": [
+      "c8"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "b",
+       "square": "c8"
+      }
+     ],
+     "checked": "added-by-checker",
+     "fenBank": "2r5/pb1p2R1/p7/3p4/7k/2P5/PK3R2/8 b - - 5 34",
+     "boardT": 1872.5,
+     "fen": "2r5/pb1p2R1/p7/3p4/7k/2P5/PK3R2/8 b - - 5 34",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 62,
+     "t": 1873.6
+    }
+   ]
+  },
+  {
+   "i": 97,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He expects Black to resist for a long time.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2r5/pb1p2R1/p7/3p4/8/2P4k/PK3R2/8 w - - 6 35",
+     "boardT": 1892.5,
+     "fen": "2r5/pb1p2R1/p7/3p4/8/2P4k/PK3R2/8 w - - 6 35",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 62,
+     "t": 1893.9
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "If Black plays Rg3, trading rooks wins by taking Black's queenside pawns.",
+     "moves": [
+      "Rg3"
+     ],
+     "squares": [
+      "g3"
+     ],
+     "pieces": [],
+     "fenBank": "2r5/pb1p2R1/p7/3p4/8/2P4k/PK3R2/8 w - - 6 35",
+     "boardT": 1892.5,
+     "fen": "2r5/pb1p2R1/p7/3p4/8/2P4k/PK3R2/8 w - - 6 35",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 62,
+     "t": 1893.9
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Giving up a pawn would be the fastest route to mate here, he says.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "2r5/pb1p2R1/p7/3p4/8/2P4k/PK3R2/8 w - - 6 35",
+     "boardT": 1892.5,
+     "fen": "2r5/pb1p2R1/p7/3p4/8/2P4k/PK3R2/8 w - - 6 35",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 62,
+     "t": 1893.9
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "He suggests the rook goes to g5 next.",
+     "moves": [
+      "Rg5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [],
+     "fenBank": "2r5/pb1p2R1/p7/3p4/8/2P4k/PK3R2/8 w - - 6 35",
+     "boardT": 1892.5,
+     "fen": "2r5/pb1p2R1/p7/3p4/8/2P4k/PK3R2/8 w - - 6 35",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 62,
+     "t": 1893.9
+    }
+   ]
+  },
+  {
+   "i": 98,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "He sets a trap, hoping Black plays a5.",
+     "moves": [
+      "a5"
+     ],
+     "squares": [
+      "a5"
+     ],
+     "pieces": [],
+     "fenBank": "2r5/pb1p2R1/p7/3p4/8/2P2R1k/PK6/8 b - - 7 35",
+     "boardT": 1912.5,
+     "fen": "2r5/pb1p2R1/p7/3p4/8/2P2R1k/PK6/8 b - - 7 35",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 62,
+     "t": 1914.1
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Rg2 is a check that drives the king to h1, then the rook returns.",
+     "moves": [
+      "Rg2",
+      "Kh1"
+     ],
+     "squares": [
+      "g2",
+      "h1"
+     ],
+     "pieces": [],
+     "fenBank": "2r5/pb1p2R1/p7/3p4/8/2P2R1k/PK6/8 b - - 7 35",
+     "boardT": 1912.5,
+     "fen": "2r5/pb1p2R1/p7/3p4/8/2P2R1k/PK6/8 b - - 7 35",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 62,
+     "t": 1914.1
+    }
+   ]
+  },
+  {
+   "i": 99,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Moving the rook off h3 lets his king keep pushing forward.",
+     "moves": [
+      "Rf3"
+     ],
+     "squares": [
+      "f3",
+      "h3"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "f3"
+      }
+     ],
+     "fenBank": "2r5/pb1p2R1/p7/3p4/8/2P2R2/PK5k/8 w - - 8 36",
+     "boardT": 1922.5,
+     "fen": "2r5/pb1p2R1/p7/3p4/8/2P2R2/PK5k/8 w - - 8 36",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 62,
+     "t": 1922.7
+    }
+   ]
+  },
+  {
+   "i": 100,
+   "ideas": []
+  }
+ ]
+}

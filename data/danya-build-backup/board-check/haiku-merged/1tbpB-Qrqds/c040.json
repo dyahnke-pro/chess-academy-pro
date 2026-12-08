@@ -1,0 +1,175 @@
+{
+ "moments": [
+  {
+   "i": 130,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "Black has a crushing reply that basically decides the game.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2557.5,
+     "fen": "2r1k3/pb1pnp2/p3p3/4N1r1/3P3R/2PR4/P4PP1/2K5 w - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 38,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2576.1
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "Overload: one piece guarding two far-apart targets is a tactic to watch for.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2557.5,
+     "fen": "2r1k3/pb1pnp2/p3p3/4N1r1/3P3R/2PR4/P4PP1/2K5 w - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 38,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2576.1
+    },
+    {
+     "kind": "piece-square",
+     "about": "general",
+     "text": "The e7 knight covers c8.",
+     "moves": [],
+     "squares": [
+      "e7",
+      "c8"
+     ],
+     "pieces": [],
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2557.5,
+     "fen": "2r1k3/pb1pnp2/p3p3/4N1r1/3P3R/2PR4/P4PP1/2K5 w - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 38,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2576.1
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "After the Black rook goes to h3, that rook is overloaded, guarding two things far apart.",
+     "moves": [
+      "Rh3"
+     ],
+     "squares": [
+      "h3"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2557.5,
+     "fen": "2r1k3/pb1pnp2/p3p3/4N1r1/3P3R/2PR4/P4PP1/2K5 w - - 0 20",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 38,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 2576.1
+    }
+   ]
+  },
+  {
+   "i": 131,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If there were a rook on e7, Black would be checkmated on c8.",
+     "moves": [],
+     "squares": [
+      "e7",
+      "c8"
+     ],
+     "pieces": [],
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2607.5,
+     "fen": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 60,
+     "t": 2609.7
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Rc7 is a move to play and hope for a miracle.",
+     "moves": [
+      "Rc7"
+     ],
+     "squares": [
+      "c7"
+     ],
+     "pieces": [],
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2607.5,
+     "fen": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 60,
+     "t": 2609.7
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "This is obviously completely lost.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2607.5,
+     "fen": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 60,
+     "t": 2609.7
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Playing f6 is a serious error; after Nf7 Black's room to breathe collapses.",
+     "moves": [
+      "f6",
+      "Nf7"
+     ],
+     "squares": [
+      "f6",
+      "f7"
+     ],
+     "pieces": [],
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2607.5,
+     "fen": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 60,
+     "t": 2609.7
+    }
+   ]
+  }
+ ]
+}

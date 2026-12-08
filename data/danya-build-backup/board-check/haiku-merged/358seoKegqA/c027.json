@@ -1,0 +1,152 @@
+{
+ "moments": [
+  {
+   "i": 117,
+   "ideas": []
+  },
+  {
+   "i": 118,
+   "ideas": []
+  },
+  {
+   "i": 119,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Kd6 is his next try to save the game, and he thinks it may be drawable.",
+     "moves": [
+      "Kd6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "w",
+       "square": "e5"
+      }
+     ],
+     "boardCheck": "fixed",
+     "fenBank": "4k3/1p4p1/3R3p/p1P1K3/6P1/1P6/2r5/8 w - - 4 47",
+     "boardT": 1742.5,
+     "fen": "4k3/1p4p1/7p/1PP1K3/p2R2P1/6r1/8/8 b - - 0 51",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 101,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 3,
+     "t": 1752.7
+    }
+   ]
+  },
+  {
+   "i": 120,
+   "ideas": [
+    {
+     "kind": "threat-answered",
+     "about": "try",
+     "text": "Black finds Kd8, a great move that answers the king march.",
+     "moves": [
+      "Kd8"
+     ],
+     "squares": [
+      "d8"
+     ],
+     "pieces": [
+      {
+       "piece": "K",
+       "color": "b",
+       "square": "e8"
+      }
+     ],
+     "fenBank": "4k3/1p4p1/7p/p1PRK3/6P1/1P6/2r5/8 b - - 5 47",
+     "boardT": 1767.5,
+     "fen": "4k3/1p4p1/3K3p/1PP5/3R2P1/p5r1/8/8 b - - 1 52",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 103,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1770.4
+    }
+   ]
+  },
+  {
+   "i": 121,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The c6 pawn push may be the move here.",
+     "moves": [
+      "c6"
+     ],
+     "squares": [
+      "c6"
+     ],
+     "pieces": [
+      {
+       "piece": "P",
+       "color": "w",
+       "square": "c5"
+      }
+     ],
+     "fenBank": "4k3/1p4p1/7p/p1PRK3/6P1/1P6/1r6/8 w - - 6 48",
+     "boardT": 1782.5,
+     "fen": "3k4/1p4p1/3K3p/1PP5/3R2P1/p5r1/8/8 w - - 2 53",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 104,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1783.3
+    }
+   ]
+  },
+  {
+   "i": 122,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "try",
+     "text": "Ra4 is an interesting idea he notes along the way.",
+     "moves": [
+      "Ra4"
+     ],
+     "squares": [
+      "a4"
+     ],
+     "pieces": [
+      {
+       "piece": "R",
+       "color": "w",
+       "square": "d3"
+      }
+     ],
+     "boardCheck": "fixed",
+     "fenBank": "4k3/1p4p1/7p/p1P1K3/6P1/1P1R4/1r6/8 b - - 7 48",
+     "boardT": 1792.5,
+     "fen": "3k4/1p4p1/3K3p/1PP5/3R2P1/p5r1/8/8 w - - 2 53",
+     "boardKind": "game",
+     "boardGame": "76621176643",
+     "boardPly": 104,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1791.3
+    }
+   ]
+  }
+ ]
+}

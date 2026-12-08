@@ -1,0 +1,166 @@
+{
+ "moments": [
+  {
+   "i": 38,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "f3 keeps the queens on the board.",
+     "moves": [
+      "f3"
+     ],
+     "squares": [
+      "f3"
+     ],
+     "pieces": [],
+     "fenBank": "r1b1k1r1/p2pnpq1/p3p3/7Q/3P3R/2P2N2/P4PP1/2KR4 b q - 3 16",
+     "boardT": 672.5,
+     "fen": "r1b1k1r1/p2pnpq1/p3p3/7Q/3P3R/2P2N2/P4PP1/2KR4 b q - 3 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 31,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 672.3
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "He feels a little better in the position.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1k1r1/p2pnpq1/p3p3/7Q/3P3R/2P2N2/P4PP1/2KR4 b q - 3 16",
+     "boardT": 672.5,
+     "fen": "r1b1k1r1/p2pnpq1/p3p3/7Q/3P3R/2P2N2/P4PP1/2KR4 b q - 3 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 31,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 672.3
+    },
+    {
+     "kind": "plan",
+     "about": "general",
+     "text": "The aim is to complicate the game and generate chances, the only real option in such a position.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1b1k1r1/p2pnpq1/p3p3/7Q/3P3R/2P2N2/P4PP1/2KR4 b q - 3 16",
+     "boardT": 672.5,
+     "fen": "r1b1k1r1/p2pnpq1/p3p3/7Q/3P3R/2P2N2/P4PP1/2KR4 b q - 3 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 31,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 672.3
+    },
+    {
+     "kind": "other",
+     "about": "board",
+     "text": "He asks how White should proceed after Black's Bb7.",
+     "moves": [
+      "Bb7"
+     ],
+     "squares": [
+      "b7"
+     ],
+     "pieces": [],
+     "kindWas": "other",
+     "sub": "question-to-viewers",
+     "fenBank": "r1b1k1r1/p2pnpq1/p3p3/7Q/3P3R/2P2N2/P4PP1/2KR4 b q - 3 16",
+     "boardT": 672.5,
+     "fen": "r1b1k1r1/p2pnpq1/p3p3/7Q/3P3R/2P2N2/P4PP1/2KR4 b q - 3 16",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 31,
+     "boardTop": 63,
+     "boardMargin": 0,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 672.3
+    }
+   ]
+  },
+  {
+   "i": 39,
+   "ideas": [
+    {
+     "kind": "decision-weight",
+     "about": "board",
+     "text": "The obvious centralising move lets Black trade queens again, which must be accepted.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3k1r1/pb1pnpq1/p3p3/7Q/3P3R/2P2N2/P4PP1/2KR4 w q - 4 17",
+     "boardT": 702.5,
+     "fen": "r3k1r1/pb1pnpq1/p3p3/7Q/3P3R/2P2N2/P4PP1/2KR4 w q - 4 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 702.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "try",
+     "text": "Without that move Black captures the knight, and without minor pieces White's chances are much lower than in the endgame.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r3k1r1/pb1pnpq1/p3p3/7Q/3P3R/2P2N2/P4PP1/2KR4 w q - 4 17",
+     "boardT": 702.5,
+     "fen": "r3k1r1/pb1pnpq1/p3p3/7Q/3P3R/2P2N2/P4PP1/2KR4 w q - 4 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 702.5
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "In the endgame White would have an active knight and use the h-file.",
+     "moves": [],
+     "squares": [
+      "h1"
+     ],
+     "pieces": [],
+     "fenBank": "r3k1r1/pb1pnpq1/p3p3/7Q/3P3R/2P2N2/P4PP1/2KR4 w q - 4 17",
+     "boardT": 702.5,
+     "fen": "r3k1r1/pb1pnpq1/p3p3/7Q/3P3R/2P2N2/P4PP1/2KR4 w q - 4 17",
+     "boardCheck": "ok",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 32,
+     "boardTop": 64,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 702.5
+    }
+   ]
+  }
+ ]
+}

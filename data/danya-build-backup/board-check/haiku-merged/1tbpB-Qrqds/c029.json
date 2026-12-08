@@ -1,0 +1,253 @@
+{
+ "moments": [
+  {
+   "i": 90,
+   "ideas": []
+  },
+  {
+   "i": 91,
+   "ideas": [
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "He is really hoping for the king move to h2.",
+     "moves": [],
+     "squares": [
+      "h2"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "other",
+     "sub": "prediction",
+     "fenBank": "2r5/pb1p4/p5k1/3p4/5R2/2PR4/PK6/8 w - - 0 32",
+     "boardT": 1797.5,
+     "fen": "2r5/pb1p2R1/p7/3p4/8/2P2R1k/PK6/8 b - - 7 35",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 69,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1798.8
+    }
+   ]
+  },
+  {
+   "i": 92,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "board",
+     "text": "Rg3 sets a trap: if the king goes back to h4, the moves repeat.",
+     "moves": [
+      "Rg3",
+      "Kh4"
+     ],
+     "squares": [
+      "g3",
+      "h4"
+     ],
+     "pieces": [],
+     "fenBank": "2r5/pb1p4/p5k1/3p4/5R2/2P3R1/PK6/8 b - - 1 32",
+     "boardT": 1802.5,
+     "fen": "2r5/pb1p2R1/p7/3p4/8/2P2R1k/PK6/8 b - - 7 35",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 69,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 1,
+     "t": 1803.6
+    }
+   ]
+  },
+  {
+   "i": 93,
+   "ideas": [
+    {
+     "kind": "tactic-missed",
+     "about": "try",
+     "text": "Rf5 looked like it wins the game, but he missed Black's answer.",
+     "moves": [
+      "Rf5"
+     ],
+     "squares": [
+      "f5"
+     ],
+     "pieces": [],
+     "fenBank": "2r5/pb1p4/p7/3p3k/5R2/2P3R1/PK6/8 w - - 2 33",
+     "boardT": 1807.5,
+     "fen": "2r5/pb1p2R1/p7/3p4/8/2P2R1k/PK6/8 b - - 7 35",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 69,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1822.3
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White does not quite have enough pieces to deliver the ladder mate.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "2r5/pb1p4/p7/3p3k/5R2/2P3R1/PK6/8 w - - 2 33",
+     "boardT": 1807.5,
+     "fen": "2r5/pb1p2R1/p7/3p4/8/2P2R1k/PK6/8 b - - 7 35",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 69,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1822.3
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Black answers with rook takes d7, and then the bishop on c8 comes with a pin.",
+     "moves": [
+      "Rxd7",
+      "Bc8"
+     ],
+     "squares": [
+      "d7",
+      "c8"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "fenBank": "2r5/pb1p4/p7/3p3k/5R2/2P3R1/PK6/8 w - - 2 33",
+     "boardT": 1807.5,
+     "fen": "2r5/pb1p2R1/p7/3p4/8/2P2R1k/PK6/8 b - - 7 35",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 69,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1822.3
+    }
+   ]
+  },
+  {
+   "i": 94,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "The rooks are not accomplishing the task, and he asks what the king can do.",
+     "moves": [
+      "Rf2",
+      "Rg3"
+     ],
+     "squares": [
+      "f2",
+      "g3"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "2r5/pb1p4/p7/3p3k/8/2P3R1/PK3R2/8 b - - 3 33",
+     "boardT": 1842.5,
+     "fen": "2r5/pb1p4/p7/3p3k/8/2P3R1/PK3R2/8 b - - 3 33",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 62,
+     "t": 1843.5
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "Black's king is totally tied down, and there is nothing Black can do.",
+     "moves": [],
+     "squares": [
+      "h5"
+     ],
+     "pieces": [],
+     "fenBank": "2r5/pb1p4/p7/3p3k/8/2P3R1/PK3R2/8 b - - 3 33",
+     "boardT": 1842.5,
+     "fen": "2r5/pb1p4/p7/3p3k/8/2P3R1/PK3R2/8 b - - 3 33",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 62,
+     "t": 1843.5
+    }
+   ]
+  },
+  {
+   "i": 95,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "White brings the king in, travelling through the dark squares.",
+     "moves": [
+      "Kc2"
+     ],
+     "squares": [
+      "c1",
+      "b2"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "2r5/pb1p4/p7/3p4/7k/2P3R1/PK3R2/8 w - - 4 34",
+     "boardT": 1857.5,
+     "fen": "2r5/pb1p4/p7/3p4/7k/2P3R1/PK3R2/8 w - - 4 34",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 62,
+     "t": 1857.6
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Kc2 would have allowed d4 with a bishop fork of the king and rook before the check.",
+     "moves": [
+      "Kc2",
+      "d4"
+     ],
+     "squares": [
+      "c2",
+      "d4"
+     ],
+     "pieces": [],
+     "fenBank": "2r5/pb1p4/p7/3p4/7k/2P3R1/PK3R2/8 w - - 4 34",
+     "boardT": 1857.5,
+     "fen": "2r5/pb1p4/p7/3p4/7k/2P3R1/PK3R2/8 w - - 4 34",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 62,
+     "t": 1857.6
+    },
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "White's king travels through the dark squares to join in.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "lead",
+     "fenBank": "2r5/pb1p4/p7/3p4/7k/2P3R1/PK3R2/8 w - - 4 34",
+     "boardT": 1857.5,
+     "fen": "2r5/pb1p4/p7/3p4/7k/2P3R1/PK3R2/8 w - - 4 34",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 62,
+     "t": 1857.6
+    }
+   ]
+  }
+ ]
+}

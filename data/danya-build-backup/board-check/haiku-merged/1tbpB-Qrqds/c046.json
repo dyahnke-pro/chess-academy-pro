@@ -1,0 +1,223 @@
+{
+ "moments": [
+  {
+   "i": 142,
+   "ideas": [
+    {
+     "kind": "tactic-found",
+     "about": "general",
+     "text": "A rook cutting off the king's retreat creates this mating pattern.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2967.5,
+     "fen": "7r/pb1p2R1/p7/3p1R2/8/2P5/PK5k/8 w - - 10 37",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 72,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2978.9
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "The king keeps pushing forward to guarantee the passage to g1.",
+     "moves": [
+      "Kg1"
+     ],
+     "squares": [
+      "g1"
+     ],
+     "pieces": [],
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2967.5,
+     "fen": "7r/pb1p2R1/p7/3p1R2/8/2P5/PK5k/8 w - - 10 37",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 72,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2978.9
+    },
+    {
+     "kind": "why-not-move",
+     "about": "try",
+     "text": "Black should have played Kh1, which was the last chance.",
+     "moves": [
+      "Kh1"
+     ],
+     "squares": [
+      "h1"
+     ],
+     "pieces": [],
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2967.5,
+     "fen": "7r/pb1p2R1/p7/3p1R2/8/2P5/PK5k/8 w - - 10 37",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 72,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2978.9
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Kg3 is the move, with ideas of Rh7 and Rh2 next.",
+     "moves": [
+      "Kg3",
+      "Rh7",
+      "Rh2"
+     ],
+     "squares": [
+      "g3",
+      "h7",
+      "h2"
+     ],
+     "pieces": [],
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2967.5,
+     "fen": "7r/pb1p2R1/p7/3p1R2/8/2P5/PK5k/8 w - - 10 37",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 72,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2978.9
+    },
+    {
+     "kind": "evaluation",
+     "about": "general",
+     "text": "They are very, very close to winning.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 2967.5,
+     "fen": "7r/pb1p2R1/p7/3p1R2/8/2P5/PK5k/8 w - - 10 37",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 72,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 2978.9
+    }
+   ]
+  },
+  {
+   "i": 143,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Rh6 lets you forget the ladder mate and go for the conventional approach.",
+     "moves": [
+      "Rh6"
+     ],
+     "squares": [
+      "h6"
+     ],
+     "pieces": [],
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 3012.5,
+     "fen": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 60,
+     "t": 3012.5
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Rc2 threatens Rc1.",
+     "moves": [
+      "Rc2",
+      "Rc1"
+     ],
+     "squares": [
+      "c2",
+      "c1"
+     ],
+     "pieces": [],
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 3012.5,
+     "fen": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 60,
+     "t": 3012.5
+    },
+    {
+     "kind": "piece-square",
+     "about": "try",
+     "text": "d1 is a light square that the bishop could guard.",
+     "moves": [],
+     "squares": [
+      "d1"
+     ],
+     "pieces": [],
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 3012.5,
+     "fen": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 60,
+     "t": 3012.5
+    },
+    {
+     "kind": "habit",
+     "about": "general",
+     "text": "Combining these patterns is an important skill to have.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 3012.5,
+     "fen": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 60,
+     "t": 3012.5
+    },
+    {
+     "kind": "other-game",
+     "about": "general",
+     "text": "In the actual game he played Kh3, and the king walks back to mate on h2.",
+     "moves": [
+      "Kh3",
+      "Kh2"
+     ],
+     "squares": [
+      "h3",
+      "h2"
+     ],
+     "pieces": [],
+     "fenBank": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardT": 3012.5,
+     "fen": "8/p2p4/p1b4r/8/3p3k/2P3R1/P4K1R/8 b - - 3 44",
+     "boardCheck": "unreadable",
+     "boardWhy": "unreadable",
+     "boardTop": 60,
+     "t": 3012.5
+    }
+   ]
+  }
+ ]
+}

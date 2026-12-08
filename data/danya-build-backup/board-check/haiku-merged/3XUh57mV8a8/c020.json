@@ -1,0 +1,209 @@
+{
+ "moments": [
+  {
+   "i": 116,
+   "ideas": [
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "After playing these moves himself, he finds the line totally fine for Black.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqr1k1/p1p2pp1/2pp1n1p/8/1b2P2B/2NB4/PPP2PPP/R2Q1RK1 b - - 3 13",
+     "boardT": 962.5,
+     "fen": "r1bqr1k1/p1p2p2/2pp3p/2b5/4n1p1/2N3B1/PPP1BPPP/R2Q1RK1 w - - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqr1k1/p1p2p2/2pp1n1p/2b5/4P1p1/2N2BB1/PPP2PPP/R2Q1RK1 w - - 0 13",
+     "boardLine": [
+      "Be2",
+      "Nxe4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 2,
+     "t": 970.7,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "He says White should probably play Bxg4 here.",
+     "moves": [
+      "Bxg4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqr1k1/p1p2pp1/2pp1n1p/8/1b2P2B/2NB4/PPP2PPP/R2Q1RK1 b - - 3 13",
+     "boardT": 962.5,
+     "fen": "r1bqr1k1/p1p2p2/2pp3p/2b5/4n1p1/2N3B1/PPP1BPPP/R2Q1RK1 w - - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqr1k1/p1p2p2/2pp1n1p/2b5/4P1p1/2N2BB1/PPP2PPP/R2Q1RK1 w - - 0 13",
+     "boardLine": [
+      "Be2",
+      "Nxe4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 2,
+     "t": 970.7,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "Queen to g5 at once, or first trade the dark-squared bishop and then Qg5.",
+     "moves": [
+      "Qg5"
+     ],
+     "squares": [
+      "g5"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqr1k1/p1p2pp1/2pp1n1p/8/1b2P2B/2NB4/PPP2PPP/R2Q1RK1 b - - 3 13",
+     "boardT": 962.5,
+     "fen": "r1bqr1k1/p1p2p2/2pp3p/2b5/4n1p1/2N3B1/PPP1BPPP/R2Q1RK1 w - - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqr1k1/p1p2p2/2pp1n1p/2b5/4P1p1/2N2BB1/PPP2PPP/R2Q1RK1 w - - 0 13",
+     "boardLine": [
+      "Be2",
+      "Nxe4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 2,
+     "t": 970.7,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "threat-made",
+     "about": "try",
+     "text": "Qxg3 is a threat Black would have.",
+     "moves": [
+      "Qxg3"
+     ],
+     "squares": [
+      "g3"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqr1k1/p1p2pp1/2pp1n1p/8/1b2P2B/2NB4/PPP2PPP/R2Q1RK1 b - - 3 13",
+     "boardT": 962.5,
+     "fen": "r1bqr1k1/p1p2p2/2pp3p/2b5/4n1p1/2N3B1/PPP1BPPP/R2Q1RK1 w - - 0 14",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqr1k1/p1p2p2/2pp1n1p/2b5/4P1p1/2N2BB1/PPP2PPP/R2Q1RK1 w - - 0 13",
+     "boardLine": [
+      "Be2",
+      "Nxe4"
+     ],
+     "boardTop": 64,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 2,
+     "t": 970.7,
+     "boardEye": "ok"
+    }
+   ]
+  },
+  {
+   "i": 117,
+   "ideas": [
+    {
+     "kind": "principle",
+     "about": "general",
+     "text": "The bad pawn structure is the most visible feature, yet not the most important one.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "fenBank": "r1bqr1k1/p1p2pp1/2pp1n1p/8/1b2P2B/2NB4/PPP2PPP/R2Q1RK1 b - - 3 13",
+     "boardT": 992.5,
+     "fen": "r1bqr1k1/p1p2p2/2pp3p/2b5/6B1/2N3P1/PPP2PP1/R2Q1RK1 b - - 0 15",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqr1k1/p1p2p2/2pp1n1p/2b5/4P1p1/2N2BB1/PPP2PPP/R2Q1RK1 w - - 0 13",
+     "boardLine": [
+      "Be2",
+      "Nxe4",
+      "Bxg4",
+      "Nxg3",
+      "hxg3"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1001.4
+    },
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "Bf5 is a very important move, because it stops the knight reaching e4.",
+     "moves": [
+      "Bf5"
+     ],
+     "squares": [
+      "f5",
+      "e4"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqr1k1/p1p2pp1/2pp1n1p/8/1b2P2B/2NB4/PPP2PPP/R2Q1RK1 b - - 3 13",
+     "boardT": 992.5,
+     "fen": "r1bqr1k1/p1p2p2/2pp3p/2b5/6B1/2N3P1/PPP2PP1/R2Q1RK1 b - - 0 15",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqr1k1/p1p2p2/2pp1n1p/2b5/4P1p1/2N2BB1/PPP2PPP/R2Q1RK1 w - - 0 13",
+     "boardLine": [
+      "Be2",
+      "Nxe4",
+      "Bxg4",
+      "Nxg3",
+      "hxg3"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1001.4
+    },
+    {
+     "kind": "plan",
+     "about": "board",
+     "text": "Black doubles rooks on the e-file and brings the king up.",
+     "moves": [
+      "Ra8"
+     ],
+     "squares": [
+      "e8"
+     ],
+     "pieces": [],
+     "fenBank": "r1bqr1k1/p1p2pp1/2pp1n1p/8/1b2P2B/2NB4/PPP2PPP/R2Q1RK1 b - - 3 13",
+     "boardT": 992.5,
+     "fen": "r1bqr1k1/p1p2p2/2pp3p/2b5/6B1/2N3P1/PPP2PP1/R2Q1RK1 b - - 0 15",
+     "boardCheck": "fixed",
+     "boardKind": "line",
+     "boardBase": "r1bqr1k1/p1p2p2/2pp1n1p/2b5/4P1p1/2N2BB1/PPP2PPP/R2Q1RK1 w - - 0 13",
+     "boardLine": [
+      "Be2",
+      "Nxe4",
+      "Bxg4",
+      "Nxg3",
+      "hxg3"
+     ],
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 4,
+     "t": 1001.4
+    }
+   ]
+  }
+ ]
+}

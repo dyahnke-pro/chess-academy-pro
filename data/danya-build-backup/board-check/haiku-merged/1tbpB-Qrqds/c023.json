@@ -1,0 +1,164 @@
+{
+ "moments": [
+  {
+   "i": 69,
+   "ideas": [
+    {
+     "kind": "move-purpose",
+     "about": "try",
+     "text": "After g4, Black's knight is essentially forced to d6.",
+     "moves": [
+      "g4",
+      "Nd6"
+     ],
+     "squares": [
+      "g4",
+      "d6"
+     ],
+     "pieces": [],
+     "fenBank": "2r1k3/pb1p3R/p3p3/3P1np1/8/2PR4/P4PP1/2K5 b - - 0 23",
+     "boardT": 1387.5,
+     "fen": "2r1k3/pb1p3R/p7/3p1np1/8/2PR4/P4PP1/2K5 w - - 0 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 46,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1389.8
+    },
+    {
+     "kind": "tactic-found",
+     "about": "try",
+     "text": "If the knight goes back to e7, a rook pins it from two sources and wins it.",
+     "moves": [
+      "Ne7"
+     ],
+     "squares": [
+      "e7"
+     ],
+     "pieces": [],
+     "fenBank": "2r1k3/pb1p3R/p3p3/3P1np1/8/2PR4/P4PP1/2K5 b - - 0 23",
+     "boardT": 1387.5,
+     "fen": "2r1k3/pb1p3R/p7/3p1np1/8/2PR4/P4PP1/2K5 w - - 0 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 46,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1389.8
+    },
+    {
+     "kind": "other",
+     "about": "try",
+     "text": "He has a secondary idea that he will not reveal yet, and it starts with g4.",
+     "moves": [
+      "g4"
+     ],
+     "squares": [
+      "g4"
+     ],
+     "pieces": [],
+     "checked": "added-by-checker",
+     "kindWas": "other",
+     "sub": "fragment",
+     "fenBank": "2r1k3/pb1p3R/p3p3/3P1np1/8/2PR4/P4PP1/2K5 b - - 0 23",
+     "boardT": 1387.5,
+     "fen": "2r1k3/pb1p3R/p7/3p1np1/8/2PR4/P4PP1/2K5 w - - 0 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 46,
+     "boardTop": 63,
+     "boardMargin": 2,
+     "boardRunMargin": 2,
+     "boardsInSpan": 2,
+     "t": 1389.8
+    }
+   ]
+  },
+  {
+   "i": 70,
+   "ideas": [
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "After Nd6 White executes the secondary idea, which maximises the activity of the rooks.",
+     "moves": [
+      "Nd6"
+     ],
+     "squares": [
+      "d6"
+     ],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "2r1k3/pb1p3R/p3p3/3P1np1/8/2PR4/P4PP1/2K5 b - - 0 23",
+     "boardT": 1422.5,
+     "fen": "2r1k3/pb1p3R/p7/3p1np1/6P1/2PR4/P4P2/2K5 b - - 0 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 47,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 1423.2,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "evaluation",
+     "about": "board",
+     "text": "White's rooks have been made as active as possible.",
+     "moves": [],
+     "squares": [],
+     "pieces": [],
+     "checked": "fixed",
+     "fenBank": "2r1k3/pb1p3R/p3p3/3P1np1/8/2PR4/P4PP1/2K5 b - - 0 23",
+     "boardT": 1422.5,
+     "fen": "2r1k3/pb1p3R/p7/3p1np1/6P1/2PR4/P4P2/2K5 b - - 0 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 47,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 1423.2,
+     "boardEye": "ok"
+    },
+    {
+     "kind": "plan",
+     "about": "try",
+     "text": "f4 breaks through to create a passed pawn, supported by a rook that cuts the king off on the seventh rank.",
+     "moves": [
+      "f4"
+     ],
+     "squares": [
+      "f4"
+     ],
+     "pieces": [],
+     "fenBank": "2r1k3/pb1p3R/p3p3/3P1np1/8/2PR4/P4PP1/2K5 b - - 0 23",
+     "boardT": 1422.5,
+     "fen": "2r1k3/pb1p3R/p7/3p1np1/6P1/2PR4/P4P2/2K5 b - - 0 24",
+     "boardCheck": "fixed",
+     "boardKind": "game",
+     "boardGame": "37260024697",
+     "boardPly": 47,
+     "boardTop": 63,
+     "boardMargin": 1,
+     "boardRunMargin": 1,
+     "boardsInSpan": 1,
+     "t": 1423.2,
+     "boardEye": "ok"
+    }
+   ]
+  }
+ ]
+}
