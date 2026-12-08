@@ -3689,10 +3689,6 @@ export function renderPurposeIdea(x: PurposeIdea, subject: string, mine: boolean
     }
     case 'releasesTension':
       return `${Sub} hits ${other} ${P(x.kicked.piece)} on ${x.kicked.square}, but it lets go of ${other} pawn on ${x.released}: the tension in the centre is gone.`;
-    case 'backsBreak': {
-      const push = mine ? x.push : `…${x.push}`;
-      return `${Sub} prepares the ${push} break: now ${own} ${P(x.piece)} guards ${x.square}, where the pawn would hit ${other} pawn on ${x.hits.square}.`;
-    }
     case 'kickRetreat': {
       const v = P(x.victim.piece);
       return rotateStem([

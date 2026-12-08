@@ -32,7 +32,7 @@ import { rotateStem, stemKeyOf } from '../utils/rotateStem';
 const NAME = PIECE_NAMES as Readonly<Record<PieceSymbol, string>>;
 
 /** What the preparing move did for the break. */
-export type ReadyReason = 'clears-square' | 'guards-square' | 'rook-on-file';
+export type ReadyReason = 'clears-square' | 'guards-square' | 'rook-on-file' | 'backs-square';
 
 export interface BreakPrep {
   /** The preparing move (SAN, as played). */
@@ -53,6 +53,39 @@ export interface BreakPrep {
  * engine's line from the board after the move, the reply first), or null.
  */
 export function breakPrep(fenBefore: string, san: string, lineAfter: readonly string[]): BreakPrep | null {
+  return breakPrepByLine(fenBefore, san, lineAfter) ?? breakBacked(fenBefore, san);
+}
+
+/** THE BREAK BACKED, read off the board (his "…Qd6 also prepares …e5"): the
+ *  moved piece (not a pawn or king) newly guards the landing square of a
+ *  pawn break the mover could play next — a push the break reader
+ *  (`pawnBreak`) gives a reason for — when no line plays it. */
+function breakBacked(fenBefore: string, san: string): BreakPrep | null {
+  let after: Chess; let mv: Move;
+  try { after = new Chess(fenBefore); mv = after.move(san); } catch { return null; }
+  if (mv.captured || mv.piece === 'p' || mv.piece === 'k' || after.inCheck()) return null;
+  const me: Color = mv.color;
+  const asMe = sideToMoveAs(after.fen(), me);
+  const was = sideToMoveAs(fenBefore, me);
+  if (!asMe || !was) return null;
+  const wasBoard = new Chess(was);
+  const b = new Chess(asMe);
+  for (const x of b.moves({ verbose: true })) {
+    if (x.piece !== 'p' || x.captured || x.promotion) continue;
+    if (!after.attackers(x.to, me).includes(mv.to) || wasBoard.attackers(x.to, me).includes(mv.from)) continue;
+    if (!pawnBreak(asMe, x.san, 'your', null, true)) continue;
+    return {
+      prep: { san: mv.san, from: mv.from, to: mv.to, piece: mv.piece },
+      brk: { san: x.san, from: x.from, to: x.to },
+      between: 0, reason: 'backs-square', file: null,
+      squares: [...new Set([mv.from, mv.to, x.from, x.to])],
+      key: `break-prep:${x.from}${x.to}`,
+    };
+  }
+  return null;
+}
+
+function breakPrepByLine(fenBefore: string, san: string, lineAfter: readonly string[]): BreakPrep | null {
   let after: Chess;
   let mv: Move;
   try { after = new Chess(fenBefore); mv = after.move(san); } catch { return null; }
@@ -138,7 +171,7 @@ function student(fen: string): Color {
 export function breakPrepLine(p: BreakPrep, fenBefore: string, whose: 'your' | 'their'): string {
   const brk = `${student(fenBefore) === 'b' ? '…' : ''}${p.brk.san}`;
   const key = stemKeyOf(`${fenBefore}|break-prep|${p.brk.from}${p.brk.to}`);
-  const lead = rotateStem([
+  const lead = p.reason === 'backs-square' ? `This gets the ${brk} break ready.` : rotateStem([
     `This gets the ${brk} break ready.`,
     `The point is the ${brk} break that comes next.`,
   ], key);
@@ -146,6 +179,7 @@ export function breakPrepLine(p: BreakPrep, fenBefore: string, whose: 'your' | '
   const WHY: Record<ReadyReason, string> = {
     'clears-square': `The ${piece} stood on ${p.brk.to}, the square the pawn needs. Now it is out of the way, and the pawn is safe there.`,
     'guards-square': `Played now, ${brk} would just drop the pawn on ${p.brk.to}. After this move ${p.brk.to} is guarded, so the break works.`,
+    'backs-square': `Now ${whose} ${piece} guards ${p.brk.to}, the square the break needs.`,
     'rook-on-file': `The rook is on the ${p.file}-file first, so the file the break opens is already ${whose === 'your' ? 'yours' : 'theirs'}.`,
   };
   const why = WHY[p.reason];

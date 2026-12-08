@@ -32,9 +32,6 @@
 //   · releasesTension — a pawn push that kicks a piece but lets go of the
 //               enemy pawn it pressed ("provoking …c4": the c5-d4 tension is
 //               gone);
-//   · backsBreak — the moved piece newly guards the square a pawn of the
-//               mover can push to next, where the pawn would hit an enemy
-//               pawn: the move prepares the break ("…Qd6 prepares …e5");
 //   · kickRetreat — the move hits an enemy bishop or knight, and that piece
 //               has safe retreats toward its own side that aim at the
 //               mover's king ("if …Na5, the bishop drops to d3 aiming at
@@ -73,7 +70,6 @@ export type PurposeIdea =
   | { kind: 'keepsGuard'; guard: { square: Square; piece: PieceSymbol }; target: { square: Square; piece: PieceSymbol }; attackers: ReadonlyArray<{ square: Square; piece: PieceSymbol }> }
   | { kind: 'wrongWing'; castle: string; costCp: number }
   | { kind: 'releasesTension'; kicked: { square: Square; piece: PieceSymbol }; released: Square }
-  | { kind: 'backsBreak'; piece: PieceSymbol; push: string; square: Square; hits: { square: Square; piece: PieceSymbol } }
   | { kind: 'kickRetreat'; victim: { square: Square; piece: PieceSymbol }; to: readonly Square[]; king: Square }
   | { kind: 'kingOffLine'; reply: string; pinned: { square: Square; piece: PieceSymbol }; king: Square; kingMove: string; line: 'diagonal' | 'file' | 'rank' };
 
@@ -492,31 +488,6 @@ function releasesTension(before: Chess, after: Chess, m: Move): PurposeIdea | nu
   return { kind: 'releasesTension', kicked: { square: k, piece: after.get(k)!.type }, released };
 }
 
-// ── backsBreak ────────────────────────────────────────────────────────────
-/** The moved piece (not a pawn) newly guards `S`, a square a pawn of the mover
- *  can push to on its next move, and from `S` the pawn would hit an enemy
- *  pawn: the break this move prepares. */
-function backsBreak(before: Chess, after: Chess, m: Move): PurposeIdea | null {
-  if (m.piece === 'p' || m.piece === 'k' || after.inCheck()) return null;
-  const me = asMover(after.fen(), m.color);
-  if (!me) return null;
-  const them = other(m.color);
-  const d = m.color === 'w' ? 1 : -1;
-  for (const x of me.moves({ verbose: true })) {
-    if (x.piece !== 'p' || x.captured || x.promotion || x.from === m.to) continue;
-    if (!after.attackers(x.to, m.color).includes(m.to)) continue;
-    const was = asMover(before.fen(), m.color);
-    if (was && was.attackers(x.to, m.color).includes(m.from)) continue;
-    for (const df of [-1, 1]) {
-      const f = fileOf(x.to) + df; const r = rankOf(x.to) + d;
-      if (!onBoard(f, r)) continue;
-      const t = after.get(sq(f, r));
-      if (t && t.color === them && t.type === 'p') return { kind: 'backsBreak', piece: m.piece, push: x.san, square: x.to, hits: { square: sq(f, r), piece: 'p' } };
-    }
-  }
-  return null;
-}
-
 // ── kickRetreat ───────────────────────────────────────────────────────────
 /** The move newly attacks an enemy bishop or knight with a cheaper unit (or a
  *  knight on a bishop), and the victim has quiet retreats toward its own side
@@ -696,7 +667,6 @@ export function purposeIdeas(i: PurposeInput): PurposeIdea[] {
   push(kickSafe(after, m));
   for (const l of i.lines) push(handover(before, after, m, l));
   push(kickRetreat(before, after, m));
-  push(backsBreak(before, after, m));
   push(wrongWing(i.fenBefore, after, m, i));
   push(releasesTension(before, after, m));
   push(kingOffLine(i.fenBefore, after, m, i));
@@ -718,7 +688,6 @@ export function purposeSquares(x: PurposeIdea): string[] {
     case 'pressure': return [x.target.square];
     case 'twoThreats': return [];
     case 'kickRetreat': return [x.victim.square, ...x.to, x.king];
-    case 'backsBreak': return [x.square, x.hits.square];
     case 'wrongWing': return [];
     case 'releasesTension': return [x.kicked.square, x.released];
     case 'kickSafe': return [x.square, ...x.kicks.flatMap((k) => [k.to, k.cover])];

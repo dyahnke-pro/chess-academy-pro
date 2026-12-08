@@ -36,17 +36,6 @@ describe('kickRetreat', () => {
   });
 });
 
-describe('backsBreak', () => {
-  it('…Qd6 prepares …e5: the queen guards e5, where the pawn hits d4 (26ZXZEiudhA 12…Qd6)', () => {
-    const r = run('r1bq2k1/ppp1p1b1/2n3pp/2Np4/3P1r2/2PQ1N1P/PP3PP1/R3K2R b KQ - 1 12', 'Qd6').find((x) => x.kind === 'backsBreak');
-    expect(r).toMatchObject({ kind: 'backsBreak', push: 'e5', square: 'e5', hits: { square: 'd4' } });
-    expect(renderPurposeIdea(r!, '…Qd6', false, 'k')).toBe('…Qd6 prepares the …e5 break: now their queen guards e5, where the pawn would hit your pawn on d4.');
-  });
-  it('no backsBreak when the piece guarded the square already (1.Nf3 on the empty d4/e4 squares hits no pawn)', () => {
-    expect(run('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1', 'Nf3').some((x) => x.kind === 'backsBreak')).toBe(false);
-  });
-});
-
 const line = (moves: string, evaluation: number) => ({ rank: 1, evaluation, mate: null, moves: moves.split(' ') });
 describe('wrongWing', () => {
   // 475QvJRimkI 11…: the fan (depth 16) has …O-O at +0.60 and …Qc7 (heading for …O-O-O) at +1.27.
