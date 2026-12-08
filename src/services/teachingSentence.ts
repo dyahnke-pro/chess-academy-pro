@@ -39,7 +39,7 @@ import { openingInWords } from './openingAnnouncement';
 import type { MistakeCauseKind } from './mistakeCause';
 import type { MisconceptionTagId } from '../data/misconceptionTags';
 import type { PlanIdea, StepDoes } from './planIdeas';
-import type { LineTactic, Strike, StrikeUnit, HitPin, DropRead } from './lineTactics';
+import type { LineTactic, Strike, StrikeUnit, HitPin, DropRead, XrayRead, GuardedCaptureRead, DropShift, ForkAnswered } from './lineTactics';
 import type { PurposeIdea } from './purposeIdeas';
 import type { TryLine, TryUnit } from './tryLines';
 
@@ -3256,6 +3256,23 @@ function strikeRest(s: Strike, student: 'w' | 'b'): string {
       return `takes ${t[0]} for ${s.striker.color === student ? 'your' : 'their'} ${STRIKE_PIECE[s.striker.piece]}`;
     case 'mate':
       return 'mates';
+    case 'double-check': {
+      const by = s.uncovered ? ` and ${s.striker.color === student ? 'your' : 'their'} ${STRIKE_PIECE[s.uncovered.piece]} on ${s.uncovered.square}` : '';
+      const taken = s.wins ? `, and the ${STRIKE_PIECE[s.wins.piece]} on ${s.wins.square} falls` : '';
+      return `is a double check: the ${STRIKE_PIECE[s.striker.piece]}${by} both hit ${t[0]}, so the king has to move${taken}`;
+    }
+    case 'trapped':
+      return `traps ${t[0]}: it is hit where it stands and has no safe square to go to`;
+    case 'hunted': {
+      const left = s.safe ?? [];
+      return `hits ${t[0]}, which is nearly trapped: only ${andList(left)} ${left.length === 1 ? 'is' : 'are'} left for it`;
+    }
+    case 'xray-answer': {
+      const behind = s.behind ? unitWords(s.behind, student) : 'the king';
+      const slider = s.uncovered && 'brq'.includes(s.targets[0]?.piece ?? '') && !'brq'.includes(s.uncovered.piece) ? s.targets[0] : s.uncovered ?? s.targets[0];
+      const mask = slider === s.targets[0] ? s.uncovered : s.targets[0];
+      return `takes ${t[0]}, and it has to: ${slider ? unitWords(slider, student) : 'a piece'} stood behind ${mask ? unitWords(mask, student) : 'a piece'}, aimed at ${behind}, ready for a discovered check`;
+    }
   }
 }
 
@@ -3276,6 +3293,20 @@ export function renderLineTactic(r: LineTactic, student: 'w' | 'b'): string {
       return closeSentence(`${openSentence(countWord(r.count ?? 2))} of ${whose} moves here run into ${line}, mate in ${n}`);
     }
     const lead = r.role === 'try' ? `If ${pre.join(' ')}, ` : r.role === 'walks-into' ? '' : pre.length > 0 ? `After ${pre.join(' ')}, ` : '';
+    // A check that mates next move whichever way the king goes.
+    if (s.routes && s.routes.length >= 2) {
+      const black0 = r.fen.split(' ')[1] === 'b';
+      const defBlack = (s.at % 2 === 0) !== black0;
+      const dm = (x: string): string => `${defBlack ? '…' : ''}${x}`;
+      const am = (x: string): string => `${defBlack ? '' : '…'}${x}`;
+      const mates = [...new Set(s.routes.map((x) => x.mate))];
+      const tail = mates.length === 1
+        ? `${am(mates[0])} mates after ${s.routes.length === 2 ? 'both' : 'every one'}: no square around the king is left`
+        : s.routes.map((x) => `${dm(x.reply)} ${am(x.mate)}`).join(', ') + ': each is mate';
+      const kingTo = s.routes.every((x) => /^K/.test(x.reply)) ? s.routes.map((x) => x.reply.replace(/^Kx?/, '').replace(/[+#]/g, '')) : null;
+      if (kingTo && mates.length === 1) return closeSentence(`${lead}${move} leaves the king only ${orList(kingTo)}, and ${am(mates[0])} mates on either square: no square around it is left`);
+      return closeSentence(`${lead}${move} leaves the king ${orList(s.routes.map((x) => dm(x.reply)))}, and ${tail}`);
+    }
     const body = r.role === 'played' ? `${move} mates in ${n}: ${line}.` : `${lead}${line} is mate in ${n}.`;
     return closeSentence(`${body}${blocks}`);
   }
@@ -4588,4 +4619,49 @@ export function renderKnightVsKnight(v: { mine: boolean; good: string; bad: stri
       `Your knight on ${v.good} has squares everywhere, while theirs on ${v.bad} has ${nowhere}. In a knight ending that is a real edge.`,
     ], stemKeyOf(`${v.good}|${v.bad}`))
     : `In this knight ending their knight on ${v.good} is far better than yours: your knight on ${v.bad} has ${nowhere}.`;
+}
+
+/** A slider behind its own piece aimed at their king or a piece (`xraysBy`). */
+export function renderXray(x: XrayRead, student: 'w' | 'b'): string {
+  const target = x.target.piece === 'k' ? 'gives a discovered check' : `hits ${unitWords(x.target, student)}`;
+  return closeSentence(`${openSentence(unitWords(x.slider, student))} lines up on ${x.target.piece === 'k' ? `${x.target.color === student ? 'your' : 'their'} king` : unitWords(x.target, student)} behind ${unitWords(x.mask, student)}: when the ${STRIKE_PIECE[x.mask.piece]} moves, the ${STRIKE_PIECE[x.slider.piece]} ${target}`);
+}
+
+/** A capture a guard makes work (`guardedCapture`). */
+export function renderGuardedCapture(g: GuardedCaptureRead, student: 'w' | 'b'): string {
+  const mv = `${g.mover === 'b' ? '…' : ''}${g.san}`;
+  const guard = g.guards[0];
+  const king = g.deterred.find((u) => u.piece === 'k');
+  const why = king
+    ? `${king.color === student ? 'your' : 'their'} king cannot take back on ${g.taken.square}`
+    : g.deterred.every((u) => u.piece === g.capturer.piece)
+      ? `taking back with the ${STRIKE_PIECE[g.deterred[0].piece]} only trades, and the ${STRIKE_PIECE[g.taken.piece]} stays won`
+      : `taking back with the ${STRIKE_PIECE[g.deterred.find((u) => u.piece !== g.capturer.piece)!.piece]} would lose it`;
+  return closeSentence(`${mv} works because the ${STRIKE_PIECE[guard.piece]} on ${guard.square} guards ${g.taken.square}: ${why}`);
+}
+
+/** What a move does to the take-back trick (`dropsShifted`). */
+export function renderDropShift(x: DropShift, student: 'w' | 'b'): string[] {
+  const mv = `${x.mover === 'b' ? '…' : ''}${x.san}`;
+  const out: string[] = [];
+  for (const d of x.made) {
+    const own = d.mover === 'w' ? '' : '…';
+    const oth = d.mover === 'w' ? '…' : '';
+    out.push(closeSentence(`${mv} leaves ${unitWords(d.lost, student)} without a guard, so ${own}${d.lever} wins it: if ${oth}${d.defence}, ${own}${d.capture}, and taking back with ${oth}${d.takeBack} leaves it to ${own}${d.drop}`));
+  }
+  for (const d of x.closed) {
+    const own = d.mover === 'w' ? '' : '…';
+    const oth = d.mover === 'w' ? '…' : '';
+    const by = d.guard ? `${d.guard.color === student ? 'your' : 'their'} ${STRIKE_PIECE[d.guard.piece]} on ${d.guard.square} guards ${unitWords(d.lost, student)}` : `${unitWords(d.lost, student)} is guarded`;
+    out.push(closeSentence(`After ${mv}, ${by}, so ${own}${d.lever} no longer wins it: after ${oth}${d.defence} ${own}${d.capture} ${oth}${d.takeBack}, ${own}${d.drop} is taken back`));
+  }
+  return out;
+}
+
+/** A check that only looks like a fork (`forkAnswered`). */
+export function renderForkAnswered(f: ForkAnswered, student: 'w' | 'b'): string {
+  const mv = `${f.mover === 'b' ? '…' : ''}${f.san}`;
+  const ck = `${f.mover === 'b' ? '' : '…'}${f.check}`;
+  const rp = `${f.mover === 'b' ? '…' : ''}${f.reply}`;
+  return closeSentence(`${mv} does not hang ${unitWords(f.piece, student)}: ${ck} hits it with check, but ${rp} answers the check and keeps the ${STRIKE_PIECE[f.piece.piece]} safe`);
 }

@@ -124,7 +124,7 @@ import { urgentStrike } from './urgentStrike';
 import { discoveredAttacks } from './discoveredAttack';
 import { answeringMove } from './answeringMove';
 import { ownThreat } from './ownThreat';
-import { discoveredAttackWords, answeringMoveWords, ownThreatWords, renderManeuver, renderStop, renderIqpRule, renderLostSquare, renderBreakNotReady, renderQueenGrab, renderTradeRunHabit, renderLineCompare, renderMoveOrder, renderPlanIdea, renderLineTactic, renderHitPin, renderTakeBackDrop, renderPurposeIdea } from './teachingSentence';
+import { discoveredAttackWords, answeringMoveWords, ownThreatWords, renderManeuver, renderStop, renderIqpRule, renderLostSquare, renderBreakNotReady, renderQueenGrab, renderTradeRunHabit, renderLineCompare, renderMoveOrder, renderPlanIdea, renderLineTactic, renderHitPin, renderTakeBackDrop, renderXray, renderGuardedCapture, renderDropShift, renderForkAnswered, renderPurposeIdea } from './teachingSentence';
 import { misplacedQueen } from './misplacedQueen';
 import { theirWorstPiece } from './theirWorstPiece';
 import { kingInOpen } from './kingInOpen';
@@ -171,7 +171,7 @@ import { trickSidestepped } from './forkTrick';
 import { habitsOf, opponentHabits } from './thinkAloud';
 import { knownAttack } from './attackLibrary';
 import { planIdeas, planIdeaSquares, chainLeversOf } from './planIdeas';
-import { lineTactics, newHitPins, takeBackDrops } from './lineTactics';
+import { lineTactics, newHitPins, takeBackDrops, newXrays, guardedCapture, dropsShifted, forkAnswered } from './lineTactics';
 import { purposeIdeas, purposeSquares, type PurposeIdea } from './purposeIdeas';
 import { readTiming, timingClause } from './moveTiming';
 import { detectBluff, bluffClause } from './bluffDetector';
@@ -9280,7 +9280,46 @@ export const BOARD_COMPUTERS = {
         out.push(fact({ key: c.key, claims: [c.key], text, proof: squaresProof(text, c.squares) ?? NO_PROOF.description, squares: c.squares, stakes: null,
           seat: c.data.side === ctx.student ? 'opponent' : 'student', namesStudentMove: false, thread: LOCAL_THREAD, fen: ctx.fen }));
       }
+      // A slider behind its own piece, newly aimed at a king or a piece:
+      // the discovery that stands ready (both seats).
+      for (const x of newXrays(ctx.fen, ctx.prior?.fenBefore ?? null)) {
+        const key = `xray:${x.slider.square}-${x.mask.square}-${x.target.square}`;
+        const squares = [x.slider.square, x.mask.square, x.target.square];
+        const text = renderXray(x, ctx.student);
+        out.push(fact({ key, claims: [key], text, proof: squaresProof(text, squares) ?? NO_PROOF.description, squares, stakes: null,
+          seat: x.slider.color === ctx.student ? 'student' : 'opponent', namesStudentMove: false, thread: LOCAL_THREAD, fen: ctx.fen }));
+      }
       if (ctx.prior) {
+        const g = guardedCapture(ctx.prior.fenBefore, ctx.prior.san);
+        if (g) {
+          const key = `guarded-capture:${g.taken.square}:${g.guards[0].square}`;
+          const squares = [g.taken.square, g.guards[0].square];
+          const text = renderGuardedCapture(g, ctx.student);
+          out.push(fact({ key, claims: [key], text, proof: squaresProof(text, squares) ?? NO_PROOF.description, squares, stakes: null,
+            seat: g.mover === ctx.student ? 'student' : 'opponent', namesStudentMove: g.mover === ctx.student, thread: LOCAL_THREAD, fen: ctx.fen }));
+        }
+        // The check that only looks like a fork: the reply answers it and
+        // keeps the piece.
+        const fa = forkAnswered(ctx.prior.fenBefore, ctx.prior.san);
+        if (fa) {
+          const key = `fork-answered:${fa.check}:${fa.piece.square}`;
+          const squares = [fa.piece.square];
+          const text = renderForkAnswered(fa, ctx.student);
+          out.push(fact({ key, claims: [key], text, proof: squaresProof(text, squares) ?? NO_PROOF.description, squares, stakes: null,
+            seat: fa.mover === ctx.student ? 'student' : 'opponent', namesStudentMove: fa.mover === ctx.student, thread: LOCAL_THREAD, fen: ctx.fen }));
+        }
+        // What the move does to the take-back trick: a piece left loose for
+        // a pawn lever, or one a new guard now holds.
+        const shift = dropsShifted(ctx.prior.fenBefore, ctx.prior.san);
+        if (shift) {
+          const texts = renderDropShift(shift, ctx.student);
+          [...shift.made, ...shift.closed].forEach((d, k) => {
+            const key = `drop-shift:${k < shift.made.length ? 'made' : 'closed'}:${d.lever}:${d.lost.square}`;
+            const squares = [d.lost.square];
+            out.push(fact({ key, claims: [key], text: texts[k], proof: squaresProof(texts[k], squares) ?? NO_PROOF.description, squares, stakes: null,
+              seat: shift.mover === ctx.student ? 'student' : 'opponent', namesStudentMove: shift.mover === ctx.student, thread: LOCAL_THREAD, fen: ctx.fen }));
+          });
+        }
         for (const d of takeBackDrops(ctx.prior.fenBefore, ctx.prior.san)) {
           const key = `take-back-drop:${d.defence}:${d.lost.square}`;
           const text = renderTakeBackDrop(d, ctx.student);
