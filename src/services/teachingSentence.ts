@@ -27,7 +27,8 @@ import { Chess, type Square } from 'chess.js';
 import { rotateStem, stemKeyOf } from '../utils/rotateStem';
 import type { WhyNotReason } from './whyNotMove';
 import type { PinnedCapture } from './pinnedCaptures';
-import { andList, orList, countWord } from '../utils/andList';
+import { andList, orList, countWord, lineShape, type LineSeat } from '../utils/andList';
+import { boardEdgeWords } from '../utils/countWords';
 import { dotted } from '../utils/sanMark';
 import { openSentence, continueSentence } from '../utils/openSentence';
 import { closeSentence } from '../utils/thinkPause';
@@ -4246,6 +4247,27 @@ export function renderSimplifyAhead(v: { mine: boolean; lead: number; trades: re
       `${up[0].toUpperCase()}${up.slice(1)} ahead, simplify rather than risk it: ${t} is an even trade${v.queenTrade ? ', and with the queens off their chances are gone' : ''}.`,
     ], stemKeyOf(`${t}|${v.lead}`))
     : `They are ${up} up and can trade pieces with ${t}: every even trade brings their won ending closer.`;
+}
+
+/** WHAT THE LINE COMES TO (`evalWords.lineComesTo`). `first`: who plays the
+ *  line's first move, from the student's seat; `favoursStudent`: whom the
+ *  material favours where the line settles (null: level). `fenStart`: the
+ *  board the line starts on; `fenEnd`: where it settles. */
+export function renderLineComesTo(v: { sans: readonly string[]; first: LineSeat; fenStart: string; fenEnd: string; edgeEnd: number; endSide: 'w' | 'b'; favoursStudent: boolean | null; wasLevel: boolean }): string {
+  const line = lineShape(v.sans, v.first, v.fenStart, null);
+  const k = stemKeyOf(`${v.fenStart}|${v.sans.join(' ')}`);
+  if (v.favoursStudent === null) {
+    return rotateStem([`The best line, ${line}, brings the material back level.`, `After the best line, ${line}, material is level again.`], k);
+  }
+  const words = boardEdgeWords(v.fenEnd, v.endSide, Math.abs(v.edgeEnd));
+  const who = v.favoursStudent ? 'you' : 'they';
+  // A mix ("material: a rook for a piece and a pawn") is what they HAVE; a
+  // plain lead is what they are UP.
+  const what = words.startsWith('material: ') ? `${who} have ${words.slice('material: '.length)}` : words === 'material' ? `${who} are ahead in material` : `${who} are ${words} up`;
+  return rotateStem([
+    `The best line, ${line}, leaves ${what.replace(/^you are/, 'you').replace(/^they are/, 'them').replace(/^(you|they) have/, (m) => (m.startsWith('you') ? 'you with' : 'them with'))}.`,
+    `After the best line, ${line}, ${what}.`,
+  ], k);
 }
 
 /** NO MATE YET (`noMateYet`). `mine`: the attacker is the student. Moves come marked. */

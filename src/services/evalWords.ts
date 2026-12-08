@@ -278,6 +278,82 @@ export function moveVerdictOf(fenBefore: string, san: string, before: readonly E
   return { ...base, grade: 'good', nature };
 }
 
+// ───────────────────────── what the line comes to ─────────────────────────
+
+/** A line is read this far for its material end. */
+const COMES_TO_PLIES = 12;
+
+/** The material, per kind, from White's side: queens, rooks, minor pieces
+ *  (a bishop and a knight are one kind here), pawns. */
+function kindsOf(c: Chess): [number, number, number, number] {
+  const d: [number, number, number, number] = [0, 0, 0, 0];
+  for (const row of c.board()) for (const x of row) {
+    if (!x || x.type === 'k') continue;
+    const i = x.type === 'q' ? 0 : x.type === 'r' ? 1 : x.type === 'p' ? 3 : 2;
+    d[i] += x.color === 'w' ? 1 : -1;
+  }
+  return d;
+}
+const pointsOf = (d: readonly number[]): number => d[0] * 9 + d[1] * 5 + d[2] * 3 + d[3];
+
+export interface LineComesTo {
+  /** The line, SAN, up to its last capture (where the material settles). */
+  sans: string[];
+  /** The side to move on the board the line starts on. */
+  first: Side;
+  /** White-POV points now and where the line settles. */
+  edgeNow: number;
+  edgeEnd: number;
+  /** The board where the material settles. */
+  fenEnd: string;
+}
+
+/**
+ * WHAT A LINE COMES TO (his "turned the edge into a whole extra knight", "Black
+ * must give the queen for two pieces", "an extra piece"): the engine's best
+ * line from this board played to where its captures stop (two quiet plies, no
+ * check, after the last capture), and the material it leaves. Said only when
+ * the line is a trade sequence (two captures or more, settling past its first
+ * move) that changes who is ahead or by how much in kind (level, pawns, a
+ * piece's worth), from a board not already a rook's worth apart, and when the engine's own number agrees with that count (a piece up at
+ * +0.1 is not what the line comes to). `lastTo`: the square the move that made
+ * this board landed on — a line opening with the take-back there is the trade
+ * still in progress, not a line of its own.
+ */
+export function lineComesTo(fen: string, top: EvalLine | undefined, lastTo: string | null): LineComesTo | null {
+  if (!top || top.mate != null || top.moves.length < 3) return null;
+  let c: Chess;
+  try { c = new Chess(fen); } catch { return null; }
+  const first = sideOf(fen);
+  const now = kindsOf(c);
+  const sans: string[] = [];
+  let last = 0; let caps = 0; let quiet = 0; let fenEnd = fen;
+  for (let i = 0; i < Math.min(top.moves.length, COMES_TO_PLIES); i += 1) {
+    const u = top.moves[i];
+    let m;
+    try { m = c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); } catch { return null; }
+    if (i === 0 && m.captured && lastTo && m.to === lastTo) return null;
+    sans.push(m.san);
+    if (m.captured || m.promotion) { last = i + 1; caps += 1; quiet = 0; fenEnd = c.fen(); continue; }
+    if (c.inCheck()) { quiet = 0; continue; }
+    quiet += 1;
+    if (quiet >= 2 && last > 0) break;
+  }
+  if (last < 2 || caps < 2 || quiet < 1) return null;
+  const end = kindsOf(new Chess(fenEnd));
+  const edgeNow = pointsOf(now);
+  const edgeEnd = pointsOf(end);
+  // Said when the line changes the story: who is ahead, or level / pawns /
+  // a piece's worth — never a bigger lead on a board already a rook up.
+  if (Math.abs(edgeNow) >= 5) return null;
+  const cls = (e: number): number => Math.sign(e) * (e === 0 ? 0 : Math.abs(e) <= 2 ? 1 : 2);
+  if (cls(edgeNow) === cls(edgeEnd)) return null;
+  // The engine agrees the count is the story.
+  const cp = top.evaluation;
+  if (edgeEnd === 0 ? Math.abs(cp) >= 150 : (cp > 0) !== (edgeEnd > 0) || Math.abs(cp) < 100 * Math.min(Math.abs(edgeEnd), 3) - 150) return null;
+  return { sans: sans.slice(0, last), first, edgeNow, edgeEnd, fenEnd };
+}
+
 /** The pawns a centipawn gap is worth, in the words players use. */
 export function pawnsWords(cp: number): string {
   const p = Math.abs(cp) / 100;
